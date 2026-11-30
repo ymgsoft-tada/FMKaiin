@@ -2040,7 +2040,7 @@ namespace App
 
 				// 会員区分の変更
 				case eTypeIdoJiyu.Kaiin:
-					//memo = xrow.IdoJiyuDetail_KaiinMemo_Null; // 値登録箇所なし
+					memo = xrow.IdoJiyuDetail_KaiinMemo_Null;
 					break;
 
 				// 施設所在地変更
