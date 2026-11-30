@@ -307,6 +307,10 @@ namespace App
 			Rule.Add(new GControlDBRuleText(t_kaiin_ido.FIdoJiyuDetail_EtcMemo, 20));
 			#endregion
 
+			#region +++ t_kaiin_kaihi +++
+			Rule.Add(code3, t_kaiin_kaihi.FKaihiAtenaPrtNo);
+			#endregion
+
 			#region +++ t_hikiotoshi +++
 			Rule.Add(curr, t_hikiotoshi.FHiki_Cost);
 			Rule.Add(memo20, t_hikiotoshi.FHiki_Memo);

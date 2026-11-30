@@ -3,7 +3,7 @@
 // ※このプログラムはDBAutoProperties2Access2000により自動的に生成されました。(fj)
 //
 // MDB File :
-//		D:\client\DotNet4.6_YMGLib5\FujisawaIshikai\FMKaiin\FMKaiin\bin\Debug\system\Data.mdb
+//		G:\client\DotNet4.6\Ishikai\FMKaiin\FMKaiin\bin\Debug\system\Data.mdb
 //
 
 using System;
@@ -132,6 +132,28 @@ namespace App
 		}
 		
 		/// <summary>
+		/// フィールド[宛名ラベル出力優先度]。
+		/// </summary>
+		public const string FKaihiAtenaPrtNo = "KaihiAtenaPrtNo";
+		/// <summary>
+		/// 宛名ラベル出力優先度
+		/// </summary>
+		public int KaihiAtenaPrtNo
+		{
+			get	{	return Cast.Int(row == null ? null : row[FKaihiAtenaPrtNo]);	}
+			set	{	_set(FKaihiAtenaPrtNo, value);	}
+		}
+		
+		/// <summary>
+		/// 宛名ラベル出力優先度。System.DBNull.Value の場合 null を示します。
+		/// </summary>
+		public int? KaihiAtenaPrtNo_Null
+		{
+			get	{	if (row == null || row[FKaihiAtenaPrtNo] == System.DBNull.Value) { return null; } else { return Cast.Int(row[FKaihiAtenaPrtNo]); }	}
+			set	{	_set(FKaihiAtenaPrtNo, value);	}
+		}
+		
+		/// <summary>
 		/// フィールド[[要時間]最終更新日時]。
 		/// </summary>
 		public const string FLastUpdate = "LastUpdate";
@@ -183,6 +205,9 @@ namespace App
 			dt.Columns.Add(col);
 			
 			col = new DataColumn(FKaihiTypeIkai, typeof(int));
+			dt.Columns.Add(col);
+			
+			col = new DataColumn(FKaihiAtenaPrtNo, typeof(int));
 			dt.Columns.Add(col);
 			
 			col = new DataColumn(FLastUpdate, typeof(DateTime));
