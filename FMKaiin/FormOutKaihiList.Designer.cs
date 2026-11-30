@@ -39,6 +39,7 @@ namespace App
 			this.iTypeKaihiFrom = new GControlGcComboBoxEx.GcComboBoxEx(this.components);
 			this.ycLabelEx14 = new YControlLabelEx.YcLabelEx();
 			this.iTypeKaihiTo = new GControlGcComboBoxEx.GcComboBoxEx(this.components);
+			this.iFlgBankList = new YControlYcCheckBoxEx.YcCheckBoxEx();
 			((System.ComponentModel.ISupportInitialize)(this.iTypeKaihiFrom)).BeginInit();
 			((System.ComponentModel.ISupportInitialize)(this.iTypeKaihiTo)).BeginInit();
 			this.SuspendLayout();
@@ -193,11 +194,25 @@ namespace App
 			this.iTypeKaihiTo.Size = new System.Drawing.Size(105, 25);
 			this.iTypeKaihiTo.TabIndex = 2;
 			// 
+			// iFlgBankList
+			// 
+			this.iFlgBankList.AutoSize = true;
+			this.iFlgBankList.DisabledBackColor = System.Drawing.SystemColors.Control;
+			this.iFlgBankList.Location = new System.Drawing.Point(130, 155);
+			this.iFlgBankList.Name = "iFlgBankList";
+			this.iFlgBankList.Position = YControlYcCheckBoxEx.YcCheckBoxEx.CheckBoxExPosition.Normal;
+			this.iFlgBankList.SingleBorderColor = System.Drawing.Color.DimGray;
+			this.iFlgBankList.Size = new System.Drawing.Size(119, 24);
+			this.iFlgBankList.TabIndex = 5;
+			this.iFlgBankList.Text = "銀行情報出力有";
+			this.iFlgBankList.UseVisualStyleBackColor = true;
+			// 
 			// FormOutKaihiList
 			// 
 			this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
 			this.ClientSize = new System.Drawing.Size(491, 288);
+			this.Controls.Add(this.iFlgBankList);
 			this.Controls.Add(this.iTypeKaihiTo);
 			this.Controls.Add(this.iTypeKaihiFrom);
 			this.Controls.Add(this.ycLabelEx14);
@@ -223,6 +238,7 @@ namespace App
 			this.Controls.SetChildIndex(this.ycLabelEx14, 0);
 			this.Controls.SetChildIndex(this.iTypeKaihiFrom, 0);
 			this.Controls.SetChildIndex(this.iTypeKaihiTo, 0);
+			this.Controls.SetChildIndex(this.iFlgBankList, 0);
 			((System.ComponentModel.ISupportInitialize)(this.iTypeKaihiFrom)).EndInit();
 			((System.ComponentModel.ISupportInitialize)(this.iTypeKaihiTo)).EndInit();
 			this.ResumeLayout(false);
@@ -240,5 +256,6 @@ namespace App
 		private GControlGcComboBoxEx.GcComboBoxEx iTypeKaihiFrom;
 		private YControlLabelEx.YcLabelEx ycLabelEx14;
 		private GControlGcComboBoxEx.GcComboBoxEx iTypeKaihiTo;
+		private YControlYcCheckBoxEx.YcCheckBoxEx iFlgBankList;
 	}
 }
