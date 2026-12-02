@@ -173,9 +173,10 @@ namespace App
 			OpenOnClick(btnRepHikiotoshiKakunin, () => new FormOutHikiotoshiKakunin(), needsBankCode: true);
             OpenOnClick(btnRepSeikyuMinyukin, () => new FormOutSeikyuMinyukin(), needsBankCode: true);
             OpenOnClick(btnRepChosyuMeisaiYear, () => new FormOutChosyuMeisaiYear(), needsBankCode: true);
+			OpenOnClick(btnRepHikiKozaShukei, () => new FormOutHikiotoshiKozaShukei(), needsBankCode: true);
 
-            // 引き落とし業務 ＞ Excel出力
-            OpenOnClick(btnXlsFurikomi, () => new FormOutExcelFurikomi());
+			// 引き落とし業務 ＞ Excel出力
+			OpenOnClick(btnXlsFurikomi, () => new FormOutExcelFurikomi());
             OpenOnClick(btnXlsFurikomiIrai, () => new FormOutExcelFurikomiIrai());
             OpenOnClick(btnXlsNofusho, () => new FormOutExcelNofusho());
 
