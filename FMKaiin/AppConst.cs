@@ -34,7 +34,7 @@ namespace App
 		/// <summary></summary>
 		public const string AppDBPassword = "ymg884";
 		/// <summary></summary>
-		public const string AppDBVersion = "0.2.0";
+		public const string AppDBVersion = "0.3.0";
 		/// <summary></summary>
 		public const string AppTitle = "藤沢市医師会 会員管理システム";
 
