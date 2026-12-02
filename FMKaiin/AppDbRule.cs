@@ -301,10 +301,14 @@ namespace App
 			#region +++ t_kaiin_ido +++
 			Rule.Add(new GControlDBRuleDate(t_kaiin_ido.FIdoDate));
 			Rule.Add(new GControlDBRuleText(t_kaiin_ido.FIdoJiyuDetail_IdoMemo, 20));
-			Rule.Add(new GControlDBRuleText(t_kaiin_ido.FIdoJiyuDetail_KaiinMemo, 20)); // 未使用列
+			Rule.Add(new GControlDBRuleText(t_kaiin_ido.FIdoJiyuDetail_KaiinMemo, 20));
 			Rule.Add(new GControlDBRuleText(t_kaiin_ido.FIdoJiyuDetail_ShozaiMemo, 20));
 			Rule.Add(new GControlDBRuleText(t_kaiin_ido.FIdoJiyuDetail_AddressMemo, 20));
 			Rule.Add(new GControlDBRuleText(t_kaiin_ido.FIdoJiyuDetail_EtcMemo, 20));
+			#endregion
+
+			#region +++ t_kaiin_kaihi +++
+			Rule.Add(code3, t_kaiin_kaihi.FKaihiAtenaPrtNo);
 			#endregion
 
 			#region +++ t_hikiotoshi +++

@@ -101,7 +101,7 @@ namespace App
 		private void BtnKaihiShubetsuBank_Click(object sender, EventArgs e)
 		{
 			// 画面呼び出し
-			FormOutKaihiListBank frm = new FormOutKaihiListBank();
+			FormOutKaihiList frm = new FormOutKaihiList();
 			frm.ShowDialog();
 
 			frm.Dispose();

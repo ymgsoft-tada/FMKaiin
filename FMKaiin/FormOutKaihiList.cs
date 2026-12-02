@@ -72,16 +72,24 @@ namespace App
 		/// </summary>
 		void preview()
 		{
-			//if (validateRow() == true)
-			//{
+			if (iFlgBankList.Checked == true)
+			{
+				// ⑦会費種別一覧表（銀行有） ※現行使用していないとのこと
+				ReportFlexKaihiListBank rep = new ReportFlexKaihiListBank();
+				rep.CreateView(iTypeKaihiFrom.ExGetValue(iTypeKaihiFrom.SelectedIndex), iTypeKaihiTo.ExGetValue(iTypeKaihiTo.SelectedIndex), iKaihiFrom.Value, iKaihiTo.Value);
+				rep.ReportExec();
 
-			ReportFlexKaihiList rep = new ReportFlexKaihiList();
-			rep.CreateView(iTypeKaihiFrom.ExGetValue(iTypeKaihiFrom.SelectedIndex), iTypeKaihiTo.ExGetValue(iTypeKaihiTo.SelectedIndex), iKaihiFrom.Value, iKaihiTo.Value);
-			rep.ReportExec();
+				rep = null;
+			}
+			else
+			{
+				// ⑥会費種別一覧表
+				ReportFlexKaihiList rep = new ReportFlexKaihiList();
+				rep.CreateView(iTypeKaihiFrom.ExGetValue(iTypeKaihiFrom.SelectedIndex), iTypeKaihiTo.ExGetValue(iTypeKaihiTo.SelectedIndex), iKaihiFrom.Value, iKaihiTo.Value);
+				rep.ReportExec();
 
-			rep = null;
-
-			//}
+				rep = null;
+			}
 		}
 
 		/// <summary>

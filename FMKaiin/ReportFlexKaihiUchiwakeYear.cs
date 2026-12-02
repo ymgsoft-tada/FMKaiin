@@ -43,7 +43,7 @@ namespace App
 		DBView dvKaiin;
 
 		SortedDictionary<int, List<eShiharai>> dics_shiharaiKoza;
-		SortedDictionary<int, Decimal?> dics_costTotal;
+		SortedDictionary<int, decimal?> dics_costTotal;
 
 		/// <summary>
 		/// 会費管理クラス(明細1行)
@@ -156,7 +156,7 @@ namespace App
 				// 会員別に集計しておく
 				SortedDictionary<int, List<KaihiData>> dics  = new SortedDictionary<int, List<KaihiData>>();
 				dics_shiharaiKoza = new SortedDictionary<int, List<eShiharai>>();
-				dics_costTotal = new SortedDictionary<int, Decimal?>();
+				dics_costTotal = new SortedDictionary<int, decimal?>();
 
 				maxpages = new Dictionary<int, int>();
 
@@ -174,7 +174,7 @@ namespace App
 						{
 							dics.Add(kin.CD, new List<KaihiData>());
 							dics_shiharaiKoza.Add(kin.CD, new List<eShiharai>());
-							dics_costTotal.Add(kin.CD, new Decimal());
+							dics_costTotal.Add(kin.CD, new decimal());
 						}
 
 						KaihiData kd;

@@ -51,6 +51,7 @@
 			this.pnl_Address = new System.Windows.Forms.Panel();
 			this.iIdoAddressMemo = new GControlGcTextBoxEx.GcTextBoxEx();
 			this.iIdoAddress = new GControlGcComboBoxEx.GcComboBoxEx(this.components);
+			this.iIdoKaiinMemo = new GControlGcTextBoxEx.GcTextBoxEx();
 			((System.ComponentModel.ISupportInitialize)(this.iIdoKbn)).BeginInit();
 			this.pnl_Etc.SuspendLayout();
 			((System.ComponentModel.ISupportInitialize)(this.iIdoEtcMemo)).BeginInit();
@@ -66,6 +67,7 @@
 			this.pnl_Address.SuspendLayout();
 			((System.ComponentModel.ISupportInitialize)(this.iIdoAddressMemo)).BeginInit();
 			((System.ComponentModel.ISupportInitialize)(this.iIdoAddress)).BeginInit();
+			((System.ComponentModel.ISupportInitialize)(this.iIdoKaiinMemo)).BeginInit();
 			this.SuspendLayout();
 			// 
 			// funckey
@@ -215,10 +217,11 @@
 			// 
 			// pnl_Kaiin
 			// 
+			this.pnl_Kaiin.Controls.Add(this.iIdoKaiinMemo);
 			this.pnl_Kaiin.Controls.Add(this.iIdoKaiin);
 			this.pnl_Kaiin.Location = new System.Drawing.Point(290, 86);
 			this.pnl_Kaiin.Name = "pnl_Kaiin";
-			this.pnl_Kaiin.Size = new System.Drawing.Size(224, 33);
+			this.pnl_Kaiin.Size = new System.Drawing.Size(224, 63);
 			this.pnl_Kaiin.TabIndex = 482;
 			// 
 			// iIdoKaiin
@@ -355,6 +358,19 @@
 			this.iIdoAddress.Size = new System.Drawing.Size(152, 25);
 			this.iIdoAddress.TabIndex = 41;
 			// 
+			// iIdoKaiinMemo
+			// 
+			this.iIdoKaiinMemo.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+			this.iIdoKaiinMemo.DisabledBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(240)))), ((int)(((byte)(255)))));
+			this.iIdoKaiinMemo.DisabledForeColor = System.Drawing.Color.Black;
+			this.iIdoKaiinMemo.ExFocusHighlight = true;
+			this.iIdoKaiinMemo.ImeStr = "";
+			this.iIdoKaiinMemo.Location = new System.Drawing.Point(3, 34);
+			this.iIdoKaiinMemo.Name = "iIdoKaiinMemo";
+			this.iIdoKaiinMemo.SingleBorderColor = System.Drawing.Color.DarkGray;
+			this.iIdoKaiinMemo.Size = new System.Drawing.Size(201, 23);
+			this.iIdoKaiinMemo.TabIndex = 22;
+			// 
 			// FormKaiin_DlgEntry_Idoinfo
 			// 
 			this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
@@ -406,6 +422,7 @@
 			this.pnl_Address.ResumeLayout(false);
 			((System.ComponentModel.ISupportInitialize)(this.iIdoAddressMemo)).EndInit();
 			((System.ComponentModel.ISupportInitialize)(this.iIdoAddress)).EndInit();
+			((System.ComponentModel.ISupportInitialize)(this.iIdoKaiinMemo)).EndInit();
 			this.ResumeLayout(false);
 			this.PerformLayout();
 
@@ -435,5 +452,6 @@
 		private System.Windows.Forms.Panel pnl_Address;
 		private GControlGcTextBoxEx.GcTextBoxEx iIdoAddressMemo;
 		private GControlGcComboBoxEx.GcComboBoxEx iIdoAddress;
+		private GControlGcTextBoxEx.GcTextBoxEx iIdoKaiinMemo;
 	}
 }

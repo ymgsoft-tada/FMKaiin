@@ -122,6 +122,7 @@ namespace App
 			gctl.Add(new GControlDBCombo(t_kaiin_ido.FIdoJiyuDetail_Ido, iIdoIdo));
 			gctl.Add(new GControlDBText(t_kaiin_ido.FIdoJiyuDetail_IdoMemo, iIdoIdoMemo));
 			gctl.Add(new GControlDBCombo(t_kaiin_ido.FIdoJiyuDetail_Kaiin, iIdoKaiin));
+			gctl.Add(new GControlDBText(t_kaiin_ido.FIdoJiyuDetail_KaiinMemo, iIdoKaiinMemo)); // 旧システムに欄があるため、移行用に26/11/30追加
 			gctl.Add(new GControlDBCombo(t_kaiin_ido.FIdoJiyuDetail_Shozai, iIdoShozai));
 			gctl.Add(new GControlDBText(t_kaiin_ido.FIdoJiyuDetail_ShozaiMemo, iIdoShozaiMemo));
 			gctl.Add(new GControlDBCombo(t_kaiin_ido.FIdoJiyuDetail_Address, iIdoAddress));
@@ -136,7 +137,7 @@ namespace App
 			// コントロール制御
 			// 詳細部コントロール表示制御
 			idoDetailDisp(iIdoKbn.SelectedIndex);
-			enabled_iIdoEtcMemo();
+			//enabled_iIdoEtcMemo();
 
 			funckey.Select();
 			iIdoDate.Select();
@@ -144,11 +145,11 @@ namespace App
 			// ■イベント
 			iIdoKbn.SelectedIndexChanged += iIdoKbn_SelectedIndexChanged;
 
-			iIdoIdo.SelectedIndexChanged += iIdoIdo_SelectedIndexChanged;
-			//iIdoKaiin.SelectedIndexChanged += iIdoKaiin_SelectedIndexChanged;
-			iIdoShozai.SelectedIndexChanged += iIdoShozai_SelectedIndexChanged;
-			iIdoAddress.SelectedIndexChanged += iIdoAddress_SelectedIndexChanged;
-			iIdoEtc.SelectedIndexChanged += iIdoEtc_SelectedIndexChanged;
+			//iIdoIdo.SelectedIndexChanged += iIdoIdo_SelectedIndexChanged;
+			////iIdoKaiin.SelectedIndexChanged += iIdoKaiin_SelectedIndexChanged;
+			//iIdoShozai.SelectedIndexChanged += iIdoShozai_SelectedIndexChanged;
+			//iIdoAddress.SelectedIndexChanged += iIdoAddress_SelectedIndexChanged;
+			//iIdoEtc.SelectedIndexChanged += iIdoEtc_SelectedIndexChanged;
 
 			base.FormFrame_Shown(sender, e);
 		}
@@ -224,101 +225,101 @@ namespace App
 			}
 		}
 
-		/// <summary>
-		/// 異動事由:異動 詳細区分変更イベント
-		/// </summary>
-		void iIdoIdo_SelectedIndexChanged(object sender, EventArgs e)
-		{
-			enabled_iIdoEtcMemo();
-		}
-
-		/// <summary>
-		/// 異動事由:会員 詳細区分変更イベント
-		/// </summary>
-		//void iIdoKaiin_SelectedIndexChanged(object sender, EventArgs e)
+		///// <summary>
+		///// 異動事由:異動 詳細区分変更イベント
+		///// </summary>
+		//void iIdoIdo_SelectedIndexChanged(object sender, EventArgs e)
 		//{
-		// 会員区分の変更:廃業・その他 入力欄なし
+		//	enabled_iIdoEtcMemo();
 		//}
 
-		/// <summary>
-		/// 異動事由:施設所在地 詳細区分変更イベント
-		/// </summary>
-		void iIdoShozai_SelectedIndexChanged(object sender, EventArgs e)
-		{
-			enabled_iIdoEtcMemo();
-		}
+		///// <summary>
+		///// 異動事由:会員 詳細区分変更イベント
+		///// </summary>
+		////void iIdoKaiin_SelectedIndexChanged(object sender, EventArgs e)
+		////{
+		//// 会員区分の変更:廃業・その他 入力欄なし
+		////}
 
-		/// <summary>
-		/// 異動事由:現住所 詳細区分変更イベント
-		/// </summary>
-		void iIdoAddress_SelectedIndexChanged(object sender, EventArgs e)
-		{
-			enabled_iIdoEtcMemo();
-		}
+		///// <summary>
+		///// 異動事由:施設所在地 詳細区分変更イベント
+		///// </summary>
+		//void iIdoShozai_SelectedIndexChanged(object sender, EventArgs e)
+		//{
+		//	enabled_iIdoEtcMemo();
+		//}
 
-		/// <summary>
-		/// 異動事由:その他 詳細区分変更イベント
-		/// </summary>
-		void iIdoEtc_SelectedIndexChanged(object sender, EventArgs e)
-		{
-			enabled_iIdoEtcMemo();
-		}
+		///// <summary>
+		///// 異動事由:現住所 詳細区分変更イベント
+		///// </summary>
+		//void iIdoAddress_SelectedIndexChanged(object sender, EventArgs e)
+		//{
+		//	enabled_iIdoEtcMemo();
+		//}
 
-		/// <summary>
-		/// 異動事由詳細 その他テキストボックス制御
-		/// </summary>
-		void enabled_iIdoEtcMemo()
-		{
-			// 医師会の異動・施設開業・施設異動:その他
-			if (iIdoIdo.SelectedIndex == (int)eIdoShisetsu.Etc)
-			{
-				iIdoIdoMemo.Enabled = true;
-			}
-			else
-			{
-				iIdoIdoMemo.Enabled = false;
-				iIdoIdoMemo.Text = null;
-				this.Row[t_kaiin_ido.FIdoJiyuDetail_IdoMemo] = null;
-			}
+		///// <summary>
+		///// 異動事由:その他 詳細区分変更イベント
+		///// </summary>
+		//void iIdoEtc_SelectedIndexChanged(object sender, EventArgs e)
+		//{
+		//	enabled_iIdoEtcMemo();
+		//}
 
-			// 会員区分の変更:廃業・その他 入力欄なし
+		///// <summary>
+		///// 異動事由詳細 その他テキストボックス制御
+		///// </summary>
+		//void enabled_iIdoEtcMemo()
+		//{
+		//	// 医師会の異動・施設開業・施設異動:その他
+		//	if (iIdoIdo.SelectedIndex == (int)eIdoShisetsu.Etc)
+		//	{
+		//		iIdoIdoMemo.Enabled = true;
+		//	}
+		//	else
+		//	{
+		//		iIdoIdoMemo.Enabled = false;
+		//		iIdoIdoMemo.Text = null;
+		//		this.Row[t_kaiin_ido.FIdoJiyuDetail_IdoMemo] = null;
+		//	}
 
-			// 施設所在地変更:その他
-			if (iIdoShozai.SelectedIndex == (int)eIdoShozai.Etc)
-			{
-				iIdoShozaiMemo.Enabled = true;
-			}
-			else
-			{
-				iIdoShozaiMemo.Enabled = false;
-				iIdoShozaiMemo.Text = null;
-				this.Row[t_kaiin_ido.FIdoJiyuDetail_ShozaiMemo] = null;
-			}
+		//	// 会員区分の変更:廃業・その他 入力欄なし
 
-			// 現住所変更:その他
-			if (iIdoAddress.SelectedIndex == (int)eIdoAddress.Etc)
-			{
-				iIdoAddressMemo.Enabled = true;
-			}
-			else
-			{
-				iIdoAddressMemo.Enabled = false;
-				iIdoAddressMemo.Text = null;
-				this.Row[t_kaiin_ido.FIdoJiyuDetail_AddressMemo] = null;
-			}
+		//	// 施設所在地変更:その他
+		//	if (iIdoShozai.SelectedIndex == (int)eIdoShozai.Etc)
+		//	{
+		//		iIdoShozaiMemo.Enabled = true;
+		//	}
+		//	else
+		//	{
+		//		iIdoShozaiMemo.Enabled = false;
+		//		iIdoShozaiMemo.Text = null;
+		//		this.Row[t_kaiin_ido.FIdoJiyuDetail_ShozaiMemo] = null;
+		//	}
 
-			// その他:その他
-			if (iIdoEtc.SelectedIndex == (int)eIdoEtc.Etc)
-			{
-				iIdoEtcMemo.Enabled = true;
-			}
-			else
-			{
-				iIdoEtcMemo.Enabled = false;
-				iIdoEtcMemo.Text = null;
-				this.Row[t_kaiin_ido.FIdoJiyuDetail_EtcMemo] = null;
-			}
-		}
+		//	// 現住所変更:その他
+		//	if (iIdoAddress.SelectedIndex == (int)eIdoAddress.Etc)
+		//	{
+		//		iIdoAddressMemo.Enabled = true;
+		//	}
+		//	else
+		//	{
+		//		iIdoAddressMemo.Enabled = false;
+		//		iIdoAddressMemo.Text = null;
+		//		this.Row[t_kaiin_ido.FIdoJiyuDetail_AddressMemo] = null;
+		//	}
+
+		//	// その他:その他
+		//	if (iIdoEtc.SelectedIndex == (int)eIdoEtc.Etc)
+		//	{
+		//		iIdoEtcMemo.Enabled = true;
+		//	}
+		//	else
+		//	{
+		//		iIdoEtcMemo.Enabled = false;
+		//		iIdoEtcMemo.Text = null;
+		//		this.Row[t_kaiin_ido.FIdoJiyuDetail_EtcMemo] = null;
+		//	}
+		//}
 
 		/// <summary>
 		/// 追加/編集Row情報を各コントロールにセットします
@@ -396,6 +397,7 @@ namespace App
 					//this.Row[t_kaiin_ido.FIdoJiyuDetail_Ido] = eIdoShisetsu.None;
 					//this.Row[t_kaiin_ido.FIdoJiyuDetail_IdoMemo] = null;
 					this.Row[t_kaiin_ido.FIdoJiyuDetail_Kaiin] = eIdoKaiinHenko.None;
+					this.Row[t_kaiin_ido.FIdoJiyuDetail_KaiinMemo] = null;
 					this.Row[t_kaiin_ido.FIdoJiyuDetail_Shozai] = eIdoShozai.None;
 					this.Row[t_kaiin_ido.FIdoJiyuDetail_ShozaiMemo] = null;
 					this.Row[t_kaiin_ido.FIdoJiyuDetail_Address] = eIdoAddress.None;
@@ -409,6 +411,7 @@ namespace App
 					this.Row[t_kaiin_ido.FIdoJiyuDetail_Ido] = eIdoShisetsu.None;
 					this.Row[t_kaiin_ido.FIdoJiyuDetail_IdoMemo] = null;
 					//this.Row[t_kaiin_ido.FIdoJiyuDetail_Kaiin] = eIdoKaiinHenko.None;
+					//this.Row[t_kaiin_ido.FIdoJiyuDetail_KaiinMemo] = null;
 					this.Row[t_kaiin_ido.FIdoJiyuDetail_Shozai] = eIdoShozai.None;
 					this.Row[t_kaiin_ido.FIdoJiyuDetail_ShozaiMemo] = null;
 					this.Row[t_kaiin_ido.FIdoJiyuDetail_Address] = eIdoAddress.None;
@@ -422,6 +425,7 @@ namespace App
 					this.Row[t_kaiin_ido.FIdoJiyuDetail_Ido] = eIdoShisetsu.None;
 					this.Row[t_kaiin_ido.FIdoJiyuDetail_IdoMemo] = null;
 					this.Row[t_kaiin_ido.FIdoJiyuDetail_Kaiin] = eIdoKaiinHenko.None;
+					this.Row[t_kaiin_ido.FIdoJiyuDetail_KaiinMemo] = null;
 					//this.Row[t_kaiin_ido.FIdoJiyuDetail_Shozai] = eIdoShozai.None;
 					//this.Row[t_kaiin_ido.FIdoJiyuDetail_ShozaiMemo] = null;
 					this.Row[t_kaiin_ido.FIdoJiyuDetail_Address] = eIdoAddress.None;
@@ -435,6 +439,7 @@ namespace App
 					this.Row[t_kaiin_ido.FIdoJiyuDetail_Ido] = eIdoShisetsu.None;
 					this.Row[t_kaiin_ido.FIdoJiyuDetail_IdoMemo] = null;
 					this.Row[t_kaiin_ido.FIdoJiyuDetail_Kaiin] = eIdoKaiinHenko.None;
+					this.Row[t_kaiin_ido.FIdoJiyuDetail_KaiinMemo] = null;
 					this.Row[t_kaiin_ido.FIdoJiyuDetail_Shozai] = eIdoShozai.None;
 					this.Row[t_kaiin_ido.FIdoJiyuDetail_ShozaiMemo] = null;
 					//this.Row[t_kaiin_ido.FIdoJiyuDetail_Address] = eIdoAddress.None;
@@ -448,6 +453,7 @@ namespace App
 					this.Row[t_kaiin_ido.FIdoJiyuDetail_Ido] = eIdoShisetsu.None;
 					this.Row[t_kaiin_ido.FIdoJiyuDetail_IdoMemo] = null;
 					this.Row[t_kaiin_ido.FIdoJiyuDetail_Kaiin] = eIdoKaiinHenko.None;
+					this.Row[t_kaiin_ido.FIdoJiyuDetail_KaiinMemo] = null;
 					this.Row[t_kaiin_ido.FIdoJiyuDetail_Shozai] = eIdoShozai.None;
 					this.Row[t_kaiin_ido.FIdoJiyuDetail_ShozaiMemo] = null;
 					this.Row[t_kaiin_ido.FIdoJiyuDetail_Address] = eIdoAddress.None;
@@ -460,6 +466,7 @@ namespace App
 					this.Row[t_kaiin_ido.FIdoJiyuDetail_Ido] = eIdoShisetsu.None;
 					this.Row[t_kaiin_ido.FIdoJiyuDetail_IdoMemo] = null;
 					this.Row[t_kaiin_ido.FIdoJiyuDetail_Kaiin] = eIdoKaiinHenko.None;
+					this.Row[t_kaiin_ido.FIdoJiyuDetail_KaiinMemo] = null;
 					this.Row[t_kaiin_ido.FIdoJiyuDetail_Shozai] = eIdoShozai.None;
 					this.Row[t_kaiin_ido.FIdoJiyuDetail_ShozaiMemo] = null;
 					this.Row[t_kaiin_ido.FIdoJiyuDetail_Address] = eIdoAddress.None;
