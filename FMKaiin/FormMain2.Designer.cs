@@ -104,6 +104,7 @@
             this.btnMasterShinryoka = new App.Controls.CardTileButton();
             this.btnMasterIryoKikan = new App.Controls.CardTileButton();
             this.btnMasterIkaiKaihi = new App.Controls.CardTileButton();
+            this.btnMasterKyuDataIko = new App.Controls.CardTileButton();
             this.pnlHeading = new App.Controls.BufferedPanel();
             this.icoHeading = new App.Controls.IconBox();
             this.lblHeading = new App.Controls.SingleLineLabel();
@@ -1482,6 +1483,7 @@
             this.tblMaster.Controls.Add(this.btnMasterShinryoka, 0, 1);
             this.tblMaster.Controls.Add(this.btnMasterIryoKikan, 1, 1);
             this.tblMaster.Controls.Add(this.btnMasterIkaiKaihi, 2, 1);
+            this.tblMaster.Controls.Add(this.btnMasterKyuDataIko, 3, 1);
             this.tblMaster.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tblMaster.Location = new System.Drawing.Point(18, 18);
             this.tblMaster.Margin = new System.Windows.Forms.Padding(0);
@@ -1660,6 +1662,30 @@
             this.btnMasterIkaiKaihi.TabIndex = 6;
             this.btnMasterIkaiKaihi.Text = "医会会費マスター";
             this.btnMasterIkaiKaihi.TextGap = 15;
+            // 
+            // btnMasterKyuDataIko
+            // 
+            this.btnMasterKyuDataIko.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            this.btnMasterKyuDataIko.BorderGradientColor = System.Drawing.Color.FromArgb(((int)(((byte)(130)))), ((int)(((byte)(176)))), ((int)(((byte)(190)))), ((int)(((byte)(208)))));
+            this.btnMasterKyuDataIko.CornerRadius = 9;
+            this.btnMasterKyuDataIko.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.btnMasterKyuDataIko.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(170)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            this.btnMasterKyuDataIko.FillGradientColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            this.btnMasterKyuDataIko.Font = new System.Drawing.Font("BIZ UDPゴシック", 11.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
+            this.btnMasterKyuDataIko.HoverFillColor = System.Drawing.Color.FromArgb(((int)(((byte)(225)))), ((int)(((byte)(206)))), ((int)(((byte)(230)))), ((int)(((byte)(250)))));
+            this.btnMasterKyuDataIko.IconColor = System.Drawing.Color.FromArgb(((int)(((byte)(16)))), ((int)(((byte)(86)))), ((int)(((byte)(150)))));
+            this.btnMasterKyuDataIko.IconKind = App.Controls.MenuIconKind.Database;
+            this.btnMasterKyuDataIko.IconLineWeight = 0.75F;
+            this.btnMasterKyuDataIko.IconSize = 26;
+            this.btnMasterKyuDataIko.Location = new System.Drawing.Point(745, 78);
+            this.btnMasterKyuDataIko.Margin = new System.Windows.Forms.Padding(4, 0, 4, 4);
+            this.btnMasterKyuDataIko.Name = "btnMasterKyuDataIko";
+            this.btnMasterKyuDataIko.ShadowColor = System.Drawing.Color.FromArgb(((int)(((byte)(60)))), ((int)(((byte)(84)))), ((int)(((byte)(120)))));
+            this.btnMasterKyuDataIko.ShadowSize = 6;
+            this.btnMasterKyuDataIko.Size = new System.Drawing.Size(239, 74);
+            this.btnMasterKyuDataIko.TabIndex = 7;
+            this.btnMasterKyuDataIko.Text = "旧データ移行";
+            this.btnMasterKyuDataIko.TextGap = 15;
             // 
             // pnlHeading
             // 
@@ -1853,6 +1879,7 @@
         private App.Controls.CardTileButton btnMasterShinryoka;
         private App.Controls.CardTileButton btnMasterIryoKikan;
         private App.Controls.CardTileButton btnMasterIkaiKaihi;
+        private App.Controls.CardTileButton btnMasterKyuDataIko;
         private App.Controls.BufferedPanel pnlHeading;
         private App.Controls.IconBox icoHeading;
         private App.Controls.SingleLineLabel lblHeading;

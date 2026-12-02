@@ -142,5 +142,17 @@ namespace App.Properties {
                 this["BackUpDir"] = value;
             }
         }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string KyuDataIkoPaths {
+            get {
+                return ((string)(this["KyuDataIkoPaths"]));
+            }
+            set {
+                this["KyuDataIkoPaths"] = value;
+            }
+        }
     }
 }

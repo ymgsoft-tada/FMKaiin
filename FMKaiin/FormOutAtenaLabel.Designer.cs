@@ -602,7 +602,7 @@ namespace App
 			this.Controls.Add(this.ycLabelEx3);
 			this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
 			this.KeyPreview = true;
-			this.MinimizeBox = false;
+			this.MaximizeBox = false;
 			this.Name = "FormOutAtenaLabel";
 			this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
 			this.Text = "宛名ラベル";

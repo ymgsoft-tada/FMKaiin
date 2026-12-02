@@ -123,10 +123,12 @@ namespace App
 		const string CHECK_On = "チェックオン";
 		/// <summary>現金払いを表す銀行コード</summary>
 		const int BANK_Genkin = 9999;
-		/// <summary>口座番号の桁数（数値セルで落ちた先頭の0を補う）</summary>
-		const int KOZA_NoLength = 7;
 		/// <summary>記述を連結するときの区切り</summary>
 		const string MEMO_Separator = "／";
+		/// <summary>医師会の名称の末尾</summary>
+		const string ISHIKAI_Suffix = "医師会";
+		/// <summary>退会事由その他メモの桁数</summary>
+		const int TAIKAI_EtcMemoLength = 40;
 
 		#region *** 内部クラス ***
 		/// <summary>口座1件分</summary>
@@ -263,6 +265,42 @@ namespace App
 		/// </summary>
 		public bool FillIryoKikan { get; set; }
 
+		//¶ 2026/12/02 CC 以下、旧データ移行用
+		/// <summary>
+		/// 会員のテキスト出力（会員M.txt）のパス。
+		/// 指定した場合、所属医療機関は施設名・電話番号の照合ではなく、このファイルの医療機関コードで結び付けます。
+		/// </summary>
+		public string KaiinTextPath { get; set; }
+
+		/// <summary>
+		/// 診療科目読み替え表（CSV）のパス。空の場合は読み替えをしません。
+		/// </summary>
+		public string YomikaePath { get; set; }
+
+		// 会員のテキスト出力の見出し名
+		const string TXT_Code = "会員ｺｰﾄﾞ";
+		const string TXT_Iryokikan = "医療機関ｺｰﾄﾞ";
+
+		/// <summary>会員コード → 医療機関ID（会員のテキスト出力から作る）。テキストの指定がない場合はnull</summary>
+		Dictionary<int, int> dicKaiinKikan;
+		/// <summary>診療科コードの読み替え（旧システムのコード → 診療科）</summary>
+		Dictionary<int, Shinryoka> dicYomiCode;
+
+		/// <summary>医師会マスターの1件分（名称の照合用）</summary>
+		class IshikaiItem
+		{
+			public int ID;
+			/// <summary>都道府県の番号（ISK_Todofuken）</summary>
+			public int Todofuken;
+		}
+
+		/// <summary>医師会の名称 → 医師会（同じ名称が複数の都道府県にあるため、リストで持つ）</summary>
+		Dictionary<string, List<IshikaiItem>> dicIshikaiName;
+		/// <summary>都道府県名 → 都道府県の番号（医師会マスターの都道府県医師会から作る）</summary>
+		Dictionary<string, int> dicTodofuken;
+		/// <summary>移動先を「退会事由その他」へ文字で登録した件数</summary>
+		int cntIdosakiText;
+
 		/// <summary>
 		/// 必須の見出し名
 		/// </summary>
@@ -345,15 +383,55 @@ namespace App
 				}
 			}
 
-			Dictionary<string, int> dicIshikai = new Dictionary<string, int>(); // 医師会名称 → 医師会ID
+			//¶ 2026/12/02 CC 医師会マスターには同じ名称が複数の都道府県にある（港区医師会など）ため、名称ごとにリストで持つ
+			dicIshikaiName = new Dictionary<string, List<IshikaiItem>>();
+			dicTodofuken = new Dictionary<string, int>();
+			cntIdosakiText = 0;
 
 			foreach (DataRow row in AppGlobal.DB.GetFillTable(TableProp.t_ishikai).Rows)
 			{
 				string name = Cast.String(row[t_ishikai.FISK_Name]).Trim();
-				if (name != "" && dicIshikai.ContainsKey(name) == false)
+				if (name == "")
 				{
-					dicIshikai.Add(name, Cast.Int(row[t_ishikai.FID_Ishikai]));
+					continue;
 				}
+
+				IshikaiItem item = new IshikaiItem();
+				item.ID = Cast.Int(row[t_ishikai.FID_Ishikai]);
+				item.Todofuken = Cast.Int(row[t_ishikai.FISK_Todofuken]);
+
+				if (dicIshikaiName.ContainsKey(name) == false)
+				{
+					dicIshikaiName.Add(name, new List<IshikaiItem>());
+				}
+				dicIshikaiName[name].Add(item);
+
+				//¶ 2026/12/02 CC 都道府県医師会（医師会コードが2桁）の名称から「医師会」を外したものを、都道府県名として使う
+				if (Cast.String(row[t_ishikai.FCD_Ishikai]).Trim().Length == 2 && name.EndsWith(ISHIKAI_Suffix) == true)
+				{
+					string todofuken = name.Substring(0, name.Length - ISHIKAI_Suffix.Length);
+					if (todofuken != "" && dicTodofuken.ContainsKey(todofuken) == false)
+					{
+						dicTodofuken.Add(todofuken, item.Todofuken);
+					}
+				}
+			}
+
+			if (loadKaiinText() == false)
+			{
+				return false;
+			}
+
+			Dictionary<string, Shinryoka> dicYomiName; // 名称の読み替えは会員では使わない
+			if (Cast.String(YomikaePath) == "")
+			{
+				//¶ 2026/12/02 CC マスター取込（デバッグ用）からは読み替え表を指定しない。その場合は読み替えなしで従来どおり
+				dicYomiCode = new Dictionary<int, Shinryoka>();
+			}
+			else
+			if (loadYomikae(YomikaePath, out dicYomiCode, out dicYomiName) == false)
+			{
+				return false;
 			}
 
 			int cnt_error = 0;
@@ -533,7 +611,24 @@ namespace App
 						continue;
 					}
 
-					Shinryoka sk = AppGlobal.Shinryokas.GetCode(cd);
+					//¶ 2026/12/02 CC 読み替え表にあるコードは、そちらの診療科を使う（同じコードで別の科がマスターにあるため）
+					int srkcd;
+					Shinryoka sk;
+
+					if (int.TryParse(cd, out srkcd) == true && srkcd == 0)
+					{
+						continue;
+					}
+
+					if (int.TryParse(cd, out srkcd) == true && dicYomiCode.ContainsKey(srkcd) == true)
+					{
+						sk = dicYomiCode[srkcd];
+					}
+					else
+					{
+						sk = AppGlobal.Shinryokas.GetCode(cd);
+					}
+
 					if (sk == null)
 					{
 						error($"{who}：{col}「{cd}」が診療科マスターに登録されていません。");
@@ -583,6 +678,19 @@ namespace App
 				// 所属医療機関
 				//¶ 2026/11/14 CC Excelに医療機関コードがないため、施設正式名→電話番号の順で照合する。どちらもなければ所属なし（ユーザー了承）
 				string shisetsu = getValue(src, COL_ShisetsuName);
+				if (dicKaiinKikan != null)
+				{
+					//¶ 2026/12/02 CC 会員のテキスト出力がある場合は、医療機関コードで結び付ける（名称・電話番号の照合はしない）
+					if (dicKaiinKikan.ContainsKey(rec.Code) == true)
+					{
+						rec.IryokikanID = dicKaiinKikan[rec.Code];
+					}
+					else
+					{
+						error($"{who}：会員のテキストに会員コードがないため、所属医療機関を決められません。");
+					}
+				}
+				else
 				if (shisetsu != "")
 				{
 					string telkey = getTelKey(getValue(src, COL_ShisetsuTel));
@@ -607,7 +715,7 @@ namespace App
 				}
 
 				// 入会前の医師会
-				rec.IshikaiIdomaeID = findIshikai(dicIshikai, getValue(src, COL_ZenKenIName));
+				rec.IshikaiIdomaeID = findIshikai(getValue(src, COL_ZenKenIName));
 				if (getValue(src, COL_ZenKenIName) != "" && rec.IshikaiIdomaeID == null)
 				{
 					Log.Apend(LogTable.eStatus.Warning, $"{who}：前県医名「{getValue(src, COL_ZenKenIName)}」が医師会マスターにないため、異動前医師会は未設定で登録します。");
@@ -622,10 +730,22 @@ namespace App
 
 				rec.TaikaiEtcMemo = getValue(src, COL_TaikaiEtcMemo);
 
-				rec.IshikaiIdosakiID = findIshikai(dicIshikai, getValue(src, COL_TaikaiIdosaki));
+				rec.IshikaiIdosakiID = findIshikai(getValue(src, COL_TaikaiIdosaki));
 				if (getValue(src, COL_TaikaiIdosaki) != "" && rec.IshikaiIdosakiID == null)
 				{
-					Log.Apend(LogTable.eStatus.Warning, $"{who}：移動先「{getValue(src, COL_TaikaiIdosaki)}」が医師会マスターにないため、異動先医師会は未設定で登録します。");
+					//¶ 2026/12/02 CC マスターに当たらない移動先は、文字のまま「退会事由その他」へ入れる（ユーザー指示。この欄は常に入力できる仕様になる予定）
+					string memo = joinMemo(rec.TaikaiEtcMemo, getValue(src, COL_TaikaiIdosaki));
+
+					if (memo.Length > TAIKAI_EtcMemoLength)
+					{
+						Log.Apend(LogTable.eStatus.Warning, $"{who}：移動先「{getValue(src, COL_TaikaiIdosaki)}」が医師会マスターにありません。退会事由その他が{TAIKAI_EtcMemoLength}文字を超えるため、異動先医師会は未設定で登録します。");
+					}
+					else
+					{
+						rec.TaikaiEtcMemo = memo;
+						cntIdosakiText++;
+						Log.Apend(LogTable.eStatus.Warning, $"{who}：移動先「{getValue(src, COL_TaikaiIdosaki)}」が医師会マスターにないため、異動先医師会は未設定とし、退会事由その他へ文字のまま登録します。");
+					}
 				}
 
 				// 異動情報
@@ -778,12 +898,8 @@ namespace App
 				error($"{who}：{colType}「{bank.KozaType}」が正しくありません。");
 			}
 
-			//¶ 2026/11/14 CC 口座番号は数値セルで先頭の0が落ちているので、7桁になるよう0を補う
-			string no = getValue(src, colNo);
-			if (no != "")
-			{
-				bank.KozaNo = no.PadLeft(KOZA_NoLength, '0');
-			}
+			//¶ 2026/12/02 CC 口座番号は0埋めせず、Excelの値のまま登録する。0埋めは出力側で行う方針に統一（ユーザー指示。以前は7桁に0埋めしていた）
+			bank.KozaNo = getValue(src, colNo);
 
 			return bank;
 		}
@@ -817,23 +933,160 @@ namespace App
 		/// 医師会の名称から医師会IDを探します。「藤沢市」のように「医師会」が付かない表記にも対応します。
 		/// </summary>
 		/// <returns>見つからない場合はnull</returns>
-		int? findIshikai(Dictionary<string, int> dic, string name)
+		int? findIshikai(string name)
 		{
 			if (name == "")
 			{
 				return null;
 			}
 
-			if (dic.ContainsKey(name) == true)
+			// そのまま／「医師会」を付ける
+			int? id = findIshikaiName(name, null);
+			if (id != null)
 			{
-				return dic[name];
+				return id;
 			}
-			if (dic.ContainsKey(name + "医師会") == true)
+
+			//¶ 2026/12/02 CC 当たらないときは、空白と「・」を消し、先頭の都道府県名を外して当て直す（ユーザー了承）。
+			//¶ 2026/12/02 CC 「市」を足す・外すなど、推測を含む変換はしない
+			string work = name.Replace(" ", "").Replace("　", "").Replace("・", "");
+			if (work == "")
 			{
-				return dic[name + "医師会"];
+				return null;
+			}
+
+			if (work != name)
+			{
+				id = findIshikaiName(work, null);
+				if (id != null)
+				{
+					return id;
+				}
+			}
+
+			foreach (KeyValuePair<string, int> kvp in dicTodofuken)
+			{
+				if (work.Length > kvp.Key.Length && work.StartsWith(kvp.Key) == true)
+				{
+					return findIshikaiName(work.Substring(kvp.Key.Length), kvp.Value);
+				}
 			}
 
 			return null;
+		}
+
+		/// <summary>
+		/// 医師会の名称（そのまま、または「医師会」を付けたもの）から医師会IDを探します。
+		/// 同じ名称が複数ある場合は、都道府県が分かるときだけ当てます。
+		/// </summary>
+		/// <param name="name">名称</param>
+		/// <param name="todofuken">都道府県の番号。分からない場合はnull</param>
+		int? findIshikaiName(string name, int? todofuken)
+		{
+			foreach (string key in new string[] { name, name + ISHIKAI_Suffix })
+			{
+				if (dicIshikaiName.ContainsKey(key) == false)
+				{
+					continue;
+				}
+
+				IshikaiItem hit = null;
+				int cnt = 0;
+
+				foreach (IshikaiItem item in dicIshikaiName[key])
+				{
+					// 都道府県が分かっている場合は、同じ都道府県の医師会だけを対象にする
+					if (todofuken == null || item.Todofuken == todofuken.Value)
+					{
+						hit = item;
+						cnt++;
+					}
+				}
+
+				if (cnt == 1)
+				{
+					return hit.ID;
+				}
+			}
+
+			return null;
+		}
+
+		/// <summary>
+		/// 会員のテキスト出力（会員M.txt）を読み込み、会員コードから医療機関を引けるようにします。
+		/// </summary>
+		/// <returns>エラーなし：true</returns>
+		bool loadKaiinText()
+		{
+			dicKaiinKikan = null;
+
+			string path = Cast.String(KaiinTextPath);
+			if (path == "")
+			{
+				return true;
+			}
+
+			DataTable dt;
+			if (loadCsv(path, new string[] { TXT_Code, TXT_Iryokikan }, out dt) != eResult.Success)
+			{
+				Log.Apend(LogTable.eStatus.Error, $"会員のテキストを読み込めません。{path}");
+				return false;
+			}
+
+			// 医療機関コード → 医療機関ID
+			Dictionary<int, int> dicKikanCode = new Dictionary<int, int>();
+			foreach (DataRow row in AppGlobal.DB.GetFillTable(TableProp.t_iryokikan).Rows)
+			{
+				int cd = Cast.Int(row[t_iryokikan.FIRK_Code]);
+				if (cd > 0 && dicKikanCode.ContainsKey(cd) == false)
+				{
+					dicKikanCode.Add(cd, Cast.Int(row[t_iryokikan.FID_Iryokikan]));
+				}
+			}
+
+			dicKaiinKikan = new Dictionary<int, int>();
+			int cnt_error = 0;
+
+			foreach (DataRow src in dt.Rows)
+			{
+				int rowno = getRowNo(src);
+				string who = $"会員のテキスト {rowno}行目";
+				string code = getValue(src, TXT_Code);
+				string kikan = getValue(src, TXT_Iryokikan);
+				int cd;
+				int kikancd;
+
+				if (int.TryParse(code, out cd) == false || cd <= 0)
+				{
+					Log.Apend(LogTable.eStatus.Error, $"{who}：会員コード「{code}」が正しくありません。");
+					cnt_error++;
+				}
+				else
+				if (dicKaiinKikan.ContainsKey(cd) == true)
+				{
+					Log.Apend(LogTable.eStatus.Error, $"{who}：会員コード「{code}」が重複しています。");
+					cnt_error++;
+				}
+				else
+				if (int.TryParse(kikan, out kikancd) == false || dicKikanCode.ContainsKey(kikancd) == false)
+				{
+					Log.Apend(LogTable.eStatus.Error, $"{who}（{cd}）：医療機関コード「{kikan}」が医療機関マスターに登録されていません。");
+					cnt_error++;
+				}
+				else
+				{
+					dicKaiinKikan.Add(cd, dicKikanCode[kikancd]);
+				}
+			}
+
+			if (cnt_error > 0)
+			{
+				return false;
+			}
+
+			Log.Apend(LogTable.eStatus.None, $"会員のテキストを読み込みました。{dicKaiinKikan.Count}件");
+
+			return true;
 		}
 
 		/// <summary>
@@ -1152,8 +1405,16 @@ namespace App
 						}
 					}
 
-					Log.Apend(LogTable.eStatus.None, $"登録済みの会員{cnt_del}件と、会員に紐づく会費・診療科・学会・異動情報を削除しました。");
-					Log.Apend(LogTable.eStatus.Warning, $"会費調整{cnt_chosei}件、引落データ{cnt_hikiotoshi}件も削除しました。参加医会（医会等会費）は取込に含まれないため、再登録が必要です。");
+					if (CheckOnly == true)
+					{
+						//¶ 2026/12/02 CC 突合ではバッファ上で削除して差分を出し、最後に取り消す
+						Log.Apend(LogTable.eStatus.None, $"移行では、登録済みの会員{cnt_del}件と、会員に紐づく会費・診療科・学会・異動情報、会費調整{cnt_chosei}件、引落データ{cnt_hikiotoshi}件を削除してから取り込みます。");
+					}
+					else
+					{
+						Log.Apend(LogTable.eStatus.None, $"登録済みの会員{cnt_del}件と、会員に紐づく会費・診療科・学会・異動情報を削除しました。");
+						Log.Apend(LogTable.eStatus.Warning, $"会費調整{cnt_chosei}件、引落データ{cnt_hikiotoshi}件も削除しました。参加医会（医会等会費）は取込に含まれないため、再登録が必要です。");
+					}
 				}
 
 				// 既存の会員（コード → 行）、ID・グループIDの最大値、医籍登録番号 → グループID
@@ -1234,74 +1495,88 @@ namespace App
 					}
 
 					int id = Cast.Int(row[t_kaiin.FID_Kaiin]);
+					//¶ 2026/12/02 CC 登録済みの会員は、変更前後の値をログへ出す（突合で差分を確かめるため）
+					string who = $"会員 {rec.Code}";
 
-					changed |= setValue(row, t_kaiin.FKaiin_Name, rec.Name);
-					changed |= setValue(row, t_kaiin.FKaiin_NameKana, rec.NameKana);
-					changed |= setValue(row, t_kaiin.FKaiin_NameOld, rec.NameOld);
-					changed |= setValue(row, t_kaiin.FKaiin_NameKanaOld, rec.NameKanaOld);
-					changed |= setValue(row, t_kaiin.FKaiin_Sex, rec.Sex);
-					changed |= setValue(row, t_kaiin.FKaiin_DateBirth, rec.DateBirth);
-					changed |= setValue(row, t_kaiin.FKaiin_Post, rec.Post);
-					changed |= setValue(row, t_kaiin.FKaiin_Addr1, rec.Addr1);
-					changed |= setValue(row, t_kaiin.FKaiin_Addr2, rec.Addr2);
+					changed |= setValueLog(row, t_kaiin.FKaiin_Name, rec.Name, who, "氏名");
+					changed |= setValueLog(row, t_kaiin.FKaiin_NameKana, rec.NameKana, who, "氏名カナ");
+					changed |= setValueLog(row, t_kaiin.FKaiin_NameOld, rec.NameOld, who, "旧姓");
+					changed |= setValueLog(row, t_kaiin.FKaiin_NameKanaOld, rec.NameKanaOld, who, "旧姓カナ");
+					changed |= setValueLog(row, t_kaiin.FKaiin_Sex, rec.Sex, who, "性別");
+					changed |= setValueLog(row, t_kaiin.FKaiin_DateBirth, rec.DateBirth, who, "生年月日");
+					changed |= setValueLog(row, t_kaiin.FKaiin_Post, rec.Post, who, "郵便番号");
+					changed |= setValueLog(row, t_kaiin.FKaiin_Addr1, rec.Addr1, who, "住所１");
+					changed |= setValueLog(row, t_kaiin.FKaiin_Addr2, rec.Addr2, who, "住所２");
 
 					//¶ 2026/11/14 CC 本人電話番号は1列なので、番号が入った側の欄だけを更新する（もう一方の欄は既存値を残す）
 					if (rec.Tel1 != "" || rec.Tel2 == "")
 					{
-						changed |= setValue(row, t_kaiin.FKaiin_Tel1, rec.Tel1);
+						changed |= setValueLog(row, t_kaiin.FKaiin_Tel1, rec.Tel1, who, "電話番号");
 					}
 					if (rec.Tel2 != "")
 					{
-						changed |= setValue(row, t_kaiin.FKaiin_Tel2, rec.Tel2);
+						changed |= setValueLog(row, t_kaiin.FKaiin_Tel2, rec.Tel2, who, "携帯電話番号");
 					}
 
-					changed |= setValue(row, t_kaiin.FKaiin_Fax, rec.Fax);
-					changed |= setValue(row, t_kaiin.FKaiin_Mail1, rec.Mail);
-					changed |= setValue(row, t_kaiin.FKaiin_IsekiTorokuNo, rec.IsekiNo);
-					changed |= setValue(row, t_kaiin.FKaiin_DateIsekiToroku, rec.DateIsekiToroku);
-					changed |= setValue(row, t_kaiin.FKaiin_ShusshinKo, rec.ShusshinKo);
-					changed |= setValue(row, t_kaiin.FKaiin_DateSotsugyo, rec.DateSotsugyo);
-					changed |= setValue(row, t_kaiin.FKaiin_DateShutokuGakui, rec.DateGakui);
-					changed |= setValue(row, t_kaiin.FKaiin_TypeZaiseki, rec.Zaiseki);
-					changed |= setValue(row, t_kaiin.FKaiin_DateNyukai, rec.DateNyukai);
+					changed |= setValueLog(row, t_kaiin.FKaiin_Fax, rec.Fax, who, "FAX");
+					changed |= setValueLog(row, t_kaiin.FKaiin_Mail1, rec.Mail, who, "メール");
+					changed |= setValueLog(row, t_kaiin.FKaiin_IsekiTorokuNo, rec.IsekiNo, who, "医籍登録番号");
+					changed |= setValueLog(row, t_kaiin.FKaiin_DateIsekiToroku, rec.DateIsekiToroku, who, "医籍登録年月日");
+					changed |= setValueLog(row, t_kaiin.FKaiin_ShusshinKo, rec.ShusshinKo, who, "出身校");
+					changed |= setValueLog(row, t_kaiin.FKaiin_DateSotsugyo, rec.DateSotsugyo, who, "卒業年月");
+					changed |= setValueLog(row, t_kaiin.FKaiin_DateShutokuGakui, rec.DateGakui, who, "学位取得年月");
+					changed |= setValueLog(row, t_kaiin.FKaiin_TypeZaiseki, rec.Zaiseki, who, "在籍区分");
+					changed |= setValueLog(row, t_kaiin.FKaiin_DateNyukai, rec.DateNyukai, who, "入会年月日");
 
 					//¶ 2026/11/14 CC 登録日は必須だがExcelにないため、未入力なら入会年月日を入れる（ユーザー了承）
 					if (isEmpty(row[t_kaiin.FKaiin_DateToroku]) == true)
 					{
-						changed |= setValue(row, t_kaiin.FKaiin_DateToroku, rec.DateNyukai);
+						changed |= setValueLog(row, t_kaiin.FKaiin_DateToroku, rec.DateNyukai, who, "登録日");
 					}
 
-					changed |= setValue(row, t_kaiin.FKaiin_TypeKaiin, rec.TypeKaiin);
-					changed |= setValue(row, t_kaiin.FID_Ishikai_Idomae, rec.IshikaiIdomaeID);
-					changed |= setValue(row, t_kaiin.FID_Shinryoka_Main, (rec.ShinryokaIDs.Count > 0) ? (int?)rec.ShinryokaIDs[0] : null);
-					changed |= setValue(row, t_kaiin.FID_Iryokikan, rec.IryokikanID);
-					changed |= setValue(row, t_kaiin.FID_ShisetsuGyomu, rec.ShisetsuGyomuID);
-					changed |= setValue(row, t_kaiin.FKaiin_Shiteii, rec.Shiteii);
+					changed |= setValueLog(row, t_kaiin.FKaiin_TypeKaiin, rec.TypeKaiin, who, "会員区分");
+					changed |= setValueLog(row, t_kaiin.FID_Ishikai_Idomae, rec.IshikaiIdomaeID, who, "異動前医師会(ID)");
+					changed |= setValueLog(row, t_kaiin.FID_Shinryoka_Main, (rec.ShinryokaIDs.Count > 0) ? (int?)rec.ShinryokaIDs[0] : null, who, "主たる診療科(ID)");
+					changed |= setValueLog(row, t_kaiin.FID_Iryokikan, rec.IryokikanID, who, "所属医療機関(ID)");
+					changed |= setValueLog(row, t_kaiin.FID_ShisetsuGyomu, rec.ShisetsuGyomuID, who, "施設・業務(ID)");
+					changed |= setValueLog(row, t_kaiin.FKaiin_Shiteii, rec.Shiteii, who, "指定医");
 
-					changed |= setValue(row, t_kaiin.FKaiin_BankCode1, rec.Bank1.Code);
-					changed |= setValue(row, t_kaiin.FKaiin_BankShitenCode1, rec.Bank1.Shiten);
-					changed |= setValue(row, t_kaiin.FKaiin_BankKozaType1, rec.Bank1.KozaType);
-					changed |= setValue(row, t_kaiin.FKaiin_BankKozaNo1, rec.Bank1.KozaNo);
-					changed |= setValue(row, t_kaiin.FKaiin_BankKozaName1, rec.Bank1.KozaName);
-					changed |= setValue(row, t_kaiin.FKaiin_BankCode2, rec.Bank2.Code);
-					changed |= setValue(row, t_kaiin.FKaiin_BankShitenCode2, rec.Bank2.Shiten);
-					changed |= setValue(row, t_kaiin.FKaiin_BankKozaType2, rec.Bank2.KozaType);
-					changed |= setValue(row, t_kaiin.FKaiin_BankKozaNo2, rec.Bank2.KozaNo);
-					changed |= setValue(row, t_kaiin.FKaiin_BankKozaName2, rec.Bank2.KozaName);
+					changed |= setValueLog(row, t_kaiin.FKaiin_BankCode1, rec.Bank1.Code, who, "口座①銀行コード");
+					changed |= setValueLog(row, t_kaiin.FKaiin_BankShitenCode1, rec.Bank1.Shiten, who, "口座①支店コード");
+					changed |= setValueLog(row, t_kaiin.FKaiin_BankKozaType1, rec.Bank1.KozaType, who, "口座①口座区分");
+					changed |= setValueLog(row, t_kaiin.FKaiin_BankKozaNo1, rec.Bank1.KozaNo, who, "口座①口座番号");
+					changed |= setValueLog(row, t_kaiin.FKaiin_BankKozaName1, rec.Bank1.KozaName, who, "口座①口座名義");
+					changed |= setValueLog(row, t_kaiin.FKaiin_BankCode2, rec.Bank2.Code, who, "口座②銀行コード");
+					changed |= setValueLog(row, t_kaiin.FKaiin_BankShitenCode2, rec.Bank2.Shiten, who, "口座②支店コード");
+					changed |= setValueLog(row, t_kaiin.FKaiin_BankKozaType2, rec.Bank2.KozaType, who, "口座②口座区分");
+					changed |= setValueLog(row, t_kaiin.FKaiin_BankKozaNo2, rec.Bank2.KozaNo, who, "口座②口座番号");
+					changed |= setValueLog(row, t_kaiin.FKaiin_BankKozaName2, rec.Bank2.KozaName, who, "口座②口座名義");
 
-					changed |= setValue(row, t_kaiin.FKaiin_DateTaikai, rec.DateTaikai);
-					changed |= setValue(row, t_kaiin.FKaiin_TypeTaikaiJiyu, rec.TaikaiJiyu);
-					changed |= setValue(row, t_kaiin.FKaiin_TaikaiEtcmemo, rec.TaikaiEtcMemo);
-					changed |= setValue(row, t_kaiin.FID_Ishikai_Idosaki, rec.IshikaiIdosakiID);
-					changed |= setValue(row, t_kaiin.FKaiin_BunshoSofusaki, rec.BunshoSofusaki);
-					changed |= setValue(row, t_kaiin.FKaiin_FaxSofusaki, rec.FaxSofusaki);
-					changed |= setValue(row, t_kaiin.FKaiin_KaihiUchiwake, rec.KaihiUchiwake);
-					changed |= setValue(row, t_kaiin.FKaiin_JushoKeisai, rec.JushoKeisai);
+					changed |= setValueLog(row, t_kaiin.FKaiin_DateTaikai, rec.DateTaikai, who, "退会年月日");
+					changed |= setValueLog(row, t_kaiin.FKaiin_TypeTaikaiJiyu, rec.TaikaiJiyu, who, "退会事由");
+					changed |= setValueLog(row, t_kaiin.FKaiin_TaikaiEtcmemo, rec.TaikaiEtcMemo, who, "退会事由その他");
+					changed |= setValueLog(row, t_kaiin.FID_Ishikai_Idosaki, rec.IshikaiIdosakiID, who, "異動先医師会(ID)");
+					changed |= setValueLog(row, t_kaiin.FKaiin_BunshoSofusaki, rec.BunshoSofusaki, who, "文書送付先");
+					changed |= setValueLog(row, t_kaiin.FKaiin_FaxSofusaki, rec.FaxSofusaki, who, "FAX送信先");
+					changed |= setValueLog(row, t_kaiin.FKaiin_KaihiUchiwake, rec.KaihiUchiwake, who, "月次会費内訳");
+					changed |= setValueLog(row, t_kaiin.FKaiin_JushoKeisai, rec.JushoKeisai, who, "自宅住所掲載可否");
 
-					changed |= updateKaihi(tblKaihi, dicKaihi, id, rec);
-					changed |= updateIdList(tblShinryo, dicShinryo, id, rec.ShinryokaIDs, t_kaiin_shinryoka.FID_Kaiin, t_kaiin_shinryoka.FID_Shinryoka);
-					changed |= updateIdList(tblGakkai, dicGakkai, id, rec.GakkaiIDs, t_kaiin_gakkai.FID_Kaiin, t_kaiin_gakkai.FID_Gakkai);
-					changed |= updateIdo(tblIdo, dicIdo, id, rec);
+					//¶ 2026/12/02 CC 子テーブルは、変わった種類だけをログへ出す
+					List<string> childs = new List<string>();
+					if (updateKaihi(tblKaihi, dicKaihi, id, rec) == true) childs.Add("医師会会費");
+					if (updateIdList(tblShinryo, dicShinryo, id, rec.ShinryokaIDs, t_kaiin_shinryoka.FID_Kaiin, t_kaiin_shinryoka.FID_Shinryoka) == true) childs.Add("診療科");
+					if (updateIdList(tblGakkai, dicGakkai, id, rec.GakkaiIDs, t_kaiin_gakkai.FID_Kaiin, t_kaiin_gakkai.FID_Gakkai) == true) childs.Add("所属学会");
+					if (updateIdo(tblIdo, dicIdo, id, rec) == true) childs.Add("異動情報");
+
+					if (childs.Count > 0)
+					{
+						changed = true;
+
+						if (isnew == false)
+						{
+							appendDiffLog($"{who}：{string.Join("・", childs)}が変わります。");
+						}
+					}
 
 					if (isnew == true)
 					{
@@ -1326,6 +1601,21 @@ namespace App
 				if (FillIryoKikan == true)
 				{
 					cnt_kikan = fillIryoKikan(tblKikan);
+				}
+
+				if (cntIdosakiText > 0)
+				{
+					Log.Apend(LogTable.eStatus.None, $"移動先を「退会事由その他」へ文字のまま登録：{cntIdosakiText}件");
+				}
+
+				if (CheckOnly == true)
+				{
+					//¶ 2026/12/02 CC 突合のみの場合は、バッファ上の変更を取り消してDBを更新しない
+					rejectChanges(tables);
+
+					Log.Apend(LogTable.eStatus.Success, $"会員情報を突合しました。追加：{cnt_add}件／更新：{cnt_update}件／変更なし：{cnt_same}件");
+
+					return true;
 				}
 
 				//¶ 2026/11/14 CC 会員本体を先に、子テーブルを後に更新する
@@ -1393,12 +1683,23 @@ namespace App
 				dic[id].Add(row);
 			}
 
+			//¶ 2026/12/02 CC DBから読んだ行の並びは登録順とは限らない（削除した行の後に入ることがある）ため、
+			//¶ 2026/12/02 CC 登録順（オートナンバー）に並べ直してから比べる。並びが違うだけで「変更あり」になるのを防ぐ
+			if (tbl.Columns.Contains(F_IdAuto) == true)
+			{
+				foreach (int key in new List<int>(dic.Keys))
+				{
+					dic[key] = sortByIdAuto(dic[key]);
+				}
+			}
+
 			return dic;
 		}
 
 		/// <summary>
 		/// 医師会会費（日医・県医・市医）の3レコードを更新します。
 		/// 参加医会（医会区分がその他）のレコードには触れません。
+		/// 登録済みのレコードの支払方法は変えません。
 		/// </summary>
 		/// <returns>変更あり：true</returns>
 		bool updateKaihi(DataTable tbl, Dictionary<int, List<DataRow>> dic, int kaiinId, ImportRow rec)
@@ -1419,55 +1720,50 @@ namespace App
 				}
 			}
 
-			// 内容が同じなら何もしない
-			if (olds.Count == types.Length)
-			{
-				bool same = true;
-
-				for (int i = 0; i < types.Length; i++)
-				{
-					bool found = false;
-
-					foreach (DataRow old in olds)
-					{
-						if (Cast.Int(old[t_kaiin_kaihi.FKaihiTypeIkai]) == types[i] &&
-							Cast.Int(old[t_kaiin_kaihi.FID_Kaihi]) == rec.KaihiIDs[i] &&
-							Cast.Int(old[t_kaiin_kaihi.FKaihiShiharai]) == rec.Shiharai)
-						{
-							found = true;
-							break;
-						}
-					}
-
-					if (found == false)
-					{
-						same = false;
-						break;
-					}
-				}
-
-				if (same == true)
-				{
-					return false;
-				}
-			}
-
-			foreach (DataRow old in olds)
-			{
-				old.Delete();
-			}
+			//¶ 2026/12/02 CC 登録済みの行は、会費だけを合わせて支払方法を上書きしない。
+			//¶ 2026/12/02 CC 支払方法は「参加医会・支払方法」の移行で会費ごとに入るので、会員を再移行しても消えないようにする。
+			//¶ 2026/12/02 CC ここで入れる支払方法（rec.Shiharai）は、行を新しく追加するときの仮の値
+			bool changed = false;
 
 			for (int i = 0; i < types.Length; i++)
 			{
+				DataRow hit = null;
+
+				foreach (DataRow old in olds)
+				{
+					if (Cast.Int(old[t_kaiin_kaihi.FKaihiTypeIkai]) != types[i])
+					{
+						continue;
+					}
+
+					if (hit == null)
+					{
+						hit = old;
+					}
+					else
+					{
+						//¶ 2026/12/02 CC 同じ医会区分の行が複数ある場合は、1件だけ残す
+						old.Delete();
+						changed = true;
+					}
+				}
+
+				if (hit != null)
+				{
+					changed |= setValue(hit, t_kaiin_kaihi.FID_Kaihi, rec.KaihiIDs[i]);
+					continue;
+				}
+
 				DataRow nrow = tbl.NewRow();
 				nrow[t_kaiin_kaihi.FID_Kaiin] = kaiinId;
 				nrow[t_kaiin_kaihi.FID_Kaihi] = rec.KaihiIDs[i];
 				nrow[t_kaiin_kaihi.FKaihiShiharai] = rec.Shiharai;
 				nrow[t_kaiin_kaihi.FKaihiTypeIkai] = types[i];
 				tbl.Rows.Add(nrow);
+				changed = true;
 			}
 
-			return true;
+			return changed;
 		}
 
 		/// <summary>
