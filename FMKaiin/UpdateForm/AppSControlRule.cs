@@ -255,16 +255,19 @@ namespace App
             rule.Add(SControlRule.Number(4, 0), t_iryokikan.FIRK_Kyoka);
 
             // ---- t_shinryoka ----
-            rule.Add(SControlRule.Number(2, 0), t_shinryoka.FSRK_Code);
+            rule.Add(SControlRule.Number(4, 0), t_shinryoka.FSRK_Code); //¶ 2026/12/03 CC AppDbRule に合わせて 4 桁にした（3桁のコードがあるため）
             rule.Add(SControlRule.Text(30), t_shinryoka.FSRK_Name);
 
             // ---- t_kaiin_ido ----
             rule.Add(SControlRule.Date(), t_kaiin_ido.FIdoDate);
             rule.Add(SControlRule.Text(20), t_kaiin_ido.FIdoJiyuDetail_IdoMemo);
-            rule.Add(SControlRule.Text(20), t_kaiin_ido.FIdoJiyuDetail_KaiinMemo); // 未使用列
+            rule.Add(SControlRule.Text(20), t_kaiin_ido.FIdoJiyuDetail_KaiinMemo);
             rule.Add(SControlRule.Text(20), t_kaiin_ido.FIdoJiyuDetail_ShozaiMemo);
             rule.Add(SControlRule.Text(20), t_kaiin_ido.FIdoJiyuDetail_AddressMemo);
             rule.Add(SControlRule.Text(20), t_kaiin_ido.FIdoJiyuDetail_EtcMemo);
+
+            // ---- t_kaiin_kaihi ----
+            rule.Add(code3, t_kaiin_kaihi.FKaihiAtenaPrtNo); //¶ 2026/12/03 CC AppDbRule に合わせて追加（宛名出力の優先順）
 
             // ---- t_hikiotoshi ----
             rule.Add(curr, t_hikiotoshi.FHiki_Cost);
