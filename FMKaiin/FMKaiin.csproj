@@ -242,6 +242,12 @@
     <Compile Include="FormOutHikiotoshiIkaiShukei.Designer.cs">
       <DependentUpon>FormOutHikiotoshiIkaiShukei.cs</DependentUpon>
     </Compile>
+    <Compile Include="FormOutHikiotoshiKaiinMeisai.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormOutHikiotoshiKaiinMeisai.Designer.cs">
+      <DependentUpon>FormOutHikiotoshiKaiinMeisai.cs</DependentUpon>
+    </Compile>
     <Compile Include="FormReportMenu2.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -571,6 +577,7 @@
     <Compile Include="ReportFlexCommon.cs" />
     <Compile Include="ReportFlexHikiotoshiIkaiMeisai.cs" />
     <Compile Include="ReportFlexHikiotoshiIkaiShukei.cs" />
+    <Compile Include="ReportFlexHikiotoshiKaiinMeisai.cs" />
     <Compile Include="ReportFlexHikiotoshiKakunin.cs" />
     <Compile Include="ReportFlexAtenaLabel.cs" />
     <Compile Include="ReportFlexIryoKikan.cs" />
@@ -686,6 +693,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="FormOutHikiotoshiIkaiShukei.resx">
       <DependentUpon>FormOutHikiotoshiIkaiShukei.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormOutHikiotoshiKaiinMeisai.resx">
+      <DependentUpon>FormOutHikiotoshiKaiinMeisai.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FormReportMenu2.resx">
       <DependentUpon>FormReportMenu2.cs</DependentUpon>

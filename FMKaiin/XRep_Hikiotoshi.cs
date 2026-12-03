@@ -1754,4 +1754,180 @@ namespace App
 		/// </summary>
 		public const string FField33 = "Field33";
 	}
+
+	/// <summary>
+	/// CRep11_HikiotoshiKaiinMeisai
+	/// </summary>
+	public class CRep11_HikiotoshiKaiinMeisai
+	{
+		/// <summary>
+		/// フィールド[FldCodeKaiin]。
+		/// </summary>
+		public const string FFldCodeKaiin = "FldCodeKaiin";
+
+		/// <summary>
+		/// フィールド[FldTitle]。
+		/// </summary>
+		public const string FFldTitle = "FldTitle";
+
+		/// <summary>
+		/// フィールド[FBackColor1]。
+		/// </summary>
+		public const string FFBackColor1 = "FBackColor1";
+
+		/// <summary>
+		/// フィールド[lbl4]。
+		/// </summary>
+		public const string Flbl4 = "lbl4";
+
+		/// <summary>
+		/// フィールド[FldPage]。
+		/// </summary>
+		public const string FFldPage = "FldPage";
+
+		/// <summary>
+		/// フィールド[FldCompanyName]。
+		/// </summary>
+		public const string FFldCompanyName = "FldCompanyName";
+
+		/// <summary>
+		/// フィールド[lbl1]。
+		/// </summary>
+		public const string Flbl1 = "lbl1";
+
+		/// <summary>
+		/// フィールド[FldCodeKaihi1]。
+		/// </summary>
+		public const string FFldCodeKaihi1 = "FldCodeKaihi1";
+
+		/// <summary>
+		/// フィールド[lbl2]。
+		/// </summary>
+		public const string Flbl2 = "lbl2";
+
+		/// <summary>
+		/// フィールド[lbl3]。
+		/// </summary>
+		public const string Flbl3 = "lbl3";
+
+		/// <summary>
+		/// フィールド[lbl5]。
+		/// </summary>
+		public const string Flbl5 = "lbl5";
+
+		/// <summary>
+		/// フィールド[lbl6]。
+		/// </summary>
+		public const string Flbl6 = "lbl6";
+
+		/// <summary>
+		/// フィールド[lbl7]。
+		/// </summary>
+		public const string Flbl7 = "lbl7";
+
+		/// <summary>
+		/// フィールド[FldNameKaiin]。
+		/// </summary>
+		public const string FFldNameKaiin = "FldNameKaiin";
+
+		/// <summary>
+		/// フィールド[FldHikiotoshiDate]。
+		/// </summary>
+		public const string FFldHikiotoshiDate = "FldHikiotoshiDate";
+
+		/// <summary>
+		/// フィールド[FldCodeIkai]。
+		/// </summary>
+		public const string FFldCodeIkai = "FldCodeIkai";
+
+		/// <summary>
+		/// フィールド[FldNameIkai]。
+		/// </summary>
+		public const string FFldNameIkai = "FldNameIkai";
+
+		/// <summary>
+		/// フィールド[FldCost]。
+		/// </summary>
+		public const string FFldCost = "FldCost";
+
+		/// <summary>
+		/// フィールド[FldDate]。
+		/// </summary>
+		public const string FFldDate = "FldDate";
+
+		/// <summary>
+		/// フィールド[FldLineEnd2]。
+		/// </summary>
+		public const string FFldLineEnd2 = "FldLineEnd2";
+
+		/// <summary>
+		/// フィールド[Field3]。
+		/// </summary>
+		public const string FField3 = "Field3";
+
+		/// <summary>
+		/// フィールド[Field22]。
+		/// </summary>
+		public const string FField22 = "Field22";
+
+		/// <summary>
+		/// フィールド[Field111]。
+		/// </summary>
+		public const string FField111 = "Field111";
+
+		/// <summary>
+		/// フィールド[Field11]。
+		/// </summary>
+		public const string FField11 = "Field11";
+
+		/// <summary>
+		/// フィールド[Field15]。
+		/// </summary>
+		public const string FField15 = "Field15";
+
+		/// <summary>
+		/// フィールド[Field2]。
+		/// </summary>
+		public const string FField2 = "Field2";
+
+		/// <summary>
+		/// フィールド[Field1]。
+		/// </summary>
+		public const string FField1 = "Field1";
+
+		/// <summary>
+		/// フィールド[Field4]。
+		/// </summary>
+		public const string FField4 = "Field4";
+
+		/// <summary>
+		/// フィールド[Field5]。
+		/// </summary>
+		public const string FField5 = "Field5";
+
+		/// <summary>
+		/// フィールド[Field6]。
+		/// </summary>
+		public const string FField6 = "Field6";
+
+		/// <summary>
+		/// フィールド[Field7]。
+		/// </summary>
+		public const string FField7 = "Field7";
+
+		/// <summary>
+		/// フィールド[Field8]。
+		/// </summary>
+		public const string FField8 = "Field8";
+
+		/// <summary>
+		/// フィールド[Field9]。
+		/// </summary>
+		public const string FField9 = "Field9";
+
+		/// <summary>
+		/// フィールド[Field10]。
+		/// </summary>
+		public const string FField10 = "Field10";
+	}
 }
