@@ -65,7 +65,7 @@ namespace App
 			this.lblCopy = new YControlLabelEx.YcLabelEx();
 			this.numCopy = new System.Windows.Forms.NumericUpDown();
 			this.lblMai = new System.Windows.Forms.Label();
-			this.funckey = new App.Controls.FunctionKeyBar();
+			this.funckey = new ComponentSUI.FunctionKeyBar();
 			((System.ComponentModel.ISupportInitialize)(this.iKaiinFrom)).BeginInit();
 			((System.ComponentModel.ISupportInitialize)(this.iKaiinTo)).BeginInit();
 			((System.ComponentModel.ISupportInitialize)(this.iKaiinKbn)).BeginInit();
@@ -680,6 +680,6 @@ namespace App
 		private YControlLabelEx.YcLabelEx lblCopy;
 		private System.Windows.Forms.NumericUpDown numCopy;
 		private System.Windows.Forms.Label lblMai;
-		private App.Controls.FunctionKeyBar funckey;
+		private ComponentSUI.FunctionKeyBar funckey;
 	}
 }

@@ -32,7 +32,7 @@
 			this.ycLabelEx6 = new YControlLabelEx.YcLabelEx();
 			this.ycLabelEx7 = new YControlLabelEx.YcLabelEx();
 			this.lblSetting = new YControlLabelEx.YcLabelEx();
-			this.funckey = new App.Controls.FunctionKeyBar();
+			this.funckey = new ComponentSUI.FunctionKeyBar();
 			this.lblTitle = new YControlLabelEx.YcLabelEx();
 			this.ycLabelEx2 = new YControlLabelEx.YcLabelEx();
 			this.SuspendLayout();
@@ -166,7 +166,7 @@
 		private YControlLabelEx.YcLabelEx ycLabelEx6;
 		private YControlLabelEx.YcLabelEx ycLabelEx7;
 		private YControlLabelEx.YcLabelEx lblSetting;
-		private App.Controls.FunctionKeyBar funckey;
+		private ComponentSUI.FunctionKeyBar funckey;
 		private YControlLabelEx.YcLabelEx lblTitle;
 		private YControlLabelEx.YcLabelEx ycLabelEx2;
 	}
