@@ -41,12 +41,14 @@ namespace App
             this.iKaihiFrom = new ComponentSUI.STableComboBox();
             this.lblKaihiRange = new ComponentSUI.SLabel();
             this.iKaihiTo = new ComponentSUI.STableComboBox();
+            this.lblBankList = new ComponentSUI.SLabel();
+            this.iFlgBankList = new ComponentSUI.SCheckBox();
             this.secBody.SuspendLayout();
             this.SuspendLayout();
             // 
             // funckey
             // 
-            this.funckey.Location = new System.Drawing.Point(0, 177);
+            this.funckey.Location = new System.Drawing.Point(0, 208);
             this.funckey.Name = "funckey";
             this.funckey.Size = new System.Drawing.Size(580, 66);
             this.funckey.TabIndex = 1;
@@ -88,6 +90,8 @@ namespace App
             this.secBody.Controls.Add(this.iKaihiFrom);
             this.secBody.Controls.Add(this.lblKaihiRange);
             this.secBody.Controls.Add(this.iKaihiTo);
+            this.secBody.Controls.Add(this.lblBankList);
+            this.secBody.Controls.Add(this.iFlgBankList);
             this.secBody.CornerRadius = 8;
             this.secBody.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(108)))), ((int)(((byte)(245)))), ((int)(((byte)(245)))), ((int)(((byte)(255)))));
             this.secBody.HeaderHeight = 0;
@@ -95,7 +99,7 @@ namespace App
             this.secBody.Name = "secBody";
             this.secBody.ShadowColor = System.Drawing.Color.FromArgb(((int)(((byte)(60)))), ((int)(((byte)(84)))), ((int)(((byte)(120)))));
             this.secBody.ShadowSize = 6;
-            this.secBody.Size = new System.Drawing.Size(560, 111);
+            this.secBody.Size = new System.Drawing.Size(560, 142);
             this.secBody.TabIndex = 0;
             // 
             // lblTypeKaihi
@@ -178,13 +182,34 @@ namespace App
             this.iKaihiTo.Size = new System.Drawing.Size(160, 24);
             this.iKaihiTo.TabIndex = 3;
             // 
+            // lblBankList
+            // 
+            this.lblBankList.BackColor = System.Drawing.Color.Transparent;
+            this.lblBankList.Font = new System.Drawing.Font("BIZ UDPゴシック", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
+            this.lblBankList.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(86)))), ((int)(((byte)(134)))));
+            this.lblBankList.Location = new System.Drawing.Point(26, 86);
+            this.lblBankList.Name = "lblBankList";
+            this.lblBankList.Size = new System.Drawing.Size(118, 24);
+            this.lblBankList.TabIndex = 114;
+            this.lblBankList.TabStop = false;
+            this.lblBankList.Text = "銀行情報";
+            // 
+            // iFlgBankList
+            // 
+            this.iFlgBankList.Location = new System.Drawing.Point(150, 86);
+            this.iFlgBankList.Name = "iFlgBankList";
+            this.iFlgBankList.Size = new System.Drawing.Size(100, 24);
+            this.iFlgBankList.TabIndex = 4;
+            this.iFlgBankList.Text = "出力する";
+            this.iFlgBankList.UseVisualStyleBackColor = false;
+            // 
             // FormOutKaihiList2
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(10F, 24F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackgroundImage = global::App.Properties.Resources.BackgroundWave;
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.ClientSize = new System.Drawing.Size(580, 243);
+            this.ClientSize = new System.Drawing.Size(580, 274);
             this.Controls.Add(this.secBody);
             this.Controls.Add(this.lblHeading);
             this.Controls.Add(this.icoHeading);
@@ -219,5 +244,7 @@ namespace App
         private ComponentSUI.STableComboBox iKaihiFrom;
         private ComponentSUI.SLabel lblKaihiRange;
         private ComponentSUI.STableComboBox iKaihiTo;
+        private ComponentSUI.SLabel lblBankList;
+        private ComponentSUI.SCheckBox iFlgBankList;
     }
 }
