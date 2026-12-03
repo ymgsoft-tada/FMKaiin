@@ -43,6 +43,7 @@ namespace App
             this.iIdoIdoMemo = new ComponentSUI.STextBox();
             this.pnl_Kaiin = new System.Windows.Forms.Panel();
             this.iIdoKaiin = new ComponentSUI.SComboBox();
+            this.iIdoKaiinMemo = new ComponentSUI.STextBox();
             this.pnl_Shozai = new System.Windows.Forms.Panel();
             this.iIdoShozai = new ComponentSUI.SComboBox();
             this.iIdoShozaiMemo = new ComponentSUI.STextBox();
@@ -196,6 +197,7 @@ namespace App
             // 
             this.pnl_Kaiin.BackColor = System.Drawing.Color.Transparent;
             this.pnl_Kaiin.Controls.Add(this.iIdoKaiin);
+            this.pnl_Kaiin.Controls.Add(this.iIdoKaiinMemo);
             this.pnl_Kaiin.Location = new System.Drawing.Point(150, 86);
             this.pnl_Kaiin.Name = "pnl_Kaiin";
             this.pnl_Kaiin.Size = new System.Drawing.Size(260, 55);
@@ -208,6 +210,13 @@ namespace App
             this.iIdoKaiin.Name = "iIdoKaiin";
             this.iIdoKaiin.Size = new System.Drawing.Size(170, 24);
             this.iIdoKaiin.TabIndex = 0;
+            // 
+            // iIdoKaiinMemo
+            // 
+            this.iIdoKaiinMemo.Location = new System.Drawing.Point(0, 31);
+            this.iIdoKaiinMemo.Name = "iIdoKaiinMemo";
+            this.iIdoKaiinMemo.Size = new System.Drawing.Size(260, 24);
+            this.iIdoKaiinMemo.TabIndex = 1;
             // 
             // pnl_Shozai
             // 
@@ -332,6 +341,7 @@ namespace App
         private ComponentSUI.STextBox iIdoIdoMemo;
         private System.Windows.Forms.Panel pnl_Kaiin;
         private ComponentSUI.SComboBox iIdoKaiin;
+        private ComponentSUI.STextBox iIdoKaiinMemo;
         private System.Windows.Forms.Panel pnl_Shozai;
         private ComponentSUI.SComboBox iIdoShozai;
         private ComponentSUI.STextBox iIdoShozaiMemo;

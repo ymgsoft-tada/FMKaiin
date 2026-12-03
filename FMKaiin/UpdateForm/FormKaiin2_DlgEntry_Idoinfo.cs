@@ -130,6 +130,7 @@ namespace App
             sctl.Add(new SControlDBCombo(t_kaiin_ido.FIdoJiyuDetail_Ido, iIdoIdo));
             sctl.Add(new SControlDBText(t_kaiin_ido.FIdoJiyuDetail_IdoMemo, iIdoIdoMemo));
             sctl.Add(new SControlDBCombo(t_kaiin_ido.FIdoJiyuDetail_Kaiin, iIdoKaiin));
+            sctl.Add(new SControlDBText(t_kaiin_ido.FIdoJiyuDetail_KaiinMemo, iIdoKaiinMemo)); //¶ 2026/12/03 CC 元の画面に足された欄（旧システムにある欄。移行用）
             sctl.Add(new SControlDBCombo(t_kaiin_ido.FIdoJiyuDetail_Shozai, iIdoShozai));
             sctl.Add(new SControlDBText(t_kaiin_ido.FIdoJiyuDetail_ShozaiMemo, iIdoShozaiMemo));
             sctl.Add(new SControlDBCombo(t_kaiin_ido.FIdoJiyuDetail_Address, iIdoAddress));
@@ -144,7 +145,6 @@ namespace App
             // コントロール制御
             // 詳細部コントロール表示制御
             idoDetailDisp(iIdoKbn.SelectedIndex);
-            enabled_iIdoEtcMemo();
 
             funckey.Select();
             iIdoDate.Select();
@@ -152,10 +152,8 @@ namespace App
             // ■イベント
             iIdoKbn.SelectedIndexChanged += iIdoKbn_SelectedIndexChanged;
 
-            iIdoIdo.SelectedIndexChanged += iIdoIdo_SelectedIndexChanged;
-            iIdoShozai.SelectedIndexChanged += iIdoShozai_SelectedIndexChanged;
-            iIdoAddress.SelectedIndexChanged += iIdoAddress_SelectedIndexChanged;
-            iIdoEtc.SelectedIndexChanged += iIdoEtc_SelectedIndexChanged;
+            //¶ 2026/12/03 CC 詳細の区分が「その他」のときだけメモ欄を入力できるようにする制御は、元の画面（FormKaiin_DlgEntry_Idoinfo）で
+            //¶ 2026/12/03 CC 外されたので、こちらでも外した（メモ欄は、区分にかかわらず入力でき、区分を変えても消えない）
 
             // ここまでに入れた最初の値を控える。閉じるときに、これと比べて、入力があったかを調べる
             shownrow = new RowSnapshot(editrow);
@@ -185,94 +183,6 @@ namespace App
 
             // 詳細の欄が無いとき（異動事由が未選択）は、項目名も消す
             lblIdoDetail.Visible = pnl_Ido.Visible || pnl_Kaiin.Visible || pnl_Shozai.Visible || pnl_Address.Visible || pnl_Etc.Visible;
-        }
-
-        /// <summary>
-        /// 異動事由:異動 詳細区分変更イベント
-        /// </summary>
-        void iIdoIdo_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            enabled_iIdoEtcMemo();
-        }
-
-        /// <summary>
-        /// 異動事由:施設所在地 詳細区分変更イベント
-        /// </summary>
-        void iIdoShozai_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            enabled_iIdoEtcMemo();
-        }
-
-        /// <summary>
-        /// 異動事由:現住所 詳細区分変更イベント
-        /// </summary>
-        void iIdoAddress_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            enabled_iIdoEtcMemo();
-        }
-
-        /// <summary>
-        /// 異動事由:その他 詳細区分変更イベント
-        /// </summary>
-        void iIdoEtc_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            enabled_iIdoEtcMemo();
-        }
-
-        /// <summary>
-        /// 異動事由詳細 その他テキストボックス制御
-        /// </summary>
-        void enabled_iIdoEtcMemo()
-        {
-            // 医師会の異動・施設開業・施設異動:その他
-            if (iIdoIdo.SelectedIndex == (int)eIdoShisetsu.Etc)
-            {
-                iIdoIdoMemo.Enabled = true;
-            }
-            else
-            {
-                iIdoIdoMemo.Enabled = false;
-                iIdoIdoMemo.Text = null;
-                this.Row[t_kaiin_ido.FIdoJiyuDetail_IdoMemo] = null;
-            }
-
-            // 会員区分の変更:廃業・その他 入力欄なし
-
-            // 施設所在地変更:その他
-            if (iIdoShozai.SelectedIndex == (int)eIdoShozai.Etc)
-            {
-                iIdoShozaiMemo.Enabled = true;
-            }
-            else
-            {
-                iIdoShozaiMemo.Enabled = false;
-                iIdoShozaiMemo.Text = null;
-                this.Row[t_kaiin_ido.FIdoJiyuDetail_ShozaiMemo] = null;
-            }
-
-            // 現住所変更:その他
-            if (iIdoAddress.SelectedIndex == (int)eIdoAddress.Etc)
-            {
-                iIdoAddressMemo.Enabled = true;
-            }
-            else
-            {
-                iIdoAddressMemo.Enabled = false;
-                iIdoAddressMemo.Text = null;
-                this.Row[t_kaiin_ido.FIdoJiyuDetail_AddressMemo] = null;
-            }
-
-            // その他:その他
-            if (iIdoEtc.SelectedIndex == (int)eIdoEtc.Etc)
-            {
-                iIdoEtcMemo.Enabled = true;
-            }
-            else
-            {
-                iIdoEtcMemo.Enabled = false;
-                iIdoEtcMemo.Text = null;
-                this.Row[t_kaiin_ido.FIdoJiyuDetail_EtcMemo] = null;
-            }
         }
 
         /// <summary>
@@ -347,6 +257,7 @@ namespace App
             if (kbn != (int)eTypeIdoJiyu.Kaiin) // 会員区分の変更
             {
                 this.Row[t_kaiin_ido.FIdoJiyuDetail_Kaiin] = eIdoKaiinHenko.None;
+                this.Row[t_kaiin_ido.FIdoJiyuDetail_KaiinMemo] = null;
             }
             if (kbn != (int)eTypeIdoJiyu.Shozai) // 施設所在地変更
             {
