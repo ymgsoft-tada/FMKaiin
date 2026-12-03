@@ -282,9 +282,19 @@ namespace App
 		public const string FField2 = "Field2";
 
 		/// <summary>
+		/// フィールド[Field2b]。
+		/// </summary>
+		public const string FField2b = "Field2b";
+
+		/// <summary>
 		/// フィールド[Field3]。
 		/// </summary>
 		public const string FField3 = "Field3";
+
+		/// <summary>
+		/// フィールド[Field3b]。
+		/// </summary>
+		public const string FField3b = "Field3b";
 
 		/// <summary>
 		/// フィールド[Field4]。
@@ -292,14 +302,34 @@ namespace App
 		public const string FField4 = "Field4";
 
 		/// <summary>
+		/// フィールド[Field4b]。
+		/// </summary>
+		public const string FField4b = "Field4b";
+
+		/// <summary>
+		/// フィールド[Field4c]。
+		/// </summary>
+		public const string FField4c = "Field4c";
+
+		/// <summary>
 		/// フィールド[Field5]。
 		/// </summary>
 		public const string FField5 = "Field5";
 
 		/// <summary>
+		/// フィールド[Field5b]。
+		/// </summary>
+		public const string FField5b = "Field5b";
+
+		/// <summary>
 		/// フィールド[Field6]。
 		/// </summary>
 		public const string FField6 = "Field6";
+
+		/// <summary>
+		/// フィールド[Field6b]。
+		/// </summary>
+		public const string FField6b = "Field6b";
 
 		/// <summary>
 		/// フィールド[Field7]。

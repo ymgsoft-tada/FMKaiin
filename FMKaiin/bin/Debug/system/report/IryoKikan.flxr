@@ -756,10 +756,10 @@
       <Author>tada</Author>
     </ReportInfo>
     <Layout>
-      <Width>10961</Width>
+      <Width>10550</Width>
       <Margin>676.8</Margin>
-      <MarginTop>561.6</MarginTop>
-      <MarginRight>561.6</MarginRight>
+      <MarginTop>850</MarginTop>
+      <MarginRight>676.8</MarginRight>
       <MarginBottom>676.8</MarginBottom>
       <Orientation>Portrait</Orientation>
       <PaperSize>A4</PaperSize>
@@ -774,7 +774,7 @@
         <Name>Detail</Name>
         <SubSections>
           <SubSection>
-            <Height>12638</Height>
+            <Height>12385</Height>
           </SubSection>
         </SubSections>
         <Type>Detail</Type>
@@ -817,9 +817,9 @@
         <Name>Field9</Name>
         <Section>Detail</Section>
         <Left>0</Left>
-        <Top>7600</Top>
-        <Width>1546</Width>
-        <Height>400</Height>
+        <Top>7448</Top>
+        <Width>1528</Width>
+        <Height>392</Height>
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
@@ -836,10 +836,10 @@
       <ShapeField>
         <Name>Field21</Name>
         <Section>Detail</Section>
-        <Left>1546</Left>
+        <Left>1528</Left>
         <Top>0</Top>
         <Width>0</Width>
-        <Height>12400</Height>
+        <Height>12152</Height>
         <Shape type="LineShape" />
         <Line>
           <Width>10</Width>
@@ -848,19 +848,19 @@
       <ShapeField>
         <Name>Field0</Name>
         <Section>PageHeader</Section>
-        <Left>3773</Left>
+        <Left>3730</Left>
         <Top>876</Top>
-        <Width>3173</Width>
+        <Width>3136</Width>
         <Height>0</Height>
         <Shape type="LineShape" />
       </ShapeField>
       <ShapeField>
         <Name>Field22</Name>
         <Section>Detail</Section>
-        <Left>10673</Left>
+        <Left>10550</Left>
         <Top>0</Top>
         <Width>0</Width>
-        <Height>12400</Height>
+        <Height>12152</Height>
         <Shape type="LineShape" />
         <Line>
           <Width>10</Width>
@@ -872,24 +872,24 @@
         <Left>0</Left>
         <Top>0</Top>
         <Width>0</Width>
-        <Height>12400</Height>
+        <Height>12152</Height>
         <Shape type="LineShape" />
       </ShapeField>
       <ShapeField>
         <Name>Field24</Name>
         <Section>Detail</Section>
         <Left>0</Left>
-        <Top>800</Top>
-        <Width>10673</Width>
+        <Top>784</Top>
+        <Width>10550</Width>
         <Height>0</Height>
         <Shape type="LineShape" />
       </ShapeField>
       <TextField>
         <Name>FldDate</Name>
         <Section>PageFooter</Section>
-        <Left>180</Left>
+        <Left>178</Left>
         <Top>221</Top>
-        <Width>1135</Width>
+        <Width>1122</Width>
         <Height>275</Height>
         <MarginLeft>10</MarginLeft>
         <MarginRight>10</MarginRight>
@@ -908,7 +908,7 @@
         <Section>PageHeader</Section>
         <Left>0</Left>
         <Top>528</Top>
-        <Width>10673</Width>
+        <Width>10550</Width>
         <Height>348</Height>
         <Align>CenterMiddle</Align>
         <Font>
@@ -925,16 +925,16 @@
         <Section>Detail</Section>
         <Left>0</Left>
         <Top>0</Top>
-        <Width>10673</Width>
+        <Width>10550</Width>
         <Height>0</Height>
         <Shape type="LineShape" />
       </ShapeField>
       <TextField>
         <Name>FldLastUpdate</Name>
         <Section>PageFooter</Section>
-        <Left>180</Left>
+        <Left>178</Left>
         <Top>496</Top>
-        <Width>1135</Width>
+        <Width>1122</Width>
         <Height>275</Height>
         <MarginLeft>10</MarginLeft>
         <MarginRight>10</MarginRight>
@@ -951,25 +951,25 @@
       <ShapeField>
         <Name>Field44</Name>
         <Section>PageFooter</Section>
-        <Left>7850</Left>
+        <Left>7760</Left>
         <Top>1439</Top>
-        <Width>2742</Width>
+        <Width>2710</Width>
         <Height>0</Height>
         <Shape type="LineShape" />
       </ShapeField>
       <ShapeField>
         <Name>Field43</Name>
         <Section>PageFooter</Section>
-        <Left>7850</Left>
+        <Left>7760</Left>
         <Top>131</Top>
-        <Width>2742</Width>
+        <Width>2710</Width>
         <Height>0</Height>
         <Shape type="LineShape" />
       </ShapeField>
       <ShapeField>
         <Name>Field45</Name>
         <Section>PageFooter</Section>
-        <Left>7850</Left>
+        <Left>7760</Left>
         <Top>131</Top>
         <Width>0</Width>
         <Height>1308</Height>
@@ -981,7 +981,7 @@
       <ShapeField>
         <Name>Field48</Name>
         <Section>PageFooter</Section>
-        <Left>10592</Left>
+        <Left>10470</Left>
         <Top>131</Top>
         <Width>0</Width>
         <Height>1308</Height>
@@ -993,18 +993,18 @@
       <ShapeField>
         <Name>Field49</Name>
         <Section>PageFooter</Section>
-        <Left>7850</Left>
+        <Left>7760</Left>
         <Top>406</Top>
-        <Width>2742</Width>
+        <Width>2710</Width>
         <Height>0</Height>
         <Shape type="LineShape" />
       </ShapeField>
       <TextField>
         <Name>FldDate2</Name>
         <Section>PageFooter</Section>
-        <Left>7850</Left>
+        <Left>7760</Left>
         <Top>131</Top>
-        <Width>914</Width>
+        <Width>903</Width>
         <Height>275</Height>
         <MarginLeft>10</MarginLeft>
         <MarginRight>10</MarginRight>
@@ -1021,7 +1021,7 @@
       <ShapeField>
         <Name>Field46</Name>
         <Section>PageFooter</Section>
-        <Left>8764</Left>
+        <Left>8663</Left>
         <Top>131</Top>
         <Width>0</Width>
         <Height>1308</Height>
@@ -1033,7 +1033,7 @@
       <ShapeField>
         <Name>Field47</Name>
         <Section>PageFooter</Section>
-        <Left>9678</Left>
+        <Left>9566</Left>
         <Top>131</Top>
         <Width>0</Width>
         <Height>1308</Height>
@@ -1045,9 +1045,9 @@
       <TextField>
         <Name>FldDate3</Name>
         <Section>PageFooter</Section>
-        <Left>8764</Left>
+        <Left>8663</Left>
         <Top>131</Top>
-        <Width>914</Width>
+        <Width>903</Width>
         <Height>275</Height>
         <MarginLeft>10</MarginLeft>
         <MarginRight>10</MarginRight>
@@ -1064,9 +1064,9 @@
       <TextField>
         <Name>FldDate4</Name>
         <Section>PageFooter</Section>
-        <Left>9678</Left>
+        <Left>9566</Left>
         <Top>131</Top>
-        <Width>914</Width>
+        <Width>904</Width>
         <Height>275</Height>
         <MarginLeft>10</MarginLeft>
         <MarginRight>10</MarginRight>
@@ -1085,8 +1085,8 @@
         <Section>Detail</Section>
         <Left>0</Left>
         <Top>0</Top>
-        <Width>1546</Width>
-        <Height>800</Height>
+        <Width>1528</Width>
+        <Height>784</Height>
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
@@ -1104,8 +1104,8 @@
         <Name>Field42</Name>
         <Section>Detail</Section>
         <Left>0</Left>
-        <Top>12400</Top>
-        <Width>10673</Width>
+        <Top>12152</Top>
+        <Width>10550</Width>
         <Height>0</Height>
         <Shape type="LineShape" />
       </ShapeField>
@@ -1113,9 +1113,9 @@
         <Name>Field2</Name>
         <Section>Detail</Section>
         <Left>0</Left>
-        <Top>800</Top>
-        <Width>1546</Width>
-        <Height>800</Height>
+        <Top>784</Top>
+        <Width>1528</Width>
+        <Height>392</Height>
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
@@ -1126,17 +1126,36 @@
           <GdiCharSet>128</GdiCharSet>
         </Font>
         <Text>
-          <Value sys="string">施設正式名
-施設ｶﾅ</Value>
+          <Value sys="string">施設正式名</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>Field2b</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>1176</Top>
+        <Width>1528</Width>
+        <Height>392</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <MarginBottom>30</MarginBottom>
+        <Align>CenterMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>8.25</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">施設ｶﾅ</Value>
         </Text>
       </TextField>
       <TextField>
         <Name>Field3</Name>
         <Section>Detail</Section>
         <Left>0</Left>
-        <Top>1600</Top>
-        <Width>1546</Width>
-        <Height>800</Height>
+        <Top>1568</Top>
+        <Width>1528</Width>
+        <Height>392</Height>
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
@@ -1147,17 +1166,36 @@
           <GdiCharSet>128</GdiCharSet>
         </Font>
         <Text>
-          <Value sys="string">施設漢字通称
-施設通称ｶﾅ</Value>
+          <Value sys="string">施設漢字通称</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>Field3b</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>1960</Top>
+        <Width>1528</Width>
+        <Height>392</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <MarginBottom>30</MarginBottom>
+        <Align>CenterMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>8.25</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">施設通称ｶﾅ</Value>
         </Text>
       </TextField>
       <TextField>
         <Name>Field4</Name>
         <Section>Detail</Section>
         <Left>0</Left>
-        <Top>2400</Top>
-        <Width>1546</Width>
-        <Height>1600</Height>
+        <Top>2548</Top>
+        <Width>1528</Width>
+        <Height>392</Height>
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
@@ -1168,18 +1206,56 @@
           <GdiCharSet>128</GdiCharSet>
         </Font>
         <Text>
-          <Value sys="string">郵便番号
-住所１
-住所２</Value>
+          <Value sys="string">郵便番号</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>Field4b</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>2940</Top>
+        <Width>1528</Width>
+        <Height>392</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <MarginBottom>30</MarginBottom>
+        <Align>CenterMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>8.25</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">住所１</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>Field4c</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>3332</Top>
+        <Width>1528</Width>
+        <Height>392</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <MarginBottom>30</MarginBottom>
+        <Align>CenterMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>8.25</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">住所２</Value>
         </Text>
       </TextField>
       <TextField>
         <Name>Field5</Name>
         <Section>Detail</Section>
         <Left>0</Left>
-        <Top>4000</Top>
-        <Width>1546</Width>
-        <Height>800</Height>
+        <Top>3920</Top>
+        <Width>1528</Width>
+        <Height>392</Height>
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
@@ -1190,17 +1266,36 @@
           <GdiCharSet>128</GdiCharSet>
         </Font>
         <Text>
-          <Value sys="string">電話番号
-FAX</Value>
+          <Value sys="string">電話番号</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>Field5b</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>4312</Top>
+        <Width>1528</Width>
+        <Height>392</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <MarginBottom>30</MarginBottom>
+        <Align>CenterMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>8.25</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">FAX</Value>
         </Text>
       </TextField>
       <TextField>
         <Name>Field6</Name>
         <Section>Detail</Section>
         <Left>0</Left>
-        <Top>4800</Top>
-        <Width>1546</Width>
-        <Height>1200</Height>
+        <Top>4913</Top>
+        <Width>1528</Width>
+        <Height>392</Height>
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
@@ -1211,17 +1306,36 @@ FAX</Value>
           <GdiCharSet>128</GdiCharSet>
         </Font>
         <Text>
-          <Value sys="string">開設主体
-病床有無</Value>
+          <Value sys="string">開設主体</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>Field6b</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>5305</Top>
+        <Width>1528</Width>
+        <Height>392</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <MarginBottom>30</MarginBottom>
+        <Align>CenterMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>8.25</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">病床有無</Value>
         </Text>
       </TextField>
       <TextField>
         <Name>Field7</Name>
         <Section>Detail</Section>
         <Left>0</Left>
-        <Top>6000</Top>
-        <Width>1546</Width>
-        <Height>800</Height>
+        <Top>5880</Top>
+        <Width>1528</Width>
+        <Height>784</Height>
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
@@ -1239,9 +1353,9 @@ FAX</Value>
         <Name>Field8</Name>
         <Section>Detail</Section>
         <Left>0</Left>
-        <Top>6800</Top>
-        <Width>1546</Width>
-        <Height>800</Height>
+        <Top>6664</Top>
+        <Width>1528</Width>
+        <Height>784</Height>
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
@@ -1259,9 +1373,9 @@ FAX</Value>
         <Name>Field10</Name>
         <Section>Detail</Section>
         <Left>0</Left>
-        <Top>8000</Top>
-        <Width>1546</Width>
-        <Height>400</Height>
+        <Top>7840</Top>
+        <Width>1528</Width>
+        <Height>392</Height>
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
@@ -1279,9 +1393,9 @@ FAX</Value>
         <Name>Field11</Name>
         <Section>Detail</Section>
         <Left>0</Left>
-        <Top>8400</Top>
-        <Width>1546</Width>
-        <Height>400</Height>
+        <Top>8232</Top>
+        <Width>1528</Width>
+        <Height>392</Height>
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
@@ -1299,9 +1413,9 @@ FAX</Value>
         <Name>Field12</Name>
         <Section>Detail</Section>
         <Left>0</Left>
-        <Top>8800</Top>
-        <Width>1546</Width>
-        <Height>400</Height>
+        <Top>8624</Top>
+        <Width>1528</Width>
+        <Height>392</Height>
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
@@ -1319,9 +1433,9 @@ FAX</Value>
         <Name>Field13</Name>
         <Section>Detail</Section>
         <Left>0</Left>
-        <Top>9200</Top>
-        <Width>1546</Width>
-        <Height>400</Height>
+        <Top>9016</Top>
+        <Width>1528</Width>
+        <Height>392</Height>
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
@@ -1339,9 +1453,9 @@ FAX</Value>
         <Name>Field14</Name>
         <Section>Detail</Section>
         <Left>0</Left>
-        <Top>9600</Top>
-        <Width>1546</Width>
-        <Height>400</Height>
+        <Top>9408</Top>
+        <Width>1528</Width>
+        <Height>392</Height>
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
@@ -1359,9 +1473,9 @@ FAX</Value>
         <Name>Field15</Name>
         <Section>Detail</Section>
         <Left>0</Left>
-        <Top>10000</Top>
-        <Width>1546</Width>
-        <Height>400</Height>
+        <Top>9800</Top>
+        <Width>1528</Width>
+        <Height>392</Height>
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
@@ -1379,9 +1493,9 @@ FAX</Value>
         <Name>Field16</Name>
         <Section>Detail</Section>
         <Left>0</Left>
-        <Top>10400</Top>
-        <Width>1546</Width>
-        <Height>400</Height>
+        <Top>10192</Top>
+        <Width>1528</Width>
+        <Height>392</Height>
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
@@ -1399,9 +1513,9 @@ FAX</Value>
         <Name>Field17</Name>
         <Section>Detail</Section>
         <Left>0</Left>
-        <Top>10800</Top>
-        <Width>1546</Width>
-        <Height>400</Height>
+        <Top>10584</Top>
+        <Width>1528</Width>
+        <Height>392</Height>
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
@@ -1419,9 +1533,9 @@ FAX</Value>
         <Name>Field18</Name>
         <Section>Detail</Section>
         <Left>0</Left>
-        <Top>11200</Top>
-        <Width>1546</Width>
-        <Height>400</Height>
+        <Top>10976</Top>
+        <Width>1528</Width>
+        <Height>392</Height>
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
@@ -1439,9 +1553,9 @@ FAX</Value>
         <Name>Field19</Name>
         <Section>Detail</Section>
         <Left>0</Left>
-        <Top>11600</Top>
-        <Width>1546</Width>
-        <Height>800</Height>
+        <Top>11368</Top>
+        <Width>1528</Width>
+        <Height>784</Height>
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
@@ -1459,8 +1573,8 @@ FAX</Value>
         <Name>Field25</Name>
         <Section>Detail</Section>
         <Left>0</Left>
-        <Top>1600</Top>
-        <Width>10673</Width>
+        <Top>1568</Top>
+        <Width>10550</Width>
         <Height>0</Height>
         <Shape type="LineShape" />
       </ShapeField>
@@ -1468,8 +1582,8 @@ FAX</Value>
         <Name>Field26</Name>
         <Section>Detail</Section>
         <Left>0</Left>
-        <Top>2400</Top>
-        <Width>10673</Width>
+        <Top>2352</Top>
+        <Width>10550</Width>
         <Height>0</Height>
         <Shape type="LineShape" />
       </ShapeField>
@@ -1477,8 +1591,8 @@ FAX</Value>
         <Name>Field27</Name>
         <Section>Detail</Section>
         <Left>0</Left>
-        <Top>4000</Top>
-        <Width>10673</Width>
+        <Top>3920</Top>
+        <Width>10550</Width>
         <Height>0</Height>
         <Shape type="LineShape" />
       </ShapeField>
@@ -1486,8 +1600,8 @@ FAX</Value>
         <Name>Field28</Name>
         <Section>Detail</Section>
         <Left>0</Left>
-        <Top>4800</Top>
-        <Width>10673</Width>
+        <Top>4704</Top>
+        <Width>10550</Width>
         <Height>0</Height>
         <Shape type="LineShape" />
       </ShapeField>
@@ -1495,8 +1609,8 @@ FAX</Value>
         <Name>Field29</Name>
         <Section>Detail</Section>
         <Left>0</Left>
-        <Top>6000</Top>
-        <Width>10673</Width>
+        <Top>5880</Top>
+        <Width>10550</Width>
         <Height>0</Height>
         <Shape type="LineShape" />
       </ShapeField>
@@ -1504,8 +1618,8 @@ FAX</Value>
         <Name>Field30</Name>
         <Section>Detail</Section>
         <Left>0</Left>
-        <Top>6800</Top>
-        <Width>10673</Width>
+        <Top>6664</Top>
+        <Width>10550</Width>
         <Height>0</Height>
         <Shape type="LineShape" />
       </ShapeField>
@@ -1513,8 +1627,8 @@ FAX</Value>
         <Name>Field31</Name>
         <Section>Detail</Section>
         <Left>0</Left>
-        <Top>7600</Top>
-        <Width>10673</Width>
+        <Top>7448</Top>
+        <Width>10550</Width>
         <Height>0</Height>
         <Shape type="LineShape" />
       </ShapeField>
@@ -1522,8 +1636,8 @@ FAX</Value>
         <Name>Field32</Name>
         <Section>Detail</Section>
         <Left>0</Left>
-        <Top>8000</Top>
-        <Width>10673</Width>
+        <Top>7840</Top>
+        <Width>10550</Width>
         <Height>0</Height>
         <Shape type="LineShape" />
       </ShapeField>
@@ -1531,8 +1645,8 @@ FAX</Value>
         <Name>Field33</Name>
         <Section>Detail</Section>
         <Left>0</Left>
-        <Top>8400</Top>
-        <Width>10673</Width>
+        <Top>8232</Top>
+        <Width>10550</Width>
         <Height>0</Height>
         <Shape type="LineShape" />
       </ShapeField>
@@ -1540,8 +1654,8 @@ FAX</Value>
         <Name>Field34</Name>
         <Section>Detail</Section>
         <Left>0</Left>
-        <Top>8800</Top>
-        <Width>10673</Width>
+        <Top>8624</Top>
+        <Width>10550</Width>
         <Height>0</Height>
         <Shape type="LineShape" />
       </ShapeField>
@@ -1549,8 +1663,8 @@ FAX</Value>
         <Name>Field35</Name>
         <Section>Detail</Section>
         <Left>0</Left>
-        <Top>9200</Top>
-        <Width>10673</Width>
+        <Top>9016</Top>
+        <Width>10550</Width>
         <Height>0</Height>
         <Shape type="LineShape" />
       </ShapeField>
@@ -1558,8 +1672,8 @@ FAX</Value>
         <Name>Field36</Name>
         <Section>Detail</Section>
         <Left>0</Left>
-        <Top>9600</Top>
-        <Width>10673</Width>
+        <Top>9408</Top>
+        <Width>10550</Width>
         <Height>0</Height>
         <Shape type="LineShape" />
       </ShapeField>
@@ -1567,8 +1681,8 @@ FAX</Value>
         <Name>Field37</Name>
         <Section>Detail</Section>
         <Left>0</Left>
-        <Top>10000</Top>
-        <Width>10673</Width>
+        <Top>9800</Top>
+        <Width>10550</Width>
         <Height>0</Height>
         <Shape type="LineShape" />
       </ShapeField>
@@ -1576,8 +1690,8 @@ FAX</Value>
         <Name>Field38</Name>
         <Section>Detail</Section>
         <Left>0</Left>
-        <Top>10400</Top>
-        <Width>10673</Width>
+        <Top>10192</Top>
+        <Width>10550</Width>
         <Height>0</Height>
         <Shape type="LineShape" />
       </ShapeField>
@@ -1585,8 +1699,8 @@ FAX</Value>
         <Name>Field39</Name>
         <Section>Detail</Section>
         <Left>0</Left>
-        <Top>10800</Top>
-        <Width>10673</Width>
+        <Top>10584</Top>
+        <Width>10550</Width>
         <Height>0</Height>
         <Shape type="LineShape" />
       </ShapeField>
@@ -1594,8 +1708,8 @@ FAX</Value>
         <Name>Field40</Name>
         <Section>Detail</Section>
         <Left>0</Left>
-        <Top>11200</Top>
-        <Width>10673</Width>
+        <Top>10976</Top>
+        <Width>10550</Width>
         <Height>0</Height>
         <Shape type="LineShape" />
       </ShapeField>
@@ -1603,52 +1717,54 @@ FAX</Value>
         <Name>Field41</Name>
         <Section>Detail</Section>
         <Left>0</Left>
-        <Top>11600</Top>
-        <Width>10673</Width>
+        <Top>11368</Top>
+        <Width>10550</Width>
         <Height>0</Height>
         <Shape type="LineShape" />
       </ShapeField>
       <TextField>
         <Name>F_Code</Name>
         <Section>Detail</Section>
-        <Left>1643</Left>
+        <Left>1624</Left>
         <Top>0</Top>
-        <Width>9030</Width>
-        <Height>800</Height>
+        <Width>8926</Width>
+        <Height>784</Height>
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
         <Align>LeftMiddle</Align>
         <Font>
           <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
+          <Size>9.75</Size>
           <GdiCharSet>128</GdiCharSet>
         </Font>
+        <WordWrap>false</WordWrap>
       </TextField>
       <TextField>
         <Name>F_Name</Name>
         <Section>Detail</Section>
-        <Left>1643</Left>
-        <Top>800</Top>
-        <Width>9030</Width>
-        <Height>400</Height>
+        <Left>1624</Left>
+        <Top>784</Top>
+        <Width>8926</Width>
+        <Height>392</Height>
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
         <Align>LeftMiddle</Align>
         <Font>
           <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
+          <Size>9.75</Size>
           <GdiCharSet>128</GdiCharSet>
         </Font>
+        <WordWrap>false</WordWrap>
       </TextField>
       <TextField>
         <Name>F_Kana</Name>
         <Section>Detail</Section>
-        <Left>1643</Left>
-        <Top>1200</Top>
-        <Width>9030</Width>
-        <Height>400</Height>
+        <Left>1624</Left>
+        <Top>1176</Top>
+        <Width>8926</Width>
+        <Height>392</Height>
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
@@ -1658,31 +1774,33 @@ FAX</Value>
           <Size>8.25</Size>
           <GdiCharSet>128</GdiCharSet>
         </Font>
+        <WordWrap>false</WordWrap>
       </TextField>
       <TextField>
         <Name>F_Tsusho</Name>
         <Section>Detail</Section>
-        <Left>1643</Left>
-        <Top>1600</Top>
-        <Width>9030</Width>
-        <Height>400</Height>
+        <Left>1624</Left>
+        <Top>1568</Top>
+        <Width>8926</Width>
+        <Height>392</Height>
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
         <Align>LeftMiddle</Align>
         <Font>
           <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
+          <Size>9.75</Size>
           <GdiCharSet>128</GdiCharSet>
         </Font>
+        <WordWrap>false</WordWrap>
       </TextField>
       <TextField>
         <Name>F_TsushoKana</Name>
         <Section>Detail</Section>
-        <Left>1643</Left>
-        <Top>2000</Top>
-        <Width>9030</Width>
-        <Height>400</Height>
+        <Left>1624</Left>
+        <Top>1960</Top>
+        <Width>8926</Width>
+        <Height>392</Height>
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
@@ -1692,353 +1810,373 @@ FAX</Value>
           <Size>8.25</Size>
           <GdiCharSet>128</GdiCharSet>
         </Font>
+        <WordWrap>false</WordWrap>
       </TextField>
       <TextField>
         <Name>F_Post</Name>
         <Section>Detail</Section>
-        <Left>1643</Left>
-        <Top>2600</Top>
-        <Width>9030</Width>
-        <Height>400</Height>
+        <Left>1624</Left>
+        <Top>2548</Top>
+        <Width>8926</Width>
+        <Height>392</Height>
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
         <Align>LeftMiddle</Align>
         <Font>
           <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
+          <Size>9.75</Size>
           <GdiCharSet>128</GdiCharSet>
         </Font>
+        <WordWrap>false</WordWrap>
       </TextField>
       <TextField>
         <Name>F_Add0</Name>
         <Section>Detail</Section>
-        <Left>1643</Left>
-        <Top>3000</Top>
-        <Width>9030</Width>
-        <Height>400</Height>
+        <Left>1624</Left>
+        <Top>2940</Top>
+        <Width>8926</Width>
+        <Height>392</Height>
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
         <Align>LeftMiddle</Align>
         <Font>
           <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
+          <Size>9.75</Size>
           <GdiCharSet>128</GdiCharSet>
         </Font>
+        <WordWrap>false</WordWrap>
       </TextField>
       <TextField>
         <Name>F_Add2</Name>
         <Section>Detail</Section>
-        <Left>1643</Left>
-        <Top>3400</Top>
-        <Width>9030</Width>
-        <Height>400</Height>
+        <Left>1624</Left>
+        <Top>3332</Top>
+        <Width>8926</Width>
+        <Height>392</Height>
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
         <Align>LeftMiddle</Align>
         <Font>
           <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
+          <Size>9.75</Size>
           <GdiCharSet>128</GdiCharSet>
         </Font>
+        <WordWrap>false</WordWrap>
       </TextField>
       <TextField>
         <Name>F_Tel</Name>
         <Section>Detail</Section>
-        <Left>1643</Left>
-        <Top>4000</Top>
-        <Width>9030</Width>
-        <Height>400</Height>
+        <Left>1624</Left>
+        <Top>3920</Top>
+        <Width>8926</Width>
+        <Height>392</Height>
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
         <Align>LeftMiddle</Align>
         <Font>
           <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
+          <Size>9.75</Size>
           <GdiCharSet>128</GdiCharSet>
         </Font>
+        <WordWrap>false</WordWrap>
       </TextField>
       <TextField>
         <Name>F_Fax</Name>
         <Section>Detail</Section>
-        <Left>1643</Left>
-        <Top>4400</Top>
-        <Width>9030</Width>
-        <Height>400</Height>
+        <Left>1624</Left>
+        <Top>4312</Top>
+        <Width>8926</Width>
+        <Height>392</Height>
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
         <Align>LeftMiddle</Align>
         <Font>
           <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
+          <Size>9.75</Size>
           <GdiCharSet>128</GdiCharSet>
         </Font>
+        <WordWrap>false</WordWrap>
       </TextField>
       <TextField>
         <Name>F_Kaisetsu</Name>
         <Section>Detail</Section>
-        <Left>1643</Left>
-        <Top>5013</Top>
-        <Width>9030</Width>
-        <Height>400</Height>
+        <Left>1624</Left>
+        <Top>4913</Top>
+        <Width>8926</Width>
+        <Height>392</Height>
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
         <Align>LeftMiddle</Align>
         <Font>
           <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
+          <Size>9.75</Size>
           <GdiCharSet>128</GdiCharSet>
         </Font>
+        <WordWrap>false</WordWrap>
       </TextField>
       <TextField>
         <Name>F_ByoshoUmu</Name>
         <Section>Detail</Section>
-        <Left>1643</Left>
-        <Top>5413</Top>
-        <Width>2299</Width>
-        <Height>400</Height>
+        <Left>1624</Left>
+        <Top>5305</Top>
+        <Width>2273</Width>
+        <Height>392</Height>
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
         <Align>LeftMiddle</Align>
         <Font>
           <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
+          <Size>9.75</Size>
           <GdiCharSet>128</GdiCharSet>
         </Font>
+        <WordWrap>false</WordWrap>
       </TextField>
       <TextField>
         <Name>F_Heisetsu</Name>
         <Section>Detail</Section>
-        <Left>1643</Left>
-        <Top>6000</Top>
-        <Width>9030</Width>
-        <Height>800</Height>
+        <Left>1624</Left>
+        <Top>5880</Top>
+        <Width>8926</Width>
+        <Height>784</Height>
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
         <Align>LeftMiddle</Align>
         <Font>
           <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
+          <Size>9.75</Size>
           <GdiCharSet>128</GdiCharSet>
         </Font>
       </TextField>
       <TextField>
         <Name>F_Kumimei</Name>
         <Section>Detail</Section>
-        <Left>1643</Left>
-        <Top>6800</Top>
-        <Width>9030</Width>
-        <Height>800</Height>
+        <Left>1624</Left>
+        <Top>6664</Top>
+        <Width>8926</Width>
+        <Height>784</Height>
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
         <Align>LeftMiddle</Align>
         <Font>
           <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
+          <Size>9.75</Size>
           <GdiCharSet>128</GdiCharSet>
         </Font>
+        <WordWrap>false</WordWrap>
       </TextField>
       <TextField>
         <Name>F_Kamoku0</Name>
         <Section>Detail</Section>
-        <Left>1643</Left>
-        <Top>7600</Top>
-        <Width>9030</Width>
-        <Height>400</Height>
+        <Left>1624</Left>
+        <Top>7448</Top>
+        <Width>8926</Width>
+        <Height>392</Height>
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
         <Align>LeftMiddle</Align>
         <Font>
           <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
+          <Size>9.75</Size>
           <GdiCharSet>128</GdiCharSet>
         </Font>
+        <WordWrap>false</WordWrap>
       </TextField>
       <TextField>
         <Name>F_Kamoku1</Name>
         <Section>Detail</Section>
-        <Left>1643</Left>
-        <Top>8000</Top>
-        <Width>9030</Width>
-        <Height>400</Height>
+        <Left>1624</Left>
+        <Top>7840</Top>
+        <Width>8926</Width>
+        <Height>392</Height>
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
         <Align>LeftMiddle</Align>
         <Font>
           <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
+          <Size>9.75</Size>
           <GdiCharSet>128</GdiCharSet>
         </Font>
+        <WordWrap>false</WordWrap>
       </TextField>
       <TextField>
         <Name>F_Kamoku2</Name>
         <Section>Detail</Section>
-        <Left>1643</Left>
-        <Top>8400</Top>
-        <Width>9030</Width>
-        <Height>400</Height>
+        <Left>1624</Left>
+        <Top>8232</Top>
+        <Width>8926</Width>
+        <Height>392</Height>
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
         <Align>LeftMiddle</Align>
         <Font>
           <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
+          <Size>9.75</Size>
           <GdiCharSet>128</GdiCharSet>
         </Font>
+        <WordWrap>false</WordWrap>
       </TextField>
       <TextField>
         <Name>F_Kamoku3</Name>
         <Section>Detail</Section>
-        <Left>1643</Left>
-        <Top>8800</Top>
-        <Width>9030</Width>
-        <Height>400</Height>
+        <Left>1624</Left>
+        <Top>8624</Top>
+        <Width>8926</Width>
+        <Height>392</Height>
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
         <Align>LeftMiddle</Align>
         <Font>
           <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
+          <Size>9.75</Size>
           <GdiCharSet>128</GdiCharSet>
         </Font>
+        <WordWrap>false</WordWrap>
       </TextField>
       <TextField>
         <Name>F_Kamoku4</Name>
         <Section>Detail</Section>
-        <Left>1643</Left>
-        <Top>9200</Top>
-        <Width>9030</Width>
-        <Height>400</Height>
+        <Left>1624</Left>
+        <Top>9016</Top>
+        <Width>8926</Width>
+        <Height>392</Height>
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
         <Align>LeftMiddle</Align>
         <Font>
           <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
+          <Size>9.75</Size>
           <GdiCharSet>128</GdiCharSet>
         </Font>
+        <WordWrap>false</WordWrap>
       </TextField>
       <TextField>
         <Name>F_Kamoku5</Name>
         <Section>Detail</Section>
-        <Left>1643</Left>
-        <Top>9600</Top>
-        <Width>9030</Width>
-        <Height>400</Height>
+        <Left>1624</Left>
+        <Top>9408</Top>
+        <Width>8926</Width>
+        <Height>392</Height>
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
         <Align>LeftMiddle</Align>
         <Font>
           <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
+          <Size>9.75</Size>
           <GdiCharSet>128</GdiCharSet>
         </Font>
+        <WordWrap>false</WordWrap>
       </TextField>
       <TextField>
         <Name>F_Kamoku6</Name>
         <Section>Detail</Section>
-        <Left>1643</Left>
-        <Top>10000</Top>
-        <Width>9030</Width>
-        <Height>400</Height>
+        <Left>1624</Left>
+        <Top>9800</Top>
+        <Width>8926</Width>
+        <Height>392</Height>
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
         <Align>LeftMiddle</Align>
         <Font>
           <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
+          <Size>9.75</Size>
           <GdiCharSet>128</GdiCharSet>
         </Font>
+        <WordWrap>false</WordWrap>
       </TextField>
       <TextField>
         <Name>F_Kamoku7</Name>
         <Section>Detail</Section>
-        <Left>1643</Left>
-        <Top>10400</Top>
-        <Width>9030</Width>
-        <Height>400</Height>
+        <Left>1624</Left>
+        <Top>10192</Top>
+        <Width>8926</Width>
+        <Height>392</Height>
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
         <Align>LeftMiddle</Align>
         <Font>
           <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
+          <Size>9.75</Size>
           <GdiCharSet>128</GdiCharSet>
         </Font>
+        <WordWrap>false</WordWrap>
       </TextField>
       <TextField>
         <Name>F_Kamoku8</Name>
         <Section>Detail</Section>
-        <Left>1643</Left>
-        <Top>10800</Top>
-        <Width>9030</Width>
-        <Height>400</Height>
+        <Left>1624</Left>
+        <Top>10584</Top>
+        <Width>8926</Width>
+        <Height>392</Height>
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
         <Align>LeftMiddle</Align>
         <Font>
           <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
+          <Size>9.75</Size>
           <GdiCharSet>128</GdiCharSet>
         </Font>
+        <WordWrap>false</WordWrap>
       </TextField>
       <TextField>
         <Name>F_Kamoku9</Name>
         <Section>Detail</Section>
-        <Left>1643</Left>
-        <Top>11200</Top>
-        <Width>9030</Width>
-        <Height>400</Height>
+        <Left>1624</Left>
+        <Top>10976</Top>
+        <Width>8926</Width>
+        <Height>392</Height>
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
         <Align>LeftMiddle</Align>
         <Font>
           <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
+          <Size>9.75</Size>
           <GdiCharSet>128</GdiCharSet>
         </Font>
+        <WordWrap>false</WordWrap>
       </TextField>
       <TextField>
         <Name>F_Taikai</Name>
         <Section>Detail</Section>
-        <Left>1643</Left>
-        <Top>11600</Top>
-        <Width>9030</Width>
-        <Height>800</Height>
+        <Left>1624</Left>
+        <Top>11368</Top>
+        <Width>8926</Width>
+        <Height>784</Height>
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
         <Align>LeftMiddle</Align>
         <Font>
           <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
+          <Size>9.75</Size>
           <GdiCharSet>128</GdiCharSet>
         </Font>
+        <WordWrap>false</WordWrap>
       </TextField>
       <TextField>
         <Name>F_Date</Name>
         <Section>PageFooter</Section>
-        <Left>1315</Left>
+        <Left>1300</Left>
         <Top>221</Top>
-        <Width>2952</Width>
+        <Width>2918</Width>
         <Height>275</Height>
         <MarginLeft>10</MarginLeft>
         <MarginRight>10</MarginRight>
@@ -2055,9 +2193,9 @@ FAX</Value>
       <TextField>
         <Name>F_LastUpdate</Name>
         <Section>PageFooter</Section>
-        <Left>1315</Left>
+        <Left>1300</Left>
         <Top>496</Top>
-        <Width>2952</Width>
+        <Width>2918</Width>
         <Height>275</Height>
         <MarginLeft>10</MarginLeft>
         <MarginRight>10</MarginRight>
@@ -2074,19 +2212,20 @@ FAX</Value>
       <TextField>
         <Name>F_Count</Name>
         <Section>Detail</Section>
-        <Left>3942</Left>
-        <Top>5413</Top>
-        <Width>6731</Width>
-        <Height>400</Height>
+        <Left>3897</Left>
+        <Top>5305</Top>
+        <Width>6653</Width>
+        <Height>392</Height>
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
         <Align>LeftMiddle</Align>
         <Font>
           <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
+          <Size>9.75</Size>
           <GdiCharSet>128</GdiCharSet>
         </Font>
+        <WordWrap>false</WordWrap>
       </TextField>
     </Fields>
   </Report>
