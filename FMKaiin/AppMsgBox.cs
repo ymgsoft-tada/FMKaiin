@@ -276,6 +276,10 @@ namespace App
 		/// MAMISデータの取込に失敗しました。\r\nデータベースは更新していません。
 		/// </summary>
 		FailedMamisImport,
+		/// <summary>
+		/// アプリケーションを終了します。よろしいですか？
+		/// </summary>
+		ShutDown,
 	};
 	
 	/// <summary>
@@ -573,6 +577,12 @@ namespace App
 				MessageBoxDefaultButton.Button1,
 				"警告",
 				"MAMISデータの取込に失敗しました。\r\nデータベースは更新していません。"),
+			new AppMsgBoxData(
+				MessageBoxButtons.YesNo,
+				MessageBoxIcon.Question,
+				MessageBoxDefaultButton.Button1,
+				"確認",
+				"アプリケーションを終了します。よろしいですか？"),
 		};
 	}
 	

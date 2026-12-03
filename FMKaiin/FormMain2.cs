@@ -92,6 +92,24 @@ namespace App
             MinimumSize = Size;
         }
 
+        //¶ 2026/12/04 CC データ復旧後の再起動中かどうか。再起動のときは終了の確認を出さない（FMKyuyo の FormMain と同じ）
+        private bool restart = false;
+
+        protected override void OnFormClosing(FormClosingEventArgs e)
+        {
+            //¶ 2026/12/04 CC 終了の確認。「いいえ」なら閉じるのをやめる
+            if (restart == false)
+            {
+                if (AppMsgBox.Show(this, AppMsgBoxIndex.ShutDown) == DialogResult.No)
+                {
+                    e.Cancel = true;
+                    return;
+                }
+            }
+
+            base.OnFormClosing(e);
+        }
+
         /// <summary>
         /// 画面で指定しているフォントが入っていない PC では、
         /// そのフォントを使っている箇所を <see cref="FallbackFontFamily"/> に差し替える。
@@ -437,6 +455,7 @@ namespace App
             AppMsgBox.Show(succeeded ? AppMsgBoxIndex.RestoreSuccess : AppMsgBoxIndex.RestoreFailed);
             if (succeeded)
             {
+                restart = true; //¶ 2026/12/04 CC 再起動では終了の確認を出さない
                 Application.Restart();
             }
         }
