@@ -148,8 +148,13 @@ namespace App
             OpenSideBySideOnClick(btnMamisImport, () => new FormMamisImport(), () => new FormMamisImport2());
 
             // 会員登録 ＞ 帳票
-            // 開く画面がまだ無いもの: btnRepKaiinJoho（会員情報）、btnRepKaiinList（会員一覧表）、
-            //                         btnRepIryoKikanJoho（医療機関情報）、btnRepIryoKikanList（医療機関一覧表）
+            //¶ 2026/12/03 CC 会員の帳票も、従来の画面が無い（会員一覧表は、以前は、会員データの一覧の画面から出していた）ので、新しい画面だけを開く。
+            //¶ 2026/12/03 CC 口座の銀行名・支店名を出すので、銀行コードを読み込んでおく
+            OpenOnClick(btnRepKaiinJoho, () => new FormOutKaiinJoho2(), needsBankCode: true);
+            OpenOnClick(btnRepKaiinList, () => new FormOutKaiinList2(), needsBankCode: true);
+            //¶ 2026/12/03 CC 医療機関の帳票は、従来の画面が無い（以前は、医療機関マスタの一覧の画面から出していた）ので、新しい画面だけを開く
+            OpenOnClick(btnRepIryoKikanJoho, () => new FormOutIryoKikan2(FormOutIryoKikan2.eReport.Joho));
+            OpenOnClick(btnRepIryoKikanList, () => new FormOutIryoKikan2(FormOutIryoKikan2.eReport.List));
             OpenSideBySideOnClick(btnRepKaihiUchiwakeMonth, () => new FormOutKaihiUchiwakeMonth(), () => new FormOutKaihiUchiwakeMonth2(), needsBankCode: true);
             OpenSideBySideOnClick(btnRepKaihiUchiwakeYear, () => new FormOutKaihiUchiwakeYear(), () => new FormOutKaihiUchiwakeYear2(), needsBankCode: true);
             OpenSideBySideOnClick(btnRepKaihiList, () => new FormOutKaihiList(), () => new FormOutKaihiList2(), needsBankCode: true);
@@ -181,7 +186,6 @@ namespace App
             OpenSideBySideOnClick(btnXlsNofusho, () => new FormOutExcelNofusho(), () => new FormOutExcelNofusho2());
 
             // マスター設定
-            // 開く画面がまだ無いもの: btnMasterKaihi（会費マスター）
             // 【一時対応】新しい画面（クラス名の末尾が 2 のもの）がある場合は、見比べられるよう、従来の画面と並べて開く。
             // 新しい画面への移行が済んだら、OpenOnClick(ボタン, () => new 新しい画面(), ...) に戻す
             OpenSideBySideOnClick(btnMasterBasic, () => new FormMasterBasic(), () => new FormMasterBasic2(), needsBankCode: true);
@@ -252,6 +256,19 @@ namespace App
         // 新しい画面（クラス名の末尾が 2 のもの）への移行が済むまでの一時的な処理。
         // 移行が済んだら、この region を丸ごと削除し、RegisterMenuActions の呼び出しを OpenOnClick に戻すこと。
 
+        //¶ 2026/12/03 CC ここから 並べて開くかどうかの切り替え
+        /// <summary>
+        /// メニューから画面を開くときに、従来の画面と新しい画面を並べて開くかどうか。
+        /// true: 従来の画面と新しい画面を、左右に並べて開く（見比べるための動き）。
+        /// false: 新しい画面だけを、モーダルで開く（<see cref="OpenOnClick"/> と同じ動き）。
+        /// 切り替えるときは、この値を書き換えて、ビルドし直す。
+        /// </summary>
+        /// <remarks>
+        /// const にすると、使わない側の処理に「到達できないコード」の警告が出るので、static readonly にしてある。
+        /// </remarks>
+        private static readonly bool OpenLegacySideBySide = false;
+        //¶ 2026/12/03 CC ここまで
+
         /// <summary>
         /// <paramref name="button"/> を押したときに、従来の画面と新しい画面の両方を、左右に並べて開くようにする。
         /// 2 つの画面を同時に操作できるよう、<see cref="OpenOnClick"/> と違ってモードレスで開く。
@@ -261,6 +278,13 @@ namespace App
         /// <param name="needsBankCode">開く画面が銀行コードを使う場合は true。</param>
         private void OpenSideBySideOnClick(Button button, Func<Form> createLegacyForm, Func<Form> createNewForm, bool needsBankCode = false)
         {
+            //¶ 2026/12/03 CC 並べて開かない設定のときは、新しい画面だけを、モーダルで開く
+            if (OpenLegacySideBySide == false)
+            {
+                OpenOnClick(button, createNewForm, needsBankCode);
+                return;
+            }
+
             // このボタンから開いた画面。閉じた画面は破棄済みになるので、IsDisposed で開いているかどうかを判断する
             var openedForms = new List<Form>();
 

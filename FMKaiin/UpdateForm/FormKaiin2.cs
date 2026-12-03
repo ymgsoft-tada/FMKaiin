@@ -346,10 +346,8 @@ namespace App
             funcKeys.On(FuncKaiin.RowDelete, rowDelete);
             funcKeys.On(FuncKaiin.CopyAdd, CopyAdd);
             funcKeys.On(FuncKaiin.Rejoin, RejoinAdd);
-            funcKeys.On(FuncKaiin.ShowMamis, showMamis); //¶ 2026/11/21 CC MAMISデータ取込
             funcKeys.On(FuncKaiin.ShowChosei, showChosei);
             funcKeys.On(FuncKaiin.ShowZaiseki, showZaiseki);
-            funcKeys.On(FuncKaiin.Preview, preview);
             funcKeys.On(FuncKaiin.Close, formClose);
 
             //bool enabled = false;
@@ -361,20 +359,6 @@ namespace App
             //}
 
 
-        }
-
-        /// <summary>
-        /// MAMISデータ取込
-        /// </summary>
-        void showMamis()
-        {
-            FormMamisImport2 frm = new FormMamisImport2();
-            frm.ShowDialog();
-            frm.Dispose();
-            frm = null;
-
-            //¶ 2026/11/21 CC 取込は一覧と同じ会員テーブルを更新するため、表示だけ描き直す
-            grid.Refresh();
         }
 
         /// <summary>
@@ -407,16 +391,6 @@ namespace App
                 frm.ShowDialog();
                 frm.Dispose();
             }
-        }
-
-        /// <summary>
-        /// プレビュー
-        /// </summary>
-        void preview()
-        {
-            ReportFlexKaiinList rep = new ReportFlexKaiinList(dvKaiin);
-            rep.ReportExec();
-            rep = null;
         }
 
         /// <summary>

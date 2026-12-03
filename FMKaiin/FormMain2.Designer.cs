@@ -100,7 +100,6 @@
             this.btnMasterBasic = new ComponentSUI.CardTileButton();
             this.btnMasterTantosha = new ComponentSUI.CardTileButton();
             this.btnMasterBankCode = new ComponentSUI.CardTileButton();
-            this.btnMasterKaihi = new ComponentSUI.CardTileButton();
             this.btnMasterShinryoka = new ComponentSUI.CardTileButton();
             this.btnMasterIryoKikan = new ComponentSUI.CardTileButton();
             this.btnMasterIkaiKaihi = new ComponentSUI.CardTileButton();
@@ -1477,11 +1476,10 @@
             this.tblMaster.Controls.Add(this.btnMasterBasic, 0, 0);
             this.tblMaster.Controls.Add(this.btnMasterTantosha, 1, 0);
             this.tblMaster.Controls.Add(this.btnMasterBankCode, 2, 0);
-            this.tblMaster.Controls.Add(this.btnMasterKaihi, 3, 0);
-            this.tblMaster.Controls.Add(this.btnMasterShinryoka, 0, 1);
-            this.tblMaster.Controls.Add(this.btnMasterIryoKikan, 1, 1);
-            this.tblMaster.Controls.Add(this.btnMasterIkaiKaihi, 2, 1);
-            this.tblMaster.Controls.Add(this.btnMasterKyuDataIko, 3, 1);
+            this.tblMaster.Controls.Add(this.btnMasterShinryoka, 3, 0);
+            this.tblMaster.Controls.Add(this.btnMasterIryoKikan, 0, 1);
+            this.tblMaster.Controls.Add(this.btnMasterIkaiKaihi, 1, 1);
+            this.tblMaster.Controls.Add(this.btnMasterKyuDataIko, 2, 1);
             this.tblMaster.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tblMaster.Location = new System.Drawing.Point(18, 18);
             this.tblMaster.Margin = new System.Windows.Forms.Padding(0);
@@ -1565,30 +1563,6 @@
             this.btnMasterBankCode.Text = "銀行マスター";
             this.btnMasterBankCode.TextGap = 15;
             // 
-            // btnMasterKaihi
-            // 
-            this.btnMasterKaihi.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
-            this.btnMasterKaihi.BorderGradientColor = System.Drawing.Color.FromArgb(((int)(((byte)(130)))), ((int)(((byte)(176)))), ((int)(((byte)(190)))), ((int)(((byte)(208)))));
-            this.btnMasterKaihi.CornerRadius = 9;
-            this.btnMasterKaihi.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.btnMasterKaihi.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(170)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
-            this.btnMasterKaihi.FillGradientColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
-            this.btnMasterKaihi.Font = new System.Drawing.Font("BIZ UDPゴシック", 11.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
-            this.btnMasterKaihi.HoverFillColor = System.Drawing.Color.FromArgb(((int)(((byte)(225)))), ((int)(((byte)(206)))), ((int)(((byte)(230)))), ((int)(((byte)(250)))));
-            this.btnMasterKaihi.IconColor = System.Drawing.Color.FromArgb(((int)(((byte)(16)))), ((int)(((byte)(86)))), ((int)(((byte)(150)))));
-            this.btnMasterKaihi.IconKind = ComponentSUI.MenuIconKind.Coins;
-            this.btnMasterKaihi.IconLineWeight = 0.75F;
-            this.btnMasterKaihi.IconSize = 26;
-            this.btnMasterKaihi.Location = new System.Drawing.Point(745, 0);
-            this.btnMasterKaihi.Margin = new System.Windows.Forms.Padding(4, 0, 4, 4);
-            this.btnMasterKaihi.Name = "btnMasterKaihi";
-            this.btnMasterKaihi.ShadowColor = System.Drawing.Color.FromArgb(((int)(((byte)(60)))), ((int)(((byte)(84)))), ((int)(((byte)(120)))));
-            this.btnMasterKaihi.ShadowSize = 6;
-            this.btnMasterKaihi.Size = new System.Drawing.Size(242, 74);
-            this.btnMasterKaihi.TabIndex = 3;
-            this.btnMasterKaihi.Text = "会費マスター";
-            this.btnMasterKaihi.TextGap = 15;
-            // 
             // btnMasterShinryoka
             // 
             this.btnMasterShinryoka.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
@@ -1603,13 +1577,13 @@
             this.btnMasterShinryoka.IconKind = ComponentSUI.MenuIconKind.Stethoscope;
             this.btnMasterShinryoka.IconLineWeight = 0.75F;
             this.btnMasterShinryoka.IconSize = 26;
-            this.btnMasterShinryoka.Location = new System.Drawing.Point(4, 78);
+            this.btnMasterShinryoka.Location = new System.Drawing.Point(745, 0);
             this.btnMasterShinryoka.Margin = new System.Windows.Forms.Padding(4, 0, 4, 4);
             this.btnMasterShinryoka.Name = "btnMasterShinryoka";
             this.btnMasterShinryoka.ShadowColor = System.Drawing.Color.FromArgb(((int)(((byte)(60)))), ((int)(((byte)(84)))), ((int)(((byte)(120)))));
             this.btnMasterShinryoka.ShadowSize = 6;
             this.btnMasterShinryoka.Size = new System.Drawing.Size(239, 74);
-            this.btnMasterShinryoka.TabIndex = 4;
+            this.btnMasterShinryoka.TabIndex = 3;
             this.btnMasterShinryoka.Text = "診療科目マスター";
             this.btnMasterShinryoka.TextGap = 15;
             // 
@@ -1627,13 +1601,13 @@
             this.btnMasterIryoKikan.IconKind = ComponentSUI.MenuIconKind.Hospital;
             this.btnMasterIryoKikan.IconLineWeight = 0.75F;
             this.btnMasterIryoKikan.IconSize = 26;
-            this.btnMasterIryoKikan.Location = new System.Drawing.Point(251, 78);
+            this.btnMasterIryoKikan.Location = new System.Drawing.Point(4, 78);
             this.btnMasterIryoKikan.Margin = new System.Windows.Forms.Padding(4, 0, 4, 4);
             this.btnMasterIryoKikan.Name = "btnMasterIryoKikan";
             this.btnMasterIryoKikan.ShadowColor = System.Drawing.Color.FromArgb(((int)(((byte)(60)))), ((int)(((byte)(84)))), ((int)(((byte)(120)))));
             this.btnMasterIryoKikan.ShadowSize = 6;
             this.btnMasterIryoKikan.Size = new System.Drawing.Size(239, 74);
-            this.btnMasterIryoKikan.TabIndex = 5;
+            this.btnMasterIryoKikan.TabIndex = 4;
             this.btnMasterIryoKikan.Text = "医療機関マスター";
             this.btnMasterIryoKikan.TextGap = 15;
             // 
@@ -1651,13 +1625,13 @@
             this.btnMasterIkaiKaihi.IconKind = ComponentSUI.MenuIconKind.DocumentCoin;
             this.btnMasterIkaiKaihi.IconLineWeight = 0.75F;
             this.btnMasterIkaiKaihi.IconSize = 26;
-            this.btnMasterIkaiKaihi.Location = new System.Drawing.Point(498, 78);
+            this.btnMasterIkaiKaihi.Location = new System.Drawing.Point(251, 78);
             this.btnMasterIkaiKaihi.Margin = new System.Windows.Forms.Padding(4, 0, 4, 4);
             this.btnMasterIkaiKaihi.Name = "btnMasterIkaiKaihi";
             this.btnMasterIkaiKaihi.ShadowColor = System.Drawing.Color.FromArgb(((int)(((byte)(60)))), ((int)(((byte)(84)))), ((int)(((byte)(120)))));
             this.btnMasterIkaiKaihi.ShadowSize = 6;
             this.btnMasterIkaiKaihi.Size = new System.Drawing.Size(239, 74);
-            this.btnMasterIkaiKaihi.TabIndex = 6;
+            this.btnMasterIkaiKaihi.TabIndex = 5;
             this.btnMasterIkaiKaihi.Text = "医会会費マスター";
             this.btnMasterIkaiKaihi.TextGap = 15;
             // 
@@ -1675,13 +1649,13 @@
             this.btnMasterKyuDataIko.IconKind = ComponentSUI.MenuIconKind.Database;
             this.btnMasterKyuDataIko.IconLineWeight = 0.75F;
             this.btnMasterKyuDataIko.IconSize = 26;
-            this.btnMasterKyuDataIko.Location = new System.Drawing.Point(745, 78);
+            this.btnMasterKyuDataIko.Location = new System.Drawing.Point(498, 78);
             this.btnMasterKyuDataIko.Margin = new System.Windows.Forms.Padding(4, 0, 4, 4);
             this.btnMasterKyuDataIko.Name = "btnMasterKyuDataIko";
             this.btnMasterKyuDataIko.ShadowColor = System.Drawing.Color.FromArgb(((int)(((byte)(60)))), ((int)(((byte)(84)))), ((int)(((byte)(120)))));
             this.btnMasterKyuDataIko.ShadowSize = 6;
             this.btnMasterKyuDataIko.Size = new System.Drawing.Size(239, 74);
-            this.btnMasterKyuDataIko.TabIndex = 7;
+            this.btnMasterKyuDataIko.TabIndex = 6;
             this.btnMasterKyuDataIko.Text = "旧データ移行";
             this.btnMasterKyuDataIko.TextGap = 15;
             // 
@@ -1873,7 +1847,6 @@
         private ComponentSUI.CardTileButton btnMasterBasic;
         private ComponentSUI.CardTileButton btnMasterTantosha;
         private ComponentSUI.CardTileButton btnMasterBankCode;
-        private ComponentSUI.CardTileButton btnMasterKaihi;
         private ComponentSUI.CardTileButton btnMasterShinryoka;
         private ComponentSUI.CardTileButton btnMasterIryoKikan;
         private ComponentSUI.CardTileButton btnMasterIkaiKaihi;

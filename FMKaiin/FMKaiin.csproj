@@ -386,12 +386,6 @@
     <Compile Include="UpdateForm\FormMasterIryoKikan2_DlgEntry.Designer.cs">
       <DependentUpon>FormMasterIryoKikan2_DlgEntry.cs</DependentUpon>
     </Compile>
-    <Compile Include="UpdateForm\FormMasterIryoKikan2_Out.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="UpdateForm\FormMasterIryoKikan2_Out.Designer.cs">
-      <DependentUpon>FormMasterIryoKikan2_Out.cs</DependentUpon>
-    </Compile>
     <Compile Include="UpdateForm\FormMasterKaihi2.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -460,6 +454,24 @@
     </Compile>
     <Compile Include="UpdateForm\FormOutAtenaLabel2_DlgIkai.Designer.cs">
       <DependentUpon>FormOutAtenaLabel2_DlgIkai.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UpdateForm\FormOutIryoKikan2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UpdateForm\FormOutIryoKikan2.Designer.cs">
+      <DependentUpon>FormOutIryoKikan2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UpdateForm\FormOutKaiinList2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UpdateForm\FormOutKaiinList2.Designer.cs">
+      <DependentUpon>FormOutKaiinList2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UpdateForm\FormOutKaiinJoho2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UpdateForm\FormOutKaiinJoho2.Designer.cs">
+      <DependentUpon>FormOutKaiinJoho2.cs</DependentUpon>
     </Compile>
     <Compile Include="UpdateForm\FormOutHikiotoshiKakunin2.Designer.cs">
       <DependentUpon>FormOutHikiotoshiKakunin2.cs</DependentUpon>
@@ -847,7 +859,9 @@
     <Compile Include="ReportFlexKaihiUchiwakeMonth.cs" />
     <Compile Include="ReportFlexKaihiYoteiYear.cs" />
     <Compile Include="ReportFlexKaihiUchiwakeYear.cs" />
+    <Compile Include="ReportFlexKaiinJoho.cs" />
     <Compile Include="ReportFlexKaiinList.cs" />
+    <Compile Include="ReportFlexKaiinListIkai.cs" />
     <Compile Include="ReportFlexSeikyuMinyukin.cs" />
     <Compile Include="UcDate.cs">
       <SubType>UserControl</SubType>
@@ -1041,9 +1055,6 @@
     <EmbeddedResource Include="UpdateForm\FormMasterIryoKikan2_DlgEntry.resx">
       <DependentUpon>FormMasterIryoKikan2_DlgEntry.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UpdateForm\FormMasterIryoKikan2_Out.resx">
-      <DependentUpon>FormMasterIryoKikan2_Out.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="UpdateForm\FormMasterKaihi2.resx">
       <DependentUpon>FormMasterKaihi2.cs</DependentUpon>
     </EmbeddedResource>
@@ -1076,6 +1087,15 @@
     </EmbeddedResource>
     <EmbeddedResource Include="UpdateForm\FormOutAtenaLabel2_DlgIkai.resx">
       <DependentUpon>FormOutAtenaLabel2_DlgIkai.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UpdateForm\FormOutIryoKikan2.resx">
+      <DependentUpon>FormOutIryoKikan2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UpdateForm\FormOutKaiinList2.resx">
+      <DependentUpon>FormOutKaiinList2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UpdateForm\FormOutKaiinJoho2.resx">
+      <DependentUpon>FormOutKaiinJoho2.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UpdateForm\FormOutHikiotoshiKakunin2.resx">
       <DependentUpon>FormOutHikiotoshiKakunin2.cs</DependentUpon>

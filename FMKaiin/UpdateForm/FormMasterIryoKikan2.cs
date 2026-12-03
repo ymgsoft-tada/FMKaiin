@@ -15,7 +15,7 @@ namespace App
     /// この画面は、Gc 系のコントロール・コードを使っていない。グリッド（C1TrueDBGrid）と列・データの結び付けは <see cref="SGridDB"/>、
     /// 検索欄の入力ルールは <see cref="AppSControlRule"/>、組コードの一覧は <see cref="AppSTableCombo"/> を使う。
     /// 追加・訂正は、S 系の入力画面（<see cref="FormMasterIryoKikan2_DlgEntry"/>）で行う。
-    /// 印刷プレビュー（帳票の選択）は、S 系の画面の見た目で作った画面（<see cref="FormMasterIryoKikan2_Out"/>）で行う。
+    /// 医療機関一覧表・医療機関情報の印刷は、メニューから開く条件の画面（<see cref="FormOutIryoKikan2"/>）で行う（2026/12/03 に、この画面の印刷プレビューのキーを外した）。
     /// </remarks>
     public partial class FormMasterIryoKikan2 : FormFrame
     {
@@ -305,19 +305,7 @@ namespace App
             funcKeys.On(FuncMasterIryoKikan.RowAdd, rowAdd);
             funcKeys.On(FuncMasterIryoKikan.RowEdit, rowEdit);
             funcKeys.On(FuncMasterIryoKikan.RowDelete, rowDelete);
-            funcKeys.On(FuncMasterIryoKikan.Preview, preview);
             funcKeys.On(FuncMasterIryoKikan.Close, formClose);
-        }
-
-        /// <summary>
-        /// 印刷プレビュー
-        /// </summary>
-        void preview()
-        {
-            FormMasterIryoKikan2_Out frm = new FormMasterIryoKikan2_Out(dvKikan);
-            frm.ShowDialog();
-            frm.Dispose();
-            frm = null;
         }
 
         /// <summary>
