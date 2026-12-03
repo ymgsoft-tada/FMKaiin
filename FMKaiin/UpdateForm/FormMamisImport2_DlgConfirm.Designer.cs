@@ -35,6 +35,7 @@ namespace App
             this.lblHeading = new ComponentSUI.SLabel();
             this.secBody = new ComponentSUI.SectionPanel();
             this.lblSummary = new ComponentSUI.SLabel();
+            this.lblSetting = new ComponentSUI.SLabel();
             this.gridHead = new C1.Win.C1TrueDBGrid.C1TrueDBGrid();
             this.lblDetail = new ComponentSUI.SLabel();
             this.gridDetail = new C1.Win.C1TrueDBGrid.C1TrueDBGrid();
@@ -80,6 +81,7 @@ namespace App
             this.secBody.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
             this.secBody.BorderGradientColor = System.Drawing.Color.FromArgb(((int)(((byte)(150)))), ((int)(((byte)(196)))), ((int)(((byte)(208)))), ((int)(((byte)(222)))));
             this.secBody.Controls.Add(this.lblSummary);
+            this.secBody.Controls.Add(this.lblSetting);
             this.secBody.Controls.Add(this.gridHead);
             this.secBody.Controls.Add(this.lblDetail);
             this.secBody.Controls.Add(this.gridDetail);
@@ -105,12 +107,24 @@ namespace App
             this.lblSummary.TabStop = false;
             this.lblSummary.Text = "CSVの会員数";
             // 
+            // lblSetting
+            // 
+            this.lblSetting.BackColor = System.Drawing.Color.Transparent;
+            this.lblSetting.Font = new System.Drawing.Font("BIZ UDPゴシック", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
+            this.lblSetting.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(38)))), ((int)(((byte)(62)))));
+            this.lblSetting.Location = new System.Drawing.Point(16, 42);
+            this.lblSetting.Name = "lblSetting";
+            this.lblSetting.Size = new System.Drawing.Size(1048, 24);
+            this.lblSetting.TabIndex = 103;
+            this.lblSetting.TabStop = false;
+            this.lblSetting.Text = "取込項目";
+            // 
             // gridHead
             // 
             this.gridHead.CaptionHeight = 16;
             this.gridHead.GroupByCaption = "列でグループ化するには、ここに列ヘッダをドラッグします。";
             this.gridHead.Images.Add(((System.Drawing.Image)(resources.GetObject("gridHead.Images"))));
-            this.gridHead.Location = new System.Drawing.Point(16, 46);
+            this.gridHead.Location = new System.Drawing.Point(16, 72);
             this.gridHead.Name = "gridHead";
             this.gridHead.PreviewInfo.Caption = "印刷プレビューウィンドウ";
             this.gridHead.PreviewInfo.Location = new System.Drawing.Point(0, 0);
@@ -121,7 +135,7 @@ namespace App
             this.gridHead.PrintInfo.PageSettings = ((System.Drawing.Printing.PageSettings)(resources.GetObject("gridHead.PrintInfo.PageSettings")));
             this.gridHead.PropBag = resources.GetString("gridHead.PropBag");
             this.gridHead.RowHeight = 14;
-            this.gridHead.Size = new System.Drawing.Size(1048, 272);
+            this.gridHead.Size = new System.Drawing.Size(1048, 246);
             this.gridHead.TabIndex = 0;
             this.gridHead.UseCompatibleTextRendering = false;
             // 
@@ -193,6 +207,7 @@ namespace App
         private ComponentSUI.SLabel lblHeading;
         private ComponentSUI.SectionPanel secBody;
         private ComponentSUI.SLabel lblSummary;
+        private ComponentSUI.SLabel lblSetting;
         private C1.Win.C1TrueDBGrid.C1TrueDBGrid gridHead;
         private ComponentSUI.SLabel lblDetail;
         private C1.Win.C1TrueDBGrid.C1TrueDBGrid gridDetail;

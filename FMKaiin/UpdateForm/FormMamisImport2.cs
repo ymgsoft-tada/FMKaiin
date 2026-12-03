@@ -36,6 +36,8 @@ namespace App
         /// </summary>
         protected override void FormFrame_Shown(object sender, EventArgs e)
         {
+            showSettingText();
+
             iFile.Select();
 
             base.FormFrame_Shown(sender, e);
@@ -48,6 +50,7 @@ namespace App
         {
             funcKeys = new FunctionKeyBinder(funckey, FuncMamisImport.Functions);
 
+            funcKeys.On(FuncMamisImport.Setting, showSetting); //¶ 2026/12/03 CC 取込設定（元の画面に足されたキー）
             funcKeys.On(FuncMamisImport.History, showHistory);
             funcKeys.On(FuncMamisImport.Exec, doExec);
             funcKeys.On(FuncMamisImport.Close, formClose);
@@ -115,6 +118,41 @@ namespace App
 
             // 取込結果
             showLog(imp.LogID);
+        }
+
+        /// <summary>
+        /// 取込設定（取り込む項目の選択）
+        /// </summary>
+        void showSetting()
+        {
+            //¶ 2026/12/03 CC 取込設定の画面は、S 系の画面がまだ無いので、元の画面を開く
+            FormMamisImport_DlgItems frm = new FormMamisImport_DlgItems();
+            frm.ShowDialog();
+            frm.Dispose();
+            frm = null;
+
+            showSettingText();
+        }
+
+        /// <summary>
+        /// 現在の取込設定を表示します。
+        /// </summary>
+        void showSettingText()
+        {
+            //¶ 2026/12/03 CC SLabel は 1 行だけ表示するので、「（取り込まない：…）」の部分を 2 行目に分けて表示する
+            string text = AppMamisImport.GetSettingText();
+            int pos = text.IndexOf('（');
+
+            if (pos < 0)
+            {
+                lblSetting.Text = text;
+                lblSettingOff.Text = "";
+            }
+            else
+            {
+                lblSetting.Text = text.Substring(0, pos);
+                lblSettingOff.Text = text.Substring(pos);
+            }
         }
 
         /// <summary>

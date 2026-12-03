@@ -35,12 +35,15 @@ namespace App
             this.secBody = new ComponentSUI.SectionPanel();
             this.lblFile = new ComponentSUI.SLabel();
             this.iFile = new ComponentSUI.SFileSelect();
+            this.lblSettingCap = new ComponentSUI.SLabel();
+            this.lblSetting = new ComponentSUI.SLabel();
+            this.lblSettingOff = new ComponentSUI.SLabel();
             this.secBody.SuspendLayout();
             this.SuspendLayout();
             // 
             // funckey
             // 
-            this.funckey.Location = new System.Drawing.Point(0, 146);
+            this.funckey.Location = new System.Drawing.Point(0, 201);
             this.funckey.Name = "funckey";
             this.funckey.Size = new System.Drawing.Size(642, 66);
             this.funckey.TabIndex = 1;
@@ -76,6 +79,9 @@ namespace App
             this.secBody.BorderGradientColor = System.Drawing.Color.FromArgb(((int)(((byte)(150)))), ((int)(((byte)(196)))), ((int)(((byte)(208)))), ((int)(((byte)(222)))));
             this.secBody.Controls.Add(this.lblFile);
             this.secBody.Controls.Add(this.iFile);
+            this.secBody.Controls.Add(this.lblSettingCap);
+            this.secBody.Controls.Add(this.lblSetting);
+            this.secBody.Controls.Add(this.lblSettingOff);
             this.secBody.CornerRadius = 8;
             this.secBody.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(108)))), ((int)(((byte)(245)))), ((int)(((byte)(245)))), ((int)(((byte)(255)))));
             this.secBody.HeaderHeight = 0;
@@ -83,7 +89,7 @@ namespace App
             this.secBody.Name = "secBody";
             this.secBody.ShadowColor = System.Drawing.Color.FromArgb(((int)(((byte)(60)))), ((int)(((byte)(84)))), ((int)(((byte)(120)))));
             this.secBody.ShadowSize = 6;
-            this.secBody.Size = new System.Drawing.Size(622, 80);
+            this.secBody.Size = new System.Drawing.Size(622, 135);
             this.secBody.TabIndex = 0;
             // 
             // lblFile
@@ -108,13 +114,49 @@ namespace App
             this.iFile.Size = new System.Drawing.Size(370, 24);
             this.iFile.TabIndex = 0;
             // 
+            // lblSettingCap
+            // 
+            this.lblSettingCap.BackColor = System.Drawing.Color.Transparent;
+            this.lblSettingCap.Font = new System.Drawing.Font("BIZ UDPゴシック", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
+            this.lblSettingCap.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(86)))), ((int)(((byte)(134)))));
+            this.lblSettingCap.Location = new System.Drawing.Point(26, 55);
+            this.lblSettingCap.Name = "lblSettingCap";
+            this.lblSettingCap.Size = new System.Drawing.Size(150, 24);
+            this.lblSettingCap.TabIndex = 101;
+            this.lblSettingCap.TabStop = false;
+            this.lblSettingCap.Text = "取込項目";
+            // 
+            // lblSetting
+            // 
+            this.lblSetting.BackColor = System.Drawing.Color.Transparent;
+            this.lblSetting.Font = new System.Drawing.Font("BIZ UDPゴシック", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
+            this.lblSetting.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(38)))), ((int)(((byte)(62)))));
+            this.lblSetting.Location = new System.Drawing.Point(182, 55);
+            this.lblSetting.Name = "lblSetting";
+            this.lblSetting.Size = new System.Drawing.Size(414, 24);
+            this.lblSetting.TabIndex = 102;
+            this.lblSetting.TabStop = false;
+            this.lblSetting.Text = "取込項目";
+            // 
+            // lblSettingOff
+            // 
+            this.lblSettingOff.BackColor = System.Drawing.Color.Transparent;
+            this.lblSettingOff.Font = new System.Drawing.Font("BIZ UDPゴシック", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
+            this.lblSettingOff.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(38)))), ((int)(((byte)(62)))));
+            this.lblSettingOff.Location = new System.Drawing.Point(182, 79);
+            this.lblSettingOff.Name = "lblSettingOff";
+            this.lblSettingOff.Size = new System.Drawing.Size(414, 24);
+            this.lblSettingOff.TabIndex = 103;
+            this.lblSettingOff.TabStop = false;
+            this.lblSettingOff.Text = "";
+            // 
             // FormMamisImport2
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(10F, 24F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackgroundImage = global::App.Properties.Resources.BackgroundWave;
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.ClientSize = new System.Drawing.Size(642, 212);
+            this.ClientSize = new System.Drawing.Size(642, 267);
             this.Controls.Add(this.secBody);
             this.Controls.Add(this.lblHeading);
             this.Controls.Add(this.icoHeading);
@@ -143,5 +185,8 @@ namespace App
         private ComponentSUI.SectionPanel secBody;
         private ComponentSUI.SLabel lblFile;
         private ComponentSUI.SFileSelect iFile;
+        private ComponentSUI.SLabel lblSettingCap;
+        private ComponentSUI.SLabel lblSetting;
+        private ComponentSUI.SLabel lblSettingOff;
     }
 }
