@@ -175,6 +175,7 @@ namespace App
             this.btnKaihiDel = new ComponentSUI.SButton();
             this.iSankaIkai = new ComponentSUI.STableComboBox();
             this.iShiharai = new ComponentSUI.SComboBox();
+            this.iAtenaNo = new ComponentSUI.SNumberBox();
             this.grid_Kaihi = new C1.Win.C1TrueDBGrid.C1TrueDBGrid();
             this.lblBank = new ComponentSUI.SLabel();
             this.secBank = new ComponentSUI.SectionPanel();
@@ -570,7 +571,7 @@ namespace App
             this.lblNameFurigana.BackColor = System.Drawing.Color.Transparent;
             this.lblNameFurigana.Font = new System.Drawing.Font("BIZ UDPゴシック", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
             this.lblNameFurigana.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(84)))), ((int)(((byte)(120)))), ((int)(((byte)(160)))));
-            this.lblNameFurigana.Location = new System.Drawing.Point(26, 238);
+            this.lblNameFurigana.Location = new System.Drawing.Point(26, 212);
             this.lblNameFurigana.Name = "lblNameFurigana";
             this.lblNameFurigana.Required = true;
             this.lblNameFurigana.Size = new System.Drawing.Size(126, 24);
@@ -580,7 +581,7 @@ namespace App
             // 
             // iNameFurigana
             // 
-            this.iNameFurigana.Location = new System.Drawing.Point(158, 238);
+            this.iNameFurigana.Location = new System.Drawing.Point(158, 212);
             this.iNameFurigana.Name = "iNameFurigana";
             this.iNameFurigana.PlaceholderText = "入力必須";
             this.iNameFurigana.Size = new System.Drawing.Size(178, 24);
@@ -591,7 +592,7 @@ namespace App
             this.lblNameFuriganaOld.BackColor = System.Drawing.Color.Transparent;
             this.lblNameFuriganaOld.Font = new System.Drawing.Font("BIZ UDPゴシック", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
             this.lblNameFuriganaOld.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(84)))), ((int)(((byte)(120)))), ((int)(((byte)(160)))));
-            this.lblNameFuriganaOld.Location = new System.Drawing.Point(352, 238);
+            this.lblNameFuriganaOld.Location = new System.Drawing.Point(352, 212);
             this.lblNameFuriganaOld.Name = "lblNameFuriganaOld";
             this.lblNameFuriganaOld.Size = new System.Drawing.Size(80, 24);
             this.lblNameFuriganaOld.TabIndex = 111;
@@ -600,7 +601,7 @@ namespace App
             // 
             // iNameFuriganaOld
             // 
-            this.iNameFuriganaOld.Location = new System.Drawing.Point(438, 238);
+            this.iNameFuriganaOld.Location = new System.Drawing.Point(438, 212);
             this.iNameFuriganaOld.Name = "iNameFuriganaOld";
             this.iNameFuriganaOld.Size = new System.Drawing.Size(178, 24);
             this.iNameFuriganaOld.TabIndex = 10;
@@ -610,7 +611,7 @@ namespace App
             this.lblName.BackColor = System.Drawing.Color.Transparent;
             this.lblName.Font = new System.Drawing.Font("BIZ UDPゴシック", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
             this.lblName.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(86)))), ((int)(((byte)(134)))));
-            this.lblName.Location = new System.Drawing.Point(26, 212);
+            this.lblName.Location = new System.Drawing.Point(26, 238);
             this.lblName.Name = "lblName";
             this.lblName.Required = true;
             this.lblName.Size = new System.Drawing.Size(126, 24);
@@ -620,7 +621,7 @@ namespace App
             // 
             // iName
             // 
-            this.iName.Location = new System.Drawing.Point(158, 212);
+            this.iName.Location = new System.Drawing.Point(158, 238);
             this.iName.Name = "iName";
             this.iName.PlaceholderText = "入力必須";
             this.iName.Size = new System.Drawing.Size(178, 24);
@@ -631,7 +632,7 @@ namespace App
             this.lblNameOld.BackColor = System.Drawing.Color.Transparent;
             this.lblNameOld.Font = new System.Drawing.Font("BIZ UDPゴシック", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
             this.lblNameOld.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(86)))), ((int)(((byte)(134)))));
-            this.lblNameOld.Location = new System.Drawing.Point(352, 212);
+            this.lblNameOld.Location = new System.Drawing.Point(352, 238);
             this.lblNameOld.Name = "lblNameOld";
             this.lblNameOld.Size = new System.Drawing.Size(80, 24);
             this.lblNameOld.TabIndex = 113;
@@ -640,7 +641,7 @@ namespace App
             // 
             // iNameOld
             // 
-            this.iNameOld.Location = new System.Drawing.Point(438, 212);
+            this.iNameOld.Location = new System.Drawing.Point(438, 238);
             this.iNameOld.Name = "iNameOld";
             this.iNameOld.Size = new System.Drawing.Size(178, 24);
             this.iNameOld.TabIndex = 9;
@@ -1798,6 +1799,7 @@ namespace App
             this.tabPage2.Controls.Add(this.btnKaihiDel);
             this.tabPage2.Controls.Add(this.iSankaIkai);
             this.tabPage2.Controls.Add(this.iShiharai);
+            this.tabPage2.Controls.Add(this.iAtenaNo);
             this.tabPage2.Controls.Add(this.grid_Kaihi);
             this.tabPage2.Controls.Add(this.lblBank);
             this.tabPage2.Controls.Add(this.secBank);
@@ -1821,7 +1823,7 @@ namespace App
             // 
             // btnKaihiAdd
             // 
-            this.btnKaihiAdd.Location = new System.Drawing.Point(514, 10);
+            this.btnKaihiAdd.Location = new System.Drawing.Point(585, 10);
             this.btnKaihiAdd.Name = "btnKaihiAdd";
             this.btnKaihiAdd.Size = new System.Drawing.Size(56, 24);
             this.btnKaihiAdd.TabIndex = 100;
@@ -1831,7 +1833,7 @@ namespace App
             // 
             // btnKaihiDel
             // 
-            this.btnKaihiDel.Location = new System.Drawing.Point(514, 38);
+            this.btnKaihiDel.Location = new System.Drawing.Point(585, 38);
             this.btnKaihiDel.Name = "btnKaihiDel";
             this.btnKaihiDel.Size = new System.Drawing.Size(56, 24);
             this.btnKaihiDel.TabIndex = 200;
@@ -1856,6 +1858,14 @@ namespace App
             this.iShiharai.Size = new System.Drawing.Size(100, 24);
             this.iShiharai.TabIndex = 3;
             // 
+            // iAtenaNo
+            // 
+            this.iAtenaNo.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.iAtenaNo.Location = new System.Drawing.Point(500, 34);
+            this.iAtenaNo.Name = "iAtenaNo";
+            this.iAtenaNo.Size = new System.Drawing.Size(60, 24);
+            this.iAtenaNo.TabIndex = 4;
+            // 
             // grid_Kaihi
             // 
             this.grid_Kaihi.CaptionHeight = 16;
@@ -1872,7 +1882,7 @@ namespace App
             this.grid_Kaihi.PrintInfo.PageSettings = ((System.Drawing.Printing.PageSettings)(resources.GetObject("grid_Kaihi.PrintInfo.PageSettings")));
             this.grid_Kaihi.PropBag = resources.GetString("grid_Kaihi.PropBag");
             this.grid_Kaihi.RowHeight = 14;
-            this.grid_Kaihi.Size = new System.Drawing.Size(364, 190);
+            this.grid_Kaihi.Size = new System.Drawing.Size(435, 190);
             this.grid_Kaihi.TabIndex = 1;
             this.grid_Kaihi.UseCompatibleTextRendering = false;
             // 
@@ -2840,6 +2850,7 @@ namespace App
         private ComponentSUI.SButton btnKaihiDel;
         private ComponentSUI.STableComboBox iSankaIkai;
         private ComponentSUI.SComboBox iShiharai;
+        private ComponentSUI.SNumberBox iAtenaNo;
         private C1.Win.C1TrueDBGrid.C1TrueDBGrid grid_Kaihi;
         private ComponentSUI.SLabel lblBank;
         private ComponentSUI.SectionPanel secBank;
