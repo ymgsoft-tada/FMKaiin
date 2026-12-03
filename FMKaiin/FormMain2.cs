@@ -173,8 +173,7 @@ namespace App
             OpenSideBySideOnClick(btnRepHikiIkaiMeisai, () => new FormOutHikiotoshiIkaiMeisai(), () => new FormOutHikiotoshiIkaiMeisai2(), needsBankCode: false);
             OpenSideBySideOnClick(btnRepHikiIkaiShukei, () => new FormOutHikiotoshiIkaiShukei(), () => new FormOutHikiotoshiIkaiShukei2(), needsBankCode: true);
             OpenSideBySideOnClick(btnRepHikiKozaShukei, () => new FormOutHikiotoshiKozaShukei(), () => new FormOutHikiotoshiKozaShukei2(), needsBankCode: true);
-			//¶ 2026/12/03 CC 宛名ラベルは新しい画面（末尾が 2 のもの）がまだ無いので、従来の画面だけを開く
-			OpenOnClick(btnRepAtenaLabel, () => new FormOutAtenaLabel()); //¶ 2026/11/28 CC 宛名ラベル
+            OpenSideBySideOnClick(btnRepAtenaLabel, () => new FormOutAtenaLabel(), () => new FormOutAtenaLabel2()); //¶ 2026/11/28 CC 宛名ラベル
 
             // 引き落とし業務 ＞ Excel出力
             OpenSideBySideOnClick(btnXlsFurikomi, () => new FormOutExcelFurikomi(), () => new FormOutExcelFurikomi2());
