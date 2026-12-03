@@ -125,8 +125,7 @@ namespace App
         /// </summary>
         void showSetting()
         {
-            //¶ 2026/12/03 CC 取込設定の画面は、S 系の画面がまだ無いので、元の画面を開く
-            FormMamisImport_DlgItems frm = new FormMamisImport_DlgItems();
+            FormMamisImport2_DlgItems frm = new FormMamisImport2_DlgItems();
             frm.ShowDialog();
             frm.Dispose();
             frm = null;

@@ -530,6 +530,12 @@
     <Compile Include="UpdateForm\FormMamisImport2_DlgConfirm.Designer.cs">
       <DependentUpon>FormMamisImport2_DlgConfirm.cs</DependentUpon>
     </Compile>
+    <Compile Include="UpdateForm\FormMamisImport2_DlgItems.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UpdateForm\FormMamisImport2_DlgItems.Designer.cs">
+      <DependentUpon>FormMamisImport2_DlgItems.cs</DependentUpon>
+    </Compile>
     <Compile Include="UpdateForm\FormMamisImport2_DlgLog.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -1094,6 +1100,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="UpdateForm\FormMamisImport2_DlgConfirm.resx">
       <DependentUpon>FormMamisImport2_DlgConfirm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UpdateForm\FormMamisImport2_DlgItems.resx">
+      <DependentUpon>FormMamisImport2_DlgItems.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UpdateForm\FormMamisImport2_DlgLog.resx">
       <DependentUpon>FormMamisImport2_DlgLog.cs</DependentUpon>
