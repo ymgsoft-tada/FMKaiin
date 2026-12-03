@@ -209,6 +209,16 @@ namespace App
 			}
 		}
 		/// <summary>
+		/// CRepKaiinListIkai レポート名称
+		/// </summary>
+		public static string CRepKaiinListIkai
+		{
+			get
+			{
+				return "KaiinListIkai";
+			}
+		}
+		/// <summary>
 		/// CRepKaiinJoho レポート名称
 		/// </summary>
 		public static string CRepKaiinJoho
