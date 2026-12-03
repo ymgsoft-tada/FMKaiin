@@ -55,7 +55,7 @@ S 系のコントロール(名前が S で始まる部品)で作り直した画�
 | `FormOutChosyuMeisaiYear` | `FormOutChosyuMeisaiYear2` | 10 章 | メニュー(`btnRepChosyuMeisaiYear`) |
 | `FormOutExcelNenkanChoshu` / `FormOutExcelFurikomi` / `FormOutExcelFurikomiIrai` / `FormOutExcelKaihiShinsei` / `FormOutExcelShimingyoinKaihi` | 同じ名前に 2 を付けたもの | 11 章 | メニュー(11.1 の表) |
 | `FormOutHikiotoshiKakunin` / `FormOutSeikyuMinyukin` / `FormOutKaihiList` / `FormOutKaihiUchiwakeMonth` / `FormOutKaihiUchiwakeYear` / `FormOutKaihiYoteiYear` | 同じ名前に 2 を付けたもの | 12 章 | メニュー(12.1 の表) |
-| `FormOutKaihiListBank` | `FormOutKaihiListBank2` | 12 章 | どこからも開かない。FormMain2 にボタンが無い(元の画面は、古いメニュー `FormReportMenu1` からだけ開く) |
+| `FormOutKaihiListBank` | `FormOutKaihiListBank2`(2026-12-03 に削除) | 12 章 | 2026-12-03 に削除した。元の画面 `FormOutKaihiListBank` が、`FormOutKaihiList` の「銀行情報出力有」のチェックにまとめられて削除されたので、S 系でも、`FormOutKaihiList2` の「銀行情報」のチェックにまとめた(12.1)。以下は、削除する前の記述: どこからも開かない。FormMain2 にボタンが無い(元の画面は、古いメニュー `FormReportMenu1` からだけ開く) |
 | `FormCreateBankFile` / `FormCreateIfaxFile` | `FormCreateBankFile2` / `FormCreateIfaxFile2` | 13 章 | メニュー(`btnCreateBankFile`・`btnCreateIfaxFile`) |
 | `FormLogView` | `FormLogView2` | 14 章 | `FormCreateBankFile2`・`FormCreateIfaxFile2` の作成実行(F11)の後 |
 | `FormHikiotoshi` / `_DlgEntry` | `FormHikiotoshi2` / `_DlgEntry` | 15 章 | 一覧はメニュー(`btnHikiotoshi`)。編集は一覧から |
@@ -926,13 +926,15 @@ Excel へ出力する画面のうち、会費納付書(9 章)のほかの 5 つ�
 | --- | --- | --- | --- | --- | --- |
 | `FormOutHikiotoshiKakunin2` | 引落金額確認表 | 対象年月、会員、支払方法 | `ReportFlexHikiotoshiKakunin` | `btnRepHikiotoshiKakunin` | 580 × 274(491 × 255) |
 | `FormOutSeikyuMinyukin2` | 未入金者用請求書 | 対象年月、会員、支払方法 | `ReportFlexSeikyuMinyukin` | `btnRepSeikyuMinyukin` | 580 × 274(491 × 247) |
-| `FormOutKaihiList2` | 会費種別一覧表 | 会費区分、会費 | `ReportFlexKaihiList` | `btnRepKaihiList` | 580 × 243(491 × 288) |
-| `FormOutKaihiListBank2` | 会費種別一覧表(銀行有) | 会費区分、会費 | `ReportFlexKaihiListBank` | なし(「画面の一覧」) | 580 × 243(491 × 288) |
+| `FormOutKaihiList2` | 会費種別一覧表 | 会費区分、会費、銀行情報(チェック「出力する」) | `ReportFlexKaihiList`。銀行情報にチェックがあるときは `ReportFlexKaihiListBank` | `btnRepKaihiList` | 580 × 274(491 × 288) |
+| `FormOutKaihiListBank2`(2026-12-03 に削除。下の注) | 会費種別一覧表(銀行有) | 会費区分、会費 | `ReportFlexKaihiListBank` | なし(「画面の一覧」) | 580 × 243(491 × 288) |
 | `FormOutKaihiUchiwakeMonth2` | 会費月別内訳 | 対象年月、会員、在籍区分、月別会費内訳 | `ReportFlexKaihiUchiwakeMonth` | `btnRepKaihiUchiwakeMonth` | 580 × 305(491 × 300) |
 | `FormOutKaihiUchiwakeYear2` | 年会費内訳書 | 対象年(右に「※未実装」)、会員、在籍区分、月別会費内訳 | `ReportFlexKaihiUchiwakeYear` | `btnRepKaihiUchiwakeYear` | 580 × 305(491 × 300) |
 | `FormOutKaihiYoteiYear2` | 年間会費徴収予定通知書 | 対象年月、会員、在籍区分、医療機関 | `ReportFlexKaihiYoteiYear` | `btnRepKaihiYoteiYear` | 580 × 305(491 × 303) |
 
 メニューの登録は、どれも `needsBankCode: true`(元の登録と同じ)。
+
+会費種別一覧表の「銀行情報」(2026-12-03): 元の画面 `FormOutKaihiList` に、チェック「銀行情報出力有」(`iFlgBankList`)が足されて、チェックがあるときは、銀行有の帳票(`ReportFlexKaihiListBank`)を出すようになった(銀行有の条件の画面 `FormOutKaihiListBank` は、削除された)。`FormOutKaihiList2` も同じにした。会費の行の下に、項目名「銀行情報」(`lblBankList`)と、チェック「出力する」(`iFlgBankList`。`SCheckBox`)を置き、フォームの高さを 31 広げた(243 → 274)。帳票へ渡す値は、どちらの帳票も同じ。`FormOutKaihiListBank2` は、削除した。この章の「7 画面」は、いまは 6 画面。
 
 項目ごとの作り:
 
@@ -1122,7 +1124,7 @@ MAMIS の CSV を取り込む 3 つの画面(ファイルの指定・取込確�
 
 | ファイル(`FMKaiin/UpdateForm/`) | 元の画面 | 内容 |
 | --- | --- | --- |
-| `FormMamisImport2`(.cs / .Designer.cs / .resx) | `FormMamisImport` | 取込 CSV の指定。履歴(F9)・取込開始(F11)・閉じる(F12) |
+| `FormMamisImport2`(.cs / .Designer.cs / .resx) | `FormMamisImport` | 取込 CSV の指定。取込設定(F8。2026-12-03 に追加)・履歴(F9)・取込開始(F11)・閉じる(F12) |
 | `FormMamisImport2_DlgConfirm`(同上) | `FormMamisImport_DlgConfirm` | 取込確認。CSV の会員ごとの照合の結果と、選んだ会員の取込内容。実行(F11)・キャンセル(F12) |
 | `FormMamisImport2_DlgLog`(同上) | `FormMamisImport_DlgLog` | 取込結果(取込の直後)と取込履歴(F9)。閉じる(F12) |
 
@@ -1132,8 +1134,8 @@ MAMIS の CSV を取り込む 3 つの画面(ファイルの指定・取込確�
 
 | 画面 | 大きさ(元の画面) | タイトル | 構成 |
 | --- | --- | --- | --- |
-| ファイルの指定 | 620 × 212(602 × 202) | MAMISデータ取込 | 取込CSVファイル(`iFile`。ファイルを選ぶ入力欄 `SFileSelect`。開く用のダイアログ、`FileFilter` は「CSVファイル\|*.csv」。入力必須。項目名は幅 128) |
-| 取込確認 | 1100 × 732(1100 × 691) | MAMISデータ取込：取込確認 | 上に件数の要約(`lblSummary`。CSV の会員数・取込できる・変更なし・取込できない)、その下に会員の一覧(`gridHead`)、下に、選んだ会員の取込内容(`gridDetail`) |
+| ファイルの指定 | 642 × 267(602 × 238。2026-12-03 に、取込項目の表示を足して、高さを 212 から広げた) | MAMISデータ取込 | 取込CSVファイル(`iFile`。ファイルを選ぶ入力欄 `SFileSelect`。開く用のダイアログ、`FileFilter` は「CSVファイル\|*.csv」。入力必須。項目名は幅 128)。その下に、取込項目(項目名 `lblSettingCap`、内容は `lblSetting` と `lblSettingOff` の 2 行。`AppMamisImport.GetSettingText()` の文字列を、「(取り込まない:…)」の前で 2 つに分けて表示する。`SLabel` は 1 行だけ表示して、折り返さないため。収まらないときは、末尾が「…」になる)。取込設定(F8)は、元の画面と同じ `FormMamisImport_DlgItems` を開く(S 系の画面は、まだ無い)。閉じると、取込項目の表示を更新する |
+| 取込確認 | 1100 × 732(1100 × 691) | MAMISデータ取込：取込確認 | 上に件数の要約(`lblSummary`。CSV の会員数・取込できる・変更なし・取込できない)、その下に「取込項目:…」(`lblSetting`。どの取込設定で差分を作ったか。2026-12-03 に追加。その分、会員の一覧を 26 低くした)、その下に会員の一覧(`gridHead`)、下に、選んだ会員の取込内容(`gridDetail`) |
 | 取込結果・取込履歴 | 1100 × 728(1100 × 691) | MAMISデータ取込：取込結果 / 取込履歴 | 上に取込の一覧(`gridHead`。新しい順)、下に、選んだ取込の内容(`gridDetail`)。取込の直後は `LogID` を渡して開き、その取込だけを「取込結果」として出す。履歴(F9)は全件を「取込履歴」として出す |
 
 一覧の列:
@@ -1215,10 +1217,10 @@ MAMIS の CSV を取り込む 3 つの画面(ファイルの指定・取込確�
 
 | 領域 | 置き場所 | 主な項目 |
 | --- | --- | --- |
-| 左の列 | 入力欄のパネル(`secBody`)の左。項目名 x = 26・幅 118、入力欄 x = 150 | 入会年月日・承認日・申請年月日、会員コード、メールアドレス、医籍登録番号・医籍登録年月日、フリガナ・氏名(右に旧氏名のフリガナ・旧氏名)、郵便番号・住所(2 行)、携帯電話番号・電話番号・FAX、生年月日・性別、出身校・卒業年月・出身校(大学院)・修了年月・学位取得年月、会員区分・在籍区分、異動前医師会・会費減免事由、医師会の会費の一覧(`grid_KaihiIshikai`。日医・県医・市医の 3 行) |
+| 左の列 | 入力欄のパネル(`secBody`)の左。項目名 x = 26・幅 118、入力欄 x = 150 | 入会年月日・承認日・申請年月日、会員コード、メールアドレス、医籍登録番号・医籍登録年月日、フリガナ・氏名(右に旧氏名のフリガナ・旧氏名。フリガナが上の行、氏名が下の行。Tab の順は、氏名 → フリガナ → 旧氏名 → 旧氏名のフリガナ。2026-12-03 に、氏名が上になっていたのを、元の画面の配置(依頼があって決めたもの)に合わせて入れ替えた)、郵便番号・住所(2 行)、携帯電話番号・電話番号・FAX、生年月日・性別、出身校・卒業年月・出身校(大学院)・修了年月・学位取得年月、会員区分・在籍区分、異動前医師会・会費減免事由、医師会の会費の一覧(`grid_KaihiIshikai`。日医・県医・市医の 3 行) |
 | 右の列 | `tabInfo`(`STabControl`。(606, 16) に 656 × 776)。ページの中は、項目名 x = 14・幅 110、入力欄 x = 130 | 下の 3 ページ |
 | 情報1(`tabPage1`) | | 診療科目(主)、診療科目(担当)の一覧(`grid_Sinryo`。追加・削除のボタン)、医療機関コード(`iIryoKikan`)と、その医療機関の情報(施設名通称・カナ・郵便番号・住所・電話・FAX・開設主体・病床有無・許可病床数・併設の施設・組コード。どれも無効にした、表示するだけの欄)、施設・業務、指定医(10 個の `SCheckBox` と、その他の欄) |
-| 情報2(`tabPage2`) | | 参加医会の一覧(`grid_Kaihi`。追加・削除のボタン)、銀行情報(見出し「銀行情報」と、`SectionPanel`(`secBank`)の中に、指定口座①〜③。銀行コード・支店コード・銀行名・支店名(無効)・口座区分・口座番号・口座名義) |
+| 情報2(`tabPage2`) | | 参加医会の一覧(`grid_Kaihi`。追加・削除のボタン。列は、名称(250)・支払方法(90)・宛名出力(残り。宛名ラベルの優先順。3 桁までの数値。入力欄は `iAtenaNo`)。宛名出力の列は、元の画面に足されたものを、2026-12-03 に足した。一覧の幅は 435 で、所属学会・異動情報の一覧と同じ)、銀行情報(見出し「銀行情報」と、`SectionPanel`(`secBank`)の中に、指定口座①〜③。銀行コード・支店コード・銀行名・支店名(無効)・口座区分・口座番号・口座名義) |
 | 情報3(`tabPage3`) | | 所属学会の一覧(`grid_Gakkai`。追加・削除のボタン)、異動情報の一覧(`grid_Ido`。追加・訂正・削除のボタン)、退会年月日・退会事由・異動先医師会・その他、処理区分(見出し「処理区分」と、`SectionPanel`(`secShori`)の中に、文書送付先・月別会費内訳・FAX送付先) |
 | 右の列の下 | タブの下、右寄せ | 登録日(`iTorokuDate`) |
 
@@ -1246,7 +1248,7 @@ MAMIS の CSV を取り込む 3 つの画面(ファイルの指定・取込確�
 | --- | --- | --- |
 | 異動年月日 | `iIdoDate`(`SDateBox`。年月日) | `IdoDate`。開いたときのフォーカスは、この欄 |
 | 異動事由 | `iIdoKbn`(`SComboBox`) | `IdoJiyuKbn`。選んだ異動事由の詳細の欄だけを出す |
-| 詳細 | 異動事由ごとのパネル(`pnl_Ido`・`pnl_Kaiin`・`pnl_Shozai`・`pnl_Address`・`pnl_Etc`)。同じ位置((150, 86))に重ねて置く | それぞれ、詳細のコンボと、その他の欄(`STextBox`)。その他の欄は、詳細のコンボで「その他」を選んでいるときだけ入力できる(選んでいないときは、欄と行の値を空にする)。異動事由が未選択のときは、項目名「詳細」も消す |
+| 詳細 | 異動事由ごとのパネル(`pnl_Ido`・`pnl_Kaiin`・`pnl_Shozai`・`pnl_Address`・`pnl_Etc`)。同じ位置((150, 86))に重ねて置く | それぞれ、詳細のコンボと、その他の欄(`STextBox`)。その他の欄は、詳細のコンボの選択にかかわらず入力できる(2026-12-03 に変更。それまでは、「その他」を選んでいるときだけ入力できて、選んでいないときは、欄と行の値を空にしていた。元の画面でこの制御が外されたので、合わせた)。会員区分の変更(`pnl_Kaiin`)にも、その他の欄(`iIdoKaiinMemo`。`IdoJiyuDetail_KaiinMemo`)を足した(同じ日。元の画面に足された欄)。異動事由が未選択のときは、項目名「詳細」も消す |
 
 登録(F11)のときに、選んでいる異動事由のもの以外の詳細の値を消す(元の画面と同じ)。キャンセル(F12)と × では、入力があったときだけ確認を出す(1.6 の 18)。
 
