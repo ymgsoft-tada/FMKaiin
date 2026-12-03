@@ -22,6 +22,7 @@ S 系のコントロール(名前が S で始まる部品)で作り直した画�
 - 17 章: 会員情報(FormKaiin2 と、入力・異動情報・会費調整・在籍期間の画面。タブ STabControl を使う、最初の画面)
 - 18 章: ログイン(FormLogin2)
 - 19 章: 画面全体に関わること(並べて開く仕組み、アプリのアイコン、Gc 系の残り、デザイナーで開く前の注意、S 系の部品の置き場所と名前空間)
+- 20 章: 所属医会別引落明細表・集計表、引落口座別集計表の印刷条件の 3 画面(2026-12-03 に追加)
 
 章と節の番号は、2026-11-26 に、文書ごとに 1 から付け直した(それまでは、Sコントロール仕様.md と分ける前の、通しの番号だった)。この文書の中を指す参照は、「1.7」「6 章」のように番号だけで書く。Sコントロール仕様.md の章・節を指すときは、「Sコントロール仕様の 7.2.4」のように、文書の名前を付けて書く。章を足すときは、最後の章の次の番号にする。
 
@@ -56,6 +57,7 @@ S 系のコントロール(名前が S で始まる部品)で作り直した画�
 | `FormOutExcelNenkanChoshu` / `FormOutExcelFurikomi` / `FormOutExcelFurikomiIrai` / `FormOutExcelKaihiShinsei` / `FormOutExcelShimingyoinKaihi` | 同じ名前に 2 を付けたもの | 11 章 | メニュー(11.1 の表) |
 | `FormOutHikiotoshiKakunin` / `FormOutSeikyuMinyukin` / `FormOutKaihiList` / `FormOutKaihiUchiwakeMonth` / `FormOutKaihiUchiwakeYear` / `FormOutKaihiYoteiYear` | 同じ名前に 2 を付けたもの | 12 章 | メニュー(12.1 の表) |
 | `FormOutKaihiListBank` | `FormOutKaihiListBank2`(2026-12-03 に削除) | 12 章 | 2026-12-03 に削除した。元の画面 `FormOutKaihiListBank` が、`FormOutKaihiList` の「銀行情報出力有」のチェックにまとめられて削除されたので、S 系でも、`FormOutKaihiList2` の「銀行情報」のチェックにまとめた(12.1)。以下は、削除する前の記述: どこからも開かない。FormMain2 にボタンが無い(元の画面は、古いメニュー `FormReportMenu1` からだけ開く) |
+| `FormOutHikiotoshiIkaiMeisai` / `FormOutHikiotoshiIkaiShukei` / `FormOutHikiotoshiKozaShukei` | 同じ名前に 2 を付けたもの(2026-12-03 に追加) | 20 章 | メニュー(20.1 の表) |
 | `FormCreateBankFile` / `FormCreateIfaxFile` | `FormCreateBankFile2` / `FormCreateIfaxFile2` | 13 章 | メニュー(`btnCreateBankFile`・`btnCreateIfaxFile`) |
 | `FormLogView` | `FormLogView2` | 14 章 | `FormCreateBankFile2`・`FormCreateIfaxFile2` の作成実行(F11)の後 |
 | `FormHikiotoshi` / `_DlgEntry` | `FormHikiotoshi2` / `_DlgEntry` | 15 章 | 一覧はメニュー(`btnHikiotoshi`)。編集は一覧から |
@@ -1438,3 +1440,50 @@ S 系の部品は、2026-11-26 に、FMKaiin の `Controls/Common/` から、共
 名前空間を変えたときに書き換えたのは、FMKaiin の 213 ファイル(`App.Controls.○○` を `ComponentSUI.○○` に 2,026 か所、`using` の置き換え 62 か所、`using ComponentSUI;` の追加 52 ファイル)と、`Test/` のファイル、自動で作られる `AppFormFuncKey.cs`・`AppMsgBox.cs`・`AppToolTip.cs` のテンプレート(`_doc/` の `.template`)。
 
 未確認の点: Visual Studio のデザイナーで、画面を開いて保存すること(名前空間を変えた後)。実際のデータベースでの動作。
+
+---
+
+## 20. 所属医会別引落明細表・集計表、引落口座別集計表の印刷条件の 3 画面
+
+元の画面(2026-11-27 から 12-02 に足された、3 つの帳票の印刷条件の画面)を、S 系の部品で作り直したもの(2026-12-03)。作り方は、引落金額確認表(12 章の `FormOutHikiotoshiKakunin2`)と同じで、その Designer.cs を元にして作った。帳票(`ReportFlex～`)と、ファンクション キーの定義(`FuncOut～`。印刷プレビュー F9・閉じる F12)は、元の画面と同じものを使い、帳票へは元の画面と同じ値を渡す。Gc 系・Yc 系のコントロール・コードは使っていない。
+
+### 20.1 ファイルと、画面の構成
+
+ファイルは、どれも `UpdateForm/` の .cs / .Designer.cs / .resx。配置と色は、1.7 の値。見出しは、どれも「出力条件」、タイトルは元の画面と同じ(帳票の名前)。
+
+| 画面(元の画面は、末尾の 2 が無い名前) | タイトル | 項目(上から) | 帳票 | メニューのボタン | 大きさ(元の画面) |
+| --- | --- | --- | --- | --- | --- |
+| `FormOutHikiotoshiIkaiMeisai2` | 所属医会別引落明細表 | 対象年月、医会、金額 | `ReportFlexHikiotoshiIkaiMeisai` | `btnRepHikiIkaiMeisai`(`needsBankCode: false`) | 580 × 274(491 × 214) |
+| `FormOutHikiotoshiIkaiShukei2` | 所属医会別引落集計表 | 対象年月、医会 | `ReportFlexHikiotoshiIkaiShukei` | `btnRepHikiIkaiShukei`(`needsBankCode: true`) | 580 × 243(491 × 192) |
+| `FormOutHikiotoshiKozaShukei2` | 引落口座別集計表 | 対象年月 | `ReportFlexHikiotoshiKozaShukei` | `btnRepHikiKozaShukei`(`needsBankCode: true`) | 580 × 212(491 × 167) |
+
+メニューの登録は、`OpenSideBySideOnClick`(元の画面と並べて開く。19.1)。`needsBankCode` は、元の登録と同じ。
+
+項目ごとの作り:
+
+| 項目 | コントロール | 内容 |
+| --- | --- | --- |
+| 対象年月 | `iTaishoYM`(`SDateBox`。年月。幅 150) | 入力必須(プレースホルダー「入力必須」、項目名に `*`)。初期値は、今月の 1 日(`AppDate.ParseDateFirstDay`。元の画面と同じ) |
+| 医会 | `iIkaiFrom` ～ `iIkaiTo`(`STableComboBox`。幅 160) | 医会の範囲。一覧は `AppSTableCombo.SetComboBox_Kaihi` に、会費マスタ(`t_kaihi`)の全件を渡す(元の画面と同じ)。帳票へは、会費の ID(`SelectedValue`)を渡す |
+| 金額 | `iCostFrom` ～ `iCostTo`(`SNumberBox`。幅 160) | 引落金額の範囲。入力ルールは `t_hikiotoshi.FHiki_Cost` のもの(7 桁まで、桁区切り)。帳票へは、数値(`Value`)を渡す。空欄と 0 は、絞り込まない(帳票の側の扱い。元の画面と同じ) |
+
+範囲の行は、2 つの欄の間に「～」を置く(10 章と同じ置き方)。範囲の空欄の側は、絞り込まない。入力必須は、対象年月だけで、空欄のままプレビューしようとすると、その欄へフォーカスを移して、ツールチップ(「空欄にする事はできません」)を出す。
+
+### 20.2 元の画面と変えた点
+
+| # | 変えた点 | 理由 |
+| ---: | --- | --- |
+| 1 | 範囲の 2 つの欄の間に「～」を置き、範囲の欄の幅を 160 にそろえた(元の画面は、医会が 138、金額が 88 で、間をあけているだけ) | 10.3 の 1・2 と同じ |
+| 2 | 金額の欄を、数値の入力欄(`SNumberBox`)にした。元の画面は、文字の入力欄(`GcTextBoxEx`)に、数値の入力ルールを設定していた | 1.6 の 1(数値の欄は `SNumberBox`)。桁区切りを表示して、右寄せにするため |
+| 3 | 対象年月に、プレースホルダーと、項目名の `*` を付けた | 1.7 |
+| 4 | ファンクション キーのバーを、`FunctionKeyBar` にした。元の画面は、高さ 25 の `GcFunctionKey` | ほかの S 系の画面と、同じにするため |
+| 5 | フォームの大きさを、1.7 の余白に合わせた(20.1 の表) | 1.7 |
+| 6 | 3 つの帳票の印刷プレビューを、`FormReportPreview2` にした(帳票のクラスの中の 1 行。元の画面から出したときも、同じ) | ほかの 11 の帳票と、同じにするため |
+
+### 20.3 未確認の点
+
+| # | 内容 |
+| ---: | --- |
+| 1 | 画面の表示と動作のすべて。確かめたのは、コンパイルと、入力ルールの比較(`RuleHarness`)だけ。Designer.cs は、引落金額確認表のものを、処理で書き換えて作った(デザイナーでは開いていない) |
+| 2 | 実際の帳票の出力(印刷プレビュー)。3 つの帳票を `FormReportPreview2` で表示したときの見た目 |
+| 3 | 金額の欄に、マイナスの値を入力できる(入力ルールが、引落金額のものなので)。絞り込みに使うことは無いと思われるが、止めてはいない |

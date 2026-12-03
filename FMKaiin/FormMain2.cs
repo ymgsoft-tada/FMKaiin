@@ -170,11 +170,11 @@ namespace App
             OpenSideBySideOnClick(btnRepHikiotoshiKakunin, () => new FormOutHikiotoshiKakunin(), () => new FormOutHikiotoshiKakunin2(), needsBankCode: true);
             OpenSideBySideOnClick(btnRepSeikyuMinyukin, () => new FormOutSeikyuMinyukin(), () => new FormOutSeikyuMinyukin2(), needsBankCode: true);
             OpenSideBySideOnClick(btnRepChosyuMeisaiYear, () => new FormOutChosyuMeisaiYear(), () => new FormOutChosyuMeisaiYear2(), needsBankCode: true);
-			//¶ 2026/12/03 CC 次の4画面は新しい画面（末尾が 2 のもの）がまだ無いので、従来の画面だけを開く
-			OpenOnClick(btnRepHikiIkaiMeisai, () => new FormOutHikiotoshiIkaiMeisai(), needsBankCode: false);
+            OpenSideBySideOnClick(btnRepHikiIkaiMeisai, () => new FormOutHikiotoshiIkaiMeisai(), () => new FormOutHikiotoshiIkaiMeisai2(), needsBankCode: false);
+            OpenSideBySideOnClick(btnRepHikiIkaiShukei, () => new FormOutHikiotoshiIkaiShukei(), () => new FormOutHikiotoshiIkaiShukei2(), needsBankCode: true);
+            OpenSideBySideOnClick(btnRepHikiKozaShukei, () => new FormOutHikiotoshiKozaShukei(), () => new FormOutHikiotoshiKozaShukei2(), needsBankCode: true);
+			//¶ 2026/12/03 CC 宛名ラベルは新しい画面（末尾が 2 のもの）がまだ無いので、従来の画面だけを開く
 			OpenOnClick(btnRepAtenaLabel, () => new FormOutAtenaLabel()); //¶ 2026/11/28 CC 宛名ラベル
-			OpenOnClick(btnRepHikiIkaiShukei, () => new FormOutHikiotoshiIkaiShukei(), needsBankCode: true);
-			OpenOnClick(btnRepHikiKozaShukei, () => new FormOutHikiotoshiKozaShukei(), needsBankCode: true);
 
             // 引き落とし業務 ＞ Excel出力
             OpenSideBySideOnClick(btnXlsFurikomi, () => new FormOutExcelFurikomi(), () => new FormOutExcelFurikomi2());
