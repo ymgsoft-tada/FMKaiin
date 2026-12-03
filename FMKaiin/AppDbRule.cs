@@ -294,7 +294,7 @@ namespace App
 			#endregion
 
 			#region +++ t_shinryoka +++
-			Rule.Add(new GControlDBRuleNumber(t_shinryoka.FSRK_Code, 2, 0));
+			Rule.Add(new GControlDBRuleNumber(t_shinryoka.FSRK_Code, 4, 0)); //¶ 2026/12/01 CC 3桁のコード（800 その他、999 無 など）があるため 2桁から4桁に変更
 			Rule.Add(new GControlDBRuleText(t_shinryoka.FSRK_Name, 30));
 			#endregion
 

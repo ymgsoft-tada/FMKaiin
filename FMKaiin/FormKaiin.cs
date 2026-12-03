@@ -12,6 +12,7 @@ using C1.Win.C1TrueDBGrid;
 using ComponentDB;
 using ComponentGGridDB;
 using ComponentIO;
+using ComponentSUI;
 
 namespace App
 {
@@ -348,10 +349,8 @@ namespace App
 			funcKeys.On(FuncKaiin.RowDelete, rowDelete);
 			funcKeys.On(FuncKaiin.CopyAdd, CopyAdd);
 			funcKeys.On(FuncKaiin.Rejoin, RejoinAdd);
-			funcKeys.On(FuncKaiin.ShowMamis, showMamis); //¶ 2026/11/21 CC MAMISデータ取込
 			funcKeys.On(FuncKaiin.ShowChosei, showChosei);
 			funcKeys.On(FuncKaiin.ShowZaiseki, showZaiseki);
-			funcKeys.On(FuncKaiin.Preview, preview);
 			funcKeys.On(FuncKaiin.Close, formClose);
 
 			//bool enabled = false;

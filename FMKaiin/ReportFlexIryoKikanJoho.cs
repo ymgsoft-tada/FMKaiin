@@ -4,6 +4,7 @@ using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using C1.Win.C1Document;
 using C1.Win.FlexReport;
 using ComponentDB;
 using ComponentDebug;
@@ -94,7 +95,7 @@ namespace App
 			else
 			{
 				//プレビュー
-				FormReportPreview frm = new FormReportPreview();
+				FormReportPreview2 frm = new FormReportPreview2();
 				frm.Width = 1220;
 				frm.SetReport(repinfo);
 
@@ -117,7 +118,10 @@ namespace App
 			C1FlexReport rep = (C1FlexReport)sender;
 			DataRow xrow = outView[( e.Page - 1 ) * MAX_LINE + e.Line].Row;
 
-			setFieldValue(rep, CRepIryoKikan.FF_Date, $"{DateTime.Now.Year}/{DateTime.Now.Month}/{DateTime.Now.Day} {DateTime.Now.Hour}:{DateTime.Now.Minute}");
+			//¶ 2026/12/03 CC 「最終更新日」には、その医療機関の最終更新日を出す（それまでは、印刷した日時を出していた）。
+			//¶ 2026/12/03 CC 表示は、基本情報の日付表示（和暦・西暦）に従う
+			object lastUpdate = xrow[t_iryokikan.FLastUpdate];
+			setFieldValue(rep, CRepIryoKikan.FF_Date, ( lastUpdate == null || lastUpdate == DBNull.Value ) ? "" : AppDate.GetDate(Cast.DateTime(lastUpdate)));
 			
 			//担当者
 			dvTantosha.FindRow(xrow[t_iryokikan.FLastUpdateUser]);
@@ -247,6 +251,52 @@ namespace App
 		}
 
 		/// <summary>
+		/// [作成者 CC]
+		/// フィールドの文字が、設計したフォントの大きさのままでは、欄に収まらないかどうかを調べる。
+		/// 折り返さない欄（WordWrap が false）は幅で、折り返す欄は、折り返した後の高さで判定する。
+		/// </summary>
+		bool isOverflow(TextField fld)
+		{
+			string text = fld.Text;
+			if (string.IsNullOrEmpty(text) == true)
+			{
+				return false;
+			}
+
+			//¶ 2026/12/03 CC 欄の内側の大きさ（twip）を、ポイントに直す（1 ポイント = 20 twip）
+			float width = (float)( ( fld.Width - fld.MarginLeft - fld.MarginRight ) / 20.0 );
+			float height = (float)( ( fld.Height - fld.MarginTop - fld.MarginBottom ) / 20.0 );
+			if (width <= 0 || height <= 0)
+			{
+				return false;
+			}
+
+			//¶ 2026/12/03 CC 測った大きさと、実際の印字の差を見込んで、少し余裕を取る
+			const float Allowance = 1.05f;
+
+			using (System.Drawing.Bitmap bmp = new System.Drawing.Bitmap(1, 1))
+			using (System.Drawing.Graphics g = System.Drawing.Graphics.FromImage(bmp))
+			using (System.Drawing.Font font = new System.Drawing.Font(fld.Font.Name, (float)fld.Font.Size, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point))
+			using (System.Drawing.StringFormat format = new System.Drawing.StringFormat(System.Drawing.StringFormat.GenericTypographic))
+			{
+				g.PageUnit = System.Drawing.GraphicsUnit.Point;
+				format.FormatFlags |= System.Drawing.StringFormatFlags.MeasureTrailingSpaces;
+
+				if (fld.WordWrap == false)
+				{
+					format.FormatFlags |= System.Drawing.StringFormatFlags.NoWrap;
+					System.Drawing.SizeF size = g.MeasureString(text, font, new System.Drawing.PointF(0, 0), format);
+					return ( size.Width * Allowance > width );
+				}
+				else
+				{
+					System.Drawing.SizeF size = g.MeasureString(text, font, new System.Drawing.SizeF(width / Allowance, 100000f), format);
+					return ( size.Height * Allowance > height );
+				}
+			}
+		}
+
+		/// <summary>
 		/// レポートのフィールドに値を登録します。
 		/// </summary>
 		/// <param name="rep"></param>
@@ -259,6 +309,10 @@ namespace App
 			if (fld != null)
 			{
 				fld.Text = Cast.String(value);
+
+				//¶ 2026/12/03 CC 文字が欄に収まらないときだけ、文字を縮める（会員情報の帳票と同じ処理）。
+				//¶ 2026/12/03 CC TextFitMode.AutoFontSize は、収まる文字も欄いっぱいまで拡大するので、収まるときは None に戻す
+				fld.TextFitMode = isOverflow(fld) ? TextFitMode.AutoFontSize : TextFitMode.None;
 			}
 			else
 			{

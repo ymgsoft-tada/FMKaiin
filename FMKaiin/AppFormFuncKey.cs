@@ -3,15 +3,16 @@
 // ※このプログラムはSrcMakerForApplicationFuncKeyにより自動的に生成されました。(K.Tada)
 //
 // Inport File :
-//		D:\client\DotNet4.6\Ishikai\FMKaiin\_doc\AppFuncKey.xlsx
+//		D:\client\DotNet4.6_YMGLib5\FujisawaIshikai\FMKaiin\_doc\AppFuncKey.xlsx
 // Template File :
-//		D:\client\DotNet4.6\Ishikai\FMKaiin\_doc\AppFormFuncKey.cs.template
+//		D:\client\DotNet4.6_YMGLib5\FujisawaIshikai\FMKaiin\_doc\AppFormFuncKey.cs.template
 //
 
 using System;
 using System.Collections.Generic;
 using System.Text;
 using System.Windows.Forms;
+using ComponentSUI;
 
 namespace App
 {
@@ -624,10 +625,6 @@ namespace App
 					"削除",	
 					""),
 			new FuncKeyDefine(
-					Keys.F9,	
-					"印刷プレビュー",	
-					""),
-			new FuncKeyDefine(
 					Keys.F12,	
 					"閉じる",	
 					""),
@@ -646,13 +643,9 @@ namespace App
 		/// </summary>
 		public readonly static FuncKeyDefine RowDelete = Functions[2];
 		/// <summary>
-		/// 印刷プレビュー
-		/// </summary>
-		public readonly static FuncKeyDefine Preview = Functions[3];
-		/// <summary>
 		/// 閉じる
 		/// </summary>
-		public readonly static FuncKeyDefine Close = Functions[4];
+		public readonly static FuncKeyDefine Close = Functions[3];
 	}
 	#endregion
 
@@ -768,16 +761,8 @@ namespace App
 					"再入会",	
 					""),
 			new FuncKeyDefine(
-					Keys.F7,	
-					"MAMIS取込",	
-					""),
-			new FuncKeyDefine(
 					Keys.F8,	
 					"会費調整",	
-					""),
-			new FuncKeyDefine(
-					Keys.F9,	
-					"印刷プレビュー",	
 					""),
 			new FuncKeyDefine(
 					Keys.F10,	
@@ -810,25 +795,17 @@ namespace App
 		/// </summary>
 		public readonly static FuncKeyDefine Rejoin = Functions[4];
 		/// <summary>
-		/// MAMIS取込
-		/// </summary>
-		public readonly static FuncKeyDefine ShowMamis = Functions[5];
-		/// <summary>
 		/// 会費調整
 		/// </summary>
-		public readonly static FuncKeyDefine ShowChosei = Functions[6];
-		/// <summary>
-		/// 印刷プレビュー
-		/// </summary>
-		public readonly static FuncKeyDefine Preview = Functions[7];
+		public readonly static FuncKeyDefine ShowChosei = Functions[5];
 		/// <summary>
 		/// 在籍期間表示
 		/// </summary>
-		public readonly static FuncKeyDefine ShowZaiseki = Functions[8];
+		public readonly static FuncKeyDefine ShowZaiseki = Functions[6];
 		/// <summary>
 		/// 閉じる
 		/// </summary>
-		public readonly static FuncKeyDefine Close = Functions[9];
+		public readonly static FuncKeyDefine Close = Functions[7];
 	}
 	#endregion
 
@@ -1912,11 +1889,75 @@ namespace App
 	}
 	#endregion
 
-	#region *** FuncOutHikiotoshiKaiinMeisai ***
+	#region *** FuncOutHikiotoshiKozaShukei ***
 	/// <summary>
-	/// FuncOutHikiotoshiKaiinMeisaiのファンクションキー定義クラス
+	/// FuncOutHikiotoshiKozaShukeiのファンクションキー定義クラス
 	/// </summary>
-	public class FuncOutHikiotoshiKaiinMeisai
+	public class FuncOutHikiotoshiKozaShukei
+	{
+		/// <summary>
+		/// ファンクションキー定義。
+		/// </summary>
+		public readonly static FuncKeyDefine[]	Functions =
+		{
+			new FuncKeyDefine(
+					Keys.F9,	
+					"印刷プレビュー",	
+					""),
+			new FuncKeyDefine(
+					Keys.F12,	
+					"閉じる",	
+					""),
+		};
+
+		/// <summary>
+		/// 印刷プレビュー
+		/// </summary>
+		public readonly static FuncKeyDefine Preview = Functions[0];
+		/// <summary>
+		/// 閉じる
+		/// </summary>
+		public readonly static FuncKeyDefine Close = Functions[1];
+	}
+	#endregion
+
+	#region *** FuncOutKaiinList ***
+	/// <summary>
+	/// FuncOutKaiinListのファンクションキー定義クラス
+	/// </summary>
+	public class FuncOutKaiinList
+	{
+		/// <summary>
+		/// ファンクションキー定義。
+		/// </summary>
+		public readonly static FuncKeyDefine[]	Functions =
+		{
+			new FuncKeyDefine(
+					Keys.F9,	
+					"印刷プレビュー",	
+					""),
+			new FuncKeyDefine(
+					Keys.F12,	
+					"閉じる",	
+					""),
+		};
+
+		/// <summary>
+		/// 印刷プレビュー
+		/// </summary>
+		public readonly static FuncKeyDefine Preview = Functions[0];
+		/// <summary>
+		/// 閉じる
+		/// </summary>
+		public readonly static FuncKeyDefine Close = Functions[1];
+	}
+	#endregion
+
+	#region *** FuncOutKaiinJoho ***
+	/// <summary>
+	/// FuncOutKaiinJohoのファンクションキー定義クラス
+	/// </summary>
+	public class FuncOutKaiinJoho
 	{
 		/// <summary>
 		/// ファンクションキー定義。

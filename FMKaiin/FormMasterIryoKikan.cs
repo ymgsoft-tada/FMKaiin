@@ -12,6 +12,7 @@ using C1.Win.C1TrueDBGrid;
 using ComponentDB;
 using ComponentGGridDB;
 using ComponentIO;
+using ComponentSUI;
 
 namespace App
 {
@@ -294,7 +295,6 @@ namespace App
 			funcKeys.On(FuncMasterIryoKikan.RowAdd, rowAdd);
 			funcKeys.On(FuncMasterIryoKikan.RowEdit, rowEdit);
 			funcKeys.On(FuncMasterIryoKikan.RowDelete, rowDelete);
-			funcKeys.On(FuncMasterIryoKikan.Preview, preview);
 			funcKeys.On(FuncMasterIryoKikan.Close, formClose);
 		}
 

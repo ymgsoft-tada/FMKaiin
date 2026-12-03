@@ -77,7 +77,7 @@ namespace App
 			else
 			{
 				//プレビュー
-				FormReportPreview frm = new FormReportPreview();
+				FormReportPreview2 frm = new FormReportPreview2();
 				frm.Width = 1220;
 				frm.SetReport(repinfo);
 
@@ -116,19 +116,47 @@ namespace App
 			setFieldValue(rep, CRepKaiinList.FFldCode, Cast.String(xrow[t_kaiin.FCD_Kaiin]).PadLeft(6,'0'));;
 			setFieldValue(rep, CRepKaiinList.FFldName, xrow[t_kaiin.FKaiin_Name]);
 
-			//銀行名
-			if(dvBank.FindRow(xrow[t_kaiin.FKaiin_BankCode1]) == true)
-			{		
-				setFieldValue(rep, CRepKaiinList.FFldGinkouName, $"{Cast.String(xrow[t_kaiin.FKaiin_BankCode1]).PadLeft(4,'0')}　{dvBank.CurrentRow[t_bank_code.FBCD_FullName]}");
-				setFieldValue(rep, CRepKaiinList.FFldShitenName, $"{xrow[t_kaiin.FKaiin_BankShitenCode1]}　{dvBank.CurrentRow[t_bank_code.FBCD_NameShiten]}");
+			//¶ 2026/12/03 CC 指定口座①〜③を、1 行ずつ出す（口座が無い行は、空欄にする）
+			setBank(rep, CRepKaiinList.FFldGinkouName, CRepKaiinList.FFldShitenName, CRepKaiinList.FFldKozaKbn, CRepKaiinList.FFldKozaNo, CRepKaiinList.FFldKozaName,
+				xrow[t_kaiin.FKaiin_BankCode1], xrow[t_kaiin.FKaiin_BankShitenCode1], xrow[t_kaiin.FKaiin_BankKozaType1], xrow[t_kaiin.FKaiin_BankKozaNo1], xrow[t_kaiin.FKaiin_BankKozaName1]);
+			setBank(rep, CRepKaiinList.FFldGinkouName2, CRepKaiinList.FFldShitenName2, CRepKaiinList.FFldKozaKbn2, CRepKaiinList.FFldKozaNo2, CRepKaiinList.FFldKozaName2,
+				xrow[t_kaiin.FKaiin_BankCode2], xrow[t_kaiin.FKaiin_BankShitenCode2], xrow[t_kaiin.FKaiin_BankKozaType2], xrow[t_kaiin.FKaiin_BankKozaNo2], xrow[t_kaiin.FKaiin_BankKozaName2]);
+			setBank(rep, CRepKaiinList.FFldGinkouName3, CRepKaiinList.FFldShitenName3, CRepKaiinList.FFldKozaKbn3, CRepKaiinList.FFldKozaNo3, CRepKaiinList.FFldKozaName3,
+				xrow[t_kaiin.FKaiin_BankCode3], xrow[t_kaiin.FKaiin_BankShitenCode3], xrow[t_kaiin.FKaiin_BankKozaType3], xrow[t_kaiin.FKaiin_BankKozaNo3], xrow[t_kaiin.FKaiin_BankKozaName3]);
+		}
+
+		/// <summary>
+		/// [作成者 CC] 口座 1 つ分の欄に値を入れる（銀行コードが無い口座は、空欄にする）
+		/// </summary>
+		void setBank(C1FlexReport rep, string fldBank, string fldShiten, string fldKbn, string fldNo, string fldName,
+			object bankCode, object shitenCode, object kozaType, object kozaNo, object kozaName)
+		{
+			string bank = "";
+			string shiten = "";
+			string kbn = "";
+			string no = "";
+			string name = "";
+
+			if (bankCode != null && bankCode != DBNull.Value && Cast.String(bankCode).Trim() != "")
+			{
+				//¶ 2026/12/03 CC 銀行名・支店名は、銀行コードの管理（入力の画面と同じもの）から引く
+				BankCode bc = AppGlobal.BankCodeMg.GetBankCode(Cast.Int(bankCode));
+				bank = $"{Cast.String(bankCode).PadLeft(4, '0')}　{( bc == null ? "" : bc.Name )}".Trim();
+
+				t_bank_code si = AppGlobal.BankCodeMg.GetBankCodeRow(Cast.Int(bankCode), Cast.Int(shitenCode));
+				shiten = $"{Cast.String(shitenCode).PadLeft(3, '0')}　{( si == null ? "" : si.BCD_NameShiten )}".Trim();
+
+				int type = Cast.Int(kozaType);
+				kbn = enumKbn.DTypeKoza.ContainsKey(type) ? enumKbn.DTypeKoza[type] : "";
+				no = Cast.String(kozaNo);
+				name = Cast.String(kozaName);
 			}
 
-			setFieldValue(rep, CRepKaiinList.FFldKozaName, xrow[t_kaiin.FKaiin_BankKozaName1]);
-			setFieldValue(rep, CRepKaiinList.FFldKozaKbn, enumKbn.DTypeKoza[Cast.Int(xrow[t_kaiin.FKaiin_BankKozaType1])]);
-			setFieldValue(rep, CRepKaiinList.FFldKozaNo, xrow[t_kaiin.FKaiin_BankKozaNo1]);
-
-			//新規区分？
-			//setFieldValue(rep, CRepKaiinList.FFldShinkiKbn, xrow[t_kaiin.FKaiin_KoukaiKbn]);
+			setFieldValue(rep, fldBank, bank);
+			setFieldValue(rep, fldShiten, shiten);
+			setFieldValue(rep, fldKbn, kbn);
+			setFieldValue(rep, fldNo, no);
+			setFieldValue(rep, fldName, name);
 		}
 
 		/// <summary>

@@ -607,14 +607,14 @@ namespace App
 		/// <summary>
 		/// 閉じられた理由
 		/// </summary>
-		public static MsgBox.eCloseReason CloseReason
+		public static ComponentSUI.SMsgBox.eCloseReason CloseReason
 		{
 			get
 			{
 				return closeReason;
 			}
 		}
-		static MsgBox.eCloseReason closeReason;
+		static ComponentSUI.SMsgBox.eCloseReason closeReason;
 		
 		/// <summary>
 		/// メッセージボックス表示。Owner指定付。
@@ -633,7 +633,7 @@ namespace App
 			DialogResult			result;
 			
 			// 表示前に初期化しておく。
-			closeReason = MsgBox.eCloseReason.Default;
+			closeReason = ComponentSUI.SMsgBox.eCloseReason.Default;
 
 			// 表示するメッセージを取得
 			getMessage(index, out title, out text, out buttons, out icon, out defbutton, arglist);
@@ -644,7 +644,7 @@ namespace App
 				owner = parent;
 			}
 			
-			MsgBox form = new MsgBox(owner, text, title, buttons, icon, defbutton);
+			ComponentSUI.SMsgBox form = new ComponentSUI.SMsgBox(owner, text, title, buttons, icon, defbutton);
 			if (owner != null && owner.IsDisposed == false)
 			{
 				form.StartPosition = FormStartPosition.CenterParent;

@@ -1,0 +1,629 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Linq;
+using System.Text;
+using C1.Win.C1Document;
+using C1.Win.FlexReport;
+using ComponentDB;
+using ComponentDebug;
+using ComponentIO;
+
+namespace App
+{
+	/// <summary>
+	/// [作成者 CC]
+	/// 会員情報 印刷（1 会員 1 ページ）
+	/// </summary>
+	class ReportFlexKaiinJoho
+	{
+		/// <summary>レポートファイル名</summary>
+		private string ReportFile = $"{AppConst.ReportFolder}{ReportProp.CRepKaiinJohoFilename}";
+
+		//¶ 2026/12/03 CC 1 ページに 1 会員
+		private int MAX_LINE = 1;
+
+		private DBView outView;
+
+		//¶ 2026/12/03 CC 名称などを引くためのテーブル
+		private DataTable dtKaiinKaihi;
+		private DataTable dtKaihi;
+		private DataTable dtKaiinIdo;
+		private DataTable dtKaiinShinryoka;
+		private DataTable dtShinryoka;
+		private DataTable dtKaiinGakkai;
+		private DataTable dtGakkai;
+		private DataTable dtIshikai;
+		private DataTable dtIryokikan;
+		private DataTable dtShisetsuGyomu;
+		private DataTable dtKumi;
+		private DataTable dtKaisetsuShutai;
+		private DataTable dtTantosha;
+
+		/// <summary>
+		/// コンストラクタ
+		/// </summary>
+		/// <param name="_outview">出力する会員（t_kaiin の行）</param>
+		public ReportFlexKaiinJoho(DBView _outview)
+		{
+			outView = _outview;
+
+			dtKaiinKaihi = AppGlobal.DB.GetFillTable(TableProp.t_kaiin_kaihi);
+			dtKaihi = AppGlobal.DB.GetFillTable(TableProp.t_kaihi);
+			dtKaiinIdo = AppGlobal.DB.GetFillTable(TableProp.t_kaiin_ido);
+			dtKaiinShinryoka = AppGlobal.DB.GetFillTable(TableProp.t_kaiin_shinryoka);
+			dtShinryoka = AppGlobal.DB.GetFillTable(TableProp.t_shinryoka);
+			dtKaiinGakkai = AppGlobal.DB.GetFillTable(TableProp.t_kaiin_gakkai);
+			dtGakkai = AppGlobal.DB.GetFillTable(TableProp.t_gakkai);
+			dtIshikai = AppGlobal.DB.GetFillTable(TableProp.t_ishikai);
+			dtIryokikan = AppGlobal.DB.GetFillTable(TableProp.t_iryokikan);
+			dtShisetsuGyomu = AppGlobal.DB.GetFillTable(TableProp.t_shisetsugyomu);
+			dtKumi = AppGlobal.DB.GetFillTable(TableProp.t_kumicd);
+			dtKaisetsuShutai = AppGlobal.DB.GetFillTable(TableProp.t_kaisetsushutai);
+			dtTantosha = AppGlobal.DB.GetFillTable(TableProp.t_tantosha);
+		}
+
+		/// <summary>
+		/// レポート作成
+		/// </summary>
+		public bool ReportExec(bool isDirect = false)
+		{
+			bool success = true;
+
+			if (ComponentFile.FileIO.Exists(ReportFile) == false)
+			{
+				ErrLog.WriteLine("レポートファイルが見つかりません。");
+				return false;
+			}
+
+			ReportFlex.ReportInfo repinfo = new ReportFlex.ReportInfo
+												(
+													ReportFile,
+													ReportProp.CRepKaiinJoho,
+													"",
+													MAX_LINE,
+													outView
+												);
+
+			repinfo.PrintSection += Repinfo_PrintSection;
+
+			if (repinfo.View.Count == 0)
+			{
+				//¶ 2026/12/03 CC 出力するデータがない
+				AppMsgBox.Show(AppMsgBoxIndex.NoPrintData);
+				return false;
+			}
+
+			//¶ 2026/12/03 CC 直接印刷
+			if (isDirect == true)
+			{
+				repinfo.LoadReport();
+				repinfo.Print();
+			}
+			else
+			{
+				//¶ 2026/12/03 CC プレビュー
+				FormReportPreview2 frm = new FormReportPreview2();
+				frm.Width = 1220;
+				frm.SetReport(repinfo);
+
+				frm.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
+				frm.ShowDialog();
+
+				if (frm.FormCloseReason == FormCloseReason.None)
+				{
+					success = false;
+				}
+
+				frm.Dispose();
+			}
+
+			return success;
+		}
+
+		private void Repinfo_PrintSection(object sender, ReportFlex.ReportEventArgsEx e)
+		{
+			if (e.Source.Section != SectionTypeEnum.Detail)
+			{
+				return;
+			}
+
+			C1FlexReport rep = (C1FlexReport)sender;
+			DataRow xrow = outView[( e.Page - 1 ) * MAX_LINE + e.Line].Row;
+			int id_kaiin = Cast.Int(xrow[t_kaiin.FID_Kaiin]);
+
+			//¶ 2026/12/03 CC フィールドは前の会員の値を持ち越すので、値が無い項目にも、空の文字を入れる
+
+			//¶ 2026/12/03 CC --- 基本 ---
+			setFieldValue(rep, CRepKaiinJoho.FFldCode, Cast.String(xrow[t_kaiin.FCD_Kaiin]).PadLeft(6, '0'));
+			setFieldValue(rep, CRepKaiinJoho.FFldZaiseki, kbnName(enumKbn.DTypeZaiseki, xrow[t_kaiin.FKaiin_TypeZaiseki]));
+			setFieldValue(rep, CRepKaiinJoho.FFldKaiinKbn, kbnName(enumKbn.DTypeKaiin, xrow[t_kaiin.FKaiin_TypeKaiin]));
+			setFieldValue(rep, CRepKaiinJoho.FFldNyukai, dateText(xrow[t_kaiin.FKaiin_DateNyukai]));
+			setFieldValue(rep, CRepKaiinJoho.FFldTaikaiDate, dateText(xrow[t_kaiin.FKaiin_DateTaikai]));
+			setFieldValue(rep, CRepKaiinJoho.FFldIsekiNo, xrow[t_kaiin.FKaiin_IsekiTorokuNo]);
+			setFieldValue(rep, CRepKaiinJoho.FFldIsekiDate, dateText(xrow[t_kaiin.FKaiin_DateIsekiToroku]));
+			setFieldValue(rep, CRepKaiinJoho.FFldKana, xrow[t_kaiin.FKaiin_NameKana]);
+			setFieldValue(rep, CRepKaiinJoho.FFldName, xrow[t_kaiin.FKaiin_Name]);
+			setFieldValue(rep, CRepKaiinJoho.FFldKanaOld, xrow[t_kaiin.FKaiin_NameKanaOld]);
+			setFieldValue(rep, CRepKaiinJoho.FFldNameOld, xrow[t_kaiin.FKaiin_NameOld]);
+			setFieldValue(rep, CRepKaiinJoho.FFldBirth, dateText(xrow[t_kaiin.FKaiin_DateBirth]));
+			setFieldValue(rep, CRepKaiinJoho.FFldSex, kbnName(enumKbn.DSex, xrow[t_kaiin.FKaiin_Sex]));
+			setFieldValue(rep, CRepKaiinJoho.FFldIdomae, lookup(dtIshikai, t_ishikai.FID_Ishikai, xrow[t_kaiin.FID_Ishikai_Idomae], t_ishikai.FISK_Name));
+
+			//¶ 2026/12/03 CC --- 所属医師会（日医・県医・市医の会費の名称）---
+			setFieldValue(rep, CRepKaiinJoho.FFldNichii, ishikaiKaihiName(id_kaiin, eTypeIkai.Nichii));
+			setFieldValue(rep, CRepKaiinJoho.FFldKeni, ishikaiKaihiName(id_kaiin, eTypeIkai.Keni));
+			setFieldValue(rep, CRepKaiinJoho.FFldShii, ishikaiKaihiName(id_kaiin, eTypeIkai.Shii));
+
+			//¶ 2026/12/03 CC --- 異動情報（異動年月日は、いちばん新しいもの）---
+			DataRow[] idos = dtKaiinIdo.Select($"{t_kaiin_ido.FID_Kaiin} = {id_kaiin}", t_kaiin_ido.FIdoDate);
+			List<string> idoLines = new List<string>();
+			foreach (DataRow ido in idos)
+			{
+				idoLines.Add($"{dateText(ido[t_kaiin_ido.FIdoDate])}　{idoText(ido)}".TrimEnd());
+			}
+			setFieldValue(rep, CRepKaiinJoho.FFldIdoDate, idos.Length == 0 ? "" : dateText(idos[idos.Length - 1][t_kaiin_ido.FIdoDate]));
+			setFieldValue(rep, CRepKaiinJoho.FFldIdoInfo, string.Join("\r\n", idoLines));
+
+			//¶ 2026/12/03 CC --- 退会情報 ---
+			List<string> taikai = new List<string>();
+			string jiyu = kbnName(enumKbn.DTypeTaikaiJiyu, xrow[t_kaiin.FKaiin_TypeTaikaiJiyu]);
+			string jiyuMemo = Cast.String(xrow[t_kaiin.FKaiin_TaikaiEtcmemo]).Trim();
+			if (jiyu != "" || jiyuMemo != "")
+			{
+				taikai.Add($"{jiyu}　{jiyuMemo}".Trim());
+			}
+			string idosaki = lookup(dtIshikai, t_ishikai.FID_Ishikai, xrow[t_kaiin.FID_Ishikai_Idosaki], t_ishikai.FISK_Name);
+			if (idosaki != "")
+			{
+				taikai.Add($"異動先の医師会：{idosaki}");
+			}
+			setFieldValue(rep, CRepKaiinJoho.FFldTaikaiInfo, string.Join("\r\n", taikai));
+
+			//¶ 2026/12/03 CC --- 所属施設 ---
+			DataRow irk = find(dtIryokikan, t_iryokikan.FID_Iryokikan, xrow[t_kaiin.FID_Iryokikan]);
+			if (irk != null)
+			{
+				setFieldValue(rep, CRepKaiinJoho.FFldShisetsuKana, irk[t_iryokikan.FIRK_Kana]);
+				setFieldValue(rep, CRepKaiinJoho.FFldShisetsuName, irk[t_iryokikan.FIRK_Name]);
+				setFieldValue(rep, CRepKaiinJoho.FFldShisetsuTel, telText(irk[t_iryokikan.FIRK_Tel1], null, irk[t_iryokikan.FIRK_Fax1]));
+				setFieldValue(rep, CRepKaiinJoho.FFldShisetsuPost, irk[t_iryokikan.FIRK_Post]);
+				setFieldValue(rep, CRepKaiinJoho.FFldShisetsuAddr, $"{irk[t_iryokikan.FIRK_Addr1]}　{irk[t_iryokikan.FIRK_Addr2]}".Trim());
+				setFieldValue(rep, CRepKaiinJoho.FFldKaisetsu, lookup(dtKaisetsuShutai, t_kaisetsushutai.FID_Kaisetsushutai, irk[t_iryokikan.FIRK_KaisetsuShutai], t_kaisetsushutai.FKST_Name));
+
+				string byosho = Cast.Bool(irk[t_iryokikan.FIRK_ByoshoUmu]) ? "有" : "無";
+				if (Cast.Int(irk[t_iryokikan.FIRK_Kyoka]) > 0)
+				{
+					byosho += $"　{Cast.Int(irk[t_iryokikan.FIRK_Kyoka])}床";
+				}
+				setFieldValue(rep, CRepKaiinJoho.FFldByosho, byosho);
+				setFieldValue(rep, CRepKaiinJoho.FFldKumi, lookup(dtKumi, t_kumicd.FID_KumiCode, irk[t_iryokikan.FIRK_KumiCode], t_kumicd.FKMC_Name));
+			}
+			else
+			{
+				setFieldValue(rep, CRepKaiinJoho.FFldShisetsuKana, "");
+				setFieldValue(rep, CRepKaiinJoho.FFldShisetsuName, "");
+				setFieldValue(rep, CRepKaiinJoho.FFldShisetsuTel, "");
+				setFieldValue(rep, CRepKaiinJoho.FFldShisetsuPost, "");
+				setFieldValue(rep, CRepKaiinJoho.FFldShisetsuAddr, "");
+				setFieldValue(rep, CRepKaiinJoho.FFldKaisetsu, "");
+				setFieldValue(rep, CRepKaiinJoho.FFldByosho, "");
+				setFieldValue(rep, CRepKaiinJoho.FFldKumi, "");
+			}
+
+			//¶ 2026/12/03 CC --- 自宅 ---
+			setFieldValue(rep, CRepKaiinJoho.FFldJitakuTel, telText(xrow[t_kaiin.FKaiin_Tel1], xrow[t_kaiin.FKaiin_Tel2], xrow[t_kaiin.FKaiin_Fax]));
+			setFieldValue(rep, CRepKaiinJoho.FFldJitakuPost, xrow[t_kaiin.FKaiin_Post]);
+			setFieldValue(rep, CRepKaiinJoho.FFldJitakuAddr, $"{xrow[t_kaiin.FKaiin_Addr1]}　{xrow[t_kaiin.FKaiin_Addr2]}".Trim());
+			setFieldValue(rep, CRepKaiinJoho.FFldMail, xrow[t_kaiin.FKaiin_Mail1]);
+			setFieldValue(rep, CRepKaiinJoho.FFldBunsho, boolText(xrow[t_kaiin.FKaiin_BunshoSofusaki], "施設", "自宅"));
+			setFieldValue(rep, CRepKaiinJoho.FFldFaxSaki, boolText(xrow[t_kaiin.FKaiin_FaxSofusaki], "施設", "自宅"));
+			setFieldValue(rep, CRepKaiinJoho.FFldKeisai, boolText(xrow[t_kaiin.FKaiin_JushoKeisai], "可", "不可"));
+			setFieldValue(rep, CRepKaiinJoho.FFldUchiwake, boolText(xrow[t_kaiin.FKaiin_KaihiUchiwake], "不要", "必要"));
+
+			//¶ 2026/12/03 CC --- 施設・業務、診療科、学歴、学会、指定医 ---
+			DataRow gyomu = find(dtShisetsuGyomu, t_shisetsugyomu.FID_ShisetsuGyomu, xrow[t_kaiin.FID_ShisetsuGyomu]);
+			setFieldValue(rep, CRepKaiinJoho.FFldGyomu, gyomu == null ? "" : $"{gyomu[t_shisetsugyomu.FSGY_Code]}　{gyomu[t_shisetsugyomu.FSGY_Name]}".Trim());
+			//¶ 2026/12/03 CC 診療科名は、主と担当を、別の欄に 1 行ずつ出す（1 つの欄に 2 行で出すと、行が重なって印字されたため）
+			setFieldValue(rep, CRepKaiinJoho.FFldShinryoMain, shinryoMainText(xrow[t_kaiin.FID_Shinryoka_Main]));
+			setFieldValue(rep, CRepKaiinJoho.FFldShinryoTanto, shinryoTantoText(id_kaiin));
+			setFieldValue(rep, CRepKaiinJoho.FFldShusshinKo, xrow[t_kaiin.FKaiin_ShusshinKo]);
+			setFieldValue(rep, CRepKaiinJoho.FFldSotsugyo, yearMonthText(xrow[t_kaiin.FKaiin_DateSotsugyo]));
+			setFieldValue(rep, CRepKaiinJoho.FFldShusshinIn, xrow[t_kaiin.FKaiin_ShusshinIn]);
+			setFieldValue(rep, CRepKaiinJoho.FFldShuryo, yearMonthText(xrow[t_kaiin.FKaiin_DateShuryo]));
+			setFieldValue(rep, CRepKaiinJoho.FFldGakui, yearMonthText(xrow[t_kaiin.FKaiin_DateShutokuGakui]));
+			setFieldValue(rep, CRepKaiinJoho.FFldGakkai, gakkaiText(id_kaiin));
+			setFieldValue(rep, CRepKaiinJoho.FFldShiteii, shiteiiText(Cast.Int(xrow[t_kaiin.FKaiin_Shiteii]), Cast.String(xrow[t_kaiin.FKaiin_ShiteiiEtc])));
+
+			//¶ 2026/12/03 CC --- 銀行（指定口座①〜③）---
+			setBank(rep, CRepKaiinJoho.FFldBank1, CRepKaiinJoho.FFldShiten1, CRepKaiinJoho.FFldKozaKbn1, CRepKaiinJoho.FFldKozaNo1, CRepKaiinJoho.FFldKozaName1,
+				xrow[t_kaiin.FKaiin_BankCode1], xrow[t_kaiin.FKaiin_BankShitenCode1], xrow[t_kaiin.FKaiin_BankKozaType1], xrow[t_kaiin.FKaiin_BankKozaNo1], xrow[t_kaiin.FKaiin_BankKozaName1]);
+			setBank(rep, CRepKaiinJoho.FFldBank2, CRepKaiinJoho.FFldShiten2, CRepKaiinJoho.FFldKozaKbn2, CRepKaiinJoho.FFldKozaNo2, CRepKaiinJoho.FFldKozaName2,
+				xrow[t_kaiin.FKaiin_BankCode2], xrow[t_kaiin.FKaiin_BankShitenCode2], xrow[t_kaiin.FKaiin_BankKozaType2], xrow[t_kaiin.FKaiin_BankKozaNo2], xrow[t_kaiin.FKaiin_BankKozaName2]);
+			setBank(rep, CRepKaiinJoho.FFldBank3, CRepKaiinJoho.FFldShiten3, CRepKaiinJoho.FFldKozaKbn3, CRepKaiinJoho.FFldKozaNo3, CRepKaiinJoho.FFldKozaName3,
+				xrow[t_kaiin.FKaiin_BankCode3], xrow[t_kaiin.FKaiin_BankShitenCode3], xrow[t_kaiin.FKaiin_BankKozaType3], xrow[t_kaiin.FKaiin_BankKozaNo3], xrow[t_kaiin.FKaiin_BankKozaName3]);
+
+			//¶ 2026/12/03 CC --- 最終更新 ---
+			setFieldValue(rep, CRepKaiinJoho.FFldLastUser, lookup(dtTantosha, t_tantosha.FID_Tanto, xrow[t_kaiin.FLastUpdateUser], t_tantosha.FTNT_Name));
+			setFieldValue(rep, CRepKaiinJoho.FFldLastUpdate, dateText(xrow[t_kaiin.FLastUpdate]));
+		}
+
+		/// <summary>
+		/// 口座 1 つ分の欄に値を入れる（銀行コードが無い口座は、空欄にする）
+		/// </summary>
+		void setBank(C1FlexReport rep, string fldBank, string fldShiten, string fldKbn, string fldNo, string fldName,
+			object bankCode, object shitenCode, object kozaType, object kozaNo, object kozaName)
+		{
+			string bank = "";
+			string shiten = "";
+			string kbn = "";
+			string no = "";
+			string name = "";
+
+			if (isNull(bankCode) == false && Cast.String(bankCode).Trim() != "")
+			{
+				BankCode bc = AppGlobal.BankCodeMg.GetBankCode(Cast.Int(bankCode));
+				bank = $"{Cast.String(bankCode).PadLeft(4, '0')}　{( bc == null ? "" : bc.Name )}".Trim();
+
+				t_bank_code si = AppGlobal.BankCodeMg.GetBankCodeRow(Cast.Int(bankCode), Cast.Int(shitenCode));
+				shiten = $"{Cast.String(shitenCode).PadLeft(3, '0')}　{( si == null ? "" : si.BCD_NameShiten )}".Trim();
+
+				kbn = kbnName(enumKbn.DTypeKoza, kozaType);
+				no = Cast.String(kozaNo);
+				name = Cast.String(kozaName);
+			}
+
+			setFieldValue(rep, fldBank, bank);
+			setFieldValue(rep, fldShiten, shiten);
+			setFieldValue(rep, fldKbn, kbn);
+			setFieldValue(rep, fldNo, no);
+			setFieldValue(rep, fldName, name);
+		}
+
+		/// <summary>
+		/// 会員の、日医・県医・市医の会費の名称
+		/// </summary>
+		string ishikaiKaihiName(int id_kaiin, eTypeIkai type)
+		{
+			List<string> names = new List<string>();
+
+			foreach (DataRow row in dtKaiinKaihi.Select($"{t_kaiin_kaihi.FID_Kaiin} = {id_kaiin} AND {t_kaiin_kaihi.FKaihiTypeIkai} = {(int)type}"))
+			{
+				DataRow kaihi = find(dtKaihi, t_kaihi.FID_Kaihi, row[t_kaiin_kaihi.FID_Kaihi]);
+				if (kaihi != null)
+				{
+					string name = Cast.String(kaihi[t_kaihi.FKaihi_ShortName]).Trim();
+					names.Add(name != "" ? name : Cast.String(kaihi[t_kaihi.FKaihi_Name]).Trim());
+				}
+			}
+
+			return string.Join("、", names);
+		}
+
+		/// <summary>
+		/// 異動情報 1 件の、事由・詳細・メモ（入力の画面の一覧と同じ内容）
+		/// </summary>
+		string idoText(DataRow ido)
+		{
+			eTypeIdoJiyu kbn = (eTypeIdoJiyu)Cast.Int(ido[t_kaiin_ido.FIdoJiyuKbn]);
+			string detail = "";
+			string memo = "";
+
+			switch (kbn)
+			{
+				//¶ 2026/12/03 CC 医師会の異動・施設開業・施設異動
+				case eTypeIdoJiyu.Ido:
+					detail = kbnName(enumKbn.DIdoShisetsu, ido[t_kaiin_ido.FIdoJiyuDetail_Ido]);
+					memo = Cast.String(ido[t_kaiin_ido.FIdoJiyuDetail_IdoMemo]);
+					break;
+
+				//¶ 2026/12/03 CC 会員区分の変更
+				case eTypeIdoJiyu.Kaiin:
+					detail = kbnName(enumKbn.DIdoKaiinHenko, ido[t_kaiin_ido.FIdoJiyuDetail_Kaiin]);
+					memo = Cast.String(ido[t_kaiin_ido.FIdoJiyuDetail_KaiinMemo]);
+					break;
+
+				//¶ 2026/12/03 CC 施設所在地変更
+				case eTypeIdoJiyu.Shozai:
+					detail = kbnName(enumKbn.DIdoShozai, ido[t_kaiin_ido.FIdoJiyuDetail_Shozai]);
+					memo = Cast.String(ido[t_kaiin_ido.FIdoJiyuDetail_ShozaiMemo]);
+					break;
+
+				//¶ 2026/12/03 CC 現住所変更
+				case eTypeIdoJiyu.Address:
+					detail = kbnName(enumKbn.DIdoAddress, ido[t_kaiin_ido.FIdoJiyuDetail_Address]);
+					memo = Cast.String(ido[t_kaiin_ido.FIdoJiyuDetail_AddressMemo]);
+					break;
+
+				//¶ 2026/12/03 CC その他
+				case eTypeIdoJiyu.Etc:
+					detail = kbnName(enumKbn.DIdoEtc, ido[t_kaiin_ido.FIdoJiyuDetail_Etc]);
+					memo = Cast.String(ido[t_kaiin_ido.FIdoJiyuDetail_EtcMemo]);
+					break;
+
+				default:
+					break;
+			}
+
+			return $"{kbnName(enumKbn.DTypeIdoJiyu, ido[t_kaiin_ido.FIdoJiyuKbn])}　{detail}　{memo.Trim()}".Trim();
+		}
+
+		/// <summary>
+		/// 診療科目（主）
+		/// </summary>
+		string shinryoMainText(object id_main)
+		{
+			string main = shinryokaName(id_main);
+			return main == "" ? "" : $"主：{main}";
+		}
+
+		/// <summary>
+		/// 診療科目（担当）
+		/// </summary>
+		string shinryoTantoText(int id_kaiin)
+		{
+			List<string> tanto = new List<string>();
+			foreach (DataRow row in dtKaiinShinryoka.Select($"{t_kaiin_shinryoka.FID_Kaiin} = {id_kaiin}"))
+			{
+				string name = shinryokaName(row[t_kaiin_shinryoka.FID_Shinryoka]);
+				if (name != "")
+				{
+					tanto.Add(name);
+				}
+			}
+
+			return tanto.Count == 0 ? "" : $"担当：{string.Join("、", tanto)}";
+		}
+
+		/// <summary>
+		/// 診療科のコードと名称
+		/// </summary>
+		string shinryokaName(object id)
+		{
+			DataRow row = find(dtShinryoka, t_shinryoka.FID_Shinryoka, id);
+			if (row == null)
+			{
+				return "";
+			}
+			return $"{Cast.String(row[t_shinryoka.FSRK_Code]).PadLeft(2, '0')} {row[t_shinryoka.FSRK_Name]}".Trim();
+		}
+
+		/// <summary>
+		/// 所属学会の名称
+		/// </summary>
+		string gakkaiText(int id_kaiin)
+		{
+			List<string> names = new List<string>();
+
+			foreach (DataRow row in dtKaiinGakkai.Select($"{t_kaiin_gakkai.FID_Kaiin} = {id_kaiin}"))
+			{
+				string name = lookup(dtGakkai, t_gakkai.FID_Gakkai, row[t_kaiin_gakkai.FID_Gakkai], t_gakkai.FGKAI_Name);
+				if (name != "")
+				{
+					names.Add(name);
+				}
+			}
+
+			return string.Join("、", names);
+		}
+
+		/// <summary>
+		/// 指定医（チェックの付いているものの名称。名称は、入力の画面と同じ）
+		/// </summary>
+		string shiteiiText(int shiteii, string etc)
+		{
+			KeyValuePair<AppConst.eShiteii, string>[] items =
+			{
+				new KeyValuePair<AppConst.eShiteii, string>(AppConst.eShiteii.Hokeni, "保険医"),
+				new KeyValuePair<AppConst.eShiteii, string>(AppConst.eShiteii.Botai, "母体保護法"),
+				new KeyValuePair<AppConst.eShiteii, string>(AppConst.eShiteii.Seishin, "精神保護"),
+				new KeyValuePair<AppConst.eShiteii, string>(AppConst.eShiteii.Seikatsu, "生活保護"),
+				new KeyValuePair<AppConst.eShiteii, string>(AppConst.eShiteii.Rosai, "労災"),
+				new KeyValuePair<AppConst.eShiteii, string>(AppConst.eShiteii.Kekkaku, "結核"),
+				new KeyValuePair<AppConst.eShiteii, string>(AppConst.eShiteii.Shogai, "身体障碍者"),
+				new KeyValuePair<AppConst.eShiteii, string>(AppConst.eShiteii.Genbaku, "原爆一般"),
+				new KeyValuePair<AppConst.eShiteii, string>(AppConst.eShiteii.Nanbyo, "難病"),
+			};
+
+			List<string> names = new List<string>();
+			foreach (KeyValuePair<AppConst.eShiteii, string> item in items)
+			{
+				if (( shiteii & (int)item.Key ) != 0)
+				{
+					names.Add(item.Value);
+				}
+			}
+			if (( shiteii & (int)AppConst.eShiteii.Etc ) != 0)
+			{
+				names.Add(etc.Trim() == "" ? "その他" : $"その他（{etc.Trim()}）");
+			}
+
+			return string.Join("、", names);
+		}
+
+		/// <summary>
+		/// 電話・携帯・FAX を 1 行にまとめる（値のあるものだけ）
+		/// </summary>
+		string telText(object tel, object mobile, object fax)
+		{
+			List<string> parts = new List<string>();
+
+			if (Cast.String(tel).Trim() != "") parts.Add($"TEL {Cast.String(tel).Trim()}");
+			if (Cast.String(mobile).Trim() != "") parts.Add($"携帯 {Cast.String(mobile).Trim()}");
+			if (Cast.String(fax).Trim() != "") parts.Add($"FAX {Cast.String(fax).Trim()}");
+
+			return string.Join("　　", parts);
+		}
+
+		/// <summary>
+		/// 値が無い（null・DBNull）かどうか
+		/// </summary>
+		bool isNull(object value)
+		{
+			return ( value == null || value == DBNull.Value );
+		}
+
+		/// <summary>
+		/// 年月日（基本情報の日付表示（和暦・西暦）に従う）。値が無ければ空
+		/// </summary>
+		string dateText(object value)
+		{
+			if (isNull(value) == true)
+			{
+				return "";
+			}
+			return AppDate.GetDate(Cast.DateTime(value));
+		}
+
+		/// <summary>
+		/// 年月（基本情報の日付表示（和暦・西暦）に従う）。値が無ければ空
+		/// </summary>
+		string yearMonthText(object value)
+		{
+			if (isNull(value) == true)
+			{
+				return "";
+			}
+			return AppDate.GetYearMonth(Cast.DateTime(value));
+		}
+
+		/// <summary>
+		/// true / false の項目の表示。値が無ければ空
+		/// </summary>
+		string boolText(object value, string trueText, string falseText)
+		{
+			if (isNull(value) == true)
+			{
+				return "";
+			}
+			return Cast.Bool(value) ? trueText : falseText;
+		}
+
+		/// <summary>
+		/// 区分の名称。値が無い・辞書に無い場合は空
+		/// </summary>
+		string kbnName(Dictionary<int, string> dic, object value)
+		{
+			if (isNull(value) == true)
+			{
+				return "";
+			}
+
+			int key = Cast.Int(value);
+			return dic.ContainsKey(key) ? dic[key] : "";
+		}
+
+		/// <summary>
+		/// ID で 1 行を探す。無ければ null
+		/// </summary>
+		DataRow find(DataTable table, string idField, object id)
+		{
+			if (isNull(id) == true)
+			{
+				return null;
+			}
+
+			DataRow[] rows = table.Select($"{idField} = {Cast.Int(id)}");
+			return rows.Length == 0 ? null : rows[0];
+		}
+
+		/// <summary>
+		/// ID で 1 行を探して、名称の項目を返す。無ければ空
+		/// </summary>
+		string lookup(DataTable table, string idField, object id, string nameField)
+		{
+			DataRow row = find(table, idField, id);
+			return row == null ? "" : Cast.String(row[nameField]).Trim();
+		}
+
+		/// <summary>
+		/// 指定したレポートのフィールドを取得します。
+		/// </summary>
+		TextField getField(C1FlexReport rep, string name)
+		{
+			if (rep == null)
+			{
+				ErrLog.Assert("rep is null");
+				return null;
+			}
+			if (rep.Fields.Contains(name) == false)
+			{
+				ErrLog.Assert($"illegal field name '{name}'");
+				return null;
+			}
+			if (!( rep.Fields[name] is TextField ))
+			{
+				ErrLog.Assert($"not FlexReport's TextField '{name}'");
+				return null;
+			}
+
+			return (TextField)rep.Fields[name];
+		}
+
+		/// <summary>
+		/// フィールドの文字が、設計したフォントの大きさのままでは、欄に収まらないかどうかを調べる。
+		/// 折り返さない欄（WordWrap が false）は幅で、折り返す欄は、折り返した後の高さで判定する。
+		/// </summary>
+		bool isOverflow(TextField fld)
+		{
+			string text = fld.Text;
+			if (string.IsNullOrEmpty(text) == true)
+			{
+				return false;
+			}
+
+			//¶ 2026/12/03 CC 欄の内側の大きさ（twip）を、ポイントに直す（1 ポイント = 20 twip）
+			float width = (float)( ( fld.Width - fld.MarginLeft - fld.MarginRight ) / 20.0 );
+			float height = (float)( ( fld.Height - fld.MarginTop - fld.MarginBottom ) / 20.0 );
+			if (width <= 0 || height <= 0)
+			{
+				return false;
+			}
+
+			//¶ 2026/12/03 CC 測った大きさと、実際の印字の差を見込んで、少し余裕を取る
+			const float Allowance = 1.05f;
+
+			using (System.Drawing.Bitmap bmp = new System.Drawing.Bitmap(1, 1))
+			using (System.Drawing.Graphics g = System.Drawing.Graphics.FromImage(bmp))
+			using (System.Drawing.Font font = new System.Drawing.Font(fld.Font.Name, (float)fld.Font.Size, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point))
+			using (System.Drawing.StringFormat format = new System.Drawing.StringFormat(System.Drawing.StringFormat.GenericTypographic))
+			{
+				g.PageUnit = System.Drawing.GraphicsUnit.Point;
+				format.FormatFlags |= System.Drawing.StringFormatFlags.MeasureTrailingSpaces;
+
+				if (fld.WordWrap == false)
+				{
+					format.FormatFlags |= System.Drawing.StringFormatFlags.NoWrap;
+					System.Drawing.SizeF size = g.MeasureString(text, font, new System.Drawing.PointF(0, 0), format);
+					return ( size.Width * Allowance > width );
+				}
+				else
+				{
+					System.Drawing.SizeF size = g.MeasureString(text, font, new System.Drawing.SizeF(width / Allowance, 100000f), format);
+					return ( size.Height * Allowance > height );
+				}
+			}
+		}
+
+		/// <summary>
+		/// レポートのフィールドに値を登録します。
+		/// </summary>
+		void setFieldValue(C1FlexReport rep, string fldname, object value)
+		{
+			TextField fld = getField(rep, fldname);
+
+			if (fld != null)
+			{
+				fld.Text = Cast.String(value);
+
+				//¶ 2026/12/03 CC 文字が欄に収まらないときだけ、文字を縮める。
+				//¶ 2026/12/03 CC TextFitMode.AutoFontSize は、収まる文字も欄いっぱいまで拡大するので、収まるときは None に戻す
+				fld.TextFitMode = isOverflow(fld) ? TextFitMode.AutoFontSize : TextFitMode.None;
+			}
+			else
+			{
+				ErrLog.WriteLine($"レポートフィールド「{fldname}」は見つかりません。");
+			}
+		}
+	}
+}

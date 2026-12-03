@@ -149,9 +149,9 @@
         <Name>FldCode</Name>
         <Section>Detail</Section>
         <Left>0</Left>
-        <Top>5</Top>
+        <Top>0</Top>
         <Width>700</Width>
-        <Height>545</Height>
+        <Height>183</Height>
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
@@ -183,7 +183,7 @@
         <Left>700</Left>
         <Top>0</Top>
         <Width>3000</Width>
-        <Height>550</Height>
+        <Height>183</Height>
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
@@ -322,9 +322,9 @@
         <Name>FldGinkouName</Name>
         <Section>Detail</Section>
         <Left>3700</Left>
-        <Top>10</Top>
+        <Top>0</Top>
         <Width>2500</Width>
-        <Height>550</Height>
+        <Height>183</Height>
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
@@ -334,9 +334,6 @@
           <Size>8.25</Size>
           <GdiCharSet>128</GdiCharSet>
         </Font>
-        <Text>
-          <Value sys="string">銀行名</Value>
-        </Text>
       </TextField>
       <ShapeField>
         <Name>Field5</Name>
@@ -387,18 +384,6 @@
         </Line>
       </ShapeField>
       <ShapeField>
-        <Name>Field13</Name>
-        <Section>PageHeader</Section>
-        <Left>13600</Left>
-        <Top>1162</Top>
-        <Width>0</Width>
-        <Height>550</Height>
-        <Shape type="LineShape" />
-        <Line>
-          <Width>10</Width>
-        </Line>
-      </ShapeField>
-      <ShapeField>
         <Name>Field14</Name>
         <Section>PageHeader</Section>
         <Left>0</Left>
@@ -407,23 +392,6 @@
         <Height>0</Height>
         <Shape type="LineShape" />
       </ShapeField>
-      <TextField>
-        <Name>lbl3</Name>
-        <Section>PageHeader</Section>
-        <Left>13600</Left>
-        <Top>1162</Top>
-        <Width>1829</Width>
-        <Height>550</Height>
-        <Align>CenterMiddle</Align>
-        <Font>
-          <Name>ＭＳ ゴシック</Name>
-          <Size>9</Size>
-          <GdiCharSet>128</GdiCharSet>
-        </Font>
-        <Text>
-          <Value sys="string">新規区分</Value>
-        </Text>
-      </TextField>
       <ShapeField>
         <Name>Field15</Name>
         <Section>Detail</Section>
@@ -505,7 +473,7 @@
         <Left>6200</Left>
         <Top>0</Top>
         <Width>2500</Width>
-        <Height>550</Height>
+        <Height>183</Height>
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
@@ -515,9 +483,6 @@
           <Size>8.25</Size>
           <GdiCharSet>128</GdiCharSet>
         </Font>
-        <Text>
-          <Value sys="string">支店名</Value>
-        </Text>
       </TextField>
       <TextField>
         <Name>lbl5</Name>
@@ -560,7 +525,7 @@
         <Section>PageHeader</Section>
         <Left>10100</Left>
         <Top>1162</Top>
-        <Width>3500</Width>
+        <Width>5329</Width>
         <Height>550</Height>
         <Align>CenterMiddle</Align>
         <Font>
@@ -584,25 +549,13 @@
           <Width>10</Width>
         </Line>
       </ShapeField>
-      <ShapeField>
-        <Name>Field19</Name>
-        <Section>Detail</Section>
-        <Left>13600</Left>
-        <Top>0</Top>
-        <Width>0</Width>
-        <Height>550</Height>
-        <Shape type="LineShape" />
-        <Line>
-          <Width>10</Width>
-        </Line>
-      </ShapeField>
       <TextField>
         <Name>FldKozaKbn</Name>
         <Section>Detail</Section>
         <Left>8700</Left>
         <Top>0</Top>
         <Width>700</Width>
-        <Height>545</Height>
+        <Height>183</Height>
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
@@ -612,9 +565,6 @@
           <Size>8.25</Size>
           <GdiCharSet>128</GdiCharSet>
         </Font>
-        <Text>
-          <Value sys="string">000000</Value>
-        </Text>
       </TextField>
       <TextField>
         <Name>FldKozaNo</Name>
@@ -622,7 +572,7 @@
         <Left>9400</Left>
         <Top>0</Top>
         <Width>700</Width>
-        <Height>545</Height>
+        <Height>183</Height>
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
@@ -632,17 +582,14 @@
           <Size>8.25</Size>
           <GdiCharSet>128</GdiCharSet>
         </Font>
-        <Text>
-          <Value sys="string">000000</Value>
-        </Text>
       </TextField>
       <TextField>
         <Name>FldKozaName</Name>
         <Section>Detail</Section>
         <Left>10100</Left>
         <Top>0</Top>
-        <Width>3500</Width>
-        <Height>550</Height>
+        <Width>5329</Width>
+        <Height>183</Height>
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
@@ -652,17 +599,167 @@
           <Size>8.25</Size>
           <GdiCharSet>128</GdiCharSet>
         </Font>
-        <Text>
-          <Value sys="string">氏名</Value>
-        </Text>
       </TextField>
       <TextField>
-        <Name>FldShinkiKbn</Name>
+        <Name>FldGinkouName2</Name>
         <Section>Detail</Section>
-        <Left>13600</Left>
-        <Top>0</Top>
-        <Width>1829</Width>
-        <Height>550</Height>
+        <Left>3700</Left>
+        <Top>183</Top>
+        <Width>2500</Width>
+        <Height>183</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <MarginBottom>30</MarginBottom>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>8.25</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+      </TextField>
+      <TextField>
+        <Name>FldGinkouName3</Name>
+        <Section>Detail</Section>
+        <Left>3700</Left>
+        <Top>366</Top>
+        <Width>2500</Width>
+        <Height>183</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <MarginBottom>30</MarginBottom>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>8.25</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+      </TextField>
+      <TextField>
+        <Name>FldShitenName2</Name>
+        <Section>Detail</Section>
+        <Left>6200</Left>
+        <Top>183</Top>
+        <Width>2500</Width>
+        <Height>183</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <MarginBottom>30</MarginBottom>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>8.25</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+      </TextField>
+      <TextField>
+        <Name>FldShitenName3</Name>
+        <Section>Detail</Section>
+        <Left>6200</Left>
+        <Top>366</Top>
+        <Width>2500</Width>
+        <Height>183</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <MarginBottom>30</MarginBottom>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>8.25</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+      </TextField>
+      <TextField>
+        <Name>FldKozaKbn2</Name>
+        <Section>Detail</Section>
+        <Left>8700</Left>
+        <Top>183</Top>
+        <Width>700</Width>
+        <Height>183</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <MarginBottom>30</MarginBottom>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>8.25</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+      </TextField>
+      <TextField>
+        <Name>FldKozaKbn3</Name>
+        <Section>Detail</Section>
+        <Left>8700</Left>
+        <Top>366</Top>
+        <Width>700</Width>
+        <Height>183</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <MarginBottom>30</MarginBottom>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>8.25</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+      </TextField>
+      <TextField>
+        <Name>FldKozaNo2</Name>
+        <Section>Detail</Section>
+        <Left>9400</Left>
+        <Top>183</Top>
+        <Width>700</Width>
+        <Height>183</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <MarginBottom>30</MarginBottom>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>8.25</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+      </TextField>
+      <TextField>
+        <Name>FldKozaNo3</Name>
+        <Section>Detail</Section>
+        <Left>9400</Left>
+        <Top>366</Top>
+        <Width>700</Width>
+        <Height>183</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <MarginBottom>30</MarginBottom>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>8.25</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+      </TextField>
+      <TextField>
+        <Name>FldKozaName2</Name>
+        <Section>Detail</Section>
+        <Left>10100</Left>
+        <Top>183</Top>
+        <Width>5329</Width>
+        <Height>183</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <MarginBottom>30</MarginBottom>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>8.25</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+      </TextField>
+      <TextField>
+        <Name>FldKozaName3</Name>
+        <Section>Detail</Section>
+        <Left>10100</Left>
+        <Top>366</Top>
+        <Width>5329</Width>
+        <Height>183</Height>
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
@@ -676,16 +773,16 @@
     </Fields>
   </Report>
   <Report ref="1">
-    <Name>KaiinJoho</Name>
+    <Name>KaiinListIkai</Name>
     <DataSourceName>Main</DataSourceName>
     <ReportInfo>
-      <Author>tada</Author>
+      <Author>CC</Author>
     </ReportInfo>
     <Layout>
-      <Width>10961</Width>
+      <Width>10550</Width>
       <Margin>676.8</Margin>
       <MarginTop>561.6</MarginTop>
-      <MarginRight>561.6</MarginRight>
+      <MarginRight>676.8</MarginRight>
       <MarginBottom>676.8</MarginBottom>
       <Orientation>Portrait</Orientation>
       <PaperSize>A4</PaperSize>
@@ -700,7 +797,7 @@
         <Name>Detail</Name>
         <SubSections>
           <SubSection>
-            <Height>12638</Height>
+            <Height>195</Height>
           </SubSection>
         </SubSections>
         <Type>Detail</Type>
@@ -723,7 +820,7 @@
         <Name>PageHeader</Name>
         <SubSections>
           <SubSection>
-            <Height>1229</Height>
+            <Height>1567</Height>
           </SubSection>
         </SubSections>
         <Type>PageHeader</Type>
@@ -732,7 +829,7 @@
         <Name>PageFooter</Name>
         <SubSections>
           <SubSection>
-            <Height>1635</Height>
+            <Height>275</Height>
           </SubSection>
         </SubSections>
         <Type>PageFooter</Type>
@@ -740,85 +837,42 @@
     </Sections>
     <Fields>
       <TextField>
-        <Name>Field9</Name>
-        <Section>Detail</Section>
+        <Name>FldTitle</Name>
+        <Section>PageHeader</Section>
         <Left>0</Left>
-        <Top>7600</Top>
-        <Width>1546</Width>
-        <Height>400</Height>
+        <Top>90</Top>
+        <Width>10550</Width>
+        <Height>473</Height>
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
-        <MarginBottom>30</MarginBottom>
         <Align>CenterMiddle</Align>
         <Font>
           <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
+          <Size>15.75</Size>
           <GdiCharSet>128</GdiCharSet>
         </Font>
         <Text>
-          <Value sys="string">診療科目名</Value>
+          <Value sys="string">会員一覧表（参加医会）</Value>
         </Text>
       </TextField>
       <ShapeField>
-        <Name>Field21</Name>
-        <Section>Detail</Section>
-        <Left>1546</Left>
-        <Top>0</Top>
-        <Width>0</Width>
-        <Height>12400</Height>
-        <Shape type="LineShape" />
-        <Line>
-          <Width>10</Width>
-        </Line>
-      </ShapeField>
-      <ShapeField>
-        <Name>Field0</Name>
+        <Name>Ln001</Name>
         <Section>PageHeader</Section>
-        <Left>3773</Left>
-        <Top>876</Top>
-        <Width>3173</Width>
-        <Height>0</Height>
-        <Shape type="LineShape" />
-      </ShapeField>
-      <ShapeField>
-        <Name>Field22</Name>
-        <Section>Detail</Section>
-        <Left>10673</Left>
-        <Top>0</Top>
-        <Width>0</Width>
-        <Height>12400</Height>
-        <Shape type="LineShape" />
-        <Line>
-          <Width>10</Width>
-        </Line>
-      </ShapeField>
-      <ShapeField>
-        <Name>Field20</Name>
-        <Section>Detail</Section>
-        <Left>0</Left>
-        <Top>0</Top>
-        <Width>0</Width>
-        <Height>12400</Height>
-        <Shape type="LineShape" />
-      </ShapeField>
-      <ShapeField>
-        <Name>Field24</Name>
-        <Section>Detail</Section>
-        <Left>0</Left>
-        <Top>800</Top>
-        <Width>10673</Width>
+        <Left>3695</Left>
+        <Top>563</Top>
+        <Width>3160</Width>
         <Height>0</Height>
         <Shape type="LineShape" />
       </ShapeField>
       <TextField>
-        <Name>FldDate</Name>
-        <Section>PageFooter</Section>
-        <Left>180</Left>
-        <Top>221</Top>
-        <Width>1135</Width>
-        <Height>275</Height>
-        <MarginLeft>10</MarginLeft>
-        <MarginRight>10</MarginRight>
+        <Name>FldTitle2</Name>
+        <Section>PageHeader</Section>
+        <Left>0</Left>
+        <Top>752</Top>
+        <Width>5000</Width>
+        <Height>320</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
         <Align>LeftMiddle</Align>
         <Font>
           <Name>ＭＳ ゴシック</Name>
@@ -826,44 +880,3632 @@
           <GdiCharSet>128</GdiCharSet>
         </Font>
         <Text>
-          <Value sys="string">最終更新日</Value>
-        </Text>
-      </TextField>
-      <TextField>
-        <Name>FldTitle</Name>
-        <Section>PageHeader</Section>
-        <Left>0</Left>
-        <Top>528</Top>
-        <Width>10673</Width>
-        <Height>348</Height>
-        <Align>CenterMiddle</Align>
-        <Font>
-          <Name>ＭＳ ゴシック</Name>
-          <Size>12</Size>
-          <GdiCharSet>128</GdiCharSet>
-        </Font>
-        <Text>
-          <Value sys="string">医療機関情報</Value>
+          <Value sys="string">藤沢市医師会</Value>
         </Text>
       </TextField>
       <ShapeField>
-        <Name>Field23</Name>
-        <Section>Detail</Section>
+        <Name>Ln002</Name>
+        <Section>PageHeader</Section>
         <Left>0</Left>
-        <Top>0</Top>
-        <Width>10673</Width>
+        <Top>1072</Top>
+        <Width>1734</Width>
         <Height>0</Height>
         <Shape type="LineShape" />
       </ShapeField>
       <TextField>
-        <Name>FldLastUpdate</Name>
+        <Name>FBackColor1</Name>
+        <Background type="Solid">
+          <Color>FFDCDCDC</Color>
+        </Background>
+        <Section>PageHeader</Section>
+        <Left>0</Left>
+        <Top>1162</Top>
+        <Width>10550</Width>
+        <Height>400</Height>
+        <ZOrder>-3</ZOrder>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+      </TextField>
+      <ShapeField>
+        <Name>Ln003</Name>
+        <Section>PageHeader</Section>
+        <Left>0</Left>
+        <Top>1162</Top>
+        <Width>10550</Width>
+        <Height>0</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln004</Name>
+        <Section>PageHeader</Section>
+        <Left>0</Left>
+        <Top>1562</Top>
+        <Width>10550</Width>
+        <Height>0</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln005</Name>
+        <Section>PageHeader</Section>
+        <Left>0</Left>
+        <Top>1162</Top>
+        <Width>0</Width>
+        <Height>400</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln006</Name>
+        <Section>PageHeader</Section>
+        <Left>10550</Left>
+        <Top>1162</Top>
+        <Width>0</Width>
+        <Height>400</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <TextField>
+        <Name>lbl007</Name>
+        <Section>PageHeader</Section>
+        <Left>0</Left>
+        <Top>1162</Top>
+        <Width>813</Width>
+        <Height>400</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>CenterMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">会員ｺｰﾄﾞ</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>FldCode</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>0</Top>
+        <Width>813</Width>
+        <Height>195</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>8.25</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <WordWrap>false</WordWrap>
+      </TextField>
+      <TextField>
+        <Name>lbl008</Name>
+        <Section>PageHeader</Section>
+        <Left>813</Left>
+        <Top>1162</Top>
+        <Width>2960</Width>
+        <Height>400</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>CenterMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">会　　員　　名</Value>
+        </Text>
+      </TextField>
+      <ShapeField>
+        <Name>Ln009</Name>
+        <Section>PageHeader</Section>
+        <Left>813</Left>
+        <Top>1162</Top>
+        <Width>0</Width>
+        <Height>400</Height>
+        <Shape type="LineShape" />
+        <Line>
+          <Width>10</Width>
+        </Line>
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln010</Name>
+        <Section>Detail</Section>
+        <Left>813</Left>
+        <Top>0</Top>
+        <Width>0</Width>
+        <Height>195</Height>
+        <Shape type="LineShape" />
+        <Line>
+          <Width>10</Width>
+        </Line>
+      </ShapeField>
+      <TextField>
+        <Name>FldName</Name>
+        <Section>Detail</Section>
+        <Left>813</Left>
+        <Top>0</Top>
+        <Width>2960</Width>
+        <Height>195</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>8.25</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <WordWrap>false</WordWrap>
+      </TextField>
+      <TextField>
+        <Name>lbl011</Name>
+        <Section>PageHeader</Section>
+        <Left>3773</Left>
+        <Top>1162</Top>
+        <Width>813</Width>
+        <Height>400</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>CenterMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">参加医会</Value>
+        </Text>
+      </TextField>
+      <ShapeField>
+        <Name>Ln012</Name>
+        <Section>PageHeader</Section>
+        <Left>3773</Left>
+        <Top>1162</Top>
+        <Width>0</Width>
+        <Height>400</Height>
+        <Shape type="LineShape" />
+        <Line>
+          <Width>10</Width>
+        </Line>
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln013</Name>
+        <Section>Detail</Section>
+        <Left>3773</Left>
+        <Top>0</Top>
+        <Width>0</Width>
+        <Height>195</Height>
+        <Shape type="LineShape" />
+        <Line>
+          <Width>10</Width>
+        </Line>
+      </ShapeField>
+      <TextField>
+        <Name>FldKaihiCode</Name>
+        <Section>Detail</Section>
+        <Left>3773</Left>
+        <Top>0</Top>
+        <Width>813</Width>
+        <Height>195</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>8.25</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <WordWrap>false</WordWrap>
+      </TextField>
+      <TextField>
+        <Name>lbl014</Name>
+        <Section>PageHeader</Section>
+        <Left>4586</Left>
+        <Top>1162</Top>
+        <Width>2784</Width>
+        <Height>400</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>CenterMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">会　費　名　称</Value>
+        </Text>
+      </TextField>
+      <ShapeField>
+        <Name>Ln015</Name>
+        <Section>PageHeader</Section>
+        <Left>4586</Left>
+        <Top>1162</Top>
+        <Width>0</Width>
+        <Height>400</Height>
+        <Shape type="LineShape" />
+        <Line>
+          <Width>10</Width>
+        </Line>
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln016</Name>
+        <Section>Detail</Section>
+        <Left>4586</Left>
+        <Top>0</Top>
+        <Width>0</Width>
+        <Height>195</Height>
+        <Shape type="LineShape" />
+        <Line>
+          <Width>10</Width>
+        </Line>
+      </ShapeField>
+      <TextField>
+        <Name>FldKaihiName</Name>
+        <Section>Detail</Section>
+        <Left>4586</Left>
+        <Top>0</Top>
+        <Width>2784</Width>
+        <Height>195</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>8.25</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <WordWrap>false</WordWrap>
+      </TextField>
+      <ShapeField>
+        <Name>Ln017</Name>
+        <Section>PageHeader</Section>
+        <Left>7370</Left>
+        <Top>1162</Top>
+        <Width>0</Width>
+        <Height>400</Height>
+        <Shape type="LineShape" />
+        <Line>
+          <Width>10</Width>
+        </Line>
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln018</Name>
+        <Section>Detail</Section>
+        <Left>7370</Left>
+        <Top>0</Top>
+        <Width>0</Width>
+        <Height>195</Height>
+        <Shape type="LineShape" />
+        <Line>
+          <Width>10</Width>
+        </Line>
+      </ShapeField>
+      <TextField>
+        <Name>FldBiko</Name>
+        <Section>Detail</Section>
+        <Left>7370</Left>
+        <Top>0</Top>
+        <Width>3180</Width>
+        <Height>195</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>8.25</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <WordWrap>false</WordWrap>
+      </TextField>
+      <ShapeField>
+        <Name>Ln019</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>0</Top>
+        <Width>0</Width>
+        <Height>195</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln020</Name>
+        <Section>Detail</Section>
+        <Left>10550</Left>
+        <Top>0</Top>
+        <Width>0</Width>
+        <Height>195</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln021</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>195</Top>
+        <Width>10550</Width>
+        <Height>0</Height>
+        <Shape type="LineShape" />
+        <Line>
+          <Width>10</Width>
+        </Line>
+      </ShapeField>
+      <TextField>
+        <Name>FldDate</Name>
         <Section>PageFooter</Section>
-        <Left>180</Left>
-        <Top>496</Top>
-        <Width>1135</Width>
+        <Left>0</Left>
+        <Top>0</Top>
+        <Width>2600</Width>
         <Height>275</Height>
-        <MarginLeft>10</MarginLeft>
-        <MarginRight>10</MarginRight>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9.75</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">9999/12/31 00:00 作成</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>FldPage</Name>
+        <Section>PageFooter</Section>
+        <Left>0</Left>
+        <Top>0</Top>
+        <Width>10550</Width>
+        <Height>275</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>CenterMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9.75</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">-1-</Value>
+        </Text>
+      </TextField>
+    </Fields>
+  </Report>
+  <Report ref="1">
+    <Name>KaiinJoho</Name>
+    <DataSourceName>Main</DataSourceName>
+    <ReportInfo>
+      <Author>CC</Author>
+    </ReportInfo>
+    <Layout>
+      <Width>10550</Width>
+      <Margin>676.8</Margin>
+      <MarginTop>850</MarginTop>
+      <MarginRight>676.8</MarginRight>
+      <MarginBottom>676.8</MarginBottom>
+      <Orientation>Portrait</Orientation>
+      <PaperSize>A4</PaperSize>
+    </Layout>
+    <DataSources>
+      <DataSource>
+        <Name>Main</Name>
+      </DataSource>
+    </DataSources>
+    <Sections>
+      <Section>
+        <Name>Detail</Name>
+        <SubSections>
+          <SubSection>
+            <Height>14270</Height>
+          </SubSection>
+        </SubSections>
+        <Type>Detail</Type>
+      </Section>
+      <Section>
+        <Name>Header</Name>
+        <SubSections>
+          <SubSection />
+        </SubSections>
+        <Type>Header</Type>
+      </Section>
+      <Section>
+        <Name>Footer</Name>
+        <SubSections>
+          <SubSection />
+        </SubSections>
+        <Type>Footer</Type>
+      </Section>
+      <Section>
+        <Name>PageHeader</Name>
+        <SubSections>
+          <SubSection />
+        </SubSections>
+        <Type>PageHeader</Type>
+      </Section>
+      <Section>
+        <Name>PageFooter</Name>
+        <SubSections>
+          <SubSection />
+        </SubSections>
+        <Type>PageFooter</Type>
+      </Section>
+    </Sections>
+    <Fields>
+      <TextField>
+        <Name>FldTitle</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>0</Top>
+        <Width>10550</Width>
+        <Height>480</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>CenterMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>15.75</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">会　員　情　報</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>lbl022</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>760</Top>
+        <Width>1300</Width>
+        <Height>330</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">所属医師会</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>lbl023</Name>
+        <Section>Detail</Section>
+        <Left>1300</Left>
+        <Top>760</Top>
+        <Width>480</Width>
+        <Height>330</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>CenterMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>8.25</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">日医</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>FldNichii</Name>
+        <Section>Detail</Section>
+        <Left>1780</Left>
+        <Top>760</Top>
+        <Width>2603</Width>
+        <Height>330</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <WordWrap>false</WordWrap>
+      </TextField>
+      <ShapeField>
+        <Name>Ln024</Name>
+        <Section>Detail</Section>
+        <Left>1300</Left>
+        <Top>760</Top>
+        <Width>0</Width>
+        <Height>330</Height>
+        <Shape type="LineShape" />
+        <Line>
+          <Width>10</Width>
+        </Line>
+      </ShapeField>
+      <TextField>
+        <Name>lbl025</Name>
+        <Section>Detail</Section>
+        <Left>4383</Left>
+        <Top>760</Top>
+        <Width>480</Width>
+        <Height>330</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>CenterMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>8.25</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">県医</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>FldKeni</Name>
+        <Section>Detail</Section>
+        <Left>4863</Left>
+        <Top>760</Top>
+        <Width>2603</Width>
+        <Height>330</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <WordWrap>false</WordWrap>
+      </TextField>
+      <ShapeField>
+        <Name>Ln026</Name>
+        <Section>Detail</Section>
+        <Left>4383</Left>
+        <Top>760</Top>
+        <Width>0</Width>
+        <Height>330</Height>
+        <Shape type="LineShape" />
+        <Line>
+          <Width>10</Width>
+        </Line>
+      </ShapeField>
+      <TextField>
+        <Name>lbl027</Name>
+        <Section>Detail</Section>
+        <Left>7466</Left>
+        <Top>760</Top>
+        <Width>480</Width>
+        <Height>330</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>CenterMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>8.25</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">市医</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>FldShii</Name>
+        <Section>Detail</Section>
+        <Left>7946</Left>
+        <Top>760</Top>
+        <Width>2604</Width>
+        <Height>330</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <WordWrap>false</WordWrap>
+      </TextField>
+      <ShapeField>
+        <Name>Ln028</Name>
+        <Section>Detail</Section>
+        <Left>7466</Left>
+        <Top>760</Top>
+        <Width>0</Width>
+        <Height>330</Height>
+        <Shape type="LineShape" />
+        <Line>
+          <Width>10</Width>
+        </Line>
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln029</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>760</Top>
+        <Width>10550</Width>
+        <Height>0</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln030</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>1090</Top>
+        <Width>10550</Width>
+        <Height>0</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln031</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>760</Top>
+        <Width>0</Width>
+        <Height>330</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln032</Name>
+        <Section>Detail</Section>
+        <Left>10550</Left>
+        <Top>760</Top>
+        <Width>0</Width>
+        <Height>330</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <TextField>
+        <Name>lbl033</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>1190</Top>
+        <Width>1700</Width>
+        <Height>330</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">異動前の医師会</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>FldIdomae</Name>
+        <Section>Detail</Section>
+        <Left>1700</Left>
+        <Top>1190</Top>
+        <Width>4600</Width>
+        <Height>330</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9.75</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <WordWrap>false</WordWrap>
+      </TextField>
+      <ShapeField>
+        <Name>Ln034</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>1190</Top>
+        <Width>6300</Width>
+        <Height>0</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln035</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>1520</Top>
+        <Width>6300</Width>
+        <Height>0</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln036</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>1190</Top>
+        <Width>0</Width>
+        <Height>330</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln037</Name>
+        <Section>Detail</Section>
+        <Left>6300</Left>
+        <Top>1190</Top>
+        <Width>0</Width>
+        <Height>330</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln038</Name>
+        <Section>Detail</Section>
+        <Left>1700</Left>
+        <Top>1190</Top>
+        <Width>0</Width>
+        <Height>330</Height>
+        <Shape type="LineShape" />
+        <Line>
+          <Width>10</Width>
+        </Line>
+      </ShapeField>
+      <TextField>
+        <Name>lbl039</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>1520</Top>
+        <Width>1500</Width>
+        <Height>330</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">医籍登録番号</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>FldIsekiNo</Name>
+        <Section>Detail</Section>
+        <Left>1500</Left>
+        <Top>1520</Top>
+        <Width>1300</Width>
+        <Height>330</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9.75</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <WordWrap>false</WordWrap>
+      </TextField>
+      <ShapeField>
+        <Name>Ln040</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>1520</Top>
+        <Width>2800</Width>
+        <Height>0</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln041</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>1850</Top>
+        <Width>2800</Width>
+        <Height>0</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln042</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>1520</Top>
+        <Width>0</Width>
+        <Height>330</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln043</Name>
+        <Section>Detail</Section>
+        <Left>2800</Left>
+        <Top>1520</Top>
+        <Width>0</Width>
+        <Height>330</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln044</Name>
+        <Section>Detail</Section>
+        <Left>1500</Left>
+        <Top>1520</Top>
+        <Width>0</Width>
+        <Height>330</Height>
+        <Shape type="LineShape" />
+        <Line>
+          <Width>10</Width>
+        </Line>
+      </ShapeField>
+      <TextField>
+        <Name>lbl045</Name>
+        <Section>Detail</Section>
+        <Left>2800</Left>
+        <Top>1520</Top>
+        <Width>1500</Width>
+        <Height>330</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">医籍登録年月日</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>FldIsekiDate</Name>
+        <Section>Detail</Section>
+        <Left>4300</Left>
+        <Top>1520</Top>
+        <Width>2000</Width>
+        <Height>330</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9.75</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <WordWrap>false</WordWrap>
+      </TextField>
+      <ShapeField>
+        <Name>Ln046</Name>
+        <Section>Detail</Section>
+        <Left>2800</Left>
+        <Top>1520</Top>
+        <Width>3500</Width>
+        <Height>0</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln047</Name>
+        <Section>Detail</Section>
+        <Left>2800</Left>
+        <Top>1850</Top>
+        <Width>3500</Width>
+        <Height>0</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln048</Name>
+        <Section>Detail</Section>
+        <Left>2800</Left>
+        <Top>1520</Top>
+        <Width>0</Width>
+        <Height>330</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln049</Name>
+        <Section>Detail</Section>
+        <Left>6300</Left>
+        <Top>1520</Top>
+        <Width>0</Width>
+        <Height>330</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln050</Name>
+        <Section>Detail</Section>
+        <Left>4300</Left>
+        <Top>1520</Top>
+        <Width>0</Width>
+        <Height>330</Height>
+        <Shape type="LineShape" />
+        <Line>
+          <Width>10</Width>
+        </Line>
+      </ShapeField>
+      <TextField>
+        <Name>lbl051</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>1850</Top>
+        <Width>1700</Width>
+        <Height>560</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">氏名</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>FldKana</Name>
+        <Section>Detail</Section>
+        <Left>1700</Left>
+        <Top>1850</Top>
+        <Width>4600</Width>
+        <Height>230</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>8.25</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <WordWrap>false</WordWrap>
+      </TextField>
+      <TextField>
+        <Name>FldName</Name>
+        <Section>Detail</Section>
+        <Left>1700</Left>
+        <Top>2080</Top>
+        <Width>4600</Width>
+        <Height>330</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>11.25</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <WordWrap>false</WordWrap>
+      </TextField>
+      <ShapeField>
+        <Name>Ln052</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>1850</Top>
+        <Width>6300</Width>
+        <Height>0</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln053</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>2410</Top>
+        <Width>6300</Width>
+        <Height>0</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln054</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>1850</Top>
+        <Width>0</Width>
+        <Height>560</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln055</Name>
+        <Section>Detail</Section>
+        <Left>6300</Left>
+        <Top>1850</Top>
+        <Width>0</Width>
+        <Height>560</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln056</Name>
+        <Section>Detail</Section>
+        <Left>1700</Left>
+        <Top>1850</Top>
+        <Width>0</Width>
+        <Height>560</Height>
+        <Shape type="LineShape" />
+        <Line>
+          <Width>10</Width>
+        </Line>
+      </ShapeField>
+      <TextField>
+        <Name>lbl057</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>2410</Top>
+        <Width>1700</Width>
+        <Height>560</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">旧氏名</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>FldKanaOld</Name>
+        <Section>Detail</Section>
+        <Left>1700</Left>
+        <Top>2410</Top>
+        <Width>4600</Width>
+        <Height>230</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>8.25</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <WordWrap>false</WordWrap>
+      </TextField>
+      <TextField>
+        <Name>FldNameOld</Name>
+        <Section>Detail</Section>
+        <Left>1700</Left>
+        <Top>2640</Top>
+        <Width>4600</Width>
+        <Height>330</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>11.25</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <WordWrap>false</WordWrap>
+      </TextField>
+      <ShapeField>
+        <Name>Ln058</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>2410</Top>
+        <Width>6300</Width>
+        <Height>0</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln059</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>2970</Top>
+        <Width>6300</Width>
+        <Height>0</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln060</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>2410</Top>
+        <Width>0</Width>
+        <Height>560</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln061</Name>
+        <Section>Detail</Section>
+        <Left>6300</Left>
+        <Top>2410</Top>
+        <Width>0</Width>
+        <Height>560</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln062</Name>
+        <Section>Detail</Section>
+        <Left>1700</Left>
+        <Top>2410</Top>
+        <Width>0</Width>
+        <Height>560</Height>
+        <Shape type="LineShape" />
+        <Line>
+          <Width>10</Width>
+        </Line>
+      </ShapeField>
+      <TextField>
+        <Name>lbl063</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>2970</Top>
+        <Width>1700</Width>
+        <Height>330</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">生年月日</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>FldBirth</Name>
+        <Section>Detail</Section>
+        <Left>1700</Left>
+        <Top>2970</Top>
+        <Width>2400</Width>
+        <Height>330</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9.75</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <WordWrap>false</WordWrap>
+      </TextField>
+      <ShapeField>
+        <Name>Ln064</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>2970</Top>
+        <Width>4100</Width>
+        <Height>0</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln065</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>3300</Top>
+        <Width>4100</Width>
+        <Height>0</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln066</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>2970</Top>
+        <Width>0</Width>
+        <Height>330</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln067</Name>
+        <Section>Detail</Section>
+        <Left>4100</Left>
+        <Top>2970</Top>
+        <Width>0</Width>
+        <Height>330</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln068</Name>
+        <Section>Detail</Section>
+        <Left>1700</Left>
+        <Top>2970</Top>
+        <Width>0</Width>
+        <Height>330</Height>
+        <Shape type="LineShape" />
+        <Line>
+          <Width>10</Width>
+        </Line>
+      </ShapeField>
+      <TextField>
+        <Name>lbl069</Name>
+        <Section>Detail</Section>
+        <Left>4100</Left>
+        <Top>2970</Top>
+        <Width>900</Width>
+        <Height>330</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">性別</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>FldSex</Name>
+        <Section>Detail</Section>
+        <Left>5000</Left>
+        <Top>2970</Top>
+        <Width>1300</Width>
+        <Height>330</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9.75</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <WordWrap>false</WordWrap>
+      </TextField>
+      <ShapeField>
+        <Name>Ln070</Name>
+        <Section>Detail</Section>
+        <Left>4100</Left>
+        <Top>2970</Top>
+        <Width>2200</Width>
+        <Height>0</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln071</Name>
+        <Section>Detail</Section>
+        <Left>4100</Left>
+        <Top>3300</Top>
+        <Width>2200</Width>
+        <Height>0</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln072</Name>
+        <Section>Detail</Section>
+        <Left>4100</Left>
+        <Top>2970</Top>
+        <Width>0</Width>
+        <Height>330</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln073</Name>
+        <Section>Detail</Section>
+        <Left>6300</Left>
+        <Top>2970</Top>
+        <Width>0</Width>
+        <Height>330</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln074</Name>
+        <Section>Detail</Section>
+        <Left>5000</Left>
+        <Top>2970</Top>
+        <Width>0</Width>
+        <Height>330</Height>
+        <Shape type="LineShape" />
+        <Line>
+          <Width>10</Width>
+        </Line>
+      </ShapeField>
+      <TextField>
+        <Name>lbl075</Name>
+        <Section>Detail</Section>
+        <Left>6700</Left>
+        <Top>1190</Top>
+        <Width>1500</Width>
+        <Height>330</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9.75</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">会員ｺｰﾄﾞ</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>FldCode</Name>
+        <Section>Detail</Section>
+        <Left>8200</Left>
+        <Top>1190</Top>
+        <Width>2350</Width>
+        <Height>330</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9.75</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <WordWrap>false</WordWrap>
+      </TextField>
+      <TextField>
+        <Name>lbl076</Name>
+        <Section>Detail</Section>
+        <Left>6700</Left>
+        <Top>1520</Top>
+        <Width>1500</Width>
+        <Height>330</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9.75</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">在籍区分</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>FldZaiseki</Name>
+        <Section>Detail</Section>
+        <Left>8200</Left>
+        <Top>1520</Top>
+        <Width>2350</Width>
+        <Height>330</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9.75</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <WordWrap>false</WordWrap>
+      </TextField>
+      <TextField>
+        <Name>lbl077</Name>
+        <Section>Detail</Section>
+        <Left>6700</Left>
+        <Top>1850</Top>
+        <Width>1500</Width>
+        <Height>330</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9.75</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">会員区分</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>FldKaiinKbn</Name>
+        <Section>Detail</Section>
+        <Left>8200</Left>
+        <Top>1850</Top>
+        <Width>2350</Width>
+        <Height>330</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9.75</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <WordWrap>false</WordWrap>
+      </TextField>
+      <TextField>
+        <Name>lbl078</Name>
+        <Section>Detail</Section>
+        <Left>6700</Left>
+        <Top>2180</Top>
+        <Width>1500</Width>
+        <Height>330</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9.75</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">入会年月日</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>FldNyukai</Name>
+        <Section>Detail</Section>
+        <Left>8200</Left>
+        <Top>2180</Top>
+        <Width>2350</Width>
+        <Height>330</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9.75</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <WordWrap>false</WordWrap>
+      </TextField>
+      <TextField>
+        <Name>lbl079</Name>
+        <Section>Detail</Section>
+        <Left>6700</Left>
+        <Top>2510</Top>
+        <Width>1500</Width>
+        <Height>330</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9.75</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">異動年月日</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>FldIdoDate</Name>
+        <Section>Detail</Section>
+        <Left>8200</Left>
+        <Top>2510</Top>
+        <Width>2350</Width>
+        <Height>330</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9.75</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <WordWrap>false</WordWrap>
+      </TextField>
+      <TextField>
+        <Name>lbl080</Name>
+        <Section>Detail</Section>
+        <Left>6700</Left>
+        <Top>2840</Top>
+        <Width>1500</Width>
+        <Height>330</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9.75</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">退会年月日</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>FldTaikaiDate</Name>
+        <Section>Detail</Section>
+        <Left>8200</Left>
+        <Top>2840</Top>
+        <Width>2350</Width>
+        <Height>330</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9.75</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <WordWrap>false</WordWrap>
+      </TextField>
+      <TextField>
+        <Name>lbl081</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>3400</Top>
+        <Width>1500</Width>
+        <Height>230</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>8.25</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">異動情報</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>FldIdoInfo</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>3630</Top>
+        <Width>5275</Width>
+        <Height>1070</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftTop</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>8.25</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+      </TextField>
+      <ShapeField>
+        <Name>Ln082</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>3400</Top>
+        <Width>5275</Width>
+        <Height>0</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln083</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>4700</Top>
+        <Width>5275</Width>
+        <Height>0</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln084</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>3400</Top>
+        <Width>0</Width>
+        <Height>1300</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln085</Name>
+        <Section>Detail</Section>
+        <Left>5275</Left>
+        <Top>3400</Top>
+        <Width>0</Width>
+        <Height>1300</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <TextField>
+        <Name>lbl086</Name>
+        <Section>Detail</Section>
+        <Left>5275</Left>
+        <Top>3400</Top>
+        <Width>1500</Width>
+        <Height>230</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>8.25</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">退会情報</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>FldTaikaiInfo</Name>
+        <Section>Detail</Section>
+        <Left>5275</Left>
+        <Top>3630</Top>
+        <Width>5275</Width>
+        <Height>1070</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftTop</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>8.25</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+      </TextField>
+      <ShapeField>
+        <Name>Ln087</Name>
+        <Section>Detail</Section>
+        <Left>5275</Left>
+        <Top>3400</Top>
+        <Width>5275</Width>
+        <Height>0</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln088</Name>
+        <Section>Detail</Section>
+        <Left>5275</Left>
+        <Top>4700</Top>
+        <Width>5275</Width>
+        <Height>0</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln089</Name>
+        <Section>Detail</Section>
+        <Left>5275</Left>
+        <Top>3400</Top>
+        <Width>0</Width>
+        <Height>1300</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln090</Name>
+        <Section>Detail</Section>
+        <Left>10550</Left>
+        <Top>3400</Top>
+        <Width>0</Width>
+        <Height>1300</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <TextField>
+        <Name>lbl091</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>4800</Top>
+        <Width>1700</Width>
+        <Height>560</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">所属施設名</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>FldShisetsuKana</Name>
+        <Section>Detail</Section>
+        <Left>1700</Left>
+        <Top>4800</Top>
+        <Width>8850</Width>
+        <Height>230</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>8.25</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <WordWrap>false</WordWrap>
+      </TextField>
+      <TextField>
+        <Name>FldShisetsuName</Name>
+        <Section>Detail</Section>
+        <Left>1700</Left>
+        <Top>5030</Top>
+        <Width>8850</Width>
+        <Height>330</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9.75</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <WordWrap>false</WordWrap>
+      </TextField>
+      <ShapeField>
+        <Name>Ln092</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>5360</Top>
+        <Width>10550</Width>
+        <Height>0</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln093</Name>
+        <Section>Detail</Section>
+        <Left>1700</Left>
+        <Top>4800</Top>
+        <Width>0</Width>
+        <Height>560</Height>
+        <Shape type="LineShape" />
+        <Line>
+          <Width>10</Width>
+        </Line>
+      </ShapeField>
+      <TextField>
+        <Name>lbl094</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>5360</Top>
+        <Width>1700</Width>
+        <Height>900</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">施設所在地</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>FldShisetsuPost</Name>
+        <Section>Detail</Section>
+        <Left>1700</Left>
+        <Top>5360</Top>
+        <Width>8850</Width>
+        <Height>300</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9.75</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <WordWrap>false</WordWrap>
+      </TextField>
+      <TextField>
+        <Name>FldShisetsuAddr</Name>
+        <Section>Detail</Section>
+        <Left>1700</Left>
+        <Top>5660</Top>
+        <Width>8850</Width>
+        <Height>300</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9.75</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <WordWrap>false</WordWrap>
+      </TextField>
+      <TextField>
+        <Name>FldShisetsuTel</Name>
+        <Section>Detail</Section>
+        <Left>1700</Left>
+        <Top>5960</Top>
+        <Width>8850</Width>
+        <Height>300</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9.75</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <WordWrap>false</WordWrap>
+      </TextField>
+      <ShapeField>
+        <Name>Ln095</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>6260</Top>
+        <Width>10550</Width>
+        <Height>0</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln096</Name>
+        <Section>Detail</Section>
+        <Left>1700</Left>
+        <Top>5360</Top>
+        <Width>0</Width>
+        <Height>900</Height>
+        <Shape type="LineShape" />
+        <Line>
+          <Width>10</Width>
+        </Line>
+      </ShapeField>
+      <TextField>
+        <Name>lbl097</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>6260</Top>
+        <Width>1700</Width>
+        <Height>900</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">自宅現住所</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>FldJitakuPost</Name>
+        <Section>Detail</Section>
+        <Left>1700</Left>
+        <Top>6260</Top>
+        <Width>8850</Width>
+        <Height>300</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9.75</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <WordWrap>false</WordWrap>
+      </TextField>
+      <TextField>
+        <Name>FldJitakuAddr</Name>
+        <Section>Detail</Section>
+        <Left>1700</Left>
+        <Top>6560</Top>
+        <Width>8850</Width>
+        <Height>300</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9.75</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <WordWrap>false</WordWrap>
+      </TextField>
+      <TextField>
+        <Name>FldJitakuTel</Name>
+        <Section>Detail</Section>
+        <Left>1700</Left>
+        <Top>6860</Top>
+        <Width>8850</Width>
+        <Height>300</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9.75</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <WordWrap>false</WordWrap>
+      </TextField>
+      <ShapeField>
+        <Name>Ln098</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>7160</Top>
+        <Width>10550</Width>
+        <Height>0</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln099</Name>
+        <Section>Detail</Section>
+        <Left>1700</Left>
+        <Top>6260</Top>
+        <Width>0</Width>
+        <Height>900</Height>
+        <Shape type="LineShape" />
+        <Line>
+          <Width>10</Width>
+        </Line>
+      </ShapeField>
+      <TextField>
+        <Name>lbl100</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>7160</Top>
+        <Width>1700</Width>
+        <Height>330</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">文書送付先</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>FldBunsho</Name>
+        <Section>Detail</Section>
+        <Left>1700</Left>
+        <Top>7160</Top>
+        <Width>3575</Width>
+        <Height>330</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9.75</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <WordWrap>false</WordWrap>
+      </TextField>
+      <ShapeField>
+        <Name>Ln101</Name>
+        <Section>Detail</Section>
+        <Left>1700</Left>
+        <Top>7160</Top>
+        <Width>0</Width>
+        <Height>330</Height>
+        <Shape type="LineShape" />
+        <Line>
+          <Width>10</Width>
+        </Line>
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln102</Name>
+        <Section>Detail</Section>
+        <Left>5275</Left>
+        <Top>7160</Top>
+        <Width>0</Width>
+        <Height>330</Height>
+        <Shape type="LineShape" />
+        <Line>
+          <Width>10</Width>
+        </Line>
+      </ShapeField>
+      <TextField>
+        <Name>lbl103</Name>
+        <Section>Detail</Section>
+        <Left>5275</Left>
+        <Top>7160</Top>
+        <Width>1700</Width>
+        <Height>330</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">FAX送信先区分</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>FldFaxSaki</Name>
+        <Section>Detail</Section>
+        <Left>6975</Left>
+        <Top>7160</Top>
+        <Width>3575</Width>
+        <Height>330</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9.75</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <WordWrap>false</WordWrap>
+      </TextField>
+      <ShapeField>
+        <Name>Ln104</Name>
+        <Section>Detail</Section>
+        <Left>6975</Left>
+        <Top>7160</Top>
+        <Width>0</Width>
+        <Height>330</Height>
+        <Shape type="LineShape" />
+        <Line>
+          <Width>10</Width>
+        </Line>
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln105</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>7490</Top>
+        <Width>10550</Width>
+        <Height>0</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <TextField>
+        <Name>lbl106</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>7490</Top>
+        <Width>1700</Width>
+        <Height>330</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">ﾒｰﾙｱﾄﾞﾚｽ</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>FldMail</Name>
+        <Section>Detail</Section>
+        <Left>1700</Left>
+        <Top>7490</Top>
+        <Width>8850</Width>
+        <Height>330</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9.75</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <WordWrap>false</WordWrap>
+      </TextField>
+      <ShapeField>
+        <Name>Ln107</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>7820</Top>
+        <Width>10550</Width>
+        <Height>0</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln108</Name>
+        <Section>Detail</Section>
+        <Left>1700</Left>
+        <Top>7490</Top>
+        <Width>0</Width>
+        <Height>330</Height>
+        <Shape type="LineShape" />
+        <Line>
+          <Width>10</Width>
+        </Line>
+      </ShapeField>
+      <TextField>
+        <Name>lbl109</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>7820</Top>
+        <Width>1700</Width>
+        <Height>330</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">開設主体</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>FldKaisetsu</Name>
+        <Section>Detail</Section>
+        <Left>1700</Left>
+        <Top>7820</Top>
+        <Width>3575</Width>
+        <Height>330</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9.75</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <WordWrap>false</WordWrap>
+      </TextField>
+      <ShapeField>
+        <Name>Ln110</Name>
+        <Section>Detail</Section>
+        <Left>1700</Left>
+        <Top>7820</Top>
+        <Width>0</Width>
+        <Height>330</Height>
+        <Shape type="LineShape" />
+        <Line>
+          <Width>10</Width>
+        </Line>
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln111</Name>
+        <Section>Detail</Section>
+        <Left>5275</Left>
+        <Top>7820</Top>
+        <Width>0</Width>
+        <Height>330</Height>
+        <Shape type="LineShape" />
+        <Line>
+          <Width>10</Width>
+        </Line>
+      </ShapeField>
+      <TextField>
+        <Name>lbl112</Name>
+        <Section>Detail</Section>
+        <Left>5275</Left>
+        <Top>7820</Top>
+        <Width>1700</Width>
+        <Height>330</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">病床有無</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>FldByosho</Name>
+        <Section>Detail</Section>
+        <Left>6975</Left>
+        <Top>7820</Top>
+        <Width>3575</Width>
+        <Height>330</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9.75</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <WordWrap>false</WordWrap>
+      </TextField>
+      <ShapeField>
+        <Name>Ln113</Name>
+        <Section>Detail</Section>
+        <Left>6975</Left>
+        <Top>7820</Top>
+        <Width>0</Width>
+        <Height>330</Height>
+        <Shape type="LineShape" />
+        <Line>
+          <Width>10</Width>
+        </Line>
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln114</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>8150</Top>
+        <Width>10550</Width>
+        <Height>0</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <TextField>
+        <Name>lbl115</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>8150</Top>
+        <Width>1700</Width>
+        <Height>330</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">施設・業務</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>FldGyomu</Name>
+        <Section>Detail</Section>
+        <Left>1700</Left>
+        <Top>8150</Top>
+        <Width>8850</Width>
+        <Height>330</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9.75</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <WordWrap>false</WordWrap>
+      </TextField>
+      <ShapeField>
+        <Name>Ln116</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>8480</Top>
+        <Width>10550</Width>
+        <Height>0</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln117</Name>
+        <Section>Detail</Section>
+        <Left>1700</Left>
+        <Top>8150</Top>
+        <Width>0</Width>
+        <Height>330</Height>
+        <Shape type="LineShape" />
+        <Line>
+          <Width>10</Width>
+        </Line>
+      </ShapeField>
+      <TextField>
+        <Name>lbl118</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>8480</Top>
+        <Width>1700</Width>
+        <Height>330</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">組コード</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>FldKumi</Name>
+        <Section>Detail</Section>
+        <Left>1700</Left>
+        <Top>8480</Top>
+        <Width>3575</Width>
+        <Height>330</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9.75</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <WordWrap>false</WordWrap>
+      </TextField>
+      <ShapeField>
+        <Name>Ln119</Name>
+        <Section>Detail</Section>
+        <Left>1700</Left>
+        <Top>8480</Top>
+        <Width>0</Width>
+        <Height>330</Height>
+        <Shape type="LineShape" />
+        <Line>
+          <Width>10</Width>
+        </Line>
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln120</Name>
+        <Section>Detail</Section>
+        <Left>5275</Left>
+        <Top>8480</Top>
+        <Width>0</Width>
+        <Height>330</Height>
+        <Shape type="LineShape" />
+        <Line>
+          <Width>10</Width>
+        </Line>
+      </ShapeField>
+      <TextField>
+        <Name>lbl121</Name>
+        <Section>Detail</Section>
+        <Left>5275</Left>
+        <Top>8480</Top>
+        <Width>1700</Width>
+        <Height>330</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">月別会費内訳</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>FldUchiwake</Name>
+        <Section>Detail</Section>
+        <Left>6975</Left>
+        <Top>8480</Top>
+        <Width>3575</Width>
+        <Height>330</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9.75</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <WordWrap>false</WordWrap>
+      </TextField>
+      <ShapeField>
+        <Name>Ln122</Name>
+        <Section>Detail</Section>
+        <Left>6975</Left>
+        <Top>8480</Top>
+        <Width>0</Width>
+        <Height>330</Height>
+        <Shape type="LineShape" />
+        <Line>
+          <Width>10</Width>
+        </Line>
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln123</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>8810</Top>
+        <Width>10550</Width>
+        <Height>0</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <TextField>
+        <Name>lbl124</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>8810</Top>
+        <Width>1700</Width>
+        <Height>560</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">診療科名</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>FldShinryoMain</Name>
+        <Section>Detail</Section>
+        <Left>1700</Left>
+        <Top>8810</Top>
+        <Width>8850</Width>
+        <Height>280</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>8.25</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <WordWrap>false</WordWrap>
+      </TextField>
+      <TextField>
+        <Name>FldShinryoTanto</Name>
+        <Section>Detail</Section>
+        <Left>1700</Left>
+        <Top>9090</Top>
+        <Width>8850</Width>
+        <Height>280</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>8.25</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <WordWrap>false</WordWrap>
+      </TextField>
+      <ShapeField>
+        <Name>Ln125</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>9370</Top>
+        <Width>10550</Width>
+        <Height>0</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln126</Name>
+        <Section>Detail</Section>
+        <Left>1700</Left>
+        <Top>8810</Top>
+        <Width>0</Width>
+        <Height>560</Height>
+        <Shape type="LineShape" />
+        <Line>
+          <Width>10</Width>
+        </Line>
+      </ShapeField>
+      <TextField>
+        <Name>lbl127</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>9370</Top>
+        <Width>1700</Width>
+        <Height>330</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">出身校</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>FldShusshinKo</Name>
+        <Section>Detail</Section>
+        <Left>1700</Left>
+        <Top>9370</Top>
+        <Width>3575</Width>
+        <Height>330</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9.75</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <WordWrap>false</WordWrap>
+      </TextField>
+      <ShapeField>
+        <Name>Ln128</Name>
+        <Section>Detail</Section>
+        <Left>1700</Left>
+        <Top>9370</Top>
+        <Width>0</Width>
+        <Height>330</Height>
+        <Shape type="LineShape" />
+        <Line>
+          <Width>10</Width>
+        </Line>
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln129</Name>
+        <Section>Detail</Section>
+        <Left>5275</Left>
+        <Top>9370</Top>
+        <Width>0</Width>
+        <Height>330</Height>
+        <Shape type="LineShape" />
+        <Line>
+          <Width>10</Width>
+        </Line>
+      </ShapeField>
+      <TextField>
+        <Name>lbl130</Name>
+        <Section>Detail</Section>
+        <Left>5275</Left>
+        <Top>9370</Top>
+        <Width>1700</Width>
+        <Height>330</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">卒業年月</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>FldSotsugyo</Name>
+        <Section>Detail</Section>
+        <Left>6975</Left>
+        <Top>9370</Top>
+        <Width>3575</Width>
+        <Height>330</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9.75</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <WordWrap>false</WordWrap>
+      </TextField>
+      <ShapeField>
+        <Name>Ln131</Name>
+        <Section>Detail</Section>
+        <Left>6975</Left>
+        <Top>9370</Top>
+        <Width>0</Width>
+        <Height>330</Height>
+        <Shape type="LineShape" />
+        <Line>
+          <Width>10</Width>
+        </Line>
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln132</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>9700</Top>
+        <Width>10550</Width>
+        <Height>0</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <TextField>
+        <Name>lbl133</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>9700</Top>
+        <Width>1700</Width>
+        <Height>330</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">出身校(大学院)</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>FldShusshinIn</Name>
+        <Section>Detail</Section>
+        <Left>1700</Left>
+        <Top>9700</Top>
+        <Width>3575</Width>
+        <Height>330</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9.75</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <WordWrap>false</WordWrap>
+      </TextField>
+      <ShapeField>
+        <Name>Ln134</Name>
+        <Section>Detail</Section>
+        <Left>1700</Left>
+        <Top>9700</Top>
+        <Width>0</Width>
+        <Height>330</Height>
+        <Shape type="LineShape" />
+        <Line>
+          <Width>10</Width>
+        </Line>
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln135</Name>
+        <Section>Detail</Section>
+        <Left>5275</Left>
+        <Top>9700</Top>
+        <Width>0</Width>
+        <Height>330</Height>
+        <Shape type="LineShape" />
+        <Line>
+          <Width>10</Width>
+        </Line>
+      </ShapeField>
+      <TextField>
+        <Name>lbl136</Name>
+        <Section>Detail</Section>
+        <Left>5275</Left>
+        <Top>9700</Top>
+        <Width>1700</Width>
+        <Height>330</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">修了年月</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>FldShuryo</Name>
+        <Section>Detail</Section>
+        <Left>6975</Left>
+        <Top>9700</Top>
+        <Width>3575</Width>
+        <Height>330</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9.75</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <WordWrap>false</WordWrap>
+      </TextField>
+      <ShapeField>
+        <Name>Ln137</Name>
+        <Section>Detail</Section>
+        <Left>6975</Left>
+        <Top>9700</Top>
+        <Width>0</Width>
+        <Height>330</Height>
+        <Shape type="LineShape" />
+        <Line>
+          <Width>10</Width>
+        </Line>
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln138</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>10030</Top>
+        <Width>10550</Width>
+        <Height>0</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <TextField>
+        <Name>lbl139</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>10030</Top>
+        <Width>1700</Width>
+        <Height>330</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">学位取得年月</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>FldGakui</Name>
+        <Section>Detail</Section>
+        <Left>1700</Left>
+        <Top>10030</Top>
+        <Width>3575</Width>
+        <Height>330</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9.75</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <WordWrap>false</WordWrap>
+      </TextField>
+      <ShapeField>
+        <Name>Ln140</Name>
+        <Section>Detail</Section>
+        <Left>1700</Left>
+        <Top>10030</Top>
+        <Width>0</Width>
+        <Height>330</Height>
+        <Shape type="LineShape" />
+        <Line>
+          <Width>10</Width>
+        </Line>
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln141</Name>
+        <Section>Detail</Section>
+        <Left>5275</Left>
+        <Top>10030</Top>
+        <Width>0</Width>
+        <Height>330</Height>
+        <Shape type="LineShape" />
+        <Line>
+          <Width>10</Width>
+        </Line>
+      </ShapeField>
+      <TextField>
+        <Name>lbl142</Name>
+        <Section>Detail</Section>
+        <Left>5275</Left>
+        <Top>10030</Top>
+        <Width>1700</Width>
+        <Height>330</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">自宅住所掲載</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>FldKeisai</Name>
+        <Section>Detail</Section>
+        <Left>6975</Left>
+        <Top>10030</Top>
+        <Width>3575</Width>
+        <Height>330</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9.75</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <WordWrap>false</WordWrap>
+      </TextField>
+      <ShapeField>
+        <Name>Ln143</Name>
+        <Section>Detail</Section>
+        <Left>6975</Left>
+        <Top>10030</Top>
+        <Width>0</Width>
+        <Height>330</Height>
+        <Shape type="LineShape" />
+        <Line>
+          <Width>10</Width>
+        </Line>
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln144</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>10360</Top>
+        <Width>10550</Width>
+        <Height>0</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <TextField>
+        <Name>lbl145</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>10360</Top>
+        <Width>1700</Width>
+        <Height>560</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">所属学会</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>FldGakkai</Name>
+        <Section>Detail</Section>
+        <Left>1700</Left>
+        <Top>10360</Top>
+        <Width>8850</Width>
+        <Height>560</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>8.25</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+      </TextField>
+      <ShapeField>
+        <Name>Ln146</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>10920</Top>
+        <Width>10550</Width>
+        <Height>0</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln147</Name>
+        <Section>Detail</Section>
+        <Left>1700</Left>
+        <Top>10360</Top>
+        <Width>0</Width>
+        <Height>560</Height>
+        <Shape type="LineShape" />
+        <Line>
+          <Width>10</Width>
+        </Line>
+      </ShapeField>
+      <TextField>
+        <Name>lbl148</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>10920</Top>
+        <Width>1700</Width>
+        <Height>560</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">指定医</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>FldShiteii</Name>
+        <Section>Detail</Section>
+        <Left>1700</Left>
+        <Top>10920</Top>
+        <Width>8850</Width>
+        <Height>560</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>8.25</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+      </TextField>
+      <ShapeField>
+        <Name>Ln149</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>11480</Top>
+        <Width>10550</Width>
+        <Height>0</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln150</Name>
+        <Section>Detail</Section>
+        <Left>1700</Left>
+        <Top>10920</Top>
+        <Width>0</Width>
+        <Height>560</Height>
+        <Shape type="LineShape" />
+        <Line>
+          <Width>10</Width>
+        </Line>
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln151</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>4800</Top>
+        <Width>10550</Width>
+        <Height>0</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln152</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>4800</Top>
+        <Width>0</Width>
+        <Height>6680</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln153</Name>
+        <Section>Detail</Section>
+        <Left>10550</Left>
+        <Top>4800</Top>
+        <Width>0</Width>
+        <Height>6680</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <TextField>
+        <Name>FBackColor1</Name>
+        <Background type="Solid">
+          <Color>FFDCDCDC</Color>
+        </Background>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>11630</Top>
+        <Width>10550</Width>
+        <Height>300</Height>
+        <ZOrder>-3</ZOrder>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+      </TextField>
+      <TextField>
+        <Name>lbl154</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>11630</Top>
+        <Width>2600</Width>
+        <Height>300</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>CenterMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>8.25</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">銀行名</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>FldBank1</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>11930</Top>
+        <Width>2600</Width>
+        <Height>330</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <WordWrap>false</WordWrap>
+      </TextField>
+      <TextField>
+        <Name>FldBank2</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>12260</Top>
+        <Width>2600</Width>
+        <Height>330</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <WordWrap>false</WordWrap>
+      </TextField>
+      <TextField>
+        <Name>FldBank3</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>12590</Top>
+        <Width>2600</Width>
+        <Height>330</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <WordWrap>false</WordWrap>
+      </TextField>
+      <TextField>
+        <Name>lbl155</Name>
+        <Section>Detail</Section>
+        <Left>2600</Left>
+        <Top>11630</Top>
+        <Width>2600</Width>
+        <Height>300</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>CenterMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>8.25</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">支店名</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>FldShiten1</Name>
+        <Section>Detail</Section>
+        <Left>2600</Left>
+        <Top>11930</Top>
+        <Width>2600</Width>
+        <Height>330</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <WordWrap>false</WordWrap>
+      </TextField>
+      <TextField>
+        <Name>FldShiten2</Name>
+        <Section>Detail</Section>
+        <Left>2600</Left>
+        <Top>12260</Top>
+        <Width>2600</Width>
+        <Height>330</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <WordWrap>false</WordWrap>
+      </TextField>
+      <TextField>
+        <Name>FldShiten3</Name>
+        <Section>Detail</Section>
+        <Left>2600</Left>
+        <Top>12590</Top>
+        <Width>2600</Width>
+        <Height>330</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <WordWrap>false</WordWrap>
+      </TextField>
+      <ShapeField>
+        <Name>Ln156</Name>
+        <Section>Detail</Section>
+        <Left>2600</Left>
+        <Top>11630</Top>
+        <Width>0</Width>
+        <Height>1290</Height>
+        <Shape type="LineShape" />
+        <Line>
+          <Width>10</Width>
+        </Line>
+      </ShapeField>
+      <TextField>
+        <Name>lbl157</Name>
+        <Section>Detail</Section>
+        <Left>5200</Left>
+        <Top>11630</Top>
+        <Width>900</Width>
+        <Height>300</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>CenterMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>8.25</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">口座区分</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>FldKozaKbn1</Name>
+        <Section>Detail</Section>
+        <Left>5200</Left>
+        <Top>11930</Top>
+        <Width>900</Width>
+        <Height>330</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>CenterMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <WordWrap>false</WordWrap>
+      </TextField>
+      <TextField>
+        <Name>FldKozaKbn2</Name>
+        <Section>Detail</Section>
+        <Left>5200</Left>
+        <Top>12260</Top>
+        <Width>900</Width>
+        <Height>330</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>CenterMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <WordWrap>false</WordWrap>
+      </TextField>
+      <TextField>
+        <Name>FldKozaKbn3</Name>
+        <Section>Detail</Section>
+        <Left>5200</Left>
+        <Top>12590</Top>
+        <Width>900</Width>
+        <Height>330</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>CenterMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <WordWrap>false</WordWrap>
+      </TextField>
+      <ShapeField>
+        <Name>Ln158</Name>
+        <Section>Detail</Section>
+        <Left>5200</Left>
+        <Top>11630</Top>
+        <Width>0</Width>
+        <Height>1290</Height>
+        <Shape type="LineShape" />
+        <Line>
+          <Width>10</Width>
+        </Line>
+      </ShapeField>
+      <TextField>
+        <Name>lbl159</Name>
+        <Section>Detail</Section>
+        <Left>6100</Left>
+        <Top>11630</Top>
+        <Width>1200</Width>
+        <Height>300</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>CenterMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>8.25</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">口座番号</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>FldKozaNo1</Name>
+        <Section>Detail</Section>
+        <Left>6100</Left>
+        <Top>11930</Top>
+        <Width>1200</Width>
+        <Height>330</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>CenterMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <WordWrap>false</WordWrap>
+      </TextField>
+      <TextField>
+        <Name>FldKozaNo2</Name>
+        <Section>Detail</Section>
+        <Left>6100</Left>
+        <Top>12260</Top>
+        <Width>1200</Width>
+        <Height>330</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>CenterMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <WordWrap>false</WordWrap>
+      </TextField>
+      <TextField>
+        <Name>FldKozaNo3</Name>
+        <Section>Detail</Section>
+        <Left>6100</Left>
+        <Top>12590</Top>
+        <Width>1200</Width>
+        <Height>330</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>CenterMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <WordWrap>false</WordWrap>
+      </TextField>
+      <ShapeField>
+        <Name>Ln160</Name>
+        <Section>Detail</Section>
+        <Left>6100</Left>
+        <Top>11630</Top>
+        <Width>0</Width>
+        <Height>1290</Height>
+        <Shape type="LineShape" />
+        <Line>
+          <Width>10</Width>
+        </Line>
+      </ShapeField>
+      <TextField>
+        <Name>lbl161</Name>
+        <Section>Detail</Section>
+        <Left>7300</Left>
+        <Top>11630</Top>
+        <Width>3250</Width>
+        <Height>300</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>CenterMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>8.25</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">口　座　名　義</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>FldKozaName1</Name>
+        <Section>Detail</Section>
+        <Left>7300</Left>
+        <Top>11930</Top>
+        <Width>3250</Width>
+        <Height>330</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <WordWrap>false</WordWrap>
+      </TextField>
+      <TextField>
+        <Name>FldKozaName2</Name>
+        <Section>Detail</Section>
+        <Left>7300</Left>
+        <Top>12260</Top>
+        <Width>3250</Width>
+        <Height>330</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <WordWrap>false</WordWrap>
+      </TextField>
+      <TextField>
+        <Name>FldKozaName3</Name>
+        <Section>Detail</Section>
+        <Left>7300</Left>
+        <Top>12590</Top>
+        <Width>3250</Width>
+        <Height>330</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <WordWrap>false</WordWrap>
+      </TextField>
+      <ShapeField>
+        <Name>Ln162</Name>
+        <Section>Detail</Section>
+        <Left>7300</Left>
+        <Top>11630</Top>
+        <Width>0</Width>
+        <Height>1290</Height>
+        <Shape type="LineShape" />
+        <Line>
+          <Width>10</Width>
+        </Line>
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln163</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>11930</Top>
+        <Width>10550</Width>
+        <Height>0</Height>
+        <Shape type="LineShape" />
+        <Line>
+          <Width>10</Width>
+        </Line>
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln164</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>12260</Top>
+        <Width>10550</Width>
+        <Height>0</Height>
+        <Shape type="LineShape" />
+        <Line>
+          <Width>10</Width>
+        </Line>
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln165</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>12590</Top>
+        <Width>10550</Width>
+        <Height>0</Height>
+        <Shape type="LineShape" />
+        <Line>
+          <Width>10</Width>
+        </Line>
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln166</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>12920</Top>
+        <Width>10550</Width>
+        <Height>0</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln167</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>11630</Top>
+        <Width>10550</Width>
+        <Height>0</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln168</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>11630</Top>
+        <Width>0</Width>
+        <Height>1290</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln169</Name>
+        <Section>Detail</Section>
+        <Left>10550</Left>
+        <Top>11630</Top>
+        <Width>0</Width>
+        <Height>1290</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <TextField>
+        <Name>lbl170</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>13120</Top>
+        <Width>900</Width>
+        <Height>250</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>CenterMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>8.25</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">検　印</Value>
+        </Text>
+      </TextField>
+      <ShapeField>
+        <Name>Ln171</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>13120</Top>
+        <Width>900</Width>
+        <Height>0</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln172</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>14220</Top>
+        <Width>900</Width>
+        <Height>0</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln173</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>13120</Top>
+        <Width>0</Width>
+        <Height>1100</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln174</Name>
+        <Section>Detail</Section>
+        <Left>900</Left>
+        <Top>13120</Top>
+        <Width>0</Width>
+        <Height>1100</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln175</Name>
+        <Section>Detail</Section>
+        <Left>0</Left>
+        <Top>13370</Top>
+        <Width>900</Width>
+        <Height>0</Height>
+        <Shape type="LineShape" />
+        <Line>
+          <Width>10</Width>
+        </Line>
+      </ShapeField>
+      <TextField>
+        <Name>lbl176</Name>
+        <Section>Detail</Section>
+        <Left>1100</Left>
+        <Top>13120</Top>
+        <Width>900</Width>
+        <Height>250</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>CenterMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>8.25</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">照　査</Value>
+        </Text>
+      </TextField>
+      <ShapeField>
+        <Name>Ln177</Name>
+        <Section>Detail</Section>
+        <Left>1100</Left>
+        <Top>13120</Top>
+        <Width>900</Width>
+        <Height>0</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln178</Name>
+        <Section>Detail</Section>
+        <Left>1100</Left>
+        <Top>14220</Top>
+        <Width>900</Width>
+        <Height>0</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln179</Name>
+        <Section>Detail</Section>
+        <Left>1100</Left>
+        <Top>13120</Top>
+        <Width>0</Width>
+        <Height>1100</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln180</Name>
+        <Section>Detail</Section>
+        <Left>2000</Left>
+        <Top>13120</Top>
+        <Width>0</Width>
+        <Height>1100</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln181</Name>
+        <Section>Detail</Section>
+        <Left>1100</Left>
+        <Top>13370</Top>
+        <Width>900</Width>
+        <Height>0</Height>
+        <Shape type="LineShape" />
+        <Line>
+          <Width>10</Width>
+        </Line>
+      </ShapeField>
+      <TextField>
+        <Name>lbl182</Name>
+        <Section>Detail</Section>
+        <Left>2200</Left>
+        <Top>13120</Top>
+        <Width>900</Width>
+        <Height>250</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>CenterMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>8.25</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">係</Value>
+        </Text>
+      </TextField>
+      <ShapeField>
+        <Name>Ln183</Name>
+        <Section>Detail</Section>
+        <Left>2200</Left>
+        <Top>13120</Top>
+        <Width>900</Width>
+        <Height>0</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln184</Name>
+        <Section>Detail</Section>
+        <Left>2200</Left>
+        <Top>14220</Top>
+        <Width>900</Width>
+        <Height>0</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln185</Name>
+        <Section>Detail</Section>
+        <Left>2200</Left>
+        <Top>13120</Top>
+        <Width>0</Width>
+        <Height>1100</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln186</Name>
+        <Section>Detail</Section>
+        <Left>3100</Left>
+        <Top>13120</Top>
+        <Width>0</Width>
+        <Height>1100</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Ln187</Name>
+        <Section>Detail</Section>
+        <Left>2200</Left>
+        <Top>13370</Top>
+        <Width>900</Width>
+        <Height>0</Height>
+        <Shape type="LineShape" />
+        <Line>
+          <Width>10</Width>
+        </Line>
+      </ShapeField>
+      <TextField>
+        <Name>lbl188</Name>
+        <Section>Detail</Section>
+        <Left>4300</Left>
+        <Top>13890</Top>
+        <Width>1300</Width>
+        <Height>330</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
         <Align>LeftMiddle</Align>
         <Font>
           <Name>ＭＳ ゴシック</Name>
@@ -874,1100 +4516,32 @@
           <Value sys="string">最終更新者</Value>
         </Text>
       </TextField>
-      <ShapeField>
-        <Name>Field44</Name>
-        <Section>PageFooter</Section>
-        <Left>7850</Left>
-        <Top>1439</Top>
-        <Width>2742</Width>
-        <Height>0</Height>
-        <Shape type="LineShape" />
-      </ShapeField>
-      <ShapeField>
-        <Name>Field43</Name>
-        <Section>PageFooter</Section>
-        <Left>7850</Left>
-        <Top>131</Top>
-        <Width>2742</Width>
-        <Height>0</Height>
-        <Shape type="LineShape" />
-      </ShapeField>
-      <ShapeField>
-        <Name>Field45</Name>
-        <Section>PageFooter</Section>
-        <Left>7850</Left>
-        <Top>131</Top>
-        <Width>0</Width>
-        <Height>1308</Height>
-        <Shape type="LineShape" />
-        <Line>
-          <Width>10</Width>
-        </Line>
-      </ShapeField>
-      <ShapeField>
-        <Name>Field48</Name>
-        <Section>PageFooter</Section>
-        <Left>10592</Left>
-        <Top>131</Top>
-        <Width>0</Width>
-        <Height>1308</Height>
-        <Shape type="LineShape" />
-        <Line>
-          <Width>10</Width>
-        </Line>
-      </ShapeField>
-      <ShapeField>
-        <Name>Field49</Name>
-        <Section>PageFooter</Section>
-        <Left>7850</Left>
-        <Top>406</Top>
-        <Width>2742</Width>
-        <Height>0</Height>
-        <Shape type="LineShape" />
-      </ShapeField>
       <TextField>
-        <Name>FldDate2</Name>
-        <Section>PageFooter</Section>
-        <Left>7850</Left>
-        <Top>131</Top>
-        <Width>914</Width>
-        <Height>275</Height>
-        <MarginLeft>10</MarginLeft>
-        <MarginRight>10</MarginRight>
-        <Align>CenterMiddle</Align>
+        <Name>FldLastUser</Name>
+        <Section>Detail</Section>
+        <Left>5600</Left>
+        <Top>13890</Top>
+        <Width>1700</Width>
+        <Height>330</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
         <Font>
           <Name>ＭＳ ゴシック</Name>
           <Size>9.75</Size>
           <GdiCharSet>128</GdiCharSet>
         </Font>
-        <Text>
-          <Value sys="string">検印</Value>
-        </Text>
-      </TextField>
-      <ShapeField>
-        <Name>Field46</Name>
-        <Section>PageFooter</Section>
-        <Left>8764</Left>
-        <Top>131</Top>
-        <Width>0</Width>
-        <Height>1308</Height>
-        <Shape type="LineShape" />
-        <Line>
-          <Width>10</Width>
-        </Line>
-      </ShapeField>
-      <ShapeField>
-        <Name>Field47</Name>
-        <Section>PageFooter</Section>
-        <Left>9678</Left>
-        <Top>131</Top>
-        <Width>0</Width>
-        <Height>1308</Height>
-        <Shape type="LineShape" />
-        <Line>
-          <Width>10</Width>
-        </Line>
-      </ShapeField>
-      <TextField>
-        <Name>FldDate3</Name>
-        <Section>PageFooter</Section>
-        <Left>8764</Left>
-        <Top>131</Top>
-        <Width>914</Width>
-        <Height>275</Height>
-        <MarginLeft>10</MarginLeft>
-        <MarginRight>10</MarginRight>
-        <Align>CenterMiddle</Align>
-        <Font>
-          <Name>ＭＳ ゴシック</Name>
-          <Size>9.75</Size>
-          <GdiCharSet>128</GdiCharSet>
-        </Font>
-        <Text>
-          <Value sys="string">照査</Value>
-        </Text>
+        <WordWrap>false</WordWrap>
       </TextField>
       <TextField>
-        <Name>FldDate4</Name>
-        <Section>PageFooter</Section>
-        <Left>9678</Left>
-        <Top>131</Top>
-        <Width>914</Width>
-        <Height>275</Height>
-        <MarginLeft>10</MarginLeft>
-        <MarginRight>10</MarginRight>
-        <Align>CenterMiddle</Align>
-        <Font>
-          <Name>ＭＳ ゴシック</Name>
-          <Size>9.75</Size>
-          <GdiCharSet>128</GdiCharSet>
-        </Font>
-        <Text>
-          <Value sys="string">係</Value>
-        </Text>
-      </TextField>
-      <TextField>
-        <Name>Field1</Name>
+        <Name>lbl189</Name>
         <Section>Detail</Section>
-        <Left>0</Left>
-        <Top>0</Top>
-        <Width>1546</Width>
-        <Height>800</Height>
+        <Left>7300</Left>
+        <Top>13890</Top>
+        <Width>1300</Width>
+        <Height>330</Height>
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
-        <MarginBottom>30</MarginBottom>
-        <Align>CenterMiddle</Align>
-        <Font>
-          <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
-          <GdiCharSet>128</GdiCharSet>
-        </Font>
-        <Text>
-          <Value sys="string">医療機関ｺｰﾄﾞ</Value>
-        </Text>
-      </TextField>
-      <ShapeField>
-        <Name>Field42</Name>
-        <Section>Detail</Section>
-        <Left>0</Left>
-        <Top>12400</Top>
-        <Width>10673</Width>
-        <Height>0</Height>
-        <Shape type="LineShape" />
-      </ShapeField>
-      <TextField>
-        <Name>Field2</Name>
-        <Section>Detail</Section>
-        <Left>0</Left>
-        <Top>800</Top>
-        <Width>1546</Width>
-        <Height>800</Height>
-        <MarginLeft>50</MarginLeft>
-        <MarginRight>50</MarginRight>
-        <MarginBottom>30</MarginBottom>
-        <Align>CenterMiddle</Align>
-        <Font>
-          <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
-          <GdiCharSet>128</GdiCharSet>
-        </Font>
-        <Text>
-          <Value sys="string">施設正式名
-施設ｶﾅ</Value>
-        </Text>
-      </TextField>
-      <TextField>
-        <Name>Field3</Name>
-        <Section>Detail</Section>
-        <Left>0</Left>
-        <Top>1600</Top>
-        <Width>1546</Width>
-        <Height>800</Height>
-        <MarginLeft>50</MarginLeft>
-        <MarginRight>50</MarginRight>
-        <MarginBottom>30</MarginBottom>
-        <Align>CenterMiddle</Align>
-        <Font>
-          <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
-          <GdiCharSet>128</GdiCharSet>
-        </Font>
-        <Text>
-          <Value sys="string">施設漢字通称
-施設通称ｶﾅ</Value>
-        </Text>
-      </TextField>
-      <TextField>
-        <Name>Field4</Name>
-        <Section>Detail</Section>
-        <Left>0</Left>
-        <Top>2400</Top>
-        <Width>1546</Width>
-        <Height>1600</Height>
-        <MarginLeft>50</MarginLeft>
-        <MarginRight>50</MarginRight>
-        <MarginBottom>30</MarginBottom>
-        <Align>CenterMiddle</Align>
-        <Font>
-          <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
-          <GdiCharSet>128</GdiCharSet>
-        </Font>
-        <Text>
-          <Value sys="string">郵便番号
-住所１
-住所２</Value>
-        </Text>
-      </TextField>
-      <TextField>
-        <Name>Field5</Name>
-        <Section>Detail</Section>
-        <Left>0</Left>
-        <Top>4000</Top>
-        <Width>1546</Width>
-        <Height>800</Height>
-        <MarginLeft>50</MarginLeft>
-        <MarginRight>50</MarginRight>
-        <MarginBottom>30</MarginBottom>
-        <Align>CenterMiddle</Align>
-        <Font>
-          <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
-          <GdiCharSet>128</GdiCharSet>
-        </Font>
-        <Text>
-          <Value sys="string">電話番号
-FAX</Value>
-        </Text>
-      </TextField>
-      <TextField>
-        <Name>Field6</Name>
-        <Section>Detail</Section>
-        <Left>0</Left>
-        <Top>4800</Top>
-        <Width>1546</Width>
-        <Height>1200</Height>
-        <MarginLeft>50</MarginLeft>
-        <MarginRight>50</MarginRight>
-        <MarginBottom>30</MarginBottom>
-        <Align>CenterMiddle</Align>
-        <Font>
-          <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
-          <GdiCharSet>128</GdiCharSet>
-        </Font>
-        <Text>
-          <Value sys="string">開設主体
-病床有無</Value>
-        </Text>
-      </TextField>
-      <TextField>
-        <Name>Field7</Name>
-        <Section>Detail</Section>
-        <Left>0</Left>
-        <Top>6000</Top>
-        <Width>1546</Width>
-        <Height>800</Height>
-        <MarginLeft>50</MarginLeft>
-        <MarginRight>50</MarginRight>
-        <MarginBottom>30</MarginBottom>
-        <Align>CenterMiddle</Align>
-        <Font>
-          <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
-          <GdiCharSet>128</GdiCharSet>
-        </Font>
-        <Text>
-          <Value sys="string">併設施設</Value>
-        </Text>
-      </TextField>
-      <TextField>
-        <Name>Field8</Name>
-        <Section>Detail</Section>
-        <Left>0</Left>
-        <Top>6800</Top>
-        <Width>1546</Width>
-        <Height>800</Height>
-        <MarginLeft>50</MarginLeft>
-        <MarginRight>50</MarginRight>
-        <MarginBottom>30</MarginBottom>
-        <Align>CenterMiddle</Align>
-        <Font>
-          <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
-          <GdiCharSet>128</GdiCharSet>
-        </Font>
-        <Text>
-          <Value sys="string">組名</Value>
-        </Text>
-      </TextField>
-      <TextField>
-        <Name>Field10</Name>
-        <Section>Detail</Section>
-        <Left>0</Left>
-        <Top>8000</Top>
-        <Width>1546</Width>
-        <Height>400</Height>
-        <MarginLeft>50</MarginLeft>
-        <MarginRight>50</MarginRight>
-        <MarginBottom>30</MarginBottom>
-        <Align>CenterMiddle</Align>
-        <Font>
-          <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
-          <GdiCharSet>128</GdiCharSet>
-        </Font>
-        <Text>
-          <Value sys="string">診療科目名</Value>
-        </Text>
-      </TextField>
-      <TextField>
-        <Name>Field11</Name>
-        <Section>Detail</Section>
-        <Left>0</Left>
-        <Top>8400</Top>
-        <Width>1546</Width>
-        <Height>400</Height>
-        <MarginLeft>50</MarginLeft>
-        <MarginRight>50</MarginRight>
-        <MarginBottom>30</MarginBottom>
-        <Align>CenterMiddle</Align>
-        <Font>
-          <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
-          <GdiCharSet>128</GdiCharSet>
-        </Font>
-        <Text>
-          <Value sys="string">診療科目名</Value>
-        </Text>
-      </TextField>
-      <TextField>
-        <Name>Field12</Name>
-        <Section>Detail</Section>
-        <Left>0</Left>
-        <Top>8800</Top>
-        <Width>1546</Width>
-        <Height>400</Height>
-        <MarginLeft>50</MarginLeft>
-        <MarginRight>50</MarginRight>
-        <MarginBottom>30</MarginBottom>
-        <Align>CenterMiddle</Align>
-        <Font>
-          <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
-          <GdiCharSet>128</GdiCharSet>
-        </Font>
-        <Text>
-          <Value sys="string">診療科目名</Value>
-        </Text>
-      </TextField>
-      <TextField>
-        <Name>Field13</Name>
-        <Section>Detail</Section>
-        <Left>0</Left>
-        <Top>9200</Top>
-        <Width>1546</Width>
-        <Height>400</Height>
-        <MarginLeft>50</MarginLeft>
-        <MarginRight>50</MarginRight>
-        <MarginBottom>30</MarginBottom>
-        <Align>CenterMiddle</Align>
-        <Font>
-          <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
-          <GdiCharSet>128</GdiCharSet>
-        </Font>
-        <Text>
-          <Value sys="string">診療科目名</Value>
-        </Text>
-      </TextField>
-      <TextField>
-        <Name>Field14</Name>
-        <Section>Detail</Section>
-        <Left>0</Left>
-        <Top>9600</Top>
-        <Width>1546</Width>
-        <Height>400</Height>
-        <MarginLeft>50</MarginLeft>
-        <MarginRight>50</MarginRight>
-        <MarginBottom>30</MarginBottom>
-        <Align>CenterMiddle</Align>
-        <Font>
-          <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
-          <GdiCharSet>128</GdiCharSet>
-        </Font>
-        <Text>
-          <Value sys="string">診療科目名</Value>
-        </Text>
-      </TextField>
-      <TextField>
-        <Name>Field15</Name>
-        <Section>Detail</Section>
-        <Left>0</Left>
-        <Top>10000</Top>
-        <Width>1546</Width>
-        <Height>400</Height>
-        <MarginLeft>50</MarginLeft>
-        <MarginRight>50</MarginRight>
-        <MarginBottom>30</MarginBottom>
-        <Align>CenterMiddle</Align>
-        <Font>
-          <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
-          <GdiCharSet>128</GdiCharSet>
-        </Font>
-        <Text>
-          <Value sys="string">診療科目名</Value>
-        </Text>
-      </TextField>
-      <TextField>
-        <Name>Field16</Name>
-        <Section>Detail</Section>
-        <Left>0</Left>
-        <Top>10400</Top>
-        <Width>1546</Width>
-        <Height>400</Height>
-        <MarginLeft>50</MarginLeft>
-        <MarginRight>50</MarginRight>
-        <MarginBottom>30</MarginBottom>
-        <Align>CenterMiddle</Align>
-        <Font>
-          <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
-          <GdiCharSet>128</GdiCharSet>
-        </Font>
-        <Text>
-          <Value sys="string">診療科目名</Value>
-        </Text>
-      </TextField>
-      <TextField>
-        <Name>Field17</Name>
-        <Section>Detail</Section>
-        <Left>0</Left>
-        <Top>10800</Top>
-        <Width>1546</Width>
-        <Height>400</Height>
-        <MarginLeft>50</MarginLeft>
-        <MarginRight>50</MarginRight>
-        <MarginBottom>30</MarginBottom>
-        <Align>CenterMiddle</Align>
-        <Font>
-          <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
-          <GdiCharSet>128</GdiCharSet>
-        </Font>
-        <Text>
-          <Value sys="string">診療科目名</Value>
-        </Text>
-      </TextField>
-      <TextField>
-        <Name>Field18</Name>
-        <Section>Detail</Section>
-        <Left>0</Left>
-        <Top>11200</Top>
-        <Width>1546</Width>
-        <Height>400</Height>
-        <MarginLeft>50</MarginLeft>
-        <MarginRight>50</MarginRight>
-        <MarginBottom>30</MarginBottom>
-        <Align>CenterMiddle</Align>
-        <Font>
-          <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
-          <GdiCharSet>128</GdiCharSet>
-        </Font>
-        <Text>
-          <Value sys="string">診療科目名</Value>
-        </Text>
-      </TextField>
-      <TextField>
-        <Name>Field19</Name>
-        <Section>Detail</Section>
-        <Left>0</Left>
-        <Top>11600</Top>
-        <Width>1546</Width>
-        <Height>800</Height>
-        <MarginLeft>50</MarginLeft>
-        <MarginRight>50</MarginRight>
-        <MarginBottom>30</MarginBottom>
-        <Align>CenterMiddle</Align>
-        <Font>
-          <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
-          <GdiCharSet>128</GdiCharSet>
-        </Font>
-        <Text>
-          <Value sys="string">退会区分</Value>
-        </Text>
-      </TextField>
-      <ShapeField>
-        <Name>Field25</Name>
-        <Section>Detail</Section>
-        <Left>0</Left>
-        <Top>1600</Top>
-        <Width>10673</Width>
-        <Height>0</Height>
-        <Shape type="LineShape" />
-      </ShapeField>
-      <ShapeField>
-        <Name>Field26</Name>
-        <Section>Detail</Section>
-        <Left>0</Left>
-        <Top>2400</Top>
-        <Width>10673</Width>
-        <Height>0</Height>
-        <Shape type="LineShape" />
-      </ShapeField>
-      <ShapeField>
-        <Name>Field27</Name>
-        <Section>Detail</Section>
-        <Left>0</Left>
-        <Top>4000</Top>
-        <Width>10673</Width>
-        <Height>0</Height>
-        <Shape type="LineShape" />
-      </ShapeField>
-      <ShapeField>
-        <Name>Field28</Name>
-        <Section>Detail</Section>
-        <Left>0</Left>
-        <Top>4800</Top>
-        <Width>10673</Width>
-        <Height>0</Height>
-        <Shape type="LineShape" />
-      </ShapeField>
-      <ShapeField>
-        <Name>Field29</Name>
-        <Section>Detail</Section>
-        <Left>0</Left>
-        <Top>6000</Top>
-        <Width>10673</Width>
-        <Height>0</Height>
-        <Shape type="LineShape" />
-      </ShapeField>
-      <ShapeField>
-        <Name>Field30</Name>
-        <Section>Detail</Section>
-        <Left>0</Left>
-        <Top>6800</Top>
-        <Width>10673</Width>
-        <Height>0</Height>
-        <Shape type="LineShape" />
-      </ShapeField>
-      <ShapeField>
-        <Name>Field31</Name>
-        <Section>Detail</Section>
-        <Left>0</Left>
-        <Top>7600</Top>
-        <Width>10673</Width>
-        <Height>0</Height>
-        <Shape type="LineShape" />
-      </ShapeField>
-      <ShapeField>
-        <Name>Field32</Name>
-        <Section>Detail</Section>
-        <Left>0</Left>
-        <Top>8000</Top>
-        <Width>10673</Width>
-        <Height>0</Height>
-        <Shape type="LineShape" />
-      </ShapeField>
-      <ShapeField>
-        <Name>Field33</Name>
-        <Section>Detail</Section>
-        <Left>0</Left>
-        <Top>8400</Top>
-        <Width>10673</Width>
-        <Height>0</Height>
-        <Shape type="LineShape" />
-      </ShapeField>
-      <ShapeField>
-        <Name>Field34</Name>
-        <Section>Detail</Section>
-        <Left>0</Left>
-        <Top>8800</Top>
-        <Width>10673</Width>
-        <Height>0</Height>
-        <Shape type="LineShape" />
-      </ShapeField>
-      <ShapeField>
-        <Name>Field35</Name>
-        <Section>Detail</Section>
-        <Left>0</Left>
-        <Top>9200</Top>
-        <Width>10673</Width>
-        <Height>0</Height>
-        <Shape type="LineShape" />
-      </ShapeField>
-      <ShapeField>
-        <Name>Field36</Name>
-        <Section>Detail</Section>
-        <Left>0</Left>
-        <Top>9600</Top>
-        <Width>10673</Width>
-        <Height>0</Height>
-        <Shape type="LineShape" />
-      </ShapeField>
-      <ShapeField>
-        <Name>Field37</Name>
-        <Section>Detail</Section>
-        <Left>0</Left>
-        <Top>10000</Top>
-        <Width>10673</Width>
-        <Height>0</Height>
-        <Shape type="LineShape" />
-      </ShapeField>
-      <ShapeField>
-        <Name>Field38</Name>
-        <Section>Detail</Section>
-        <Left>0</Left>
-        <Top>10400</Top>
-        <Width>10673</Width>
-        <Height>0</Height>
-        <Shape type="LineShape" />
-      </ShapeField>
-      <ShapeField>
-        <Name>Field39</Name>
-        <Section>Detail</Section>
-        <Left>0</Left>
-        <Top>10800</Top>
-        <Width>10673</Width>
-        <Height>0</Height>
-        <Shape type="LineShape" />
-      </ShapeField>
-      <ShapeField>
-        <Name>Field40</Name>
-        <Section>Detail</Section>
-        <Left>0</Left>
-        <Top>11200</Top>
-        <Width>10673</Width>
-        <Height>0</Height>
-        <Shape type="LineShape" />
-      </ShapeField>
-      <ShapeField>
-        <Name>Field41</Name>
-        <Section>Detail</Section>
-        <Left>0</Left>
-        <Top>11600</Top>
-        <Width>10673</Width>
-        <Height>0</Height>
-        <Shape type="LineShape" />
-      </ShapeField>
-      <TextField>
-        <Name>F_Code</Name>
-        <Section>Detail</Section>
-        <Left>1643</Left>
-        <Top>0</Top>
-        <Width>9030</Width>
-        <Height>800</Height>
-        <MarginLeft>50</MarginLeft>
-        <MarginRight>50</MarginRight>
-        <MarginBottom>30</MarginBottom>
-        <Align>LeftMiddle</Align>
-        <Font>
-          <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
-          <GdiCharSet>128</GdiCharSet>
-        </Font>
-      </TextField>
-      <TextField>
-        <Name>F_Name</Name>
-        <Section>Detail</Section>
-        <Left>1643</Left>
-        <Top>800</Top>
-        <Width>9030</Width>
-        <Height>400</Height>
-        <MarginLeft>50</MarginLeft>
-        <MarginRight>50</MarginRight>
-        <MarginBottom>30</MarginBottom>
-        <Align>LeftMiddle</Align>
-        <Font>
-          <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
-          <GdiCharSet>128</GdiCharSet>
-        </Font>
-      </TextField>
-      <TextField>
-        <Name>F_Kana</Name>
-        <Section>Detail</Section>
-        <Left>1643</Left>
-        <Top>1200</Top>
-        <Width>9030</Width>
-        <Height>400</Height>
-        <MarginLeft>50</MarginLeft>
-        <MarginRight>50</MarginRight>
-        <MarginBottom>30</MarginBottom>
-        <Align>LeftMiddle</Align>
-        <Font>
-          <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
-          <GdiCharSet>128</GdiCharSet>
-        </Font>
-      </TextField>
-      <TextField>
-        <Name>F_Tsusho</Name>
-        <Section>Detail</Section>
-        <Left>1643</Left>
-        <Top>1600</Top>
-        <Width>9030</Width>
-        <Height>400</Height>
-        <MarginLeft>50</MarginLeft>
-        <MarginRight>50</MarginRight>
-        <MarginBottom>30</MarginBottom>
-        <Align>LeftMiddle</Align>
-        <Font>
-          <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
-          <GdiCharSet>128</GdiCharSet>
-        </Font>
-      </TextField>
-      <TextField>
-        <Name>F_TsushoKana</Name>
-        <Section>Detail</Section>
-        <Left>1643</Left>
-        <Top>2000</Top>
-        <Width>9030</Width>
-        <Height>400</Height>
-        <MarginLeft>50</MarginLeft>
-        <MarginRight>50</MarginRight>
-        <MarginBottom>30</MarginBottom>
-        <Align>LeftMiddle</Align>
-        <Font>
-          <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
-          <GdiCharSet>128</GdiCharSet>
-        </Font>
-      </TextField>
-      <TextField>
-        <Name>F_Post</Name>
-        <Section>Detail</Section>
-        <Left>1643</Left>
-        <Top>2600</Top>
-        <Width>9030</Width>
-        <Height>400</Height>
-        <MarginLeft>50</MarginLeft>
-        <MarginRight>50</MarginRight>
-        <MarginBottom>30</MarginBottom>
-        <Align>LeftMiddle</Align>
-        <Font>
-          <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
-          <GdiCharSet>128</GdiCharSet>
-        </Font>
-      </TextField>
-      <TextField>
-        <Name>F_Add0</Name>
-        <Section>Detail</Section>
-        <Left>1643</Left>
-        <Top>3000</Top>
-        <Width>9030</Width>
-        <Height>400</Height>
-        <MarginLeft>50</MarginLeft>
-        <MarginRight>50</MarginRight>
-        <MarginBottom>30</MarginBottom>
-        <Align>LeftMiddle</Align>
-        <Font>
-          <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
-          <GdiCharSet>128</GdiCharSet>
-        </Font>
-      </TextField>
-      <TextField>
-        <Name>F_Add2</Name>
-        <Section>Detail</Section>
-        <Left>1643</Left>
-        <Top>3400</Top>
-        <Width>9030</Width>
-        <Height>400</Height>
-        <MarginLeft>50</MarginLeft>
-        <MarginRight>50</MarginRight>
-        <MarginBottom>30</MarginBottom>
-        <Align>LeftMiddle</Align>
-        <Font>
-          <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
-          <GdiCharSet>128</GdiCharSet>
-        </Font>
-      </TextField>
-      <TextField>
-        <Name>F_Tel</Name>
-        <Section>Detail</Section>
-        <Left>1643</Left>
-        <Top>4000</Top>
-        <Width>9030</Width>
-        <Height>400</Height>
-        <MarginLeft>50</MarginLeft>
-        <MarginRight>50</MarginRight>
-        <MarginBottom>30</MarginBottom>
-        <Align>LeftMiddle</Align>
-        <Font>
-          <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
-          <GdiCharSet>128</GdiCharSet>
-        </Font>
-      </TextField>
-      <TextField>
-        <Name>F_Fax</Name>
-        <Section>Detail</Section>
-        <Left>1643</Left>
-        <Top>4400</Top>
-        <Width>9030</Width>
-        <Height>400</Height>
-        <MarginLeft>50</MarginLeft>
-        <MarginRight>50</MarginRight>
-        <MarginBottom>30</MarginBottom>
-        <Align>LeftMiddle</Align>
-        <Font>
-          <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
-          <GdiCharSet>128</GdiCharSet>
-        </Font>
-      </TextField>
-      <TextField>
-        <Name>F_Kaisetsu</Name>
-        <Section>Detail</Section>
-        <Left>1643</Left>
-        <Top>5013</Top>
-        <Width>9030</Width>
-        <Height>400</Height>
-        <MarginLeft>50</MarginLeft>
-        <MarginRight>50</MarginRight>
-        <MarginBottom>30</MarginBottom>
-        <Align>LeftMiddle</Align>
-        <Font>
-          <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
-          <GdiCharSet>128</GdiCharSet>
-        </Font>
-      </TextField>
-      <TextField>
-        <Name>F_ByoshoUmu</Name>
-        <Section>Detail</Section>
-        <Left>1643</Left>
-        <Top>5413</Top>
-        <Width>2299</Width>
-        <Height>400</Height>
-        <MarginLeft>50</MarginLeft>
-        <MarginRight>50</MarginRight>
-        <MarginBottom>30</MarginBottom>
-        <Align>LeftMiddle</Align>
-        <Font>
-          <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
-          <GdiCharSet>128</GdiCharSet>
-        </Font>
-      </TextField>
-      <TextField>
-        <Name>F_Heisetsu</Name>
-        <Section>Detail</Section>
-        <Left>1643</Left>
-        <Top>6000</Top>
-        <Width>9030</Width>
-        <Height>800</Height>
-        <MarginLeft>50</MarginLeft>
-        <MarginRight>50</MarginRight>
-        <MarginBottom>30</MarginBottom>
-        <Align>LeftMiddle</Align>
-        <Font>
-          <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
-          <GdiCharSet>128</GdiCharSet>
-        </Font>
-      </TextField>
-      <TextField>
-        <Name>F_Kumimei</Name>
-        <Section>Detail</Section>
-        <Left>1643</Left>
-        <Top>6800</Top>
-        <Width>9030</Width>
-        <Height>800</Height>
-        <MarginLeft>50</MarginLeft>
-        <MarginRight>50</MarginRight>
-        <MarginBottom>30</MarginBottom>
-        <Align>LeftMiddle</Align>
-        <Font>
-          <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
-          <GdiCharSet>128</GdiCharSet>
-        </Font>
-      </TextField>
-      <TextField>
-        <Name>F_Kamoku0</Name>
-        <Section>Detail</Section>
-        <Left>1643</Left>
-        <Top>7600</Top>
-        <Width>9030</Width>
-        <Height>400</Height>
-        <MarginLeft>50</MarginLeft>
-        <MarginRight>50</MarginRight>
-        <MarginBottom>30</MarginBottom>
-        <Align>LeftMiddle</Align>
-        <Font>
-          <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
-          <GdiCharSet>128</GdiCharSet>
-        </Font>
-      </TextField>
-      <TextField>
-        <Name>F_Kamoku1</Name>
-        <Section>Detail</Section>
-        <Left>1643</Left>
-        <Top>8000</Top>
-        <Width>9030</Width>
-        <Height>400</Height>
-        <MarginLeft>50</MarginLeft>
-        <MarginRight>50</MarginRight>
-        <MarginBottom>30</MarginBottom>
-        <Align>LeftMiddle</Align>
-        <Font>
-          <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
-          <GdiCharSet>128</GdiCharSet>
-        </Font>
-      </TextField>
-      <TextField>
-        <Name>F_Kamoku2</Name>
-        <Section>Detail</Section>
-        <Left>1643</Left>
-        <Top>8400</Top>
-        <Width>9030</Width>
-        <Height>400</Height>
-        <MarginLeft>50</MarginLeft>
-        <MarginRight>50</MarginRight>
-        <MarginBottom>30</MarginBottom>
-        <Align>LeftMiddle</Align>
-        <Font>
-          <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
-          <GdiCharSet>128</GdiCharSet>
-        </Font>
-      </TextField>
-      <TextField>
-        <Name>F_Kamoku3</Name>
-        <Section>Detail</Section>
-        <Left>1643</Left>
-        <Top>8800</Top>
-        <Width>9030</Width>
-        <Height>400</Height>
-        <MarginLeft>50</MarginLeft>
-        <MarginRight>50</MarginRight>
-        <MarginBottom>30</MarginBottom>
-        <Align>LeftMiddle</Align>
-        <Font>
-          <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
-          <GdiCharSet>128</GdiCharSet>
-        </Font>
-      </TextField>
-      <TextField>
-        <Name>F_Kamoku4</Name>
-        <Section>Detail</Section>
-        <Left>1643</Left>
-        <Top>9200</Top>
-        <Width>9030</Width>
-        <Height>400</Height>
-        <MarginLeft>50</MarginLeft>
-        <MarginRight>50</MarginRight>
-        <MarginBottom>30</MarginBottom>
-        <Align>LeftMiddle</Align>
-        <Font>
-          <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
-          <GdiCharSet>128</GdiCharSet>
-        </Font>
-      </TextField>
-      <TextField>
-        <Name>F_Kamoku5</Name>
-        <Section>Detail</Section>
-        <Left>1643</Left>
-        <Top>9600</Top>
-        <Width>9030</Width>
-        <Height>400</Height>
-        <MarginLeft>50</MarginLeft>
-        <MarginRight>50</MarginRight>
-        <MarginBottom>30</MarginBottom>
-        <Align>LeftMiddle</Align>
-        <Font>
-          <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
-          <GdiCharSet>128</GdiCharSet>
-        </Font>
-      </TextField>
-      <TextField>
-        <Name>F_Kamoku6</Name>
-        <Section>Detail</Section>
-        <Left>1643</Left>
-        <Top>10000</Top>
-        <Width>9030</Width>
-        <Height>400</Height>
-        <MarginLeft>50</MarginLeft>
-        <MarginRight>50</MarginRight>
-        <MarginBottom>30</MarginBottom>
-        <Align>LeftMiddle</Align>
-        <Font>
-          <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
-          <GdiCharSet>128</GdiCharSet>
-        </Font>
-      </TextField>
-      <TextField>
-        <Name>F_Kamoku7</Name>
-        <Section>Detail</Section>
-        <Left>1643</Left>
-        <Top>10400</Top>
-        <Width>9030</Width>
-        <Height>400</Height>
-        <MarginLeft>50</MarginLeft>
-        <MarginRight>50</MarginRight>
-        <MarginBottom>30</MarginBottom>
-        <Align>LeftMiddle</Align>
-        <Font>
-          <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
-          <GdiCharSet>128</GdiCharSet>
-        </Font>
-      </TextField>
-      <TextField>
-        <Name>F_Kamoku8</Name>
-        <Section>Detail</Section>
-        <Left>1643</Left>
-        <Top>10800</Top>
-        <Width>9030</Width>
-        <Height>400</Height>
-        <MarginLeft>50</MarginLeft>
-        <MarginRight>50</MarginRight>
-        <MarginBottom>30</MarginBottom>
-        <Align>LeftMiddle</Align>
-        <Font>
-          <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
-          <GdiCharSet>128</GdiCharSet>
-        </Font>
-      </TextField>
-      <TextField>
-        <Name>F_Kamoku9</Name>
-        <Section>Detail</Section>
-        <Left>1643</Left>
-        <Top>11200</Top>
-        <Width>9030</Width>
-        <Height>400</Height>
-        <MarginLeft>50</MarginLeft>
-        <MarginRight>50</MarginRight>
-        <MarginBottom>30</MarginBottom>
-        <Align>LeftMiddle</Align>
-        <Font>
-          <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
-          <GdiCharSet>128</GdiCharSet>
-        </Font>
-      </TextField>
-      <TextField>
-        <Name>F_Taikai</Name>
-        <Section>Detail</Section>
-        <Left>1643</Left>
-        <Top>11600</Top>
-        <Width>9030</Width>
-        <Height>800</Height>
-        <MarginLeft>50</MarginLeft>
-        <MarginRight>50</MarginRight>
-        <MarginBottom>30</MarginBottom>
-        <Align>LeftMiddle</Align>
-        <Font>
-          <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
-          <GdiCharSet>128</GdiCharSet>
-        </Font>
-      </TextField>
-      <TextField>
-        <Name>F_Date</Name>
-        <Section>PageFooter</Section>
-        <Left>1315</Left>
-        <Top>221</Top>
-        <Width>2952</Width>
-        <Height>275</Height>
-        <MarginLeft>10</MarginLeft>
-        <MarginRight>10</MarginRight>
         <Align>LeftMiddle</Align>
         <Font>
           <Name>ＭＳ ゴシック</Name>
@@ -1979,40 +4553,21 @@ FAX</Value>
         </Text>
       </TextField>
       <TextField>
-        <Name>F_LastUpdate</Name>
-        <Section>PageFooter</Section>
-        <Left>1315</Left>
-        <Top>496</Top>
-        <Width>2952</Width>
-        <Height>275</Height>
-        <MarginLeft>10</MarginLeft>
-        <MarginRight>10</MarginRight>
+        <Name>FldLastUpdate</Name>
+        <Section>Detail</Section>
+        <Left>8600</Left>
+        <Top>13890</Top>
+        <Width>1950</Width>
+        <Height>330</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
         <Align>LeftMiddle</Align>
         <Font>
           <Name>ＭＳ ゴシック</Name>
           <Size>9.75</Size>
           <GdiCharSet>128</GdiCharSet>
         </Font>
-        <Text>
-          <Value sys="string">最終更新日</Value>
-        </Text>
-      </TextField>
-      <TextField>
-        <Name>F_Count</Name>
-        <Section>Detail</Section>
-        <Left>3942</Left>
-        <Top>5413</Top>
-        <Width>6731</Width>
-        <Height>400</Height>
-        <MarginLeft>50</MarginLeft>
-        <MarginRight>50</MarginRight>
-        <MarginBottom>30</MarginBottom>
-        <Align>LeftMiddle</Align>
-        <Font>
-          <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
-          <GdiCharSet>128</GdiCharSet>
-        </Font>
+        <WordWrap>false</WordWrap>
       </TextField>
     </Fields>
   </Report>

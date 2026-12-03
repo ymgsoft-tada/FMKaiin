@@ -119,13 +119,13 @@ namespace App
 			}
 		}
 		/// <summary>
-		/// CRep11_HikiotoshiKaiinMeisai レポート名称
+		/// CRep17_HikiotoshiKozaShukei レポート名称
 		/// </summary>
-		public static string CRep11_HikiotoshiKaiinMeisai
+		public static string CRep17_HikiotoshiKozaShukei
 		{
 			get
 			{
-				return "11_HikiotoshiKaiinMeisai";
+				return "17_HikiotoshiKozaShukei";
 			}
 		}
 		/// <summary>
@@ -206,6 +206,16 @@ namespace App
 			get
 			{
 				return "KaiinList";
+			}
+		}
+		/// <summary>
+		/// CRepKaiinListIkai レポート名称
+		/// </summary>
+		public static string CRepKaiinListIkai
+		{
+			get
+			{
+				return "KaiinListIkai";
 			}
 		}
 		/// <summary>

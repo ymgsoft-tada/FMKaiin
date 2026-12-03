@@ -28,7 +28,7 @@ namespace App
 		/// <summary>出力するビュー</summary>
 		public DBView OutView { get; private set;}
 
-		const int TyoseiNichiiGunCd = 1900; // 日医調整金の判断用-医会マスタ.会費群
+		//const int TyoseiNichiiGunCd = 1900; // 日医調整金の判断用-医会マスタ.会費群
 
 		// 出力用DataTableのカラム
 		const string F_Line		= "F_Line";
@@ -138,8 +138,7 @@ namespace App
 				if (toKaihi != null) where_kaihi += $" AND {TableProp.t_kaihi}.{t_kaihi.FCD_Kaihi} <= {toKaihi.CD}";
 
 				// 会費情報
-				// ※現行帳票を確認したところ、会費群が入っている医会がリスト化されている
-				where_kaihi += $" AND {TableProp.t_kaihi}.{t_kaihi.FKaihi_GunCode} > 0"; // 会費群の条件
+				//where_kaihi += $" AND {TableProp.t_kaihi}.{t_kaihi.FKaihi_GunCode} > 0"; // 会費群の条件追加
 				dvKaihi = new DBView(AppGlobal.DB.FillQuery($"SELECT {TableProp.t_kaihi}.{t_kaihi.FCD_Kaihi} FROM {TableProp.t_kaihi} WHERE {where_kaihi}"));
 
 				// 医会別に集計の準備
@@ -192,20 +191,23 @@ namespace App
 						// 引落年月
 						hd.DateYMHiki = AppDate.GetYearMonthSeireki(SelectedDateYM);
 
-						bool loopFlg = false;
+						//bool loopFlg = false;
 						// 引落データのループ
-						for (int j = 0; j < dvHikiotoshi.Count; j++)
+						int j = 0;
+						for (j = 0; j < dvHikiotoshi.Count; j++)
 						{
 							t_hikiotoshi tmprow = new t_hikiotoshi(dvHikiotoshi[j]);
 
 							// 引落金額の加算
 							hd.costHiki += tmprow.Hiki_Cost;
-							loopFlg = true; // ループに入った
+							//loopFlg = true; // ループに入った
 						}
 
-						if (kih.XRow.Kaihi_GunCode == TyoseiNichiiGunCd && loopFlg == false)
+						//if (kih.XRow.Kaihi_GunCode == TyoseiNichiiGunCd && loopFlg == false)
+						//if (loopFlg == false)
+						if (j == 0)
 						{
-							// 日医調整金のうち、引落実績がないものはセットしない
+							// 引落実績がない医会はデータセットしない
 						}
 						else
 						{
@@ -247,7 +249,6 @@ namespace App
 						nrow[F_Kaihi_BankShitenName] = hd.Kaihi_BankShitenName;
 						nrow[F_Kaihi_BankKozaNo] = hd.Kaihi_BankKozaNo;
 						nrow[F_Kaihi_BankKozaNameKana] = hd.Kaihi_BankKozaNameKana;
-						nrow[F_Kaihi_BankName] = hd.Kaihi_BankName;
 						nrow[F_DateYMHiki] = hd.DateYMHiki;
 						nrow[F_costHiki] = hd.costHiki;
 
@@ -358,7 +359,7 @@ namespace App
 			else
 			{
 				//プレビュー
-				FormReportPreview frm = new FormReportPreview();
+				FormReportPreview2 frm = new FormReportPreview2();
 				frm.Width = 1220;
 				frm.SetReport(repinfo);
 
