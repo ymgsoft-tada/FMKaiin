@@ -163,6 +163,11 @@ $				"@@1@@"),
 			{
 				owner = parent;
 			}
+			//¶ 2026/12/04 CC 呼び出し元が渡されず、設定された親も無いときは、前面にある画面を呼び出し元にする（その画面の中央に表示するため）
+			if (owner == null)
+			{
+				owner = Form.ActiveForm;
+			}
 			
 			ComponentSUI.SMsgBox form = new ComponentSUI.SMsgBox(owner, text, title, buttons, icon, defbutton);
 			if (owner != null && owner.IsDisposed == false)

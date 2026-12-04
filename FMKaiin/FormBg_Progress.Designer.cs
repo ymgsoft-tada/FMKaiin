@@ -99,7 +99,7 @@
 			this.MinimizeBox = false;
 			this.Name = "FormBg_Progress";
 			this.ShowInTaskbar = false;
-			this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+			this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
 			this.Text = "しばらくお待ちください";
 			this.secBody.ResumeLayout(false);
 			this.ResumeLayout(false);
