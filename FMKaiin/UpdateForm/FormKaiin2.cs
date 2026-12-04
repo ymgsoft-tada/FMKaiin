@@ -104,7 +104,8 @@ namespace App
             sgrid.Add(new SGridDBText(t_kaiin.FKaiin_DateBirth, "生年月日", 120, SGridDBCellDisp.Center) { UnboundFetch = ubDateBirth });
             sgrid.Add(new SGridDBText(t_kaiin.FKaiin_IsekiTorokuNo, "医籍登録番号", 110, SGridDBCellDisp.Right));
             sgrid.Add(new SGridDBText(t_kaiin.FKaiin_TypeZaiseki, "在籍区分", 80, SGridDBCellDisp.Center) { UnboundFetch = ubZaiseki });
-            sgrid.Add(new SGridDBText(t_kaiin.FKaiin_TypeKaiin, "会員区分", 0.0f, SGridDBCellDisp.Center) { UnboundFetch = ubKaiinKbn });
+            sgrid.Add(new SGridDBText(t_kaiin.FKaiin_TypeKaiin, "会員区分", 120, SGridDBCellDisp.Center) { UnboundFetch = ubKaiinKbn }); //¶ 2026/12/04 CC 残りの幅をすべて使う列から、幅 120 にした（最長の「藤沢市勤務会員」が収まる幅）
+            sgrid.Add(new SGridDBText(t_kaiin.FID_Iryokikan, "所属医療機関", 0.0f) { UnboundFetch = ubIryoKikan }); //¶ 2026/12/04 CC 所属医療機関の名称。残りの幅をすべて使う
             sgrid.RowStyle = rowStyleUsed;
 
             sgrid.EndAdd(dvKaiin);
@@ -236,6 +237,21 @@ namespace App
             t_kaiin xrow = new t_kaiin(dvKaiin[row]);
 
             return enumKbn.DTypeKaiin[(int)xrow.Kaiin_TypeKaiin];
+        }
+
+        //¶ 2026/12/04 CC 所属医療機関の名称を返す。所属が無い会員と、医療機関マスターに無い ID は、空欄にする
+        string ubIryoKikan(SGridDBColumn col, int row)
+        {
+            t_kaiin xrow = new t_kaiin(dvKaiin[row]);
+
+            IryoKikan irk = AppGlobal.IryoKikans.Get(xrow.ID_Iryokikan);
+
+            if (irk != null)
+            {
+                return irk.XRow.IRK_Name;
+            }
+
+            return "";
         }
 
         protected override void FormFrame_FormClosing(object sender, FormClosingEventArgs e)

@@ -49,7 +49,7 @@ namespace App
             // 
             this.funckey.Location = new System.Drawing.Point(0, 348);
             this.funckey.Name = "funckey";
-            this.funckey.Size = new System.Drawing.Size(597, 66);
+            this.funckey.Size = new System.Drawing.Size(677, 66);
             this.funckey.TabIndex = 1;
             // 
             // icoHeading
@@ -95,7 +95,7 @@ namespace App
             this.secBody.Name = "secBody";
             this.secBody.ShadowColor = System.Drawing.Color.FromArgb(((int)(((byte)(60)))), ((int)(((byte)(84)))), ((int)(((byte)(120)))));
             this.secBody.ShadowSize = 6;
-            this.secBody.Size = new System.Drawing.Size(577, 282);
+            this.secBody.Size = new System.Drawing.Size(657, 282);
             this.secBody.TabIndex = 0;
             // 
             // lblKaiin
@@ -174,7 +174,7 @@ namespace App
             this.grid.PrintInfo.PageSettings = ((System.Drawing.Printing.PageSettings)(resources.GetObject("grid.PrintInfo.PageSettings")));
             this.grid.PropBag = resources.GetString("grid.PropBag");
             this.grid.RowHeight = 14;
-            this.grid.Size = new System.Drawing.Size(545, 139);
+            this.grid.Size = new System.Drawing.Size(625, 139);
             this.grid.TabIndex = 0;
             this.grid.UseCompatibleTextRendering = false;
             // 
@@ -184,7 +184,7 @@ namespace App
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackgroundImage = global::App.Properties.Resources.BackgroundWave;
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.ClientSize = new System.Drawing.Size(597, 414);
+            this.ClientSize = new System.Drawing.Size(677, 414);
             this.Controls.Add(this.secBody);
             this.Controls.Add(this.lblHeading);
             this.Controls.Add(this.icoHeading);
