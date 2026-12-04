@@ -132,22 +132,8 @@ namespace App
 				// オープン前の状態を自動バックアップ
 				Backup();
 
-				foreach(string name in db.GetTableNameList())
-				{
-					if (dicAdp.ContainsKey(name) == false)
-					{
-						DBAdapter adp = db.AddAdapter(name);
-						dicAdp.Add(name, adp);
-					}
-
-					if (dicTbl.ContainsKey(name) == false)
-					{
-						DataTable tbl = new DataTable();
-						dicTbl.Add(name, tbl);
-					}
-
-					dicAdp[name].Fill(dicTbl[name]);
-				}
+				//¶ 2026/12/04 CC 全テーブルの読み込みは、ここでは行わない（LoadTables に分けた）。
+				//¶ 2026/12/04 CC 読み込みに約 3 秒かかるので、ログインに成功した後で、進行状況を表示しながら行う
 			}
 			else
 			{
@@ -164,6 +150,44 @@ namespace App
 			//}
 
 			return ret;
+		}
+
+		/// <summary>
+		/// 全テーブルを読み込みます。Init で接続した後に呼びます。
+		/// </summary>
+		/// <remarks>
+		/// 以前は Init の中で行っていた。ログインの前に読み込み済みのテーブル（担当者）があっても、読み込み直す。
+		/// </remarks>
+		/// <param name="progress">1 テーブル読み込むたびに呼ぶ処理。引数は、読み込みが終わったテーブルの数と、テーブルの総数。知らせなくてよいときは null</param>
+		public void LoadTables(Action<int, int> progress = null)
+		{
+			//¶ 2026/12/04 CC Init から分けた（中身は、Init にあったものと同じ）
+			List<string> names = db.GetTableNameList();
+			int done = 0;
+
+			foreach(string name in names)
+			{
+				if (dicAdp.ContainsKey(name) == false)
+				{
+					DBAdapter adp = db.AddAdapter(name);
+					dicAdp.Add(name, adp);
+				}
+
+				if (dicTbl.ContainsKey(name) == false)
+				{
+					DataTable tbl = new DataTable();
+					dicTbl.Add(name, tbl);
+				}
+
+				dicAdp[name].Fill(dicTbl[name]);
+
+				//¶ 2026/12/04 CC 進み具合を知らせる（進行状況の画面のバーを進めるため）
+				done++;
+				if (progress != null)
+				{
+					progress(done, names.Count);
+				}
+			}
 		}
 
 		/// <summary>

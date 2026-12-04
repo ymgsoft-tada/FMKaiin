@@ -237,6 +237,34 @@ namespace App
 		}
 
 		/// <summary>
+		/// 全テーブルを読み込んで、マスター・会員などの共通の情報を初期化します。InitDB の後に呼びます。
+		/// </summary>
+		/// <remarks>
+		/// InitDB は、データベースへ接続するところまで（テーブルは読み込まない）。
+		/// ログイン画面が、ログインに成功した後で、進行状況を表示しながらこの関数を呼ぶ。
+		/// </remarks>
+		/// <param name="progress">進み具合（0 ～ 100 の％）を知らせる処理。知らせなくてよいときは null</param>
+		public static void InitData(Action<int> progress = null)
+		{
+			//¶ 2026/12/04 CC 追加。全テーブルの読み込みは、以前は InitDB（AppDb.Init）の中で行っていた
+			//¶ 2026/12/04 CC 進み具合は、テーブルの読み込みを 0 ～ 95％、その後の Init が終わったら 100％ とする（時間のほとんどは、テーブルの読み込み）
+			AppGlobal.DB.LoadTables(delegate (int done, int total)
+			{
+				if (progress != null && total > 0)
+				{
+					progress(95 * done / total);
+				}
+			});
+
+			Init();
+
+			if (progress != null)
+			{
+				progress(100);
+			}
+		}
+
+		/// <summary>
 		/// 終了処理
 		/// </summary>
 		public static void Finish()

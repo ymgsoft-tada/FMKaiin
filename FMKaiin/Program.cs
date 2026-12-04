@@ -40,14 +40,8 @@ namespace App
 				//splash.Show();
 				//splash.Cursor = Cursors.WaitCursor;
 
-				if (AppGlobal.InitDB() == false)
-				{
-					Application.Restart();
-					return;
-				}
-
-				AppGlobal.Init();
-
+				//¶ 2026/12/04 CC 起動時の準備（AppGlobal.InitDB と AppGlobal.Init）は、ログイン画面の中へ移した。
+				//¶ 2026/12/04 CC 準備に数秒かかり、その間は画面に何も出なかったので、ログイン画面を先に表示して、その上で準備する（FormLogin2.startup）
 
 				//// スプラッシュを閉じる
 				//if (splash != null)
@@ -59,6 +53,21 @@ namespace App
 
 				FormLogin2 login = new FormLogin2();
 				login.ShowDialog();
+
+				//¶ 2026/12/04 CC 準備の途中で例外が起きたときは、下の catch と同じ扱いにする（メッセージとログ）
+				if (login.StartupException != null)
+				{
+					AppMsgBox.Show(AppMsgBoxIndex.UnKnownError);
+					ErrLog.WriteException(login.StartupException);
+					return;
+				}
+
+				//¶ 2026/12/04 CC データベースの準備に失敗したときは、これまでと同じく再起動する
+				if (login.StartupFailed == true)
+				{
+					Application.Restart();
+					return;
+				}
 
 				if (login.FormCloseReason == FormCloseReason.Exec)
 				{
