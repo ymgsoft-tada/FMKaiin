@@ -129,6 +129,16 @@ namespace App
 			}
 		}
 		/// <summary>
+		/// CRep11_HikiotoshiKaiinMeisai レポート名称
+		/// </summary>
+		public static string CRep11_HikiotoshiKaiinMeisai
+		{
+			get
+			{
+				return "11_HikiotoshiKaiinMeisai";
+			}
+		}
+		/// <summary>
 		/// CRepIryoKikanList レポート名称
 		/// </summary>
 		public static string CRepIryoKikanList

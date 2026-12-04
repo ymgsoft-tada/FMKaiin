@@ -1,0 +1,497 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using C1.Win.FlexReport;
+using ComponentDB;
+using ComponentDebug;
+using ComponentIO;
+
+namespace App
+{
+
+	/// <summary>
+	/// 会員別引落明細表 tachi
+	/// </summary>
+	class ReportFlexHikiotoshiKaiinMeisai
+	{
+		/// <summary>レポートファイル名</summary>
+		private string ReportFile = $"{AppConst.ReportFolder}{ReportProp.CRepHikiotoshiFilename}";
+
+		private int LINE_MAX_PAGE = 73;
+
+		/// <summary>選択中の月度</summary>
+		public DateTime SelectedDateYM
+		{
+			get; set;
+		} // 呼出し時にセットしておく
+
+		/// <summary>出力するビュー</summary>
+		public DBView OutView
+		{
+			get; private set;
+		}
+
+		// 出力用DataTableのカラム
+		const string F_ID_Kaiin = "F_ID_Kaiin";
+		const string F_CD_Kaiin = "F_CD_Kaiin";
+		const string F_Kaiin_Name = "F_Kaiin_Name";
+		const string F_DateYMHiki = "F_DateYMHiki";
+		const string F_costHiki = "F_costHiki";
+		const string F_CD_Ikai = "F_CD_Ikai";
+		const string F_Ikai_Name = "F_Ikai_Name";
+		const string F_RowType = "F_RowType";
+		const string F_Line = "F_Line";
+
+		private string name;
+		private string cd;
+		private string yd;
+
+
+		/// <summary>総件数</summary>
+		int rowCount = 0;
+
+		/// <summary>金額総合計</summary>
+		Decimal costTotal = 0m;
+
+		/// <summary>会員ごと最大ページ数</summary>
+		//Dictionary<int, int> maxpages;
+		int maxPage = 0;
+
+		DBView dvHikiotoshi;
+		DBView dvKaihi;
+
+		/// <summary>
+		/// コンストラクタ
+		/// </summary>
+		public ReportFlexHikiotoshiKaiinMeisai()
+		{
+		}
+
+		/// <summary>
+		/// 出力用ビュー作成
+		/// <param name="fromId">出力対象会費From</param>
+		/// <param name="toId">出力対象会費To</param>
+		/// <param name="fromCost">出力対象金額From</param>
+		/// <param name="toCost">出力対象金額To</param>
+		/// </summary>
+		public void CreateView(object fromId = null, object toId = null, object fromCost = null, object toCost = null)
+		{
+			// 出力用テーブルの作成
+			DataTable dt = new DataTable();
+			dt.Columns.Add(F_ID_Kaiin, typeof(int));
+			dt.Columns.Add(F_CD_Kaiin, typeof(int));
+
+			dt.Columns.Add(F_Kaiin_Name, typeof(string));
+			dt.Columns.Add(F_DateYMHiki, typeof(string));
+			dt.Columns.Add(F_costHiki, typeof(string));
+
+			dt.Columns.Add(F_CD_Ikai, typeof(int));
+			dt.Columns.Add(F_Ikai_Name, typeof(string));
+
+			dt.Columns.Add(F_RowType, typeof(int));
+			dt.Columns.Add(F_Line, typeof(int));
+
+			DBView dv = new DBView(dt);
+			dv.SortQuery($"{F_ID_Kaiin},{F_RowType},{F_CD_Ikai}");
+
+			string where_hikiotoshi = $"{TableProp.t_hikiotoshi}.{t_hikiotoshi.FHiki_DateYM} = #{SelectedDateYM}#"; // 対象年月
+
+			// 抽出条件:金額
+			decimal fromCt = Cast.Decimal(fromCost);
+			decimal toCt = Cast.Decimal(toCost);
+
+			// コードの指定が降順の場合の対応
+			if (fromCt != 0 && toCt != 0 && fromCt > toCt)
+			{
+				decimal ct = fromCt;
+				fromCt = toCt;
+				toCt = ct;
+			}
+
+			if (fromCt != 0)
+				where_hikiotoshi += $" AND {TableProp.t_hikiotoshi}.{t_hikiotoshi.FHiki_Cost} >= {fromCt}";
+			if (toCt != 0)
+				where_hikiotoshi += $" AND {TableProp.t_hikiotoshi}.{t_hikiotoshi.FHiki_Cost} <= {toCt}";
+
+			// 条件:会費マスタ
+			Kaiin fromKkaiin = AppGlobal.Kaiins.Get(Cast.Int(fromId));
+			Kaiin toKaiin = AppGlobal.Kaiins.Get(Cast.Int(toId));
+			// コードの指定が降順の場合の対応
+			if (fromKkaiin != null && toKaiin != null && fromKkaiin.ID > toKaiin.ID)
+			{
+				Kaiin kh = fromKkaiin;
+				fromKkaiin = toKaiin;
+				toKaiin = kh;
+			}
+
+			if (fromKkaiin != null)
+				where_hikiotoshi += $" AND {TableProp.t_hikiotoshi}.{t_hikiotoshi.FID_Kaiin} >= {fromKkaiin.ID}";
+			if (toKaiin != null)
+				where_hikiotoshi += $" AND {TableProp.t_hikiotoshi}.{t_hikiotoshi.FID_Kaiin} <= {toKaiin.ID}";
+
+			dvHikiotoshi = new DBView(AppGlobal.DB.FillQuery($"SELECT * FROM {TableProp.t_hikiotoshi} WHERE {where_hikiotoshi}"));
+			dvHikiotoshi.SortQuery($"{t_hikiotoshi.FID_Kaiin},{t_hikiotoshi.FID_Kaihi} ");
+
+			DBView dvKaiin = new DBView(AppGlobal.DB.GetFillTable(TableProp.t_kaiin));
+			dvKaiin.SortQuery(t_kaiin.FID_Kaiin);
+			DBView dvIkai = new DBView(AppGlobal.DB.GetFillTable(TableProp.t_ishikai));
+			dvIkai.SortQuery(t_ishikai.FID_Ishikai);
+
+			int id_kaiin = 0;
+			decimal totalCost = 0;
+			int line = 0;
+			// 対象年月に引落データあり
+			if (dvHikiotoshi.Count > 0)
+			{
+				for(int i = 0; i < dvHikiotoshi.Count;i++)
+				{
+					DataRow xrow = dvHikiotoshi[i].Row;
+					DataRow nrow = dv.NewRow();
+					Kaiin kn = AppGlobal.Kaiins.Get(Cast.Int(xrow[t_hikiotoshi.FID_Kaiin]));
+					Kaihi kih = AppGlobal.Kaihis.Get(Cast.Int(xrow[t_hikiotoshi.FID_Kaihi]));
+
+
+					if(id_kaiin != 0 && id_kaiin != kn.ID)
+					{
+						DataRow trow = dv.NewRow();
+						DataRow trow2 = dv.NewRow();
+
+						trow[F_ID_Kaiin] = id_kaiin;
+						trow[F_CD_Kaiin] = kn.CD;
+						trow2[F_ID_Kaiin] = id_kaiin;
+						trow2[F_CD_Kaiin] = kn.CD;
+
+						trow[F_Ikai_Name] = "【月計】";
+						trow2[F_Ikai_Name] = "【会員計】";
+
+						trow[F_costHiki] = totalCost;
+						trow2[F_costHiki] = totalCost;
+
+						trow[F_RowType] = 1;
+						trow2[F_RowType] = 2;
+
+						line++;
+						trow[F_Line] = line;
+						line++;
+						trow2[F_Line] = line;
+
+						//id_kaiin = kn.ID;
+						totalCost = 0;
+
+						dv.Add(trow);
+						dv.Add(trow2);
+					}
+
+					nrow[F_ID_Kaiin] = kn.ID;
+					nrow[F_CD_Kaiin] = kn.CD;
+					nrow[F_Kaiin_Name] = kn.XRow.Kaiin_Name;
+
+					nrow[F_DateYMHiki] = xrow[t_hikiotoshi.FHiki_DateYM];
+					nrow[F_costHiki] = xrow[t_hikiotoshi.FHiki_Cost];
+					totalCost += Cast.Decimal(xrow[t_hikiotoshi.FHiki_Cost]);
+
+					nrow[F_CD_Ikai] = kih.CD;
+					nrow[F_Ikai_Name] = kih.XRow.Kaihi_Name_Null;
+					nrow[F_RowType] = 0;
+					line++;
+					nrow[F_Line] = line;
+
+					if (id_kaiin == kn.ID)
+					{
+						nrow[F_CD_Kaiin] = 0;
+						nrow[F_Kaiin_Name] = "";
+						nrow[F_DateYMHiki] = "";
+					}
+
+					dv.Add(nrow);
+
+					id_kaiin = kn.ID;
+				}
+			}
+
+			DataRow trow3 = dv.NewRow();
+			DataRow trow4 = dv.NewRow();
+
+			trow3[F_ID_Kaiin] = id_kaiin;
+			trow4[F_ID_Kaiin] = id_kaiin;
+
+			trow3[F_Ikai_Name] = "【月計】";
+			trow4[F_Ikai_Name] = "【会員計】";
+
+			trow3[F_costHiki] = totalCost;
+			trow4[F_costHiki] = totalCost;
+
+			trow3[F_RowType] = 1;
+			trow4[F_RowType] = 2;
+
+			line++;
+			trow3[F_Line] = line;
+			line++;
+			trow4[F_Line] = line;
+
+			dv.Add(trow3);
+			dv.Add(trow4);
+
+			while(dv.Count%LINE_MAX_PAGE != 0)
+			{
+				DataRow nrow = dv.NewRow();
+
+				nrow[F_ID_Kaiin] = 9999999;
+				nrow[F_RowType] = 3;
+
+				nrow[F_Line] = line++;
+
+				dv.Add(nrow);
+			}
+
+			OutView = dv;
+		}
+
+		/// <summary>
+		/// レポート作成
+		/// </summary>
+		public bool ReportExec(bool isDirect = false)
+		{
+			bool success = true;
+
+			if (ComponentFile.FileIO.Exists(ReportFile) == false)
+			{
+				ErrLog.WriteLine("レポートファイルが見つかりません。");
+				return false;
+			}
+
+			ReportFlex.ReportInfo repinfo = new ReportFlex.ReportInfo
+												(
+													ReportFile,
+													ReportProp.CRep11_HikiotoshiKaiinMeisai,
+													"会員別引落明細表",
+													LINE_MAX_PAGE,
+													OutView
+												);
+
+			repinfo.StartPage += Repinfo_StartPage;
+			repinfo.PrintSection += Repinfo_PrintSection;
+			repinfo.EndPage += Repinfo_EndPage;
+
+			if (repinfo.View.Count == 0)
+			{
+				//出力するデータがない
+				AppMsgBox.Show(AppMsgBoxIndex.NoPrintData);
+				return false;
+			}
+
+			//直接印刷
+			if (isDirect == true)
+			{
+				repinfo.LoadReport();
+				repinfo.Print();
+			}
+			else
+			{
+				//プレビュー
+				FormReportPreview frm = new FormReportPreview();
+				frm.Width = 1220;
+				frm.SetReport(repinfo);
+
+				frm.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
+				frm.ShowDialog();
+
+				if (frm.FormCloseReason == FormCloseReason.None)
+				{
+					success = false;
+				}
+
+				frm.Dispose();
+			}
+
+			return success;
+		}
+
+		private void Repinfo_EndPage(object sender, ReportFlex.ReportEventArgsEx e)
+		{
+		}
+
+		/// <summary>
+		/// ページ作成
+		/// </summary>
+		/// <param name="sender"></param>
+		/// <param name="e"></param>
+		private void Repinfo_StartPage(object sender, ReportFlex.ReportEventArgsEx e)
+		{
+			C1FlexReport rep = (C1FlexReport)sender;
+
+			int lineNo = ( e.Page - 1 ) * LINE_MAX_PAGE + e.Line;
+			DataRow row = OutView[lineNo].Row;
+
+			// 作成日時
+			setFieldValue(rep, CRep11_HikiotoshiKaiinMeisai.FFldDate, $"{DateTime.Now:yyyy/MM/dd HH:mm} 作成");
+
+			// ページ番号
+			setFieldValue(rep, CRep11_HikiotoshiKaiinMeisai.FFldPage, $"- {e.Page} -");
+		}
+
+		/// <summary>
+		/// 行作成開始
+		/// </summary>
+		/// <param name="sender"></param>
+		/// <param name="e"></param>
+		private void Repinfo_PrintSection(object sender, ReportFlex.ReportEventArgsEx e)
+		{
+			if (e.Source.Section != SectionTypeEnum.Detail)
+			{
+				return;
+			}
+
+			int lineNo = ( e.Page - 1 ) * LINE_MAX_PAGE + e.Line;
+
+			C1FlexReport rep = (C1FlexReport)sender;
+
+			DataRow row = OutView[lineNo].Row;
+
+			//会員ｺｰﾄﾞ
+			if(Cast.Int(row[F_RowType]) == 0 && Cast.Int(row[F_CD_Kaiin]) != 0)
+			{				
+				setFieldValue(rep, CRep11_HikiotoshiKaiinMeisai.FFldCodeKaiin, row[F_CD_Kaiin]);
+				cd = Cast.String(row[F_CD_Kaiin]);
+			}
+			else
+			{
+				setFieldValue(rep, CRep11_HikiotoshiKaiinMeisai.FFldCodeKaiin, "");
+			}
+
+			//会員名
+			if(Cast.String(row[F_Kaiin_Name]) != "")
+			{
+				setFieldValue(rep, CRep11_HikiotoshiKaiinMeisai.FFldNameKaiin, row[F_Kaiin_Name]);
+				name = Cast.String(row[F_Kaiin_Name]);
+			}
+			else
+			{
+				setFieldValue(rep, CRep11_HikiotoshiKaiinMeisai.FFldNameKaiin, "");
+			}
+
+			//引落年月
+			DateTime date = Cast.DateTime(row[F_DateYMHiki]);
+			if(date != DateTime.MinValue)
+			{
+				setFieldValue(rep, CRep11_HikiotoshiKaiinMeisai.FFldHikiotoshiDate, $"{date.Year}年{date.Month}月");
+				yd = $"{date.Year}年{date.Month}月";
+			}
+			else
+			{
+				setFieldValue(rep, CRep11_HikiotoshiKaiinMeisai.FFldHikiotoshiDate, "");
+			}
+
+			//医師会会費ｺｰﾄﾞ
+			if(Cast.String(row[F_CD_Ikai]) != "")
+			{
+				setFieldValue(rep, CRep11_HikiotoshiKaiinMeisai.FFldCodeIkai, Cast.String(row[F_CD_Ikai]).PadRight(5, '0'));
+			}
+			else
+			{
+				setFieldValue(rep, CRep11_HikiotoshiKaiinMeisai.FFldCodeIkai, "");
+			}
+
+
+			//医師会名
+			setFieldValue(rep, CRep11_HikiotoshiKaiinMeisai.FFldNameIkai, row[F_Ikai_Name]);
+			if(Cast.Int(row[F_RowType]) == 0)
+			{
+				var tf =(TextField)rep.Fields[CRep11_HikiotoshiKaiinMeisai.FFldNameIkai];
+				tf.Align = FieldAlignEnum.LeftMiddle;
+			}
+			else
+			{
+				var tf = (TextField)rep.Fields[CRep11_HikiotoshiKaiinMeisai.FFldNameIkai];
+				tf.Align = FieldAlignEnum.RightMiddle;
+			}
+
+
+			//金額
+			if (Cast.Int(row[F_RowType]) != 3)
+			{
+				setCost_zero(rep, CRep11_HikiotoshiKaiinMeisai.FFldCost, row[F_costHiki]);
+			}
+			else
+			{
+				setFieldValue(rep, CRep11_HikiotoshiKaiinMeisai.FFldCost, "");
+			}
+
+			//次頁かつ、次頁始まりの会員データでない場合、会員ｺｰﾄﾞと名前と日付を再度出力
+			if(Cast.Int(row[F_Line])%(LINE_MAX_PAGE +1) == 0 && Cast.String(row[F_Kaiin_Name]) == "")
+			{
+				setFieldValue(rep, CRep11_HikiotoshiKaiinMeisai.FFldCodeKaiin, cd);
+				setFieldValue(rep, CRep11_HikiotoshiKaiinMeisai.FFldNameKaiin, name);
+				setFieldValue(rep, CRep11_HikiotoshiKaiinMeisai.FFldHikiotoshiDate, yd);
+			}
+		}
+
+			/// <summary>
+			/// 指定したレポートのフィールドを取得します。
+			/// </summary>
+			/// <param name="rep"></param>
+			/// <param name="name"></param>
+			/// <returns></returns>
+			TextField getField(C1FlexReport rep, string name)
+		{
+			if (rep == null)
+			{
+				ErrLog.Assert("rep is null");
+				return null;
+			}
+			if (rep.Fields.Contains(name) == false)
+			{
+				ErrLog.Assert($"illegal field name '{name}'");
+				return null;
+			}
+			if (!( rep.Fields[name] is TextField ))
+			{
+				ErrLog.Assert($"not FlexReport's TextField '{name}'");
+				return null;
+			}
+
+			return (TextField)rep.Fields[name];
+		}
+
+		/// <summary>
+		/// 金額表示の編集 (0表示あり)
+		/// </summary>
+		/// <param name="rep"></param>
+		/// <param name="fldname"></param>
+		/// <param name="dec"></param>
+		void setCost_zero(C1FlexReport rep, string fldname, object val)
+		{
+			string cost = "";
+
+			if (val != null)
+			{
+				cost = $"{Cast.Decimal(val).ToString("#,##0")}";
+			}
+
+			setFieldValue(rep, fldname, cost);
+		}
+
+		/// <summary>
+		/// レポートのフィールドに値を登録します。
+		/// </summary>
+		/// <param name="rep"></param>
+		/// <param name="fldname"></param>
+		/// <param name="value"></param>
+		void setFieldValue(C1FlexReport rep, string fldname, object value)
+		{
+			TextField fld = getField(rep, fldname);
+
+			if (fld != null)
+			{
+				fld.Text = Cast.String(value);
+			}
+			else
+			{
+				ErrLog.WriteLine($"レポートフィールド「{fldname}」は見つかりません。");
+			}
+		}
+	}
+}

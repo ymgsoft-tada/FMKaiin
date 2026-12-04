@@ -173,25 +173,25 @@ namespace App
 		/// <summary>
 		/// 会員区分iサーチ作成
 		/// </summary>
-		/// <param name="cmb"></param>
-		/// <param name="dv"></param>
-		//public static void SetComboBox_KaiinKbn(UcTableComboBox cmb, DBView dv)
-		//{
-		//	cmb.BeginUpdate();
-		//	cmb.DBView = dv; // set時にDBViewがnewされる → 引数のdvとcmb.DBViewは別物となる(DataTableは同じ)
-		//	cmb.ComboBox.ImeMode = ImeMode.Hiragana;
-		//	//cmb.RowFilter = dv.RowFilter;
-		//	cmb.Sort = DBQuery.GetSql(t_kaiinkbn.FCD_KaiinKbn);
-		//	cmb.DropDownSize = new Size(440, 300);
-		//	cmb.SetColumn(t_kaiinkbn.FCD_KaiinKbn, "コード", 80, ContentAlignment.MiddleRight);
-		//	cmb.SetColumn(t_kaiinkbn.FKIK_Name, "名称", 220);
-		//	cmb.CompareValue = t_kaiinkbn.FID_KaiinKbn; // Comboから取得する列
-		//	cmb.ContentAlignment = ContentAlignment.BottomLeft;
-		//	cmb.SelectedIndexNullLeave = -1;
-		//	cmb.TextSubItemIndex = 1; // 選択確定時に表示する列
-		//	cmb.Find = "";
-		//	cmb.EndUpdate();
-		//}
+		/// <param name = "cmb" ></ param >
+		/// < param name="dv"></param>
+		public static void SetComboBox_KaiinKbn(UcTableComboBox cmb, DBView dv)
+		{
+			cmb.BeginUpdate();
+			cmb.DBView = dv; // set時にDBViewがnewされる → 引数のdvとcmb.DBViewは別物となる(DataTableは同じ)
+			cmb.ComboBox.ImeMode = ImeMode.Hiragana;
+			//cmb.RowFilter = dv.RowFilter;
+			cmb.Sort = DBQuery.GetSql(t_kaiin.FCD_Kaiin);
+			cmb.DropDownSize = new Size(440, 300);
+			cmb.SetColumn(t_kaiin.FCD_Kaiin, "コード", 80, ContentAlignment.MiddleRight);
+			cmb.SetColumn(t_kaiin.FKaiin_Name, "名称", 220);
+			cmb.CompareValue = t_kaiin.FID_Kaiin; // Comboから取得する列
+			cmb.ContentAlignment = ContentAlignment.BottomLeft;
+			cmb.SelectedIndexNullLeave = -1;
+			cmb.TextSubItemIndex = 1; // 選択確定時に表示する列
+			cmb.Find = "";
+			cmb.EndUpdate();
+		}
 
 		/// <summary>
 		/// 医会会員iサーチ作成
