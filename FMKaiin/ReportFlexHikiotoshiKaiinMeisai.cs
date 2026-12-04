@@ -292,7 +292,7 @@ namespace App
 			else
 			{
 				//プレビュー
-				FormReportPreview frm = new FormReportPreview();
+				FormReportPreview2 frm = new FormReportPreview2(); //¶ 2026/12/04 CC 新しいプレビュー画面にした（ほかの帳票と同じ）
 				frm.Width = 1220;
 				frm.SetReport(repinfo);
 
