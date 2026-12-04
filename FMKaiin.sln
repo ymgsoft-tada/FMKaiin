@@ -9,6 +9,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "comset", "..\..\_Library\_A
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "_AppPostInstall", "AppPostInstall\_AppPostInstall.csproj", "{4E04568F-A957-4837-ABED-A98F86FE1EB7}"
 EndProject
+Project("{54435603-DBB4-11D2-8724-00A0C9A8B90C}") = "AppSetup", "AppSetup\AppSetup.vdproj", "{7C2E5B1A-9D34-4F6E-8A0B-3E1D6C4F2A95}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -27,6 +29,8 @@ Global
 		{4E04568F-A957-4837-ABED-A98F86FE1EB7}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{4E04568F-A957-4837-ABED-A98F86FE1EB7}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{4E04568F-A957-4837-ABED-A98F86FE1EB7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7C2E5B1A-9D34-4F6E-8A0B-3E1D6C4F2A95}.Debug|Any CPU.ActiveCfg = Debug
+		{7C2E5B1A-9D34-4F6E-8A0B-3E1D6C4F2A95}.Release|Any CPU.ActiveCfg = Release
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

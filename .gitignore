@@ -3,5 +3,9 @@ obj/
 .vs/
 packages/
 
+# インストーラーの出力（setup.exe と msi）
+AppSetup/Debug/
+AppSetup/Release/
+
 # Excel や Word がファイルを開いている間だけ作るロック ファイル
 ~$*

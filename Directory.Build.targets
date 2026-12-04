@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SignKit stub - identical in every product repository.
+
+  MSBuild 15+ (VS2017 or later) picks this file up automatically for every
+  csproj / vcxproj below this folder, so no project file has to be edited.
+
+  Signing itself is defined in Sign.Common.targets and only runs when the
+  environment variable SIGN_CERT_THUMBPRINT is set (release build PC with
+  the USB token). On a developer PC nothing happens.
+
+  Resolution order:
+    1. %SIGNKIT_DIR%\Sign.Common.targets   (shared SignKit, e.g. D:\client\SignKit)
+    2. <repo>\_Build\Sign.Common.targets   (repository-local copy)
+-->
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+
+  <Import Project="$(SIGNKIT_DIR)\Sign.Common.targets"
+          Condition="'$(SIGNKIT_DIR)'!='' and Exists('$(SIGNKIT_DIR)\Sign.Common.targets')" />
+
+  <Import Project="$(MSBuildThisFileDirectory)_Build\Sign.Common.targets"
+          Condition="('$(SIGNKIT_DIR)'=='' or !Exists('$(SIGNKIT_DIR)\Sign.Common.targets')) and Exists('$(MSBuildThisFileDirectory)_Build\Sign.Common.targets')" />
+
+</Project>

@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.Text;
 using System.IO;
 using System.Security.AccessControl;
+using System.Security.Principal;
+using System.Configuration.Install;
 using System.Diagnostics;
 using Microsoft.Win32;
 using System.Windows.Forms;
@@ -108,66 +110,68 @@ namespace App
 
 		#region *** Private Method ***
 		/// <summary>
-		/// インストールフォルダに対し、フルコントロール権限を付与します。
+		/// インストールフォルダに対し、Users グループの変更権限を付与します。
 		/// </summary>
 		/// <param name="path">インストールフォルダ</param>
-		bool AddAccessDirectory(string path)
+		void AddAccessDirectory(string path)
 		{
-			DirectoryInfo		info = new DirectoryInfo(path);			
-			DirectorySecurity	sec = info.GetAccessControl();
-			
-			// フォルダ下に対し、Everyoneフルコントロールとする。
-			FileSystemAccessRule rule;
-			
-			rule = new FileSystemAccessRule(
-							"Everyone",
-							FileSystemRights.FullControl, 
-							InheritanceFlags.ContainerInherit | InheritanceFlags.ObjectInherit,
-							PropagationFlags.None,
-							AccessControlType.Allow
-							);
+			//¶ 2026/12/04 CC Everyone のフルコントロールをやめ、Users グループの変更権限に絞った。
+			//¶ 2026/12/04 CC グループは名前ではなく SID で指定する（OS の表示言語に左右されない）。
+			//¶ 2026/12/04 CC 失敗したときは例外を投げ、インストールをロールバックさせる。
 			try
 			{
+				DirectoryInfo		info	= new DirectoryInfo(path);
+				DirectorySecurity	sec		= info.GetAccessControl();
+				SecurityIdentifier	users	= new SecurityIdentifier(WellKnownSidType.BuiltinUsersSid, null);
+
+				FileSystemAccessRule rule = new FileSystemAccessRule(
+								users,
+								FileSystemRights.Modify,
+								InheritanceFlags.ContainerInherit | InheritanceFlags.ObjectInherit,
+								PropagationFlags.None,
+								AccessControlType.Allow
+								);
+
 				sec.AddAccessRule(rule);
 				info.SetAccessControl(sec);
 			}
-			catch(Exception ex)
+			catch (Exception ex)
 			{
-//				MessageBox.Show(ex.Message);
-				Debug.WriteLine(ex.Message);
-				return false;
+				throw new InstallException("インストール先フォルダーの権限を設定できませんでした。\r\n" + path, ex);
 			}
-			
-			return true;
 		}
 
 		/// <summary>
-		/// HKLM下のレジストリに、フルコントロールの権限を付与します。
+		/// HKLM下のレジストリに、Users グループの読み書きの権限を付与します。
 		/// </summary>
-		bool AddAccessRegistry(string path)
+		void AddAccessRegistry(string path)
 		{
-			RegistryKey			regkey	= Registry.LocalMachine.CreateSubKey(path);		
-			RegistrySecurity	rs		= new RegistrySecurity();			
-			RegistryAccessRule	rule	= new RegistryAccessRule(
-												"Everyone", 
-												RegistryRights.FullControl, 
-												InheritanceFlags.ContainerInherit | InheritanceFlags.ObjectInherit, 
-												PropagationFlags.None, 
-												AccessControlType.Allow
-												);
+			//¶ 2026/12/04 CC Everyone のフルコントロールをやめ、Users グループの読み書きと削除に絞った。
+			//¶ 2026/12/04 CC 既存の権限を残すため、空の RegistrySecurity ではなく現在の設定に追加する。
+			//¶ 2026/12/04 CC 失敗したときは例外を投げ、インストールをロールバックさせる。
 			try
 			{
-				rs.AddAccessRule(rule);
-				regkey.SetAccessControl(rs);
+				using (RegistryKey regkey = Registry.LocalMachine.CreateSubKey(path))
+				{
+					RegistrySecurity	rs		= regkey.GetAccessControl();
+					SecurityIdentifier	users	= new SecurityIdentifier(WellKnownSidType.BuiltinUsersSid, null);
+
+					RegistryAccessRule	rule	= new RegistryAccessRule(
+														users,
+														RegistryRights.ReadKey | RegistryRights.WriteKey | RegistryRights.Delete,
+														InheritanceFlags.ContainerInherit | InheritanceFlags.ObjectInherit,
+														PropagationFlags.None,
+														AccessControlType.Allow
+														);
+
+					rs.AddAccessRule(rule);
+					regkey.SetAccessControl(rs);
+				}
 			}
-			catch(Exception ex)
+			catch (Exception ex)
 			{
-//				MessageBox.Show(ex.Message);
-				Debug.WriteLine(ex.Message);
-				return false;
+				throw new InstallException("レジストリの権限を設定できませんでした。\r\n" + path, ex);
 			}
-			
-			return true;
 		}
 		#endregion
 

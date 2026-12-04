@@ -1,0 +1,35 @@
+# thirdparty-sign-list.txt
+#
+# Folders scanned by sign-thirdparty.ps1 (SignKit).
+#
+# A file is signed when it has no signature, or when none of its
+# signatures uses a SHA-256 file digest. Files that already carry a
+# SHA-256 signature are skipped, so this list is safe to re-run.
+#
+# - one path per line ("#" = comment, blank lines ignored)
+# - relative paths are resolved against the repository root
+#   (the parent folder of _Build)
+# - paths that do not exist are reported and skipped
+#
+# NOTE: entries under "C:\Program Files (x86)" require an elevated
+#       PowerShell. Those are vendor install folders resolved through
+#       AssemblyFoldersEx; MSBuild copies binaries from there into
+#       bin\ and into the MSI, so they must be signed at the source.
+#       Re-run this script after reinstalling/updating those products.
+
+# ---- repository local -------------------------------------------------
+#      The setup project picks the GrapeCity satellite assemblies up
+#      from here (AppSetup.vdproj -> ..\FMKaiin\bin\Debug\ja).
+FMKaiin\bin\Debug\ja
+
+# ---- shared library repository ---------------------------------------
+..\..\_Library\DLL
+..\..\_Library\_All\comset\packages
+
+# ---- GrapeCity (InputMan / PlusPak) : completely unsigned -------------
+C:\Program Files (x86)\InputManWin6\Bin\v6.0.2011.1231
+C:\Program Files (x86)\PlusPakWin6\Bin\v6.0.2011.0412
+
+# ---- ComponentOne : signed in 2018 with SHA-1 ONLY --------------------
+#      A SHA-256 signature is appended (the vendor signature is kept).
+C:\Program Files (x86)\ComponentOne\Studio for WinForms\bin\v4
