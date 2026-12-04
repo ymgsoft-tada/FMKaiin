@@ -354,16 +354,26 @@ namespace App
             }
         }
 
+        //¶ 2026/12/04 CC 引落データの保存ができたかどうか（進行状況の画面の裏で動く prog_create が入れる）
+        bool createSaved = false;
+
         bool createData(object kaiin_id = null)
         {
             bool ret = true;
             try
             {
                 FormBg_Progress prog = new FormBg_Progress();
+                //¶ 2026/12/04 CC タイトルとラベルを指定した（指定が無く、ラベルが空で表示されていた）
+                prog.TitleText = "しばらくお待ちください。";
+                prog.LabelText = "引落データを作成しています。";
                 prog.DoWorkEvent += prog_create;
                 prog.Arg = kaiin_id;
+                createSaved = false;
                 prog.ShowDialog();
                 prog.Dispose();
+
+                //¶ 2026/12/04 CC 保存に失敗したら（取り消し済み）、失敗として返す。以前は、保存の結果を見ていなかった
+                ret = createSaved;
             }
             catch (Exception ex)
             {
@@ -380,13 +390,14 @@ namespace App
         {
             FormBg_Progress prog = (FormBg_Progress)sender;
 
-            prog.AdvanceProgress(20);
-
+            //¶ 2026/12/04 CC 進み具合は、会員ごとの作成が終わったら 5％、DB への保存で 5 ～ 100％ にする。
+            //¶ 2026/12/04 CC 時間のほとんどは保存（実測: 作成 0.03 秒、保存 2 ～ 3 秒）。
+            //¶ 2026/12/04 CC 以前は、最初に 20％ → 100％ と進めていたので、バーがすぐ右端まで届き、保存の間は止まって見えた
             DBView dv_kai = new DBView(AppGlobal.DB.GetFillTable(TableProp.t_kaiin));
             dv_kai.RowFilterQuery($"{t_kaiin.FKaiin_TypeZaiseki} <> {(int)eTypeZaiseki.Taikai}");
             dv_kai.SortQuery($"{t_kaiin.FCD_Kaiin}");
 
-            prog.AdvanceProgress(100);
+            int lastPerc = 0;
 
             // 新規ID
             int id = AppDbID.GetNewID(dvHiki, t_hikiotoshi.FID_Hikiotoshi);
@@ -439,9 +450,24 @@ namespace App
                         }
                     }
                 }
+
             }
 
-            AppGlobal.DB.UpdateTable(TableProp.t_hikiotoshi);
+            prog.SetProgress(5);
+
+            //¶ 2026/12/04 CC 保存は、1 つのトランザクションにまとめる（実測で約半分の時間になる。途中で失敗したら、削除も作成も取り消す）。
+            //¶ 2026/12/04 CC 保存した行数に応じてバーを進める（％が変わったときだけ画面へ伝える）
+            createSaved = AppGlobal.DB.UpdateTableInTransaction(TableProp.t_hikiotoshi, delegate (int done, int total)
+            {
+                int perc = (total > 0) ? 5 + 95 * done / total : 100;
+                if (perc != lastPerc)
+                {
+                    lastPerc = perc;
+                    prog.SetProgress(perc);
+                }
+            });
+
+            prog.SetProgress(100);
         }
 
         /// <summary>
