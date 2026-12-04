@@ -102,7 +102,7 @@ namespace App
 			new eKaihiZokusei[] { eKaihiZokusei.Jidosha },		// 51 神奈川県医療用自動車協会費
 			new eKaihiZokusei[] { eKaihiZokusei.Kokyuki },		// 60 呼吸器・循環器研究会費
 			new eKaihiZokusei[] { eKaihiZokusei.NaikaTaiken },	// 61 内科体験学習費
-			new eKaihiZokusei[] { eKaihiZokusei.NaikaRinsho },	// 62 日本臨床内科医会費
+			new eKaihiZokusei[] { },	//¶ 2026/12/04 CC 62 日本臨床内科医会費。藤沢市医師会では徴収しない（先方回答）ため、○を付けない。行はテンプレートに残す
 		};
 
 		/// <summary>俳句会会費の行に対応する会費属性</summary>
