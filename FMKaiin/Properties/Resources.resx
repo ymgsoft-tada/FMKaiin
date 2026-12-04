@@ -124,79 +124,7 @@
   <data name="BackgroundWave2" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\BackgroundWave2.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="button_hover_1Staff" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\button_hover_1Staff.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="button_hover_datafukkyu" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\button_hover_datafukkyu.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="button_hover_datahozon" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\button_hover_datahozon.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="button_hover_datahozon1" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\button_hover_datahozon1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="button_hover_logout" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\button_hover_logout.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="button_hover_logout1" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\button_hover_logout1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="button_hover_remote" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\button_hover_remote.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="button_hover_remote1" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\button_hover_remote1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="button_normal_1Staff" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\button_normal_1Staff.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="button_normal_DataFukkyu" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\button_normal_DataFukkyu.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="button_normal_DataFukkyu1" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\button_normal_DataFukkyu1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="button_normal_DataHozon" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\button_normal_DataHozon.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="button_normal_DataHozon1" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\button_normal_DataHozon1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="button_normal_Logout" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\button_normal_Logout.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="button_normal_Logout1" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\button_normal_Logout1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="button_normal_Remote" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\button_normal_Remote.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="button_normal_Remote1" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\button_normal_Remote1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="button_push_1Staff" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\button_push_1Staff.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="button_push_DataFukkyu" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\button_push_DataFukkyu.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="button_push_DataHozon" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\button_push_DataHozon.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="button_push_logout" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\button_push_logout.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="button_push_Remote" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\button_push_Remote.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
   <data name="icon" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\icon.ico;System.Drawing.Icon, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="information" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\information.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="ribbon" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\ribbon.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
 </root>

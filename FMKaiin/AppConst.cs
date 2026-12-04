@@ -22,7 +22,7 @@ namespace App
 		/// <summary>
 		/// マイナーバージョン
 		/// </summary>
-		public const string AppMinor = ".7";
+		public const string AppMinor = ".8";
 		/// <summary>
 		/// リビジョン
 		/// </summary>

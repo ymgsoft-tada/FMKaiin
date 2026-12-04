@@ -3,9 +3,9 @@
 // ※このプログラムはSrcMakerForApplicationFuncKeyにより自動的に生成されました。(K.Tada)
 //
 // Inport File :
-//		D:\client\DotNet4.6\Ishikai\FMKaiin\_doc\AppFuncKey.xlsx
+//		D:\client\DotNet4.6_YMGLib5\FujisawaIshikai\FMKaiin\_doc\AppFuncKey.xlsx
 // Template File :
-//		D:\client\DotNet4.6\Ishikai\FMKaiin\_doc\AppFormFuncKey.cs.template
+//		D:\client\DotNet4.6_YMGLib5\FujisawaIshikai\FMKaiin\_doc\AppFormFuncKey.cs.template
 //
 
 using System;
@@ -762,7 +762,7 @@ namespace App
 					""),
 			new FuncKeyDefine(
 					Keys.F8,	
-					"会費調整",	
+					"会費額調整",	
 					""),
 			new FuncKeyDefine(
 					Keys.F10,	
@@ -795,7 +795,7 @@ namespace App
 		/// </summary>
 		public readonly static FuncKeyDefine Rejoin = Functions[4];
 		/// <summary>
-		/// 会費調整
+		/// 会費額調整
 		/// </summary>
 		public readonly static FuncKeyDefine ShowChosei = Functions[5];
 		/// <summary>

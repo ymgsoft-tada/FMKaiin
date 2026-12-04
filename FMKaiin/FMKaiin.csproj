@@ -169,12 +169,6 @@
     <Compile Include="FormCreateIfaxFile.Designer.cs">
       <DependentUpon>FormCreateIfaxFile.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormMain.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FormMain.Designer.cs">
-      <DependentUpon>FormMain.cs</DependentUpon>
-    </Compile>
     <Compile Include="FormMain2.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -968,9 +962,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="FormCreateIfaxFile.resx">
       <DependentUpon>FormCreateIfaxFile.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FormMain.resx">
-      <DependentUpon>FormMain.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FormOutHikiotoshiIkaiMeisai.resx">
       <DependentUpon>FormOutHikiotoshiIkaiMeisai.cs</DependentUpon>
