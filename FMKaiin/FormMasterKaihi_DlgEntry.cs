@@ -294,7 +294,7 @@ namespace App
 			string name = "";
 			if (si != null)
 			{
-				name = si.BCD_NameShiten + "支店";
+				name = BankCodeManager.GetShitenDispName(si);
 			}
 
 			iShitenName.Text = name;

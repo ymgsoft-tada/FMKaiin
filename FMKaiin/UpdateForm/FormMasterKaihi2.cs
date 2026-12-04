@@ -15,8 +15,7 @@ namespace App
     /// Gc 系のコントロール・コードは使っていない。グリッド（C1TrueDBGrid）と列・データの結び付けは <see cref="SGridDB"/>、
     /// 検索欄の入力ルールは <see cref="AppSControlRule"/>、会費区分の一覧は <see cref="AppSCombo"/> を使う。
     /// 追加・訂正・コピー追加は、S 系の入力画面（<see cref="FormMasterKaihi2_DlgEntry"/>）で行う。
-    /// 銀行名・支店名の列は、銀行コードの表（AppGlobal.BankCodeMg）から引くので、この画面を開く前に、銀行コードを読み込んでおくこと
-    /// （メニューは、元の画面と同じく、読み込んでから開く）。
+    /// 銀行名・支店名の列は、銀行コードの表（AppGlobal.BankCodeMg）から引く。銀行コードの表は、起動時（AppGlobal.Init）に作られる。
     /// </remarks>
     public partial class FormMasterKaihi2 : FormFrame
     {

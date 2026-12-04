@@ -58,8 +58,6 @@ namespace App
 
 		private void BtnFB_Click(object sender, EventArgs e)
 		{
-			initBankCode();
-
 			FormCreateBankFile frm = new FormCreateBankFile();
 			frm.ShowDialog();
 			frm.Dispose();
@@ -100,9 +98,6 @@ namespace App
 
 		private void BtnKaiin_Click(object sender, EventArgs e)
 		{
-			// 銀行コードテーブルの取得 毎回いらない？検討
-			initBankCode();
-
 			FormKaiin frm = new FormKaiin();
 			frm.ShowDialog();
 			frm.Dispose();
@@ -111,9 +106,6 @@ namespace App
 
 		private void BtnBasic_Click(object sender, EventArgs e)
 		{
-			// 銀行コードテーブルの取得
-			initBankCode();
-
 			FormMasterBasic frm = new FormMasterBasic();
 			frm.ShowDialog();
 			frm.Dispose();
@@ -130,9 +122,6 @@ namespace App
 
 		private void BtnKaihi_Click(object sender, EventArgs e)
 		{
-			// 銀行コードテーブルの取得
-			initBankCode();
-
 			FormMasterKaihi frm = new FormMasterKaihi();
 			frm.ShowDialog();
 			frm.Dispose();
@@ -141,9 +130,6 @@ namespace App
 
 		private void BtnRep1_Click(object sender, EventArgs e)
 		{
-			// 銀行コードテーブルの取得 時間かかるか知らないがもうGrobalでInitでいいのでは・・・？
-			initBankCode();
-
 			FormReportMenu1 frm = new FormReportMenu1();
 			frm.ShowDialog();
 			frm.Dispose();
@@ -152,41 +138,10 @@ namespace App
 
 		private void BtnRep2_Click(object sender, EventArgs e)
 		{
-			// 銀行コードテーブルの取得
-			initBankCode();
-
 			FormReportMenu2 frm = new FormReportMenu2();
 			frm.ShowDialog();
 			frm.Dispose();
 			frm = null;
-		}
-
-		/// <summary>
-		/// 銀行コードデータの取得処理
-		/// </summary>
-		void initBankCode()
-		{
-			if (AppGlobal.BankCodeMg == null)
-			{
-				FormBg_Progress prog = new FormBg_Progress();
-				prog.TitleText = "しばらくお待ちください。";
-				prog.LabelText = "データをロードしています。";
-				prog.DoWorkEvent += prog_DoWorkEvent;
-				prog.ShowDialog();
-				prog.Dispose();
-				prog = null;
-			}
-		}
-
-		private void prog_DoWorkEvent(object sender, DoWorkEventArgs e)
-		{
-			FormBg_Progress prog = (FormBg_Progress)sender;
-			prog.AdvanceProgress(100);
-
-			// 銀行コードは大量のデータになるので、スプラッシュ時ではなくログインしてから取得する
-			AppGlobal.DB.GetReFillTable(TableProp.t_bank_code);
-			AppGlobal.InitBankCodeMg();
-			AppGlobal.Banks.Init();
 		}
 
 		/// <summary>

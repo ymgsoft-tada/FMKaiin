@@ -98,6 +98,53 @@ namespace App
 
 			return null;
 		}
+
+		//¶ 2026/12/04 CC 支店名の末尾がこの語のときは、表示用の支店名に「支店」を付けない（本店支店、白金出張所支店 のような表示になるため）。
+		//¶ 2026/12/04 CC 「センター」は入れない。多摩センター のように、地名の支店があるため。
+		static readonly string[] shitenSuffixes = new string[]
+		{
+			"本店",
+			"営業部",
+			"出張所",
+			"本所",
+			"支所",
+			"本部",
+		};
+
+		/// <summary>
+		/// 画面に表示する支店名を取得します。
+		/// </summary>
+		/// <remarks>
+		/// 銀行コードのマスターは、支店名を「支店」を除いた形（藤沢 など）で持っているので、「支店」を付けて返す。
+		/// 本店・営業部・出張所など、支店ではない店舗の名前には付けない。
+		/// 支店名を画面に出すときは、各画面で「支店」を足さずに、この関数を使うこと。
+		/// </remarks>
+		/// <param name="row">銀行コードの行。null のときは空文字を返す</param>
+		/// <returns>表示用の支店名</returns>
+		public static string GetShitenDispName(t_bank_code row)
+		{
+			if (row == null)
+			{
+				return "";
+			}
+
+			string name = row.BCD_NameShiten;
+
+			if (string.IsNullOrEmpty(name) == true)
+			{
+				return "";
+			}
+
+			foreach (string suffix in shitenSuffixes)
+			{
+				if (name.EndsWith(suffix, StringComparison.Ordinal) == true)
+				{
+					return name;
+				}
+			}
+
+			return name + "支店";
+		}
 	}
 
 	/// <summary>

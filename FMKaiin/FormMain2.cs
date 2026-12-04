@@ -156,27 +156,25 @@ namespace App
 
         /// <summary>
         /// 右側の各ボタンに、押したときに開く画面を割り当てる。
-        /// needsBankCode を true にした画面は、開く前に銀行コードを読み込む（<see cref="EnsureBankCodeLoaded"/>）。
         /// ここで割り当てていないボタンは、開く画面がまだ無いもの。表示はするが、押しても何も起きない。
         /// </summary>
         private void RegisterMenuActions()
         {
             // 会員登録 ＞ 入力・データ作成
-            OpenSideBySideOnClick(btnKaiin, () => new FormKaiin(), () => new FormKaiin2(), needsBankCode: true);
+            OpenSideBySideOnClick(btnKaiin, () => new FormKaiin(), () => new FormKaiin2());
             OpenSideBySideOnClick(btnMamisImport, () => new FormMamisImport(), () => new FormMamisImport2());
 
             // 会員登録 ＞ 帳票
             //¶ 2026/12/03 CC 会員の帳票も、従来の画面が無い（会員一覧表は、以前は、会員データの一覧の画面から出していた）ので、新しい画面だけを開く。
-            //¶ 2026/12/03 CC 口座の銀行名・支店名を出すので、銀行コードを読み込んでおく
-            OpenOnClick(btnRepKaiinJoho, () => new FormOutKaiinJoho2(), needsBankCode: true);
-            OpenOnClick(btnRepKaiinList, () => new FormOutKaiinList2(), needsBankCode: true);
+            OpenOnClick(btnRepKaiinJoho, () => new FormOutKaiinJoho2());
+            OpenOnClick(btnRepKaiinList, () => new FormOutKaiinList2());
             //¶ 2026/12/03 CC 医療機関の帳票は、従来の画面が無い（以前は、医療機関マスタの一覧の画面から出していた）ので、新しい画面だけを開く
             OpenOnClick(btnRepIryoKikanJoho, () => new FormOutIryoKikan2(FormOutIryoKikan2.eReport.Joho));
             OpenOnClick(btnRepIryoKikanList, () => new FormOutIryoKikan2(FormOutIryoKikan2.eReport.List));
-            OpenSideBySideOnClick(btnRepKaihiUchiwakeMonth, () => new FormOutKaihiUchiwakeMonth(), () => new FormOutKaihiUchiwakeMonth2(), needsBankCode: true);
-            OpenSideBySideOnClick(btnRepKaihiUchiwakeYear, () => new FormOutKaihiUchiwakeYear(), () => new FormOutKaihiUchiwakeYear2(), needsBankCode: true);
-            OpenSideBySideOnClick(btnRepKaihiList, () => new FormOutKaihiList(), () => new FormOutKaihiList2(), needsBankCode: true);
-            OpenSideBySideOnClick(btnRepKaihiYoteiYear, () => new FormOutKaihiYoteiYear(), () => new FormOutKaihiYoteiYear2(), needsBankCode: true);
+            OpenSideBySideOnClick(btnRepKaihiUchiwakeMonth, () => new FormOutKaihiUchiwakeMonth(), () => new FormOutKaihiUchiwakeMonth2());
+            OpenSideBySideOnClick(btnRepKaihiUchiwakeYear, () => new FormOutKaihiUchiwakeYear(), () => new FormOutKaihiUchiwakeYear2());
+            OpenSideBySideOnClick(btnRepKaihiList, () => new FormOutKaihiList(), () => new FormOutKaihiList2());
+            OpenSideBySideOnClick(btnRepKaihiYoteiYear, () => new FormOutKaihiYoteiYear(), () => new FormOutKaihiYoteiYear2());
 
             // 会員登録 ＞ Excel出力
             OpenSideBySideOnClick(btnXlsKaihiShinsei, () => new FormOutExcelKaihiShinsei(), () => new FormOutExcelKaihiShinsei2());
@@ -185,17 +183,17 @@ namespace App
 
             // 引き落とし業務 ＞ 入力・データ作成
             OpenSideBySideOnClick(btnHikiotoshi, () => new FormHikiotoshi(), () => new FormHikiotoshi2());
-            OpenSideBySideOnClick(btnCreateBankFile, () => new FormCreateBankFile(), () => new FormCreateBankFile2(), needsBankCode: true);
+            OpenSideBySideOnClick(btnCreateBankFile, () => new FormCreateBankFile(), () => new FormCreateBankFile2());
             OpenSideBySideOnClick(btnCreateIfaxFile, () => new FormCreateIfaxFile(), () => new FormCreateIfaxFile2());
 
             // 引き落とし業務 ＞ 帳票
-            OpenSideBySideOnClick(btnRepHikiMeisai, () => new FormOutHikiotoshiKaiinMeisai(), () => new FormOutHikiotoshiKaiinMeisai2(), needsBankCode: true);
-            OpenSideBySideOnClick(btnRepHikiotoshiKakunin, () => new FormOutHikiotoshiKakunin(), () => new FormOutHikiotoshiKakunin2(), needsBankCode: true);
-            OpenSideBySideOnClick(btnRepSeikyuMinyukin, () => new FormOutSeikyuMinyukin(), () => new FormOutSeikyuMinyukin2(), needsBankCode: true);
-            OpenSideBySideOnClick(btnRepChosyuMeisaiYear, () => new FormOutChosyuMeisaiYear(), () => new FormOutChosyuMeisaiYear2(), needsBankCode: true);
-            OpenSideBySideOnClick(btnRepHikiIkaiMeisai, () => new FormOutHikiotoshiIkaiMeisai(), () => new FormOutHikiotoshiIkaiMeisai2(), needsBankCode: false);
-            OpenSideBySideOnClick(btnRepHikiIkaiShukei, () => new FormOutHikiotoshiIkaiShukei(), () => new FormOutHikiotoshiIkaiShukei2(), needsBankCode: true);
-            OpenSideBySideOnClick(btnRepHikiKozaShukei, () => new FormOutHikiotoshiKozaShukei(), () => new FormOutHikiotoshiKozaShukei2(), needsBankCode: true);
+            OpenSideBySideOnClick(btnRepHikiMeisai, () => new FormOutHikiotoshiKaiinMeisai(), () => new FormOutHikiotoshiKaiinMeisai2());
+            OpenSideBySideOnClick(btnRepHikiotoshiKakunin, () => new FormOutHikiotoshiKakunin(), () => new FormOutHikiotoshiKakunin2());
+            OpenSideBySideOnClick(btnRepSeikyuMinyukin, () => new FormOutSeikyuMinyukin(), () => new FormOutSeikyuMinyukin2());
+            OpenSideBySideOnClick(btnRepChosyuMeisaiYear, () => new FormOutChosyuMeisaiYear(), () => new FormOutChosyuMeisaiYear2());
+            OpenSideBySideOnClick(btnRepHikiIkaiMeisai, () => new FormOutHikiotoshiIkaiMeisai(), () => new FormOutHikiotoshiIkaiMeisai2());
+            OpenSideBySideOnClick(btnRepHikiIkaiShukei, () => new FormOutHikiotoshiIkaiShukei(), () => new FormOutHikiotoshiIkaiShukei2());
+            OpenSideBySideOnClick(btnRepHikiKozaShukei, () => new FormOutHikiotoshiKozaShukei(), () => new FormOutHikiotoshiKozaShukei2());
             OpenSideBySideOnClick(btnRepAtenaLabel, () => new FormOutAtenaLabel(), () => new FormOutAtenaLabel2()); //¶ 2026/11/28 CC 宛名ラベル
 
             // 引き落とし業務 ＞ Excel出力
@@ -206,65 +204,30 @@ namespace App
             // マスター設定
             // 【一時対応】新しい画面（クラス名の末尾が 2 のもの）がある場合は、見比べられるよう、従来の画面と並べて開く。
             // 新しい画面への移行が済んだら、OpenOnClick(ボタン, () => new 新しい画面(), ...) に戻す
-            OpenSideBySideOnClick(btnMasterBasic, () => new FormMasterBasic(), () => new FormMasterBasic2(), needsBankCode: true);
-            OpenSideBySideOnClick(btnMasterTantosha, () => new FormMasterTantosha(), () => new FormMasterTantosha2(), needsBankCode: true);
+            OpenSideBySideOnClick(btnMasterBasic, () => new FormMasterBasic(), () => new FormMasterBasic2());
+            OpenSideBySideOnClick(btnMasterTantosha, () => new FormMasterTantosha(), () => new FormMasterTantosha2());
             OpenSideBySideOnClick(btnMasterBankCode, () => new FormMasterBankCode(), () => new FormMasterBankCode2());
             OpenSideBySideOnClick(btnMasterShinryoka, () => new FormMasterShinryoka(), () => new FormMasterShinryoka2());
             OpenSideBySideOnClick(btnMasterIryoKikan, () => new FormMasterIryoKikan(), () => new FormMasterIryoKikan2());
-            OpenSideBySideOnClick(btnMasterIkaiKaihi, () => new FormMasterKaihi(), () => new FormMasterKaihi2(), needsBankCode: true);
+            OpenSideBySideOnClick(btnMasterIkaiKaihi, () => new FormMasterKaihi(), () => new FormMasterKaihi2());
 
             //¶ 2026/12/01 CC 旧データ移行は、SUでログインしたときだけ表示する（会費の口座の確認に銀行コードを使う）
             btnMasterKyuDataIko.Visible = (AppGlobal.LoginUser != null && AppGlobal.LoginUser.XRow.TNT_Auth == eAuth.SU);
-            OpenOnClick(btnMasterKyuDataIko, () => new FormKyuDataIko(), needsBankCode: true);
+            OpenOnClick(btnMasterKyuDataIko, () => new FormKyuDataIko());
         }
 
         /// <summary>
         /// <paramref name="button"/> を押したときに、<paramref name="createForm"/> が作る画面をモーダルで開くようにする。
         /// </summary>
-        /// <param name="needsBankCode">開く画面が銀行コードを使う場合は true。</param>
-        private void OpenOnClick(Button button, Func<Form> createForm, bool needsBankCode = false)
+        private void OpenOnClick(Button button, Func<Form> createForm)
         {
             button.Click += delegate
             {
-                if (needsBankCode)
-                {
-                    EnsureBankCodeLoaded();
-                }
-
                 using (Form form = createForm())
                 {
                     form.ShowDialog();
                 }
             };
-        }
-
-        /// <summary>
-        /// 銀行コードをまだ読み込んでいなければ、進捗ダイアログを表示して読み込む。
-        /// 銀行コードは件数が多いので、起動時ではなく、銀行コードを使う画面を最初に開くときに読み込む。
-        /// </summary>
-        private void EnsureBankCodeLoaded()
-        {
-            if (AppGlobal.BankCodeMg != null)
-            {
-                return;
-            }
-
-            using (var progress = new FormBg_Progress())
-            {
-                progress.TitleText = "しばらくお待ちください。";
-                progress.LabelText = "データをロードしています。";
-                progress.DoWorkEvent += LoadBankCode;
-                progress.ShowDialog();
-            }
-        }
-
-        private void LoadBankCode(object sender, DoWorkEventArgs e)
-        {
-            var progress = (FormBg_Progress)sender;
-            progress.AdvanceProgress(100);
-
-            AppGlobal.DB.GetReFillTable(TableProp.t_bank_code);
-            AppGlobal.InitBankCodeMg();
         }
 
         #endregion
@@ -293,13 +256,12 @@ namespace App
         /// そのため、開いている間もメニューを操作できる。同じボタンをもう一度押した場合は、もう 1 組開かずに、開いている画面を前面へ出す。
         /// 新しい画面は、従来の画面の初回描画が終わってから開く（2 つの画面のデータの読み込みが、同時に走らないように）。
         /// </summary>
-        /// <param name="needsBankCode">開く画面が銀行コードを使う場合は true。</param>
-        private void OpenSideBySideOnClick(Button button, Func<Form> createLegacyForm, Func<Form> createNewForm, bool needsBankCode = false)
+        private void OpenSideBySideOnClick(Button button, Func<Form> createLegacyForm, Func<Form> createNewForm)
         {
             //¶ 2026/12/03 CC 並べて開かない設定のときは、新しい画面だけを、モーダルで開く
             if (OpenLegacySideBySide == false)
             {
-                OpenOnClick(button, createNewForm, needsBankCode);
+                OpenOnClick(button, createNewForm);
                 return;
             }
 
@@ -316,11 +278,6 @@ namespace App
                         form.Activate();
                     }
                     return;
-                }
-
-                if (needsBankCode)
-                {
-                    EnsureBankCodeLoaded();
                 }
 
                 // モードレスで開いた画面は、閉じたときに自動で破棄されるので、using で囲まない。

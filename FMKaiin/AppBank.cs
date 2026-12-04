@@ -57,7 +57,7 @@ namespace App
 					if (bc != null)
 					{
 						// 銀行名＋支店名をセット
-						xrow.Row[AppTableCombo.Fld_BankName] = $"{bc.BCD_FullName} {bc.BCD_NameShiten}支店 {xrow.BNK_KozaNo}";
+						xrow.Row[AppTableCombo.Fld_BankName] = $"{bc.BCD_FullName} {BankCodeManager.GetShitenDispName(bc)} {xrow.BNK_KozaNo}";
 					}
 				}
 

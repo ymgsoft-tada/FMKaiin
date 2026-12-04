@@ -1017,7 +1017,7 @@ namespace App
 			si = AppGlobal.BankCodeMg.GetBankCodeRow(Cast.Int(iBankCD1.Text), Cast.Int(iShitenCD1.Text));
 			if (si != null)
 			{
-				name = si.BCD_NameShiten + "支店";
+				name = BankCodeManager.GetShitenDispName(si);
 			}
 			iShitenName1.Text = name;
 
@@ -1026,7 +1026,7 @@ namespace App
 			name = "";
 			if (si != null)
 			{
-				name = si.BCD_NameShiten + "支店";
+				name = BankCodeManager.GetShitenDispName(si);
 			}
 			iShitenName2.Text = name;
 
@@ -1035,7 +1035,7 @@ namespace App
 			name = "";
 			if (si != null)
 			{
-				name = si.BCD_NameShiten + "支店";
+				name = BankCodeManager.GetShitenDispName(si);
 			}
 			iShitenName3.Text = name;
 		}
@@ -1084,7 +1084,7 @@ namespace App
 					si = AppGlobal.BankCodeMg.GetBankCodeRow(Cast.Int(iBankCD1.Text), Cast.Int(iShitenCD1.Text));
 					if (si != null)
 					{
-						name = si.BCD_NameShiten + "支店";
+						name = BankCodeManager.GetShitenDispName(si);
 					}
 					iShitenName1.Text = name;
 					break;
@@ -1094,7 +1094,7 @@ namespace App
 					si = AppGlobal.BankCodeMg.GetBankCodeRow(Cast.Int(iBankCD2.Text), Cast.Int(iShitenCD2.Text));
 					if (si != null)
 					{
-						name = si.BCD_NameShiten + "支店";
+						name = BankCodeManager.GetShitenDispName(si);
 					}
 					iShitenName2.Text = name;
 					break;
@@ -1104,7 +1104,7 @@ namespace App
 					si = AppGlobal.BankCodeMg.GetBankCodeRow(Cast.Int(iBankCD3.Text), Cast.Int(iShitenCD3.Text));
 					if (si != null)
 					{
-						name = si.BCD_NameShiten + "支店";
+						name = BankCodeManager.GetShitenDispName(si);
 					}
 					iShitenName3.Text = name;
 					break;

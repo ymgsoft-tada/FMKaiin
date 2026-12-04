@@ -67,6 +67,12 @@ namespace App
 
 			RegCommon.SetMasterKey(AppConst.RegKey);
 
+			//¶ 2026/12/04 CC 銀行コードの辞書は、ここで作る。以前は、銀行コードを使う画面を開く前に、メニューや画面がそれぞれ作っていた。
+			//¶ 2026/12/04 CC その呼び出しを忘れると、銀行名が空になったり、BankCodeMg が null のまま参照されたりするため、起動時に必ず作る形にした。
+			//¶ 2026/12/04 CC t_bank_code の読み込みは、全テーブルの読み込み（AppDb.LoadTables）で済んでいる。ここで行うのは、メモリ上の辞書の作成だけ。
+			//¶ 2026/12/04 CC InitBasic（振込元銀行の一覧）が銀行名を引くので、その前に呼ぶこと。
+			InitBankCodeMg();
+
 			InitBasic();
 			InitTanto();
 			InitIryoKikan();

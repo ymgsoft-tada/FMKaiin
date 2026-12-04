@@ -392,7 +392,7 @@ namespace App
 
 			HashSet<long> codes = new HashSet<long>();
 
-			//¶ 2026/12/01 CC 銀行コードは件数が多く、使う画面を開くまで読み込まれないことがある。未読込なら確認しない
+			//¶ 2026/12/01 CC 銀行コードのテーブルが読み込まれていなければ、確認しない
 			DataTable tbl = AppGlobal.DB.GetFillTable(TableProp.t_bank_code);
 			if (tbl == null)
 			{

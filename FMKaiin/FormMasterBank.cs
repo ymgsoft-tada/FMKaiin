@@ -92,7 +92,7 @@ namespace App
 			string str = "";
 			if (bc != null)
 			{
-				str += $"{bc.BCD_FullName}　{bc.BCD_NameShiten}支店";
+				str += $"{bc.BCD_FullName}　{BankCodeManager.GetShitenDispName(bc)}";
 			}
 
 			return str;

@@ -100,9 +100,6 @@ namespace App
 
             DateTime ym = AppDate.ParseDateFirstDay(iDateYM.Value.Value);
 
-            // 銀行名の取得に銀行コードを使う。未ロードならここでロードする
-            initBankCode();
-
             AppExcelFurikomi xls = new AppExcelFurikomi(ym, iDate.Value.Value);
 
             switch (xls.Execute())
@@ -122,34 +119,6 @@ namespace App
                     AppMsgBox.Show(this, AppMsgBoxIndex.FailedExcelFile);
                     break;
             }
-        }
-
-        /// <summary>
-        /// 銀行コードデータの取得処理
-        /// </summary>
-        void initBankCode()
-        {
-            // 銀行コードは件数が多く、使う画面を開くときにロードされる（Form1と同じ手順）
-            if (AppGlobal.BankCodeMg == null)
-            {
-                FormBg_Progress prog = new FormBg_Progress();
-                prog.TitleText = "しばらくお待ちください。";
-                prog.LabelText = "データをロードしています。";
-                prog.DoWorkEvent += prog_DoWorkEvent;
-                prog.ShowDialog();
-                prog.Dispose();
-                prog = null;
-            }
-        }
-
-        private void prog_DoWorkEvent(object sender, DoWorkEventArgs e)
-        {
-            FormBg_Progress prog = (FormBg_Progress)sender;
-            prog.AdvanceProgress(100);
-
-            AppGlobal.DB.GetReFillTable(TableProp.t_bank_code);
-            AppGlobal.InitBankCodeMg();
-            AppGlobal.Banks.Init();
         }
 
         /// <summary>
