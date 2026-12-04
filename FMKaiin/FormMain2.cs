@@ -172,6 +172,7 @@ namespace App
 
             // 引き落とし業務 ＞ 帳票
             // 開く画面がまだ無いもの: btnRepHikiMeisai（会員別引落明細表）
+            OpenSideBySideOnClick(btnRepHikiMeisai, () => new FormOutHikiotoshiKaiinMeisai(), () => new FormOutHikiotoshiKaiinMeisai(), needsBankCode: true);
             OpenSideBySideOnClick(btnRepHikiotoshiKakunin, () => new FormOutHikiotoshiKakunin(), () => new FormOutHikiotoshiKakunin2(), needsBankCode: true);
             OpenSideBySideOnClick(btnRepSeikyuMinyukin, () => new FormOutSeikyuMinyukin(), () => new FormOutSeikyuMinyukin2(), needsBankCode: true);
             OpenSideBySideOnClick(btnRepChosyuMeisaiYear, () => new FormOutChosyuMeisaiYear(), () => new FormOutChosyuMeisaiYear2(), needsBankCode: true);
