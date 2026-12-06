@@ -26,7 +26,7 @@ namespace App
 		/// <summary>
 		/// リビジョン
 		/// </summary>
-		public const string AppRevision = ".0";
+		public const string AppRevision = ".1";
 		/// <summary>
 		/// アプリケーションバージョン
 		/// </summary>
