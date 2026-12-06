@@ -3,9 +3,9 @@
 // ※このプログラムはSrcMakerForApplicationMessageにより自動的に生成されました。(fj)
 //
 // Inport File :
-//		D:\client\DotNet4.6\Ishikai\FMKaiin\_doc\AppToolTip.xlsx
+//		D:\client\DotNet4.6_YMGLib5\FujisawaIshikai\FMKaiin\_doc\AppToolTip.xlsx
 // Template File :
-//		D:\client\DotNet4.6\Ishikai\FMKaiin\_doc\AppToolTip.cs.template
+//		D:\client\DotNet4.6_YMGLib5\FujisawaIshikai\FMKaiin\_doc\AppToolTip.cs.template
 //
 
 using System;
@@ -122,21 +122,9 @@ namespace App
 		/// </summary>
 		OnlyNumber,
 		/// <summary>
-		/// 個人番号は{0}桁で入力してください。
+		/// {0}より{1}の日付を指定してください。
 		/// </summary>
-		NotEnouthDigit,
-		/// <summary>
-		/// 月度内の日付を指定してください。
-		/// </summary>
-		OutOfDateRange,
-		/// <summary>
-		/// 月別手当として使用されているため、チェックをオフにする事はできません。
-		/// </summary>
-		CannotMonthCheckOff,
-		/// <summary>
-		/// 入力された個人番号は有効ではありません。
-		/// </summary>
-		IlligalMyNumber,
+		InvalidDateOrder,
 	}
 	
 	/// <summary>
@@ -204,20 +192,8 @@ namespace App
 				"数値以外の文字が入力されています。"),
 			new AppToolTipData(
 				ToolTipIcon.Warning,
-				"桁数が不足しています。",
-				"個人番号は{0}桁で入力してください。"),
-			new AppToolTipData(
-				ToolTipIcon.Warning,
-				"範囲外の日付です。",
-				"月度内の日付を指定してください。"),
-			new AppToolTipData(
-				ToolTipIcon.Warning,
-				"既に勤務データ入力で使用されています。",
-				"月別手当として使用されているため、チェックをオフにする事はできません。"),
-			new AppToolTipData(
-				ToolTipIcon.Warning,
 				"入力値不正",
-				"入力された個人番号は有効ではありません。"),
+				"{0}より{1}の日付を指定してください。"),
 		};
 	}
 	

@@ -1,0 +1,144 @@
+# C-03a 担当者マスタ: 追加・訂正（必須の空欄・コードの重複・権限）、訂正のキャンセル。削除は C-04・C-04b、パスワード変更は C-03b
+#
+# 期待値の根拠
+#   一覧 FormMasterTantosha2 は、権限が SU でない担当者（CD_Tanto 順）。テンプレートの SU（コード 0）は出ない → 架空データでは 1 人（コード 1 見本　花子。管理者）
+#   追加（rowAdd）: コードは、t_tantosha の最大値 + 1（SU の 0 も数える → 2）、ID は最大 + 1（SU が ID 1、花子が ID 2 → 3）、権限は管理者、使用 = True で始まる
+#     権限のコンボは、なし・SuperUser を除いた 管理者 = index:0（値 2）、一般 = index:1（値 3）
+#   必須（validateRow）: iCode → iName → iPwd の順に、最初の空欄で「空欄にする事はできません。」
+#   重複: AppGlobal.Tantos.GetCode（SU を含む）に同じコードがあり、それが編集中の担当者でなければ「重複しています。/ 入力されたコードは既に使用されています。」
+#     → 追加では 0（SU）と 1（花子）が重複。訂正では、自分のコードのままなら通る
+#   訂正（rowEdit）: パスワードの欄は使えない（iPwd.Enabled = false）。変えるのはコード・氏名・権限
+#   登録したら、一覧に追加（CD_Tanto 順の表示は、次に開いたときに並ぶ。追加した行は選ばれる）。キャンセルは、変えたときだけ「入力内容をキャンセルします。…」の確認
+# 自信がない点
+#   追加した直後の iCode の初期値「2」、iAuth の初期選択（管理者 = index:0）
+#   追加した行が、追加の直後に選ばれていること（訂正の画面を開いて iCode で確かめる）
+#   訂正の画面で、iPwd の Text に、パスワードがそのまま入っていること（伏せ字は表示だけ）
+#db demo
+login 1 mihon
+wait FormMain2
+click navMaster
+click btnMasterTantosha
+wait FormMasterTantosha2
+expect-title 担当者マスタ
+expect-value dvTanto.Count 1
+expect-table-contains dvTanto 見本　花子
+expect-sql 2 SELECT COUNT(*) FROM t_tantosha
+
+# 追加
+key F2
+wait FormMasterTantosha2_DlgEntry
+expect-title 担当者マスタ：追加
+expect-text iCode 2
+expect-value iAuth.SelectedIndex 0
+# 氏名が空
+key F11
+expect-tooltip 空欄にする事はできません。
+expect-value ActiveControl.Name iName
+wait FormMasterTantosha2_DlgEntry
+# パスワードが空
+set iName 検証　三郎
+key F11
+expect-tooltip 空欄にする事はできません。
+expect-value ActiveControl.Name iPwd
+wait FormMasterTantosha2_DlgEntry
+# コードが空
+set iPwd kensho1
+set iCode
+key F11
+expect-tooltip 空欄にする事はできません。
+expect-value ActiveControl.Name iCode
+wait FormMasterTantosha2_DlgEntry
+# コードの重複: SU（0）、花子（1）
+set iCode 0
+key F11
+expect-tooltip 入力されたコードは既に使用されています。
+expect-value ActiveControl.Name iCode
+wait FormMasterTantosha2_DlgEntry
+set iCode 1
+key F11
+expect-tooltip 入力されたコードは既に使用されています。
+wait FormMasterTantosha2_DlgEntry
+expect-sql 2 SELECT COUNT(*) FROM t_tantosha
+# 使われていないコードで、一般の権限で登録できる
+set iCode 2
+set iAuth index:1
+key F11
+wait FormMasterTantosha2
+expect-value dvTanto.Count 2
+expect-sql 3 SELECT COUNT(*) FROM t_tantosha
+expect-sql 1 SELECT COUNT(*) FROM t_tantosha WHERE CD_Tanto = 2 AND ID_Tanto = 3 AND TNT_Name = '検証　三郎' AND TNT_Password = 'kensho1' AND TNT_Auth = 3 AND TNT_Used = True
+# ほかの担当者は変わらない
+expect-sql 1 SELECT COUNT(*) FROM t_tantosha WHERE CD_Tanto = 1 AND TNT_Name = '見本　花子' AND TNT_Password = 'mihon' AND TNT_Auth = 2
+expect-sql 1 SELECT COUNT(*) FROM t_tantosha WHERE CD_Tanto = 0 AND TNT_Auth = 1
+
+# 訂正（追加した行が選ばれている）
+key F3
+wait FormMasterTantosha2_DlgEntry
+expect-title 担当者マスタ：訂正
+expect-text iCode 2
+expect-text iName 検証　三郎
+expect-text iPwd kensho1
+expect-enabled iPwd false
+expect-value iAuth.SelectedIndex 1
+# 他の担当者のコードは重複、自分のコードのままなら通る
+set iCode 1
+key F11
+expect-tooltip 入力されたコードは既に使用されています。
+wait FormMasterTantosha2_DlgEntry
+set iCode 0
+key F11
+expect-tooltip 入力されたコードは既に使用されています。
+wait FormMasterTantosha2_DlgEntry
+# 氏名を空にすると登録できない
+set iCode 2
+set iName
+key F11
+expect-tooltip 空欄にする事はできません。
+expect-value ActiveControl.Name iName
+wait FormMasterTantosha2_DlgEntry
+expect-sql 1 SELECT COUNT(*) FROM t_tantosha WHERE CD_Tanto = 2 AND TNT_Name = '検証　三郎'
+# 氏名・権限を変えて登録する（コードは自分のコードのまま）
+set iName 検証　四郎
+set iAuth index:0
+key F11
+wait FormMasterTantosha2
+expect-sql 3 SELECT COUNT(*) FROM t_tantosha
+expect-sql 1 SELECT COUNT(*) FROM t_tantosha WHERE CD_Tanto = 2 AND ID_Tanto = 3 AND TNT_Name = '検証　四郎' AND TNT_Password = 'kensho1' AND TNT_Auth = 2
+expect-table-contains dvTanto 検証　四郎
+expect-table-lacks dvTanto 検証　三郎
+
+# コードも変えられる（2 → 7）
+key F3
+wait FormMasterTantosha2_DlgEntry
+set iCode 7
+key F11
+wait FormMasterTantosha2
+expect-sql 1 SELECT COUNT(*) FROM t_tantosha WHERE CD_Tanto = 7 AND ID_Tanto = 3
+expect-sql 0 SELECT COUNT(*) FROM t_tantosha WHERE CD_Tanto = 2
+
+# 訂正のキャンセル: 変えなければ確認は出ない。変えたら出る（いいえ → 留まる、はい → 閉じて、DB は変わらない）
+key F3
+wait FormMasterTantosha2_DlgEntry
+key F12
+wait FormMasterTantosha2
+key F3
+wait FormMasterTantosha2_DlgEntry
+set iName 取消用
+key F12
+msgbox No 入力内容をキャンセルします。
+wait FormMasterTantosha2_DlgEntry
+expect-text iName 取消用
+key F12
+msgbox Yes 入力内容をキャンセルします。
+wait FormMasterTantosha2
+expect-sql 1 SELECT COUNT(*) FROM t_tantosha WHERE CD_Tanto = 7 AND TNT_Name = '検証　四郎'
+
+# 追加のキャンセル（何も入れなければ確認は出ない）
+key F2
+wait FormMasterTantosha2_DlgEntry
+key F12
+wait FormMasterTantosha2
+expect-sql 3 SELECT COUNT(*) FROM t_tantosha
+
+key F12
+wait FormMain2

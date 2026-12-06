@@ -1,0 +1,46 @@
+# D-01 MAMIS データ取込: 申請情報 CSV でないファイルは、メッセージを出して中止する
+#
+# 取込元のファイルは Test/data/mamis（実行のときに、作業フォルダーの data\mamis へ複製される。中身はすべて架空）
+#   not-mamis.csv   列名が申請情報 CSV と違う
+#   dup-column.csv  同じ名前の列が 2 つある（AppMamisImport.loadFileToTable は、申請情報 CSV ではないとみなす）
+#   empty.csv       0 バイト
+# どの場合も、確認の画面（FormMamisImport2_DlgConfirm）は開かず、DB は変わらない
+#db demo
+login 1 mihon
+wait FormMain2
+click btnMamisImport
+wait FormMamisImport2
+
+# ファイルを指定しない
+set iFile
+key F11
+expect-tooltip 空欄にする事はできません。
+wait FormMamisImport2
+
+# 存在しないファイル
+set iFile data\mamis\nothing.csv
+key F11
+msgbox OK ファイルが存在しません。
+wait FormMamisImport2
+
+# 同じ名前の列がある
+set iFile data\mamis\dup-column.csv
+key F11
+msgbox OK MAMISの申請情報CSVではありません
+wait FormMamisImport2
+
+# 列名が違う
+set iFile data\mamis\not-mamis.csv
+key F11
+msgbox OK MAMISの申請情報CSVではありません
+wait FormMamisImport2
+
+# 0 バイト
+set iFile data\mamis\empty.csv
+key F11
+msgbox OK MAMISの申請情報CSVではありません
+wait FormMamisImport2
+
+expect-sql 0 SELECT COUNT(*) FROM t_mamis_log
+key F12
+wait FormMain2

@@ -1,0 +1,47 @@
+# D-05 MAMIS データ取込: 同じ人の行が複数あるときは、更新日時が最新の行が使われる
+#
+# 取込元: Test/data/mamis/d05.csv（4 行）。会員 1（300001）の行が 3 つ、会員 2 が 1 つ
+#   会員 1 の行（CSV の順）: ① 2026/10/01 09:00:00 メール a@example.jp（申請区分 11）
+#                          ② 2026/11/15 10:30:00 メール b@example.jp（申請区分 12）← 最新
+#                          ③ 2026/11/01 12:00:00 メール c@example.jp（申請区分 12）
+#   会員 2 の行: 登録と同じ → 変更なし
+# 期待値の根拠
+#   AppMamisImport.createPersons: 医籍登録番号ごとに、更新日時が新しい（同じなら後の）行を使う。人数は 2 人
+#   使った行の更新日時が上段の「MAMIS更新日時」に出る（確認画面は先頭 16 文字 = 2026/11/15 10:30）
+#   下段はメールアドレス 1 項目（b@example.jp）。取込後 Kaiin_Mail1 = b@example.jp
+#   確認画面の集計: CSV 2 名、取込できる 1 名、変更なし 1 名、取込できない 0 名
+#db demo
+login 1 mihon
+wait FormMain2
+click btnMamisImport
+wait FormMamisImport2
+set iFile data\mamis\d05.csv
+key F11
+wait FormMamisImport2_DlgConfirm
+
+# 3 行が 1 人にまとまる
+expect-value dvHead.Count 2
+expect-text lblSummary CSVの会員数：2名　／　取込できる：1名　／　変更なし：1名　／　取込できない：0名
+expect-table-contains dvHead 2026/11/15 10:30
+expect-table-lacks dvHead 2026/10/01 09:00
+expect-table-lacks dvHead 2026/11/01 12:00
+
+select-row gridHead 0
+expect-value dvDetail.Count 1
+expect-table-contains dvDetail b@example.jp
+expect-table-lacks dvDetail a@example.jp
+expect-table-lacks dvDetail c@example.jp
+capture confirm
+
+key F11
+msgbox Yes 1名の会員情報をMAMISのデータで更新します。
+wait FormMamisImport2_DlgLog
+
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 1 AND Kaiin_Mail1 = 'b@example.jp'
+expect-sql 1 SELECT COUNT(*) FROM t_mamis_log WHERE MLG_CntKaiin = 1 AND MLG_CntItem = 1
+expect-sql 1 SELECT COUNT(*) FROM t_mamis_log_detail WHERE ID_Kaiin = 1 AND MLD_ItemName = 'メールアドレス' AND MLD_After = 'b@example.jp'
+
+key F12
+wait FormMamisImport2
+key F12
+wait FormMain2

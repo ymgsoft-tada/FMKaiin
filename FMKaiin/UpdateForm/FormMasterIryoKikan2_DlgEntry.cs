@@ -84,6 +84,11 @@ namespace App
         DataRow editrow = null;
 
         /// <summary>
+        /// 画面を表示したときの、編集するレコードの内容。閉じるときに、入力があったかを調べるのに使う
+        /// </summary>
+        RowSnapshot shownrow = null;
+
+        /// <summary>
         /// 画面間連携用レコード
         /// </summary>
         public DataRow Row
@@ -314,7 +319,35 @@ namespace App
             changeFilterShinryoka(); // 表示中会員の情報のみへフィルタ
             rowFetchShinryo(); // コントロール値セット(グリッド初期表示値)
 
+            //¶ 2026/12/07 CC ここまでに入れた最初の値を控える。閉じるときに、これと比べて、入力があったかを調べる
+            shownrow = new RowSnapshot(editrow);
+
             base.FormFrame_Shown(sender, e);
+        }
+
+        /// <summary>
+        /// 閉じる処理
+        /// </summary>
+        protected override void FormFrame_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            //¶ 2026/12/07 CC 追加。ほかのマスターの入力画面と同じく、入力があったときだけ、破棄の確認を出す
+            if (formCloseReason != App.FormCloseReason.Save)
+            {
+                // フォーカスがある入力欄の内容を、行へ書き戻してから、変更の有無を調べる
+                sctl.Update();
+                sctl_shinryo.Update();
+
+                // 標榜科目の一覧の変更（追加・削除・訂正）も、入力があったものとして扱う
+                if (shownrow != null && (shownrow.IsModified(editrow) == true || dvIryokikanShinryo.HasChanges() == true))
+                {
+                    if (AppMsgBox.Show(AppMsgBoxIndex.CancelClose) == System.Windows.Forms.DialogResult.No)
+                    {
+                        e.Cancel = true;
+                    }
+                }
+            }
+
+            base.FormFrame_FormClosing(sender, e);
         }
 
         /// <summary>
@@ -586,9 +619,10 @@ namespace App
             }
 
             // 空白チェック
+            //¶ 2026/12/07 CC 施設名を必須にした
             Control[] ctls =
             {
-                iCode, iByoshoUmu, iTaikaiKbn,
+                iCode, iShisetsuName, iByoshoUmu, iTaikaiKbn,
             };
 
             foreach (Control ctl in ctls)

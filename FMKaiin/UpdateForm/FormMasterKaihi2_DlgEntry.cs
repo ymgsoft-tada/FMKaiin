@@ -232,6 +232,12 @@ namespace App
             iShitenCD.TextChanged += iShitenCD_TextChanged;
             iBankCD.MouseDoubleClick += cd_MouseDoubleClick;
             iShitenCD.MouseDoubleClick += cd_MouseDoubleClick;
+            //¶ 2026/12/04 CC F9（銀行選択）は、銀行コード・支店コードの欄にフォーカスがある間だけ押せるようにする
+            foreach (STextBox txt in new STextBox[] { iBankCD, iShitenCD })
+            {
+                txt.Enter += bankCD_Enter;
+                txt.Leave += bankCD_Leave;
+            }
 
             // 月額費用1～12
             foreach (SNumberBox ctl in iCosts)
@@ -372,8 +378,65 @@ namespace App
         {
             funcKeys = new FunctionKeyBinder(funckey, FuncMasterKaihi_DlgEntry.Functions);
 
+            //¶ 2026/12/04 CC 銀行選択。押せるのは、銀行コード・支店コードの欄にフォーカスがある間だけ（bankCD_Enter・bankCD_Leave）なので、最初は押せない状態にしておく
+            funcKeys.On(FuncMasterKaihi_DlgEntry.SelectBank, selectBank);
+            funcKeys.SetEnabled(FuncMasterKaihi_DlgEntry.SelectBank.Key, false);
+
             funcKeys.On(FuncMasterKaihi_DlgEntry.Save, saveClose);   // 登録
             funcKeys.On(FuncMasterKaihi_DlgEntry.Cancel, closeCancel); // キャンセル
+        }
+
+        //¶ 2026/12/04 CC F9（銀行選択）の対象になっている欄。銀行コード・支店コードの欄にフォーカスがある間だけ入っている
+        STextBox bankFocus;
+
+        /// <summary>
+        /// 銀行コード・支店コードの欄にフォーカスが入った: F9（銀行選択）を押せるようにする
+        /// </summary>
+        private void bankCD_Enter(object sender, EventArgs e)
+        {
+            bankFocus = (STextBox)sender;
+            setSelectBankEnabled(true);
+        }
+
+        /// <summary>
+        /// 銀行コード・支店コードの欄からフォーカスが出た: F9（銀行選択）を押せなくする
+        /// </summary>
+        private void bankCD_Leave(object sender, EventArgs e)
+        {
+            bankFocus = null;
+            setSelectBankEnabled(false);
+        }
+
+        /// <summary>
+        /// F9（銀行選択）を押せるかどうかを切り替える
+        /// </summary>
+        void setSelectBankEnabled(bool enabled)
+        {
+            if (funcKeys != null)
+            {
+                funcKeys.SetEnabled(FuncMasterKaihi_DlgEntry.SelectBank.Key, enabled);
+            }
+        }
+
+        /// <summary>
+        /// F9（銀行選択）: 銀行コードの選択画面を開く
+        /// </summary>
+        void selectBank()
+        {
+            STextBox txtbox = bankFocus;
+
+            if (txtbox == null)
+            {
+                return;
+            }
+
+            showBankCode();
+
+            //¶ 2026/12/04 CC 選択画面を閉じた後は、元の欄へフォーカスを戻す（続けて F9 を押せる状態にする）
+            if (txtbox.ContainsFocus == false)
+            {
+                txtbox.Select();
+            }
         }
 
         /// <summary>

@@ -1,0 +1,60 @@
+# E-15 開発用 DB のコピーで、引落データの作り直しと FB データの作成（件数・金額・形式・時間）
+#
+# 実データなので、期待値は決め打ちにしない。画面の値と SQL の集計を比べる。
+# 氏名などが結果に残らないよう、一覧やログの中身は書き出さない（件数だけを出す）。
+# FB の中身は E-15.check.py が確かめる（形式と、トレーラーの件数・合計がデータ レコードの集計と一致すること）。
+# ログインは、開発用 DB にいる SU（Debug ビルドのログイン画面の初期値と同じ）。
+#db copy
+#timeout 600
+login 0 adm
+wait FormMain2
+click navHikiotoshi
+click btnHikiotoshi
+wait FormHikiotoshi2
+set iDateYM 2026/12/01
+wait FormHikiotoshi2
+
+# 作り直す前（開発用 DB に入っている 12 月度）
+expect-value-sql dvGrid.Count SELECT COUNT(*) FROM (SELECT DISTINCT ID_Kaiin FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01#)
+expect-value-sql iTotalCost.Value SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01#
+show-sql SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01#
+
+# 作り直し
+key F5
+msgbox Yes
+msgbox Yes
+msgbox OK 引落データを作成しました
+wait FormHikiotoshi2
+expect-value-sql dvGrid.Count SELECT COUNT(*) FROM (SELECT DISTINCT ID_Kaiin FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01#)
+expect-value-sql iTotalCount.Value SELECT COUNT(*) FROM (SELECT DISTINCT ID_Kaiin FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01#)
+expect-value-sql iTotalCost.Value SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01#
+show-sql SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01#
+# 対象は「退会以外」の会員（在籍・異動）。退会の会員の行は無い
+expect-sql 0 SELECT COUNT(*) FROM t_hikiotoshi AS h INNER JOIN t_kaiin AS m ON h.ID_Kaiin = m.ID_Kaiin WHERE m.Kaiin_TypeZaiseki = 3
+# FB と比べるための集計（口座引落の明細。E-15.check.py が、この行の値を読む）
+show-sql SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01# AND Hiki_Shiharai IN (1, 2, 3)
+show-sql SELECT COUNT(*) FROM (SELECT DISTINCT ID_Kaiin, Hiki_Shiharai FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01# AND Hiki_Shiharai IN (1, 2, 3))
+
+key F12
+wait FormMain2
+
+# FB データ
+click btnCreateBankFile
+wait FormCreateBankFile2
+set iDateYM 2026/12/01
+set iDate 2026/12/25
+key F11
+filedialog out\ZENGIN.TXT
+wait FormLogView2
+count-table Table が登録されていません。
+count-table Table 0円以下のため対象外
+count-table Table 会員情報が存在しません
+count-table Table 不整合があります
+count-table Table レコード長
+count-table Table FBデータの作成が完了しました。
+count-table Table 処理を中断しました。
+click btnClose
+wait FormCreateBankFile2
+
+key F12
+wait FormMain2

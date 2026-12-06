@@ -1,0 +1,7 @@
+# A-01 正しい担当者コードとパスワードでログインし、メニューにログイン名とバージョンが出る
+#db demo
+login 1 mihon
+wait FormMain2
+expect-text lblLoginUser ログイン：見本　花子
+expect-text lblVersion Version*
+capture main

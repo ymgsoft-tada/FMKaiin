@@ -64,7 +64,7 @@
         "Entry"
         {
         "MsmKey" = "8:_0F683C603EB079A4E744E12F0571E8A7"
-        "OwnerKey" = "8:_7BFA0C5DF649123313EA8406AA2A4980"
+        "OwnerKey" = "8:_5E997924D8F57D9576F0C23A019084F1"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -106,7 +106,7 @@
         "Entry"
         {
         "MsmKey" = "8:_1DE1F0CA1C5087CAB820F1954E3F6AD1"
-        "OwnerKey" = "8:_7BFA0C5DF649123313EA8406AA2A4980"
+        "OwnerKey" = "8:_5E997924D8F57D9576F0C23A019084F1"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -352,7 +352,7 @@
         "Entry"
         {
         "MsmKey" = "8:_4B0239FC3E0523100CC375E05C82FE69"
-        "OwnerKey" = "8:_7BFA0C5DF649123313EA8406AA2A4980"
+        "OwnerKey" = "8:_5E997924D8F57D9576F0C23A019084F1"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -393,6 +393,12 @@
         }
         "Entry"
         {
+        "MsmKey" = "8:_5E997924D8F57D9576F0C23A019084F1"
+        "OwnerKey" = "8:_A5F308B27C324C21A79638CA848AB56A"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
         "MsmKey" = "8:_6BC5C3CDC94B4E2DA2BA3C6E205532EC"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
@@ -425,12 +431,6 @@
         {
         "MsmKey" = "8:_78AD7905732849BB8695FA26F982D52E"
         "OwnerKey" = "8:_UNDEFINED"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_7BFA0C5DF649123313EA8406AA2A4980"
-        "OwnerKey" = "8:_A5F308B27C324C21A79638CA848AB56A"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -490,7 +490,7 @@
         "Entry"
         {
         "MsmKey" = "8:_9EA241D2639760EC62FB5CD9733AB94A"
-        "OwnerKey" = "8:_7BFA0C5DF649123313EA8406AA2A4980"
+        "OwnerKey" = "8:_5E997924D8F57D9576F0C23A019084F1"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -694,6 +694,12 @@
         "Entry"
         {
         "MsmKey" = "8:_UNDEFINED"
+        "OwnerKey" = "8:_5E997924D8F57D9576F0C23A019084F1"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_UNDEFINED"
         "OwnerKey" = "8:_E60F626588F744F5914FE75C1CC5CF11"
         "MsmSig" = "8:_UNDEFINED"
         }
@@ -719,12 +725,6 @@
         {
         "MsmKey" = "8:_UNDEFINED"
         "OwnerKey" = "8:_A5F308B27C324C21A79638CA848AB56A"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_UNDEFINED"
-        "OwnerKey" = "8:_7BFA0C5DF649123313EA8406AA2A4980"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -1597,6 +1597,37 @@
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
+            "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_5E997924D8F57D9576F0C23A019084F1"
+            {
+            "AssemblyRegister" = "3:1"
+            "AssemblyIsInGAC" = "11:FALSE"
+            "AssemblyAsmDisplayName" = "8:comset, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL"
+                "ScatterAssemblies"
+                {
+                    "_5E997924D8F57D9576F0C23A019084F1"
+                    {
+                    "Name" = "8:comset.dll"
+                    "Attributes" = "3:512"
+                    }
+                }
+            "SourcePath" = "8:comset.dll"
+            "TargetName" = "8:"
+            "Tag" = "8:"
+            "Folder" = "8:_948A6DE1F26D485AAB9E20B206AA69BA"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:TRUE"
+            "IsolateTo" = "8:"
+            }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_6BC5C3CDC94B4E2DA2BA3C6E205532EC"
             {
             "SourcePath" = "8:..\\FMKaiin\\bin\\Debug\\system\\TeamViewerQS_ja.exe"
@@ -1706,37 +1737,6 @@
             "Register" = "3:1"
             "Exclude" = "11:FALSE"
             "IsDependency" = "11:FALSE"
-            "IsolateTo" = "8:"
-            }
-            "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_7BFA0C5DF649123313EA8406AA2A4980"
-            {
-            "AssemblyRegister" = "3:1"
-            "AssemblyIsInGAC" = "11:FALSE"
-            "AssemblyAsmDisplayName" = "8:comset, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL"
-                "ScatterAssemblies"
-                {
-                    "_7BFA0C5DF649123313EA8406AA2A4980"
-                    {
-                    "Name" = "8:comset.dll"
-                    "Attributes" = "3:512"
-                    }
-                }
-            "SourcePath" = "8:comset.dll"
-            "TargetName" = "8:"
-            "Tag" = "8:"
-            "Folder" = "8:_948A6DE1F26D485AAB9E20B206AA69BA"
-            "Condition" = "8:"
-            "Transitive" = "11:FALSE"
-            "Vital" = "11:TRUE"
-            "ReadOnly" = "11:FALSE"
-            "Hidden" = "11:FALSE"
-            "System" = "11:FALSE"
-            "Permanent" = "11:FALSE"
-            "SharedLegacy" = "11:FALSE"
-            "PackageAs" = "3:1"
-            "Register" = "3:1"
-            "Exclude" = "11:FALSE"
-            "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_811F3268CB28627FF51C72482AD3F448"
@@ -2463,9 +2463,9 @@
         "Product"
         {
         "Name" = "8:Microsoft Visual Studio"
-        "ProductName" = "8:藤沢市医師会 会員管理システム"
+        "ProductName" = "8:会員管理システム"
         "ProductCode" = "8:{EC3A8DB9-6F76-429F-8452-AED3D16DE3C0}"
-        "PackageCode" = "8:{C8FBB70C-8FBD-4A2B-B49E-EF1599785954}"
+        "PackageCode" = "8:{9D0010D7-C9AC-4FD3-A6AC-151414978A2B}"
         "UpgradeCode" = "8:{8A1C6F88-C2FB-4B98-92EB-8CB45B434E02}"
         "AspNetVersion" = "8:2.0.50727.0"
         "RestartWWWService" = "11:FALSE"
@@ -2601,7 +2601,7 @@
         {
             "{970C0BB2-C7D0-45D7-ABFA-7EC378858BC0}:_57C20C928A0C48EC94101EBFDB4DD863"
             {
-            "Name" = "8:藤沢市医師会 会員管理システム"
+            "Name" = "8:会員管理システム"
             "Arguments" = "8:"
             "Description" = "8:"
             "ShowCmd" = "3:1"
@@ -2615,7 +2615,7 @@
             }
             "{970C0BB2-C7D0-45D7-ABFA-7EC378858BC0}:_A646AC64A11A4F0197AF3F138B5A7D17"
             {
-            "Name" = "8:藤沢市医師会 会員管理システム"
+            "Name" = "8:会員管理システム"
             "Arguments" = "8:"
             "Description" = "8:"
             "ShowCmd" = "3:1"
@@ -3028,7 +3028,7 @@
         {
             "{5259A561-127C-4D43-A0A1-72F10C7B3BF8}:_1EC5EB0CEB304D079DD7D86A79220718"
             {
-            "SourcePath" = "8:"
+            "SourcePath" = "8:..\\AppPostInstall\\obj\\Release\\AppPostInstall.dll"
             "TargetName" = "8:"
             "Tag" = "8:"
             "Folder" = "8:_948A6DE1F26D485AAB9E20B206AA69BA"
@@ -3056,7 +3056,7 @@
             }
             "{5259A561-127C-4D43-A0A1-72F10C7B3BF8}:_A5F308B27C324C21A79638CA848AB56A"
             {
-            "SourcePath" = "8:"
+            "SourcePath" = "8:..\\FMKaiin\\obj\\Release\\FMKaiin.exe"
             "TargetName" = "8:"
             "Tag" = "8:"
             "Folder" = "8:_948A6DE1F26D485AAB9E20B206AA69BA"

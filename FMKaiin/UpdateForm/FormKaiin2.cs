@@ -642,23 +642,8 @@ namespace App
                 }
 
                 // 異動情報
-                DBView dvKaiinIdoCp = new DBView(dvKaiinIdo); // コピー元用
-                dvKaiinIdoCp.RowFilterQuery($"{t_kaiin_gakkai.FID_Kaiin} = {srow.ID_Kaiin}");
-
-                if (dvKaiinIdoCp.Count > 0)
-                {
-                    // 元にデータ登録あり
-                    for (int i = 0; i < dvKaiinIdoCp.Count; i++)
-                    {
-                        t_kaiin_gakkai nrow_do = new t_kaiin_gakkai(dvKaiinIdo.NewRow());
-                        t_kaiin_gakkai srow_do = new t_kaiin_gakkai(dvKaiinIdoCp[i].Row);
-
-                        AppDb.CopyDataRow(srow_do.Row, nrow_do.Row); // 元レコードを追加用レコードへコピー
-
-                        nrow_do.ID_Kaiin = nrow.ID_Kaiin; // 追加対象の会員IDへ上書き
-                        dvKaiinIdo.Add(nrow_do.Row);
-                    }
-                }
+                //¶ 2026/12/05 CC コピー追加では、異動情報を引き継がない（利用者の決定。別の人の登録に使うので、元の会員の異動の履歴は付けない）。
+                //¶ 2026/12/05 CC ここにあった、元の会員の異動情報を写す処理は削除した。再入会（RejoinAdd）は、これまでどおり引き継ぐ
 
                 // 入力画面呼び出し
                 FormKaiin2_DlgEntry frm = new FormKaiin2_DlgEntry();
@@ -729,7 +714,7 @@ namespace App
                 nrow.ID_Kaiin = AppDbID.GetNewID(dvKaiin, t_kaiin.FID_Kaiin);
                 //nrow.ID_KaiinGroup = AppDbID.GetNewID(dvKaiin, t_kaiin.FID_KaiinGroup); // グループは同一の必要ありのためGetなし
                 nrow.CD_Kaiin_Null = AppDbID.GetNewCode(dvKaiin, t_kaiin.FCD_Kaiin);
-                nrow.Kaiin_Sex = eSex.Men;
+                //¶ 2026/12/04 CC 性別は、もとの会員から引き継ぐ（以前は、ここで男性に設定し直していた）
                 nrow.Kaiin_TypeZaiseki = eTypeZaiseki.Zaiseki; // 再入会のため在籍とする
                 nrow.Kaiin_DateToroku = DateTime.Today;
                 nrow.Kaiin_DateNyukai_Null = null; // 入会年月日:クリア

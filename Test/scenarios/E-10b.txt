@@ -1,0 +1,54 @@
+# E-10b FB データ。金額が 0 円以下の会員だけがある場合（口座の不整合は無い）。出力は E-10b.check.py が確かめる
+#
+# 変更するデータ
+#   会員 5: 会費調整 -23,650 円で、引落金額の合計を 0 円にする
+#   会員 6: 会費調整 -30,000 円で、引落金額の合計を -4,350 円にする
+# 期待値の根拠（AppBankFile）
+#   明細: 25 + 調整 2 = 27 件。会員 7（現金）の 4 件は口座引落以外
+#   会員 5（0 円）・会員 6（-4,350 円）は「…の引落金額が0円以下のため対象外としました。」で除外（cnt_zero = 2）。不整合ではないので処理は続く
+#   出力されるのは会員 1～4: 25,650 + 23,650 + 23,650 + 25,650 = 98,600 円、4 件
+#   ログ: 「口座引落以外の明細4件は対象外としました。」「引落金額が0円以下の2件は対象外としました。」
+#         「4件の引落データレコードを作成しました。合計金額：98,600円」「FBデータの作成が完了しました。」
+#   ファイル: ヘッダー 1 + データ 4 + トレーラー 1 + エンド 1 = 7 レコード
+#db demo
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Shiharai, LastUpdate) VALUES (5, 1, #2026/12/01#, -23650, 1, #2026/12/04#)
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Shiharai, LastUpdate) VALUES (6, 1, #2026/12/01#, -30000, 1, #2026/12/04#)
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+click btnHikiotoshi
+wait FormHikiotoshi2
+set iDateYM 2026/12/01
+wait FormHikiotoshi2
+key F5
+msgbox Yes 引落データを作成します
+msgbox OK 引落データを作成しました
+wait FormHikiotoshi2
+expect-sql 27 SELECT COUNT(*) FROM t_hikiotoshi
+expect-sql 0 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE ID_Kaiin = 5
+expect-sql -4350 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE ID_Kaiin = 6
+key F12
+wait FormMain2
+
+click btnCreateBankFile
+wait FormCreateBankFile2
+set iDateYM 2026/12/01
+set iDate 2026/12/25
+key F11
+filedialog out\ZENGIN.TXT
+wait FormLogView2
+show-table Table
+expect-table-contains Table 口座引落以外の明細4件は対象外としました。
+expect-table-contains Table 10005:江島　健（口座①）の引落金額が0円以下のため対象外としました。
+expect-table-contains Table 10006:片瀬　陽子（口座①）の引落金額が0円以下のため対象外としました。
+expect-table-contains Table 引落金額が0円以下の2件は対象外としました。
+expect-table-contains Table 4件の引落データレコードを作成しました。合計金額：98,600円
+expect-table-contains Table FBデータの作成が完了しました。
+expect-table-lacks Table 不整合があります
+capture log
+click btnClose
+wait FormCreateBankFile2
+expect-file out\ZENGIN.TXT exists
+
+key F12
+wait FormMain2

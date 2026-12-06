@@ -1,0 +1,85 @@
+# E-06b 過去月・年をまたぐ月（12 月 → 1 月）での引落データの作成（E-06 の続き。通常の架空データで行う）
+#
+# 期待値の根拠
+#   月額は全月同じ（日医 10,500・県医 8,650・市医 4,500・内科医会 2,000。テンプレートの Kaihi_GetsugakuCost1～12 で確認）
+#   どの月度でも、行数 25、合計 173,550 円、7 人。作成した月度ごとに、行が分かれる（Hiki_DateYM）
+#   作る月度: 2026/04（過去月）、2025/12（前の年の 12 月）、2026/12、2027/01（年をまたぐ）の 4 つ → 計 100 行、合計 694,200 円
+#   FormHikiotoshi2 は、月度を変えるたびに読み込み直すので、戻ったときは、その月度の行だけが出る
+#db demo
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+click btnHikiotoshi
+wait FormHikiotoshi2
+
+# 過去月（2026/04）
+set iDateYM 2026/04/01
+wait FormHikiotoshi2
+expect-value dvGrid.Count 0
+key F5
+msgbox Yes 引落データを作成します
+msgbox OK 引落データを作成しました
+wait FormHikiotoshi2
+expect-value dvGrid.Count 7
+expect-value iTotalCount.Value 7
+expect-value iTotalCost.Value 173550
+expect-sql 25 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/04/01#
+
+# 前の年の 12 月（2025/12）
+set iDateYM 2025/12/01
+wait FormHikiotoshi2
+expect-value dvGrid.Count 0
+key F5
+msgbox Yes 引落データを作成します
+msgbox OK 引落データを作成しました
+wait FormHikiotoshi2
+expect-value dvGrid.Count 7
+expect-value iTotalCost.Value 173550
+expect-sql 25 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2025/12/01#
+
+# 12 月（2026/12）→ 1 月（2027/01）
+set iDateYM 2026/12/01
+wait FormHikiotoshi2
+expect-value dvGrid.Count 0
+key F5
+msgbox Yes 引落データを作成します
+msgbox OK 引落データを作成しました
+wait FormHikiotoshi2
+expect-value dvGrid.Count 7
+expect-value iTotalCost.Value 173550
+expect-sql 25 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01#
+
+set iDateYM 2027/01/01
+wait FormHikiotoshi2
+expect-value dvGrid.Count 0
+expect-value iTotalCost.Value 0
+key F5
+msgbox Yes 引落データを作成します
+msgbox OK 引落データを作成しました
+wait FormHikiotoshi2
+expect-value dvGrid.Count 7
+expect-value iTotalCount.Value 7
+expect-value iTotalCost.Value 173550
+expect-sql 25 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/01#
+expect-sql 173550 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/01#
+expect-sql 4 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/01# AND ID_Kaiin = 1
+expect-sql 4 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/01# AND Hiki_Shiharai = 9
+capture jan
+
+# 4 つの月度が、別々に残っている
+expect-sql 100 SELECT COUNT(*) FROM t_hikiotoshi
+expect-sql 694200 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi
+expect-sql 4 SELECT COUNT(*) FROM (SELECT DISTINCT Hiki_DateYM FROM t_hikiotoshi)
+
+# 月度を戻すと、その月度の行だけが出る
+set iDateYM 2026/12/01
+wait FormHikiotoshi2
+expect-value dvGrid.Count 7
+expect-value iTotalCost.Value 173550
+set iDateYM 2026/04/01
+wait FormHikiotoshi2
+expect-value dvGrid.Count 7
+expect-value iTotalCost.Value 173550
+
+key F12
+wait FormMain2

@@ -1,0 +1,80 @@
+# D-15 MAMIS データ取込: 確認画面で上段の行を選ぶと下段が切り替わる。F12（キャンセル）でも、F11 の確認で「いいえ」でも、DB は変わらない
+#
+# 取込元: Test/data/mamis/d15.csv（4 行。この順で上段に出る）
+#   1 行目 会員 1: 携帯電話番号 090-0000-0001（追加）、メールアドレス taro.d15@example.jp → 2 項目
+#   2 行目 会員 2: 郵便番号 251-0002、携帯電話番号 090-0000-0002、メールアドレス hanako.d15@example.jp → 3 項目
+#   3 行目 会員 3: 登録と同じ → 変更なし（0 項目）
+#   4 行目 会員 4: 氏名の名が「美紀」（登録は美咲）→ 不一致（0 項目）
+# 期待値の根拠
+#   FormMamisImport2_DlgConfirm.showDetail: 上段で選んだ行（gridHead.Row）の会員の項目を下段（dvDetail）に出し、
+#     lblDetail に「選択中の会員の取込内容：　会員コード（6 桁）　氏名」を出す。不一致・変更なしは項目がなく下段が空
+#     gridHead.RowColChange で切り替わる
+#   集計: CSV 4 名、取込できる 2 名、変更なし 1 名、取込できない 1 名
+#   F11 → 確認「2名の会員情報をMAMISのデータで更新します。よろしいですか？」→ いいえ: 画面は閉じず、DB は変わらない
+#   F12: 確認画面を閉じて元の画面へ戻る。DB は変わらない（履歴も入らない）
+# 自信がない点: select-row（グリッドの Row を設定）で RowColChange が起きて下段が切り替わること。
+#   lblDetail の文字（全角空白の並び）。会員 4 の行は会員コードが空なので lblDetail は確かめていない
+#db demo
+login 1 mihon
+wait FormMain2
+click btnMamisImport
+wait FormMamisImport2
+set iFile data\mamis\d15.csv
+key F11
+wait FormMamisImport2_DlgConfirm
+
+expect-value dvHead.Count 4
+expect-text lblSummary CSVの会員数：4名　／　取込できる：2名　／　変更なし：1名　／　取込できない：1名
+expect-table-contains dvHead 取込可
+expect-table-contains dvHead 変更なし
+expect-table-contains dvHead 不一致
+
+# 1 行目: 会員 1 の 2 項目
+select-row gridHead 0
+expect-value dvDetail.Count 2
+expect-text lblDetail 選択中の会員の取込内容：　010001　見本　太郎
+expect-table-contains dvDetail 携帯電話番号
+expect-table-contains dvDetail taro.d15@example.jp
+expect-table-lacks dvDetail hanako.d15@example.jp
+capture row0
+
+# 2 行目: 会員 2 の 3 項目
+select-row gridHead 1
+expect-value dvDetail.Count 3
+expect-text lblDetail 選択中の会員の取込内容：　010002　見本　花子
+expect-table-contains dvDetail 251-0002
+expect-table-contains dvDetail hanako.d15@example.jp
+expect-table-lacks dvDetail taro.d15@example.jp
+capture row1
+
+# 3 行目: 変更なし、4 行目: 不一致（どちらも下段は空）
+select-row gridHead 2
+expect-value dvDetail.Count 0
+expect-text lblDetail 選択中の会員の取込内容：　010003　藤沢　一郎
+select-row gridHead 3
+expect-value dvDetail.Count 0
+
+# 1 行目へ戻すと、また 2 項目
+select-row gridHead 0
+expect-value dvDetail.Count 2
+
+# F11 → 確認で「いいえ」: 画面は閉じず、DB は変わらない
+key F11
+msgbox No 2名の会員情報をMAMISのデータで更新します。
+wait FormMamisImport2_DlgConfirm
+expect-value dvHead.Count 4
+expect-sql 0 SELECT COUNT(*) FROM t_mamis_log
+expect-sql 0 SELECT COUNT(*) FROM t_mamis_log_detail
+
+# F12（キャンセル）: 元の画面へ戻り、DB は変わらない
+key F12
+wait FormMamisImport2
+expect-sql 0 SELECT COUNT(*) FROM t_mamis_log
+expect-sql 0 SELECT COUNT(*) FROM t_mamis_log_detail
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 1 AND Kaiin_Mail1 = 'member01@example.jp'
+expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_Tel2 = '090-0000-0001' OR Kaiin_Tel2 = '090-0000-0002'
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 2 AND Kaiin_Mail1 = 'member02@example.jp' AND Kaiin_Post = '251-0000'
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 4 AND Kaiin_Name = '湘南　美咲'
+
+key F12
+wait FormMain2

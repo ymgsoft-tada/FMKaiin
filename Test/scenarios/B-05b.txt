@@ -1,0 +1,76 @@
+# B-05b 訂正（F3）: 情報 1 の項目を変えて登録し、DB の値と、開き直したときの画面の値が同じ
+#
+# 対象は 会員 1（見本　太郎。診療科（主）内科 = ID 1、医療機関 1、施設・業務 ID 1、指定医なし）
+# 変える項目と、入れる値
+#   診療科目（主）循環器内科（診療科を SRK_Code 順に並べた 3 番目 = ID 3。index:2）
+#   医療機関 湘南みほん小児科（医療機関を IRK_Code 順に並べた 3 番目 = ID 3。index:2）
+#   施設・業務 2 番目（SGY_Code 順。ID 2。index:1）
+#   指定医 保険医（1 番目）・精神保護（3 番目）・その他（10 番目）にチェック、その他のメモ「指定医その他メモ」
+# 期待値の根拠
+#   指定医は、チェックしたものを AppConst.eShiteii のビット（保険医 = 2、精神保護 = 8、その他 = 1024）で足した値で、Kaiin_Shiteii に書く
+#     → 2 + 8 + 1024 = 1034（validateRow の updateIryoShiteii）
+#   「その他」にチェックすると、メモ欄 iIryoShiteiiEtc が入力できるようになる。チェックを外すと、メモ欄は使えなくなり、文字も消える（enabled_ShiteiiCtl）
+#   開き直すと、DB のビットから、チェックが復元される
+# 自信がない点
+#   STableComboBox の index と ID の対応（コード順に並べた前提。表示する行が空行から始まらないこと）
+#   メモを消したときに DB が NULL になるか空文字になるかは決まらないので、「長さ 0」で確かめる
+#db demo
+login 1 mihon
+wait FormMain2
+click btnKaiin
+wait FormKaiin2
+
+select-row grid 0
+key F3
+wait FormKaiin2_DlgEntry
+key F5
+expect-value iTantoMainKamoku.SelectedValue 1
+expect-value iIryoKikan.SelectedValue 1
+expect-value iIryoShiteii1.Checked false
+expect-enabled iIryoShiteiiEtc false
+
+set iTantoMainKamoku index:2
+set iIryoKikan index:2
+set iIryoShisetsugyomu index:1
+set iIryoShiteii1 checked:true
+set iIryoShiteii3 checked:true
+set iIryoShiteii10 checked:true
+expect-enabled iIryoShiteiiEtc true
+set iIryoShiteiiEtc 指定医その他メモ
+capture entry
+key F11
+wait FormKaiin2
+
+expect-sql 3 SELECT ID_Shinryoka_Main FROM t_kaiin WHERE ID_Kaiin = 1
+expect-sql 3 SELECT ID_Iryokikan FROM t_kaiin WHERE ID_Kaiin = 1
+expect-sql 2 SELECT ID_ShisetsuGyomu FROM t_kaiin WHERE ID_Kaiin = 1
+expect-sql 1034 SELECT Kaiin_Shiteii FROM t_kaiin WHERE ID_Kaiin = 1
+expect-sql 指定医その他メモ SELECT Kaiin_ShiteiiEtc FROM t_kaiin WHERE ID_Kaiin = 1
+
+# 開き直す
+select-row grid 0
+key F3
+wait FormKaiin2_DlgEntry
+key F5
+expect-value iTantoMainKamoku.SelectedValue 3
+expect-value iIryoKikan.SelectedValue 3
+expect-value iIryoShisetsugyomu.SelectedValue 2
+expect-value iIryoShiteii1.Checked true
+expect-value iIryoShiteii2.Checked false
+expect-value iIryoShiteii3.Checked true
+expect-value iIryoShiteii4.Checked false
+expect-value iIryoShiteii10.Checked true
+expect-enabled iIryoShiteiiEtc true
+expect-text iIryoShiteiiEtc 指定医その他メモ
+
+# 「その他」のチェックを外すと、メモ欄が使えなくなって、空になる。保険医・精神保護は残る
+set iIryoShiteii10 checked:false
+expect-enabled iIryoShiteiiEtc false
+expect-text iIryoShiteiiEtc
+key F11
+wait FormKaiin2
+expect-sql 10 SELECT Kaiin_Shiteii FROM t_kaiin WHERE ID_Kaiin = 1
+expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 1 AND LEN(Kaiin_ShiteiiEtc & '') > 0
+
+key F12
+wait FormMain2

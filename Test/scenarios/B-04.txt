@@ -1,0 +1,119 @@
+# B-04 必須が未入力だと登録できない（項目ごと）。エラーの項目が別のタブにあるときは、そのタブへ切り替わる。会員コードの重複は登録できない
+#
+# 期待値の根拠（FormKaiin2_DlgEntry.validateRow・showInputError）
+#   必須の検査は、iCode → iName → iNameFurigana → iNyukaiDate → iZaiseki → iTorokuDate → iBunshoSofu の順で、最初の 1 つだけ
+#   空のときは、その入力欄を選んで、エラー表示「入力必須項目 / 空欄にする事はできません。」を出す（画面は閉じない）
+#   入力欄が TabPage の中（iTorokuDate は 情報 3）なら、先にそのタブへ切り替える（tabInfo.SelectedIndex = 2）
+#   入力欄が選ばれたことは ActiveControl.Name で確かめる（表示は数秒で消え、前のエラーと同じ文言なので、文言だけでは見分けられない）
+#   重複: AppGlobal.Kaiins.GetCode（退会者を含む全会員）に同じコードがあり、それが編集中の会員でなければ
+#     「重複しています。/ 入力されたコードは既に使用されています。」。追加の画面は、会員 8（退会。一覧には出ない）の 10008 も重複
+#     訂正の画面は、自分のコード（10001）のままなら通る
+#   追加の画面の初期値: 会員コードは最大 + 1 = 10009、在籍区分は在籍、登録日は今日、文書送付先は施設
+#   エラーのときは DB が増えない（会員は 8 件のまま）。最後に正しく登録して 9 件
+# 自信がない点
+#   iCode を空にしたときに、行への書き戻しで例外が出ないか（コード列は int。出たら err.log で NG になる）
+#   iCode.Text の初期値が 0 埋めでない「10009」であること
+#   iZaiseki と iBunshoSofu（コンボ）が空にできるかは B-04b
+#db demo
+login 1 mihon
+wait FormMain2
+click btnKaiin
+wait FormKaiin2
+
+key F2
+wait FormKaiin2_DlgEntry
+expect-title 会員データ：追加
+expect-text iCode 10009
+expect-value tabInfo.SelectedIndex 0
+expect-sql 8 SELECT COUNT(*) FROM t_kaiin
+
+# 会員コードが空
+set iCode
+key F11
+expect-tooltip 空欄にする事はできません。
+expect-value ActiveControl.Name iCode
+wait FormKaiin2_DlgEntry
+expect-sql 8 SELECT COUNT(*) FROM t_kaiin
+
+# 氏名が空
+set iCode 10009
+key F11
+expect-tooltip 空欄にする事はできません。
+expect-value ActiveControl.Name iName
+wait FormKaiin2_DlgEntry
+
+# フリガナが空
+set iName 検証　必須
+key F11
+expect-tooltip 空欄にする事はできません。
+expect-value ActiveControl.Name iNameFurigana
+wait FormKaiin2_DlgEntry
+
+# 入会年月日が空
+set iNameFurigana ｹﾝｼｮｳ ﾋｯｽ
+key F11
+expect-tooltip 空欄にする事はできません。
+expect-value ActiveControl.Name iNyukaiDate
+wait FormKaiin2_DlgEntry
+expect-sql 8 SELECT COUNT(*) FROM t_kaiin
+
+# 登録日が空（情報 3 のタブにある）。いま見ているのは情報 1 のタブ
+set iNyukaiDate 2026/04/01
+key F7
+set iTorokuDate
+key F5
+expect-value tabInfo.SelectedIndex 0
+key F11
+expect-tooltip 空欄にする事はできません。
+# 2026/12/04 実行して直した: 登録日は、タブの外（画面の右下）にあるので、タブは切り替わらない。タブの中の項目での切り替えは B-04b で確かめている
+expect-value tabInfo.SelectedIndex 0
+expect-value ActiveControl.Name iTorokuDate
+wait FormKaiin2_DlgEntry
+expect-sql 8 SELECT COUNT(*) FROM t_kaiin
+capture tab3
+
+# 登録日を入れると、会員コードの重複の検査まで進む（退会者の 10008 も重複）
+set iTorokuDate 2026/12/04
+key F5
+set iCode 10008
+key F11
+expect-tooltip 入力されたコードは既に使用されています。
+expect-value ActiveControl.Name iCode
+wait FormKaiin2_DlgEntry
+set iCode 10001
+key F11
+expect-tooltip 入力されたコードは既に使用されています。
+wait FormKaiin2_DlgEntry
+expect-sql 8 SELECT COUNT(*) FROM t_kaiin
+
+# 使われていないコードで、登録できる
+set iCode 10009
+key F11
+wait FormKaiin2
+expect-sql 9 SELECT COUNT(*) FROM t_kaiin
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE CD_Kaiin = 10009 AND Kaiin_Name = '検証　必須'
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE CD_Kaiin = 10001
+
+# 訂正の画面: 他の会員のコードは重複、自分のコードのままなら通る
+select-row grid 0
+key F3
+wait FormKaiin2_DlgEntry
+expect-title 会員データ：訂正
+expect-text iCode 10001
+set iCode 10002
+key F11
+expect-tooltip 入力されたコードは既に使用されています。
+expect-value ActiveControl.Name iCode
+wait FormKaiin2_DlgEntry
+set iCode 10008
+key F11
+expect-tooltip 入力されたコードは既に使用されています。
+wait FormKaiin2_DlgEntry
+set iCode 10001
+key F11
+wait FormKaiin2
+expect-sql 9 SELECT COUNT(*) FROM t_kaiin
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE CD_Kaiin = 10001 AND Kaiin_Name = '見本　太郎'
+
+key F12
+wait FormMain2

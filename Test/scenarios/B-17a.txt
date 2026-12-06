@@ -1,0 +1,190 @@
+# B-17a 境界値: 各項目の最大桁、全角半角の混在、Shift_JIS に無い文字（髙・﨑）、文字列の途中の空白。登録して、同じ値で読める
+#   記号（' や %）を含む氏名は B-17b。前後の空白は、ドライバーが行の前後の空白を削る（Trim）ので、シナリオからは入れられない（報告の「必要だが無い命令」）
+#
+# 期待値の根拠
+#   入力の制限は AppSControlRule（SControlRule）で決まり、画面を開いたとき、入力欄の MaxLength・Format に設定される
+#     氏名・旧氏名 15 文字（半角記号以外）、フリガナ・旧フリガナ 30 文字（半角文字だけ、空白は半角）、会員コード 6 桁（数字）、郵便番号 3 桁 + 4 桁、住所 30 文字、住所 2 は 40 文字
+#     電話・FAX は 5 桁 + 4 桁 + 5 桁、メール 80 文字、医籍登録番号 7 桁、出身校・出身校（大学院）40 文字、指定医その他 20 文字、退会その他の詳細 40 文字
+#     銀行コード 4 桁、支店コード 3 桁、口座番号 7 桁、口座名義 30 文字（半角カナ）
+#   set は、入力欄へ Text を直接入れるので、入力の制限（桁・文字種）を通らない。「入らない」ことは、この方法では確かめられない
+#     （実際のキー入力を入力欄へ送る命令が要る。報告の「必要だが無い命令」）。ここでは、制限が入力欄に設定されていること（MaxLength・Format の値）と、
+#     最大桁ちょうどの値が、そのまま登録できて、そのまま読めることを確かめる
+#   文字は、DB（Access）に Unicode で入る。髙（U+9AD9）・﨑（U+FA11）は Shift_JIS に無いが、そのまま保存・表示される想定
+#   Jet の文字列比較は、全角・半角を区別しないことがあるので、StrComp(…, 0)（バイナリ比較。一致なら 0）と LEN（文字数）で確かめる
+# 追加する会員（コード 10009 / 10010 / 10011）
+#   10009: 各項目を最大桁にした会員
+#   10010: 氏名「髙橋﨑山ＡＢＣabc半角ｶﾅ」（14 文字。全角・半角の混在、髙・﨑）、フリガナ「ﾀｶﾊｼ ﾔﾏｻｷ abc 123」
+#   10011: 氏名「空白　　あり」（全角の空白が 2 つ続く）、フリガナ「ｸｳﾊｸ  ｱﾘ」（半角の空白が 2 つ続く）。空白をつめたり、増やしたりしないこと
+# 自信がない点
+#   StrComp（3 引数）が、ドライバーの OleDb 接続で使えるか（使えなければ、StrComp の行が NG になる。書き方の問題）
+#   郵便番号を最大桁（999-9999）にするとき、住所を先に入れてあるので、住所の自動入力は起きない想定
+#   指定医その他（20 文字）は、「その他」のチェックが要る。退会その他の詳細（40 文字）は、退会事由が「その他」のときだけ入る
+#db demo
+login 1 mihon
+wait FormMain2
+click btnKaiin
+wait FormKaiin2
+
+key F2
+wait FormKaiin2_DlgEntry
+
+# 入力の制限が、入力欄に設定されている
+expect-value iCode.MaxLength 6
+expect-value iName.MaxLength 15
+expect-value iName.Format ^@
+expect-value iNameFurigana.MaxLength 30
+expect-value iNameFurigana.Format H
+expect-value iNameOld.MaxLength 15
+expect-value iNameFuriganaOld.MaxLength 30
+expect-value iPost1.MaxLength 3
+expect-value iPost2.MaxLength 4
+expect-value iAddr1.MaxLength 30
+expect-value iAddr2.MaxLength 40
+expect-value iTel1_1.MaxLength 5
+expect-value iTel1_2.MaxLength 4
+expect-value iTel1_3.MaxLength 5
+expect-value iMail1.MaxLength 80
+expect-value iIsekiTourokuNo.MaxLength 7
+expect-value iShusshinKou.MaxLength 40
+expect-value iShusshinDaigakuin.MaxLength 40
+expect-value iIryoShiteiiEtc.MaxLength 20
+expect-value iTaikaiJiyuEtc.MaxLength 40
+expect-value iBankCD1.MaxLength 4
+expect-value iShitenCD1.MaxLength 3
+expect-value iKozaNo1.MaxLength 7
+expect-value iKozaName1.MaxLength 30
+
+# 10009: 最大桁
+set iName ＡＢＣ漢字ひらがなカタカナ０１
+set iNameFurigana ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎ
+set iNameOld 旧氏名の最大桁十五文字確認用だ
+set iNameFuriganaOld ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎ
+set iNyukaiDate 2026/04/01
+set iAddr1 全角ＡＢＣ藤沢市abc123ｱｲｳ０１２漢字ひらがなカタカナ
+set iAddr2 住所２の最大桁四十文字を全角半角混在で確認するab12ｱｲビル１０階１０１号室Ａ
+set iPost1 999
+set iPost2 9999
+set iTel1_1 99999
+set iTel1_2 9999
+set iTel1_3 99999
+set iTel2_1 090
+set iTel2_2 1234
+set iTel2_3 5678
+set iFax_1 0466
+set iFax_2 2233
+set iFax_3 4455
+set iMail1 abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456@example.jp
+set iIsekiTourokuNo 9999999
+set iShusshinKou 出身校の最大桁は四十文字までですＡＢＣＤＥＦＧabcdefg１２３４５６７８９０
+set iShusshinDaigakuin 大学院の最大桁も四十文字までですabcdefghij１２３４５６７８９０ｱｲｳｴ
+# 情報 1: 指定医その他（20 文字）
+key F5
+set iIryoShiteii10 checked:true
+set iIryoShiteiiEtc 指定医その他の最大二十文字ですＡＢ１２３
+# 情報 2: 銀行（最大桁）
+key F6
+set iBankCD1 9999
+set iShitenCD1 999
+set iKozaType1 index:1
+set iKozaNo1 0000001
+set iKozaName1 ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎ
+# 情報 3: 退会その他の詳細（40 文字）
+key F7
+set iTaikaiJiyu index:4
+set iTaikaiJiyuEtc 退会その他の詳細は四十文字までです。ＡＢＣＤＥＦＧＨＩＪ１２３４５６７８９０ｱｲ
+key F5
+capture entry
+key F11
+wait FormKaiin2
+
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE CD_Kaiin = 10009 AND ID_Kaiin = 9
+expect-sql 15 SELECT LEN(Kaiin_Name) FROM t_kaiin WHERE ID_Kaiin = 9
+expect-sql 0 SELECT StrComp(Kaiin_Name, 'ＡＢＣ漢字ひらがなカタカナ０１', 0) FROM t_kaiin WHERE ID_Kaiin = 9
+expect-sql 30 SELECT LEN(Kaiin_NameKana) FROM t_kaiin WHERE ID_Kaiin = 9
+expect-sql 0 SELECT StrComp(Kaiin_NameKana, 'ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎ', 0) FROM t_kaiin WHERE ID_Kaiin = 9
+expect-sql 15 SELECT LEN(Kaiin_NameOld) FROM t_kaiin WHERE ID_Kaiin = 9
+expect-sql 30 SELECT LEN(Kaiin_NameKanaOld) FROM t_kaiin WHERE ID_Kaiin = 9
+expect-sql 30 SELECT LEN(Kaiin_Addr1) FROM t_kaiin WHERE ID_Kaiin = 9
+expect-sql 0 SELECT StrComp(Kaiin_Addr1, '全角ＡＢＣ藤沢市abc123ｱｲｳ０１２漢字ひらがなカタカナ', 0) FROM t_kaiin WHERE ID_Kaiin = 9
+expect-sql 40 SELECT LEN(Kaiin_Addr2) FROM t_kaiin WHERE ID_Kaiin = 9
+expect-sql 999-9999 SELECT Kaiin_Post FROM t_kaiin WHERE ID_Kaiin = 9
+expect-sql 99999-9999-99999 SELECT Kaiin_Tel1 FROM t_kaiin WHERE ID_Kaiin = 9
+expect-sql 090-1234-5678 SELECT Kaiin_Tel2 FROM t_kaiin WHERE ID_Kaiin = 9
+expect-sql 0466-2233-4455 SELECT Kaiin_Fax FROM t_kaiin WHERE ID_Kaiin = 9
+expect-sql 80 SELECT LEN(Kaiin_Mail1) FROM t_kaiin WHERE ID_Kaiin = 9
+expect-sql 9999999 SELECT Kaiin_IsekiTorokuNo FROM t_kaiin WHERE ID_Kaiin = 9
+expect-sql 40 SELECT LEN(Kaiin_ShusshinKo) FROM t_kaiin WHERE ID_Kaiin = 9
+expect-sql 40 SELECT LEN(Kaiin_ShusshinIn) FROM t_kaiin WHERE ID_Kaiin = 9
+expect-sql 20 SELECT LEN(Kaiin_ShiteiiEtc) FROM t_kaiin WHERE ID_Kaiin = 9
+expect-sql 1024 SELECT Kaiin_Shiteii FROM t_kaiin WHERE ID_Kaiin = 9
+expect-sql 9999 SELECT Kaiin_BankCode1 FROM t_kaiin WHERE ID_Kaiin = 9
+expect-sql 999 SELECT Kaiin_BankShitenCode1 FROM t_kaiin WHERE ID_Kaiin = 9
+expect-sql 0000001 SELECT Kaiin_BankKozaNo1 FROM t_kaiin WHERE ID_Kaiin = 9
+expect-sql 30 SELECT LEN(Kaiin_BankKozaName1) FROM t_kaiin WHERE ID_Kaiin = 9
+expect-sql 40 SELECT LEN(Kaiin_TaikaiEtcmemo) FROM t_kaiin WHERE ID_Kaiin = 9
+
+# 開き直すと、同じ値が画面に出る（新しい会員は一覧の最後 = 行 7）
+select-row grid 7
+key F3
+wait FormKaiin2_DlgEntry
+expect-text iName ＡＢＣ漢字ひらがなカタカナ０１
+expect-text iNameFurigana ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎ
+expect-text iNameOld 旧氏名の最大桁十五文字確認用だ
+expect-text iAddr1 全角ＡＢＣ藤沢市abc123ｱｲｳ０１２漢字ひらがなカタカナ
+expect-text iAddr2 住所２の最大桁四十文字を全角半角混在で確認するab12ｱｲビル１０階１０１号室Ａ
+expect-text iPost1 999
+expect-text iPost2 9999
+expect-text iTel1_1 99999
+expect-text iTel1_3 99999
+expect-text iMail1 abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456@example.jp
+expect-text iIsekiTourokuNo 9999999
+expect-text iShusshinKou 出身校の最大桁は四十文字までですＡＢＣＤＥＦＧabcdefg１２３４５６７８９０
+key F5
+expect-value iIryoShiteii10.Checked true
+expect-text iIryoShiteiiEtc 指定医その他の最大二十文字ですＡＢ１２３
+key F6
+expect-text iKozaNo1 0000001
+expect-text iKozaName1 ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎ
+key F7
+expect-text iTaikaiJiyuEtc 退会その他の詳細は四十文字までです。ＡＢＣＤＥＦＧＨＩＪ１２３４５６７８９０ｱｲ
+key F12
+wait FormKaiin2
+
+# 10010: 全角半角の混在、髙・﨑
+key F2
+wait FormKaiin2_DlgEntry
+expect-text iCode 10010
+set iName 髙橋﨑山ＡＢＣabc半角ｶﾅ
+set iNameFurigana ﾀｶﾊｼ ﾔﾏｻｷ abc 123
+set iNyukaiDate 2026/04/01
+key F11
+wait FormKaiin2
+expect-sql 14 SELECT LEN(Kaiin_Name) FROM t_kaiin WHERE CD_Kaiin = 10010
+expect-sql 0 SELECT StrComp(Kaiin_Name, '髙橋﨑山ＡＢＣabc半角ｶﾅ', 0) FROM t_kaiin WHERE CD_Kaiin = 10010
+expect-sql 0 SELECT StrComp(Kaiin_NameKana, 'ﾀｶﾊｼ ﾔﾏｻｷ abc 123', 0) FROM t_kaiin WHERE CD_Kaiin = 10010
+select-row grid 8
+key F3
+wait FormKaiin2_DlgEntry
+expect-text iName 髙橋﨑山ＡＢＣabc半角ｶﾅ
+expect-text iNameFurigana ﾀｶﾊｼ ﾔﾏｻｷ abc 123
+key F12
+wait FormKaiin2
+
+# 10011: 途中の空白が続く
+key F2
+wait FormKaiin2_DlgEntry
+expect-text iCode 10011
+set iName 空白　　あり
+set iNameFurigana ｸｳﾊｸ  ｱﾘ
+set iNyukaiDate 2026/04/01
+key F11
+wait FormKaiin2
+expect-sql 6 SELECT LEN(Kaiin_Name) FROM t_kaiin WHERE CD_Kaiin = 10011
+expect-sql 0 SELECT StrComp(Kaiin_Name, '空白　　あり', 0) FROM t_kaiin WHERE CD_Kaiin = 10011
+expect-sql 8 SELECT LEN(Kaiin_NameKana) FROM t_kaiin WHERE CD_Kaiin = 10011
+expect-sql 11 SELECT COUNT(*) FROM t_kaiin
+expect-value dvKaiin.Count 10
+capture list
+
+key F12
+wait FormMain2

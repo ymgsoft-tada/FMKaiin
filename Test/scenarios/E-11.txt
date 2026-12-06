@@ -1,0 +1,53 @@
+# E-11 iFAX データの出力（CC/調査/iFAX出力.md の仕様 1～11）。ファイルの中身は E-11.check.py が確かめる
+#
+# 期待値の根拠（変更なしの架空データ）
+#   会費の iFAX 設定（t_kaihi.Kaihi_BankIfax は t_ifax の ID_iFax と結合する。AppIfaxFile の SQL）
+#     日医・県医・市医（ID_Kaihi 1・18・41・43）は ID 41 = グループコード 99（その他・iFAX登録なし）、内科医会は ID 6 = グループコード 45
+#   対象は在籍の会員 1～7（会員 8 は退会）。会費 1 件につき 1 行
+#     グループ 45: 内科医会の会員 1・4・6・7 の 4 行
+#     グループ 99: 会員 1～7 の各 3 行（日医・県医・市医）= 21 行
+#   宛先は 25 行（ヘッダーを足して 26 行）。並びは、グループコード昇順 → 会員コード昇順
+#   FAX 番号は施設のもの（会員は全員 FAX 送付先が施設）。施設 1（会員 1・2）0466000002、施設 2（会員 3・4・5）0466000012、施設 3（会員 6・7）0466000022
+#   ログ: 重複（2 行目以降）は グループ 99 の 7 人 × 2 = 14 行。FAX 未登録は無い。「2グループ、25件の宛先を作成しました。」
+#   0 件: iFAX グループを、会員がいない「学校医・保育園医部会」（コード 40。一覧の先頭）にすると、ファイルは作られず、結果の画面に出る
+# 確かめられないこと: 仕様 2（ファイル名の初期値 yyyyMMiFAXデータBizFAX.txt）は、OS のダイアログに初期値として入るだけで、ドライバーから読めない
+#db demo
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+click btnCreateIfaxFile
+wait FormCreateIfaxFile2
+
+# 全グループ（グループ指定が空欄）
+key F11
+filedialog out\ifax.txt
+wait FormLogView2
+expect-text lblHeading iFAXデータ作成結果
+show-table Table
+expect-table-contains Table 同一グループ内で同じ会員の行が重複しています（2行目以降：14行）。会費ごとに1行出力しています。
+expect-table-contains Table 2グループ、25件の宛先を作成しました。
+expect-table-contains Table iFAXデータの作成が完了しました。
+expect-table-lacks Table FAX番号が未登録
+expect-table-lacks Table 失敗
+capture log
+click btnClose
+wait FormCreateIfaxFile2
+expect-file out\ifax.txt exists
+
+# 対象が 0 件（会員がいないグループ）: ファイルを作らず、結果の画面に表示する
+set iIfax index:0
+expect-text iIfax 学校医・保育園医部会
+key F11
+filedialog out\none.txt
+wait FormLogView2
+show-table Table
+expect-table-contains Table 出力対象のデータがありません。
+expect-table-contains Table iFAXデータの作成に失敗したため、処理を中断しました。
+expect-table-lacks Table iFAXデータの作成が完了しました。
+capture none
+click btnClose
+wait FormCreateIfaxFile2
+expect-file out\none.txt missing
+
+key F12
+wait FormMain2

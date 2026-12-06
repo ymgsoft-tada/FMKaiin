@@ -1,0 +1,12 @@
+# H-06 宛名ラベル: 条件の初期値で、在籍と異動の両方がチェックされている（2026/12/04 に、異動も初期値でチェックするように変更）
+#db demo
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+click btnRepAtenaLabel
+wait FormOutAtenaLabel2
+expect-value chkZaiseki.Checked true
+expect-value chkIdo.Checked true
+expect-value chkTaikaiNozoku.Checked true
+key F12
+wait FormMain2

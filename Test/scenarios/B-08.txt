@@ -1,0 +1,89 @@
+# B-08 再入会（F6）: 性別を含めて元の内容が写り、ID_KaiinGroup が引き継がれる（女性の会員で確かめる）
+#
+# 対象は 会員 2（見本　花子。女性。一覧の行 1。ID_KaiinGroup = 2。診療科目（主）消化器内科 = ID 4。会費 3 行、診療科目 1 行、異動情報 1 行）
+# 期待値の根拠（FormKaiin2.RejoinAdd。コピー追加に似ている）
+#   選んだ会員の行を丸ごと写してから、次の項目だけ変える
+#     会員 ID = 最大 + 1（9）、会員コード = 最大 + 1（10009）、在籍区分 = 在籍、登録日 = 今日
+#     入会年月日・承認日・申請年月日・退会年月日・退会事由・異動先医師会・退会事由その他メモ = 空
+#   ID_KaiinGroup は、新しく振らずに、元の会員のものを引き継ぐ（同じ人の再入会を、グループでつなぐため）→ 2
+#   氏名・フリガナは写る（コピー追加と違い、消さない）。性別も、元の会員から引き継ぐ（2026/12/04 に、男性に戻す処理を外した）→ 女性（2）
+#   入会年月日は必須なので、入れないと登録できない
+#   会員に紐づく行（会費・診療科目・所属学会・異動情報）も、新しい会員の ID に付け替えて写る
+#   タイトルは「会員データ：追加(再入会)」
+# 自信がない点
+#   iTorokuDate は「今日」。show-value と DB の Date() との比較
+#   異動情報（元の会員の 2020/04/01 の異動）まで再入会に写るのが仕様かは未確認（コードは写す。AppDb.CopyDataRow が ID_Ido もそのまま写すので、ID_Ido が重なる）
+#db demo
+login 1 mihon
+wait FormMain2
+click btnKaiin
+wait FormKaiin2
+
+select-row grid 1
+key F6
+wait FormKaiin2_DlgEntry
+expect-title 会員データ：追加(再入会)
+
+# 引き継ぐ項目
+expect-text iName 見本　花子
+expect-text iNameFurigana ﾐﾎﾝ ﾊﾅｺ
+expect-value iSex.SelectedIndex 2
+expect-value iBirthday.Value 1972/09/03
+expect-text iIsekiTourokuNo 300002
+expect-value iKaiinKbn.SelectedIndex 3
+expect-value iTantoMainKamoku.SelectedValue 4
+expect-value iIryoKikan.SelectedValue 1
+# 変わる項目
+expect-text iCode 10009
+expect-value iZaiseki.SelectedIndex 0
+expect-value iNyukaiDate.Value
+expect-value iShoninDate.Value
+expect-value iShinseiDate.Value
+show-value iTorokuDate.Value
+key F7
+expect-value iTaikaiDate.Value
+expect-value iTaikaiJiyu.SelectedIndex 0
+key F5
+
+# 入会年月日が空のままでは登録できない
+key F11
+expect-tooltip 空欄にする事はできません。
+expect-value ActiveControl.Name iNyukaiDate
+wait FormKaiin2_DlgEntry
+expect-sql 8 SELECT COUNT(*) FROM t_kaiin
+
+set iNyukaiDate 2026/12/01
+capture entry
+key F11
+wait FormKaiin2
+
+expect-sql 9 SELECT COUNT(*) FROM t_kaiin
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 9 AND CD_Kaiin = 10009
+# グループは引き継ぎ、性別も引き継ぐ
+expect-sql 2 SELECT ID_KaiinGroup FROM t_kaiin WHERE ID_Kaiin = 9
+expect-sql 2 SELECT ID_KaiinGroup FROM t_kaiin WHERE ID_Kaiin = 2
+expect-sql 2 SELECT COUNT(*) FROM t_kaiin WHERE ID_KaiinGroup = 2
+expect-sql 2 SELECT Kaiin_Sex FROM t_kaiin WHERE ID_Kaiin = 9
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 9 AND Kaiin_Name = '見本　花子' AND Kaiin_NameKana = 'ﾐﾎﾝ ﾊﾅｺ'
+expect-sql 1972/09/03 SELECT Kaiin_DateBirth FROM t_kaiin WHERE ID_Kaiin = 9
+expect-sql 2026/12/01 SELECT Kaiin_DateNyukai FROM t_kaiin WHERE ID_Kaiin = 9
+expect-sql 1 SELECT Kaiin_TypeZaiseki FROM t_kaiin WHERE ID_Kaiin = 9
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 9 AND Kaiin_DateToroku = Date()
+expect-sql 4 SELECT ID_Shinryoka_Main FROM t_kaiin WHERE ID_Kaiin = 9
+expect-sql 3 SELECT Kaiin_TypeKaiin FROM t_kaiin WHERE ID_Kaiin = 9
+expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 9 AND Kaiin_DateTaikai Is Not Null
+# 元の会員は変わらない（女性のまま、在籍のまま、入会年月日もそのまま）
+expect-sql 2 SELECT Kaiin_Sex FROM t_kaiin WHERE ID_Kaiin = 2
+expect-sql 2006/10/01 SELECT Kaiin_DateNyukai FROM t_kaiin WHERE ID_Kaiin = 2
+# 会員に紐づく行
+expect-sql 3 SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = 9
+expect-sql 31 SELECT COUNT(*) FROM t_kaiin_kaihi
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin_shinryoka WHERE ID_Kaiin = 9
+# 2026/12/05: 再入会は、異動情報を引き継ぐ（コピー追加は引き継がない。B-07b）
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin_ido WHERE ID_Kaiin = 9
+# 一覧
+expect-value dvKaiin.Count 8
+expect-table-contains dvKaiin 10009
+
+key F12
+wait FormMain2

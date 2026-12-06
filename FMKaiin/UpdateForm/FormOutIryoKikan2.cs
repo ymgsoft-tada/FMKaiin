@@ -61,6 +61,8 @@ namespace App
                 funckey.Top -= diff;
                 this.ClientSize = new System.Drawing.Size(this.ClientSize.Width, this.ClientSize.Height - diff);
             }
+            //¶ 2026/12/04 CC 見出しのラベルは、フォームのタイトルと同じにする
+            lblHeading.Text = this.Text;
 
             //¶ 2026/12/03 CC 背景の画像と、その上に重ねる透明なコントロールをまとめて描いて、ちらつきを抑える
             DoubleBuffered = true;

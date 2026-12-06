@@ -1,0 +1,89 @@
+# D-02 MAMIS データ取込: 医籍登録番号が一致すると「取込可」になり、差分が下段に出る。取り込むと会員の値が変わり、履歴が残る
+#
+# 取込元: Test/data/mamis/d02.csv（make_csv.py が作る。架空）。3 行とも医籍登録番号で照合できる
+#   会員 1（300001）: 7 項目が変わる。郵便番号 251-0000 → 251-0001、住所 → 神奈川県藤沢市見本町1-1-1（都道府県 + 住所）、
+#     住所（建物名）に みほんビル2階（追加）、電話番号 → 0466-00-0901、携帯電話番号 090-0000-0001（追加）、
+#     メールアドレス → taro.mihon@example.jp、診療科目（担当）内科 → 内科、消化器内科（診療科 01 = 1、02 = 4）
+#   会員 2（300002）: メールアドレスだけが変わる（hanako.mihon@example.jp）
+#   会員 3（300003）: 登録と同じ値 → 変更なし
+# 期待値の根拠
+#   AppMamisImport.matchKaiin: 番号が一致し、氏名（空白を除く）・生年月日も一致 → eStatus.Ok（表示は「取込可」）
+#   createItems の順: 郵便番号、住所、住所（建物名）、電話番号、携帯電話番号、メールアドレス、…、診療科目（担当）
+#   addItem: 変更前が空なら「追加」、空でなければ「置換」
+#   確認画面の集計: 「CSVの会員数：3名　／　取込できる：2名　／　変更なし：1名　／　取込できない：0名」（FormMamisImport2_DlgConfirm.FormFrame_Shown）
+#   取込後は t_mamis_log 1 件（会員 2 名・項目 8）、t_mamis_log_detail 8 件
+# 自信がない点: select-row が RowColChange を起こして下段が切り替わること（D-15 で確かめる）。
+#   確認画面を開いた直後に 0 行目が選ばれていること（念のため select-row gridHead 0 を入れてある）
+#db demo
+login 1 mihon
+wait FormMain2
+click btnMamisImport
+wait FormMamisImport2
+set iFile data\mamis\d02.csv
+key F11
+wait FormMamisImport2_DlgConfirm
+
+# 上段: 3 人。会員コードは 6 桁に 0 埋め
+expect-value dvHead.Count 3
+expect-text lblSummary CSVの会員数：3名　／　取込できる：2名　／　変更なし：1名　／　取込できない：0名
+expect-table-contains dvHead 取込可
+expect-table-contains dvHead 変更なし
+expect-table-contains dvHead 010001
+expect-table-contains dvHead 010002
+expect-table-contains dvHead 010003
+expect-table-lacks dvHead 不一致
+expect-table-lacks dvHead 会員なし
+expect-table-lacks dvHead 氏名等で照合
+
+# 下段: 会員 1 の 7 項目
+select-row gridHead 0
+expect-value dvDetail.Count 7
+expect-table-contains dvDetail 251-0001
+expect-table-contains dvDetail 神奈川県藤沢市見本町1-1-1
+expect-table-contains dvDetail みほんビル2階
+expect-table-contains dvDetail 0466-00-0901
+expect-table-contains dvDetail 090-0000-0001
+expect-table-contains dvDetail taro.mihon@example.jp
+expect-table-contains dvDetail 内科、消化器内科
+expect-table-contains dvDetail 追加
+expect-table-contains dvDetail 置換
+capture confirm
+
+# 下段: 会員 2 は 1 項目、会員 3（変更なし）は 0 項目
+select-row gridHead 1
+expect-value dvDetail.Count 1
+expect-table-contains dvDetail hanako.mihon@example.jp
+select-row gridHead 2
+expect-value dvDetail.Count 0
+
+# 確認画面を見ただけでは、DB は変わらない
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 1 AND Kaiin_Post = '251-0000' AND Kaiin_Mail1 = 'member01@example.jp'
+expect-sql 0 SELECT COUNT(*) FROM t_mamis_log
+
+# 実行
+key F11
+msgbox Yes 2名の会員情報をMAMISのデータで更新します。
+wait FormMamisImport2_DlgLog
+
+# 会員 1 の値が変わっている（変わらない項目はそのまま）
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 1 AND Kaiin_Post = '251-0001' AND Kaiin_Addr1 = '神奈川県藤沢市見本町1-1-1' AND Kaiin_Addr2 = 'みほんビル2階'
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 1 AND Kaiin_Tel1 = '0466-00-0901' AND Kaiin_Tel2 = '090-0000-0001' AND Kaiin_Mail1 = 'taro.mihon@example.jp'
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 1 AND Kaiin_Name = '見本　太郎' AND Kaiin_IsekiTorokuNo = 300001 AND ID_Iryokikan = 1 AND ID_Shinryoka_Main = 1
+expect-sql 2 SELECT COUNT(*) FROM t_kaiin_shinryoka WHERE ID_Kaiin = 1
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin_shinryoka WHERE ID_Kaiin = 1 AND ID_Shinryoka = 4
+# 会員 2 はメールだけ。会員 3 はそのまま
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 2 AND Kaiin_Mail1 = 'hanako.mihon@example.jp' AND Kaiin_Post = '251-0000' AND Kaiin_Tel1 = '0466-00-0102'
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 3 AND Kaiin_Mail1 = 'member03@example.jp'
+# 会員は増えない
+expect-sql 8 SELECT COUNT(*) FROM t_kaiin
+
+# 履歴: 1 回、会員 2 名、項目 8
+expect-sql 1 SELECT COUNT(*) FROM t_mamis_log
+expect-sql 1 SELECT COUNT(*) FROM t_mamis_log WHERE MLG_CntKaiin = 2 AND MLG_CntItem = 8 AND MLG_FileName = 'd02.csv'
+expect-sql 8 SELECT COUNT(*) FROM t_mamis_log_detail
+capture result
+
+key F12
+wait FormMamisImport2
+key F12
+wait FormMain2

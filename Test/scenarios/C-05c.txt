@@ -1,0 +1,48 @@
+# C-05c 銀行コードマスタ: 使われている銀行コードは削除できない（基本情報の銀行・医会会費・会員の口座のどれかが指している）
+#
+# 期待値の根拠
+#   FormMasterBankCode2.rowDelete は、削除の確認の前に isUsedBankCode で使用中かを調べる（2026/12/07 の修正。それまでは検査が無く、削除できた）
+#     調べる先: t_bank（BNK_Code / BNK_CodeShiten）、t_kaihi（Kaihi_BankCode / Kaihi_BankCodeShiten）、t_kaiin の口座 1〜3（Kaiin_BankCode{n} / Kaiin_BankShitenCode{n}）
+#     使用中なら「既に他のデータで使用されているため、削除する事ができません。」を出して、何もしない
+#   2304 / 1 は、銀行情報（t_bank）と医会会費（t_kaihi。618 行）が指している
+#   会員の口座だけが指している場合: sql で、会員 1 の口座 3 を 138 / 611 にしておく（138 / 611 は銀行コードのマスターにある。C-02a）
+#   使っていない銀行コードが削除できることは、C-05b で確かめる
+# 自信がない点
+#   138 / 611 を、架空データのほかの行（会費・会員の口座 1・2）が指していないこと。指していても、結果（削除できない）は同じ
+#db demo
+#timeout 300
+sql UPDATE t_kaiin SET Kaiin_BankCode3 = 138, Kaiin_BankShitenCode3 = 611 WHERE ID_Kaiin = 1
+login 1 mihon
+wait FormMain2
+click navMaster
+click btnMasterBankCode
+wait FormMasterBankCode2
+
+# 銀行情報・医会会費が指している 2304 / 1
+set iBank 2304
+set iShiten 1
+expect-value dvBankCode.Count 1
+expect-table-contains dvBankCode 神奈川県医師信用組合
+expect-sql 1 SELECT COUNT(*) FROM t_bank WHERE BNK_Code = 2304 AND BNK_CodeShiten = 1
+show-sql SELECT COUNT(*) FROM t_kaihi WHERE Kaihi_BankCode = 2304 AND Kaihi_BankCodeShiten = 1
+key F4
+msgbox OK 既に他のデータで使用されているため、削除する事ができません。
+wait FormMasterBankCode2
+expect-sql 1 SELECT COUNT(*) FROM t_bank_code WHERE BCD_Code = 2304 AND BCD_CodeShiten = 1
+expect-value dvBankCode.Count 1
+
+# 会員の口座 3 だけが指している 138 / 611
+set iBank 138
+set iShiten 611
+expect-value dvBankCode.Count 1
+show-sql SELECT COUNT(*) FROM t_bank WHERE BNK_Code = 138 AND BNK_CodeShiten = 611
+show-sql SELECT COUNT(*) FROM t_kaihi WHERE Kaihi_BankCode = 138 AND Kaihi_BankCodeShiten = 611
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_BankCode3 = 138 AND Kaiin_BankShitenCode3 = 611
+key F4
+msgbox OK 既に他のデータで使用されているため、削除する事ができません。
+wait FormMasterBankCode2
+expect-sql 1 SELECT COUNT(*) FROM t_bank_code WHERE BCD_Code = 138 AND BCD_CodeShiten = 611
+expect-value dvBankCode.Count 1
+
+key F12
+wait FormMain2

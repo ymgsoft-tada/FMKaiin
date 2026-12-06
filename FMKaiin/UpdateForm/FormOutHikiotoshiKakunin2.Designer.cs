@@ -75,7 +75,7 @@ namespace App
             this.lblHeading.Size = new System.Drawing.Size(300, 30);
             this.lblHeading.TabIndex = 3;
             this.lblHeading.TabStop = false;
-            this.lblHeading.Text = "出力条件";
+            this.lblHeading.Text = "引落金額確認表";
             // 
             // secBody
             // 

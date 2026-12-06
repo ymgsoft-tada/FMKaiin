@@ -85,8 +85,14 @@ namespace App
 
         string ubName(SGridDBColumn col, int row)
         {
-            t_bank xrow = new t_bank(dvBank[row]);
+            return bankName(new t_bank(dvBank[row]));
+        }
 
+        /// <summary>
+        /// 銀行コード・支店コードから引いた、銀行名と支店名。銀行コードマスタに無いときは空文字。
+        /// </summary>
+        string bankName(t_bank xrow)
+        {
             t_bank_code bc = AppGlobal.BankCodeMg.GetBankCodeRow(xrow.BNK_Code, xrow.BNK_CodeShiten);
             string str = "";
             if (bc != null)
@@ -202,7 +208,8 @@ namespace App
                     return;
                 }
 
-                string str = string.Format("{0} : {1}", xrow.BNK_Code, xrow.BNK_Name);
+                //¶ 2026/12/07 CC 銀行名は、一覧と同じく銀行コードマスタから引く（BNK_Name には値が入らないので、名前が出ていなかった）
+                string str = string.Format("{0} : {1}", xrow.BNK_Code, bankName(xrow));
 
                 if (AppMsgBox.Show(this, AppMsgBoxIndex.Delete, str) == System.Windows.Forms.DialogResult.Yes)
                 {

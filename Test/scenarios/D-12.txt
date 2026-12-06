@@ -1,0 +1,109 @@
+# D-12 MAMIS データ取込: 取込設定（F8）で外した項目は、表示が「○項目中○項目を取り込みます」に変わり、確認画面にも出て、反映も履歴もされない。F2 で全て選択できる
+#
+# 準備: 取込設定の画面のチェックボックスは実行時に作られ、フィールド名が無い（set で外せない）ので、
+#   「外した状態」は sql で t_basic.BAS_MamisOffItems（取り込まない項目のキー）に入れて作る。
+#   外す 4 項目: Addr（郵便番号・住所）、Tel（電話番号）、Mail（メールアドレス）、Shinryo（診療科目（担当））
+#   F8 の画面を開いて F2（全て選択）→ F11（登録）で、外した設定を戻す操作は、キーだけで行える
+# 取込元: Test/data/mamis/d02.csv（会員 1 が 7 項目、会員 2 が 1 項目、会員 3 は変更なし）
+# 期待値の根拠
+#   AppMamisImport.ItemGroups: 選択の単位は 23。Addr = 郵便番号・住所・住所（建物名）、Tel = 電話番号、Mail = メールアドレス、Shinryo = 診療科目（担当）
+#   GetSettingText: 外した項目があれば「23項目中 19項目を取り込みます（取り込まない：…）」。名称は ItemGroups の並びで 3 つまで、残りは「 ほかn項目」
+#     → 郵便番号・住所、電話番号、メールアドレス、ほか 1 項目（診療科目（担当））。なければ「23項目すべてを取り込みます」
+#   FormMamisImport2.showSettingText: 「（」の前を lblSetting、後ろを lblSettingOff に出す
+#   FormMamisImport2_DlgConfirm: lblSetting = 「取込項目：」+ 設定の文章
+#   addItem / addWarning: 外した項目は差分にも履歴にも入れない
+#     1 回目（4 項目を外す）: 会員 1 は携帯電話番号だけ（d02 の 7 項目のうち残るのは携帯電話番号）、会員 2 はメールだけなので変更なし
+#       → CSV 3 名、取込できる 1 名、変更なし 2 名。履歴は項目 1
+#     F2 → F11 で全て取り込む設定に戻す（BAS_MamisOffItems は NULL になる）
+#     2 回目（d02 を再度）: 会員 1 は携帯電話番号が入った後なので 6 項目、会員 2 は 1 項目 → CSV 3 名、取込できる 2 名、変更なし 1 名
+# 自信がない点: 取込設定の画面でチェックが外れた状態で開くこと（SCheckBox を読む命令が無いので未確認）。
+#   F8 で開いた画面を F12 で閉じたときに設定が変わらないこと（SQL で確認）
+#db demo
+sql UPDATE t_basic SET BAS_MamisOffItems = 'Addr,Tel,Mail,Shinryo'
+login 1 mihon
+wait FormMain2
+click btnMamisImport
+wait FormMamisImport2
+
+# 設定の表示
+expect-text lblSetting 23項目中 19項目を取り込みます
+expect-text lblSettingOff （取り込まない：郵便番号・住所、電話番号、メールアドレス ほか1項目）
+capture setting
+
+# F8 を開いて、何も変えずにキャンセル（F12）
+key F8
+wait FormMamisImport2_DlgItems
+key F12
+wait FormMamisImport2
+expect-sql 1 SELECT COUNT(*) FROM t_basic WHERE BAS_MamisOffItems = 'Addr,Tel,Mail,Shinryo'
+expect-text lblSetting 23項目中 19項目を取り込みます
+
+# 1 回目の取込（4 項目を外した状態）
+set iFile data\mamis\d02.csv
+key F11
+wait FormMamisImport2_DlgConfirm
+expect-text lblSetting 取込項目：23項目中 19項目を取り込みます（取り込まない：郵便番号・住所、電話番号、メールアドレス ほか1項目）
+expect-value dvHead.Count 3
+expect-text lblSummary CSVの会員数：3名　／　取込できる：1名　／　変更なし：2名　／　取込できない：0名
+select-row gridHead 0
+expect-value dvDetail.Count 1
+expect-table-contains dvDetail 携帯電話番号
+expect-table-lacks dvDetail 郵便番号
+expect-table-lacks dvDetail 住所
+expect-table-lacks dvDetail メールアドレス
+expect-table-lacks dvDetail 診療科目
+select-row gridHead 1
+expect-value dvDetail.Count 0
+capture confirm1
+key F11
+msgbox Yes 1名の会員情報をMAMISのデータで更新します。
+wait FormMamisImport2_DlgLog
+
+# 外した項目は、反映されない（携帯電話番号だけ入る）
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 1 AND Kaiin_Tel2 = '090-0000-0001'
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 1 AND Kaiin_Post = '251-0000' AND Kaiin_Addr1 = '藤沢市見本町1-1-1'
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 1 AND Kaiin_Tel1 = '0466-00-0101' AND Kaiin_Mail1 = 'member01@example.jp'
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin_shinryoka WHERE ID_Kaiin = 1
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 2 AND Kaiin_Mail1 = 'member02@example.jp'
+# 履歴にも入らない
+expect-sql 1 SELECT COUNT(*) FROM t_mamis_log WHERE MLG_CntKaiin = 1 AND MLG_CntItem = 1
+expect-sql 1 SELECT COUNT(*) FROM t_mamis_log_detail
+expect-sql 0 SELECT COUNT(*) FROM t_mamis_log_detail WHERE MLD_ItemName IN ('郵便番号', '住所', '住所（建物名）', '電話番号', 'メールアドレス', '診療科目（担当）')
+key F12
+wait FormMamisImport2
+
+# F8 → F2（全て選択）→ F11（登録）で、全て取り込む設定に戻す
+key F8
+wait FormMamisImport2_DlgItems
+key F2
+key F11
+wait FormMamisImport2
+expect-text lblSetting 23項目すべてを取り込みます
+expect-sql 1 SELECT COUNT(*) FROM t_basic WHERE BAS_MamisOffItems IS NULL
+
+# 2 回目の取込（全て取り込む）
+set iFile data\mamis\d02.csv
+key F11
+wait FormMamisImport2_DlgConfirm
+expect-text lblSetting 取込項目：23項目すべてを取り込みます
+expect-text lblSummary CSVの会員数：3名　／　取込できる：2名　／　変更なし：1名　／　取込できない：0名
+select-row gridHead 0
+expect-value dvDetail.Count 6
+expect-table-contains dvDetail 251-0001
+expect-table-contains dvDetail 内科、消化器内科
+expect-table-lacks dvDetail 携帯電話番号
+key F11
+msgbox Yes 2名の会員情報をMAMISのデータで更新します。
+wait FormMamisImport2_DlgLog
+
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 1 AND Kaiin_Post = '251-0001' AND Kaiin_Tel1 = '0466-00-0901' AND Kaiin_Mail1 = 'taro.mihon@example.jp'
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 2 AND Kaiin_Mail1 = 'hanako.mihon@example.jp'
+expect-sql 2 SELECT COUNT(*) FROM t_kaiin_shinryoka WHERE ID_Kaiin = 1
+expect-sql 2 SELECT COUNT(*) FROM t_mamis_log
+expect-sql 8 SELECT COUNT(*) FROM t_mamis_log_detail
+expect-sql 1 SELECT COUNT(*) FROM t_mamis_log WHERE ID_MamisLog = 2 AND MLG_CntKaiin = 2 AND MLG_CntItem = 7
+
+key F12
+wait FormMamisImport2
+key F12
+wait FormMain2

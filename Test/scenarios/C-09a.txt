@@ -1,0 +1,105 @@
+# C-09a 境界値（入力の制限）: 基本情報・担当者・銀行情報・銀行コードの各入力欄に、入力の制限（桁・文字種）が設定されている
+#
+# 期待値の根拠
+#   入力の制限は AppSControlRule（SControlRule）で決まり、画面を開いたとき、入力欄の MaxLength・Format に設定される（B-17a と同じ読み方）
+#   set は、入力欄へ Text を直接入れるので、入力の制限（桁・文字種）を通らない。「入らない」こと自体は、この方法では確かめられない。ここでは、制限の値を読む
+#   値（AppSControlRule.Create）
+#     基本情報: 名称 40 文字（半角記号以外 = Format ^@）、フリガナ 80 文字（半角文字だけ = Format H）、代表者名 30 文字、郵便番号 3 桁 + 4 桁、住所 30 文字、住所 2 は 40 文字、
+#       電話・FAX は 5 桁 + 4 桁 + 5 桁、法人番号 13 文字
+#     担当者: コード 6 桁、氏名 20 文字、パスワード 20 文字（パスワード変更の 3 欄も 20 文字）
+#     銀行情報: 銀行コード 4 桁、支店コード 3 桁、口座番号 7 桁、委託者コード 10 桁
+#     銀行コード: 銀行コード 4 桁、支店コード 3 桁、銀行名 20 文字・フリガナ 40 文字（半角）、支店名 20 文字・フリガナ 40 文字（半角）。一覧の検索欄は 20 文字
+#   必須の空欄は、各マスターのシナリオ（C-01、C-02a、C-03a、C-05b）で確かめている
+# 自信がない点
+#   STextBox.Format の値（B-17a の「^@」「H」と同じ表記）。数字だけの欄の Format（"9"）は読まない
+#   法人番号（iHojinNo）の MaxLength 13（TextWithIme(13, Disable)）
+#db demo
+#timeout 300
+login 1 mihon
+wait FormMain2
+click navMaster
+
+# 基本情報
+click btnMasterBasic
+wait FormMasterBasic2
+expect-value iName.MaxLength 40
+expect-value iName.Format ^@
+expect-value iNameFurigana.MaxLength 80
+expect-value iNameFurigana.Format H
+expect-value iNameDaihyo.MaxLength 30
+expect-value iPost1.MaxLength 3
+expect-value iPost2.MaxLength 4
+expect-value iAddr1.MaxLength 30
+expect-value iAddr2.MaxLength 40
+expect-value iTel1_1.MaxLength 5
+expect-value iTel1_2.MaxLength 4
+expect-value iTel1_3.MaxLength 5
+expect-value iFax_1.MaxLength 5
+expect-value iFax_2.MaxLength 4
+expect-value iFax_3.MaxLength 5
+expect-value iHojinNo.MaxLength 13
+key F12
+wait FormMain2
+
+# 担当者（追加の画面、パスワード変更の画面）
+click btnMasterTantosha
+wait FormMasterTantosha2
+key F2
+wait FormMasterTantosha2_DlgEntry
+expect-value iCode.MaxLength 6
+expect-value iName.MaxLength 20
+expect-value iPwd.MaxLength 20
+key F12
+wait FormMasterTantosha2
+select-row grid 0
+key F3
+wait FormMasterTantosha2_DlgEntry
+key F5
+wait FormMasterTantosha2_DlgPwd
+expect-value iPwd_Old.MaxLength 20
+expect-value iPwd_New.MaxLength 20
+expect-value iPwd_New2.MaxLength 20
+key F12
+wait FormMasterTantosha2_DlgEntry
+key F12
+wait FormMasterTantosha2
+key F12
+wait FormMain2
+
+# 銀行情報（追加の画面）
+click btnMasterBasic
+wait FormMasterBasic2
+key F5
+wait FormMasterBasic2_Bank
+key F2
+wait FormMasterBasic2_Bank_DlgEntry
+expect-value iBankCode.MaxLength 4
+expect-value iShitenCode.MaxLength 3
+expect-value iKozaNo.MaxLength 7
+expect-value iCodeCompany.MaxLength 10
+key F12
+wait FormMasterBasic2_Bank
+key F12
+wait FormMasterBasic2
+key F12
+wait FormMain2
+
+# 銀行コード（一覧の検索欄、追加の画面）
+click btnMasterBankCode
+wait FormMasterBankCode2
+expect-value iBank.MaxLength 20
+expect-value iShiten.MaxLength 20
+key F2
+wait FormMasterBankCode2_DlgEntry
+expect-value iBankCode.MaxLength 4
+expect-value iShitenCode.MaxLength 3
+expect-value iNameBank.MaxLength 20
+expect-value iNameKanaBank.MaxLength 40
+expect-value iNameKanaBank.Format H
+expect-value iNameShiten.MaxLength 20
+expect-value iNameKanaShiten.MaxLength 40
+expect-value iNameKanaShiten.Format H
+key F12
+wait FormMasterBankCode2
+key F12
+wait FormMain2

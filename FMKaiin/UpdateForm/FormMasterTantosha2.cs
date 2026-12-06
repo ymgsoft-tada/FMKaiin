@@ -73,7 +73,8 @@ namespace App
             dvTanto.RowFilterQuery($"{t_tantosha.FTNT_Auth} <> {(int)eAuth.SU}");
 
             sgrid = new SGridDB(grid, this);
-            sgrid.Add(new SGridDBText(t_tantosha.FCD_Tanto, "コード", 0.15f, SGridDBCellDisp.Right));
+            //¶ 2026/12/07 CC コードの列を、一覧の幅の 15%（約 61px）から固定の 90px に広げた（6 桁のコードが収まらなかった）
+            sgrid.Add(new SGridDBText(t_tantosha.FCD_Tanto, "コード", 90, SGridDBCellDisp.Right));
             sgrid.Add(new SGridDBText(t_tantosha.FTNT_Name, "氏名", 0.4f));
             // 権限は、区分の値を名称にして表示する。幅は、残りいっぱい
             sgrid.Add(new SGridDBText(t_tantosha.FTNT_Auth, "権限", 0.0f) { UnboundFetch = ubAuth });
@@ -204,6 +205,13 @@ namespace App
                 if (AppGlobal.LoginUser.ID == xrow.ID_Tanto)
                 {
                     AppMsgBox.Show(this, AppMsgBoxIndex.CannotDeleteLoginUser, str);
+                    return;
+                }
+
+                //¶ 2026/12/04 CC 最後の 1 人は削除できない（一覧に出ない SU でログインしていると、全員を削除できてしまうため。一覧は SU を除いた担当者）
+                if (dvTanto.Count <= 1)
+                {
+                    AppMsgBox.Show(this, AppMsgBoxIndex.CannotDeleteLastTanto, str);
                     return;
                 }
 

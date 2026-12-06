@@ -1,0 +1,109 @@
+# B-10 情報 1: 診療科目の追加と削除、医療機関の選択と、選んだ医療機関の情報の表示
+#
+# 対象は 会員 1（見本　太郎。診療科目（担当）は 内科 = ID 1 の 1 行。所属医療機関 1）
+# 期待値の根拠
+#   診療科目（担当）の一覧: 追加ボタン btnKamokuAdd で行を足して、入力欄 iTantoKamoku（診療科を SRK_Code 順に並べたもの）で選ぶ
+#     index:1 = 呼吸器内科（ID 2）、index:2 = 循環器内科（ID 3）。削除ボタン btnKamokuDel は「選択中の診療科目(担当)情報を削除しますか？」で確認する
+#     一覧の行は、登録（F11）で DB に入る。追加・削除の途中の状態は、画面の dvKaiinShinryo（この会員の行だけ）の件数で見る
+#   医療機関: iIryoKikan（IRK_Code 順に並べたもの。index:0 = 20001 みほん内科クリニック ID 1、index:1 = 20002 サンプル総合病院 ID 2、index:2 = 20003 湘南みほん小児科 ID 3）
+#     選ぶと、その医療機関の通称・通称カナ・郵便番号・住所・電話・FAX・病床の有無・併設を、下に表示する（入力はできない。選んだ値は SelectedValue）
+#     架空データ: 1 = みほん内科クリニック（藤沢市見本町1-2-3、0466-00-0001、病床なし）、2 = サンプル総合病院（藤沢市見本町4-5-6、0466-00-0011、病床あり）、3 = 湘南みほん小児科（藤沢市例示台7-8-9、0466-00-0021、病床なし）
+#   登録すると、会員の医療機関 ID が 3 になる
+# 自信がない点
+#   STableComboBox の index と行の対応（コード順に並べた前提）
+#   病床の有無の表示は「有」「無」（ByoshoUmuEx）
+#   組コードの名称・開設主体の名称は、マスターの中身を見ていないので show-value のみ
+#db demo
+login 1 mihon
+wait FormMain2
+click btnKaiin
+wait FormKaiin2
+
+select-row grid 0
+key F3
+wait FormKaiin2_DlgEntry
+key F5
+
+# 診療科目: 最初は内科の 1 行
+expect-value dvKaiinShinryo.Count 1
+
+# 追加して、診療科目を選ぶ
+click btnKamokuAdd
+expect-value dvKaiinShinryo.Count 2
+set iTantoKamoku index:2
+# 行を足して、選ばないまま削除
+click btnKamokuAdd
+expect-value dvKaiinShinryo.Count 3
+click btnKamokuDel
+msgbox No 選択中の診療科目(担当)情報を削除しますか？
+expect-value dvKaiinShinryo.Count 3
+click btnKamokuDel
+msgbox Yes 選択中の診療科目(担当)情報を削除しますか？
+expect-value dvKaiinShinryo.Count 2
+
+# 最初の行（内科）を削除
+select-row grid_Sinryo 0
+click btnKamokuDel
+msgbox Yes 選択中の診療科目(担当)情報を削除しますか？
+expect-value dvKaiinShinryo.Count 1
+
+# 医療機関の情報（最初は 20001 みほん内科クリニック）
+expect-value iIryoKikan.SelectedValue 1
+expect-text iIryoShisetsuName みほん内科クリニック
+expect-text iIryoPost1 251
+expect-text iIryoPost2 0000
+expect-text iIryoAddr1 藤沢市見本町1-2-3
+expect-text iIryoTel1_1 0466
+expect-text iIryoTel1_2 00
+expect-text iIryoTel1_3 0001
+expect-text iIryoByoshoUmu 無
+
+# 医療機関を変えると、表示が変わる
+set iIryoKikan index:1
+expect-value iIryoKikan.SelectedValue 2
+expect-text iIryoShisetsuName サンプル総合病院
+expect-text iIryoAddr1 藤沢市見本町4-5-6
+expect-text iIryoTel1_1 0466
+expect-text iIryoTel1_2 00
+expect-text iIryoTel1_3 0011
+expect-text iIryoByoshoUmu 有
+show-value iIryoKaisetsushutai.Text
+show-value iIryoKumi.Text
+set iIryoKikan index:2
+expect-value iIryoKikan.SelectedValue 3
+expect-text iIryoShisetsuName 湘南みほん小児科
+expect-text iIryoAddr1 藤沢市例示台7-8-9
+expect-text iIryoTel1_3 0021
+expect-text iIryoByoshoUmu 無
+capture entry
+key F11
+wait FormKaiin2
+
+# DB: 診療科目は 循環器内科 の 1 行、医療機関は 3
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin_shinryoka WHERE ID_Kaiin = 1
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin_shinryoka WHERE ID_Kaiin = 1 AND ID_Shinryoka = 3
+expect-sql 8 SELECT COUNT(*) FROM t_kaiin_shinryoka
+expect-sql 3 SELECT ID_Iryokikan FROM t_kaiin WHERE ID_Kaiin = 1
+
+# 開き直すと、同じ表示
+select-row grid 0
+key F3
+wait FormKaiin2_DlgEntry
+key F5
+expect-value dvKaiinShinryo.Count 1
+expect-value iIryoKikan.SelectedValue 3
+expect-text iIryoShisetsuName 湘南みほん小児科
+expect-text iIryoAddr1 藤沢市例示台7-8-9
+
+# 診療科目の変更だけでも、キャンセルすると確認が出る（B-14）。ここでは、追加して「はい」で破棄し、DB が変わらないことを確かめる
+click btnKamokuAdd
+set iTantoKamoku index:1
+expect-value dvKaiinShinryo.Count 2
+key F12
+msgbox Yes 破棄
+wait FormKaiin2
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin_shinryoka WHERE ID_Kaiin = 1
+expect-sql 0 SELECT COUNT(*) FROM t_kaiin_shinryoka WHERE ID_Kaiin = 1 AND ID_Shinryoka = 2
+
+key F12
+wait FormMain2

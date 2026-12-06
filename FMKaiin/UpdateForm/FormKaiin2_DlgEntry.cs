@@ -647,6 +647,12 @@ namespace App
             iShitenCD2.MouseDoubleClick += cd_MouseDoubleClick;
             iShitenCD3.TextChanged += iShitenCD_TextChanged;
             iShitenCD3.MouseDoubleClick += cd_MouseDoubleClick;
+            //¶ 2026/12/04 CC F9（銀行選択）は、口座1～3の銀行コード・支店コードの欄にフォーカスがある間だけ押せるようにする
+            foreach (STextBox txt in new STextBox[] { iBankCD1, iShitenCD1, iBankCD2, iShitenCD2, iBankCD3, iShitenCD3 })
+            {
+                txt.Enter += bankCD_Enter;
+                txt.Leave += bankCD_Leave;
+            }
             iTaikaiJiyu.SelectedIndexChanged += iTaikaiJiyu_SelectedIndexChanged; // 退会事由cmb
             iIryoShiteii10.CheckedChanged += iIryoShiteii10_CheckedChanged; // 医療-指定医その他chk
 
@@ -1087,6 +1093,59 @@ namespace App
             }
         }
 
+        //¶ 2026/12/04 CC F9（銀行選択）の対象になっている欄。銀行コード・支店コードの欄にフォーカスがある間だけ入っている
+        STextBox bankFocus;
+
+        /// <summary>
+        /// 銀行コード・支店コードの欄にフォーカスが入った: F9（銀行選択）を押せるようにする
+        /// </summary>
+        private void bankCD_Enter(object sender, EventArgs e)
+        {
+            bankFocus = (STextBox)sender;
+            setSelectBankEnabled(true);
+        }
+
+        /// <summary>
+        /// 銀行コード・支店コードの欄からフォーカスが出た: F9（銀行選択）を押せなくする
+        /// </summary>
+        private void bankCD_Leave(object sender, EventArgs e)
+        {
+            bankFocus = null;
+            setSelectBankEnabled(false);
+        }
+
+        /// <summary>
+        /// F9（銀行選択）を押せるかどうかを切り替える
+        /// </summary>
+        void setSelectBankEnabled(bool enabled)
+        {
+            if (funcKeys != null)
+            {
+                funcKeys.SetEnabled(FuncKaiin_DlgEntry.SelectBank.Key, enabled);
+            }
+        }
+
+        /// <summary>
+        /// F9（銀行選択）: フォーカスがある口座の、銀行コードの選択画面を開く
+        /// </summary>
+        void selectBank()
+        {
+            STextBox txtbox = bankFocus;
+
+            if (txtbox == null)
+            {
+                return;
+            }
+
+            showBankCode(txtbox);
+
+            //¶ 2026/12/04 CC 選択画面を閉じた後は、元の欄へフォーカスを戻す（続けて F9 を押せる状態にする）
+            if (txtbox.ContainsFocus == false)
+            {
+                txtbox.Select();
+            }
+        }
+
         /// <summary>
         /// 銀行コード選択呼出し
         /// </summary>
@@ -1369,6 +1428,13 @@ namespace App
             {
                 this.Row[t_kaiin.FKaiin_ShiteiiEtc] = null;
             }*/
+
+            //¶ 2026/12/05 CC 「その他」のチェックが外れているときは、その他のメモを消す。
+            //¶ 2026/12/05 CC 画面ではメモ欄が無効になって空になるが、行には前のメモが残り、そのまま登録されていた。チェックがあるときは、入力欄から行へ書き戻された値をそのまま使う
+            if (iIryoShiteii10.Checked == false)
+            {
+                this.Row[t_kaiin.FKaiin_ShiteiiEtc] = null;
+            }
 
         }
 
@@ -2252,6 +2318,10 @@ namespace App
             funcKeys.On(FuncKaiin_DlgEntry.ShowTab2, showTab2);
             funcKeys.On(FuncKaiin_DlgEntry.ShowTab3, showTab3);
 
+            //¶ 2026/12/04 CC 銀行選択。押せるのは、銀行コード・支店コードの欄にフォーカスがある間だけ（bankCD_Enter・bankCD_Leave）なので、最初は押せない状態にしておく
+            funcKeys.On(FuncKaiin_DlgEntry.SelectBank, selectBank);
+            funcKeys.SetEnabled(FuncKaiin_DlgEntry.SelectBank.Key, false);
+
             funcKeys.On(FuncKaiin_DlgEntry.Save, saveClose);
             funcKeys.On(FuncKaiin_DlgEntry.Cancel, closeCancel);
 
@@ -2329,15 +2399,104 @@ namespace App
             }
 
             // 日付範囲チェック
+            //¶ 2026/12/04 CC ここから 日付の前後関係の検査。どちらかが空欄の組み合わせは調べない。
+            //¶ 2026/12/04 CC 入会年月日と医籍登録年月日の前後は調べない（移行したデータに、入会のほうが前の会員がいるため）
+            DateTime? nyukai = iNyukaiDate.Value;
+            DateTime? taikai = iTaikaiDate.Value;
+            DateTime? birth = iBirthday.Value;
+            DateTime? iseki = iIsekiTorokuDate.Value;
+            DateTime? shinsei = iShinseiDate.Value;
+            DateTime? shonin = iShoninDate.Value;
+
+            if (birth != null && birth.Value.Date > DateTime.Today)
+            {
+                showInputError(iBirthday, AppToolTipIndex.InvalidDateOrder, "本日", "前");
+                return false;
+            }
+            if (nyukai != null && birth != null && nyukai.Value.Date <= birth.Value.Date)
+            {
+                showInputError(iNyukaiDate, AppToolTipIndex.InvalidDateOrder, "生年月日", "後");
+                return false;
+            }
+            if (iseki != null && birth != null && iseki.Value.Date <= birth.Value.Date)
+            {
+                showInputError(iIsekiTorokuDate, AppToolTipIndex.InvalidDateOrder, "生年月日", "後");
+                return false;
+            }
+            if (shonin != null && shinsei != null && shonin.Value.Date < shinsei.Value.Date)
+            {
+                showInputError(iShoninDate, AppToolTipIndex.InvalidDateOrder, "申請年月日", "後");
+                return false;
+            }
+            if (taikai != null && nyukai != null && taikai.Value.Date < nyukai.Value.Date)
+            {
+                showInputError(iTaikaiDate, AppToolTipIndex.InvalidDateOrder, "入会年月日", "後");
+                return false;
+            }
+            //¶ 2026/12/04 CC ここまで
+
+            //¶ 2026/12/05 CC ここから 一覧の、名称が空の行の検査。
+            //¶ 2026/12/05 CC 「追加」を押して何も選ばないまま登録すると、中身が空の行が保存されていた（引落データの編集画面 FormHikiotoshi2_DlgEntry と同じ検査）。
+            //¶ 2026/12/05 CC 医師会会費（日医・県医・市医）の一覧は、追加で行が増えないので調べない
+            if (checkBlankListRow(dvKaiinShinryo, t_kaiin_shinryoka.FID_Shinryoka, sgrid_shinryo, grid_Sinryo, iTantoKamoku) == false ||
+                checkBlankListRow(dvKaiinKaihi, t_kaiin_kaihi.FID_Kaihi, sgrid_kaihi, grid_Kaihi, iSankaIkai) == false ||
+                checkBlankListRow(dvKaiinGakkai, t_kaiin_gakkai.FID_Gakkai, sgrid_gakkai, grid_Gakkai, iSyozokuGakkai) == false)
+            {
+                return false;
+            }
+            //¶ 2026/12/05 CC ここまで
 
             return true;
         }
+
+        //¶ 2026/12/05 CC ここから 一覧の、名称が空の行の検査
+        /// <summary>
+        /// 一覧に、名称（診療科・会費・学会）が空の行が無いことを確かめる。
+        /// あれば、その一覧があるタブへ切り替えて、その行を入力状態にし、入力欄に誤りを表示して false を返す
+        /// </summary>
+        /// <param name="dv">一覧の行（この会員の分だけに絞り込んだもの）</param>
+        /// <param name="field">名称の ID の列名</param>
+        /// <param name="sgrid">一覧</param>
+        /// <param name="grid">一覧のグリッド</param>
+        /// <param name="input">名称の入力欄</param>
+        bool checkBlankListRow(DBView dv, string field, SGridDB sgrid, C1.Win.C1TrueDBGrid.C1TrueDBGrid grid, Control input)
+        {
+            for (int i = 0; i < dv.Count; i++)
+            {
+                // 未入力は、NULL のほか、0（数値の列の既定値）のこともある
+                if (Cast.Int(dv[i][field]) != 0)
+                {
+                    continue;
+                }
+
+                // 一覧があるタブを表示してから、その行を入力状態にする（表示していないタブの中へは、フォーカスを移せない）
+                for (Control parent = grid.Parent; parent != null; parent = parent.Parent)
+                {
+                    TabPage page = parent as TabPage;
+                    if (page != null)
+                    {
+                        tabInfo.SelectedTab = page;
+                        break;
+                    }
+                }
+
+                sgrid.SetRow(i);
+                sgrid.Select();
+                grid.Col = 0;
+                sgrid.SelectInput();
+                appToolTip.Show(input, AppToolTipIndex.CannotUseBlank);
+                return false;
+            }
+
+            return true;
+        }
+        //¶ 2026/12/05 CC ここまで
 
         /// <summary>
         /// 入力の誤りを、その入力欄に表示する。入力欄が、表示していないタブのページにあるときは、先にそのページへ切り替える
         /// （切り替えないと、フォーカスを移せず、メッセージも見えない位置に出る）
         /// </summary>
-        void showInputError(Control ctl, AppToolTipIndex index)
+        void showInputError(Control ctl, AppToolTipIndex index, params object[] arglist) //¶ 2026/12/04 CC 文言に差し込む値（{0} など）を渡せるようにした
         {
             for (Control parent = ctl.Parent; parent != null; parent = parent.Parent)
             {
@@ -2350,7 +2509,7 @@ namespace App
             }
 
             ctl.Select();
-            appToolTip.Show(ctl, index);
+            appToolTip.Show(ctl, index, arglist);
         }
 
 

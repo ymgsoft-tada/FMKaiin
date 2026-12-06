@@ -240,7 +240,7 @@ namespace App
             this.MinimizeBox = false;
             this.Name = "FormHikiotoshi2_DlgEntry";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.Text = "引落データ作成：編集";
+            this.Text = "引落データ作成：引落データ編集";
             this.Controls.SetChildIndex(this.funckey, 0);
             this.Controls.SetChildIndex(this.icoHeading, 0);
             this.Controls.SetChildIndex(this.lblHeading, 0);

@@ -1,0 +1,97 @@
+# D-11 MAMIS データ取込: 取込後に履歴（t_mamis_log 1 件と、項目ごとの t_mamis_log_detail）が残り、取込結果と取込履歴（F9）の画面に出る
+#
+# 手順: d02.csv を取り込む（1 回目）→ 取込結果の画面 → d11.csv を取り込む（2 回目）→ F9 の取込履歴
+# 取込元
+#   d02.csv: 会員 1 が 7 項目、会員 2 が 1 項目（D-02 と同じ）。履歴 1: 会員 2 名・項目 8。区分は追加 2（住所（建物名）・携帯電話番号）、置換 6
+#   d11.csv: 会員 3 のメールアドレスだけが変わる。履歴 2: 会員 1 名・項目 1（置換）
+# 期待値の根拠
+#   AppMamisImport.updateData: 1 回の取込で t_mamis_log 1 行（MLG_CntKaiin = 取込会員数、MLG_CntItem = 項目数、MLG_FileName = ファイル名）、
+#     項目ごとに t_mamis_log_detail 1 行（MLD_No は通し番号。区分は eMamisLogType: 追加 = 1、置換 = 2）
+#   FormMamisImport2_DlgLog: LogID を渡すと、その 1 回分だけ「取込結果」（lblHeading = 取込結果）。F9 は全履歴の「取込履歴」で、新しい順
+#     上段の行を選ぶと、その取込の明細が下段に出る（会員コードは 6 桁、区分は 追加／置換）
+#   処理者の名前は、担当者 1 の「見本　花子」（MLG_TantoName）
+# 自信がない点: select-row での下段の切り替え（RowColChange）。履歴の上段は新しい順（0 行目が 2 回目）
+#db demo
+login 1 mihon
+wait FormMain2
+click btnMamisImport
+wait FormMamisImport2
+
+# 1 回目
+set iFile data\mamis\d02.csv
+key F11
+wait FormMamisImport2_DlgConfirm
+key F11
+msgbox Yes 2名の会員情報をMAMISのデータで更新します。
+wait FormMamisImport2_DlgLog
+
+# 取込結果（1 回分だけ）
+expect-text lblHeading 取込結果
+expect-value dvHead.Count 1
+select-row gridHead 0
+expect-value dvDetail.Count 8
+expect-table-contains dvHead d02.csv
+expect-table-contains dvHead 見本　花子
+expect-table-contains dvDetail 010001
+expect-table-contains dvDetail 010002
+expect-table-contains dvDetail 見本　太郎
+expect-table-contains dvDetail 見本　花子
+expect-table-contains dvDetail 追加
+expect-table-contains dvDetail 置換
+expect-table-contains dvDetail 251-0001
+expect-table-contains dvDetail hanako.mihon@example.jp
+capture result1
+
+expect-sql 1 SELECT COUNT(*) FROM t_mamis_log
+expect-sql 1 SELECT COUNT(*) FROM t_mamis_log WHERE ID_MamisLog = 1 AND MLG_CntKaiin = 2 AND MLG_CntItem = 8 AND MLG_FileName = 'd02.csv' AND MLG_TantoName = '見本　花子'
+expect-sql 8 SELECT COUNT(*) FROM t_mamis_log_detail WHERE ID_MamisLog = 1
+expect-sql 2 SELECT COUNT(*) FROM t_mamis_log_detail WHERE ID_MamisLog = 1 AND MLD_Type = 1
+expect-sql 6 SELECT COUNT(*) FROM t_mamis_log_detail WHERE ID_MamisLog = 1 AND MLD_Type = 2
+expect-sql 7 SELECT COUNT(*) FROM t_mamis_log_detail WHERE ID_MamisLog = 1 AND ID_Kaiin = 1 AND CD_Kaiin = 10001
+expect-sql 1 SELECT COUNT(*) FROM t_mamis_log_detail WHERE ID_MamisLog = 1 AND ID_Kaiin = 1 AND MLD_ItemName = '郵便番号' AND MLD_Type = 2 AND MLD_Before = '251-0000' AND MLD_After = '251-0001'
+expect-sql 1 SELECT COUNT(*) FROM t_mamis_log_detail WHERE ID_MamisLog = 1 AND ID_Kaiin = 1 AND MLD_ItemName = '携帯電話番号' AND MLD_Type = 1 AND MLD_After = '090-0000-0001'
+expect-sql 1 SELECT COUNT(*) FROM t_mamis_log_detail WHERE ID_MamisLog = 1 AND ID_Kaiin = 2 AND MLD_ItemName = 'メールアドレス' AND MLD_Type = 2 AND MLD_Before = 'member02@example.jp'
+key F12
+wait FormMamisImport2
+
+# 2 回目
+set iFile data\mamis\d11.csv
+key F11
+wait FormMamisImport2_DlgConfirm
+expect-text lblSummary CSVの会員数：1名　／　取込できる：1名　／　変更なし：0名　／　取込できない：0名
+key F11
+msgbox Yes 1名の会員情報をMAMISのデータで更新します。
+wait FormMamisImport2_DlgLog
+expect-text lblHeading 取込結果
+expect-value dvHead.Count 1
+select-row gridHead 0
+expect-value dvDetail.Count 1
+expect-table-contains dvDetail 010003
+expect-table-contains dvDetail ichiro.fujisawa@example.jp
+key F12
+wait FormMamisImport2
+
+# 取込履歴（F9）: 2 回分。新しい順
+key F9
+wait FormMamisImport2_DlgLog
+expect-text lblHeading 取込履歴
+expect-value dvHead.Count 2
+expect-table-contains dvHead d02.csv
+expect-table-contains dvHead d11.csv
+select-row gridHead 0
+expect-value dvDetail.Count 1
+expect-table-contains dvDetail 010003
+select-row gridHead 1
+expect-value dvDetail.Count 8
+expect-table-contains dvDetail 010001
+expect-table-contains dvDetail 010002
+capture history
+
+expect-sql 2 SELECT COUNT(*) FROM t_mamis_log
+expect-sql 9 SELECT COUNT(*) FROM t_mamis_log_detail
+expect-sql 1 SELECT COUNT(*) FROM t_mamis_log WHERE ID_MamisLog = 2 AND MLG_CntKaiin = 1 AND MLG_CntItem = 1 AND MLG_FileName = 'd11.csv'
+expect-sql 1 SELECT COUNT(*) FROM t_mamis_log_detail WHERE ID_MamisLog = 2 AND ID_Kaiin = 3 AND MLD_ItemName = 'メールアドレス' AND MLD_Type = 2 AND MLD_After = 'ichiro.fujisawa@example.jp'
+key F12
+wait FormMamisImport2
+key F12
+wait FormMain2

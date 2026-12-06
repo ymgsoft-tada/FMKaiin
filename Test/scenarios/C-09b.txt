@@ -1,0 +1,88 @@
+# C-09b 境界値（入力の制限）: 診療科・医療機関・医会会費の各入力欄に、入力の制限（桁・文字種・金額の範囲）が設定されている
+#
+# 期待値の根拠
+#   読み方は C-09a と同じ（入力欄の MaxLength・Format・MinValue・MaxValue を読む。set は入力の制限を通らないので、「入らない」ことは確かめられない）
+#   値（AppSControlRule.Create）
+#     診療科: コード 4 桁、名称 30 文字（一覧の名称の検索欄も 30 文字）
+#     医療機関: コード 5 桁、施設正式名・施設カナ・通称は 30 文字、郵便番号 3 桁 + 4 桁、住所 30 文字、住所 2 は 40 文字、電話・FAX は 5 桁 + 4 桁 + 5 桁、許可病床数 4 桁（一覧の名称の検索欄は 30 文字）
+#       施設カナ（IRK_Kana）は、半角カナの制限が無い（Text(30)）。通称カナ（IRK_TsushoKana）は、ルール自体が無い（show-value のみ）
+#     医会会費: コード 5 桁、名称・略称 30 文字、備考 20 文字、会費群 4 桁、銀行コード 4 桁、支店コード 3 桁、口座番号 7 桁、口座名義 15 文字・カナ 30 文字（半角）
+#       月額費用（SNumberBox）: 金額の整数 7 桁（Currency(7, 0)）→ 最大 9,999,999、最小 0（マイナスは入らない。AllowNegative を指定していない）
+#       一覧の検索欄: コード 5 桁、名称 30 文字
+#   必須の空欄は、各マスターのシナリオ（C-06a、C-07a、C-08a）で確かめている。最大値・負数・0 の値の扱いは C-09c
+# 自信がない点
+#   iShisetsuKana の Format が空（半角カナに制限していない）こと。show-value のみ
+#   iTsushoKana の MaxLength（ルールが無いので、既定値。show-value のみ）
+#   SNumberBox の MaxValue・MinValue の値（SetDigits で 7 桁、マイナス不可）
+#db demo
+login 1 mihon
+wait FormMain2
+click navMaster
+
+# 診療科
+click btnMasterShinryoka
+wait FormMasterShinryoka2
+expect-value iNameShinryoka.MaxLength 30
+key F2
+wait FormMasterShinryoka2_DlgEntry
+expect-value iCode.MaxLength 4
+expect-value iName.MaxLength 30
+key F12
+wait FormMasterShinryoka2
+key F12
+wait FormMain2
+
+# 医療機関
+click btnMasterIryoKikan
+wait FormMasterIryoKikan2
+expect-value iNameIryo.MaxLength 30
+key F2
+wait FormMasterIryoKikan2_DlgEntry
+expect-value iCode.MaxLength 5
+expect-value iShisetsuName.MaxLength 30
+expect-value iShisetsuKana.MaxLength 30
+show-value iShisetsuKana.Format
+expect-value iShisetsuTsusho.MaxLength 30
+show-value iShisetsuTsushoKana.MaxLength
+expect-value iPost1.MaxLength 3
+expect-value iPost2.MaxLength 4
+expect-value iAddr1.MaxLength 30
+expect-value iAddr2.MaxLength 40
+expect-value iTel1_1.MaxLength 5
+expect-value iTel1_2.MaxLength 4
+expect-value iTel1_3.MaxLength 5
+expect-value iTel2_1.MaxLength 5
+expect-value iTel2_2.MaxLength 4
+expect-value iTel2_3.MaxLength 5
+expect-value iKyokabyosho.MaxLength 4
+key F12
+wait FormMasterIryoKikan2
+key F12
+wait FormMain2
+
+# 医会会費
+click btnMasterIkaiKaihi
+wait FormMasterKaihi2
+expect-value iCodeKaihi.MaxLength 5
+expect-value iNameKaihi.MaxLength 30
+key F2
+wait FormMasterKaihi2_DlgEntry
+expect-value iCode.MaxLength 5
+expect-value iName.MaxLength 30
+expect-value iShortName.MaxLength 30
+expect-value iBiko.MaxLength 20
+expect-value iKaihiGunCode.MaxLength 4
+expect-value iBankCD.MaxLength 4
+expect-value iShitenCD.MaxLength 3
+expect-value iKozaNo.MaxLength 7
+expect-value iKozaName.MaxLength 15
+expect-value iKozaNameKana.MaxLength 30
+expect-value iKozaNameKana.Format H
+expect-value iCost1.MaxValue 9999999
+expect-value iCost1.MinValue -9999999
+expect-value iCost12.MaxValue 9999999
+expect-value iCost12.MinValue -9999999
+key F12
+wait FormMasterKaihi2
+key F12
+wait FormMain2

@@ -1,0 +1,124 @@
+# B-11 情報 2: 参加医会の追加と削除、支払方法、「宛名出力」（3 桁まで）、銀行選択（F9）
+#
+# 対象は 会員 1（見本　太郎。参加医会は 内科医会 の 1 行。医師会会費は 日医・県医・市医の 3 行。口座 1 は 銀行 138・支店 611）
+# 期待値の根拠
+#   参加医会の一覧（grid_Kaihi）は、会員の会費のうち、会費区分が「その他（4）」の行だけ。追加ボタン btnKaihiAdd で、支払方法 = 口座①、区分 = その他 の行を足す
+#   入力欄 iSankaIkai（医会等会費・グループ会費を CD_Kaihi 順に並べたもの。先頭の 2 行は 繰越金精算（最終）で、コード 3 と 10003）、
+#     支払方法 iShiharai（項目は 口座①・口座②・口座③・現金 の 4 つで、「未選択」は無い。index:3 = 現金。DB の値は 9）、宛名出力 iAtenaNo（SNumberBox）
+#   宛名出力は 3 桁まで（AppSControlRule の KaihiAtenaPrtNo = code3）。SNumberBox は、範囲を超える値を設定すると、範囲の端（999）に丸める → 1234 を入れると 999
+#   削除ボタン btnKaihiDel は「選択中の参加医会情報を削除しますか？」で確認する
+#   銀行選択（F9）: 銀行コード・支店コード（口座 1～3）の欄にフォーカスがある間だけ押せる（bankCD_Enter / bankCD_Leave）
+#     押すと、銀行コード選択の画面（FormSelectorBankCode2）を開く。コード・支店が一覧にあれば、その行を指している。選択実行（F11）でその銀行・支店が入り、キャンセル（F12）なら変わらない
+#     コードに合う行が無いとき（銀行 1・支店 999）は、一覧の先頭（銀行 1・支店 1）を指しているので、選択実行で 1 / 1 になる
+# 押せない条件の確認
+#   「フォーカスが無いと F9 を押せない」ことは、key F9 が NG になる形でしか見えない。いまのドライバーでは、NG を期待する書き方ができないので、このシナリオには書かない
+#   （報告の「必要だが無い命令」: key が NG になることを確かめる命令、または funckey のボタンの有効・無効を読む命令）
+# 自信がない点
+#   iSankaIkai の index と会費の対応（CD_Kaihi 順。表示する行の絞り込み Kaihi_SearchUsed の判定）。DB は、区分が医会等（2）か 3 で、元の内科医会と別の行かどうかだけを確かめる
+#   iAtenaNo の 1234 → 999 の丸め（SNumberBox の仕様）
+#   F9 の後の画面の名前 FormSelectorBankCode2
+#db demo
+login 1 mihon
+wait FormMain2
+click btnKaiin
+wait FormKaiin2
+
+select-row grid 0
+key F3
+wait FormKaiin2_DlgEntry
+key F6
+
+# 参加医会: 最初は 内科医会 の 1 行
+expect-value dvKaiinKaihi.Count 1
+click btnKaihiAdd
+expect-value dvKaiinKaihi.Count 2
+set iSankaIkai index:1
+set iShiharai index:3
+set iAtenaNo 1234
+expect-value iAtenaNo.Value 999
+set iAtenaNo 5
+expect-value iAtenaNo.Value 5
+# 行へ書き戻すために、別の入力欄へフォーカスを移す（1 行目の入力は、ここで確定する）
+set iKozaNo1 1000001
+
+# もう 1 行足して（まだ選ばない空の行）、その行を削除する。いいえ → 残る、はい → 消える
+# 入力欄にフォーカスがあるまま削除しても、残った 2 行目（現金・宛名出力 5）の値が、消した行の値（空）で上書きされないこと
+#   （B-15 の会費調整と同じ不具合が、ここにも無いかの確認。DB の確認は、下の expect-sql の「KaihiShiharai = 9 AND KaihiAtenaPrtNo = 5」）
+click btnKaihiAdd
+expect-value dvKaiinKaihi.Count 3
+set iSankaIkai index:0
+click btnKaihiDel
+msgbox No 選択中の参加医会情報を削除しますか？
+expect-value dvKaiinKaihi.Count 3
+click btnKaihiDel
+msgbox Yes 選択中の参加医会情報を削除しますか？
+expect-value dvKaiinKaihi.Count 2
+
+# 銀行選択: 口座 1 の銀行コードの欄にフォーカスがあるとき F9 で選択画面が開く。選択実行で、同じ銀行・支店が入る
+set iBankCD1 138
+set iShitenCD1 611
+key F9
+wait FormSelectorBankCode2
+key F11
+wait FormKaiin2_DlgEntry
+expect-text iBankCD1 138
+expect-text iShitenCD1 611
+# コードに合う行が無い（銀行 1・支店 999）とき、選択画面の先頭（1 / 1）を選べる
+set iBankCD2 1
+set iShitenCD2 999
+key F9
+wait FormSelectorBankCode2
+key F11
+wait FormKaiin2_DlgEntry
+expect-text iBankCD2 1
+expect-text iShitenCD2 1
+# キャンセルなら変わらない
+set iBankCD3 138
+set iShitenCD3 200
+key F9
+wait FormSelectorBankCode2
+key F12
+wait FormKaiin2_DlgEntry
+expect-text iBankCD3 138
+expect-text iShitenCD3 200
+show-value iBankName2.Text
+show-value iShitenName2.Text
+capture entry
+
+# 支払方法の確認用に、医師会会費の支払方法ではなく、参加医会の 1 行目（内科医会）も変えておく
+select-row grid_Kaihi 0
+set iShiharai index:1
+key F11
+wait FormKaiin2
+
+# DB: 参加医会（区分 4）は、内科医会 と 追加した 1 行 の 2 行
+expect-sql 2 SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = 1 AND KaihiTypeIkai = 4
+expect-sql 5 SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = 1
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = 1 AND KaihiTypeIkai = 4 AND KaihiShiharai = 9 AND KaihiAtenaPrtNo = 5
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = 1 AND KaihiTypeIkai = 4 AND KaihiShiharai = 2
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin_kaihi AS k INNER JOIN t_kaihi AS h ON k.ID_Kaihi = h.ID_Kaihi WHERE k.ID_Kaiin = 1 AND k.KaihiTypeIkai = 4 AND h.CD_Kaihi = 40400
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin_kaihi AS k INNER JOIN t_kaihi AS h ON k.ID_Kaihi = h.ID_Kaihi WHERE k.ID_Kaiin = 1 AND k.KaihiTypeIkai = 4 AND h.Kaihi_KaihiType IN (2, 3) AND h.CD_Kaihi <> 40400
+# 医師会会費の 3 行は変わらない
+expect-sql 3 SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = 1 AND KaihiTypeIkai IN (1, 2, 3)
+# 銀行
+expect-sql 138 SELECT Kaiin_BankCode1 FROM t_kaiin WHERE ID_Kaiin = 1
+expect-sql 611 SELECT Kaiin_BankShitenCode1 FROM t_kaiin WHERE ID_Kaiin = 1
+expect-sql 1 SELECT Kaiin_BankCode2 FROM t_kaiin WHERE ID_Kaiin = 1
+expect-sql 1 SELECT Kaiin_BankShitenCode2 FROM t_kaiin WHERE ID_Kaiin = 1
+expect-sql 138 SELECT Kaiin_BankCode3 FROM t_kaiin WHERE ID_Kaiin = 1
+expect-sql 200 SELECT Kaiin_BankShitenCode3 FROM t_kaiin WHERE ID_Kaiin = 1
+
+# 開き直すと、同じ値
+select-row grid 0
+key F3
+wait FormKaiin2_DlgEntry
+key F6
+expect-value dvKaiinKaihi.Count 2
+expect-text iBankCD2 1
+expect-text iShitenCD2 1
+expect-text iBankCD3 138
+key F12
+wait FormKaiin2
+
+key F12
+wait FormMain2

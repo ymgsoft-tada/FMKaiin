@@ -385,6 +385,9 @@ namespace App
 
 			funcKeys.On(FuncMasterKaihi_DlgEntry.Save, saveClose);   // 登録
 			funcKeys.On(FuncMasterKaihi_DlgEntry.Cancel, closeCancel); // キャンセル
+
+			//¶ 2026/12/04 CC F9（銀行選択）は、新しい画面（FormMasterKaihi2_DlgEntry）だけの機能。定義を共有しているのでボタンが作られるが、この画面では表示しない
+			funcKeys.SetVisible(FuncMasterKaihi_DlgEntry.SelectBank.Key, false);
 		}
 
 		/// <summary>

@@ -1,0 +1,135 @@
+# C-01 基本情報: 各項目を変えて登録すると、DB の値と、開き直した画面の値が同じ。FAX 番号は電話番号と別の列に入り、「電話番号 2」は変わらない。キャンセルでは変わらない
+#
+# 期待値の根拠
+#   初期値は、テンプレート DB の t_basic（1 行）。名称 公益社団法人 藤沢市医師会、代表 鈴木　紳一郎、〒251-0032 神奈川県藤沢市片瀬339-1、
+#     電話 0466-22-3041、FAX 0466-27-8799、法人番号 空、日付表示 和暦（BAS_DispSeireki = False）、振込元銀行 ID 1
+#   FormMasterBasic2: 電話は BAS_Tel1、FAX は BAS_Fax の別の列（SControlDBHyphenSplit。市外局番-市内局番-番号の 3 欄をハイフンでつないで 1 項目）。BAS_Tel2 は画面に出さず、書き換えない
+#     → sql で BAS_Tel2 に目印（0466-99-9999）を入れておき、登録の後も同じであることを確かめる
+#   郵便番号は 3 桁-4 桁で 1 項目（BAS_Post）。住所が入っているので、郵便番号を変えても住所は自動で書き換わらない
+#   日付表示のコンボは 西暦 = index:0（true）、和暦 = index:1（false）
+#   必須は名称（iName）とフリガナ（iNameFurigana）。検査の順は iName → iNameFurigana（validateRow）。空欄のときは、その欄を選んで「入力必須項目 / 空欄にする事はできません。」
+#   登録（F11）は画面を閉じて、DB を更新する（FormFrame_FormClosing）。キャンセル（F12）は、変更があるときだけ破棄の確認を出して（2026/12/07 の修正）、閉じると変更は捨てる（GetFillTable が、保存していない変更を取り消す）
+# 自信がない点
+#   名称を空にしたときに、フリガナも空になる作り（SControlDBRuby）。そのため、名称の空欄の確認の後で、フリガナを入れ直している
+#   iDispSeireki の SelectedIndex（AddItem の並び順どおり）
+#   和暦の状態で開いた画面の日付表示（この画面に日付欄は無いので、影響は見ない）
+#db demo
+sql UPDATE t_basic SET BAS_Tel2 = '0466-99-9999'
+login 1 mihon
+wait FormMain2
+click navMaster
+click btnMasterBasic
+wait FormMasterBasic2
+expect-title 基本情報
+
+# 初期値
+expect-text iName 公益社団法人 藤沢市医師会
+expect-text iNameFurigana ｺｳｴｷｼｬﾀﾞﾝﾎｳｼﾞﾝ ﾌｼﾞｻﾜｼｲｼｶｲ
+expect-text iNameDaihyo 鈴木　紳一郎
+expect-text iPost1 251
+expect-text iPost2 0032
+expect-text iAddr1 神奈川県藤沢市片瀬339-1
+expect-text iAddr2
+expect-text iTel1_1 0466
+expect-text iTel1_2 22
+expect-text iTel1_3 3041
+expect-text iFax_1 0466
+expect-text iFax_2 27
+expect-text iFax_3 8799
+expect-text iHojinNo
+expect-value iDispSeireki.SelectedIndex 1
+expect-value iBank.SelectedValue 1
+
+# 必須: フリガナが空 → フリガナの欄でエラー
+set iNameFurigana
+key F11
+expect-tooltip 空欄にする事はできません。
+expect-value ActiveControl.Name iNameFurigana
+wait FormMasterBasic2
+# 必須: 名称が空 → 名称の欄でエラー（名称の検査が先）
+set iName
+key F11
+expect-tooltip 空欄にする事はできません。
+expect-value ActiveControl.Name iName
+wait FormMasterBasic2
+expect-sql 1 SELECT COUNT(*) FROM t_basic WHERE BAS_Name = '公益社団法人 藤沢市医師会'
+
+# すべての項目を変えて登録する
+set iName 検証医師会
+set iNameFurigana ｹﾝｼｮｳｲｼｶｲ
+set iNameDaihyo 代表　検証
+set iPost1 251
+set iPost2 0011
+set iAddr1 藤沢市検証町1-1
+set iAddr2 検証ビル3F
+set iTel1_1 0466
+set iTel1_2 11
+set iTel1_3 2222
+set iFax_1 0466
+set iFax_2 33
+set iFax_3 4444
+set iHojinNo 1234567890123
+set iDispSeireki index:0
+capture entry
+key F11
+wait FormMain2
+
+# DB
+expect-sql 1 SELECT COUNT(*) FROM t_basic
+expect-sql 1 SELECT COUNT(*) FROM t_basic WHERE BAS_Name = '検証医師会' AND BAS_NameFurigana = 'ｹﾝｼｮｳｲｼｶｲ' AND BAS_NameDaihyo = '代表　検証'
+expect-sql 251-0011 SELECT BAS_Post FROM t_basic
+expect-sql 1 SELECT COUNT(*) FROM t_basic WHERE BAS_Addr1 = '藤沢市検証町1-1' AND BAS_Addr2 = '検証ビル3F'
+expect-sql 0466-11-2222 SELECT BAS_Tel1 FROM t_basic
+expect-sql 0466-33-4444 SELECT BAS_Fax FROM t_basic
+expect-sql 0466-99-9999 SELECT BAS_Tel2 FROM t_basic
+expect-sql 1234567890123 SELECT BAS_HojinNo FROM t_basic
+expect-sql 1 SELECT COUNT(*) FROM t_basic WHERE BAS_DispSeireki = True
+expect-sql 1 SELECT COUNT(*) FROM t_basic WHERE ID_Bank = 1
+
+# 開き直すと、同じ値が画面に出る
+click navMaster
+click btnMasterBasic
+wait FormMasterBasic2
+expect-text iName 検証医師会
+expect-text iNameFurigana ｹﾝｼｮｳｲｼｶｲ
+expect-text iNameDaihyo 代表　検証
+expect-text iPost1 251
+expect-text iPost2 0011
+expect-text iAddr1 藤沢市検証町1-1
+expect-text iAddr2 検証ビル3F
+expect-text iTel1_1 0466
+expect-text iTel1_2 11
+expect-text iTel1_3 2222
+expect-text iFax_1 0466
+expect-text iFax_2 33
+expect-text iFax_3 4444
+expect-text iHojinNo 1234567890123
+expect-value iDispSeireki.SelectedIndex 0
+expect-value iBank.SelectedValue 1
+
+# キャンセル（F12）では、変わらない
+set iName 取消用の名称
+set iTel1_1 0467
+set iFax_3 9999
+# 変更があるので、破棄の確認が出る（2026/12/07 の修正）。いいえ → 画面に残る、はい → 閉じる
+key F12
+msgbox No 入力内容をキャンセルします。
+wait FormMasterBasic2
+expect-text iName 取消用の名称
+key F12
+msgbox Yes 入力内容をキャンセルします。
+wait FormMain2
+expect-sql 1 SELECT COUNT(*) FROM t_basic WHERE BAS_Name = '検証医師会'
+expect-sql 0466-11-2222 SELECT BAS_Tel1 FROM t_basic
+expect-sql 0466-33-4444 SELECT BAS_Fax FROM t_basic
+
+# キャンセルの後に開き直しても、入力途中の値は残っていない
+click navMaster
+click btnMasterBasic
+wait FormMasterBasic2
+expect-text iName 検証医師会
+expect-text iTel1_1 0466
+expect-text iFax_3 4444
+# 何も変えずに閉じるときは、確認は出ない
+key F12
+wait FormMain2

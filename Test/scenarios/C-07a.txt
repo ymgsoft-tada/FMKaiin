@@ -1,0 +1,150 @@
+# C-07a 医療機関マスタ: 検索（コード・名称・退会区分・組コード）、追加（住所は 1 欄 + 2 行目、診療科目の一覧の追加・削除）。訂正・キャンセルは C-07c、削除は C-07b
+#
+# 期待値の根拠
+#   架空データの医療機関は 3 件（ID 1 = 20001 みほん内科クリニック、組 1、病床なし。ID 2 = 20002 サンプル総合病院、組 2、病床あり。ID 3 = 20003 湘南みほん小児科、組 3）。すべて退会区分は「会員」
+#     診療科目: 医療機関 1 = 内科（ID 1）・消化器内科（ID 4）、医療機関 2 = 内科・循環器内科（ID 3）・消化器内科、医療機関 3 = なし
+#   一覧 FormMasterIryoKikan2（IRK_Code 順）の検索: コード欄 iCodeIryo は数字だけなら前方一致。名称欄 iNameIryo は 施設正式名・カナ・通称のどれかに部分一致
+#     退会区分 iKbnTaikai は 空欄（すべて）= index:0、会員 = index:1、退会 = index:2。組コード iKumiCode は組コードの順（index:n = 組 n+1）。クリア（btnClear）で全部を戻す
+#     「2000」→ 3 件、「20002」→ 1 件、「3」→ 0 件。「みほん」→ 20001 と 20003 の 2 件。退会 → 0 件。組 index:1（２グループ）→ 20002 の 1 件
+#   追加（rowAdd）: コードは最大 + 1（20004）、ID は最大 + 1（4）、病床あり（index:0）・会員・介護施設ありで始まる。コードは 5 桁（Number(5,0)）
+#   入力の画面 FormMasterIryoKikan2_DlgEntry の項目名は「住所」の 1 つ（lblAddr）。住所の入力欄は 2 つ（iAddr1 = 30 文字、iAddr2 = 40 文字で、2 行目には項目名が無い）。DB は IRK_Addr1・IRK_Addr2 の別の列
+#   必須（validateRow）: コード（iCode）、病床有無（iByoshoUmu）、退会区分（iTaikaiKbn）だけ。重複は「入力されたコードは既に使用されています。」。施設名は必須ではない（C-09 で確かめる）
+#   診療科目の一覧（grid_Sinryo）: btnKamokuAdd で行を足すと、その行が入力状態になる（診療科目のコンボ iHyoboKamoku と、チェック iShinryoKamokuChk を入れる）。btnKamokuDel は「選択中の標榜科目情報を削除しますか？」で確認する
+#     診療科目のコンボ（診療科コード順）: index:0 = 内科（ID 1）、index:2 = 循環器内科（ID 3）、index:3 = 消化器内科（ID 4）
+#   開設主体のコンボは コード順（index:8 = 医療法人。ID 9）。組コードのコンボは組コード順（index:3 = ４グループ。ID 4）
+# 自信がない点
+#   STableComboBox の SelectedIndex を set で変えたときに、一覧の絞り込み（SelectedIndexChanged）が動くこと（組コード）
+#   名称検索「みほん」の件数 2（CreateLikeKanaString の展開次第）
+#   診療科目の一覧の行の追加・削除と、iHyoboKamoku・iShinryoKamokuChk への set の書き戻し（B-10 の診療科目と同じ手順）
+#db demo
+login 1 mihon
+wait FormMain2
+click navMaster
+click btnMasterIryoKikan
+wait FormMasterIryoKikan2
+expect-title 医療機関マスタ
+expect-value dvKikan.Count 3
+
+# 検索: コード（前方一致）
+set iCodeIryo 2000
+expect-value dvKikan.Count 3
+set iCodeIryo 20002
+expect-value dvKikan.Count 1
+expect-table-contains dvKikan サンプル総合病院
+set iCodeIryo 3
+expect-value dvKikan.Count 0
+click btnClear
+expect-text iCodeIryo
+expect-value dvKikan.Count 3
+# 検索: 名称
+set iNameIryo みほん
+expect-value dvKikan.Count 2
+expect-table-contains dvKikan 湘南みほん小児科医院
+expect-table-lacks dvKikan サンプル総合病院
+click btnClear
+expect-text iNameIryo
+expect-value dvKikan.Count 3
+# 検索: 退会区分
+set iKbnTaikai index:2
+expect-value dvKikan.Count 0
+set iKbnTaikai index:1
+expect-value dvKikan.Count 3
+click btnClear
+expect-value iKbnTaikai.SelectedIndex 0
+# 検索: 組コード
+set iKumiCode index:1
+expect-value dvKikan.Count 1
+expect-table-contains dvKikan サンプル総合病院
+click btnClear
+expect-value dvKikan.Count 3
+
+# 追加
+key F2
+wait FormMasterIryoKikan2_DlgEntry
+expect-title 医療機関マスタ：追加
+expect-text iCode 20004
+expect-text lblAddr 住所
+expect-value iByoshoUmu.SelectedIndex 0
+expect-value iTaikaiKbn.SelectedIndex 0
+expect-value dvIryokikanShinryo.Count 0
+expect-visible oLastUpdate false
+# コードが空 / 重複
+set iCode
+key F11
+expect-tooltip 空欄にする事はできません。
+expect-value ActiveControl.Name iCode
+wait FormMasterIryoKikan2_DlgEntry
+set iCode 20001
+# 施設名が空 → 施設名の欄でエラー（2026/12/07 の修正で必須にした。コードの重複より先に検査する）
+key F11
+expect-tooltip 空欄にする事はできません。
+expect-value ActiveControl.Name iShisetsuName
+wait FormMasterIryoKikan2_DlgEntry
+set iShisetsuName 検証クリニック
+key F11
+expect-tooltip 入力されたコードは既に使用されています。
+expect-value ActiveControl.Name iCode
+wait FormMasterIryoKikan2_DlgEntry
+expect-sql 3 SELECT COUNT(*) FROM t_iryokikan
+set iCode 20004
+set iShisetsuName 検証クリニック
+set iShisetsuKana ｹﾝｼｮｳｸﾘﾆｯｸ
+set iShisetsuTsusho 検証クリ
+set iShisetsuTsushoKana ｹﾝｼｮｳ
+set iPost1 251
+set iPost2 0011
+set iAddr1 藤沢市検証町1-1
+set iAddr2 検証ビル2F
+set iTel1_1 0466
+set iTel1_2 77
+set iTel1_3 0001
+set iTel2_1 0466
+set iTel2_2 77
+set iTel2_3 0002
+set iKaisetsushutai index:8
+set iKyokabyosho 120
+set chkKaigo checked:false
+set chkEtc checked:true
+expect-enabled iHeisetsu true
+set iHeisetsu 併設その他
+set iKumiCode index:3
+# 診療科目: 内科・循環器内科・消化器内科を足して、最後の 1 つを削除（いいえ → 残る、はい → 消える）
+click btnKamokuAdd
+expect-value dvIryokikanShinryo.Count 1
+set iHyoboKamoku index:0
+set iShinryoKamokuChk checked:true
+click btnKamokuAdd
+expect-value dvIryokikanShinryo.Count 2
+set iHyoboKamoku index:2
+set iShinryoKamokuChk checked:true
+click btnKamokuAdd
+expect-value dvIryokikanShinryo.Count 3
+set iHyoboKamoku index:3
+click btnKamokuDel
+msgbox No 選択中の標榜科目情報を削除しますか？
+expect-value dvIryokikanShinryo.Count 3
+click btnKamokuDel
+msgbox Yes 選択中の標榜科目情報を削除しますか？
+expect-value dvIryokikanShinryo.Count 2
+capture entry
+key F11
+wait FormMasterIryoKikan2
+
+expect-value dvKikan.Count 4
+expect-sql 4 SELECT COUNT(*) FROM t_iryokikan
+expect-sql 1 SELECT COUNT(*) FROM t_iryokikan WHERE ID_Iryokikan = 4 AND IRK_Code = 20004 AND IRK_Name = '検証クリニック' AND IRK_Kana = 'ｹﾝｼｮｳｸﾘﾆｯｸ' AND IRK_Tsusho = '検証クリ' AND IRK_TsushoKana = 'ｹﾝｼｮｳ'
+expect-sql 251-0011 SELECT IRK_Post FROM t_iryokikan WHERE ID_Iryokikan = 4
+expect-sql 1 SELECT COUNT(*) FROM t_iryokikan WHERE ID_Iryokikan = 4 AND IRK_Addr1 = '藤沢市検証町1-1' AND IRK_Addr2 = '検証ビル2F'
+expect-sql 0466-77-0001 SELECT IRK_Tel1 FROM t_iryokikan WHERE ID_Iryokikan = 4
+expect-sql 0466-77-0002 SELECT IRK_Fax1 FROM t_iryokikan WHERE ID_Iryokikan = 4
+expect-sql 9 SELECT IRK_KaisetsuShutai FROM t_iryokikan WHERE ID_Iryokikan = 4
+expect-sql 1 SELECT COUNT(*) FROM t_iryokikan WHERE ID_Iryokikan = 4 AND IRK_ByoshoUmu = True AND IRK_Kyoka = 120 AND IRK_Kaigo = False AND IRK_Etc = True AND IRK_Memo = '併設その他' AND IRK_KumiCode = 4 AND IRK_TaikaiKbn = True
+expect-sql 2 SELECT LastUpdateUser FROM t_iryokikan WHERE ID_Iryokikan = 4
+expect-sql 2 SELECT COUNT(*) FROM t_iryokikan_shinryoka WHERE ID_Iryokikan = 4
+expect-sql 1 SELECT COUNT(*) FROM t_iryokikan_shinryoka WHERE ID_Iryokikan = 4 AND ID_Shinryoka = 1 AND Chk_Shinryoka = True
+expect-sql 1 SELECT COUNT(*) FROM t_iryokikan_shinryoka WHERE ID_Iryokikan = 4 AND ID_Shinryoka = 3 AND Chk_Shinryoka = True
+# ほかの医療機関・診療科目は変わらない
+expect-sql 5 SELECT COUNT(*) FROM t_iryokikan_shinryoka WHERE ID_Iryokikan <> 4
+expect-sql 1 SELECT COUNT(*) FROM t_iryokikan WHERE ID_Iryokikan = 1 AND IRK_Code = 20001 AND IRK_Addr1 = '藤沢市見本町1-2-3'
+key F12
+wait FormMain2

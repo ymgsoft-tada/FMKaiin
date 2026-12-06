@@ -290,6 +290,10 @@ namespace App
             {
                 dvGrid.Delete();
 
+                //¶ 2026/12/04 CC 先に、入力欄を、新しく指している行の内容にする（引落データの編集画面と同じ作り。
+                //¶ 2026/12/04 CC 入力欄にフォーカスがあるまま消すと、下の Select でフォーカスが外れるときに、入力欄に残っている「消した行の値」が、次の行へ書き戻される）
+                rowFetch();
+
                 // 入力状態になっているかもしれないので、グリッドへフォーカスを移す
                 sgrid.Select();
                 rowFetch();
@@ -326,6 +330,14 @@ namespace App
                 {
                     selectInputAt(i, 2);
                     appToolTip.Show(iCost, AppToolTipIndex.CannotUseBlank);
+                    return false;
+                }
+                //¶ 2026/12/05 CC 金額 0 は登録できない（0 円の調整の行ができていた。利用者の決定）
+                else
+                if (xrow.KCS_Cost_Null == 0)
+                {
+                    selectInputAt(i, 2);
+                    appToolTip.Show(iCost, ToolTipIcon.Warning, "入力値不正", "金額に 0 は指定できません。");
                     return false;
                 }
             }

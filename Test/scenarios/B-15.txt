@@ -1,0 +1,128 @@
+# B-15 会費調整（F8）: 追加・削除・登録・キャンセル。変更後のキャンセルで確認が出る。入力欄にフォーカスがあるまま削除しても、残った行の値は変わらない
+#
+# 準備（sql。ログインの前）: 会員 1 に、会費調整を 3 行足す（月分の昇順 = 画面の行順）
+#   行 0: 2026/10 / 会費 ID 1 / 1,000 円 / 口座① / メモ「十月」
+#   行 1: 2026/11 / 会費 ID 1 / 2,000 円 / 口座① / メモ「十一月」
+#   行 2: 2026/12 / 会費 ID 1 / 3,000 円 / 口座① / メモ「十二月」
+# 期待値の根拠（FormKaiin2_DlgChosei。一覧は t_kaiin_chosei を KCS_DateYM 順に読み直して、会員 1 の行だけに絞る）
+#   タイトルは「会員情報：会費予定額調整」。会員の欄 iKaiin は「10001 見本　太郎」の形
+#   追加（F2）: 行を足して、月分の入力から始める。支払方法は 口座①（1）で入る
+#   削除（F4）: 「選択中の行を削除しますか？」→ はい: 指している行を消して、入力欄を新しく指す行の内容にする
+#     2026/12/04 の修正: 入力欄にフォーカスがあるまま F4 で消すと、フォーカスが外れるときに、入力欄に残っていた「消した行の値」が次の行へ書き戻されていた
+#     → 行 1（2,000 円）の金額欄にフォーカスを置いたまま消して、残った行 1（旧行 2。3,000 円）が 3,000 円のままで、2,000 円に変わらないこと
+#   登録（F11）: 月分・会費・金額が空の行があると、その入力欄を選んでエラー（金額は、空でも 0 で入るので、ここでは確かめない）。通れば、DB を更新して閉じる
+#   キャンセル（F12）: 変更が無ければ確認なしで閉じる。変更があれば、「入力内容をキャンセルします…」（はい / いいえ）が出る。いいえ → 続ける、はい → 閉じて、DB は変わらない
+#   手順と、金額の合計（会員 1 の会費調整）
+#     開いた直後 3 行（合計 6,000）→ 行 0 を 1,500 円に変えて F12: 確認 → いいえ → 続ける → はい → 閉じる（DB は 6,000 のまま）
+#     → 開き直して、行 1 のフォーカスありで削除（行 0 = 1,000、行 1 = 3,000 の 2 行。合計 4,000）→ 追加（2027/01、500 円）→ 3 行 4,500 円 → F11
+#     → DB: 3 行、合計 4,500 円。2,000 円の行は無い。1,000 円と 3,000 円と 500 円の行が 1 件ずつ
+# 自信がない点
+#   iKaihi の index:0 が、どの会費（ID）になるか（t_kaihi の並び順。ID は show-sql で出すだけ）
+#   追加した行の月分 iDateYM は年月の入力欄（日は 1 日になる想定）。DB の KCS_DateYM は 2027/01/01
+#   select-row で行を移した後、入力欄の内容が、その行に切り替わること（E-07 と同じ前提）
+#db demo
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Shiharai, KCS_Memo, LastUpdate) VALUES (1, 1, #2026/10/01#, 1000, 1, '十月', #2026/12/04#)
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Shiharai, KCS_Memo, LastUpdate) VALUES (1, 1, #2026/11/01#, 2000, 1, '十一月', #2026/12/04#)
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Shiharai, KCS_Memo, LastUpdate) VALUES (1, 1, #2026/12/01#, 3000, 1, '十二月', #2026/12/04#)
+login 1 mihon
+wait FormMain2
+click btnKaiin
+wait FormKaiin2
+
+# 開く（変更なしで F12 → 確認は出ない）
+select-row grid 0
+key F8
+wait FormKaiin2_DlgChosei
+expect-title 会員情報：会費予定額調整
+expect-text iKaiin 10001 見本　太郎
+expect-value dvGrid.Count 3
+select-row grid 0
+expect-value iCost.Value 1000
+expect-text iMemo 十月
+select-row grid 2
+expect-value iCost.Value 3000
+capture chosei
+key F12
+wait FormKaiin2
+expect-sql 3 SELECT COUNT(*) FROM t_kaiin_chosei
+expect-sql 6000 SELECT SUM(KCS_Cost) FROM t_kaiin_chosei
+
+# 変更して F12: 確認 → いいえ → 続ける、はい → 閉じる（DB は変わらない）
+select-row grid 0
+key F8
+wait FormKaiin2_DlgChosei
+select-row grid 0
+call sgrid.SelectInput
+set iCost 1500
+key F12
+msgbox No 破棄
+wait FormKaiin2_DlgChosei
+expect-value iCost.Value 1500
+key F12
+msgbox Yes 破棄
+wait FormKaiin2
+expect-sql 6000 SELECT SUM(KCS_Cost) FROM t_kaiin_chosei
+expect-sql 0 SELECT COUNT(*) FROM t_kaiin_chosei WHERE KCS_Cost = 1500
+
+# 開き直して、入力欄にフォーカスがあるまま、行 1（2,000 円）を削除する
+select-row grid 0
+key F8
+wait FormKaiin2_DlgChosei
+expect-value dvGrid.Count 3
+select-row grid 1
+call sgrid.SelectInput
+set iCost 2000
+expect-value iCost.Value 2000
+# いいえ → 残る
+key F4
+msgbox No 選択中の行を削除しますか？
+expect-value dvGrid.Count 3
+# はい → 消える。残った行の値は変わらない
+key F4
+msgbox Yes 選択中の行を削除しますか？
+expect-value dvGrid.Count 2
+select-row grid 0
+expect-value iCost.Value 1000
+expect-text iMemo 十月
+select-row grid 1
+expect-value iCost.Value 3000
+expect-text iMemo 十二月
+select-row grid 0
+expect-value iCost.Value 1000
+
+# 追加（F2）: 月分から入力する
+key F2
+expect-value dvGrid.Count 3
+set iDateYM 2027/01/01
+set iKaihi index:0
+set iCost 500
+set iMemo 追加分
+expect-value dvGrid.Count 3
+capture added
+key F11
+wait FormKaiin2
+
+# DB
+expect-sql 3 SELECT COUNT(*) FROM t_kaiin_chosei
+expect-sql 3 SELECT COUNT(*) FROM t_kaiin_chosei WHERE ID_Kaiin = 1
+expect-sql 4500 SELECT SUM(KCS_Cost) FROM t_kaiin_chosei
+expect-sql 0 SELECT COUNT(*) FROM t_kaiin_chosei WHERE KCS_Cost = 2000
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin_chosei WHERE KCS_Cost = 1000 AND KCS_DateYM = #2026/10/01# AND KCS_Memo = '十月'
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin_chosei WHERE KCS_Cost = 3000 AND KCS_DateYM = #2026/12/01# AND KCS_Memo = '十二月'
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin_chosei WHERE KCS_Cost = 500 AND KCS_DateYM = #2027/01/01# AND KCS_Memo = '追加分' AND KCS_Shiharai = 1
+show-sql SELECT ID_Kaihi FROM t_kaiin_chosei WHERE KCS_Cost = 500
+
+# 開き直すと、3 行（月分順）
+select-row grid 0
+key F8
+wait FormKaiin2_DlgChosei
+expect-value dvGrid.Count 3
+select-row grid 2
+expect-value iCost.Value 500
+select-row grid 0
+expect-value iCost.Value 1000
+key F12
+wait FormKaiin2
+
+key F12
+wait FormMain2

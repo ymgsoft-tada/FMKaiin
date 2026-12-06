@@ -1,0 +1,135 @@
+# C-03b 担当者マスタ: パスワード変更（F5）。現パスワードの誤り、新パスワードと確認の不一致、確認メッセージ（いいえ / はい）、成功。変更後のパスワードが DB に入る
+#
+# 期待値の根拠（FormMasterTantosha2_DlgEntry.changePWD・FormMasterTantosha2_DlgPwd.validateRow）
+#   パスワード変更（F5）は訂正の画面でだけ使える（追加のときは非表示）。開く画面のタイトルは「担当者マスタ：パスワード変更」
+#   検査の順: 3 欄（iPwd_Old・iPwd_New・iPwd_New2）が空でないこと → 現パスワードが、担当者の行のパスワードと同じ → 新パスワードと確認が同じ → 確認メッセージ「パスワードを変更します。よろしいですか？」（はい / いいえ）
+#     エラー: 空欄「空欄にする事はできません。」/ 現パスワード誤り「現在のパスワードが異なります。」/ 不一致「新しいパスワードと確認用パスワードが異なっています。」
+#     いいえ → 画面に留まる。はい → 閉じて、訂正の画面の iPwd（使えない欄）に新パスワードが入る
+#   新パスワードは、訂正の画面の行に入るだけ。DB へ入るのは、訂正の画面で F11（登録）したとき。F12 で破棄（確認あり）すれば、DB は元のまま
+#   パスワード変更の画面を閉じる（F12）とき、確認は出ない。訂正の画面の iPwd は変わらない
+#   担当者は、sql で 1 人足す（コード 2「検証　三郎」。パスワード kensho）。一覧は 花子（行 0）と 三郎（行 1）
+#   新しいパスワードでのログインは、1 つのシナリオの中ではログインし直せないので、DB の値で確かめる
+# 自信がない点
+#   パスワード変更の画面で、iPwd_Old の欄に入れた値の比べ方（大文字・小文字を区別する。TNT_Password と != で比べる）
+#   訂正の画面の iPwd.Text（伏せ字でも、Text は値そのもの）
+#db demo
+sql INSERT INTO t_tantosha (CD_Tanto, ID_Tanto, TNT_Name, TNT_Password, TNT_TypeShinryojo, TNT_Auth, TNT_Used, TNT_AvailableMyNo, LastUpdate) VALUES (2, 3, '検証　三郎', 'kensho', 0, 2, True, False, #2026/12/05#)
+login 1 mihon
+wait FormMain2
+click navMaster
+click btnMasterTantosha
+wait FormMasterTantosha2
+expect-value dvTanto.Count 2
+
+select-row grid 1
+key F3
+wait FormMasterTantosha2_DlgEntry
+expect-text iName 検証　三郎
+expect-text iPwd kensho
+
+# 1 3 欄とも空
+key F5
+wait FormMasterTantosha2_DlgPwd
+expect-title 担当者マスタ：パスワード変更
+key F11
+expect-tooltip 空欄にする事はできません。
+expect-value ActiveControl.Name iPwd_Old
+wait FormMasterTantosha2_DlgPwd
+# 新パスワードが空
+set iPwd_Old kensho
+key F11
+expect-tooltip 空欄にする事はできません。
+expect-value ActiveControl.Name iPwd_New
+wait FormMasterTantosha2_DlgPwd
+# 確認が空
+set iPwd_New newpass1
+key F11
+expect-tooltip 空欄にする事はできません。
+expect-value ActiveControl.Name iPwd_New2
+wait FormMasterTantosha2_DlgPwd
+
+# 2 現パスワードが違う
+set iPwd_Old wrong
+set iPwd_New newpass1
+set iPwd_New2 newpass1
+key F11
+expect-tooltip 現在のパスワードが異なります。
+expect-value ActiveControl.Name iPwd_Old
+wait FormMasterTantosha2_DlgPwd
+# 大文字・小文字も区別する
+set iPwd_Old KENSHO
+key F11
+expect-tooltip 現在のパスワードが異なります。
+wait FormMasterTantosha2_DlgPwd
+
+# 3 新パスワードと確認が違う
+set iPwd_Old kensho
+set iPwd_New2 newpass2
+key F11
+expect-tooltip 新しいパスワードと確認用パスワードが異なっています。
+expect-value ActiveControl.Name iPwd_New2
+wait FormMasterTantosha2_DlgPwd
+
+# 4 一致 → 確認メッセージ。いいえ → 留まる
+set iPwd_New2 newpass1
+key F11
+msgbox No パスワードを変更します。
+wait FormMasterTantosha2_DlgPwd
+expect-text iPwd_New newpass1
+# はい → 閉じて、訂正の画面に戻る。iPwd に新パスワードが入る（DB は、まだ元のまま）
+key F11
+msgbox Yes パスワードを変更します。
+wait FormMasterTantosha2_DlgEntry
+expect-text iPwd newpass1
+expect-sql 1 SELECT COUNT(*) FROM t_tantosha WHERE CD_Tanto = 2 AND TNT_Password = 'kensho'
+
+# 5 訂正の画面を破棄すると、DB は元のまま
+key F12
+msgbox Yes 入力内容をキャンセルします。
+wait FormMasterTantosha2
+expect-sql 1 SELECT COUNT(*) FROM t_tantosha WHERE CD_Tanto = 2 AND TNT_Password = 'kensho'
+
+# 6 もう一度変えて、訂正の画面で登録する → DB に入る
+select-row grid 1
+key F3
+wait FormMasterTantosha2_DlgEntry
+expect-text iPwd kensho
+key F5
+wait FormMasterTantosha2_DlgPwd
+set iPwd_Old kensho
+set iPwd_New newpass1
+set iPwd_New2 newpass1
+key F11
+msgbox Yes パスワードを変更します。
+wait FormMasterTantosha2_DlgEntry
+expect-text iPwd newpass1
+key F11
+wait FormMasterTantosha2
+expect-sql 1 SELECT COUNT(*) FROM t_tantosha WHERE CD_Tanto = 2 AND ID_Tanto = 3 AND TNT_Password = 'newpass1' AND TNT_Name = '検証　三郎'
+# ほかの担当者のパスワードは変わらない
+expect-sql 1 SELECT COUNT(*) FROM t_tantosha WHERE CD_Tanto = 1 AND TNT_Password = 'mihon'
+expect-sql 1 SELECT COUNT(*) FROM t_tantosha WHERE CD_Tanto = 0 AND TNT_Password = 'adm'
+
+# 7 変更後のパスワードが現パスワードになる（開き直した画面で、旧パスワードは通らない）
+select-row grid 1
+key F3
+wait FormMasterTantosha2_DlgEntry
+expect-text iPwd newpass1
+key F5
+wait FormMasterTantosha2_DlgPwd
+set iPwd_Old kensho
+set iPwd_New second2
+set iPwd_New2 second2
+key F11
+expect-tooltip 現在のパスワードが異なります。
+wait FormMasterTantosha2_DlgPwd
+# パスワード変更の画面は、F12 で、確認なしに閉じる。訂正の画面の iPwd は変わらない
+key F12
+wait FormMasterTantosha2_DlgEntry
+expect-text iPwd newpass1
+key F12
+wait FormMasterTantosha2
+expect-sql 1 SELECT COUNT(*) FROM t_tantosha WHERE CD_Tanto = 2 AND TNT_Password = 'newpass1'
+
+key F12
+wait FormMain2

@@ -1,0 +1,164 @@
+# B-05a 訂正（F3）: 基本（タブの外の項目）を変えて登録し、DB の値と、開き直したときの画面の値が同じ
+#
+# 対象は 会員 1（見本　太郎。一覧の行 0）。変える項目と、入れる値（すべて、入力の制限に収まる長さ）
+#   氏名 変更　太郎 / ﾍﾝｺｳ ﾀﾛｳ、旧氏名 旧　太郎 / ｷｭｳ ﾀﾛｳ、性別 女性（index:2。項目は 空・男性・女性 の順で、値 = 番号）
+#   生年月日 1970/02/03、郵便番号 251-0022、住所 藤沢市変更町1-2、住所2 変更ビル2F
+#   電話 0466-22-3344、携帯 090-1234-5678、FAX 0466-22-3355、メール henkou@example.jp
+#   医籍登録番号 123456、医籍登録年月日 1995/04/01、出身校 変更大学医学部、卒業 1991/03/01、大学院 変更大学院、修了 1995/03/01、学位取得 1996/03/01
+#   会員区分 藤沢市勤務会員（index:5。区分の辞書は 空・病院長・診療所長・勤務医・自宅会員・藤沢市勤務会員 … の順で、値 = 番号）、在籍区分 異動（index:1。在籍・異動・退会 の順なので値は 2）
+#   異動前医師会 index:1（医師会を CD_Ishikai 順に並べた 2 番目 = ID 2）、会費減免事由 高齢（index:1）
+#   入会 1999/04/01、申請 1999/03/01、承認 1999/03/20（日付の前後関係の検査を通る組み合わせ）
+#   医師会会費の 1 行目（日医）: 会費 index:1（医師会会費を CD_Kaihi 順に並べた 2 番目 = ID 2）、支払方法 口座②（index:1）
+# 期待値の根拠
+#   郵便番号・電話は、入力欄をハイフンでつないで 1 項目に書く（SControlDBHyphenSplit.Join）。住所が入っているので、郵便番号を変えても住所は自動で書き換わらない
+#   訂正の登録は、一覧の行へ書き戻して DB を更新する（FormKaiin2.rowEdit）。ID・コードは変わらない
+#   開き直した画面は、DB の値をそのまま入力欄に出す
+# 自信がない点
+#   郵便番号の「251-0022」・電話の連結形式（ハイフンつなぎ）
+#   医師会会費の行（iIshikai）の index と ID の対応（ID 1～51 が CD_Kaihi 順に並んでいる前提）
+#   卒業・修了・学位取得は年月の入力欄。日の部分が 1 日で入るか
+#db demo
+login 1 mihon
+wait FormMain2
+click btnKaiin
+wait FormKaiin2
+expect-value dvKaiin.Count 7
+
+select-row grid 0
+key F3
+wait FormKaiin2_DlgEntry
+expect-title 会員データ：訂正
+expect-text iName 見本　太郎
+expect-value iSex.SelectedIndex 1
+
+set iName 変更　太郎
+set iNameFurigana ﾍﾝｺｳ ﾀﾛｳ
+set iNameOld 旧　太郎
+set iNameFuriganaOld ｷｭｳ ﾀﾛｳ
+set iSex index:2
+set iBirthday 1970/02/03
+set iPost1 251
+set iPost2 0022
+set iAddr1 藤沢市変更町1-2
+set iAddr2 変更ビル2F
+set iTel1_1 0466
+set iTel1_2 22
+set iTel1_3 3344
+set iTel2_1 090
+set iTel2_2 1234
+set iTel2_3 5678
+set iFax_1 0466
+set iFax_2 22
+set iFax_3 3355
+set iMail1 henkou@example.jp
+set iIsekiTourokuNo 123456
+set iIsekiTorokuDate 1995/04/01
+set iShusshinKou 変更大学医学部
+set iSotsugyoNengetsu 1991/03/01
+set iShusshinDaigakuin 変更大学院
+set iShuryoNengetsu 1995/03/01
+set iGakuiNengetsu 1996/03/01
+set iKaiinKbn index:5
+set iZaiseki index:1
+set iIshikaiIdomae index:1
+set iGenmen index:1
+set iNyukaiDate 1999/04/01
+set iShinseiDate 1999/03/01
+set iShoninDate 1999/03/20
+capture entry
+key F11
+wait FormKaiin2
+
+# DB
+expect-sql 8 SELECT COUNT(*) FROM t_kaiin
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 1 AND CD_Kaiin = 10001
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 1 AND Kaiin_Name = '変更　太郎' AND Kaiin_NameKana = 'ﾍﾝｺｳ ﾀﾛｳ'
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 1 AND Kaiin_NameOld = '旧　太郎' AND Kaiin_NameKanaOld = 'ｷｭｳ ﾀﾛｳ'
+expect-sql 2 SELECT Kaiin_Sex FROM t_kaiin WHERE ID_Kaiin = 1
+expect-sql 1970/02/03 SELECT Kaiin_DateBirth FROM t_kaiin WHERE ID_Kaiin = 1
+expect-sql 251-0022 SELECT Kaiin_Post FROM t_kaiin WHERE ID_Kaiin = 1
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 1 AND Kaiin_Addr1 = '藤沢市変更町1-2' AND Kaiin_Addr2 = '変更ビル2F'
+expect-sql 0466-22-3344 SELECT Kaiin_Tel1 FROM t_kaiin WHERE ID_Kaiin = 1
+expect-sql 090-1234-5678 SELECT Kaiin_Tel2 FROM t_kaiin WHERE ID_Kaiin = 1
+expect-sql 0466-22-3355 SELECT Kaiin_Fax FROM t_kaiin WHERE ID_Kaiin = 1
+expect-sql henkou@example.jp SELECT Kaiin_Mail1 FROM t_kaiin WHERE ID_Kaiin = 1
+expect-sql 123456 SELECT Kaiin_IsekiTorokuNo FROM t_kaiin WHERE ID_Kaiin = 1
+expect-sql 1995/04/01 SELECT Kaiin_DateIsekiToroku FROM t_kaiin WHERE ID_Kaiin = 1
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 1 AND Kaiin_ShusshinKo = '変更大学医学部' AND Kaiin_ShusshinIn = '変更大学院'
+expect-sql 1991/03/01 SELECT Kaiin_DateSotsugyo FROM t_kaiin WHERE ID_Kaiin = 1
+expect-sql 1995/03/01 SELECT Kaiin_DateShuryo FROM t_kaiin WHERE ID_Kaiin = 1
+expect-sql 1996/03/01 SELECT Kaiin_DateShutokuGakui FROM t_kaiin WHERE ID_Kaiin = 1
+expect-sql 5 SELECT Kaiin_TypeKaiin FROM t_kaiin WHERE ID_Kaiin = 1
+expect-sql 2 SELECT Kaiin_TypeZaiseki FROM t_kaiin WHERE ID_Kaiin = 1
+expect-sql 2 SELECT ID_Ishikai_Idomae FROM t_kaiin WHERE ID_Kaiin = 1
+expect-sql 1 SELECT Kaiin_TypeGenmen FROM t_kaiin WHERE ID_Kaiin = 1
+expect-sql 1999/04/01 SELECT Kaiin_DateNyukai FROM t_kaiin WHERE ID_Kaiin = 1
+expect-sql 1999/03/01 SELECT Kaiin_DateShinsei FROM t_kaiin WHERE ID_Kaiin = 1
+expect-sql 1999/03/20 SELECT Kaiin_DateShonin FROM t_kaiin WHERE ID_Kaiin = 1
+# 他の会員は変わらない
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 2 AND Kaiin_Name = '見本　花子' AND Kaiin_Sex = 2
+# 一覧（在籍区分が異動でも、退会でないので残る）
+expect-value dvKaiin.Count 7
+expect-table-contains dvKaiin 変更　太郎
+expect-table-lacks dvKaiin 見本　太郎
+
+# 開き直して、同じ値が画面に出る
+select-row grid 0
+key F3
+wait FormKaiin2_DlgEntry
+expect-text iCode 10001
+expect-text iName 変更　太郎
+expect-text iNameFurigana ﾍﾝｺｳ ﾀﾛｳ
+expect-text iNameOld 旧　太郎
+expect-text iNameFuriganaOld ｷｭｳ ﾀﾛｳ
+expect-value iSex.SelectedIndex 2
+expect-value iBirthday.Value 1970/02/03
+expect-text iPost1 251
+expect-text iPost2 0022
+expect-text iAddr1 藤沢市変更町1-2
+expect-text iAddr2 変更ビル2F
+expect-text iTel1_1 0466
+expect-text iTel1_2 22
+expect-text iTel1_3 3344
+expect-text iTel2_1 090
+expect-text iTel2_2 1234
+expect-text iTel2_3 5678
+expect-text iFax_1 0466
+expect-text iFax_2 22
+expect-text iFax_3 3355
+expect-text iMail1 henkou@example.jp
+expect-text iIsekiTourokuNo 123456
+expect-value iIsekiTorokuDate.Value 1995/04/01
+expect-text iShusshinKou 変更大学医学部
+expect-value iSotsugyoNengetsu.Value 1991/03/01
+expect-text iShusshinDaigakuin 変更大学院
+expect-value iShuryoNengetsu.Value 1995/03/01
+expect-value iGakuiNengetsu.Value 1996/03/01
+expect-value iKaiinKbn.SelectedIndex 5
+expect-value iZaiseki.SelectedIndex 1
+expect-value iIshikaiIdomae.SelectedValue 2
+expect-value iGenmen.SelectedIndex 1
+expect-value iNyukaiDate.Value 1999/04/01
+expect-value iShinseiDate.Value 1999/03/01
+expect-value iShoninDate.Value 1999/03/20
+# 変更せずに閉じる（確認は出ない）
+key F12
+wait FormKaiin2
+
+# 医師会会費の 1 行目（日医）を変える。最後に回したのは、コンボの対応に自信がないため
+select-row grid 0
+key F3
+wait FormKaiin2_DlgEntry
+expect-value dvKaiinKaihiIshikai.Count 3
+set iIshikai index:1
+set iIshikaiShiharai index:1
+key F11
+wait FormKaiin2
+expect-sql 2 SELECT ID_Kaihi FROM t_kaiin_kaihi WHERE ID_Kaiin = 1 AND KaihiTypeIkai = 1
+expect-sql 2 SELECT KaihiShiharai FROM t_kaiin_kaihi WHERE ID_Kaiin = 1 AND KaihiTypeIkai = 1
+expect-sql 4 SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = 1
+# 県医・市医の行は変わらない（支払方法 口座① = 1）
+expect-sql 2 SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = 1 AND KaihiTypeIkai IN (2, 3) AND KaihiShiharai = 1
+
+key F12
+wait FormMain2

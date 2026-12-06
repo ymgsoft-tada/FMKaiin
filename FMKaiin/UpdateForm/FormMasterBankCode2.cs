@@ -279,6 +279,13 @@ namespace App
             {
                 t_bank_code xrow = new t_bank_code(dvBankCode.CurrentRow);
 
+                //¶ 2026/12/07 CC 使用中の銀行コードは削除できないようにした（削除すると、FB データや画面の銀行名・支店名が空白になる）
+                if (isUsedBankCode(xrow.BCD_Code, xrow.BCD_CodeShiten) == true)
+                {
+                    AppMsgBox.Show(this, AppMsgBoxIndex.UsedOtherTable);
+                    return;
+                }
+
                 string str = string.Format("銀行コード：{0}　支店コード:{1}", xrow.BCD_Code, xrow.BCD_CodeShiten);
 
                 if (AppMsgBox.Show(this, AppMsgBoxIndex.Delete, str) == System.Windows.Forms.DialogResult.Yes &&
@@ -290,6 +297,40 @@ namespace App
                     AppGlobal.InitBankCodeMg();
                 }
             }
+        }
+
+        /// <summary>
+        /// 銀行コードと支店コードの組が、基本情報の銀行・会費・会員の口座のどれかで使われていれば true。
+        /// </summary>
+        /// <remarks>
+        /// 銀行コードは ID でなくコードの値で参照されるので、<see cref="AppDb.CheckUsedOtherTable"/> では調べられない。
+        /// メモリー上のテーブルではなく、データベースを直接調べる。
+        /// </remarks>
+        bool isUsedBankCode(int code, int shiten)
+        {
+            //¶ 2026/12/07 CC 追加
+            // テーブル名、銀行コードの項目、支店コードの項目
+            string[][] targets =
+            {
+                new string[] { TableProp.t_bank,  t_bank.FBNK_Code,          t_bank.FBNK_CodeShiten },
+                new string[] { TableProp.t_kaihi, t_kaihi.FKaihi_BankCode,   t_kaihi.FKaihi_BankCodeShiten },
+                new string[] { TableProp.t_kaiin, t_kaiin.FKaiin_BankCode1,  t_kaiin.FKaiin_BankShitenCode1 },
+                new string[] { TableProp.t_kaiin, t_kaiin.FKaiin_BankCode2,  t_kaiin.FKaiin_BankShitenCode2 },
+                new string[] { TableProp.t_kaiin, t_kaiin.FKaiin_BankCode3,  t_kaiin.FKaiin_BankShitenCode3 },
+            };
+
+            foreach (string[] target in targets)
+            {
+                DataTable dt = AppGlobal.DB.FillQuery(
+                    $"SELECT TOP 1 {target[1]} FROM {target[0]} WHERE {target[1]} = {code} AND {target[2]} = {shiten}");
+
+                if (dt != null && dt.Rows.Count > 0)
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
 
         void formClose()

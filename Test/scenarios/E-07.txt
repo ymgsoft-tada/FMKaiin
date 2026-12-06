@@ -1,0 +1,117 @@
+# E-07 編集画面（F8）。行の追加・削除・金額の変更・登録で親の合計が変わる。変更後のキャンセルで確認が出る
+#
+# 期待値の根拠（架空データの 12 月度。会員 1 は 4 行 25,650 円）
+#   一覧は会員コード順なので、行 0 は会員 1（コード 10001）。編集画面の行は、会費の登録順
+#   （日医 10,500 → 県医 8,650 → 市医 4,500 → 内科医会 2,000 の順だと見ている。先頭で iCost の値を確かめて、順が違えば、そこで NG になる）
+#   編集画面の合計 iTotalCost は、金額を入れるたびに計算し直す
+#   手順と合計の動き
+#     開いた直後 25,650（4 行）→ 行 0 を 11,000 に変更 26,150 → 行を追加して 3,000 円 29,150（5 行）
+#     → 行 1（8,650 円）を削除 20,500（4 行）→ F11 で登録
+#   登録後の親画面: 合計 173,550 - 25,650 + 20,500 = 168,400、人数 7
+#   DB: 会員 1 の行は 4 行、合計 20,500。11,000 円と 3,000 円の行が 1 件ずつあり、8,650 円の行は無い
+#   追加した行は、参加医会の 1 番目（会員の会費を会費コード順に並べた先頭 = 日医、ID_Kaihi = 1）を選ぶ。支払方法は会員の設定（1）を引き継ぐ
+#   キャンセル: 変更が無ければ確認なしで閉じる。変更があれば、CancelClose の確認が出る（いいえ = 編集を続ける、はい = 破棄して閉じる）
+# 自信がない点
+#   iKaihi への set index:0 で、追加した行の ID_Kaihi が入るか（STableComboBox の SelectedIndex 経由。ID_Kaihi = 1 の件数で確かめる）
+#   追加した行が、行の最後（index 4）になること
+#db demo
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+click btnHikiotoshi
+wait FormHikiotoshi2
+set iDateYM 2026/12/01
+wait FormHikiotoshi2
+key F5
+msgbox Yes 引落データを作成します
+msgbox OK 引落データを作成しました
+wait FormHikiotoshi2
+expect-value dvGrid.Count 7
+expect-value iTotalCost.Value 173550
+
+# 変更せずに開いて、閉じる（確認は出ない）
+select-row grid 0
+key F8
+wait FormHikiotoshi2_DlgEntry
+expect-text iKaiin 10001 見本　太郎
+expect-value dvHiki.Count 4
+expect-value iTotalCost.Value 25650
+select-row grid 0
+expect-value iCost.Value 10500
+capture entry
+key F12
+wait FormHikiotoshi2
+expect-value iTotalCost.Value 173550
+
+# 金額を変えて、キャンセル。確認で「いいえ」なら編集を続ける
+select-row grid 0
+key F8
+wait FormHikiotoshi2_DlgEntry
+select-row grid 0
+set iCost 20000
+expect-value iTotalCost.Value 35150
+key F12
+msgbox No 破棄
+wait FormHikiotoshi2_DlgEntry
+expect-value iCost.Value 20000
+expect-value iTotalCost.Value 35150
+# 確認で「はい」なら破棄して閉じる。DB も親画面も変わらない
+key F12
+msgbox Yes 破棄
+wait FormHikiotoshi2
+expect-value iTotalCost.Value 173550
+expect-sql 0 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_Cost = 20000
+expect-sql 25650 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE ID_Kaiin = 1
+
+# 変更して、登録する
+select-row grid 0
+key F8
+wait FormHikiotoshi2_DlgEntry
+select-row grid 0
+expect-value iCost.Value 10500
+set iCost 11000
+expect-value iTotalCost.Value 26150
+# 行の追加。参加医会が空のままでは登録できない（画面が閉じない）
+key F2
+expect-value dvHiki.Count 5
+key F11
+wait FormHikiotoshi2_DlgEntry
+expect-value dvHiki.Count 5
+set iKaihi index:0
+set iCost 3000
+expect-value dvHiki.Count 5
+expect-value iTotalCost.Value 29150
+# 行の削除。確認で「いいえ」なら消えない
+select-row grid 1
+expect-value iCost.Value 8650
+# 入力欄にフォーカスがある状態で消す（2026/12/04 に直した不具合の再発を見るため。一覧を入力状態にしてから、金額欄へフォーカスを移す）
+call sgrid.SelectInput
+set iCost 8650
+key F4
+msgbox No 選択中の行を削除
+expect-value dvHiki.Count 5
+expect-value iTotalCost.Value 29150
+key F4
+msgbox Yes 選択中の行を削除
+expect-value dvHiki.Count 4
+expect-value iTotalCost.Value 20500
+capture edited
+key F11
+wait FormHikiotoshi2
+
+# 親画面の合計に反映される
+expect-value dvGrid.Count 7
+expect-value iTotalCount.Value 7
+expect-value iTotalCost.Value 168400
+expect-sql 4 SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaiin = 1
+expect-sql 20500 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE ID_Kaiin = 1
+expect-sql 1 SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaiin = 1 AND Hiki_Cost = 11000
+expect-sql 1 SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaiin = 1 AND Hiki_Cost = 3000 AND ID_Kaihi = 1 AND Hiki_Shiharai = 1
+expect-sql 0 SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaiin = 1 AND Hiki_Cost = 8650
+# 他の会員は変わらない
+expect-sql 21 SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaiin <> 1
+expect-sql 147900 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE ID_Kaiin <> 1
+show-table dvGrid
+
+key F12
+wait FormMain2

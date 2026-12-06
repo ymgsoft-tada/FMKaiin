@@ -1,0 +1,74 @@
+# B-06 削除（F4）: 「いいえ」で残り、「はい」で消える。他のテーブルで使用中の会員は消せない
+#
+# 期待値の根拠（FormKaiin2.rowDelete）
+#   最初に、会員 ID が、会員・診療科目・学会・参加医会（会員の会費）・異動情報 以外の、読み込んだテーブルにあるか調べる（AppDb.CheckUsedOtherTable）
+#   あれば、メッセージ「既に他のデータで使用されているため、削除する事ができません。」（OK のみ）を出して、何もしない
+#   なければ、「選択中の行を削除しますか？」→ いいえ: 何も変わらない / はい: 会員の診療科目・学会・会費・異動情報・会員の行を消して、DB を更新する
+#   使用中にする方法: sql で、会員 3 の会費調整（t_kaiin_chosei。ID_Kaiin 列がある）を 1 行足す（ログインの前。アプリはログインで全テーブルを読む）
+# 架空データの一覧（初期 7 件。退会の会員 8 を除く）の行: 0 = 会員 1 … 6 = 会員 7
+#   会員 7（鵠沼　誠）: 会費 4 行（日医・県医・市医・内科医会）、診療科目 1 行、異動情報なし
+#   会員 2（見本　花子）: 会費 3 行、診療科目 1 行、異動情報 1 行
+#   会員全体: 会費 28 行（8 人 × 3 + 内科医会 4）、診療科目 8 行、異動情報 1 行
+#   → 会員 7 を消すと、会員 7 / 会費 24 / 診療科目 7。続けて会員 2 を消すと、会員 6 / 会費 21 / 診療科目 6 / 異動情報 0
+# 自信がない点
+#   使用中のとき、F4 の前の「選択中の行を削除しますか？」は出ない作り（コードの順）。出るなら NG になる
+#   削除後の一覧の選択行の位置は決まらない（B-20 で show-value）
+#db demo
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Shiharai, LastUpdate) VALUES (3, 1, #2026/12/01#, 500, 1, #2026/12/04#)
+login 1 mihon
+wait FormMain2
+click btnKaiin
+wait FormKaiin2
+expect-value dvKaiin.Count 7
+expect-sql 8 SELECT COUNT(*) FROM t_kaiin
+expect-sql 28 SELECT COUNT(*) FROM t_kaiin_kaihi
+expect-sql 8 SELECT COUNT(*) FROM t_kaiin_shinryoka
+
+# 使用中（会員 3。行 2）は消せない
+select-row grid 2
+key F4
+msgbox OK 既に他のデータで使用されているため、削除する事ができません。
+wait FormKaiin2
+expect-sql 8 SELECT COUNT(*) FROM t_kaiin
+expect-value dvKaiin.Count 7
+expect-table-contains dvKaiin 藤沢　一郎
+
+# 会員 7（行 6）: いいえ → 残る
+select-row grid 6
+key F4
+msgbox No 選択中の行を削除しますか？
+expect-value dvKaiin.Count 7
+expect-sql 8 SELECT COUNT(*) FROM t_kaiin
+expect-sql 4 SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = 7
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin_shinryoka WHERE ID_Kaiin = 7
+
+# はい → 会員と、会員に紐づく行が消える
+key F4
+msgbox Yes 選択中の行を削除しますか？
+expect-value dvKaiin.Count 6
+expect-table-lacks dvKaiin 鵠沼　誠
+expect-sql 7 SELECT COUNT(*) FROM t_kaiin
+expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 7
+expect-sql 0 SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = 7
+expect-sql 24 SELECT COUNT(*) FROM t_kaiin_kaihi
+expect-sql 0 SELECT COUNT(*) FROM t_kaiin_shinryoka WHERE ID_Kaiin = 7
+expect-sql 7 SELECT COUNT(*) FROM t_kaiin_shinryoka
+# ほかの会員は変わらない
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 6 AND Kaiin_Name = '片瀬　陽子'
+
+# 異動情報のある会員 2（行 1）を消す
+select-row grid 1
+key F4
+msgbox Yes 選択中の行を削除しますか？
+expect-value dvKaiin.Count 5
+expect-table-lacks dvKaiin 見本　花子
+expect-sql 6 SELECT COUNT(*) FROM t_kaiin
+expect-sql 0 SELECT COUNT(*) FROM t_kaiin_ido
+expect-sql 21 SELECT COUNT(*) FROM t_kaiin_kaihi
+expect-sql 6 SELECT COUNT(*) FROM t_kaiin_shinryoka
+# 退会の会員 8 は、もともと一覧に出ていないので、そのまま残る
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 8
+capture list
+
+key F12
+wait FormMain2

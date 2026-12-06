@@ -1,0 +1,78 @@
+# B-16 在籍期間表示（F10）: 再入会した会員の期間が複数行で出る
+#
+# 手順: 退会者を含めて、退会の会員 8（辻堂　修。入会 1982/04/01、退会 2025/03/31）を再入会（F6）で登録する（B-08 と同じ操作）→ 新しい会員 9（コード 10009）
+# 期待値の根拠（FormKaiin2_DlgHistory、AppKaiin）
+#   在籍期間の一覧は、選んだ会員の「過去の入会情報」（同じ ID_KaiinGroup で、それより前に登録された会員）+ 選んだ会員自身（最新）。入会年月日の順
+#   各行: 「入会年月日 ～ 退会年月日（なければ今日）（n年nヶ月）」。在籍月数は、退会日の当日を含めて数える
+#     会員 8: 1982/04/01 ～ 2025/03/31 → 2025/04/01 までの月数 = (2025 - 1982) × 12 = 516 か月 → 「（43年0ヶ月）」
+#   上の欄: 氏名、医籍登録番号、合計（過去の期間 + 最新。退会日がある過去の分だけを足す）
+#   再入会していない会員（会員 1）は 1 行（本人だけ）
+#   一覧の列: No（1 から）、会員コード、期間
+# 実行日で変わるもの
+#   新しい会員 9 の期間（入会 2026/04/01 ～ 今日）と、合計は、実行する日で決まるので、show-value と show-table で出すだけ
+# 自信がない点
+#   過去の入会情報が、ID_KaiinGroup が同じ会員（ID の小さいほう）であること（AppKaiin の初期化。DbView の並び順に依る）
+#   「期間」の列が切れないこと（見た目。capture で目視）
+#db demo
+login 1 mihon
+wait FormMain2
+click btnKaiin
+wait FormKaiin2
+
+# 再入会していない会員 1: 1 行
+select-row grid 0
+key F10
+wait FormKaiin2_DlgHistory
+expect-title 会員情報：在籍期間
+expect-text iKaiin 見本　太郎
+expect-text iIsekiNo 300001
+expect-value dvGrid.Count 1
+expect-table-contains dvGrid 10001
+key F12
+wait FormKaiin2
+
+# 退会者を含めて、会員 8 を再入会
+set chkUnUsed checked:true
+expect-value dvKaiin.Count 8
+select-row grid 7
+key F6
+wait FormKaiin2_DlgEntry
+expect-text iName 辻堂　修
+set iNyukaiDate 2026/04/01
+key F11
+wait FormKaiin2
+expect-sql 9 SELECT COUNT(*) FROM t_kaiin
+expect-sql 8 SELECT ID_KaiinGroup FROM t_kaiin WHERE ID_Kaiin = 9
+expect-sql 3 SELECT Kaiin_TypeZaiseki FROM t_kaiin WHERE ID_Kaiin = 8
+expect-value dvKaiin.Count 9
+
+# 追加した会員（再入会）の在籍期間: 2 行
+select-row grid 8
+key F10
+wait FormKaiin2_DlgHistory
+expect-text iKaiin 辻堂　修
+expect-text iIsekiNo 300008
+expect-value dvGrid.Count 2
+expect-table-contains dvGrid 10008
+expect-table-contains dvGrid 10009
+expect-table-contains dvGrid （43年0ヶ月）
+show-table dvGrid
+show-value iTotal.Text
+capture history
+key F12
+wait FormKaiin2
+
+# 退会した元の会員 8 の在籍期間: 過去の入会情報は無い（先に登録された同じグループの会員はいない）ので 1 行
+select-row grid 7
+key F10
+wait FormKaiin2_DlgHistory
+expect-value dvGrid.Count 1
+expect-table-contains dvGrid 10008
+expect-table-contains dvGrid （43年0ヶ月）
+# 合計は、本人の 516 か月だけ（表示は先頭に空白が付く作りで、シナリオでは先頭の空白を書けないので show-value）
+show-value iTotal.Text
+key F12
+wait FormKaiin2
+
+key F12
+wait FormMain2

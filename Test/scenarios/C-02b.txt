@@ -1,0 +1,77 @@
+# C-02b 銀行情報: 基本情報の「振込元銀行」で使っている銀行は削除できない。使うのをやめると、削除できる
+#
+# 期待値の根拠（コードを読んだ結果）
+#   FormMasterBasic2_Bank.rowDelete は、AppDb.CheckUsedOtherTable(t_bank, ID_Bank, 銀行の ID, t_bank) で、読み込み済みの他のテーブルのうち、ID_Bank 列を持つもの（t_basic だけ）に、その ID があるかを調べる
+#     あれば「既に他のデータで使用されているため、削除する事ができません。」（OK のみ）。無ければ「…を削除しますか？」
+#   → 基本情報の振込元銀行（t_basic.ID_Bank）が指している銀行は削除できない。別の銀行に変えて登録した後は、元の銀行を削除できる
+#   銀行を追加（138 / 611 を ID 2 で追加）する。基本情報の iBank（銀行コード順）は、index:0 = 138（ID 2）、index:1 = 2304（ID 1）
+#   一覧は開くたびに BNK_Code 順に読み直す（GetReFillTable ... ORDER BY BNK_Code）。開き直した後の行は、0 = 138（ID 2）、1 = 2304（ID 1）
+# 自信がない点
+#   基本情報の iBank の index と銀行の対応（銀行コード順）
+#   銀行情報の画面から戻ったときに、iBank の選択が行の値で選び直されること（FetchByControl）
+#db demo
+login 1 mihon
+wait FormMain2
+click navMaster
+click btnMasterBasic
+wait FormMasterBasic2
+expect-value iBank.SelectedValue 1
+
+# 銀行を 1 つ追加する
+key F5
+wait FormMasterBasic2_Bank
+key F2
+wait FormMasterBasic2_Bank_DlgEntry
+set iBankCode 138
+set iShitenCode 611
+set iKozaNo 1000001
+set iCodeCompany 1111111111
+key F11
+wait FormMasterBasic2_Bank
+expect-sql 2 SELECT COUNT(*) FROM t_bank
+expect-sql 2 SELECT ID_Bank FROM t_bank WHERE BNK_Code = 138
+key F12
+wait FormMasterBasic2
+# 一覧から戻っても、基本情報の振込元銀行は、元のまま
+expect-value iBank.SelectedValue 1
+
+# 振込元銀行を、追加した銀行（ID 2）に変えて登録する
+set iBank index:0
+expect-value iBank.SelectedValue 2
+key F11
+wait FormMain2
+expect-sql 2 SELECT ID_Bank FROM t_basic
+
+# 開き直す。いま使っている銀行（138。行 0）は削除できない。使うのをやめた 2304（行 1）は削除できる
+click navMaster
+click btnMasterBasic
+wait FormMasterBasic2
+expect-value iBank.SelectedValue 2
+key F5
+wait FormMasterBasic2_Bank
+expect-value dvBank.Count 2
+select-row grid 0
+key F4
+msgbox OK 既に他のデータで使用されているため、削除する事ができません。
+wait FormMasterBasic2_Bank
+expect-sql 2 SELECT COUNT(*) FROM t_bank
+select-row grid 1
+key F4
+msgbox Yes を削除しますか？
+wait FormMasterBasic2_Bank
+expect-value dvBank.Count 1
+expect-sql 1 SELECT COUNT(*) FROM t_bank
+expect-sql 0 SELECT COUNT(*) FROM t_bank WHERE ID_Bank = 1
+expect-sql 1 SELECT COUNT(*) FROM t_bank WHERE ID_Bank = 2
+
+# 最後の 1 行（基本情報が使っている）は、もう削除できない
+select-row grid 0
+key F4
+msgbox OK 既に他のデータで使用されているため、削除する事ができません。
+wait FormMasterBasic2_Bank
+expect-sql 1 SELECT COUNT(*) FROM t_bank
+
+key F12
+wait FormMasterBasic2
+key F12
+wait FormMain2

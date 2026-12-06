@@ -1,0 +1,96 @@
+# C-07b 医療機関マスタ: 削除。会員が所属している医療機関は削除できない。所属する会員がいなければ、いいえで残り、はいで消える（診療科目も一緒に消える）
+#
+# 期待値の根拠（FormMasterIryoKikan2.rowDelete）
+#   AppDb.CheckUsedOtherTable(t_iryokikan, ID_Iryokikan, 医療機関の ID, t_iryokikan, t_iryokikan_shinryoka) は、医療機関と医療機関の診療科目以外の、読み込み済みのテーブルのうち、ID_Iryokikan 列を持つもの（t_kaiin）に、その ID があるかを調べる
+#     あれば「既に他のデータで使用されているため、削除する事ができません。」（OK のみ）。無ければ「{コード} : {施設正式名}を削除しますか？」（はい / いいえ）
+#   架空データ: 会員 1・2 = 医療機関 1、会員 3・4・5 = 医療機関 2、会員 6・7・8 = 医療機関 3（退会した会員 8 も数える。t_kaiin は退会者を含む）。診療科目は 医療機関 1 = 2 行、医療機関 2 = 3 行、医療機関 3 = なし（計 5 行）
+#   sql で、会員 6・7・8 の所属を医療機関 1 に変えておく（t_kaiin はログインのときに読み込むので、ログインの前に変える）→ 医療機関 1（会員 5 人）・2（会員 3 人）は使用中、医療機関 3 は、だれも使っていない
+#   → 医療機関 1・2 は削除できない（診療科目があっても、使用中の判定は t_kaiin だけを見る）。医療機関 3 は削除できる
+#   新しい医療機関（20004。診療科目 2 行）を追加すると、会員が所属していないので、削除できる。削除すると、診療科目の行（t_iryokikan_shinryoka）も消える
+#   一覧は IRK_Code 順（行 0 = 20001、行 1 = 20002、行 2 = 20003）。追加した 20004 は、コード欄で絞り込んで選ぶ
+# 自信がない点
+#   使用中の判定が、t_kaiin.ID_Iryokikan だけで足りること（他のテーブルに ID_Iryokikan 列は無い）
+#   削除の確認の本文「20004 : 検証クリニック」の IRK_Code_Null の表示（コードが 5 桁の数字）
+#   診療科目の一覧の追加・削除の書き戻し（B-10 と同じ手順）
+#db demo
+sql UPDATE t_kaiin SET ID_Iryokikan = 1 WHERE ID_Kaiin IN (6, 7, 8)
+login 1 mihon
+wait FormMain2
+click navMaster
+click btnMasterIryoKikan
+wait FormMasterIryoKikan2
+expect-value dvKikan.Count 3
+expect-sql 5 SELECT COUNT(*) FROM t_kaiin WHERE ID_Iryokikan = 1
+
+# 会員が所属している医療機関 1（診療科目あり）・2（診療科目あり）は削除できない
+select-row grid 0
+key F4
+msgbox OK 既に他のデータで使用されているため、削除する事ができません。
+wait FormMasterIryoKikan2
+select-row grid 1
+key F4
+msgbox OK 既に他のデータで使用されているため、削除する事ができません。
+wait FormMasterIryoKikan2
+expect-value dvKikan.Count 3
+expect-sql 3 SELECT COUNT(*) FROM t_iryokikan
+expect-sql 5 SELECT COUNT(*) FROM t_iryokikan_shinryoka
+
+# 医療機関 3（会員を医療機関 1 へ移してある。診療科目なし）は、削除できる。いいえ → 残る
+expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE ID_Iryokikan = 3
+select-row grid 2
+key F4
+msgbox No 20003 : 湘南みほん小児科医院を削除しますか？
+wait FormMasterIryoKikan2
+expect-value dvKikan.Count 3
+expect-sql 3 SELECT COUNT(*) FROM t_iryokikan
+# 新しい医療機関 20004（診療科目 2 行）を追加する
+key F2
+wait FormMasterIryoKikan2_DlgEntry
+set iShisetsuName 削除検証
+click btnKamokuAdd
+set iHyoboKamoku index:0
+set iShinryoKamokuChk checked:true
+click btnKamokuAdd
+set iHyoboKamoku index:3
+set iShinryoKamokuChk checked:true
+expect-value dvIryokikanShinryo.Count 2
+key F11
+wait FormMasterIryoKikan2
+expect-value dvKikan.Count 4
+expect-sql 4 SELECT COUNT(*) FROM t_iryokikan
+expect-sql 7 SELECT COUNT(*) FROM t_iryokikan_shinryoka
+expect-sql 2 SELECT COUNT(*) FROM t_iryokikan_shinryoka WHERE ID_Iryokikan = 4
+
+# 追加した 20004 は、会員がいないので、削除できる（診療科目も消える）。いいえ → 残る、はい → 消える
+set iCodeIryo 20004
+select-row grid 0
+key F4
+msgbox No 20004 : 削除検証を削除しますか？
+wait FormMasterIryoKikan2
+expect-sql 4 SELECT COUNT(*) FROM t_iryokikan
+expect-sql 2 SELECT COUNT(*) FROM t_iryokikan_shinryoka WHERE ID_Iryokikan = 4
+key F4
+msgbox Yes 20004 : 削除検証を削除しますか？
+wait FormMasterIryoKikan2
+expect-sql 3 SELECT COUNT(*) FROM t_iryokikan
+expect-sql 0 SELECT COUNT(*) FROM t_iryokikan WHERE ID_Iryokikan = 4
+expect-sql 0 SELECT COUNT(*) FROM t_iryokikan_shinryoka WHERE ID_Iryokikan = 4
+expect-sql 5 SELECT COUNT(*) FROM t_iryokikan_shinryoka
+expect-value dvKikan.Count 0
+click btnClear
+expect-value dvKikan.Count 3
+
+# 医療機関 3 を、はい で削除する（会員を移してあるので、使用中ではない）
+select-row grid 2
+key F4
+msgbox Yes 20003 : 湘南みほん小児科医院を削除しますか？
+wait FormMasterIryoKikan2
+expect-value dvKikan.Count 2
+expect-sql 2 SELECT COUNT(*) FROM t_iryokikan
+expect-sql 0 SELECT COUNT(*) FROM t_iryokikan WHERE ID_Iryokikan = 3
+# 医療機関 1・2 は残っている（診療科目も）
+expect-sql 5 SELECT COUNT(*) FROM t_iryokikan_shinryoka
+expect-sql 2 SELECT COUNT(*) FROM t_iryokikan WHERE ID_Iryokikan IN (1, 2)
+
+key F12
+wait FormMain2

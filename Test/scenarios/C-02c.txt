@@ -1,0 +1,108 @@
+# C-02c 銀行コード選択（FormSelectorBankCode2）: 検索（銀行・支店）、検索クリア（F2）、選択実行（F11）、キャンセル（F12）。銀行情報の入力画面（F5）から開く
+#
+# 期待値の根拠
+#   一覧は、銀行コード・支店コードのマスター（t_bank_code。テンプレートは 29,782 行）。検索欄は、数字だけならコードが一致する行、それ以外は名称・フリガナの部分一致（AppBankCodeFilter）
+#     銀行 138（横浜銀行）は 203 行。138 / 611（藤沢）は 1 行。支店の名称「藤沢」は、銀行 138 では 611 藤沢・618 藤沢中央の 2 行。銀行 9999 は無い（max は 9900）
+#   開くとき、入力画面の銀行コード・支店コードの行を指している（FormSelectorBankCode2.FormFrame_Shown）。そのまま選択実行（F11）すれば、同じ銀行・支店が入る
+#   検索クリア（F2）: 両方の検索欄を空にして、全行を出し、銀行の検索欄へフォーカスを移す
+#   選択実行（F11）は、一覧が 0 行のときは何もしない（execClose）。キャンセル（F12）は、入力画面の値を変えない
+#   選択した行の 銀行コード・支店コードが入力画面に入り、銀行名・支店名（BCD_FullName / BCD_NameShiten）を表示する
+# 自信がない点
+#   名称検索の件数（「横浜」の件数は show-value のみ。DB の LIKE では 345 行）。「藤沢」2 行は CreateLikeKanaString の展開次第
+#   開いたときに、現在の行を指していること（FindRow → SetRow）。違えば、最初の「そのまま F11」で 2304 / 1 が 1 / 1 に変わって NG になる
+#   select-row grid 1 が、一覧の現在行（dvBC.CurrentRow）を動かすこと
+#db demo
+login 1 mihon
+wait FormMain2
+click navMaster
+click btnMasterBasic
+wait FormMasterBasic2
+key F5
+wait FormMasterBasic2_Bank
+select-row grid 0
+key F3
+wait FormMasterBasic2_Bank_DlgEntry
+expect-text iBankCode 2304
+expect-text iShitenCode 1
+
+# 1 そのまま選択実行 → 同じ銀行・支店のまま
+key F5
+wait FormSelectorBankCode2
+expect-title 銀行コード選択
+expect-value-sql dvBC.Count SELECT COUNT(*) FROM t_bank_code
+key F11
+wait FormMasterBasic2_Bank_DlgEntry
+expect-text iBankCode 2304
+expect-text iShitenCode 1
+expect-text iNameBank 神奈川県医師信用組合
+expect-text iNameShiten 本店
+
+# 2 検索: 銀行コード → 銀行コード + 支店コード
+key F5
+wait FormSelectorBankCode2
+set iBank 138
+expect-value dvBC.Count 203
+set iShiten 611
+expect-value dvBC.Count 1
+expect-table-contains dvBC 藤沢
+expect-table-lacks dvBC 本店営業部
+capture search
+
+# 3 検索クリア（F2）: 全行に戻り、銀行の欄へフォーカスが移る
+key F2
+expect-text iBank
+expect-text iShiten
+expect-value-sql dvBC.Count SELECT COUNT(*) FROM t_bank_code
+expect-value ActiveControl.Name iBank
+
+# 4 名称で検索（銀行名）→ 支店コードだけで検索
+set iBank 横浜
+expect-table-contains dvBC 横浜銀行
+show-value dvBC.Count
+key F2
+set iShiten 611
+expect-value-sql dvBC.Count SELECT COUNT(*) FROM t_bank_code WHERE BCD_CodeShiten = 611
+key F2
+
+# 5 銀行 138 の支店を名称で検索 → 藤沢中央（2 行目）を選んで選択実行
+set iBank 138
+set iShiten 藤沢
+expect-value dvBC.Count 2
+expect-table-contains dvBC 藤沢中央
+select-row grid 1
+key F11
+wait FormMasterBasic2_Bank_DlgEntry
+expect-text iBankCode 138
+expect-text iShitenCode 618
+expect-text iNameBank 横浜銀行
+expect-text iNameShiten 藤沢中央
+
+# 6 一致する行が無いとき、選択実行しても閉じない。検索クリアで全行に戻せる
+key F5
+wait FormSelectorBankCode2
+set iBank 9999
+expect-value dvBC.Count 0
+key F11
+wait FormSelectorBankCode2
+expect-value dvBC.Count 0
+key F2
+expect-value-sql dvBC.Count SELECT COUNT(*) FROM t_bank_code
+
+# 7 キャンセル（F12）: 入力画面の値は変わらない
+set iBank 5
+key F12
+wait FormMasterBasic2_Bank_DlgEntry
+expect-text iBankCode 138
+expect-text iShitenCode 618
+expect-text iNameShiten 藤沢中央
+
+# 登録すると、選んだ銀行・支店が DB に入る（口座番号などは元のまま）
+key F11
+wait FormMasterBasic2_Bank
+expect-sql 1 SELECT COUNT(*) FROM t_bank WHERE ID_Bank = 1 AND BNK_Code = 138 AND BNK_CodeShiten = 618 AND BNK_KozaNo = '0018465'
+expect-sql 1 SELECT COUNT(*) FROM t_bank
+
+key F12
+wait FormMasterBasic2
+key F12
+wait FormMain2

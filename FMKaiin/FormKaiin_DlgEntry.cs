@@ -2282,6 +2282,9 @@ namespace App
 			funcKeys.On(FuncKaiin_DlgEntry.Save, saveClose);
 			funcKeys.On(FuncKaiin_DlgEntry.Cancel, closeCancel);
 
+			//¶ 2026/12/04 CC F9（銀行選択）は、新しい画面（FormKaiin2_DlgEntry）だけの機能。定義を共有しているのでボタンが作られるが、この画面では表示しない
+			funcKeys.SetVisible(FuncKaiin_DlgEntry.SelectBank.Key, false);
+
 //			bool enabled = false;
 
 			//if (AppGlobal.LoginUser.AvailableMyno == true)

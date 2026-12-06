@@ -1,0 +1,59 @@
+# E-16 個別再作成（F6）: 退会した会員は再作成しない。行も消さない（2026/12/05 に変更）
+#   それまでは、行が消えるだけで「…の引落データを再作成しました。」と表示されていた
+#
+# 引落データを作った後で、会員 3（一覧の 3 行目）を退会にする → 個別再作成 →
+#   「10003：藤沢　一郎は退会しているため、引落データを再作成できません。」と出て、会員 3 の 3 行は残る（全体は 25 行のまま）
+# 在籍の会員（会員 1）の個別再作成は、これまでどおりできる
+#db demo
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+click btnHikiotoshi
+wait FormHikiotoshi2
+key F5
+msgbox Yes
+msgbox OK
+wait FormHikiotoshi2
+key F12
+wait FormMain2
+
+# 会員 3 を退会にする（在籍区分のコンボの 3 番目）
+click navKaiin
+click btnKaiin
+wait FormKaiin2
+select-row grid 2
+key F3
+wait FormKaiin2_DlgEntry
+set iZaiseki index:2
+expect-text iZaiseki 退会
+key F11
+wait FormKaiin2
+expect-sql 3 SELECT Kaiin_TypeZaiseki FROM t_kaiin WHERE ID_Kaiin = 3
+key F12
+wait FormMain2
+
+click navHikiotoshi
+click btnHikiotoshi
+wait FormHikiotoshi2
+expect-value dvGrid.Count 7
+select-row grid 2
+key F6
+msgbox OK 10003：藤沢　一郎は退会しているため、引落データを再作成できません。
+wait FormHikiotoshi2
+expect-sql 3 SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaiin = 3
+expect-sql 25 SELECT COUNT(*) FROM t_hikiotoshi
+expect-value dvGrid.Count 7
+
+# 在籍の会員は、再作成できる
+select-row grid 0
+key F6
+msgbox Yes
+msgbox OK 10001：見本　太郎の引落データを再作成しました。
+wait FormHikiotoshi2
+expect-sql 4 SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaiin = 1
+expect-sql 25 SELECT COUNT(*) FROM t_hikiotoshi
+# 最終更新の時刻は 24 時間制（午後に実行したときに、13 以上の時が出る。表示するだけ）
+show-value lblCreateDate.Text
+
+key F12
+wait FormMain2

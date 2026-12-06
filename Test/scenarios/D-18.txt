@@ -1,0 +1,71 @@
+# D-18 MAMIS データ取込: 取込後に、会員データ（メニューの btnKaiin → FormKaiin2）を開くと、変更が出ている
+#
+# 準備（sql）: 会員 3 の医籍登録番号を 0（未登録）にする（取込で入る。一覧の「医籍登録番号」の列に出る）
+# 取込元: Test/data/mamis/d18.csv（3 行）
+#   会員 3: 氏名・性別・生年月日で照合され、医籍登録番号 300003 が入る（1 項目）
+#   会員 1: 所属施設がサンプル総合病院（医療機関 ID 2）に変わる、メールアドレスが taro.d18@example.jp に変わる（2 項目）
+#   会員 2: 診療科（担当）に循環器内科（コード 3）が加わる（1 項目。登録は消化器内科だけ）
+# 期待値の根拠
+#   FormKaiin2: dvKaiin は、画面を開くたびに DB から読み直す（AppGlobal.DB.GetReFillTable(t_kaiin)）。一覧の列は会員の項目そのまま
+#     （コード・氏名・性別・生年月日・医籍登録番号・在籍区分・会員区分・所属医療機関）。医療機関と診療科は一覧の文字では確かめにくいので SQL で確かめる
+#   取込前に開いた一覧には 300003 が無く、取込後に開いた一覧には 300003 がある
+#   確認画面の集計: CSV 3 名、取込できる 3 名、変更なし 0 名、取込できない 0 名。履歴は会員 3 名・項目 4
+#   会員は 8 人のまま。一覧（dvKaiin）は、初期状態では退会（会員 8）を除くので 7 件（2026/12/04 に、実行して直した）
+#db demo
+sql UPDATE t_kaiin SET Kaiin_IsekiTorokuNo = 0 WHERE ID_Kaiin = 3
+login 1 mihon
+wait FormMain2
+
+# 取込前の会員データ: 会員 3 の医籍登録番号が一覧に無い
+click btnKaiin
+wait FormKaiin2
+expect-value dvKaiin.Count 7
+expect-table-lacks dvKaiin 300003
+expect-table-contains dvKaiin 300001
+key F12
+wait FormMain2
+
+# 取込
+click btnMamisImport
+wait FormMamisImport2
+set iFile data\mamis\d18.csv
+key F11
+wait FormMamisImport2_DlgConfirm
+expect-text lblSummary CSVの会員数：3名　／　取込できる：3名　／　変更なし：0名　／　取込できない：0名
+expect-table-contains dvHead 取込可（氏名等で照合）
+select-row gridHead 0
+expect-value dvDetail.Count 1
+expect-table-contains dvDetail 医籍登録番号
+select-row gridHead 1
+expect-value dvDetail.Count 2
+expect-table-contains dvDetail サンプル総合病院
+expect-table-contains dvDetail taro.d18@example.jp
+select-row gridHead 2
+expect-value dvDetail.Count 1
+expect-table-contains dvDetail 診療科目（担当）
+key F11
+msgbox Yes 3名の会員情報をMAMISのデータで更新します。
+wait FormMamisImport2_DlgLog
+expect-sql 1 SELECT COUNT(*) FROM t_mamis_log WHERE MLG_CntKaiin = 3 AND MLG_CntItem = 4
+key F12
+wait FormMamisImport2
+key F12
+wait FormMain2
+
+# 取込後の会員データ: 変更が出ている
+click btnKaiin
+wait FormKaiin2
+expect-value dvKaiin.Count 7
+expect-table-contains dvKaiin 300003
+expect-table-contains dvKaiin 見本　太郎
+expect-table-contains dvKaiin taro.d18@example.jp
+show-table dvKaiin
+capture kaiin
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 3 AND Kaiin_IsekiTorokuNo = 300003
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 1 AND ID_Iryokikan = 2 AND Kaiin_Mail1 = 'taro.d18@example.jp'
+expect-sql 2 SELECT COUNT(*) FROM t_kaiin_shinryoka WHERE ID_Kaiin = 2
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin_shinryoka WHERE ID_Kaiin = 2 AND ID_Shinryoka = 3
+expect-sql 8 SELECT COUNT(*) FROM t_kaiin
+
+key F12
+wait FormMain2

@@ -1,0 +1,37 @@
+# C-04 担当者マスタ: ログイン中の担当者自身は削除できない
+#
+# 架空データの担当者は、SU（コード 0。一覧には出ない）と、管理者「見本　花子」（コード 1）
+# sql で、もう 1 人（コード 2「検証　三郎」）を足す。一覧は 2 人
+# コード 1 でログインして、自分の行で F4 → 「…は現在ログイン中のため、削除することができません。」
+#db demo
+sql INSERT INTO t_tantosha (CD_Tanto, ID_Tanto, TNT_Name, TNT_Password, TNT_TypeShinryojo, TNT_Auth, TNT_Used, TNT_AvailableMyNo, LastUpdate) VALUES (2, 3, '検証　三郎', 'kensho', 0, 2, True, False, #2026/12/04#)
+login 1 mihon
+wait FormMain2
+click navMaster
+click btnMasterTantosha
+wait FormMasterTantosha2
+expect-value dvTanto.Count 2
+show-table dvTanto
+
+# 自分（コード 1。1 行目）は削除できない
+select-row grid 0
+key F4
+msgbox OK 現在ログイン中のため、削除することができません。
+wait FormMasterTantosha2
+expect-sql 3 SELECT COUNT(*) FROM t_tantosha
+
+# もう 1 人（コード 2）は、確認で「いいえ」なら残り、「はい」なら消える
+select-row grid 1
+key F4
+msgbox No
+wait FormMasterTantosha2
+expect-sql 3 SELECT COUNT(*) FROM t_tantosha
+key F4
+msgbox Yes
+wait FormMasterTantosha2
+expect-sql 2 SELECT COUNT(*) FROM t_tantosha
+expect-sql 0 SELECT COUNT(*) FROM t_tantosha WHERE CD_Tanto = 2
+expect-value dvTanto.Count 1
+
+key F12
+wait FormMain2

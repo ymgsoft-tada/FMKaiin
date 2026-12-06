@@ -1,0 +1,81 @@
+# C-06b 診療科マスタ: 削除。会員の診療科目・医療機関の診療科目が使っている診療科は削除できない。使っていなければ、いいえで残り、はいで消える
+#
+# 期待値の根拠（FormMasterShinryoka2.rowDelete）
+#   AppDb.CheckUsedOtherTable(t_shinryoka, ID_Shinryoka, 診療科の ID, t_shinryoka) は、読み込み済みの他のテーブルのうち、ID_Shinryoka という列を持つもの（t_kaiin_shinryoka・t_iryokikan_shinryoka）に、その ID があるかを調べる
+#     あれば「既に他のデータで使用されているため、削除する事ができません。」（OK のみ）。無ければ「選択中の行を削除しますか？」（はい / いいえ）
+#   架空データの診療科目: 会員の診療科目（t_kaiin_shinryoka）は ID 1・3・4。医療機関の診療科目（t_iryokikan_shinryoka）は ID 1・3・4
+#   → 会員だけが使う診療科（ID 2 呼吸器内科）と、医療機関だけが使う診療科（ID 5 腎臓内科）を、sql で足す
+#       t_kaiin_shinryoka に（会員 1、診療科 2）、t_iryokikan_shinryoka に（医療機関 3、診療科 5、チェック True）
+#   使っていない診療科は ID 6（コード 6 脳神経内科）
+#   コード欄は前方一致なので、「1」「2」「5」「6」で絞り込むと、先頭の行がコード 1・2・5・6 になる（コード順に並んでいる。5 は 5・50・51、6 は 6 だけ）
+#   なお、会員の「主たる診療科」（t_kaiin.ID_Shinryoka_Main）は、列の名前が違うので、使用中の検査の対象にならない。この扱いは C-06c
+# 自信がない点
+#   絞り込んだ一覧の 1 行目が現在行になること
+#db demo
+sql INSERT INTO t_kaiin_shinryoka (ID_Kaiin, ID_Shinryoka, LastUpdate) VALUES (1, 2, #2026/12/05#)
+sql INSERT INTO t_iryokikan_shinryoka (ID_Iryokikan, ID_Shinryoka, Chk_Shinryoka, LastUpdate) VALUES (3, 5, True, #2026/12/05#)
+login 1 mihon
+wait FormMain2
+click navMaster
+click btnMasterShinryoka
+wait FormMasterShinryoka2
+expect-value dvShinryoka.Count 108
+
+# コード 1 内科（会員も医療機関も使っている）
+set iCodeShinryoka 1
+select-row grid 0
+key F4
+msgbox OK 既に他のデータで使用されているため、削除する事ができません。
+wait FormMasterShinryoka2
+expect-sql 108 SELECT COUNT(*) FROM t_shinryoka
+
+# コード 2 呼吸器内科（会員の診療科目だけが使っている）
+set iCodeShinryoka 2
+select-row grid 0
+key F4
+msgbox OK 既に他のデータで使用されているため、削除する事ができません。
+wait FormMasterShinryoka2
+expect-sql 1 SELECT COUNT(*) FROM t_shinryoka WHERE SRK_Code = 2
+
+# コード 5 腎臓内科（医療機関の診療科目だけが使っている）
+set iCodeShinryoka 5
+select-row grid 0
+key F4
+msgbox OK 既に他のデータで使用されているため、削除する事ができません。
+wait FormMasterShinryoka2
+expect-sql 1 SELECT COUNT(*) FROM t_shinryoka WHERE SRK_Code = 5
+expect-sql 108 SELECT COUNT(*) FROM t_shinryoka
+
+# コード 6 脳神経内科（どこも使っていない）: いいえ → 残る、はい → 消える
+set iCodeShinryoka 6
+select-row grid 0
+key F4
+msgbox No 選択中の行を削除しますか？
+wait FormMasterShinryoka2
+expect-sql 108 SELECT COUNT(*) FROM t_shinryoka
+expect-sql 1 SELECT COUNT(*) FROM t_shinryoka WHERE SRK_Code = 6
+key F4
+msgbox Yes 選択中の行を削除しますか？
+wait FormMasterShinryoka2
+expect-sql 107 SELECT COUNT(*) FROM t_shinryoka
+expect-sql 0 SELECT COUNT(*) FROM t_shinryoka WHERE SRK_Code = 6
+# 2026/12/05 実行して直した: コードの検索は前方一致なので、「6」では 60 番台も残る（消す前は 11 件、消した後は 10 件）
+expect-value dvShinryoka.Count 10
+click btnClear
+expect-value dvShinryoka.Count 107
+# ほかの診療科は残っている
+expect-sql 1 SELECT COUNT(*) FROM t_shinryoka WHERE SRK_Code = 5 AND SRK_Name = '腎臓内科'
+expect-sql 1 SELECT COUNT(*) FROM t_shinryoka WHERE SRK_Code = 8 AND SRK_Name = '血液内科'
+
+# 消した診療科のコードは、もう一度、使える（重複にならない）
+key F2
+wait FormMasterShinryoka2_DlgEntry
+set iCode 6
+set iName 脳神経内科（再登録）
+key F11
+wait FormMasterShinryoka2
+expect-sql 108 SELECT COUNT(*) FROM t_shinryoka
+expect-sql 1 SELECT COUNT(*) FROM t_shinryoka WHERE SRK_Code = 6 AND SRK_Name = '脳神経内科（再登録）'
+
+key F12
+wait FormMain2

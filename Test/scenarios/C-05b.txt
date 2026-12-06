@@ -1,0 +1,187 @@
+# C-05b 銀行コードマスタ: 追加（最大桁の 9999 / 999・必須の空欄）、訂正、コード（銀行コード + 支店コード）の重複は登録できない、削除（確認が 2 回）
+#
+# 期待値の根拠
+#   入力の画面 FormMasterBankCode2_DlgEntry: 銀行コード 4 桁・支店コード 3 桁（AppSControlRule の code4・code3）。最大桁の 9999 / 999 は、マスターに無い（銀行コードの最大は 9900）
+#   必須（validateRow）: iBankCode → iShitenCode → iNameBank → iNameShiten → iNameKanaBank → iNameKanaShiten → iFullNameBank の順に、最初の空欄で「空欄にする事はできません。」
+#   重複: 銀行コードの辞書（AppGlobal.BankCodeMg。追加・訂正・削除のたびに作り直す）に、同じ銀行コード・支店コードの行があり、それが編集中の行（ID_Auto）でなければ「重複しています。/ 入力されたコードは既に使用されています。」。エラーの欄は iShitenCode
+#     同じ銀行コードで、支店コードが違えば登録できる。訂正では、自分のコードのままなら通る
+#   削除（rowDelete）: 「銀行コード：{コード}　支店コード:{支店}を削除しますか？」→ はい → 「削除すると元には戻せません。本当によろしいですか？」→ はい、で消える。どちらかが「いいえ」なら消えない
+#     使用中の検査は無い（旧画面 FormMasterBankCode で、検査の行がコメントになっている）。使用中の銀行コードの扱いは C-05c
+#   追加した行は、一覧の末尾に入り、選ばれた状態になる（dvBankCode.SearchRow）。検索欄に入れて絞り込めば、1 行になる
+#   訂正・追加の画面を閉じるとき、入力があれば「入力内容をキャンセルします。…」の確認
+# 自信がない点
+#   追加の直後の、入力欄の初期値（空か 0 か）。必須の確認では、先に空にしている
+#   名称欄に set で入れたとき、フリガナの欄が自動で変わらないこと（SControlDBRuby は、IME の読みを追記する作り）
+#   絞り込んだ一覧の 1 行目が、検索の直後に現在行になること（iBank_TextChanged で grid.Row = 0）
+#db demo
+#timeout 300
+login 1 mihon
+wait FormMain2
+click navMaster
+click btnMasterBankCode
+wait FormMasterBankCode2
+expect-value dvBankCode.Count 29782
+
+# 追加: 必須を 1 つずつ満たしていく（最大桁の 9999 / 999）
+key F2
+wait FormMasterBankCode2_DlgEntry
+expect-title 銀行コードマスタ：追加
+set iBankCode
+key F11
+expect-tooltip 空欄にする事はできません。
+expect-value ActiveControl.Name iBankCode
+wait FormMasterBankCode2_DlgEntry
+set iBankCode 9999
+set iShitenCode
+key F11
+expect-tooltip 空欄にする事はできません。
+expect-value ActiveControl.Name iShitenCode
+wait FormMasterBankCode2_DlgEntry
+set iShitenCode 999
+key F11
+expect-tooltip 空欄にする事はできません。
+expect-value ActiveControl.Name iNameBank
+wait FormMasterBankCode2_DlgEntry
+set iNameBank 検証銀行
+key F11
+expect-tooltip 空欄にする事はできません。
+expect-value ActiveControl.Name iNameShiten
+wait FormMasterBankCode2_DlgEntry
+set iNameShiten 検証支店
+key F11
+expect-tooltip 空欄にする事はできません。
+expect-value ActiveControl.Name iNameKanaBank
+wait FormMasterBankCode2_DlgEntry
+set iNameKanaBank ｹﾝｼｮｳｷﾞﾝｺｳ
+key F11
+expect-tooltip 空欄にする事はできません。
+expect-value ActiveControl.Name iNameKanaShiten
+wait FormMasterBankCode2_DlgEntry
+set iNameKanaShiten ｹﾝｼｮｳｼﾃﾝ
+key F11
+expect-tooltip 空欄にする事はできません。
+expect-value ActiveControl.Name iFullNameBank
+wait FormMasterBankCode2_DlgEntry
+expect-sql 29782 SELECT COUNT(*) FROM t_bank_code
+set iFullNameBank 検証銀行株式会社
+capture entry
+key F11
+wait FormMasterBankCode2
+expect-value dvBankCode.Count 29783
+expect-sql 29783 SELECT COUNT(*) FROM t_bank_code
+expect-sql 1 SELECT COUNT(*) FROM t_bank_code WHERE BCD_Code = 9999 AND BCD_CodeShiten = 999 AND BCD_Name = '検証銀行' AND BCD_NameShiten = '検証支店' AND BCD_NameFurigana = 'ｹﾝｼｮｳｷﾞﾝｺｳ' AND BCD_NameShitenFurigana = 'ｹﾝｼｮｳｼﾃﾝ' AND BCD_FullName = '検証銀行株式会社'
+
+# 重複: 追加したコード、マスターにあるコード（138 / 611）。エラーの欄は支店コード
+key F2
+wait FormMasterBankCode2_DlgEntry
+set iBankCode 9999
+set iShitenCode 999
+set iNameBank 検証銀行
+set iNameShiten 重複支店
+set iNameKanaBank ｹﾝｼｮｳｷﾞﾝｺｳ
+set iNameKanaShiten ｼﾞｭｳﾌｸ
+set iFullNameBank 検証銀行株式会社
+key F11
+expect-tooltip 入力されたコードは既に使用されています。
+expect-value ActiveControl.Name iShitenCode
+wait FormMasterBankCode2_DlgEntry
+set iBankCode 138
+set iShitenCode 611
+key F11
+expect-tooltip 入力されたコードは既に使用されています。
+wait FormMasterBankCode2_DlgEntry
+expect-sql 29783 SELECT COUNT(*) FROM t_bank_code
+# 同じ銀行コードで、支店コードが違えば登録できる
+set iBankCode 9999
+set iShitenCode 998
+key F11
+wait FormMasterBankCode2
+expect-sql 29784 SELECT COUNT(*) FROM t_bank_code
+expect-sql 1 SELECT COUNT(*) FROM t_bank_code WHERE BCD_Code = 9999 AND BCD_CodeShiten = 998 AND BCD_NameShiten = '重複支店'
+
+# 訂正: 9999 / 998 に絞り込む
+set iBank 9999
+set iShiten 998
+expect-value dvBankCode.Count 1
+key F3
+wait FormMasterBankCode2_DlgEntry
+expect-title 銀行コードマスタ：訂正
+expect-text iBankCode 9999
+expect-text iShitenCode 998
+expect-text iNameBank 検証銀行
+expect-text iNameShiten 重複支店
+expect-text iNameKanaBank ｹﾝｼｮｳｷﾞﾝｺｳ
+expect-text iNameKanaShiten ｼﾞｭｳﾌｸ
+expect-text iFullNameBank 検証銀行株式会社
+# 他の行のコードは重複、自分のコードのままなら通る
+set iShitenCode 999
+key F11
+expect-tooltip 入力されたコードは既に使用されています。
+expect-value ActiveControl.Name iShitenCode
+wait FormMasterBankCode2_DlgEntry
+set iBankCode 138
+set iShitenCode 611
+key F11
+expect-tooltip 入力されたコードは既に使用されています。
+wait FormMasterBankCode2_DlgEntry
+set iBankCode 9999
+set iShitenCode 998
+set iNameShiten 訂正支店
+set iNameKanaShiten ｹﾞﾝﾃｲ
+key F11
+wait FormMasterBankCode2
+expect-sql 29784 SELECT COUNT(*) FROM t_bank_code
+expect-sql 1 SELECT COUNT(*) FROM t_bank_code WHERE BCD_Code = 9999 AND BCD_CodeShiten = 998 AND BCD_NameShiten = '訂正支店' AND BCD_NameShitenFurigana = 'ｹﾞﾝﾃｲ'
+expect-sql 1 SELECT COUNT(*) FROM t_bank_code WHERE BCD_Code = 9999 AND BCD_CodeShiten = 999 AND BCD_NameShiten = '検証支店'
+# 支店コードも変えられる（998 → 997）
+key F3
+wait FormMasterBankCode2_DlgEntry
+set iShitenCode 997
+key F11
+wait FormMasterBankCode2
+expect-sql 1 SELECT COUNT(*) FROM t_bank_code WHERE BCD_Code = 9999 AND BCD_CodeShiten = 997
+expect-sql 0 SELECT COUNT(*) FROM t_bank_code WHERE BCD_Code = 9999 AND BCD_CodeShiten = 998
+# 絞り込みの支店コードが合わなくなったので、997 に絞り込み直す
+set iShiten 997
+expect-value dvBankCode.Count 1
+
+# 訂正のキャンセル: 変えなければ確認は出ない。変えたら出る（いいえ → 留まる、はい → 閉じて、DB は変わらない）
+key F3
+wait FormMasterBankCode2_DlgEntry
+key F12
+wait FormMasterBankCode2
+key F3
+wait FormMasterBankCode2_DlgEntry
+set iNameShiten 取消用
+key F12
+msgbox No 入力内容をキャンセルします。
+wait FormMasterBankCode2_DlgEntry
+key F12
+msgbox Yes 入力内容をキャンセルします。
+wait FormMasterBankCode2
+expect-sql 1 SELECT COUNT(*) FROM t_bank_code WHERE BCD_Code = 9999 AND BCD_CodeShiten = 997 AND BCD_NameShiten = '訂正支店'
+
+# 削除: 最初の確認で「いいえ」→ 残る。最初が「はい」で、2 つ目が「いいえ」→ 残る。両方「はい」→ 消える
+key F4
+msgbox No 銀行コード：9999
+wait FormMasterBankCode2
+expect-sql 29784 SELECT COUNT(*) FROM t_bank_code
+key F4
+msgbox Yes 銀行コード：9999
+msgbox No 削除すると元には戻せません。
+wait FormMasterBankCode2
+expect-sql 29784 SELECT COUNT(*) FROM t_bank_code
+expect-value dvBankCode.Count 1
+key F4
+msgbox Yes 支店コード:997
+msgbox Yes 削除すると元には戻せません。
+wait FormMasterBankCode2
+expect-sql 29783 SELECT COUNT(*) FROM t_bank_code
+expect-sql 0 SELECT COUNT(*) FROM t_bank_code WHERE BCD_Code = 9999 AND BCD_CodeShiten = 997
+expect-sql 1 SELECT COUNT(*) FROM t_bank_code WHERE BCD_Code = 9999 AND BCD_CodeShiten = 999
+# 絞り込みを外すと、全行
+click btnClear
+expect-value dvBankCode.Count 29783
+
+key F12
+wait FormMain2

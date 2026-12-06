@@ -280,6 +280,10 @@ namespace App
 		/// アプリケーションを終了します。よろしいですか？
 		/// </summary>
 		ShutDown,
+		/// <summary>
+		/// 担当者が1人だけのため、{0}を削除することはできません。
+		/// </summary>
+		CannotDeleteLastTanto,
 	};
 	
 	/// <summary>
@@ -583,6 +587,12 @@ namespace App
 				MessageBoxDefaultButton.Button1,
 				"確認",
 				"アプリケーションを終了します。よろしいですか？"),
+			new AppMsgBoxData(
+				MessageBoxButtons.OK,
+				MessageBoxIcon.Warning,
+				MessageBoxDefaultButton.Button1,
+				"確認",
+				"担当者が1人だけのため、{0}を削除することはできません。"),
 		};
 	}
 	

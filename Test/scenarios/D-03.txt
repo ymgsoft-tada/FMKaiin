@@ -1,0 +1,54 @@
+# D-03 MAMIS データ取込: 医籍登録番号で照合できなくても、氏名・性別・生年月日の 3 項目が一致して 1 人に絞れれば「取込可（氏名等で照合）」になる。取込後は医籍登録番号が入る
+#
+# 準備: 会員 3（藤沢　一郎、男、1958/01/25）の医籍登録番号を sql で 0（未登録）にする
+# 取込元: Test/data/mamis/d03.csv（2 行）
+#   会員 3 の行: 医籍登録番号 300003、氏名・性別・生年月日は登録と同じ。ほかの値も登録と同じ
+#   会員 1 の行: 登録と同じ値 → 変更なし
+# 期待値の根拠
+#   AppMamisImport.matchKaiin: 番号 300003 は dicIseki に無い（0 は登録なし扱い）→ 3 項目のキーで dicName を引く。
+#     医籍登録番号が未登録の候補（会員 3 だけ）が 1 人 → eStatus.OkByName（表示は「取込可（氏名等で照合）」）
+#   createItems: 差分は医籍登録番号だけ（変更前が空なので「追加」。変更前 "" → 変更後 300003）
+#   確認画面の集計: CSV 2 名、取込できる 1 名、変更なし 1 名、取込できない 0 名
+#   取込後: Kaiin_IsekiTorokuNo = 300003、履歴は 1 件（会員 1・項目 1）、明細は 1 件（区分 1 = 追加）
+# 自信がない点: sql で 0 にしてよいか（NULL でも同じ扱い。列が必須でなければ問題ない）
+#db demo
+sql UPDATE t_kaiin SET Kaiin_IsekiTorokuNo = 0 WHERE ID_Kaiin = 3
+login 1 mihon
+wait FormMain2
+click btnMamisImport
+wait FormMamisImport2
+set iFile data\mamis\d03.csv
+key F11
+wait FormMamisImport2_DlgConfirm
+
+expect-value dvHead.Count 2
+expect-text lblSummary CSVの会員数：2名　／　取込できる：1名　／　変更なし：1名　／　取込できない：0名
+expect-table-contains dvHead 取込可（氏名等で照合）
+expect-table-contains dvHead 変更なし
+expect-table-contains dvHead 010003
+expect-table-lacks dvHead 不一致
+
+select-row gridHead 0
+expect-value dvDetail.Count 1
+expect-table-contains dvDetail 医籍登録番号
+expect-table-contains dvDetail 300003
+expect-table-contains dvDetail 追加
+capture confirm
+
+# 確認画面では、まだ入らない
+expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 3 AND Kaiin_IsekiTorokuNo = 300003
+
+key F11
+msgbox Yes 1名の会員情報をMAMISのデータで更新します。
+wait FormMamisImport2_DlgLog
+
+# 医籍登録番号が入る。氏名などはそのまま
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 3 AND Kaiin_IsekiTorokuNo = 300003 AND Kaiin_Name = '藤沢　一郎'
+expect-sql 1 SELECT COUNT(*) FROM t_mamis_log WHERE MLG_CntKaiin = 1 AND MLG_CntItem = 1
+expect-sql 1 SELECT COUNT(*) FROM t_mamis_log_detail
+expect-sql 1 SELECT COUNT(*) FROM t_mamis_log_detail WHERE ID_Kaiin = 3 AND MLD_ItemName = '医籍登録番号' AND MLD_Type = 1 AND MLD_After = '300003'
+
+key F12
+wait FormMamisImport2
+key F12
+wait FormMain2

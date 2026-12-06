@@ -1,0 +1,71 @@
+# B-18 会員の入力: 日付の前後関係の検査（2026/12/04 に追加。FormKaiin2_DlgEntry.validateRow）
+#
+# 検査（どちらかが空欄の組み合わせは調べない）と、エラーを出す入力欄
+#   生年月日 ＞ 今日                → 生年月日「本日より前の日付を指定してください。」
+#   入会年月日 ≦ 生年月日           → 入会年月日「生年月日より後の…」
+#   医籍登録年月日 ≦ 生年月日       → 医籍登録年月日「生年月日より後の…」
+#   承認日 ＜ 申請年月日            → 承認日「申請年月日より後の…」（同じ日は通る）
+#   退会年月日 ＜ 入会年月日        → 退会年月日「入会年月日より後の…」（同じ日は通る）
+# エラーのときは、画面が閉じず、DB も増えない（会員は 8 件のまま）
+#db demo
+login 1 mihon
+wait FormMain2
+click btnKaiin
+wait FormKaiin2
+key F2
+wait FormKaiin2_DlgEntry
+set iName 検証　次郎
+set iNameFurigana ｹﾝｼｮｳ ｼﾞﾛｳ
+set iNyukaiDate 2026/04/01
+
+# 生年月日が未来
+set iBirthday 2030/01/01
+key F11
+expect-tooltip 本日より前の日付を指定してください。
+wait FormKaiin2_DlgEntry
+expect-sql 8 SELECT COUNT(*) FROM t_kaiin
+
+# 入会年月日が生年月日と同じ日
+set iBirthday 2026/04/01
+key F11
+expect-tooltip 生年月日より後の日付を指定してください。
+wait FormKaiin2_DlgEntry
+
+# 医籍登録年月日が生年月日と同じ日
+set iBirthday 1980/05/05
+set iIsekiTorokuDate 1980/05/05
+key F11
+expect-tooltip 生年月日より後の日付を指定してください。
+wait FormKaiin2_DlgEntry
+
+# 承認日が申請年月日より前
+set iIsekiTorokuDate 2005/04/01
+set iShinseiDate 2026/03/10
+set iShoninDate 2026/03/01
+key F11
+expect-tooltip 申請年月日より後の日付を指定してください。
+wait FormKaiin2_DlgEntry
+
+# 承認日が申請年月日と同じ日（通る）。退会年月日が入会年月日より前（情報 3 のタブ。F7）
+set iShoninDate 2026/03/10
+key F7
+set iTaikaiDate 2026/03/31
+key F11
+expect-tooltip 入会年月日より後の日付を指定してください。
+wait FormKaiin2_DlgEntry
+expect-sql 8 SELECT COUNT(*) FROM t_kaiin
+capture error
+
+# 退会年月日が入会年月日と同じ日（通る）: 登録できる
+set iTaikaiDate 2026/04/01
+key F11
+wait FormKaiin2
+expect-sql 9 SELECT COUNT(*) FROM t_kaiin
+expect-sql 1980/05/05 SELECT Kaiin_DateBirth FROM t_kaiin WHERE Kaiin_Name = '検証　次郎'
+expect-sql 2005/04/01 SELECT Kaiin_DateIsekiToroku FROM t_kaiin WHERE Kaiin_Name = '検証　次郎'
+expect-sql 2026/03/10 SELECT Kaiin_DateShinsei FROM t_kaiin WHERE Kaiin_Name = '検証　次郎'
+expect-sql 2026/03/10 SELECT Kaiin_DateShonin FROM t_kaiin WHERE Kaiin_Name = '検証　次郎'
+expect-sql 2026/04/01 SELECT Kaiin_DateTaikai FROM t_kaiin WHERE Kaiin_Name = '検証　次郎'
+
+key F12
+wait FormMain2

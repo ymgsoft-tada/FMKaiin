@@ -1,0 +1,98 @@
+# B-12 情報 3: 所属学会・異動情報の追加と削除、処理区分
+#   退会事由による、異動先医師会と詳細のクリアは B-12b。異動情報の画面（区分・メモ）は B-13。処理区分の全項目の往復は B-05d
+#
+# 対象は 会員 2（見本　花子。所属学会なし、異動情報 1 行（2020/04/01、医師会の異動・施設開業・施設異動、詳細 勤務先）、文書送付先・FAX 送付先 = 施設、月別会費内訳 = 不要）
+# 期待値の根拠
+#   所属学会: btnGakkaiAdd で行を足して、iSyozokuGakkai（学会を GKAI_Code 順に並べたもの。index:0 = 日本医史学会 ID 1、index:1 = 日本解剖学会 ID 2）で選ぶ
+#     btnGakkaiDel は「選択中の学会所属情報を削除しますか？」で確認する（いいえ → 残る、はい → 消える）
+#     入力欄にフォーカスがある状態で行を消しても、残った行の値は変わらない（B-15 の会費調整で直した不具合と同じ種類のものが無いかの確認）
+#       → 1 行目（ID 1）を消すと、残るのは 2 行目（ID 2）。DB の ID_Gakkai が 2 のままであること
+#   異動情報: 元の 1 行を削除して、追加画面で 1 行足す。件数と DB で確かめる（追加・訂正の画面の中身は B-13）
+#     btnIdoDel は「選択中の異動情報を削除しますか？」で確認する
+#   処理区分: 文書送付先・FAX 送付先 = 施設（true、index:0）／自宅（false、index:1）、月別会費内訳 = 不要（true）／必要（false）
+#   登録（F11）で、学会・異動情報の行が DB に入る / 消える。他の会員の行は変わらない
+# 自信がない点
+#   学会の index と ID の対応
+#   select-row の後、入力欄の内容が選んだ行に切り替わるか（切り替わらなければ、上書きの不具合は、この手順では見えない）
+#   異動情報を削除して追加すると、新しい行の ID_Ido が 1（最大 + 1。消した行は数えない）になる
+#db demo
+login 1 mihon
+wait FormMain2
+click btnKaiin
+wait FormKaiin2
+
+select-row grid 1
+key F3
+wait FormKaiin2_DlgEntry
+expect-text iName 見本　花子
+key F7
+expect-value dvKaiinGakkai.Count 0
+expect-value dvKaiinIdo.Count 1
+expect-value iBunshoSofu.SelectedIndex 0
+expect-value iFaxSofu.SelectedIndex 0
+expect-value iKaihiUchiwake.SelectedIndex 0
+
+# 所属学会: 2 行足す（1 行目の入力は、別の入力欄へフォーカスを移して確定する）
+click btnGakkaiAdd
+set iSyozokuGakkai index:0
+expect-value dvKaiinGakkai.Count 1
+set iFaxSofu index:1
+click btnGakkaiAdd
+set iSyozokuGakkai index:1
+expect-value dvKaiinGakkai.Count 2
+
+# 1 行目を、いいえ → 残る、はい → 消える（入力欄にフォーカスがあるまま）
+select-row grid_Gakkai 0
+click btnGakkaiDel
+msgbox No 選択中の学会所属情報を削除しますか？
+expect-value dvKaiinGakkai.Count 2
+click btnGakkaiDel
+msgbox Yes 選択中の学会所属情報を削除しますか？
+expect-value dvKaiinGakkai.Count 1
+
+# 異動情報: 元の 1 行を削除して、追加画面で 1 行足す
+select-row grid_Ido 0
+click btnIdoDel
+msgbox No 選択中の異動情報を削除しますか？
+expect-value dvKaiinIdo.Count 1
+click btnIdoDel
+msgbox Yes 選択中の異動情報を削除しますか？
+expect-value dvKaiinIdo.Count 0
+click btnIdoAdd
+wait FormKaiin2_DlgEntry_Idoinfo
+set iIdoDate 2026/12/01
+set iIdoKbn index:5
+key F11
+wait FormKaiin2_DlgEntry
+expect-value dvKaiinIdo.Count 1
+expect-table-contains dvKaiinIdo 2026/12/01
+capture entry
+key F11
+wait FormKaiin2
+
+# DB
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin_gakkai WHERE ID_Kaiin = 2
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin_gakkai WHERE ID_Kaiin = 2 AND ID_Gakkai = 2
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin_ido
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin_ido WHERE ID_Kaiin = 2 AND IdoDate = #2026/12/01# AND IdoJiyuKbn = 5
+expect-sql 0 SELECT COUNT(*) FROM t_kaiin_ido WHERE ID_Kaiin = 2 AND IdoDate = #2020/04/01#
+# 処理区分: FAX 送付先だけ自宅（false）、ほかは変わらない
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 2 AND Kaiin_BunshoSofusaki = True AND Kaiin_FaxSofusaki = False AND Kaiin_KaihiUchiwake = True
+# 他の会員は変わらない
+expect-sql 0 SELECT COUNT(*) FROM t_kaiin_gakkai WHERE ID_Kaiin <> 2
+expect-sql 7 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_FaxSofusaki = True
+
+# 開き直すと、同じ値
+select-row grid 1
+key F3
+wait FormKaiin2_DlgEntry
+key F7
+expect-value dvKaiinGakkai.Count 1
+expect-value dvKaiinIdo.Count 1
+expect-value iFaxSofu.SelectedIndex 1
+expect-value iBunshoSofu.SelectedIndex 0
+key F12
+wait FormKaiin2
+
+key F12
+wait FormMain2

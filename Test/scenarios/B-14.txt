@@ -1,0 +1,163 @@
+# B-14 破棄の確認: 何も変えずに F12 なら出ない、変えた後は出る、「いいえ」で留まる、一覧（診療科目など）の変更だけでも出る
+#
+# 期待値の根拠（FormKaiin2_DlgEntry.FormFrame_FormClosing）
+#   閉じるとき（登録以外）、フォーカスがある入力欄の内容を行へ書き戻してから、画面を表示したときの内容と比べる（RowSnapshot。値を文字にして比べる）
+#   会員の行が変わっているか、一覧（医師会会費・診療科目・所属学会・参加医会・異動情報）の行の内容が変わっているときだけ、
+#   「入力内容をキャンセルします。編集した内容は破棄されますがよろしいですか？」（はい / いいえ）を出す。いいえ → 画面に留まる、はい → 破棄して閉じる
+#   元の値に戻した場合は、比べると同じなので、確認は出ない
+#   確認が出ない操作の次の行を wait にしておく（予期しないメッセージが出ると、wait が NG になる）
+#   異動情報の画面（FormKaiin2_DlgEntry_Idoinfo）も同じ作り（会員の行の代わりに、異動情報の行を比べる）
+# 手順（会員 1。診療科目 1 行、異動情報なし）
+#   1 追加の画面: 何も変えずに F12 → 出ない / 氏名を入れて F12 → 出る。いいえ → 留まる、はい → 閉じる（DB は 8 件のまま）
+#   2 訂正の画面: 何も変えずに F12 → 出ない / 変えて元に戻して F12 → 出ない / 変えて F12 → 出る
+#   3 一覧の変更だけ: 診療科目を追加 → 出る（はい） / 診療科目を削除 → 出る（はい） / 異動情報を追加 → 出る（はい）。DB は変わらない
+#   4 異動情報の画面: 何も変えずに F12 → 出ない / 変えて F12 → 出る
+#   5 別のタブの項目（退会年月日）を変えて F12 → 出る
+# 自信がない点
+#   「変えて元に戻した」ときに出ないこと（比べる値が同じ、という読み）
+#db demo
+login 1 mihon
+wait FormMain2
+click btnKaiin
+wait FormKaiin2
+
+# 1 追加の画面
+key F2
+wait FormKaiin2_DlgEntry
+key F12
+wait FormKaiin2
+expect-sql 8 SELECT COUNT(*) FROM t_kaiin
+key F2
+wait FormKaiin2_DlgEntry
+set iName 検証　破棄
+key F12
+msgbox No 破棄
+wait FormKaiin2_DlgEntry
+expect-text iName 検証　破棄
+key F12
+msgbox Yes 破棄
+wait FormKaiin2
+expect-sql 8 SELECT COUNT(*) FROM t_kaiin
+expect-value dvKaiin.Count 7
+
+# 2 訂正の画面
+select-row grid 0
+key F3
+wait FormKaiin2_DlgEntry
+key F12
+wait FormKaiin2
+select-row grid 0
+key F3
+wait FormKaiin2_DlgEntry
+set iName 一時的な氏名
+set iName 見本　太郎
+key F12
+wait FormKaiin2
+select-row grid 0
+key F3
+wait FormKaiin2_DlgEntry
+set iName 変更　太郎
+key F12
+msgbox No 破棄
+wait FormKaiin2_DlgEntry
+expect-text iName 変更　太郎
+key F12
+msgbox Yes 破棄
+wait FormKaiin2
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 1 AND Kaiin_Name = '見本　太郎'
+expect-table-contains dvKaiin 見本　太郎
+
+# 3 一覧の変更だけ
+# 診療科目を追加
+select-row grid 0
+key F3
+wait FormKaiin2_DlgEntry
+key F5
+click btnKamokuAdd
+expect-value dvKaiinShinryo.Count 2
+set iTantoKamoku index:1
+key F12
+msgbox No 破棄
+wait FormKaiin2_DlgEntry
+expect-value dvKaiinShinryo.Count 2
+key F12
+msgbox Yes 破棄
+wait FormKaiin2
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin_shinryoka WHERE ID_Kaiin = 1
+expect-sql 8 SELECT COUNT(*) FROM t_kaiin_shinryoka
+# 診療科目を削除
+select-row grid 0
+key F3
+wait FormKaiin2_DlgEntry
+key F5
+expect-value dvKaiinShinryo.Count 1
+click btnKamokuDel
+msgbox Yes 選択中の診療科目(担当)情報を削除しますか？
+expect-value dvKaiinShinryo.Count 0
+key F12
+msgbox Yes 破棄
+wait FormKaiin2
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin_shinryoka WHERE ID_Kaiin = 1
+# もう一度開くと、診療科目は 1 行（破棄した削除が残っていない）
+select-row grid 0
+key F3
+wait FormKaiin2_DlgEntry
+key F5
+expect-value dvKaiinShinryo.Count 1
+# 異動情報を追加（異動情報の画面は、何も変えずに F12 → 出ない）
+key F7
+click btnIdoAdd
+wait FormKaiin2_DlgEntry_Idoinfo
+key F12
+wait FormKaiin2_DlgEntry
+expect-value dvKaiinIdo.Count 0
+# 4 異動情報の画面で、変えて F12 → 出る（いいえ → 留まる、はい → 閉じて、行は増えない）
+click btnIdoAdd
+wait FormKaiin2_DlgEntry_Idoinfo
+set iIdoDate 2026/12/01
+key F12
+msgbox No 破棄
+wait FormKaiin2_DlgEntry_Idoinfo
+key F12
+msgbox Yes 破棄
+wait FormKaiin2_DlgEntry
+expect-value dvKaiinIdo.Count 0
+# 異動情報を登録して戻る → 入力画面の F12 で、確認が出る
+click btnIdoAdd
+wait FormKaiin2_DlgEntry_Idoinfo
+set iIdoDate 2026/12/01
+set iIdoKbn index:5
+key F11
+wait FormKaiin2_DlgEntry
+expect-value dvKaiinIdo.Count 1
+key F12
+msgbox Yes 破棄
+wait FormKaiin2
+expect-sql 0 SELECT COUNT(*) FROM t_kaiin_ido WHERE ID_Kaiin = 1
+
+# 5 別のタブの項目を変える
+select-row grid 0
+key F3
+wait FormKaiin2_DlgEntry
+key F7
+set iTaikaiDate 2026/12/01
+key F12
+msgbox Yes 破棄
+wait FormKaiin2
+expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 1 AND Kaiin_DateTaikai Is Not Null
+
+# 再入会・コピー追加も、何も変えずに F12 なら確認は出ない
+select-row grid 0
+key F6
+wait FormKaiin2_DlgEntry
+key F12
+wait FormKaiin2
+select-row grid 0
+key F5
+wait FormKaiin2_DlgEntry
+key F12
+wait FormKaiin2
+expect-sql 8 SELECT COUNT(*) FROM t_kaiin
+
+key F12
+wait FormMain2

@@ -1,0 +1,127 @@
+# B-13 異動情報: 「会員区分の変更」でメモ欄が出て、登録すると一覧に出る。区分が「その他」以外でもメモを入力できる
+#
+# 対象は 会員 1（異動情報なし）と 会員 2（異動情報 1 行: 2020/04/01、医師会の異動・施設開業・施設異動（区分 1）、詳細 勤務先（値 1））
+# 期待値の根拠（FormKaiin2_DlgEntry_Idoinfo）
+#   異動事由 iIdoKbn の項目は 空・医師会の異動・会員区分の変更・施設所在地変更・現住所変更・その他 の順で、index = 値（1～5）
+#   選んだ事由の詳細の欄（パネル）だけが見える: 1 = pnl_Ido、2 = pnl_Kaiin、3 = pnl_Shozai、4 = pnl_Address、5 = pnl_Etc。事由が空なら、詳細の項目名 lblIdoDetail も消える
+#   会員区分の変更（2）のパネルには、詳細のコンボ iIdoKaiin（空・開業・管理者交代・開設者交代・開設者・管理者交代・廃業・その他 の順。index = 値）と、メモ欄 iIdoKaiinMemo
+#   メモ欄は、詳細の区分にかかわらず入力できる（2026/12/03 に、「その他のときだけ」の制御を外した）。区分を変えても、メモは消えない
+#   登録（F11）のとき、選んだ事由以外の詳細（区分・メモ）は、初期値（0・NULL）に戻す（validateRow）
+#   登録すると、入力画面の異動情報の一覧（dvKaiinIdo）に出て、会員の登録（F11）で DB に入る。画面のタイトルは「会員情報：異動情報：追加」「…：訂正」
+#   一覧の件数は、追加で 1 → 登録後の dvKaiinIdo。DB は t_kaiin_ido（ID_Kaiin 1、IdoDate、IdoJiyuKbn = 2、IdoJiyuDetail_Kaiin = 1、IdoJiyuDetail_KaiinMemo）
+# 自信がない点
+#   メモ欄・パネルの Visible は、親のパネルが見えないと false になる（WinForms の Visible）前提
+#   他の事由の詳細を入れてから事由を変えたとき、登録でクリアされること（IdoJiyuDetail_Ido = 0、IdoMemo = NULL）
+#   訂正の画面の前の値の復元（iIdoKbn.SelectedIndex = 1、iIdoIdo.SelectedIndex = 1）
+#db demo
+login 1 mihon
+wait FormMain2
+click btnKaiin
+wait FormKaiin2
+
+# 会員 1: 追加
+select-row grid 0
+key F3
+wait FormKaiin2_DlgEntry
+key F7
+expect-value dvKaiinIdo.Count 0
+click btnIdoAdd
+wait FormKaiin2_DlgEntry_Idoinfo
+expect-title 会員情報：異動情報：追加
+# 事由が空: 詳細の欄は、どれも見えない（新しい行の事由は 0 か NULL。どちらでも空の扱いなので、番号は show-value のみ）
+show-value iIdoKbn.SelectedIndex
+expect-visible lblIdoDetail false
+expect-visible pnl_Ido false
+expect-visible pnl_Kaiin false
+expect-visible pnl_Etc false
+
+set iIdoDate 2026/12/01
+# 医師会の異動: 詳細とメモを入れてから、事由を変える（登録で、元の事由の値は消える）
+set iIdoKbn index:1
+expect-visible lblIdoDetail true
+expect-visible pnl_Ido true
+expect-visible pnl_Kaiin false
+expect-visible iIdoIdoMemo true
+expect-visible iIdoKaiinMemo false
+set iIdoIdo index:1
+set iIdoIdoMemo 前の事由のメモ
+# 会員区分の変更: メモ欄が出る
+set iIdoKbn index:2
+expect-visible pnl_Ido false
+expect-visible pnl_Kaiin true
+expect-visible iIdoKaiinMemo true
+expect-visible iIdoIdoMemo false
+# 区分が「その他」（5）でなくても、メモを入力できる
+set iIdoKaiin index:1
+expect-enabled iIdoKaiinMemo true
+set iIdoKaiinMemo 開業メモ
+# 区分を「その他」に変えても、メモは消えない
+set iIdoKaiin index:5
+expect-text iIdoKaiinMemo 開業メモ
+set iIdoKaiin index:1
+expect-text iIdoKaiinMemo 開業メモ
+capture idoinfo
+key F11
+wait FormKaiin2_DlgEntry
+
+# 入力画面の一覧に出る
+expect-value dvKaiinIdo.Count 1
+expect-table-contains dvKaiinIdo 開業メモ
+expect-table-contains dvKaiinIdo 2026/12/01
+key F11
+wait FormKaiin2
+
+# DB: 選んだ事由（会員区分の変更）の値だけが入る
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin_ido WHERE ID_Kaiin = 1
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin_ido WHERE ID_Kaiin = 1 AND IdoDate = #2026/12/01# AND IdoJiyuKbn = 2 AND IdoJiyuDetail_Kaiin = 1
+expect-sql 開業メモ SELECT IdoJiyuDetail_KaiinMemo FROM t_kaiin_ido WHERE ID_Kaiin = 1
+expect-sql 0 SELECT COUNT(*) FROM t_kaiin_ido WHERE ID_Kaiin = 1 AND IdoJiyuDetail_Ido <> 0
+expect-sql 0 SELECT COUNT(*) FROM t_kaiin_ido WHERE ID_Kaiin = 1 AND LEN(IdoJiyuDetail_IdoMemo & '') > 0
+expect-sql 2 SELECT COUNT(*) FROM t_kaiin_ido
+
+# 会員 2: 訂正（既存の 1 行。区分・詳細が復元される）
+select-row grid 1
+key F3
+wait FormKaiin2_DlgEntry
+key F7
+expect-value dvKaiinIdo.Count 1
+click btnIdoEdit
+wait FormKaiin2_DlgEntry_Idoinfo
+expect-title 会員情報：異動情報：訂正
+expect-value iIdoDate.Value 2020/04/01
+expect-value iIdoKbn.SelectedIndex 1
+expect-value iIdoIdo.SelectedIndex 1
+expect-visible pnl_Ido true
+expect-visible pnl_Kaiin false
+# 詳細が「勤務先」（その他ではない）でもメモを入力できる
+expect-enabled iIdoIdoMemo true
+set iIdoIdoMemo 転勤のメモ
+key F11
+wait FormKaiin2_DlgEntry
+expect-value dvKaiinIdo.Count 1
+expect-table-contains dvKaiinIdo 転勤のメモ
+key F11
+wait FormKaiin2
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin_ido WHERE ID_Kaiin = 2 AND IdoJiyuKbn = 1 AND IdoJiyuDetail_Ido = 1 AND IdoDate = #2020/04/01#
+expect-sql 転勤のメモ SELECT IdoJiyuDetail_IdoMemo FROM t_kaiin_ido WHERE ID_Kaiin = 2
+expect-sql 2 SELECT COUNT(*) FROM t_kaiin_ido
+
+# 開き直すと、会員 1 の異動情報が、一覧に出る
+select-row grid 0
+key F3
+wait FormKaiin2_DlgEntry
+key F7
+expect-value dvKaiinIdo.Count 1
+expect-table-contains dvKaiinIdo 開業メモ
+click btnIdoEdit
+wait FormKaiin2_DlgEntry_Idoinfo
+expect-value iIdoKbn.SelectedIndex 2
+expect-value iIdoKaiin.SelectedIndex 1
+expect-text iIdoKaiinMemo 開業メモ
+key F12
+wait FormKaiin2_DlgEntry
+key F12
+wait FormKaiin2
+
+key F12
+wait FormMain2

@@ -1,0 +1,64 @@
+# B-21 会員の入力: 一覧（診療科目・参加医会・所属学会）に、名称が空の行があると登録できない
+#   （2026/12/05 に追加。FormKaiin2_DlgEntry.validateRow → checkBlankListRow。それまでは、空の行がそのまま保存されていた）
+#
+# 「追加」を押して何も選ばずに F11 → 登録されず、その一覧があるタブへ切り替わり、入力欄に「空欄にする事はできません。」が出る
+# 別のタブを表示しているときに F11 を押して、タブが切り替わることも確かめる（情報 1 = 0、情報 2 = 1、情報 3 = 2）
+# 会員 1 の登録済みの行: 診療科目 1 行、会費 4 行（日医・県医・市医 + 内科医会）、学会 0 行
+#db demo
+login 1 mihon
+wait FormMain2
+click btnKaiin
+wait FormKaiin2
+select-row grid 0
+key F3
+wait FormKaiin2_DlgEntry
+
+# 診療科目（情報 1）。空の行を足して、情報 2 を表示した状態で F11
+key F5
+click btnKamokuAdd
+expect-value dvKaiinShinryo.Count 2
+key F6
+key F11
+expect-tooltip 空欄にする事はできません。
+wait FormKaiin2_DlgEntry
+expect-value tabInfo.SelectedIndex 0
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin_shinryoka WHERE ID_Kaiin = 1
+capture error-kamoku
+set iTantoKamoku index:1
+
+# 参加医会（情報 2）。空の行を足して、情報 3 を表示した状態で F11
+key F6
+click btnKaihiAdd
+expect-value dvKaiinKaihi.Count 2
+key F7
+key F11
+expect-tooltip 空欄にする事はできません。
+wait FormKaiin2_DlgEntry
+expect-value tabInfo.SelectedIndex 1
+expect-sql 4 SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = 1
+set iSankaIkai index:0
+
+# 所属学会（情報 3）。空の行を足して、情報 1 を表示した状態で F11
+key F7
+click btnGakkaiAdd
+expect-value dvKaiinGakkai.Count 1
+key F5
+key F11
+expect-tooltip 空欄にする事はできません。
+wait FormKaiin2_DlgEntry
+expect-value tabInfo.SelectedIndex 2
+expect-sql 0 SELECT COUNT(*) FROM t_kaiin_gakkai WHERE ID_Kaiin = 1
+set iSyozokuGakkai index:0
+
+# 3 つとも選んだので、登録できる。空の行は無い
+key F11
+wait FormKaiin2
+expect-sql 2 SELECT COUNT(*) FROM t_kaiin_shinryoka WHERE ID_Kaiin = 1
+expect-sql 5 SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = 1
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin_gakkai WHERE ID_Kaiin = 1
+expect-sql 0 SELECT COUNT(*) FROM t_kaiin_shinryoka WHERE ID_Shinryoka IS NULL OR ID_Shinryoka = 0
+expect-sql 0 SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaihi IS NULL OR ID_Kaihi = 0
+expect-sql 0 SELECT COUNT(*) FROM t_kaiin_gakkai WHERE ID_Gakkai IS NULL OR ID_Gakkai = 0
+
+key F12
+wait FormMain2

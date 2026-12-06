@@ -1,0 +1,184 @@
+# C-07c 医療機関マスタ: 訂正（もとからある医療機関 20001 の各項目と診療科目を変えて登録 → DB と開き直した画面が同じ）、キャンセル（変更は捨てる）
+#
+# 期待値の根拠
+#   架空データの医療機関 1（ID 1）: コード 20001、名称 医療法人見本会　みほん内科クリニック、カナ ｲﾘｮｳﾎｳｼﾞﾝﾐﾎﾝｶｲ ﾐﾎﾝﾅｲｶｸﾘﾆｯｸ、通称 みほん内科クリニック、通称カナ ﾐﾎﾝﾅｲｶｸﾘﾆｯｸ、
+#     〒251-0000、住所 藤沢市見本町1-2-3（住所 2 は無し）、電話 0466-00-0001、FAX 0466-00-0002、病床なし、介護・その他の併設なし、組 1、会員
+#     診療科目は 内科（ID 1）・消化器内科（ID 4）の 2 行（チェック True）。最終更新の担当者は ID 1（テンプレートの SU）
+#   訂正の画面 FormMasterIryoKikan2_DlgEntry: 病床有無が「無」（index:1）のとき、許可病床数 iKyokabyosho は使えない。「有」（index:0）にすると使える。併設の「その他」（chkEtc）がオンのとき、併設施設名 iHeisetsu が使える
+#   開設主体 iKaisetsushutai は開設主体のコード順（index:13 = 個人。コード 14、ID 14）。組コード iKumiCode は組コード順（index:2 = ３グループ。ID 3）。退会区分 iTaikaiKbn は 会員 = index:0、退会 = index:1
+#   診療科目の一覧: 先頭の行（内科）を削除して、循環器内科（診療科コード順で index:2。ID 3）を足す。残る行は 消化器内科（ID 4）、足した 循環器内科（ID 3）
+#   登録（F11）で、医療機関・診療科目を DB へ書く。併設の「その他」がオフなら、併設施設名（IRK_Memo）は NULL にする（validateRow）。更新担当者（LastUpdateUser）は、ログインした担当者（ID 2）
+#   キャンセル（F12）は、項目か診療科目の一覧に変更があるときだけ破棄の確認を出し（2026/12/07 の修正）、閉じると医療機関・診療科目の変更を捨てる（rowEdit の else で RejectChanges）
+#   一覧の「退会区分」の絞り込みで、退会にした医療機関だけが出る
+# 自信がない点
+#   最終更新の担当者の表示「SU」（Tantos.Get(1)。SU を含むはず）
+#   開設主体が空のとき（demo は IRK_KaisetsuShutai が空）の iKaisetsushutai の表示。show-value のみ
+#   STableComboBox の SelectedIndex の set と、診療科目の行の書き戻し（B-10 と同じ手順）
+#db demo
+#timeout 300
+login 1 mihon
+wait FormMain2
+click navMaster
+click btnMasterIryoKikan
+wait FormMasterIryoKikan2
+expect-value dvKikan.Count 3
+select-row grid 0
+key F3
+wait FormMasterIryoKikan2_DlgEntry
+expect-title 医療機関マスタ：訂正
+
+# もとの値
+expect-text iCode 20001
+expect-text iShisetsuName 医療法人見本会　みほん内科クリニック
+expect-text iShisetsuKana ｲﾘｮｳﾎｳｼﾞﾝﾐﾎﾝｶｲ ﾐﾎﾝﾅｲｶｸﾘﾆｯｸ
+expect-text iShisetsuTsusho みほん内科クリニック
+expect-text iShisetsuTsushoKana ﾐﾎﾝﾅｲｶｸﾘﾆｯｸ
+expect-text iPost1 251
+expect-text iPost2 0000
+expect-text iAddr1 藤沢市見本町1-2-3
+expect-text iAddr2
+expect-text iTel1_1 0466
+expect-text iTel1_2 00
+expect-text iTel1_3 0001
+expect-text iTel2_1 0466
+expect-text iTel2_2 00
+expect-text iTel2_3 0002
+expect-value iByoshoUmu.SelectedIndex 1
+expect-enabled iKyokabyosho false
+expect-value chkKaigo.Checked false
+expect-value chkEtc.Checked false
+expect-enabled iHeisetsu false
+expect-value iKumiCode.SelectedValue 1
+expect-value iTaikaiKbn.SelectedIndex 0
+expect-value dvIryokikanShinryo.Count 2
+expect-visible oLastUpdate true
+expect-text oLastUpdateUser SU
+show-value iKaisetsushutai.SelectedValue
+capture before
+
+# 変える
+set iShisetsuName 訂正医療機関
+set iShisetsuKana ｼﾞｮｳﾎｳﾃｲｾｲ
+set iShisetsuTsusho 訂正通称
+set iShisetsuTsushoKana ﾃｲｾｲ
+set iPost1 251
+set iPost2 0099
+set iAddr1 藤沢市訂正町3-3
+set iAddr2 訂正ビル4F
+set iTel1_1 0466
+set iTel1_2 88
+set iTel1_3 0003
+set iTel2_1 0466
+set iTel2_2 88
+set iTel2_3 0004
+set iByoshoUmu index:0
+expect-enabled iKyokabyosho true
+set iKyokabyosho 19
+set chkKaigo checked:true
+set chkEtc checked:true
+expect-enabled iHeisetsu true
+set iHeisetsu 訂正併設
+set iKaisetsushutai index:13
+set iKumiCode index:2
+set iTaikaiKbn index:1
+# 診療科目: 先頭の内科を削除して、循環器内科を足す
+select-row grid_Sinryo 0
+click btnKamokuDel
+msgbox Yes 選択中の標榜科目情報を削除しますか？
+expect-value dvIryokikanShinryo.Count 1
+click btnKamokuAdd
+expect-value dvIryokikanShinryo.Count 2
+set iHyoboKamoku index:2
+set iShinryoKamokuChk checked:true
+key F11
+wait FormMasterIryoKikan2
+
+expect-sql 3 SELECT COUNT(*) FROM t_iryokikan
+expect-sql 1 SELECT COUNT(*) FROM t_iryokikan WHERE ID_Iryokikan = 1 AND IRK_Code = 20001 AND IRK_Name = '訂正医療機関' AND IRK_Kana = 'ｼﾞｮｳﾎｳﾃｲｾｲ' AND IRK_Tsusho = '訂正通称' AND IRK_TsushoKana = 'ﾃｲｾｲ'
+expect-sql 251-0099 SELECT IRK_Post FROM t_iryokikan WHERE ID_Iryokikan = 1
+expect-sql 1 SELECT COUNT(*) FROM t_iryokikan WHERE ID_Iryokikan = 1 AND IRK_Addr1 = '藤沢市訂正町3-3' AND IRK_Addr2 = '訂正ビル4F'
+expect-sql 0466-88-0003 SELECT IRK_Tel1 FROM t_iryokikan WHERE ID_Iryokikan = 1
+expect-sql 0466-88-0004 SELECT IRK_Fax1 FROM t_iryokikan WHERE ID_Iryokikan = 1
+expect-sql 1 SELECT COUNT(*) FROM t_iryokikan WHERE ID_Iryokikan = 1 AND IRK_ByoshoUmu = True AND IRK_Kyoka = 19 AND IRK_Kaigo = True AND IRK_Etc = True AND IRK_Memo = '訂正併設' AND IRK_KaisetsuShutai = 14 AND IRK_KumiCode = 3 AND IRK_TaikaiKbn = False
+expect-sql 2 SELECT LastUpdateUser FROM t_iryokikan WHERE ID_Iryokikan = 1
+expect-sql 2 SELECT COUNT(*) FROM t_iryokikan_shinryoka WHERE ID_Iryokikan = 1
+expect-sql 0 SELECT COUNT(*) FROM t_iryokikan_shinryoka WHERE ID_Iryokikan = 1 AND ID_Shinryoka = 1
+expect-sql 1 SELECT COUNT(*) FROM t_iryokikan_shinryoka WHERE ID_Iryokikan = 1 AND ID_Shinryoka = 4 AND Chk_Shinryoka = True
+expect-sql 1 SELECT COUNT(*) FROM t_iryokikan_shinryoka WHERE ID_Iryokikan = 1 AND ID_Shinryoka = 3 AND Chk_Shinryoka = True
+# ほかの医療機関・診療科目は変わらない
+expect-sql 3 SELECT COUNT(*) FROM t_iryokikan_shinryoka WHERE ID_Iryokikan = 2
+expect-sql 1 SELECT COUNT(*) FROM t_iryokikan WHERE ID_Iryokikan = 2 AND IRK_Name = 'サンプル総合病院' AND IRK_Addr1 = '藤沢市見本町4-5-6'
+expect-sql 1 SELECT COUNT(*) FROM t_iryokikan WHERE ID_Iryokikan = 3 AND IRK_Tsusho = '湘南みほん小児科'
+
+# 退会区分の絞り込みで、退会にした医療機関だけが出る
+set iKbnTaikai index:2
+expect-value dvKikan.Count 1
+expect-table-contains dvKikan 訂正医療機関
+click btnClear
+expect-value dvKikan.Count 3
+
+# 開き直すと、同じ値が画面に出る
+select-row grid 0
+key F3
+wait FormMasterIryoKikan2_DlgEntry
+expect-text iCode 20001
+expect-text iShisetsuName 訂正医療機関
+expect-text iShisetsuKana ｼﾞｮｳﾎｳﾃｲｾｲ
+expect-text iShisetsuTsusho 訂正通称
+expect-text iShisetsuTsushoKana ﾃｲｾｲ
+expect-text iPost2 0099
+expect-text iAddr1 藤沢市訂正町3-3
+expect-text iAddr2 訂正ビル4F
+expect-text iTel1_2 88
+expect-text iTel1_3 0003
+expect-text iTel2_2 88
+expect-text iTel2_3 0004
+expect-value iKaisetsushutai.SelectedValue 14
+expect-value iByoshoUmu.SelectedIndex 0
+expect-text iKyokabyosho 19
+expect-value chkKaigo.Checked true
+expect-value chkEtc.Checked true
+expect-text iHeisetsu 訂正併設
+expect-value iKumiCode.SelectedValue 3
+expect-value iTaikaiKbn.SelectedIndex 1
+expect-value dvIryokikanShinryo.Count 2
+
+# キャンセル（F12）: 破棄の確認が出る。いいえ → 画面に残る、はい → 閉じて、名称・診療科目の変更は捨てる
+set iShisetsuName 取消用の名称
+set iPost2 7777
+click btnKamokuDel
+msgbox Yes 選択中の標榜科目情報を削除しますか？
+expect-value dvIryokikanShinryo.Count 1
+key F12
+msgbox No 入力内容をキャンセルします。
+wait FormMasterIryoKikan2_DlgEntry
+expect-text iShisetsuName 取消用の名称
+key F12
+msgbox Yes 入力内容をキャンセルします。
+wait FormMasterIryoKikan2
+expect-sql 1 SELECT COUNT(*) FROM t_iryokikan WHERE ID_Iryokikan = 1 AND IRK_Name = '訂正医療機関' AND IRK_Post = '251-0099'
+expect-sql 2 SELECT COUNT(*) FROM t_iryokikan_shinryoka WHERE ID_Iryokikan = 1
+select-row grid 0
+key F3
+wait FormMasterIryoKikan2_DlgEntry
+expect-text iShisetsuName 訂正医療機関
+expect-text iPost2 0099
+expect-value dvIryokikanShinryo.Count 2
+# 何も変えずに閉じても、確認は出ない
+key F12
+wait FormMasterIryoKikan2
+
+# 診療科目の一覧だけを変えたときも、破棄の確認が出る
+select-row grid 0
+key F3
+wait FormMasterIryoKikan2_DlgEntry
+click btnKamokuDel
+msgbox Yes 選択中の標榜科目情報を削除しますか？
+expect-value dvIryokikanShinryo.Count 1
+key F12
+msgbox Yes 入力内容をキャンセルします。
+wait FormMasterIryoKikan2
+expect-sql 2 SELECT COUNT(*) FROM t_iryokikan_shinryoka WHERE ID_Iryokikan = 1
+
+key F12
+wait FormMain2

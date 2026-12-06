@@ -24,6 +24,11 @@ namespace App
         private SControlDB sctl;
         private DBView dvBasic;
 
+        /// <summary>
+        /// 画面を表示したときの、行の内容。閉じるときに、入力があったかを調べるのに使う
+        /// </summary>
+        private RowSnapshot shownrow = null;
+
         public FormMasterBasic2()
         {
             InitializeComponent();
@@ -47,6 +52,21 @@ namespace App
 
                     // Basicクラスの再定義(情報更新の可能性があるため)
                     AppGlobal.InitBasic();
+                }
+            }
+            else
+            if (sctl != null && shownrow != null)
+            {
+                //¶ 2026/12/07 CC 追加。ほかのマスターの入力画面と同じく、入力があったときだけ、破棄の確認を出す
+                // フォーカスがある入力欄の内容を、行へ書き戻してから、変更の有無を調べる
+                sctl.Update();
+
+                if (shownrow.IsModified(getDataRow()) == true)
+                {
+                    if (AppMsgBox.Show(AppMsgBoxIndex.CancelClose) == System.Windows.Forms.DialogResult.No)
+                    {
+                        e.Cancel = true;
+                    }
                 }
             }
 
@@ -106,6 +126,9 @@ namespace App
             rowFetch();
 
             iName.Select();
+
+            //¶ 2026/12/07 CC ここまでに入れた最初の値を控える。閉じるときに、これと比べて、入力があったかを調べる
+            shownrow = new RowSnapshot(getDataRow());
 
             base.FormFrame_Shown(sender, e);
         }

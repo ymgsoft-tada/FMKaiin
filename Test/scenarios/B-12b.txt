@@ -1,0 +1,99 @@
+# B-12b 情報 3: 退会事由による、異動先医師会と詳細のクリア（FormKaiin2_DlgEntry.validateRow・enabled_iTaikaiJiyuCtl）。退会にして、一覧から消える
+#
+# 期待値の根拠
+#   退会事由 iTaikaiJiyu の項目は 空・廃棄・退職・死亡・医師会の異動・その他 の順で、index = 値（1 廃棄・退職、2 死亡、3 医師会の異動、4 その他）
+#   「医師会の異動」（3）のときだけ、異動先医師会 iIshikaiIdosaki が使える。「その他」（4）のときだけ、詳細 iTaikaiJiyuEtc が使える（それ以外は使えない）
+#   登録のとき（validateRow）: 退会事由が「医師会の異動」以外なら、異動先医師会の値を NULL にする。「その他」以外なら、詳細の値を NULL にする
+#   → 手順と、登録後の DB（会員 1。1 回登録するたびに、開き直して確かめる）
+#     A 退会事由 = 医師会の異動、異動先医師会 = 2 番目（ID 2）。詳細は入れない → 異動先 = 2、詳細 = NULL
+#     B 開き直して、退会事由 = その他、詳細 = 退会メモ。異動先医師会は、使えなくなる（値は行に残っているが、登録でクリア）→ 異動先 = NULL、詳細 = 退会メモ
+#     C 開き直して、退会事由 = その他 のまま異動先医師会の値を入れず、退会事由 = 死亡 に変える → 異動先 = NULL、詳細 = NULL
+#     D 開き直して、在籍区分 = 退会、退会年月日 2026/12/01、退会事由 = 廃棄・退職 で登録 → 一覧（退会者を含めない）から消える。「退会者を含める」で戻る
+#   退会事由を変えても、退会年月日・在籍区分は変わらない（C まで）
+# 自信がない点
+#   異動先医師会が、事由を変えた後に、画面の表示から消えるか（行の値は、登録でクリアされるが、画面は未確認。show-value）
+#   iIshikaiIdosaki の index と ID の対応（CD_Ishikai 順。index:1 = ID 2）
+#db demo
+login 1 mihon
+wait FormMain2
+click btnKaiin
+wait FormKaiin2
+expect-value dvKaiin.Count 7
+
+# A 医師会の異動
+select-row grid 0
+key F3
+wait FormKaiin2_DlgEntry
+key F7
+expect-value iTaikaiJiyu.SelectedIndex 0
+expect-enabled iIshikaiIdosaki false
+expect-enabled iTaikaiJiyuEtc false
+set iTaikaiJiyu index:3
+expect-enabled iIshikaiIdosaki true
+expect-enabled iTaikaiJiyuEtc false
+set iIshikaiIdosaki index:1
+set iTaikaiDate 2026/12/01
+key F11
+wait FormKaiin2
+expect-sql 3 SELECT Kaiin_TypeTaikaiJiyu FROM t_kaiin WHERE ID_Kaiin = 1
+expect-sql 2 SELECT ID_Ishikai_Idosaki FROM t_kaiin WHERE ID_Kaiin = 1
+expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 1 AND LEN(Kaiin_TaikaiEtcmemo & '') > 0
+expect-sql 1 SELECT Kaiin_TypeZaiseki FROM t_kaiin WHERE ID_Kaiin = 1
+
+# B その他
+select-row grid 0
+key F3
+wait FormKaiin2_DlgEntry
+key F7
+expect-value iTaikaiJiyu.SelectedIndex 3
+expect-enabled iIshikaiIdosaki true
+show-value iIshikaiIdosaki.SelectedValue
+set iTaikaiJiyu index:4
+expect-enabled iIshikaiIdosaki false
+expect-enabled iTaikaiJiyuEtc true
+show-value iIshikaiIdosaki.SelectedValue
+set iTaikaiJiyuEtc 退会メモ
+key F11
+wait FormKaiin2
+expect-sql 4 SELECT Kaiin_TypeTaikaiJiyu FROM t_kaiin WHERE ID_Kaiin = 1
+expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 1 AND ID_Ishikai_Idosaki Is Not Null AND ID_Ishikai_Idosaki > 0
+expect-sql 退会メモ SELECT Kaiin_TaikaiEtcmemo FROM t_kaiin WHERE ID_Kaiin = 1
+
+# C 死亡: 詳細も消える
+select-row grid 0
+key F3
+wait FormKaiin2_DlgEntry
+key F7
+expect-value iTaikaiJiyu.SelectedIndex 4
+expect-text iTaikaiJiyuEtc 退会メモ
+set iTaikaiJiyu index:2
+expect-enabled iIshikaiIdosaki false
+expect-enabled iTaikaiJiyuEtc false
+key F11
+wait FormKaiin2
+expect-sql 2 SELECT Kaiin_TypeTaikaiJiyu FROM t_kaiin WHERE ID_Kaiin = 1
+expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 1 AND ID_Ishikai_Idosaki Is Not Null AND ID_Ishikai_Idosaki > 0
+expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 1 AND LEN(Kaiin_TaikaiEtcmemo & '') > 0
+expect-sql 2026/12/01 SELECT Kaiin_DateTaikai FROM t_kaiin WHERE ID_Kaiin = 1
+expect-sql 1 SELECT Kaiin_TypeZaiseki FROM t_kaiin WHERE ID_Kaiin = 1
+
+# D 退会にする → 一覧から消える
+expect-value dvKaiin.Count 7
+select-row grid 0
+key F3
+wait FormKaiin2_DlgEntry
+set iZaiseki index:2
+key F7
+set iTaikaiJiyu index:1
+key F11
+wait FormKaiin2
+expect-sql 3 SELECT Kaiin_TypeZaiseki FROM t_kaiin WHERE ID_Kaiin = 1
+expect-sql 1 SELECT Kaiin_TypeTaikaiJiyu FROM t_kaiin WHERE ID_Kaiin = 1
+expect-value dvKaiin.Count 6
+expect-table-lacks dvKaiin 見本　太郎
+set chkUnUsed checked:true
+expect-value dvKaiin.Count 8
+expect-table-contains dvKaiin 見本　太郎
+
+key F12
+wait FormMain2

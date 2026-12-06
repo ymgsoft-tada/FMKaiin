@@ -1,0 +1,77 @@
+# E-14 引落データを作り、編集画面で金額を変えてから FB を作ると、FB の合計が、引落データの合計（口座引落分）と一致する
+#
+# 手順と期待値（架空データの 12 月度。作成直後は 25 行・173,550 円）
+#   会員 1（一覧の行 0）の行 0（日医 10,500 円）を 12,000 円に変更 → +1,500 円。会員 1 は 27,150 円
+#   会員 7（一覧の行 6。現金）の行 0（日医 10,500 円）を 11,500 円に変更 → +1,000 円。会員 7 は 26,650 円
+#   引落データの合計 = 173,550 + 1,500 + 1,000 = 176,050 円
+#   うち口座引落（支払方法 1～3）= 176,050 - 26,650（会員 7 の現金）= 149,400 円 ← FB の合計と一致する
+#   FB: データ 6 件（会員 1～6）、会員 1 の金額 27,150 円、合計 149,400 円。対象外は会員 7 の明細 4 件
+#   ファイルの中身は E-14.check.py が確かめる
+# 自信がない点: 編集画面の行 0 が日医 10,500 円であること（E-07 と同じ。先頭で iCost を確かめる）
+#db demo
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+click btnHikiotoshi
+wait FormHikiotoshi2
+set iDateYM 2026/12/01
+wait FormHikiotoshi2
+key F5
+msgbox Yes 引落データを作成します
+msgbox OK 引落データを作成しました
+wait FormHikiotoshi2
+expect-value iTotalCost.Value 173550
+
+# 会員 1 の金額を変更
+select-row grid 0
+key F8
+wait FormHikiotoshi2_DlgEntry
+expect-text iKaiin 10001 見本　太郎
+select-row grid 0
+expect-value iCost.Value 10500
+set iCost 12000
+expect-value iTotalCost.Value 27150
+key F11
+wait FormHikiotoshi2
+expect-value iTotalCost.Value 175050
+
+# 会員 7（現金）の金額を変更
+select-row grid 6
+key F8
+wait FormHikiotoshi2_DlgEntry
+expect-text iKaiin 10007 鵠沼　誠
+select-row grid 0
+expect-value iCost.Value 10500
+set iCost 11500
+expect-value iTotalCost.Value 26650
+key F11
+wait FormHikiotoshi2
+expect-value dvGrid.Count 7
+expect-value iTotalCost.Value 176050
+
+# DB の合計
+expect-sql 176050 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi
+expect-sql 149400 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_Shiharai IN (1, 2, 3)
+expect-sql 27150 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE ID_Kaiin = 1
+expect-sql 26650 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE ID_Kaiin = 7
+key F12
+wait FormMain2
+
+# FB を作る
+click btnCreateBankFile
+wait FormCreateBankFile2
+set iDateYM 2026/12/01
+set iDate 2026/12/25
+key F11
+filedialog out\ZENGIN.TXT
+wait FormLogView2
+show-table Table
+expect-table-contains Table 口座引落以外の明細4件は対象外としました。
+expect-table-contains Table 6件の引落データレコードを作成しました。合計金額：149,400円
+expect-table-contains Table FBデータの作成が完了しました。
+click btnClose
+wait FormCreateBankFile2
+expect-file out\ZENGIN.TXT exists
+
+key F12
+wait FormMain2

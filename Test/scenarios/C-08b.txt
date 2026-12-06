@@ -1,0 +1,167 @@
+# C-08b 医会会費マスタ: 訂正、コピー追加（F5）、削除。会員が参加している会費は削除できない
+#
+# 期待値の根拠
+#   40400 内科医会（ID 1025）: 区分 医会等会費（2）、略称 内科医会、属性 内科医会（7。会費属性のコンボは index:6）、検索表示 表示、会費群 4040、月額費用は 12 か月とも 2,000（合計 24,000）、
+#     銀行 2304 / 1（神奈川県医師信用組合 / 本店）、口座 普通・44429、名義 藤沢市内科医会、名義カナ ﾌｼﾞｻﾜｼﾅｲｶｲｶｲ、iFAX グループ ID 6（コード 45。index:5）
+#     支店名は「本店」で終わるので、「支店」を付けずに「本店」と表示する
+#   コピー追加（copyAdd）: 選んだ会費の内容を写して、コードだけ空にして開く（検索表示も、コピー元のまま）。タイトルは「医会会費マスタ：コピー追加」。コードを入れて登録すると、別の会費として追加される
+#   訂正（rowEdit）: 重複の検査は、自分のコードのままなら通る。コードを他の会費のものにすると重複
+#   削除（rowDelete）: AppDb.CheckUsedOtherTable(t_kaihi, ID_Kaihi, 会費の ID, t_kaihi) は、ID_Kaihi 列を持つ他のテーブル（t_kaiin_kaihi・t_kaiin_chosei・t_hikiotoshi）に、その ID があるかを調べる
+#     あれば「既に他のデータで使用されているため、削除する事ができません。」。無ければ「選択中の行を削除しますか？」（はい / いいえ）
+#     架空データで使われている会費: 12000 日医A①（ID 1。会員 1～7 の日医）、40400 内科医会（会員 1・4・6・7 が参加）。参加している会員のいない会費は、削除できる
+#   訂正・コピー追加を閉じるとき、入力があれば「入力内容をキャンセルします。…」の確認
+# 自信がない点
+#   コピー追加の画面を開いた直後の iCode（空）と、写された内容が画面に出ること
+#   iCost への set で合計が更新されること
+#   「支店名」の表示（本店）
+#db demo
+#timeout 300
+login 1 mihon
+wait FormMain2
+click navMaster
+click btnMasterIkaiKaihi
+wait FormMasterKaihi2
+
+# コピー追加（40400 内科医会 を写す）
+set iCodeKaihi 40400
+expect-value dvKaihi.Count 1
+select-row grid 0
+key F5
+wait FormMasterKaihi2_DlgEntry
+expect-title 医会会費マスタ：コピー追加
+expect-text iCode
+expect-text iName 内科医会
+expect-text iShortName 内科医会
+expect-value iKbnKaihi.SelectedIndex 1
+expect-value iKaihiZokusei.SelectedIndex 6
+expect-text iBankCD 2304
+expect-text iShitenCD 1
+expect-text iKozaNo 44429
+expect-value oCostAll.Value 24000
+# コードが空 → 登録できない。重複 → 登録できない
+key F11
+expect-tooltip 空欄にする事はできません。
+expect-value ActiveControl.Name iCode
+wait FormMasterKaihi2_DlgEntry
+set iCode 40400
+key F11
+expect-tooltip 入力されたコードは既に使用されています。
+wait FormMasterKaihi2_DlgEntry
+set iCode 40401
+set iName 内科医会（写し）
+key F11
+wait FormMasterKaihi2
+click btnClear
+expect-value dvKaihi.Count 1146
+expect-sql 1146 SELECT COUNT(*) FROM t_kaihi
+expect-sql 1 SELECT COUNT(*) FROM t_kaihi WHERE ID_Kaihi = 1146 AND CD_Kaihi = 40401 AND Kaihi_Name = '内科医会（写し）' AND Kaihi_ShortName = '内科医会' AND Kaihi_KaihiType = 2 AND Kaihi_Zokusei = 7 AND Kaihi_GunCode = 4040 AND Kaihi_SearchUsed = True
+expect-sql 1 SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi = 40401 AND Kaihi_GetsugakuCost1 = 2000 AND Kaihi_GetsugakuCost12 = 2000 AND Kaihi_BankCode = 2304 AND Kaihi_BankCodeShiten = 1 AND Kaihi_BankKozaType = 1 AND Kaihi_BankKozaNo = '44429' AND Kaihi_BankKozaName = '藤沢市内科医会' AND Kaihi_BankIfax = 6
+# コピー元は変わらない
+expect-sql 1 SELECT COUNT(*) FROM t_kaihi WHERE ID_Kaihi = 1025 AND CD_Kaihi = 40400 AND Kaihi_Name = '内科医会'
+
+# 訂正（40400）
+set iCodeKaihi 40400
+select-row grid 0
+key F3
+wait FormMasterKaihi2_DlgEntry
+expect-title 医会会費マスタ：訂正
+expect-text iCode 40400
+expect-text iName 内科医会
+expect-text iShortName 内科医会
+expect-text iBiko
+expect-text iKaihiGunCode 4040
+expect-value iKbnKaihi.SelectedIndex 1
+expect-value iKaihiZokusei.SelectedIndex 6
+expect-value iSearchUsed.SelectedIndex 0
+expect-value iCost1.Value 2000
+expect-value iCost12.Value 2000
+expect-value oCostAll.Value 24000
+expect-text iBankCD 2304
+expect-text iShitenCD 1
+expect-text iBankName 神奈川県医師信用組合
+expect-text iShitenName 本店
+expect-value iKozaType.SelectedIndex 0
+expect-text iKozaNo 44429
+expect-text iKozaName 藤沢市内科医会
+expect-text iKozaNameKana ﾌｼﾞｻﾜｼﾅｲｶｲｶｲ
+expect-value iBankIfax.SelectedValue 6
+# 他の会費のコードは重複、自分のコードのままなら通る
+set iCode 40410
+key F11
+expect-tooltip 入力されたコードは既に使用されています。
+wait FormMasterKaihi2_DlgEntry
+set iCode 40400
+# 名称を空にすると登録できない
+set iName
+key F11
+expect-tooltip 空欄にする事はできません。
+expect-value ActiveControl.Name iName
+wait FormMasterKaihi2_DlgEntry
+expect-sql 1 SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi = 40400 AND Kaihi_Name = '内科医会'
+# 変えて登録する
+set iName 内科医会（訂正）
+set iShortName ﾅｲｶ
+set iBiko 訂正備考
+set iCost3 2500
+expect-value oCostAll.Value 24500
+set iSearchUsed index:1
+set iKozaNo 7654321
+set iBankIfax index:6
+key F11
+wait FormMasterKaihi2
+expect-sql 1146 SELECT COUNT(*) FROM t_kaihi
+expect-sql 1 SELECT COUNT(*) FROM t_kaihi WHERE ID_Kaihi = 1025 AND CD_Kaihi = 40400 AND Kaihi_Name = '内科医会（訂正）' AND Kaihi_ShortName = 'ﾅｲｶ' AND Kaihi_Biko = '訂正備考' AND Kaihi_SearchUsed = False AND Kaihi_BankKozaNo = '7654321' AND Kaihi_BankIfax = 7
+expect-sql 1 SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi = 40400 AND Kaihi_GetsugakuCost1 = 2000 AND Kaihi_GetsugakuCost3 = 2500 AND Kaihi_GetsugakuCost12 = 2000
+# 写しは変わらない
+expect-sql 1 SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi = 40401 AND Kaihi_Name = '内科医会（写し）' AND Kaihi_GetsugakuCost3 = 2000 AND Kaihi_SearchUsed = True
+
+# 訂正のキャンセル: 変えなければ確認は出ない。変えたら出る（いいえ → 留まる、はい → 閉じて、DB は変わらない）
+key F3
+wait FormMasterKaihi2_DlgEntry
+key F12
+wait FormMasterKaihi2
+key F3
+wait FormMasterKaihi2_DlgEntry
+set iName 取消用
+key F12
+msgbox No 入力内容をキャンセルします。
+wait FormMasterKaihi2_DlgEntry
+expect-text iName 取消用
+key F12
+msgbox Yes 入力内容をキャンセルします。
+wait FormMasterKaihi2
+expect-sql 1 SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi = 40400 AND Kaihi_Name = '内科医会（訂正）'
+
+# 削除: 会員が参加している 40400（内科医会）と、日医A①（12000）は削除できない
+key F4
+msgbox OK 既に他のデータで使用されているため、削除する事ができません。
+wait FormMasterKaihi2
+expect-sql 1 SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi = 40400
+click btnClear
+set iCodeKaihi 12000
+select-row grid 0
+key F4
+msgbox OK 既に他のデータで使用されているため、削除する事ができません。
+wait FormMasterKaihi2
+expect-sql 1 SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi = 12000
+expect-sql 1146 SELECT COUNT(*) FROM t_kaihi
+
+# 参加している会員がいない 40401（写し）は削除できる。いいえ → 残る、はい → 消える
+click btnClear
+set iCodeKaihi 40401
+select-row grid 0
+key F4
+msgbox No 選択中の行を削除しますか？
+wait FormMasterKaihi2
+expect-sql 1146 SELECT COUNT(*) FROM t_kaihi
+key F4
+msgbox Yes 選択中の行を削除しますか？
+wait FormMasterKaihi2
+expect-sql 1145 SELECT COUNT(*) FROM t_kaihi
+expect-sql 0 SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi = 40401
+expect-sql 1 SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi = 40400
+click btnClear
+expect-value dvKaihi.Count 1145
+
+key F12
+wait FormMain2

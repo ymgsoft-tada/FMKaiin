@@ -1,0 +1,36 @@
+# B-15b 会費調整: 金額 0 は登録できない（2026/12/05 に追加。FormKaiin2_DlgChosei.validateRow）
+#   それまでは、0 円の調整の行が登録できていた。金額が空のときは、前から登録できない
+#db demo
+login 1 mihon
+wait FormMain2
+click btnKaiin
+wait FormKaiin2
+select-row grid 0
+key F8
+wait FormKaiin2_DlgChosei
+key F2
+set iDateYM 2027/01/01
+set iKaihi index:0
+
+# 金額が空
+set iMemo 金額なし
+key F11
+expect-tooltip 空欄にする事はできません。
+wait FormKaiin2_DlgChosei
+expect-sql 0 SELECT COUNT(*) FROM t_kaiin_chosei
+
+# 金額が 0
+set iCost 0
+key F11
+expect-tooltip 金額に 0 は指定できません。
+wait FormKaiin2_DlgChosei
+expect-sql 0 SELECT COUNT(*) FROM t_kaiin_chosei
+
+# マイナスの金額は登録できる（減額の調整）
+set iCost -500
+key F11
+wait FormKaiin2
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin_chosei
+expect-sql -500 SELECT KCS_Cost FROM t_kaiin_chosei
+key F12
+wait FormMain2

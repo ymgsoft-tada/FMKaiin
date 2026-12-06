@@ -71,7 +71,7 @@ namespace App
             this.lblHeading.Size = new System.Drawing.Size(300, 30);
             this.lblHeading.TabIndex = 3;
             this.lblHeading.TabStop = false;
-            this.lblHeading.Text = "銀行用引落データ作成";
+            this.lblHeading.Text = "FBデータ作成";
             // 
             // secBody
             // 

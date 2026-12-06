@@ -1,0 +1,32 @@
+# C-06c 診療科マスタ: 会員の「主たる診療科」だけが使っている診療科は削除できない
+#
+# 期待値の根拠
+#   FormMasterShinryoka2.rowDelete の使用中の検査（AppDb.CheckUsedOtherTable）は、ID_Shinryoka という名前の列を持つテーブルだけを調べる
+#   会員の主たる診療科は t_kaiin.ID_Shinryoka_Main（別の名前の列）なので、その検査では見つからない
+#   → 主たる診療科として使っているかを、別に調べる（2026/12/07 の修正。それまでは、確認 1 回で削除できた）
+#     使用中なら「既に他のデータで使用されているため、削除する事ができません。」を出して、何もしない
+#   用意するデータ: 会員 2 の主たる診療科を、どこにも使っていない ID 8（コード 9 皮膚科）にする
+#   使っていない診療科を削除できることは、C-06b で確かめる
+#db demo
+sql UPDATE t_kaiin SET ID_Shinryoka_Main = 8 WHERE ID_Kaiin = 2
+login 1 mihon
+wait FormMain2
+click navMaster
+click btnMasterShinryoka
+wait FormMasterShinryoka2
+set iCodeShinryoka 9
+expect-table-contains dvShinryoka 皮膚科
+select-row grid 0
+expect-sql 0 SELECT COUNT(*) FROM t_kaiin_shinryoka WHERE ID_Shinryoka = 8
+expect-sql 0 SELECT COUNT(*) FROM t_iryokikan_shinryoka WHERE ID_Shinryoka = 8
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Shinryoka_Main = 8
+
+# 主たる診療科として使っているので、削除できない
+key F4
+msgbox OK 既に他のデータで使用されているため、削除する事ができません。
+wait FormMasterShinryoka2
+expect-sql 1 SELECT COUNT(*) FROM t_shinryoka WHERE ID_Shinryoka = 8
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Shinryoka_Main = 8
+
+key F12
+wait FormMain2

@@ -1,0 +1,110 @@
+# B-20 追加・訂正・削除の後、一覧の選択行がどこにあるか
+#
+# 期待値の根拠（FormKaiin2。一覧は dvKaiin。dvKaiin.Row = 選択行（0 始まり）。一覧は、画面を開くときだけ会員コード順に並べる）
+#   追加（F2）・コピー追加（F5）・再入会（F6）: 登録後に dvKaiin.SearchRow(ID_Kaiin, 新しい ID) で、その会員の行を選ぶ。新しい会員のコードは最大 + 1 なので、一覧の最後
+#     初期 7 件（行 0～6）+ 新しい会員 → 行 7 に選択がある
+#   訂正（F3）: 一覧の行へ書き戻すだけで、選択行は動かない（訂正した行のまま）
+#   削除（F4）: dvKaiin.Delete()。削除後に、どの行を選ぶかは、コードに書かれていない（WinForms の CurrencyManager 任せ）→ show-value のみ（未確定）
+#   在籍区分を退会に変えて訂正すると、一覧（退会を除く）から行が消える。そのあとの選択行も、コードに書かれていない → show-value のみ（未確定）
+#   一覧の選択行の見た目（grid.Row）は、dvKaiin.Row と同じはずなので、追加・訂正の後だけ expect する
+# 手順と、期待する選択行
+#   追加（会員 9、コード 10009）→ 行 7
+#   訂正（行 3 = 会員 4 の氏名を変える）→ 行 3 のまま
+#   コピー追加（行 0 の会員 1 から、会員 10、氏名を入れる）→ 行 8（一覧 9 件の最後）
+#   削除（行 3 = 会員 4）→ show-value（件数 8）。削除（最後の行）→ show-value（件数 7）
+#   訂正で退会に変えると行が消える → show-value
+# 自信がない点
+#   SearchRow は、IBindingList.Find で行を探す（見つからなければ行 0 を選ぶ作り）。DataView で Find できない場合は、追加の後が行 0 になる（その場合は、この expect が NG になって、不具合として見える）
+#   grid.Row が dvKaiin.Row と同じになるか（バインドの作り）
+#db demo
+login 1 mihon
+wait FormMain2
+click btnKaiin
+wait FormKaiin2
+expect-value dvKaiin.Count 7
+show-value dvKaiin.Row
+show-value grid.Row
+
+# 追加
+key F2
+wait FormKaiin2_DlgEntry
+set iName 検証　追加
+set iNameFurigana ｹﾝｼｮｳ ﾂｲｶ
+set iNyukaiDate 2026/04/01
+key F11
+wait FormKaiin2
+expect-value dvKaiin.Count 8
+expect-value dvKaiin.Row 7
+expect-value grid.Row 7
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE CD_Kaiin = 10009 AND Kaiin_Name = '検証　追加'
+
+# 訂正（行 3 = 会員 4）
+select-row grid 3
+expect-value dvKaiin.Row 3
+key F3
+wait FormKaiin2_DlgEntry
+expect-text iName 湘南　美咲
+set iName 湘南　変更
+key F11
+wait FormKaiin2
+expect-value dvKaiin.Count 8
+expect-value dvKaiin.Row 3
+expect-value grid.Row 3
+expect-table-contains dvKaiin 湘南　変更
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 4 AND Kaiin_Name = '湘南　変更'
+
+# コピー追加（行 0 の会員 1 から）
+select-row grid 0
+key F5
+wait FormKaiin2_DlgEntry
+set iName 検証　コピー
+set iNameFurigana ｹﾝｼｮｳ ｺﾋﾟｰ
+key F11
+wait FormKaiin2
+expect-value dvKaiin.Count 9
+expect-value dvKaiin.Row 8
+expect-value grid.Row 8
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE CD_Kaiin = 10010 AND Kaiin_Name = '検証　コピー'
+
+# 再入会（行 1 の会員 2 から）。入会年月日は必須
+select-row grid 1
+key F6
+wait FormKaiin2_DlgEntry
+set iNyukaiDate 2026/12/01
+key F11
+wait FormKaiin2
+expect-value dvKaiin.Count 10
+expect-value dvKaiin.Row 9
+expect-value grid.Row 9
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE CD_Kaiin = 10011 AND ID_KaiinGroup = 2
+
+# 削除（行 3）。選択行は決まらない（show-value）
+select-row grid 3
+key F4
+msgbox Yes 選択中の行を削除しますか？
+expect-value dvKaiin.Count 9
+show-value dvKaiin.Row
+show-value grid.Row
+# 削除（最後の行）
+select-row grid 8
+expect-value dvKaiin.Row 8
+key F4
+msgbox Yes 選択中の行を削除しますか？
+expect-value dvKaiin.Count 8
+show-value dvKaiin.Row
+show-value grid.Row
+
+# 訂正で退会に変える → 一覧から行が消える（退会を除く表示）
+select-row grid 2
+key F3
+wait FormKaiin2_DlgEntry
+set iZaiseki index:2
+key F11
+wait FormKaiin2
+expect-value dvKaiin.Count 7
+show-value dvKaiin.Row
+show-value grid.Row
+capture list
+
+key F12
+wait FormMain2

@@ -1,0 +1,56 @@
+# D-10 MAMIS データ取込: 同じ CSV をもう一度読むと「変更なし」になる
+#
+# 取込元: Test/data/mamis/d02.csv（D-02 と同じ。会員 1 が 7 項目、会員 2 が 1 項目、会員 3 は変更なし）
+# 手順: 1 回目で取り込む → 同じ CSV をもう一度読む
+# 期待値の根拠
+#   1 回目は D-02 と同じ（取込できる 2 名、変更なし 1 名）
+#   2 回目: 取り込んだ値と CSV の値が同じなので、createItems の差分が 0 → Persons の状況はすべて eStatus.Same（「変更なし」）
+#     診療科（担当）は並び順の違いだけなら変更なし（addList）。氏名・フリガナも変わらない
+#     集計: 「CSVの会員数：3名　／　取込できる：0名　／　変更なし：3名　／　取込できない：0名」
+#     取込できる会員が 0 名なので、確認画面の F11（実行）は押せない（FormMamisImport2_DlgConfirm.FormFrame_Shown）。F12 で戻る
+#   履歴は 1 回目の 1 件のまま（2 回目は取り込まない）
+# 自信がない点: 確認画面の F11 が無効になることは、命令が無いため確かめていない（key F11 は無効だと NG になるので、書けない）
+#db demo
+login 1 mihon
+wait FormMain2
+click btnMamisImport
+wait FormMamisImport2
+
+# 1 回目
+set iFile data\mamis\d02.csv
+key F11
+wait FormMamisImport2_DlgConfirm
+expect-text lblSummary CSVの会員数：3名　／　取込できる：2名　／　変更なし：1名　／　取込できない：0名
+key F11
+msgbox Yes 2名の会員情報をMAMISのデータで更新します。
+wait FormMamisImport2_DlgLog
+expect-sql 1 SELECT COUNT(*) FROM t_mamis_log
+expect-sql 8 SELECT COUNT(*) FROM t_mamis_log_detail
+key F12
+wait FormMamisImport2
+
+# 2 回目（同じ CSV）
+set iFile data\mamis\d02.csv
+key F11
+wait FormMamisImport2_DlgConfirm
+expect-value dvHead.Count 3
+expect-text lblSummary CSVの会員数：3名　／　取込できる：0名　／　変更なし：3名　／　取込できない：0名
+expect-table-contains dvHead 変更なし
+expect-table-lacks dvHead 取込可
+expect-table-lacks dvHead 不一致
+select-row gridHead 0
+expect-value dvDetail.Count 0
+select-row gridHead 1
+expect-value dvDetail.Count 0
+select-row gridHead 2
+expect-value dvDetail.Count 0
+capture same
+
+# 取り込めない。キャンセルして戻る
+key F12
+wait FormMamisImport2
+expect-sql 1 SELECT COUNT(*) FROM t_mamis_log
+expect-sql 8 SELECT COUNT(*) FROM t_mamis_log_detail
+
+key F12
+wait FormMain2

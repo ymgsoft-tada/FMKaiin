@@ -1,0 +1,152 @@
+# C-02a 基本情報の銀行情報（F5）: 追加（必須の空欄・名称の自動表示）・訂正・訂正のキャンセル・削除（いいえ / はい）。使用中の銀行は削除できない
+#
+# 期待値の根拠
+#   一覧 FormMasterBasic2_Bank（銀行情報）は t_bank を表示する。テンプレート DB は 1 行（ID 1、銀行 2304・支店 1・口座番号 0018465・委託者コード 1。基本情報の振込元銀行）
+#   追加（rowAdd）: 口座区分は普通で始まる。口座区分のコンボは 普通 = index:0（値 1）、当座 = index:1（値 2）（None を除く）
+#   入力の画面 FormMasterBasic2_Bank_DlgEntry: 銀行コード・支店コードを入れると、銀行名（銀行コードの正式名称）・支店名・そのカナを、銀行コードのマスターから引いて表示する（入力はできない欄）
+#     138 / 611 → 横浜銀行 / 藤沢（BCD_NameShiten のまま。「支店」は付けない）、カナ ﾖｺﾊﾏ / ﾌｼﾞｻﾜ。138 / 999 は無い（支店名が空）
+#   必須（validateRow）: iBankCode → iShitenCode → iNameBank → iNameShiten → iKozaNo → iCodeCompany の順に、最初の空欄で「空欄にする事はできません。」。銀行名・支店名の空欄は、コードに当たる銀行が無いとき
+#   重複の検査は無い（同じ銀行・支店でも、口座番号が違えば登録できる）
+#   削除（rowDelete）: 基本情報（t_basic.ID_Bank）が使っている銀行は「既に他のデータで使用されているため、削除する事ができません。」。使っていなければ「{銀行コード} : {銀行名} を削除しますか？」（銀行名は、銀行コードのマスターから引いた銀行名と支店名。2026/12/07 の修正。それまでは BNK_Name を出していて、空だった）
+#   追加した行は、一覧の末尾に入り、その行が選ばれた状態になる（dvBank.SearchRow）ので、続けて F3 で訂正できる
+#   訂正・追加の画面を閉じるとき、入力があれば「入力内容をキャンセルします。…」の確認（はい / いいえ）。何も変えなければ出ない
+# 自信がない点
+#   追加の画面を開いた直後の、銀行コード・支店コードの欄の中身（空か、0 か）。空欄の確認では、先に空にしている
+#   追加した行が、追加の直後に選ばれていること（SearchRow）。違えば、訂正の画面の expect-text が NG になる
+#   銀行名の欄の「横浜銀行」（BankCode.Name = BCD_FullName）
+#db demo
+login 1 mihon
+wait FormMain2
+click navMaster
+click btnMasterBasic
+wait FormMasterBasic2
+key F5
+wait FormMasterBasic2_Bank
+expect-title 銀行情報
+expect-value dvBank.Count 1
+expect-sql 1 SELECT COUNT(*) FROM t_bank
+
+# 基本情報が使っている銀行（ID 1）は削除できない
+select-row grid 0
+key F4
+msgbox OK 既に他のデータで使用されているため、削除する事ができません。
+wait FormMasterBasic2_Bank
+expect-sql 1 SELECT COUNT(*) FROM t_bank
+expect-value dvBank.Count 1
+
+# 追加: 必須を 1 つずつ満たしていく
+key F2
+wait FormMasterBasic2_Bank_DlgEntry
+expect-title 銀行情報：追加
+expect-value iKozaType.SelectedIndex 0
+set iBankCode
+key F11
+expect-tooltip 空欄にする事はできません。
+expect-value ActiveControl.Name iBankCode
+wait FormMasterBasic2_Bank_DlgEntry
+set iBankCode 138
+expect-text iNameBank 横浜銀行
+expect-text iNameKanaBank ﾖｺﾊﾏ
+set iShitenCode
+key F11
+expect-tooltip 空欄にする事はできません。
+expect-value ActiveControl.Name iShitenCode
+wait FormMasterBasic2_Bank_DlgEntry
+# 138 / 999 は無い → 支店名が空
+set iShitenCode 999
+expect-text iNameShiten
+key F11
+expect-tooltip 空欄にする事はできません。
+wait FormMasterBasic2_Bank_DlgEntry
+set iShitenCode 611
+expect-text iNameShiten 藤沢
+expect-text iNameKanaShiten ﾌｼﾞｻﾜ
+set iKozaNo
+key F11
+expect-tooltip 空欄にする事はできません。
+expect-value ActiveControl.Name iKozaNo
+wait FormMasterBasic2_Bank_DlgEntry
+set iKozaNo 7654321
+set iCodeCompany
+key F11
+expect-tooltip 空欄にする事はできません。
+expect-value ActiveControl.Name iCodeCompany
+wait FormMasterBasic2_Bank_DlgEntry
+expect-sql 1 SELECT COUNT(*) FROM t_bank
+set iCodeCompany 1234567890
+set iKozaType index:1
+capture entry
+key F11
+wait FormMasterBasic2_Bank
+expect-value dvBank.Count 2
+expect-sql 2 SELECT COUNT(*) FROM t_bank
+expect-sql 1 SELECT COUNT(*) FROM t_bank WHERE BNK_Code = 138 AND BNK_CodeShiten = 611 AND BNK_KozaType = 2 AND BNK_KozaNo = '7654321' AND BNK_CodeCompany = '1234567890'
+# 基本情報の銀行（ID 1）は、そのまま
+expect-sql 1 SELECT COUNT(*) FROM t_bank WHERE ID_Bank = 1 AND BNK_Code = 2304 AND BNK_CodeShiten = 1 AND BNK_KozaNo = '0018465'
+
+# 訂正（追加した行が選ばれている）: 口座番号・委託者コードを変える
+key F3
+wait FormMasterBasic2_Bank_DlgEntry
+expect-title 銀行情報：訂正
+expect-text iBankCode 138
+expect-text iShitenCode 611
+expect-text iNameBank 横浜銀行
+expect-text iNameShiten 藤沢
+expect-value iKozaType.SelectedIndex 1
+expect-text iKozaNo 7654321
+expect-text iCodeCompany 1234567890
+set iKozaNo 1111111
+set iCodeCompany 2222222222
+set iKozaType index:0
+key F11
+wait FormMasterBasic2_Bank
+expect-sql 2 SELECT COUNT(*) FROM t_bank
+expect-sql 1 SELECT COUNT(*) FROM t_bank WHERE BNK_Code = 138 AND BNK_CodeShiten = 611 AND BNK_KozaType = 1 AND BNK_KozaNo = '1111111' AND BNK_CodeCompany = '2222222222'
+
+# 訂正のキャンセル: 何も変えなければ確認は出ない。変えたら出る（いいえ → 留まる、はい → 閉じて、DB は変わらない）
+key F3
+wait FormMasterBasic2_Bank_DlgEntry
+key F12
+wait FormMasterBasic2_Bank
+key F3
+wait FormMasterBasic2_Bank_DlgEntry
+set iKozaNo 0000000
+key F12
+msgbox No 入力内容をキャンセルします。
+wait FormMasterBasic2_Bank_DlgEntry
+expect-text iKozaNo 0000000
+key F12
+msgbox Yes 入力内容をキャンセルします。
+wait FormMasterBasic2_Bank
+expect-sql 1 SELECT COUNT(*) FROM t_bank WHERE BNK_Code = 138 AND BNK_KozaNo = '1111111'
+
+# 同じ銀行・支店でも、口座番号が違えば追加できる（重複の検査は無い）
+key F2
+wait FormMasterBasic2_Bank_DlgEntry
+set iBankCode 138
+set iShitenCode 611
+set iKozaNo 2222222
+set iCodeCompany 3333333333
+key F11
+wait FormMasterBasic2_Bank
+expect-value dvBank.Count 3
+expect-sql 2 SELECT COUNT(*) FROM t_bank WHERE BNK_Code = 138 AND BNK_CodeShiten = 611
+
+# 削除: 使っていない銀行（いま追加した行）。いいえ → 残る、はい → 消える
+key F4
+msgbox No 138 : 横浜銀行
+wait FormMasterBasic2_Bank
+expect-value dvBank.Count 3
+expect-sql 3 SELECT COUNT(*) FROM t_bank
+key F4
+msgbox Yes を削除しますか？
+wait FormMasterBasic2_Bank
+expect-value dvBank.Count 2
+expect-sql 2 SELECT COUNT(*) FROM t_bank
+expect-sql 0 SELECT COUNT(*) FROM t_bank WHERE BNK_KozaNo = '2222222'
+expect-sql 1 SELECT COUNT(*) FROM t_bank WHERE ID_Bank = 1
+
+key F12
+wait FormMasterBasic2
+key F12
+wait FormMain2

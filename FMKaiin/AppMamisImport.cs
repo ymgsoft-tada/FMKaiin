@@ -858,7 +858,14 @@ namespace App
 			addDate(p, row, t_kaiin.FKaiin_DateShuryo, "修了年月", parseDate(get(src, COL_Shuryo)), true);
 			addDate(p, row, t_kaiin.FKaiin_DateShutokuGakui, "学位取得年月", parseDate(get(src, COL_Gakui)), true);
 			addDate(p, row, t_kaiin.FKaiin_DateNyukai, "入会年月日", parseDate(get(src, COL_Nyukai)), false);
-			addDate(p, row, t_kaiin.FKaiin_DateShinsei, "申請年月日", parseDate(get(src, COL_ShinseiDate)), false);
+			//¶ 2026/12/04 CC 申請日時は時刻つき（「2026/11/01 09:00:00」の形）で来る。申請年月日は日付の項目なので、日付だけにして比べ、日付だけを登録する。
+			//¶ 2026/12/04 CC 時刻を残したままだと、登録済みの値（日付だけ）と食い違い、取り込んだ後も、毎回「申請年月日」が差分に出ていた
+			DateTime? shinsei = parseDate(get(src, COL_ShinseiDate));
+			if (shinsei != null)
+			{
+				shinsei = shinsei.Value.Date;
+			}
+			addDate(p, row, t_kaiin.FKaiin_DateShinsei, "申請年月日", shinsei, false);
 
 			// --- 情報1 ---
 			string cd_main = get(src, COL_ShinryoMain);

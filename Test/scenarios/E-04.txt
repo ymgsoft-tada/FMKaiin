@@ -1,0 +1,50 @@
+# E-04 在籍区分ごとの、引落データの対象・対象外
+#
+# 変更するデータ（eTypeZaiseki: 0 未設定、1 在籍、2 異動、3 退会）
+#   会員 2 を 2（異動）、会員 3 を 0（未設定）、会員 5 を 3（退会）にする。会員 8 は最初から退会
+# 期待値の根拠
+#   FormHikiotoshi2.prog_create の対象は「Kaiin_TypeZaiseki <> 3（退会以外）」だけ（DBView の RowFilter）
+#   確実に決まるもの
+#     退会（会員 5・8）は対象外で、行が無い。在籍の会員 1・4・6・7 は、ふだんの金額（会員 1・4・6・7 は 4 行 25,650 円）
+#   未確定
+#     異動（会員 2）と未設定（会員 3）は、コードの条件では対象になる（退会でないため）。台帳 E-04 の「在籍以外・未設定は対象外」とは
+#     食い違うので、expect は書かず、show-sql で現状を出す。どちらが正しいかは利用者に確認が要る
+#     （Kaiin_TypeZaiseki が NULL の会員は、DBView の RowFilter の NULL 比較の扱い次第。NULL にできるかも未確認なので、ここでは扱わない）
+#db demo
+sql UPDATE t_kaiin SET Kaiin_TypeZaiseki = 2 WHERE ID_Kaiin = 2
+sql UPDATE t_kaiin SET Kaiin_TypeZaiseki = 0 WHERE ID_Kaiin = 3
+sql UPDATE t_kaiin SET Kaiin_TypeZaiseki = 3 WHERE ID_Kaiin = 5
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+click btnHikiotoshi
+wait FormHikiotoshi2
+set iDateYM 2026/12/01
+wait FormHikiotoshi2
+key F5
+msgbox Yes 引落データを作成します
+msgbox OK 引落データを作成しました
+wait FormHikiotoshi2
+
+# 退会は対象外
+expect-sql 0 SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaiin = 5
+expect-sql 0 SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaiin = 8
+# 在籍は対象
+expect-sql 4 SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaiin = 1
+expect-sql 25650 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE ID_Kaiin = 1
+expect-sql 4 SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaiin = 4
+expect-sql 4 SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaiin = 6
+expect-sql 4 SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaiin = 7
+
+# 未確定: 異動（会員 2）と未設定（会員 3）。コードの条件では、それぞれ 3 行になるはず
+show-sql SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaiin = 2
+show-sql SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaiin = 3
+show-sql SELECT COUNT(*) FROM (SELECT DISTINCT ID_Kaiin FROM t_hikiotoshi)
+show-sql SELECT COUNT(*) FROM t_hikiotoshi
+show-value dvGrid.Count
+show-value iTotalCost.Value
+show-table dvGrid
+capture created
+
+key F12
+wait FormMain2

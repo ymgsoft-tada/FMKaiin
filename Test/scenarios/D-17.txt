@@ -1,0 +1,102 @@
+# D-17 MAMIS データ取込: 氏名・フリガナは空白と全角半角の違いだけなら「変更なし」。電話・携帯・FAX は 9 桁未満を読み飛ばす。年月だけの項目は 1 日付で登録する
+#
+# 準備（sql）: 登録の側を、CSV と「見た目だけ違う」値にする
+#   会員 1: 氏名「見本太郎」（空白なし）、フリガナ「ﾐﾎﾝﾀﾛｳ」（空白なし）、卒業年月日 2010/03/15
+#   会員 2: 氏名「見本 花子」（半角空白）
+#   会員 3: フリガナ「フジサワ　イチロウ」（全角カナ・全角空白）
+# 取込元: Test/data/mamis/d17.csv（7 行。この順で上段に出る。ほかの値は登録と同じ）
+#   1 行目 会員 1: 氏名・フリガナは姓名の別列（空白なし）。卒業年月 2010/03 → 登録は 2010/03/15 で年月が同じ → 変更なし
+#   2 行目 会員 2: 氏名の空白の違いだけ → 変更なし
+#   3 行目 会員 3: フリガナの全角半角・空白の違いだけ → 変更なし
+#   4 行目 会員 4: フリガナの名が ミサキ → ミサオ → フリガナ 1 項目（置換。半角カナ「ｼｮｳﾅﾝ ﾐｻｵ」で登録）
+#   5 行目 会員 5: 電話 0466-12-34（8 桁）、携帯 090-1234（7 桁）、FAX 0466-0（5 桁）→ すべて読み飛ばし → 変更なし
+#   6 行目 会員 6: 電話 0466-12-345（9 桁ちょうど）は取り込む。FAX 12-3456-78（8 桁）は読み飛ばす → 電話番号 1 項目
+#   7 行目 会員 7: 卒業年月 2010/03、大学院卒業年月 2014/03、学位取得 2019/9 → 3 項目（追加。1 日付で登録）
+# 期待値の根拠
+#   AppMamisImport.addName: 空白を除き、半角にそろえて比べる（normalize）。フリガナの登録値は StrConv.ToNarrow（姓 + 半角空白 + 名）
+#   getTel: 数字が 9 桁に満たない値は空にする（addText が空を読み飛ばす）
+#   addDate(ym = true): 年月が同じなら変更なし。違えば 1 日付（formatDate は yyyy/MM）。「2019/9」は parseDateTime の "yyyy/M" で読める
+#   集計: CSV 7 名、取込できる 3 名（会員 4・6・7）、変更なし 4 名（会員 1・2・3・5）、取込できない 0 名
+#   取込後: 会員 6 の電話 0466-12-345、会員 7 の卒業 2010/03/01・修了 2014/03/01・学位取得 2019/09/01。履歴は会員 3 名・項目 5
+# 自信がない点: 会員 4 のフリガナの登録値は、画面（下段の After の表示）で確かめる。Access の = は全角半角を区別しない可能性があり、SQL では確かめない
+#db demo
+sql UPDATE t_kaiin SET Kaiin_Name = '見本太郎', Kaiin_NameKana = 'ﾐﾎﾝﾀﾛｳ', Kaiin_DateSotsugyo = #2010/03/15# WHERE ID_Kaiin = 1
+sql UPDATE t_kaiin SET Kaiin_Name = '見本 花子' WHERE ID_Kaiin = 2
+sql UPDATE t_kaiin SET Kaiin_NameKana = 'フジサワ　イチロウ' WHERE ID_Kaiin = 3
+login 1 mihon
+wait FormMain2
+click btnMamisImport
+wait FormMamisImport2
+set iFile data\mamis\d17.csv
+key F11
+wait FormMamisImport2_DlgConfirm
+
+expect-value dvHead.Count 7
+expect-text lblSummary CSVの会員数：7名　／　取込できる：3名　／　変更なし：4名　／　取込できない：0名
+expect-table-lacks dvHead 不一致
+expect-table-lacks dvHead 会員なし
+capture confirm
+
+# 変更なしの行（会員 1・2・3・5）は、下段が空
+select-row gridHead 0
+expect-value dvDetail.Count 0
+select-row gridHead 1
+expect-value dvDetail.Count 0
+select-row gridHead 2
+expect-value dvDetail.Count 0
+select-row gridHead 4
+expect-value dvDetail.Count 0
+
+# 会員 4: フリガナだけ（半角カナで登録）
+select-row gridHead 3
+expect-value dvDetail.Count 1
+expect-table-contains dvDetail フリガナ
+expect-table-contains dvDetail 置換
+expect-table-contains dvDetail ｼｮｳﾅﾝ ﾐｻｷ
+expect-table-contains dvDetail ｼｮｳﾅﾝ ﾐｻｵ
+
+# 会員 6: 電話番号だけ（FAX は 8 桁なので読み飛ばし）
+select-row gridHead 5
+expect-value dvDetail.Count 1
+expect-table-contains dvDetail 電話番号
+expect-table-contains dvDetail 0466-12-345
+expect-table-lacks dvDetail FAX
+
+# 会員 7: 年月の 3 項目（追加。年月で表示）
+select-row gridHead 6
+expect-value dvDetail.Count 3
+expect-table-contains dvDetail 卒業年月
+expect-table-contains dvDetail 修了年月
+expect-table-contains dvDetail 学位取得年月
+expect-table-contains dvDetail 2010/03
+expect-table-contains dvDetail 2014/03
+expect-table-contains dvDetail 2019/09
+expect-table-contains dvDetail 追加
+
+key F11
+msgbox Yes 3名の会員情報をMAMISのデータで更新します。
+wait FormMamisImport2_DlgLog
+
+# 会員 6: 電話 9 桁は取り込まれ、FAX は入らない。会員 5 は読み飛ばした値が入っていない
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 6 AND Kaiin_Tel1 = '0466-12-345'
+expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_Fax = '12-3456-78' OR Kaiin_Fax = '0466-0'
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 5 AND Kaiin_Tel1 = '0466-00-0105'
+expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_Tel2 = '090-1234' OR Kaiin_Tel1 = '0466-12-34'
+# 会員 7: 1 日付で登録
+expect-sql 2010/03/01 SELECT Kaiin_DateSotsugyo FROM t_kaiin WHERE ID_Kaiin = 7
+expect-sql 2014/03/01 SELECT Kaiin_DateShuryo FROM t_kaiin WHERE ID_Kaiin = 7
+expect-sql 2019/09/01 SELECT Kaiin_DateShutokuGakui FROM t_kaiin WHERE ID_Kaiin = 7
+# 会員 1・2・3 は取り込まれていない（登録の側の見た目のまま）
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 1 AND Kaiin_Name = '見本太郎'
+expect-sql 2010/03/15 SELECT Kaiin_DateSotsugyo FROM t_kaiin WHERE ID_Kaiin = 1
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 2 AND Kaiin_Name = '見本 花子'
+show-sql SELECT Kaiin_NameKana FROM t_kaiin WHERE ID_Kaiin = 4
+# 履歴: 会員 3 名・項目 5
+expect-sql 1 SELECT COUNT(*) FROM t_mamis_log WHERE MLG_CntKaiin = 3 AND MLG_CntItem = 5
+expect-sql 5 SELECT COUNT(*) FROM t_mamis_log_detail
+expect-sql 1 SELECT COUNT(*) FROM t_mamis_log_detail WHERE ID_Kaiin = 4 AND MLD_ItemName = 'フリガナ' AND MLD_Type = 2
+
+key F12
+wait FormMamisImport2
+key F12
+wait FormMain2

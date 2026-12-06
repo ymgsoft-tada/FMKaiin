@@ -270,12 +270,21 @@ namespace App
 
 				// 不整合チェック
 				bool check = true;
-				if (rec.Koza.BankCode == null)
+				//¶ 2026/12/04 CC 銀行コード・支店コードの列は、未入力だと NULL ではなく 0（列の既定値）になることがある。0 も「登録されていない」として扱う。
+				//¶ 2026/12/04 CC 銀行番号 0000 は無い。支店番号 000 は、その銀行の支店として銀行コードマスタにあるときだけ有効とする
+				bool noBank = (rec.Koza.BankCode == null || rec.Koza.BankCode.Value == 0);
+				bool noShiten = (rec.Koza.ShitenCode == null);
+				if (noShiten == false && rec.Koza.ShitenCode.Value == 0)
+				{
+					noShiten = (noBank == true || AppGlobal.BankCodeMg.GetBankCodeRow(rec.Koza.BankCode.Value, 0) == null);
+				}
+
+				if (noBank == true)
 				{
 					Logs.Apend(LogTable.eStatus.Warning, $"{who}の銀行コードが登録されていません。");
 					check = false;
 				}
-				if (rec.Koza.ShitenCode == null)
+				if (noShiten == true)
 				{
 					Logs.Apend(LogTable.eStatus.Warning, $"{who}の支店コードが登録されていません。");
 					check = false;
@@ -300,6 +309,17 @@ namespace App
 				{
 					cnt_error++;
 					continue;
+				}
+
+				//¶ 2026/12/05 CC 銀行コードマスタに無い銀行・支店は、名称が空白で出力される。気づけるように、警告を出す（番号は出力されるので、作成は続ける）
+				if (AppGlobal.BankCodeMg.GetBankCode(rec.Koza.BankCode.Value) == null)
+				{
+					Logs.Apend(LogTable.eStatus.Warning, $"{who}の銀行が銀行コードマスタに登録されていません。銀行名・支店名は空白で出力します。");
+				}
+				else
+				if (AppGlobal.BankCodeMg.GetBankCodeRow(rec.Koza.BankCode.Value, rec.Koza.ShitenCode.Value) == null)
+				{
+					Logs.Apend(LogTable.eStatus.Warning, $"{who}の支店が銀行コードマスタに登録されていません。支店名は空白で出力します。");
 				}
 
 				beginRecord();

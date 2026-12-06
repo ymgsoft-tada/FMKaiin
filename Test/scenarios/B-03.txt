@@ -1,0 +1,35 @@
+# B-03 会員の追加。必須項目だけで登録でき、DB に 1 行増える
+#   （B-04 の一部も兼ねる: 必須が未入力のままでは登録できない）
+#db demo
+login 1 mihon
+wait FormMain2
+click btnKaiin
+wait FormKaiin2
+expect-sql 8 SELECT COUNT(*) FROM t_kaiin
+
+key F2
+wait FormKaiin2_DlgEntry
+
+# 必須（氏名）が空のまま F11: 画面は閉じず、DB も増えない
+key F11
+wait FormKaiin2_DlgEntry
+expect-sql 8 SELECT COUNT(*) FROM t_kaiin
+
+set iName 検証　太郎
+set iNameFurigana ｹﾝｼｮｳ ﾀﾛｳ
+set iNyukaiDate 2026/04/01
+capture entry
+key F11
+
+wait FormKaiin2
+expect-sql 9 SELECT COUNT(*) FROM t_kaiin
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_Name = '検証　太郎'
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_Name = '検証　太郎' AND Kaiin_NameKana = 'ｹﾝｼｮｳ ﾀﾛｳ'
+expect-sql 2026/04/01 SELECT Kaiin_DateNyukai FROM t_kaiin WHERE Kaiin_Name = '検証　太郎'
+show-sql SELECT CD_Kaiin FROM t_kaiin WHERE Kaiin_Name = '検証　太郎'
+# 追加の画面は、日医・県医・市医の 3 行を用意する
+expect-sql 3 SELECT COUNT(*) FROM t_kaiin_kaihi AS k INNER JOIN t_kaiin AS m ON k.ID_Kaiin = m.ID_Kaiin WHERE m.Kaiin_Name = '検証　太郎'
+capture list
+
+key F12
+wait FormMain2

@@ -1,0 +1,167 @@
+# C-06a 診療科マスタ: 3 桁（800 など）・4 桁（1234・9999）のコードで登録・表示できる。訂正、検索、必須の空欄、コードの重複は登録できない
+#
+# 期待値の根拠
+#   テンプレート DB の診療科は 108 行（コードは 1～6、8～15、20～37、50・51、100～116、200～204、220・221、230、240・241、250、800 その他、999 など。最大 999）
+#   800 は、すでにある（名称「その他」）。700・1234・9999 は無い
+#   入力の画面 FormMasterShinryoka2_DlgEntry: コードは 4 桁まで（AppSControlRule の FSRK_Code）、名称は 30 文字。必須は iCode → iName
+#   重複: AppGlobal.Shinryokas.GetCode（追加・訂正・削除のたびに作り直す）に同じコードがあり、それが編集中の診療科（ID_Shinryoka）でなければ「重複しています。/ 入力されたコードは既に使用されています。」
+#   追加（rowAdd）の ID は、一覧の最大 + 1（= 109）。追加した行は、一覧の末尾に入り、選ばれた状態になる（SearchRow）
+#   検索: コード欄 iCodeShinryoka は、数字だけなら前方一致（コードを文字にして LIKE '<入力>%'）。名称欄 iNameShinryoka は部分一致。検索クリア（btnClear）で両方を空にして、全行に戻す
+#     コード「1」の前方一致は 24 行（1、10～15、100～116）。「800」は 1 行
+#   訂正・追加の画面を閉じるとき、入力があれば「入力内容をキャンセルします。…」の確認
+# 自信がない点
+#   追加の画面を開いた直後の iCode の中身（空か 0 か）。必須の確認では、先に空にしている
+#   名称検索の件数（「内科」は show-value のみ。DB の LIKE では 40 行）
+#   絞り込んだ一覧の 1 行目が、検索の直後に現在行になること（コード欄の変更で changeFilter。現在行は DBView の先頭）
+#db demo
+#timeout 300
+login 1 mihon
+wait FormMain2
+click navMaster
+click btnMasterShinryoka
+wait FormMasterShinryoka2
+expect-title 診療科マスタ
+expect-value dvShinryoka.Count 108
+
+# 検索（コード・名称・クリア）
+set iCodeShinryoka 1
+expect-value dvShinryoka.Count 24
+set iCodeShinryoka 800
+expect-value dvShinryoka.Count 1
+expect-table-contains dvShinryoka その他
+click btnClear
+expect-text iCodeShinryoka
+expect-text iNameShinryoka
+expect-value dvShinryoka.Count 108
+set iNameShinryoka 内科
+expect-table-contains dvShinryoka 循環器内科
+expect-table-lacks dvShinryoka 皮膚科
+show-value dvShinryoka.Count
+click btnClear
+expect-value dvShinryoka.Count 108
+
+# 3 桁のコード 800（その他）を表示・訂正できる
+set iCodeShinryoka 800
+select-row grid 0
+key F3
+wait FormMasterShinryoka2_DlgEntry
+expect-title 診療科マスタ：訂正
+expect-text iCode 800
+expect-text iName その他
+set iName その他（検証）
+key F11
+wait FormMasterShinryoka2
+expect-sql 1 SELECT COUNT(*) FROM t_shinryoka WHERE SRK_Code = 800 AND SRK_Name = 'その他（検証）'
+expect-sql 108 SELECT COUNT(*) FROM t_shinryoka
+click btnClear
+
+# 追加: 3 桁（700）、4 桁（1234・9999）
+key F2
+wait FormMasterShinryoka2_DlgEntry
+expect-title 診療科マスタ：追加
+set iCode 700
+set iName 検証診療科三桁
+key F11
+wait FormMasterShinryoka2
+expect-value dvShinryoka.Count 109
+expect-sql 1 SELECT COUNT(*) FROM t_shinryoka WHERE SRK_Code = 700 AND SRK_Name = '検証診療科三桁' AND ID_Shinryoka = 109
+key F2
+wait FormMasterShinryoka2_DlgEntry
+set iCode 1234
+set iName 検証診療科四桁
+key F11
+wait FormMasterShinryoka2
+key F2
+wait FormMasterShinryoka2_DlgEntry
+set iCode 9999
+set iName 検証診療科最大
+key F11
+wait FormMasterShinryoka2
+expect-value dvShinryoka.Count 111
+expect-sql 111 SELECT COUNT(*) FROM t_shinryoka
+expect-sql 1 SELECT COUNT(*) FROM t_shinryoka WHERE SRK_Code = 1234 AND SRK_Name = '検証診療科四桁'
+expect-sql 1 SELECT COUNT(*) FROM t_shinryoka WHERE SRK_Code = 9999 AND SRK_Name = '検証診療科最大'
+
+# 追加した 4 桁のコードを、検索して、訂正の画面で開くと、同じコード・名称が出る
+set iCodeShinryoka 1234
+expect-value dvShinryoka.Count 1
+select-row grid 0
+key F3
+wait FormMasterShinryoka2_DlgEntry
+expect-text iCode 1234
+expect-text iName 検証診療科四桁
+key F12
+wait FormMasterShinryoka2
+click btnClear
+
+# 重複: 800（もとからある）、700・1234（追加した）。エラーの欄は iCode
+key F2
+wait FormMasterShinryoka2_DlgEntry
+set iCode 800
+set iName 重複検証
+key F11
+expect-tooltip 入力されたコードは既に使用されています。
+expect-value ActiveControl.Name iCode
+wait FormMasterShinryoka2_DlgEntry
+set iCode 1234
+key F11
+expect-tooltip 入力されたコードは既に使用されています。
+wait FormMasterShinryoka2_DlgEntry
+set iCode 700
+key F11
+expect-tooltip 入力されたコードは既に使用されています。
+wait FormMasterShinryoka2_DlgEntry
+expect-sql 111 SELECT COUNT(*) FROM t_shinryoka
+# 必須: コードが空 / 名称が空
+set iCode
+key F11
+expect-tooltip 空欄にする事はできません。
+expect-value ActiveControl.Name iCode
+wait FormMasterShinryoka2_DlgEntry
+set iCode 701
+set iName
+key F11
+expect-tooltip 空欄にする事はできません。
+expect-value ActiveControl.Name iName
+wait FormMasterShinryoka2_DlgEntry
+# 取り消す（入力したので確認が出る。いいえ → 留まる、はい → 閉じる）
+key F12
+msgbox No 入力内容をキャンセルします。
+wait FormMasterShinryoka2_DlgEntry
+key F12
+msgbox Yes 入力内容をキャンセルします。
+wait FormMasterShinryoka2
+expect-value dvShinryoka.Count 111
+expect-sql 111 SELECT COUNT(*) FROM t_shinryoka
+
+# 訂正の重複: 他の診療科のコードは重複、自分のコードのままなら通る。コードを変えることもできる（700 → 710）
+set iCodeShinryoka 700
+select-row grid 0
+key F3
+wait FormMasterShinryoka2_DlgEntry
+expect-text iCode 700
+set iCode 800
+key F11
+expect-tooltip 入力されたコードは既に使用されています。
+expect-value ActiveControl.Name iCode
+wait FormMasterShinryoka2_DlgEntry
+set iCode 9999
+key F11
+expect-tooltip 入力されたコードは既に使用されています。
+wait FormMasterShinryoka2_DlgEntry
+set iCode 700
+set iName 検証診療科三桁改
+key F11
+wait FormMasterShinryoka2
+expect-sql 1 SELECT COUNT(*) FROM t_shinryoka WHERE SRK_Code = 700 AND SRK_Name = '検証診療科三桁改' AND ID_Shinryoka = 109
+key F3
+wait FormMasterShinryoka2_DlgEntry
+set iCode 710
+key F11
+wait FormMasterShinryoka2
+expect-sql 1 SELECT COUNT(*) FROM t_shinryoka WHERE SRK_Code = 710 AND ID_Shinryoka = 109
+expect-sql 0 SELECT COUNT(*) FROM t_shinryoka WHERE SRK_Code = 700
+expect-sql 111 SELECT COUNT(*) FROM t_shinryoka
+
+key F12
+wait FormMain2

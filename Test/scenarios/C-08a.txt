@@ -1,0 +1,185 @@
+# C-08a 医会会費マスタ: 検索、追加（必須の空欄・コードの重複・月額費用 1～12 月と合計・銀行情報と F9 銀行選択・iFAX グループ）
+#
+# 期待値の根拠
+#   テンプレート DB の会費は 1,145 行（区分 医師会会費 = 51、医会等会費 = 1,094。検索表示 = 表示 702、非表示 443。コードは 3、10000～99910）
+#     40400 内科医会、40410 内科医会（勤務医）、12000 日医A①。コード 404 で始まるものは 2 行、名称に「内科」を含むものは 4 行（40400・40410・45100・70400）
+#   一覧 FormMasterKaihi2 の検索: 区分 iKbnKaihi（空欄 = index:0、医師会会費 = index:1、医会等会費 = index:2、グループ会費 = index:3）、コード iCodeKaihi（前方一致）、名称 iNameKaihi（部分一致）、検索表示 iKbnUsed（空欄 = index:0、表示 = index:1、非表示 = index:2）
+#     クリア（btnClear）で全部を戻す。グループ会費は 0 行
+#   追加（rowAdd）: 検索時表示は「表示する」で始まる（index:0）。ID は最大 + 1（1146）
+#     入力の画面 FormMasterKaihi2_DlgEntry のコンボ: 会費区分 iKbnKaihi は 医師会会費 = index:0、医会等会費 = index:1、グループ会費 = index:2（値 1・2・3）。会費属性 iKaihiZokusei は 日本医師会 = index:0（値 1）… 内科医会 = index:6（値 7）
+#     口座区分 iKozaType は 普通 = index:0（値 1）、当座 = index:1（値 2）。iFAX グループ iBankIfax は iFAX コード順（index:5 = コード 45 内科医会。ID 6）
+#   必須（validateRow）: iKbnKaihi → iCode → iName → iShortName → iKaihiZokusei の順に、最初の空欄で「空欄にする事はできません。」
+#   重複: コードが他の会費と同じなら「入力されたコードは既に使用されています。」
+#   月額費用 iCost1～iCost12 は SNumberBox（0～9,999,999）。合計 oCostAll は、1～12 月の和（値が変わるたびに更新）。1,000・2,000…12,000 なら 78,000
+#   銀行情報: 銀行コード・支店コードを入れると、銀行名（正式名称）・支店名（「支店」を付けた名称。語尾が 本店・営業部 などなら付けない）を引いて表示する（入力できない欄）
+#     138 / 611 → 横浜銀行 / 藤沢支店。138 / 200 → 横浜銀行 / 本店営業部
+#     F9（銀行選択）は、銀行コード・支店コードの欄にフォーカスがある間だけ押せる。押すと、銀行コード選択（FormSelectorBankCode2）が、その銀行・支店の行を指して開く。選択実行（F11）で入り、キャンセル（F12）では変わらない
+#     F9 を押した後は、元の欄へフォーカスが戻る（続けて F9 を押せる）
+# 自信がない点
+#   追加の画面を開いた直後の iKbnKaihi・iKaihiZokusei の中身（空欄）。必須の確認で、F11 のエラーが iKbnKaihi から始まること
+#   iCost への set で合計が更新されること（ValueChanged）
+#   名称検索「内科」の件数（show-value のみ）
+#   STableComboBox（iBankIfax）の SelectedIndex の set と、DB への書き込み
+#db demo
+#timeout 300
+login 1 mihon
+wait FormMain2
+click navMaster
+click btnMasterIkaiKaihi
+wait FormMasterKaihi2
+expect-title 医会会費マスタ
+expect-value dvKaihi.Count 1145
+
+# 検索: 区分
+set iKbnKaihi index:1
+expect-value dvKaihi.Count 51
+set iKbnKaihi index:2
+expect-value dvKaihi.Count 1094
+set iKbnKaihi index:3
+expect-value dvKaihi.Count 0
+set iKbnKaihi index:0
+expect-value dvKaihi.Count 1145
+# 検索: 検索表示
+set iKbnUsed index:2
+expect-value dvKaihi.Count 443
+set iKbnUsed index:1
+expect-value dvKaihi.Count 702
+# 検索: クリア
+click btnClear
+expect-value iKbnKaihi.SelectedIndex 0
+expect-value iKbnUsed.SelectedIndex 0
+expect-text iCodeKaihi
+expect-text iNameKaihi
+expect-value dvKaihi.Count 1145
+# 検索: コード・名称
+set iCodeKaihi 404
+expect-value dvKaihi.Count 2
+expect-table-contains dvKaihi 内科医会（勤務医）
+set iNameKaihi 勤務医
+expect-value dvKaihi.Count 1
+click btnClear
+set iNameKaihi 内科
+expect-table-contains dvKaihi 日本臨床内科医会
+expect-table-lacks dvKaihi 日医A①
+show-value dvKaihi.Count
+click btnClear
+expect-value dvKaihi.Count 1145
+
+# 追加
+key F2
+wait FormMasterKaihi2_DlgEntry
+expect-title 医会会費マスタ：追加
+expect-value iSearchUsed.SelectedIndex 0
+# 必須を 1 つずつ満たしていく
+key F11
+expect-tooltip 空欄にする事はできません。
+expect-value ActiveControl.Name iKbnKaihi
+wait FormMasterKaihi2_DlgEntry
+set iKbnKaihi index:1
+key F11
+expect-tooltip 空欄にする事はできません。
+expect-value ActiveControl.Name iCode
+wait FormMasterKaihi2_DlgEntry
+set iCode 60002
+key F11
+expect-tooltip 空欄にする事はできません。
+expect-value ActiveControl.Name iName
+wait FormMasterKaihi2_DlgEntry
+set iName 検証会費
+key F11
+expect-tooltip 空欄にする事はできません。
+expect-value ActiveControl.Name iShortName
+wait FormMasterKaihi2_DlgEntry
+set iShortName ｹﾝｼｮｳ
+key F11
+expect-tooltip 空欄にする事はできません。
+expect-value ActiveControl.Name iKaihiZokusei
+wait FormMasterKaihi2_DlgEntry
+set iKaihiZokusei index:6
+# コードの重複（40400 内科医会）
+set iCode 40400
+key F11
+expect-tooltip 入力されたコードは既に使用されています。
+expect-value ActiveControl.Name iCode
+wait FormMasterKaihi2_DlgEntry
+expect-sql 1145 SELECT COUNT(*) FROM t_kaihi
+set iCode 60002
+# 月額費用と合計
+set iCost1 1000
+set iCost2 2000
+set iCost3 3000
+set iCost4 4000
+set iCost5 5000
+set iCost6 6000
+set iCost7 7000
+set iCost8 8000
+set iCost9 9000
+set iCost10 10000
+set iCost11 11000
+set iCost12 12000
+expect-value oCostAll.Value 78000
+set iCost12 0
+expect-value oCostAll.Value 66000
+set iCost12 12000
+expect-value oCostAll.Value 78000
+set iBiko 検証備考
+set iKaihiGunCode 6001
+set iSearchUsed index:1
+# 銀行情報: 銀行コード・支店コードから、名称を引く
+set iBankCD 138
+set iShitenCD 611
+expect-text iBankName 横浜銀行
+expect-text iShitenName 藤沢支店
+# F9: そのまま選択実行 → 同じ銀行・支店（選択画面が、現在の行を指して開く）
+key F9
+wait FormSelectorBankCode2
+key F11
+wait FormMasterKaihi2_DlgEntry
+expect-text iBankCD 138
+expect-text iShitenCD 611
+# F9: 138 / 200 を選ぶ
+key F9
+wait FormSelectorBankCode2
+set iBank 138
+set iShiten 200
+expect-value dvBC.Count 1
+key F11
+wait FormMasterKaihi2_DlgEntry
+expect-text iBankCD 138
+expect-text iShitenCD 200
+expect-text iBankName 横浜銀行
+expect-text iShitenName 本店営業部
+# F9: キャンセルでは変わらない（続けて F9 を押せる）
+key F9
+wait FormSelectorBankCode2
+set iBank 5
+key F12
+wait FormMasterKaihi2_DlgEntry
+expect-text iBankCD 138
+expect-text iShitenCD 200
+set iKozaType index:1
+set iKozaNo 1234567
+set iKozaName 検証口座
+set iKozaNameKana ｹﾝｼｮｳｺｳｻﾞ
+set iBankIfax index:5
+capture entry
+key F11
+wait FormMasterKaihi2
+
+expect-value dvKaihi.Count 1146
+expect-sql 1146 SELECT COUNT(*) FROM t_kaihi
+expect-sql 1 SELECT COUNT(*) FROM t_kaihi WHERE ID_Kaihi = 1146 AND CD_Kaihi = 60002 AND Kaihi_KaihiType = 2 AND Kaihi_Name = '検証会費' AND Kaihi_ShortName = 'ｹﾝｼｮｳ' AND Kaihi_Zokusei = 7 AND Kaihi_Biko = '検証備考' AND Kaihi_GunCode = 6001 AND Kaihi_SearchUsed = False
+expect-sql 1 SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi = 60002 AND Kaihi_GetsugakuCost1 = 1000 AND Kaihi_GetsugakuCost2 = 2000 AND Kaihi_GetsugakuCost3 = 3000 AND Kaihi_GetsugakuCost4 = 4000 AND Kaihi_GetsugakuCost5 = 5000 AND Kaihi_GetsugakuCost6 = 6000
+expect-sql 1 SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi = 60002 AND Kaihi_GetsugakuCost7 = 7000 AND Kaihi_GetsugakuCost8 = 8000 AND Kaihi_GetsugakuCost9 = 9000 AND Kaihi_GetsugakuCost10 = 10000 AND Kaihi_GetsugakuCost11 = 11000 AND Kaihi_GetsugakuCost12 = 12000
+expect-sql 1 SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi = 60002 AND Kaihi_BankCode = 138 AND Kaihi_BankCodeShiten = 200 AND Kaihi_BankKozaType = 2 AND Kaihi_BankKozaNo = '1234567' AND Kaihi_BankKozaName = '検証口座' AND Kaihi_BankKozaNameKana = 'ｹﾝｼｮｳｺｳｻﾞ' AND Kaihi_BankIfax = 6
+# ほかの会費は変わらない
+expect-sql 1 SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi = 40400 AND Kaihi_Name = '内科医会' AND Kaihi_GetsugakuCost1 = 2000
+
+# 追加した会費は、検索表示が「非表示」なので、検索表示の絞り込みで出る
+set iKbnUsed index:2
+expect-value dvKaihi.Count 444
+expect-table-contains dvKaihi 検証会費
+click btnClear
+
+key F12
+wait FormMain2

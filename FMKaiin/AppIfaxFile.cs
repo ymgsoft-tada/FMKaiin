@@ -130,7 +130,8 @@ namespace App
 						 $"INNER JOIN {TableProp.t_ifax} ON {TableProp.t_kaihi}.{t_kaihi.FKaihi_BankIfax} = {TableProp.t_ifax}.{t_ifax.FID_iFax}) " +
 						 $"INNER JOIN {TableProp.t_kaiin} ON {TableProp.t_kaiin_kaihi}.{t_kaiin_kaihi.FID_Kaiin} = {TableProp.t_kaiin}.{t_kaiin.FID_Kaiin}) " +
 						 $"LEFT JOIN {TableProp.t_iryokikan} ON {TableProp.t_kaiin}.{t_kaiin.FID_Iryokikan} = {TableProp.t_iryokikan}.{t_iryokikan.FID_Iryokikan} " +
-						 $"WHERE ({TableProp.t_kaiin}.{t_kaiin.FKaiin_TypeZaiseki} = {(int)eTypeZaiseki.Zaiseki}) ";
+						 //¶ 2026/12/04 CC 対象を「在籍だけ」から「退会以外」に変えた（異動も、在籍と同じに扱う。利用者の方針。引落データ作成と同じ条件）
+						 $"WHERE ({TableProp.t_kaiin}.{t_kaiin.FKaiin_TypeZaiseki} <> {(int)eTypeZaiseki.Taikai}) ";
 
 			if (id_ifax != null)
 			{

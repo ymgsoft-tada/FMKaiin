@@ -1,0 +1,78 @@
+# C-05a 銀行コードマスタ: 検索（銀行・支店。コード・名称）、検索クリア
+#
+# 期待値の根拠
+#   一覧 FormMasterBankCode2 は t_bank_code の全行（BCD_Code, BCD_CodeShiten 順。テンプレートは 29,782 行）。開くとき進行状況の画面が出て、読み込みが終わってから一覧になる
+#   検索欄 iBank・iShiten は FormSelectorBankCode2 と同じ条件（AppBankCodeFilter）: 数字だけならコードが一致する行、それ以外は名称・フリガナの部分一致
+#     銀行 138 = 203 行、銀行 5 = 718 行、銀行 1 = 494 行。支店コード 611 は全銀行で 23 行。138 / 611 は 1 行（横浜銀行 藤沢）。銀行 138 の支店名「藤沢」は 2 行（611 藤沢・618 藤沢中央）。銀行 9999 は無い
+#   検索クリア（btnClear）: 両方の検索欄を空にして全行に戻し、銀行の欄へフォーカスを移す
+#   空の一覧（0 行）で F3（訂正）・F4（削除）を押しても、何も起きない（dvBankCode.Count > 0 のときだけ動く）
+# 自信がない点
+#   名称検索の件数（「横浜」「藤沢」）。CreateLikeKanaString の展開次第。「横浜」は show-value のみ（DB の LIKE では 345 行）
+#   読み込みの時間（進行状況の画面。#timeout を長めにしてある）
+#db demo
+#timeout 300
+login 1 mihon
+wait FormMain2
+click navMaster
+click btnMasterBankCode
+wait FormMasterBankCode2
+expect-title 銀行コードマスタ
+expect-value-sql dvBankCode.Count SELECT COUNT(*) FROM t_bank_code
+
+# 銀行コードで検索
+set iBank 138
+expect-value dvBankCode.Count 203
+set iBank 5
+expect-value dvBankCode.Count 718
+set iBank 1
+expect-value dvBankCode.Count 494
+
+# 銀行 + 支店コード
+set iBank 138
+set iShiten 611
+expect-value dvBankCode.Count 1
+expect-table-contains dvBankCode 横浜銀行
+expect-table-contains dvBankCode 藤沢
+expect-table-lacks dvBankCode 本店営業部
+capture search
+
+# 検索クリア: 両方の欄が空になり、全行に戻って、銀行の欄にフォーカスがある
+click btnClear
+expect-text iBank
+expect-text iShiten
+expect-value-sql dvBankCode.Count SELECT COUNT(*) FROM t_bank_code
+expect-value ActiveControl.Name iBank
+
+# 支店コードだけ
+set iShiten 611
+expect-value-sql dvBankCode.Count SELECT COUNT(*) FROM t_bank_code WHERE BCD_CodeShiten = 611
+click btnClear
+
+# 名称で検索（銀行名）
+set iBank 横浜
+expect-table-contains dvBankCode 横浜銀行
+expect-table-lacks dvBankCode みずほ銀行
+show-value dvBankCode.Count
+click btnClear
+
+# 銀行 138 の支店を名称で検索
+set iBank 138
+set iShiten 藤沢
+expect-value dvBankCode.Count 2
+expect-table-contains dvBankCode 藤沢中央
+expect-table-lacks dvBankCode 本店営業部
+click btnClear
+
+# 一致する行が無い
+set iBank 9999
+expect-value dvBankCode.Count 0
+key F3
+wait FormMasterBankCode2
+key F4
+wait FormMasterBankCode2
+expect-sql 29782 SELECT COUNT(*) FROM t_bank_code
+click btnClear
+expect-value-sql dvBankCode.Count SELECT COUNT(*) FROM t_bank_code
+
+key F12
+wait FormMain2

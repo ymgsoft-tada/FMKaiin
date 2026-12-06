@@ -1,0 +1,76 @@
+# B-17b 境界値: ' や % を含む氏名を登録して、同じ値で読める。全角の ＇ ％ は入力でき、半角の ' % は氏名の入力欄に入らない
+#
+# 期待値の根拠
+#   氏名の入力ルールは SControlRule.Ruby(15, 30)。氏名の Format は「^@」（半角の記号以外すべて）なので、半角の ' や % は入力できない。全角の ＇（U+FF07）・％（U+FF05）は入力できる
+#   「半角の記号は入らない」ことは、set（Text を直接入れる）では確かめられない（入力の制限を通らないため）。実際のキー入力を送る命令が要る（報告の「必要だが無い命令」）
+#   ここでは、
+#     10009 全角の ＇ ％ を含む氏名「見本＇次郎％」（6 文字）: 登録して同じ値で読める。氏名検索（2 文字以上は部分一致）で見つかる
+#     10010 半角の ' % を含む氏名「見本'三郎%」（6 文字）: 実際の入力では入らないが、DB に値が入った場合（移行データなど）に、保存・読み込みが壊れないことを確かめる
+#       （SQL の値は、' を '' に書く）
+#   一覧の氏名検索は、半角の ' を含む文字では、フィルターの式が壊れる作りの疑いがある（DBQuery.CreateLikeKanaString の、全角カナへ直した側が、' をエスケープしていない）。
+#   ただし、氏名検索の入力欄にも同じルールが付くので、実際の入力では ' は入らない。このシナリオでは、半角の ' を検索欄へ入れない
+# 自信がない点
+#   全角の ＇ を含む検索（「見本＇」）が、半角に直した側の式で ' になってしまっても、エスケープされて通ること（show ではなく expect にした。壊れたらここが NG）
+#   10010 の保存（半角の ' と % が、DB の更新の SQL を壊さないこと）
+#db demo
+login 1 mihon
+wait FormMain2
+click btnKaiin
+wait FormKaiin2
+
+# 10009 全角の ＇ ％
+key F2
+wait FormKaiin2_DlgEntry
+expect-value iName.Format ^@
+set iName 見本＇次郎％
+set iNameFurigana ﾐﾎﾝ ｼﾞﾛｳ
+set iNyukaiDate 2026/04/01
+key F11
+wait FormKaiin2
+expect-sql 6 SELECT LEN(Kaiin_Name) FROM t_kaiin WHERE CD_Kaiin = 10009
+expect-sql 0 SELECT StrComp(Kaiin_Name, '見本＇次郎％', 0) FROM t_kaiin WHERE CD_Kaiin = 10009
+expect-value dvKaiin.Count 8
+# 検索で見つかる
+set iSearch 見本＇
+expect-value dvKaiin.Count 1
+set iSearch ＇次郎
+expect-value dvKaiin.Count 1
+set iSearch 次郎％
+show-value dvKaiin.Count
+click btnClear
+expect-value dvKaiin.Count 8
+# 開き直すと、同じ値
+select-row grid 7
+key F3
+wait FormKaiin2_DlgEntry
+expect-text iName 見本＇次郎％
+key F12
+wait FormKaiin2
+
+# 10010 半角の ' %
+key F2
+wait FormKaiin2_DlgEntry
+expect-text iCode 10010
+set iName 見本'三郎%
+set iNameFurigana ﾐﾎﾝ ｻﾌﾞﾛｳ
+set iNyukaiDate 2026/04/01
+key F11
+wait FormKaiin2
+expect-sql 6 SELECT LEN(Kaiin_Name) FROM t_kaiin WHERE CD_Kaiin = 10010
+expect-sql 0 SELECT StrComp(Kaiin_Name, '見本''三郎%', 0) FROM t_kaiin WHERE CD_Kaiin = 10010
+expect-sql 10 SELECT COUNT(*) FROM t_kaiin
+expect-value dvKaiin.Count 9
+select-row grid 8
+key F3
+wait FormKaiin2_DlgEntry
+expect-text iName 見本'三郎%
+key F12
+wait FormKaiin2
+# 他の会員の検索は、これまで通り
+set iSearch 見本
+expect-value dvKaiin.Count 4
+click btnClear
+expect-value dvKaiin.Count 9
+
+key F12
+wait FormMain2

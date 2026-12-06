@@ -1,0 +1,43 @@
+# E-06 対象が 0 人の月（全員が退会）での引落データの作成
+#
+# 変更するデータ: 全会員の Kaiin_TypeZaiseki を 3（退会）にする
+# 期待値の根拠
+#   FormHikiotoshi2.prog_create の対象は「退会以外」。全員が退会なら、会員のループが 0 回で、行は 1 行も作られない
+#   画面の一覧は 0 件、合計人数 0、引落金額 0。t_hikiotoshi は 0 件のまま
+# 未確定
+#   0 件のときに UpdateTableInTransaction が成功を返すか（createSaved）はコードから決まらない。
+#   成功なら「引落データを作成しました」、失敗なら「何らかの理由で、引落データの作成に失敗しました」のメッセージが出る。
+#   msgbox は本文を指定せず、出た本文を結果から読む（どちらが出ても、OK で閉じる）。
+#   「作成しました」と出るのが妥当か（0 人なのに作成済みと伝えてよいか）は、利用者に確認が要る
+#db demo
+sql UPDATE t_kaiin SET Kaiin_TypeZaiseki = 3
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+click btnHikiotoshi
+wait FormHikiotoshi2
+set iDateYM 2026/12/01
+wait FormHikiotoshi2
+expect-value dvGrid.Count 0
+expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_TypeZaiseki <> 3
+
+key F5
+msgbox Yes 引落データを作成します
+# 2026/12/04 に変更: 1 行もできなかったときは、「作成しました」ではなく、対象が無いことを知らせる
+msgbox OK 対象となるデータがありません。
+wait FormHikiotoshi2
+expect-value dvGrid.Count 0
+expect-value iTotalCount.Value 0
+expect-value iTotalCost.Value 0
+expect-sql 0 SELECT COUNT(*) FROM t_hikiotoshi
+show-value lblCreateDate.Text
+capture zero
+
+# もう一度押しても、行が無いので、新規作成の確認（作り直しの確認ではない）が出る
+key F5
+msgbox No 引落データを作成します
+wait FormHikiotoshi2
+expect-sql 0 SELECT COUNT(*) FROM t_hikiotoshi
+
+key F12
+wait FormMain2

@@ -1,0 +1,74 @@
+# D-09 MAMIS データ取込: マスターに無いコード・医療機関は、注意が出て、その項目だけ取り込まれない。マスターには追加されない
+#
+# 取込元: Test/data/mamis/d09.csv（2 行）
+#   会員 1（300001）: 診療科（主）777、診療科（担当）01 = 777、所属施設「架空医院　未登録」（電話 0466-00-9999）、
+#     施設業務 77、所属学会 01 = 888 は、どれもマスターに無い。メールアドレスだけが有効な変更（taro.d09@example.jp）
+#   会員 2（300002）: 所属学会 01 = 999（自由記載）だけが付く。ほかは登録と同じ
+# 期待値の根拠（マスターはテンプレート DB の中身。診療科の最大コードは 999 だが 777 は無い。学会は 888 が無い。
+#   施設業務は 77 が無い。医療機関は架空データの 3 件で、名称も電話番号も一致しない）
+#   AppMamisImport.createItems / addIryoKikan: 無いコードは addWarning（Warning = true、Notes に文言）。その項目は差分に入れない
+#   会員 1: 状況は「取込可（注意）」、項目はメールアドレス 1 つ。注意の文言は 5 つ
+#   会員 2: 学会コード 999 は読み飛ばし（注意も出さない）→ 項目なし → 変更なし
+#   確認画面の集計: CSV 2 名、取込できる 1 名、変更なし 1 名、取込できない 0 名
+#   取込後: 会員 1 の診療科（主）・医療機関・施設業務・学会は元のまま。マスターの件数は変わらない
+#     （診療科 108、学会 144、施設業務 26、医療機関 3。診療科・学会・施設業務の件数はテンプレート DB を数えた値）
+# 自信がない点: 上段の「内容」列は Notes を「／」でつないだ文字列。expect-table-contains は部分一致なので、1 つずつ確かめている
+#db demo
+login 1 mihon
+wait FormMain2
+click btnMamisImport
+wait FormMamisImport2
+set iFile data\mamis\d09.csv
+key F11
+wait FormMamisImport2_DlgConfirm
+
+expect-value dvHead.Count 2
+expect-text lblSummary CSVの会員数：2名　／　取込できる：1名　／　変更なし：1名　／　取込できない：0名
+expect-table-contains dvHead 取込可（注意）
+expect-table-contains dvHead 診療科コード「777」が診療科マスターにないため、診療科目（主）は取り込みません
+expect-table-contains dvHead 診療科コード「777」が診療科マスターにないため、取り込みません
+expect-table-contains dvHead 所属の医療機関「架空医院　未登録」が医療機関マスターにないため、医療機関は取り込みません
+expect-table-contains dvHead 施設業務コード「77」が施設業務マスターにないため、施設・業務は取り込みません
+expect-table-contains dvHead 学会コード「888」が学会マスターにないため、取り込みません
+# 学会コード 999 は、注意も出さない
+expect-table-lacks dvHead 999
+expect-table-contains dvHead 変更なし
+capture confirm
+
+# 有効な変更（メール）だけが下段に出る
+select-row gridHead 0
+expect-value dvDetail.Count 1
+expect-table-contains dvDetail taro.d09@example.jp
+expect-table-lacks dvDetail 診療科目
+expect-table-lacks dvDetail 医療機関
+expect-table-lacks dvDetail 施設・業務
+expect-table-lacks dvDetail 所属学会
+select-row gridHead 1
+expect-value dvDetail.Count 0
+
+key F11
+msgbox Yes 1名の会員情報をMAMISのデータで更新します。
+wait FormMamisImport2_DlgLog
+
+# メールだけが入る。無いコードの項目は元のまま
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 1 AND Kaiin_Mail1 = 'taro.d09@example.jp'
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 1 AND ID_Shinryoka_Main = 1 AND ID_Iryokikan = 1 AND ID_ShisetsuGyomu = 1
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin_shinryoka WHERE ID_Kaiin = 1
+expect-sql 0 SELECT COUNT(*) FROM t_kaiin_gakkai WHERE ID_Kaiin = 1
+expect-sql 0 SELECT COUNT(*) FROM t_kaiin_gakkai WHERE ID_Kaiin = 2
+# マスターには追加されない
+expect-sql 108 SELECT COUNT(*) FROM t_shinryoka
+expect-sql 144 SELECT COUNT(*) FROM t_gakkai
+expect-sql 26 SELECT COUNT(*) FROM t_shisetsugyomu
+expect-sql 3 SELECT COUNT(*) FROM t_iryokikan
+expect-sql 0 SELECT COUNT(*) FROM t_shinryoka WHERE SRK_Code = 777
+expect-sql 0 SELECT COUNT(*) FROM t_gakkai WHERE GKAI_Code = 888
+expect-sql 0 SELECT COUNT(*) FROM t_iryokikan WHERE IRK_Tel1 = '0466-00-9999'
+# 履歴は、取り込んだ項目（メール）だけ
+expect-sql 1 SELECT COUNT(*) FROM t_mamis_log WHERE MLG_CntKaiin = 1 AND MLG_CntItem = 1
+expect-sql 1 SELECT COUNT(*) FROM t_mamis_log_detail
+
+key F12
+wait FormMamisImport2
+key F12
+wait FormMain2

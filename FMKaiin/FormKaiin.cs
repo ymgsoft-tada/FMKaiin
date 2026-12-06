@@ -742,7 +742,7 @@ namespace App
 				nrow.ID_Kaiin = AppDbID.GetNewID(dvKaiin, t_kaiin.FID_Kaiin);
 				//nrow.ID_KaiinGroup = AppDbID.GetNewID(dvKaiin, t_kaiin.FID_KaiinGroup); // グループは同一の必要ありのためGetなし
 				nrow.CD_Kaiin_Null = AppDbID.GetNewCode(dvKaiin, t_kaiin.FCD_Kaiin);
-				nrow.Kaiin_Sex = eSex.Men;
+				//¶ 2026/12/04 CC 性別は、もとの会員から引き継ぐ（以前は、ここで男性に設定し直していた）
 				nrow.Kaiin_TypeZaiseki = eTypeZaiseki.Zaiseki; // 再入会のため在籍とする
 				nrow.Kaiin_DateToroku = DateTime.Today;
 				nrow.Kaiin_DateNyukai_Null = null; // 入会年月日:クリア

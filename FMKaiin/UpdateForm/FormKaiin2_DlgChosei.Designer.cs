@@ -214,7 +214,7 @@ namespace App
             this.MinimizeBox = false;
             this.Name = "FormKaiin2_DlgChosei";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.Text = "会員情報：会費調整";
+            this.Text = "会員情報：会費予定額調整";
             this.Controls.SetChildIndex(this.funckey, 0);
             this.Controls.SetChildIndex(this.icoHeading, 0);
             this.Controls.SetChildIndex(this.lblHeading, 0);

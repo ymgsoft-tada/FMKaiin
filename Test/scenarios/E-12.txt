@@ -1,0 +1,120 @@
+# E-12 iFAX データ。グループ指定、FAX 未登録、FAX 送付先が自宅、20 バイトを超える施設名、Shift_JIS に無い文字、在籍区分
+#
+# 変更するデータ
+#   会員 2: FAX 送付先を自宅にして、会員の FAX を 045-123-4567 にする
+#   会員 3: 在籍区分を 3（退会）にする → 出力されない（対象は退会以外。2026/12/04 に、在籍のみから変更。異動が出ることは E-11b）
+#   会員 4: 氏名を「湘南　ع咲」（アラビア文字 1 字は Shift_JIS に無い）にする
+#   会員 5: FAX 送付先を自宅にする（会員の FAX は未設定）→ 9999999999
+#   施設 1: FAX を全角「０４６６－００－０００２」にする（数字だけを半角で取り出す）
+#   施設 2: 名称を「ABCDE総合病院センターXYZ」にする（20 バイトの境界が全角文字の途中）、FAX を「(0466)00-0012」にする
+#   施設 3: FAX を NULL にする → 会員 6・7 は 9999999999
+# 期待値の根拠（AppIfaxFile）
+#   グループ 45（内科医会）= 会員 1・4・6・7 の 4 行。グループ 99 = 会員 1・2・4・5・6・7 の各 3 行 = 18 行。全部で 22 行
+#   施設名の 20 バイト: 「ABCDE総合病院センタ」は 19 バイト（次の「ー」で 21 になるので切る）+ 空白 1 = 20 バイト
+#   Shift_JIS に無い字は「?」（1 バイト）になるが、氏名は 34 バイトに揃えるので、1 行は 78 バイトのまま
+#   警告（同じグループ内の同じ会員につき 1 回）: 施設の FAX 未登録は グループ 45 の会員 6・7 と、グループ 99 の会員 6・7。
+#     自宅の FAX 未登録は グループ 99 の会員 5
+#   FAX 未登録の宛先の行数: 会員 6 が 4 行、会員 7 が 4 行、会員 5 が 3 行 = 11 行
+#   重複（2 行目以降）: グループ 99 の 6 人 × 2 = 12 行
+#   グループ指定: コンボは、グループコード順（コード 40 が先頭、45 が 6 番目、99 が最後 = 41 番目）
+#     45: 4 行（警告 2 件、FAX 未登録 2 行）、99: 18 行（警告 3 件、FAX 未登録 9 行）、40（会員がいない）: 0 件でファイルを作らない
+#     空欄に戻すと、全グループ（最初と同じ内容）
+# 未確定
+#   FAX 送付先が自宅の会員の行に、施設名を出すか空欄にするか（iFAX出力.md の未解決事項）。現状のコードは施設名を出す。
+#   E-12.check.py は、会員 2・5 の行の施設名の部分を、判定せず表示だけにする
+#   施設 1 の全角数字が半角になること（StrConv.ToNarrow）、施設 2 の「?」の扱い（Shift_JIS の変換。ベストフィットで別の文字にならないか）
+#db demo
+sql UPDATE t_kaiin SET Kaiin_FaxSofusaki = False, Kaiin_Fax = '045-123-4567' WHERE ID_Kaiin = 2
+sql UPDATE t_kaiin SET Kaiin_TypeZaiseki = 3 WHERE ID_Kaiin = 3
+sql UPDATE t_kaiin SET Kaiin_Name = '湘南　ع咲' WHERE ID_Kaiin = 4
+sql UPDATE t_kaiin SET Kaiin_FaxSofusaki = False WHERE ID_Kaiin = 5
+sql UPDATE t_iryokikan SET IRK_Fax1 = '０４６６－００－０００２' WHERE ID_Iryokikan = 1
+sql UPDATE t_iryokikan SET IRK_Name = 'ABCDE総合病院センターXYZ', IRK_Fax1 = '(0466)00-0012' WHERE ID_Iryokikan = 2
+sql UPDATE t_iryokikan SET IRK_Fax1 = NULL WHERE ID_Iryokikan = 3
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+click btnCreateIfaxFile
+wait FormCreateIfaxFile2
+
+# 全グループ（空欄）
+key F11
+filedialog out\all.txt
+wait FormLogView2
+show-table Table
+expect-table-contains Table グループ:45 会員番号:010006 片瀬　陽子 のFAX番号（施設）が未登録のため、9999999999で出力しました。
+expect-table-contains Table グループ:45 会員番号:010007 鵠沼　誠 のFAX番号（施設）が未登録のため、9999999999で出力しました。
+expect-table-contains Table グループ:99 会員番号:010006 片瀬　陽子 のFAX番号（施設）が未登録のため、9999999999で出力しました。
+expect-table-contains Table グループ:99 会員番号:010007 鵠沼　誠 のFAX番号（施設）が未登録のため、9999999999で出力しました。
+expect-table-contains Table グループ:99 会員番号:010005 江島　健 のFAX番号（自宅）が未登録のため、9999999999で出力しました。
+expect-table-contains Table 同一グループ内で同じ会員の行が重複しています（2行目以降：12行）。会費ごとに1行出力しています。
+expect-table-contains Table FAX番号が未登録の宛先は11行です。
+expect-table-contains Table 2グループ、22件の宛先を作成しました。
+expect-table-contains Table iFAXデータの作成が完了しました。
+# 退会（会員 3）は出ない。会員 2 の FAX は登録済み（自宅）なので、警告が無い
+expect-table-lacks Table 010003
+expect-table-lacks Table 会員番号:010002
+capture all
+click btnClose
+wait FormCreateIfaxFile2
+expect-file out\all.txt exists
+
+# グループ指定: 45（内科医会）
+set iIfax index:5
+expect-text iIfax 内科医会
+key F11
+filedialog out\g45.txt
+wait FormLogView2
+show-table Table
+expect-table-contains Table 1グループ、4件の宛先を作成しました。
+expect-table-contains Table FAX番号が未登録の宛先は2行です。
+expect-table-contains Table グループ:45 会員番号:010006
+expect-table-contains Table グループ:45 会員番号:010007
+expect-table-lacks Table グループ:99
+expect-table-lacks Table 重複
+expect-table-contains Table iFAXデータの作成が完了しました。
+click btnClose
+wait FormCreateIfaxFile2
+expect-file out\g45.txt exists
+
+# グループ指定: 99（その他）
+set iIfax index:40
+expect-text iIfax その他（iFAX登録なし）
+key F11
+filedialog out\g99.txt
+wait FormLogView2
+show-table Table
+expect-table-contains Table 1グループ、18件の宛先を作成しました。
+expect-table-contains Table 同一グループ内で同じ会員の行が重複しています（2行目以降：12行）。会費ごとに1行出力しています。
+expect-table-contains Table FAX番号が未登録の宛先は9行です。
+expect-table-lacks Table グループ:45
+expect-table-contains Table iFAXデータの作成が完了しました。
+click btnClose
+wait FormCreateIfaxFile2
+expect-file out\g99.txt exists
+
+# 会員がいないグループ（コード 40）: 0 件。ファイルは作られない
+set iIfax index:0
+expect-text iIfax 学校医・保育園医部会
+key F11
+filedialog out\g40.txt
+wait FormLogView2
+show-table Table
+expect-table-contains Table 出力対象のデータがありません。
+expect-table-contains Table iFAXデータの作成に失敗したため、処理を中断しました。
+click btnClose
+wait FormCreateIfaxFile2
+expect-file out\g40.txt missing
+
+# 空欄に戻すと全グループ（最初と同じ内容）
+set iIfax
+key F11
+filedialog out\all2.txt
+wait FormLogView2
+expect-table-contains Table 2グループ、22件の宛先を作成しました。
+click btnClose
+wait FormCreateIfaxFile2
+expect-file out\all2.txt exists
+
+key F12
+wait FormMain2

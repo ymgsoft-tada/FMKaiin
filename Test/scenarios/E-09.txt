@@ -1,0 +1,48 @@
+# E-09 FB データの作成。出力の形式（レコード長・件数・合計・文字コード・改行）は E-09.check.py が確かめる
+#
+# 架空データでの期待値（12 月度）
+#   口座引落（支払方法 1）は会員 1～6 の 6 人。会員 7 は現金なので対象外（明細 4 件）
+#   データ レコード 6 件、合計 173,550 − 25,650 = 147,900 円
+#   ファイルは、ヘッダー 1 + データ 6 + トレーラー 1 + エンド 1 = 9 レコード
+#db demo
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+
+# 先に、引落データを作る
+click btnHikiotoshi
+wait FormHikiotoshi2
+set iDateYM 2026/12/01
+wait FormHikiotoshi2
+key F5
+msgbox Yes
+msgbox OK
+wait FormHikiotoshi2
+key F12
+wait FormMain2
+
+click btnCreateBankFile
+wait FormCreateBankFile2
+set iDateYM 2026/12/01
+set iDate 2026/12/25
+
+# 保存先の指定を取り消す: 何も作られず、結果の画面も出ない
+key F11
+filedialog cancel
+wait FormCreateBankFile2
+expect-file out\ZENGIN.TXT missing
+
+key F11
+filedialog out\ZENGIN.TXT
+wait FormLogView2
+show-table Table
+expect-table-contains Table 口座引落以外の明細4件は対象外としました。
+expect-table-contains Table 6件の引落データレコードを作成しました。合計金額：147,900円
+expect-table-contains Table FBデータの作成が完了しました。
+capture log
+click btnClose
+wait FormCreateBankFile2
+expect-file out\ZENGIN.TXT exists
+
+key F12
+wait FormMain2

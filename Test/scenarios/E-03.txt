@@ -1,0 +1,85 @@
+# E-03 1 人だけの作り直し（F6）。選んだ会員の行だけが作り直され、他の会員の行は変わらない
+#
+# 期待値の根拠（架空データ）
+#   先に 11 月度（25 行）と 12 月度（25 行・173,550 円）を作る。一覧は会員コード順なので、行 2 は会員 3（コード 10003、3 行 23,650 円）
+#   FormHikiotoshi2.prog_create: 作成の順は会員コード順で、ID_Hikiotoshi は 1 つずつ増える。
+#   個別再作成は、会員 3 の行を消して、会員 3 だけを作る。新しい番号は、残っている行の最大値の次になる（会員 7 の行が最大）。
+#   そのため「会員 3 の行の番号が、会員 7 の行の最小番号より大きい」かどうかで、作り直されたことと、他の会員の行が変わらないことを確かめる
+#   （番号の絶対値は決め打ちしない）。会員 3 の金額は、作り直しても 23,650 円で、行数 3
+#   最後の 11 月度の確認は、コードの読み取りから見つけた不具合の疑いの確認:
+#     FormHikiotoshi2.reMake は、行を消す条件が「会員 ID」だけで、月度を見ていない（同 243 行）。
+#     そのため、会員 3 の 11 月度の行まで消えて、12 月度の行だけが作られる疑いがある。
+#     期待は「他の月度の行は残る（3 行）」。不具合があれば、最後の 2 行が NG になる
+#db demo
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+click btnHikiotoshi
+wait FormHikiotoshi2
+
+# 11 月度を作る
+set iDateYM 2026/11/01
+wait FormHikiotoshi2
+key F5
+msgbox Yes 引落データを作成します
+msgbox OK 引落データを作成しました
+wait FormHikiotoshi2
+expect-sql 25 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/11/01#
+
+# 12 月度を作る
+set iDateYM 2026/12/01
+wait FormHikiotoshi2
+key F5
+msgbox Yes 引落データを作成します
+msgbox OK 引落データを作成しました
+wait FormHikiotoshi2
+expect-value dvGrid.Count 7
+expect-value iTotalCost.Value 173550
+expect-sql 25 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01#
+expect-sql 3 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01# AND ID_Kaiin = 3
+# 作り直す前: 会員 3 の行の番号は、会員 7 の最小番号より小さい（0 件）
+expect-sql 0 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01# AND ID_Kaiin = 3 AND ID_Hikiotoshi > (SELECT MIN(ID_Hikiotoshi) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01# AND ID_Kaiin = 7)
+
+# 会員 3 を選ぶ
+select-row grid 2
+expect-value grid.Row 2
+
+# 確認で「いいえ」: 何も変わらない
+key F6
+msgbox No 10003：藤沢　一郎
+wait FormHikiotoshi2
+expect-sql 0 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01# AND ID_Kaiin = 3 AND ID_Hikiotoshi > (SELECT MIN(ID_Hikiotoshi) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01# AND ID_Kaiin = 7)
+expect-sql 25 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01#
+
+# 確認で「はい」: 会員 3 だけ作り直す
+key F6
+msgbox Yes 10003：藤沢　一郎
+msgbox OK 再作成しました
+wait FormHikiotoshi2
+expect-value dvGrid.Count 7
+expect-value iTotalCount.Value 7
+expect-value iTotalCost.Value 173550
+expect-sql 25 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01#
+expect-sql 173550 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01#
+expect-sql 3 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01# AND ID_Kaiin = 3
+expect-sql 23650 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01# AND ID_Kaiin = 3
+# 作り直した後: 会員 3 の 3 行すべてが、会員 7 の最小番号より大きい（新しい番号になった）
+expect-sql 3 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01# AND ID_Kaiin = 3 AND ID_Hikiotoshi > (SELECT MIN(ID_Hikiotoshi) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01# AND ID_Kaiin = 7)
+# 他の会員の行は、件数も金額も変わらない
+expect-sql 4 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01# AND ID_Kaiin = 1
+expect-sql 25650 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01# AND ID_Kaiin = 1
+expect-sql 3 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01# AND ID_Kaiin = 2
+expect-sql 25650 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01# AND ID_Kaiin = 7
+# 会員 3 の新しい番号は、他の会員のどの行よりも大きい。他の会員の行の並び（会員 1 < 2、4 < 5）は変わらない
+expect-sql 3 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01# AND ID_Kaiin = 3 AND ID_Hikiotoshi > (SELECT MAX(ID_Hikiotoshi) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01# AND ID_Kaiin <> 3)
+expect-sql 4 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01# AND ID_Kaiin = 1 AND ID_Hikiotoshi < (SELECT MIN(ID_Hikiotoshi) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01# AND ID_Kaiin = 2)
+expect-sql 4 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01# AND ID_Kaiin = 4 AND ID_Hikiotoshi < (SELECT MIN(ID_Hikiotoshi) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01# AND ID_Kaiin = 5)
+show-table dvGrid
+capture remade-one
+
+# 11 月度の行が残っているか（不具合の疑いの確認。上の説明を参照）
+expect-sql 25 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/11/01#
+expect-sql 3 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/11/01# AND ID_Kaiin = 3
+
+key F12
+wait FormMain2

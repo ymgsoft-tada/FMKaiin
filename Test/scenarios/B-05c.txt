@@ -1,0 +1,109 @@
+# B-05c 訂正（F3）: 情報 2 の項目（銀行口座 1～3）を変えて登録し、DB の値と、開き直したときの画面の値が同じ
+#
+# 対象は 会員 1（口座 1 は 銀行 138（横浜）・支店 611（藤沢）・普通・口座番号 1000001・名義 ﾐﾎﾝ ﾀﾛｳ。口座 2・3 は空）
+# 変える項目と、入れる値
+#   口座 1: 銀行 5、支店 2、口座区分 当座（index:2。項目は 空・普通・当座 の順で、値 = 番号）、口座番号 7654321、名義 ﾍﾝｺｳ ﾀﾛｳ
+#   口座 2: 銀行 138、支店 200、普通（index:1）、口座番号 0012345（先頭の 0 が残ること）、名義 ｺｳｻﾞﾆ
+#   口座 3: 銀行 1、支店 1、当座（index:2）、口座番号 2222222、名義 ｻﾝ
+# 期待値の根拠
+#   銀行コード・支店コードは数値の列、口座番号・名義は文字の列（口座番号は 0 埋めの文字のまま保存する。架空データも 0 埋め 7 桁）
+#   銀行名・支店名は、コードから引いて表示するだけ（入力できない）。表示の形は決まらないので show-value で出す
+#   銀行マスターは bin/Debug/system/Data.mdb の t_bank_code（138/611 横浜 藤沢、138/200 横浜 本店営業部、5/2 三菱ＵＦＪ 丸の内、1/1 みずほ 東京営業部）
+# 自信がない点
+#   銀行名・支店名の表示の形（show-value のみ）
+#   銀行コードの欄（STextBox）に書き戻すときの、数値列への変換
+#db demo
+login 1 mihon
+wait FormMain2
+click btnKaiin
+wait FormKaiin2
+
+select-row grid 0
+key F3
+wait FormKaiin2_DlgEntry
+key F6
+expect-text iBankCD1 138
+expect-text iShitenCD1 611
+expect-value iKozaType1.SelectedIndex 1
+expect-text iKozaNo1 1000001
+expect-text iKozaName1 ﾐﾎﾝ ﾀﾛｳ
+show-value iBankCD2.Text
+show-value iBankCD3.Text
+show-value iBankName1.Text
+show-value iShitenName1.Text
+
+# 口座 1
+set iBankCD1 5
+set iShitenCD1 2
+set iKozaType1 index:2
+set iKozaNo1 7654321
+set iKozaName1 ﾍﾝｺｳ ﾀﾛｳ
+show-value iBankName1.Text
+show-value iShitenName1.Text
+# 口座 2
+set iBankCD2 138
+set iShitenCD2 200
+set iKozaType2 index:1
+set iKozaNo2 0012345
+set iKozaName2 ｺｳｻﾞﾆ
+show-value iBankName2.Text
+show-value iShitenName2.Text
+# 口座 3
+set iBankCD3 1
+set iShitenCD3 1
+set iKozaType3 index:2
+set iKozaNo3 2222222
+set iKozaName3 ｻﾝ
+show-value iBankName3.Text
+show-value iShitenName3.Text
+capture entry
+key F11
+wait FormKaiin2
+
+expect-sql 5 SELECT Kaiin_BankCode1 FROM t_kaiin WHERE ID_Kaiin = 1
+expect-sql 2 SELECT Kaiin_BankShitenCode1 FROM t_kaiin WHERE ID_Kaiin = 1
+expect-sql 2 SELECT Kaiin_BankKozaType1 FROM t_kaiin WHERE ID_Kaiin = 1
+expect-sql 7654321 SELECT Kaiin_BankKozaNo1 FROM t_kaiin WHERE ID_Kaiin = 1
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 1 AND Kaiin_BankKozaName1 = 'ﾍﾝｺｳ ﾀﾛｳ'
+expect-sql 138 SELECT Kaiin_BankCode2 FROM t_kaiin WHERE ID_Kaiin = 1
+expect-sql 200 SELECT Kaiin_BankShitenCode2 FROM t_kaiin WHERE ID_Kaiin = 1
+expect-sql 1 SELECT Kaiin_BankKozaType2 FROM t_kaiin WHERE ID_Kaiin = 1
+expect-sql 0012345 SELECT Kaiin_BankKozaNo2 FROM t_kaiin WHERE ID_Kaiin = 1
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 1 AND Kaiin_BankKozaName2 = 'ｺｳｻﾞﾆ'
+expect-sql 1 SELECT Kaiin_BankCode3 FROM t_kaiin WHERE ID_Kaiin = 1
+expect-sql 1 SELECT Kaiin_BankShitenCode3 FROM t_kaiin WHERE ID_Kaiin = 1
+expect-sql 2 SELECT Kaiin_BankKozaType3 FROM t_kaiin WHERE ID_Kaiin = 1
+expect-sql 2222222 SELECT Kaiin_BankKozaNo3 FROM t_kaiin WHERE ID_Kaiin = 1
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 1 AND Kaiin_BankKozaName3 = 'ｻﾝ'
+
+# 開き直す
+select-row grid 0
+key F3
+wait FormKaiin2_DlgEntry
+key F6
+expect-text iBankCD1 5
+expect-text iShitenCD1 2
+expect-value iKozaType1.SelectedIndex 2
+expect-text iKozaNo1 7654321
+expect-text iKozaName1 ﾍﾝｺｳ ﾀﾛｳ
+expect-text iBankCD2 138
+expect-text iShitenCD2 200
+expect-value iKozaType2.SelectedIndex 1
+expect-text iKozaNo2 0012345
+expect-text iKozaName2 ｺｳｻﾞﾆ
+expect-text iBankCD3 1
+expect-text iShitenCD3 1
+expect-value iKozaType3.SelectedIndex 2
+expect-text iKozaNo3 2222222
+expect-text iKozaName3 ｻﾝ
+show-value iBankName1.Text
+show-value iShitenName1.Text
+show-value iBankName2.Text
+show-value iShitenName2.Text
+show-value iBankName3.Text
+show-value iShitenName3.Text
+key F12
+wait FormKaiin2
+
+key F12
+wait FormMain2

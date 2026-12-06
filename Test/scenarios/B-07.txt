@@ -1,0 +1,104 @@
+# B-07 コピー追加（F5）: 写る項目・写らない項目。別の会員コードで登録される
+#
+# 対象は 会員 1（見本　太郎。一覧の行 0）。期待値の根拠（FormKaiin2.CopyAdd）
+#   選んだ会員の行を丸ごと写してから、次の項目だけ変える
+#     会員 ID = 最大 + 1（9）、グループ ID = 最大 + 1（9。元の会員とは別のグループ）、会員コード = 最大 + 1（10009）
+#     登録日 = 今日、氏名・フリガナ = 空（誤って同じ氏名で登録しないため。入力が必須）
+#   それ以外（性別・生年月日・医籍登録番号・入会年月日・会員区分・医療機関・口座など）は、そのまま写る
+#   会員に紐づく行も写る: 会費（日医・県医・市医・内科医会の 4 行）、診療科目 1 行、所属学会（元は 0 行）、異動情報（元は 0 行）。新しい会員の ID に付け替える
+#   画面を開いた直後は、まだ DB に入っていない。キャンセルすると、写した行も捨てる（もう一度コピー追加しても、行が重ならない）
+#   登録すると、会員は 9 件、会費は 28 + 4 = 32 行、診療科目は 8 + 1 = 9 行。元の会員 1 は変わらない
+# 自信がない点
+#   iTorokuDate は「今日」。実行する日で変わるので、show-value と、DB の Date() との比較で確かめる
+#   元の会員にある医籍登録番号（300001）が、新しい会員にも写る（重複の検査は無い）。仕様上これでよいかは未確認
+#   性別の index（1 = 男性）
+#db demo
+login 1 mihon
+wait FormMain2
+click btnKaiin
+wait FormKaiin2
+
+# キャンセルして、行が残らないことを確かめる（もう一度開いても、会費は元と同じ 4 行）
+select-row grid 0
+key F5
+wait FormKaiin2_DlgEntry
+expect-title 会員データ：コピー追加
+expect-value dvKaiinKaihi.Count 1
+expect-value dvKaiinKaihiIshikai.Count 3
+key F12
+wait FormKaiin2
+expect-sql 8 SELECT COUNT(*) FROM t_kaiin
+expect-value dvKaiin.Count 7
+
+select-row grid 0
+key F5
+wait FormKaiin2_DlgEntry
+expect-title 会員データ：コピー追加
+
+# 写らない項目: コード・氏名・フリガナ・登録日
+expect-text iCode 10009
+expect-text iName
+expect-text iNameFurigana
+show-value iTorokuDate.Value
+# 写る項目
+expect-value iSex.SelectedIndex 1
+expect-value iBirthday.Value 1965/04/12
+expect-text iIsekiTourokuNo 300001
+expect-text iMail1 member01@example.jp
+expect-text iAddr1 藤沢市見本町1-1-1
+expect-value iKaiinKbn.SelectedIndex 2
+expect-value iZaiseki.SelectedIndex 0
+expect-value iNyukaiDate.Value 1998/04/01
+expect-value iIryoKikan.SelectedValue 1
+expect-value iTantoMainKamoku.SelectedValue 1
+expect-value dvKaiinShinryo.Count 1
+expect-value dvKaiinKaihiIshikai.Count 3
+expect-value dvKaiinKaihi.Count 1
+key F6
+expect-text iBankCD1 138
+expect-text iShitenCD1 611
+expect-text iKozaNo1 1000001
+expect-text iKozaName1 ﾐﾎﾝ ﾀﾛｳ
+
+# 氏名が空のままでは登録できない（必須）
+key F11
+expect-tooltip 空欄にする事はできません。
+expect-value ActiveControl.Name iName
+wait FormKaiin2_DlgEntry
+expect-sql 8 SELECT COUNT(*) FROM t_kaiin
+
+set iName 検証　コピー
+set iNameFurigana ｹﾝｼｮｳ ｺﾋﾟｰ
+capture entry
+key F11
+wait FormKaiin2
+
+expect-sql 9 SELECT COUNT(*) FROM t_kaiin
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 9 AND CD_Kaiin = 10009 AND Kaiin_Name = '検証　コピー'
+expect-sql 9 SELECT ID_KaiinGroup FROM t_kaiin WHERE ID_Kaiin = 9
+expect-sql 1 SELECT ID_KaiinGroup FROM t_kaiin WHERE ID_Kaiin = 1
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 9 AND Kaiin_DateToroku = Date()
+expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 9 AND Kaiin_DateToroku = #1998/04/01#
+# 写った項目
+expect-sql 1 SELECT Kaiin_Sex FROM t_kaiin WHERE ID_Kaiin = 9
+expect-sql 1965/04/12 SELECT Kaiin_DateBirth FROM t_kaiin WHERE ID_Kaiin = 9
+expect-sql 300001 SELECT Kaiin_IsekiTorokuNo FROM t_kaiin WHERE ID_Kaiin = 9
+expect-sql 1998/04/01 SELECT Kaiin_DateNyukai FROM t_kaiin WHERE ID_Kaiin = 9
+expect-sql 2 SELECT Kaiin_TypeKaiin FROM t_kaiin WHERE ID_Kaiin = 9
+expect-sql 1 SELECT ID_Iryokikan FROM t_kaiin WHERE ID_Kaiin = 9
+expect-sql 138 SELECT Kaiin_BankCode1 FROM t_kaiin WHERE ID_Kaiin = 9
+expect-sql 1000001 SELECT Kaiin_BankKozaNo1 FROM t_kaiin WHERE ID_Kaiin = 9
+# 会員に紐づく行
+expect-sql 4 SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = 9
+expect-sql 32 SELECT COUNT(*) FROM t_kaiin_kaihi
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin_shinryoka WHERE ID_Kaiin = 9
+expect-sql 9 SELECT COUNT(*) FROM t_kaiin_shinryoka
+# 元の会員は変わらない
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 1 AND Kaiin_Name = '見本　太郎' AND CD_Kaiin = 10001
+expect-sql 4 SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = 1
+# 一覧に出る（8 件）
+expect-value dvKaiin.Count 8
+expect-table-contains dvKaiin 検証　コピー
+
+key F12
+wait FormMain2

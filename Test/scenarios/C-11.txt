@@ -1,0 +1,151 @@
+# C-11 マスターを変えた後、開き直さなくても（同じログインのまま、マスターの画面を閉じた後に）会員の入力画面の表示・コンボに反映される
+#
+# 手順
+#   1 マスターを変える前の、会員 1（見本　太郎。一覧の行 0）の入力画面の表示を確かめる
+#   2 診療科マスタ: 内科（コード 1）の名称を「内科（検証）」に変える。新しい診療科（コード 700「検証診療科」）を追加する
+#     医療機関マスタ: 20001（会員 1 の医療機関）の通称・住所・電話を変える
+#     医会会費マスタ: 40400 内科医会（会員 1 の参加医会）の名称を「内科医会（検証）」に変える
+#   3 メイン メニューに戻り、会員の入力画面を開き直して、変更が出ること
+# 期待値の根拠
+#   会員の入力画面（FormKaiin2_DlgEntry）のコンボは、AppGlobal.DB.GetFillTable（読み込み済みのテーブル）を表示する。マスターの画面は、同じテーブルを更新して DB へ保存し、閉じるときに共通クラスを作り直す
+#     → 診療科（iTantoMainKamoku。診療科コード順で、表示は名称）、医療機関の情報（通称 iIryoShisetsuName・住所 iIryoAddr1・電話 iIryoTel1_*。会員の医療機関の行から表示）、参加医会（iSankaIkai。表示は名称）に、変更が出る
+#   診療科のコンボの並び（診療科コード順）: コード 1～6、8～…（コードが 700 未満の診療科は 106 件）。コード 700 は 107 番目 = index:106（新しい ID は 109）、800 は index:107、999 は index:108
+#   変更前: 診療科（主）= 内科（ID 1）、医療機関 = みほん内科クリニック（藤沢市見本町1-2-3、0466-00-0001）、参加医会 = 内科医会
+#   会員の入力画面で、診療科のコンボを変えて閉じる（F12）と、確認が出る（変更したため）。「はい」で破棄する（会員の行は変わらない）
+#   会員の一覧（FormKaiin2）の「所属医療機関」の列は、一覧の画面の再表示のたびに表示名を引く（AppGlobal.IryoKikans）。この列の文字は、シナリオから読めない（報告の「必要だが無い命令」）
+# 自信がない点
+#   STableComboBox の Text が、表示列（名称）の文字になること（expect-text iTantoMainKamoku）。SelectedValue でも確かめている
+#   診療科のコンボに、すべての診療科が並び、新しい診療科が index:106 に入ること
+#   参加医会の iSankaIkai の表示（会員の入力画面を開いた直後に、参加医会の一覧の先頭行が選ばれていること。select-row grid_Kaihi 0 で選んでいる）
+#db demo
+#timeout 300
+login 1 mihon
+wait FormMain2
+
+# 1 マスターを変える前
+click btnKaiin
+wait FormKaiin2
+select-row grid 0
+key F3
+wait FormKaiin2_DlgEntry
+key F5
+expect-value iTantoMainKamoku.SelectedValue 1
+expect-text iTantoMainKamoku 内科
+expect-text iIryoShisetsuName みほん内科クリニック
+expect-text iIryoAddr1 藤沢市見本町1-2-3
+expect-text iIryoTel1_1 0466
+expect-text iIryoTel1_2 00
+expect-text iIryoTel1_3 0001
+key F6
+select-row grid_Kaihi 0
+expect-text iSankaIkai 内科医会
+key F12
+wait FormKaiin2
+key F12
+wait FormMain2
+
+# 2 マスターを変える
+click navMaster
+click btnMasterShinryoka
+wait FormMasterShinryoka2
+set iCodeShinryoka 1
+select-row grid 0
+key F3
+wait FormMasterShinryoka2_DlgEntry
+expect-text iName 内科
+set iName 内科（検証）
+key F11
+wait FormMasterShinryoka2
+click btnClear
+key F2
+wait FormMasterShinryoka2_DlgEntry
+set iCode 700
+set iName 検証診療科
+key F11
+wait FormMasterShinryoka2
+expect-sql 1 SELECT COUNT(*) FROM t_shinryoka WHERE SRK_Code = 1 AND SRK_Name = '内科（検証）'
+expect-sql 1 SELECT COUNT(*) FROM t_shinryoka WHERE SRK_Code = 700 AND ID_Shinryoka = 109
+key F12
+wait FormMain2
+
+click btnMasterIryoKikan
+wait FormMasterIryoKikan2
+select-row grid 0
+key F3
+wait FormMasterIryoKikan2_DlgEntry
+expect-text iCode 20001
+set iShisetsuTsusho 検証通称
+set iAddr1 藤沢市検証町9-9
+set iTel1_1 0466
+set iTel1_2 55
+set iTel1_3 6666
+key F11
+wait FormMasterIryoKikan2
+expect-sql 1 SELECT COUNT(*) FROM t_iryokikan WHERE ID_Iryokikan = 1 AND IRK_Tsusho = '検証通称' AND IRK_Addr1 = '藤沢市検証町9-9' AND IRK_Tel1 = '0466-55-6666'
+key F12
+wait FormMain2
+
+click btnMasterIkaiKaihi
+wait FormMasterKaihi2
+set iCodeKaihi 40400
+select-row grid 0
+key F3
+wait FormMasterKaihi2_DlgEntry
+expect-text iName 内科医会
+set iName 内科医会（検証）
+key F11
+wait FormMasterKaihi2
+expect-sql 1 SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi = 40400 AND Kaihi_Name = '内科医会（検証）'
+key F12
+wait FormMain2
+
+# 3 会員の入力画面を開き直す（ログインし直していない）
+click navKaiin
+click btnKaiin
+wait FormKaiin2
+select-row grid 0
+key F3
+wait FormKaiin2_DlgEntry
+key F5
+expect-value iTantoMainKamoku.SelectedValue 1
+expect-text iTantoMainKamoku 内科（検証）
+expect-text iIryoShisetsuName 検証通称
+expect-text iIryoAddr1 藤沢市検証町9-9
+expect-text iIryoTel1_1 0466
+expect-text iIryoTel1_2 55
+expect-text iIryoTel1_3 6666
+key F6
+select-row grid_Kaihi 0
+expect-text iSankaIkai 内科医会（検証）
+capture entry
+# 診療科のコンボに、追加した診療科が並ぶ（コード順の 107 番目）
+key F5
+set iTantoMainKamoku index:106
+expect-value iTantoMainKamoku.SelectedValue 109
+expect-text iTantoMainKamoku 検証診療科
+# 診療科目（担当）の一覧のコンボにも、追加した診療科が並ぶ
+click btnKamokuAdd
+set iTantoKamoku index:106
+expect-text iTantoKamoku 検証診療科
+# 変えたので、閉じるときに確認が出る。はい → 破棄（会員の行は変わらない）
+key F12
+msgbox Yes 入力内容をキャンセルします。
+wait FormKaiin2
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 1 AND ID_Shinryoka_Main = 1 AND ID_Iryokikan = 1
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin_shinryoka WHERE ID_Kaiin = 1
+
+# 会員の画面を閉じて開き直しても、マスターの変更は出たまま（会員の行は、破棄したので、元のまま）
+key F12
+wait FormMain2
+click btnKaiin
+wait FormKaiin2
+select-row grid 0
+key F3
+wait FormKaiin2_DlgEntry
+key F5
+expect-text iTantoMainKamoku 内科（検証）
+expect-text iIryoShisetsuName 検証通称
+key F12
+wait FormKaiin2
+key F12
+wait FormMain2

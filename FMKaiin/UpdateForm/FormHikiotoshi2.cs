@@ -170,7 +170,7 @@ namespace App
             {
                 t_hikiotoshi xrow = new t_hikiotoshi(dv[0]);
                 Tanto tnt = AppGlobal.Tantos.Get(xrow.LastUpdateUser);
-                lblupdate = $"最終更新：{xrow.LastUpdate.ToString("yyyy/MM/dd hh:mm")}";
+                lblupdate = $"最終更新：{xrow.LastUpdate.ToString("yyyy/MM/dd HH:mm")}"; //¶ 2026/12/05 CC 時刻を 24 時間制にした（hh は 12 時間制で、午前・午後の区別が付かなかった）
                 if (tnt != null)
                 {
                     lbluser = $"{tnt.Name}";
@@ -236,11 +236,22 @@ namespace App
                 t_kaiin xrow = new t_kaiin(dvGrid.CurrentRow);
                 string name = $"{xrow.CD_Kaiin}：{xrow.Kaiin_Name}";
 
+                //¶ 2026/12/05 CC 退会した会員は、再作成しない（行も消さない）。
+                //¶ 2026/12/05 CC 作成の対象は退会以外なので、退会した会員を再作成すると、行が消えるだけで「再作成しました」と表示されていた。
+                //¶ 2026/12/05 CC 引落から外したいときは、編集の画面で行を消す
+                Kaiin target = AppGlobal.Kaiins.Get(xrow.ID_Kaiin);
+                if (target == null || target.XRow.Kaiin_TypeZaiseki == eTypeZaiseki.Taikai)
+                {
+                    AppMsgBox.Show(this, AppMsgBoxIndex.AnythingMessage, $"{name}は退会しているため、引落データを再作成できません。");
+                    return;
+                }
+
                 if (AppMsgBox.Show(this, AppMsgBoxIndex.ConfirmRemakeHikiotoshiOnlyOne, name) == DialogResult.Yes)
                 {
                     // 既存のデータは消す
+                    //¶ 2026/12/04 CC 消すのは、選んでいる月度の行だけにした（会員だけで絞っていて、その会員のほかの月度の行まで消えていた）
                     DBView dv = new DBView(dvHiki);
-                    dv.RowFilterQuery($"{t_hikiotoshi.FID_Kaiin} = {xrow.ID_Kaiin}");
+                    dv.RowFilterQuery($"{t_hikiotoshi.FID_Kaiin} = {xrow.ID_Kaiin} AND {t_hikiotoshi.FHiki_DateYM} = #{iDateYM.Value}#");
                     for (; dv.Count > 0;)
                     {
                         dv.Delete();
@@ -310,7 +321,9 @@ namespace App
             }
             else
             {
-                string date = AppDate.GetYearMonth(iDateYM.Value.Value) + "度";
+                //¶ 2026/12/04 CC 作成後のメッセージ（CreateHikiotoshiData）は、文言の側に「度」があるので、「度」を付けない年月を渡す（「12月度度」と表示されていた）
+                string ym = AppDate.GetYearMonth(iDateYM.Value.Value);
+                string date = ym + "度";
 
                 if (dvGrid.Count == 0)
                 {
@@ -319,7 +332,7 @@ namespace App
                         if (createData() == true)
                         {
                             dataLoad();
-                            AppMsgBox.Show(this, AppMsgBoxIndex.CreateHikiotoshiData, date);
+                            showCreated(ym);
                         }
                         else
                         {
@@ -343,7 +356,7 @@ namespace App
                         if (createData() == true)
                         {
                             dataLoad();
-                            AppMsgBox.Show(this, AppMsgBoxIndex.CreateHikiotoshiData, date);
+                            showCreated(ym);
                         }
                         else
                         {
@@ -353,6 +366,24 @@ namespace App
                 }
             }
         }
+
+        //¶ 2026/12/04 CC ここから 作成後のメッセージ
+        /// <summary>
+        /// 作成が終わったことを知らせる。対象の会員がいなくて 1 行もできなかったときは、「作成しました」ではなく、対象が無いことを知らせる
+        /// </summary>
+        /// <param name="ym">「令和08年12月」の形の年月（「度」は付けない）</param>
+        void showCreated(string ym)
+        {
+            if (dvGrid.Count == 0)
+            {
+                AppMsgBox.Show(this, AppMsgBoxIndex.NotFoundDataExport);
+            }
+            else
+            {
+                AppMsgBox.Show(this, AppMsgBoxIndex.CreateHikiotoshiData, ym);
+            }
+        }
+        //¶ 2026/12/04 CC ここまで
 
         //¶ 2026/12/04 CC 引落データの保存ができたかどうか（進行状況の画面の裏で動く prog_create が入れる）
         bool createSaved = false;

@@ -1,0 +1,50 @@
+# B-04b 必須（在籍区分・文書送付先のコンボ）が空だと登録できない。B-04 の続き（コンボを空にできるかが未確定なので分けた）
+#
+# 期待値の根拠（validateRow の空白チェック）
+#   iZaiseki・iBunshoSofu は SComboBox。空かどうかは ctl.Text.Length == 0 で調べる
+#   どちらのコンボも、画面からは空にできる項目が無い（在籍区分は「未選択」を項目から外してあり、文書送付先は施設／自宅の 2 つだけ）
+#   ここでは、SelectedIndex = -1（選択なし）にして、空欄と同じ扱いになることを確かめる
+# 未確定
+#   set ... index:-1 でコンボの Text が空になるか。ならなければ、F11 で画面が閉じて、expect-tooltip が NG になる（その場合は、このシナリオの前提が違うだけ）
+#   在籍区分が「選択なし」のまま閉じられると、Kaiin_TypeZaiseki の書き戻しがどうなるか（実際に登録されるなら、必須の検査をすり抜けている）
+#db demo
+login 1 mihon
+wait FormMain2
+click btnKaiin
+wait FormKaiin2
+
+key F2
+wait FormKaiin2_DlgEntry
+set iName 検証　コンボ
+set iNameFurigana ｹﾝｼｮｳ ｺﾝﾎﾞ
+set iNyukaiDate 2026/04/01
+
+# 在籍区分を選択なしにする
+set iZaiseki index:-1
+key F11
+expect-tooltip 空欄にする事はできません。
+expect-value ActiveControl.Name iZaiseki
+wait FormKaiin2_DlgEntry
+expect-sql 8 SELECT COUNT(*) FROM t_kaiin
+set iZaiseki index:0
+
+# 文書送付先（情報 3 のタブ）を選択なしにして、情報 1 のタブから登録する
+key F7
+set iBunshoSofu index:-1
+key F5
+key F11
+expect-tooltip 空欄にする事はできません。
+expect-value tabInfo.SelectedIndex 2
+expect-value ActiveControl.Name iBunshoSofu
+wait FormKaiin2_DlgEntry
+expect-sql 8 SELECT COUNT(*) FROM t_kaiin
+
+# 戻せば登録できる
+set iBunshoSofu index:0
+key F11
+wait FormKaiin2
+expect-sql 9 SELECT COUNT(*) FROM t_kaiin
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE CD_Kaiin = 10009 AND Kaiin_TypeZaiseki = 1 AND Kaiin_BunshoSofusaki = True
+
+key F12
+wait FormMain2

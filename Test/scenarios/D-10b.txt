@@ -1,0 +1,43 @@
+# D-10b MAMIS データ取込: 申請日時に時刻が付いている CSV でも、同じ CSV をもう一度読むと「変更なし」になる（不具合の疑いの確認）
+#
+# 取込元: Test/data/mamis/d10b.csv（1 行。会員 1 が登録と同じ値で、申請日時だけ 2026/10/01 10:00:00。実データの申請日時も時刻付きと思われる）
+# 期待値の根拠
+#   仕様: 同じ CSV をもう一度読むと「変更なし」（D-10）。会員 1 の登録に申請年月日が無いので、1 回目は申請年月日が「追加」される
+#   コード上の疑い: AppMamisImport.createItems は addDate(…, parseDate(get(src, COL_ShinseiDate)), false) を呼ぶ。
+#     parseDate は、文字列に ":" があると時刻を残したまま返す（AppMamisImport.cs の parseDate）。
+#     addDate は、登録済みの値を getDate（日付だけ）にして、CSV の値（時刻付き）と == で比べる → 10:00:00 のぶん常に食い違い、
+#     取込後の 2 回目も「申請年月日」が差分に出て、「取込可」になる（Before・After の表示はどちらも 2026/10/01）
+#   この食い違いが出れば、下の「変更なし」の行で NG になる（それが確認したいこと）
+#db demo
+login 1 mihon
+wait FormMain2
+click btnMamisImport
+wait FormMamisImport2
+
+# 1 回目: 申請年月日が追加される
+set iFile data\mamis\d10b.csv
+key F11
+wait FormMamisImport2_DlgConfirm
+expect-text lblSummary CSVの会員数：1名　／　取込できる：1名　／　変更なし：0名　／　取込できない：0名
+select-row gridHead 0
+expect-value dvDetail.Count 1
+expect-table-contains dvDetail 申請年月日
+expect-table-contains dvDetail 2026/10/01
+key F11
+msgbox Yes 1名の会員情報をMAMISのデータで更新します。
+wait FormMamisImport2_DlgLog
+show-sql SELECT Kaiin_DateShinsei FROM t_kaiin WHERE ID_Kaiin = 1
+key F12
+wait FormMamisImport2
+
+# 2 回目: 「変更なし」になるはず
+set iFile data\mamis\d10b.csv
+key F11
+wait FormMamisImport2_DlgConfirm
+show-table dvHead
+expect-text lblSummary CSVの会員数：1名　／　取込できる：0名　／　変更なし：1名　／　取込できない：0名
+capture second
+key F12
+wait FormMamisImport2
+key F12
+wait FormMain2

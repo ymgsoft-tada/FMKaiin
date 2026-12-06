@@ -79,6 +79,7 @@ namespace App
 
             // 初期値
             chkZaiseki.Checked = true;
+            chkIdo.Checked = true; //¶ 2026/12/04 CC 異動も、最初からチェックしておく（在籍と同じに扱う。会員情報・会員一覧表の条件と同じ）
             chkTaikaiNozoku.Checked = true;
             rdoKaiin.Checked = true;
             changeDest();

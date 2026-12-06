@@ -1,0 +1,55 @@
+# D-08 MAMIS データ取込: MAMIS 側が空欄の項目は、登録済みの値が残る
+#
+# 取込元: Test/data/mamis/d08.csv（2 行）。どちらも、照合に要る値（医籍登録番号・氏名・更新日時）だけを持ち、ほかの列は空
+#   会員 1（300001）: ほかに携帯電話番号 090-0000-0001 だけ値がある
+#   会員 2（300002）: 空欄だけ → 差分なし → 変更なし
+# 期待値の根拠
+#   AppMamisImport.createItems: 空欄の列は addText・addDate・addName が読み飛ばし、診療科・学会は news が空なら項目にしない、
+#     性別は getSex が 0 なら読み飛ばし、医療機関は名称が空なら何もしない（addIryoKikan）、施設業務は空なら何もしない
+#   会員 1 の差分は携帯電話番号 1 項目（追加）だけ。取込後も、郵便番号・住所・電話・メール・診療科・医療機関・施設業務・生年月日は元の値
+#   確認画面の集計: CSV 2 名、取込できる 1 名、変更なし 1 名、取込できない 0 名
+#db demo
+login 1 mihon
+wait FormMain2
+click btnMamisImport
+wait FormMamisImport2
+set iFile data\mamis\d08.csv
+key F11
+wait FormMamisImport2_DlgConfirm
+
+expect-value dvHead.Count 2
+expect-text lblSummary CSVの会員数：2名　／　取込できる：1名　／　変更なし：1名　／　取込できない：0名
+select-row gridHead 0
+expect-value dvDetail.Count 1
+expect-table-contains dvDetail 携帯電話番号
+expect-table-contains dvDetail 090-0000-0001
+expect-table-lacks dvDetail 郵便番号
+expect-table-lacks dvDetail 住所
+expect-table-lacks dvDetail 0466-00-0101
+expect-table-lacks dvDetail メールアドレス
+expect-table-lacks dvDetail 診療科目
+expect-table-lacks dvDetail 医療機関
+expect-table-lacks dvDetail 生年月日
+select-row gridHead 1
+expect-value dvDetail.Count 0
+capture confirm
+
+key F11
+msgbox Yes 1名の会員情報をMAMISのデータで更新します。
+wait FormMamisImport2_DlgLog
+
+# 携帯電話番号だけが入る。ほかは元の値のまま
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 1 AND Kaiin_Tel2 = '090-0000-0001'
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 1 AND Kaiin_Post = '251-0000' AND Kaiin_Addr1 = '藤沢市見本町1-1-1' AND Kaiin_Tel1 = '0466-00-0101' AND Kaiin_Mail1 = 'member01@example.jp'
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 1 AND ID_Iryokikan = 1 AND ID_ShisetsuGyomu = 1 AND ID_Shinryoka_Main = 1 AND Kaiin_DateBirth = #1965/04/12#
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin_shinryoka WHERE ID_Kaiin = 1
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin_shinryoka WHERE ID_Kaiin = 1 AND ID_Shinryoka = 1
+# 会員 2 は変わらない
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 2 AND Kaiin_Post = '251-0000' AND Kaiin_Tel1 = '0466-00-0102' AND Kaiin_Mail1 = 'member02@example.jp' AND ID_Iryokikan = 1 AND ID_Shinryoka_Main = 4
+expect-sql 1 SELECT COUNT(*) FROM t_mamis_log WHERE MLG_CntKaiin = 1 AND MLG_CntItem = 1
+expect-sql 1 SELECT COUNT(*) FROM t_mamis_log_detail
+
+key F12
+wait FormMamisImport2
+key F12
+wait FormMain2

@@ -1,0 +1,26 @@
+# E-11b iFAX: 在籍区分が異動・未設定の会員も、在籍と同じに出力される（2026/12/04 に、対象を「在籍のみ」から「退会以外」に変更）
+#
+# 変更するデータ
+#   会員 2: 在籍区分を 2（異動）にする → 出力される
+#   会員 3: 在籍区分を 0（未設定）にする → 出力される（引落データ作成と同じ「退会以外」）
+#   会員 8 は、もとから退会 → 出力されない
+# 期待値: 変更しないとき（E-11）と同じ。グループ 45 が 4 行、グループ 99 が 21 行で、宛先は 25 行
+#db demo
+sql UPDATE t_kaiin SET Kaiin_TypeZaiseki = 2 WHERE ID_Kaiin = 2
+sql UPDATE t_kaiin SET Kaiin_TypeZaiseki = 0 WHERE ID_Kaiin = 3
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+click btnCreateIfaxFile
+wait FormCreateIfaxFile2
+key F11
+filedialog out\ifax.txt
+wait FormLogView2
+show-table Table
+expect-table-contains Table 2グループ、25件の宛先を作成しました。
+expect-table-contains Table iFAXデータの作成が完了しました。
+click btnClose
+wait FormCreateIfaxFile2
+expect-file out\ifax.txt exists
+key F12
+wait FormMain2

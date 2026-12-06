@@ -1,0 +1,24 @@
+# B-07b コピー追加: 異動情報は引き継がない（2026/12/05 に変更。利用者の決定）
+#   会員 2（一覧の 2 行目）には、異動情報が 1 行ある。コピー追加した会員（ID 9）には、異動情報が付かない。元の会員の 1 行は残る
+#   再入会は、これまでどおり引き継ぐ（B-08）
+#db demo
+login 1 mihon
+wait FormMain2
+click btnKaiin
+wait FormKaiin2
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin_ido WHERE ID_Kaiin = 2
+select-row grid 1
+key F5
+wait FormKaiin2_DlgEntry
+expect-value dvKaiinIdo.Count 0
+set iName 検証　写し
+set iNameFurigana ｹﾝｼｮｳ ｳﾂｼ
+key F11
+wait FormKaiin2
+expect-sql 9 SELECT COUNT(*) FROM t_kaiin
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 9 AND Kaiin_Name = '検証　写し'
+expect-sql 0 SELECT COUNT(*) FROM t_kaiin_ido WHERE ID_Kaiin = 9
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin_ido WHERE ID_Kaiin = 2
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin_ido
+key F12
+wait FormMain2

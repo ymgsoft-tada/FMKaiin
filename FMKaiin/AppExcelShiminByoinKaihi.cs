@@ -185,7 +185,8 @@ namespace App
 				DateTime? taikai = xrow.Kaiin_DateTaikai_Null;
 
 				//¶ 2026/11/14 CC 在籍以外で退会日がない会員は、在籍期間を判定できないので対象外
-				if (xrow.Kaiin_TypeZaiseki != eTypeZaiseki.Zaiseki && taikai == null)
+				//¶ 2026/12/04 CC 対象外にするのは、退会で退会日がない会員だけにした（異動は、在籍と同じに扱う。利用者の方針）
+				if (xrow.Kaiin_TypeZaiseki == eTypeZaiseki.Taikai && taikai == null)
 				{
 					continue;
 				}

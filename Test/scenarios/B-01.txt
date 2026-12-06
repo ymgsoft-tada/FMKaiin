@@ -1,0 +1,131 @@
+# B-01 会員一覧の検索（検索欄・生年月日・医籍登録番号・検索クリア・退会者を含める）
+#
+# 期待値の根拠（FormKaiin2.changeFilter と、架空データ）
+#   初期状態は、在籍区分が退会（3）の会員を除く。会員 8（辻堂　修）が退会なので 7 件（チェック「退会者を含める」を付けると 8 件）
+#   検索欄 iSearch
+#     数字だけ（全角可。StrConv.ToNarrow で半角にする）→ 会員コードの一致。10003 は会員 3 の 1 件、10009 は無いので 0 件
+#     1 文字だけ → 氏名・フリガナの先頭一致。「見」は 見本　太郎・見本　花子 の 2 件、「本」「沢」は先頭に来る会員がいないので 0 件、「藤」は 藤沢　一郎 の 1 件
+#     2 文字以上 → 氏名・フリガナの部分一致（カナは全角・半角の両方で探す）。「見本」は 2 件、「ミホン」「ﾐﾎﾝ」は 2 件（見本　太郎・見本　花子）、「フジ」は 1 件（藤沢　一郎）
+#     ひらがな（みほん）は変換しない作りなので、結果は show-value で出すだけ（期待する動きは未確定）
+#   生年月日 iSearchBirthday は一致。1972/09/03 は会員 2 の 1 件
+#   医籍登録番号 iSearchIsekiTorokuNo は、数字だけのときだけ絞る（数字以外は条件に入れないので 7 件のまま）。300003 は会員 3 の 1 件
+#   条件は AND。「検索クリア」は、3 つの欄を空にして、チェック「退会者を含める」は変えずに絞り直す
+# 自信がない点
+#   ひらがな検索の件数（show-value のみ）
+#   set は入力欄へ Text を直接入れるので、入力の制限（IME・文字種）は通らない
+#db demo
+login 1 mihon
+wait FormMain2
+click btnKaiin
+wait FormKaiin2
+
+# 初期状態
+expect-value dvKaiin.Count 7
+expect-value chkUnUsed.Checked false
+expect-table-lacks dvKaiin 辻堂　修
+
+# 数字だけ: 会員コード
+set iSearch 10003
+expect-value dvKaiin.Count 1
+expect-table-contains dvKaiin 藤沢　一郎
+set iSearch １０００３
+expect-value dvKaiin.Count 1
+set iSearch 10009
+expect-value dvKaiin.Count 0
+
+# 1 文字: 先頭一致
+set iSearch 見
+expect-value dvKaiin.Count 2
+set iSearch 本
+expect-value dvKaiin.Count 0
+set iSearch 藤
+expect-value dvKaiin.Count 1
+set iSearch 沢
+expect-value dvKaiin.Count 0
+
+# 2 文字以上: 部分一致（氏名・フリガナ）
+set iSearch 見本
+expect-value dvKaiin.Count 2
+expect-table-contains dvKaiin 見本　太郎
+expect-table-contains dvKaiin 見本　花子
+set iSearch 見本　花
+expect-value dvKaiin.Count 1
+set iSearch ﾐﾎﾝ
+expect-value dvKaiin.Count 2
+set iSearch ミホン
+expect-value dvKaiin.Count 2
+set iSearch フジ
+expect-value dvKaiin.Count 1
+expect-table-contains dvKaiin 藤沢　一郎
+set iSearch みほん
+show-value dvKaiin.Count
+
+# 0 件 → 検索クリアで全件に戻る
+set iSearch 該当なし
+expect-value dvKaiin.Count 0
+click btnClear
+expect-value dvKaiin.Count 7
+expect-text iSearch
+
+# 生年月日
+set iSearchBirthday 1972/09/03
+expect-value dvKaiin.Count 1
+expect-table-contains dvKaiin 見本　花子
+# AND 条件
+set iSearch 見本
+expect-value dvKaiin.Count 1
+set iSearch 藤沢
+expect-value dvKaiin.Count 0
+set iSearch
+set iSearchBirthday
+expect-value dvKaiin.Count 7
+
+# 医籍登録番号
+set iSearchIsekiTorokuNo 300003
+expect-value dvKaiin.Count 1
+expect-table-contains dvKaiin 藤沢　一郎
+set iSearchIsekiTorokuNo ３００００４
+expect-value dvKaiin.Count 1
+expect-table-contains dvKaiin 湘南　美咲
+set iSearchIsekiTorokuNo abc
+expect-value dvKaiin.Count 7
+set iSearchIsekiTorokuNo 999999
+expect-value dvKaiin.Count 0
+set iSearchIsekiTorokuNo
+expect-value dvKaiin.Count 7
+# 氏名 AND 医籍登録番号
+set iSearch 見本
+set iSearchIsekiTorokuNo 300002
+expect-value dvKaiin.Count 1
+set iSearchIsekiTorokuNo 300003
+expect-value dvKaiin.Count 0
+click btnClear
+expect-value dvKaiin.Count 7
+
+# 退会者を含める
+set chkUnUsed checked:true
+expect-value dvKaiin.Count 8
+expect-table-contains dvKaiin 辻堂　修
+set iSearch 辻堂
+expect-value dvKaiin.Count 1
+set chkUnUsed checked:false
+expect-value dvKaiin.Count 0
+set chkUnUsed checked:true
+expect-value dvKaiin.Count 1
+
+# 検索クリアは、チェックを変えずに、3 つの検索欄を空にする
+set iSearchBirthday 1948/12/01
+set iSearchIsekiTorokuNo 300008
+expect-value dvKaiin.Count 1
+click btnClear
+expect-value dvKaiin.Count 8
+expect-value chkUnUsed.Checked true
+expect-text iSearch
+expect-value iSearchBirthday.Value
+expect-text iSearchIsekiTorokuNo
+set chkUnUsed checked:false
+expect-value dvKaiin.Count 7
+capture list
+
+key F12
+wait FormMain2

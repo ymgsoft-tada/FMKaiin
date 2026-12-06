@@ -549,6 +549,10 @@ namespace App
 		public readonly static FuncKeyDefine[]	Functions =
 		{
 			new FuncKeyDefine(
+					Keys.F9,	
+					"銀行選択",	
+					""),
+			new FuncKeyDefine(
 					Keys.F11,	
 					"登録",	
 					""),
@@ -559,13 +563,17 @@ namespace App
 		};
 
 		/// <summary>
+		/// 銀行選択
+		/// </summary>
+		public readonly static FuncKeyDefine SelectBank = Functions[0];
+		/// <summary>
 		/// 登録
 		/// </summary>
-		public readonly static FuncKeyDefine Save = Functions[0];
+		public readonly static FuncKeyDefine Save = Functions[1];
 		/// <summary>
 		/// キャンセル
 		/// </summary>
-		public readonly static FuncKeyDefine Cancel = Functions[1];
+		public readonly static FuncKeyDefine Cancel = Functions[2];
 	}
 	#endregion
 
@@ -833,6 +841,10 @@ namespace App
 					"情報3表示",	
 					""),
 			new FuncKeyDefine(
+					Keys.F9,	
+					"銀行選択",	
+					""),
+			new FuncKeyDefine(
 					Keys.F11,	
 					"登録",	
 					""),
@@ -855,13 +867,17 @@ namespace App
 		/// </summary>
 		public readonly static FuncKeyDefine ShowTab3 = Functions[2];
 		/// <summary>
+		/// 銀行選択
+		/// </summary>
+		public readonly static FuncKeyDefine SelectBank = Functions[3];
+		/// <summary>
 		/// 登録
 		/// </summary>
-		public readonly static FuncKeyDefine Save = Functions[3];
+		public readonly static FuncKeyDefine Save = Functions[4];
 		/// <summary>
 		/// キャンセル
 		/// </summary>
-		public readonly static FuncKeyDefine Cancel = Functions[4];
+		public readonly static FuncKeyDefine Cancel = Functions[5];
 	}
 	#endregion
 

@@ -1,0 +1,147 @@
+# C-09c 境界値（値）: コードの最大値（新しいコードが付けられない）、最大桁の登録、医会会費の金額（上限・0・負数・上限を超える値）、医療機関の施設名が空（登録できない）
+#
+# 期待値の根拠
+#   追加のときの新しいコード（AppDbID.GetNewCode）は、最大値 + 1。入力ルールの桁数（担当者 6 桁、医療機関 5 桁）を超えるときは null になり、入力欄は空のまま開く（コードの入力を促す）
+#     → 担当者: sql でコード 999999 を足す。追加の画面の iCode は空。そのまま F11 → 「空欄にする事はできません。」。コード 999999 は重複。999998 なら登録できる
+#     → 医療機関: コード 99999 の医療機関を追加する。続けて追加の画面を開くと、iCode は空
+#   担当者の氏名・パスワードは 20 文字まで。20 文字ちょうどで登録できて、DB の文字数が 20（LEN）
+#   医療機関の施設正式名は 30 文字まで。30 文字ちょうどで登録できる（LEN が 30）
+#   医会会費の月額費用（SNumberBox）: 最大 9,999,999、最小 0（C-09b で値を読む）。set は Text を直接入れる（入力の制限を通らない）。SNumberBox は、範囲を超える値を設定すると、範囲の端に丸める（B-11 の宛名出力: 1234 → 999）
+#     → 9,999,999 はそのまま、0 は 0、99,999,999 は 9,999,999 に丸まる想定。会費コードは 5 桁（99999 は登録できる）、会費群は 4 桁（9999）
+#   この画面の仕様の資料には、マイナスの金額・空欄の金額の扱いの記載が無い → expect は書かず、show で現状を出す（「未確定」）
+#   医療機関の施設名（IRK_Name）は必須（2026/12/07 の修正。FormMasterIryoKikan2_DlgEntry.validateRow の必須は iCode・iShisetsuName・iByoshoUmu・iTaikaiKbn の順）。空のときは、施設名の欄を選んで「空欄にする事はできません。」
+# 自信がない点
+#   SNumberBox に 99,999,999 を set したときに、9,999,999 に丸まること（B-11 では上限の丸めを確かめた）
+#   iCost に「-100」を set したときの値（0 に丸まるか、100 か、未入力か）→ show-value のみ
+#   追加の画面の iCode が空で開くこと（GetNewCode の null → CD_Tanto_Null / IRK_Code_Null）
+#   合計 oCostAll の上限（SNumberBox の桁）。show-value のみ
+#db demo
+#timeout 300
+sql INSERT INTO t_tantosha (CD_Tanto, ID_Tanto, TNT_Name, TNT_Password, TNT_TypeShinryojo, TNT_Auth, TNT_Used, TNT_AvailableMyNo, LastUpdate) VALUES (999999, 3, '最大コード', 'maxcode', 0, 2, True, False, #2026/12/05#)
+login 1 mihon
+wait FormMain2
+click navMaster
+
+# 担当者: 最大のコード 999999 があると、追加の画面のコードは空
+click btnMasterTantosha
+wait FormMasterTantosha2
+expect-value dvTanto.Count 2
+key F2
+wait FormMasterTantosha2_DlgEntry
+expect-text iCode
+set iName あいうえおかきくけこさしすせそたちつてと
+set iPwd abcdefghij0123456789
+key F11
+expect-tooltip 空欄にする事はできません。
+expect-value ActiveControl.Name iCode
+wait FormMasterTantosha2_DlgEntry
+set iCode 999999
+key F11
+expect-tooltip 入力されたコードは既に使用されています。
+wait FormMasterTantosha2_DlgEntry
+set iCode 999998
+key F11
+wait FormMasterTantosha2
+expect-sql 4 SELECT COUNT(*) FROM t_tantosha
+expect-sql 20 SELECT LEN(TNT_Name) FROM t_tantosha WHERE CD_Tanto = 999998
+expect-sql 20 SELECT LEN(TNT_Password) FROM t_tantosha WHERE CD_Tanto = 999998
+expect-sql 0 SELECT StrComp(TNT_Name, 'あいうえおかきくけこさしすせそたちつてと', 0) FROM t_tantosha WHERE CD_Tanto = 999998
+expect-sql 0 SELECT StrComp(TNT_Password, 'abcdefghij0123456789', 0) FROM t_tantosha WHERE CD_Tanto = 999998
+# 開き直した画面でも、同じ値
+key F3
+wait FormMasterTantosha2_DlgEntry
+expect-text iCode 999998
+expect-text iName あいうえおかきくけこさしすせそたちつてと
+expect-text iPwd abcdefghij0123456789
+key F12
+wait FormMasterTantosha2
+# 6 桁のコードが、一覧のコードの列に収まっているか（画像を見て確かめる。2026/12/07 に列を 90px に広げた）
+capture tanto-list
+key F12
+wait FormMain2
+
+# 医療機関: コード 99999（最大桁）・施設名 30 文字で追加できる。続けて追加の画面を開くと、コードは空
+click btnMasterIryoKikan
+wait FormMasterIryoKikan2
+key F2
+wait FormMasterIryoKikan2_DlgEntry
+expect-text iCode 20004
+set iCode 99999
+set iShisetsuName 一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十
+key F11
+wait FormMasterIryoKikan2
+expect-sql 4 SELECT COUNT(*) FROM t_iryokikan
+expect-sql 1 SELECT COUNT(*) FROM t_iryokikan WHERE IRK_Code = 99999 AND ID_Iryokikan = 4
+expect-sql 30 SELECT LEN(IRK_Name) FROM t_iryokikan WHERE IRK_Code = 99999
+expect-sql 0 SELECT StrComp(IRK_Name, '一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十', 0) FROM t_iryokikan WHERE IRK_Code = 99999
+key F2
+wait FormMasterIryoKikan2_DlgEntry
+expect-text iCode
+key F11
+expect-tooltip 空欄にする事はできません。
+expect-value ActiveControl.Name iCode
+wait FormMasterIryoKikan2_DlgEntry
+# 施設名が空のままでは、登録できない。施設名を入れると登録できる
+set iCode 99998
+key F11
+expect-tooltip 空欄にする事はできません。
+expect-value ActiveControl.Name iShisetsuName
+wait FormMasterIryoKikan2_DlgEntry
+expect-sql 4 SELECT COUNT(*) FROM t_iryokikan
+set iShisetsuName 施設名あり
+key F11
+wait FormMasterIryoKikan2
+expect-sql 5 SELECT COUNT(*) FROM t_iryokikan
+expect-sql 1 SELECT COUNT(*) FROM t_iryokikan WHERE IRK_Code = 99998 AND IRK_Name = '施設名あり'
+key F12
+wait FormMain2
+
+# 医会会費: 会費コード 99999、会費群 9999、月額費用の上限・0・負数・上限を超える値・空欄
+click btnMasterIkaiKaihi
+wait FormMasterKaihi2
+key F2
+wait FormMasterKaihi2_DlgEntry
+set iKbnKaihi index:0
+set iCode 99999
+set iName 境界値の検証
+set iShortName ｷｮｳｶｲ
+set iKaihiZokusei index:0
+set iKaihiGunCode 9999
+set iCost1 9999999
+expect-value iCost1.Value 9999999
+set iCost2 0
+expect-value iCost2.Value 0
+set iCost3 99999999
+expect-value iCost3.Value 9999999
+set iCost4 -100
+show-value iCost4.Value
+set iCost5
+show-value iCost5.Value
+set iCost6 1
+show-value oCostAll.Value
+key F11
+wait FormMasterKaihi2
+expect-sql 1146 SELECT COUNT(*) FROM t_kaihi
+expect-sql 1 SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi = 99999 AND Kaihi_KaihiType = 1 AND Kaihi_GunCode = 9999 AND Kaihi_Zokusei = 1
+expect-sql 9999999 SELECT Kaihi_GetsugakuCost1 FROM t_kaihi WHERE CD_Kaihi = 99999
+expect-sql 1 SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi = 99999 AND Kaihi_GetsugakuCost2 = 0
+expect-sql 9999999 SELECT Kaihi_GetsugakuCost3 FROM t_kaihi WHERE CD_Kaihi = 99999
+show-sql SELECT Kaihi_GetsugakuCost4 FROM t_kaihi WHERE CD_Kaihi = 99999
+show-sql SELECT IIf(Kaihi_GetsugakuCost5 Is Null, 'NULL', CStr(Kaihi_GetsugakuCost5)) FROM t_kaihi WHERE CD_Kaihi = 99999
+expect-sql 1 SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi = 99999 AND Kaihi_GetsugakuCost6 = 1
+# 開き直した画面でも、同じ値
+set iCodeKaihi 99999
+select-row grid 0
+key F3
+wait FormMasterKaihi2_DlgEntry
+expect-text iCode 99999
+expect-text iKaihiGunCode 9999
+expect-value iCost1.Value 9999999
+expect-value iCost2.Value 0
+expect-value iCost3.Value 9999999
+show-value oCostAll.Value
+key F12
+wait FormMasterKaihi2
+click btnClear
+key F12
+wait FormMain2

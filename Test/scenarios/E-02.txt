@@ -1,0 +1,79 @@
+# E-02 引落データの作り直し。確認が 2 回出る。どちらかが「いいえ」なら変わらず、両方「はい」で作り直す
+#
+# 期待値の根拠（架空データの 12 月度。E-01 と同じ）
+#   作成直後は、行数 25、合計 173,550 円、7 人（会員 1・4・6・7 は 25,650 円、会員 2・3・5 は 23,650 円）
+#   FormHikiotoshi2.doExec: 行がある月は、ConfirmRemakeHikiotoshi（1 回目）と ConfirmRemakeHikiotoshi2（2 回目）が
+#   「&&」でつながっている。1 回目が「いいえ」なら 2 回目は出ない。2 回目が「いいえ」なら何も消えない。
+#   両方「はい」: 12 月度の行を全部消して、同じ元データから作り直すので、行数・金額は作成直後と同じ
+# 未確定: 作り直し後の ID_Hikiotoshi（新しい番号になるか、同じ番号が再利用されるか）。show-sql で出すだけにする
+#db demo
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+click btnHikiotoshi
+wait FormHikiotoshi2
+set iDateYM 2026/12/01
+wait FormHikiotoshi2
+
+# 最初の作成（行が無いので、確認は 1 回）
+key F5
+msgbox Yes 引落データを作成します
+msgbox OK 引落データを作成しました
+wait FormHikiotoshi2
+expect-value dvGrid.Count 7
+expect-value iTotalCount.Value 7
+expect-value iTotalCost.Value 173550
+expect-sql 25 SELECT COUNT(*) FROM t_hikiotoshi
+expect-sql 173550 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi
+expect-text lblCreateDate 最終更新：*
+show-value lblCreateDate.Text
+show-value lblUpdateUser.Text
+show-sql SELECT MIN(ID_Hikiotoshi) FROM t_hikiotoshi
+show-sql SELECT MAX(ID_Hikiotoshi) FROM t_hikiotoshi
+
+# 1 回目の確認で「いいえ」: 2 回目の確認は出ず、何も変わらない
+key F5
+msgbox No 既に存在します
+wait FormHikiotoshi2
+expect-value dvGrid.Count 7
+expect-value iTotalCost.Value 173550
+expect-sql 25 SELECT COUNT(*) FROM t_hikiotoshi
+expect-sql 173550 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi
+show-sql SELECT MAX(ID_Hikiotoshi) FROM t_hikiotoshi
+
+# 1 回目「はい」、2 回目「いいえ」: 何も消えない
+key F5
+msgbox Yes 既に存在します
+msgbox No 元には戻せません
+wait FormHikiotoshi2
+expect-value dvGrid.Count 7
+expect-value iTotalCost.Value 173550
+expect-sql 25 SELECT COUNT(*) FROM t_hikiotoshi
+expect-sql 173550 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi
+show-sql SELECT MAX(ID_Hikiotoshi) FROM t_hikiotoshi
+
+# 両方「はい」: 作り直す。行数・金額は作成直後と同じで、二重に増えない
+key F5
+msgbox Yes 既に存在します
+msgbox Yes 元には戻せません
+msgbox OK 引落データを作成しました
+wait FormHikiotoshi2
+expect-value dvGrid.Count 7
+expect-value iTotalCount.Value 7
+expect-value iTotalCost.Value 173550
+expect-sql 25 SELECT COUNT(*) FROM t_hikiotoshi
+expect-sql 173550 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi
+expect-sql 7 SELECT COUNT(*) FROM (SELECT DISTINCT ID_Kaiin FROM t_hikiotoshi)
+# 同じ会員・同じ会費の行が重複していない
+expect-sql 0 SELECT COUNT(*) FROM (SELECT ID_Kaiin, ID_Kaihi FROM t_hikiotoshi GROUP BY ID_Kaiin, ID_Kaihi HAVING COUNT(*) > 1)
+expect-sql 25650 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE ID_Kaiin = 1
+expect-sql 23650 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE ID_Kaiin = 2
+expect-sql 0 SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaiin = 8
+expect-text lblCreateDate 最終更新：*
+show-value lblCreateDate.Text
+show-sql SELECT MIN(ID_Hikiotoshi) FROM t_hikiotoshi
+show-sql SELECT MAX(ID_Hikiotoshi) FROM t_hikiotoshi
+capture remade
+
+key F12
+wait FormMain2

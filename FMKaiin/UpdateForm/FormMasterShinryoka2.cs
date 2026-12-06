@@ -269,6 +269,17 @@ namespace App
                     return;
                 }
 
+                //¶ 2026/12/07 CC 会員の主診療科として使っている診療科も、削除できないようにした
+                // （主診療科は項目名が ID_Shinryoka_Main なので、上の検査では見つからない）
+                DataTable dtMain = AppGlobal.DB.FillQuery(
+                    $"SELECT TOP 1 {t_kaiin.FID_Kaiin} FROM {TableProp.t_kaiin} WHERE {t_kaiin.FID_Shinryoka_Main} = {xrow.ID_Shinryoka}");
+
+                if (dtMain != null && dtMain.Rows.Count > 0)
+                {
+                    AppMsgBox.Show(AppMsgBoxIndex.UsedOtherTable);
+                    return;
+                }
+
                 if (AppMsgBox.Show(AppMsgBoxIndex.DeleteSelectedRow) == System.Windows.Forms.DialogResult.Yes)
                 {
                     dvShinryoka.Delete();
