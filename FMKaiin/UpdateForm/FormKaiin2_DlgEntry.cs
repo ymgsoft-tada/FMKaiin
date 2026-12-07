@@ -2435,6 +2435,24 @@ namespace App
             }
             //¶ 2026/12/04 CC ここまで
 
+            //¶ 2026/12/07 CC ここから 在籍区分と退会年月日の食い違いの検査。
+            //¶ 2026/12/07 CC 在籍中かどうかは在籍区分で判定する（退会以外が在籍中。2026/12/07 に確定）。
+            //¶ 2026/12/07 CC 引落データの作成と iFAX は在籍区分、在籍期間と年間徴収の Excel は退会年月日で判定するので、食い違うと機能ごとに結果が割れる。
+            //¶ 2026/12/07 CC 退会年月日が明日以降のときは、退会の予定として、在籍・異動のままでも登録できる
+            //¶ 2026/12/07 CC 在籍区分のコンボは「未設定」の項目を持たないので、選択位置ではなく、項目の値で比べる
+            bool isTaikai = Cast.Int(iZaiseki.GetValue(iZaiseki.SelectedIndex)) == (int)eTypeZaiseki.Taikai;
+            if (isTaikai == true && taikai == null)
+            {
+                showInputError(iTaikaiDate, AppToolTipIndex.CannotUseBlank);
+                return false;
+            }
+            if (isTaikai == false && taikai != null && taikai.Value.Date <= DateTime.Today)
+            {
+                showInputError(iZaiseki, AppToolTipIndex.NeedZaisekiTaikai);
+                return false;
+            }
+            //¶ 2026/12/07 CC ここまで
+
             //¶ 2026/12/05 CC ここから 一覧の、名称が空の行の検査。
             //¶ 2026/12/05 CC 「追加」を押して何も選ばないまま登録すると、中身が空の行が保存されていた（引落データの編集画面 FormHikiotoshi2_DlgEntry と同じ検査）。
             //¶ 2026/12/05 CC 医師会会費（日医・県医・市医）の一覧は、追加で行が増えないので調べない

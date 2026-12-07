@@ -57,6 +57,8 @@ expect-sql 8 SELECT COUNT(*) FROM t_kaiin
 capture error
 
 # 退会年月日が入会年月日と同じ日（通る）: 登録できる
+# （2026/12/07: 在籍区分を退会にする行を足した。在籍のまま今日以前の退会年月日は登録できなくなったため。検査は B-23）
+set iZaiseki index:2
 set iTaikaiDate 2026/04/01
 key F11
 wait FormKaiin2

@@ -1,0 +1,31 @@
+# D-13b MAMIS データ取込: 取込設定で「退会（年月日・事由・異動先医師会）」を外すと、在籍区分も変わらない（2026/12/07 に追加）
+#
+# 在籍区分は、退会の選択の単位（キー Taikai）に入れてある（AppMamisImport.ItemGroups）
+# 外した状態は、D-12 と同じく sql で t_basic.BAS_MamisOffItems に入れて作る
+# 取込元: Test/data/mamis/d13.csv（D-13 と同じ。退会の項目のほかに、変わる項目は無い）
+#   → どの会員も項目なし。注意も出ない（外した項目の注意は出さない）。在籍区分・退会年月日は変わらない
+# 自信がない点: 取り込める会員が 0 名のときの、確認画面の F11 の動き。確認画面を F12 で閉じて、DB が変わっていないことだけを確かめる
+#db demo
+sql UPDATE t_basic SET BAS_MamisOffItems = 'Taikai'
+login 1 mihon
+wait FormMain2
+click btnMamisImport
+wait FormMamisImport2
+expect-text lblSetting 23項目中 22項目を取り込みます
+set iFile data\mamis\d13.csv
+key F11
+wait FormMamisImport2_DlgConfirm
+expect-value dvHead.Count 6
+show-value lblSummary.Text
+select-row gridHead 0
+expect-value dvDetail.Count 0
+select-row gridHead 4
+expect-value dvDetail.Count 0
+expect-table-lacks dvHead 藤沢市医師会
+capture confirm
+key F12
+wait FormMamisImport2
+expect-sql 7 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_TypeZaiseki = 1
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_DateTaikai Is Not Null
+key F12
+wait FormMain2

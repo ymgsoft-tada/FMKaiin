@@ -99,6 +99,9 @@ select-row grid 2
 key F3
 wait FormKaiin2_DlgEntry
 set iZaiseki index:2
+# （2026/12/07: 退会年月日を入れる行を足した。退会にするときは、退会年月日が必須になったため。検査は B-23）
+key F7
+set iTaikaiDate 2026/11/30
 key F11
 wait FormKaiin2
 expect-value dvKaiin.Count 7

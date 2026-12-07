@@ -2,7 +2,8 @@
 #
 # 対象は 会員 1（在籍。退会年月日・退会事由なし。文書送付先 = 施設、FAX 送付先 = 施設、月別会費内訳 = 不要、登録日 1998/04/01、所属学会なし）
 # 変える項目と、入れる値
-#   退会年月日 2026/03/31、退会事由 その他（index:4。項目は 空・廃棄・退職・死亡・医師会の異動・その他 の順で、値 = 番号）、その他の詳細 退会メモ
+#   （2026/12/07: 退会年月日を 2026/03/31 から先の日付に変えた。在籍のまま今日以前の退会年月日は登録できなくなったため。検査は B-23）
+#   退会年月日 2099/03/31、退会事由 その他（index:4。項目は 空・廃棄・退職・死亡・医師会の異動・その他 の順で、値 = 番号）、その他の詳細 退会メモ
 #   文書送付先 自宅、FAX 送付先 自宅、月別会費内訳 必要（どれも index:1。1 番目が true（施設・施設・不要）、2 番目が false（自宅・自宅・必要））
 #   登録日 2020/01/01、所属学会 日本医史学会（ID 1。index:0）と 日本解剖学会（ID 2。index:1）
 # 期待値の根拠
@@ -31,7 +32,7 @@ expect-value iKaihiUchiwake.SelectedIndex 0
 expect-value iTorokuDate.Value 1998/04/01
 expect-value dvKaiinGakkai.Count 0
 
-set iTaikaiDate 2026/03/31
+set iTaikaiDate 2099/03/31
 set iTaikaiJiyu index:4
 expect-enabled iTaikaiJiyuEtc true
 expect-enabled iIshikaiIdosaki false
@@ -49,7 +50,7 @@ capture entry
 key F11
 wait FormKaiin2
 
-expect-sql 2026/03/31 SELECT Kaiin_DateTaikai FROM t_kaiin WHERE ID_Kaiin = 1
+expect-sql 2099/03/31 SELECT Kaiin_DateTaikai FROM t_kaiin WHERE ID_Kaiin = 1
 expect-sql 4 SELECT Kaiin_TypeTaikaiJiyu FROM t_kaiin WHERE ID_Kaiin = 1
 expect-sql 退会メモ SELECT Kaiin_TaikaiEtcmemo FROM t_kaiin WHERE ID_Kaiin = 1
 expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 1 AND Kaiin_BunshoSofusaki = False AND Kaiin_FaxSofusaki = False AND Kaiin_KaihiUchiwake = False
@@ -68,7 +69,7 @@ select-row grid 0
 key F3
 wait FormKaiin2_DlgEntry
 key F7
-expect-value iTaikaiDate.Value 2026/03/31
+expect-value iTaikaiDate.Value 2099/03/31
 expect-value iTaikaiJiyu.SelectedIndex 4
 expect-enabled iTaikaiJiyuEtc true
 expect-enabled iIshikaiIdosaki false

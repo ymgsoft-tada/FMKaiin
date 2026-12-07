@@ -1,0 +1,92 @@
+# D-13 MAMIS データ取込: 退会の取込（2026/12/07 に変更。AppMamisImport.addTaikai）
+#
+# 退会として取り込むのは、申請区分 02（退会）・04（他医師会への異動）で、退会_第3階層_申請ステータスが 5、
+#   かつ 退会_第3階層_医師会コードが 1409（藤沢市医師会）の行だけ
+# 退会年月日を取り込むとき、退会日が今日以前なら、在籍区分も「退会」（3）にする。退会日が空・明日以降なら、在籍区分は変えない
+# 取込元: Test/data/mamis/d13.csv
+#   会員 1: 02・1409・5・2026/11/30・廃業退職 → 在籍区分 3、退会年月日、退会事由 1
+#   会員 2: 02・1408・5                      → 退会の項目は取り込まない（注意が出る）
+#   会員 3: 02・1409・5・2099/03/31・廃業退職 → 退会年月日・退会事由 1 だけ。在籍区分は 1 のまま（注意が出る）
+#   会員 4: 02・1409・3（未承認）            → 取り込まない
+#   会員 5: 04・1409・5・2026/10/31          → 在籍区分 3、退会年月日、退会事由 3（医師会の異動）
+#   会員 6: 02・1409・5・退会日なし・廃業退職 → 在籍区分は 1 のまま、退会年月日は空のまま
+# 自信がない点: 会員 5 の異動先医師会（コード 1401 が、架空データの医師会マスターにあるか）。show-sql で出すだけにする
+#   確認画面の件数の内訳（注意だけで項目が無い会員の数え方）。show-value で出すだけにする
+#db demo
+login 1 mihon
+wait FormMain2
+click btnMamisImport
+wait FormMamisImport2
+expect-text lblSetting 23項目すべてを取り込みます
+set iFile data\mamis\d13.csv
+key F11
+wait FormMamisImport2_DlgConfirm
+expect-value dvHead.Count 6
+expect-text lblSummary CSVの会員数：6名　／　取込できる：4名　／　変更なし：2名　／　取込できない：0名
+show-table dvHead
+# 注意の文言（会員 2 と会員 3）
+expect-table-contains dvHead 退会した医師会のコードが「1408」で、藤沢市医師会（1409）ではないため、退会の情報は取り込みません
+expect-table-contains dvHead 退会年月日（2099/03/31）が本日より後のため、在籍区分は変更しません。
+
+# 会員 1: 在籍区分・退会年月日・退会事由
+select-row gridHead 0
+expect-value dvDetail.Count 3
+expect-table-contains dvDetail 在籍区分
+expect-table-contains dvDetail 退会年月日
+expect-table-contains dvDetail 退会事由
+show-table dvDetail
+capture confirm1
+
+# 会員 2: ほかの医師会の退会。項目なし
+select-row gridHead 1
+expect-value dvDetail.Count 0
+capture confirm2
+
+# 会員 3: 先の日付。在籍区分は出ない
+select-row gridHead 2
+expect-value dvDetail.Count 2
+expect-table-lacks dvDetail 在籍区分
+expect-table-contains dvDetail 退会年月日
+capture confirm3
+
+# 会員 4: 未承認。項目なし
+select-row gridHead 3
+expect-value dvDetail.Count 0
+
+# 会員 5: 他医師会への異動
+select-row gridHead 4
+expect-table-contains dvDetail 在籍区分
+expect-table-contains dvDetail 医師会の異動
+show-table dvDetail
+
+# 会員 6: 退会日なし。在籍区分は出ない
+select-row gridHead 5
+expect-table-lacks dvDetail 在籍区分
+expect-table-lacks dvDetail 退会年月日
+
+key F11
+msgbox Yes 名の会員情報をMAMISのデータで更新します。
+wait FormMamisImport2_DlgLog
+
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 1 AND Kaiin_TypeZaiseki = 3 AND Kaiin_DateTaikai = #2026/11/30# AND Kaiin_TypeTaikaiJiyu = 1
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 2 AND Kaiin_TypeZaiseki = 1 AND Kaiin_DateTaikai Is Null
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 3 AND Kaiin_TypeZaiseki = 1 AND Kaiin_DateTaikai = #2099/03/31# AND Kaiin_TypeTaikaiJiyu = 1
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 4 AND Kaiin_TypeZaiseki = 1 AND Kaiin_DateTaikai Is Null
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 5 AND Kaiin_TypeZaiseki = 3 AND Kaiin_DateTaikai = #2026/10/31# AND Kaiin_TypeTaikaiJiyu = 3
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 6 AND Kaiin_TypeZaiseki = 1 AND Kaiin_DateTaikai Is Null
+show-sql SELECT ID_Ishikai_Idosaki FROM t_kaiin WHERE ID_Kaiin = 5
+# 履歴にも在籍区分が残る（会員 1 と 5）
+expect-sql 2 SELECT COUNT(*) FROM t_mamis_log_detail WHERE MLD_ItemName = '在籍区分'
+key F12
+wait FormMamisImport2
+key F12
+wait FormMain2
+
+# 会員の一覧（退会を除く）から、会員 1 と 5 が消える（7 → 5 件）
+click btnKaiin
+wait FormKaiin2
+expect-value dvKaiin.Count 5
+expect-table-lacks dvKaiin 見本　太郎
+expect-table-lacks dvKaiin 江島　健
+key F12
+wait FormMain2

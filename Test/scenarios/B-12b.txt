@@ -8,8 +8,9 @@
 #     A 退会事由 = 医師会の異動、異動先医師会 = 2 番目（ID 2）。詳細は入れない → 異動先 = 2、詳細 = NULL
 #     B 開き直して、退会事由 = その他、詳細 = 退会メモ。異動先医師会は、使えなくなる（値は行に残っているが、登録でクリア）→ 異動先 = NULL、詳細 = 退会メモ
 #     C 開き直して、退会事由 = その他 のまま異動先医師会の値を入れず、退会事由 = 死亡 に変える → 異動先 = NULL、詳細 = NULL
-#     D 開き直して、在籍区分 = 退会、退会年月日 2026/12/01、退会事由 = 廃棄・退職 で登録 → 一覧（退会者を含めない）から消える。「退会者を含める」で戻る
+#     D 開き直して、在籍区分 = 退会、退会年月日 2099/12/01、退会事由 = 廃棄・退職 で登録 → 一覧（退会者を含めない）から消える。「退会者を含める」で戻る
 #   退会事由を変えても、退会年月日・在籍区分は変わらない（C まで）
+#   （2026/12/07: 退会年月日を 2026/12/01 から先の日付に変えた。在籍のまま今日以前の退会年月日は登録できなくなったため。検査は B-23）
 # 自信がない点
 #   異動先医師会が、事由を変えた後に、画面の表示から消えるか（行の値は、登録でクリアされるが、画面は未確認。show-value）
 #   iIshikaiIdosaki の index と ID の対応（CD_Ishikai 順。index:1 = ID 2）
@@ -32,7 +33,7 @@ set iTaikaiJiyu index:3
 expect-enabled iIshikaiIdosaki true
 expect-enabled iTaikaiJiyuEtc false
 set iIshikaiIdosaki index:1
-set iTaikaiDate 2026/12/01
+set iTaikaiDate 2099/12/01
 key F11
 wait FormKaiin2
 expect-sql 3 SELECT Kaiin_TypeTaikaiJiyu FROM t_kaiin WHERE ID_Kaiin = 1
@@ -74,7 +75,7 @@ wait FormKaiin2
 expect-sql 2 SELECT Kaiin_TypeTaikaiJiyu FROM t_kaiin WHERE ID_Kaiin = 1
 expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 1 AND ID_Ishikai_Idosaki Is Not Null AND ID_Ishikai_Idosaki > 0
 expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 1 AND LEN(Kaiin_TaikaiEtcmemo & '') > 0
-expect-sql 2026/12/01 SELECT Kaiin_DateTaikai FROM t_kaiin WHERE ID_Kaiin = 1
+expect-sql 2099/12/01 SELECT Kaiin_DateTaikai FROM t_kaiin WHERE ID_Kaiin = 1
 expect-sql 1 SELECT Kaiin_TypeZaiseki FROM t_kaiin WHERE ID_Kaiin = 1
 
 # D 退会にする → 一覧から消える

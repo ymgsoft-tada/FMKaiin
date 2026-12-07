@@ -1,0 +1,89 @@
+# B-23 会員の入力: 在籍区分と退会年月日の食い違いの検査（2026/12/07 に追加。FormKaiin2_DlgEntry.validateRow）
+#
+# 在籍中かどうかは在籍区分で判定する（退会以外が在籍中。2026/12/07 に確定）。食い違ったまま登録させない
+#   1 在籍区分 = 退会 で 退会年月日が空        → 退会年月日「空欄にする事はできません。」
+#   2 在籍区分 = 在籍・異動 で 退会年月日が今日以前 → 在籍区分「退会年月日が入力されています。在籍区分を「退会」にしてください。」
+#   3 在籍区分 = 在籍 で 退会年月日が明日以降  → 登録できる（退会の予定）
+#   4 在籍区分 = 退会 で 退会年月日が今日以前  → 登録できる。再入会（F6）は、これまでどおり、在籍・退会年月日なしで登録できる
+# エラーのときは、画面が閉じず、DB も変わらない
+# 対象は 会員 1（在籍。入会 1998/04/01。退会年月日なし）。在籍区分のコンボは 在籍・異動・退会 の順（index:0～2。値は 1～3）
+# 在籍区分の欄はタブの外、退会年月日は 情報 3 のタブ（F7）
+# 確かめていないこと: 退会年月日が今日ちょうどの場合（シナリオに今日の日付を書けないため。コードは「今日以前」で、今日は 2 のエラーになる）
+#db demo
+login 1 mihon
+wait FormMain2
+click btnKaiin
+wait FormKaiin2
+expect-value dvKaiin.Count 7
+select-row grid 0
+key F3
+wait FormKaiin2_DlgEntry
+expect-text iName 見本　太郎
+
+# 1 退会で、退会年月日が空
+set iZaiseki index:2
+key F11
+expect-tooltip 空欄にする事はできません。
+wait FormKaiin2_DlgEntry
+show-value ActiveControl.Name
+expect-sql 1 SELECT Kaiin_TypeZaiseki FROM t_kaiin WHERE ID_Kaiin = 1
+capture error1
+
+# 2 在籍で、退会年月日が今日以前
+set iZaiseki index:0
+key F7
+set iTaikaiDate 2026/11/30
+key F11
+expect-tooltip 在籍区分を「退会」にしてください。
+wait FormKaiin2_DlgEntry
+expect-value ActiveControl.Name iZaiseki
+expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 1 AND Kaiin_DateTaikai Is Not Null
+capture error2
+
+# 2 異動でも同じ
+set iZaiseki index:1
+key F11
+expect-tooltip 在籍区分を「退会」にしてください。
+wait FormKaiin2_DlgEntry
+expect-sql 1 SELECT Kaiin_TypeZaiseki FROM t_kaiin WHERE ID_Kaiin = 1
+
+# 3 在籍で、退会年月日が明日以降: 登録できる
+set iZaiseki index:0
+key F7
+set iTaikaiDate 2099/03/31
+key F11
+wait FormKaiin2
+expect-sql 1 SELECT Kaiin_TypeZaiseki FROM t_kaiin WHERE ID_Kaiin = 1
+expect-sql 2099/03/31 SELECT Kaiin_DateTaikai FROM t_kaiin WHERE ID_Kaiin = 1
+expect-value dvKaiin.Count 7
+
+# 4 退会で、退会年月日が今日以前: 登録できる。一覧（退会を除く）から消える
+select-row grid 0
+key F3
+wait FormKaiin2_DlgEntry
+set iZaiseki index:2
+key F7
+set iTaikaiDate 2026/11/30
+key F11
+wait FormKaiin2
+expect-sql 3 SELECT Kaiin_TypeZaiseki FROM t_kaiin WHERE ID_Kaiin = 1
+expect-sql 2026/11/30 SELECT Kaiin_DateTaikai FROM t_kaiin WHERE ID_Kaiin = 1
+expect-value dvKaiin.Count 6
+
+# 4 再入会（F6）: 在籍・退会年月日なしで開き、入会年月日だけ入れて登録できる
+set chkUnUsed checked:true
+expect-value dvKaiin.Count 8
+select-row grid 0
+key F6
+wait FormKaiin2_DlgEntry
+expect-text iName 見本　太郎
+expect-value iZaiseki.SelectedIndex 0
+expect-value iTaikaiDate.Value
+set iNyukaiDate 2026/12/01
+key F11
+wait FormKaiin2
+expect-sql 9 SELECT COUNT(*) FROM t_kaiin
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 9 AND Kaiin_TypeZaiseki = 1 AND Kaiin_DateTaikai Is Null
+
+key F12
+wait FormMain2

@@ -107,7 +107,7 @@ namespace App
             // 横スクロールしないよう、固定幅の合計をグリッド幅に収め、最後の列（幅0）を残り幅に広げる
             sgridHead = new SGridDB(gridHead, this);
             sgridHead.Add(new SGridDBNumber(F_No, "No", 50));
-            sgridHead.Add(new SGridDBText(F_Date, "処理日時", 150, SGridDBCellDisp.Center));
+            sgridHead.Add(new SGridDBText(F_Date, "処理日時", 175, SGridDBCellDisp.Center)); //¶ 2026/12/07 CC 幅を 150 から 175 にした（時刻まで表示しきれず「…」になっていた）
             sgridHead.Add(new SGridDBText(F_Tanto, "処理者", 150));
             sgridHead.Add(new SGridDBNumber(F_CntKaiin, "取込会員数", 100));
             sgridHead.Add(new SGridDBNumber(F_CntItem, "取込項目数", 100));

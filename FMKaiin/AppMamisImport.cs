@@ -186,6 +186,7 @@ namespace App
 		const string COL_Nyukai = "入会年月日";
 		const string COL_NyukaiIshikai3 = "入会_第3階層_医師会コード";
 		const string COL_NyukaiKikanTel = "入会_医療機関所在地_電話番号";
+		const string COL_TaikaiIshikai3 = "退会_第3階層_医師会コード"; //¶ 2026/12/07 CC 退会した医師会が藤沢市医師会かどうかの判定に使う
 		const string COL_TaikaiStatus3 = "退会_第3階層_申請ステータス";
 		const string COL_TaikaiDate3 = "退会_第3階層_退会日";
 		const string COL_TaikaiHaigyo = "退会事由：廃業・退職";
@@ -215,6 +216,10 @@ namespace App
 		const string SHINSEI_Tenshutsu = "04";
 		/// <summary>申請ステータス：承認済</summary>
 		const string STATUS_Shonin = "5";
+		//¶ 2026/12/07 CC 藤沢市医師会の医師会コード。
+		//¶ 2026/12/07 CC 根拠は、MAMISコードマスター（2026/7/28 版）の「医師会」シートと、サンプルの申請情報CSV（入会 752 件の第3階層が全て 1409）
+		/// <summary>医師会コード：藤沢市医師会</summary>
+		const string ISHIKAI_Fujisawa = "1409";
 		/// <summary>学会コード：その他（学会名の自由記載）。取込先がないため取り込まない</summary>
 		const int GAKKAI_Etc = 999;
 		/// <summary>所属施設の名称：所属なし</summary>
@@ -318,7 +323,7 @@ namespace App
 			new ItemGroup() { Key = "Shiteii",			Category = CATEGORY_Joho1, Name = "指定医",					Items = new string[] { "指定医" } },
 
 			new ItemGroup() { Key = KEY_Gakkai,			Category = CATEGORY_Joho3, Name = "所属学会",					Items = new string[] { "所属学会" } },
-			new ItemGroup() { Key = KEY_Taikai,			Category = CATEGORY_Joho3, Name = "退会（年月日・事由・異動先医師会）",	Items = new string[] { "退会年月日", "退会事由", "退会事由：その他の内容", "異動先医師会" } },
+			new ItemGroup() { Key = KEY_Taikai,			Category = CATEGORY_Joho3, Name = "退会（年月日・事由・異動先医師会）",	Items = new string[] { "在籍区分", "退会年月日", "退会事由", "退会事由：その他の内容", "異動先医師会" } }, //¶ 2026/12/07 CC 在籍区分を追加（退会を取り込むときに「退会」にする）
 		};
 
 		/// <summary>今回の取込で取り込まない項目のキー</summary>
@@ -1002,7 +1007,36 @@ namespace App
 				return;
 			}
 
-			addDate(p, row, t_kaiin.FKaiin_DateTaikai, "退会年月日", parseDate(get(src, COL_TaikaiDate3)), false);
+			//¶ 2026/12/07 CC ここから 藤沢市医師会の退会だけを取り込む。
+			//¶ 2026/12/07 CC 第3階層の医師会コードを見ていなかったので、ほかの医師会の退会でも、藤沢市医師会の退会として取り込んでいた
+			string taikaiIshikai = get(src, COL_TaikaiIshikai3);
+			if (taikaiIshikai != ISHIKAI_Fujisawa)
+			{
+				addWarning(p, KEY_Taikai, $"退会した医師会のコードが「{taikaiIshikai}」で、藤沢市医師会（{ISHIKAI_Fujisawa}）ではないため、退会の情報は取り込みません");
+				return;
+			}
+			//¶ 2026/12/07 CC ここまで
+
+			DateTime? taikaiDate = parseDate(get(src, COL_TaikaiDate3));
+			addDate(p, row, t_kaiin.FKaiin_DateTaikai, "退会年月日", taikaiDate, false);
+
+			//¶ 2026/12/07 CC ここから 在籍区分を「退会」にする。
+			//¶ 2026/12/07 CC 在籍中かどうかは在籍区分で判定する（退会以外が在籍中。2026/12/07 に確定）ので、
+			//¶ 2026/12/07 CC 退会年月日だけを取り込むと、引落データの作成や iFAX の対象に残ってしまう。
+			//¶ 2026/12/07 CC 退会日が空の行と、退会日が明日以降の行では変えない（会員登録の画面の検査と同じ扱い。退会日を過ぎてから取り込み直すと「退会」になる）
+			if (taikaiDate != null)
+			{
+				if (taikaiDate.Value.Date <= DateTime.Today)
+				{
+					addID(p, row, t_kaiin.FKaiin_TypeZaiseki, "在籍区分", (int)eTypeZaiseki.Taikai, getEnumName(enumKbn.DTypeZaiseki, Cast.Int(row[t_kaiin.FKaiin_TypeZaiseki])), getEnumName(enumKbn.DTypeZaiseki, (int)eTypeZaiseki.Taikai));
+				}
+				else
+				if (Cast.Int(row[t_kaiin.FKaiin_TypeZaiseki]) != (int)eTypeZaiseki.Taikai)
+				{
+					addWarning(p, KEY_Taikai, $"退会年月日（{formatDate(taikaiDate, false)}）が本日より後のため、在籍区分は変更しません。退会年月日を過ぎてから、もう一度取り込んでください");
+				}
+			}
+			//¶ 2026/12/07 CC ここまで
 
 			eTypeTaikaiJiyu jiyu = eTypeTaikaiJiyu.None;
 			if (kbn == SHINSEI_Tenshutsu)

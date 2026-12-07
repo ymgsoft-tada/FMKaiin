@@ -125,6 +125,10 @@ namespace App
 		/// {0}より{1}の日付を指定してください。
 		/// </summary>
 		InvalidDateOrder,
+		/// <summary>
+		/// 退会年月日が入力されています。在籍区分を「退会」にしてください。
+		/// </summary>
+		NeedZaisekiTaikai,
 	}
 	
 	/// <summary>
@@ -194,6 +198,10 @@ namespace App
 				ToolTipIcon.Warning,
 				"入力値不正",
 				"{0}より{1}の日付を指定してください。"),
+			new AppToolTipData(
+				ToolTipIcon.Warning,
+				"入力値不正",
+				"退会年月日が入力されています。在籍区分を「退会」にしてください。"),
 		};
 	}
 	

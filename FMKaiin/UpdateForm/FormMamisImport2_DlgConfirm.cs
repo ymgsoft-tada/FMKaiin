@@ -105,7 +105,7 @@ namespace App
             sgridHead.Add(new SGridDBText(F_Name, "氏名", 130));
             sgridHead.Add(new SGridDBText(F_Iseki, "医籍登録番号", 110, SGridDBCellDisp.Right));
             sgridHead.Add(new SGridDBText(F_Shinsei, "申請", 110, SGridDBCellDisp.Center));
-            sgridHead.Add(new SGridDBText(F_UpdateDate, "MAMIS更新日時", 150, SGridDBCellDisp.Center));
+            sgridHead.Add(new SGridDBText(F_UpdateDate, "MAMIS更新日時", 175, SGridDBCellDisp.Center)); //¶ 2026/12/07 CC 幅を 150 から 175 にした（時刻まで表示しきれず「…」になっていた）
             sgridHead.Add(new SGridDBText(F_Count, "項目数", 55, SGridDBCellDisp.Right));
             sgridHead.Add(new SGridDBText(F_Content, "内容", 0));
             sgridHead.RowStyle = rowStyleHead;
