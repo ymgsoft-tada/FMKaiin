@@ -35,6 +35,8 @@ namespace App
 			this.lblHeading = new ComponentSUI.SLabel();
 			this.lblLastUpdate = new ComponentSUI.SLabel();
 			this.oLastUpdate = new ComponentSUI.SLabel();
+			this.lblMode = new System.Windows.Forms.Label();
+			this.lblModeInfo = new System.Windows.Forms.Label();
 			this.oLastUpdateUser = new ComponentSUI.SLabel();
 			this.secBody = new ComponentSUI.SectionPanel();
 			this.lblNyukaiDate = new ComponentSUI.SLabel();
@@ -287,7 +289,7 @@ namespace App
 			this.lblHeading.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(42)))), ((int)(((byte)(74)))));
 			this.lblHeading.Location = new System.Drawing.Point(46, 10);
 			this.lblHeading.Name = "lblHeading";
-			this.lblHeading.Size = new System.Drawing.Size(300, 30);
+			this.lblHeading.Size = new System.Drawing.Size(130, 30);
 			this.lblHeading.TabIndex = 3;
 			this.lblHeading.TabStop = false;
 			this.lblHeading.Text = "会員データ";
@@ -317,6 +319,32 @@ namespace App
 			this.oLastUpdate.TabStop = false;
 			this.oLastUpdate.Text = "YYYY/MM/DD hh:mm";
 			this.oLastUpdate.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+			// 
+			// lblMode
+			// 
+			this.lblMode.AutoSize = true;
+			this.lblMode.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(225)))), ((int)(((byte)(235)))), ((int)(((byte)(246)))));
+			this.lblMode.Font = new System.Drawing.Font("BIZ UDPゴシック", 10.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
+			this.lblMode.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(100)))), ((int)(((byte)(161)))));
+			this.lblMode.Location = new System.Drawing.Point(182, 12);
+			this.lblMode.Name = "lblMode";
+			this.lblMode.Padding = new System.Windows.Forms.Padding(12, 5, 12, 5);
+			this.lblMode.Size = new System.Drawing.Size(59, 24);
+			this.lblMode.TabIndex = 93;
+			this.lblMode.Text = "訂正";
+			this.lblMode.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+			// 
+			// lblModeInfo
+			// 
+			this.lblModeInfo.AutoEllipsis = true;
+			this.lblModeInfo.BackColor = System.Drawing.Color.Transparent;
+			this.lblModeInfo.Font = new System.Drawing.Font("BIZ UDPゴシック", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
+			this.lblModeInfo.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(38)))), ((int)(((byte)(62)))));
+			this.lblModeInfo.Location = new System.Drawing.Point(300, 14);
+			this.lblModeInfo.Name = "lblModeInfo";
+			this.lblModeInfo.Size = new System.Drawing.Size(740, 24);
+			this.lblModeInfo.TabIndex = 94;
+			this.lblModeInfo.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
 			// 
 			// oLastUpdateUser
 			// 
@@ -2669,6 +2697,8 @@ namespace App
 			this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
 			this.ClientSize = new System.Drawing.Size(1362, 970);
 			this.Controls.Add(this.secBody);
+			this.Controls.Add(this.lblModeInfo);
+			this.Controls.Add(this.lblMode);
 			this.Controls.Add(this.oLastUpdateUser);
 			this.Controls.Add(this.oLastUpdate);
 			this.Controls.Add(this.lblLastUpdate);
@@ -2688,6 +2718,8 @@ namespace App
 			this.Controls.SetChildIndex(this.lblLastUpdate, 0);
 			this.Controls.SetChildIndex(this.oLastUpdate, 0);
 			this.Controls.SetChildIndex(this.oLastUpdateUser, 0);
+			this.Controls.SetChildIndex(this.lblMode, 0);
+			this.Controls.SetChildIndex(this.lblModeInfo, 0);
 			this.Controls.SetChildIndex(this.secBody, 0);
 			this.secBody.ResumeLayout(false);
 			((System.ComponentModel.ISupportInitialize)(this.grid_KaihiIshikai)).EndInit();
@@ -2702,6 +2734,7 @@ namespace App
 			((System.ComponentModel.ISupportInitialize)(this.grid_Ido)).EndInit();
 			this.secShori.ResumeLayout(false);
 			this.ResumeLayout(false);
+			this.PerformLayout();
 
         }
 
@@ -2713,6 +2746,8 @@ namespace App
         private ComponentSUI.SLabel lblLastUpdate;
         private ComponentSUI.SLabel oLastUpdate;
         private ComponentSUI.SLabel oLastUpdateUser;
+        private System.Windows.Forms.Label lblMode;
+        private System.Windows.Forms.Label lblModeInfo;
         private ComponentSUI.SectionPanel secBody;
         private ComponentSUI.SLabel lblNyukaiDate;
         private ComponentSUI.SDateBox iNyukaiDate;

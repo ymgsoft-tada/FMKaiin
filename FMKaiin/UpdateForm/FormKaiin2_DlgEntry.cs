@@ -57,6 +57,14 @@ namespace App
         }
 
         /// <summary>
+        /// コピー追加・再入会で、もとにした会員の表示（会員CD と氏名）を取得・設定します。
+        /// </summary>
+        public string SourceKaiin
+        {
+            get; set;
+        }
+
+        /// <summary>
         /// コントロールとデータ連結クラス
         /// </summary>
         SControlDB sctl;
@@ -355,7 +363,59 @@ namespace App
             }
 
             this.Text += title;
+
+            //¶ 2026/12/07 CC タイトルバーだけでは気づきにくいので、見出しの行にもモードを表示する
+            setModeHeader();
+
             base.FormFrame_Load(sender, e);
+        }
+
+        /// <summary>
+        /// 見出しの行に、モードの名前と説明を表示します。
+        /// 追加・コピー追加・再入会はモード名に色を付け、訂正は色を付けません（色が付いていれば新しい会員の登録だと分かるようにする）。
+        /// </summary>
+        void setModeHeader()
+        {
+            string info = "";
+            System.Drawing.Color modeColor = System.Drawing.Color.Empty;
+
+            switch (Mode)
+            {
+                case eMode.Add:
+                    lblMode.Text = "追加";
+                    modeColor = System.Drawing.Color.FromArgb(46, 139, 87);
+                    info = "新しい会員を登録します";
+                    break;
+
+                case eMode.Copy:
+                    lblMode.Text = "コピー追加";
+                    modeColor = System.Drawing.Color.FromArgb(217, 130, 43);
+                    info = $"コピー元：{SourceKaiin}　　この内容をもとに、別の会員として新しく登録します（異動情報は引き継ぎません）";
+                    break;
+
+                case eMode.Rejoin:
+                    lblMode.Text = "再入会";
+                    modeColor = System.Drawing.Color.FromArgb(122, 79, 181);
+                    info = $"退会した会員：{SourceKaiin}　　同じ人を、新しい会員データとして登録します（異動情報を引き継ぎます）";
+                    break;
+
+                default:
+                    lblMode.Text = "訂正";
+                    break;
+            }
+
+            if (modeColor.IsEmpty == false)
+            {
+                lblMode.BackColor = modeColor;
+                lblMode.ForeColor = System.Drawing.Color.White;
+            }
+
+            //¶ 2026/12/07 CC 説明は、モード名のすぐ右から画面の右端まで（モード名の幅が文字数で変わるため、ここで位置を決める）
+            //¶ 2026/12/07 CC 訂正では説明を出さないので、ラベルごと隠す（透明なラベルでも、下に重なる最終更新の表示を隠してしまうため）
+            lblModeInfo.Text = info;
+            lblModeInfo.Visible = (info != "");
+            lblModeInfo.Left = lblMode.Left + lblMode.PreferredSize.Width + 12;
+            lblModeInfo.Width = this.ClientSize.Width - lblModeInfo.Left - 10;
         }
 
         /// <summary>

@@ -125,6 +125,9 @@ namespace App
 
             changeFilter();
 
+            //¶ 2026/12/07 CC 選んでいる会員が変わったら、再入会を押せるかどうかを切り替える
+            grid.RowColChange += grid_RowColChange;
+
             grid.Select();
 
             // _DlgEntry画面のGrid用データ取得
@@ -411,6 +414,43 @@ namespace App
             }
 
             dvKaiin.RowFilterQuery(filter);
+
+            //¶ 2026/12/07 CC 一覧が切り替わると、選んでいる会員も変わる
+            changeFuncKey();
+        }
+
+        private void grid_RowColChange(object sender, C1.Win.C1TrueDBGrid.RowColChangeEventArgs e)
+        {
+            changeFuncKey();
+        }
+
+        /// <summary>
+        /// 選んでいる会員の在籍区分が「退会」かどうかを返します。一覧が 0 件のときは false です。
+        /// </summary>
+        bool isTaikaiSelected()
+        {
+            if (dvKaiin == null || dvKaiin.Count == 0 || dvKaiin.CurrentRow == null)
+            {
+                return false;
+            }
+
+            t_kaiin xrow = new t_kaiin(dvKaiin.CurrentRow);
+
+            return xrow.Kaiin_TypeZaiseki == eTypeZaiseki.Taikai;
+        }
+
+        /// <summary>
+        /// 選んでいる会員に合わせて、ファンクションキーの有効・無効を切り替えます。
+        /// 再入会は、在籍区分が「退会」の会員を選んでいるときだけ押せます（退会年月日は見ない。利用者の決定）。
+        /// </summary>
+        void changeFuncKey()
+        {
+            if (funcKeys == null)
+            {
+                return;
+            }
+
+            funcKeys.SetEnabled(FuncKaiin.Rejoin.Key, isTaikaiSelected());
         }
 
         /// <summary>
@@ -613,6 +653,8 @@ namespace App
 
             frm.Dispose();
             frm = null;
+
+            changeFuncKey(); //¶ 2026/12/07 CC 追加した会員に合わせて切り替える
         }
 
         /// <summary>
@@ -687,6 +729,8 @@ namespace App
                 frm.Dispose();
                 frm = null;
             }
+
+            changeFuncKey(); //¶ 2026/12/07 CC 訂正で在籍区分が変わったとき、登録した会員へ移ったときに切り替える
         }
 
         /// <summary>
@@ -785,6 +829,7 @@ namespace App
                 // 入力画面呼び出し
                 FormKaiin2_DlgEntry frm = new FormKaiin2_DlgEntry();
                 frm.Mode = FormKaiin2_DlgEntry.eMode.Copy;
+                frm.SourceKaiin = $"{srow.CD_Kaiin_Null}　{srow.Kaiin_Name}"; //¶ 2026/12/07 CC 見出しに出す、もとにした会員
                 frm.Row = nrow.Row;
                 frm.DvKaiinKaihiIshikai = dvKaiinKaihi; // 医師会会員grid用DBView
                 frm.DvKaiinShinryo = dvKaiinShinryo;    // 担当診療科目grid用DBView
@@ -834,6 +879,8 @@ namespace App
                 frm.Dispose();
                 frm = null;
             }
+
+            changeFuncKey(); //¶ 2026/12/07 CC 訂正で在籍区分が変わったとき、登録した会員へ移ったときに切り替える
         }
 
         /// <summary>
@@ -841,6 +888,12 @@ namespace App
         /// </summary>
         void RejoinAdd()
         {
+            //¶ 2026/12/07 CC 再入会は、在籍区分が「退会」の会員だけ（キーの表示が切り替わる前に押されたときのために、ここでも確かめる）
+            if (isTaikaiSelected() == false)
+            {
+                return;
+            }
+
             if (dvKaiin.Count > 0)
             {
                 t_kaiin nrow = new t_kaiin(dvKaiin.NewRow());
@@ -953,6 +1006,7 @@ namespace App
                 // 入力画面呼び出し
                 FormKaiin2_DlgEntry frm = new FormKaiin2_DlgEntry();
                 frm.Mode = FormKaiin2_DlgEntry.eMode.Rejoin;
+                frm.SourceKaiin = $"{srow.CD_Kaiin_Null}　{srow.Kaiin_Name}"; //¶ 2026/12/07 CC 見出しに出す、もとにした会員
                 frm.Row = nrow.Row;
                 frm.DvKaiinKaihiIshikai = dvKaiinKaihi; // 医師会会員grid用DBView
                 frm.DvKaiinShinryo = dvKaiinShinryo;    // 担当診療科目grid用DBView
@@ -1002,6 +1056,8 @@ namespace App
                 frm.Dispose();
                 frm = null;
             }
+
+            changeFuncKey(); //¶ 2026/12/07 CC 訂正で在籍区分が変わったとき、登録した会員へ移ったときに切り替える
         }
 
         /// <summary>
@@ -1084,6 +1140,8 @@ namespace App
                     AppGlobal.InitKaiin();
                 }
             }
+
+            changeFuncKey(); //¶ 2026/12/07 CC 削除の後に選ばれている会員に合わせて切り替える
         }
 
         void formClose()
