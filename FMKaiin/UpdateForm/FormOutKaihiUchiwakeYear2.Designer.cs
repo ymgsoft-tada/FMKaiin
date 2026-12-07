@@ -35,7 +35,6 @@ namespace App
             this.secBody = new ComponentSUI.SectionPanel();
             this.lblTaishoYear = new ComponentSUI.SLabel();
             this.iTaishoYear = new ComponentSUI.SDateBox();
-            this.lblTaishoYearNote = new ComponentSUI.SLabel();
             this.lblKaiin = new ComponentSUI.SLabel();
             this.iKaiinFrom = new ComponentSUI.STableComboBox();
             this.lblKaiinRange = new ComponentSUI.SLabel();
@@ -87,7 +86,6 @@ namespace App
             this.secBody.BorderGradientColor = System.Drawing.Color.FromArgb(((int)(((byte)(150)))), ((int)(((byte)(196)))), ((int)(((byte)(208)))), ((int)(((byte)(222)))));
             this.secBody.Controls.Add(this.lblTaishoYear);
             this.secBody.Controls.Add(this.iTaishoYear);
-            this.secBody.Controls.Add(this.lblTaishoYearNote);
             this.secBody.Controls.Add(this.lblKaiin);
             this.secBody.Controls.Add(this.iKaiinFrom);
             this.secBody.Controls.Add(this.lblKaiinRange);
@@ -129,18 +127,6 @@ namespace App
             this.iTaishoYear.PlaceholderText = "入力必須";
             this.iTaishoYear.Size = new System.Drawing.Size(116, 24);
             this.iTaishoYear.TabIndex = 0;
-            // 
-            // lblTaishoYearNote
-            // 
-            this.lblTaishoYearNote.BackColor = System.Drawing.Color.Transparent;
-            this.lblTaishoYearNote.Font = new System.Drawing.Font("BIZ UDPゴシック", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
-            this.lblTaishoYearNote.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(38)))), ((int)(((byte)(62)))));
-            this.lblTaishoYearNote.Location = new System.Drawing.Point(274, 24);
-            this.lblTaishoYearNote.Name = "lblTaishoYearNote";
-            this.lblTaishoYearNote.Size = new System.Drawing.Size(80, 24);
-            this.lblTaishoYearNote.TabIndex = 125;
-            this.lblTaishoYearNote.TabStop = false;
-            this.lblTaishoYearNote.Text = "※未実装";
             // 
             // lblKaiin
             // 
@@ -277,7 +263,6 @@ namespace App
         private ComponentSUI.SectionPanel secBody;
         private ComponentSUI.SLabel lblTaishoYear;
         private ComponentSUI.SDateBox iTaishoYear;
-        private ComponentSUI.SLabel lblTaishoYearNote;
         private ComponentSUI.SLabel lblKaiin;
         private ComponentSUI.STableComboBox iKaiinFrom;
         private ComponentSUI.SLabel lblKaiinRange;

@@ -260,7 +260,8 @@ namespace App
 			string no = "";
 			string name = "";
 
-			if (isNull(bankCode) == false && Cast.String(bankCode).Trim() != "")
+			//¶ 2026/12/07 CC 未入力の銀行コードは DB に 0 で入っているので、0 も口座なしとする
+			if (isNull(bankCode) == false && Cast.String(bankCode).Trim() != "" && Cast.Int(bankCode) != 0)
 			{
 				BankCode bc = AppGlobal.BankCodeMg.GetBankCode(Cast.Int(bankCode));
 				bank = $"{Cast.String(bankCode).PadLeft(4, '0')}　{( bc == null ? "" : bc.Name )}".Trim();

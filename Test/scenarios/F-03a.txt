@@ -1,0 +1,139 @@
+# F-03a 範囲指定（会員・医療機関・会費の帳票）: From だけ、To だけ、From > To、同じ値、該当 0 件のときの「現状」を出すだけ（期待する動きが決まっていないので、expect は書かない）
+#   引落データが要る帳票は F-03b
+#
+# 現状の読み取り（コードから。結果と見比べる）
+#   会員情報・会員一覧表: FormOutKaiinList2.SelectKaiin。From > To は入れ替える。From だけ・To だけは、その側だけで絞る。在籍区分が 1 つも選ばれていなければ「該当なし」。
+#     該当 0 件のときは、メッセージ「条件に合う会員がいません。」を出して、プレビューへ進まない（空の帳票は出さない）
+#     会員コードのコンボは、会員のコードの昇順（index:0 = 10001 … index:7 = 10008）
+#   医療機関一覧表: From > To は入れ替える。0 件のときは「条件に合う医療機関がありません。」。
+#     「退会した医療機関を除く」の既定のチェックは、2026/12/07 の修正で IRK_TaikaiKbn = True（会員）で絞る。架空データの 3 件はすべて会員なので、既定のままで 3 件出る
+#   会費種別一覧表: 会費区分は From > To なら入れ替える。該当の会費が 0 件なら、出力のビューが空で、メッセージ（出力するデータがありません）。会費区分 3（グループ）の会費はマスターに無い
+# 利用者の決定（2026/12/07）
+#   From > To は入れ替えて出す（現状のまま）。0 件のときはメッセージを出して止める（現状のまま）
+# 自信がない点
+#   STableComboBox を set の index: で選ぶと、SelectedIndex の設定で選択され、コンボの表示が更新される想定（STableComboBox.SelectedIndex の set はある）
+#   msgbox の行: 0 件でメッセージが出る想定。出なければ（プレビューが出れば）次の行が NG になる
+#db demo
+login 1 mihon
+wait FormMain2
+click navKaiin
+
+# ---- 会員一覧表（銀行名）----
+click btnRepKaiinList
+wait FormOutKaiinList2
+
+# From > To（10006 ～ 10002）
+set iKaiinFrom index:5
+set iKaiinTo index:1
+key F9
+wait FormReportPreview2
+show-value repInfo.MaxPage
+show-value repInfo.View.Count
+capture f03a-kaiinlist-from-gt-to
+close
+wait FormOutKaiinList2
+
+# From だけ（10006 以上）
+set iKaiinTo
+key F9
+wait FormReportPreview2
+show-value repInfo.View.Count
+close
+wait FormOutKaiinList2
+
+# To だけ（10003 以下）
+set iKaiinFrom
+set iKaiinTo index:2
+key F9
+wait FormReportPreview2
+show-value repInfo.View.Count
+close
+wait FormOutKaiinList2
+
+# 同じ値（10004 だけ）
+set iKaiinFrom index:3
+set iKaiinTo index:3
+key F9
+wait FormReportPreview2
+show-value repInfo.View.Count
+capture f03a-kaiinlist-same
+close
+wait FormOutKaiinList2
+
+# 該当 0 件（在籍・異動のチェックを外す）
+set iKaiinFrom
+set iKaiinTo
+set chkZaiseki checked:false
+set chkIdo checked:false
+key F9
+msgbox OK
+wait FormOutKaiinList2
+capture f03a-kaiinlist-zero
+key F12
+wait FormMain2
+
+# ---- 会員情報 ----
+click btnRepKaiinJoho
+wait FormOutKaiinJoho2
+set iKaiinFrom index:5
+set iKaiinTo index:1
+key F9
+wait FormReportPreview2
+show-value repInfo.MaxPage
+close
+wait FormOutKaiinJoho2
+set chkZaiseki checked:false
+set chkIdo checked:false
+key F9
+msgbox OK
+wait FormOutKaiinJoho2
+key F12
+wait FormMain2
+
+# ---- 会費種別一覧表: 会費区分 From > To（2 ～ 1）----
+click btnRepKaihiList
+wait FormOutKaihiList2
+set iTypeKaihiFrom index:2
+set iTypeKaihiTo index:1
+key F9
+wait FormReportPreview2
+show-value repInfo.MaxPage
+show-value repInfo.View.Count
+capture f03a-kaihilist-from-gt-to
+close
+wait FormOutKaihiList2
+
+# 該当 0 件（会費区分 3 = グループ。マスターに無い）
+set iTypeKaihiFrom index:3
+set iTypeKaihiTo index:3
+key F9
+msgbox OK
+wait FormOutKaihiList2
+key F12
+wait FormMain2
+
+# ---- 医療機関一覧表 ----
+click btnRepIryoKikanList
+wait FormOutIryoKikan2
+
+# 既定のまま（退会した医療機関を除く = チェック）。架空データの 3 件はすべて会員なので、3 件出る（2026/12/07 の修正の後）
+key F9
+wait FormReportPreview2
+expect-table-contains repInfo.View 20001
+expect-table-contains repInfo.View 20003
+capture f03a-iryo-default
+close
+wait FormOutIryoKikan2
+
+# チェックを外して From > To（20003 ～ 20001）
+set chkTaikaiNozoku checked:false
+set iIryoFrom index:2
+set iIryoTo index:0
+key F9
+wait FormReportPreview2
+show-value repInfo.MaxPage
+capture f03a-iryo-from-gt-to
+close
+wait FormOutIryoKikan2
+key F12
+wait FormMain2

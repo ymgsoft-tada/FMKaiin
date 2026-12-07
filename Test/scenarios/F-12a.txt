@@ -1,0 +1,176 @@
+# F-12a 開発用 DB のコピーで、帳票（会員・医療機関・会費の 8 種）を全件で出し、ページ数が SQL から計算した値と一致する。1 ページ目と最終ページを capture する
+#   実データなので、期待値は決め打ちにしない（expect-value-sql）。氏名などが結果に残らないよう、View の中身は書き出さない（show-table・expect-table-contains は使わない）
+#   引落データが要る帳票は F-12b。合計は、プレビューから読める値が無い（View の列の合計を SQL と比べる命令が要る）。報告の「必要だが無い命令」
+#
+# 期待値の根拠（F-01a の先頭と同じ。1 ページの行数は ReportFlex○○.cs の定数）
+#   会員情報: 1 会員 1 ページ。MaxPage = 在籍・異動（既定）の会員数
+#   会員一覧表（銀行名）: 15 行 = ceil(会員数 / 15)
+#   会員一覧表（参加医会）: 1 会費 1 行（会費の登録が無い会員は 1 行）、68 行。行数 = 会員の会費の行（会費マスターに存在するもの）+ 会費の行が無い会員の数 → ceil(行数 / 68)
+#   医療機関一覧表: 15 行。「退会した医療機関を除く」を外して全件 → ceil(医療機関数 / 15)
+#   会費種別一覧表: 会費区分ごとに 14 行 → 区分ごとの ceil(件数 / 14) の合計
+#   年会費内訳書: 会員ごとに 17 行 → 会員ごとの ceil(会費の行数 / 17) の合計（在籍区分は絞らない）
+#   年間会費徴収予定通知書: 会員ごとに 15 行。会費の行のほかに、調整データ（t_kaiin_chosei）の行も入るので、MaxPage は show-value で出すだけ（計算が合うかの見比べ用に SQL も出す）
+# 自信がない点
+#   Jet SQL の、FROM 句の中の副問い合わせ 2 つの結合（参加医会の行数）と、NOT EXISTS の相関副問い合わせ。書き方で NG になりうる
+#   開発用 DB の会員が 2 人以上 / ページが 2 つ以上あること（btnPageNext・btnPageLast は、ページが 1 つだと無効で NG になる）。実データなので、複数ページの想定
+#   capture の前の sleep 2000: ビューアの描画が終わるまでの待ち
+#db copy
+#timeout 600
+login 0 adm
+wait FormMain2
+click navKaiin
+
+# ---- 会員情報 ----
+click btnRepKaiinJoho
+wait FormOutKaiinJoho2
+key F9
+wait FormReportPreview2
+expect-value-sql repInfo.MaxPage SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_TypeZaiseki IN (1, 2)
+expect-value-sql repInfo.View.Count SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_TypeZaiseki IN (1, 2)
+sleep 2000
+capture f12-01-p1
+click btnPageLast
+sleep 2000
+capture f12-01-last
+# F-15: 行の多い会員（2026/12/07 に開発用 DB のコピーで件数だけ集計。会員コード順で、学会 5 件 = 207、診療科 9 件 = 213、異動 4 件 = 337 ページ。DB が変わるとずれる）
+set iPage 208
+click btnPagePrev
+expect-text iPage 207
+sleep 2000
+capture f15-kaiin-gakkai
+set iPage 214
+click btnPagePrev
+expect-text iPage 213
+sleep 2000
+capture f15-kaiin-shinryoka
+set iPage 338
+click btnPagePrev
+expect-text iPage 337
+sleep 2000
+capture f15-kaiin-ido
+close
+wait FormOutKaiinJoho2
+key F12
+wait FormMain2
+
+# ---- 会員一覧表（銀行名・参加医会）----
+click btnRepKaiinList
+wait FormOutKaiinList2
+key F9
+wait FormReportPreview2
+expect-value-sql repInfo.MaxPage SELECT INT((COUNT(*) + 14) / 15) FROM t_kaiin WHERE Kaiin_TypeZaiseki IN (1, 2)
+expect-value-sql repInfo.View.Count SELECT INT((COUNT(*) + 14) / 15) * 15 FROM t_kaiin WHERE Kaiin_TypeZaiseki IN (1, 2)
+sleep 2000
+capture f12-02-p1
+click btnPageLast
+sleep 2000
+capture f12-02-last
+close
+wait FormOutKaiinList2
+set rdoIkai checked:true
+key F9
+wait FormReportPreview2
+expect-value-sql repInfo.MaxPage SELECT INT((a.c + b.c + 67) / 68) FROM (SELECT COUNT(*) AS c FROM (t_kaiin_kaihi AS kk INNER JOIN t_kaiin AS k ON kk.ID_Kaiin = k.ID_Kaiin) INNER JOIN t_kaihi AS h ON kk.ID_Kaihi = h.ID_Kaihi WHERE k.Kaiin_TypeZaiseki IN (1, 2)) AS a, (SELECT COUNT(*) AS c FROM t_kaiin AS k2 WHERE k2.Kaiin_TypeZaiseki IN (1, 2) AND NOT EXISTS (SELECT 1 FROM t_kaiin_kaihi AS kk2 INNER JOIN t_kaihi AS h2 ON kk2.ID_Kaihi = h2.ID_Kaihi WHERE kk2.ID_Kaiin = k2.ID_Kaiin)) AS b
+show-value repInfo.View.Count
+sleep 2000
+capture f12-03-p1
+click btnPageLast
+sleep 2000
+capture f12-03-last
+# F-13: 参加医会は会員の途中でページが変わる。2 ページ目の先頭
+set iPage 3
+click btnPagePrev
+expect-text iPage 2
+sleep 2000
+capture f13-ikai-p2
+close
+wait FormOutKaiinList2
+key F12
+wait FormMain2
+
+# ---- 医療機関一覧表（全件）----
+click btnRepIryoKikanList
+wait FormOutIryoKikan2
+set chkTaikaiNozoku checked:false
+key F9
+wait FormReportPreview2
+expect-value-sql repInfo.MaxPage SELECT INT((COUNT(*) + 14) / 15) FROM t_iryokikan
+sleep 2000
+capture f12-05-p1
+click btnPageLast
+sleep 2000
+capture f12-05-last
+close
+wait FormOutIryoKikan2
+key F12
+wait FormMain2
+
+# ---- 年会費内訳書 ----
+click btnRepKaihiUchiwakeYear
+wait FormOutKaihiUchiwakeYear2
+key F9
+wait FormReportPreview2
+expect-value-sql repInfo.MaxPage SELECT SUM(INT((c + 16) / 17)) FROM (SELECT COUNT(*) AS c FROM t_kaiin_kaihi AS kk INNER JOIN t_kaihi AS h ON kk.ID_Kaihi = h.ID_Kaihi GROUP BY kk.ID_Kaiin)
+sleep 2000
+capture f12-07-p1
+click btnPageLast
+sleep 2000
+capture f12-07-last
+close
+wait FormOutKaihiUchiwakeYear2
+key F12
+wait FormMain2
+
+# ---- 会費種別一覧表（銀行情報なし・あり）----
+click btnRepKaihiList
+wait FormOutKaihiList2
+set iFlgBankList checked:false
+key F9
+wait FormReportPreview2
+expect-value-sql repInfo.MaxPage SELECT SUM(INT((c + 13) / 14)) FROM (SELECT COUNT(*) AS c FROM t_kaihi WHERE Kaihi_KaihiType IN (1, 2, 3) GROUP BY Kaihi_KaihiType)
+sleep 2000
+capture f12-08-p1
+click btnPageLast
+sleep 2000
+capture f12-08-last
+# F-13: 会費区分の切り替わり（区分 1 が 4 ページ、5 ページ目から区分 2）
+set iPage 5
+click btnPagePrev
+expect-text iPage 4
+sleep 2000
+capture f13-kaihi-p4
+set iPage 6
+click btnPagePrev
+expect-text iPage 5
+sleep 2000
+capture f13-kaihi-p5
+close
+wait FormOutKaihiList2
+set iFlgBankList checked:true
+key F9
+wait FormReportPreview2
+expect-value-sql repInfo.MaxPage SELECT SUM(INT((c + 13) / 14)) FROM (SELECT COUNT(*) AS c FROM t_kaihi WHERE Kaihi_KaihiType IN (1, 2, 3) GROUP BY Kaihi_KaihiType)
+sleep 2000
+capture f12-08-bank-p1
+close
+wait FormOutKaihiList2
+key F12
+wait FormMain2
+
+# ---- 年間会費徴収予定通知書（ページ数は出すだけ）----
+click btnRepKaihiYoteiYear
+wait FormOutKaihiYoteiYear2
+key F9
+wait FormReportPreview2
+show-value repInfo.MaxPage
+show-sql SELECT SUM(INT((c + 14) / 15)) FROM (SELECT COUNT(*) AS c FROM t_kaiin_kaihi AS kk INNER JOIN t_kaihi AS h ON kk.ID_Kaihi = h.ID_Kaihi GROUP BY kk.ID_Kaiin)
+show-sql SELECT COUNT(*) FROM t_kaiin_chosei WHERE KCS_DateYM >= #2026/01/01# AND KCS_DateYM < #2027/01/01#
+sleep 2000
+capture f12-09-p1
+click btnPageLast
+sleep 2000
+capture f12-09-last
+close
+wait FormOutKaihiYoteiYear2
+key F12
+wait FormMain2

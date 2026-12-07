@@ -939,7 +939,7 @@ Excel へ出力する画面のうち、会費納付書(9 章)のほかの 5 つ�
 | `FormOutKaihiList2` | 会費種別一覧表 | 会費区分、会費、銀行情報(チェック「出力する」) | `ReportFlexKaihiList`。銀行情報にチェックがあるときは `ReportFlexKaihiListBank` | `btnRepKaihiList` | 580 × 274(491 × 288) |
 | `FormOutKaihiListBank2`(2026-12-03 に削除。下の注) | 会費種別一覧表(銀行有) | 会費区分、会費 | `ReportFlexKaihiListBank` | なし(「画面の一覧」) | 580 × 243(491 × 288) |
 | `FormOutKaihiUchiwakeMonth2` | 会費月別内訳 | 対象年月、会員、在籍区分、月別会費内訳 | `ReportFlexKaihiUchiwakeMonth` | `btnRepKaihiUchiwakeMonth` | 580 × 305(491 × 300) |
-| `FormOutKaihiUchiwakeYear2` | 年会費内訳書 | 対象年(右に「※未実装」)、会員、在籍区分、月別会費内訳 | `ReportFlexKaihiUchiwakeYear` | `btnRepKaihiUchiwakeYear` | 580 × 305(491 × 300) |
+| `FormOutKaihiUchiwakeYear2` | 年会費内訳書 | 対象年、会員、在籍区分、月別会費内訳 | `ReportFlexKaihiUchiwakeYear` | `btnRepKaihiUchiwakeYear` | 580 × 305(491 × 300) |
 | `FormOutKaihiYoteiYear2` | 年間会費徴収予定通知書 | 対象年月、会員、在籍区分、医療機関 | `ReportFlexKaihiYoteiYear` | `btnRepKaihiYoteiYear` | 580 × 305(491 × 303) |
 
 メニューの登録は、どれも `needsBankCode: true`(元の登録と同じ)。
@@ -951,7 +951,7 @@ Excel へ出力する画面のうち、会費納付書(9 章)のほかの 5 つ�
 | 項目 | コントロール | 内容 |
 | --- | --- | --- |
 | 対象年月 | `iTaishoYM`(`SDateBox`。年月。幅 150) | 入力必須(プレースホルダー「入力必須」、項目名に `*`)。初期値は、今月の 1 日(`AppDate.ParseDateFirstDay`。元の画面と同じ) |
-| 対象年 | `iTaishoYear`(`SDateBox`。年。幅 116。年を選ぶカレンダーを開く) | 入力必須。初期値は、今日。元の画面と同じく、帳票の絞り込みには使われていない(帳票へは渡すが、帳票の側で使っていない)。そのことを示す元の画面の「※未実装」(`lblTaishoYearNote`)を、欄の右に残した |
+| 対象年 | `iTaishoYear`(`SDateBox`。年。幅 116。年を選ぶカレンダーを開く) | 入力必須。初期値は、今日。年会費内訳書のタイトル(「令和08年分　会費内訳」)と、その年の会費調整の読み込みに使う。元の画面にあった「※未実装」(`lblTaishoYearNote`)は、2026/12/07 に実装したので取り除いた |
 | 会員 | `iKaiinFrom` ～ `iKaiinTo`(`STableComboBox`。幅 160) | 会員の範囲。一覧は `AppSTableCombo.SetComboBox_Kaiin`(選択後は氏名を表示)。年会費内訳書だけは `SetComboBox_KaiinCode`(選択後は会員コードを表示。元の画面と同じ使い分け)。帳票へは、会員の ID(`SelectedValue`)を渡す |
 | 支払方法・在籍区分・会費区分 | `iShiharaiFrom` ～ `iShiharaiTo`・`iZaisekiFrom` ～ `iZaisekiTo`・`iTypeKaihiFrom` ～ `iTypeKaihiTo`(`SComboBox`。幅 160) | 区分の値の範囲。「1：在籍」の形で表示する(`AppSCombo.SetComboBoxWithCode`。1.6 の 20)。帳票へは、区分の値(`GetValue(SelectedIndex)`)を渡す |
 | 会費 | `iKaihiFrom` ～ `iKaihiTo`(`STableComboBox`。幅 160) | 会費の範囲(`AppSTableCombo.SetComboBox_Kaihi`)。長い会費名は、欄の幅に収まるよう、文字を縮めて表示する(部品の `ShrinkTextToFit`。既定でオン。8 pt まで縮めても収まらなければ、末尾を「…」にする) |

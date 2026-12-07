@@ -175,7 +175,8 @@ namespace App
             if (chkTaikaiNozoku.Checked == true)
             {
                 if (filter != "") filter += " AND ";
-                filter += $"{t_iryokikan.FIRK_TaikaiKbn} = False";
+                //¶ 2026/12/07 CC 退会区分は True が会員、False が退会。退会を除くので、True（会員）だけにする
+                filter += $"{t_iryokikan.FIRK_TaikaiKbn} = True";
             }
 
             //¶ 2026/12/03 CC 帳票は、渡したビューに空の行を足す（1 ページの行数にそろえるため）ので、

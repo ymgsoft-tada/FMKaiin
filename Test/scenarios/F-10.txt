@@ -1,0 +1,73 @@
+# F-10 余白設定（一部だけ）: 余白設定の画面を開いて、「クリア」「OK」で保存し、次にプレビューを開いたときの余白に反映される。取り消しでは変わらない
+#   余白の値を 50 以外へ変える操作（スクロール バーの Value を設定する命令）が無いので、「変えた値が残る」ことは、このシナリオでは確かめられない（報告の「必要だが無い命令」）
+#
+# 期待値の根拠
+#   保存先: FormReportPreview2.btnSetting_Click が、OK のとき RegCommon.Write("blank_H", 横)・RegCommon.Write("blank_V", 縦) で、レジストリ
+#   （HKEY_LOCAL_MACHINE\SOFTWARE\<アプリのキー>）へ書く。読むのは、プレビューを開いたとき（FormFrame_Shown）の RegCommon.Read("blank_H" / "blank_V")、
+#   既定は 50。0～100 に丸めて、フィールド marginLeft（横）・marginTop（縦）に入れる。シナリオから読めるのは、この 2 つのフィールドと、余白設定の画面のスクロール バー
+#   余白設定の画面（FormOutBlankSetting2）: 横 = hScroll（HScrollBar）、縦 = vScroll（VScrollBar）。範囲は 0～100（Maximum 109、LargeChange 10）。
+#     btnClear は両方を 50（中央 = 0.0mm）に戻す。btnOK は、スクロール バーの値を MarginH・MarginV に入れて閉じる（Cancel = false）。btnCancel は、変えずに閉じる（Cancel = true）
+#   表示 lblH・lblV は「横　0.0mm」「縦　0.0mm」（50 = 0.0mm、1 目盛り 0.254mm）
+#   OK のあと、プレビューは SetMargin して再描画する。取り消しでは、フィールドは変わらない
+#   この画面の既定の 50 → クリア → OK で、フィールドは 50 のまま。次にプレビューを開いても 50（レジストリに 50 が書かれたことの確認にはならない。値を変える命令が要る）
+# 自信がない点
+#   レジストリは HKEY_LOCAL_MACHINE への書き込み。管理者の権限が無いと、RegCommon.Write が失敗して、err.log に「キーのアクセスに失敗しました」と書く（その場合は、実行結果が NG になる）
+#   最初の余白（show-value）は、この PC のレジストリに残っている値。50 とは限らないので、expect は書かない
+#   プレビューへの反映は、capture だけ（sleep 2000 は、ビューアの描画待ち）
+#db demo
+login 1 mihon
+wait FormMain2
+click navKaiin
+click btnRepKaiinList
+wait FormOutKaiinList2
+key F9
+wait FormReportPreview2
+show-value marginLeft
+show-value marginTop
+sleep 2000
+capture f10-before
+
+# 余白設定を開く
+click btnSetting
+wait FormOutBlankSetting2
+show-value hScroll.Value
+show-value vScroll.Value
+expect-value hScroll.Maximum 109
+expect-value hScroll.Minimum 0
+capture f10-dialog
+
+# クリア（中央 50 / 0.0mm）
+click btnClear
+expect-value hScroll.Value 50
+expect-value vScroll.Value 50
+expect-text lblH 横　0.0mm
+expect-text lblV 縦　0.0mm
+
+# 取り消し: フィールドは変わらない（開いたときの値のまま）
+click btnCancel
+wait FormReportPreview2
+show-value marginLeft
+show-value marginTop
+
+# 開き直して OK: 50 / 50 になる
+click btnSetting
+wait FormOutBlankSetting2
+click btnClear
+click btnOK
+wait FormReportPreview2
+expect-value marginLeft 50
+expect-value marginTop 50
+sleep 2000
+capture f10-after
+close
+wait FormOutKaiinList2
+
+# 次にプレビューを開いたときも 50（レジストリから読み直す）
+key F9
+wait FormReportPreview2
+expect-value marginLeft 50
+expect-value marginTop 50
+close
+wait FormOutKaiinList2
+key F12
+wait FormMain2

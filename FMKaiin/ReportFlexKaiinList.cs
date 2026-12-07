@@ -24,6 +24,7 @@ namespace App
 
 		private int nendo;
 		private int MAX_LINE = 15;
+		private int dataCount = 0; //¶ 2026/12/07 CC 空行を足す前の件数（これより後ろの行は空行）
 		private string FldKamoku = "FldKamoku";
 
 		/// <summary>
@@ -47,6 +48,13 @@ namespace App
 			{
 				ErrLog.WriteLine("レポートファイルが見つかりません。");
 				return false;
+			}
+
+			//¶ 2026/12/07 CC 最後のページも 1 ページの行数まで空行で埋める（医療機関一覧表・会員一覧表（参加医会）と同じ）
+			dataCount = outView.Count;
+			while (outView.Count % MAX_LINE != 0)
+			{
+				outView.Add(outView.NewRow());
 			}
 
 			ReportFlex.ReportInfo repinfo = new ReportFlex.ReportInfo
@@ -99,7 +107,8 @@ namespace App
 		{
 			C1FlexReport rep = (C1FlexReport)sender;
 
-			setFieldValue(rep, CRepKaiinList.FFldDate, $"{DateTime.Now.Year}/{DateTime.Now.Month}/{DateTime.Now.Day} {DateTime.Now.Hour}:{DateTime.Now.Minute} 作成");
+			//¶ 2026/12/07 CC ほかの帳票と同じく、月・日・時・分を 2 桁にする
+			setFieldValue(rep, CRepKaiinList.FFldDate, $"{DateTime.Now.ToString("yyyy/MM/dd HH:mm")} 作成");
 			setFieldValue(rep, CRepKaiinList.FFldPage, $"-{e.Page}-");
 		}
 
@@ -111,7 +120,19 @@ namespace App
 			}
 
 			C1FlexReport rep = (C1FlexReport)sender;
-			DataRow xrow = outView[( e.Page - 1 ) * MAX_LINE + e.Line].Row;
+			int index = ( e.Page - 1 ) * MAX_LINE + e.Line;
+			DataRow xrow = outView[index].Row;
+
+			//¶ 2026/12/07 CC 空行は、すべての欄を空欄にする（会員コードが「000000」にならないように）
+			if (index >= dataCount)
+			{
+				setFieldValue(rep, CRepKaiinList.FFldCode, "");
+				setFieldValue(rep, CRepKaiinList.FFldName, "");
+				setBank(rep, CRepKaiinList.FFldGinkouName, CRepKaiinList.FFldShitenName, CRepKaiinList.FFldKozaKbn, CRepKaiinList.FFldKozaNo, CRepKaiinList.FFldKozaName, null, null, null, null, null);
+				setBank(rep, CRepKaiinList.FFldGinkouName2, CRepKaiinList.FFldShitenName2, CRepKaiinList.FFldKozaKbn2, CRepKaiinList.FFldKozaNo2, CRepKaiinList.FFldKozaName2, null, null, null, null, null);
+				setBank(rep, CRepKaiinList.FFldGinkouName3, CRepKaiinList.FFldShitenName3, CRepKaiinList.FFldKozaKbn3, CRepKaiinList.FFldKozaNo3, CRepKaiinList.FFldKozaName3, null, null, null, null, null);
+				return;
+			}
 
 			setFieldValue(rep, CRepKaiinList.FFldCode, Cast.String(xrow[t_kaiin.FCD_Kaiin]).PadLeft(6,'0'));;
 			setFieldValue(rep, CRepKaiinList.FFldName, xrow[t_kaiin.FKaiin_Name]);
@@ -137,7 +158,8 @@ namespace App
 			string no = "";
 			string name = "";
 
-			if (bankCode != null && bankCode != DBNull.Value && Cast.String(bankCode).Trim() != "")
+			//¶ 2026/12/07 CC 未入力の銀行コードは DB に 0 で入っているので、0 も口座なしとする
+			if (bankCode != null && bankCode != DBNull.Value && Cast.String(bankCode).Trim() != "" && Cast.Int(bankCode) != 0)
 			{
 				//¶ 2026/12/03 CC 銀行名・支店名は、銀行コードの管理（入力の画面と同じもの）から引く
 				BankCode bc = AppGlobal.BankCodeMg.GetBankCode(Cast.Int(bankCode));

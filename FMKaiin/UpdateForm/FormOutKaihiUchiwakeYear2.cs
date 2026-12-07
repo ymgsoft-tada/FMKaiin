@@ -10,7 +10,7 @@ namespace App
     /// <remarks>
     /// Gc 系・Yc 系のコントロール・コードは使っていない。対象年は <see cref="SDateBox"/>、会員は <see cref="STableComboBox"/>、在籍区分と月別会費内訳は <see cref="SComboBox"/> を使う。
     /// 帳票は、元の画面と同じもの（<see cref="ReportFlexKaihiUchiwakeYear"/>）を使う。
-    /// 対象年は、元の画面と同じく、帳票の絞り込みには使われていない（画面に「※未実装」と表示している）。
+    /// 対象年は、帳票のタイトル（「令和08年分　会費内訳」）と、その年の会費調整を足すのに使う（2026/12/07 に実装。それまでは「※未実装」と表示していた）。
     /// </remarks>
     public partial class FormOutKaihiUchiwakeYear2 : FormFrame
     {
@@ -94,12 +94,12 @@ namespace App
             if (validateRow() == true)
             {
                 ReportFlexKaihiUchiwakeYear rep = new ReportFlexKaihiUchiwakeYear();
+                //¶ 2026/12/07 CC 対象年は表の作成（CreateView）で会費調整を読むのに使うので、先に渡す
+                rep.SelectedDateYear = iTaishoYear.Value.Value;
                 rep.CreateView(
                     iKaiinFrom.SelectedValue, iKaiinTo.SelectedValue,
                     iZaisekiFrom.GetValue(iZaisekiFrom.SelectedIndex), iZaisekiTo.GetValue(iZaisekiTo.SelectedIndex),
                     iUchiwakeFrom.GetValue(iUchiwakeFrom.SelectedIndex));
-                // 対象年は、表の作成（CreateView）の後で渡している（元の画面と同じ順。帳票の側では、まだ使っていない）
-                rep.SelectedDateYear = iTaishoYear.Value.Value;
                 rep.ReportExec();
 
                 rep = null;

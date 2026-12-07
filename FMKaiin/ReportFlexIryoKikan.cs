@@ -106,7 +106,8 @@ namespace App
 		{
 			C1FlexReport rep = (C1FlexReport)sender;
 			
-			setFieldValue(rep, CRepIryoKikanList.FFldDate, $"{DateTime.Now.Year}/{DateTime.Now.Month}/{DateTime.Now.Day} {DateTime.Now.Hour}:{DateTime.Now.Minute} 作成");
+			//¶ 2026/12/07 CC ほかの帳票と同じく、月・日・時・分を 2 桁にする
+			setFieldValue(rep, CRepIryoKikanList.FFldDate, $"{DateTime.Now.ToString("yyyy/MM/dd HH:mm")} 作成");
 			setFieldValue(rep, CRepIryoKikanList.FFldPage, $"-{e.Page}-");
 		}
 

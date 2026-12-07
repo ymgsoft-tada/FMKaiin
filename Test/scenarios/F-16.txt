@@ -1,0 +1,92 @@
+# F-16 開発用 DB のコピーで、全件のプレビューが出るまでの時間（重い帳票だけ）
+#   ドライバーの結果（ok 行）には、各行の経過時間が出ない（Test/UiDriver/UiDriver.cs の Automate は「ok 行番号 命令」だけを書く）。
+#   そのため、このシナリオでは、全体の制限時間（#timeout）に収まるかで、時間の目安を見る。1 帳票ごとの時間は測れない（報告の「必要だが無い命令」）
+#   制限時間 90 秒: 起動・ログイン・8 つのプレビューと閉じる操作（命令 1 つ 0.3～1 秒、待ち sleep 2000 は無し）で、通常は 30 秒前後の想定。90 秒を超えたら、重い帳票がある
+#   遅いと感じる帳票を見分けるため、帳票ごとに wait の前後を別々のシナリオにしたい場合は、命令の追加が要る
+#
+# 対象: 全件を出して、重くなりやすい 8 帳票（会員情報・会員一覧表 2 種・会費種別一覧表・年会費内訳書・年間会費徴収予定通知書・会員別引落明細表・年間会費徴収明細書）
+#   引落の 2 帳票は、2026/12 の引落データが開発用 DB にあること（F-12b と同じ前提）
+# 期待値: 画面が出ること（wait FormReportPreview2）と、制限時間内に終わることだけ
+#db copy
+#timeout 90
+login 0 adm
+wait FormMain2
+click navKaiin
+
+click btnRepKaiinJoho
+wait FormOutKaiinJoho2
+key F9
+wait FormReportPreview2
+show-value repInfo.MaxPage
+close
+wait FormOutKaiinJoho2
+key F12
+wait FormMain2
+
+click btnRepKaiinList
+wait FormOutKaiinList2
+key F9
+wait FormReportPreview2
+show-value repInfo.MaxPage
+close
+wait FormOutKaiinList2
+set rdoIkai checked:true
+key F9
+wait FormReportPreview2
+show-value repInfo.MaxPage
+close
+wait FormOutKaiinList2
+key F12
+wait FormMain2
+
+click btnRepKaihiUchiwakeYear
+wait FormOutKaihiUchiwakeYear2
+key F9
+wait FormReportPreview2
+show-value repInfo.MaxPage
+close
+wait FormOutKaihiUchiwakeYear2
+key F12
+wait FormMain2
+
+click btnRepKaihiList
+wait FormOutKaihiList2
+set iFlgBankList checked:true
+key F9
+wait FormReportPreview2
+show-value repInfo.MaxPage
+close
+wait FormOutKaihiList2
+key F12
+wait FormMain2
+
+click btnRepKaihiYoteiYear
+wait FormOutKaihiYoteiYear2
+key F9
+wait FormReportPreview2
+show-value repInfo.MaxPage
+close
+wait FormOutKaihiYoteiYear2
+key F12
+wait FormMain2
+
+click navHikiotoshi
+click btnRepHikiMeisai
+wait FormOutHikiotoshiKaiinMeisai2
+key F9
+wait FormReportPreview2
+show-value repInfo.MaxPage
+close
+wait FormOutHikiotoshiKaiinMeisai2
+key F12
+wait FormMain2
+
+click btnRepChosyuMeisaiYear
+wait FormOutChosyuMeisaiYear2
+key F9
+wait FormReportPreview2
+show-value repInfo.MaxPage
+close
+wait FormOutChosyuMeisaiYear2
+key F12
+wait FormMain2

@@ -262,12 +262,13 @@ namespace App
 										break;
 								}
 
-								dics_hiki[tmprow.Hiki_Shiharai].costHiki += tmprow.Hiki_Cost; // 引落金額の加算
-
 								// 総合計の処理
 								rowCount++;
-								costTotal += tmprow.Hiki_Cost;
 							}
+
+							//¶ 2026/12/07 CC 金額の加算が、会員 × 支払方法の最初の 1 件の中にあり、2 件目以降が足されていなかったので、if の外へ出した
+							dics_hiki[tmprow.Hiki_Shiharai].costHiki += tmprow.Hiki_Cost; // 引落金額の加算
+							costTotal += tmprow.Hiki_Cost;
 						}
 
 						// 会員ごとに引落Dicを追加

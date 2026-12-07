@@ -1,0 +1,139 @@
+# F-02 必須（対象年月・対象年・医療機関）を空欄にして F9 を押すと、エラーになり、プレビューは出ない
+#
+# 期待値の根拠（各 FormOut○○2.cs の validateRow / previewJoho）
+#   入力必須は、会費月別内訳・年間会費徴収予定通知書・引落の 6 帳票（会員別引落明細表・引落金額確認表・未入金者用請求書・所属医会別引落明細表・
+#   所属医会別引落集計表・引落口座別集計表）が対象年月（iTaishoYM）、年会費内訳書・年間会費徴収明細書が対象年（iTaishoYear）
+#   空のとき（Value == null）は、その入力欄を選んで、エラー表示「入力必須項目 / 空欄にする事はできません。」を出し（AppToolTipIndex.CannotUseBlank）、プレビューへ進まない
+#   医療機関情報は、医療機関を選んでいない（iIryo.SelectedRow == null）と、同じエラー表示を出す
+#   エラーのときは、条件の画面のまま（wait で、その画面が手前にあることを確かめる。プレビューが出れば、wait が合わずに NG になる）。入力欄が選ばれたことは ActiveControl.Name で確かめる
+#   必須の無い帳票（会員情報・会員一覧表・医療機関一覧表・会費種別一覧表）は対象外
+#   引落データは要らない（検査は、データの検索より前）
+# 自信がない点
+#   set で日付欄を空にしたあと、key F9 の検証までに、日付欄が既定の値へ戻らないこと
+#   SDateBox の ActiveControl.Name が、日付欄の名前（iTaishoYM など）になること（B-04 の iNyukaiDate と同じ作りの想定）
+#db demo
+login 1 mihon
+wait FormMain2
+
+# ---- 4 医療機関情報（医療機関を選ばない）----
+click navKaiin
+click btnRepIryoKikanJoho
+wait FormOutIryoKikan2
+key F9
+expect-tooltip 空欄にする事はできません。
+expect-value ActiveControl.Name iIryo
+wait FormOutIryoKikan2
+key F12
+wait FormMain2
+
+# ---- 6 会費月別内訳 ----
+click navKaiin
+click btnRepKaihiUchiwakeMonth
+wait FormOutKaihiUchiwakeMonth2
+set iTaishoYM
+key F9
+expect-tooltip 空欄にする事はできません。
+expect-value ActiveControl.Name iTaishoYM
+wait FormOutKaihiUchiwakeMonth2
+key F12
+wait FormMain2
+
+# ---- 7 年会費内訳書 ----
+click btnRepKaihiUchiwakeYear
+wait FormOutKaihiUchiwakeYear2
+set iTaishoYear
+key F9
+expect-tooltip 空欄にする事はできません。
+expect-value ActiveControl.Name iTaishoYear
+wait FormOutKaihiUchiwakeYear2
+key F12
+wait FormMain2
+
+# ---- 9 年間会費徴収予定通知書 ----
+click btnRepKaihiYoteiYear
+wait FormOutKaihiYoteiYear2
+set iTaishoYM
+key F9
+expect-tooltip 空欄にする事はできません。
+expect-value ActiveControl.Name iTaishoYM
+wait FormOutKaihiYoteiYear2
+key F12
+wait FormMain2
+
+# ---- 10 会員別引落明細表 ----
+click navHikiotoshi
+click btnRepHikiMeisai
+wait FormOutHikiotoshiKaiinMeisai2
+set iTaishoYM
+key F9
+expect-tooltip 空欄にする事はできません。
+expect-value ActiveControl.Name iTaishoYM
+wait FormOutHikiotoshiKaiinMeisai2
+key F12
+wait FormMain2
+
+# ---- 11 引落金額確認表 ----
+click btnRepHikiotoshiKakunin
+wait FormOutHikiotoshiKakunin2
+set iTaishoYM
+key F9
+expect-tooltip 空欄にする事はできません。
+expect-value ActiveControl.Name iTaishoYM
+wait FormOutHikiotoshiKakunin2
+key F12
+wait FormMain2
+
+# ---- 12 未入金者用請求書 ----
+click btnRepSeikyuMinyukin
+wait FormOutSeikyuMinyukin2
+set iTaishoYM
+key F9
+expect-tooltip 空欄にする事はできません。
+expect-value ActiveControl.Name iTaishoYM
+wait FormOutSeikyuMinyukin2
+key F12
+wait FormMain2
+
+# ---- 13 年間会費徴収明細書 ----
+click btnRepChosyuMeisaiYear
+wait FormOutChosyuMeisaiYear2
+set iTaishoYear
+key F9
+expect-tooltip 空欄にする事はできません。
+expect-value ActiveControl.Name iTaishoYear
+wait FormOutChosyuMeisaiYear2
+key F12
+wait FormMain2
+
+# ---- 14 所属医会別引落明細表 ----
+click btnRepHikiIkaiMeisai
+wait FormOutHikiotoshiIkaiMeisai2
+set iTaishoYM
+key F9
+expect-tooltip 空欄にする事はできません。
+expect-value ActiveControl.Name iTaishoYM
+wait FormOutHikiotoshiIkaiMeisai2
+key F12
+wait FormMain2
+
+# ---- 15 所属医会別引落集計表 ----
+click btnRepHikiIkaiShukei
+wait FormOutHikiotoshiIkaiShukei2
+set iTaishoYM
+key F9
+expect-tooltip 空欄にする事はできません。
+expect-value ActiveControl.Name iTaishoYM
+wait FormOutHikiotoshiIkaiShukei2
+key F12
+wait FormMain2
+
+# ---- 16 引落口座別集計表 ----
+click btnRepHikiKozaShukei
+wait FormOutHikiotoshiKozaShukei2
+set iTaishoYM
+key F9
+expect-tooltip 空欄にする事はできません。
+expect-value ActiveControl.Name iTaishoYM
+wait FormOutHikiotoshiKozaShukei2
+key F12
+wait FormMain2

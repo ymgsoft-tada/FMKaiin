@@ -1,0 +1,175 @@
+# F-01a 帳票（会員・医療機関・会費の 9 種）: 条件を既定のまま（必須だけ入れて）F9 でプレビューが出て、閉じられる。1 ページ目と 2 ページ目を capture する
+#   F-01b は引落データが要る帳票（会費月別内訳と、引落の 7 帳票）
+#
+# 期待値の根拠（コードと、架空データ = _doc/manual/tools/make-demo-db.ps1）
+#   プレビューは FormReportPreview2。repInfo.MaxPage = ceil(repInfo.View.Count / 1 ページの行数)（ReportFlex.ReportInfo の .ctor）
+#   1 ページの行数は各 ReportFlex○○.cs の定数。帳票側で、最後のページを空行で埋めるものがある（View.Count はその後の値）
+#     会員情報 1 / 会員一覧表（銀行名）15（埋める。2026/12/07 に修正）/ 会員一覧表（参加医会）68（埋める）/ 医療機関情報 1 / 医療機関一覧表 15（埋める）
+#     会費種別一覧表 14（会費区分ごとに、最後のページを埋める）/ 年会費内訳書 17（会員ごとに埋める）/ 年間会費徴収予定通知書 15（会員ごとに埋める）
+#   会員 8 人（コード 10001～10008）。会員 8 は退会（在籍区分 3）、1～7 は在籍（1）
+#     会員情報・会員一覧表の既定は、在籍と異動 → 会員 1～7 の 7 人
+#       会員情報: 1 会員 1 ページ → MaxPage 7、View.Count 7
+#       会員一覧表（銀行名）: 7 行 → MaxPage 1、View.Count 15（空行 8）
+#       会員一覧表（参加医会）: 1 行 = 会員の会費 1 つ。会員 1・4・6・7 は 4 行（日医・県医・市医・内科医会）、会員 2・3・5 は 3 行 → 25 行 → 68 に埋めて MaxPage 1、View.Count 68
+#     医療機関 3 件（コード 20001～20003）。情報は 1 件選ぶ → MaxPage 1、View.Count 1。一覧表は 15 に埋めて MaxPage 1、View.Count 15
+#       一覧表の「退会した医療機関を除く」は、既定でチェック。ただし FormOutIryoKikan2.cs の 178 行は IRK_TaikaiKbn = False で絞っている
+#       （マスターの画面では True が「会員」、False が「退会」）。架空データの 3 件は True なので、既定のままだと 0 件になる疑い
+#       → ここでは、チェックを外して全件にする（既定のままの動きは F-03a、「除く」の正しさは F-04e）
+#     会費種別一覧表: 会費マスターは、医師会会費（区分 1）51 件、医会等会費（区分 2）1,094 件（テンプレート DB の t_kaihi）
+#       区分ごとに 14 行で改ページ（最後のページは空行で埋める）→ ceil(51/14) + ceil(1094/14) = 4 + 79 = 83 ページ、View.Count 83 × 14 = 1,162
+#       「銀行情報 出力する」の有無で、帳票の定義名（Reportname）が 06_KaihiList / 07_KaihiListBank に変わる（ページ数は同じ）
+#     年会費内訳書: 会員ごとに会費の行（t_kaiin_kaihi）を出し、会員ごとに 17 行へ埋める。在籍区分の絞り込みは無いので、退会の会員 8（3 行）も出る → 8 会員 8 ページ、View.Count 136
+#     年間会費徴収予定通知書: 会員ごとに 15 行へ埋める。同じく退会の会員 8 も出る → 8 ページ、View.Count 120
+#   2 ページ目は、btnPageNext（ToolbarButton）を押して iPage（STextBox）が 2 になることで確かめる。ページが 1 つだけのときは btnPageNext が無効なので、押さない
+# 自信がない点
+#   年会費内訳書・年間会費徴収予定通知書で、退会の会員 8 を含めて 8 ページになること（在籍区分で絞らないコードのため。会員 8 を除くなら 7）
+#   capture の前の sleep 2000: ビューアの描画が終わるまでの待ち。足りなければ、白い画像になる
+#db demo
+#timeout 300
+login 1 mihon
+wait FormMain2
+click navKaiin
+
+# ---- 1 会員情報（1 会員 1 ページ）----
+click btnRepKaiinJoho
+wait FormOutKaiinJoho2
+key F9
+wait FormReportPreview2
+expect-value repInfo.MaxPage 7
+expect-value repInfo.View.Count 7
+expect-text iPage 1
+expect-text lblMaxPage / 7
+sleep 2000
+capture f01-01-p1
+click btnPageNext
+expect-text iPage 2
+sleep 2000
+capture f01-01-p2
+close
+wait FormOutKaiinJoho2
+key F12
+wait FormMain2
+
+# ---- 2 会員一覧表（銀行名）----
+click btnRepKaiinList
+wait FormOutKaiinList2
+key F9
+wait FormReportPreview2
+expect-value repInfo.Reportname KaiinList
+expect-value repInfo.MaxPage 1
+expect-value repInfo.View.Count 15
+sleep 2000
+capture f01-02-p1
+close
+wait FormOutKaiinList2
+
+# ---- 3 会員一覧表（参加医会）----
+set rdoIkai checked:true
+key F9
+wait FormReportPreview2
+expect-value repInfo.Reportname KaiinListIkai
+expect-value repInfo.MaxPage 1
+expect-value repInfo.View.Count 68
+sleep 2000
+capture f01-03-p1
+close
+wait FormOutKaiinList2
+key F12
+wait FormMain2
+
+# ---- 4 医療機関情報（1 件選ぶ）----
+click btnRepIryoKikanJoho
+wait FormOutIryoKikan2
+set iIryo index:0
+key F9
+wait FormReportPreview2
+expect-value repInfo.Reportname IryoKikan
+expect-value repInfo.MaxPage 1
+expect-value repInfo.View.Count 1
+sleep 2000
+capture f01-04-p1
+close
+wait FormOutIryoKikan2
+key F12
+wait FormMain2
+
+# ---- 5 医療機関一覧表（「退会した医療機関を除く」を外して全件）----
+click btnRepIryoKikanList
+wait FormOutIryoKikan2
+set chkTaikaiNozoku checked:false
+key F9
+wait FormReportPreview2
+expect-value repInfo.Reportname IryoKikanList
+expect-value repInfo.MaxPage 1
+expect-value repInfo.View.Count 15
+sleep 2000
+capture f01-05-p1
+close
+wait FormOutIryoKikan2
+key F12
+wait FormMain2
+
+# ---- 7 年会費内訳書 ----
+click btnRepKaihiUchiwakeYear
+wait FormOutKaihiUchiwakeYear2
+key F9
+wait FormReportPreview2
+expect-value repInfo.MaxPage 8
+expect-value repInfo.View.Count 136
+sleep 2000
+capture f01-07-p1
+click btnPageNext
+expect-text iPage 2
+sleep 2000
+capture f01-07-p2
+close
+wait FormOutKaihiUchiwakeYear2
+key F12
+wait FormMain2
+
+# ---- 8 会費種別一覧表（銀行情報なし → あり）----
+click btnRepKaihiList
+wait FormOutKaihiList2
+set iFlgBankList checked:false
+key F9
+wait FormReportPreview2
+expect-value repInfo.Reportname 06_KaihiList
+expect-value repInfo.MaxPage 83
+expect-value repInfo.View.Count 1162
+sleep 2000
+capture f01-08-p1
+click btnPageNext
+expect-text iPage 2
+sleep 2000
+capture f01-08-p2
+close
+wait FormOutKaihiList2
+set iFlgBankList checked:true
+key F9
+wait FormReportPreview2
+expect-value repInfo.Reportname 07_KaihiListBank
+expect-value repInfo.MaxPage 83
+sleep 2000
+capture f01-08-bank-p1
+close
+wait FormOutKaihiList2
+key F12
+wait FormMain2
+
+# ---- 9 年間会費徴収予定通知書 ----
+click btnRepKaihiYoteiYear
+wait FormOutKaihiYoteiYear2
+key F9
+wait FormReportPreview2
+expect-value repInfo.MaxPage 8
+expect-value repInfo.View.Count 120
+sleep 2000
+capture f01-09-p1
+click btnPageNext
+expect-text iPage 2
+sleep 2000
+capture f01-09-p2
+close
+wait FormOutKaihiYoteiYear2
+key F12
+wait FormMain2

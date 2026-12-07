@@ -1,0 +1,58 @@
+# F-06 会費種別一覧表は、「銀行情報 出力する」の有無で帳票が切り替わる（目視用の capture つき）
+#
+# 期待値の根拠
+#   FormOutKaihiList2.preview: iFlgBankList.Checked == true なら ReportFlexKaihiListBank、そうでなければ ReportFlexKaihiList を出す
+#   どちらの帳票かは、プレビューの repInfo.Reportname（FlexReport の定義名）で判定できる
+#     銀行情報なし: 06_KaihiList（ReportProp.CRep06_KaihiList）/ 銀行情報あり: 07_KaihiListBank（ReportProp.CRep07_KaihiListBank）。ファイルは、どちらも Kaihi.flxr
+#   行の組み立ては同じなので、ページ数は同じ（83 ページ = 医師会会費 51 件 4 ページ + 医会等会費 1,094 件 79 ページ。1 ページ 14 行）
+#   銀行情報ありの列（銀行名・支店名・口座）は、F-05 の目視で見る。ここは capture を出すだけ
+#   切り替えを何度か繰り返しても、そのたびに正しい帳票が出る（ありなし ありなし）
+# 自信がない点
+#   Reportname が repInfo の公開プロパティとして、パス repInfo.Reportname で読めること
+#   capture の前の sleep 2000: ビューアの描画が終わるまでの待ち
+#db demo
+login 1 mihon
+wait FormMain2
+click navKaiin
+click btnRepKaihiList
+wait FormOutKaihiList2
+
+# 既定は、銀行情報なし（チェックなし）の想定。明示的に外す
+set iFlgBankList checked:false
+key F9
+wait FormReportPreview2
+expect-value repInfo.Reportname 06_KaihiList
+expect-value repInfo.MaxPage 83
+sleep 2000
+capture f06-nobank
+close
+wait FormOutKaihiList2
+
+# 銀行情報あり
+set iFlgBankList checked:true
+key F9
+wait FormReportPreview2
+expect-value repInfo.Reportname 07_KaihiListBank
+expect-value repInfo.MaxPage 83
+sleep 2000
+capture f06-bank
+close
+wait FormOutKaihiList2
+
+# もう一度、なしに戻す
+set iFlgBankList checked:false
+key F9
+wait FormReportPreview2
+expect-value repInfo.Reportname 06_KaihiList
+close
+wait FormOutKaihiList2
+
+# もう一度、ありにする
+set iFlgBankList checked:true
+key F9
+wait FormReportPreview2
+expect-value repInfo.Reportname 07_KaihiListBank
+close
+wait FormOutKaihiList2
+key F12
+wait FormMain2

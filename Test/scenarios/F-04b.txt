@@ -1,0 +1,169 @@
+# F-04b 件数・合計が、DB の集計と一致する（会費月別内訳と、引落の帳票）
+#   プレビューの画面から読めるのは、明細の元データ repInfo.View（件数・ページ数と、セルの値）だけ。最終ページの合計欄（帳票の定義の側）は読めないので、
+#   合計は、View に入っている行（【月計】【会員計】【合計】の行や、会員・会費ごとの金額）で確かめる。全体の合計欄の確認は、F-05 の目視（capture）
+#
+# 期待値の根拠（架空データの 2026/12 の引落データ = E-01。25 行・173,550 円）
+#   月額: 日医 10,500・県医 8,650・市医（A も B も）4,500・内科医会 2,000
+#   会員ごとの合計: 会員 1・4・6・7 は 25,650（4 行）、会員 2・3・5 は 23,650（3 行）
+#   会費ごとの合計と件数: 日医 7 件 73,500、県医 7 件 60,550、市医 A 3 件 13,500（会員 1・3・6）、市医 B 4 件 18,000（会員 2・4・5・7）、内科医会 4 件 8,000（会員 1・4・6・7）
+#     73,500 + 60,550 + 13,500 + 18,000 + 8,000 = 173,550
+#   ページ数と View.Count は F-01b の先頭に書いたとおり
+#   各帳票の View に入る金額
+#     会費月別内訳: 明細 1 行ごとの月額（10,500・8,650・4,500・2,000）
+#     会員別引落明細表: 明細の月額と、会員ごとの【月計】【会員計】の行に会員の合計（25,650・23,650）
+#     引落金額確認表: 会員 × 支払方法ごとの行に、その会員のその支払方法の合計（会員 1 は 25,650）…が仕様（FormOutHikiotoshiKakunin の見出し「引落金額」）。
+#       ただし ReportFlexHikiotoshiKakunin.CreateView は、金額の加算（costHiki +=）が「その支払方法の最初の行を作るとき」の if の中にあり、
+#       会員の最初の 1 行（日医 10,500 など）しか足さない疑い。そのため、会員 1 の行は 10,500 になり、25,650 にならない疑い。この帳票は最後に確かめる
+#     未入金者用請求書: 明細の月額（会員ごとのページ）
+#     年間会費徴収明細書: 会費の行ごとの年合計（12 月だけなので、月額と同じ）
+#     所属医会別引落明細表: 明細の月額と、会費ごとの【合計】の行（上の会費ごとの合計）
+#     所属医会別引落集計表: 会費ごとの合計（上の会費ごとの合計）
+#     引落口座別集計表: 構成がコードから決まらないので、show-table（架空データなので書き出してよい）
+#   ほかの SQL の集計: show-sql（画面の値との見比べ用）
+# 自信がない点
+#   View のセルの金額が、decimal の文字列（73500 または 73500.0000）になること。expect-table-contains は「含む」なので、どちらでも通る想定
+#   会員別引落明細表の【月計】【会員計】の行の金額が、会員の合計（25,650 など）になっていること
+#   引落口座別集計表（show-table）の中身
+#db demo
+#timeout 300
+login 1 mihon
+wait FormMain2
+
+# ---- 準備: 2026/12 の引落データを作る（E-01 と同じ手順）----
+click navHikiotoshi
+click btnHikiotoshi
+wait FormHikiotoshi2
+set iDateYM 2026/12/01
+wait FormHikiotoshi2
+key F5
+msgbox Yes 引落データを作成します
+msgbox OK 引落データを作成しました
+wait FormHikiotoshi2
+expect-sql 25 SELECT COUNT(*) FROM t_hikiotoshi
+expect-sql 173550 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01#
+expect-sql 73500 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi AS h INNER JOIN t_kaihi AS k ON h.ID_Kaihi = k.ID_Kaihi WHERE k.CD_Kaihi = 12000
+key F12
+wait FormMain2
+
+# ---- 6 会費月別内訳 ----
+click navKaiin
+click btnRepKaihiUchiwakeMonth
+wait FormOutKaihiUchiwakeMonth2
+key F9
+wait FormReportPreview2
+expect-value-sql repInfo.MaxPage SELECT SUM(INT((c + 16) / 17)) FROM (SELECT COUNT(*) AS c FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01# GROUP BY ID_Kaiin)
+expect-value repInfo.MaxPage 7
+expect-table-contains repInfo.View 10500
+expect-table-contains repInfo.View 8650
+expect-table-contains repInfo.View 4500
+expect-table-contains repInfo.View 2000
+close
+wait FormOutKaihiUchiwakeMonth2
+key F12
+wait FormMain2
+
+# ---- 10 会員別引落明細表 ----
+click navHikiotoshi
+click btnRepHikiMeisai
+wait FormOutHikiotoshiKaiinMeisai2
+key F9
+wait FormReportPreview2
+expect-value repInfo.MaxPage 1
+expect-table-contains repInfo.View 25650
+expect-table-contains repInfo.View 23650
+expect-table-contains repInfo.View 10500
+expect-table-contains repInfo.View 2000
+close
+wait FormOutHikiotoshiKaiinMeisai2
+key F12
+wait FormMain2
+
+# ---- 12 未入金者用請求書 ----
+click btnRepSeikyuMinyukin
+wait FormOutSeikyuMinyukin2
+key F9
+wait FormReportPreview2
+expect-value-sql repInfo.MaxPage SELECT SUM(INT((c + 9) / 10)) FROM (SELECT COUNT(*) AS c FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01# GROUP BY ID_Kaiin)
+expect-value repInfo.MaxPage 7
+expect-table-contains repInfo.View 10500
+expect-table-contains repInfo.View 2000
+close
+wait FormOutSeikyuMinyukin2
+key F12
+wait FormMain2
+
+# ---- 13 年間会費徴収明細書 ----
+click btnRepChosyuMeisaiYear
+wait FormOutChosyuMeisaiYear2
+key F9
+wait FormReportPreview2
+expect-value-sql repInfo.MaxPage SELECT SUM(INT((c + 14) / 15)) FROM (SELECT COUNT(*) AS c FROM (SELECT DISTINCT ID_Kaiin, ID_Kaihi FROM t_hikiotoshi WHERE Hiki_DateYM >= #2026/01/01# AND Hiki_DateYM < #2027/01/01#) GROUP BY ID_Kaiin)
+expect-value repInfo.MaxPage 7
+expect-table-contains repInfo.View 10500
+expect-table-contains repInfo.View 8650
+close
+wait FormOutChosyuMeisaiYear2
+key F12
+wait FormMain2
+
+# ---- 14 所属医会別引落明細表 ----
+click btnRepHikiIkaiMeisai
+wait FormOutHikiotoshiIkaiMeisai2
+key F9
+wait FormReportPreview2
+expect-value-sql repInfo.MaxPage SELECT INT((a.c + b.c + 30) / 31) FROM (SELECT COUNT(*) AS c FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01#) AS a, (SELECT COUNT(*) AS c FROM (SELECT DISTINCT ID_Kaihi FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01#)) AS b
+expect-value repInfo.MaxPage 1
+expect-table-contains repInfo.View 73500
+expect-table-contains repInfo.View 60550
+expect-table-contains repInfo.View 13500
+expect-table-contains repInfo.View 18000
+expect-table-contains repInfo.View 8000
+close
+wait FormOutHikiotoshiIkaiMeisai2
+key F12
+wait FormMain2
+
+# ---- 15 所属医会別引落集計表 ----
+click btnRepHikiIkaiShukei
+wait FormOutHikiotoshiIkaiShukei2
+key F9
+wait FormReportPreview2
+expect-value-sql repInfo.MaxPage SELECT INT((COUNT(*) + 30) / 31) FROM (SELECT DISTINCT ID_Kaihi FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01#)
+expect-value repInfo.MaxPage 1
+expect-table-contains repInfo.View 73500
+expect-table-contains repInfo.View 60550
+expect-table-contains repInfo.View 13500
+expect-table-contains repInfo.View 18000
+expect-table-contains repInfo.View 8000
+close
+wait FormOutHikiotoshiIkaiShukei2
+key F12
+wait FormMain2
+
+# ---- 16 引落口座別集計表（中身を出すだけ）----
+click btnRepHikiKozaShukei
+wait FormOutHikiotoshiKozaShukei2
+key F9
+wait FormReportPreview2
+expect-value repInfo.MaxPage 1
+show-value repInfo.View.Count
+show-table repInfo.View
+close
+wait FormOutHikiotoshiKozaShukei2
+key F12
+wait FormMain2
+
+# ---- 11 引落金額確認表（最後。金額の加算が最初の行だけの疑い。会員 1 の合計 25,650 が View にあるか）----
+click btnRepHikiotoshiKakunin
+wait FormOutHikiotoshiKakunin2
+key F9
+wait FormReportPreview2
+expect-value-sql repInfo.MaxPage SELECT INT((COUNT(*) + 30) / 31) FROM (SELECT DISTINCT ID_Kaiin, Hiki_Shiharai FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01#)
+expect-value repInfo.MaxPage 1
+show-table repInfo.View
+expect-table-contains repInfo.View 25650
+expect-table-contains repInfo.View 23650
+close
+wait FormOutHikiotoshiKakunin2
+key F12
+wait FormMain2

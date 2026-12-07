@@ -1,0 +1,166 @@
+# F-01b 帳票（会費月別内訳と、引落の 7 帳票）: 引落データ（2026/12）を作ってから、条件を既定のまま F9 でプレビューが出て、閉じられる。1 ページ目と 2 ページ目を capture する
+#
+# 期待値の根拠（コードと、架空データ。E-01 と同じ 2026/12 の引落データ = 25 行・173,550 円）
+#   引落データの作成の対象は退会以外の会員 1～7。会員 1・4・6・7 は 4 行（日医 10,500・県医 8,650・市医 4,500・内科医会 2,000）、会員 2・3・5 は 3 行（内科医会なし）
+#   支払方法: 会員 7 だけ現金（9）、ほかは口座 1（1）
+#   各条件の画面の対象年月・対象年は、既定が「今月の 1 日」「当日」（FormFrame_Shown）。今日が 2026/12/07 なので、2026/12/01 になる = 作った引落データと同じ月
+#   1 ページの行数（ReportFlex○○.cs の LINE_MAX_PAGE）と、ページ数の決まり方
+#     会費月別内訳 17: 会員ごとに 17 行へ埋める。引落の行がある会員だけ → 7 会員 7 ページ、View.Count 119
+#     会員別引落明細表 73: 明細 25 行 + 会員が変わるたびの 2 行（【月計】【会員計】）= 25 + 7 × 2 = 39 行を 73 に埋める → 1 ページ、View.Count 73
+#     引落金額確認表 31: 会員 × 支払方法ごとに 1 行 → 7 行を 31 に埋める → 1 ページ、View.Count 31
+#     未入金者用請求書 10: 会員ごとに 10 行へ埋める → 7 ページ、View.Count 70
+#     年間会費徴収明細書 15: 会員ごとに（会費の種類の数を）15 行へ埋める → 7 ページ、View.Count 105
+#     所属医会別引落明細表 31: 明細 25 行 + 会費ごとの合計 5 行（日医・県医・市医 A・市医 B・内科医会）= 30 行を 31 に埋める → 1 ページ、View.Count 31
+#     所属医会別引落集計表 31: 会費ごとに 1 行 = 5 行を 31 に埋める → 1 ページ、View.Count 31
+#     引落口座別集計表 31: 会費群ごとの行と小計の構成がコードから決まらないので、MaxPage 1（31 行に収まる）だけを期待し、View.Count は show-value
+#   市医の会費は、会員区分 3 の会員 2・4・5・7 が市医 B、1・3・6 が市医 A（金額はどちらも 4,500）
+# 自信がない点
+#   会員別引落明細表の View.Count 73: 会員が変わるときの 2 行と、最後の 2 行を足した数（ReportFlexHikiotoshiKaiinMeisai.CreateView）
+#   引落口座別集計表の MaxPage
+#   capture の前の sleep 2000: ビューアの描画が終わるまでの待ち
+#db demo
+#timeout 300
+login 1 mihon
+wait FormMain2
+
+# ---- 準備: 2026/12 の引落データを作る（E-01 と同じ手順）----
+click navHikiotoshi
+click btnHikiotoshi
+wait FormHikiotoshi2
+set iDateYM 2026/12/01
+wait FormHikiotoshi2
+key F5
+msgbox Yes 引落データを作成します
+msgbox OK 引落データを作成しました
+wait FormHikiotoshi2
+expect-sql 25 SELECT COUNT(*) FROM t_hikiotoshi
+expect-sql 173550 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01#
+key F12
+wait FormMain2
+
+# ---- 6 会費月別内訳（会員登録のナビ）----
+click navKaiin
+click btnRepKaihiUchiwakeMonth
+wait FormOutKaihiUchiwakeMonth2
+expect-value iTaishoYM.Value 2026/12/01
+key F9
+wait FormReportPreview2
+expect-value repInfo.MaxPage 7
+expect-value repInfo.View.Count 119
+sleep 2000
+capture f01-06-p1
+click btnPageNext
+expect-text iPage 2
+sleep 2000
+capture f01-06-p2
+close
+wait FormOutKaihiUchiwakeMonth2
+key F12
+wait FormMain2
+
+# ---- 10 会員別引落明細表 ----
+click navHikiotoshi
+click btnRepHikiMeisai
+wait FormOutHikiotoshiKaiinMeisai2
+key F9
+wait FormReportPreview2
+expect-value repInfo.MaxPage 1
+expect-value repInfo.View.Count 73
+sleep 2000
+capture f01-10-p1
+close
+wait FormOutHikiotoshiKaiinMeisai2
+key F12
+wait FormMain2
+
+# ---- 11 引落金額確認表 ----
+click btnRepHikiotoshiKakunin
+wait FormOutHikiotoshiKakunin2
+key F9
+wait FormReportPreview2
+expect-value repInfo.MaxPage 1
+expect-value repInfo.View.Count 31
+sleep 2000
+capture f01-11-p1
+close
+wait FormOutHikiotoshiKakunin2
+key F12
+wait FormMain2
+
+# ---- 12 未入金者用請求書 ----
+click btnRepSeikyuMinyukin
+wait FormOutSeikyuMinyukin2
+key F9
+wait FormReportPreview2
+expect-value repInfo.MaxPage 7
+expect-value repInfo.View.Count 70
+sleep 2000
+capture f01-12-p1
+click btnPageNext
+expect-text iPage 2
+sleep 2000
+capture f01-12-p2
+close
+wait FormOutSeikyuMinyukin2
+key F12
+wait FormMain2
+
+# ---- 13 年間会費徴収明細書 ----
+click btnRepChosyuMeisaiYear
+wait FormOutChosyuMeisaiYear2
+key F9
+wait FormReportPreview2
+expect-value repInfo.MaxPage 7
+expect-value repInfo.View.Count 105
+sleep 2000
+capture f01-13-p1
+click btnPageNext
+expect-text iPage 2
+sleep 2000
+capture f01-13-p2
+close
+wait FormOutChosyuMeisaiYear2
+key F12
+wait FormMain2
+
+# ---- 14 所属医会別引落明細表 ----
+click btnRepHikiIkaiMeisai
+wait FormOutHikiotoshiIkaiMeisai2
+key F9
+wait FormReportPreview2
+expect-value repInfo.MaxPage 1
+expect-value repInfo.View.Count 31
+sleep 2000
+capture f01-14-p1
+close
+wait FormOutHikiotoshiIkaiMeisai2
+key F12
+wait FormMain2
+
+# ---- 15 所属医会別引落集計表 ----
+click btnRepHikiIkaiShukei
+wait FormOutHikiotoshiIkaiShukei2
+key F9
+wait FormReportPreview2
+expect-value repInfo.MaxPage 1
+expect-value repInfo.View.Count 31
+sleep 2000
+capture f01-15-p1
+close
+wait FormOutHikiotoshiIkaiShukei2
+key F12
+wait FormMain2
+
+# ---- 16 引落口座別集計表 ----
+click btnRepHikiKozaShukei
+wait FormOutHikiotoshiKozaShukei2
+key F9
+wait FormReportPreview2
+expect-value repInfo.MaxPage 1
+show-value repInfo.View.Count
+sleep 2000
+capture f01-16-p1
+close
+wait FormOutHikiotoshiKozaShukei2
+key F12
+wait FormMain2

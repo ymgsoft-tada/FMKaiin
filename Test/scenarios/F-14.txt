@@ -1,0 +1,81 @@
+# F-14 開発用 DB のコピーで、1 ページにちょうど収まる件数と、1 件多い件数で、ページ数が期待どおり（空白ページや合計だけのページが出ない）
+#   範囲指定で件数を調整できる 2 つの帳票: 会員一覧表（銀行名）と医療機関一覧表。どちらも 1 ページ 15 行
+#   引落の帳票（会員 × 会費の行数が、データしだい）は、境目の範囲が実データに依るので決め打ちできない。書いていない（報告を参照）
+#
+# 期待値の根拠
+#   会員一覧表（銀行名）: 1 会員 1 行、15 行で改ページ。最後のページを空行で埋める（2026/12/07 に修正。それまでは埋めていなかった）
+#     条件: 在籍・異動・退会の 3 つにチェック（全員が対象）+ 会員コードのコンボの上から index:0 ～ index:14 → 会員コードの昇順で先頭の 15 人 → View.Count 15、MaxPage 1
+#     index:0 ～ index:15 → 16 人 → View.Count 16、MaxPage 2。2 ページ目は 1 人（最終ページが空白でない）
+#   医療機関一覧表: 15 行へ埋めて、15 の倍数にする（ReportFlexIryoKikan.ReportExec の while）。「退会した医療機関を除く」を外して、医療機関コードの昇順
+#     index:0 ～ index:14 → 15 件 → View.Count 15（埋めない）、MaxPage 1
+#     index:0 ～ index:15 → 16 件 → 14 行を埋めて View.Count 30、MaxPage 2
+#   会員コードが重複しないこと（コンボは会員コードの昇順で、範囲は「以上・以下」）が前提
+# 自信がない点
+#   開発用 DB の会員が 16 人以上、医療機関が 16 件以上あること（実データなので、ある想定）
+#   会員コード・医療機関コードに同じ値の行が無いこと（あれば、15 / 16 からずれる）
+#   最後に、2 ページ目の capture（目視で、空白でないことを見る）
+#   capture の前の sleep 2000: ビューアの描画が終わるまでの待ち
+#db copy
+#timeout 300
+login 0 adm
+wait FormMain2
+click navKaiin
+
+# ---- 会員一覧表（銀行名）----
+click btnRepKaiinList
+wait FormOutKaiinList2
+set chkTaikai checked:true
+set iKaiinFrom index:0
+set iKaiinTo index:14
+key F9
+wait FormReportPreview2
+expect-value repInfo.View.Count 15
+expect-value repInfo.MaxPage 1
+sleep 2000
+capture f14-kaiin-15
+close
+wait FormOutKaiinList2
+
+set iKaiinTo index:15
+key F9
+wait FormReportPreview2
+expect-value repInfo.View.Count 30
+expect-value repInfo.MaxPage 2
+expect-text lblMaxPage / 2
+click btnPageNext
+expect-text iPage 2
+sleep 2000
+capture f14-kaiin-16-p2
+close
+wait FormOutKaiinList2
+key F12
+wait FormMain2
+
+# ---- 医療機関一覧表 ----
+click btnRepIryoKikanList
+wait FormOutIryoKikan2
+set chkTaikaiNozoku checked:false
+set iIryoFrom index:0
+set iIryoTo index:14
+key F9
+wait FormReportPreview2
+expect-value repInfo.View.Count 15
+expect-value repInfo.MaxPage 1
+sleep 2000
+capture f14-iryo-15
+close
+wait FormOutIryoKikan2
+
+set iIryoTo index:15
+key F9
+wait FormReportPreview2
+expect-value repInfo.View.Count 30
+expect-value repInfo.MaxPage 2
+click btnPageNext
+expect-text iPage 2
+sleep 2000
+capture f14-iryo-16-p2
+close
+wait FormOutIryoKikan2
+key F12
+wait FormMain2

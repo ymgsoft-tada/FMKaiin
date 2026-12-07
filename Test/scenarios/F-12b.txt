@@ -1,0 +1,167 @@
+# F-12b 開発用 DB のコピーで、帳票（会費月別内訳と、引落の 7 帳票）を全件で出し、ページ数が SQL から計算した値と一致する。1 ページ目と最終ページを capture する
+#   実データなので、期待値は決め打ちにしない（expect-value-sql）。View の中身は書き出さない
+#   前提: 開発用 DB に、2026/12 の引落データが入っていること（E-15 の前提と同じ。ここでは作り直さない。0 件なら、各帳票が「出力するデータがありません」のメッセージで止まる）
+#   合計は、プレビューから読める値が無い（View の列の合計を SQL と比べる命令が要る）。報告の「必要だが無い命令」
+#
+# 期待値の根拠（F-01b の先頭と同じ。1 ページの行数は ReportFlex○○.cs の LINE_MAX_PAGE）
+#   会費月別内訳 17 行: 会員ごとに 17 行へ埋める → 会員ごとの ceil(引落の行数 / 17) の合計
+#   会員別引落明細表 73 行: 明細（N 行）+ 会員が変わるたびの 2 行（【月計】【会員計】）+ 最後の 2 行 = N + 2 × 会員数 → ceil(それ / 73)
+#   引落金額確認表 31 行: 会員 × 支払方法ごとに 1 行 → ceil(その数 / 31)
+#   未入金者用請求書 10 行: 会員ごとに 10 行へ埋める → 会員ごとの ceil(引落の行数 / 10) の合計
+#   年間会費徴収明細書 15 行: 会員ごとに 15 行へ埋める。行 = 年内の会員ごとの会費の種類 → 会員ごとの ceil(会費の種類数 / 15) の合計（対象は 2026 年）
+#   所属医会別引落明細表 31 行: 明細（N 行）+ 会費ごとの【合計】1 行 = N + 引落のある会費の数 → ceil(それ / 31)
+#   所属医会別引落集計表 31 行: 会費ごとに 1 行 → ceil(引落のある会費の数 / 31)
+#   引落口座別集計表 31 行: 構成がコードから決まらないので、MaxPage は show-value で出すだけ
+# 自信がない点
+#   Jet SQL の FROM 句の中の副問い合わせ 2 つの結合（会員別引落明細表・所属医会別引落明細表）
+#   引落データが、会員・会費のマスターに存在しない ID の行を持たないこと（持てば、帳票は読み飛ばし、SQL とずれる）
+#   ページが 2 つ以上あること（btnPageLast が無効なら NG）。所属医会別引落集計表と引落口座別集計表は、会費の数しだいで 1 ページなので、最終ページは撮らない
+#   capture の前の sleep 2000: ビューアの描画が終わるまでの待ち
+#db copy
+#timeout 600
+login 0 adm
+wait FormMain2
+show-sql SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01#
+show-sql SELECT COUNT(*) FROM (SELECT DISTINCT ID_Kaiin FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01#)
+
+# ---- 6 会費月別内訳 ----
+click navKaiin
+click btnRepKaihiUchiwakeMonth
+wait FormOutKaihiUchiwakeMonth2
+key F9
+wait FormReportPreview2
+expect-value-sql repInfo.MaxPage SELECT SUM(INT((c + 16) / 17)) FROM (SELECT COUNT(*) AS c FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01# GROUP BY ID_Kaiin)
+sleep 2000
+capture f12-06-p1
+click btnPageLast
+sleep 2000
+capture f12-06-last
+close
+wait FormOutKaihiUchiwakeMonth2
+key F12
+wait FormMain2
+
+# ---- 10 会員別引落明細表 ----
+click navHikiotoshi
+click btnRepHikiMeisai
+wait FormOutHikiotoshiKaiinMeisai2
+key F9
+wait FormReportPreview2
+expect-value-sql repInfo.MaxPage SELECT INT((a.c + 2 * b.c + 72) / 73) FROM (SELECT COUNT(*) AS c FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01#) AS a, (SELECT COUNT(*) AS c FROM (SELECT DISTINCT ID_Kaiin FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01#)) AS b
+sleep 2000
+capture f12-10-p1
+click btnPageLast
+sleep 2000
+capture f12-10-last
+# F-13: 会員の途中でページが変わる。2 ページ目の先頭に、会員コード・氏名・引落年月が再表示される
+set iPage 3
+click btnPagePrev
+expect-text iPage 2
+sleep 2000
+capture f13-meisai-p2
+close
+wait FormOutHikiotoshiKaiinMeisai2
+key F12
+wait FormMain2
+
+# ---- 11 引落金額確認表 ----
+click btnRepHikiotoshiKakunin
+wait FormOutHikiotoshiKakunin2
+key F9
+wait FormReportPreview2
+expect-value-sql repInfo.MaxPage SELECT INT((COUNT(*) + 30) / 31) FROM (SELECT DISTINCT ID_Kaiin, Hiki_Shiharai FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01#)
+sleep 2000
+capture f12-11-p1
+click btnPageLast
+sleep 2000
+capture f12-11-last
+close
+wait FormOutHikiotoshiKakunin2
+key F12
+wait FormMain2
+
+# ---- 12 未入金者用請求書 ----
+click btnRepSeikyuMinyukin
+wait FormOutSeikyuMinyukin2
+key F9
+wait FormReportPreview2
+expect-value-sql repInfo.MaxPage SELECT SUM(INT((c + 9) / 10)) FROM (SELECT COUNT(*) AS c FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01# GROUP BY ID_Kaiin)
+sleep 2000
+capture f12-12-p1
+click btnPageLast
+sleep 2000
+capture f12-12-last
+# F-13: 1 会員が 2 ページになる最初の会員（2026/12/07 にコピーで集計。28・29 ページ）
+set iPage 29
+click btnPagePrev
+expect-text iPage 28
+sleep 2000
+capture f13-seikyu-p28
+set iPage 30
+click btnPagePrev
+expect-text iPage 29
+sleep 2000
+capture f13-seikyu-p29
+close
+wait FormOutSeikyuMinyukin2
+key F12
+wait FormMain2
+
+# ---- 13 年間会費徴収明細書 ----
+click btnRepChosyuMeisaiYear
+wait FormOutChosyuMeisaiYear2
+key F9
+wait FormReportPreview2
+expect-value-sql repInfo.MaxPage SELECT SUM(INT((c + 14) / 15)) FROM (SELECT COUNT(*) AS c FROM (SELECT DISTINCT ID_Kaiin, ID_Kaihi FROM t_hikiotoshi WHERE Hiki_DateYM >= #2026/01/01# AND Hiki_DateYM < #2027/01/01#) GROUP BY ID_Kaiin)
+sleep 2000
+capture f12-13-p1
+click btnPageLast
+sleep 2000
+capture f12-13-last
+close
+wait FormOutChosyuMeisaiYear2
+key F12
+wait FormMain2
+
+# ---- 14 所属医会別引落明細表 ----
+click btnRepHikiIkaiMeisai
+wait FormOutHikiotoshiIkaiMeisai2
+key F9
+wait FormReportPreview2
+expect-value-sql repInfo.MaxPage SELECT INT((a.c + b.c + 30) / 31) FROM (SELECT COUNT(*) AS c FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01#) AS a, (SELECT COUNT(*) AS c FROM (SELECT DISTINCT ID_Kaihi FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01#)) AS b
+sleep 2000
+capture f12-14-p1
+click btnPageLast
+sleep 2000
+capture f12-14-last
+close
+wait FormOutHikiotoshiIkaiMeisai2
+key F12
+wait FormMain2
+
+# ---- 15 所属医会別引落集計表 ----
+click btnRepHikiIkaiShukei
+wait FormOutHikiotoshiIkaiShukei2
+key F9
+wait FormReportPreview2
+expect-value-sql repInfo.MaxPage SELECT INT((COUNT(*) + 30) / 31) FROM (SELECT DISTINCT ID_Kaihi FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01#)
+sleep 2000
+capture f12-15-p1
+close
+wait FormOutHikiotoshiIkaiShukei2
+key F12
+wait FormMain2
+
+# ---- 16 引落口座別集計表 ----
+click btnRepHikiKozaShukei
+wait FormOutHikiotoshiKozaShukei2
+key F9
+wait FormReportPreview2
+show-value repInfo.MaxPage
+show-value repInfo.View.Count
+sleep 2000
+capture f12-16-p1
+close
+wait FormOutHikiotoshiKozaShukei2
+key F12
+wait FormMain2

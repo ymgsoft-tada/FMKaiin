@@ -128,8 +128,8 @@ namespace App
 			if (validateRow() == true)
 			{
 				ReportFlexKaihiUchiwakeYear rep = new ReportFlexKaihiUchiwakeYear();
+				rep.SelectedDateYear = Cast.DateTime(iTaishoYear.UcValue); //¶ 2026/12/07 CC CreateView で会費調整を読むのに使うので、先に渡す
 				rep.CreateView(iKaiinFrom.Value, iKaiinTo.Value, iZaisekiFrom.ExGetValue(iZaisekiFrom.SelectedIndex), iZaisekiTo.ExGetValue(iZaisekiTo.SelectedIndex), iUchiwakeFrom.ExGetValue(iUchiwakeFrom.SelectedIndex));
-				rep.SelectedDateYear = Cast.DateTime(iTaishoYear.UcValue);
 				rep.ReportExec();
 
 				rep = null;

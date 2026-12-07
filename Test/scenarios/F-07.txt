@@ -1,0 +1,56 @@
+# F-07 会員一覧表は、（銀行名）と（参加医会）を切り替えられる（目視用の capture つき）
+#
+# 期待値の根拠
+#   FormOutKaiinList2.preview: rdoBank.Checked == true なら ReportFlexKaiinList（定義名 KaiinList）、そうでなければ ReportFlexKaiinListIkai（定義名 KaiinListIkai）
+#   どちらの帳票かは、プレビューの repInfo.Reportname で判定できる。ファイルは、どちらも KaiinJoho.flxr
+#   ページの形の違い（架空データ。在籍・異動の既定で会員 1～7 の 7 人）
+#     銀行名: 1 会員 1 行、15 行で改ページ（最後のページを空行で埋める）→ View.Count 15、MaxPage 1
+#     参加医会: 1 会費 1 行（会員 1・4・6・7 は 4 行、2・3・5 は 3 行 = 25 行）、68 行に埋める → View.Count 68、MaxPage 1
+#   切り替えを繰り返しても、そのたびに正しい帳票が出る（銀行名 参加医会 銀行名）
+# 自信がない点
+#   rdoBank を set で checked:true にしたとき、rdoIkai のチェックが外れること（同じグループの SRadioButton の想定）。外れなければ、3 回目の Reportname が NG
+#   capture の前の sleep 2000: ビューアの描画が終わるまでの待ち
+#db demo
+login 1 mihon
+wait FormMain2
+click navKaiin
+click btnRepKaiinList
+wait FormOutKaiinList2
+
+# 既定: 銀行名
+expect-value rdoBank.Checked true
+expect-value rdoIkai.Checked false
+key F9
+wait FormReportPreview2
+expect-value repInfo.Reportname KaiinList
+expect-value repInfo.View.Count 15
+expect-value repInfo.MaxPage 1
+sleep 2000
+capture f07-bank
+close
+wait FormOutKaiinList2
+
+# 参加医会
+set rdoIkai checked:true
+expect-value rdoBank.Checked false
+key F9
+wait FormReportPreview2
+expect-value repInfo.Reportname KaiinListIkai
+expect-value repInfo.View.Count 68
+expect-value repInfo.MaxPage 1
+sleep 2000
+capture f07-ikai
+close
+wait FormOutKaiinList2
+
+# 銀行名へ戻す
+set rdoBank checked:true
+expect-value rdoIkai.Checked false
+key F9
+wait FormReportPreview2
+expect-value repInfo.Reportname KaiinList
+expect-value repInfo.View.Count 15
+close
+wait FormOutKaiinList2
+key F12
+wait FormMain2

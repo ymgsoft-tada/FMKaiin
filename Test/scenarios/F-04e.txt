@@ -1,0 +1,56 @@
+# F-04e 医療機関の帳票の件数。「退会した医療機関を除く」が、チェックの文言どおりに絞れる
+#
+# 期待値の根拠
+#   医療機関 3 件（コード 20001～20003）。マスターの画面では IRK_TaikaiKbn = True が「会員」、False が「退会」（FormMasterIryoKikan2.cs の ubTaikaiKbn、
+#   FormMasterIryoKikan2_DlgEntry.cs の iTaikaiKbn の選択肢「会員 = true / 退会 = false」）
+#   sql で 20003（ID 3）を退会（False）にする。チェックの文言は「退会した医療機関を除く」なので、
+#     チェックを外す: 3 件（20001・20002・20003）。チェックを入れる（既定）: 20001 と 20002 の 2 件で、20003 は出ない
+#   一覧表は、View に 15 行へ埋めた空行が入る（View.Count 15）ので、件数は、医療機関コードが含まれるかで確かめる（20001 など。医療機関の View に、ほかに 20001 を含む列は無い想定）
+#   医療機関情報は 1 件を選ぶ。index:2 = 20003 → View に 20003 が入る（退会でも、選べば出る）
+# 疑い
+#   FormOutIryoKikan2.cs 178 行は、チェックが入っていると IRK_TaikaiKbn = False（退会）で絞る。仕様どおりなら、チェックを入れたときに 20003 だけが出て
+#   20001・20002 が出ない（逆になる）。最後の 3 行（チェックを入れた場合）が NG になれば、疑いのとおり
+#db demo
+sql UPDATE t_iryokikan SET IRK_TaikaiKbn = False WHERE ID_Iryokikan = 3
+login 1 mihon
+wait FormMain2
+click navKaiin
+
+# ---- 医療機関情報 ----
+click btnRepIryoKikanJoho
+wait FormOutIryoKikan2
+set iIryo index:2
+key F9
+wait FormReportPreview2
+expect-value repInfo.MaxPage 1
+expect-value repInfo.View.Count 1
+expect-table-contains repInfo.View 20003
+close
+wait FormOutIryoKikan2
+key F12
+wait FormMain2
+
+# ---- 医療機関一覧表: チェックを外す（全件）----
+click btnRepIryoKikanList
+wait FormOutIryoKikan2
+set chkTaikaiNozoku checked:false
+key F9
+wait FormReportPreview2
+expect-value repInfo.MaxPage 1
+expect-table-contains repInfo.View 20001
+expect-table-contains repInfo.View 20002
+expect-table-contains repInfo.View 20003
+close
+wait FormOutIryoKikan2
+
+# ---- チェックを入れる（既定）: 退会の 20003 が出ない ----
+set chkTaikaiNozoku checked:true
+key F9
+wait FormReportPreview2
+expect-table-contains repInfo.View 20001
+expect-table-contains repInfo.View 20002
+expect-table-lacks repInfo.View 20003
+close
+wait FormOutIryoKikan2
+key F12
+wait FormMain2

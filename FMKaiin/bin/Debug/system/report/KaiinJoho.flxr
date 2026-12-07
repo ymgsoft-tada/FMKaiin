@@ -949,8 +949,8 @@
         <Top>1162</Top>
         <Width>813</Width>
         <Height>400</Height>
-        <MarginLeft>50</MarginLeft>
-        <MarginRight>50</MarginRight>
+        <MarginLeft>20</MarginLeft>
+        <MarginRight>20</MarginRight>
         <Align>CenterMiddle</Align>
         <Font>
           <Name>ＭＳ ゴシック</Name>
@@ -1045,8 +1045,8 @@
         <Top>1162</Top>
         <Width>813</Width>
         <Height>400</Height>
-        <MarginLeft>50</MarginLeft>
-        <MarginRight>50</MarginRight>
+        <MarginLeft>20</MarginLeft>
+        <MarginRight>20</MarginRight>
         <Align>CenterMiddle</Align>
         <Font>
           <Name>ＭＳ ゴシック</Name>
@@ -1115,6 +1115,25 @@
         </Font>
         <Text>
           <Value sys="string">会　費　名　称</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>lblBiko</Name>
+        <Section>PageHeader</Section>
+        <Left>7370</Left>
+        <Top>1162</Top>
+        <Width>3180</Width>
+        <Height>400</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>CenterMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">備　　　考</Value>
         </Text>
       </TextField>
       <ShapeField>

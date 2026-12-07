@@ -1,0 +1,45 @@
+# F-09 年会費内訳書の対象年（2026/12/07 に実装）
+#
+# 期待値の根拠（ReportFlexKaihiUchiwakeYear.cs と、架空データ = _doc/manual/tools/make-demo-db.ps1）
+#   会員ごとに、参加している会費の年額（会費マスターの 1～12 月の月額の合計）を 1 行ずつ出し、会員ごとに 17 行へ埋める
+#   対象年の会費調整（t_kaiin_chosei の KCS_DateYM が対象年の 1～12 月）を、会費ごとの行として足し、年間合計に含める
+#   タイトルは「令和08年分　会費内訳」（会費月別内訳と同じ年月の書式から、年までを使う）。タイトルと年間合計は View に無いので capture で見る
+#   架空データは 8 会員 → 8 ページ、View.Count 136（17 × 8）。調整を 1 行足しても 17 行に収まるので、件数は変わらない
+#   会員 1（ID 1）の年額: 日医 126,000 + 県医 103,800 + 市医 A 54,000 + 内科医会 24,000 = 307,800（F-01a の画像で確認済み）
+#   調整は、会員 1・会費 ID 1・2026/10・1,234 円を足す（ほかの金額と紛れない値）→ 2026 年分には 1234 の行があり、年間合計は 309,034
+#   2025 年分には調整の行が無く、年間合計は 307,800（今までと同じ）
+#db demo
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Shiharai, KCS_Memo, LastUpdate) VALUES (1, 1, #2026/10/01#, 1234, 1, 'F-09', #2026/12/07#)
+login 1 mihon
+wait FormMain2
+click navKaiin
+
+# 「※未実装」の表示が無い（Designer から取り除いた。フィールドが無いことは、画面の capture で見る）
+click btnRepKaihiUchiwakeYear
+wait FormOutKaihiUchiwakeYear2
+capture f09-form
+
+# 2026 年分（既定は今年）: 調整の行が足される
+key F9
+wait FormReportPreview2
+expect-value repInfo.MaxPage 8
+expect-value repInfo.View.Count 136
+expect-table-contains repInfo.View 1234
+sleep 2000
+capture f09-2026-p1
+close
+wait FormOutKaihiUchiwakeYear2
+
+# 2025 年分: 調整は対象年の外なので出ない
+set iTaishoYear 2025/01/01
+key F9
+wait FormReportPreview2
+expect-value repInfo.MaxPage 8
+expect-value repInfo.View.Count 136
+expect-table-lacks repInfo.View 1234
+sleep 2000
+capture f09-2025-p1
+close
+wait FormOutKaihiUchiwakeYear2
+key F12
+wait FormMain2

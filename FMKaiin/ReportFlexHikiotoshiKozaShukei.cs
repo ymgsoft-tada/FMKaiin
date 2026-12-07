@@ -136,7 +136,8 @@ namespace App
 
 				// 会費情報
 				//where_kaihi += $" AND {TableProp.t_kaihi}.{t_kaihi.FKaihi_GunCode} > 0"; // 会費群の条件追加
-				dvKaihi = new DBView(AppGlobal.DB.FillQuery($"SELECT {TableProp.t_kaihi}.{t_kaihi.FCD_Kaihi} FROM {TableProp.t_kaihi} WHERE {where_kaihi}"));
+				//¶ 2026/12/07 CC 次の行で会費群の順に並べるので、会費群の列も読む（無いと並べ替えが例外になる）
+				dvKaihi = new DBView(AppGlobal.DB.FillQuery($"SELECT {TableProp.t_kaihi}.{t_kaihi.FCD_Kaihi}, {TableProp.t_kaihi}.{t_kaihi.FKaihi_GunCode} FROM {TableProp.t_kaihi} WHERE {where_kaihi}"));
 				dvKaihi.SortQuery($"{t_kaihi.FKaihi_GunCode}, {t_kaihi.FCD_Kaihi}"); // 会費群,会費コード順
 
 				// 会費群別に集計の準備
@@ -365,7 +366,8 @@ namespace App
 					}
 				}
 				// 小計
-				if (no < LINE_MAX_PAGE)
+				//¶ 2026/12/07 CC 会費群が空欄の会費が無いときは、小計行（0 円）を出さない
+				if (dicsEtc.Count > 0 && no < LINE_MAX_PAGE)
 				{
 					DataRow nrowSub = null;
 					nrowSub = dt.NewRow();
@@ -386,12 +388,16 @@ namespace App
 					dv.Add(nrowSub);
 					line++;
 				}
-				no++;
-				if (no >= LINE_MAX_PAGE)
+				//¶ 2026/12/07 CC 小計行を出さないときは、行数も進めない（進めると改ページの位置がずれる）
+				if (dicsEtc.Count > 0)
 				{
-					page++; // 改ページ
-					line = 0;
-					no = 0;
+					no++;
+					if (no >= LINE_MAX_PAGE)
+					{
+						page++; // 改ページ
+						line = 0;
+						no = 0;
+					}
 				}
 				//--ここまで--
 

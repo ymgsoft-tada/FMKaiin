@@ -211,6 +211,12 @@ namespace App
 					id_kaiin = kn.ID;
 				}
 			}
+			else
+			{
+				//¶ 2026/12/07 CC 引落データが 0 件なら、合計行も空行も足さずに空のビューを返す（ReportExec で「出力するデータがありません。」を出す。ほかの引落の帳票と同じ）
+				OutView = dv;
+				return;
+			}
 
 			DataRow trow3 = dv.NewRow();
 			DataRow trow4 = dv.NewRow();
@@ -354,8 +360,9 @@ namespace App
 			//会員ｺｰﾄﾞ
 			if(Cast.Int(row[F_RowType]) == 0 && Cast.Int(row[F_CD_Kaiin]) != 0)
 			{				
-				setFieldValue(rep, CRep11_HikiotoshiKaiinMeisai.FFldCodeKaiin, row[F_CD_Kaiin]);
-				cd = Cast.String(row[F_CD_Kaiin]);
+				//¶ 2026/12/07 CC ほかの帳票と同じく、会員コードを 6 桁の 0 埋めにする（次ページの先頭に再表示するときも同じ）
+				cd = Cast.String(row[F_CD_Kaiin]).PadLeft(6, '0');
+				setFieldValue(rep, CRep11_HikiotoshiKaiinMeisai.FFldCodeKaiin, cd);
 			}
 			else
 			{

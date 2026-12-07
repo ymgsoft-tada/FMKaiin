@@ -97,8 +97,14 @@ namespace App
 			dvKaiinKaihi = new DBView(AppGlobal.DB.FillQuery($"SELECT * FROM {TableProp.t_kaiin_kaihi}"));
 			dvKaiinKaihi.SortQuery($"{t_kaiin_kaihi.FID_Kaiin}, {t_kaiin_kaihi.FID_Kaihi}");
 
+			//¶ 2026/12/07 CC 対象年（1～12 月）の会費調整を読む（年間会費徴収予定通知書と同じ扱い）
+			DateTime taishoDateFrom = new DateTime(SelectedDateYear.Year, 1, 1);
+			DateTime taishoDateTo = taishoDateFrom.AddYears(1);
+			DBView dvKaiinChosei = new DBView(AppGlobal.DB.FillQuery($"SELECT * FROM {TableProp.t_kaiin_chosei} WHERE {TableProp.t_kaiin_chosei}.{t_kaiin_chosei.FKCS_DateYM} >= #{taishoDateFrom}# AND {TableProp.t_kaiin_chosei}.{t_kaiin_chosei.FKCS_DateYM} < #{taishoDateTo}#"));
+			dvKaiinChosei.SortQuery($"{t_kaiin_chosei.FID_Kaiin}, {t_kaiin_chosei.FKCS_DateYM}, {t_kaiin_chosei.FID_Kaihi}");
+
 			// 会員-会費にデータあり
-			if (dvKaiinKaihi.Count > 0)
+			if (dvKaiinKaihi.Count > 0 || dvKaiinChosei.Count > 0) //¶ 2026/12/07 CC 調整だけの会員も出す
 			{
 				string where_kaiin = $"1 = 1";
 
@@ -204,6 +210,30 @@ namespace App
 							}
 
 							// 会費合計の処理
+							dics_costTotal[kin.CD] += kd.Cost;
+						}
+
+						//¶ 2026/12/07 CC 対象年の会費調整を、会費ごとの行として足し、年間合計に含める
+						dvKaiinChosei.RowFilterQuery($"{t_kaiin_chosei.FID_Kaiin} = {kin.ID}");
+						for (int k = 0; k < dvKaiinChosei.Count; k++)
+						{
+							t_kaiin_chosei crow = new t_kaiin_chosei(dvKaiinChosei[k]);
+							Kaihi kh = AppGlobal.Kaihis.Get(crow.ID_Kaihi);
+
+							kd = new KaihiData();
+							kd.Kaiin = kin;
+							kd.KaihiName = kh == null ? "" : kh.XRow.Kaihi_Name_Null;
+							kd.Cost = crow.KCS_Cost;
+							kd.BankIdx = (int)crow.KCS_Shiharai;
+							kd.Biko = "";
+
+							dics[kin.CD].Add(kd);
+
+							if (dics_shiharaiKoza[kin.CD].Contains(crow.KCS_Shiharai) == false)
+							{
+								dics_shiharaiKoza[kin.CD].Add(crow.KCS_Shiharai);
+							}
+
 							dics_costTotal[kin.CD] += kd.Cost;
 						}
 					}
@@ -402,7 +432,9 @@ namespace App
 					addr2 = $"{kin.XRow.Kaiin_Addr2}";
 				}
 
-				title = $"会費内訳";
+				//¶ 2026/12/07 CC 対象年を入れる（会費月別内訳の「令和08年12月　会費内訳」にそろえ、年月の書式から年までを使う）
+				string ym = AppDate.GetYearMonth(SelectedDateYear);
+				title = $"{ym.Substring(0, ym.IndexOf('年') + 1)}分　会費内訳";
 
 				if (maxpages.ContainsKey(kin.ID) == true && maxpages[kin.ID] > 1)
 				{

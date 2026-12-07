@@ -1,0 +1,113 @@
+# F-08 会員情報は 1 会員 1 ページ（MaxPage = 対象の会員数）で、会員コードの範囲と在籍区分で絞り込める
+#
+# 期待値の根拠
+#   ReportFlexKaiinJoho は MAX_LINE = 1。MaxPage = View.Count = 条件に合う会員の数
+#   FormOutKaiinList2.SelectKaiin: 在籍区分は、チェックした区分（在籍 1・異動 2・退会 3）の会員。会員コードは From 以上・To 以下（片方が空なら、その側は絞らない）
+#   会員コードのコンボの並びは、会員コードの昇順（index:0 = 10001 … index:7 = 10008）
+#   架空データ: 会員 1～7 は在籍、会員 8 は退会。この画面では、会員 2（10002）を異動に変えて、3 つの区分がそろうようにする
+#     既定（在籍・異動）: 10001・10002・10003・10004・10005・10006・10007 の 7 人
+#     範囲 10003 ～ 10005: 3 人（10003・10004・10005）
+#     在籍だけ: 会員 2 を除く 6 人 / 異動だけ: 会員 2 の 1 人 / 退会だけ: 会員 8 の 1 人 / 3 つとも: 8 人
+#     在籍・異動を外す（何も選ばない）: 「条件に合う会員がいません。」のメッセージで、プレビューは出ない
+#   範囲と区分の組み合わせ: 範囲 10002 ～ 10004 で、在籍だけ → 10003・10004 の 2 人（10002 は異動のため出ない）
+# 自信がない点
+#   STableComboBox の index: での選択（SelectedIndex の set）が、選択として反映されること
+#   View の会員コードの検査は、セルの文字列に含まれるかで見る。10003 などが、会員コード以外の列（医籍登録番号 300003 など）に含まれる偶然は、架空データでは無い想定
+#     （電話 0466-00-0103 などは、10003 を含まない）
+#db demo
+sql UPDATE t_kaiin SET Kaiin_TypeZaiseki = 2 WHERE ID_Kaiin = 2
+login 1 mihon
+wait FormMain2
+click navKaiin
+click btnRepKaiinJoho
+wait FormOutKaiinJoho2
+
+# 既定（在籍・異動）
+key F9
+wait FormReportPreview2
+expect-value repInfo.MaxPage 7
+expect-value repInfo.View.Count 7
+expect-table-lacks repInfo.View 10008
+close
+wait FormOutKaiinJoho2
+
+# 範囲 10003 ～ 10005
+set iKaiinFrom index:2
+set iKaiinTo index:4
+key F9
+wait FormReportPreview2
+expect-value repInfo.MaxPage 3
+expect-table-contains repInfo.View 10003
+expect-table-contains repInfo.View 10004
+expect-table-contains repInfo.View 10005
+expect-table-lacks repInfo.View 10002
+expect-table-lacks repInfo.View 10006
+sleep 2000
+capture f08-range
+click btnPageLast
+expect-text iPage 3
+close
+wait FormOutKaiinJoho2
+
+# 範囲 10002 ～ 10004 で、在籍だけ（10002 は異動）
+set iKaiinFrom index:1
+set iKaiinTo index:3
+set chkIdo checked:false
+key F9
+wait FormReportPreview2
+expect-value repInfo.MaxPage 2
+expect-table-contains repInfo.View 10003
+expect-table-contains repInfo.View 10004
+expect-table-lacks repInfo.View 10002
+close
+wait FormOutKaiinJoho2
+
+# 範囲を外して、在籍だけ
+set iKaiinFrom
+set iKaiinTo
+key F9
+wait FormReportPreview2
+expect-value repInfo.MaxPage 6
+expect-table-lacks repInfo.View 10002
+expect-table-lacks repInfo.View 10008
+close
+wait FormOutKaiinJoho2
+
+# 異動だけ
+set chkZaiseki checked:false
+set chkIdo checked:true
+key F9
+wait FormReportPreview2
+expect-value repInfo.MaxPage 1
+expect-table-contains repInfo.View 10002
+close
+wait FormOutKaiinJoho2
+
+# 退会だけ
+set chkIdo checked:false
+set chkTaikai checked:true
+key F9
+wait FormReportPreview2
+expect-value repInfo.MaxPage 1
+expect-table-contains repInfo.View 10008
+close
+wait FormOutKaiinJoho2
+
+# 3 つとも
+set chkZaiseki checked:true
+set chkIdo checked:true
+key F9
+wait FormReportPreview2
+expect-value repInfo.MaxPage 8
+close
+wait FormOutKaiinJoho2
+
+# 何も選ばない: メッセージが出て、プレビューは出ない
+set chkZaiseki checked:false
+set chkIdo checked:false
+set chkTaikai checked:false
+key F9
+msgbox OK 条件に合う会員がいません。
+wait FormOutKaiinJoho2
+key F12
+wait FormMain2

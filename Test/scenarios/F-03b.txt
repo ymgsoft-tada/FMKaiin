@@ -1,0 +1,154 @@
+# F-03b 範囲指定・該当 0 件（引落の帳票と会費月別内訳）: 現状を出すだけ（期待する動きが決まっていないので、expect は書かない）
+#   2026/12 の引落データ（25 行）を作ってから、範囲の逆順・同じ値・該当 0 件（引落データが無い月・年）で出す
+#
+# 現状の読み取り（コードから。結果と見比べる）
+#   範囲の逆順: 会員・会費・金額・支払区分の From > To は、帳票のクラスの CreateView が入れ替える（どの帳票も同じ作り）
+#   引落データが無い月（2026/11）
+#     会費月別内訳・引落金額確認表・未入金者用請求書・所属医会別引落明細表・所属医会別引落集計表・引落口座別集計表・年間会費徴収明細書:
+#       引落の行が 0 件なら出力のビューが空になり、メッセージ（NoPrintData）を出して、プレビューへ進まない
+#     会員別引落明細表（ReportFlexHikiotoshiKaiinMeisai.CreateView）: 引落の行が 0 件でも、最後に【月計】【会員計】の 2 行を必ず足し、73 行に埋める。
+#       そのため View.Count が 0 にならず、メッセージが出ないで、合計 0 円だけのページがプレビューに出る疑い（同 CreateView の末尾。0 件のときの分岐が無い）
+# 利用者の決定（2026/12/07）
+#   From > To は入れ替えて出す（現状のまま）。0 件のときは、どの帳票もメッセージを出して止める。会員別引落明細表は合計 0 円のページが出ていたので直した
+# 自信がない点
+#   支払区分のコンボ（DShiharai）の並び。index:2 と index:1 が何の値かは、結果の表示で見る（From > To の逆順になっていればよい）
+#   0 件の月で msgbox が出る想定の行（key F9 の次の msgbox OK）。出なければ、次の行（wait）が NG になる
+#db demo
+#timeout 300
+login 1 mihon
+wait FormMain2
+
+# ---- 準備: 2026/12 の引落データを作る（E-01 と同じ手順）----
+click navHikiotoshi
+click btnHikiotoshi
+wait FormHikiotoshi2
+set iDateYM 2026/12/01
+wait FormHikiotoshi2
+key F5
+msgbox Yes 引落データを作成します
+msgbox OK 引落データを作成しました
+wait FormHikiotoshi2
+expect-sql 25 SELECT COUNT(*) FROM t_hikiotoshi
+key F12
+wait FormMain2
+
+# ---- 引落データが無い月（2026/11）で、メッセージが出る帳票 ----
+click navHikiotoshi
+click btnRepHikiotoshiKakunin
+wait FormOutHikiotoshiKakunin2
+set iTaishoYM 2026/11/01
+key F9
+msgbox OK
+wait FormOutHikiotoshiKakunin2
+key F12
+wait FormMain2
+
+click btnRepSeikyuMinyukin
+wait FormOutSeikyuMinyukin2
+set iTaishoYM 2026/11/01
+key F9
+msgbox OK
+wait FormOutSeikyuMinyukin2
+key F12
+wait FormMain2
+
+click btnRepHikiIkaiMeisai
+wait FormOutHikiotoshiIkaiMeisai2
+set iTaishoYM 2026/11/01
+key F9
+msgbox OK
+wait FormOutHikiotoshiIkaiMeisai2
+key F12
+wait FormMain2
+
+click btnRepHikiIkaiShukei
+wait FormOutHikiotoshiIkaiShukei2
+set iTaishoYM 2026/11/01
+key F9
+msgbox OK
+wait FormOutHikiotoshiIkaiShukei2
+key F12
+wait FormMain2
+
+click btnRepHikiKozaShukei
+wait FormOutHikiotoshiKozaShukei2
+set iTaishoYM 2026/11/01
+key F9
+msgbox OK
+wait FormOutHikiotoshiKozaShukei2
+key F12
+wait FormMain2
+
+# 年間会費徴収明細書: 2025 年は引落データが無い
+click btnRepChosyuMeisaiYear
+wait FormOutChosyuMeisaiYear2
+set iTaishoYear 2025/01/01
+key F9
+msgbox OK
+wait FormOutChosyuMeisaiYear2
+key F12
+wait FormMain2
+
+# ---- 範囲の逆順 ----
+# 未入金者用請求書: 会員 10006 ～ 10002、支払区分の逆順
+click btnRepSeikyuMinyukin
+wait FormOutSeikyuMinyukin2
+set iKaiinFrom index:5
+set iKaiinTo index:1
+key F9
+wait FormReportPreview2
+show-value repInfo.MaxPage
+show-value repInfo.View.Count
+capture f03b-seikyu-kaiin-from-gt-to
+close
+wait FormOutSeikyuMinyukin2
+set iKaiinFrom
+set iKaiinTo
+set iShiharaiFrom index:2
+set iShiharaiTo index:1
+key F9
+wait FormReportPreview2
+show-value repInfo.MaxPage
+show-value repInfo.View.Count
+capture f03b-seikyu-shiharai-from-gt-to
+close
+wait FormOutSeikyuMinyukin2
+key F12
+wait FormMain2
+
+# 会員別引落明細表: 金額の逆順（20000 ～ 5000）。4,500 円以下と 20,000 円超は出ない想定（入れ替えれば 5,000～20,000 = 日医 10,500 と県医 8,650 だけ）
+click btnRepHikiMeisai
+wait FormOutHikiotoshiKaiinMeisai2
+set iCostFrom 20000
+set iCostTo 5000
+key F9
+wait FormReportPreview2
+show-value repInfo.MaxPage
+show-value repInfo.View.Count
+count-table repInfo.View 10500
+count-table repInfo.View 8650
+count-table repInfo.View 4500
+capture f03b-meisai-cost-from-gt-to
+close
+wait FormOutHikiotoshiKaiinMeisai2
+
+# 会員別引落明細表: 引落データが無い月（2026/11）。ほかの引落の帳票と同じく、メッセージを出してプレビューへ進まない（2026/12/07 に利用者が決定・修正）
+set iCostFrom
+set iCostTo
+set iTaishoYM 2026/11/01
+key F9
+msgbox OK 出力するデータがありません
+wait FormOutHikiotoshiKaiinMeisai2
+key F12
+wait FormMain2
+
+# ---- 会費月別内訳（会員登録のナビ）: 引落データが無い月 ----
+click navKaiin
+click btnRepKaihiUchiwakeMonth
+wait FormOutKaihiUchiwakeMonth2
+set iTaishoYM 2026/11/01
+key F9
+msgbox OK
+wait FormOutKaihiUchiwakeMonth2
+key F12
+wait FormMain2
