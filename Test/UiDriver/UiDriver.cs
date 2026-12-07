@@ -406,6 +406,23 @@ internal static class UiDriver
 				}
 				return null;
 
+			//¶ 2026/12/07 CC ここから Enter・Tab でのフォーカスの移動を確かめる命令
+			case "press":
+				// press <Enter|Tab|Shift+Enter|Shift+Tab>   （フォーカスのあるコントロールで、キーを押す）
+				PressFocusKey(arg);
+				return null;
+
+			case "expect-focus":
+				// expect-focus <コントロールのフィールド名>   （フォーカスが、そのコントロールか、その中にある）
+				{
+					Control ctl = ControlOf(arg);
+					string actual = null;
+					Ui(Current(), delegate () { actual = FocusName(ctl, arg); });
+					Expect(arg, actual);
+				}
+				return null;
+			//¶ 2026/12/07 CC ここまで
+
 			case "expect-enabled":
 				// expect-enabled <コントロールのフィールド名> <true|false>
 				Split(arg, out a, out b);
@@ -628,6 +645,115 @@ internal static class UiDriver
 		MethodInfo exec = binder.GetType().GetMethod("Exec", new Type[] { typeof(Keys) });
 		Post(form, delegate () { exec.Invoke(binder, new object[] { key }); });
 	}
+
+	//¶ 2026/12/07 CC ここから Enter・Tab でのフォーカスの移動を確かめる命令
+	[DllImport("user32.dll")]
+	private static extern IntPtr GetFocus();
+	[DllImport("user32.dll")]
+	private static extern bool GetKeyboardState(byte[] state);
+	[DllImport("user32.dll")]
+	private static extern bool SetKeyboardState(byte[] state);
+	[DllImport("user32.dll", EntryPoint = "SendMessage")]
+	private static extern IntPtr SendKeyMessage(IntPtr hWnd, int msg, IntPtr wParam, IntPtr lParam);
+
+	/// <summary>
+	/// フォーカスのあるコントロールで、キーを押す（Enter・Tab と、Shift との組み合わせ）。
+	/// </summary>
+	/// <remarks>
+	/// 実際のキー入力（SendInput）は、画面がいちばん手前に無いと届かず、ほかのアプリへ入ってしまうおそれがあるので使わない。
+	/// メッセージ ループがキーのメッセージに対して行うこと（PreProcessControlMessage → 処理されなければウィンドウへ渡す）を、
+	/// 画面のスレッドでそのまま行う。Shift は、このスレッドのキーの状態を書き換えて、押していることにする。
+	/// </remarks>
+	private static void PressFocusKey(string keyName)
+	{
+		const int WM_KEYDOWN = 0x0100;
+		const int WM_KEYUP = 0x0101;
+		const int VK_SHIFT = 0x10;
+
+		Form form = Current();
+		bool shift = false;
+		string name = keyName.Trim();
+		if (name.StartsWith("Shift+", StringComparison.OrdinalIgnoreCase) == true)
+		{
+			shift = true;
+			name = name.Substring(6);
+		}
+		Keys key = (Keys)Enum.Parse(typeof(Keys), name, true);
+		if (key != Keys.Enter && key != Keys.Tab)
+		{
+			throw new ScenarioException("press で押せるのは、Enter と Tab（と Shift との組み合わせ）だけです: " + keyName);
+		}
+
+		bool focused = true;
+		Ui(form, delegate ()
+		{
+			IntPtr hwnd = GetFocus();
+			Control target = hwnd == IntPtr.Zero ? null : Control.FromChildHandle(hwnd);
+			if (target == null)
+			{
+				focused = false;
+				return;
+			}
+
+			byte[] state = new byte[256];
+			GetKeyboardState(state);
+			byte saved = state[VK_SHIFT];
+			state[VK_SHIFT] = (byte)(shift ? 0x80 : 0);
+			SetKeyboardState(state);
+			try
+			{
+				Message msg = Message.Create(hwnd, WM_KEYDOWN, (IntPtr)(int)key, (IntPtr)1);
+				if (target.PreProcessControlMessage(ref msg) != PreProcessControlState.MessageProcessed)
+				{
+					SendKeyMessage(hwnd, WM_KEYDOWN, msg.WParam, msg.LParam);
+				}
+				// 離したキーは、そのときフォーカスのあるところへ届く
+				IntPtr now = GetFocus();
+				if (now != IntPtr.Zero)
+				{
+					SendKeyMessage(now, WM_KEYUP, (IntPtr)(int)key, unchecked((IntPtr)(int)0xC0000001));
+				}
+			}
+			finally
+			{
+				state[VK_SHIFT] = saved;
+				SetKeyboardState(state);
+			}
+		});
+		if (focused == false)
+		{
+			throw new ScenarioException("フォーカスのあるコントロールがありません。");
+		}
+	}
+
+	/// <summary>
+	/// フォーカスが <paramref name="expected"/> か、その中にあれば <paramref name="expectedName"/>。
+	/// なければ、フォーカスのあるコントロールの名前（中に作られた名前の無いコントロールなら、親の名前）。画面のスレッドで呼ぶ。
+	/// </summary>
+	private static string FocusName(Control expected, string expectedName)
+	{
+		IntPtr hwnd = GetFocus();
+		Control focused = hwnd == IntPtr.Zero ? null : Control.FromChildHandle(hwnd);
+		if (focused == null)
+		{
+			return "（フォーカスなし）";
+		}
+
+		string name = null;
+		for (Control ctl = focused; ctl != null; ctl = ctl.Parent)
+		{
+			if (ctl == expected)
+			{
+				return expectedName;
+			}
+			if (name == null && string.IsNullOrEmpty(ctl.Name) == false)
+			{
+				name = ctl.Name;
+			}
+		}
+		return name ?? focused.GetType().Name;
+	}
+	//¶ 2026/12/07 CC ここまで
 
 	private static string SetValue(string name, string value)
 	{

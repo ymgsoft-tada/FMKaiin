@@ -193,6 +193,11 @@ namespace App
         SGridDB sgrid_ido;
 
         /// <summary>
+        /// Enter・Tab でフォーカスを移す順番。初回描画処理で、一覧の準備が終わってから作る
+        /// </summary>
+        AppSFocusOrder focusOrder; //¶ 2026/12/07 CC
+
+        /// <summary>
         /// 起動時のレコード状態
         /// </summary>
         DataRow srcrow = null;
@@ -265,112 +270,67 @@ namespace App
             {
                 return;
             }
-            if (sgrid_ido == null)
+            if (focusOrder == null)
             {
                 // 初回描画処理が終わる前（グリッドの準備がまだ）
                 base.FormFrame_KeyDown(sender, e);
                 return;
             }
 
+            //¶ 2026/12/07 CC ここから Enter・Tab でのフォーカスの移動を、移る順番の表（focusOrder）で行うようにした
             switch (e.KeyCode)
             {
-                // Enterによるフォーカス移動で、Gridへの移動に対応するための記述
-
                 case Keys.Enter:
-                    if (this.ActiveControl == iIshikaiShiharai && grid_KaihiIshikai.Row == 2 && grid_KaihiIshikai.Col == 2)
+                    if (e.Control == true)
                     {
-                        // 医師会会員Gridの最後のセル → 情報1 の先頭へ
-                        tabInfo.SelectedIndex = 0;
-                        iTantoMainKamoku.Select();
+                        break;
+                    }
+                    if (this.ActiveControl == grid_Ido && dvKaiinIdo.Count > 0)
+                    {
+                        // 異動情報の一覧での Enter は、指している行の訂正
+                        rowEditIdo();
+                        return;
+                    }
+                    if (focusOrder.Move(!e.Shift, true) == true)
+                    {
+                        e.Handled = true;
+                        return;
+                    }
+                    break;
 
-                        return;
-                    }
-                    else
-                    if (this.ActiveControl == iGenmen)
+                case Keys.Tab:
+                    // ここに来る Tab は、一覧と、一覧のセルの入力欄でのもの（ほかの入力欄での Tab は、ProcessDialogKey に来る）
+                    if (e.Control == false && e.Alt == false && focusOrder.Move(!e.Shift, false) == true)
                     {
-                        grid_KaihiIshikai.Select();
-                        grid_KaihiIshikai.Row = 0;
-                        grid_KaihiIshikai.Col = 1;
-
-                        sgrid_kaihiIshikai.SelectInput();
-
-                        return;
-                    }
-                    else
-                    if (this.ActiveControl == grid_Sinryo) // Enterでのフォーカス先が診療Grid
-                    {
-                        sgrid_shinryo.SelectInput(); // Grid内のセルへフォーカス移動
-
-                        return;
-                    }
-                    else
-                    if (sgrid_shinryo.IsInputControl(this.ActiveControl))
-                    {
-                        if (sgrid_shinryo.SelectNextInput(!e.Shift) == false) // 次コントロールが存在しない(最終行)
-                        {
-                            iIryoKikan.Select(); // 医療機関コード選択へフォーカス移動
-                        }
-                        return;
-                    }
-                    else
-                    if (this.ActiveControl == grid_Gakkai) // Enterでのフォーカス先が学会Grid
-                    {
-                        sgrid_gakkai.SelectInput(); // Grid内のセルへフォーカス移動 ※Enter押下で行追加機能なし→Grid0行状態ではフォーカスが機能しない
-
-                        return;
-                    }
-                    else
-                    if (sgrid_gakkai.IsInputControl(this.ActiveControl))
-                    {
-                        if (sgrid_gakkai.SelectNextInput(!e.Shift) == false) // 次コントロールが存在しない(最終行)
-                        {
-                            grid_Ido.Select(); // 異動情報Gridへフォーカス移動
-                        }
-                        return;
-                    }
-                    else
-                    if (this.ActiveControl == grid_Kaihi) // Enterでのフォーカス先が参加医会Grid
-                    {
-                        sgrid_kaihi.SelectInput(); // Grid内のセルへフォーカス移動
-
-                        return;
-                    }
-                    else
-                    if (sgrid_kaihi.IsInputControl(this.ActiveControl))
-                    {
-                        if (sgrid_kaihi.SelectNextInput(!e.Shift) == false) // 次コントロールが存在しない(最終行)
-                        {
-                            iBankCD1.Select(); // 銀行情報の先頭へフォーカス移動
-                        }
-                        return;
-                    }
-                    else
-                    if (this.ActiveControl == grid_Ido) // Enterでのフォーカス先が異動情報Grid
-                    {
-                        if (dvKaiinIdo.Count > 0)
-                        {
-                            rowEditIdo();
-                        }
-                        return;
-                    }
-                    else
-                    if (this.ActiveControl == grid_KaihiIshikai) // Enterでのフォーカス先が医師会会員Grid
-                    {
-                        sgrid_kaihiIshikai.SelectInput(); // Grid内のセルへフォーカス移動
-
-                        return;
-                    }
-                    else
-                    if (sgrid_kaihiIshikai.IsInputControl(this.ActiveControl))
-                    {
-                        sgrid_kaihiIshikai.SelectNextInput(!e.Shift);
+                        e.Handled = true;
+                        e.SuppressKeyPress = true;
                         return;
                     }
                     break;
             }
+            //¶ 2026/12/07 CC ここまで
 
             base.FormFrame_KeyDown(sender, e); // 条件合致しない場合、親のメソッド実行
         }
+
+        //¶ 2026/12/07 CC ここから Tab でのフォーカスの移動
+        /// <summary>
+        /// Tab でのフォーカスの移動を、Enter と同じ順番（focusOrder）で行う
+        /// </summary>
+        protected override bool ProcessDialogKey(Keys keyData)
+        {
+            if (focusOrder != null
+                && (keyData & Keys.KeyCode) == Keys.Tab
+                && (keyData & (Keys.Control | Keys.Alt)) == Keys.None
+                && base.CheckEnabledFormKeyPreview(Keys.Tab) == false
+                && focusOrder.Move((keyData & Keys.Shift) == Keys.None, false) == true)
+            {
+                return true;
+            }
+
+            return base.ProcessDialogKey(keyData);
+        }
+        //¶ 2026/12/07 CC ここまで
 
         /// <summary>
         /// フォームロード
@@ -839,6 +799,43 @@ namespace App
             dvKaiinIdo.RowFetchDemand += dvKaiinIdo_RowFetchDemand;
 
             changeFilterIdo(); // 表示中会員の情報のみへフィルタ
+
+            //¶ 2026/12/07 CC ここから Enter・Tab でフォーカスを移す順番。一覧は、行の最初と最後の入力列の番号を渡す
+            AppSFocusOrder order = new AppSFocusOrder(this);
+            order.Add(
+                iNyukaiDate, iShoninDate, iShinseiDate, iCode, iMail1, iIsekiTourokuNo, iIsekiTorokuDate,
+                iName, iNameFurigana, iNameOld, iNameFuriganaOld,
+                iPost1, iPost2, iAddr1, iAddr2,
+                iTel2_1, iTel2_2, iTel2_3, iTel1_1, iTel1_2, iTel1_3, iFax_1, iFax_2, iFax_3,
+                iBirthday, iSex, iShusshinKou, iSotsugyoNengetsu, iShusshinDaigakuin, iShuryoNengetsu, iGakuiNengetsu,
+                iKaiinKbn, iZaiseki, iIshikaiIdomae, iGenmen);
+            order.AddGrid(sgrid_kaihiIshikai, 1, 2); // 医師会の会費（医師会名称・支払方法）
+            //¶ 2026/12/07 CC 情報1
+            order.Add(iTantoMainKamoku);
+            order.AddGrid(sgrid_shinryo, 0, 0); // 診療科目
+            order.Add(
+                iIryoKikan, iIryoShisetsuName, iIryoShisetsuNameKana, iIryoPost1, iIryoPost2, iIryoAddr1, iIryoAddr2,
+                iIryoTel1_1, iIryoTel1_2, iIryoTel1_3, iIryoFax1_1, iIryoFax1_2, iIryoFax1_3,
+                iIryoKaisetsushutai, iIryoByoshoUmu, iIryoByoshoCnt, iIryoHeisetsu, iIryoHeisetsuEtc, iIryoHeisetsuName,
+                iIryoShisetsugyomu,
+                iIryoShiteii1, iIryoShiteii2, iIryoShiteii3, iIryoShiteii4, iIryoShiteii5,
+                iIryoShiteii6, iIryoShiteii7, iIryoShiteii8, iIryoShiteii9, iIryoShiteii10,
+                iIryoShiteiiEtc, iIryoKumi);
+            //¶ 2026/12/07 CC 情報2
+            order.AddGrid(sgrid_kaihi, 0, 2); // 参加医会（名称・支払方法・宛名出力）
+            order.Add(
+                iBankCD1, iBankName1, iShitenCD1, iShitenName1, iKozaType1, iKozaNo1, iKozaName1,
+                iBankCD2, iBankName2, iShitenCD2, iShitenName2, iKozaType2, iKozaNo2, iKozaName2,
+                iBankCD3, iBankName3, iShitenCD3, iShitenName3, iKozaType3, iKozaNo3, iKozaName3);
+            //¶ 2026/12/07 CC 情報3
+            order.AddGrid(sgrid_gakkai, 0, 0); // 所属学会
+            order.AddPass(grid_Ido); // 異動情報の一覧は、Enter を訂正に使うので、移る先にしない
+            order.Add(
+                iTaikaiDate, iTaikaiJiyu, iTaikaiJiyuEtc, iIshikaiIdosaki,
+                iBunshoSofu, iKaihiUchiwake, iFaxSofu);
+            order.Add(iTorokuDate);
+            focusOrder = order;
+            //¶ 2026/12/07 CC ここまで
 
             // ここまでに入れた最初の値を控える。閉じるときに、これと比べて、入力があったかを調べる
             shownrow = new RowSnapshot(editrow);

@@ -1,0 +1,106 @@
+# C-12 医療機関マスタの入力: Enter・Tab でのフォーカスの移動が、画面を一周する（逆回りも）
+#
+# 仕様: CC/調査/新UI移行.md の「入力画面の Enter・Tab でのフォーカスの移動」。移る順番は FormMasterIryoKikan2_DlgEntry.FormFrame_Shown の focusOrder
+# 期待値の根拠（架空データは C-07a の冒頭のとおり）
+#   医療機関 1（20001。一覧の行 0）: 病床なし → 許可病床（iKyokabyosho）は無効で飛ばす。標榜科目 2 行（入力欄は 名称 iHyoboKamoku → 診療科目 iShinryoKamokuChk）
+#   医療機関 3（20003。一覧の行 2）: 標榜科目 0 行 → 一覧を飛ばして、退会区分（iTaikaiKbn）の次は先頭のコード（iCode）
+#   併設施設のメモ（iHeisetsu）は、「その他」のチェックで有効・無効が変わるので、通るかどうかは確かめない（組コードから先だけを確かめる）
+#db demo
+login 1 mihon
+wait FormMain2
+click navMaster
+click btnMasterIryoKikan
+wait FormMasterIryoKikan2
+select-row grid 0
+key F3
+wait FormMasterIryoKikan2_DlgEntry
+expect-value dvIryokikanShinryo.Count 2
+expect-enabled iKyokabyosho false
+
+# Enter: 病床有無 →（許可病床は無効）→ 介護 → その他
+# （開設主体 iKaisetsushutai は通らない。フォーカスを出入りさせるだけで「変更あり」になり、閉じるときに確認が出るため。2026/12/07 に確かめた、移動とは別の件）
+call iByoshoUmu.Select
+press Enter
+expect-focus chkKaigo
+press Enter
+expect-focus chkEtc
+# Enter: 組コード → 退会区分 → 標榜科目（2 行）→ 先頭へ戻る
+call iKumiCode.Select
+press Enter
+expect-focus iTaikaiKbn
+press Enter
+expect-focus iHyoboKamoku
+press Enter
+expect-focus iShinryoKamokuChk
+press Enter
+expect-focus iHyoboKamoku
+press Enter
+expect-focus iShinryoKamokuChk
+expect-value grid_Sinryo.Row 1
+press Enter
+expect-focus iCode
+press Enter
+expect-focus iShisetsuName
+# Shift+Enter: 先頭 → 標榜科目の最後の行の最後の欄 → … → 退会区分 → 組コード
+press Shift+Enter
+expect-focus iCode
+press Shift+Enter
+expect-focus iShinryoKamokuChk
+expect-value grid_Sinryo.Row 1
+press Shift+Enter
+expect-focus iHyoboKamoku
+press Shift+Enter
+expect-focus iShinryoKamokuChk
+press Shift+Enter
+expect-focus iHyoboKamoku
+expect-value grid_Sinryo.Row 0
+press Shift+Enter
+expect-focus iTaikaiKbn
+press Shift+Enter
+expect-focus iKumiCode
+# Tab・Shift+Tab も同じ順番
+press Tab
+expect-focus iTaikaiKbn
+press Tab
+expect-focus iHyoboKamoku
+press Tab
+expect-focus iShinryoKamokuChk
+press Tab
+expect-focus iHyoboKamoku
+press Tab
+expect-focus iShinryoKamokuChk
+press Tab
+expect-focus iCode
+press Shift+Tab
+expect-focus iShinryoKamokuChk
+press Shift+Tab
+expect-focus iHyoboKamoku
+# 一覧（グリッド）そのものにフォーカスがあるとき: Enter は入力を始め、Tab は一覧の外へ出る
+call sgrid_shinryo.Select
+expect-focus grid_Sinryo
+press Enter
+expect-focus iHyoboKamoku
+call sgrid_shinryo.Select
+press Tab
+expect-focus iCode
+call sgrid_shinryo.Select
+press Shift+Tab
+expect-focus iTaikaiKbn
+close
+wait FormMasterIryoKikan2
+
+# 標榜科目が 0 行の医療機関: 一覧を飛ばす
+select-row grid 2
+key F3
+wait FormMasterIryoKikan2_DlgEntry
+expect-value dvIryokikanShinryo.Count 0
+call iTaikaiKbn.Select
+press Enter
+expect-focus iCode
+press Shift+Enter
+expect-focus iTaikaiKbn
+press Tab
+expect-focus iCode
+press Shift+Tab
+expect-focus iTaikaiKbn
+close

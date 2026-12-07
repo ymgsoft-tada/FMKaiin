@@ -75,6 +75,11 @@ namespace App
         SControlDB sctl_shinryo;
 
         /// <summary>
+        /// Enter・Tab でフォーカスを移す順番。初回描画処理で、一覧の準備が終わってから作る
+        /// </summary>
+        AppSFocusOrder focusOrder; //¶ 2026/12/07 CC
+
+        /// <summary>
         /// 起動時のレコード状態
         /// </summary>
         DataRow srcrow = null;
@@ -130,37 +135,54 @@ namespace App
         /// </summary>
         protected override void FormFrame_KeyDown(object sender, KeyEventArgs e)
         {
-            switch (e.KeyCode)
+            //¶ 2026/12/07 CC ここから Enter・Tab でのフォーカスの移動を、移る順番の表（focusOrder）で行うようにした
+            // 一覧・カレンダーを開いている間の Enter などは、コントロールが使う（base が、何もせずに戻る）
+            if (focusOrder != null && this.ActiveControl != null && base.CheckEnabledFormKeyPreview(e.KeyCode) == false)
             {
-                case Keys.Enter:
-                    if (sgrid_shinryo == null)
-                    {
-                        break;
-                    }
-                    if (this.ActiveControl == grid_Sinryo) // Enterでのフォーカス先がGrid
-                    {
-                        sgrid_shinryo.SelectInput(); // Grid内のセルへフォーカス移動
-
-                        return;
-                    }
-                    else
-                    if (sgrid_shinryo.IsInputControl(this.ActiveControl))
-                    {
-                        // 診療科の一覧を開いている間の Enter は、コントロールが使う（指している行の確定）
-                        if (base.CheckEnabledFormKeyPreview(e.KeyCode) == true)
+                switch (e.KeyCode)
+                {
+                    case Keys.Enter:
+                        if (e.Control == false && focusOrder.Move(!e.Shift, true) == true)
                         {
+                            e.Handled = true;
                             return;
                         }
+                        break;
 
-                        // 次の入力欄へ。最後の行の最後の入力欄からは、グリッドへ戻る
-                        sgrid_shinryo.SelectNextInput(!e.Shift);
-                        return;
-                    }
-                    break;
+                    case Keys.Tab:
+                        // ここに来る Tab は、一覧と、一覧のセルの入力欄でのもの（ほかの入力欄での Tab は、ProcessDialogKey に来る）
+                        if (e.Control == false && e.Alt == false && focusOrder.Move(!e.Shift, false) == true)
+                        {
+                            e.Handled = true;
+                            e.SuppressKeyPress = true;
+                            return;
+                        }
+                        break;
+                }
             }
+            //¶ 2026/12/07 CC ここまで
 
             base.FormFrame_KeyDown(sender, e); // 条件合致しない場合、親のメソッド実行
         }
+
+        //¶ 2026/12/07 CC ここから Tab でのフォーカスの移動
+        /// <summary>
+        /// Tab でのフォーカスの移動を、Enter と同じ順番（focusOrder）で行う
+        /// </summary>
+        protected override bool ProcessDialogKey(Keys keyData)
+        {
+            if (focusOrder != null
+                && (keyData & Keys.KeyCode) == Keys.Tab
+                && (keyData & (Keys.Control | Keys.Alt)) == Keys.None
+                && base.CheckEnabledFormKeyPreview(Keys.Tab) == false
+                && focusOrder.Move((keyData & Keys.Shift) == Keys.None, false) == true)
+            {
+                return true;
+            }
+
+            return base.ProcessDialogKey(keyData);
+        }
+        //¶ 2026/12/07 CC ここまで
 
         /// <summary>
         /// フォームロード
@@ -318,6 +340,17 @@ namespace App
 
             changeFilterShinryoka(); // 表示中会員の情報のみへフィルタ
             rowFetchShinryo(); // コントロール値セット(グリッド初期表示値)
+
+            //¶ 2026/12/07 CC ここから Enter・Tab でフォーカスを移す順番。一覧は、行の最初と最後の入力列の番号を渡す
+            AppSFocusOrder order = new AppSFocusOrder(this);
+            order.Add(
+                iCode, iShisetsuName, iShisetsuKana, iShisetsuTsusho, iShisetsuTsushoKana,
+                iPost1, iPost2, iAddr1, iAddr2,
+                iTel1_1, iTel1_2, iTel1_3, iTel2_1, iTel2_2, iTel2_3,
+                iKaisetsushutai, iByoshoUmu, iKyokabyosho, chkKaigo, chkEtc, iHeisetsu, iKumiCode, iTaikaiKbn);
+            order.AddGrid(sgrid_shinryo, 0, 1); // 標榜科目（名称・診療科目）
+            focusOrder = order;
+            //¶ 2026/12/07 CC ここまで
 
             //¶ 2026/12/07 CC ここまでに入れた最初の値を控える。閉じるときに、これと比べて、入力があったかを調べる
             shownrow = new RowSnapshot(editrow);

@@ -218,6 +218,7 @@
       <DependentUpon>FormExcelMenu.cs</DependentUpon>
     </Compile>
     <Compile Include="UpdateForm\RowSnapshot.cs" />
+    <Compile Include="UpdateForm\AppSFocusOrder.cs" />
     <Compile Include="FormHikiotoshi.cs">
       <SubType>Form</SubType>
     </Compile>
