@@ -1,0 +1,77 @@
+# B-22 会員一覧の在籍期間: 列の表示と、年数での絞り込み（2026/12/07 追加）
+#
+# 仕様（FormKaiin2.changeFilter、ubZaisekiKikan。CC/調査/新UI移行.md の 4.2）
+#   一覧の「在籍期間」の列は、F10 の在籍期間表示の「在籍期間」（合計）と同じ値（Kaiin.GetTotalMembershipYearMonth）
+#   検索欄「在籍期間 [n] 年以上 ～ [m] 年未満」: 合計の月数が n×12 以上、m×12 未満。片方だけでもよい。ほかの条件とは AND
+#   「検索クリア」で、在籍期間の条件も消える
+#   在籍期間で絞り込んでいるときに訂正すると、訂正後の入会日・退会日で絞り込み直す
+# 期待値の根拠（架空データ）
+#   会員 8（辻堂　修。退会）: 1982/04/01 ～ 2025/03/31 = 516 か月 = 43年0ヶ月（実行日で変わらない）
+#   在籍の 7 人は、いちばん長い会員 3 が 1990/06/01 入会（2026/12 の時点で 36 年）
+# 実行日で変わるもの
+#   在籍の会員の在籍期間は、実行する日までで数える。下の期待値は、会員 3 が 42 年になる 2032/06/01 より前なら変わらない
+# 目視
+#   「在籍期間」の列の表示と、検索欄の並び（capture の list・filtered）
+#db demo
+login 1 mihon
+wait FormMain2
+click btnKaiin
+wait FormKaiin2
+expect-value dvKaiin.Count 7
+capture list
+
+# 43 年以上: 在籍の会員にはいない（条件に合う会員が退会者だけなので 0 件）
+set iSearchZaisekiFrom 43
+expect-value iSearchZaisekiFrom.Value 43
+expect-value dvKaiin.Count 0
+
+# 退会者を含めると、会員 8 だけ（43年0ヶ月ちょうど。「以上」は境界を含む）
+set chkUnUsed checked:true
+expect-value dvKaiin.Count 1
+
+# 44 年以上: 条件に合う会員がいない
+set iSearchZaisekiFrom 44
+expect-value dvKaiin.Count 0
+
+# 「未満」だけ: 43 年未満は、会員 8 を除く 7 人（「未満」は境界を含まない）。44 年未満は 8 人
+set iSearchZaisekiFrom
+expect-value iSearchZaisekiFrom.Value
+set iSearchZaisekiTo 43
+expect-value dvKaiin.Count 7
+set iSearchZaisekiTo 44
+expect-value dvKaiin.Count 8
+
+# 両方: 43 年以上 44 年未満は、会員 8 だけ
+set iSearchZaisekiFrom 43
+expect-value dvKaiin.Count 1
+
+# ほかの条件とは AND（氏名「見本」は会員 1・2 で、どちらも 43 年未満）
+set iSearch 見本
+expect-value dvKaiin.Count 0
+
+# 検索クリアで、在籍期間の条件も消える（退会者を含めるは、そのまま）
+click btnClear
+expect-value iSearchZaisekiFrom.Value
+expect-value iSearchZaisekiTo.Value
+expect-value dvKaiin.Count 8
+
+# 絞り込んだまま訂正: 会員 8 の退会年月日を 1 年早めると 42年0ヶ月になり、「43 年以上」から外れる
+set iSearchZaisekiFrom 43
+expect-value dvKaiin.Count 1
+capture filtered
+select-row grid 0
+key F3
+wait FormKaiin2_DlgEntry
+expect-text iName 辻堂　修
+key F7
+set iTaikaiDate 2024/03/31
+key F11
+wait FormKaiin2
+expect-sql 2024/03/31 SELECT Kaiin_DateTaikai FROM t_kaiin WHERE ID_Kaiin = 8
+expect-value dvKaiin.Count 0
+set iSearchZaisekiFrom 42
+expect-value dvKaiin.Count 1
+capture edited
+
+key F12
+wait FormMain2

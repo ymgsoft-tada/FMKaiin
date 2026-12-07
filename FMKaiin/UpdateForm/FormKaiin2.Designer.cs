@@ -40,6 +40,11 @@ namespace App
 			this.iSearchBirthday = new ComponentSUI.SDateBox();
 			this.lblSearchIsekiTorokuNo = new ComponentSUI.SLabel();
 			this.iSearchIsekiTorokuNo = new ComponentSUI.STextBox();
+			this.lblSearchZaiseki = new ComponentSUI.SLabel();
+			this.iSearchZaisekiFrom = new ComponentSUI.SNumberBox();
+			this.lblSearchZaisekiFrom = new ComponentSUI.SLabel();
+			this.iSearchZaisekiTo = new ComponentSUI.SNumberBox();
+			this.lblSearchZaisekiTo = new ComponentSUI.SLabel();
 			this.btnClear = new ComponentSUI.SButton();
 			this.grid = new C1.Win.C1TrueDBGrid.C1TrueDBGrid();
 			this.chkUnUsed = new ComponentSUI.SCheckBox();
@@ -89,6 +94,11 @@ namespace App
 			this.secBody.Controls.Add(this.iSearchBirthday);
 			this.secBody.Controls.Add(this.lblSearchIsekiTorokuNo);
 			this.secBody.Controls.Add(this.iSearchIsekiTorokuNo);
+			this.secBody.Controls.Add(this.lblSearchZaiseki);
+			this.secBody.Controls.Add(this.iSearchZaisekiFrom);
+			this.secBody.Controls.Add(this.lblSearchZaisekiFrom);
+			this.secBody.Controls.Add(this.iSearchZaisekiTo);
+			this.secBody.Controls.Add(this.lblSearchZaisekiTo);
 			this.secBody.Controls.Add(this.btnClear);
 			this.secBody.Controls.Add(this.grid);
 			this.secBody.Controls.Add(this.chkUnUsed);
@@ -165,12 +175,65 @@ namespace App
 			this.iSearchIsekiTorokuNo.Size = new System.Drawing.Size(100, 24);
 			this.iSearchIsekiTorokuNo.TabIndex = 2;
 			// 
+			// lblSearchZaiseki
+			// 
+			this.lblSearchZaiseki.BackColor = System.Drawing.Color.Transparent;
+			this.lblSearchZaiseki.Font = new System.Drawing.Font("BIZ UDPゴシック", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
+			this.lblSearchZaiseki.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(86)))), ((int)(((byte)(134)))));
+			this.lblSearchZaiseki.Location = new System.Drawing.Point(328, 52);
+			this.lblSearchZaiseki.Name = "lblSearchZaiseki";
+			this.lblSearchZaiseki.Size = new System.Drawing.Size(74, 24);
+			this.lblSearchZaiseki.TabIndex = 192;
+			this.lblSearchZaiseki.TabStop = false;
+			this.lblSearchZaiseki.Text = "在籍期間";
+			this.lblSearchZaiseki.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+			// 
+			// iSearchZaisekiFrom
+			// 
+			this.iSearchZaisekiFrom.Location = new System.Drawing.Point(412, 52);
+			this.iSearchZaisekiFrom.Name = "iSearchZaisekiFrom";
+			this.iSearchZaisekiFrom.Size = new System.Drawing.Size(60, 24);
+			this.iSearchZaisekiFrom.TabIndex = 3;
+			// 
+			// lblSearchZaisekiFrom
+			// 
+			this.lblSearchZaisekiFrom.BackColor = System.Drawing.Color.Transparent;
+			this.lblSearchZaisekiFrom.Font = new System.Drawing.Font("BIZ UDPゴシック", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
+			this.lblSearchZaisekiFrom.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(86)))), ((int)(((byte)(134)))));
+			this.lblSearchZaisekiFrom.Location = new System.Drawing.Point(476, 52);
+			this.lblSearchZaisekiFrom.Name = "lblSearchZaisekiFrom";
+			this.lblSearchZaisekiFrom.Size = new System.Drawing.Size(80, 24);
+			this.lblSearchZaisekiFrom.TabIndex = 193;
+			this.lblSearchZaisekiFrom.TabStop = false;
+			this.lblSearchZaisekiFrom.Text = "年以上 ～";
+			this.lblSearchZaisekiFrom.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			// 
+			// iSearchZaisekiTo
+			// 
+			this.iSearchZaisekiTo.Location = new System.Drawing.Point(560, 52);
+			this.iSearchZaisekiTo.Name = "iSearchZaisekiTo";
+			this.iSearchZaisekiTo.Size = new System.Drawing.Size(60, 24);
+			this.iSearchZaisekiTo.TabIndex = 4;
+			// 
+			// lblSearchZaisekiTo
+			// 
+			this.lblSearchZaisekiTo.BackColor = System.Drawing.Color.Transparent;
+			this.lblSearchZaisekiTo.Font = new System.Drawing.Font("BIZ UDPゴシック", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
+			this.lblSearchZaisekiTo.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(86)))), ((int)(((byte)(134)))));
+			this.lblSearchZaisekiTo.Location = new System.Drawing.Point(624, 52);
+			this.lblSearchZaisekiTo.Name = "lblSearchZaisekiTo";
+			this.lblSearchZaisekiTo.Size = new System.Drawing.Size(60, 24);
+			this.lblSearchZaisekiTo.TabIndex = 194;
+			this.lblSearchZaisekiTo.TabStop = false;
+			this.lblSearchZaisekiTo.Text = "年未満";
+			this.lblSearchZaisekiTo.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			// 
 			// btnClear
 			// 
 			this.btnClear.Location = new System.Drawing.Point(842, 20);
 			this.btnClear.Name = "btnClear";
 			this.btnClear.Size = new System.Drawing.Size(100, 24);
-			this.btnClear.TabIndex = 3;
+			this.btnClear.TabIndex = 5;
 			this.btnClear.Text = "検索クリア";
 			this.btnClear.UseVisualStyleBackColor = false;
 			// 
@@ -179,7 +242,7 @@ namespace App
 			this.grid.CaptionHeight = 16;
 			this.grid.GroupByCaption = "列でグループ化するには、ここに列ヘッダをドラッグします。";
 			this.grid.Images.Add(((System.Drawing.Image)(resources.GetObject("grid.Images"))));
-			this.grid.Location = new System.Drawing.Point(16, 56);
+			this.grid.Location = new System.Drawing.Point(16, 88);
 			this.grid.Name = "grid";
 			this.grid.PreviewInfo.Caption = "印刷プレビューウィンドウ";
 			this.grid.PreviewInfo.Location = new System.Drawing.Point(0, 0);
@@ -190,7 +253,7 @@ namespace App
 			this.grid.PrintInfo.PageSettings = ((System.Drawing.Printing.PageSettings)(resources.GetObject("grid.PrintInfo.PageSettings")));
 			this.grid.PropBag = resources.GetString("grid.PropBag");
 			this.grid.RowHeight = 14;
-			this.grid.Size = new System.Drawing.Size(1046, 407);
+			this.grid.Size = new System.Drawing.Size(1046, 375);
 			this.grid.TabIndex = 10;
 			this.grid.UseCompatibleTextRendering = false;
 			// 
@@ -244,6 +307,11 @@ namespace App
         private ComponentSUI.SDateBox iSearchBirthday;
         private ComponentSUI.SLabel lblSearchIsekiTorokuNo;
         private ComponentSUI.STextBox iSearchIsekiTorokuNo;
+        private ComponentSUI.SLabel lblSearchZaiseki;
+        private ComponentSUI.SNumberBox iSearchZaisekiFrom;
+        private ComponentSUI.SLabel lblSearchZaisekiFrom;
+        private ComponentSUI.SNumberBox iSearchZaisekiTo;
+        private ComponentSUI.SLabel lblSearchZaisekiTo;
         private ComponentSUI.SButton btnClear;
         private C1.Win.C1TrueDBGrid.C1TrueDBGrid grid;
         private ComponentSUI.SCheckBox chkUnUsed;

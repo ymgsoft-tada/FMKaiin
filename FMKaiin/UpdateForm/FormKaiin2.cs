@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Data;
 using System.Drawing;
 using System.Text.RegularExpressions;
@@ -99,11 +100,12 @@ namespace App
 
             sgrid = new SGridDB(grid, this);
             sgrid.Add(new SGridDBText(t_kaiin.FCD_Kaiin, "コード", 80, SGridDBCellDisp.Right) { UnboundFetch = ubCode });
-            sgrid.Add(new SGridDBText(t_kaiin.FKaiin_Name, "氏　名", 200));
+            sgrid.Add(new SGridDBText(t_kaiin.FKaiin_Name, "氏　名", 140)); //¶ 2026/12/07 CC 幅を 200 から 140 にした（全角 8 文字が収まる幅）。空いた分は、所属医療機関の列が使う
             sgrid.Add(new SGridDBText(t_kaiin.FKaiin_Sex, "性別", 60, SGridDBCellDisp.Center) { UnboundFetch = ubSex });
             sgrid.Add(new SGridDBText(t_kaiin.FKaiin_DateBirth, "生年月日", 120, SGridDBCellDisp.Center) { UnboundFetch = ubDateBirth });
             sgrid.Add(new SGridDBText(t_kaiin.FKaiin_IsekiTorokuNo, "医籍登録番号", 110, SGridDBCellDisp.Right));
             sgrid.Add(new SGridDBText(t_kaiin.FKaiin_TypeZaiseki, "在籍区分", 80, SGridDBCellDisp.Center) { UnboundFetch = ubZaiseki });
+            sgrid.Add(new SGridDBText(t_kaiin.FKaiin_DateNyukai, "在籍期間", 100, SGridDBCellDisp.Right) { UnboundFetch = ubZaisekiKikan }); //¶ 2026/12/07 CC 在籍期間の合計（F10 の在籍期間表示の「在籍期間」と同じ値）
             sgrid.Add(new SGridDBText(t_kaiin.FKaiin_TypeKaiin, "会員区分", 120, SGridDBCellDisp.Center) { UnboundFetch = ubKaiinKbn }); //¶ 2026/12/04 CC 残りの幅をすべて使う列から、幅 120 にした（最長の「藤沢市勤務会員」が収まる幅）
             sgrid.Add(new SGridDBText(t_kaiin.FID_Iryokikan, "所属医療機関", 0.0f) { UnboundFetch = ubIryoKikan }); //¶ 2026/12/04 CC 所属医療機関の名称。残りの幅をすべて使う
             sgrid.RowStyle = rowStyleUsed;
@@ -112,6 +114,14 @@ namespace App
 
             AppSControlRule.SetControlByRule(iSearch, t_kaiin.FKaiin_Name);
             AppSControlRule.SetControlByRule(iSearchBirthday, AppSControlRule.RuleDate);
+
+            //¶ 2026/12/07 CC 在籍期間の検索欄は、年数（0～999 の整数）。小数点のキーで 1000 倍する機能と、桁区切りは使わない
+            foreach (SNumberBox box in new SNumberBox[] { iSearchZaisekiFrom, iSearchZaisekiTo })
+            {
+                box.SetDigits(3, 0, false);
+                box.ThousandsSeparator = false;
+                box.PeriodMultipliesByThousand = false;
+            }
 
             changeFilter();
 
@@ -128,6 +138,8 @@ namespace App
             iSearch.TextChanged += iSearch_TextChanged;
             iSearchBirthday.ValueChanged += iSearchDateBirth_ValueChanged;
             iSearchIsekiTorokuNo.TextChanged += iSearchIsekiTorokuNo_TextChanged;
+            iSearchZaisekiFrom.ValueChanged += iSearchZaiseki_ValueChanged;
+            iSearchZaisekiTo.ValueChanged += iSearchZaiseki_ValueChanged;
             btnClear.Click += btnClear_Click;
             chkUnUsed.CheckedChanged += chkUnUsed_CheckedChanged;
 
@@ -168,6 +180,11 @@ namespace App
             changeFilter();
         }
 
+        private void iSearchZaiseki_ValueChanged(object sender, EventArgs e)
+        {
+            changeFilter();
+        }
+
         /// <summary>
         /// クリアボタンクリック
         /// </summary>
@@ -176,11 +193,15 @@ namespace App
             iSearch.TextChanged -= iSearch_TextChanged;
             iSearchBirthday.ValueChanged -= iSearchDateBirth_ValueChanged;
             iSearchIsekiTorokuNo.TextChanged -= iSearchIsekiTorokuNo_TextChanged;
+            iSearchZaisekiFrom.ValueChanged -= iSearchZaiseki_ValueChanged;
+            iSearchZaisekiTo.ValueChanged -= iSearchZaiseki_ValueChanged;
 
             // 条件初期化
             iSearch.ResetText();
             iSearchBirthday.Value = null;
             iSearchIsekiTorokuNo.ResetText();
+            iSearchZaisekiFrom.Value = null;
+            iSearchZaisekiTo.Value = null;
 
             // 初期条件でフィルタ
             changeFilter();
@@ -188,6 +209,8 @@ namespace App
             iSearch.TextChanged += iSearch_TextChanged;
             iSearchBirthday.ValueChanged += iSearchDateBirth_ValueChanged;
             iSearchIsekiTorokuNo.TextChanged += iSearchIsekiTorokuNo_TextChanged;
+            iSearchZaisekiFrom.ValueChanged += iSearchZaiseki_ValueChanged;
+            iSearchZaisekiTo.ValueChanged += iSearchZaiseki_ValueChanged;
         }
 
         string ubCode(SGridDBColumn col, int row)
@@ -230,6 +253,21 @@ namespace App
             t_kaiin xrow = new t_kaiin(dvKaiin[row]);
 
             return enumKbn.DTypeZaiseki[(int)xrow.Kaiin_TypeZaiseki];
+        }
+
+        //¶ 2026/12/07 CC 在籍期間の合計を「n年nヶ月」で返す。再入会の前の分を含む（F10 の在籍期間表示の「在籍期間」と同じ値）
+        string ubZaisekiKikan(SGridDBColumn col, int row)
+        {
+            t_kaiin xrow = new t_kaiin(dvKaiin[row]);
+
+            Kaiin kai = AppGlobal.Kaiins.Get(xrow.ID_Kaiin);
+
+            if (kai != null)
+            {
+                return kai.GetTotalMembershipYearMonth();
+            }
+
+            return "";
         }
 
         string ubKaiinKbn(SGridDBColumn col, int row)
@@ -326,6 +364,44 @@ namespace App
                 }
             }
 
+            // 在籍期間
+            //¶ 2026/12/07 CC 在籍期間は DB の項目ではないので、条件に合う会員の ID を集めて、ID の一覧で絞り込む。
+            //¶ 2026/12/07 CC 「n 年以上」は n×12 ヶ月以上、「n 年未満」は n×12 ヶ月未満。片方だけの入力でもよい
+            if (iSearchZaisekiFrom.Value != null || iSearchZaisekiTo.Value != null)
+            {
+                List<string> ids = new List<string>();
+                DBView dvAll = AppGlobal.Kaiins.DbView;
+
+                for (int i = 0; i < dvAll.Count; i++)
+                {
+                    Kaiin kai = AppGlobal.Kaiins.Get(new t_kaiin(dvAll[i]).ID_Kaiin);
+
+                    if (kai == null)
+                        continue;
+
+                    int months = kai.GetTotalMembershipMonths();
+
+                    if (iSearchZaisekiFrom.Value != null && months < (int)iSearchZaisekiFrom.Value.Value * 12)
+                        continue;
+                    if (iSearchZaisekiTo.Value != null && months >= (int)iSearchZaisekiTo.Value.Value * 12)
+                        continue;
+
+                    ids.Add(kai.ID.ToString());
+                }
+
+                if (filter != "")
+                    filter += " AND ";
+
+                if (ids.Count > 0)
+                {
+                    filter += $"({t_kaiin.FID_Kaiin} IN ({string.Join(", ", ids)}))";
+                }
+                else
+                {
+                    filter += "(1 = 0)"; //¶ 2026/12/07 CC 条件に合う会員がいないときは、1件も出さない
+                }
+            }
+
             // 在籍区分
             if (chkUnUsed.Checked == false)
             {
@@ -335,6 +411,23 @@ namespace App
             }
 
             dvKaiin.RowFilterQuery(filter);
+        }
+
+        /// <summary>
+        /// 在籍期間で絞り込んでいるときに、絞り込みをやり直す。会員の追加・訂正のあと（<see cref="AppGlobal.InitKaiin"/> のあと）に呼ぶ。
+        /// </summary>
+        /// <returns>絞り込みをやり直したら true</returns>
+        //¶ 2026/12/07 CC 在籍期間の条件が無いときは何もしない（これまでの動きを変えないため）
+        bool refreshZaisekiFilter()
+        {
+            if (iSearchZaisekiFrom.Value == null && iSearchZaisekiTo.Value == null)
+            {
+                return false;
+            }
+
+            changeFilter();
+
+            return true;
         }
 
         private void iFilter_TextChanged(object sender, EventArgs e)
@@ -468,6 +561,7 @@ namespace App
 
                 // 共通クラスの初期化処理
                 AppGlobal.InitKaiin();
+                refreshZaisekiFilter();
                 dvKaiin.SearchRow(t_kaiin.FID_Kaiin, nrow.ID_Kaiin);
 
             }
@@ -538,6 +632,12 @@ namespace App
 
                     // 会員情報の再取得
                     AppGlobal.InitKaiin();
+
+                    //¶ 2026/12/07 CC 在籍期間で絞り込んでいるときは、訂正後の入会日・退会日で絞り込み直し、訂正した行へ戻る
+                    if (refreshZaisekiFilter() == true)
+                    {
+                        dvKaiin.SearchRow(t_kaiin.FID_Kaiin, kai.ID_Kaiin);
+                    }
                 }
                 else
                 {
@@ -682,6 +782,7 @@ namespace App
 
                     // 共通クラスの初期化処理
                     AppGlobal.InitKaiin();
+                    refreshZaisekiFilter();
                     dvKaiin.SearchRow(t_kaiin.FID_Kaiin, nrow.ID_Kaiin);
                 }
                 else
@@ -849,6 +950,7 @@ namespace App
 
                     // 共通クラスの初期化処理
                     AppGlobal.InitKaiin();
+                    refreshZaisekiFilter();
                     dvKaiin.SearchRow(t_kaiin.FID_Kaiin, nrow.ID_Kaiin);
                 }
                 else
