@@ -20,6 +20,21 @@ namespace App
 	/// </summary>
 	public class AppDb
 	{
+		/// <summary>
+		/// データ復元の結果
+		/// </summary>
+		public enum eRestoreResult
+		{
+			/// <summary>復元した</summary>
+			Success,
+			/// <summary>復元に失敗した</summary>
+			Failed,
+			/// <summary>会員管理システムのデータではないので、復元しなかった</summary>
+			NotKaiinData,
+			/// <summary>システムより新しいバージョンのデータなので、復元しなかった</summary>
+			UpperVersion,
+		}
+
 		/// <summary>db</summary>
 		DB db;
 
@@ -441,10 +456,13 @@ namespace App
 		/// 圧縮されたDBファイルを復元します。
 		/// </summary>
 		/// <param name="path"></param>
+		/// <param name="dbversion">結果が UpperVersion のとき、復元しようとしたデータの DB バージョン。それ以外は空文字。</param>
 		/// <returns></returns>
-		public bool RestoreFromZip(string path)
+		public eRestoreResult RestoreFromZip(string path, out string dbversion)
 		{
-			bool ret = false;
+			eRestoreResult ret = eRestoreResult.Failed;
+
+			dbversion = "";
 
 			try
 			{
@@ -452,30 +470,33 @@ namespace App
 
 				if(DirectoryIO.Exists(AppConst.TempRestoreFolder) == true)
 				{
-					ret = SharpZip.Uncompress(path, AppConst.TempRestoreFolder);
-
-					if (ret == true)
+					if (SharpZip.Uncompress(path, AppConst.TempRestoreFolder) == true)
 					{
 						string tmpfile = string.Format(@"{0}\{1}", AppConst.TempRestoreFolder, AppConst.DBFile);
 
 						if (FileIO.Exists(tmpfile) == true)
 						{
-							// 念の為、現在のデータを自動保存しておく。
-							AppGlobal.DB.Backup();
+							//¶ 2026/12/07 CC 給与管理も同じ拡張子（dbz）・同じ Data.db なので、戻す前に中身を確かめる
+							ret = checkRestoreFile(tmpfile, out dbversion);
 
-							FileIO.Copy(tmpfile, AppConst.DBPath);
+							if (ret == eRestoreResult.Success)
+							{
+								// 念の為、現在のデータを自動保存しておく。
+								AppGlobal.DB.Backup();
+
+								FileIO.Copy(tmpfile, AppConst.DBPath);
+							}
 						}
 						else
 						{
 							ErrLog.WriteLine("復元するData.dbが見つかりません。");
 							// 解凍先にdbファイルがない。
-							ret = false;
 						}
 					}
 
 					DirectoryIO.Delete(AppConst.TempRestoreFolder);
 				}
-			
+
 			}
 			catch(Exception ex)
 			{
@@ -483,6 +504,54 @@ namespace App
 			}
 
 			return ret;
+		}
+
+		/// <summary>
+		/// 復元しようとしている DB ファイルが、このシステムで扱えるデータかどうかを調べます。
+		/// </summary>
+		/// <param name="dbfile">解凍した DB ファイル</param>
+		/// <param name="dbversion">結果が UpperVersion のとき、その DB バージョン。それ以外は空文字。</param>
+		eRestoreResult checkRestoreFile(string dbfile, out string dbversion)
+		{
+			dbversion = "";
+
+			List<string> tbls;
+
+			DB chkdb = new DB(dbfile, AppConst.AppDBPassword);
+
+			try
+			{
+				tbls = chkdb.GetTableNameList();
+			}
+			finally
+			{
+				chkdb.Close();
+				chkdb.Dispose();
+			}
+
+			//¶ 2026/12/07 CC 開けなかったときもテーブルは 0 件になる。別システムのデータとは区別して、失敗として扱う
+			if (tbls.Count == 0)
+			{
+				ErrLog.WriteLine("復元するData.dbを開けません。");
+				return eRestoreResult.Failed;
+			}
+
+			//¶ 2026/12/07 CC 会員と医療機関のテーブルは会員管理にしかない（DB パスワードと t_basic は給与管理と共通なので判定に使えない）
+			if (tbls.Contains(TableProp.t_kaiin) == false || tbls.Contains(TableProp.t_iryokikan) == false)
+			{
+				ErrLog.WriteLine("復元するData.dbは会員管理システムのデータではありません。");
+				return eRestoreResult.NotKaiinData;
+			}
+
+			//¶ 2026/12/07 CC アプリより新しいバージョンのデータを戻すと、再起動後に起動できなくなる（Init で止まる）ので、ここで止める
+			if (AppDbUpdateManager.CheckUpperVersion(dbfile) == AppDbUpdateHistory.eVersion.Upper)
+			{
+				dbversion = AppDbUpdateManager.GetVersion(dbfile);
+				ErrLog.WriteLine("復元するData.dbのバージョンがシステムより新しいため、復元できません。");
+				return eRestoreResult.UpperVersion;
+			}
+
+			return eRestoreResult.Success;
 		}
 
 		/// <summary>

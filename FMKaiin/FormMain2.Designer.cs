@@ -163,7 +163,7 @@
 			this.iconLogo.ForeColor = System.Drawing.Color.White;
 			this.iconLogo.Location = new System.Drawing.Point(28, 8);
 			this.iconLogo.Name = "iconLogo";
-			this.iconLogo.Padding = new System.Windows.Forms.Padding(6, 6, 6, 6);
+			this.iconLogo.Padding = new System.Windows.Forms.Padding(6);
 			this.iconLogo.Size = new System.Drawing.Size(40, 40);
 			this.iconLogo.TabIndex = 0;
 			this.iconLogo.TabStop = false;

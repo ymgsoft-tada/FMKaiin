@@ -398,18 +398,35 @@ namespace App
                 return;
             }
 
-            bool succeeded;
+            //¶ 2026/12/07 CC 復元できなかった理由（別システムのデータ・新しいバージョン）ごとにメッセージを分ける
+            AppDb.eRestoreResult result;
+            string dbversion;
             Cursor = Cursors.WaitCursor;
             try
             {
-                succeeded = AppGlobal.DB.RestoreFromZip(path);
+                result = AppGlobal.DB.RestoreFromZip(path, out dbversion);
             }
             finally
             {
                 Cursor = Cursors.Default;
             }
 
-            AppMsgBox.Show(succeeded ? AppMsgBoxIndex.RestoreSuccess : AppMsgBoxIndex.RestoreFailed);
+            bool succeeded = (result == AppDb.eRestoreResult.Success);
+            switch (result)
+            {
+                case AppDb.eRestoreResult.Success:
+                    AppMsgBox.Show(AppMsgBoxIndex.RestoreSuccess);
+                    break;
+                case AppDb.eRestoreResult.NotKaiinData:
+                    AppMsgBox.Show(AppMsgBoxIndex.RestoreNotKaiinData);
+                    break;
+                case AppDb.eRestoreResult.UpperVersion:
+                    AppMsgBox.Show(AppMsgBoxIndex.CannotOpenUpperVersion, dbversion);
+                    break;
+                default:
+                    AppMsgBox.Show(AppMsgBoxIndex.RestoreFailed);
+                    break;
+            }
             if (succeeded)
             {
                 restart = true; //¶ 2026/12/04 CC 再起動では終了の確認を出さない

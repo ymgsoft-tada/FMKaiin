@@ -113,6 +113,7 @@
     <Compile Include="AppFormFuncKey.cs" />
     <Compile Include="AppFunctionKey.cs" />
     <Compile Include="AppIfaxFile.cs" />
+    <Compile Include="AppKyuyoCsvFile.cs" />
     <Compile Include="AppMamisImport.cs" />
     <Compile Include="AppIfaxGroup.cs" />
     <Compile Include="AppIryoKikan.cs" />

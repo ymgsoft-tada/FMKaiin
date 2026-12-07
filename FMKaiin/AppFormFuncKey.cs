@@ -766,15 +766,19 @@ namespace App
 					""),
 			new FuncKeyDefine(
 					Keys.F6,	
-					"再入会",	
+					"在籍期間表示",	
 					""),
 			new FuncKeyDefine(
 					Keys.F8,	
+					"再入会",	
+					""),
+			new FuncKeyDefine(
+					Keys.F9,	
 					"会費額調整",	
 					""),
 			new FuncKeyDefine(
 					Keys.F10,	
-					"在籍期間表示",	
+					"給与管理CSV出力",	
 					""),
 			new FuncKeyDefine(
 					Keys.F12,	
@@ -799,21 +803,25 @@ namespace App
 		/// </summary>
 		public readonly static FuncKeyDefine CopyAdd = Functions[3];
 		/// <summary>
+		/// 在籍期間表示
+		/// </summary>
+		public readonly static FuncKeyDefine ShowZaiseki = Functions[4];
+		/// <summary>
 		/// 再入会
 		/// </summary>
-		public readonly static FuncKeyDefine Rejoin = Functions[4];
+		public readonly static FuncKeyDefine Rejoin = Functions[5];
 		/// <summary>
 		/// 会費額調整
 		/// </summary>
-		public readonly static FuncKeyDefine ShowChosei = Functions[5];
+		public readonly static FuncKeyDefine ShowChosei = Functions[6];
 		/// <summary>
-		/// 在籍期間表示
+		/// 給与管理CSV出力
 		/// </summary>
-		public readonly static FuncKeyDefine ShowZaiseki = Functions[6];
+		public readonly static FuncKeyDefine ExportCSV = Functions[7];
 		/// <summary>
 		/// 閉じる
 		/// </summary>
-		public readonly static FuncKeyDefine Close = Functions[7];
+		public readonly static FuncKeyDefine Close = Functions[8];
 	}
 	#endregion
 

@@ -284,6 +284,10 @@ namespace App
 		/// 担当者が1人だけのため、{0}を削除することはできません。
 		/// </summary>
 		CannotDeleteLastTanto,
+		/// <summary>
+		/// 指定されたファイルは、会員管理システムのデータではありません。データ復旧を中止しました。
+		/// </summary>
+		RestoreNotKaiinData,
 	};
 	
 	/// <summary>
@@ -593,6 +597,12 @@ namespace App
 				MessageBoxDefaultButton.Button1,
 				"確認",
 				"担当者が1人だけのため、{0}を削除することはできません。"),
+			new AppMsgBoxData(
+				MessageBoxButtons.OK,
+				MessageBoxIcon.Warning,
+				MessageBoxDefaultButton.Button1,
+				"警告",
+				"指定されたファイルは、会員管理システムのデータではありません。データ復旧を中止しました。"),
 		};
 	}
 	

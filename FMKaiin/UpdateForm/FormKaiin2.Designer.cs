@@ -190,10 +190,12 @@ namespace App
 			// 
 			// iSearchZaisekiFrom
 			// 
+			this.iSearchZaisekiFrom.ContentAlignment = System.Drawing.ContentAlignment.MiddleRight;
 			this.iSearchZaisekiFrom.Location = new System.Drawing.Point(412, 52);
 			this.iSearchZaisekiFrom.Name = "iSearchZaisekiFrom";
 			this.iSearchZaisekiFrom.Size = new System.Drawing.Size(60, 24);
 			this.iSearchZaisekiFrom.TabIndex = 3;
+			this.iSearchZaisekiFrom.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
 			// 
 			// lblSearchZaisekiFrom
 			// 
@@ -206,14 +208,15 @@ namespace App
 			this.lblSearchZaisekiFrom.TabIndex = 193;
 			this.lblSearchZaisekiFrom.TabStop = false;
 			this.lblSearchZaisekiFrom.Text = "年以上 ～";
-			this.lblSearchZaisekiFrom.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
 			// 
 			// iSearchZaisekiTo
 			// 
+			this.iSearchZaisekiTo.ContentAlignment = System.Drawing.ContentAlignment.MiddleRight;
 			this.iSearchZaisekiTo.Location = new System.Drawing.Point(560, 52);
 			this.iSearchZaisekiTo.Name = "iSearchZaisekiTo";
 			this.iSearchZaisekiTo.Size = new System.Drawing.Size(60, 24);
 			this.iSearchZaisekiTo.TabIndex = 4;
+			this.iSearchZaisekiTo.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
 			// 
 			// lblSearchZaisekiTo
 			// 
@@ -226,7 +229,6 @@ namespace App
 			this.lblSearchZaisekiTo.TabIndex = 194;
 			this.lblSearchZaisekiTo.TabStop = false;
 			this.lblSearchZaisekiTo.Text = "年未満";
-			this.lblSearchZaisekiTo.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
 			// 
 			// btnClear
 			// 

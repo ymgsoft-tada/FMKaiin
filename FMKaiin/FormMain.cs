@@ -183,21 +183,28 @@ namespace App
 			{
 				restart = false;
 
-				AppMsgBoxIndex msg;
-
 				Cursor = Cursors.WaitCursor;
 
-				if (AppGlobal.DB.RestoreFromZip(path) == true)
-				{
-					msg = AppMsgBoxIndex.RestoreSuccess;
-					restart = true;
-				}
-				else
-				{
-					msg = AppMsgBoxIndex.RestoreFailed;
-				}
+				//¶ 2026/12/07 CC 復元できなかった理由（別システムのデータ・新しいバージョン）ごとにメッセージを分ける
+				string dbversion;
+				AppDb.eRestoreResult result = AppGlobal.DB.RestoreFromZip(path, out dbversion);
 
-				AppMsgBox.Show(msg);
+				switch (result)
+				{
+					case AppDb.eRestoreResult.Success:
+						restart = true;
+						AppMsgBox.Show(AppMsgBoxIndex.RestoreSuccess);
+						break;
+					case AppDb.eRestoreResult.NotKaiinData:
+						AppMsgBox.Show(AppMsgBoxIndex.RestoreNotKaiinData);
+						break;
+					case AppDb.eRestoreResult.UpperVersion:
+						AppMsgBox.Show(AppMsgBoxIndex.CannotOpenUpperVersion, dbversion);
+						break;
+					default:
+						AppMsgBox.Show(AppMsgBoxIndex.RestoreFailed);
+						break;
+				}
 
 				if (restart == true)
 				{
