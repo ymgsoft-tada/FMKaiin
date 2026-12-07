@@ -1,0 +1,48 @@
+# I-05 入力欄に値を入れた直後（フォーカスを移す前）に F11 を押しても、入れた値で登録される（日付欄・テーブル コンボ・文字の欄）
+#
+# 対象は 会員 1（見本　太郎。医療機関 ID 1）。訂正（F3）で、毎回 1 つの欄だけを変え、その欄にフォーカスがあるまま F11 を押す
+# 期待値の根拠
+#   医療機関のコンボは、医療機関を IRK_Code 順に並べたもの。index:2 = ID 3（B-05b と同じ）
+#   日付欄（iBirthday）は Kaiin_DateBirth、住所 2（iAddr2）は Kaiin_Addr2（B-05a と同じ）
+#   key は、フォーカスを動かさない（実機のファンクション キーと同じ）。set は、その欄にフォーカスを移してから値を入れる
+# 確かめられないこと
+#   実際のキー入力で、確定前の文字や、日付欄に打ちかけの文字があるときの動き（set は Value / Text / SelectedIndex を直接入れる）。人手で確かめる
+#db demo
+login 1 mihon
+wait FormMain2
+click btnKaiin
+wait FormKaiin2
+
+# テーブル コンボ（医療機関）
+select-row grid 0
+key F3
+wait FormKaiin2_DlgEntry
+key F5
+set iIryoKikan index:2
+expect-focus iIryoKikan
+key F11
+wait FormKaiin2
+expect-sql 3 SELECT ID_Iryokikan FROM t_kaiin WHERE ID_Kaiin = 1
+
+# 日付欄（生年月日）
+select-row grid 0
+key F3
+wait FormKaiin2_DlgEntry
+set iBirthday 1970/02/03
+expect-focus iBirthday
+key F11
+wait FormKaiin2
+expect-sql 1970/02/03 SELECT Kaiin_DateBirth FROM t_kaiin WHERE ID_Kaiin = 1
+
+# 文字の欄（住所 2）
+select-row grid 0
+key F3
+wait FormKaiin2_DlgEntry
+set iAddr2 直後登録ビル3F
+expect-focus iAddr2
+key F11
+wait FormKaiin2
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 1 AND Kaiin_Addr2 = '直後登録ビル3F'
+
+key F12
+wait FormMain2

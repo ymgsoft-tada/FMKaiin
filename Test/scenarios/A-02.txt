@@ -1,0 +1,51 @@
+# A-02 担当者コードの誤り・パスワードの誤り・空欄では、ログインできない（ログイン画面のまま、入力欄にエラーが出る）。最後に正しい値でログインできる
+#
+# 期待値の根拠（FormLogin2.btnLogin_Click）
+#   担当者コードが空 → iCode に「空欄にする事はできません。」（AppToolTipIndex.CannotUseBlank）。iCode を選ぶ
+#   パスワードが空 → iPwd に「空欄にする事はできません。」。iPwd を選ぶ
+#   担当者が無い → iCode に「該当する担当者が見つかりません。」（NotFoundTantosha）。iCode を選ぶ
+#   パスワードが違う → iPwd に「パスワードが異なります。」（UnMatchPassword）。iPwd を選ぶ
+#   架空データの担当者は 1 人だけ（コード 1、パスワード mihon）
+# 書き方の注意
+#   起動時の準備（FormLogin2.startup）が終わるまで入力欄は無効で、終わった後に Debug ビルドの初期値（0 / adm）が入る。
+#   準備が終わるのを待つため、先頭に、何も変えない sql を書く（sql 命令は、ログイン画面の準備が終わるまで待つ）
+#db demo
+sql UPDATE t_tantosha SET TNT_Auth = TNT_Auth WHERE CD_Tanto = 1
+wait FormLogin2
+
+# 担当者コードが空
+set iCode
+set iPwd mihon
+click btnLogin
+expect-tooltip 空欄にする事はできません。
+expect-value ActiveControl.Name iCode
+wait FormLogin2
+
+# パスワードが空
+set iCode 1
+set iPwd
+click btnLogin
+expect-tooltip 空欄にする事はできません。
+expect-value ActiveControl.Name iPwd
+wait FormLogin2
+
+# 担当者が無い
+set iCode 99
+set iPwd mihon
+click btnLogin
+expect-tooltip 該当する担当者が見つかりません。
+expect-value ActiveControl.Name iCode
+wait FormLogin2
+
+# パスワードが違う（大文字・小文字も区別する）
+set iCode 1
+set iPwd MIHON
+click btnLogin
+expect-tooltip パスワードが異なります。
+expect-value ActiveControl.Name iPwd
+wait FormLogin2
+
+# 正しい値ならログインできる
+login 1 mihon
+wait FormMain2
+expect-text lblLoginUser ログイン：見本　花子

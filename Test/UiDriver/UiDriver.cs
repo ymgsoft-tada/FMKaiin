@@ -55,6 +55,8 @@ internal static class UiDriver
 	private static string _scenario;
 	private static string _outDir;
 	private static StreamWriter _log;
+	//¶ 2026/12/07 CC 命令ごとの経過時間（timing.log）。結果（result.log）の書式は変えない
+	private static StreamWriter _timing;
 	private static int _ng = 0;
 	private static long _errLogSize = 0;
 
@@ -127,6 +129,9 @@ internal static class UiDriver
 
 		_log = new StreamWriter(Path.Combine(_outDir, "result.log"), false, new UTF8Encoding(false));
 		_log.AutoFlush = true;
+		_timing = new StreamWriter(Path.Combine(_outDir, "timing.log"), false, new UTF8Encoding(false));
+		_timing.AutoFlush = true;
+		_timing.WriteLine("# 行\t命令の時間(ms)\t開始からの時間(ms)\t命令");
 
 		string errLog = Path.Combine(Directory.GetCurrentDirectory(), "err.log");
 		if (File.Exists(errLog) == true)
@@ -170,6 +175,8 @@ internal static class UiDriver
 	private static void Automate()
 	{
 		string[] lines = File.ReadAllLines(_scenario, Encoding.UTF8);
+		//¶ 2026/12/07 CC 経過時間。key や click は処理の終わりを待たないので、処理の時間は、次の wait や msgbox の行に出る
+		System.Diagnostics.Stopwatch total = System.Diagnostics.Stopwatch.StartNew();
 
 		for (int i = 0; i < lines.Length; i++)
 		{
@@ -186,10 +193,12 @@ internal static class UiDriver
 				break;
 			}
 
+			long started = total.ElapsedMilliseconds;
 			try
 			{
 				string note = Run(cmd, arg);
 				ThrowAsyncError();
+				_timing.WriteLine((i + 1) + "\t" + (total.ElapsedMilliseconds - started) + "\t" + total.ElapsedMilliseconds + "\t" + line);
 				Write("ok " + (i + 1) + " " + line + (note != null ? "  [" + note + "]" : ""));
 			}
 			catch (Exception ex)

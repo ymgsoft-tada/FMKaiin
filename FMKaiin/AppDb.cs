@@ -153,6 +153,8 @@ namespace App
 			else
 			{
 				ErrLog.WriteLine("DBへの接続に失敗しました。");
+				//¶ 2026/12/07 CC 接続できない（読み取り専用、ほかのプロセスが開いている、壊れている）ときは、メッセージを出す。以前はログに書くだけで、画面には何も出なかった
+				AppMsgBox.Show(AppMsgBoxIndex.IllegalAccessDatabase);
 				ret = false;
 			}
 

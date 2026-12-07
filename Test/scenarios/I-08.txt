@@ -1,0 +1,40 @@
+# I-08 メッセージ ボックスの既定のボタンと、Enter・右上の ×（Esc と同じ）の動き
+#
+# 対象は、基本情報の画面で入力を変えて F12 を押したときの「入力内容をキャンセルします。…」の確認（C-01 と同じ）
+# 期待値の根拠
+#   この確認は、はい / いいえ、既定のボタンは 2 番目（いいえ）（AppMsgBox.cs の AppMsgBoxData の Button2）
+#   SMsgBox.CreateButtons: 既定のボタンを ActiveControl にする。ボタンの Tag が DialogResult
+#   既定のボタンで Enter → そのボタン（いいえ）を押したことになり、画面に残る
+#   ボタンを押さずに閉じる（右上の ×、Esc）→ はい / いいえ では No（SMsgBox.OnFormClosing）。Esc は ProcessCmdKey で Close を呼ぶので × と同じ
+#   はい / いいえ で「はい」が既定の確認（終了の確認）は A-08 で見る
+# 確かめられないこと
+#   Esc キーそのもの（press は Enter と Tab だけ）。コードでは × と同じ処理
+#db demo
+login 1 mihon
+wait FormMain2
+click navMaster
+click btnMasterBasic
+wait FormMasterBasic2
+set iName 取消用の名称
+
+# 既定のボタンは「いいえ」。Enter → いいえ → 残る
+key F12
+wait SMsgBox
+expect-value ActiveControl.Tag No
+capture cancel-confirm
+press Enter
+wait FormMasterBasic2
+expect-text iName 取消用の名称
+
+# 右上の × → いいえ と同じで残る
+key F12
+wait SMsgBox
+close
+wait FormMasterBasic2
+expect-text iName 取消用の名称
+
+# はい → 閉じる（変更は捨てる）
+key F12
+msgbox Yes 入力内容をキャンセルします。
+wait FormMain2
+expect-sql 0 SELECT COUNT(*) FROM t_basic WHERE BAS_Name = '取消用の名称'

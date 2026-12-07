@@ -1,0 +1,15 @@
+# A-07a SU 以外でログインすると、マスター設定に「旧データ移行」のボタンが出ない（目視用の capture つき）
+#
+# 期待値の根拠（FormMain2 の RegisterMenuActions）
+#   btnMasterKyuDataIko.Visible = (ログインした担当者の TNT_Auth == eAuth.SU)。SU は 1
+#   架空データの担当者（コード 1）の権限は TNT_Auth = 2
+#   ボタンはマスター設定の表（tblMaster）の 3 列目・2 行目。表示を見るため、先に navMaster でマスター設定を開く
+#db demo
+login 1 mihon
+wait FormMain2
+expect-sql 2 SELECT TNT_Auth FROM t_tantosha WHERE CD_Tanto = 1
+click navMaster
+expect-visible btnMasterBasic true
+expect-visible btnMasterIkaiKaihi true
+expect-visible btnMasterKyuDataIko false
+capture master-not-su

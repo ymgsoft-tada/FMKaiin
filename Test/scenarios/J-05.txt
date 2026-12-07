@@ -1,0 +1,81 @@
+# J-05 開発用 DB のコピーで、ログイン、会員の一覧、引落データの作成、FB データの作成、重い帳票の時間を計る
+#
+# 時間は、作業フォルダーの result\timing.log（行ごとの経過時間）で見る。合否は付けない（参考値: ログイン後の準備 約 3 秒。新UI移行.md の 4.1）
+#   login の行     … 起動時の準備（最適化・バージョンの確認・接続・自動バックアップ）が終わるまで
+#   wait FormMain2 … ログインの後の全テーブルの読み込み
+#   key・click は処理の終わりを待たないので、処理の時間は、次の wait・msgbox の行に出る
+# 実データなので、一覧や帳票の中身は書き出さない（件数とページ数だけ）。手順は E-15（引落・FB）、F-16（帳票）と同じ
+#db copy
+#timeout 900
+login 0 adm
+wait FormMain2
+
+# 会員の一覧
+click navKaiin
+click btnKaiin
+wait FormKaiin2
+show-value dvKaiin.Count
+key F12
+wait FormMain2
+
+# 引落データの作成（2026 年 12 月度を作り直す）
+click navHikiotoshi
+click btnHikiotoshi
+wait FormHikiotoshi2
+set iDateYM 2026/12/01
+wait FormHikiotoshi2
+key F5
+msgbox Yes
+msgbox Yes
+msgbox OK 引落データを作成しました
+wait FormHikiotoshi2
+show-sql SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01#
+key F12
+wait FormMain2
+
+# FB データの作成
+click btnCreateBankFile
+wait FormCreateBankFile2
+set iDateYM 2026/12/01
+set iDate 2026/12/25
+key F11
+filedialog out\ZENGIN.TXT
+wait FormLogView2
+click btnClose
+wait FormCreateBankFile2
+key F12
+wait FormMain2
+
+# 会員情報（全会員。1 人 1 ページ）
+click navKaiin
+click btnRepKaiinJoho
+wait FormOutKaiinJoho2
+key F9
+wait FormReportPreview2
+show-value repInfo.MaxPage
+close
+wait FormOutKaiinJoho2
+key F12
+wait FormMain2
+
+# 会員一覧表（銀行名）
+click btnRepKaiinList
+wait FormOutKaiinList2
+key F9
+wait FormReportPreview2
+show-value repInfo.MaxPage
+close
+wait FormOutKaiinList2
+key F12
+wait FormMain2
+
+# 年会費内訳書
+click btnRepKaihiUchiwakeYear
+wait FormOutKaihiUchiwakeYear2
+key F9
+wait FormReportPreview2
+show-value repInfo.MaxPage
+close
+wait FormOutKaihiUchiwakeYear2
+key F12
+wait FormMain2

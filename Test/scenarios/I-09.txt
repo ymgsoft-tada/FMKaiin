@@ -1,0 +1,213 @@
+# I-09 一覧が 0 件の状態で、メニューの全ボタンの画面が開ける（A-06 と同じ手順。旧データ移行は除く）
+#
+# データ: 架空データの DB から、担当者（t_tantosha）・基本情報（t_basic）・振込元の銀行（t_bank。基本情報が参照する）だけを残し、
+#   ほかのテーブルを空にする（会員とその明細、引落、iFAX、MAMIS の記録、医療機関、会費、診療科、銀行コード、学会、学校、医師会、
+#   開設主体、組、日医区分、施設・業務、都道府県）。子のテーブルから消す
+# 期待値の根拠
+#   どの画面も、メッセージやエラー（err.log）を出さずに開き、F12 でメニューに戻る
+#db demo
+#timeout 600
+sql DELETE FROM t_kaiin_chosei
+sql DELETE FROM t_kaiin_gakkai
+sql DELETE FROM t_kaiin_ido
+sql DELETE FROM t_kaiin_kaihi
+sql DELETE FROM t_kaiin_shinryoka
+sql DELETE FROM t_hikiotoshi
+sql DELETE FROM t_ifax
+sql DELETE FROM t_mamis_log_detail
+sql DELETE FROM t_mamis_log
+sql DELETE FROM t_kaiin
+sql DELETE FROM t_iryokikan_shinryoka
+sql DELETE FROM t_iryokikan
+sql DELETE FROM t_kaihi
+sql DELETE FROM t_shinryoka
+sql DELETE FROM t_bank_code
+sql DELETE FROM t_gakkai
+sql DELETE FROM t_gakko
+sql DELETE FROM t_ishikai
+sql DELETE FROM t_kaisetsushutai
+sql DELETE FROM t_kumicd
+sql DELETE FROM t_nitikbn
+sql DELETE FROM t_shisetsugyomu
+sql DELETE FROM t_zentodoufuken
+expect-sql 0 SELECT COUNT(*) FROM t_kaiin
+expect-sql 0 SELECT COUNT(*) FROM t_iryokikan
+expect-sql 0 SELECT COUNT(*) FROM t_kaihi
+expect-sql 0 SELECT COUNT(*) FROM t_shinryoka
+expect-sql 0 SELECT COUNT(*) FROM t_bank_code
+login 1 mihon
+wait FormMain2
+
+# 会員登録
+click navKaiin
+click btnKaiin
+wait FormKaiin2
+capture btnKaiin
+key F12
+wait FormMain2
+click btnMamisImport
+wait FormMamisImport2
+capture btnMamisImport
+key F12
+wait FormMain2
+click btnRepKaiinJoho
+wait FormOutKaiinJoho2
+capture btnRepKaiinJoho
+key F12
+wait FormMain2
+click btnRepKaiinList
+wait FormOutKaiinList2
+capture btnRepKaiinList
+key F12
+wait FormMain2
+click btnRepIryoKikanJoho
+wait FormOutIryoKikan2
+capture btnRepIryoKikanJoho
+key F12
+wait FormMain2
+click btnRepIryoKikanList
+wait FormOutIryoKikan2
+capture btnRepIryoKikanList
+key F12
+wait FormMain2
+click btnRepKaihiUchiwakeMonth
+wait FormOutKaihiUchiwakeMonth2
+capture btnRepKaihiUchiwakeMonth
+key F12
+wait FormMain2
+click btnRepKaihiUchiwakeYear
+wait FormOutKaihiUchiwakeYear2
+capture btnRepKaihiUchiwakeYear
+key F12
+wait FormMain2
+click btnRepKaihiList
+wait FormOutKaihiList2
+capture btnRepKaihiList
+key F12
+wait FormMain2
+click btnRepKaihiYoteiYear
+wait FormOutKaihiYoteiYear2
+capture btnRepKaihiYoteiYear
+key F12
+wait FormMain2
+click btnXlsKaihiShinsei
+wait FormOutExcelKaihiShinsei2
+capture btnXlsKaihiShinsei
+key F12
+wait FormMain2
+click btnXlsShiminByoin
+wait FormOutExcelShimingyoinKaihi2
+capture btnXlsShiminByoin
+key F12
+wait FormMain2
+click btnXlsNenkanChoshu
+wait FormOutExcelNenkanChoshu2
+capture btnXlsNenkanChoshu
+key F12
+wait FormMain2
+
+# 引き落とし業務
+click navHikiotoshi
+click btnHikiotoshi
+wait FormHikiotoshi2
+capture btnHikiotoshi
+key F12
+wait FormMain2
+click btnCreateBankFile
+wait FormCreateBankFile2
+capture btnCreateBankFile
+key F12
+wait FormMain2
+click btnCreateIfaxFile
+wait FormCreateIfaxFile2
+capture btnCreateIfaxFile
+key F12
+wait FormMain2
+click btnRepHikiMeisai
+wait FormOutHikiotoshiKaiinMeisai2
+capture btnRepHikiMeisai
+key F12
+wait FormMain2
+click btnRepHikiotoshiKakunin
+wait FormOutHikiotoshiKakunin2
+capture btnRepHikiotoshiKakunin
+key F12
+wait FormMain2
+click btnRepSeikyuMinyukin
+wait FormOutSeikyuMinyukin2
+capture btnRepSeikyuMinyukin
+key F12
+wait FormMain2
+click btnRepChosyuMeisaiYear
+wait FormOutChosyuMeisaiYear2
+capture btnRepChosyuMeisaiYear
+key F12
+wait FormMain2
+click btnRepHikiIkaiMeisai
+wait FormOutHikiotoshiIkaiMeisai2
+capture btnRepHikiIkaiMeisai
+key F12
+wait FormMain2
+click btnRepHikiIkaiShukei
+wait FormOutHikiotoshiIkaiShukei2
+capture btnRepHikiIkaiShukei
+key F12
+wait FormMain2
+click btnRepHikiKozaShukei
+wait FormOutHikiotoshiKozaShukei2
+capture btnRepHikiKozaShukei
+key F12
+wait FormMain2
+click btnRepAtenaLabel
+wait FormOutAtenaLabel2
+capture btnRepAtenaLabel
+key F12
+wait FormMain2
+click btnXlsFurikomi
+wait FormOutExcelFurikomi2
+capture btnXlsFurikomi
+key F12
+wait FormMain2
+click btnXlsFurikomiIrai
+wait FormOutExcelFurikomiIrai2
+capture btnXlsFurikomiIrai
+key F12
+wait FormMain2
+click btnXlsNofusho
+wait FormOutExcelNofusho2
+capture btnXlsNofusho
+key F12
+wait FormMain2
+
+# マスター設定
+click navMaster
+click btnMasterBasic
+wait FormMasterBasic2
+capture btnMasterBasic
+key F12
+wait FormMain2
+click btnMasterTantosha
+wait FormMasterTantosha2
+capture btnMasterTantosha
+key F12
+wait FormMain2
+click btnMasterBankCode
+wait FormMasterBankCode2
+capture btnMasterBankCode
+key F12
+wait FormMain2
+click btnMasterShinryoka
+wait FormMasterShinryoka2
+capture btnMasterShinryoka
+key F12
+wait FormMain2
+click btnMasterIryoKikan
+wait FormMasterIryoKikan2
+capture btnMasterIryoKikan
+key F12
+wait FormMain2
+click btnMasterIkaiKaihi
+wait FormMasterKaihi2
+capture btnMasterIkaiKaihi
+key F12
+wait FormMain2

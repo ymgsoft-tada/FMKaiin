@@ -1,0 +1,27 @@
+# A-08 メイン メニューを閉じると、終了の確認が出る。「いいえ」と右上の ×（Esc と同じ）では、メニューに残る
+#
+# 期待値の根拠
+#   FormMain2.OnFormClosing: AppMsgBox.Show(ShutDown) が No なら閉じない
+#   ShutDown は「アプリケーションを終了します。よろしいですか？」、はい / いいえ、既定のボタンは 1 番目（はい）（AppMsgBox.cs）
+#   SMsgBox は、ボタンを押さずに閉じる（右上の ×、Esc）と、はい / いいえ では No を返す（SMsgBox.OnFormClosing。Esc は ProcessCmdKey で Close を呼ぶ）
+#   既定のボタンは、SMsgBox.CreateButtons で ActiveControl にしたボタン。ボタンの Tag が DialogResult
+# 確かめられないこと
+#   「はい」で終了すること。アプリが終わるとドライバーも「シナリオが終わる前に FMKaiin.exe が終了しました」で失敗扱いになるため、このシナリオには入れない
+#db demo
+login 1 mihon
+wait FormMain2
+
+# いいえ → 残る
+close
+msgbox No アプリケーションを終了します。よろしいですか？
+wait FormMain2
+expect-text lblLoginUser ログイン：見本　花子
+
+# 既定のボタンは「はい」。右上の ×（ボタンを押さずに閉じる）→ いいえ と同じで残る
+close
+wait SMsgBox
+expect-value ActiveControl.Tag Yes
+capture shutdown
+close
+wait FormMain2
+expect-text lblLoginUser ログイン：見本　花子

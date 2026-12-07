@@ -1,0 +1,22 @@
+# A-07b SU でログインすると、マスター設定に「旧データ移行」のボタンが出て、押すと旧データ移行の画面が開く（目視用の capture つき）
+#
+# 期待値の根拠（FormMain2 の RegisterMenuActions）
+#   btnMasterKyuDataIko.Visible = (ログインした担当者の TNT_Auth == eAuth.SU)。SU は 1
+#   ログインの前に、架空データの担当者（コード 1）の権限を SU にする
+#   ボタンは OpenOnClick で FormKyuDataIko をモーダルで開く
+# 自信がない点
+#   FormKyuDataIko を F12 で閉じられるか（ファンクション キーの定義を確かめていない。閉じられなければ close にする）
+#db demo
+sql UPDATE t_tantosha SET TNT_Auth = 1 WHERE CD_Tanto = 1
+login 1 mihon
+wait FormMain2
+click navMaster
+expect-visible btnMasterBasic true
+expect-visible btnMasterIkaiKaihi true
+expect-visible btnMasterKyuDataIko true
+capture master-su
+click btnMasterKyuDataIko
+wait FormKyuDataIko
+capture kyudata
+close
+wait FormMain2
