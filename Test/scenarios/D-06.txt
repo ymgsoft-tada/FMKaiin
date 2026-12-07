@@ -1,0 +1,66 @@
+# D-06 MAMIS データ取込: 氏名・性別・生年月日が一致する候補が複数いる場合は、退会していない会員が選ばれ、絞れなければ取り込まれない
+#
+# 準備（sql）: 会員 1～5・7 の医籍登録番号を 0（未登録）にして、同じ 3 項目の組を 3 つ作る
+#   組 1: 会員 1（在籍）と会員 3（見本　太郎・1965/04/12 に変え、退会にする）。どちらも男
+#   組 2: 会員 2（在籍）と会員 4（見本　花子・1972/09/03 に変える。在籍のまま）。どちらも女
+#   組 3: 会員 5 と会員 7（江島　健・1976/07/07 に変える）。2 人とも退会にする。どちらも男
+# 取込元: Test/data/mamis/d06.csv（3 行。会員 1・2・5 の登録と同じ値で、メールだけが違う）
+# 期待値の根拠
+#   AppMamisImport.matchKaiin: 番号は dicIseki に無い → 3 項目のキーで dicName を引く。医籍登録番号が未登録の候補が 2 人
+#   AppMamisImport.chooseRow: 退会していない会員に絞る。絞った結果が 1 人ならその会員、0 人なら全員から選び、1 人でなければ null
+#     組 1 → 会員 1 が選ばれる（OkByName「取込可（氏名等で照合）」）。差分は医籍登録番号（追加）とメールの 2 項目
+#     組 2・組 3 → null。Mismatch「氏名・性別・生年月日が一致する会員が複数登録されているため、対象を決められません」
+#   確認画面の集計: CSV 3 名、取込できる 1 名、変更なし 0 名、取込できない 2 名
+#db demo
+sql UPDATE t_kaiin SET Kaiin_IsekiTorokuNo = 0 WHERE ID_Kaiin IN (1, 2, 3, 4, 5, 7)
+sql UPDATE t_kaiin SET Kaiin_Name = '見本　太郎', Kaiin_DateBirth = #1965/04/12#, Kaiin_TypeZaiseki = 3 WHERE ID_Kaiin = 3
+sql UPDATE t_kaiin SET Kaiin_Name = '見本　花子', Kaiin_DateBirth = #1972/09/03# WHERE ID_Kaiin = 4
+sql UPDATE t_kaiin SET Kaiin_Name = '江島　健', Kaiin_DateBirth = #1976/07/07#, Kaiin_TypeZaiseki = 3 WHERE ID_Kaiin = 7
+sql UPDATE t_kaiin SET Kaiin_TypeZaiseki = 3 WHERE ID_Kaiin = 5
+# 準備ができていること（退会でない会員: 1・2・4）
+expect-sql 3 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin IN (1, 2, 3, 4, 5, 7) AND Kaiin_TypeZaiseki <> 3
+login 1 mihon
+wait FormMain2
+click btnMamisImport
+wait FormMamisImport2
+set iFile data\mamis\d06.csv
+key F11
+wait FormMamisImport2_DlgConfirm
+
+expect-value dvHead.Count 3
+expect-text lblSummary CSVの会員数：3名　／　取込できる：1名　／　変更なし：0名　／　取込できない：2名
+expect-table-contains dvHead 取込可（氏名等で照合）
+expect-table-contains dvHead 010001
+expect-table-contains dvHead 氏名・性別・生年月日が一致する会員が複数登録されているため、対象を決められません
+expect-table-lacks dvHead 010003
+expect-table-lacks dvHead 010004
+expect-table-lacks dvHead 010007
+capture confirm
+
+# 組 1: 会員 1 の差分は 2 項目
+select-row gridHead 0
+expect-value dvDetail.Count 2
+expect-table-contains dvDetail 300001
+expect-table-contains dvDetail taro.d06@example.jp
+# 組 2・組 3: 下段は空
+select-row gridHead 1
+expect-value dvDetail.Count 0
+select-row gridHead 2
+expect-value dvDetail.Count 0
+
+key F11
+msgbox Yes 1名の会員情報をMAMISのデータで更新します。
+wait FormMamisImport2_DlgLog
+
+# 会員 1 だけが更新される。退会の会員 3 は変わらない
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 1 AND Kaiin_IsekiTorokuNo = 300001 AND Kaiin_Mail1 = 'taro.d06@example.jp'
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 3 AND Kaiin_IsekiTorokuNo = 0 AND Kaiin_Mail1 = 'member03@example.jp'
+# 組 2・組 3 は、どの会員も変わらない
+expect-sql 4 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin IN (2, 4, 5, 7) AND Kaiin_IsekiTorokuNo = 0 AND Kaiin_Mail1 LIKE 'member0%@example.jp'
+expect-sql 1 SELECT COUNT(*) FROM t_mamis_log WHERE MLG_CntKaiin = 1 AND MLG_CntItem = 2
+expect-sql 2 SELECT COUNT(*) FROM t_mamis_log_detail WHERE ID_Kaiin = 1
+
+key F12
+wait FormMamisImport2
+key F12
+wait FormMain2

@@ -1,0 +1,22 @@
+# E-08 引落データの作成中に、進行状況の画面（FormBg_Progress）が、タイトル「しばらくお待ちください。」と文言「引落データを作成しています。」で出るかを撮る
+#
+# demo は一瞬で終わるので、copy で作り直す（J-05 では、確認から完了まで約 2.6 秒）
+# 画像は progress。進行状況の画面だけが写る想定だが、copy の作業フォルダーの画像なので、利用者が見る
+# 撮れない（画面が閉じた後に wait する）場合は、wait FormBg_Progress で失敗する。そのときは「人」に回す
+#db copy
+login 0 adm
+wait FormMain2
+click navHikiotoshi
+click btnHikiotoshi
+wait FormHikiotoshi2
+set iDateYM 2026/12/01
+wait FormHikiotoshi2
+key F5
+msgbox Yes
+msgbox Yes
+wait FormBg_Progress
+capture progress
+msgbox OK 引落データを作成しました
+wait FormHikiotoshi2
+key F12
+wait FormMain2

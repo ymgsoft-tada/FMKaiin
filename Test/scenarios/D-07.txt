@@ -1,0 +1,61 @@
+# D-07 MAMIS データ取込: 同じ医籍登録番号の会員が複数いる場合（再入会の形）は、退会していない会員が選ばれ、絞れなければ取り込まれない
+#
+# 期待する動き: 2026/12/08 に利用者が決定（D-06 と同じく、AppMamisImport.chooseRow の今の動きを期待値とする）
+# 準備（sql）
+#   組 1: 会員 8（退会）に、会員 7（在籍）と同じ医籍登録番号 300007 を入れる（再入会で古い行が残っている形）
+#   組 2: 会員 3（在籍）に、会員 1（在籍）と同じ医籍登録番号 300001 を入れる
+# 取込元: Test/data/mamis/d07.csv（2 行。会員 7・1 の登録と同じ値で、メールだけが違う）
+# 期待値の根拠
+#   AppMamisImport.matchKaiin: 番号が dicIseki にある → chooseRow で 1 人に絞る
+#     組 1 → 会員 7 が選ばれる。氏名・生年月日も一致するので Ok「取込可」。差分はメールの 1 項目
+#     組 2 → null。Mismatch「同じ医籍登録番号の会員が複数登録されているため、対象を決められません」
+#   確認画面の集計: CSV 2 名、取込できる 1 名、変更なし 0 名、取込できない 1 名
+#db demo
+sql UPDATE t_kaiin SET Kaiin_IsekiTorokuNo = 300007 WHERE ID_Kaiin = 8
+sql UPDATE t_kaiin SET Kaiin_IsekiTorokuNo = 300001 WHERE ID_Kaiin = 3
+# 準備ができていること（会員 8 は退会）
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 8 AND Kaiin_TypeZaiseki = 3
+expect-sql 2 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_IsekiTorokuNo = 300007
+expect-sql 2 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_IsekiTorokuNo = 300001
+login 1 mihon
+wait FormMain2
+click btnMamisImport
+wait FormMamisImport2
+set iFile data\mamis\d07.csv
+key F11
+wait FormMamisImport2_DlgConfirm
+
+expect-value dvHead.Count 2
+expect-text lblSummary CSVの会員数：2名　／　取込できる：1名　／　変更なし：0名　／　取込できない：1名
+expect-table-contains dvHead 010007
+expect-table-contains dvHead 同じ医籍登録番号の会員が複数登録されているため、対象を決められません
+expect-table-lacks dvHead 010008
+expect-table-lacks dvHead 010001
+expect-table-lacks dvHead 010003
+expect-table-lacks dvHead 氏名等で照合
+capture confirm
+
+# 組 1: 会員 7 の差分はメールの 1 項目
+select-row gridHead 0
+expect-value dvDetail.Count 1
+expect-table-contains dvDetail makoto.d07@example.jp
+# 組 2: 下段は空
+select-row gridHead 1
+expect-value dvDetail.Count 0
+
+key F11
+msgbox Yes 1名の会員情報をMAMISのデータで更新します。
+wait FormMamisImport2_DlgLog
+
+# 会員 7 だけが更新される。退会の会員 8 は変わらない
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 7 AND Kaiin_Mail1 = 'makoto.d07@example.jp'
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 8 AND Kaiin_Mail1 = 'member08@example.jp'
+# 組 2 は、どちらの会員も変わらない
+expect-sql 2 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin IN (1, 3) AND Kaiin_Mail1 LIKE 'member0%@example.jp'
+expect-sql 1 SELECT COUNT(*) FROM t_mamis_log WHERE MLG_CntKaiin = 1 AND MLG_CntItem = 1
+expect-sql 1 SELECT COUNT(*) FROM t_mamis_log_detail WHERE ID_Kaiin = 7
+
+key F12
+wait FormMamisImport2
+key F12
+wait FormMain2

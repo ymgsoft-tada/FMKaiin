@@ -1,0 +1,20 @@
+# B-02 会員の一覧の列（会員区分、末尾の所属医療機関など）が、実データの長さで切れずに表示されるかを撮る
+#
+# 目視のための撮影だけ。合否は画像を見て決める（demo の一覧は B-22 の capture list で確認済み）
+# 実データが写るので、画像は利用者が見る。主のセッションでは開かない
+#   list       … 開いた直後（先頭の行）
+#   taikai     … 「退会者を含める」で全件にしたところ
+#db copy
+login 0 adm
+wait FormMain2
+click navKaiin
+click btnKaiin
+wait FormKaiin2
+show-value dvKaiin.Count
+capture list
+set chkUnUsed checked:true
+wait FormKaiin2
+show-value dvKaiin.Count
+capture taikai
+key F12
+wait FormMain2
