@@ -1,0 +1,55 @@
+# G-08f 会費納付書: 開発用 DB のコピーで、日医・県医・市医を出力する（行数・合計・テンプレートの行あふれ・時間）
+#
+# 実データなので、期待値は決め打ちにしない。引落データは作り直さない（DB にある月を使う）。
+# G-08f.check.py は、件数・金額だけを表示し、氏名などの文字列（調整金の内訳の脚注を含む）は表示しない。
+#
+# 対象の月: 2026/11/01（開発用 DB に 11 月分が 11 件あると CC/調査/Excel出力.md に書いてある。DB の中身は確かめていない）。
+#   DB に無い月、または選んだ医会の引落データが無い月なら、F11 で「対象となるデータがありません」が出て、この命令が NG になる。
+#   下の show-sql の月の一覧（最小・最大・月の数）を見て、show-sql の日付（4 行）と set iDateYM の日付を、DB にある月に書き換える。
+#   G-08f.check.py は、月を driver.log の show-sql から読む。
+# 確かめること（G-08f.check.py。3 ファイルそれぞれ）
+#   ・納付書の合計（D 列の合計の行）= その医会（会費属性 1・2・3）の引落データの合計（show-sql。支払方法は問わない）
+#   ・明細の行数 N（会員区分の行＋調整金の行）。N ≦ 40 なら合計は 47 行目、N > 40 なら 47 + (N - 40) 行目（行を足す）。
+#     合計の行（A 列が「合計」）が 1 つあり、明細が上書きしていない。N < 40 のとき、使わない明細行（6+N～45）は非表示
+#   ・合計の数式が明細の範囲全体を指している（D 列）。4 行目の C の金額が合計の参照
+#   ・月分（A3）と処理日（E4）が、対象の月から決まる値
+# 時間は、driver.log の各命令の経過で見る
+#db copy
+#timeout 600
+login 0 adm
+wait FormMain2
+show-sql SELECT MIN(Hiki_DateYM) FROM t_hikiotoshi
+show-sql SELECT MAX(Hiki_DateYM) FROM t_hikiotoshi
+show-sql SELECT COUNT(*) FROM (SELECT DISTINCT Hiki_DateYM FROM t_hikiotoshi)
+# 対象の月（2026/11/01）の集計。G-08f.check.py が、この 4 行の値を読む（医会ごとの引落金額の合計は、会費マスターの会費属性で分ける）
+show-sql SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/11/01#
+show-sql SELECT SUM(h.Hiki_Cost) FROM t_hikiotoshi AS h INNER JOIN t_kaihi AS k ON h.ID_Kaihi = k.ID_Kaihi WHERE h.Hiki_DateYM = #2026/11/01# AND k.Kaihi_Zokusei = 1
+show-sql SELECT SUM(h.Hiki_Cost) FROM t_hikiotoshi AS h INNER JOIN t_kaihi AS k ON h.ID_Kaihi = k.ID_Kaihi WHERE h.Hiki_DateYM = #2026/11/01# AND k.Kaihi_Zokusei = 2
+show-sql SELECT SUM(h.Hiki_Cost) FROM t_hikiotoshi AS h INNER JOIN t_kaihi AS k ON h.ID_Kaihi = k.ID_Kaihi WHERE h.Hiki_DateYM = #2026/11/01# AND k.Kaihi_Zokusei = 3
+click navHikiotoshi
+click btnXlsNofusho
+wait FormOutExcelNofusho2
+set iDateYM 2026/11/01
+wait FormOutExcelNofusho2
+show-value iDate.Value
+key F11
+filedialog out\nichii.xls
+msgbox OK 出力が完了しました
+wait FormOutExcelNofusho2
+expect-file out\nichii.xls exists
+
+set rdoKeni checked:true
+key F11
+filedialog out\keni.xls
+msgbox OK 出力が完了しました
+wait FormOutExcelNofusho2
+expect-file out\keni.xls exists
+
+set rdoShii checked:true
+key F11
+filedialog out\shii.xls
+msgbox OK 出力が完了しました
+wait FormOutExcelNofusho2
+expect-file out\shii.xls exists
+key F12
+wait FormMain2

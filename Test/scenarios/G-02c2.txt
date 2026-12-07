@@ -1,0 +1,80 @@
+# G-02c2 年間会費徴収書類（徴収明細書。xls）: 引落データ（2026 年 10・11・12 月度）から、2026 年分を会員 1 と会員 7 で出力する
+#
+# ファイルの中身（シートの構成、会費ごとの月額、期間中で引落データのない月が 0、月の合計、年間金額、引落銀行名・支店名、数式、印刷範囲）は G-02c2.check.py が確かめる。
+# 仕様は CC/調査/Excel出力.md の「年間会費徴収書類」（2026/11/24 の変更で現金のシートを追加）。コードは FMKaiin/AppExcelNenkanChoshu.cs の createMeisai。
+#
+# 架空データの手当て（sql）: 会員 1 の内科医会（ID_Kaihi 1025）を現金にする。会員 1 の引落データは、口座① 3 行 + 現金 1 行になる
+# 期待値の根拠
+#   引落データの作成は、各月 25 行・173,550 円（E-14）。月額は日医A① 10,500、県医A①A 8,650、市医A・B 4,500、内科医会 2,000（Data.mdb。月が違っても同じ）
+#   会員 1（入会 1998/04/01 → 2026 年は 12 か月とも期間中）: シートは 口座①→現金の順で「10001_1」「10001_現金」
+#     10001_1: 日医A①・県医A①A・市医A。10～12 月が 10,500 / 8,650 / 4,500、1～9 月は期間中で引落データがないので 0。合計 31,500 / 25,950 / 13,500
+#       月の合計: 1～9 月は 0（COUNT が 0 でないので空欄にならない）、10～12 月は 23,650。N 列の合計 70,950。年間金額（L43）70,950
+#       引落銀行名（J8）は「横浜銀行」、支店名（J9）は「藤沢」で始まる（先頭に全角空白。会員の口座①の銀行・支店）
+#     10001_現金: 内科医会。10～12 月が 2,000、ほかは 0。合計 6,000。月の合計 10～12 月 2,000。引落銀行名・支店名は空欄
+#   会員 7（現金。入会 2018/04/01）: シートは「10007_現金」だけ。日医A① 10,500・県医A①A 8,650・市医B 4,500・内科医会 2,000 を 10～12 月。月の合計 10～12 月 25,650、年間 76,950
+#   発行日（M6）は「yyyy年MM月dd日」（「発行」が付かない）。A13 は「明細書作成対象期間　　　　2026年分」
+# 自信がない点:
+#   ・引落データの作成が、会費ごとの支払方法（現金）を引落データへ引き継ぐ想定（E-14 で、現金の会員 7 の行が作られることは確かめてある。同じ会員の中の口座・現金の混在は未確認）
+#   ・10・11 月度を作るときの確認メッセージは、12 月度と同じ（E-14 と同じ 2 つ）の想定。過去の月度（今日 2026/12/07 より前）の作成が、アプリの検査で止まらない想定
+#db demo
+sql UPDATE t_kaiin_kaihi SET KaihiShiharai = 9 WHERE ID_Kaiin = 1 AND ID_Kaihi = 1025
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+click btnHikiotoshi
+wait FormHikiotoshi2
+set iDateYM 2026/10/01
+wait FormHikiotoshi2
+key F5
+msgbox Yes 引落データを作成します
+msgbox OK 引落データを作成しました
+wait FormHikiotoshi2
+expect-value iTotalCost.Value 173550
+set iDateYM 2026/11/01
+wait FormHikiotoshi2
+key F5
+msgbox Yes 引落データを作成します
+msgbox OK 引落データを作成しました
+wait FormHikiotoshi2
+expect-value iTotalCost.Value 173550
+set iDateYM 2026/12/01
+wait FormHikiotoshi2
+key F5
+msgbox Yes 引落データを作成します
+msgbox OK 引落データを作成しました
+wait FormHikiotoshi2
+expect-value iTotalCost.Value 173550
+expect-sql 75 SELECT COUNT(*) FROM t_hikiotoshi
+expect-sql 4 SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaiin = 1 AND Hiki_DateYM = #2026/12/01#
+expect-sql 1 SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaiin = 1 AND Hiki_DateYM = #2026/12/01# AND Hiki_Shiharai = 9
+key F12
+wait FormMain2
+
+click navKaiin
+click btnXlsNenkanChoshu
+wait FormOutExcelNenkanChoshu2
+set iYear 2026/01/01
+set rdoJisseki checked:true
+expect-value rdoJisseki.Checked true
+capture g02c2-form
+
+# 会員 1
+set iKaiinFrom index:0
+expect-value iKaiinFrom.SelectedValue 1
+key F11
+filedialog out\meisai-m1.xls
+msgbox OK Excelの出力が完了しました
+wait FormOutExcelNenkanChoshu2
+expect-file out\meisai-m1.xls exists
+
+# 会員 7
+set iKaiinFrom index:6
+expect-value iKaiinFrom.SelectedValue 7
+key F11
+filedialog out\meisai-m7.xls
+msgbox OK Excelの出力が完了しました
+wait FormOutExcelNenkanChoshu2
+expect-file out\meisai-m7.xls exists
+
+key F12
+wait FormMain2

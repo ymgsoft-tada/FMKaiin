@@ -1,0 +1,72 @@
+# G-06f 会費納付書: 対象 0 件、年の境界、保存のキャンセル
+#
+# 引落データは 2026 年 12 月度と 2027 年 1 月度を作る（架空データ。どちらも 25 行・173,550 円）。11 月度は作らない（0 件の月）。
+# 確かめること
+#   1. 2026/11 分・日医（引落データが無い月）: 処理日は 2026/12/15。F11 で「対象となるデータがありません」（NotFoundDataExport）が出る。
+#      保存ダイアログは出ない（AppExcel.Execute は、対象データがあると分かってから保存先を尋ねる）
+#   2. 2026/12 分・市医: 処理日は 2027/01/15（年をまたぐ）。F11 で保存のダイアログを取り消す → ファイルはできず、メッセージも出ない
+#   3. 2027/01 分・市医: 処理日は 2027/02/15。F11 で out\shii-jan.xls を作る。前月は前年 12 月で、引落データがあるので、前月比（G 列）は
+#      「1 月の会員数 − 12 月の会員数」= 0 が書かれる（月が前年の 12 月にさかのぼれること）
+#      → G-06f.check.py が確かめる: シート名「2027年1月」、A3「　2027年1月分」、E4 の処理日 2027/02/15、
+#        市医 A 4,500 × 3 人 = 13,500（G6 = 0）、市医 B 4,500 × 4 人 = 18,000（G7 = 0）、合計 31,500・会員数 7
+#        out に xls がこの 1 つだけであること
+# 期待値の根拠は G-02f.txt と同じ（1 月度も会費・会員は同じ）
+# 自信がない点:
+#   ・前月比が 0 の値で書かれること（hasPrev が true のとき、Count − PrevCount = 0 を setCellValue で入れる）。セルの値が 0 で読めるかは、実行して確かめる
+#   ・「保存ダイアログが出ない」ことを、次の命令が止まることで確かめている（0 件のときにダイアログが出た場合の NG の出方は未確認）
+#db demo
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+click btnHikiotoshi
+wait FormHikiotoshi2
+set iDateYM 2026/12/01
+wait FormHikiotoshi2
+key F5
+msgbox Yes 引落データを作成します
+msgbox OK 引落データを作成しました
+wait FormHikiotoshi2
+expect-value iTotalCost.Value 173550
+set iDateYM 2027/01/01
+wait FormHikiotoshi2
+expect-value dvGrid.Count 0
+key F5
+msgbox Yes 引落データを作成します
+msgbox OK 引落データを作成しました
+wait FormHikiotoshi2
+expect-value iTotalCost.Value 173550
+expect-sql 0 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/11/01#
+key F12
+wait FormMain2
+
+click btnXlsNofusho
+wait FormOutExcelNofusho2
+
+# 1. 引落データの無い月（医会は初期値の日医）
+set iDateYM 2026/11/01
+wait FormOutExcelNofusho2
+expect-value iDate.Value 2026/12/15
+key F11
+msgbox OK 対象となるデータがありません
+wait FormOutExcelNofusho2
+
+# 2. 12 月分・市医（年をまたぐ処理日）。保存を取り消す
+set iDateYM 2026/12/01
+wait FormOutExcelNofusho2
+expect-value iDate.Value 2027/01/15
+set rdoShii checked:true
+key F11
+filedialog cancel
+wait FormOutExcelNofusho2
+
+# 3. 1 月分・市医
+set iDateYM 2027/01/01
+wait FormOutExcelNofusho2
+expect-value iDate.Value 2027/02/15
+key F11
+filedialog out\shii-jan.xls
+msgbox OK 出力が完了しました
+wait FormOutExcelNofusho2
+expect-file out\shii-jan.xls exists
+key F12
+wait FormMain2

@@ -1,0 +1,51 @@
+# G-02d 医師信用組合振込データ一覧（総合振込。xls）: 架空データの 12 月度の引落データを作り、2026 年 12 月分で出力する
+#
+# ファイルの中身（開けること、行・金額・手数料、処理日、数式、印刷範囲、非表示の行）は G-02d.check.py が確かめる。
+# 仕様は CC/調査/Excel出力.md の「総合振込」。コードは FMKaiin/AppExcelFurikomi.cs。
+#
+# 期待値の根拠（G-02e と同じ集計。対象は口座引落＝支払方法 1～3 だけ。会員 1～6。会員 7 は現金で対象外）
+#   引落データ: 12 月度は 25 行・173,550 円（E-14）。口座引落は 147,900 円（G-02e の show-sql と同じ値）
+#   行は「会費属性＋振込先口座」ごと。マスター（system\Data.mdb の t_kaihi）の振込先は、会費属性ごとに次のとおり
+#     日医（属性 1）: 会費 12000、2304 医師信 本店、普通 16818。10,500 × 6 人 = 63,000
+#     県医（属性 2）: 会費 21000、2304 本店、普通 16818。8,650 × 6 人 = 51,900
+#     市医（属性 3）: 会費 31001（市医A）と 32001（市医B）が同じ口座（2304 本店、普通 18465）なので 1 行に合算。4,500 × 6 人 = 27,000
+#     内科医会（属性 7）: 会費 40400、2304 本店、普通 44429。2,000 × 3 人（会員 1・4・6）= 6,000
+#   並び: 県医・市医・校医・学校医部会（県医）以外を名義フリガナの文字コード順、その後ろに県医・市医の順
+#     日医（ｶﾅｶﾞﾜ…）→ 内科医会（ﾌｼﾞｻﾜｼﾅｲｶｲ…）→ 県医 → 市医。行は 4～7 行目
+#   手数料: 銀行コードが 2304 なら 0、それ以外は 200。内科医会（属性 7）の会費だけ振込先の銀行コードを 9 にするので、内科医会の行だけ 200
+#   処理日: 12 月分の初期値 = 翌月 15 日（2027/01/15。金曜なのでそのまま）
+# 自信がない点:
+#   ・マスターの値（口座・名義フリガナ・銀行名）は、system\Data.mdb を読んで確かめた。#db demo が別のテンプレートを使うなら食い違う
+#   ・内科医会の行は、銀行コードが 9 で銀行コードマスターに無いので、銀行名・支店名が空になるはず（GetBankCodeRow が null を返すとして）
+#db demo
+sql UPDATE t_kaihi SET Kaihi_BankCode = 9 WHERE Kaihi_Zokusei = 7
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+click btnHikiotoshi
+wait FormHikiotoshi2
+set iDateYM 2026/12/01
+wait FormHikiotoshi2
+key F5
+msgbox Yes 引落データを作成します
+msgbox OK 引落データを作成しました
+wait FormHikiotoshi2
+expect-value iTotalCost.Value 173550
+# 口座引落（支払方法 1～3）の合計。総合振込の合計と比べる（G-02d.check.py が読む）
+show-sql SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01# AND Hiki_Shiharai IN (1, 2, 3)
+key F12
+wait FormMain2
+
+click btnXlsFurikomi
+wait FormOutExcelFurikomi2
+set iDateYM 2026/12/01
+wait FormOutExcelFurikomi2
+expect-value iDate.Value 2027/01/15
+capture g02d-form
+key F11
+filedialog out\furikomi.xls
+msgbox OK 出力が完了しました
+wait FormOutExcelFurikomi2
+expect-file out\furikomi.xls exists
+key F12
+wait FormMain2

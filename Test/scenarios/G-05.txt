@@ -1,0 +1,73 @@
+# G-05 各種医会等申請書: 日本臨床内科医会費（70400）の行に○が付かない（コミット 6df383b）
+#
+# 会員 1（10001 見本　太郎）に、日本臨床内科医会（ID_Kaihi 1114、70400、会費属性 35 = NaikaRinsho、会費種別 2 = 医会等）を足して、書類タイプ 5 種類を出力する。
+# ファイルの中身は G-05.check.py が確かめる。
+#
+# コミット 6df383b: AppExcelKaihiShinsei.IkaiZokuseis の「62 日本臨床内科医会費」の行を空にした（藤沢市医師会では徴収しないという先方回答）。
+#   行はテンプレートに残す。ほかの行の○は変わらない。
+# 期待値の根拠
+#   会員 1 の会費は、日医A①（12000）、県医A①A（21000）、市医A（31001）、内科医会（40400）、日本臨床内科医会（70400）
+#   ○が付く行（D 列。行は 1 始まり）:
+#     新入会 D10・D14・D20・D27、新入会（研修医）D9・D15・D23・D31、変更 D9・D13・D19・D26、変更（高齢用）D16・D24、変更（4条C）D9・D13・D19・D27
+#     日本臨床内科医会費の行は、新入会 44、新入会（研修医）48、変更 43、変更（高齢用）41、変更（4条C）44。この D 列は空
+#   内科医会（40400。会費属性 7）の○は付く（日本臨床内科医会と取り違えていないこと）
+# 自信がない点:
+#   ・ID_Kaihi 1114 は system\Data.mdb を読んで確かめた。マスターには 70400 日本臨床内科医会が入っている（属性 35）
+#   ・sql の INSERT ... SELECT は Jet で通る想定（未検証）
+#db demo
+sql INSERT INTO t_kaiin_kaihi (ID_Kaiin, ID_Kaihi, KaihiShiharai, KaihiTypeIkai, LastUpdate) SELECT 1, ID_Kaihi, 1, 4, Now() FROM t_kaihi WHERE ID_Kaihi = 1114
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin_kaihi AS k INNER JOIN t_kaihi AS h ON k.ID_Kaihi = h.ID_Kaihi WHERE k.ID_Kaiin = 1 AND h.CD_Kaihi = 70400
+expect-sql 35 SELECT h.Kaihi_Zokusei FROM t_kaiin_kaihi AS k INNER JOIN t_kaihi AS h ON k.ID_Kaihi = h.ID_Kaihi WHERE k.ID_Kaiin = 1 AND h.CD_Kaihi = 70400
+login 1 mihon
+wait FormMain2
+click navKaiin
+click btnXlsKaihiShinsei
+wait FormOutExcelKaihiShinsei2
+set iKaiinFrom index:0
+expect-value iKaiinFrom.SelectedValue 1
+
+# nyukai
+key F11
+filedialog out\nyukai.xls
+msgbox OK Excelの出力が完了しました
+wait FormOutExcelKaihiShinsei2
+expect-file out\nyukai.xls exists
+
+# kenshui
+set rdoNyukaiKenshui checked:true
+expect-value rdoNyukaiKenshui.Checked true
+key F11
+filedialog out\kenshui.xls
+msgbox OK Excelの出力が完了しました
+wait FormOutExcelKaihiShinsei2
+expect-file out\kenshui.xls exists
+
+# henko
+set rdoHenko checked:true
+expect-value rdoHenko.Checked true
+key F11
+filedialog out\henko.xls
+msgbox OK Excelの出力が完了しました
+wait FormOutExcelKaihiShinsei2
+expect-file out\henko.xls exists
+
+# korei
+set rdoHenkoKorei checked:true
+expect-value rdoHenkoKorei.Checked true
+key F11
+filedialog out\korei.xls
+msgbox OK Excelの出力が完了しました
+wait FormOutExcelKaihiShinsei2
+expect-file out\korei.xls exists
+
+# henko4joc
+set rdoHenko4joC checked:true
+expect-value rdoHenko4joC.Checked true
+key F11
+filedialog out\henko4joc.xls
+msgbox OK Excelの出力が完了しました
+wait FormOutExcelKaihiShinsei2
+expect-file out\henko4joc.xls exists
+
+key F12
+wait FormMain2

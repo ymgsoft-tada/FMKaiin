@@ -1,0 +1,83 @@
+# G-02c1 年間会費徴収書類（予定通知書。xls）: 2026 年分を、会員 1・4・5・7 の 4 人で出力する
+#
+# ファイルの中身（開けること、宛先・コード・年・発行日、会費ごとの月額と合計、期間外の月が空欄、調整額、扱銀行、数式、印刷範囲）は G-02c1.check.py が確かめる。
+# 仕様は CC/調査/Excel出力.md の「年間会費徴収書類」（2026/11/24 の変更を含む）。コードは FMKaiin/AppExcelNenkanChoshu.cs。
+#
+# 架空データの手当て（sql）
+#   会員 1: 県医A①A を口座②にする（会員 1 に口座②の銀行情報を、口座①と同じ銀行・支店で、口座番号 2000001 として足す）
+#           調整額: 2026/03 の日医A①（ID 1）+1,500 円（現金）、2026/05 の会費未納分（ID 210。会費設定にない会費）3,000 円（口座①）、2025/12 の日医A① +999 円（2026 年ではないので無視される）
+#   会員 4: 入会日 2026/06/15（6 月から在籍）。文書送付先を自宅にする（Kaiin_BunshoSofusaki = False）。住所 2 = 見本ビル401
+#   会員 5: 退会日 2026/09/10（在籍区分は在籍のまま。在籍区分は判定に使わないので、9 月まで在籍）
+#   会員 7: そのまま（支払方法は現金）
+# 期待値の根拠（月額は system\Data.mdb の t_kaihi。日医A①は 10,500、県医A①Aは 8,650、市医A・Bは 4,500、内科医会は 2,000。1～12 月とも同じ）
+#   会員 1（入会 1998/04/01、退会日なし → 2026 年は 12 か月とも期間中）
+#     日医A①: 1～12 月 10,500、ただし 3 月は調整 +1,500 で 12,000。合計 127,500。扱銀行 1
+#     県医A①A: 8,650 × 12 = 103,800。扱銀行 2。市医A: 4,500 × 12 = 54,000。扱銀行 1。内科医会: 2,000 × 12 = 24,000。扱銀行 1
+#     会費未納分（調整額だけの行）: 5 月 3,000、ほかの月は 0。合計 3,000。扱銀行 1（調整額側の支払方法）
+#     月の合計: 25,650 が基本。3 月 27,150、5 月 28,650。年間 = 307,800 + 1,500 + 3,000 = 312,300
+#     宛先: 文書送付先が医療機関（デモは True）→ 医療機関 1 の郵便番号・住所。氏名は「見本　太郎　様」
+#     扱銀行: A37 = 口座 1、A38 = 口座 2（どちらも 横浜銀行 藤沢 普通。口座番号 1000001 と 2000001）
+#   会員 4（6～12 月が期間中）: 日医 10,500、県医 8,650、市医B 4,500、内科 2,000 を 7 か月。年間 179,550（25,650 × 7）。1～5 月は空欄（合計行も空欄）
+#     宛先: 文書送付先が自宅 → 自宅の郵便番号 251-0000・住所 藤沢市見本町4-4-4・住所 2 見本ビル401。1 行目は医療機関名（サンプル総合病院）
+#   会員 5（1～9 月が期間中）: 日医 10,500、県医 8,650、市医B 4,500 を 9 か月 = 212,850。10～12 月は空欄
+#   会員 7（現金。入会 2018/04/01）: 日医・県医・市医B・内科 = 25,650 × 12 = 307,800。扱銀行は空欄、銀行情報の行も出ない
+#   発行日: 実行した日（M6）
+# 自信がない点:
+#   ・口座②の銀行情報の列名（Kaiin_BankCode2 など）は、AppExcelNenkanChoshu.getKoza のコードから取った
+#   ・銀行名・支店名は、「横浜銀行」「藤沢…」で始まる形で見る（支店名の末尾の「支店」の有無はコード次第）
+#   ・調整額 INSERT の ID_Auto は自動採番の想定
+#db demo
+sql UPDATE t_kaiin_kaihi SET KaihiShiharai = 2 WHERE ID_Kaiin = 1 AND ID_Kaihi = 18
+sql UPDATE t_kaiin SET Kaiin_BankCode2 = Kaiin_BankCode1, Kaiin_BankShitenCode2 = Kaiin_BankShitenCode1, Kaiin_BankKozaType2 = 1, Kaiin_BankKozaNo2 = '2000001', Kaiin_BankKozaName2 = Kaiin_BankKozaName1 WHERE ID_Kaiin = 1
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Shiharai, LastUpdate) VALUES (1, 1, #2026/03/01#, 1500, 9, Now())
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Shiharai, LastUpdate) VALUES (1, 210, #2026/05/01#, 3000, 1, Now())
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Shiharai, LastUpdate) VALUES (1, 1, #2025/12/01#, 999, 9, Now())
+sql UPDATE t_kaiin SET Kaiin_DateNyukai = #2026/06/15#, Kaiin_BunshoSofusaki = False, Kaiin_Addr2 = '見本ビル401' WHERE ID_Kaiin = 4
+sql UPDATE t_kaiin SET Kaiin_DateTaikai = #2026/09/10# WHERE ID_Kaiin = 5
+login 1 mihon
+wait FormMain2
+click navKaiin
+click btnXlsNenkanChoshu
+wait FormOutExcelNenkanChoshu2
+set iYear 2026/01/01
+expect-value rdoYotei.Checked true
+capture g02c1-form
+
+# 会員 1
+set iKaiinFrom index:0
+expect-value iKaiinFrom.SelectedValue 1
+key F11
+filedialog out\yotei-m1.xls
+msgbox OK Excelの出力が完了しました
+wait FormOutExcelNenkanChoshu2
+expect-file out\yotei-m1.xls exists
+
+# 会員 4
+set iKaiinFrom index:3
+expect-value iKaiinFrom.SelectedValue 4
+key F11
+filedialog out\yotei-m4.xls
+msgbox OK Excelの出力が完了しました
+wait FormOutExcelNenkanChoshu2
+expect-file out\yotei-m4.xls exists
+
+# 会員 5
+set iKaiinFrom index:4
+expect-value iKaiinFrom.SelectedValue 5
+key F11
+filedialog out\yotei-m5.xls
+msgbox OK Excelの出力が完了しました
+wait FormOutExcelNenkanChoshu2
+expect-file out\yotei-m5.xls exists
+
+# 会員 7
+set iKaiinFrom index:6
+expect-value iKaiinFrom.SelectedValue 7
+key F11
+filedialog out\yotei-m7.xls
+msgbox OK Excelの出力が完了しました
+wait FormOutExcelNenkanChoshu2
+expect-file out\yotei-m7.xls exists
+
+key F12
+wait FormMain2

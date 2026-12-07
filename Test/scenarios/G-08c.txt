@@ -1,0 +1,139 @@
+# G-08c 年間会費徴収書類（開発用 DB のコピー）: 会員 2 人で、予定通知書と徴収明細書を出力する（行あふれ・金額の集計）
+#
+# 実データなので、期待値は決め打ちにしない。行数・月ごとの金額・合計は SQL の集計（driver.log の show-sql）と比べる（G-08c.check.py。氏名・住所などは出力しない）。
+# 仕様は CC/調査/Excel出力.md の「年間会費徴収書類」。コードは FMKaiin/AppExcelNenkanChoshu.cs。
+#
+# 対象の会員: 会員コードの昇順の 1 番目（会員 A）と 8 番目（会員 B）。1 人ずつしか出力できない画面なので、2 人を代表にする
+# 開発用 DB のコピーに加える手当て（sql。コピーなので実 DB は変わらない）
+#   会員 A・B を、在籍（在籍区分 1・退会日なし）・入会日 1990/04/01 にする（年間 12 か月とも期間中にして、期間の判定を SQL から外す。引落データも作られる）
+#   会員 A に、まだ持っていない会費を 30 件足す（現金。会費種別 4）→ 予定通知書の明細が 23 行を超える（行の追加）。会員 B には 5 件足す
+#   足す会費は、名称があり 1 月の月額が 0 より大きいもの（t_kaihi の ID_Kaihi の小さい順）
+#   足した後に、2026 年 12 月度の引落データを作り直す（E-15 と同じ操作）。会員 A・B の 2026 年 12 月分に、足した会費の行が入る。ほかの月の引落データは、開発用 DB のまま
+# 期待値の SQL
+#   予定通知書（2026 年分。12 か月とも期間中）
+#     行数 = 会員の会費の数（会費マスターにある分）+ 会費設定にない会費の調整額の行の数（2026 年の調整額）
+#     月ごとの金額 = その月の会費の月額（t_kaihi の月別の列）の合計 + その月の調整額の合計。年間 = 12 か月の和。合計行は 12 + max(23, 行数) 行目、年間金額は 39 + 追加行数 行目の M 列
+#   徴収明細書（2026 年分）: 引落口座ごとに 1 シート（シート名「会員コード_口座番号」、現金は「会員コード_現金」）。シートごとの行数 = その口座の 2026 年の引落データの会費の種類の数、合計 = その口座の 2026 年の引落データの金額の和
+#     合計行は 16 + max(23, 行数) 行目、年間金額は 43 + 追加行数 行目の L 列
+# 自信がない点:
+#   ・INSERT ... SELECT TOP … と UPDATE の WHERE の入れ子の副問い合わせ（同じ表を引く）は Jet で通る想定（未検証）
+#   ・引落データの作り直しの確認が 2 回（Yes、Yes）の想定（E-15 と同じ。2026 年 12 月度が開発用 DB に既にある前提）
+#   ・足した現金の会費に、引落データが作られる想定（E-14 で、現金の会員の行が作られることは確かめてある）
+#   ・開発用 DB に会員が 8 人以上いる想定
+#db copy
+#timeout 600
+sql UPDATE t_kaiin SET Kaiin_TypeZaiseki = 1, Kaiin_DateTaikai = NULL, Kaiin_DateNyukai = #1990/04/01# WHERE ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM t_kaiin ORDER BY CD_Kaiin)
+sql UPDATE t_kaiin SET Kaiin_TypeZaiseki = 1, Kaiin_DateTaikai = NULL, Kaiin_DateNyukai = #1990/04/01# WHERE ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM (SELECT TOP 8 ID_Kaiin, CD_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) ORDER BY CD_Kaiin DESC)
+sql INSERT INTO t_kaiin_kaihi (ID_Kaiin, ID_Kaihi, KaihiShiharai, KaihiTypeIkai, LastUpdate) SELECT TOP 30 (SELECT TOP 1 ID_Kaiin FROM t_kaiin ORDER BY CD_Kaiin), h.ID_Kaihi, 9, 4, Now() FROM t_kaihi AS h WHERE h.Kaihi_Name IS NOT NULL AND h.Kaihi_GetsugakuCost1 > 0 AND h.ID_Kaihi NOT IN (SELECT ID_Kaihi FROM t_kaiin_kaihi WHERE ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM t_kaiin ORDER BY CD_Kaiin)) ORDER BY h.ID_Kaihi
+sql INSERT INTO t_kaiin_kaihi (ID_Kaiin, ID_Kaihi, KaihiShiharai, KaihiTypeIkai, LastUpdate) SELECT TOP 5 (SELECT TOP 1 ID_Kaiin FROM (SELECT TOP 8 ID_Kaiin, CD_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) ORDER BY CD_Kaiin DESC), h.ID_Kaihi, 9, 4, Now() FROM t_kaihi AS h WHERE h.Kaihi_Name IS NOT NULL AND h.Kaihi_GetsugakuCost1 > 0 AND h.ID_Kaihi NOT IN (SELECT ID_Kaihi FROM t_kaiin_kaihi WHERE ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM (SELECT TOP 8 ID_Kaiin, CD_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) ORDER BY CD_Kaiin DESC)) ORDER BY h.ID_Kaihi
+login 0 adm
+wait FormMain2
+click navHikiotoshi
+click btnHikiotoshi
+wait FormHikiotoshi2
+set iDateYM 2026/12/01
+wait FormHikiotoshi2
+key F5
+msgbox Yes
+msgbox Yes
+msgbox OK 引落データを作成しました
+wait FormHikiotoshi2
+key F12
+wait FormMain2
+
+click navKaiin
+click btnXlsNenkanChoshu
+wait FormOutExcelNenkanChoshu2
+set iYear 2026/01/01
+show-sql SELECT COUNT(*) FROM t_kaiin
+
+# ======== 会員 A（会員コード昇順の 1 番目）========
+set iKaiinFrom index:0
+expect-value-sql iKaiinFrom.SelectedValue SELECT ID_Kaiin FROM t_kaiin WHERE ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM t_kaiin ORDER BY CD_Kaiin)
+show-sql SELECT COUNT(*) FROM t_kaiin_kaihi AS k INNER JOIN t_kaihi AS h ON k.ID_Kaihi = h.ID_Kaihi WHERE k.ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM t_kaiin ORDER BY CD_Kaiin)
+show-sql SELECT COUNT(*) FROM (SELECT DISTINCT ID_Kaihi FROM t_kaiin_chosei WHERE ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) AND KCS_DateYM >= #2026/01/01# AND KCS_DateYM <= #2026/12/01# AND ID_Kaihi NOT IN (SELECT ID_Kaihi FROM t_kaiin_kaihi WHERE ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM t_kaiin ORDER BY CD_Kaiin)))
+show-sql SELECT SUM(v) FROM (SELECT SUM(h.Kaihi_GetsugakuCost1) AS v FROM t_kaiin_kaihi AS k INNER JOIN t_kaihi AS h ON k.ID_Kaihi = h.ID_Kaihi WHERE k.ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) UNION ALL SELECT SUM(KCS_Cost) AS v FROM t_kaiin_chosei WHERE ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) AND KCS_DateYM = #2026/01/01#)
+show-sql SELECT SUM(v) FROM (SELECT SUM(h.Kaihi_GetsugakuCost2) AS v FROM t_kaiin_kaihi AS k INNER JOIN t_kaihi AS h ON k.ID_Kaihi = h.ID_Kaihi WHERE k.ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) UNION ALL SELECT SUM(KCS_Cost) AS v FROM t_kaiin_chosei WHERE ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) AND KCS_DateYM = #2026/02/01#)
+show-sql SELECT SUM(v) FROM (SELECT SUM(h.Kaihi_GetsugakuCost3) AS v FROM t_kaiin_kaihi AS k INNER JOIN t_kaihi AS h ON k.ID_Kaihi = h.ID_Kaihi WHERE k.ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) UNION ALL SELECT SUM(KCS_Cost) AS v FROM t_kaiin_chosei WHERE ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) AND KCS_DateYM = #2026/03/01#)
+show-sql SELECT SUM(v) FROM (SELECT SUM(h.Kaihi_GetsugakuCost4) AS v FROM t_kaiin_kaihi AS k INNER JOIN t_kaihi AS h ON k.ID_Kaihi = h.ID_Kaihi WHERE k.ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) UNION ALL SELECT SUM(KCS_Cost) AS v FROM t_kaiin_chosei WHERE ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) AND KCS_DateYM = #2026/04/01#)
+show-sql SELECT SUM(v) FROM (SELECT SUM(h.Kaihi_GetsugakuCost5) AS v FROM t_kaiin_kaihi AS k INNER JOIN t_kaihi AS h ON k.ID_Kaihi = h.ID_Kaihi WHERE k.ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) UNION ALL SELECT SUM(KCS_Cost) AS v FROM t_kaiin_chosei WHERE ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) AND KCS_DateYM = #2026/05/01#)
+show-sql SELECT SUM(v) FROM (SELECT SUM(h.Kaihi_GetsugakuCost6) AS v FROM t_kaiin_kaihi AS k INNER JOIN t_kaihi AS h ON k.ID_Kaihi = h.ID_Kaihi WHERE k.ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) UNION ALL SELECT SUM(KCS_Cost) AS v FROM t_kaiin_chosei WHERE ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) AND KCS_DateYM = #2026/06/01#)
+show-sql SELECT SUM(v) FROM (SELECT SUM(h.Kaihi_GetsugakuCost7) AS v FROM t_kaiin_kaihi AS k INNER JOIN t_kaihi AS h ON k.ID_Kaihi = h.ID_Kaihi WHERE k.ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) UNION ALL SELECT SUM(KCS_Cost) AS v FROM t_kaiin_chosei WHERE ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) AND KCS_DateYM = #2026/07/01#)
+show-sql SELECT SUM(v) FROM (SELECT SUM(h.Kaihi_GetsugakuCost8) AS v FROM t_kaiin_kaihi AS k INNER JOIN t_kaihi AS h ON k.ID_Kaihi = h.ID_Kaihi WHERE k.ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) UNION ALL SELECT SUM(KCS_Cost) AS v FROM t_kaiin_chosei WHERE ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) AND KCS_DateYM = #2026/08/01#)
+show-sql SELECT SUM(v) FROM (SELECT SUM(h.Kaihi_GetsugakuCost9) AS v FROM t_kaiin_kaihi AS k INNER JOIN t_kaihi AS h ON k.ID_Kaihi = h.ID_Kaihi WHERE k.ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) UNION ALL SELECT SUM(KCS_Cost) AS v FROM t_kaiin_chosei WHERE ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) AND KCS_DateYM = #2026/09/01#)
+show-sql SELECT SUM(v) FROM (SELECT SUM(h.Kaihi_GetsugakuCost10) AS v FROM t_kaiin_kaihi AS k INNER JOIN t_kaihi AS h ON k.ID_Kaihi = h.ID_Kaihi WHERE k.ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) UNION ALL SELECT SUM(KCS_Cost) AS v FROM t_kaiin_chosei WHERE ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) AND KCS_DateYM = #2026/10/01#)
+show-sql SELECT SUM(v) FROM (SELECT SUM(h.Kaihi_GetsugakuCost11) AS v FROM t_kaiin_kaihi AS k INNER JOIN t_kaihi AS h ON k.ID_Kaihi = h.ID_Kaihi WHERE k.ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) UNION ALL SELECT SUM(KCS_Cost) AS v FROM t_kaiin_chosei WHERE ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) AND KCS_DateYM = #2026/11/01#)
+show-sql SELECT SUM(v) FROM (SELECT SUM(h.Kaihi_GetsugakuCost12) AS v FROM t_kaiin_kaihi AS k INNER JOIN t_kaihi AS h ON k.ID_Kaihi = h.ID_Kaihi WHERE k.ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) UNION ALL SELECT SUM(KCS_Cost) AS v FROM t_kaiin_chosei WHERE ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) AND KCS_DateYM = #2026/12/01#)
+show-sql SELECT COUNT(*) FROM (SELECT DISTINCT ID_Kaihi FROM t_hikiotoshi WHERE ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) AND Hiki_DateYM >= #2026/01/01# AND Hiki_DateYM < #2027/01/01# AND Hiki_Shiharai = 1)
+show-sql SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) AND Hiki_DateYM >= #2026/01/01# AND Hiki_DateYM < #2027/01/01# AND Hiki_Shiharai = 1
+show-sql SELECT COUNT(*) FROM (SELECT DISTINCT ID_Kaihi FROM t_hikiotoshi WHERE ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) AND Hiki_DateYM >= #2026/01/01# AND Hiki_DateYM < #2027/01/01# AND Hiki_Shiharai = 2)
+show-sql SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) AND Hiki_DateYM >= #2026/01/01# AND Hiki_DateYM < #2027/01/01# AND Hiki_Shiharai = 2
+show-sql SELECT COUNT(*) FROM (SELECT DISTINCT ID_Kaihi FROM t_hikiotoshi WHERE ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) AND Hiki_DateYM >= #2026/01/01# AND Hiki_DateYM < #2027/01/01# AND Hiki_Shiharai = 3)
+show-sql SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) AND Hiki_DateYM >= #2026/01/01# AND Hiki_DateYM < #2027/01/01# AND Hiki_Shiharai = 3
+show-sql SELECT COUNT(*) FROM (SELECT DISTINCT ID_Kaihi FROM t_hikiotoshi WHERE ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) AND Hiki_DateYM >= #2026/01/01# AND Hiki_DateYM < #2027/01/01# AND Hiki_Shiharai = 9)
+show-sql SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) AND Hiki_DateYM >= #2026/01/01# AND Hiki_DateYM < #2027/01/01# AND Hiki_Shiharai = 9
+
+# 予定通知書
+set rdoYotei checked:true
+expect-value rdoYotei.Checked true
+key F11
+filedialog out\c-yotei-A.xls
+msgbox OK Excelの出力が完了しました
+wait FormOutExcelNenkanChoshu2
+expect-file out\c-yotei-A.xls exists
+
+# 徴収明細書
+set rdoJisseki checked:true
+expect-value rdoJisseki.Checked true
+key F11
+filedialog out\c-meisai-A.xls
+msgbox OK Excelの出力が完了しました
+wait FormOutExcelNenkanChoshu2
+expect-file out\c-meisai-A.xls exists
+
+# ======== 会員 B（会員コード昇順の 8 番目）========
+set iKaiinFrom index:7
+expect-value-sql iKaiinFrom.SelectedValue SELECT ID_Kaiin FROM t_kaiin WHERE ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM (SELECT TOP 8 ID_Kaiin, CD_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) ORDER BY CD_Kaiin DESC)
+show-sql SELECT COUNT(*) FROM t_kaiin_kaihi AS k INNER JOIN t_kaihi AS h ON k.ID_Kaihi = h.ID_Kaihi WHERE k.ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM (SELECT TOP 8 ID_Kaiin, CD_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) ORDER BY CD_Kaiin DESC)
+show-sql SELECT COUNT(*) FROM (SELECT DISTINCT ID_Kaihi FROM t_kaiin_chosei WHERE ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM (SELECT TOP 8 ID_Kaiin, CD_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) ORDER BY CD_Kaiin DESC) AND KCS_DateYM >= #2026/01/01# AND KCS_DateYM <= #2026/12/01# AND ID_Kaihi NOT IN (SELECT ID_Kaihi FROM t_kaiin_kaihi WHERE ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM (SELECT TOP 8 ID_Kaiin, CD_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) ORDER BY CD_Kaiin DESC)))
+show-sql SELECT SUM(v) FROM (SELECT SUM(h.Kaihi_GetsugakuCost1) AS v FROM t_kaiin_kaihi AS k INNER JOIN t_kaihi AS h ON k.ID_Kaihi = h.ID_Kaihi WHERE k.ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM (SELECT TOP 8 ID_Kaiin, CD_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) ORDER BY CD_Kaiin DESC) UNION ALL SELECT SUM(KCS_Cost) AS v FROM t_kaiin_chosei WHERE ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM (SELECT TOP 8 ID_Kaiin, CD_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) ORDER BY CD_Kaiin DESC) AND KCS_DateYM = #2026/01/01#)
+show-sql SELECT SUM(v) FROM (SELECT SUM(h.Kaihi_GetsugakuCost2) AS v FROM t_kaiin_kaihi AS k INNER JOIN t_kaihi AS h ON k.ID_Kaihi = h.ID_Kaihi WHERE k.ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM (SELECT TOP 8 ID_Kaiin, CD_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) ORDER BY CD_Kaiin DESC) UNION ALL SELECT SUM(KCS_Cost) AS v FROM t_kaiin_chosei WHERE ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM (SELECT TOP 8 ID_Kaiin, CD_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) ORDER BY CD_Kaiin DESC) AND KCS_DateYM = #2026/02/01#)
+show-sql SELECT SUM(v) FROM (SELECT SUM(h.Kaihi_GetsugakuCost3) AS v FROM t_kaiin_kaihi AS k INNER JOIN t_kaihi AS h ON k.ID_Kaihi = h.ID_Kaihi WHERE k.ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM (SELECT TOP 8 ID_Kaiin, CD_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) ORDER BY CD_Kaiin DESC) UNION ALL SELECT SUM(KCS_Cost) AS v FROM t_kaiin_chosei WHERE ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM (SELECT TOP 8 ID_Kaiin, CD_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) ORDER BY CD_Kaiin DESC) AND KCS_DateYM = #2026/03/01#)
+show-sql SELECT SUM(v) FROM (SELECT SUM(h.Kaihi_GetsugakuCost4) AS v FROM t_kaiin_kaihi AS k INNER JOIN t_kaihi AS h ON k.ID_Kaihi = h.ID_Kaihi WHERE k.ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM (SELECT TOP 8 ID_Kaiin, CD_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) ORDER BY CD_Kaiin DESC) UNION ALL SELECT SUM(KCS_Cost) AS v FROM t_kaiin_chosei WHERE ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM (SELECT TOP 8 ID_Kaiin, CD_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) ORDER BY CD_Kaiin DESC) AND KCS_DateYM = #2026/04/01#)
+show-sql SELECT SUM(v) FROM (SELECT SUM(h.Kaihi_GetsugakuCost5) AS v FROM t_kaiin_kaihi AS k INNER JOIN t_kaihi AS h ON k.ID_Kaihi = h.ID_Kaihi WHERE k.ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM (SELECT TOP 8 ID_Kaiin, CD_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) ORDER BY CD_Kaiin DESC) UNION ALL SELECT SUM(KCS_Cost) AS v FROM t_kaiin_chosei WHERE ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM (SELECT TOP 8 ID_Kaiin, CD_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) ORDER BY CD_Kaiin DESC) AND KCS_DateYM = #2026/05/01#)
+show-sql SELECT SUM(v) FROM (SELECT SUM(h.Kaihi_GetsugakuCost6) AS v FROM t_kaiin_kaihi AS k INNER JOIN t_kaihi AS h ON k.ID_Kaihi = h.ID_Kaihi WHERE k.ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM (SELECT TOP 8 ID_Kaiin, CD_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) ORDER BY CD_Kaiin DESC) UNION ALL SELECT SUM(KCS_Cost) AS v FROM t_kaiin_chosei WHERE ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM (SELECT TOP 8 ID_Kaiin, CD_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) ORDER BY CD_Kaiin DESC) AND KCS_DateYM = #2026/06/01#)
+show-sql SELECT SUM(v) FROM (SELECT SUM(h.Kaihi_GetsugakuCost7) AS v FROM t_kaiin_kaihi AS k INNER JOIN t_kaihi AS h ON k.ID_Kaihi = h.ID_Kaihi WHERE k.ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM (SELECT TOP 8 ID_Kaiin, CD_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) ORDER BY CD_Kaiin DESC) UNION ALL SELECT SUM(KCS_Cost) AS v FROM t_kaiin_chosei WHERE ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM (SELECT TOP 8 ID_Kaiin, CD_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) ORDER BY CD_Kaiin DESC) AND KCS_DateYM = #2026/07/01#)
+show-sql SELECT SUM(v) FROM (SELECT SUM(h.Kaihi_GetsugakuCost8) AS v FROM t_kaiin_kaihi AS k INNER JOIN t_kaihi AS h ON k.ID_Kaihi = h.ID_Kaihi WHERE k.ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM (SELECT TOP 8 ID_Kaiin, CD_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) ORDER BY CD_Kaiin DESC) UNION ALL SELECT SUM(KCS_Cost) AS v FROM t_kaiin_chosei WHERE ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM (SELECT TOP 8 ID_Kaiin, CD_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) ORDER BY CD_Kaiin DESC) AND KCS_DateYM = #2026/08/01#)
+show-sql SELECT SUM(v) FROM (SELECT SUM(h.Kaihi_GetsugakuCost9) AS v FROM t_kaiin_kaihi AS k INNER JOIN t_kaihi AS h ON k.ID_Kaihi = h.ID_Kaihi WHERE k.ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM (SELECT TOP 8 ID_Kaiin, CD_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) ORDER BY CD_Kaiin DESC) UNION ALL SELECT SUM(KCS_Cost) AS v FROM t_kaiin_chosei WHERE ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM (SELECT TOP 8 ID_Kaiin, CD_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) ORDER BY CD_Kaiin DESC) AND KCS_DateYM = #2026/09/01#)
+show-sql SELECT SUM(v) FROM (SELECT SUM(h.Kaihi_GetsugakuCost10) AS v FROM t_kaiin_kaihi AS k INNER JOIN t_kaihi AS h ON k.ID_Kaihi = h.ID_Kaihi WHERE k.ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM (SELECT TOP 8 ID_Kaiin, CD_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) ORDER BY CD_Kaiin DESC) UNION ALL SELECT SUM(KCS_Cost) AS v FROM t_kaiin_chosei WHERE ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM (SELECT TOP 8 ID_Kaiin, CD_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) ORDER BY CD_Kaiin DESC) AND KCS_DateYM = #2026/10/01#)
+show-sql SELECT SUM(v) FROM (SELECT SUM(h.Kaihi_GetsugakuCost11) AS v FROM t_kaiin_kaihi AS k INNER JOIN t_kaihi AS h ON k.ID_Kaihi = h.ID_Kaihi WHERE k.ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM (SELECT TOP 8 ID_Kaiin, CD_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) ORDER BY CD_Kaiin DESC) UNION ALL SELECT SUM(KCS_Cost) AS v FROM t_kaiin_chosei WHERE ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM (SELECT TOP 8 ID_Kaiin, CD_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) ORDER BY CD_Kaiin DESC) AND KCS_DateYM = #2026/11/01#)
+show-sql SELECT SUM(v) FROM (SELECT SUM(h.Kaihi_GetsugakuCost12) AS v FROM t_kaiin_kaihi AS k INNER JOIN t_kaihi AS h ON k.ID_Kaihi = h.ID_Kaihi WHERE k.ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM (SELECT TOP 8 ID_Kaiin, CD_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) ORDER BY CD_Kaiin DESC) UNION ALL SELECT SUM(KCS_Cost) AS v FROM t_kaiin_chosei WHERE ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM (SELECT TOP 8 ID_Kaiin, CD_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) ORDER BY CD_Kaiin DESC) AND KCS_DateYM = #2026/12/01#)
+show-sql SELECT COUNT(*) FROM (SELECT DISTINCT ID_Kaihi FROM t_hikiotoshi WHERE ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM (SELECT TOP 8 ID_Kaiin, CD_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) ORDER BY CD_Kaiin DESC) AND Hiki_DateYM >= #2026/01/01# AND Hiki_DateYM < #2027/01/01# AND Hiki_Shiharai = 1)
+show-sql SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM (SELECT TOP 8 ID_Kaiin, CD_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) ORDER BY CD_Kaiin DESC) AND Hiki_DateYM >= #2026/01/01# AND Hiki_DateYM < #2027/01/01# AND Hiki_Shiharai = 1
+show-sql SELECT COUNT(*) FROM (SELECT DISTINCT ID_Kaihi FROM t_hikiotoshi WHERE ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM (SELECT TOP 8 ID_Kaiin, CD_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) ORDER BY CD_Kaiin DESC) AND Hiki_DateYM >= #2026/01/01# AND Hiki_DateYM < #2027/01/01# AND Hiki_Shiharai = 2)
+show-sql SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM (SELECT TOP 8 ID_Kaiin, CD_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) ORDER BY CD_Kaiin DESC) AND Hiki_DateYM >= #2026/01/01# AND Hiki_DateYM < #2027/01/01# AND Hiki_Shiharai = 2
+show-sql SELECT COUNT(*) FROM (SELECT DISTINCT ID_Kaihi FROM t_hikiotoshi WHERE ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM (SELECT TOP 8 ID_Kaiin, CD_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) ORDER BY CD_Kaiin DESC) AND Hiki_DateYM >= #2026/01/01# AND Hiki_DateYM < #2027/01/01# AND Hiki_Shiharai = 3)
+show-sql SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM (SELECT TOP 8 ID_Kaiin, CD_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) ORDER BY CD_Kaiin DESC) AND Hiki_DateYM >= #2026/01/01# AND Hiki_DateYM < #2027/01/01# AND Hiki_Shiharai = 3
+show-sql SELECT COUNT(*) FROM (SELECT DISTINCT ID_Kaihi FROM t_hikiotoshi WHERE ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM (SELECT TOP 8 ID_Kaiin, CD_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) ORDER BY CD_Kaiin DESC) AND Hiki_DateYM >= #2026/01/01# AND Hiki_DateYM < #2027/01/01# AND Hiki_Shiharai = 9)
+show-sql SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM (SELECT TOP 8 ID_Kaiin, CD_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) ORDER BY CD_Kaiin DESC) AND Hiki_DateYM >= #2026/01/01# AND Hiki_DateYM < #2027/01/01# AND Hiki_Shiharai = 9
+
+# 予定通知書
+set rdoYotei checked:true
+expect-value rdoYotei.Checked true
+key F11
+filedialog out\c-yotei-B.xls
+msgbox OK Excelの出力が完了しました
+wait FormOutExcelNenkanChoshu2
+expect-file out\c-yotei-B.xls exists
+
+# 徴収明細書
+set rdoJisseki checked:true
+expect-value rdoJisseki.Checked true
+key F11
+filedialog out\c-meisai-B.xls
+msgbox OK Excelの出力が完了しました
+wait FormOutExcelNenkanChoshu2
+expect-file out\c-meisai-B.xls exists
+
+key F12
+wait FormMain2

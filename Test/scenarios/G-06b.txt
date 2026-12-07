@@ -1,0 +1,81 @@
+# G-06b 市民病院会費請求: 対象 0 件、年度・期の境界（12 月・1～3 月は翌年、3 月・4 月）、保存のキャンセル
+#
+# ファイルの中身（年度・見出しの月、どの会員が載るか、金額と '-'）は G-06b.check.py が確かめる。
+# 仕様は CC/調査/Excel出力.md の「市民病院会費請求」（年度は 4 月始まり。Ⅰ期=4～7 月、Ⅱ期=8～11 月、Ⅲ期=12～3 月で、1～3 月は翌年）。
+#   0 件のときは AppExcelShiminByoinKaihi.writeBook が NotFoundData を返し、画面が「対象となるデータがありません。」（NotFoundDataExport。OK だけ）を出す。保存のダイアログは出ない
+#
+# 架空データの手当て（sql）
+#   医療機関 2（会員 3・4・5 が所属）を組コード 11（市民病院）にする。会員 3・4・5 の会費の支払方法を現金にする（県医 8,650 円/月）
+#   会員 3: 退会、退会日 2027/03/31（2026 年度の最終日。3 月は退会月なので在籍）
+#   会員 4: 入会日 2027/04/01（2027 年度の初日。4 月は入会月なので在籍。2026 年度には在籍していない）
+#   会員 5: 退会、退会日 2026/12/31（12 月は退会月なので在籍、1 月は在籍していない）
+# 期待値の根拠（県医。行は会員コード順）
+#   1. 1980 年度Ⅰ期: 市民病院の会員（3・4・5）のうち、最も早い入会日が会員 3 の 1990/06/01 なので、1980 年度に在籍する会員はいない → 0 件。メッセージが出て、保存のダイアログは出ない
+#   2. 2026 年度Ⅲ期（2026/12・2027/01・2027/02・2027/03）: 会員 3 は 4 か月とも 8,650（退会日 3/31 は、3 月に在籍）。会員 4 は 3 月末までに入会していないので載らない
+#      会員 5 は 12 月 8,650、1～3 月は '-'。見出しは「12月」「1月」「2月」「3月」「Ⅲ期計」。期計 3 = 34,600、5 = 8,650。合計 43,250（12 月 17,300、1・2・3 月 8,650 ずつ）
+#   3. 2027 年度Ⅰ期（2027/04～07）: 会員 4 だけ。4～7 月 8,650（入会日 4/1 は、4 月に在籍）。会員 3 は退会日が 3/31 なので 4 月に在籍していない、会員 5 も同じ。期計 34,600
+#   4. 2026 年度Ⅱ期（2026/08～11）: 会員 3・5 が 4 か月とも 8,650（会員 5 は退会日 12/31 まで在籍）。会員 4 は入会前。期計 34,600 ずつ、合計 69,200
+#   5. 2026 年度Ⅰ期で保存のキャンセル: ファイルができず、メッセージも出ない
+# 自信がない点:
+#   ・年度の入力欄（iYear、SDateBox）に 1980/04/01 が入る想定（最小の日付の制限があれば、NG になる）
+#   ・0 件のメッセージは、保存のダイアログより前に出る想定（AppExcel.Execute は、writeBook が Success でなければ保存先を尋ねない）
+#db demo
+sql UPDATE t_iryokikan SET IRK_KumiCode = 11 WHERE ID_Iryokikan = 2
+sql UPDATE t_kaiin_kaihi SET KaihiShiharai = 9 WHERE ID_Kaiin IN (3, 4, 5)
+sql UPDATE t_kaiin SET Kaiin_TypeZaiseki = 3, Kaiin_DateTaikai = #2027/03/31# WHERE ID_Kaiin = 3
+sql UPDATE t_kaiin SET Kaiin_DateNyukai = #2027/04/01# WHERE ID_Kaiin = 4
+sql UPDATE t_kaiin SET Kaiin_TypeZaiseki = 3, Kaiin_DateTaikai = #2026/12/31# WHERE ID_Kaiin = 5
+login 1 mihon
+wait FormMain2
+click navKaiin
+click btnXlsShiminByoin
+wait FormOutExcelShimingyoinKaihi2
+expect-value rdoKen.Checked true
+
+# 1. 0 件
+set iYear 1980/04/01
+set iPeriod index:0
+key F11
+msgbox OK 対象となるデータがありません
+wait FormOutExcelShimingyoinKaihi2
+
+# 2. 2026 年度Ⅲ期
+set iYear 2026/04/01
+set iPeriod index:2
+expect-value iPeriod.SelectedValue 3
+key F11
+filedialog out\p3-2026.xls
+msgbox OK Excelの出力が完了しました
+wait FormOutExcelShimingyoinKaihi2
+expect-file out\p3-2026.xls exists
+
+# 3. 2027 年度Ⅰ期
+set iYear 2027/04/01
+set iPeriod index:0
+expect-value iPeriod.SelectedValue 1
+key F11
+filedialog out\p1-2027.xls
+msgbox OK Excelの出力が完了しました
+wait FormOutExcelShimingyoinKaihi2
+expect-file out\p1-2027.xls exists
+
+# 4. 2026 年度Ⅱ期
+set iYear 2026/04/01
+set iPeriod index:1
+expect-value iPeriod.SelectedValue 2
+key F11
+filedialog out\p2-2026.xls
+msgbox OK Excelの出力が完了しました
+wait FormOutExcelShimingyoinKaihi2
+expect-file out\p2-2026.xls exists
+
+# 5. 保存のキャンセル（2026 年度Ⅰ期。会員 3・5 が載る）
+set iPeriod index:0
+key F11
+filedialog cancel
+sleep 1500
+wait FormOutExcelShimingyoinKaihi2
+expect-file out\cancel.xls missing
+
+key F12
+wait FormMain2

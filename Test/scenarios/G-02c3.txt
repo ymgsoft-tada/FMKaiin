@@ -1,0 +1,64 @@
+# G-02c3 年間会費徴収書類: 会員の会費が 25 件（テンプレートの明細は 23 行）のときの行の追加（予定通知書・徴収明細書）
+#
+# 会員 2（10002 見本　花子）に、会費 22 件を sql で足す（日医A①・県医A①A・市医B の 3 件と合わせて 25 件）。ID_Kaihi は system\Data.mdb の t_kaihi を読んで決めた。
+#   1020 学校医部会 400、1022 産業医部会 1,000、1023 女性医部会 500、1025 内科医会 2,000、1026 内科医会（勤務医）800、1027 小児科医会 1,000、
+#   1028 小児科医会（公的医療機関医師）500、1029 臨床外科医会 1,000、1030 脳神経外科医会 1,000、1031 整形外科医会 1,000、1032 産婦人科医会 1,000、
+#   1033 皮膚科医会 500、1034 眼科医会 500、1035 耳鼻科医会 1,000、1036 泌尿器科医会 1,000、1037 消化器病医会 1,000、1038 健康スポーツ医部会 500、
+#   1039 呼吸器・循環器研究会 300、1042 第1グループ会（旧）2,000、1043 第1グループ会 2,000、1046 第2グループ会 1,000、1047 第2グループ会（院長）3,000
+#   （月額の合計 23,000 円。1～12 月とも同じ）。支払方法は口座①
+# 期待値の根拠
+#   月の合計 = 日医A① 10,500 + 県医A①A 8,650 + 市医B 4,500 + 23,000 = 46,650。会員 2 は 2006/10/01 入会なので、2026 年は 12 か月とも期間中
+#   予定通知書: 25 行（12～36 行目）。合計行は 37 行目（テンプレートの 35 行目から 2 行下へずれる）。月の合計 46,650 × 12 = 559,800。年間徴収予定金額は M41
+#     扱銀行の行は A39（テンプレートの 37 行目から 2 行下へ）。印刷範囲は $A$1:$O$50（テンプレートの $A$1:$O$48 に 2 行足した）
+#   徴収明細書（2026 年 12 月度の引落データから）: シート「10002_1」。25 行（16～40 行目）、合計行は 41 行目。12 月だけ金額があり、1～11 月は 0
+#     月の合計: 1～11 月は 0、12 月は 46,650。N 列の合計 46,650。年間金額は L45。印刷範囲は $A$1:$N$54（テンプレートの $A$1:$N$52 に 2 行足した）
+#   どちらも、明細が合計行・年間金額・銀行情報の行を上書きしていないこと、行の数式が行の追加後の範囲（N12:N36、N16:N40）に書き直されていることを確かめる
+# 自信がない点:
+#   ・引落データの作成が、特殊な会費（グループ会の重複、勤務医用など）も 1 行ずつ作る想定（会員の会費の設定どおり）
+#   ・印刷範囲の広がり方（C1Excel の行の挿入で広がる想定。Excel出力.md では 1 枚目のシートは自動で広がる）
+#   ・sql の INSERT ... SELECT は Jet で通る想定（未検証）
+#db demo
+sql INSERT INTO t_kaiin_kaihi (ID_Kaiin, ID_Kaihi, KaihiShiharai, KaihiTypeIkai, LastUpdate) SELECT 2, ID_Kaihi, 1, 4, Now() FROM t_kaihi WHERE ID_Kaihi IN (1020, 1022, 1023, 1025, 1026, 1027, 1028, 1029, 1030, 1031, 1032, 1033, 1034, 1035, 1036, 1037, 1038, 1039, 1042, 1043, 1046, 1047)
+expect-sql 25 SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = 2
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+click btnHikiotoshi
+wait FormHikiotoshi2
+set iDateYM 2026/12/01
+wait FormHikiotoshi2
+key F5
+msgbox Yes 引落データを作成します
+msgbox OK 引落データを作成しました
+wait FormHikiotoshi2
+expect-sql 25 SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaiin = 2
+expect-sql 46650 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE ID_Kaiin = 2
+key F12
+wait FormMain2
+
+click navKaiin
+click btnXlsNenkanChoshu
+wait FormOutExcelNenkanChoshu2
+set iYear 2026/01/01
+set iKaiinFrom index:1
+expect-value iKaiinFrom.SelectedValue 2
+
+# 予定通知書
+expect-value rdoYotei.Checked true
+key F11
+filedialog out\yotei-m2.xls
+msgbox OK Excelの出力が完了しました
+wait FormOutExcelNenkanChoshu2
+expect-file out\yotei-m2.xls exists
+
+# 徴収明細書
+set rdoJisseki checked:true
+expect-value rdoJisseki.Checked true
+key F11
+filedialog out\meisai-m2.xls
+msgbox OK Excelの出力が完了しました
+wait FormOutExcelNenkanChoshu2
+expect-file out\meisai-m2.xls exists
+
+key F12
+wait FormMain2

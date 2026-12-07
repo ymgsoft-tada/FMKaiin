@@ -1,0 +1,69 @@
+# G-02b 市民病院会費請求（xls）: 2026 年度Ⅰ期（4～7 月）を、県医・市医の 2 ファイルで出力する
+#
+# ファイルの中身（開けること、年度・見出し、会員の行と月ごとの金額、'-'、合計、数式、印刷範囲、シートが 1 つだけ残ること）は G-02b.check.py が確かめる。
+# 仕様は CC/調査/Excel出力.md の「市民病院会費請求」。コードは FMKaiin/AppExcelShiminByoinKaihi.cs。
+#
+# 架空データの手当て（sql）
+#   市民病院の判定は、所属医療機関の組コードが 11。医療機関 2（サンプル総合病院。会員 3・4・5 が所属）の組を 11（t_kumicd の ID 11 = コード 11）にする
+#   会員 7（医療機関 3）を医療機関 2 へ移す。会員 7 は、もともと支払方法が現金
+#   会員 3・4・5 の会費の支払方法を現金（9）にする（金額は現金の会費だけが対象）
+#   会員 4 の入会日 = 2026/06/15（6 月から在籍。入会月は在籍）
+#   会員 5 = 退会、退会日 2026/05/20（5 月まで在籍。退会月は在籍）
+#   会員 6 を医療機関 2 へ移し、在籍区分を退会・退会日を空にする（退会で退会日が無い会員は、在籍期間を判定できないので対象外）
+#   調整金額: 会員 3 の 4 月に県医会費（ID 18）+1,000 円（現金）と市医A（ID 41）+700 円（現金）。会員 7 の 5 月に県医会費 +5,000 円（支払方法は口座①なので加えない）
+# 期待値の根拠
+#   行は 会員 3・4・5・7 の 4 行（会員コード順。会員 6 は対象外、会員 1・2・8 は市民病院でない）。見出しは「4月」「5月」「6月」「7月」「Ⅰ期計」、A3 は「2026年度」
+#   県医（県医A①A 21000 の月額 8,650 円）
+#     会員 3: 4 月 8,650 + 調整 1,000 = 9,650、5～7 月 8,650 → 期計 35,600
+#     会員 4: 4・5 月は '-'（入会前）、6・7 月 8,650 → 期計 17,300
+#     会員 5: 4・5 月 8,650、6・7 月は '-'（退会後）→ 期計 17,300
+#     会員 7: 8,650 × 4 = 34,600（5 月の調整 5,000 は支払方法が口座①なので加えない）
+#     合計行: 4 月 26,950、5～7 月 25,950 ずつ、期計 104,800
+#   市医（市医A 31001 / 市医B 32001 はどちらも月額 4,500 円。会員 3 は A、会員 4・5・7 は B）
+#     会員 3: 4 月 4,500 + 調整 700 = 5,200、5～7 月 4,500 → 期計 18,700
+#     会員 4: '-'、'-'、4,500、4,500 → 9,000。会員 5: 4,500、4,500、'-'、'-' → 9,000。会員 7: 4,500 × 4 = 18,000
+#     合計行: 4 月 14,200、5～7 月 13,500 ずつ、期計 54,700
+# 自信がない点:
+#   ・印刷範囲は、行の挿入で広がる想定（Excel出力.md「C1Excel で確かめた挙動」）。G-02b.check.py は、合計行まで含まれていることだけを見る
+#   ・期の ComboBox（iPeriod）の初期値はⅠ期、県医のラジオ（rdoKen）が初期値。この前提は expect-value で確かめる
+#   ・調整金額の KCS_DateYM は月の初日で入れた（アプリは月の初日をキーにして読む）。t_kaiin_chosei の ID_Auto は自動採番の想定（INSERT で指定しない）
+#db demo
+sql UPDATE t_iryokikan SET IRK_KumiCode = 11 WHERE ID_Iryokikan = 2
+sql UPDATE t_kaiin SET ID_Iryokikan = 2 WHERE ID_Kaiin = 7
+sql UPDATE t_kaiin SET ID_Iryokikan = 2, Kaiin_TypeZaiseki = 3, Kaiin_DateTaikai = NULL WHERE ID_Kaiin = 6
+sql UPDATE t_kaiin_kaihi SET KaihiShiharai = 9 WHERE ID_Kaiin IN (3, 4, 5, 7)
+sql UPDATE t_kaiin SET Kaiin_DateNyukai = #2026/06/15# WHERE ID_Kaiin = 4
+sql UPDATE t_kaiin SET Kaiin_TypeZaiseki = 3, Kaiin_DateTaikai = #2026/05/20# WHERE ID_Kaiin = 5
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Shiharai, LastUpdate) VALUES (3, 18, #2026/04/01#, 1000, 9, Now())
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Shiharai, LastUpdate) VALUES (3, 41, #2026/04/01#, 700, 9, Now())
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Shiharai, LastUpdate) VALUES (7, 18, #2026/05/01#, 5000, 1, Now())
+expect-sql 1 SELECT COUNT(*) FROM t_iryokikan WHERE IRK_KumiCode = 11
+login 1 mihon
+wait FormMain2
+click navKaiin
+click btnXlsShiminByoin
+wait FormOutExcelShimingyoinKaihi2
+set iYear 2026/04/01
+set iPeriod index:0
+expect-value iPeriod.SelectedValue 1
+expect-value rdoKen.Checked true
+capture g02b-form
+
+# 県医
+key F11
+filedialog out\keni.xls
+msgbox OK Excelの出力が完了しました
+wait FormOutExcelShimingyoinKaihi2
+expect-file out\keni.xls exists
+
+# 市医
+set rdoShi checked:true
+expect-value rdoShi.Checked true
+key F11
+filedialog out\shii.xls
+msgbox OK Excelの出力が完了しました
+wait FormOutExcelShimingyoinKaihi2
+expect-file out\shii.xls exists
+
+key F12
+wait FormMain2

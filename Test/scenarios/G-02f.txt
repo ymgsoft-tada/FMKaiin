@@ -1,0 +1,66 @@
+# G-02f 会費納付書（xls）: 架空データの 12 月度の引落データを作り、2026 年 12 月分を日医・県医・市医の 3 つ出力する
+#
+# ファイルの中身（開けること、会員区分の行・会費・会員数・金額、月分、処理日、数式、印刷範囲、非表示の行）は G-02f.check.py が確かめる。
+# 仕様は CC/調査/Excel出力.md の「会費納付書」。コードは FMKaiin/AppExcelNofusho.cs。
+#
+# 期待値の根拠（対象は支払方法を問わない。現金の会員 7 も含める。会員 8 は退会で引落データが無い。引落データは 25 行・173,550 円）
+#   日医: 会費 12000「日医A①」10,500 円 × 7 人 = 73,500。行は 1 つ（区分名は先頭の「日医」を除いて全角スペースを付ける＝「　A①」）
+#   県医: 会費 21000「県医A①A」8,650 円 × 7 人 = 60,550。行は 1 つ（「　A①A」）
+#   市医: 会費 31001「市医A」（会員 1・3・6）4,500 × 3 人 = 13,500、会費 32001「市医B」（会員 2・4・5・7）4,500 × 4 人 = 18,000。合計 31,500
+#   （内科医会 8,000 は会費属性が違うので、どの納付書にも出ない。73,500 + 60,550 + 31,500 + 8,000 = 173,550 で引落データの合計と合う）
+#   前月（11 月）の引落データは無いので、前月比（G 列）は空欄
+#   処理日: 12 月分の初期値 2027/01/15
+# 自信がない点:
+#   ・会費の名称・金額は、system\Data.mdb の t_kaihi を読んで確かめた。#db demo が別のテンプレートを使うなら食い違う
+#   ・日医・県医・市医の 3 回の出力を 1 つの画面で続けて行う（画面は出力後も閉じない）。set rdoKeni checked:true で医会が切り替わること
+#db demo
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+click btnHikiotoshi
+wait FormHikiotoshi2
+set iDateYM 2026/12/01
+wait FormHikiotoshi2
+key F5
+msgbox Yes 引落データを作成します
+msgbox OK 引落データを作成しました
+wait FormHikiotoshi2
+expect-value iTotalCost.Value 173550
+# 医会（会費属性 1 日医・2 県医・3 市医）ごとの引落金額の合計（納付書の合計と比べる。G-02f.check.py が読む）
+show-sql SELECT SUM(h.Hiki_Cost) FROM t_hikiotoshi AS h INNER JOIN t_kaihi AS k ON h.ID_Kaihi = k.ID_Kaihi WHERE h.Hiki_DateYM = #2026/12/01# AND k.Kaihi_Zokusei = 1
+show-sql SELECT SUM(h.Hiki_Cost) FROM t_hikiotoshi AS h INNER JOIN t_kaihi AS k ON h.ID_Kaihi = k.ID_Kaihi WHERE h.Hiki_DateYM = #2026/12/01# AND k.Kaihi_Zokusei = 2
+show-sql SELECT SUM(h.Hiki_Cost) FROM t_hikiotoshi AS h INNER JOIN t_kaihi AS k ON h.ID_Kaihi = k.ID_Kaihi WHERE h.Hiki_DateYM = #2026/12/01# AND k.Kaihi_Zokusei = 3
+key F12
+wait FormMain2
+
+click btnXlsNofusho
+wait FormOutExcelNofusho2
+set iDateYM 2026/12/01
+wait FormOutExcelNofusho2
+expect-value iDate.Value 2027/01/15
+# 医会の初期値は日医
+expect-value rdoNichii.Checked true
+capture g02f-form
+key F11
+filedialog out\nichii.xls
+msgbox OK 出力が完了しました
+wait FormOutExcelNofusho2
+expect-file out\nichii.xls exists
+
+set rdoKeni checked:true
+expect-value rdoNichii.Checked false
+key F11
+filedialog out\keni.xls
+msgbox OK 出力が完了しました
+wait FormOutExcelNofusho2
+expect-file out\keni.xls exists
+
+set rdoShii checked:true
+key F11
+filedialog out\shii.xls
+msgbox OK 出力が完了しました
+wait FormOutExcelNofusho2
+expect-file out\shii.xls exists
+
+key F12
+wait FormMain2

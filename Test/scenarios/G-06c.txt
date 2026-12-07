@@ -1,0 +1,125 @@
+# G-06c 年間会費徴収書類: 対象 0 件、年の境界（12 月・1 月）、保存のキャンセル
+#
+# ファイルの中身（どの月が期間中か、金額、空欄と 0）は G-06c.check.py が確かめる。
+# 仕様は CC/調査/Excel出力.md の「年間会費徴収書類」。年は暦年（1～12 月）。入会期間は入会月～退会月（両端を含む）。
+#   0 件のときは AppExcelNenkanChoshu.writeBook が NotFoundData を返し、画面が「対象となるデータがありません。」（NotFoundDataExport。OK だけ）を出す。保存のダイアログは出ない
+#   予定通知書は、対象年に入会期間が無い会員（createYotei が null）。徴収明細書は、対象年の引落データが無い会員（createMeisai が 0 件）
+#
+# 架空データの手当て（sql）
+#   会員 3: 入会日 2027/01/01（2026 年には在籍していない。2027 年は 1 月から在籍）
+#   会員 8（辻堂　修。退会日 2025/03/31 は架空データのまま）。2025 年は 1～3 月が期間中、2026 年は期間なし
+# 引落データ: 会員 1 の 2025 年 12 月度と 2026 年 1 月度を、アプリで作る（年の境界。2025 年の明細書には 12 月だけ、2026 年の明細書には 1 月だけが入る）
+#   各月、会員 1 の引落は 日医A① 10,500・県医A①A 8,650・市医A 4,500・内科医会 2,000（口座①。合計 25,650 円）
+# 期待値の根拠
+#   a. 徴収明細書 会員 1・2027 年: 引落データが無い → 0 件のメッセージ
+#   b. 徴収明細書 会員 1・2026 年: シート「10001_1」。1 月だけ金額（上記 4 行）、2～12 月は期間中で引落データがないので 0。月の合計 1 月 25,650、ほかは 0。年間 25,650
+#   c. 徴収明細書 会員 1・2025 年: 12 月だけ金額、1～11 月は 0。月の合計 12 月 25,650。年間 25,650
+#   d. 予定通知書 会員 3・2026 年: 入会日が 2027/01/01 なので、期間がない → 0 件のメッセージ
+#   e. 予定通知書 会員 3・2027 年: 1～12 月とも期間中（入会月の 1 月から）。日医A①・県医A①A・市医A（会員 3 は会員区分が 1 なので市医A）の 3 行。月 10,500・8,650・4,500、年間 126,000・103,800・54,000。月の合計 23,650、年間 283,800
+#   f. 予定通知書 会員 8・2025 年: 退会日 2025/03/31 なので 1～3 月だけ期間中（退会月は在籍）、4～12 月は空欄。日医未入会（19999）・県医未入会（29999）は金額なしで 0、市医A は 4,500 × 3 か月 = 13,500。月の合計 1～3 月は 4,500。会員 8 は口座が無く支払方法が現金なので、扱銀行は空欄
+#   g. 予定通知書 会員 8・2026 年: 期間なし → 0 件のメッセージ
+#   h. 予定通知書 会員 1・2026 年で保存のキャンセル: ファイルができず、メッセージも出ない
+# 自信がない点:
+#   ・2025 年 12 月度の引落データの作成が、アプリの検査で止まらない想定（過去の月度。会員 8 は退会なので作られない）
+#   ・会員 8 の会費の名称（日医未入会・県医未入会）は Data.mdb の Kaihi_Name から取った
+#   ・年の入力欄（iYear、SDateBox）に 2025/01/01 と 2027/01/01 が入る想定
+#db demo
+sql UPDATE t_kaiin SET Kaiin_DateNyukai = #2027/01/01# WHERE ID_Kaiin = 3
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+click btnHikiotoshi
+wait FormHikiotoshi2
+set iDateYM 2025/12/01
+wait FormHikiotoshi2
+key F5
+msgbox Yes 引落データを作成します
+msgbox OK 引落データを作成しました
+wait FormHikiotoshi2
+set iDateYM 2026/01/01
+wait FormHikiotoshi2
+key F5
+msgbox Yes 引落データを作成します
+msgbox OK 引落データを作成しました
+wait FormHikiotoshi2
+expect-sql 4 SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaiin = 1 AND Hiki_DateYM = #2025/12/01#
+expect-sql 4 SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaiin = 1 AND Hiki_DateYM = #2026/01/01#
+expect-sql 25650 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE ID_Kaiin = 1 AND Hiki_DateYM = #2026/01/01#
+key F12
+wait FormMain2
+
+click navKaiin
+click btnXlsNenkanChoshu
+wait FormOutExcelNenkanChoshu2
+
+# a. 徴収明細書 会員 1・2027 年: 0 件
+set rdoJisseki checked:true
+expect-value rdoJisseki.Checked true
+set iKaiinFrom index:0
+expect-value iKaiinFrom.SelectedValue 1
+set iYear 2027/01/01
+key F11
+msgbox OK 対象となるデータがありません
+wait FormOutExcelNenkanChoshu2
+
+# b. 徴収明細書 会員 1・2026 年（1 月だけ）
+set iYear 2026/01/01
+key F11
+filedialog out\meisai-2026.xls
+msgbox OK Excelの出力が完了しました
+wait FormOutExcelNenkanChoshu2
+expect-file out\meisai-2026.xls exists
+
+# c. 徴収明細書 会員 1・2025 年（12 月だけ）
+set iYear 2025/01/01
+key F11
+filedialog out\meisai-2025.xls
+msgbox OK Excelの出力が完了しました
+wait FormOutExcelNenkanChoshu2
+expect-file out\meisai-2025.xls exists
+
+# d. 予定通知書 会員 3・2026 年: 0 件
+set rdoYotei checked:true
+expect-value rdoYotei.Checked true
+set iKaiinFrom index:2
+expect-value iKaiinFrom.SelectedValue 3
+set iYear 2026/01/01
+key F11
+msgbox OK 対象となるデータがありません
+wait FormOutExcelNenkanChoshu2
+
+# e. 予定通知書 会員 3・2027 年（1 月から）
+set iYear 2027/01/01
+key F11
+filedialog out\yotei-m3-2027.xls
+msgbox OK Excelの出力が完了しました
+wait FormOutExcelNenkanChoshu2
+expect-file out\yotei-m3-2027.xls exists
+
+# f. 予定通知書 会員 8・2025 年（3 月まで）
+set iKaiinFrom index:7
+expect-value iKaiinFrom.SelectedValue 8
+set iYear 2025/01/01
+key F11
+filedialog out\yotei-m8-2025.xls
+msgbox OK Excelの出力が完了しました
+wait FormOutExcelNenkanChoshu2
+expect-file out\yotei-m8-2025.xls exists
+
+# g. 予定通知書 会員 8・2026 年: 0 件
+set iYear 2026/01/01
+key F11
+msgbox OK 対象となるデータがありません
+wait FormOutExcelNenkanChoshu2
+
+# h. 保存のキャンセル（会員 1・2026 年）
+set iKaiinFrom index:0
+expect-value iKaiinFrom.SelectedValue 1
+key F11
+filedialog cancel
+sleep 1500
+wait FormOutExcelNenkanChoshu2
+expect-file out\cancel.xls missing
+
+key F12
+wait FormMain2

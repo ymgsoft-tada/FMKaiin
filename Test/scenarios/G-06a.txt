@@ -1,0 +1,47 @@
+# G-06a 各種医会等申請書: 会員を選ばない・保存のキャンセル・退会した会員の出力
+#
+# 各種医会等申請書は、年度・期間の入力が無く、会員を必ず 1 人選ぶ画面なので、「対象 0 件」と「年度の境界」は起こらない
+#   （AppExcelKaihiShinsei.writeBook が NotFoundData を返すのは kaiin == null のときだけ。画面は会員が未選択ならツール チップを出して止まる）。
+#   このシナリオでは、代わりに次の 3 つを確かめる。
+# 1. 会員を選ばずに F11: 「空欄にする事はできません。」のツール チップが出て、保存のダイアログもメッセージも出ない（expect-tooltip の直後に別の命令が通れば、ダイアログは出ていない）
+# 2. 保存のキャンセル（filedialog cancel）: ファイルができず、メッセージも出ない（AppExcel.Execute が Cancel を返し、画面は何も出さない）
+#    メッセージが後から出ても気づけるよう、sleep の後に wait を書く（予期しないメッセージが出ていれば、wait が本文を付けて NG にする）
+# 3. 退会した会員（会員 8。10008 辻堂　修。退会日 2025/03/31）でも、書類は出る（入会・変更の申請書は会員の在籍に関係なく出す仕様）。
+#    日医・県医は未入会（19999・29999）、市医は市医A（31001）なので、変更の書式で○が付くのは市医A の行（D19）だけのはず（このシナリオでは、ファイルができることまでを確かめる）
+# 自信がない点:
+#   ・expect-tooltip の表示は数秒で消える。F11 の直後に書くので間に合う想定（B-04 と同じ使い方）
+#   ・3 の「退会した会員でも出る」は仕様の記述が無く、コードから読んだ挙動（writeBook は在籍区分を見ない）
+#db demo
+login 1 mihon
+wait FormMain2
+click navKaiin
+click btnXlsKaihiShinsei
+wait FormOutExcelKaihiShinsei2
+
+# 1. 会員を選ばない
+key F11
+expect-tooltip 空欄にする事はできません。
+expect-file out\blank.xls missing
+
+# 2. 保存のキャンセル（会員 1）
+set iKaiinFrom index:0
+expect-value iKaiinFrom.SelectedValue 1
+key F11
+filedialog cancel
+sleep 1500
+wait FormOutExcelKaihiShinsei2
+expect-file out\cancel.xls missing
+
+# 3. 退会した会員（会員 8。コードの昇順の 8 番目）で、変更の書式
+set iKaiinFrom index:7
+expect-value iKaiinFrom.SelectedValue 8
+set rdoHenko checked:true
+expect-value rdoHenko.Checked true
+key F11
+filedialog out\taikai.xls
+msgbox OK Excelの出力が完了しました
+wait FormOutExcelKaihiShinsei2
+expect-file out\taikai.xls exists
+
+key F12
+wait FormMain2

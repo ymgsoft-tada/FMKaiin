@@ -515,7 +515,8 @@ namespace App
 			//¶ 2026/11/16 CC 会員数の合計は会員区分の行だけ（調整金の人数は含めない）
 			if (kubuns.Count > 0)
 			{
-				setCellFormula(sheet, rowTotal, ColCount, $"SUM({getCellName(RowDetail, ColCount)}:{getCellName(RowDetail + kubuns.Count - 1, ColCount)})");
+				//¶ 2026/12/07 CC 区分が1つのときは「C6:C6」ではなく「C6」と書く（Excel で「=SUM(@C6:C6)」と表示されるため）
+				setCellFormula(sheet, rowTotal, ColCount, $"SUM({getRangeName(RowDetail, ColCount, RowDetail + kubuns.Count - 1, ColCount)})");
 			}
 			else
 			{

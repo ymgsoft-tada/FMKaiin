@@ -1,0 +1,133 @@
+# G-08a 各種医会等申請書（開発用 DB のコピー）: 実データの会員 2 人（会員コードの昇順で 1 番目と 41 番目）で、書類タイプ 5 種類をすべて出力する
+#
+# 実データなので、期待値は決め打ちにしない。会員ごと・書類タイプごとに、○の数を SQL の集計（driver.log の show-sql）と比べる（G-08a.check.py。氏名・住所などは出力しない）。
+# 申請書は 1 人 1 枚で、テンプレートの行数が固定なので、行あふれは起きない。確かめるのは「実データの会費の組み合わせでも、書類が出る・○の数が会費の設定と合う」こと。
+#
+# 期待値の SQL（○の数 = 基本会費の○ + 各医会等の○）
+#   基本会費の○: 会員の会費のうち、会費種別が医師会会費（1）で、会費コードがその書式の行にあるものの数（書式ごとのコードは gcommon_abc.py の LAYOUTS）
+#   各医会等の○: 会員の会費のうち、会費種別が医会等（2）で、会費属性がその書式の行にあるものを、行ごとに 1 つと数えた数
+#     学校・保育園医部会の行は属性 4 と 33、組グループの行は属性 21～31・41 を 1 行にまとめる。俳句会（36）・将棋部（37）の行があるのは変更の 3 種類。組グループの行があるのは研修医用以外
+#     日本臨床内科医会費（属性 35）の行には付けない（コミット 6df383b）ので、集合に入れない
+#   会員の ID は、会員コードの昇順の n 番目（SELECT TOP … ORDER BY CD_Kaiin）。expect-value-sql で、画面のコンボの選択と同じ会員であることを確かめる
+# 自信がない点:
+#   ・会員が 41 人以上いる想定（開発用 DB の会員数は show-sql で出す）。少なければ set iKaiinFrom index:40 で NG になる
+#   ・SQL の IIF・IN・入れ子の副問い合わせは Jet で通る想定（未検証）
+#   ・同じ会費コードの会費が会員に 2 つ以上付いている実データがあれば、基本会費の○の数が 1 つ少なくなる（マスターは会費コードが一意の想定）
+#db copy
+#timeout 600
+login 0 adm
+wait FormMain2
+click navKaiin
+click btnXlsKaihiShinsei
+wait FormOutExcelKaihiShinsei2
+show-sql SELECT COUNT(*) FROM t_kaiin
+
+# ---- 会員コード昇順の 1 番目 ----
+set iKaiinFrom index:0
+expect-value-sql iKaiinFrom.SelectedValue SELECT ID_Kaiin FROM t_kaiin WHERE ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM t_kaiin ORDER BY CD_Kaiin)
+
+# nyukai
+show-sql SELECT COUNT(*) FROM t_kaiin_kaihi AS k INNER JOIN t_kaihi AS h ON k.ID_Kaihi = h.ID_Kaihi WHERE k.ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) AND h.Kaihi_KaihiType = 1 AND h.CD_Kaihi IN (12000, 13000, 13001, 15000, 21000, 22000, 23000, 23001, 25000, 25001, 31001, 32001, 35001)
+show-sql SELECT COUNT(*) FROM (SELECT DISTINCT IIF(h.Kaihi_Zokusei IN (4, 33), 4, IIF(h.Kaihi_Zokusei IN (21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 41), 21, h.Kaihi_Zokusei)) AS grp FROM t_kaiin_kaihi AS k INNER JOIN t_kaihi AS h ON k.ID_Kaihi = h.ID_Kaihi WHERE k.ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) AND h.Kaihi_KaihiType = 2 AND h.Kaihi_Zokusei IN (4, 33, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 6, 34, 32, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 41))
+key F11
+filedialog out\a0-nyukai.xls
+msgbox OK Excelの出力が完了しました
+wait FormOutExcelKaihiShinsei2
+expect-file out\a0-nyukai.xls exists
+
+# kenshui
+set rdoNyukaiKenshui checked:true
+show-sql SELECT COUNT(*) FROM t_kaiin_kaihi AS k INNER JOIN t_kaihi AS h ON k.ID_Kaihi = h.ID_Kaihi WHERE k.ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) AND h.Kaihi_KaihiType = 1 AND h.CD_Kaihi IN (12000, 13000, 13001, 15000, 14001, 16001, 21000, 22000, 23000, 23001, 25000, 25001, 24001, 26001, 31001, 32001, 35001, 35121)
+show-sql SELECT COUNT(*) FROM (SELECT DISTINCT IIF(h.Kaihi_Zokusei IN (4, 33), 4, IIF(h.Kaihi_Zokusei IN (21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 41), 21, h.Kaihi_Zokusei)) AS grp FROM t_kaiin_kaihi AS k INNER JOIN t_kaihi AS h ON k.ID_Kaihi = h.ID_Kaihi WHERE k.ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) AND h.Kaihi_KaihiType = 2 AND h.Kaihi_Zokusei IN (4, 33, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 6, 34, 32, 19, 20))
+key F11
+filedialog out\a0-kenshui.xls
+msgbox OK Excelの出力が完了しました
+wait FormOutExcelKaihiShinsei2
+expect-file out\a0-kenshui.xls exists
+
+# henko
+set rdoHenko checked:true
+show-sql SELECT COUNT(*) FROM t_kaiin_kaihi AS k INNER JOIN t_kaihi AS h ON k.ID_Kaihi = h.ID_Kaihi WHERE k.ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) AND h.Kaihi_KaihiType = 1 AND h.CD_Kaihi IN (12000, 13000, 13001, 15000, 21000, 22000, 23000, 23001, 25000, 25001, 31001, 32001, 35001)
+show-sql SELECT COUNT(*) FROM (SELECT DISTINCT IIF(h.Kaihi_Zokusei IN (4, 33), 4, IIF(h.Kaihi_Zokusei IN (21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 41), 21, h.Kaihi_Zokusei)) AS grp FROM t_kaiin_kaihi AS k INNER JOIN t_kaihi AS h ON k.ID_Kaihi = h.ID_Kaihi WHERE k.ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) AND h.Kaihi_KaihiType = 2 AND h.Kaihi_Zokusei IN (4, 33, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 6, 34, 32, 19, 20, 36, 37, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 41))
+key F11
+filedialog out\a0-henko.xls
+msgbox OK Excelの出力が完了しました
+wait FormOutExcelKaihiShinsei2
+expect-file out\a0-henko.xls exists
+
+# korei
+set rdoHenkoKorei checked:true
+show-sql SELECT COUNT(*) FROM t_kaiin_kaihi AS k INNER JOIN t_kaihi AS h ON k.ID_Kaihi = h.ID_Kaihi WHERE k.ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) AND h.Kaihi_KaihiType = 1 AND h.CD_Kaihi IN (12010, 13010, 15010, 21010, 22010, 23010, 25010, 31001, 32011, 35011, 35111)
+show-sql SELECT COUNT(*) FROM (SELECT DISTINCT IIF(h.Kaihi_Zokusei IN (4, 33), 4, IIF(h.Kaihi_Zokusei IN (21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 41), 21, h.Kaihi_Zokusei)) AS grp FROM t_kaiin_kaihi AS k INNER JOIN t_kaihi AS h ON k.ID_Kaihi = h.ID_Kaihi WHERE k.ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) AND h.Kaihi_KaihiType = 2 AND h.Kaihi_Zokusei IN (4, 33, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 6, 34, 32, 19, 20, 36, 37, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 41))
+key F11
+filedialog out\a0-korei.xls
+msgbox OK Excelの出力が完了しました
+wait FormOutExcelKaihiShinsei2
+expect-file out\a0-korei.xls exists
+
+# henko4joc
+set rdoHenko4joC checked:true
+show-sql SELECT COUNT(*) FROM t_kaiin_kaihi AS k INNER JOIN t_kaihi AS h ON k.ID_Kaihi = h.ID_Kaihi WHERE k.ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) AND h.Kaihi_KaihiType = 1 AND h.CD_Kaihi IN (12000, 13000, 13001, 15000, 21000, 22000, 23000, 23001, 25000, 25001, 31001, 32001, 35001, 35101)
+show-sql SELECT COUNT(*) FROM (SELECT DISTINCT IIF(h.Kaihi_Zokusei IN (4, 33), 4, IIF(h.Kaihi_Zokusei IN (21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 41), 21, h.Kaihi_Zokusei)) AS grp FROM t_kaiin_kaihi AS k INNER JOIN t_kaihi AS h ON k.ID_Kaihi = h.ID_Kaihi WHERE k.ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) AND h.Kaihi_KaihiType = 2 AND h.Kaihi_Zokusei IN (4, 33, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 6, 34, 32, 19, 20, 36, 37, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 41))
+key F11
+filedialog out\a0-henko4joc.xls
+msgbox OK Excelの出力が完了しました
+wait FormOutExcelKaihiShinsei2
+expect-file out\a0-henko4joc.xls exists
+
+# ---- 会員コード昇順の 41 番目 ----
+set iKaiinFrom index:40
+expect-value-sql iKaiinFrom.SelectedValue SELECT ID_Kaiin FROM t_kaiin WHERE ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM (SELECT TOP 41 ID_Kaiin, CD_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) ORDER BY CD_Kaiin DESC)
+
+# nyukai
+set rdoNyukai checked:true
+show-sql SELECT COUNT(*) FROM t_kaiin_kaihi AS k INNER JOIN t_kaihi AS h ON k.ID_Kaihi = h.ID_Kaihi WHERE k.ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM (SELECT TOP 41 ID_Kaiin, CD_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) ORDER BY CD_Kaiin DESC) AND h.Kaihi_KaihiType = 1 AND h.CD_Kaihi IN (12000, 13000, 13001, 15000, 21000, 22000, 23000, 23001, 25000, 25001, 31001, 32001, 35001)
+show-sql SELECT COUNT(*) FROM (SELECT DISTINCT IIF(h.Kaihi_Zokusei IN (4, 33), 4, IIF(h.Kaihi_Zokusei IN (21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 41), 21, h.Kaihi_Zokusei)) AS grp FROM t_kaiin_kaihi AS k INNER JOIN t_kaihi AS h ON k.ID_Kaihi = h.ID_Kaihi WHERE k.ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM (SELECT TOP 41 ID_Kaiin, CD_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) ORDER BY CD_Kaiin DESC) AND h.Kaihi_KaihiType = 2 AND h.Kaihi_Zokusei IN (4, 33, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 6, 34, 32, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 41))
+key F11
+filedialog out\a40-nyukai.xls
+msgbox OK Excelの出力が完了しました
+wait FormOutExcelKaihiShinsei2
+expect-file out\a40-nyukai.xls exists
+
+# kenshui
+set rdoNyukaiKenshui checked:true
+show-sql SELECT COUNT(*) FROM t_kaiin_kaihi AS k INNER JOIN t_kaihi AS h ON k.ID_Kaihi = h.ID_Kaihi WHERE k.ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM (SELECT TOP 41 ID_Kaiin, CD_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) ORDER BY CD_Kaiin DESC) AND h.Kaihi_KaihiType = 1 AND h.CD_Kaihi IN (12000, 13000, 13001, 15000, 14001, 16001, 21000, 22000, 23000, 23001, 25000, 25001, 24001, 26001, 31001, 32001, 35001, 35121)
+show-sql SELECT COUNT(*) FROM (SELECT DISTINCT IIF(h.Kaihi_Zokusei IN (4, 33), 4, IIF(h.Kaihi_Zokusei IN (21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 41), 21, h.Kaihi_Zokusei)) AS grp FROM t_kaiin_kaihi AS k INNER JOIN t_kaihi AS h ON k.ID_Kaihi = h.ID_Kaihi WHERE k.ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM (SELECT TOP 41 ID_Kaiin, CD_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) ORDER BY CD_Kaiin DESC) AND h.Kaihi_KaihiType = 2 AND h.Kaihi_Zokusei IN (4, 33, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 6, 34, 32, 19, 20))
+key F11
+filedialog out\a40-kenshui.xls
+msgbox OK Excelの出力が完了しました
+wait FormOutExcelKaihiShinsei2
+expect-file out\a40-kenshui.xls exists
+
+# henko
+set rdoHenko checked:true
+show-sql SELECT COUNT(*) FROM t_kaiin_kaihi AS k INNER JOIN t_kaihi AS h ON k.ID_Kaihi = h.ID_Kaihi WHERE k.ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM (SELECT TOP 41 ID_Kaiin, CD_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) ORDER BY CD_Kaiin DESC) AND h.Kaihi_KaihiType = 1 AND h.CD_Kaihi IN (12000, 13000, 13001, 15000, 21000, 22000, 23000, 23001, 25000, 25001, 31001, 32001, 35001)
+show-sql SELECT COUNT(*) FROM (SELECT DISTINCT IIF(h.Kaihi_Zokusei IN (4, 33), 4, IIF(h.Kaihi_Zokusei IN (21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 41), 21, h.Kaihi_Zokusei)) AS grp FROM t_kaiin_kaihi AS k INNER JOIN t_kaihi AS h ON k.ID_Kaihi = h.ID_Kaihi WHERE k.ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM (SELECT TOP 41 ID_Kaiin, CD_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) ORDER BY CD_Kaiin DESC) AND h.Kaihi_KaihiType = 2 AND h.Kaihi_Zokusei IN (4, 33, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 6, 34, 32, 19, 20, 36, 37, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 41))
+key F11
+filedialog out\a40-henko.xls
+msgbox OK Excelの出力が完了しました
+wait FormOutExcelKaihiShinsei2
+expect-file out\a40-henko.xls exists
+
+# korei
+set rdoHenkoKorei checked:true
+show-sql SELECT COUNT(*) FROM t_kaiin_kaihi AS k INNER JOIN t_kaihi AS h ON k.ID_Kaihi = h.ID_Kaihi WHERE k.ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM (SELECT TOP 41 ID_Kaiin, CD_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) ORDER BY CD_Kaiin DESC) AND h.Kaihi_KaihiType = 1 AND h.CD_Kaihi IN (12010, 13010, 15010, 21010, 22010, 23010, 25010, 31001, 32011, 35011, 35111)
+show-sql SELECT COUNT(*) FROM (SELECT DISTINCT IIF(h.Kaihi_Zokusei IN (4, 33), 4, IIF(h.Kaihi_Zokusei IN (21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 41), 21, h.Kaihi_Zokusei)) AS grp FROM t_kaiin_kaihi AS k INNER JOIN t_kaihi AS h ON k.ID_Kaihi = h.ID_Kaihi WHERE k.ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM (SELECT TOP 41 ID_Kaiin, CD_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) ORDER BY CD_Kaiin DESC) AND h.Kaihi_KaihiType = 2 AND h.Kaihi_Zokusei IN (4, 33, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 6, 34, 32, 19, 20, 36, 37, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 41))
+key F11
+filedialog out\a40-korei.xls
+msgbox OK Excelの出力が完了しました
+wait FormOutExcelKaihiShinsei2
+expect-file out\a40-korei.xls exists
+
+# henko4joc
+set rdoHenko4joC checked:true
+show-sql SELECT COUNT(*) FROM t_kaiin_kaihi AS k INNER JOIN t_kaihi AS h ON k.ID_Kaihi = h.ID_Kaihi WHERE k.ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM (SELECT TOP 41 ID_Kaiin, CD_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) ORDER BY CD_Kaiin DESC) AND h.Kaihi_KaihiType = 1 AND h.CD_Kaihi IN (12000, 13000, 13001, 15000, 21000, 22000, 23000, 23001, 25000, 25001, 31001, 32001, 35001, 35101)
+show-sql SELECT COUNT(*) FROM (SELECT DISTINCT IIF(h.Kaihi_Zokusei IN (4, 33), 4, IIF(h.Kaihi_Zokusei IN (21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 41), 21, h.Kaihi_Zokusei)) AS grp FROM t_kaiin_kaihi AS k INNER JOIN t_kaihi AS h ON k.ID_Kaihi = h.ID_Kaihi WHERE k.ID_Kaiin = (SELECT TOP 1 ID_Kaiin FROM (SELECT TOP 41 ID_Kaiin, CD_Kaiin FROM t_kaiin ORDER BY CD_Kaiin) ORDER BY CD_Kaiin DESC) AND h.Kaihi_KaihiType = 2 AND h.Kaihi_Zokusei IN (4, 33, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 6, 34, 32, 19, 20, 36, 37, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 41))
+key F11
+filedialog out\a40-henko4joc.xls
+msgbox OK Excelの出力が完了しました
+wait FormOutExcelKaihiShinsei2
+expect-file out\a40-henko4joc.xls exists
+
+key F12
+wait FormMain2

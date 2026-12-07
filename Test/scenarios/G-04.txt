@@ -1,0 +1,73 @@
+# G-04 会費納付書（と総合振込）: 月分を確定すると、処理日が決め直される
+#
+# 仕様: CC/調査/新UI移行.md の 4.5（処理日を決め直すのは、月分を確定したとき）、画面の setShoribi
+#   （FormOutExcelNofusho2.cs・FormOutExcelFurikomi2.cs）。処理日は「月分の翌月 15 日。土日なら次の月曜」。祝日は見ない。
+# 期待値の根拠（曜日は暦から計算した。python の datetime で確かめた）
+#   2026/12 分 → 2027/01/15（金）  年をまたぐ。そのまま
+#   2026/11 分 → 2026/12/15（火）  そのまま
+#   2026/10 分 → 2026/11/15（日）→ 2026/11/16（月）
+#   2026/07 分 → 2026/08/15（土）→ 2026/08/17（月）
+#   2027/12 分 → 2028/01/15（土）→ 2028/01/17（月）  年をまたぐ + 土曜の繰り上げ
+#   2027/03 分 → 2027/04/15（木）  手で直した処理日（2026/12/20）は、月分を変えると捨てて決め直される
+# 画面を開いたときの月分・処理日の初期値は、実行した日（当月）で変わるので確かめない。
+# 自信がない点: set で月分を入れたときに ValueChanged が動いて処理日が変わること（G-02e は iDate.Value を show-value で見ただけで、
+#   値は確かめていない）。同じ月分を入れ直したときに処理日が変わらないかどうかは、SDateBox の仕様次第なので確かめていない
+#db demo
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+
+# 会費納付書
+click btnXlsNofusho
+wait FormOutExcelNofusho2
+set iDateYM 2026/12/01
+wait FormOutExcelNofusho2
+expect-value iDate.Value 2027/01/15
+set iDateYM 2026/11/01
+wait FormOutExcelNofusho2
+expect-value iDate.Value 2026/12/15
+set iDateYM 2026/10/01
+wait FormOutExcelNofusho2
+expect-value iDate.Value 2026/11/16
+set iDateYM 2026/07/01
+wait FormOutExcelNofusho2
+expect-value iDate.Value 2026/08/17
+set iDateYM 2027/12/01
+wait FormOutExcelNofusho2
+expect-value iDate.Value 2028/01/17
+# 処理日を手で直した後に、月分を変えると、決め直される
+set iDate 2026/12/20
+expect-value iDate.Value 2026/12/20
+set iDateYM 2027/03/01
+wait FormOutExcelNofusho2
+expect-value iDate.Value 2027/04/15
+capture g04-nofusho
+key F12
+wait FormMain2
+
+# 総合振込（同じ仕組み）
+click btnXlsFurikomi
+wait FormOutExcelFurikomi2
+set iDateYM 2026/12/01
+wait FormOutExcelFurikomi2
+expect-value iDate.Value 2027/01/15
+set iDateYM 2026/11/01
+wait FormOutExcelFurikomi2
+expect-value iDate.Value 2026/12/15
+set iDateYM 2026/10/01
+wait FormOutExcelFurikomi2
+expect-value iDate.Value 2026/11/16
+set iDateYM 2026/07/01
+wait FormOutExcelFurikomi2
+expect-value iDate.Value 2026/08/17
+set iDateYM 2027/12/01
+wait FormOutExcelFurikomi2
+expect-value iDate.Value 2028/01/17
+set iDate 2026/12/20
+expect-value iDate.Value 2026/12/20
+set iDateYM 2027/03/01
+wait FormOutExcelFurikomi2
+expect-value iDate.Value 2027/04/15
+capture g04-furikomi
+key F12
+wait FormMain2

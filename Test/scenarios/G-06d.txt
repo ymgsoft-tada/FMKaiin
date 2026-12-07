@@ -1,0 +1,72 @@
+# G-06d 医師信用組合振込データ一覧（総合振込）: 対象 0 件、年の境界、保存のキャンセル
+#
+# 引落データは 2026 年 12 月度と 2027 年 1 月度を作る（架空データ。どちらも 25 行・173,550 円。口座引落は 147,900 円）。
+#   11 月度は作らない（0 件の月）。
+# 確かめること
+#   1. 2026/11 分（引落データが無い月）: 処理日は 2026/12/15。F11 で「対象となるデータがありません」（NotFoundDataExport）が出る。
+#      AppExcel.Execute は、対象データがあると分かってから保存先を尋ねるので、保存ダイアログは出ない（出れば、次の命令が止まる）
+#   2. 2026/12 分: 処理日は 2027/01/15（年をまたぐ）。処理日を 2027/01/18 に手で直して F11、保存のダイアログを取り消す
+#      → ファイルはできず、メッセージも出ない（次の wait が、予期しないメッセージで NG になる）
+#   3. 2027/01 分: 月分を変えると処理日は 2027/02/15（月曜）に決め直される。F11 で out\furikomi-jan.xls を作る
+#      → G-06d.check.py が、I1 の処理日 2027/02/15、明細 4 行（日医 63,000・内科医会 6,000・県医 51,900・市医 27,000）、
+#        合計 147,900、手数料 0（銀行コードは変えない）、out に xls がこの 1 つだけであること（取り消した分が作られていない）を確かめる
+# 期待値の根拠は G-02d.txt と同じ（会費属性ごと・振込先口座ごとの集計。1 月度も会費は同じ金額）
+# 自信がない点: 「保存ダイアログが出ない」ことを、次の命令が止まる（ドライバーが答えられずに待つ）ことで確かめている。
+#   0 件のときにダイアログが出た場合の NG の出方は、実行して確かめていない
+#db demo
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+click btnHikiotoshi
+wait FormHikiotoshi2
+set iDateYM 2026/12/01
+wait FormHikiotoshi2
+key F5
+msgbox Yes 引落データを作成します
+msgbox OK 引落データを作成しました
+wait FormHikiotoshi2
+expect-value iTotalCost.Value 173550
+set iDateYM 2027/01/01
+wait FormHikiotoshi2
+expect-value dvGrid.Count 0
+key F5
+msgbox Yes 引落データを作成します
+msgbox OK 引落データを作成しました
+wait FormHikiotoshi2
+expect-value iTotalCost.Value 173550
+expect-sql 0 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/11/01#
+key F12
+wait FormMain2
+
+click btnXlsFurikomi
+wait FormOutExcelFurikomi2
+
+# 1. 引落データの無い月
+set iDateYM 2026/11/01
+wait FormOutExcelFurikomi2
+expect-value iDate.Value 2026/12/15
+key F11
+msgbox OK 対象となるデータがありません
+wait FormOutExcelFurikomi2
+
+# 2. 12 月分（年をまたぐ処理日）。保存を取り消す
+set iDateYM 2026/12/01
+wait FormOutExcelFurikomi2
+expect-value iDate.Value 2027/01/15
+set iDate 2027/01/18
+expect-value iDate.Value 2027/01/18
+key F11
+filedialog cancel
+wait FormOutExcelFurikomi2
+
+# 3. 1 月分（月分を変えると処理日が決め直される）
+set iDateYM 2027/01/01
+wait FormOutExcelFurikomi2
+expect-value iDate.Value 2027/02/15
+key F11
+filedialog out\furikomi-jan.xls
+msgbox OK 出力が完了しました
+wait FormOutExcelFurikomi2
+expect-file out\furikomi-jan.xls exists
+key F12
+wait FormMain2

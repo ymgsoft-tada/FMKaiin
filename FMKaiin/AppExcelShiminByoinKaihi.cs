@@ -317,7 +317,8 @@ namespace App
 			int rowTotal = RowDetail + list.Count;
 			for (int col = ColMonth; col <= ColTotal; col++)
 			{
-				setCellFormula(sheet, rowTotal, col, $"SUM({getCellName(RowDetail, col)}:{getCellName(rowTotal - 1, col)})");
+				//¶ 2026/12/07 CC 会員が1人のときは「B5:B5」ではなく「B5」と書く（Excel で「=SUM(@B5:B5)」と表示されるため）
+				setCellFormula(sheet, rowTotal, col, $"SUM({getRangeName(RowDetail, col, rowTotal - 1, col)})");
 			}
 		}
 	}

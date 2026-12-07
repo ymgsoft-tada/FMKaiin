@@ -1,0 +1,79 @@
+# G-02a 各種医会等申請書（会費申請書類。xls）: 会員 1（10001 見本　太郎）で、書類タイプ 5 種類すべてを出力する
+#
+# ファイルの中身（開けること、宛名、基本会費の金額、○の付く行、組グループ会費の名称と月額、印刷範囲）は G-02a.check.py が確かめる。
+# 仕様は CC/調査/Excel出力.md の「会費申請書類」（2026/12/04 の変更の節を含む）。コードは FMKaiin/AppExcelKaihiShinsei.cs。
+#
+# 期待値の根拠
+#   会員 1 の会費（#db demo）: 日医A①（12000）、県医A①A（21000）、市医A（31001）、内科医会（40400。会費属性 7）
+#     これに、sql で次の 4 つの医会等の会費を足す（会費種別 4 = 参加医会）。ID は system\Data.mdb の t_kaihi を読んで確かめた
+#       ID 1020 = 40100 学校医部会（属性 4）、ID 1048 = 50300 第3グループ会（属性 23。月額 4,000）、ID 1115 = 80100 俳句会（属性 36）、ID 1119 = 80300 将棋部（属性 37）
+#   基本会費の金額（C 列）は、会員に関係なく、マスターの 1～12 月の計（年額）。高齢用の市医の 4 行だけ 1 月の月額（Data.mdb の値は gcommon.py の ANNUAL）
+#   ○（D 列）が付く行は、書類タイプごとの位置から計算する（gcommon.py の LAYOUTS。コードの Layout と同じ位置）
+#     基本会費は会費コードで決まる。その書式の行にない会費（高齢用の日医A①・県医A①A）は○なし
+#     各医会の行は会費属性で決まる。学校医部会は先頭の行、内科医会は 3 番目の行
+#     俳句会・将棋部の行があるのは変更の 3 種類だけ。組グループ会費の行があるのは、研修医用以外の 4 種類
+#     組グループの会費の名称（B 列）と 1 月の月額（C 列）を書くのは、変更の 3 種類だけ（新入会は○だけ）
+#   宛名（A1）は「見本　太郎　先生」。研修医用のテンプレートには宛名の行が無い（A1 は題名のまま）
+# 自信がない点:
+#   ・ID_Kaihi（1020・1048・1115・1119）は Data.mdb を読んで決めた。#db demo が別のテンプレートを使うなら食い違う
+#   ・sql の INSERT ... SELECT は Jet で通る想定（未検証）
+#   ・書類タイプのラジオ（SRadioButton）を set の checked:true で選べる想定（Checked プロパティ。コードも rdoNyukai.Checked を使っている）
+#db demo
+sql INSERT INTO t_kaiin_kaihi (ID_Kaiin, ID_Kaihi, KaihiShiharai, KaihiTypeIkai, LastUpdate) SELECT 1, ID_Kaihi, 1, 4, Now() FROM t_kaihi WHERE ID_Kaihi IN (1020, 1048, 1115, 1119)
+expect-sql 8 SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = 1
+login 1 mihon
+wait FormMain2
+click navKaiin
+click btnXlsKaihiShinsei
+wait FormOutExcelKaihiShinsei2
+# 会員は、コードの昇順の先頭（10001）。値は会員の ID（1）
+set iKaiinFrom index:0
+expect-value iKaiinFrom.SelectedValue 1
+expect-value rdoNyukai.Checked true
+capture g02a-form
+
+# nyukai
+key F11
+filedialog out\nyukai.xls
+msgbox OK Excelの出力が完了しました
+wait FormOutExcelKaihiShinsei2
+expect-file out\nyukai.xls exists
+
+# kenshui
+set rdoNyukaiKenshui checked:true
+expect-value rdoNyukaiKenshui.Checked true
+key F11
+filedialog out\kenshui.xls
+msgbox OK Excelの出力が完了しました
+wait FormOutExcelKaihiShinsei2
+expect-file out\kenshui.xls exists
+
+# henko
+set rdoHenko checked:true
+expect-value rdoHenko.Checked true
+key F11
+filedialog out\henko.xls
+msgbox OK Excelの出力が完了しました
+wait FormOutExcelKaihiShinsei2
+expect-file out\henko.xls exists
+
+# korei
+set rdoHenkoKorei checked:true
+expect-value rdoHenkoKorei.Checked true
+key F11
+filedialog out\korei.xls
+msgbox OK Excelの出力が完了しました
+wait FormOutExcelKaihiShinsei2
+expect-file out\korei.xls exists
+
+# henko4joc
+set rdoHenko4joC checked:true
+expect-value rdoHenko4joC.Checked true
+key F11
+filedialog out\henko4joc.xls
+msgbox OK Excelの出力が完了しました
+wait FormOutExcelKaihiShinsei2
+expect-file out\henko4joc.xls exists
+
+key F12
+wait FormMain2

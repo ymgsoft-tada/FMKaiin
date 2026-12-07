@@ -1,0 +1,126 @@
+# G-02c1 の出力（年間会費徴収予定通知書。xls、会員 1・4・5・7）を確かめる。期待値の根拠は G-02c1.txt の先頭。
+# 使い方: python G-02c1.check.py <作業フォルダー>
+import datetime
+import os
+import re
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import gcommon_abc as g  # noqa: E402
+
+work = sys.argv[1]
+ck = g.Checker()
+lay = g.YOTEI
+
+NICHII, KENI, SHII_A, SHII_B, NAIKA = "日医A①", "県医A①A", "市医A", "市医B", "内科医会"
+TODAY = datetime.date.today()
+
+
+def check_header(label, sh, code, year, post, addr1, addr2, kikan, name):
+    ck.check(label + ": A10 の対象年", "%d年分" % year, sh.value("A10"))
+    ck.check(label + ": N5 の会員コード", code, str(sh.value("N5")).strip(" 　"))
+    m = re.fullmatch(r"(\d{4})年(\d{2})月(\d{2})日発行", str(sh.value("M6")))
+    ck.check(label + ": M6 の発行日の形（yyyy年MM月dd日発行）", True, m is not None)
+    if m:
+        d = datetime.date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+        ck.check(label + ": M6 の発行日は実行した日（前日まで許す）", True, 0 <= (TODAY - d).days <= 1)
+    for i, exp in enumerate([post, addr1, addr2, kikan, name + "　様"]):
+        ck.check(label + ": A%d の宛先" % (2 + i), exp, str(sh.value("A%d" % (2 + i)) or "").strip(" 　"))
+
+
+def full_year(v):
+    return [v] * 12
+
+
+def rows_with_totals(label, sh, expected, month_totals, total):
+    rows = g.read_details(sh, lay)
+    g.check_nenkan_rows(ck, label, rows, expected)
+    g.check_nenkan_total_row(ck, label, sh, lay, len(rows), month_totals, total)
+    return rows
+
+
+# ---- 会員 1 ----
+label = "会員 1"
+book = g.load(ck, os.path.join(work, "out", "yotei-m1.xls"), label)
+if book is not None:
+    ck.check(label + ": シートの構成", ["010001"], book.names())
+    sh = book.sheets[0]
+    check_header(label, sh, "010001", 2026, "251-0000", "藤沢市見本町1-2-3", "", "医療法人見本会　みほん内科クリニック", "見本　太郎")
+    nichii = full_year(10500)
+    nichii[2] = 12000
+    kaihi_miharai = [0] * 12
+    kaihi_miharai[4] = 3000
+    expected = {
+        NICHII: (nichii, 127500, 1),
+        KENI: (full_year(8650), 103800, 2),
+        SHII_A: (full_year(4500), 54000, 1),
+        NAIKA: (full_year(2000), 24000, 1),
+        "会費未納分": (kaihi_miharai, 3000, 1),
+    }
+    mt = full_year(25650)
+    mt[2] = 27150
+    mt[4] = 28650
+    rows_with_totals(label, sh, expected, mt, 312300)
+    # 2025/12 の調整額（+999）は 2026 年ではないので、どの月にも入らない
+    ck.check(label + ": 2025 年の調整額は入らない（日医A①の合計 127,500）", 127500, g.num([r for r in g.read_details(sh, lay) if r[1] == NICHII][0][3]))
+    # 扱銀行の情報（口座 1 と口座 2）
+    for i, (no, kozano) in enumerate([(1, "1000001"), (2, "2000001")]):
+        text = g.norm(sh.value("A%d" % (37 + i)))
+        ck.check(label + ": A%d の扱銀行（口座%d）" % (37 + i, no), True,
+                 re.fullmatch(r"扱銀行 %d\. 横浜銀行 藤沢\S* 普通 %s" % (no, kozano), text) is not None)
+        if re.fullmatch(r"扱銀行 %d\. 横浜銀行 藤沢\S* 普通 %s" % (no, kozano), text) is None:
+            ck.info("A%d の実際の文字列: %s" % (37 + i, text))
+    ck.check(label + ": A39 は空（銀行情報は口座の数だけ）", True, g.blank(sh.value("A39")))
+
+# ---- 会員 4（6 月入会、文書送付先が自宅）----
+label = "会員 4"
+book = g.load(ck, os.path.join(work, "out", "yotei-m4.xls"), label)
+if book is not None:
+    ck.check(label + ": シートの構成", ["010004"], book.names())
+    sh = book.sheets[0]
+    check_header(label, sh, "010004", 2026, "251-0000", "藤沢市見本町4-4-4", "見本ビル401", "サンプル総合病院", "湘南　美咲")
+    def seven(v):
+        return [None] * 5 + [v] * 7
+    expected = {
+        NICHII: (seven(10500), 73500, 1),
+        KENI: (seven(8650), 60550, 1),
+        SHII_B: (seven(4500), 31500, 1),
+        NAIKA: (seven(2000), 14000, 1),
+    }
+    mt = [None] * 5 + [25650] * 7
+    rows_with_totals(label, sh, expected, mt, 179550)
+
+# ---- 会員 5（9 月に退会日。在籍区分は在籍のまま）----
+label = "会員 5"
+book = g.load(ck, os.path.join(work, "out", "yotei-m5.xls"), label)
+if book is not None:
+    ck.check(label + ": シートの構成", ["010005"], book.names())
+    sh = book.sheets[0]
+    check_header(label, sh, "010005", 2026, "251-0000", "藤沢市見本町4-5-6", "", "サンプル総合病院", "江島　健")
+    def nine(v):
+        return [v] * 9 + [None] * 3
+    expected = {
+        NICHII: (nine(10500), 94500, 1),
+        KENI: (nine(8650), 77850, 1),
+        SHII_B: (nine(4500), 40500, 1),
+    }
+    mt = [23650] * 9 + [None] * 3
+    rows_with_totals(label, sh, expected, mt, 212850)
+
+# ---- 会員 7（現金）----
+label = "会員 7"
+book = g.load(ck, os.path.join(work, "out", "yotei-m7.xls"), label)
+if book is not None:
+    ck.check(label + ": シートの構成", ["010007"], book.names())
+    sh = book.sheets[0]
+    check_header(label, sh, "010007", 2026, "251-0000", "藤沢市例示台7-8-9", "", "湘南みほん小児科医院", "鵠沼　誠")
+    expected = {
+        NICHII: (full_year(10500), 126000, None),
+        KENI: (full_year(8650), 103800, None),
+        SHII_B: (full_year(4500), 54000, None),
+        NAIKA: (full_year(2000), 24000, None),
+    }
+    rows_with_totals(label, sh, expected, full_year(25650), 307800)
+    ck.check(label + ": A37 は空（現金だけなので銀行情報の行が出ない）", True, g.blank(sh.value("A37")))
+
+sys.exit(ck.finish())

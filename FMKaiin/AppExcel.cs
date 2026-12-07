@@ -237,5 +237,24 @@ namespace App
 		{
 			return $"{(char)('A' + col)}{row + 1}";
 		}
+
+		/// <summary>
+		/// セル範囲（A1:B2形式）を取得します。開始と終了が同じセルのときは、セル1つ（A1形式）を返します。
+		/// </summary>
+		/// <remarks>
+		/// 1セルの範囲（C6:C6）を C1Excel で書くと、Excel では「=SUM(@C6:C6)」と表示されるため。
+		/// </remarks>
+		/// <param name="row1">開始の行（0始まり）</param>
+		/// <param name="col1">開始の列（0始まり）</param>
+		/// <param name="row2">終了の行（0始まり）</param>
+		/// <param name="col2">終了の列（0始まり）</param>
+		protected string getRangeName(int row1, int col1, int row2, int col2)
+		{
+			if (row1 == row2 && col1 == col2)
+			{
+				return getCellName(row1, col1);
+			}
+			return $"{getCellName(row1, col1)}:{getCellName(row2, col2)}";
+		}
 	}
 }
