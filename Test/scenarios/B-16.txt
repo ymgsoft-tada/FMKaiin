@@ -1,6 +1,7 @@
-# B-16 在籍期間表示（F10）: 再入会した会員の期間が複数行で出る
+# B-16 在籍期間表示（F6）: 再入会した会員の期間が複数行で出る
+# 2026/12/08: 在籍期間表示を F10 から F6、再入会を F6 から F8 に直した（2026/12/07 にキーの並びが変わったため）
 #
-# 手順: 退会者を含めて、退会の会員 8（辻堂　修。入会 1982/04/01、退会 2025/03/31）を再入会（F6）で登録する（B-08 と同じ操作）→ 新しい会員 9（コード 10009）
+# 手順: 退会者を含めて、退会の会員 8（辻堂　修。入会 1982/04/01、退会 2025/03/31）を再入会（F8）で登録する（B-08 と同じ操作）→ 新しい会員 9（コード 10009）
 # 期待値の根拠（FormKaiin2_DlgHistory、AppKaiin）
 #   在籍期間の一覧は、選んだ会員の「過去の入会情報」（同じ ID_KaiinGroup で、それより前に登録された会員）+ 選んだ会員自身（最新）。入会年月日の順
 #   各行: 「入会年月日 ～ 退会年月日（なければ今日）（n年nヶ月）」。在籍月数は、退会日の当日を含めて数える
@@ -21,7 +22,7 @@ wait FormKaiin2
 
 # 再入会していない会員 1: 1 行
 select-row grid 0
-key F10
+key F6
 wait FormKaiin2_DlgHistory
 expect-title 会員情報：在籍期間
 expect-text iKaiin 見本　太郎
@@ -35,7 +36,7 @@ wait FormKaiin2
 set chkUnUsed checked:true
 expect-value dvKaiin.Count 8
 select-row grid 7
-key F6
+key F8
 wait FormKaiin2_DlgEntry
 expect-text iName 辻堂　修
 set iNyukaiDate 2026/04/01
@@ -48,7 +49,7 @@ expect-value dvKaiin.Count 9
 
 # 追加した会員（再入会）の在籍期間: 2 行
 select-row grid 8
-key F10
+key F6
 wait FormKaiin2_DlgHistory
 expect-text iKaiin 辻堂　修
 expect-text iIsekiNo 300008
@@ -64,7 +65,7 @@ wait FormKaiin2
 
 # 退会した元の会員 8 の在籍期間: 過去の入会情報は無い（先に登録された同じグループの会員はいない）ので 1 行
 select-row grid 7
-key F10
+key F6
 wait FormKaiin2_DlgHistory
 expect-value dvGrid.Count 1
 expect-table-contains dvGrid 10008

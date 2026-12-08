@@ -1,4 +1,5 @@
-# B-15 会費調整（F8）: 追加・削除・登録・キャンセル。変更後のキャンセルで確認が出る。入力欄にフォーカスがあるまま削除しても、残った行の値は変わらない
+# B-15 会費調整（F9）: 追加・削除・登録・キャンセル。変更後のキャンセルで確認が出る。入力欄にフォーカスがあるまま削除しても、残った行の値は変わらない
+# 2026/12/08: 会費調整のキーを F8 から F9 に直した（2026/12/07 にキーの並びが変わったため）
 #
 # 準備（sql。ログインの前）: 会員 1 に、会費調整を 3 行足す（月分の昇順 = 画面の行順）
 #   行 0: 2026/10 / 会費 ID 1 / 1,000 円 / 口座① / メモ「十月」
@@ -31,7 +32,7 @@ wait FormKaiin2
 
 # 開く（変更なしで F12 → 確認は出ない）
 select-row grid 0
-key F8
+key F9
 wait FormKaiin2_DlgChosei
 expect-title 会員情報：会費予定額調整
 expect-text iKaiin 10001 見本　太郎
@@ -49,7 +50,7 @@ expect-sql 6000 SELECT SUM(KCS_Cost) FROM t_kaiin_chosei
 
 # 変更して F12: 確認 → いいえ → 続ける、はい → 閉じる（DB は変わらない）
 select-row grid 0
-key F8
+key F9
 wait FormKaiin2_DlgChosei
 select-row grid 0
 call sgrid.SelectInput
@@ -66,7 +67,7 @@ expect-sql 0 SELECT COUNT(*) FROM t_kaiin_chosei WHERE KCS_Cost = 1500
 
 # 開き直して、入力欄にフォーカスがあるまま、行 1（2,000 円）を削除する
 select-row grid 0
-key F8
+key F9
 wait FormKaiin2_DlgChosei
 expect-value dvGrid.Count 3
 select-row grid 1
@@ -114,7 +115,7 @@ show-sql SELECT ID_Kaihi FROM t_kaiin_chosei WHERE KCS_Cost = 500
 
 # 開き直すと、3 行（月分順）
 select-row grid 0
-key F8
+key F9
 wait FormKaiin2_DlgChosei
 expect-value dvGrid.Count 3
 select-row grid 2

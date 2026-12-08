@@ -599,7 +599,10 @@ namespace App
             nrow.Kaiin_JushoKeisai = false; // 自宅住所掲載:不可
 
             // --日医～市医Grid準備--
-            addIshikaiKaihi(nrow.ID_Kaiin);
+            if (addIshikaiKaihi(nrow.ID_Kaiin) == false) //¶ 2026/12/08 CC 会費マスターに未入会の会費が無いときは、入力画面を開かない
+            {
+                return;
+            }
 
             // 入力画面呼び出し
             FormKaiin2_DlgEntry frm = new FormKaiin2_DlgEntry();
@@ -673,7 +676,10 @@ namespace App
                 if (dvIshikai.Count == 0) // 編集対象者の医師会レコードが存在しない
                 {
                     // --日医～市医Grid準備--
-                    addIshikaiKaihi(kai.ID_Kaiin);
+                    if (addIshikaiKaihi(kai.ID_Kaiin) == false) //¶ 2026/12/08 CC 会費マスターに未入会の会費が無いときは、入力画面を開かない
+                    {
+                        return;
+                    }
                 }
 
                 // 入力画面呼び出し
@@ -780,7 +786,11 @@ namespace App
                 if (dvIshikai.Count == 0) // 編集対象者の医師会レコードが存在しない
                 {
                     // --日医～市医Grid準備--
-                    addIshikaiKaihi(nrow.ID_Kaiin);
+                    if (addIshikaiKaihi(nrow.ID_Kaiin) == false) //¶ 2026/12/08 CC 会費マスターに未入会の会費が無いときは、コピーした医会の行を戻して、入力画面を開かない
+                    {
+                        dvKaiinKaihi.RejectChanges();
+                        return;
+                    }
                 }
                 //----
 
@@ -942,7 +952,11 @@ namespace App
                 if (dvIshikai.Count == 0) // 編集対象者の医師会レコードが存在しない
                 {
                     // --日医～市医Grid準備--
-                    addIshikaiKaihi(nrow.ID_Kaiin);
+                    if (addIshikaiKaihi(nrow.ID_Kaiin) == false) //¶ 2026/12/08 CC 会費マスターに未入会の会費が無いときは、コピーした医会の行を戻して、入力画面を開かない
+                    {
+                        dvKaiinKaihi.RejectChanges();
+                        return;
+                    }
                 }
                 //----
 
@@ -1155,9 +1169,25 @@ namespace App
         /// <summary>
         /// 日医～市医のレコード追加処理
         /// <param name="kaiinId">追加行の会員IDセット値</param>
+        /// <returns>追加できたら true。会費マスターに未入会の会費が無ければ、知らせて false</returns>
         /// </summary>
-        void addIshikaiKaihi(int kaiinId)
+        bool addIshikaiKaihi(int kaiinId) //¶ 2026/12/08 CC 追加できたかを返す
         {
+            //¶ 2026/12/08 CC 会費マスターに未入会の会費（19999・29999・39999）が無いと、ID を読むところで NullReferenceException になっていた（M-04b）。
+            //¶ 2026/12/08 CC 無いときは、行を足す前に知らせて false を返す
+            Kaihi nichii = AppGlobal.Kaihis.GetCode(19999);
+            Kaihi keni = AppGlobal.Kaihis.GetCode(29999);
+            Kaihi shii = AppGlobal.Kaihis.GetCode(39999);
+            List<string> missing = new List<string>();
+            if (nichii == null) missing.Add("19999（日医未入会）");
+            if (keni == null) missing.Add("29999（県医未入会）");
+            if (shii == null) missing.Add("39999（市医未入会）");
+            if (missing.Count > 0)
+            {
+                AppMsgBox.Show(this, AppMsgBoxIndex.AnythingMessage, $"会費マスターに {string.Join("、", missing)} が登録されていないため、医師会の会費を設定できません。会費マスターに登録してから、やり直してください。");
+                return false;
+            }
+
             // --日医～市医Grid準備--
             t_kaiin_kaihi kaihi_nrow;
 
@@ -1192,6 +1222,8 @@ namespace App
             kaihi_nrow.KaihiTypeIkai = eTypeIkai.Shii; // 市医
             // 行追加
             dvKaiinKaihi.Add(kaihi_nrow.Row);
+
+            return true; //¶ 2026/12/08 CC
         }
     }
 }

@@ -147,11 +147,17 @@ wait FormKaiin2
 expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 1 AND Kaiin_DateTaikai Is Not Null
 
 # 再入会・コピー追加も、何も変えずに F12 なら確認は出ない
-select-row grid 0
-key F6
+# （2026/12/08: 再入会は F8 で、退会の会員だけ押せる（2026/12/07 の変更）。退会者を含めて、退会の会員 8（行 7）で開き、表示を戻す）
+set chkUnUsed checked:true
+expect-value dvKaiin.Count 8
+select-row grid 7
+key F8
 wait FormKaiin2_DlgEntry
+expect-text iName 辻堂　修
 key F12
 wait FormKaiin2
+set chkUnUsed checked:false
+expect-value dvKaiin.Count 7
 select-row grid 0
 key F5
 wait FormKaiin2_DlgEntry

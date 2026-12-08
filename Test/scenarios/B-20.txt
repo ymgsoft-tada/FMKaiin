@@ -1,7 +1,7 @@
 # B-20 追加・訂正・削除の後、一覧の選択行がどこにあるか
 #
 # 期待値の根拠（FormKaiin2。一覧は dvKaiin。dvKaiin.Row = 選択行（0 始まり）。一覧は、画面を開くときだけ会員コード順に並べる）
-#   追加（F2）・コピー追加（F5）・再入会（F6）: 登録後に dvKaiin.SearchRow(ID_Kaiin, 新しい ID) で、その会員の行を選ぶ。新しい会員のコードは最大 + 1 なので、一覧の最後
+#   追加（F2）・コピー追加（F5）・再入会（F8）: 登録後に dvKaiin.SearchRow(ID_Kaiin, 新しい ID) で、その会員の行を選ぶ。新しい会員のコードは最大 + 1 なので、一覧の最後
 #     初期 7 件（行 0～6）+ 新しい会員 → 行 7 に選択がある
 #   訂正（F3）: 一覧の行へ書き戻すだけで、選択行は動かない（訂正した行のまま）
 #   削除（F4）: dvKaiin.Delete()。削除後に、どの行を選ぶかは、コードに書かれていない（WinForms の CurrencyManager 任せ）→ show-value のみ（未確定）
@@ -11,6 +11,8 @@
 #   追加（会員 9、コード 10009）→ 行 7
 #   訂正（行 3 = 会員 4 の氏名を変える）→ 行 3 のまま
 #   コピー追加（行 0 の会員 1 から、会員 10、氏名を入れる）→ 行 8（一覧 9 件の最後）
+#   再入会（退会者を含めて、退会の会員 8 = 行 7 から、会員 11）→ 行 10（一覧 11 件の最後）。退会者を除く表示に戻すと 10 件
+#     （2026/12/08: 再入会は F8 に移り、退会の会員だけ押せるようになった（2026/12/07 の変更）ので、元を会員 2 から会員 8 に変えた）
 #   削除（行 3 = 会員 4）→ show-value（件数 8）。削除（最後の行）→ show-value（件数 7）
 #   訂正で退会に変えると行が消える → show-value
 # 自信がない点
@@ -66,17 +68,23 @@ expect-value dvKaiin.Row 8
 expect-value grid.Row 8
 expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE CD_Kaiin = 10010 AND Kaiin_Name = '検証　コピー'
 
-# 再入会（行 1 の会員 2 から）。入会年月日は必須
-select-row grid 1
-key F6
+# 再入会（退会者を含めて、行 7 の会員 8 から）。入会年月日は必須
+set chkUnUsed checked:true
+expect-value dvKaiin.Count 10
+select-row grid 7
+key F8
 wait FormKaiin2_DlgEntry
+expect-text iName 辻堂　修
 set iNyukaiDate 2026/12/01
 key F11
 wait FormKaiin2
+expect-value dvKaiin.Count 11
+expect-value dvKaiin.Row 10
+expect-value grid.Row 10
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE CD_Kaiin = 10011 AND ID_KaiinGroup = 8
+# 退会者を除く表示に戻す（会員 1～7・9・10・11 の 10 件。以降の手順は、変更前と同じ並び）
+set chkUnUsed checked:false
 expect-value dvKaiin.Count 10
-expect-value dvKaiin.Row 9
-expect-value grid.Row 9
-expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE CD_Kaiin = 10011 AND ID_KaiinGroup = 2
 
 # 削除（行 3）。選択行は決まらない（show-value）
 select-row grid 3

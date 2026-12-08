@@ -2,11 +2,12 @@
 #
 # 期待値の根拠（FormKaiin2_DlgEntry.FormFrame_Load、FormKaiin2_DlgEntry_Idoinfo.FormFrame_Load）
 #   タイトルは、デザイナーで付けた「会員データ」の後ろに、処理に応じた文字を足す
-#     追加（F2）「：追加」、訂正（F3）「：訂正」、コピー追加（F5）「：コピー追加」、再入会（F6）「：追加(再入会)」（半角の括弧）
+#     追加（F2）「：追加」、訂正（F3）「：訂正」、コピー追加（F5）「：コピー追加」、再入会（F8）「：追加(再入会)」（半角の括弧）
 #   異動情報の画面は「会員情報：異動情報」の後ろに、「：追加」「：訂正」
 #   一覧の画面のタイトルは「会員データ」
 #   最終更新の表示（lblLastUpdate・oLastUpdate・oLastUpdateUser）は、訂正のときだけ見える（それ以外の処理では、画面を開くときに隠す）
-# 対象は 会員 2（見本　花子。異動情報 1 行）
+# 対象は 会員 2（見本　花子。異動情報 1 行）。再入会だけは、退会者を含めて、退会の会員 8（辻堂　修。行 7）
+#   （2026/12/08: 再入会は F8 に移り、退会の会員だけ押せるようになったため（2026/12/07 の変更））
 # 自信がない点
 #   最終更新の日時・担当者の中身は、架空データの作成日時（実行のたびに違う）と、担当者（LastUpdateUser = 1。担当者マスターに無い可能性）なので、show-value のみ
 #db demo
@@ -61,13 +62,17 @@ key F12
 wait FormKaiin2
 
 # 再入会
-select-row grid 1
-key F6
+set chkUnUsed checked:true
+expect-value dvKaiin.Count 8
+select-row grid 7
+key F8
 wait FormKaiin2_DlgEntry
 expect-title 会員データ：追加(再入会)
+expect-text iName 辻堂　修
 expect-visible lblLastUpdate false
 key F12
 wait FormKaiin2
+set chkUnUsed checked:false
 
 # 閉じると、一覧のタイトルは変わらない
 expect-title 会員データ

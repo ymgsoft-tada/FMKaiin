@@ -1,11 +1,10 @@
 # M-04b 会費マスターも空の状態で、会員の追加（F2）を押す（2026/12/08 の M-04 の初回で見つかった例外の再現）
 #
 # FormKaiin2.rowAdd → addIshikaiKaihi が、会費マスターの 19999・29999・39999（日医・県医・市医の未入会）を GetCode で引き、null のまま .ID を読む
+# 2026/12/08 修正: 無いときは、メッセージで知らせて、入力画面を開かない
 #
 # 準備は I-09 と同じ（会員・マスター・引落などのテーブルを、ログインの前に空にする）
-# monkey fkey（種 4、300 手）で、すべての画面の押せるファンクション キーを、0 件のまま押す
-# 合否: 例外（画面の処理の中の例外、処理されない例外のダイアログ、err.log）、30 秒の応答なし、DB の不整合が無いこと
-# 0 件の画面で押されたキーは、result\monkey-fkey-4.log で数える
+# 合否: F2 でメッセージが出て（3 つとも無いこと）、入力画面が開かず、会員の一覧に戻ること。会員・医会の行が増えないこと
 #db demo
 #timeout 1200
 sql DELETE FROM t_kaiin_chosei
@@ -38,8 +37,9 @@ click btnKaiin
 wait FormKaiin2
 expect-value dvKaiin.Count 0
 key F2
-wait FormKaiin2_DlgEntry
-key F12
+msgbox OK 19999（日医未入会）、29999（県医未入会）、39999（市医未入会）
 wait FormKaiin2
+expect-value dvKaiin.Count 0
+expect-value dvKaiinKaihi.Count 0
 key F12
 wait FormMain2

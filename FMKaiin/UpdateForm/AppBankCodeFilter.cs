@@ -43,7 +43,9 @@ namespace App
 
             string str_numchk = StrConv.ToNarrow(str);
 
-            if (Regex.IsMatch(str_numchk, @"^[-.0-9]+$") == true)
+            //¶ 2026/12/08 CC 数字だけのときにコードで探す。以前は「-」「.」も数字とみなしていたので、「251-」などで絞り込みの式が構文エラーになり、
+            //¶ 2026/12/08 CC 「251-0000」は「コード = 251」と計算されていた（M-03）。コードは整数の項目
+            if (Regex.IsMatch(str_numchk, @"^[0-9]+$") == true)
             {
                 // 数値のみならコード検索
                 return string.Format("({0} = {1})", fieldCode, str_numchk);

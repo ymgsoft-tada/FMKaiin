@@ -1,4 +1,5 @@
 # B-15b 会費調整: 金額 0 は登録できない（2026/12/05 に追加。FormKaiin2_DlgChosei.validateRow）
+# 2026/12/08: 会費調整のキーを F8 から F9 に直した（2026/12/07 にキーの並びが変わったため）
 #   それまでは、0 円の調整の行が登録できていた。金額が空のときは、前から登録できない
 #db demo
 login 1 mihon
@@ -6,7 +7,7 @@ wait FormMain2
 click btnKaiin
 wait FormKaiin2
 select-row grid 0
-key F8
+key F9
 wait FormKaiin2_DlgChosei
 key F2
 set iDateYM 2027/01/01
