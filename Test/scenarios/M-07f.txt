@@ -1,0 +1,21 @@
+# M-07f 壊れた取込ファイル: Shift_JIS の CSV
+#
+# 取込元: Test/data/mamis/m07-sjis.csv（Test/data/mamis/make_csv.py の M-07 で作る。中身はすべて架空）
+# 合否（M_モンキー.md の M-07）: 例外にならず、メッセージで中止するか確認画面まで進む。取り込みを実行しない限り、DB は変わらない
+#db demo
+#timeout 600
+login 1 mihon
+wait FormMain2
+click btnMamisImport
+wait FormMamisImport2
+set iFile data\mamis\m07-sjis.csv
+key F11
+# 期待: 見出しが UTF-8 として読めず、必須の列が見つからない →「…申請情報CSVではありません。」で中止
+msgbox OK 申請情報CSVではありません
+# DB は変わらない（会員 1 のメールは登録のまま。履歴も無い）
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 1 AND Kaiin_Mail1 = 'member01@example.jp'
+expect-sql 8 SELECT COUNT(*) FROM t_kaiin
+expect-sql 0 SELECT COUNT(*) FROM t_mamis_log
+key F12
+wait FormMain2
+check-db data\monkey\db-check.sql

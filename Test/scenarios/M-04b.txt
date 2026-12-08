@@ -1,0 +1,45 @@
+# M-04b 会費マスターも空の状態で、会員の追加（F2）を押す（2026/12/08 の M-04 の初回で見つかった例外の再現）
+#
+# FormKaiin2.rowAdd → addIshikaiKaihi が、会費マスターの 19999・29999・39999（日医・県医・市医の未入会）を GetCode で引き、null のまま .ID を読む
+#
+# 準備は I-09 と同じ（会員・マスター・引落などのテーブルを、ログインの前に空にする）
+# monkey fkey（種 4、300 手）で、すべての画面の押せるファンクション キーを、0 件のまま押す
+# 合否: 例外（画面の処理の中の例外、処理されない例外のダイアログ、err.log）、30 秒の応答なし、DB の不整合が無いこと
+# 0 件の画面で押されたキーは、result\monkey-fkey-4.log で数える
+#db demo
+#timeout 1200
+sql DELETE FROM t_kaiin_chosei
+sql DELETE FROM t_kaiin_gakkai
+sql DELETE FROM t_kaiin_ido
+sql DELETE FROM t_kaiin_kaihi
+sql DELETE FROM t_kaiin_shinryoka
+sql DELETE FROM t_hikiotoshi
+sql DELETE FROM t_ifax
+sql DELETE FROM t_mamis_log_detail
+sql DELETE FROM t_mamis_log
+sql DELETE FROM t_kaiin
+sql DELETE FROM t_iryokikan_shinryoka
+sql DELETE FROM t_iryokikan
+sql DELETE FROM t_kaihi
+sql DELETE FROM t_shinryoka
+sql DELETE FROM t_bank_code
+sql DELETE FROM t_gakkai
+sql DELETE FROM t_gakko
+sql DELETE FROM t_ishikai
+sql DELETE FROM t_kaisetsushutai
+sql DELETE FROM t_kumicd
+sql DELETE FROM t_nitikbn
+sql DELETE FROM t_shisetsugyomu
+sql DELETE FROM t_zentodoufuken
+login 1 mihon
+wait FormMain2
+expect-sql 0 SELECT COUNT(*) FROM t_kaiin
+click btnKaiin
+wait FormKaiin2
+expect-value dvKaiin.Count 0
+key F2
+wait FormKaiin2_DlgEntry
+key F12
+wait FormKaiin2
+key F12
+wait FormMain2

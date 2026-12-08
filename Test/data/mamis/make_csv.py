@@ -290,3 +290,59 @@ write('d13.csv', [
     taikai(5, '04', '1409', '5', '2026/10/31', **{'入会_第3階層_医師会コード': '1401'}),
     taikai(6, '02', '1409', '5', '', **{'退会事由：廃業・退職': '1'}),
 ])
+
+
+# --- M-07: 壊れた取込ファイル（2026/12/08）---
+def write_raw(name, data):
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), name)
+    with open(path, 'wb') as f:
+        f.write(data)
+    print(name, len(data), 'バイト')
+
+
+def csv_text(rows, header=HEADER, lineterminator='\r\n'):
+    import io
+    buf = io.StringIO()
+    w = csv.writer(buf, quoting=csv.QUOTE_ALL, lineterminator=lineterminator)
+    w.writerow(header)
+    for r in rows:
+        w.writerow([r.get(c, '') for c in header])
+    return buf.getvalue()
+
+
+# 列の欠け: データの行が途中の列で終わっている（見出しは 224 列）。会員 1 はメールまで届かない長さ、会員 2 は空行を挟む
+full = csv_text([base(1, **{'電子メールアドレス': 'taro.m07@example.jp'}), base(2)])
+lines = full.split('\r\n')
+short1 = ','.join(lines[1].split(',')[:20])
+write_raw('m07-short.csv', ('\ufeff' + lines[0] + '\r\n' + short1 + '\r\n\r\n' + lines[2] + '\r\n').encode('utf-8'))
+
+# 桁あふれ: 医籍登録番号・日付・電話・氏名が、ありえない長さや値（会員 1 の番号は残す）
+write('m07-overflow.csv', [
+    base(1, **{'生年月日': '99999/99/99', '入会年月日': '2026/13/45', '自宅現住所_TEL': '0' * 50,
+               '携帯電話番号': '090' + '9' * 40, '電子メールアドレス': 'x' * 500 + '@example.jp',
+               '自宅現住所_住所': '藤沢市' + '長' * 1000, '卒業年月': '20260/99', '更新日時': 'zzz'}),
+    {'申請区分': '12', '医籍登録番号': '99999999999999999999', '氏名_姓': '架' * 300, '氏名_名': '空',
+     '生年月日': '1990/01/01', '性別': '男', '更新日時': '2026/11/01 09:00:00'},
+    {'申請区分': '12', '医籍登録番号': '-300002', '氏名_姓': '見本', '氏名_名': '花子',
+     '生年月日': '1972/09/03', '性別': '女', '更新日時': '2026/11/01 09:00:00'},
+])
+
+# 途中で切れた行: 2 行目が引用符の途中で終わる（ファイルの末尾）
+cut = csv_text([base(1, **{'電子メールアドレス': 'taro.m07@example.jp'})])
+cut_row = csv_text([base(2)]).split('\r\n')[1]
+write_raw('m07-cut.csv', ('\ufeff' + cut + cut_row[:len(cut_row) // 2]).encode('utf-8'))
+
+# BOM なしの UTF-8（中身は d02 と同じ）・改行が LF だけ
+write_raw('m07-nobom.csv', csv_text([base(1, **{'電子メールアドレス': 'taro.m07@example.jp'}), base(2)]).encode('utf-8'))
+write_raw('m07-lf.csv', ('\ufeff' + csv_text([base(1, **{'電子メールアドレス': 'taro.m07@example.jp'}), base(2)], lineterminator='\n')).encode('utf-8'))
+
+# Shift_JIS（MAMIS は UTF-8。見出しが読めず、申請情報 CSV ではないと判定されるはず）
+write_raw('m07-sjis.csv', csv_text([base(1), base(2)]).encode('cp932'))
+
+# 巨大なファイル: 架空の 5 万人（登録にない番号）と会員 1。リポジトリには入れない（.gitignore）。M-07 を実行する前に、このスクリプトで作る
+big = [base(1, **{'電子メールアドレス': 'taro.m07@example.jp'})]
+for i in range(50000):
+    big.append({'申請区分': '12', '医籍登録番号': str(500000 + i), '氏名_姓': '架空', '氏名_名': '{0:05d}'.format(i),
+                '氏名_姓_フリガナ': 'カクウ', '氏名_名_フリガナ': 'タロウ', '生年月日': '1980/01/01', '性別': '男',
+                '更新日時': '2026/11/01 09:00:00'})
+write('m07-huge.csv', big)

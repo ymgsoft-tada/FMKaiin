@@ -1,0 +1,28 @@
+# M-07c 壊れた取込ファイル: 2 行目が引用符の途中で終わる（途中で切れた行）
+#
+# 取込元: Test/data/mamis/m07-cut.csv（Test/data/mamis/make_csv.py の M-07 で作る。中身はすべて架空）
+# 合否（M_モンキー.md の M-07）: 例外にならず、メッセージで中止するか確認画面まで進む。取り込みを実行しない限り、DB は変わらない
+#db demo
+#timeout 600
+login 1 mihon
+wait FormMain2
+click btnMamisImport
+wait FormMamisImport2
+set iFile data\mamis\m07-cut.csv
+key F11
+# 当初の予想（MalformedLineException で中止）と違い、2026/12/08 の初回は確認画面まで進んだ。切れた行（会員 2）がどう読まれたかを書き出す
+wait FormMamisImport2_DlgConfirm
+show-value lblSummary.Text
+show-table dvHead
+select-row gridHead 1
+show-table dvDetail
+capture confirm
+key F12
+wait FormMamisImport2
+# DB は変わらない（会員 1 のメールは登録のまま。履歴も無い）
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 1 AND Kaiin_Mail1 = 'member01@example.jp'
+expect-sql 8 SELECT COUNT(*) FROM t_kaiin
+expect-sql 0 SELECT COUNT(*) FROM t_mamis_log
+key F12
+wait FormMain2
+check-db data\monkey\db-check.sql

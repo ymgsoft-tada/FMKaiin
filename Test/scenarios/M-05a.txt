@@ -1,0 +1,13 @@
+# M-05 同じキーの連打、登録直後の再登録（種 1、300 手）
+#
+# monkey burst: ほかの画面では、押せるファンクション キーを 1 つ選び、2～5 回続けて押す（70%）。2 回目からは、そのとき手前にある画面で押せる場合だけ押す
+#   （F11 の連打 = 登録直後の再登録、F12 の連打、F2 の連打で画面を重ねて開く、など）
+# 合否: 例外（画面の処理の中の例外、処理されない例外のダイアログ、err.log）、30 秒の応答なし、DB の不整合（同じコードの重複など）が無いこと
+#db demo
+#timeout 1500
+login 1 mihon
+wait FormMain2
+check-db data\monkey\db-check.sql
+monkey 1 300 burst
+wait FormMain2
+check-db data\monkey\db-check.sql

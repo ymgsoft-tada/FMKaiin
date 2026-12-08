@@ -1,0 +1,14 @@
+# M-01 画面をでたらめな順で開閉する（種 3、300 手）
+#
+# monkey open: メイン画面ではメニューのボタンを押し、ほかの画面では、なるべく閉じる（F12・×）。ときどきファンクション キーも押す
+# 合否: 例外（画面の処理の中の例外、処理されない例外のダイアログ、err.log）、30 秒の応答なし、DB の不整合が無いこと
+# ハンドルとメモリーは、result\monkey-open-3-res.log に 50 手ごとに出る（合否には使わない）
+#db demo
+#timeout 1200
+login 1 mihon
+wait FormMain2
+# 始める前の DB（検査の SQL が正しいことの確認を兼ねる）
+check-db data\monkey\db-check.sql
+monkey 3 300 open
+wait FormMain2
+check-db data\monkey\db-check.sql

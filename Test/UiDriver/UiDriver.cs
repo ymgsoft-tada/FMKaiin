@@ -559,6 +559,16 @@ internal static class UiDriver
 				Expect(b, File.Exists(Path.GetFullPath(a)) ? "exists" : "missing");
 				return null;
 
+			//¶ 2026/12/08 CC ここからモンキー（Test/cases/M_モンキー.md）
+			case "monkey":
+				// monkey <種> <手数> <open|fkey|input|burst>   （終わるとメイン画面に戻る。操作の記録は monkey-<モード>-<種>.log）
+				return Monkey(arg);
+
+			case "check-db":
+				// check-db <検査の SQL のファイル>   （ファイルの 1 行が、0 を返すべき SQL。# で始まる行と空行は飛ばす）
+				return CheckDb(arg);
+			//¶ 2026/12/08 CC ここまで
+
 			default:
 				throw new ScenarioException("知らない命令です: " + cmd);
 		}
@@ -1262,6 +1272,807 @@ internal static class UiDriver
 
 	#endregion
 
+	#region モンキー
+
+	//¶ 2026/12/08 CC でたらめな操作で、例外・固まり・データの不整合を探す（Test/cases/M_モンキー.md）。
+	// 合否は「例外（画面の処理の中の例外、処理されない例外のダイアログ）が起きない」「画面が応答しなくならない」だけで決める。
+	// DB の不整合は、終わった後に check-db で調べる。
+
+	//¶ 2026/12/08 CC メイン画面のメニューで、押さないもの（データ復旧: DB を置き換える、遠隔サポート: 外部のプログラムを起動する、
+	// ログアウト: ログイン画面に戻る、旧データ移行: DB を作り直す、宛名ラベル: 仕様が確定するまで検証の対象外）
+	private static readonly string[] MonkeyExcluded = { "btnDataRestore", "btnRemoteSupport", "btnLogout", "btnMasterKyuDataIko", "btnRepAtenaLabel" };
+
+	//¶ 2026/12/08 CC 画面が応答しなくなったと見なすまでの時間（ミリ秒）
+	private const int MonkeyHangTimeout = 30000;
+
+	//¶ 2026/12/08 CC 入力欄に入れる文字列の部品（M-03）。1～3 個をつないで使う
+	private static readonly string[] MonkeyFragments =
+	{
+		"", "a", "ｱｲｳ", "あいう", "見本　太郎", "  前後の空白  ", "髙﨑", "𠮷野家", "😀", "１２３４５", "０",
+		"-1", "-99999999", "99999999999999999999", "0.5", "1,000", "1e5",
+		"'", "\"", "%", "*", "[", "]", "_", "' OR '1'='1", "--", ";", "\\", "/", "<>", "&", "|", "~", "`",
+		"\t", "\r\n", "\u0001", "\u001F",
+		"2026/02/30", "0000/00/00", "9999/12/31", "R08.12.08", "H31/05/01", "2026-12-08",
+		"0466-00-0000", "251-0000", "abc@example.jp",
+	};
+
+	[DllImport("user32.dll")]
+	private static extern uint GetGuiResources(IntPtr hProcess, uint flags);
+
+	//¶ 2026/12/08 CC 文字（WM_CHAR）は Unicode 版で送る。SendKeyMessage は ANSI 版（SendMessageA）になり、全角の文字が下位 1 バイトに化ける（あ → B）
+	[DllImport("user32.dll", EntryPoint = "SendMessageW")]
+	private static extern IntPtr SendMessageW(IntPtr hWnd, int msg, IntPtr wParam, IntPtr lParam);
+
+	private static string Monkey(string arg)
+	{
+		string[] p = arg.Split(new char[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries);
+		if (p.Length < 3)
+		{
+			throw new ScenarioException("monkey <種> <手数> <open|fkey|input|burst> と書いてください。");
+		}
+		int seed = int.Parse(p[0]);
+		int steps = int.Parse(p[1]);
+		string mode = p[2];
+		if (mode != "open" && mode != "fkey" && mode != "input" && mode != "burst")
+		{
+			throw new ScenarioException("モードは open・fkey・input・burst のどれかです: " + mode);
+		}
+
+		Random rnd = new Random(seed);
+		string name = "monkey-" + mode + "-" + seed;
+		Queue<string> recent = new Queue<string>();
+		Dictionary<string, int> counts = new Dictionary<string, int>();
+
+		using (StreamWriter mlog = new StreamWriter(Path.Combine(_outDir, name + ".log"), false, new UTF8Encoding(false)))
+		using (StreamWriter rlog = new StreamWriter(Path.Combine(_outDir, name + "-res.log"), false, new UTF8Encoding(false)))
+		{
+			mlog.AutoFlush = true;
+			rlog.AutoFlush = true;
+			mlog.WriteLine("# monkey 種 " + seed + "、" + steps + " 手、モード " + mode);
+			rlog.WriteLine("# 手\tUSER\tGDI\tハンドル\tPrivateBytes(KB)\tマネージド(KB、GC 後)");
+			WriteResource(rlog, 0);
+
+			for (int step = 1; step <= steps; step++)
+			{
+				string action;
+				try
+				{
+					action = MonkeyStep(rnd, mode);
+					ThrowAsyncError();
+				}
+				catch (Exception)
+				{
+					//¶ 2026/12/08 CC 失敗したときは、直前の 20 手を結果に残す（同じ種で再現するときの手がかり）
+					Write("--- monkey 種 " + seed + " の " + step + " 手目で失敗。直前の手 ---");
+					foreach (string r in recent)
+					{
+						Write("  " + r);
+					}
+					throw;
+				}
+
+				string line = step + "\t" + action;
+				mlog.WriteLine(line);
+				recent.Enqueue(line);
+				if (recent.Count > 20)
+				{
+					recent.Dequeue();
+				}
+				string kind = action.Split(':')[0];
+				counts[kind] = (counts.ContainsKey(kind) ? counts[kind] : 0) + 1;
+
+				if (step % 50 == 0)
+				{
+					WriteResource(rlog, step);
+				}
+			}
+
+			MonkeyReturnToMain(rnd, mlog);
+			WriteResource(rlog, steps);
+		}
+
+		StringBuilder sb = new StringBuilder();
+		foreach (KeyValuePair<string, int> kv in counts)
+		{
+			sb.Append(sb.Length > 0 ? "、" : "").Append(kv.Key).Append(" ").Append(kv.Value);
+		}
+		return "種 " + seed + "、" + steps + " 手（" + sb + "）。記録: " + name + ".log";
+	}
+
+	/// <summary>手前の画面を見て、1 手だけ操作する。行った操作の説明（「種類: 中身」）を返す。</summary>
+	private static string MonkeyStep(Random rnd, string mode)
+	{
+		IntPtr dialog = FindDialog();
+		if (dialog != IntPtr.Zero)
+		{
+			return CloseOsDialog(dialog);
+		}
+
+		Form top = MonkeySettle();
+		if (top == null)
+		{
+			// 待っている間に OS のダイアログが出た。次の手で閉じる
+			return "待つ: OS のダイアログが出た";
+		}
+		_current = top;
+		string type = top.GetType().Name;
+
+		if (type == "ThreadExceptionDialog")
+		{
+			throw new ScenarioException("処理されない例外のダイアログが出ました: " + AllText(top));
+		}
+		if (type == "FormLogin2")
+		{
+			throw new ScenarioException("ログイン画面に戻りました（ログアウトは押さないはず）。");
+		}
+		if (type == "SMsgBox")
+		{
+			return MonkeyAnswer(rnd, top, false);
+		}
+		if (type == "FormMain2")
+		{
+			return MonkeyMenu(rnd, top);
+		}
+
+		List<Keys> keys = EnabledKeys(top);
+		int dice = rnd.Next(100);
+		switch (mode)
+		{
+			case "open":
+				// 開いた画面は、なるべく閉じる（開閉を繰り返す）
+				if (dice < 55)
+				{
+					return keys.Contains(Keys.F12) ? MonkeyKey(top, Keys.F12) : MonkeyClose(top);
+				}
+				if (dice < 80)
+				{
+					return MonkeyClose(top);
+				}
+				return MonkeyRandomKey(rnd, top, keys);
+
+			case "fkey":
+				if (dice < 85)
+				{
+					return MonkeyRandomKey(rnd, top, keys);
+				}
+				return MonkeyClose(top);
+
+			case "input":
+				if (dice < 55)
+				{
+					return MonkeyType(rnd, top) ?? MonkeyRandomKey(rnd, top, keys);
+				}
+				if (dice < 65)
+				{
+					return MonkeyChoose(rnd, top) ?? MonkeyRandomKey(rnd, top, keys);
+				}
+				if (dice < 80 && keys.Contains(Keys.F11))
+				{
+					return MonkeyKey(top, Keys.F11);
+				}
+				if (dice < 92)
+				{
+					return MonkeyRandomKey(rnd, top, keys);
+				}
+				return MonkeyClose(top);
+
+			default: // burst
+				if (dice < 70 && keys.Count > 0)
+				{
+					return MonkeyBurst(rnd, top, keys[rnd.Next(keys.Count)]);
+				}
+				if (dice < 90)
+				{
+					return MonkeyRandomKey(rnd, top, keys);
+				}
+				return MonkeyClose(top);
+		}
+	}
+
+	/// <summary>
+	/// いちばん手前の画面が落ち着く（同じ画面のまま、画面のスレッドが応答する）まで待って、その画面を返す。
+	/// 待っている間に OS のダイアログが出たら null。応答しないまま <see cref="MonkeyHangTimeout"/> を過ぎたら失敗にする。
+	/// </summary>
+	private static Form MonkeySettle()
+	{
+		System.Diagnostics.Stopwatch sw = System.Diagnostics.Stopwatch.StartNew();
+		while (sw.ElapsedMilliseconds < MonkeyHangTimeout)
+		{
+			ThrowAsyncError();
+			if (FindDialog() != IntPtr.Zero)
+			{
+				return null;
+			}
+
+			Form top = Top();
+			if (top == null)
+			{
+				Thread.Sleep(100);
+				continue;
+			}
+
+			IAsyncResult ar;
+			try
+			{
+				ar = top.BeginInvoke((Action)delegate () { });
+			}
+			catch (Exception)
+			{
+				// 調べている間に閉じた
+				Thread.Sleep(100);
+				continue;
+			}
+			int left = (int)Math.Max(1, MonkeyHangTimeout - sw.ElapsedMilliseconds);
+			if (ar.AsyncWaitHandle.WaitOne(left) == false)
+			{
+				break;
+			}
+
+			Thread.Sleep(150);
+			if (Top() == top && FindDialog() == IntPtr.Zero)
+			{
+				return top;
+			}
+		}
+
+		if (FindDialog() != IntPtr.Zero)
+		{
+			return null;
+		}
+		Form now = Top();
+		throw new ScenarioException("画面が " + (MonkeyHangTimeout / 1000) + " 秒たっても落ち着きません（応答なし、または開閉を繰り返している）。いちばん手前の画面: " + (now != null ? now.GetType().Name : "なし"));
+	}
+
+	/// <summary>OS のダイアログ（保存・開く・印刷など）を、取り消して閉じる。</summary>
+	private static string CloseOsDialog(IntPtr dialog)
+	{
+		const int WM_COMMAND = 0x0111;
+		const int WM_CLOSE = 0x0010;
+
+		const int WM_SETTEXT = 0x000C;
+
+		string caption = CaptionOf(dialog);
+		//¶ 2026/12/08 CC 出たばかりのダイアログは準備の途中なので、少し待ってから操作する（filedialog 命令と同じく 0.5 秒以上）
+		Thread.Sleep(800);
+
+		//¶ 2026/12/08 CC 保存のダイアログは、既定でデスクトップを開く（AppBankFile など）。万一「保存」で確定されても利用者のファイルを上書きしないよう、
+		// 先にファイル名の欄を作業フォルダーの中のパスにしておく（M-03 の初回の実行で、取り消しの後に上書きの確認が出たため）
+		IntPtr edit = FileNameEdit(dialog);
+		if (edit != IntPtr.Zero)
+		{
+			string safe = Path.Combine(Directory.GetCurrentDirectory(), "out\\monkey\\monkey.txt");
+			Directory.CreateDirectory(Path.GetDirectoryName(safe));
+			SendMessage(edit, WM_SETTEXT, IntPtr.Zero, safe);
+			Thread.Sleep(200);
+		}
+
+		//¶ 2026/12/08 CC 取り消し → いいえ（「キャンセル」の無い確認。上書きの確認では、上書きしない側）→ 閉じる、の順に試す
+		int[] commands = { 2 /* IDCANCEL */, 7 /* IDNO */ };
+		string[] names = { "取り消し", "いいえ" };
+		for (int c = 0; c < commands.Length; c++)
+		{
+			PostMessage(dialog, WM_COMMAND, (IntPtr)commands[c], IntPtr.Zero);
+			for (int i = 0; i < 30; i++)
+			{
+				if (IsWindow(dialog) == false || IsWindowVisible(dialog) == false)
+				{
+					Thread.Sleep(300);
+					return "OS ダイアログ: " + names[c] + "「" + caption + "」";
+				}
+				Thread.Sleep(100);
+			}
+		}
+		PostMessage(dialog, WM_CLOSE, IntPtr.Zero, IntPtr.Zero);
+		Thread.Sleep(500);
+		if (IsWindow(dialog) == true && IsWindowVisible(dialog) == true)
+		{
+			throw new ScenarioException("OS のダイアログ「" + caption + "」が閉じません。");
+		}
+		return "OS ダイアログ: 閉じる「" + caption + "」";
+	}
+
+	/// <summary>保存・開くのダイアログの、ファイル名の入力欄（AnswerFileDialog と同じ探し方）。無ければ IntPtr.Zero。</summary>
+	private static IntPtr FileNameEdit(IntPtr dialog)
+	{
+		IntPtr edit = IntPtr.Zero;
+		EnumChildWindows(dialog, delegate (IntPtr hWnd, IntPtr lParam)
+		{
+			if (ClassOf(hWnd) == "Edit" && IsWindowVisible(hWnd) == true)
+			{
+				IntPtr parent = GetParent(hWnd);
+				if (ClassOf(parent) == "ComboBox" && ClassOf(GetParent(parent)) != "ComboBoxEx32" && edit == IntPtr.Zero)
+				{
+					edit = hWnd;
+				}
+			}
+			return true;
+		}, IntPtr.Zero);
+		return edit;
+	}
+
+	/// <summary>メッセージに答える。終了の確認には、必ず「いいえ」で答える。<paramref name="leaving"/> は、メイン画面へ戻る途中（「はい」を選ぶ）。</summary>
+	private static string MonkeyAnswer(Random rnd, Form box, bool leaving)
+	{
+		string text = MsgBoxText(box);
+		List<Control> buttons = new List<Control>();
+		Ui(box, delegate () { CollectButtons(box, buttons); });
+
+		Control chosen = null;
+		string label;
+		if (text.IndexOf("アプリケーションを終了します", StringComparison.Ordinal) >= 0)
+		{
+			Ui(box, delegate () { chosen = FindButton(box, DialogResult.No); });
+		}
+		else if (leaving == true)
+		{
+			foreach (DialogResult want in new DialogResult[] { DialogResult.Yes, DialogResult.OK, DialogResult.No, DialogResult.Cancel })
+			{
+				Ui(box, delegate () { chosen = FindButton(box, want); });
+				if (chosen != null)
+				{
+					break;
+				}
+			}
+		}
+		else if (buttons.Count == 0 || rnd.Next(100) < 15)
+		{
+			// 右上の ×（ボタンを押さずに閉じる）
+			Post(box, delegate () { box.Close(); });
+			return "メッセージ: × " + text;
+		}
+		else
+		{
+			chosen = buttons[rnd.Next(buttons.Count)];
+		}
+
+		if (chosen == null)
+		{
+			Post(box, delegate () { box.Close(); });
+			return "メッセージ: × " + text;
+		}
+		label = Convert.ToString(chosen.Tag);
+		Control target = chosen;
+		MethodInfo onClick = FindMethod(target.GetType(), "OnClick");
+		Post(box, delegate () { onClick.Invoke(target, new object[] { EventArgs.Empty }); });
+		return "メッセージ: " + label + " " + text;
+	}
+
+	private static void CollectButtons(Control parent, List<Control> list)
+	{
+		foreach (Control child in parent.Controls)
+		{
+			if (child.Tag is DialogResult && child.Visible == true && child.Enabled == true)
+			{
+				list.Add(child);
+			}
+			CollectButtons(child, list);
+		}
+	}
+
+	/// <summary>メイン画面で、メニューのボタン（左の分類と、右のボタン）を 1 つ押す。</summary>
+	private static string MonkeyMenu(Random rnd, Form main)
+	{
+		List<Control> list = new List<Control>();
+		Ui(main, delegate ()
+		{
+			foreach (FieldInfo f in main.GetType().GetFields(Declared))
+			{
+				if ((f.Name.StartsWith("btn") == false && f.Name.StartsWith("nav") == false) || Array.IndexOf(MonkeyExcluded, f.Name) >= 0)
+				{
+					continue;
+				}
+				Control c = f.GetValue(main) as Control;
+				if (c != null && c.Visible == true && c.Enabled == true)
+				{
+					list.Add(c);
+				}
+			}
+		});
+		if (list.Count == 0)
+		{
+			throw new ScenarioException("メイン画面に、押せるメニューがありません。");
+		}
+
+		Control ctl = list[rnd.Next(list.Count)];
+		InvokeClick(main, ctl);
+		return "メニュー: " + ctl.Name;
+	}
+
+	private static void InvokeClick(Form form, Control ctl)
+	{
+		MethodInfo onClick = FindMethod(ctl.GetType(), "OnClick");
+		Post(form, delegate ()
+		{
+			if (ctl.CanSelect == true)
+			{
+				ctl.Select();
+			}
+			onClick.Invoke(ctl, new object[] { EventArgs.Empty });
+		});
+	}
+
+	/// <summary>画面のファンクション キーの帯で、いま押せるキー。帯の無い画面は空。</summary>
+	private static List<Keys> EnabledKeys(Form form)
+	{
+		List<Keys> keys = new List<Keys>();
+		object binder = FieldOrNull(form, "funcKeys");
+		if (binder == null)
+		{
+			return keys;
+		}
+		object bar = FindProperty(binder.GetType(), "Bar").GetValue(binder, null);
+		MethodInfo getButton = bar.GetType().GetMethod("GetButton");
+		Ui(form, delegate ()
+		{
+			for (Keys k = Keys.F1; k <= Keys.F12; k++)
+			{
+				Control button = (Control)getButton.Invoke(bar, new object[] { k });
+				if (button != null && button.Visible == true && button.Enabled == true)
+				{
+					keys.Add(k);
+				}
+			}
+		});
+		return keys;
+	}
+
+	private static string MonkeyKey(Form form, Keys key)
+	{
+		object binder = Field(form, "funcKeys");
+		MethodInfo exec = binder.GetType().GetMethod("Exec", new Type[] { typeof(Keys) });
+		Post(form, delegate () { exec.Invoke(binder, new object[] { key }); });
+		return "キー: " + key + "（" + form.GetType().Name + "）";
+	}
+
+	private static string MonkeyRandomKey(Random rnd, Form form, List<Keys> keys)
+	{
+		if (keys.Count == 0)
+		{
+			return MonkeyClose(form);
+		}
+		return MonkeyKey(form, keys[rnd.Next(keys.Count)]);
+	}
+
+	/// <summary>右上の × で閉じる。</summary>
+	private static string MonkeyClose(Form form)
+	{
+		Post(form, delegate () { form.Close(); });
+		return "×: " + form.GetType().Name;
+	}
+
+	/// <summary>
+	/// 同じキーを、間を空けずに続けて押す（M-05）。2 回目からは、そのとき手前にある画面で、押せる場合だけ押す
+	/// （実際の連打も、手前の画面へ届くため）。
+	/// </summary>
+	private static string MonkeyBurst(Random rnd, Form form, Keys key)
+	{
+		int times = 2 + rnd.Next(4);
+		int pressed = 0;
+		for (int i = 0; i < times; i++)
+		{
+			Form top = (i == 0) ? form : Top();
+			if (top == null || top.GetType().Name == "SMsgBox" || EnabledKeys(top).Contains(key) == false)
+			{
+				break;
+			}
+			object binder = FieldOrNull(top, "funcKeys");
+			MethodInfo exec = binder.GetType().GetMethod("Exec", new Type[] { typeof(Keys) });
+			top.BeginInvoke((Action)delegate ()
+			{
+				try
+				{
+					exec.Invoke(binder, new object[] { key });
+				}
+				catch (Exception ex)
+				{
+					_asyncError = ex;
+				}
+			});
+			pressed++;
+			Thread.Sleep(50);
+		}
+		Thread.Sleep(300);
+		return "連打: " + key + " × " + pressed + "（" + form.GetType().Name + "）";
+	}
+
+	/// <summary>
+	/// 入力欄を 1 つ選び、でたらめな文字列を 1 文字ずつ入れる（M-03）。入力欄が無ければ null。
+	/// 実際のキー入力と同じく WM_CHAR で送るので、入力の制限（文字の種類・桁）が効く。
+	/// </summary>
+	private static string MonkeyType(Random rnd, Form form)
+	{
+		List<Control> inputs = new List<Control>();
+		Ui(form, delegate () { CollectInputs(form, inputs, false); });
+		if (inputs.Count == 0)
+		{
+			return null;
+		}
+
+		Control ctl = inputs[rnd.Next(inputs.Count)];
+		StringBuilder sb = new StringBuilder();
+		int parts = 1 + rnd.Next(3);
+		for (int i = 0; i < parts; i++)
+		{
+			sb.Append(MonkeyFragments[rnd.Next(MonkeyFragments.Length)]);
+		}
+		//¶ 2026/12/08 CC ときどき長い文字列（桁の上限を超える）にする
+		if (rnd.Next(10) == 0)
+		{
+			string unit = sb.Length > 0 ? sb.ToString() : "長";
+			while (sb.Length < 300)
+			{
+				sb.Append(unit);
+			}
+		}
+		string text = sb.ToString();
+
+		const int WM_CHAR = 0x0102;
+		string result = null;
+		Ui(form, delegate ()
+		{
+			if (ctl.IsDisposed == true || ctl.Visible == false || ctl.Enabled == false)
+			{
+				return;
+			}
+			ctl.Select();
+			((TextBoxBase)ctl).SelectAll();
+			// 全選択の上から入れる（空なら BackSpace で消す）
+			if (text.Length == 0)
+			{
+				SendMessageW(ctl.Handle, WM_CHAR, (IntPtr)8, (IntPtr)1);
+			}
+			foreach (char c in text)
+			{
+				if (ctl.IsDisposed == true)
+				{
+					break;
+				}
+				SendMessageW(ctl.Handle, WM_CHAR, (IntPtr)c, (IntPtr)1);
+			}
+			result = ctl.IsDisposed ? "（入力中に閉じた）" : ((TextBoxBase)ctl).Text;
+		});
+		return "入力: " + PathOf(ctl) + " ← " + Escape(text) + " → " + Escape(result ?? "（入れられなかった）");
+	}
+
+	/// <summary>コンボ・チェック・ラジオを 1 つ選んで、でたらめに変える。無ければ null。</summary>
+	private static string MonkeyChoose(Random rnd, Form form)
+	{
+		List<Control> inputs = new List<Control>();
+		Ui(form, delegate () { CollectInputs(form, inputs, true); });
+		if (inputs.Count == 0)
+		{
+			return null;
+		}
+
+		Control ctl = inputs[rnd.Next(inputs.Count)];
+		string done = null;
+		int pick = rnd.Next(1000);
+		Ui(form, delegate ()
+		{
+			if (ctl.IsDisposed == true || ctl.Visible == false || ctl.Enabled == false)
+			{
+				return;
+			}
+			ctl.Select();
+			ComboBox combo = ctl as ComboBox;
+			if (combo != null)
+			{
+				int index = combo.Items.Count == 0 ? -1 : pick % (combo.Items.Count + 1) - 1;
+				combo.SelectedIndex = index;
+				done = "選ぶ " + index;
+			}
+			else
+			{
+				// チェック・ラジオは、実際のクリックと同じ処理
+				FindMethod(ctl.GetType(), "OnClick").Invoke(ctl, new object[] { EventArgs.Empty });
+				done = "クリック";
+			}
+		});
+		return "選択: " + PathOf(ctl) + " " + (done ?? "（できなかった）");
+	}
+
+	/// <summary>表示されていて、使える入力欄を集める。<paramref name="choices"/> が true ならコンボ・チェック・ラジオ、false なら文字の入力欄。画面のスレッドで呼ぶ。</summary>
+	private static void CollectInputs(Control parent, List<Control> list, bool choices)
+	{
+		foreach (Control child in parent.Controls)
+		{
+			if (child.Visible == false || child.Enabled == false)
+			{
+				continue;
+			}
+			if (choices == true)
+			{
+				if (child is ComboBox || child is CheckBox || child is RadioButton)
+				{
+					list.Add(child);
+					continue;
+				}
+			}
+			else
+			{
+				TextBoxBase box = child as TextBoxBase;
+				if (box != null)
+				{
+					if (box.ReadOnly == false)
+					{
+						list.Add(child);
+					}
+					continue;
+				}
+			}
+			CollectInputs(child, list, choices);
+		}
+	}
+
+	/// <summary>メイン画面へ戻る（開いている画面を閉じ、メッセージには「はい」側で答える）。</summary>
+	private static void MonkeyReturnToMain(Random rnd, StreamWriter mlog)
+	{
+		for (int i = 0; i < 60; i++)
+		{
+			IntPtr dialog = FindDialog();
+			if (dialog != IntPtr.Zero)
+			{
+				mlog.WriteLine("後始末\t" + CloseOsDialog(dialog));
+				continue;
+			}
+			Form top = MonkeySettle();
+			if (top == null)
+			{
+				continue;
+			}
+			ThrowAsyncError();
+			string type = top.GetType().Name;
+			if (type == "FormMain2")
+			{
+				_current = top;
+				return;
+			}
+			if (type == "ThreadExceptionDialog")
+			{
+				throw new ScenarioException("処理されない例外のダイアログが出ました: " + AllText(top));
+			}
+			if (type == "SMsgBox")
+			{
+				mlog.WriteLine("後始末\t" + MonkeyAnswer(rnd, top, true));
+				continue;
+			}
+			//¶ 2026/12/08 CC × で閉じない画面（入力エラーで留まるなど）は、F12 も試す
+			List<Keys> keys = EnabledKeys(top);
+			mlog.WriteLine("後始末\t" + ((i % 2 == 1 && keys.Contains(Keys.F12)) ? MonkeyKey(top, Keys.F12) : MonkeyClose(top)));
+		}
+		throw new ScenarioException("メイン画面に戻れませんでした。いちばん手前の画面: " + (Top() != null ? Top().GetType().Name : "なし"));
+	}
+
+	/// <summary>USER・GDI のハンドル数、プロセスのハンドル数、メモリーを記録する。</summary>
+	private static void WriteResource(StreamWriter rlog, int step)
+	{
+		using (System.Diagnostics.Process me = System.Diagnostics.Process.GetCurrentProcess())
+		{
+			uint user = GetGuiResources(me.Handle, 1);
+			uint gdi = GetGuiResources(me.Handle, 0);
+			long managed = GC.GetTotalMemory(true) / 1024;
+			me.Refresh();
+			rlog.WriteLine(step + "\t" + user + "\t" + gdi + "\t" + me.HandleCount + "\t" + (me.PrivateMemorySize64 / 1024) + "\t" + managed);
+		}
+	}
+
+	/// <summary>画面の中の文字（処理されない例外のダイアログの詳細など）を、まとめて返す。</summary>
+	private static string AllText(Form form)
+	{
+		StringBuilder sb = new StringBuilder();
+		Ui(form, delegate () { AppendText(form, sb); });
+		return sb.Length > 4000 ? sb.ToString(0, 4000) : sb.ToString();
+	}
+
+	private static void AppendText(Control parent, StringBuilder sb)
+	{
+		foreach (Control child in parent.Controls)
+		{
+			if ((child is TextBoxBase || child is Label) && string.IsNullOrEmpty(child.Text) == false)
+			{
+				sb.Append(child.Text).Append(Environment.NewLine);
+			}
+			AppendText(child, sb);
+		}
+	}
+
+	/// <summary>コントロールの名前（名前の無い部品は、名前のある親までたどる）。</summary>
+	private static string PathOf(Control ctl)
+	{
+		string path = "";
+		for (Control c = ctl; c != null && (c is Form) == false; c = c.Parent)
+		{
+			if (string.IsNullOrEmpty(c.Name) == false)
+			{
+				return c.Name + path;
+			}
+			path = "/" + c.GetType().Name + path;
+		}
+		return path.TrimStart('/');
+	}
+
+	/// <summary>記録に書くため、制御文字を見える形にする。</summary>
+	private static string Escape(string text)
+	{
+		StringBuilder sb = new StringBuilder();
+		foreach (char c in text)
+		{
+			if (char.IsControl(c) == true)
+			{
+				sb.Append("\\x").Append(((int)c).ToString("X2"));
+			}
+			else
+			{
+				sb.Append(c);
+			}
+		}
+		string s = sb.ToString();
+		return "「" + (s.Length > 60 ? s.Substring(0, 60) + "…（" + text.Length + " 文字）" : s) + "」";
+	}
+
+	/// <summary>
+	/// DB の検査（M_モンキー.md の「DB の不整合」）。ファイルの各行の SQL が 0 を返すこと。
+	/// 1 つでも 0 以外があれば、全部の結果を出してから失敗にする。
+	/// </summary>
+	private static string CheckDb(string arg)
+	{
+		string path = Path.GetFullPath(arg);
+		if (File.Exists(path) == false)
+		{
+			throw new ScenarioException("検査の SQL のファイルがありません: " + arg);
+		}
+
+		int total = 0;
+		List<string> bad = new List<string>();
+		List<string> kept = new List<string>();
+		foreach (string raw in File.ReadAllLines(path, Encoding.UTF8))
+		{
+			string sql = raw.Trim();
+			if (sql.Length == 0 || sql[0] == '#')
+			{
+				continue;
+			}
+			total++;
+
+			//¶ 2026/12/08 CC 「増えない」で始まる行は、0 でなくてよい（テンプレートに最初からある行など）。最初の check-db の値より増えなければよい
+			const string NotIncrease = "増えない ";
+			if (sql.StartsWith(NotIncrease, StringComparison.Ordinal) == true)
+			{
+				sql = sql.Substring(NotIncrease.Length).Trim();
+				long now = long.Parse(Scalar(sql));
+				if (_checkBase.ContainsKey(sql) == false)
+				{
+					_checkBase[sql] = now;
+				}
+				if (now > _checkBase[sql])
+				{
+					bad.Add(now + "（最初は " + _checkBase[sql] + "）← " + sql);
+				}
+				else if (now > 0)
+				{
+					kept.Add(now.ToString());
+				}
+				continue;
+			}
+
+			string value = Scalar(sql);
+			if (value != "0")
+			{
+				bad.Add(value + " ← " + sql);
+			}
+		}
+		if (bad.Count > 0)
+		{
+			throw new ScenarioException("DB の検査で " + bad.Count + " 件 / " + total + " 件に不整合: " + string.Join(" ／ ", bad.ToArray()));
+		}
+		return "検査 " + total + " 件、問題なし" + (kept.Count > 0 ? "（「増えない」の検査で、最初からある行: " + string.Join("・", kept.ToArray()) + "）" : "");
+	}
+
+	//¶ 2026/12/08 CC 「増えない」の検査の、最初の値
+	private static readonly Dictionary<string, long> _checkBase = new Dictionary<string, long>();
+
+	#endregion
+
 	private static string Scalar(string sql)
 	{
 		using (OleDbConnection cn = OpenDb())
@@ -1458,6 +2269,20 @@ internal static class UiDriver
 			}
 		}
 		throw new ScenarioException(target.GetType().Name + " に、フィールド " + name + " がありません。");
+	}
+
+	//¶ 2026/12/08 CC フィールドが無ければ null（モンキーで、ファンクション キーの帯の無い画面を扱うため）
+	private static object FieldOrNull(object target, string name)
+	{
+		for (Type type = target.GetType(); type != null; type = type.BaseType)
+		{
+			FieldInfo field = type.GetField(name, Declared);
+			if (field != null)
+			{
+				return field.GetValue(target);
+			}
+		}
+		return null;
 	}
 
 	private static object Member(object target, string name)

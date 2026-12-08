@@ -1,0 +1,26 @@
+# M-07g 壊れた取込ファイル: 5 万行（架空の 5 万人と会員 1）
+#
+# 取込元: Test/data/mamis/m07-huge.csv（Test/data/mamis/make_csv.py の M-07 で作る。中身はすべて架空）
+# 合否（M_モンキー.md の M-07）: 例外にならず、メッセージで中止するか確認画面まで進む。取り込みを実行しない限り、DB は変わらない
+#db demo
+#timeout 1200
+login 1 mihon
+wait FormMain2
+click btnMamisImport
+wait FormMamisImport2
+set iFile data\mamis\m07-huge.csv
+key F11
+# 期待: 確認画面まで進む（会員なし 50,000 名、取込できる 1 名）。時間は timing.log の wait の行で見る
+wait FormMamisImport2_DlgConfirm
+show-value dvHead.Count
+show-value lblSummary.Text
+capture confirm
+key F12
+wait FormMamisImport2
+# DB は変わらない（会員 1 のメールは登録のまま。履歴も無い）
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 1 AND Kaiin_Mail1 = 'member01@example.jp'
+expect-sql 8 SELECT COUNT(*) FROM t_kaiin
+expect-sql 0 SELECT COUNT(*) FROM t_mamis_log
+key F12
+wait FormMain2
+check-db data\monkey\db-check.sql

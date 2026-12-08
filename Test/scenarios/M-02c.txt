@@ -1,0 +1,13 @@
+# M-02 各画面で、押せるファンクション キーをでたらめに押し、出たメッセージにでたらめに答える（種 3、500 手）
+#
+# monkey fkey: メイン画面ではメニューのボタンを押し、ほかの画面では、押せるファンクション キー（85%）か ×（15%）。
+#   メッセージには、どれかのボタンか ×（終了の確認だけは必ず「いいえ」）。OS のダイアログ（保存・印刷）は必ず取り消す
+# 合否: 例外（画面の処理の中の例外、処理されない例外のダイアログ、err.log）、30 秒の応答なし、DB の不整合が無いこと
+#db demo
+#timeout 1800
+login 1 mihon
+wait FormMain2
+check-db data\monkey\db-check.sql
+monkey 3 500 fkey
+wait FormMain2
+check-db data\monkey\db-check.sql

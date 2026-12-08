@@ -1,0 +1,238 @@
+# M-09 引落データの作成 → 会費調整・金額の変更 → 作り直し → FB 作成を、でたらめな順で繰り返す（種 2、14 手）
+#
+# make_m09.py が作る（手で直さない）。毎回の FB で、画面・DB・ファイルの合計の一致を check.py が確かめる
+#db demo
+#timeout 1500
+login 1 mihon
+wait FormMain2
+check-db data\monkey\db-check.sql
+
+# 作成・作り直し 2026/11/01
+click navHikiotoshi
+click btnHikiotoshi
+wait FormHikiotoshi2
+set iDateYM 2026/11/01
+wait FormHikiotoshi2
+key F5
+msgbox Yes 引落データを作成します
+msgbox OK 引落データを作成しました
+wait FormHikiotoshi2
+
+# 金額の変更 2026/11/01（一覧の行 6 の会員の 1 行目を 9650 円に）
+set iDateYM 2026/11/01
+wait FormHikiotoshi2
+select-row grid 6
+key F8
+wait FormHikiotoshi2_DlgEntry
+select-row grid 0
+set iCost 9650
+key F11
+wait FormHikiotoshi2
+
+# 会費調整の追加 2027/01/01（一覧の行 6 の会員、500 円）
+key F12
+wait FormMain2
+click navKaiin
+click btnKaiin
+wait FormKaiin2
+select-row grid 6
+key F9
+wait FormKaiin2_DlgChosei
+key F2
+set iDateYM 2027/01/01
+set iKaihi index:0
+set iCost 500
+key F11
+wait FormKaiin2
+key F12
+wait FormMain2
+
+# 会費調整の追加 2026/12/01（一覧の行 1 の会員、5000 円）
+click navKaiin
+click btnKaiin
+wait FormKaiin2
+select-row grid 1
+key F9
+wait FormKaiin2_DlgChosei
+key F2
+set iDateYM 2026/12/01
+set iKaihi index:0
+set iCost 5000
+key F11
+wait FormKaiin2
+key F12
+wait FormMain2
+
+# 会費調整の追加 2026/11/01（一覧の行 5 の会員、-500 円）
+click navKaiin
+click btnKaiin
+wait FormKaiin2
+select-row grid 5
+key F9
+wait FormKaiin2_DlgChosei
+key F2
+set iDateYM 2026/11/01
+set iKaihi index:0
+set iCost -500
+key F11
+wait FormKaiin2
+key F12
+wait FormMain2
+
+# 会費調整の追加 2026/12/01（一覧の行 3 の会員、5000 円）
+click navKaiin
+click btnKaiin
+wait FormKaiin2
+select-row grid 3
+key F9
+wait FormKaiin2_DlgChosei
+key F2
+set iDateYM 2026/12/01
+set iKaihi index:0
+set iCost 5000
+key F11
+wait FormKaiin2
+key F12
+wait FormMain2
+
+# 会費調整の追加 2026/12/01（一覧の行 3 の会員、5000 円）
+click navKaiin
+click btnKaiin
+wait FormKaiin2
+select-row grid 3
+key F9
+wait FormKaiin2_DlgChosei
+key F2
+set iDateYM 2026/12/01
+set iKaihi index:0
+set iCost 5000
+key F11
+wait FormKaiin2
+key F12
+wait FormMain2
+
+# 作成・作り直し 2026/12/01
+click navHikiotoshi
+click btnHikiotoshi
+wait FormHikiotoshi2
+set iDateYM 2026/12/01
+wait FormHikiotoshi2
+key F5
+msgbox Yes 引落データを作成します
+msgbox OK 引落データを作成しました
+wait FormHikiotoshi2
+
+# 金額の変更 2026/11/01（一覧の行 3 の会員の 1 行目を 17300 円に）
+set iDateYM 2026/11/01
+wait FormHikiotoshi2
+select-row grid 3
+key F8
+wait FormHikiotoshi2_DlgEntry
+select-row grid 0
+set iCost 17300
+key F11
+wait FormHikiotoshi2
+
+# 個別再作成 2026/12/01（一覧の行 4）
+set iDateYM 2026/12/01
+wait FormHikiotoshi2
+select-row grid 4
+key F6
+msgbox Yes
+msgbox OK 再作成しました
+wait FormHikiotoshi2
+
+# 会費調整の追加 2026/11/01（一覧の行 1 の会員、-500 円）
+key F12
+wait FormMain2
+click navKaiin
+click btnKaiin
+wait FormKaiin2
+select-row grid 1
+key F9
+wait FormKaiin2_DlgChosei
+key F2
+set iDateYM 2026/11/01
+set iKaihi index:0
+set iCost -500
+key F11
+wait FormKaiin2
+key F12
+wait FormMain2
+
+# 作成・作り直し 2026/11/01
+click navHikiotoshi
+click btnHikiotoshi
+wait FormHikiotoshi2
+set iDateYM 2026/11/01
+wait FormHikiotoshi2
+key F5
+msgbox Yes 既に存在します
+msgbox Yes 元には戻せません
+msgbox OK 引落データを作成しました
+wait FormHikiotoshi2
+
+# 金額の変更 2026/11/01（一覧の行 1 の会員の 1 行目を 7950 円に）
+set iDateYM 2026/11/01
+wait FormHikiotoshi2
+select-row grid 1
+key F8
+wait FormHikiotoshi2_DlgEntry
+select-row grid 0
+set iCost 7950
+key F11
+wait FormHikiotoshi2
+
+# 会費調整の追加 2027/01/01（一覧の行 2 の会員、5000 円）
+key F12
+wait FormMain2
+click navKaiin
+click btnKaiin
+wait FormKaiin2
+select-row grid 2
+key F9
+wait FormKaiin2_DlgChosei
+key F2
+set iDateYM 2027/01/01
+set iKaihi index:0
+set iCost 5000
+key F11
+wait FormKaiin2
+key F12
+wait FormMain2
+
+# 最後に、作った月度すべてで FB を作る
+
+# FB の作成 2026/11/01（fb-1）
+click navHikiotoshi
+click btnCreateBankFile
+wait FormCreateBankFile2
+set iDateYM 2026/11/01
+set iDate 2026/11/25
+key F11
+filedialog out\fb-1.TXT
+wait FormLogView2
+show-table Table
+click btnClose
+wait FormCreateBankFile2
+key F12
+wait FormMain2
+show-sql SELECT SUM(T) FROM (SELECT SUM(Hiki_Cost) AS T FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/11/01# AND Hiki_Shiharai IN (1, 2, 3) AND 'fb-1' = 'fb-1' GROUP BY ID_Kaiin, Hiki_Shiharai HAVING SUM(Hiki_Cost) > 0)
+
+# FB の作成 2026/12/01（fb-2）
+click navHikiotoshi
+click btnCreateBankFile
+wait FormCreateBankFile2
+set iDateYM 2026/12/01
+set iDate 2026/12/25
+key F11
+filedialog out\fb-2.TXT
+wait FormLogView2
+show-table Table
+click btnClose
+wait FormCreateBankFile2
+key F12
+wait FormMain2
+show-sql SELECT SUM(T) FROM (SELECT SUM(Hiki_Cost) AS T FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01# AND Hiki_Shiharai IN (1, 2, 3) AND 'fb-2' = 'fb-2' GROUP BY ID_Kaiin, Hiki_Shiharai HAVING SUM(Hiki_Cost) > 0)
+
+check-db data\monkey\db-check.sql

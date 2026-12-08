@@ -1,0 +1,38 @@
+# M-05 処理中に閉じる: 引落データの作成中に、進行状況の画面を閉じる（× と同じ Form.Close）
+#
+# demo は一瞬で終わるので、copy で行う（作成に約 2.6 秒。J-05・E-08）。実データなので、件数と合計だけを表示する
+# 期待: FormBg_Progress.Form_FormClosing は、処理の終わりを待ってから閉じる。prog_create は取り消しを見ないので、最後まで作られる。
+#   途中で閉じた後の行数・合計が、そのあと普通に作り直したときと同じになること（途中の状態で残らない）
+# 比べる命令が無いので、2 つの show-sql の値を結果で比べる
+#db copy
+#timeout 600
+login 0 adm
+wait FormMain2
+click navHikiotoshi
+click btnHikiotoshi
+wait FormHikiotoshi2
+set iDateYM 2026/12/01
+wait FormHikiotoshi2
+
+# 1. 作成の途中で閉じる
+key F5
+msgbox Yes
+msgbox Yes
+wait FormBg_Progress
+close
+msgbox OK 引落データを作成しました
+wait FormHikiotoshi2
+show-sql SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01#
+show-sql SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01#
+
+# 2. 普通に作り直す
+key F5
+msgbox Yes
+msgbox Yes
+msgbox OK 引落データを作成しました
+wait FormHikiotoshi2
+show-sql SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01#
+show-sql SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01#
+key F12
+wait FormMain2
+check-db data\monkey\db-check.sql

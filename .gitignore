@@ -9,3 +9,6 @@ AppSetup/Release/
 
 # Excel や Word がファイルを開いている間だけ作るロック ファイル
 ~$*
+
+# 動作検証の M-07 で使う 5 万行の CSV（37 MB）。Test/data/mamis/make_csv.py で作る
+Test/data/mamis/m07-huge.csv
