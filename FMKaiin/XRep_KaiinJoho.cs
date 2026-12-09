@@ -302,6 +302,11 @@ namespace App
 		public const string Flbl014 = "lbl014";
 
 		/// <summary>
+		/// フィールド[lblBiko]。
+		/// </summary>
+		public const string FlblBiko = "lblBiko";
+
+		/// <summary>
 		/// フィールド[FldKaihiName]。
 		/// </summary>
 		public const string FFldKaihiName = "FldKaihiName";
@@ -818,24 +823,14 @@ namespace App
 		public const string Flbl142 = "lbl142";
 
 		/// <summary>
-		/// フィールド[FldKeisai]。
-		/// </summary>
-		public const string FFldKeisai = "FldKeisai";
-
-		/// <summary>
-		/// フィールド[lbl145]。
-		/// </summary>
-		public const string Flbl145 = "lbl145";
-
-		/// <summary>
 		/// フィールド[FldGakkai]。
 		/// </summary>
 		public const string FFldGakkai = "FldGakkai";
 
 		/// <summary>
-		/// フィールド[lbl148]。
+		/// フィールド[lbl145]。
 		/// </summary>
-		public const string Flbl148 = "lbl148";
+		public const string Flbl145 = "lbl145";
 
 		/// <summary>
 		/// フィールド[FldShiteii]。
@@ -848,9 +843,9 @@ namespace App
 		public const string FFBackColor1 = "FBackColor1";
 
 		/// <summary>
-		/// フィールド[lbl154]。
+		/// フィールド[lbl151]。
 		/// </summary>
-		public const string Flbl154 = "lbl154";
+		public const string Flbl151 = "lbl151";
 
 		/// <summary>
 		/// フィールド[FldBank1]。
@@ -868,9 +863,9 @@ namespace App
 		public const string FFldBank3 = "FldBank3";
 
 		/// <summary>
-		/// フィールド[lbl155]。
+		/// フィールド[lbl152]。
 		/// </summary>
-		public const string Flbl155 = "lbl155";
+		public const string Flbl152 = "lbl152";
 
 		/// <summary>
 		/// フィールド[FldShiten1]。
@@ -888,9 +883,9 @@ namespace App
 		public const string FFldShiten3 = "FldShiten3";
 
 		/// <summary>
-		/// フィールド[lbl157]。
+		/// フィールド[lbl154]。
 		/// </summary>
-		public const string Flbl157 = "lbl157";
+		public const string Flbl154 = "lbl154";
 
 		/// <summary>
 		/// フィールド[FldKozaKbn1]。
@@ -908,9 +903,9 @@ namespace App
 		public const string FFldKozaKbn3 = "FldKozaKbn3";
 
 		/// <summary>
-		/// フィールド[lbl159]。
+		/// フィールド[lbl156]。
 		/// </summary>
-		public const string Flbl159 = "lbl159";
+		public const string Flbl156 = "lbl156";
 
 		/// <summary>
 		/// フィールド[FldKozaNo1]。
@@ -928,9 +923,9 @@ namespace App
 		public const string FFldKozaNo3 = "FldKozaNo3";
 
 		/// <summary>
-		/// フィールド[lbl161]。
+		/// フィールド[lbl158]。
 		/// </summary>
-		public const string Flbl161 = "lbl161";
+		public const string Flbl158 = "lbl158";
 
 		/// <summary>
 		/// フィールド[FldKozaName1]。
@@ -948,24 +943,24 @@ namespace App
 		public const string FFldKozaName3 = "FldKozaName3";
 
 		/// <summary>
-		/// フィールド[lbl170]。
+		/// フィールド[lbl167]。
 		/// </summary>
-		public const string Flbl170 = "lbl170";
+		public const string Flbl167 = "lbl167";
 
 		/// <summary>
-		/// フィールド[lbl176]。
+		/// フィールド[lbl173]。
 		/// </summary>
-		public const string Flbl176 = "lbl176";
+		public const string Flbl173 = "lbl173";
 
 		/// <summary>
-		/// フィールド[lbl182]。
+		/// フィールド[lbl179]。
 		/// </summary>
-		public const string Flbl182 = "lbl182";
+		public const string Flbl179 = "lbl179";
 
 		/// <summary>
-		/// フィールド[lbl188]。
+		/// フィールド[lbl185]。
 		/// </summary>
-		public const string Flbl188 = "lbl188";
+		public const string Flbl185 = "lbl185";
 
 		/// <summary>
 		/// フィールド[FldLastUser]。
@@ -973,9 +968,9 @@ namespace App
 		public const string FFldLastUser = "FldLastUser";
 
 		/// <summary>
-		/// フィールド[lbl189]。
+		/// フィールド[lbl186]。
 		/// </summary>
-		public const string Flbl189 = "lbl189";
+		public const string Flbl186 = "lbl186";
 
 		/// <summary>
 		/// フィールド[FldLastUpdate]。
@@ -1423,6 +1418,11 @@ namespace App
 		public const string FLn147 = "Ln147";
 
 		/// <summary>
+		/// フィールド[Ln148]。
+		/// </summary>
+		public const string FLn148 = "Ln148";
+
+		/// <summary>
 		/// フィールド[Ln149]。
 		/// </summary>
 		public const string FLn149 = "Ln149";
@@ -1433,34 +1433,34 @@ namespace App
 		public const string FLn150 = "Ln150";
 
 		/// <summary>
-		/// フィールド[Ln151]。
-		/// </summary>
-		public const string FLn151 = "Ln151";
-
-		/// <summary>
-		/// フィールド[Ln152]。
-		/// </summary>
-		public const string FLn152 = "Ln152";
-
-		/// <summary>
 		/// フィールド[Ln153]。
 		/// </summary>
 		public const string FLn153 = "Ln153";
 
 		/// <summary>
-		/// フィールド[Ln156]。
+		/// フィールド[Ln155]。
 		/// </summary>
-		public const string FLn156 = "Ln156";
+		public const string FLn155 = "Ln155";
 
 		/// <summary>
-		/// フィールド[Ln158]。
+		/// フィールド[Ln157]。
 		/// </summary>
-		public const string FLn158 = "Ln158";
+		public const string FLn157 = "Ln157";
+
+		/// <summary>
+		/// フィールド[Ln159]。
+		/// </summary>
+		public const string FLn159 = "Ln159";
 
 		/// <summary>
 		/// フィールド[Ln160]。
 		/// </summary>
 		public const string FLn160 = "Ln160";
+
+		/// <summary>
+		/// フィールド[Ln161]。
+		/// </summary>
+		public const string FLn161 = "Ln161";
 
 		/// <summary>
 		/// フィールド[Ln162]。
@@ -1488,11 +1488,6 @@ namespace App
 		public const string FLn166 = "Ln166";
 
 		/// <summary>
-		/// フィールド[Ln167]。
-		/// </summary>
-		public const string FLn167 = "Ln167";
-
-		/// <summary>
 		/// フィールド[Ln168]。
 		/// </summary>
 		public const string FLn168 = "Ln168";
@@ -1501,6 +1496,11 @@ namespace App
 		/// フィールド[Ln169]。
 		/// </summary>
 		public const string FLn169 = "Ln169";
+
+		/// <summary>
+		/// フィールド[Ln170]。
+		/// </summary>
+		public const string FLn170 = "Ln170";
 
 		/// <summary>
 		/// フィールド[Ln171]。
@@ -1513,11 +1513,6 @@ namespace App
 		public const string FLn172 = "Ln172";
 
 		/// <summary>
-		/// フィールド[Ln173]。
-		/// </summary>
-		public const string FLn173 = "Ln173";
-
-		/// <summary>
 		/// フィールド[Ln174]。
 		/// </summary>
 		public const string FLn174 = "Ln174";
@@ -1526,6 +1521,11 @@ namespace App
 		/// フィールド[Ln175]。
 		/// </summary>
 		public const string FLn175 = "Ln175";
+
+		/// <summary>
+		/// フィールド[Ln176]。
+		/// </summary>
+		public const string FLn176 = "Ln176";
 
 		/// <summary>
 		/// フィールド[Ln177]。
@@ -1538,11 +1538,6 @@ namespace App
 		public const string FLn178 = "Ln178";
 
 		/// <summary>
-		/// フィールド[Ln179]。
-		/// </summary>
-		public const string FLn179 = "Ln179";
-
-		/// <summary>
 		/// フィールド[Ln180]。
 		/// </summary>
 		public const string FLn180 = "Ln180";
@@ -1553,6 +1548,11 @@ namespace App
 		public const string FLn181 = "Ln181";
 
 		/// <summary>
+		/// フィールド[Ln182]。
+		/// </summary>
+		public const string FLn182 = "Ln182";
+
+		/// <summary>
 		/// フィールド[Ln183]。
 		/// </summary>
 		public const string FLn183 = "Ln183";
@@ -1561,20 +1561,5 @@ namespace App
 		/// フィールド[Ln184]。
 		/// </summary>
 		public const string FLn184 = "Ln184";
-
-		/// <summary>
-		/// フィールド[Ln185]。
-		/// </summary>
-		public const string FLn185 = "Ln185";
-
-		/// <summary>
-		/// フィールド[Ln186]。
-		/// </summary>
-		public const string FLn186 = "Ln186";
-
-		/// <summary>
-		/// フィールド[Ln187]。
-		/// </summary>
-		public const string FLn187 = "Ln187";
 	}
 }

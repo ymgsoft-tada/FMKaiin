@@ -218,7 +218,6 @@ namespace App
 			setFieldValue(rep, CRepKaiinJoho.FFldMail, xrow[t_kaiin.FKaiin_Mail1]);
 			setFieldValue(rep, CRepKaiinJoho.FFldBunsho, boolText(xrow[t_kaiin.FKaiin_BunshoSofusaki], "施設", "自宅"));
 			setFieldValue(rep, CRepKaiinJoho.FFldFaxSaki, boolText(xrow[t_kaiin.FKaiin_FaxSofusaki], "施設", "自宅"));
-			setFieldValue(rep, CRepKaiinJoho.FFldKeisai, boolText(xrow[t_kaiin.FKaiin_JushoKeisai], "可", "不可"));
 			setFieldValue(rep, CRepKaiinJoho.FFldUchiwake, boolText(xrow[t_kaiin.FKaiin_KaihiUchiwake], "不要", "必要"));
 
 			//¶ 2026/12/03 CC --- 施設・業務、診療科、学歴、学会、指定医 ---
