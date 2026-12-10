@@ -337,6 +337,9 @@ namespace App
 
 			// ページ番号
 			setFieldValue(rep, CRep11_HikiotoshiKaiinMeisai.FFldPage, $"- {e.Page} -");
+
+			//会社名
+			setFieldValue(rep, CRep11_HikiotoshiKaiinMeisai.FFldCompanyName, AppGlobal.Basic.BAS_Name);
 		}
 
 		/// <summary>

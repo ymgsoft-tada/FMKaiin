@@ -170,6 +170,7 @@ namespace App
 
 			setFieldValue(rep, CRepKaiinListIkai.FFldDate, $"{DateTime.Now:yyyy/MM/dd HH:mm} 作成");
 			setFieldValue(rep, CRepKaiinListIkai.FFldPage, $"-{e.Page}-");
+			setFieldValue(rep, CRepKaiinListIkai.FFldTitle2, AppGlobal.Basic.BAS_Name);
 		}
 
 		private void Repinfo_PrintSection(object sender, ReportFlex.ReportEventArgsEx e)

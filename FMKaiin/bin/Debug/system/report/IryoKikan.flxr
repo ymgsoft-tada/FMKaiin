@@ -66,7 +66,7 @@
     </Sections>
     <Fields>
       <TextField>
-        <Name>FldTitle2</Name>
+        <Name>FldCompanyName</Name>
         <Section>PageHeader</Section>
         <Left>0</Left>
         <Top>752</Top>
@@ -248,7 +248,7 @@
         <Section>PageHeader</Section>
         <Left>0</Left>
         <Top>1072</Top>
-        <Width>1734</Width>
+        <Width>3503</Width>
         <Height>0</Height>
         <Shape type="LineShape" />
       </ShapeField>
@@ -747,6 +747,31 @@
           <Value sys="string">9999/12/31 00:00 作成</Value>
         </Text>
       </TextField>
+      <ShapeField>
+        <Name>Field18</Name>
+        <Section>PageHeader</Section>
+        <Left>9944</Left>
+        <Top>1437</Top>
+        <Width>3028</Width>
+        <Height>0</Height>
+        <Shape type="LineShape" />
+        <Line>
+          <Width>10</Width>
+        </Line>
+      </ShapeField>
+      <ShapeField>
+        <Name>Field19</Name>
+        <Section>Detail</Section>
+        <Left>9944</Left>
+        <Top>275</Top>
+        <Width>1973</Width>
+        <Height>0</Height>
+        <Shape type="LineShape" />
+        <Line>
+          <Style>Dash</Style>
+          <Width>10</Width>
+        </Line>
+      </ShapeField>
     </Fields>
   </Report>
   <Report ref="1">
@@ -1733,12 +1758,12 @@
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
         <Align>LeftMiddle</Align>
+        <WordWrap>false</WordWrap>
         <Font>
           <Name>ＭＳ ゴシック</Name>
           <Size>9.75</Size>
           <GdiCharSet>128</GdiCharSet>
         </Font>
-        <WordWrap>false</WordWrap>
       </TextField>
       <TextField>
         <Name>F_Name</Name>
@@ -1751,12 +1776,12 @@
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
         <Align>LeftMiddle</Align>
+        <WordWrap>false</WordWrap>
         <Font>
           <Name>ＭＳ ゴシック</Name>
           <Size>9.75</Size>
           <GdiCharSet>128</GdiCharSet>
         </Font>
-        <WordWrap>false</WordWrap>
       </TextField>
       <TextField>
         <Name>F_Kana</Name>
@@ -1769,12 +1794,12 @@
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
         <Align>LeftMiddle</Align>
+        <WordWrap>false</WordWrap>
         <Font>
           <Name>ＭＳ ゴシック</Name>
           <Size>8.25</Size>
           <GdiCharSet>128</GdiCharSet>
         </Font>
-        <WordWrap>false</WordWrap>
       </TextField>
       <TextField>
         <Name>F_Tsusho</Name>
@@ -1787,12 +1812,12 @@
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
         <Align>LeftMiddle</Align>
+        <WordWrap>false</WordWrap>
         <Font>
           <Name>ＭＳ ゴシック</Name>
           <Size>9.75</Size>
           <GdiCharSet>128</GdiCharSet>
         </Font>
-        <WordWrap>false</WordWrap>
       </TextField>
       <TextField>
         <Name>F_TsushoKana</Name>
@@ -1805,12 +1830,12 @@
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
         <Align>LeftMiddle</Align>
+        <WordWrap>false</WordWrap>
         <Font>
           <Name>ＭＳ ゴシック</Name>
           <Size>8.25</Size>
           <GdiCharSet>128</GdiCharSet>
         </Font>
-        <WordWrap>false</WordWrap>
       </TextField>
       <TextField>
         <Name>F_Post</Name>
@@ -1823,12 +1848,12 @@
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
         <Align>LeftMiddle</Align>
+        <WordWrap>false</WordWrap>
         <Font>
           <Name>ＭＳ ゴシック</Name>
           <Size>9.75</Size>
           <GdiCharSet>128</GdiCharSet>
         </Font>
-        <WordWrap>false</WordWrap>
       </TextField>
       <TextField>
         <Name>F_Add0</Name>
@@ -1841,12 +1866,12 @@
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
         <Align>LeftMiddle</Align>
+        <WordWrap>false</WordWrap>
         <Font>
           <Name>ＭＳ ゴシック</Name>
           <Size>9.75</Size>
           <GdiCharSet>128</GdiCharSet>
         </Font>
-        <WordWrap>false</WordWrap>
       </TextField>
       <TextField>
         <Name>F_Add2</Name>
@@ -1859,12 +1884,12 @@
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
         <Align>LeftMiddle</Align>
+        <WordWrap>false</WordWrap>
         <Font>
           <Name>ＭＳ ゴシック</Name>
           <Size>9.75</Size>
           <GdiCharSet>128</GdiCharSet>
         </Font>
-        <WordWrap>false</WordWrap>
       </TextField>
       <TextField>
         <Name>F_Tel</Name>
@@ -1877,12 +1902,12 @@
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
         <Align>LeftMiddle</Align>
+        <WordWrap>false</WordWrap>
         <Font>
           <Name>ＭＳ ゴシック</Name>
           <Size>9.75</Size>
           <GdiCharSet>128</GdiCharSet>
         </Font>
-        <WordWrap>false</WordWrap>
       </TextField>
       <TextField>
         <Name>F_Fax</Name>
@@ -1895,12 +1920,12 @@
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
         <Align>LeftMiddle</Align>
+        <WordWrap>false</WordWrap>
         <Font>
           <Name>ＭＳ ゴシック</Name>
           <Size>9.75</Size>
           <GdiCharSet>128</GdiCharSet>
         </Font>
-        <WordWrap>false</WordWrap>
       </TextField>
       <TextField>
         <Name>F_Kaisetsu</Name>
@@ -1913,12 +1938,12 @@
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
         <Align>LeftMiddle</Align>
+        <WordWrap>false</WordWrap>
         <Font>
           <Name>ＭＳ ゴシック</Name>
           <Size>9.75</Size>
           <GdiCharSet>128</GdiCharSet>
         </Font>
-        <WordWrap>false</WordWrap>
       </TextField>
       <TextField>
         <Name>F_ByoshoUmu</Name>
@@ -1931,12 +1956,12 @@
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
         <Align>LeftMiddle</Align>
+        <WordWrap>false</WordWrap>
         <Font>
           <Name>ＭＳ ゴシック</Name>
           <Size>9.75</Size>
           <GdiCharSet>128</GdiCharSet>
         </Font>
-        <WordWrap>false</WordWrap>
       </TextField>
       <TextField>
         <Name>F_Heisetsu</Name>
@@ -1966,12 +1991,12 @@
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
         <Align>LeftMiddle</Align>
+        <WordWrap>false</WordWrap>
         <Font>
           <Name>ＭＳ ゴシック</Name>
           <Size>9.75</Size>
           <GdiCharSet>128</GdiCharSet>
         </Font>
-        <WordWrap>false</WordWrap>
       </TextField>
       <TextField>
         <Name>F_Kamoku0</Name>
@@ -1984,12 +2009,12 @@
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
         <Align>LeftMiddle</Align>
+        <WordWrap>false</WordWrap>
         <Font>
           <Name>ＭＳ ゴシック</Name>
           <Size>9.75</Size>
           <GdiCharSet>128</GdiCharSet>
         </Font>
-        <WordWrap>false</WordWrap>
       </TextField>
       <TextField>
         <Name>F_Kamoku1</Name>
@@ -2002,12 +2027,12 @@
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
         <Align>LeftMiddle</Align>
+        <WordWrap>false</WordWrap>
         <Font>
           <Name>ＭＳ ゴシック</Name>
           <Size>9.75</Size>
           <GdiCharSet>128</GdiCharSet>
         </Font>
-        <WordWrap>false</WordWrap>
       </TextField>
       <TextField>
         <Name>F_Kamoku2</Name>
@@ -2020,12 +2045,12 @@
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
         <Align>LeftMiddle</Align>
+        <WordWrap>false</WordWrap>
         <Font>
           <Name>ＭＳ ゴシック</Name>
           <Size>9.75</Size>
           <GdiCharSet>128</GdiCharSet>
         </Font>
-        <WordWrap>false</WordWrap>
       </TextField>
       <TextField>
         <Name>F_Kamoku3</Name>
@@ -2038,12 +2063,12 @@
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
         <Align>LeftMiddle</Align>
+        <WordWrap>false</WordWrap>
         <Font>
           <Name>ＭＳ ゴシック</Name>
           <Size>9.75</Size>
           <GdiCharSet>128</GdiCharSet>
         </Font>
-        <WordWrap>false</WordWrap>
       </TextField>
       <TextField>
         <Name>F_Kamoku4</Name>
@@ -2056,12 +2081,12 @@
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
         <Align>LeftMiddle</Align>
+        <WordWrap>false</WordWrap>
         <Font>
           <Name>ＭＳ ゴシック</Name>
           <Size>9.75</Size>
           <GdiCharSet>128</GdiCharSet>
         </Font>
-        <WordWrap>false</WordWrap>
       </TextField>
       <TextField>
         <Name>F_Kamoku5</Name>
@@ -2074,12 +2099,12 @@
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
         <Align>LeftMiddle</Align>
+        <WordWrap>false</WordWrap>
         <Font>
           <Name>ＭＳ ゴシック</Name>
           <Size>9.75</Size>
           <GdiCharSet>128</GdiCharSet>
         </Font>
-        <WordWrap>false</WordWrap>
       </TextField>
       <TextField>
         <Name>F_Kamoku6</Name>
@@ -2092,12 +2117,12 @@
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
         <Align>LeftMiddle</Align>
+        <WordWrap>false</WordWrap>
         <Font>
           <Name>ＭＳ ゴシック</Name>
           <Size>9.75</Size>
           <GdiCharSet>128</GdiCharSet>
         </Font>
-        <WordWrap>false</WordWrap>
       </TextField>
       <TextField>
         <Name>F_Kamoku7</Name>
@@ -2110,12 +2135,12 @@
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
         <Align>LeftMiddle</Align>
+        <WordWrap>false</WordWrap>
         <Font>
           <Name>ＭＳ ゴシック</Name>
           <Size>9.75</Size>
           <GdiCharSet>128</GdiCharSet>
         </Font>
-        <WordWrap>false</WordWrap>
       </TextField>
       <TextField>
         <Name>F_Kamoku8</Name>
@@ -2128,12 +2153,12 @@
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
         <Align>LeftMiddle</Align>
+        <WordWrap>false</WordWrap>
         <Font>
           <Name>ＭＳ ゴシック</Name>
           <Size>9.75</Size>
           <GdiCharSet>128</GdiCharSet>
         </Font>
-        <WordWrap>false</WordWrap>
       </TextField>
       <TextField>
         <Name>F_Kamoku9</Name>
@@ -2146,12 +2171,12 @@
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
         <Align>LeftMiddle</Align>
+        <WordWrap>false</WordWrap>
         <Font>
           <Name>ＭＳ ゴシック</Name>
           <Size>9.75</Size>
           <GdiCharSet>128</GdiCharSet>
         </Font>
-        <WordWrap>false</WordWrap>
       </TextField>
       <TextField>
         <Name>F_Taikai</Name>
@@ -2164,12 +2189,12 @@
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
         <Align>LeftMiddle</Align>
+        <WordWrap>false</WordWrap>
         <Font>
           <Name>ＭＳ ゴシック</Name>
           <Size>9.75</Size>
           <GdiCharSet>128</GdiCharSet>
         </Font>
-        <WordWrap>false</WordWrap>
       </TextField>
       <TextField>
         <Name>F_Date</Name>
@@ -2220,12 +2245,12 @@
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
         <Align>LeftMiddle</Align>
+        <WordWrap>false</WordWrap>
         <Font>
           <Name>ＭＳ ゴシック</Name>
           <Size>9.75</Size>
           <GdiCharSet>128</GdiCharSet>
         </Font>
-        <WordWrap>false</WordWrap>
       </TextField>
     </Fields>
   </Report>

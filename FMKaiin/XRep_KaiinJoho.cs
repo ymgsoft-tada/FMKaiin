@@ -6,9 +6,9 @@ namespace App
 	public class CRepKaiinList
 	{
 		/// <summary>
-		/// フィールド[FldTitle2]。
+		/// フィールド[FldCompanyName]。
 		/// </summary>
-		public const string FFldTitle2 = "FldTitle2";
+		public const string FFldCompanyName = "FldCompanyName";
 
 		/// <summary>
 		/// フィールド[FBackColor1]。

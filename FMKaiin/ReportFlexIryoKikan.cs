@@ -109,6 +109,8 @@ namespace App
 			//¶ 2026/12/07 CC ほかの帳票と同じく、月・日・時・分を 2 桁にする
 			setFieldValue(rep, CRepIryoKikanList.FFldDate, $"{DateTime.Now.ToString("yyyy/MM/dd HH:mm")} 作成");
 			setFieldValue(rep, CRepIryoKikanList.FFldPage, $"-{e.Page}-");
+
+			setFieldValue(rep, CRepIryoKikanList.FFldCompanyName, AppGlobal.Basic.BAS_Name);
 		}
 
 		private void Repinfo_PrintSection(object sender, ReportFlex.ReportEventArgsEx e)
