@@ -81,7 +81,12 @@ show-value iShitenName2.Text
 capture entry
 
 # 支払方法の確認用に、医師会会費の支払方法ではなく、参加医会の 1 行目（内科医会）も変えておく
+#   一覧にフォーカスがあり、指している列（名称）と違う列の入力欄を直接選ぶと、フォーカスが一覧へ戻されて、値が行へ書き戻されない
+#   （SGridDBInput.OnInputEnter で Col を変えるため。利用者の操作ではこの経路を通らない）。実際の操作と同じく、一覧で入力を始めて Tab で支払方法へ移る
 select-row grid_Kaihi 0
+call sgrid_kaihi.SelectInput
+press Tab
+expect-focus iShiharai
 set iShiharai index:1
 key F11
 wait FormKaiin2
