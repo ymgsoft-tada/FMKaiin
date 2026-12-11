@@ -234,7 +234,7 @@ namespace App
 							kd.BankCodeShiten = krow.Kaihi_BankCodeShiten;
 							kd.BankNameShiten = bank.BCD_NameShiten;
 							kd.BankKozaType = krow.Kaihi_BankKozaType;
-							kd.BankKozaNo = krow.Kaihi_BankKozaNo;
+							kd.BankKozaNo = krow.Kaihi_BankKozaNo.PadLeft(7, '0');
 							kd.BankKozaName = krow.Kaihi_BankKozaNameKana_Null;
 						}
 
@@ -523,7 +523,7 @@ namespace App
 
 			// 銀行口座名義(フォントサイズ調整)
 			f = (TextField)rep.Fields[CRep07_KaihiListBank.FFldBankKozaName];
-			if (Cast.String(row[F_BankKozaName]).Length > 25)
+			if (Cast.String(row[F_BankKozaName]).Length > 26)
 			{
 				f.Font.Size = 6;
 			}

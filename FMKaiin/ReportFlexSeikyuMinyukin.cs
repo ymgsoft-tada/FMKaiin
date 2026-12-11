@@ -428,7 +428,7 @@ namespace App
 			if (bank != null)
 			{
 				bankname_shitenname = $"{bank.BCD_FullName}　{bank.BCD_NameShiten}";
-				bankkozatype_No = $"{enumKbn.DTypeKoza[(int)AppGlobal.BasicBank.XRow.BNK_KozaType]}　{AppGlobal.BasicBank.XRow.BNK_KozaNo}";
+				bankkozatype_No = $"{enumKbn.DTypeKoza[(int)AppGlobal.BasicBank.XRow.BNK_KozaType]}　{AppGlobal.BasicBank.XRow.BNK_KozaNo.PadLeft(7, '0')}";
 				bankkozaName = AppGlobal.Basic.BAS_Name;
 			}
 			setFieldValue(rep, CRep15_SeikyuMinyukin.FFldBankName, bankname_shitenname);

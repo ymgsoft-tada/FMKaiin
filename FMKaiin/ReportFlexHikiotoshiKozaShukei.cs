@@ -189,7 +189,7 @@ namespace App
 							hd.Kaihi_BankName = bank.BCD_FullName;
 							hd.Kaihi_BankShitenCode = Cast.String(kih.XRow.Kaihi_BankCodeShiten_Null).PadLeft(3, '0');
 							hd.Kaihi_BankShitenName = bank.BCD_NameShiten;
-							hd.Kaihi_BankKozaNo = kih.XRow.Kaihi_BankKozaNo;
+							hd.Kaihi_BankKozaNo = kih.XRow.Kaihi_BankKozaNo.PadLeft(7, '0'); ;
 							hd.Kaihi_BankKozaNameKana = kih.XRow.Kaihi_BankKozaNameKana_Null;
 						}
 						else // 初期値をセット

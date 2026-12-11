@@ -585,7 +585,7 @@ namespace App
 							bankname1 = bank.BCD_FullName;
 							bankshitenname1 = bank.BCD_NameShiten;
 							bankkozatype1 = enumKbn.DTypeKoza[(int)kin.XRow.Kaiin_BankKozaType1];
-							bankkozano1 = kin.XRow.Kaiin_BankKozaNo1;
+							bankkozano1 = kin.XRow.Kaiin_BankKozaNo1.PadLeft(7, '0');
 
 						}
 						break;
@@ -598,7 +598,7 @@ namespace App
 							bankname2 = bank.BCD_FullName;
 							bankshitenname2 = bank.BCD_NameShiten;
 							bankkozatype2 = enumKbn.DTypeKoza[(int)kin.XRow.Kaiin_BankKozaType2];
-							bankkozano2 = kin.XRow.Kaiin_BankKozaNo2;
+							bankkozano2 = kin.XRow.Kaiin_BankKozaNo2.PadLeft(7, '0');
 						}
 						break;
 
@@ -610,7 +610,7 @@ namespace App
 							bankname3 = bank.BCD_FullName;
 							bankshitenname3 = bank.BCD_NameShiten;
 							bankkozatype3 = enumKbn.DTypeKoza[(int)kin.XRow.Kaiin_BankKozaType3];
-							bankkozano3 = kin.XRow.Kaiin_BankKozaNo3;
+							bankkozano3 = kin.XRow.Kaiin_BankKozaNo3.PadLeft(7, '0');
 						}
 						break;
 				}

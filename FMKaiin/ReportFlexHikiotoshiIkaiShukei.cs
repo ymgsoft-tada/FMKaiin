@@ -175,7 +175,7 @@ namespace App
 							hd.Kaihi_BankName = bank.BCD_FullName;
 							hd.Kaihi_BankShitenCode = Cast.String(kih.XRow.Kaihi_BankCodeShiten_Null).PadLeft(3, '0');
 							hd.Kaihi_BankShitenName = bank.BCD_NameShiten;
-							hd.Kaihi_BankKozaNo = kih.XRow.Kaihi_BankKozaNo;
+							hd.Kaihi_BankKozaNo = kih.XRow.Kaihi_BankKozaNo.PadLeft(7, '0');
 							hd.Kaihi_BankKozaNameKana = kih.XRow.Kaihi_BankKozaNameKana_Null;
 						}
 						else // 初期値をセット
@@ -191,7 +191,6 @@ namespace App
 						// 引落年月
 						hd.DateYMHiki = AppDate.GetYearMonthSeireki(SelectedDateYM);
 
-						//bool loopFlg = false;
 						// 引落データのループ
 						int j = 0;
 						for (j = 0; j < dvHikiotoshi.Count; j++)
@@ -200,12 +199,9 @@ namespace App
 
 							// 引落金額の加算
 							hd.costHiki += tmprow.Hiki_Cost;
-							//loopFlg = true; // ループに入った
 						}
 
-						//if (kih.XRow.Kaihi_GunCode == TyoseiNichiiGunCd && loopFlg == false)
-						//if (loopFlg == false)
-						if (j == 0)
+						if (j == 0) // ループ未処理
 						{
 							// 引落実績がない医会はデータセットしない
 						}
@@ -464,7 +460,7 @@ namespace App
 
 			// 銀行口座名義(フォントサイズ調整)
 			f = (TextField)rep.Fields[CRep13_HikiotoshiIkaiShukei.FFldBankKozaName];
-			if (Cast.String(row[F_Kaihi_BankKozaNameKana]).Length > 25)
+			if (Cast.String(row[F_Kaihi_BankKozaNameKana]).Length > 31)
 			{
 				f.Font.Size = 6;
 			}
