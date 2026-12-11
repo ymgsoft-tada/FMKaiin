@@ -111,7 +111,8 @@ namespace App
 			decimal toCt = Cast.Decimal(toCost);
 
 			// コードの指定が降順の場合の対応
-			if (fromCt != 0 && toCt != 0 && fromCt > toCt)
+			//if (fromCt != 0 && toCt != 0 && fromCt > toCt)
+			if (fromCost != null && toCost != null && fromCt > toCt) // 入力コントロールの空欄をチェック
 			{
 				decimal ct = fromCt;
 				fromCt = toCt;
