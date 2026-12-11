@@ -326,6 +326,20 @@ namespace App
             base.FormFrame_KeyDown(sender, e); // 条件合致しない場合、親のメソッド実行
         }
 
+        //¶ 2026/12/11 CC 備考（複数行）では、Enter の文字を捨てずに入力欄へ渡す（基底は、フォーカス移動後の音を消すために Enter を処理済みにする）
+        /// <summary>
+        /// キープレス処理
+        /// </summary>
+        protected override void FormFrame_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (iMemo.Focused == true)
+            {
+                return;
+            }
+
+            base.FormFrame_KeyPress(sender, e);
+        }
+
         //¶ 2026/12/07 CC ここから Tab でのフォーカスの移動
         /// <summary>
         /// Tab でのフォーカスの移動を、Enter と同じ順番（focusOrder）で行う
