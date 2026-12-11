@@ -3,7 +3,7 @@
 #
 # 期待値の根拠
 #   入力の制限は AppSControlRule（SControlRule）で決まり、画面を開いたとき、入力欄の MaxLength・Format に設定される
-#     氏名・旧氏名 15 文字（半角記号以外）、フリガナ・旧フリガナ 30 文字（半角文字だけ、空白は半角）、会員コード 6 桁（数字）、郵便番号 3 桁 + 4 桁、住所 30 文字、住所 2 は 40 文字
+#     氏名・旧氏名 15 文字（半角記号以外）、フリガナ・旧フリガナ 30 文字（半角文字だけ、空白は半角）、会員コード 6 桁（数字）、郵便番号 3 桁 + 4 桁、住所 30 文字、住所 2 は 30 文字
 #     電話・FAX は 5 桁 + 4 桁 + 5 桁、メール 80 文字、医籍登録番号 7 桁、出身校・出身校（大学院）40 文字、指定医その他 20 文字、退会その他の詳細 40 文字
 #     銀行コード 4 桁、支店コード 3 桁、口座番号 7 桁、口座名義 30 文字（半角カナ）
 #   set は、入力欄へ Text を直接入れるので、入力の制限（桁・文字種）を通らない。「入らない」ことは、この方法では確かめられない
@@ -39,7 +39,7 @@ expect-value iNameFuriganaOld.MaxLength 30
 expect-value iPost1.MaxLength 3
 expect-value iPost2.MaxLength 4
 expect-value iAddr1.MaxLength 30
-expect-value iAddr2.MaxLength 40
+expect-value iAddr2.MaxLength 30
 expect-value iTel1_1.MaxLength 5
 expect-value iTel1_2.MaxLength 4
 expect-value iTel1_3.MaxLength 5
@@ -61,7 +61,7 @@ set iNameOld 旧氏名の最大桁十五文字確認用だ
 set iNameFuriganaOld ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎ
 set iNyukaiDate 2026/04/01
 set iAddr1 全角ＡＢＣ藤沢市abc123ｱｲｳ０１２漢字ひらがなカタカナ
-set iAddr2 住所２の最大桁四十文字を全角半角混在で確認するab12ｱｲビル１０階１０１号室Ａ
+set iAddr2 住所２の最大桁三十文字を確認ab12ｱｲビル１０階１０１号室
 set iPost1 999
 set iPost2 9999
 set iTel1_1 99999
@@ -106,7 +106,7 @@ expect-sql 15 SELECT LEN(Kaiin_NameOld) FROM t_kaiin WHERE ID_Kaiin = 9
 expect-sql 30 SELECT LEN(Kaiin_NameKanaOld) FROM t_kaiin WHERE ID_Kaiin = 9
 expect-sql 30 SELECT LEN(Kaiin_Addr1) FROM t_kaiin WHERE ID_Kaiin = 9
 expect-sql 0 SELECT StrComp(Kaiin_Addr1, '全角ＡＢＣ藤沢市abc123ｱｲｳ０１２漢字ひらがなカタカナ', 0) FROM t_kaiin WHERE ID_Kaiin = 9
-expect-sql 40 SELECT LEN(Kaiin_Addr2) FROM t_kaiin WHERE ID_Kaiin = 9
+expect-sql 30 SELECT LEN(Kaiin_Addr2) FROM t_kaiin WHERE ID_Kaiin = 9
 expect-sql 999-9999 SELECT Kaiin_Post FROM t_kaiin WHERE ID_Kaiin = 9
 expect-sql 99999-9999-99999 SELECT Kaiin_Tel1 FROM t_kaiin WHERE ID_Kaiin = 9
 expect-sql 090-1234-5678 SELECT Kaiin_Tel2 FROM t_kaiin WHERE ID_Kaiin = 9
@@ -131,7 +131,7 @@ expect-text iName ＡＢＣ漢字ひらがなカタカナ０１
 expect-text iNameFurigana ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎ
 expect-text iNameOld 旧氏名の最大桁十五文字確認用だ
 expect-text iAddr1 全角ＡＢＣ藤沢市abc123ｱｲｳ０１２漢字ひらがなカタカナ
-expect-text iAddr2 住所２の最大桁四十文字を全角半角混在で確認するab12ｱｲビル１０階１０１号室Ａ
+expect-text iAddr2 住所２の最大桁三十文字を確認ab12ｱｲビル１０階１０１号室
 expect-text iPost1 999
 expect-text iPost2 9999
 expect-text iTel1_1 99999

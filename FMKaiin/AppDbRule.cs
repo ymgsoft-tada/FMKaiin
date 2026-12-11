@@ -41,6 +41,9 @@ namespace App
 
 		public const int Code6 = 6;
 
+		/// <summary>住所（上段・下段）の文字数</summary>
+		public const int AddrLength = 30;
+
 		/// <summary>
 		/// 初期化処理
 		/// </summary>
@@ -103,7 +106,10 @@ namespace App
 
 			// 郵便番号(住所上段を30桁）
 			GControlDBRulePostAddr post = new GControlDBRulePostAddr();
-			post.MaxLength[2] = 30;
+			post.MaxLength[2] = AddrLength; //¶ 2026/12/11 CC 住所下段と同じ文字数にする
+
+			//¶ 2026/12/11 CC 住所下段（上段と同じ文字数）
+			GControlDBRuleText addr2 = new GControlDBRuleText(AddrLength);
 
 			// 半角カナのフィールド
 			GControlDBRuleText kana = new GControlDBRuleText("Furigana", 40);
@@ -173,7 +179,7 @@ namespace App
 			//Rule.Add(new GControlDBRuleText(t_basic.FBAS_Name2, 30));
 			//Rule.Add(new GControlDBRuleText(t_basic.FBAS_NameDaihyo2, 30));
 			Rule.Add(post, t_basic.FBAS_Post);
-			Rule.Add(new GControlDBRuleText(t_basic.FBAS_Addr2, 40));
+			Rule.Add(addr2, t_basic.FBAS_Addr2); //¶ 2026/12/11 CC 40 文字から 30 文字に変更
 			Rule.Add(new GControlDBRuleHyphenSplit(t_basic.FBAS_Tel1, new int[] {5,4,5}));
 			Rule.Add(new GControlDBRuleHyphenSplit(t_basic.FBAS_Tel2, new int[] { 5, 4, 5 }));
 			Rule.Add(new GControlDBRuleHyphenSplit(t_basic.FBAS_Fax, new int[] {5,4,5}));
@@ -197,7 +203,7 @@ namespace App
 			Rule.Add(new GControlDBRuleRuby(t_kaiin.FKaiin_NameOld, new int[] { 15, 30 }));
 			//Rule.Add(new GControlDBRuleText(t_kaiin.FKaiin_NameOld, 20));
 			Rule.Add(post, t_kaiin.FKaiin_Post);
-			Rule.Add(new GControlDBRuleText(t_kaiin.FKaiin_Addr2, 40));
+			Rule.Add(addr2, t_kaiin.FKaiin_Addr2); //¶ 2026/12/11 CC 40 文字から 30 文字に変更
 			Rule.Add(new GControlDBRuleHyphenSplit(t_kaiin.FKaiin_Tel1, new int[] { 5, 4, 5 }));
 			Rule.Add(new GControlDBRuleHyphenSplit(t_kaiin.FKaiin_Tel2, new int[] { 5, 4, 5 }));
 			Rule.Add(new GControlDBRuleHyphenSplit(t_kaiin.FKaiin_Fax, new int[] { 5, 4, 5 }));
@@ -287,7 +293,7 @@ namespace App
 			Rule.Add(new GControlDBRuleText(t_iryokikan.FIRK_Tsusho, 30));
 
 			Rule.Add(post, t_iryokikan.FIRK_Post);
-			Rule.Add(new GControlDBRuleText(t_iryokikan.FIRK_Addr2, 40));
+			Rule.Add(addr2, t_iryokikan.FIRK_Addr2); //¶ 2026/12/11 CC 40 文字から 30 文字に変更
 			Rule.Add(new GControlDBRuleHyphenSplit(t_iryokikan.FIRK_Tel1, new int[] { 5, 4, 5 }));
 			Rule.Add(new GControlDBRuleHyphenSplit(t_iryokikan.FIRK_Fax1, new int[] { 5, 4, 5 }));
 			Rule.Add(new GControlDBRuleNumber(t_iryokikan.FIRK_Kyoka, 4, 0));

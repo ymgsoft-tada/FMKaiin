@@ -4,7 +4,7 @@
 #   読み方は C-09a と同じ（入力欄の MaxLength・Format・MinValue・MaxValue を読む。set は入力の制限を通らないので、「入らない」ことは確かめられない）
 #   値（AppSControlRule.Create）
 #     診療科: コード 4 桁、名称 30 文字（一覧の名称の検索欄も 30 文字）
-#     医療機関: コード 5 桁、施設正式名・施設カナ・通称は 30 文字、郵便番号 3 桁 + 4 桁、住所 30 文字、住所 2 は 40 文字、電話・FAX は 5 桁 + 4 桁 + 5 桁、許可病床数 4 桁（一覧の名称の検索欄は 30 文字）
+#     医療機関: コード 5 桁、施設正式名・施設カナ・通称は 30 文字、郵便番号 3 桁 + 4 桁、住所 30 文字、住所 2 は 30 文字、電話・FAX は 5 桁 + 4 桁 + 5 桁、許可病床数 4 桁（一覧の名称の検索欄は 30 文字）
 #       施設カナ（IRK_Kana）は、半角カナの制限が無い（Text(30)）。通称カナ（IRK_TsushoKana）は、ルール自体が無い（show-value のみ）
 #     医会会費: コード 5 桁、名称・略称 30 文字、備考 20 文字、会費群 4 桁、銀行コード 4 桁、支店コード 3 桁、口座番号 7 桁、口座名義 15 文字・カナ 30 文字（半角）
 #       月額費用（SNumberBox）: 金額の整数 7 桁（Currency(7, 0)）→ 最大 9,999,999、最小 0（マイナスは入らない。AllowNegative を指定していない）
@@ -47,7 +47,7 @@ show-value iShisetsuTsushoKana.MaxLength
 expect-value iPost1.MaxLength 3
 expect-value iPost2.MaxLength 4
 expect-value iAddr1.MaxLength 30
-expect-value iAddr2.MaxLength 40
+expect-value iAddr2.MaxLength 30
 expect-value iTel1_1.MaxLength 5
 expect-value iTel1_2.MaxLength 4
 expect-value iTel1_3.MaxLength 5

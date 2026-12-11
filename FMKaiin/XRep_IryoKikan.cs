@@ -229,6 +229,16 @@ namespace App
 		/// フィールド[Field17]。
 		/// </summary>
 		public const string FField17 = "Field17";
+
+		/// <summary>
+		/// フィールド[Field18]。
+		/// </summary>
+		public const string FField18 = "Field18";
+
+		/// <summary>
+		/// フィールド[Field19]。
+		/// </summary>
+		public const string FField19 = "Field19";
 	}
 
 	/// <summary>

@@ -4,7 +4,7 @@
 #   入力の制限は AppSControlRule（SControlRule）で決まり、画面を開いたとき、入力欄の MaxLength・Format に設定される（B-17a と同じ読み方）
 #   set は、入力欄へ Text を直接入れるので、入力の制限（桁・文字種）を通らない。「入らない」こと自体は、この方法では確かめられない。ここでは、制限の値を読む
 #   値（AppSControlRule.Create）
-#     基本情報: 名称 40 文字（半角記号以外 = Format ^@）、フリガナ 80 文字（半角文字だけ = Format H）、代表者名 30 文字、郵便番号 3 桁 + 4 桁、住所 30 文字、住所 2 は 40 文字、
+#     基本情報: 名称 40 文字（半角記号以外 = Format ^@）、フリガナ 80 文字（半角文字だけ = Format H）、代表者名 30 文字、郵便番号 3 桁 + 4 桁、住所 30 文字、住所 2 は 30 文字、
 #       電話・FAX は 5 桁 + 4 桁 + 5 桁、法人番号 13 文字
 #     担当者: コード 6 桁、氏名 20 文字、パスワード 20 文字（パスワード変更の 3 欄も 20 文字）
 #     銀行情報: 銀行コード 4 桁、支店コード 3 桁、口座番号 7 桁、委託者コード 10 桁
@@ -30,7 +30,7 @@ expect-value iNameDaihyo.MaxLength 30
 expect-value iPost1.MaxLength 3
 expect-value iPost2.MaxLength 4
 expect-value iAddr1.MaxLength 30
-expect-value iAddr2.MaxLength 40
+expect-value iAddr2.MaxLength 30
 expect-value iTel1_1.MaxLength 5
 expect-value iTel1_2.MaxLength 4
 expect-value iTel1_3.MaxLength 5

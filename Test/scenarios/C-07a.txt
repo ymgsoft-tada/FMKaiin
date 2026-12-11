@@ -7,7 +7,7 @@
 #     退会区分 iKbnTaikai は 空欄（すべて）= index:0、会員 = index:1、退会 = index:2。組コード iKumiCode は組コードの順（index:n = 組 n+1）。クリア（btnClear）で全部を戻す
 #     「2000」→ 3 件、「20002」→ 1 件、「3」→ 0 件。「みほん」→ 20001 と 20003 の 2 件。退会 → 0 件。組 index:1（２グループ）→ 20002 の 1 件
 #   追加（rowAdd）: コードは最大 + 1（20004）、ID は最大 + 1（4）、病床あり（index:0）・会員・介護施設ありで始まる。コードは 5 桁（Number(5,0)）
-#   入力の画面 FormMasterIryoKikan2_DlgEntry の項目名は「住所」の 1 つ（lblAddr）。住所の入力欄は 2 つ（iAddr1 = 30 文字、iAddr2 = 40 文字で、2 行目には項目名が無い）。DB は IRK_Addr1・IRK_Addr2 の別の列
+#   入力の画面 FormMasterIryoKikan2_DlgEntry の項目名は「住所」の 1 つ（lblAddr）。住所の入力欄は 2 つ（iAddr1 = 30 文字、iAddr2 = 30 文字で、2 行目には項目名が無い）。DB は IRK_Addr1・IRK_Addr2 の別の列
 #   必須（validateRow）: コード（iCode）、病床有無（iByoshoUmu）、退会区分（iTaikaiKbn）だけ。重複は「入力されたコードは既に使用されています。」。施設名は必須ではない（C-09 で確かめる）
 #   診療科目の一覧（grid_Sinryo）: btnKamokuAdd で行を足すと、その行が入力状態になる（診療科目のコンボ iHyoboKamoku と、チェック iShinryoKamokuChk を入れる）。btnKamokuDel は「選択中の標榜科目情報を削除しますか？」で確認する
 #     診療科目のコンボ（診療科コード順）: index:0 = 内科（ID 1）、index:2 = 循環器内科（ID 3）、index:3 = 消化器内科（ID 4）
