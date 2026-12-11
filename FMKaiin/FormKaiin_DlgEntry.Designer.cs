@@ -127,7 +127,6 @@ namespace App
 			this.grid_Sinryo = new C1.Win.C1TrueDBGrid.C1TrueDBGrid();
 			this.ycLabelEx26 = new YControlLabelEx.YcLabelEx();
 			this.tabPage2 = new System.Windows.Forms.TabPage();
-			this.iAtenaNo = new GControlGcNumberEx.GcNumberEx(this.components);
 			this.iShiharai = new GControlGcComboBoxEx.GcComboBoxEx(this.components);
 			this.btnKaihiDel = new System.Windows.Forms.Button();
 			this.gbxBank = new System.Windows.Forms.GroupBox();
@@ -281,7 +280,6 @@ namespace App
 			((System.ComponentModel.ISupportInitialize)(this.iIryoShisetsuName)).BeginInit();
 			((System.ComponentModel.ISupportInitialize)(this.grid_Sinryo)).BeginInit();
 			this.tabPage2.SuspendLayout();
-			((System.ComponentModel.ISupportInitialize)(this.iAtenaNo)).BeginInit();
 			((System.ComponentModel.ISupportInitialize)(this.iShiharai)).BeginInit();
 			this.gbxBank.SuspendLayout();
 			((System.ComponentModel.ISupportInitialize)(this.iShitenName3)).BeginInit();
@@ -1785,7 +1783,6 @@ namespace App
 			// 
 			// tabPage2
 			// 
-			this.tabPage2.Controls.Add(this.iAtenaNo);
 			this.tabPage2.Controls.Add(this.iShiharai);
 			this.tabPage2.Controls.Add(this.btnKaihiDel);
 			this.tabPage2.Controls.Add(this.gbxBank);
@@ -1800,35 +1797,6 @@ namespace App
 			this.tabPage2.TabIndex = 1;
 			this.tabPage2.Text = "情報2";
 			this.tabPage2.UseVisualStyleBackColor = true;
-			// 
-			// iAtenaNo
-			// 
-			this.iAtenaNo.AlternateText.DisplayZero.Text = "0";
-			this.iAtenaNo.AlternateText.Zero.Text = "0";
-			this.iAtenaNo.BorderStyle = System.Windows.Forms.BorderStyle.None;
-			this.iAtenaNo.DisabledBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(240)))), ((int)(((byte)(255)))));
-			this.iAtenaNo.DisabledForeColor = System.Drawing.Color.Black;
-			this.iAtenaNo.ExAlternateBlank = true;
-			this.iAtenaNo.ExCommaDelimiter = ",";
-			this.iAtenaNo.ExFocusHighlight = true;
-			this.iAtenaNo.ExMaxValue = new decimal(new int[] {
-            1316134911,
-            2328,
-            0,
-            0});
-			this.iAtenaNo.ExMinValue = new decimal(new int[] {
-            1316134911,
-            2328,
-            0,
-            -2147483648});
-			this.iAtenaNo.ExPrefix = null;
-			this.iAtenaNo.ExSuffix = null;
-			this.iAtenaNo.Location = new System.Drawing.Point(358, 26);
-			this.iAtenaNo.Name = "iAtenaNo";
-			this.iAtenaNo.SingleBorderColor = System.Drawing.Color.DarkGray;
-			this.iAtenaNo.Size = new System.Drawing.Size(48, 23);
-			this.iAtenaNo.Spin.SpinOnKeys = false;
-			this.iAtenaNo.TabIndex = 4;
 			// 
 			// iShiharai
 			// 
@@ -1849,7 +1817,7 @@ namespace App
 			// 
 			// btnKaihiDel
 			// 
-			this.btnKaihiDel.Location = new System.Drawing.Point(560, 37);
+			this.btnKaihiDel.Location = new System.Drawing.Point(489, 37);
 			this.btnKaihiDel.Name = "btnKaihiDel";
 			this.btnKaihiDel.Size = new System.Drawing.Size(75, 23);
 			this.btnKaihiDel.TabIndex = 200;
@@ -2468,7 +2436,7 @@ namespace App
 			// 
 			// btnKaihiAdd
 			// 
-			this.btnKaihiAdd.Location = new System.Drawing.Point(560, 8);
+			this.btnKaihiAdd.Location = new System.Drawing.Point(489, 8);
 			this.btnKaihiAdd.Name = "btnKaihiAdd";
 			this.btnKaihiAdd.Size = new System.Drawing.Size(75, 23);
 			this.btnKaihiAdd.TabIndex = 100;
@@ -2531,7 +2499,7 @@ namespace App
 			this.grid_Kaihi.PrintInfo.PageSettings = ((System.Drawing.Printing.PageSettings)(resources.GetObject("grid_Kaihi.PrintInfo.PageSettings")));
 			this.grid_Kaihi.PropBag = resources.GetString("grid_Kaihi.PropBag");
 			this.grid_Kaihi.RowHeight = 14;
-			this.grid_Kaihi.Size = new System.Drawing.Size(435, 211);
+			this.grid_Kaihi.Size = new System.Drawing.Size(364, 211);
 			this.grid_Kaihi.TabIndex = 1;
 			this.grid_Kaihi.UseCompatibleTextRendering = false;
 			// 
@@ -3884,7 +3852,6 @@ namespace App
 			((System.ComponentModel.ISupportInitialize)(this.iIryoShisetsuName)).EndInit();
 			((System.ComponentModel.ISupportInitialize)(this.grid_Sinryo)).EndInit();
 			this.tabPage2.ResumeLayout(false);
-			((System.ComponentModel.ISupportInitialize)(this.iAtenaNo)).EndInit();
 			((System.ComponentModel.ISupportInitialize)(this.iShiharai)).EndInit();
 			this.gbxBank.ResumeLayout(false);
 			this.gbxBank.PerformLayout();
@@ -4148,6 +4115,5 @@ namespace App
 		private YControlLabelEx.YcLabelEx ycLabelEx58;
 		private YControlLabelEx.YcLabelEx ycLabelEx57;
 		private GControlGcComboBoxEx.GcComboBoxEx iKaiinKbn;
-		private GControlGcNumberEx.GcNumberEx iAtenaNo;
 	}
 }

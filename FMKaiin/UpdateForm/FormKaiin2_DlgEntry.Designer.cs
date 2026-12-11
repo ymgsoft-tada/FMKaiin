@@ -177,7 +177,6 @@ namespace App
 			this.btnKaihiDel = new ComponentSUI.SButton();
 			this.iSankaIkai = new ComponentSUI.STableComboBox();
 			this.iShiharai = new ComponentSUI.SComboBox();
-			this.iAtenaNo = new ComponentSUI.SNumberBox();
 			this.grid_Kaihi = new C1.Win.C1TrueDBGrid.C1TrueDBGrid();
 			this.lblBank = new ComponentSUI.SLabel();
 			this.secBank = new ComponentSUI.SectionPanel();
@@ -1827,7 +1826,6 @@ namespace App
 			this.tabPage2.Controls.Add(this.btnKaihiDel);
 			this.tabPage2.Controls.Add(this.iSankaIkai);
 			this.tabPage2.Controls.Add(this.iShiharai);
-			this.tabPage2.Controls.Add(this.iAtenaNo);
 			this.tabPage2.Controls.Add(this.grid_Kaihi);
 			this.tabPage2.Controls.Add(this.lblBank);
 			this.tabPage2.Controls.Add(this.secBank);
@@ -1851,7 +1849,7 @@ namespace App
 			// 
 			// btnKaihiAdd
 			// 
-			this.btnKaihiAdd.Location = new System.Drawing.Point(585, 10);
+			this.btnKaihiAdd.Location = new System.Drawing.Point(514, 10);
 			this.btnKaihiAdd.Name = "btnKaihiAdd";
 			this.btnKaihiAdd.Size = new System.Drawing.Size(56, 24);
 			this.btnKaihiAdd.TabIndex = 100;
@@ -1861,7 +1859,7 @@ namespace App
 			// 
 			// btnKaihiDel
 			// 
-			this.btnKaihiDel.Location = new System.Drawing.Point(585, 38);
+			this.btnKaihiDel.Location = new System.Drawing.Point(514, 38);
 			this.btnKaihiDel.Name = "btnKaihiDel";
 			this.btnKaihiDel.Size = new System.Drawing.Size(56, 24);
 			this.btnKaihiDel.TabIndex = 200;
@@ -1886,16 +1884,6 @@ namespace App
 			this.iShiharai.Size = new System.Drawing.Size(100, 24);
 			this.iShiharai.TabIndex = 3;
 			// 
-			// iAtenaNo
-			// 
-			this.iAtenaNo.BorderStyle = System.Windows.Forms.BorderStyle.None;
-			this.iAtenaNo.ContentAlignment = System.Drawing.ContentAlignment.MiddleRight;
-			this.iAtenaNo.Location = new System.Drawing.Point(500, 34);
-			this.iAtenaNo.Name = "iAtenaNo";
-			this.iAtenaNo.Size = new System.Drawing.Size(60, 24);
-			this.iAtenaNo.TabIndex = 4;
-			this.iAtenaNo.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
-			// 
 			// grid_Kaihi
 			// 
 			this.grid_Kaihi.CaptionHeight = 16;
@@ -1912,7 +1900,7 @@ namespace App
 			this.grid_Kaihi.PrintInfo.PageSettings = ((System.Drawing.Printing.PageSettings)(resources.GetObject("grid_Kaihi.PrintInfo.PageSettings")));
 			this.grid_Kaihi.PropBag = resources.GetString("grid_Kaihi.PropBag");
 			this.grid_Kaihi.RowHeight = 14;
-			this.grid_Kaihi.Size = new System.Drawing.Size(435, 190);
+			this.grid_Kaihi.Size = new System.Drawing.Size(364, 190);
 			this.grid_Kaihi.TabIndex = 1;
 			this.grid_Kaihi.UseCompatibleTextRendering = false;
 			// 
@@ -2887,7 +2875,6 @@ namespace App
         private ComponentSUI.SButton btnKaihiDel;
         private ComponentSUI.STableComboBox iSankaIkai;
         private ComponentSUI.SComboBox iShiharai;
-        private ComponentSUI.SNumberBox iAtenaNo;
         private C1.Win.C1TrueDBGrid.C1TrueDBGrid grid_Kaihi;
         private ComponentSUI.SLabel lblBank;
         private ComponentSUI.SectionPanel secBank;

@@ -4,7 +4,7 @@
 # 対象は 会員 1（見本　太郎。一覧の行 0）を訂正で開いた画面。値は変えない
 # 期待値の根拠（一覧の件数と、入力欄の有効・無効は、2026/12/07 に show-value で確かめた）
 #   医師会の会費 3 行（入力欄は 医師会名称 iIshikai → 支払方法 iIshikaiShiharai）、診療科目 1 行（iTantoKamoku）、
-#   参加医会 1 行（iSankaIkai → iShiharai → iAtenaNo）、所属学会 0 行（飛ばす）、異動情報 0 行（行があっても、移る先にしない）
+#   参加医会 1 行（iSankaIkai → iShiharai。宛名出力 iAtenaNo の列は 2026/12/11 に削除した）、所属学会 0 行（飛ばす）、異動情報 0 行（行があっても、移る先にしない）
 #   無効で飛ばすもの: 医療機関の表示だけの欄、指定医その他（iIryoShiteiiEtc）、銀行名・支店名、退会事由その他（iTaikaiJiyuEtc）、異動先医師会（iIshikaiIdosaki）
 #   情報1 ～ 3 のページは、移る先に合わせて切り替わる（tabInfo.SelectedIndex）。最後の登録日（iTorokuDate）の次は、先頭の入会年月日（iNyukaiDate）
 # 確かめていないこと: 異動情報に行があるときの Enter（訂正の画面が開く。架空データの会員 1 には行が無い）
@@ -75,8 +75,6 @@ expect-focus iSankaIkai
 expect-value tabInfo.SelectedIndex 1
 press Enter
 expect-focus iShiharai
-press Enter
-expect-focus iAtenaNo
 press Enter
 expect-focus iBankCD1
 press Enter
@@ -173,8 +171,6 @@ expect-focus iShitenCD1
 press Shift+Enter
 expect-focus iBankCD1
 press Shift+Enter
-expect-focus iAtenaNo
-press Shift+Enter
 expect-focus iShiharai
 press Shift+Enter
 expect-focus iSankaIkai
@@ -248,12 +244,8 @@ expect-focus iSankaIkai
 press Tab
 expect-focus iShiharai
 press Tab
-expect-focus iAtenaNo
-press Tab
 expect-focus iBankCD1
 expect-value tabInfo.SelectedIndex 1
-press Shift+Tab
-expect-focus iAtenaNo
 press Shift+Tab
 expect-focus iShiharai
 press Shift+Tab

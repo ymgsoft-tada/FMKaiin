@@ -793,17 +793,12 @@ namespace App
 			gcom_kaihi.SetTabIndex(1);
 			gcom_kaihi.SetLocked(true);
 
-			gcom_kaihi.Add(new GGridDBText(t_kaiin_kaihi.FKaihiShiharai, "支払方法", 90));
+			//¶ 2026/12/11 CC 「宛名出力」（宛名ラベルの優先順）の列は削除した（2026/12/10 の打合せで不要になった）。テーブルの列 KaihiAtenaPrtNo は残している
+			gcom_kaihi.Add(new GGridDBText(t_kaiin_kaihi.FKaihiShiharai, "支払方法", 0));
 			gcom_kaihi.SetCellDisp(GGridDBCellDisp.Center);
 			gcom_kaihi.SetFocusControlInGrid(iShiharai); // Gridフォーカス時に表示させるコントロール
 			gcom_kaihi.SetUnboundColumnFetch(ubShiharaiHoho); // 名称変換
 			gcom_kaihi.SetTabIndex(2);
-			gcom_kaihi.SetLocked(true);
-
-			gcom_kaihi.Add(new GGridDBText(t_kaiin_kaihi.FKaihiAtenaPrtNo, "宛名出力", 0));
-			gcom_kaihi.SetCellDisp(GGridDBCellDisp.Right);
-			gcom_kaihi.SetFocusControlInGrid(iAtenaNo); // Gridフォーカス時に表示させるコントロール
-			gcom_kaihi.SetTabIndex(3);
 			gcom_kaihi.SetLocked(true);
 
 			gcom_kaihi.EndAdd(dvKaiinKaihi);
@@ -812,7 +807,6 @@ namespace App
 			gctl_kaihi = new GControlDB(this, getDataRowKaihi);
 			gctl_kaihi.Add(new GControlDBCombo(t_kaiin_kaihi.FID_Kaihi, iSankaIkai.ComboBox));
 			gctl_kaihi.Add(new GControlDBCombo(t_kaiin_kaihi.FKaihiShiharai, iShiharai));
-			gctl_kaihi.Add(new GControlDBNumber(t_kaiin_kaihi.FKaihiAtenaPrtNo, iAtenaNo));
 			gctl_kaihi.EndAdd(AppDbRule.Rule);
 
 			// イベント登録

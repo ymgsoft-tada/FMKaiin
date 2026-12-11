@@ -807,17 +807,12 @@ namespace App
                 InputControl = iSankaIkai,
                 InputTabIndex = 1,
             });
-            sgrid_kaihi.Add(new SGridDBText(t_kaiin_kaihi.FKaihiShiharai, "支払方法", 90, SGridDBCellDisp.Center)
+            //¶ 2026/12/11 CC 「宛名出力」（宛名ラベルの優先順）の列は削除した（2026/12/10 の打合せで不要になった）。テーブルの列 KaihiAtenaPrtNo は残している
+            sgrid_kaihi.Add(new SGridDBText(t_kaiin_kaihi.FKaihiShiharai, "支払方法", 0.0f, SGridDBCellDisp.Center)
             {
                 UnboundFetch = ubShiharaiHoho, // 名称変換
                 InputControl = iShiharai,
                 InputTabIndex = 2,
-            });
-            //¶ 2026/12/03 CC 宛名出力（宛名ラベルの優先順）。元の画面（FormKaiin_DlgEntry）に足された列を、こちらにも足した
-            sgrid_kaihi.Add(new SGridDBText(t_kaiin_kaihi.FKaihiAtenaPrtNo, "宛名出力", 0.0f, SGridDBCellDisp.Right)
-            {
-                InputControl = iAtenaNo,
-                InputTabIndex = 3,
             });
 
             sgrid_kaihi.EndAdd(dvKaiinKaihi);
@@ -826,7 +821,6 @@ namespace App
             sctl_kaihi = new SControlDB(this, getDataRowKaihi);
             sctl_kaihi.Add(new SControlDBCombo(t_kaiin_kaihi.FID_Kaihi, iSankaIkai));
             sctl_kaihi.Add(new SControlDBCombo(t_kaiin_kaihi.FKaihiShiharai, iShiharai));
-            sctl_kaihi.Add(new SControlDBNumber(t_kaiin_kaihi.FKaihiAtenaPrtNo, iAtenaNo)); //¶ 2026/12/03 CC 宛名出力
             sctl_kaihi.EndAdd(AppSControlRule.Rule);
 
             // イベント登録
@@ -882,7 +876,7 @@ namespace App
                 iIryoShiteii6, iIryoShiteii7, iIryoShiteii8, iIryoShiteii9, iIryoShiteii10,
                 iIryoShiteiiEtc, iIryoKumi);
             //¶ 2026/12/07 CC 情報2
-            order.AddGrid(sgrid_kaihi, 0, 2); // 参加医会（名称・支払方法・宛名出力）
+            order.AddGrid(sgrid_kaihi, 0, 1); // 参加医会（名称・支払方法）
             order.Add(
                 iBankCD1, iBankName1, iShitenCD1, iShitenName1, iKozaType1, iKozaNo1, iKozaName1,
                 iBankCD2, iBankName2, iShitenCD2, iShitenName2, iKozaType2, iKozaNo2, iKozaName2,
