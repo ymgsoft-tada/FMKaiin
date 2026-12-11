@@ -1,6 +1,6 @@
-
+ï»¿
 //
-// ¦‚±‚ÌƒvƒƒOƒ‰ƒ€‚ÍDBAutoProperties2Access2000‚É‚æ‚è©“®“I‚É¶¬‚³‚ê‚Ü‚µ‚½B(fj)
+// â€»ã“ã®ãƒ—ãƒ­ã‚°ãƒ©ãƒ ã¯DBAutoProperties2Access2000ã«ã‚ˆã‚Šè‡ªå‹•çš„ã«ç”Ÿæˆã•ã‚Œã¾ã—ãŸã€‚(fj)
 //
 // MDB File :
 //		D:\client\DotNet4.6_YMGLib5\FujisawaIshikai\FMKaiin\FMKaiin\bin\Debug\system\Data.mdb
@@ -16,17 +16,17 @@ using ComponentIO;
 namespace App
 {
 	/// <summary>
-	/// [ì¬Ò fj]
-	/// ƒe[ƒuƒ‹•ÒW‚ÌÛ‚Ég‚¤ƒNƒ‰ƒX‚Å‚·B
+	/// [ä½œæˆè€… fj]
+	/// ãƒ†ãƒ¼ãƒ–ãƒ«ç·¨é›†ã®éš›ã«ä½¿ã†ã‚¯ãƒ©ã‚¹ã§ã™ã€‚
 	/// </summary>
 	public partial class t_mamis_log : FieldProp
 	{
 		/// <summary>
-		/// ƒtƒB[ƒ‹ƒh[Access ‚‘¬ŒŸõ—p]B
+		/// ãƒ•ã‚£ãƒ¼ãƒ«ãƒ‰[Access é«˜é€Ÿæ¤œç´¢ç”¨]ã€‚
 		/// </summary>
 		public const string FID_Auto = "ID_Auto";
 		/// <summary>
-		/// Access ‚‘¬ŒŸõ—p
+		/// Access é«˜é€Ÿæ¤œç´¢ç”¨
 		/// </summary>
 		public int ID_Auto
 		{
@@ -35,7 +35,7 @@ namespace App
 		}
 		
 		/// <summary>
-		/// Access ‚‘¬ŒŸõ—pBSystem.DBNull.Value ‚Ìê‡ null ‚ğ¦‚µ‚Ü‚·B
+		/// Access é«˜é€Ÿæ¤œç´¢ç”¨ã€‚System.DBNull.Value ã®å ´åˆ null ã‚’ç¤ºã—ã¾ã™ã€‚
 		/// </summary>
 		public int? ID_Auto_Null
 		{
@@ -44,11 +44,11 @@ namespace App
 		}
 		
 		/// <summary>
-		/// ƒtƒB[ƒ‹ƒh[æ—š—ğID]B
+		/// ãƒ•ã‚£ãƒ¼ãƒ«ãƒ‰[å–è¾¼å±¥æ­´ID]ã€‚
 		/// </summary>
 		public const string FID_MamisLog = "ID_MamisLog";
 		/// <summary>
-		/// æ—š—ğID
+		/// å–è¾¼å±¥æ­´ID
 		/// </summary>
 		public int ID_MamisLog
 		{
@@ -57,7 +57,7 @@ namespace App
 		}
 		
 		/// <summary>
-		/// æ—š—ğIDBSystem.DBNull.Value ‚Ìê‡ null ‚ğ¦‚µ‚Ü‚·B
+		/// å–è¾¼å±¥æ­´IDã€‚System.DBNull.Value ã®å ´åˆ null ã‚’ç¤ºã—ã¾ã™ã€‚
 		/// </summary>
 		public int? ID_MamisLog_Null
 		{
@@ -66,11 +66,11 @@ namespace App
 		}
 		
 		/// <summary>
-		/// ƒtƒB[ƒ‹ƒh[	[—vŠÔ]æ“ú]B
+		/// ãƒ•ã‚£ãƒ¼ãƒ«ãƒ‰[	[è¦æ™‚é–“]å–è¾¼æ—¥æ™‚]ã€‚
 		/// </summary>
 		public const string FMLG_Date = "MLG_Date";
 		/// <summary>
-		/// 	[—vŠÔ]æ“ú
+		/// 	[è¦æ™‚é–“]å–è¾¼æ—¥æ™‚
 		/// </summary>
 		public DateTime MLG_Date
 		{
@@ -79,7 +79,7 @@ namespace App
 		}
 		
 		/// <summary>
-		/// 	[—vŠÔ]æ“úBSystem.DBNull.Value ‚Ìê‡ null ‚ğ¦‚µ‚Ü‚·B
+		/// 	[è¦æ™‚é–“]å–è¾¼æ—¥æ™‚ã€‚System.DBNull.Value ã®å ´åˆ null ã‚’ç¤ºã—ã¾ã™ã€‚
 		/// </summary>
 		public DateTime? MLG_Date_Null
 		{
@@ -88,11 +88,11 @@ namespace App
 		}
 		
 		/// <summary>
-		/// ƒtƒB[ƒ‹ƒh[	’S“–ÒID]B
+		/// ãƒ•ã‚£ãƒ¼ãƒ«ãƒ‰[	æ‹…å½“è€…ID]ã€‚
 		/// </summary>
 		public const string FID_Tanto = "ID_Tanto";
 		/// <summary>
-		/// 	’S“–ÒID
+		/// 	æ‹…å½“è€…ID
 		/// </summary>
 		public int ID_Tanto
 		{
@@ -101,7 +101,7 @@ namespace App
 		}
 		
 		/// <summary>
-		/// 	’S“–ÒIDBSystem.DBNull.Value ‚Ìê‡ null ‚ğ¦‚µ‚Ü‚·B
+		/// 	æ‹…å½“è€…IDã€‚System.DBNull.Value ã®å ´åˆ null ã‚’ç¤ºã—ã¾ã™ã€‚
 		/// </summary>
 		public int? ID_Tanto_Null
 		{
@@ -110,11 +110,11 @@ namespace App
 		}
 		
 		/// <summary>
-		/// ƒtƒB[ƒ‹ƒh[	’S“–Ò–¼iæ“_‚Ì–¼‘Oj]B
+		/// ãƒ•ã‚£ãƒ¼ãƒ«ãƒ‰[	æ‹…å½“è€…åï¼ˆå–è¾¼æ™‚ç‚¹ã®åå‰ï¼‰]ã€‚
 		/// </summary>
 		public const string FMLG_TantoName = "MLG_TantoName";
 		/// <summary>
-		/// 	’S“–Ò–¼iæ“_‚Ì–¼‘Oj
+		/// 	æ‹…å½“è€…åï¼ˆå–è¾¼æ™‚ç‚¹ã®åå‰ï¼‰
 		/// </summary>
 		public string MLG_TantoName
 		{
@@ -123,7 +123,7 @@ namespace App
 		}
 		
 		/// <summary>
-		/// 	’S“–Ò–¼iæ“_‚Ì–¼‘OjBSystem.DBNull.Value ‚Ìê‡ null ‚ğ¦‚µ‚Ü‚·B
+		/// 	æ‹…å½“è€…åï¼ˆå–è¾¼æ™‚ç‚¹ã®åå‰ï¼‰ã€‚System.DBNull.Value ã®å ´åˆ null ã‚’ç¤ºã—ã¾ã™ã€‚
 		/// </summary>
 		public string MLG_TantoName_Null
 		{
@@ -132,11 +132,11 @@ namespace App
 		}
 		
 		/// <summary>
-		/// ƒtƒB[ƒ‹ƒh[	æƒtƒ@ƒCƒ‹–¼]B
+		/// ãƒ•ã‚£ãƒ¼ãƒ«ãƒ‰[	å–è¾¼ãƒ•ã‚¡ã‚¤ãƒ«å]ã€‚
 		/// </summary>
 		public const string FMLG_FileName = "MLG_FileName";
 		/// <summary>
-		/// 	æƒtƒ@ƒCƒ‹–¼
+		/// 	å–è¾¼ãƒ•ã‚¡ã‚¤ãƒ«å
 		/// </summary>
 		public string MLG_FileName
 		{
@@ -145,7 +145,7 @@ namespace App
 		}
 		
 		/// <summary>
-		/// 	æƒtƒ@ƒCƒ‹–¼BSystem.DBNull.Value ‚Ìê‡ null ‚ğ¦‚µ‚Ü‚·B
+		/// 	å–è¾¼ãƒ•ã‚¡ã‚¤ãƒ«åã€‚System.DBNull.Value ã®å ´åˆ null ã‚’ç¤ºã—ã¾ã™ã€‚
 		/// </summary>
 		public string MLG_FileName_Null
 		{
@@ -154,11 +154,11 @@ namespace App
 		}
 		
 		/// <summary>
-		/// ƒtƒB[ƒ‹ƒh[	æ‰ïˆõ”]B
+		/// ãƒ•ã‚£ãƒ¼ãƒ«ãƒ‰[	å–è¾¼ä¼šå“¡æ•°]ã€‚
 		/// </summary>
 		public const string FMLG_CntKaiin = "MLG_CntKaiin";
 		/// <summary>
-		/// 	æ‰ïˆõ”
+		/// 	å–è¾¼ä¼šå“¡æ•°
 		/// </summary>
 		public int MLG_CntKaiin
 		{
@@ -167,7 +167,7 @@ namespace App
 		}
 		
 		/// <summary>
-		/// 	æ‰ïˆõ”BSystem.DBNull.Value ‚Ìê‡ null ‚ğ¦‚µ‚Ü‚·B
+		/// 	å–è¾¼ä¼šå“¡æ•°ã€‚System.DBNull.Value ã®å ´åˆ null ã‚’ç¤ºã—ã¾ã™ã€‚
 		/// </summary>
 		public int? MLG_CntKaiin_Null
 		{
@@ -176,11 +176,11 @@ namespace App
 		}
 		
 		/// <summary>
-		/// ƒtƒB[ƒ‹ƒh[	æ€–Ú”]B
+		/// ãƒ•ã‚£ãƒ¼ãƒ«ãƒ‰[	å–è¾¼é …ç›®æ•°]ã€‚
 		/// </summary>
 		public const string FMLG_CntItem = "MLG_CntItem";
 		/// <summary>
-		/// 	æ€–Ú”
+		/// 	å–è¾¼é …ç›®æ•°
 		/// </summary>
 		public int MLG_CntItem
 		{
@@ -189,7 +189,7 @@ namespace App
 		}
 		
 		/// <summary>
-		/// 	æ€–Ú”BSystem.DBNull.Value ‚Ìê‡ null ‚ğ¦‚µ‚Ü‚·B
+		/// 	å–è¾¼é …ç›®æ•°ã€‚System.DBNull.Value ã®å ´åˆ null ã‚’ç¤ºã—ã¾ã™ã€‚
 		/// </summary>
 		public int? MLG_CntItem_Null
 		{
@@ -198,11 +198,11 @@ namespace App
 		}
 		
 		/// <summary>
-		/// ƒtƒB[ƒ‹ƒh[[—vŠÔ]ÅIXV“ú]B
+		/// ãƒ•ã‚£ãƒ¼ãƒ«ãƒ‰[[è¦æ™‚é–“]æœ€çµ‚æ›´æ–°æ—¥æ™‚]ã€‚
 		/// </summary>
 		public const string FLastUpdate = "LastUpdate";
 		/// <summary>
-		/// [—vŠÔ]ÅIXV“ú
+		/// [è¦æ™‚é–“]æœ€çµ‚æ›´æ–°æ—¥æ™‚
 		/// </summary>
 		public DateTime LastUpdate
 		{
@@ -211,7 +211,7 @@ namespace App
 		}
 		
 		/// <summary>
-		/// [—vŠÔ]ÅIXV“úBSystem.DBNull.Value ‚Ìê‡ null ‚ğ¦‚µ‚Ü‚·B
+		/// [è¦æ™‚é–“]æœ€çµ‚æ›´æ–°æ—¥æ™‚ã€‚System.DBNull.Value ã®å ´åˆ null ã‚’ç¤ºã—ã¾ã™ã€‚
 		/// </summary>
 		public DateTime? LastUpdate_Null
 		{
@@ -221,15 +221,15 @@ namespace App
 		
 		#region *** Constructor ***
 		/// <summary>
-		/// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+		/// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 		/// </summary>
-		/// <param name="o">•ÒW‚·‚és‚ÌDataRowADataRowViewADBView‚Ì‚Ç‚ê‚©BDBView‚Ìê‡AŒ»İw‚µ‚Ä‚¢‚és‚Ìƒf[ƒ^‚É‚È‚è‚Ü‚·B</param>
+		/// <param name="o">ç·¨é›†ã™ã‚‹è¡Œã®DataRowã€DataRowViewã€DBViewã®ã©ã‚Œã‹ã€‚DBViewã®å ´åˆã€ç¾åœ¨æŒ‡ã—ã¦ã„ã‚‹è¡Œã®ãƒ‡ãƒ¼ã‚¿ã«ãªã‚Šã¾ã™ã€‚</param>
 		public t_mamis_log(object o) : base(o) {}
 		#endregion
 		/// <summary>
-		/// t_mamis_log Œ^‚Ì‹óƒe[ƒuƒ‹‚ğì¬‚µA•Ô‚µ‚Ü‚·B
+		/// t_mamis_log å‹ã®ç©ºãƒ†ãƒ¼ãƒ–ãƒ«ã‚’ä½œæˆã—ã€è¿”ã—ã¾ã™ã€‚
 		/// </summary>
-		/// <returns>t_mamis_log Œ^‚Ì‹óƒe[ƒuƒ‹</returns>
+		/// <returns>t_mamis_log å‹ã®ç©ºãƒ†ãƒ¼ãƒ–ãƒ«</returns>
 		public static DataTable GetTable()
 		{
 			DataTable	dt = new DataTable("t_mamis_log");

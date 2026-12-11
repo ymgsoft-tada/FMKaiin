@@ -293,6 +293,11 @@ namespace App
                     {
                         break;
                     }
+                    if (iMemo.Focused == true)
+                    {
+                        //¶ 2026/12/11 CC 備考（複数行）での Enter・Shift+Enter は改行。次の項目へは Tab で移る
+                        return;
+                    }
                     if (this.ActiveControl == grid_Ido && dvKaiinIdo.Count > 0)
                     {
                         // 異動情報の一覧での Enter は、指している行の訂正
@@ -618,6 +623,7 @@ namespace App
             // 処理区分
             sctl.Add(new SControlDBCombo(t_kaiin.FKaiin_BunshoSofusaki, iBunshoSofu)); // 文書送付先
             sctl.Add(new SControlDBCombo(t_kaiin.FKaiin_FaxSofusaki, iFaxSofu)); // FAX送付先
+            sctl.Add(new SControlDBText(t_kaiin.FKaiin_Memo, iMemo)); //¶ 2026/12/11 CC 備考（複数行の自由記述）
             sctl.Add(new SControlDBCombo(t_kaiin.FKaiin_KaihiUchiwake, iKaihiUchiwake)); // 月別会費内訳
 
             sctl.EndAdd(AppSControlRule.Rule);
@@ -887,6 +893,7 @@ namespace App
             order.Add(
                 iTaikaiDate, iTaikaiJiyu, iTaikaiJiyuEtc, iIshikaiIdosaki,
                 iBunshoSofu, iKaihiUchiwake, iFaxSofu);
+            order.Add(iMemo); //¶ 2026/12/11 CC 備考
             order.Add(iTorokuDate);
             focusOrder = order;
             //¶ 2026/12/07 CC ここまで

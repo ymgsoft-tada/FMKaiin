@@ -758,6 +758,7 @@ namespace App
                 nrow.Kaiin_DateToroku = DateTime.Today; // 元と登録日合わせるなら無効へ
                 nrow.Kaiin_Name = null; // 氏名:クリア ※コピー追加時、そのまま同じ氏名で誤登録 を防ぐため、必須を空とした
                 nrow.Kaiin_NameKana = null;
+                nrow.Kaiin_Memo_Null = null; //¶ 2026/12/11 CC 備考:クリア（別の会員として登録するので、もとの会員の記録は引き継がない。再入会は引き継ぐ）
                 // その他セット項目、クリア項目あれば追記
 
                 // 会員に紐づくデータのコピー

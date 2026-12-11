@@ -226,6 +226,11 @@ namespace App
 			Rule.Add(new GControlDBRuleText(t_kaiin.FKaiin_ShusshinKo, 40));
 			Rule.Add(new GControlDBRuleText(t_kaiin.FKaiin_ShusshinIn, 40));
 			Rule.Add(new GControlDBRuleText(t_kaiin.FKaiin_TaikaiEtcmemo, 40));
+			//¶ 2026/12/11 CC 備考（複数行）。旧画面に欄は無いが、AppSControlRule と定義をそろえておく（改行を残す、全選択にしない）
+			GControlDBRuleText kaiinMemo = new GControlDBRuleText(t_kaiin.FKaiin_Memo, 1000);
+			kaiinMemo.HighlightText[0] = false;
+			kaiinMemo.AcceptsCrLf[0] = GrapeCity.Win.Editors.CrLfMode.NoControl;
+			Rule.Add(kaiinMemo);
 			Rule.Add(new GControlDBRuleDate(t_kaiin.FKaiin_DateBirth));
 			Rule.Add(new GControlDBRuleDate(t_kaiin.FKaiin_DateIsekiToroku));
 			Rule.Add(new GControlDBRuleDate(t_kaiin.FKaiin_DateToroku));

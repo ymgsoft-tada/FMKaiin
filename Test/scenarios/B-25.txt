@@ -1,0 +1,91 @@
+# B-25 備考（情報 3 の複数行の入力欄。t_kaiin.Kaiin_Memo）: 登録して開き直すと同じ値。変更の検知。コピー追加では空、再入会では引き継ぐ
+#
+# 期待値の根拠
+#   備考は SControlDBText で t_kaiin.Kaiin_Memo に結び付く（FormKaiin2_DlgEntry）。入力ルールは 1,000 文字（AppSControlRule）
+#   空にして登録すると NULL（SControlDBText は空文字列を NULL にする）
+#   コピー追加（F5）は、別の会員として登録するので備考を空にする（FormKaiin2.CopyAdd）。再入会（F8）は同じ人なので引き継ぐ（RejoinAdd）
+#   起動のときに DB が 0.3.0 → 0.4.0 に上がる（テンプレートには備考の列が既にある。列があっても更新が失敗しないこと）
+#   架空データの会員は 8 人。会員 2 は、ログインの前に、退会にして備考を入れておく（再入会は退会の会員だけ押せる）
+# 確かめられないこと
+#   実際のキーボードでの改行（Enter）、IME、1,000 文字で止まること、スクロール
+#db demo
+sql UPDATE t_kaiin SET Kaiin_TypeZaiseki = 3, Kaiin_DateTaikai = #2025/03/31#, Kaiin_Memo = '退会前の記録' WHERE ID_Kaiin = 2
+login 1 mihon
+wait FormMain2
+expect-sql 0.4.0 SELECT BAS_DBVersion FROM t_basic
+click btnKaiin
+wait FormKaiin2
+
+# 訂正: 最初は空。入力して登録
+select-row grid 0
+key F3
+wait FormKaiin2_DlgEntry
+expect-text iCode 10001
+key F7
+expect-value tabInfo.SelectedIndex 2
+expect-text iMemo
+expect-value iMemo.Multiline true
+expect-value iMemo.MaxLength 1000
+set iMemo 令和5年度表彰、令和6年4月～理事
+capture memo
+key F11
+wait FormKaiin2
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 1 AND Kaiin_Memo = '令和5年度表彰、令和6年4月～理事'
+# ほかの会員は変わらない（会員 2 は上の sql で入れた値、残りの 6 人は空）
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 2 AND Kaiin_Memo = '退会前の記録'
+expect-sql 6 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_Memo IS NULL OR Kaiin_Memo = ''
+
+# 開き直すと同じ値。変えずに閉じると、確認は出ない
+select-row grid 0
+key F3
+wait FormKaiin2_DlgEntry
+expect-text iMemo 令和5年度表彰、令和6年4月～理事
+key F12
+wait FormKaiin2
+
+# 備考だけを変えて閉じると、破棄の確認が出る。「いいえ」で残り、「はい」で捨てる
+select-row grid 0
+key F3
+wait FormKaiin2_DlgEntry
+set iMemo 書きかけ
+key F12
+msgbox No 破棄
+wait FormKaiin2_DlgEntry
+expect-text iMemo 書きかけ
+key F12
+msgbox Yes 破棄
+wait FormKaiin2
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 1 AND Kaiin_Memo = '令和5年度表彰、令和6年4月～理事'
+
+# コピー追加: 備考は空
+select-row grid 0
+key F5
+wait FormKaiin2_DlgEntry
+expect-title 会員データ：コピー追加
+expect-text iMemo
+key F12
+wait FormKaiin2
+
+# 再入会（退会の会員 2）: 備考を引き継ぐ
+set chkUnUsed checked:true
+expect-value dvKaiin.Count 8
+select-row grid 1
+key F8
+wait FormKaiin2_DlgEntry
+expect-title 会員データ：追加(再入会)
+expect-text iMemo 退会前の記録
+key F12
+wait FormKaiin2
+
+# 空にして登録すると NULL
+select-row grid 0
+key F3
+wait FormKaiin2_DlgEntry
+expect-text iCode 10001
+set iMemo
+key F11
+wait FormKaiin2
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 1 AND Kaiin_Memo IS NULL
+
+key F12
+wait FormMain2

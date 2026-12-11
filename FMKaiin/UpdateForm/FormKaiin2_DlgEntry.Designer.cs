@@ -240,6 +240,8 @@ namespace App
 			this.iTaikaiJiyuEtc = new ComponentSUI.STextBox();
 			this.lblShori = new ComponentSUI.SLabel();
 			this.secShori = new ComponentSUI.SectionPanel();
+			this.lblMemo = new ComponentSUI.SLabel();
+			this.iMemo = new ComponentSUI.STextBox();
 			this.lblBunshoSofu = new ComponentSUI.SLabel();
 			this.iBunshoSofu = new ComponentSUI.SComboBox();
 			this.lblKaihiUchiwake = new ComponentSUI.SLabel();
@@ -2356,6 +2358,8 @@ namespace App
 			this.tabPage3.Controls.Add(this.iTaikaiJiyuEtc);
 			this.tabPage3.Controls.Add(this.lblShori);
 			this.tabPage3.Controls.Add(this.secShori);
+			this.tabPage3.Controls.Add(this.lblMemo);
+			this.tabPage3.Controls.Add(this.iMemo);
 			this.tabPage3.Location = new System.Drawing.Point(1, 33);
 			this.tabPage3.Name = "tabPage3";
 			this.tabPage3.Size = new System.Drawing.Size(690, 742);
@@ -2591,6 +2595,28 @@ namespace App
 			this.secShori.Name = "secShori";
 			this.secShori.Size = new System.Drawing.Size(500, 72);
 			this.secShori.TabIndex = 481;
+			//
+			// lblMemo
+			//
+			this.lblMemo.BackColor = System.Drawing.Color.Transparent;
+			this.lblMemo.Font = new System.Drawing.Font("BIZ UDPゴシック", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
+			this.lblMemo.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(86)))), ((int)(((byte)(134)))));
+			this.lblMemo.Location = new System.Drawing.Point(14, 618);
+			this.lblMemo.Name = "lblMemo";
+			this.lblMemo.Size = new System.Drawing.Size(124, 24);
+			this.lblMemo.TabIndex = 185;
+			this.lblMemo.TabStop = false;
+			this.lblMemo.Text = "備考";
+			//
+			// iMemo
+			//
+			this.iMemo.AcceptsReturn = true;
+			this.iMemo.Location = new System.Drawing.Point(144, 618);
+			this.iMemo.Multiline = true;
+			this.iMemo.Name = "iMemo";
+			this.iMemo.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
+			this.iMemo.Size = new System.Drawing.Size(497, 110);
+			this.iMemo.TabIndex = 482;
 			// 
 			// lblBunshoSofu
 			// 
@@ -2936,6 +2962,8 @@ namespace App
         private ComponentSUI.STableComboBox iIshikaiIdosaki;
         private ComponentSUI.SLabel lblTaikaiJiyuEtc;
         private ComponentSUI.STextBox iTaikaiJiyuEtc;
+        private ComponentSUI.SLabel lblMemo;
+        private ComponentSUI.STextBox iMemo;
         private ComponentSUI.SLabel lblShori;
         private ComponentSUI.SectionPanel secShori;
         private ComponentSUI.SLabel lblBunshoSofu;

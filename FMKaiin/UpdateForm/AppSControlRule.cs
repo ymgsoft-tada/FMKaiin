@@ -189,6 +189,11 @@ namespace App
             rule.Add(SControlRule.Text(40), t_kaiin.FKaiin_ShusshinKo);
             rule.Add(SControlRule.Text(40), t_kaiin.FKaiin_ShusshinIn);
             rule.Add(SControlRule.Text(40), t_kaiin.FKaiin_TaikaiEtcmemo);
+            //¶ 2026/12/11 CC 備考は複数行。貼り付けた文字列の改行を残し、フォーカスが移ってきても全選択にしない（続けて打って全部を消さないように）
+            SControlRule memo = SControlRule.Text(1000);
+            memo.Parts[0].AcceptsCrLf = SCrLfMode.NoControl;
+            memo.Parts[0].HighlightText = false;
+            rule.Add(memo, t_kaiin.FKaiin_Memo);
             rule.Add(SControlRule.Date(), t_kaiin.FKaiin_DateBirth);
             rule.Add(SControlRule.Date(), t_kaiin.FKaiin_DateIsekiToroku);
             rule.Add(SControlRule.Date(), t_kaiin.FKaiin_DateToroku);

@@ -28,6 +28,7 @@ namespace App
 
 			new AppDbUpdateHistory("0.2.0", DataDB_0200),	//¶ 2026/11/28 CC t_basicにMAMIS取込の対象外項目を追加
 			new AppDbUpdateHistory("0.3.0", DataDB_0300),	//¶ 2026/12/03 CC t_kaiin_kaihiに宛名ラベル出力優先度を追加
+			new AppDbUpdateHistory("0.4.0", DataDB_0400),	//¶ 2026/12/11 CC t_kaiinに備考を追加
 		};
 		#endregion	
 
@@ -137,6 +138,20 @@ namespace App
 				//¶ 2026/12/03 CC 宛名ラベル出力優先度。テンプレートと同じく数値・既定値0（登録済みの行は未入力のまま）
 				addColumn(db, TableProp.t_kaiin_kaihi, t_kaiin_kaihi.FKaihiAtenaPrtNo, "LONG");
 				db.TableDefs[TableProp.t_kaiin_kaihi].Fields[t_kaiin_kaihi.FKaihiAtenaPrtNo].DefaultValue = "0";
+			});
+		}
+		#endregion
+
+		#region >>> 0.4.0
+		/// <summary>
+		/// 0.4.0更新メソッド。
+		/// </summary>
+		static bool DataDB_0400(DB moddb, DB seedb)
+		{
+			return execDAO(moddb, delegate(DAO.Database db)
+			{
+				//¶ 2026/12/11 CC 会員の備考（自由記述）。テンプレートと同じくメモ型・空文字列許可
+				addColumn(db, TableProp.t_kaiin, t_kaiin.FKaiin_Memo, "MEMO", true);
 			});
 		}
 		#endregion

@@ -118,6 +118,11 @@ expect-focus iKaihiUchiwake
 press Enter
 expect-focus iFaxSofu
 press Enter
+expect-focus iMemo
+# 2026/12/11 備考（複数行）での Enter は改行で、フォーカスは動かない。次へは Tab
+press Enter
+expect-focus iMemo
+press Tab
 expect-focus iTorokuDate
 press Enter
 expect-focus iNyukaiDate
@@ -130,6 +135,11 @@ expect-focus iNyukaiDate
 press Shift+Enter
 expect-focus iTorokuDate
 press Shift+Enter
+expect-focus iMemo
+# 2026/12/11 備考では Shift+Enter も改行。前へは Shift+Tab
+press Shift+Enter
+expect-focus iMemo
+press Shift+Tab
 expect-focus iFaxSofu
 press Shift+Enter
 expect-focus iKaihiUchiwake
