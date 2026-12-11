@@ -2,6 +2,7 @@
 using ComponentIO;
 using System;
 using System.Collections.Generic;
+using System.Text.RegularExpressions;
 
 namespace App
 {
@@ -43,6 +44,20 @@ namespace App
 		const int ColCost = 2;
 		/// <summary>○の列（新入会は「入会希望」、変更は「現在」）</summary>
 		const int ColMaru = 3;
+
+		//¶ 2026/12/11 CC C1Excel がセル内の書式つき文字列を読み込んだときの RTF の部品
+		/// <summary>RTF の先頭</summary>
+		const string RtfHeader = @"{\rtf";
+		/// <summary>RTF の下線の開始</summary>
+		const string RtfUnderlineOn = @"\ul";
+		/// <summary>RTF の下線の終了</summary>
+		const string RtfUnderlineOff = @"\ulnone ";
+		/// <summary>RTF での句点「。」</summary>
+		const string RtfKuten = @"\u12290 ?";
+		/// <summary>RTF での1文字（Unicode）の書き方</summary>
+		const string RtfCharPattern = @"\\u\d+ \?";
+		/// <summary>RTF のフォントの指定の書き方</summary>
+		const string RtfFontPattern = @"^\\f\d+";
 
 		//¶ 2026/11/16 CC 基本会費の行に対応する会費コード。属性は日医・県医・市医の3つしかなく、行は会費コードで決める
 		/// <summary>標準（日医4・県医6・市医3）</summary>
@@ -144,6 +159,10 @@ namespace App
 			public int RowGroup = -1;
 			/// <summary>組グループ会費の行に、入会中のグループ会費の名称と月額を書くかどうか</summary>
 			public bool WriteGroup = false;
+			/// <summary>注意文（「基本会費は必須となっております。…」）の行</summary>
+			public int RowChui = -1;
+			/// <summary>注意文の列</summary>
+			public int ColChui = 0;
 		}
 
 		static readonly Dictionary<eType, Layout> Layouts = new Dictionary<eType, Layout>()
@@ -158,6 +177,8 @@ namespace App
 					KihonCodes = CodesStandard,
 					RowIkai = 24,
 					RowGroup = 44,
+					RowChui = 5,
+					ColChui = 1,
 				}
 			},
 			{
@@ -169,6 +190,8 @@ namespace App
 					RowKihon = 8,
 					KihonCodes = CodesKenshui,
 					RowIkai = 28,
+					RowChui = 4,
+					ColChui = 1,
 				}
 			},
 			{
@@ -184,6 +207,7 @@ namespace App
 					RowShogi = 44,
 					RowGroup = 45,
 					WriteGroup = true,
+					RowChui = 4,
 				}
 			},
 			{
@@ -200,6 +224,7 @@ namespace App
 					RowShogi = 42,
 					RowGroup = 43,
 					WriteGroup = true,
+					RowChui = 4,
 				}
 			},
 			{
@@ -215,6 +240,7 @@ namespace App
 					RowShogi = 45,
 					RowGroup = 46,
 					WriteGroup = true,
+					RowChui = 4,
 				}
 			},
 		};
@@ -297,6 +323,9 @@ namespace App
 				setCellValue(sheet, layout.RowAtena, ColAtena, $"{kaiin.XRow.Kaiin_Name}　先生");
 			}
 
+			// 注意文の下線
+			restoreChuiUnderline(sheet);
+
 			// 基本会費の金額
 			for (int i = 0; i < layout.KihonCodes.Length; i++)
 			{
@@ -330,6 +359,52 @@ namespace App
 			}
 
 			return eResult.Success;
+		}
+
+		/// <summary>
+		/// 注意文の先頭の文（「基本会費は必須となっております。」）に、下線と2文目以降と同じフォントを付け直します。
+		/// </summary>
+		/// <param name="sheet">シートオブジェクト</param>
+		void restoreChuiUnderline(XLSheet sheet)
+		{
+			//¶ 2026/12/11 CC テンプレートは「セル全体に下線、2文目以降だけ下線なし」という持ち方をしている。
+			//¶ 2026/12/11 CC C1Excel は読み込むときにセルの内容を RTF に変えるが、先頭の文にセル全体の書式（下線とフォント）を引き継がない。
+			//¶ 2026/12/11 CC そのまま保存すると下線が消え、フォントも変わるので、RTF に書き足して戻す
+			if (layout.RowChui < 0)
+			{
+				return;
+			}
+
+			XLCell cell = sheet[layout.RowChui, layout.ColChui];
+			string rtf = cell.Value as string;
+
+			//¶ 2026/12/11 CC 書式つき文字列でない、または既に下線の指定があるときは、何もしない
+			if (rtf == null
+				|| rtf.StartsWith(RtfHeader, StringComparison.Ordinal) == false
+				|| rtf.IndexOf(RtfUnderlineOn, StringComparison.Ordinal) >= 0)
+			{
+				return;
+			}
+
+			//¶ 2026/12/11 CC 先頭の文は、最初の文字から最初の「。」まで
+			Match first = Regex.Match(rtf, RtfCharPattern);
+			int kuten = rtf.IndexOf(RtfKuten, StringComparison.Ordinal);
+
+			if (first.Success == false || kuten < first.Index)
+			{
+				return;
+			}
+
+			int end = kuten + RtfKuten.Length;
+
+			//¶ 2026/12/11 CC 「。」の直後にあるフォントの指定（2文目以降のフォント）を、先頭の文にも使う。なければフォントは変えない
+			string font = Regex.Match(rtf.Substring(end), RtfFontPattern).Value;
+
+			cell.Value = rtf.Substring(0, first.Index)
+				+ RtfUnderlineOn + font + " "
+				+ rtf.Substring(first.Index, end - first.Index)
+				+ RtfUnderlineOff
+				+ rtf.Substring(end);
 		}
 
 		/// <summary>
