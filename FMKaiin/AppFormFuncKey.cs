@@ -778,7 +778,7 @@ namespace App
 					""),
 			new FuncKeyDefine(
 					Keys.F10,	
-					"給与管理CSV出力",	
+					"CSV出力",	
 					""),
 			new FuncKeyDefine(
 					Keys.F12,	
@@ -815,7 +815,7 @@ namespace App
 		/// </summary>
 		public readonly static FuncKeyDefine ShowChosei = Functions[6];
 		/// <summary>
-		/// 給与管理CSV出力
+		/// CSV出力
 		/// </summary>
 		public readonly static FuncKeyDefine ExportCSV = Functions[7];
 		/// <summary>

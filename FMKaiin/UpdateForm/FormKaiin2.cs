@@ -497,7 +497,7 @@ namespace App
             funcKeys.On(FuncKaiin.Rejoin, RejoinAdd);
             funcKeys.On(FuncKaiin.ShowChosei, showChosei);
             funcKeys.On(FuncKaiin.ShowZaiseki, showZaiseki);
-            funcKeys.On(FuncKaiin.ExportCSV, exportKyuyoCsv);
+            funcKeys.On(FuncKaiin.ExportCSV, exportCsv);
             funcKeys.On(FuncKaiin.Close, formClose);
 
             //bool enabled = false;
@@ -528,9 +528,9 @@ namespace App
         }
 
         /// <summary>
-        /// 給与管理（FMKyuyo）のスタッフ情報へ取り込むための CSV を出力します。
+        /// 会員データの CSV を出力します。給与管理（FMKyuyo）のスタッフ情報への取り込みと、会員情報の一覧に使います。
         /// </summary>
-        void exportKyuyoCsv()
+        void exportCsv()
         {
             //¶ 2026/12/07 CC 一覧に表示されている会員（検索で絞り込んだ結果）だけを出力する。1件もないときは何もしない
             if (dvKaiin.Count == 0)
@@ -545,19 +545,19 @@ namespace App
                 ids.Add(new t_kaiin(dvKaiin[i]).ID_Kaiin);
             }
 
-            AppKyuyoCsvFile csv = new AppKyuyoCsvFile();
+            AppKaiinCsvFile csv = new AppKaiinCsvFile();
 
             csv.ShowSaveFilePath();
 
             //¶ 2026/12/07 CC 保存先を指定しなかったときは何もしない
-            AppKyuyoCsvFile.eResut ret = csv.Create(ids);
+            AppKaiinCsvFile.eResut ret = csv.Create(ids);
 
-            if (ret != AppKyuyoCsvFile.eResut.None)
+            if (ret != AppKaiinCsvFile.eResut.None)
             {
                 FormLogView2 frm = new FormLogView2();
                 frm.SelectedYM = AppDate.ParseDateFirstDay(DateTime.Now);
                 frm.Table = csv.Logs.GetTable();
-                frm.TitleText = "給与管理用CSV出力結果";
+                frm.TitleText = "CSV出力結果";
                 frm.ShowDialog();
                 frm.Dispose();
             }
