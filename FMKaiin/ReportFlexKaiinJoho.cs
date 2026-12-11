@@ -197,6 +197,23 @@ namespace App
 					byosho += $"　{Cast.Int(irk[t_iryokikan.FIRK_Kyoka])}床";
 				}
 				setFieldValue(rep, CRepKaiinJoho.FFldByosho, byosho);
+
+				//¶ 2026/12/11 CC 併設施設。介護施設・その他の両方がオンなら並べて出す。その他の名称は、その他がオンのときだけ出す
+				string heisetsu = "";
+				if (Cast.Bool(irk[t_iryokikan.FIRK_Kaigo]) == true)
+				{
+					heisetsu = "介護施設";
+				}
+				if (Cast.Bool(irk[t_iryokikan.FIRK_Etc]) == true)
+				{
+					string etc = "その他";
+					if (Cast.String(irk[t_iryokikan.FIRK_Memo]).Trim() != "")
+					{
+						etc += $"：{Cast.String(irk[t_iryokikan.FIRK_Memo]).Trim()}";
+					}
+					heisetsu = $"{heisetsu}　{etc}".Trim('　');
+				}
+				setFieldValue(rep, CRepKaiinJoho.FFldHeisetsu, heisetsu);
 				setFieldValue(rep, CRepKaiinJoho.FFldKumi, lookup(dtKumi, t_kumicd.FID_KumiCode, irk[t_iryokikan.FIRK_KumiCode], t_kumicd.FKMC_Name));
 			}
 			else
@@ -208,6 +225,7 @@ namespace App
 				setFieldValue(rep, CRepKaiinJoho.FFldShisetsuAddr, "");
 				setFieldValue(rep, CRepKaiinJoho.FFldKaisetsu, "");
 				setFieldValue(rep, CRepKaiinJoho.FFldByosho, "");
+				setFieldValue(rep, CRepKaiinJoho.FFldHeisetsu, "");
 				setFieldValue(rep, CRepKaiinJoho.FFldKumi, "");
 			}
 
@@ -222,7 +240,17 @@ namespace App
 
 			//¶ 2026/12/03 CC --- 施設・業務、診療科、学歴、学会、指定医 ---
 			DataRow gyomu = find(dtShisetsuGyomu, t_shisetsugyomu.FID_ShisetsuGyomu, xrow[t_kaiin.FID_ShisetsuGyomu]);
-			setFieldValue(rep, CRepKaiinJoho.FFldGyomu, gyomu == null ? "" : $"{gyomu[t_shisetsugyomu.FSGY_Code]}　{gyomu[t_shisetsugyomu.FSGY_Name]}".Trim());
+			//¶ 2026/12/11 CC 名称は、会員データの画面・旧帳票と同じ「名称(前sys表示内容)」を出す。空のとき（45〜48 介護医療院）は、施設業務名称を出す
+			string gyomuName = "";
+			if (gyomu != null)
+			{
+				gyomuName = Cast.String(gyomu[t_shisetsugyomu.FSGY_DispName]).Trim();
+				if (gyomuName == "")
+				{
+					gyomuName = Cast.String(gyomu[t_shisetsugyomu.FSGY_Name]).Trim();
+				}
+			}
+			setFieldValue(rep, CRepKaiinJoho.FFldGyomu, gyomu == null ? "" : $"{gyomu[t_shisetsugyomu.FSGY_Code]}　{gyomuName}".Trim());
 			//¶ 2026/12/03 CC 診療科名は、主と担当を、別の欄に 1 行ずつ出す（1 つの欄に 2 行で出すと、行が重なって印字されたため）
 			setFieldValue(rep, CRepKaiinJoho.FFldShinryoMain, shinryoMainText(xrow[t_kaiin.FID_Shinryoka_Main]));
 			setFieldValue(rep, CRepKaiinJoho.FFldShinryoTanto, shinryoTantoText(id_kaiin));
