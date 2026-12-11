@@ -147,7 +147,7 @@ namespace App
             rule.Add(SControlRule.Ruby(40, 80), t_basic.FBAS_Name);
             rule.Add(SControlRule.Text(30), t_basic.FBAS_NameDaihyo);
             rule.Add(post, t_basic.FBAS_Post);
-            rule.Add(SControlRule.Text(40), t_basic.FBAS_Addr2);
+            rule.Add(SControlRule.Text(30), t_basic.FBAS_Addr2); //¶ 2026/12/11 CC 40 文字から 30 文字に変更（AppDbRule に合わせる）
             rule.Add(Phone(), t_basic.FBAS_Tel1);
             rule.Add(Phone(), t_basic.FBAS_Tel2);
             rule.Add(Phone(), t_basic.FBAS_Fax);
@@ -168,7 +168,7 @@ namespace App
             rule.Add(SControlRule.Ruby(15, 30), t_kaiin.FKaiin_Name);
             rule.Add(SControlRule.Ruby(15, 30), t_kaiin.FKaiin_NameOld);
             rule.Add(post, t_kaiin.FKaiin_Post);
-            rule.Add(SControlRule.Text(40), t_kaiin.FKaiin_Addr2);
+            rule.Add(SControlRule.Text(30), t_kaiin.FKaiin_Addr2); //¶ 2026/12/11 CC 40 文字から 30 文字に変更（AppDbRule に合わせる）
             rule.Add(Phone(), t_kaiin.FKaiin_Tel1);
             rule.Add(Phone(), t_kaiin.FKaiin_Tel2);
             rule.Add(Phone(), t_kaiin.FKaiin_Fax);
@@ -254,7 +254,7 @@ namespace App
             rule.Add(SControlRule.Text(30), t_iryokikan.FIRK_Tsusho);
 
             rule.Add(post, t_iryokikan.FIRK_Post);
-            rule.Add(SControlRule.Text(40), t_iryokikan.FIRK_Addr2);
+            rule.Add(SControlRule.Text(30), t_iryokikan.FIRK_Addr2); //¶ 2026/12/11 CC 40 文字から 30 文字に変更（AppDbRule に合わせる）
             rule.Add(Phone(), t_iryokikan.FIRK_Tel1);
             rule.Add(Phone(), t_iryokikan.FIRK_Fax1);
             rule.Add(SControlRule.Number(4, 0), t_iryokikan.FIRK_Kyoka);
