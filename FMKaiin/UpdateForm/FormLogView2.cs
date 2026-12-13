@@ -14,7 +14,7 @@ namespace App
     /// ログ表示画面（処理の結果を一覧で見せる）。<see cref="FormLogView"/> と同じ内容を、S 系の部品（comset の UI）で作ったもの。
     /// </summary>
     /// <remarks>
-    /// Gc 系・Yc 系のコントロール・コードは使っていない。一覧は <see cref="SGridDB"/>、ボタンは <see cref="SButton"/> を使う。
+    /// Gc 系・Yc 系のコントロール・コードは使っていない。一覧は <see cref="XGridDB"/>、ボタンは <see cref="SButton"/> を使う。
     /// 元の画面と同じく、ファンクション キーのバーは無く、下のボタンで操作する。
     /// </remarks>
     public partial class FormLogView2 : FormFrame
@@ -22,7 +22,7 @@ namespace App
         /// <summary>BIZ UDPゴシックが PC に無いときに、見出しや項目名に使うフォント。</summary>
         private const string FallbackFontFamily = "Meiryo UI";
 
-        SGridDB sgrid;
+        XGridDB sgrid;
 
         public enum eLogType
         {
@@ -78,14 +78,14 @@ namespace App
         {
             dv = new DBView(Table);
 
-            sgrid = new SGridDB(grid, this);
+            sgrid = new XGridDB(grid, this);
             // 見るだけの一覧なので、指している行を選択の色で塗らない（元の画面と同じ）。状況ごとの文字の色を、すべての行に付ける
             grid.MarqueeStyle = MarqueeEnum.NoMarquee;
 
-            sgrid.Add(new SGridDBNumber(LogTable.F_No, "No", 50));
-            sgrid.Add(new SGridDBText(LogTable.F_Type, "状況", 50, SGridDBCellDisp.Center) { UnboundFetch = ubType });
+            sgrid.Add(new XGridDBNumber(LogTable.F_No, "No", 50));
+            sgrid.Add(new XGridDBText(LogTable.F_Type, "状況", 50, XGridDBCellDisp.Center) { UnboundFetch = ubType });
             // 内容は、残りの幅をすべて使う（元の画面は幅 500 で、横スクロール バーを出していた）
-            sgrid.Add(new SGridDBText(LogTable.F_Message, "内容", 0.0f));
+            sgrid.Add(new XGridDBText(LogTable.F_Message, "内容", 0.0f));
             sgrid.RowStyle = rowStyle;
             sgrid.EndAdd(dv);
 
@@ -169,7 +169,7 @@ namespace App
         /// <summary>
         /// 状況の列に表示する記号（〇・△・×）
         /// </summary>
-        string ubType(SGridDBColumn col, int row)
+        string ubType(XGridDBColumn col, int row)
         {
             LogTable.eStatus sts = Cast.Enumelate<LogTable.eStatus>(dv[row][LogTable.F_Type], LogTable.eStatus.None);
             string ret = "";

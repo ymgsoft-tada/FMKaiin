@@ -1,6 +1,6 @@
-﻿// SGridDB の検証用（FMKaiin のプロジェクトには含めない。実行は Test/run.sh）
+﻿// XGridDB の検証用（FMKaiin のプロジェクトには含めない。実行は Test/run.sh）
 // フォームにグリッド（C1TrueDBGrid）を置き、列の定義と見本のデータを結び付けて、列の作成・幅・表示する文字列・行の連動を確かめる。
-// セルに入力用のコントロールを重ねて入力する機能（SGridDBInput.cs）は、InputTests で確かめる。
+// セルに入力用のコントロールを重ねて入力する機能（XGridDBInput.cs）は、InputTests で確かめる。
 // データベースには接続しない。グリッドのライセンスの情報は、run.sh がこの実行ファイルに埋め込む。
 using System;
 using System.Collections.Generic;
@@ -80,7 +80,7 @@ internal static class GridHarness
         return string.Join(",", parts);
     }
 
-    /// <summary>登録した列から、SGridDBColumn の説明のとおりに計算した幅（割合 0.15、ピクセル 100、残り）。</summary>
+    /// <summary>登録した列から、XGridDBColumn の説明のとおりに計算した幅（割合 0.15、ピクセル 100、残り）。</summary>
     private static string ExpectedWidths(C1TrueDBGrid grid, float scale)
     {
         int available = grid.Width - SystemInformation.VerticalScrollBarWidth;
@@ -118,14 +118,14 @@ internal static class GridHarness
 
             // フォームの BindingContext を渡して作ると、グリッドの「指している行」と連動する
             var view = new DBView(table, form.BindingContext);
-            var sgrid = new SGridDB(grid, form);
-            SGridDBColumn kind = null;
+            var sgrid = new XGridDB(grid, form);
+            XGridDBColumn kind = null;
             int fetched = 0;
-            sgrid.Add(new SGridDBText("Code", "コード", 0.15f, SGridDBCellDisp.Right));
-            sgrid.Add(new SGridDBText("Name", "氏名", 100));
-            kind = sgrid.Add(new SGridDBText("Kind", "権限", 0.0f)
+            sgrid.Add(new XGridDBText("Code", "コード", 0.15f, XGridDBCellDisp.Right));
+            sgrid.Add(new XGridDBText("Name", "氏名", 100));
+            kind = sgrid.Add(new XGridDBText("Kind", "権限", 0.0f)
             {
-                UnboundFetch = delegate(SGridDBColumn col, int row)
+                UnboundFetch = delegate(XGridDBColumn col, int row)
                 {
                     fetched++;
                     return "区分" + col.UnboundValue + "(" + view[row].Row["Name"] + ")";
@@ -187,9 +187,9 @@ internal static class GridHarness
             Check("row added", grid.RowCount + "/" + grid.Columns[2].CellText(3), "4/区分3(山田)");
 
             // ---- 誤った使い方 ----
-            Check("Add after EndAdd", Throws(delegate { sgrid.Add(new SGridDBText("Code", "x", 10)); }), "InvalidOperationException");
+            Check("Add after EndAdd", Throws(delegate { sgrid.Add(new XGridDBText("Code", "x", 10)); }), "InvalidOperationException");
             Check("EndAdd twice", Throws(delegate { sgrid.EndAdd(view); }), "InvalidOperationException");
-            Check("null arguments", Throws(delegate { new SGridDB(null, form); }) + "/" + Throws(delegate { new SGridDB(grid, null); }) + "/" + Throws(delegate { new SGridDBText("", "x", 10); }),
+            Check("null arguments", Throws(delegate { new XGridDB(null, form); }) + "/" + Throws(delegate { new XGridDB(grid, null); }) + "/" + Throws(delegate { new XGridDBText("", "x", 10); }),
                 "ArgumentNullException/ArgumentNullException/ArgumentException");
 
             form.Close();
@@ -225,17 +225,17 @@ internal static class GridHarness
             Application.DoEvents();
 
             var view = new DBView(table, form.BindingContext);
-            var sgrid = new SGridDB(grid, form);
-            sgrid.Add(new SGridDBNumber("No", "No", 60));
-            sgrid.Add(new SGridDBCurrency("Cost", "金額", 120));
-            sgrid.Add(new SGridDBDate("Day", "日付", 120));
+            var sgrid = new XGridDB(grid, form);
+            sgrid.Add(new XGridDBNumber("No", "No", 60));
+            sgrid.Add(new XGridDBCurrency("Cost", "金額", 120));
+            sgrid.Add(new XGridDBDate("Day", "日付", 120));
             // データに無い項目の名前でも、計算で作る列にできる（UnboundValue は null）
-            sgrid.Add(new SGridDBUnbound("Mark", "状況", delegate(SGridDBColumn col, int row)
+            sgrid.Add(new XGridDBUnbound("Mark", "状況", delegate(XGridDBColumn col, int row)
             {
                 int status = (int)view[row].Row["Status"];
                 return (col.UnboundValue == null ? "" : "?") + (status == 1 ? "〇" : status == 2 ? "△" : "×");
-            }, 60, SGridDBCellDisp.Center));
-            sgrid.Add(new SGridDBUnbound("Status", "値", delegate(SGridDBColumn col, int row) { return "[" + col.UnboundValue + "]"; }, 0.0f));
+            }, 60, XGridDBCellDisp.Center));
+            sgrid.Add(new XGridDBUnbound("Status", "値", delegate(XGridDBColumn col, int row) { return "[" + col.UnboundValue + "]"; }, 0.0f));
             var styled = new List<int>();
             sgrid.RowStyle = delegate(int row, Style style)
             {
@@ -295,7 +295,7 @@ internal static class GridHarness
     }
 
     /// <summary>
-    /// セルに入力用のコントロールを重ねて入力する機能（SGridDBInput.cs）。
+    /// セルに入力用のコントロールを重ねて入力する機能（XGridDBInput.cs）。
     /// グリッドはパネルの中、入力用のコントロールはフォームの上に置いて、親が違っても位置が合うことも確かめる。
     /// </summary>
     private static void InputTests()
@@ -330,12 +330,12 @@ internal static class GridHarness
             Application.DoEvents();
 
             var view = new DBView(table, form.BindingContext);
-            var sgrid = new SGridDB(grid, form);
+            var sgrid = new XGridDB(grid, form);
             Check("input: SelectInput before EndAdd", Throws(delegate { sgrid.SelectInput(); }), "InvalidOperationException");
-            sgrid.Add(new SGridDBText("Code", "コード", 80));
+            sgrid.Add(new XGridDBText("Code", "コード", 80));
             // 移る順番は、氏名 → 可。順番の値を、列の並びと逆にしても、値の順に移る（後で確かめる）
-            SGridDBColumn nameColumn = sgrid.Add(new SGridDBText("Name", "氏名", 150) { InputControl = nameBox, InputTabIndex = 1 });
-            SGridDBColumn flagColumn = sgrid.Add(new SGridDBText("Flag", "可", 0.0f, SGridDBCellDisp.Center) { InputControl = flagBox, InputTabIndex = 2 });
+            XGridDBColumn nameColumn = sgrid.Add(new XGridDBText("Name", "氏名", 150) { InputControl = nameBox, InputTabIndex = 1 });
+            XGridDBColumn flagColumn = sgrid.Add(new XGridDBText("Flag", "可", 0.0f, XGridDBCellDisp.Center) { InputControl = flagBox, InputTabIndex = 2 });
             sgrid.EndAdd(view);
             Application.DoEvents();
 
@@ -480,9 +480,9 @@ internal static class GridHarness
             // ---- 誤った使い方: 同じコントロールを 2 つの列に指定 ----
             var grid2 = new C1TrueDBGrid { Name = "grid2", Location = new Point(12, 16), Size = new Size(200, 100) };
             form.Controls.Add(grid2);
-            var sgrid2 = new SGridDB(grid2, form);
-            sgrid2.Add(new SGridDBText("Code", "コード", 80) { InputControl = other });
-            sgrid2.Add(new SGridDBText("Name", "氏名", 0.0f) { InputControl = other });
+            var sgrid2 = new XGridDB(grid2, form);
+            sgrid2.Add(new XGridDBText("Code", "コード", 80) { InputControl = other });
+            sgrid2.Add(new XGridDBText("Name", "氏名", 0.0f) { InputControl = other });
             Check("input: one control for two columns", Throws(delegate { sgrid2.EndAdd(new DBView(table, form.BindingContext)); }), "InvalidOperationException");
 
             form.Close();

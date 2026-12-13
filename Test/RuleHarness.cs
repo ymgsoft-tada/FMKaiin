@@ -20,7 +20,7 @@ internal static class RuleHarness
         Console.OutputEncoding = new UTF8Encoding(false);
 
         AppDbRule.Initialize();
-        SControlDBRule sRules = AppSControlRule.Rule;
+        XControlDBRule sRules = AppSControlRule.Rule;
 
         // AppDbRule に登録されている項目名を取り出す（一覧を返すメンバーが無いので、中の表を直接読む）
         var gFields = new List<string>();
@@ -50,8 +50,8 @@ internal static class RuleHarness
         // 項目ごとに比べる
         foreach (string field in gFields)
         {
-            SControlRule expected = SControlDBRuleConverter.Convert(gRules[field]);
-            SControlRule actual = sRules.GetRule(field);
+            XControlRule expected = XControlDBRuleConverter.Convert(gRules[field]);
+            XControlRule actual = sRules.GetRule(field);
             if (actual == null)
             {
                 Console.WriteLine("NG   " + field + " => AppSControlRule に無い。AppDbRule: " + Describe(expected, expected.Parts.Length));
@@ -126,12 +126,12 @@ internal static class RuleHarness
     }
 
     /// <summary>ルールの内容を、入力欄ごとに文字列にする（入力欄のルールが足りない分は、最後のものを使う）。</summary>
-    private static string Describe(SControlRule rule, int count)
+    private static string Describe(XControlRule rule, int count)
     {
         var sb = new StringBuilder();
         for (int i = 0; i < count; i++)
         {
-            SFieldRule p = rule.Parts[Math.Min(i, rule.Parts.Length - 1)];
+            XFieldRule p = rule.Parts[Math.Min(i, rule.Parts.Length - 1)];
             if (i > 0) sb.Append(" | ");
             sb.Append(p.MaxLength).Append('/').Append(p.MaxLengthUnit)
               .Append("/[").Append(p.Format).Append("]/").Append(p.AllowSpace)

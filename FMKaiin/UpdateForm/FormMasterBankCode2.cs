@@ -12,7 +12,7 @@ namespace App
     /// 銀行コードマスタ（一覧）。<see cref="FormMasterBankCode"/> と同じ内容を、S 系の部品（comset の UI）で作ったもの。
     /// </summary>
     /// <remarks>
-    /// Gc 系のコントロール・コードは使っていない。グリッド（C1TrueDBGrid）と列・データの結び付けは <see cref="SGridDB"/>、
+    /// Gc 系のコントロール・コードは使っていない。グリッド（C1TrueDBGrid）と列・データの結び付けは <see cref="XGridDB"/>、
     /// 検索欄の入力ルールは <see cref="AppSControlRule"/> を使う。
     /// 追加・訂正は、S 系の入力画面（<see cref="FormMasterBankCode2_DlgEntry"/>）で行う。
     /// </remarks>
@@ -22,7 +22,7 @@ namespace App
         private const string FallbackFontFamily = "Meiryo UI";
 
         DBView dvBankCode;
-        SGridDB sgrid;
+        XGridDB sgrid;
 
         /// <summary>
         /// コンストラクタ
@@ -95,13 +95,13 @@ namespace App
         /// </summary>
         protected override void FormFrame_Shown(object sender, EventArgs e)
         {
-            sgrid = new SGridDB(grid, this);
+            sgrid = new XGridDB(grid, this);
             // 銀行コードは 4 桁、支店コードは 3 桁に、ゼロ埋めで表示する。
             // コードの列の幅は、見出し（銀行ｺｰﾄﾞ・支店ｺｰﾄﾞ）が 1 行に収まるよう、元の画面（0.10）より少し広げてある
-            sgrid.Add(new SGridDBText(t_bank_code.FBCD_Code, "銀行ｺｰﾄﾞ", 0.12f, SGridDBCellDisp.Right) { UnboundFetch = ubCode });
-            sgrid.Add(new SGridDBText(t_bank_code.FBCD_FullName, "銀行名（正式名称）", 0.42f));
-            sgrid.Add(new SGridDBText(t_bank_code.FBCD_CodeShiten, "支店ｺｰﾄﾞ", 0.12f, SGridDBCellDisp.Right) { UnboundFetch = ubCodeShiten });
-            sgrid.Add(new SGridDBText(t_bank_code.FBCD_NameShiten, "支店名", 0.0f));
+            sgrid.Add(new XGridDBText(t_bank_code.FBCD_Code, "銀行ｺｰﾄﾞ", 0.12f, XGridDBCellDisp.Right) { UnboundFetch = ubCode });
+            sgrid.Add(new XGridDBText(t_bank_code.FBCD_FullName, "銀行名（正式名称）", 0.42f));
+            sgrid.Add(new XGridDBText(t_bank_code.FBCD_CodeShiten, "支店ｺｰﾄﾞ", 0.12f, XGridDBCellDisp.Right) { UnboundFetch = ubCodeShiten });
+            sgrid.Add(new XGridDBText(t_bank_code.FBCD_NameShiten, "支店名", 0.0f));
             sgrid.EndAdd(dvBankCode);
 
             // 検索欄の入力ルール（FormSelectorBankCode2 と同じ）
@@ -120,7 +120,7 @@ namespace App
         /// <summary>
         /// grid 銀行コードの文字列編集（4桁ゼロ埋め）
         /// </summary>
-        string ubCode(SGridDBColumn col, int row)
+        string ubCode(XGridDBColumn col, int row)
         {
             t_bank_code xrow = new t_bank_code(dvBankCode[row]);
 
@@ -130,7 +130,7 @@ namespace App
         /// <summary>
         /// grid 支店コードの文字列編集（3桁ゼロ埋め）
         /// </summary>
-        string ubCodeShiten(SGridDBColumn col, int row)
+        string ubCodeShiten(XGridDBColumn col, int row)
         {
             t_bank_code xrow = new t_bank_code(dvBankCode[row]);
 

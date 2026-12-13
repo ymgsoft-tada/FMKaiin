@@ -15,7 +15,7 @@ namespace App
     /// 上段に会員ごとの照合結果、下段に選択中の会員の取込内容を表示します。
     /// </summary>
     /// <remarks>
-    /// Gc 系・Yc 系のコントロール・コードは使っていない。一覧は <see cref="SGridDB"/> を使う。
+    /// Gc 系・Yc 系のコントロール・コードは使っていない。一覧は <see cref="XGridDB"/> を使う。
     /// </remarks>
     public partial class FormMamisImport2_DlgConfirm : FormFrame
     {
@@ -27,8 +27,8 @@ namespace App
         /// </summary>
         public AppMamisImport Import { get; set; }
 
-        SGridDB sgridHead;
-        SGridDB sgridDetail;
+        XGridDB sgridHead;
+        XGridDB sgridDetail;
         DBView dvHead;
         DBView dvDetail;
         DataTable tblDetail;
@@ -98,16 +98,16 @@ namespace App
             dvHead = new DBView(tbl);
 
             // 横スクロールしないよう、固定幅の合計をグリッド幅に収め、最後の列（幅0）を残り幅に広げる
-            sgridHead = new SGridDB(gridHead, this);
-            sgridHead.Add(new SGridDBNumber(F_No, "No", 50));
-            sgridHead.Add(new SGridDBText(F_Status, "状況", 165, SGridDBCellDisp.Center));
-            sgridHead.Add(new SGridDBText(F_Code, "会員コード", 80, SGridDBCellDisp.Right));
-            sgridHead.Add(new SGridDBText(F_Name, "氏名", 130));
-            sgridHead.Add(new SGridDBText(F_Iseki, "医籍登録番号", 110, SGridDBCellDisp.Right));
-            sgridHead.Add(new SGridDBText(F_Shinsei, "申請", 110, SGridDBCellDisp.Center));
-            sgridHead.Add(new SGridDBText(F_UpdateDate, "MAMIS更新日時", 175, SGridDBCellDisp.Center)); //¶ 2026/12/07 CC 幅を 150 から 175 にした（時刻まで表示しきれず「…」になっていた）
-            sgridHead.Add(new SGridDBText(F_Count, "項目数", 55, SGridDBCellDisp.Right));
-            sgridHead.Add(new SGridDBText(F_Content, "内容", 0));
+            sgridHead = new XGridDB(gridHead, this);
+            sgridHead.Add(new XGridDBNumber(F_No, "No", 50));
+            sgridHead.Add(new XGridDBText(F_Status, "状況", 165, XGridDBCellDisp.Center));
+            sgridHead.Add(new XGridDBText(F_Code, "会員コード", 80, XGridDBCellDisp.Right));
+            sgridHead.Add(new XGridDBText(F_Name, "氏名", 130));
+            sgridHead.Add(new XGridDBText(F_Iseki, "医籍登録番号", 110, XGridDBCellDisp.Right));
+            sgridHead.Add(new XGridDBText(F_Shinsei, "申請", 110, XGridDBCellDisp.Center));
+            sgridHead.Add(new XGridDBText(F_UpdateDate, "MAMIS更新日時", 175, XGridDBCellDisp.Center)); //¶ 2026/12/07 CC 幅を 150 から 175 にした（時刻まで表示しきれず「…」になっていた）
+            sgridHead.Add(new XGridDBText(F_Count, "項目数", 55, XGridDBCellDisp.Right));
+            sgridHead.Add(new XGridDBText(F_Content, "内容", 0));
             sgridHead.RowStyle = rowStyleHead;
             sgridHead.EndAdd(dvHead);
 
@@ -121,14 +121,14 @@ namespace App
 
             dvDetail = new DBView(tblDetail);
 
-            sgridDetail = new SGridDB(gridDetail, this);
+            sgridDetail = new XGridDB(gridDetail, this);
             // 下段は見るだけなので、指している行を選択の色で塗らない（元の画面と同じ）
             gridDetail.MarqueeStyle = MarqueeEnum.NoMarquee;
-            sgridDetail.Add(new SGridDBNumber(F_No, "No", 50));
-            sgridDetail.Add(new SGridDBText(F_Item, "項目", 170));
-            sgridDetail.Add(new SGridDBText(F_Type, "区分", 60, SGridDBCellDisp.Center));
-            sgridDetail.Add(new SGridDBText(F_Before, "現在の登録内容", 370));
-            sgridDetail.Add(new SGridDBText(F_After, "MAMISの内容（取込後）", 0));
+            sgridDetail.Add(new XGridDBNumber(F_No, "No", 50));
+            sgridDetail.Add(new XGridDBText(F_Item, "項目", 170));
+            sgridDetail.Add(new XGridDBText(F_Type, "区分", 60, XGridDBCellDisp.Center));
+            sgridDetail.Add(new XGridDBText(F_Before, "現在の登録内容", 370));
+            sgridDetail.Add(new XGridDBText(F_After, "MAMISの内容（取込後）", 0));
             sgridDetail.EndAdd(dvDetail);
 
             // 件数

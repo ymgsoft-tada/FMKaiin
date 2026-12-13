@@ -12,9 +12,9 @@ namespace App
     /// 引落データ編集画面。<see cref="FormHikiotoshi_DlgEntry"/> と同じ内容を、S 系の部品（comset の UI）で作ったもの。
     /// </summary>
     /// <remarks>
-    /// Gc 系・Yc 系のコントロール・コードは使っていない。一覧は <see cref="SGridDB"/> で、セルに入力欄を重ねて、その場で編集する
+    /// Gc 系・Yc 系のコントロール・コードは使っていない。一覧は <see cref="XGridDB"/> で、セルに入力欄を重ねて、その場で編集する
     /// （参加医会は <see cref="STableComboBox"/>、金額は <see cref="SNumberBox"/>、備考は <see cref="STextBox"/>）。
-    /// 入力欄と行の値の受け渡しは <see cref="SControlDB"/>、入力ルールは <see cref="AppSControlRule"/> を使う。
+    /// 入力欄と行の値の受け渡しは <see cref="XControlDB"/>、入力ルールは <see cref="AppSControlRule"/> を使う。
     /// </remarks>
     public partial class FormHikiotoshi2_DlgEntry : FormFrame
     {
@@ -29,8 +29,8 @@ namespace App
 
         DBView dvHiki;
 
-        SGridDB sgrid;
-        SControlDB sctl;
+        XGridDB sgrid;
+        XControlDB sctl;
 
         /// <summary>
         /// コンストラクタ
@@ -119,31 +119,31 @@ namespace App
 
             AppSTableCombo.SetComboBox_Kaihi(iKaihi, dvKaihi); // iSearch 参加医会
 
-            sgrid = new SGridDB(grid, this);
-            sgrid.Add(new SGridDBText(t_hikiotoshi.FID_Kaihi, "参加医会", 180)
+            sgrid = new XGridDB(grid, this);
+            sgrid.Add(new XGridDBText(t_hikiotoshi.FID_Kaihi, "参加医会", 180)
             {
                 UnboundFetch = ubIkai,
                 InputControl = iKaihi,
                 InputTabIndex = 0,
             });
-            sgrid.Add(new SGridDBCurrency(t_hikiotoshi.FHiki_Cost, "金額", 150)
+            sgrid.Add(new XGridDBCurrency(t_hikiotoshi.FHiki_Cost, "金額", 150)
             {
                 InputControl = iCost,
                 InputTabIndex = 1,
             });
-            sgrid.Add(new SGridDBText(t_hikiotoshi.FHiki_Memo, "備考", 0.0f)
+            sgrid.Add(new XGridDBText(t_hikiotoshi.FHiki_Memo, "備考", 0.0f)
             {
                 InputControl = iMemo,
                 InputTabIndex = 2,
             });
             sgrid.EndAdd(dvHiki);
 
-            sctl = new SControlDB(this, getDataRow);
-            SControlDBCombo cmb = new SControlDBCombo(t_hikiotoshi.FID_Kaihi, iKaihi);
+            sctl = new XControlDB(this, getDataRow);
+            XControlDBCombo cmb = new XControlDBCombo(t_hikiotoshi.FID_Kaihi, iKaihi);
             cmb.UpdateRunEx = cmbUpdateRunEx;
             sctl.Add(cmb);
-            sctl.Add(new SControlDBNumber(t_hikiotoshi.FHiki_Cost, iCost));
-            sctl.Add(new SControlDBText(t_hikiotoshi.FHiki_Memo, iMemo));
+            sctl.Add(new XControlDBNumber(t_hikiotoshi.FHiki_Cost, iCost));
+            sctl.Add(new XControlDBText(t_hikiotoshi.FHiki_Memo, iMemo));
             sctl.EndAdd(AppSControlRule.Rule);
 
             rowFetch();
@@ -267,7 +267,7 @@ namespace App
         /// <summary>
         /// 参加医会名
         /// </summary>
-        string ubIkai(SGridDBColumn col, int row)
+        string ubIkai(XGridDBColumn col, int row)
         {
             t_hikiotoshi xrow = new t_hikiotoshi(dvHiki[row]);
             Kaihi ka = AppGlobal.Kaihis.Get(xrow.ID_Kaihi);

@@ -10,7 +10,7 @@ namespace App
     /// 銀行情報マスタ（一覧）。<see cref="FormMasterBank"/> と同じ内容を、S 系の部品（comset の UI）で作ったもの。
     /// </summary>
     /// <remarks>
-    /// Gc 系のコントロール・コードは使っていない。グリッド（C1TrueDBGrid）と列・データの結び付けは <see cref="SGridDB"/> を使う。
+    /// Gc 系のコントロール・コードは使っていない。グリッド（C1TrueDBGrid）と列・データの結び付けは <see cref="XGridDB"/> を使う。
     /// 追加・訂正は、S 系の入力画面（<see cref="FormMasterBasic2_Bank_DlgEntry"/>）で行う。
     /// </remarks>
     public partial class FormMasterBasic2_Bank : FormFrame
@@ -19,7 +19,7 @@ namespace App
         private const string FallbackFontFamily = "Meiryo UI";
 
         DBView dvBank;
-        SGridDB sgrid;
+        XGridDB sgrid;
 
         /// <summary>
         /// コンストラクタ
@@ -70,11 +70,11 @@ namespace App
         {
             dvBank = new DBView(AppGlobal.DB.GetReFillTable(TableProp.t_bank, $"ORDER BY {t_bank.FBNK_Code}"), this.BindingContext);
 
-            sgrid = new SGridDB(grid, this);
+            sgrid = new XGridDB(grid, this);
             // 銀行名は、銀行コード・支店コードから引いた名称を表示する。区分は、区分の値を名称にして表示する
-            sgrid.Add(new SGridDBText(t_bank.FBNK_Code, "銀行名", 0.6f, SGridDBCellDisp.Left) { UnboundFetch = ubName });
-            sgrid.Add(new SGridDBText(t_bank.FBNK_KozaType, "区分", 0.15f, SGridDBCellDisp.Center) { UnboundFetch = ubType });
-            sgrid.Add(new SGridDBText(t_bank.FBNK_KozaNo, "口座番号", 0.0f, SGridDBCellDisp.Right));
+            sgrid.Add(new XGridDBText(t_bank.FBNK_Code, "銀行名", 0.6f, XGridDBCellDisp.Left) { UnboundFetch = ubName });
+            sgrid.Add(new XGridDBText(t_bank.FBNK_KozaType, "区分", 0.15f, XGridDBCellDisp.Center) { UnboundFetch = ubType });
+            sgrid.Add(new XGridDBText(t_bank.FBNK_KozaNo, "口座番号", 0.0f, XGridDBCellDisp.Right));
             sgrid.EndAdd(dvBank);
 
             //■ イベント
@@ -83,7 +83,7 @@ namespace App
             base.FormFrame_Shown(sender, e);
         }
 
-        string ubName(SGridDBColumn col, int row)
+        string ubName(XGridDBColumn col, int row)
         {
             return bankName(new t_bank(dvBank[row]));
         }
@@ -103,7 +103,7 @@ namespace App
             return str;
         }
 
-        string ubType(SGridDBColumn col, int row)
+        string ubType(XGridDBColumn col, int row)
         {
             t_bank xrow = new t_bank(dvBank[row]);
 

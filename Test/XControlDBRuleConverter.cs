@@ -9,7 +9,7 @@ namespace App
 {
     /// <summary>
     /// 既存の入力ルールの定義（comset の GControlDBRule。AppDbRule が作っているもの）を、
-    /// S 系のコントロール用のルール（<see cref="SControlRule"/>）に読み替える。
+    /// S 系のコントロール用のルール（<see cref="XControlRule"/>）に読み替える。
     /// </summary>
     /// <remarks>
     /// テスト専用。FMKaiin のプロジェクトには含めない（Gc 系に依存するので、アプリの S 系の側からは使わない）。
@@ -18,13 +18,13 @@ namespace App
     /// （AppDbRule の定義を読み替えたものと、AppSControlRule の定義を、項目ごとに比べる）。
     /// すべての画面が S 系に移り、AppDbRule をやめたら、このファイルも不要になる。
     /// </remarks>
-    public static class SControlDBRuleConverter
+    public static class XControlDBRuleConverter
     {
         /// <summary>
-        /// <paramref name="source"/> に登録されているルールを、そのまま引ける <see cref="SControlDBRule"/> を作る。
+        /// <paramref name="source"/> に登録されているルールを、そのまま引ける <see cref="XControlDBRule"/> を作る。
         /// 読み替えは、ルールが最初に使われたときに行う。
         /// </summary>
-        public static SControlDBRule Wrap(GControlDBRule source)
+        public static XControlDBRule Wrap(GControlDBRule source)
         {
             if (source == null)
             {
@@ -32,9 +32,9 @@ namespace App
             }
 
             // 同じルールが複数の項目に登録されていることが多いので、読み替えた結果を覚えておく
-            var converted = new Dictionary<GControlDBRuleBase, SControlRule>();
+            var converted = new Dictionary<GControlDBRuleBase, XControlRule>();
 
-            var rule = new SControlDBRule();
+            var rule = new XControlDBRule();
             rule.Fallback = delegate(string rowField)
             {
                 GControlDBRuleBase original = source.GetRule(rowField, string.Empty, false);
@@ -43,7 +43,7 @@ namespace App
                     return null;
                 }
 
-                SControlRule result;
+                XControlRule result;
                 if (!converted.TryGetValue(original, out result))
                 {
                     result = Convert(original);
@@ -55,14 +55,14 @@ namespace App
         }
 
         /// <summary>
-        /// GControlDBRule のルール 1 つを、<see cref="SControlRule"/> に読み替える。
+        /// GControlDBRule のルール 1 つを、<see cref="XControlRule"/> に読み替える。
         /// </summary>
         /// <remarks>
         /// GControlDBRule のルールは、設定ごとに配列を持ち、配列の要素が 1 つならすべての入力欄に、
         /// 複数なら入力欄ごとに使う。ここでは、いちばん長い配列に合わせて、入力欄ごとのルールに展開する。
         /// 文字の位置は、左右だけを引き継ぐ（Gc 用の定義は上下が「下」になっているが、S 系では上下を変えない）。
         /// </remarks>
-        public static SControlRule Convert(GControlDBRuleBase source)
+        public static XControlRule Convert(GControlDBRuleBase source)
         {
             if (source == null)
             {
@@ -85,10 +85,10 @@ namespace App
             // 数値のルール（GControlDBRuleNumber / GControlDBRuleCurrency）だけが、小数の桁数を持っている
             bool isNumber = source.SubLength != null;
 
-            var parts = new SFieldRule[count];
+            var parts = new XFieldRule[count];
             for (int i = 0; i < count; i++)
             {
-                var part = new SFieldRule();
+                var part = new XFieldRule();
                 part.MaxLength = Pick(source.MaxLength, i, 0);
                 part.Format = Pick(source.Format, i, string.Empty) ?? string.Empty;
                 part.ImeMode = Pick(source.ImeMode, i, ImeMode.NoControl);
@@ -123,7 +123,7 @@ namespace App
 
                 parts[i] = part;
             }
-            return new SControlRule(parts);
+            return new XControlRule(parts);
         }
 
         /// <summary>

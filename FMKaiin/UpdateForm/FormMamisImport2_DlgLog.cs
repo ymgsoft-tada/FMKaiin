@@ -14,7 +14,7 @@ namespace App
     /// 上段に取込の一覧（処理日時・処理者）、下段に選択中の取込で変更した会員・項目を表示します。
     /// </summary>
     /// <remarks>
-    /// Gc 系・Yc 系のコントロール・コードは使っていない。一覧は <see cref="SGridDB"/> を使う。
+    /// Gc 系・Yc 系のコントロール・コードは使っていない。一覧は <see cref="XGridDB"/> を使う。
     /// </remarks>
     public partial class FormMamisImport2_DlgLog : FormFrame
     {
@@ -27,8 +27,8 @@ namespace App
         /// </summary>
         public int? LogID { get; set; }
 
-        SGridDB sgridHead;
-        SGridDB sgridDetail;
+        XGridDB sgridHead;
+        XGridDB sgridDetail;
         DBView dvHead;
         DBView dvDetail;
         DataTable tblDetail;
@@ -105,13 +105,13 @@ namespace App
             dvHead = new DBView(tbl);
 
             // 横スクロールしないよう、固定幅の合計をグリッド幅に収め、最後の列（幅0）を残り幅に広げる
-            sgridHead = new SGridDB(gridHead, this);
-            sgridHead.Add(new SGridDBNumber(F_No, "No", 50));
-            sgridHead.Add(new SGridDBText(F_Date, "処理日時", 175, SGridDBCellDisp.Center)); //¶ 2026/12/07 CC 幅を 150 から 175 にした（時刻まで表示しきれず「…」になっていた）
-            sgridHead.Add(new SGridDBText(F_Tanto, "処理者", 150));
-            sgridHead.Add(new SGridDBNumber(F_CntKaiin, "取込会員数", 100));
-            sgridHead.Add(new SGridDBNumber(F_CntItem, "取込項目数", 100));
-            sgridHead.Add(new SGridDBText(F_File, "取込ファイル", 0));
+            sgridHead = new XGridDB(gridHead, this);
+            sgridHead.Add(new XGridDBNumber(F_No, "No", 50));
+            sgridHead.Add(new XGridDBText(F_Date, "処理日時", 175, XGridDBCellDisp.Center)); //¶ 2026/12/07 CC 幅を 150 から 175 にした（時刻まで表示しきれず「…」になっていた）
+            sgridHead.Add(new XGridDBText(F_Tanto, "処理者", 150));
+            sgridHead.Add(new XGridDBNumber(F_CntKaiin, "取込会員数", 100));
+            sgridHead.Add(new XGridDBNumber(F_CntItem, "取込項目数", 100));
+            sgridHead.Add(new XGridDBText(F_File, "取込ファイル", 0));
             sgridHead.EndAdd(dvHead);
 
             // 下段：選択中の取込で変更した会員・項目
@@ -126,16 +126,16 @@ namespace App
 
             dvDetail = new DBView(tblDetail);
 
-            sgridDetail = new SGridDB(gridDetail, this);
+            sgridDetail = new XGridDB(gridDetail, this);
             // 下段は見るだけなので、指している行を選択の色で塗らない（元の画面と同じ）
             gridDetail.MarqueeStyle = MarqueeEnum.NoMarquee;
-            sgridDetail.Add(new SGridDBNumber(F_No, "No", 50));
-            sgridDetail.Add(new SGridDBText(F_Code, "会員コード", 90, SGridDBCellDisp.Right));
-            sgridDetail.Add(new SGridDBText(F_Name, "氏名", 140));
-            sgridDetail.Add(new SGridDBText(F_Item, "項目", 160));
-            sgridDetail.Add(new SGridDBText(F_Type, "区分", 60, SGridDBCellDisp.Center));
-            sgridDetail.Add(new SGridDBText(F_Before, "変更前", 260));
-            sgridDetail.Add(new SGridDBText(F_After, "変更後", 0));
+            sgridDetail.Add(new XGridDBNumber(F_No, "No", 50));
+            sgridDetail.Add(new XGridDBText(F_Code, "会員コード", 90, XGridDBCellDisp.Right));
+            sgridDetail.Add(new XGridDBText(F_Name, "氏名", 140));
+            sgridDetail.Add(new XGridDBText(F_Item, "項目", 160));
+            sgridDetail.Add(new XGridDBText(F_Type, "区分", 60, XGridDBCellDisp.Center));
+            sgridDetail.Add(new XGridDBText(F_Before, "変更前", 260));
+            sgridDetail.Add(new XGridDBText(F_After, "変更後", 0));
             sgridDetail.EndAdd(dvDetail);
 
             gridHead.RowColChange += GridHead_RowColChange;

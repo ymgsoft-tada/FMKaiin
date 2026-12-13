@@ -3,14 +3,14 @@
 # 期待値の根拠
 #   初期値は、テンプレート DB の t_basic（1 行）。名称 公益社団法人 藤沢市医師会、代表 鈴木　紳一郎、〒251-0032 神奈川県藤沢市片瀬339-1、
 #     電話 0466-22-3041、FAX 0466-27-8799、法人番号 空、日付表示 和暦（BAS_DispSeireki = False）、振込元銀行 ID 1
-#   FormMasterBasic2: 電話は BAS_Tel1、FAX は BAS_Fax の別の列（SControlDBHyphenSplit。市外局番-市内局番-番号の 3 欄をハイフンでつないで 1 項目）。BAS_Tel2 は画面に出さず、書き換えない
+#   FormMasterBasic2: 電話は BAS_Tel1、FAX は BAS_Fax の別の列（XControlDBHyphenSplit。市外局番-市内局番-番号の 3 欄をハイフンでつないで 1 項目）。BAS_Tel2 は画面に出さず、書き換えない
 #     → sql で BAS_Tel2 に目印（0466-99-9999）を入れておき、登録の後も同じであることを確かめる
 #   郵便番号は 3 桁-4 桁で 1 項目（BAS_Post）。住所が入っているので、郵便番号を変えても住所は自動で書き換わらない
 #   日付表示のコンボは 西暦 = index:0（true）、和暦 = index:1（false）
 #   必須は名称（iName）とフリガナ（iNameFurigana）。検査の順は iName → iNameFurigana（validateRow）。空欄のときは、その欄を選んで「入力必須項目 / 空欄にする事はできません。」
 #   登録（F11）は画面を閉じて、DB を更新する（FormFrame_FormClosing）。キャンセル（F12）は、変更があるときだけ破棄の確認を出して（2026/12/07 の修正）、閉じると変更は捨てる（GetFillTable が、保存していない変更を取り消す）
 # 自信がない点
-#   名称を空にしたときに、フリガナも空になる作り（SControlDBRuby）。そのため、名称の空欄の確認の後で、フリガナを入れ直している
+#   名称を空にしたときに、フリガナも空になる作り（XControlDBRuby）。そのため、名称の空欄の確認の後で、フリガナを入れ直している
 #   iDispSeireki の SelectedIndex（AddItem の並び順どおり）
 #   和暦の状態で開いた画面の日付表示（この画面に日付欄は無いので、影響は見ない）
 #db demo

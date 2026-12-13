@@ -10,7 +10,7 @@ namespace App
     /// 担当者マスタ編集画面。<see cref="FormMasterTantosha_DlgEntry"/> と同じ内容を、S 系のコントロール（comset の UI）で作ったもの。
     /// </summary>
     /// <remarks>
-    /// Gc 系のコントロール・コードは使っていない。項目と入力欄の受け渡しは <see cref="SControlDB"/>、
+    /// Gc 系のコントロール・コードは使っていない。項目と入力欄の受け渡しは <see cref="XControlDB"/>、
     /// 入力ルールは <see cref="AppSControlRule"/>、権限の一覧は <see cref="AppSCombo"/> を使う。
     /// FormMasterTantosha_DlgEntry にある「診療所」の欄は、表示も保存もしていなかった（非表示にしてあった）ので、この画面には置いていない。
     /// </remarks>
@@ -38,7 +38,7 @@ namespace App
             get; set;
         }
 
-        SControlDB sctl;
+        XControlDB sctl;
 
         /// <summary>
         /// 起動時のレコード状態
@@ -116,11 +116,11 @@ namespace App
             // コンボの作成
             AppSCombo.SetComboBox(iAuth, enumKbn.DAuth, (int)eAuth.None, (int)eAuth.SU);
 
-            sctl = new SControlDB(this, getDataRow);
-            sctl.Add(new SControlDBText(t_tantosha.FCD_Tanto, iCode));
-            sctl.Add(new SControlDBText(t_tantosha.FTNT_Name, iName));
-            sctl.Add(new SControlDBText(t_tantosha.FTNT_Password, iPwd));
-            sctl.Add(new SControlDBCombo(t_tantosha.FTNT_Auth, iAuth));
+            sctl = new XControlDB(this, getDataRow);
+            sctl.Add(new XControlDBText(t_tantosha.FCD_Tanto, iCode));
+            sctl.Add(new XControlDBText(t_tantosha.FTNT_Name, iName));
+            sctl.Add(new XControlDBText(t_tantosha.FTNT_Password, iPwd));
+            sctl.Add(new XControlDBCombo(t_tantosha.FTNT_Auth, iAuth));
             sctl.EndAdd(AppSControlRule.Rule);
 
             rowFetch();

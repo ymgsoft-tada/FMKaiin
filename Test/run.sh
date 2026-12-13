@@ -76,11 +76,11 @@ fi
 
 REFS="-r:System.dll -r:System.Core.dll -r:System.Data.dll -r:System.Xml.dll -r:System.Drawing.dll -r:System.Windows.Forms.dll -r:Microsoft.VisualBasic.dll"
 COMSET="-r:$(cygpath -w "$REF/comset.dll")"
-# グリッド（C1TrueDBGrid）。SGridDB が使う。Gc 系ではないので、UI フォルダーから参照してよい
+# グリッド（C1TrueDBGrid）。XGridDB が使う。Gc 系ではないので、UI フォルダーから参照してよい
 C1GRID="-r:$(cygpath -w "$REF/C1.Win.C1TrueDBGrid.4.dll")"
-# 既存のルールの読み替え（SControlDBRuleConverter）は Gc 系の定義を使うので、テストでは GrapeCity の DLL も参照に入れる
+# 既存のルールの読み替え（XControlDBRuleConverter）は Gc 系の定義を使うので、テストでは GrapeCity の DLL も参照に入れる
 GRAPECITY="-r:$(cygpath -w "$REF/GrapeCity.Win.Editors.v60.dll")"
-CONVERTER="$(cygpath -w "$HERE/SControlDBRuleConverter.cs")"
+CONVERTER="$(cygpath -w "$HERE/XControlDBRuleConverter.cs")"
 
 SRC=""
 for f in "$UI"/*.cs; do
