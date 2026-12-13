@@ -219,7 +219,7 @@ namespace App
 											dics_hiki[tmprow.Hiki_Shiharai].Kaiin_BankShitenCode = Cast.String(kin.XRow.Kaiin_BankShitenCode1).PadLeft(3, '0'); // 支店コード
 											dics_hiki[tmprow.Hiki_Shiharai].Kaiin_BankShitenName = bank.BCD_NameShiten; // 支店名
 											dics_hiki[tmprow.Hiki_Shiharai].Kaiin_BankKozaType = enumKbn.DTypeKoza[(int)kin.XRow.Kaiin_BankKozaType1]; // 口座区分 (名称か数値か)
-											dics_hiki[tmprow.Hiki_Shiharai].Kaiin_BankKozaNo = kin.XRow.Kaiin_BankKozaNo1; // 口座番号
+											dics_hiki[tmprow.Hiki_Shiharai].Kaiin_BankKozaNo = kin.XRow.Kaiin_BankKozaNo1.PadLeft(7, '0'); // 口座番号
 										}
 										break;
 
@@ -233,7 +233,7 @@ namespace App
 											dics_hiki[tmprow.Hiki_Shiharai].Kaiin_BankShitenCode = Cast.String(kin.XRow.Kaiin_BankShitenCode2).PadLeft(3, '0'); // 支店コード
 											dics_hiki[tmprow.Hiki_Shiharai].Kaiin_BankShitenName = bank.BCD_NameShiten; // 支店名
 											dics_hiki[tmprow.Hiki_Shiharai].Kaiin_BankKozaType = enumKbn.DTypeKoza[(int)kin.XRow.Kaiin_BankKozaType2]; // 口座区分 (名称か数値か)
-											dics_hiki[tmprow.Hiki_Shiharai].Kaiin_BankKozaNo = kin.XRow.Kaiin_BankKozaNo2; // 口座番号
+											dics_hiki[tmprow.Hiki_Shiharai].Kaiin_BankKozaNo = kin.XRow.Kaiin_BankKozaNo2.PadLeft(7, '0'); // 口座番号
 										}
 										break;
 
@@ -247,7 +247,7 @@ namespace App
 											dics_hiki[tmprow.Hiki_Shiharai].Kaiin_BankShitenCode = Cast.String(kin.XRow.Kaiin_BankShitenCode3).PadLeft(3, '0'); // 支店コード
 											dics_hiki[tmprow.Hiki_Shiharai].Kaiin_BankShitenName = bank.BCD_NameShiten; // 支店名
 											dics_hiki[tmprow.Hiki_Shiharai].Kaiin_BankKozaType = enumKbn.DTypeKoza[(int)kin.XRow.Kaiin_BankKozaType3]; // 口座区分 (名称か数値か)
-											dics_hiki[tmprow.Hiki_Shiharai].Kaiin_BankKozaNo = kin.XRow.Kaiin_BankKozaNo3; // 口座番号
+											dics_hiki[tmprow.Hiki_Shiharai].Kaiin_BankKozaNo = kin.XRow.Kaiin_BankKozaNo3.PadLeft(7, '0'); // 口座番号
 										}
 										break;
 
@@ -523,11 +523,48 @@ namespace App
 
 			setFieldValue(rep, CRep14_HikiotoshiKakunin.FFldKaiinCode, row[F_CD_Kaiin]);
 			setFieldValue(rep, CRep14_HikiotoshiKakunin.FFldKaiinName, row[F_Kaiin_Name]);
+
+			TextField f;
+			// 銀行口座名義(フォントサイズ調整)
+			f = (TextField)rep.Fields[CRep14_HikiotoshiKakunin.FFldBankKozaName];
+			if (Cast.String(row[F_Kaiin_BankKozaNameKana]).Length > 35)
+			{
+				f.Font.Size = 6;
+			}
+			else
+			{
+				f.Font.Size = (float)8.25;
+			}
 			setFieldValue(rep, CRep14_HikiotoshiKakunin.FFldBankKozaName, row[F_Kaiin_BankKozaNameKana]);
+
 			setFieldValue(rep, CRep14_HikiotoshiKakunin.FFldBankCode, row[F_Kaiin_BankCode]);
+
+			// 銀行名(フォントサイズ調整)
+			f = (TextField)rep.Fields[CRep14_HikiotoshiKakunin.FFldBankName];
+			if (Cast.String(row[F_Kaiin_BankName]).Length > 10)
+			{
+				f.Font.Size = 6;
+			}
+			else
+			{
+				f.Font.Size = (float)8.25;
+			}
 			setFieldValue(rep, CRep14_HikiotoshiKakunin.FFldBankName, row[F_Kaiin_BankName]);
+
 			setFieldValue(rep, CRep14_HikiotoshiKakunin.FFldBankCodeShiten, row[F_Kaiin_BankShitenCode]);
+
+			// 銀行支店名(フォントサイズ調整)
+			f = (TextField)rep.Fields[CRep14_HikiotoshiKakunin.FFldBankNameShiten];
+			if (Cast.String(row[F_Kaiin_BankShitenName]).Length > 9)
+			{
+				f.Font.Size = 6;
+			}
+			else
+			{
+				f.Font.Size = (float)8.25;
+			}
 			setFieldValue(rep, CRep14_HikiotoshiKakunin.FFldBankNameShiten, row[F_Kaiin_BankShitenName]);
+
 			setFieldValue(rep, CRep14_HikiotoshiKakunin.FFldBankKozaType, row[F_Kaiin_BankKozaType]);
 			setFieldValue(rep, CRep14_HikiotoshiKakunin.FFldBankKozaNo, row[F_Kaiin_BankKozaNo]);
 
