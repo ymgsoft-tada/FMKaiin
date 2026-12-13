@@ -16,7 +16,7 @@ Gc 系コントロール(InputMan)の置き換えとして作った、名前が 
 - 12 章: SButton(画面の中に置く、ファンクション キー以外のボタン)
 - 13 章: SCheckBox(チェック ボックス)と SRadioButton(ラジオ ボタン)
 - 14 章: SProgressBar(進み具合のバー)と SBusyIndicator(回る輪)
-- 15 章: SLabel(1 行の文字列を表示するラベル。入力必須の印を付けられる)
+- 15 章: SLabel(1 行の文字列を表示するラベル。入力必須の印を付けられる。項目の見出しとしても表示できる)
 - 16 章: STabControl(タブでページを切り替えるコントロール)
 - 17 章: SFileSelect(UcFileSelect の代わり。ファイル・フォルダーのパスの入力欄)
 
@@ -106,7 +106,7 @@ S 系のコントロール・S 系の画面が使っている、既存の共通�
 | `FontFallback.cs` | PC にあるフォントの中から、使えるものを選ぶ | 既定のフォント |
 | `TitleBarColor.cs` | ウィンドウのタイトル バーの色を設定する(Windows 11 以降)。画面で共通の色(濃い紺色に白い文字)も、ここに持つ。2026-11-26 に `FormHelpers/` から移した(このときは名前空間 `App` のまま。その後、comset へ移したときに `ComponentSUI` にした。1.6) | `SMsgBox`。アプリの側では、`FormFrame`・`FormBg_Progress`・`FormMain2` |
 | `MenuIconPainter.cs` / `MenuIconKind.cs` | アイコンの描画と、その種類 | `SDateBox` のカレンダーのボタン、`SToolTip` のアイコン |
-| `SLabel.cs` | 1 行の文字列を表示するラベル(文字の高さを基準に配置するので、フォントが変わっても、隣の入力欄と高さがそろう)。入力必須の項目名に印を付けられる(15 章)。以前の名前は `SingleLineLabel` | S 系の画面の、見出し・項目名・入力欄の間の「－」・表示するだけの文字 |
+| `SLabel.cs` | 1 行の文字列を表示するラベル(文字の高さを基準に配置するので、フォントが変わっても、隣の入力欄と高さがそろう)。入力必須の項目名に印を付けられる。項目の見出し(角丸の濃い背景に白い文字)としても表示できる(15 章)。以前の名前は `SingleLineLabel` | S 系の画面の、見出し・項目名・入力欄の間の「－」・表示するだけの文字 |
 | `SectionPanel.cs` | 見出し帯付きの角丸のパネル(半透明の色・影に対応) | S 系の画面の、入力欄を置くパネル(`secBody`) |
 | `DropShadow.cs` / `IBackdropBlurSource.cs` | 影の描画と、背景のぼかしを提供するフォームの約束ごと | `SectionPanel` |
 | `SmoothPictureBox.cs` | 画像を高品質に縮小して表示する | (いまは、どこも使っていない。共通の部品として一緒に移した) |
@@ -158,6 +158,7 @@ Form ─┬─ SMsgBox ──(ボタン)── SMsgBoxButton
 | 文字の左端 | 枠線の太さ + 6。どのコントロールでもそろえてある |
 | プレースホルダーの文字 | 色は (200, 210, 226)(`SControlStyle.PlaceholderColor`)。フォントは、入力欄のフォントより 1.5 ポイント小さい(10.5 ポイントの欄で 9 ポイント。下限 7 ポイント。`SPlaceholderFont`) |
 | 入力必須の印(`SLabel` の `Required`) | 半角の `*`。色は (214, 48, 49)(`SControlStyle.RequiredMarkColor`) |
+| 項目の見出し(`SLabel` の `LabelStyle = Caption`) | 角丸(半径 4)の背景 (46, 80, 124) に、白い文字。無効のときは、背景 (205, 211, 220) に、文字 (120, 127, 138)(`SControlStyle` の `CaptionBackColor` など。15.2) |
 
 寸法は 96 DPI 基準のピクセルで、描画時に表示倍率(`LayoutScale`)を掛ける。色は添付の画面イメージから拾った。
 
@@ -1372,7 +1373,7 @@ sh Test/run.sh DateHarness    # 指定したものだけ
 - どのテストも、データベースには接続しない。
 - 各テストは 1 つの実行ファイルになる。画面の外にフォームを作ってコントロールを置き、キー入力を送ったり値を設定したりして、結果が期待どおりかを 1 件ずつ比べる。すべて通ると、テストごとに「○ 件合格」と表示する。
 - あわせて、comset の `UI/` が Gc 系(GrapeCity の DLL)を参照せずにコンパイルできることを確かめる(CommonCheck)。`UI/` のすべての .cs を、comset.dll とグリッドの DLL(`C1.Win.C1TrueDBGrid.4.dll`)だけを参照に入れて、ライブラリ(`Test/bin/CommonCheck.dll`)としてコンパイルする。結果は「comset/UI: Gc 系を参照せずにコンパイルできる」と表示し、できなければ `Test/bin/CommonCheck.log` に理由を書く。テストの名前を指定したときも、毎回行う。
-- `SLabel`・`STabControl`・`SFileSelect` のテストは無い(`SLabel` の入力必須の印と `STabControl` は、画面に表示して確かめた。8.1)。
+- `SLabel`・`STabControl`・`SFileSelect` のテストは、この `Test/` には無い(`SLabel` の入力必須の印と `STabControl` は、画面に表示して確かめた。8.1)。`SLabel` の項目の見出しのチェックは、NAS のリポジトリにある(15.2)。
 - comset の `UI/` のソースは、`Test/` から見て `../../../_Library/_All/comset/comset/UI`(FMKaiin.csproj が参照しているのと同じ場所)から読む。別の場所にある場合は、環境変数 `COMSET_UI` に、`UI` フォルダーを指定する。コントロールを単体で確かめるテストは、内部用のクラスも確かめるので、`UI/` のソースをテストと一緒にコンパイルする。同じクラスが comset.dll にもあるので、ビルドの記録に CS0436 の警告が出るが、ソースのほうが使われる。
 - 実機の IME、実際のマウス操作、見た目は確かめられない(8.2)。
 - コントロールを直したときは、これを実行して、ほかの動きを壊していないことを確かめる。不具合を直したときは、その不具合を再現するテストを足す。
@@ -1922,6 +1923,8 @@ comset の `ComponentForm.MsgBox` の代わり。メッセージ ボックス(�
 
 1 行の文字列を表示するラベル。以前の `SingleLineLabel`(FMKaiin の `Controls/`)を、名前を変えて `Controls/Common/` へ移し(1.2)、その後、ほかの部品と一緒に comset の `UI/` へ移した(1.6)。S 系の画面の、見出し・項目名・入力欄の間の「－」・範囲の「～」・表示するだけの文字に使う。`Control` を継承している(標準の `Label` ではない)。
 
+2026-12-14 に、項目の見出しとして表示する機能(`LabelStyle`)を足した。NAS の S 系の画面で使っていた見出しの部品(`UcCaptionS`)を、`SLabel` に移したもの。FMKaiin の画面では、まだ使っていない。
+
 ### 15.1 対応
 
 | SingleLineLabel / 標準の Label | SLabel |
@@ -1930,6 +1933,8 @@ comset の `ComponentForm.MsgBox` の代わり。メッセージ ボックス(�
 | `Text`・`Font`・`ForeColor`・`Enabled`・`Padding` | 標準のものをそのまま使う |
 | `TextAlign`(`ContentAlignment`) | `TextAlign`(既定 MiddleLeft) |
 | 必須の項目名を橙色にする(元の画面のラベル) | `Required`(印を付ける。15.2) |
+| NAS の `UcCaptionS`(項目の見出し。削除済み) | `LabelStyle = Caption`(15.2) |
+| NAS の `UcCaptionS.DrawCaption` | `SLabel.DrawCaption`(引数は同じ) |
 
 ### 15.2 動作
 
@@ -1946,8 +1951,19 @@ comset の `ComponentForm.MsgBox` の代わり。メッセージ ボックス(�
 | 印の分の幅が足りない | 文字列のほうを「…」で省略して、印を描く。ラベルの幅が、印とすき間の幅にも足りないときは、印は描かない |
 | 文字列が空 | 印も描かない |
 | 読み上げ | 読み上げソフトなどに伝える名前は、`Required` が true なら、後ろに「（必須）」を足す(印は絵として描いていて、文字列に入っていないため)。役割は、表示用の文字列(`StaticText`) |
+| 表示の種類(`LabelStyle`。既定 `SLabelStyle.Text`) | `Text` は、文字列だけを表示する(これまでの動作。上の行のとおり)。`Caption` は、項目の見出しとして表示する。ラジオ ボタンの組や、月の選択などの左に置いて、何の項目かを目立たせるためのもの。定義に無い値を設定すると、例外(`InvalidEnumArgumentException`) |
+| 見出しの背景 | 角丸の背景を、コントロールの全体に描く(`Padding` を引く前の大きさ)。色は `SControlStyle.CaptionBackColor`(46, 80, 124)。角の半径は 4(`CaptionCornerRadius`。表示倍率を掛ける) |
+| 見出しの文字 | 色は `SControlStyle.CaptionTextColor`(白)。`ForeColor` は使わない。位置は、`TextAlign` と `Padding` に従う。既定の左寄せでは文字が背景の端に付くので、ふつうは `TextAlign = MiddleCenter` にする。長い文字列は、文字列だけのときと同じく「…」にする |
+| 見出しの無効のとき | 背景は `SControlStyle.CaptionDisabledBackColor`(205, 211, 220)、文字は `SControlStyle.CaptionDisabledTextColor`(120, 127, 138) |
+| 見出しの、角の外側 | `BackColor` が見える。`BackColor = Transparent` のときは、ほかの S 系の部品(`SButton` など)と同じ方法(`PaintHelper.PaintParentAppearance`)で、親の見た目を描く。親の色が変わったら、描き直す |
+| 見出しのフォント | ほかのコントロールと同じく、親から引き継ぐ(見出し用のフォントは、持たない) |
+| 見出しを描く関数(`SLabel.DrawCaption`。静的) | `DrawCaption(g, bounds, text, font, enabled, scale)`。見出しと同じ見た目を、指定した矩形に描く。文字列は、左右・上下とも中央。自分で描くコントロールが、見出しを `SLabel` と同じ見た目にするためのもの(NAS の `UcRangeSelectorS` の「月 分」)。文字列が null や空なら、背景だけを描く。矩形の幅か高さが 1 以下なら、背景は描かない。描画先かフォントが null なら、例外(`ArgumentNullException`) |
 
 印の形(`RequiredMark`)・すき間(`RequiredMarkGapRatio`)は `SLabel.cs` の定数、色は `SControlStyle.RequiredMarkColor` にある。変えると、すべての画面に効く。どの項目名に `Required` を付けるか(プレースホルダーが「入力必須」「選択必須」の欄と組になる項目名。範囲指定の行は項目名に 1 つだけ)は、画面の側の決まりで、S画面仕様の 1.7 にある。
+
+見出しの角の半径(`CaptionCornerRadius`)は `SLabel.cs` の定数、色は `SControlStyle` の `CaptionBackColor`・`CaptionTextColor`・`CaptionDisabledBackColor`・`CaptionDisabledTextColor` にある。変えると、すべての画面と、`DrawCaption` を呼んでいる部品に効く。`LabelStyle` が `Text` のとき(既定)の描き方は、見出しを足す前と同じ。
+
+見出しの自動チェックは、NAS のリポジトリの `NAS Test/DataGrid/DataGrid/LabelChecks.cs` にある(38 件。背景・角・文字の色、`TextAlign` と `Padding`、無効のときの色、透明な背景、`DrawCaption`、文字列だけのときに何も変わらないこと)。`SControlStyle` は comset の外から見えないので、チェックには色の値をそのまま書いてある。色を変えたら、チェックの値も直す。
 
 ### 15.3 変えた点
 
@@ -1955,6 +1971,7 @@ comset の `ComponentForm.MsgBox` の代わり。メッセージ ボックス(�
 | ---: | --- | --- |
 | 1 | 名前を `SingleLineLabel` から `SLabel` に変え、`Controls/Common/` へ移した | S 系の部品と一緒に comset へ移せるようにするため(1.2) |
 | 2 | 入力必須の印を、プロパティ(`Required`)で付ける。元の画面は、必須の項目名を橙色の文字にしていた | 色だけに頼らず、形でも示すため。印を部品が描くので、印の形や色を 1 か所で変えられる(2026-11-26 に決定。最初は全角の「＊」だったが、半角の `*` に変えた) |
+| 3 | 項目の見出しとして表示する `LabelStyle`(`SLabelStyle.Caption`)と、同じ見た目を描く `DrawCaption` を足した(2026-12-14) | NAS の S 系の画面で、見出し用に別の部品(NASCommon の `UcCaptionS`)を作っていた。見た目を S 系の部品の 1 か所にまとめるため、`SLabel` に移して、`UcCaptionS` は削除した。`UcCaptionS` と違う点は 2 つ。文字の位置は、常に中央ではなく `TextAlign` に従う。フォントは、自分で決めずに親から引き継ぐ |
 
 ### 15.4 入れていないもの
 
@@ -1962,6 +1979,8 @@ comset の `ComponentForm.MsgBox` の代わり。メッセージ ボックス(�
 | --- | --- |
 | 「* は入力必須」の凡例 | 入れていない。必要なら、置く場所を決めて画面の側に足す |
 | 折り返し、複数行 | 1 行の項目名として使うため |
+| 見出しの色を、画面ごとに変える設定 | 入れていない。見出しの見た目を、すべての画面でそろえるため。色は `SControlStyle` で決める |
+| 見出しの上での、入力必須の印の色 | 変えていない。印は `SControlStyle.RequiredMarkColor`(赤)のままなので、濃い背景の上では見えにくいはず。見出しに `Required` を付ける使い方は、想定していない |
 
 ### 15.5 未確認の点
 
@@ -1970,6 +1989,10 @@ comset の `ComponentForm.MsgBox` の代わり。メッセージ ボックス(�
 | 1 | 表示倍率 120% 以外での、印の位置と、文字と印が幅に収まるか。8 画面は画面に表示して確かめ、残りの画面の項目名は、120% での文字の幅を計算して確かめた |
 | 2 | Visual Studio のデザイナーで、`Required` を設定すること。Visual Studio でリビルドする前に画面を開くと、設定が消えることがある(8.2 の 10) |
 | 3 | 読み上げソフトでの読み上げ |
+| 4 | 見出し(`LabelStyle = Caption`)を、表示倍率 125% 以外で表示したときの見た目。125% では、NAS の画面(`FormSuitochoS`)で、移す前の `UcCaptionS` の画像と比べて、1 点も違わないことを確かめた |
+| 5 | Visual Studio のデザイナーで、`LabelStyle` を設定すること |
+| 6 | 見出しと `Required` を一緒に使ったときの見た目 |
+| 7 | 親が絵や模様を描いているときの、見出しの角の外側の見た目(自動チェックは、親が単色のときだけ) |
 
 ---
 
