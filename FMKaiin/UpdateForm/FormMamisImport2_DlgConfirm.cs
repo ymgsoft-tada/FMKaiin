@@ -16,7 +16,7 @@ namespace App
     /// <remarks>
     /// Gc 系・Yc 系のコントロール・コードは使っていない。一覧は <see cref="SGridDB"/> を使う。
     /// </remarks>
-    public partial class FormMamisImport2_DlgConfirm : FormFrame
+    public partial class FormMamisImport2_DlgConfirm : FormFrame2
     {
         /// <summary>BIZ UDPゴシックが PC に無いときに、見出しや項目名に使うフォント。</summary>
         private const string FallbackFontFamily = "Meiryo UI";

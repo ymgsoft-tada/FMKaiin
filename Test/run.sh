@@ -12,7 +12,7 @@
 #     GridHarness は、グリッド（C1TrueDBGrid）を使うので、そのライセンスの情報を実行ファイルに埋め込む
 #     （Visual Studio がアプリをビルドするときと同じ仕組み。ライセンス コンパイラー lc.exe を使う）。
 #   RuleHarness・FrameHarness
-#     ビルドした FMKaiin.exe の中のクラスを使う（入力ルールの定義の比較、FormFrame との組み合わせ）。
+#     ビルドした FMKaiin.exe の中のクラスを使う（入力ルールの定義の比較、FormFrame2 との組み合わせ）。
 #     FMKaiin.exe が古いとコンパイルできない、または古い内容を確かめることになるので、先にビルドし直すこと。
 #
 # 前提:

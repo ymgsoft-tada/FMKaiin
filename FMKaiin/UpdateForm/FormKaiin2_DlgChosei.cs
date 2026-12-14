@@ -15,7 +15,7 @@ namespace App
     /// 支払方法は <see cref="SComboBox"/>、備考は <see cref="STextBox"/>）。
     /// 入力欄と行の値の受け渡しは <see cref="SControlDB"/>、入力ルールは <see cref="AppSControlRule"/> を使う。
     /// </remarks>
-    public partial class FormKaiin2_DlgChosei : FormFrame
+    public partial class FormKaiin2_DlgChosei : FormFrame2
     {
         /// <summary>BIZ UDPゴシックが PC に無いときに、見出しや項目名に使うフォント。</summary>
         private const string FallbackFontFamily = "Meiryo UI";
@@ -109,6 +109,7 @@ namespace App
             AppSCombo.SetComboBox(iShiharai, enumKbn.DShiharai, (int)eShiharai.None);
 
             sgrid = new SGridDB(grid, this);
+            AppSGrid.SetInputMarquee(sgrid); // 入力できる一覧なので、指しているセルを枠で囲む
             sgrid.Add(new SGridDBText(t_kaiin_chosei.FKCS_DateYM, "月分", 130, SGridDBCellDisp.Center)
             {
                 UnboundFetch = ubYM,
@@ -179,7 +180,7 @@ namespace App
                 return null;
             }
 
-            return AppDate.GetYearMonth(xrow.KCS_DateYM);
+            return AppSDate.GetYearMonth(xrow.KCS_DateYM);
         }
 
         /// <summary>

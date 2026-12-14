@@ -12,7 +12,7 @@ namespace App
     /// Gc 系のコントロール・コードは使っていない。グリッド（<see cref="SDataGrid"/>）と列・データの結び付けは <see cref="SGridDB"/>、
     /// 検索欄の入力ルールは <see cref="AppSControlRule"/> を使う。
     /// </remarks>
-    public partial class FormSelectorBankCode2 : FormFrame
+    public partial class FormSelectorBankCode2 : FormFrame2
     {
         /// <summary>BIZ UDPゴシックが PC に無いときに、見出しや項目名に使うフォント。</summary>
         private const string FallbackFontFamily = "Meiryo UI";

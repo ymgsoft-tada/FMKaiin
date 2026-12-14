@@ -20,7 +20,7 @@ namespace App
     /// 会員区分のチェックと参加医会の行は、区分・会費属性の一覧から作るので、Designer.cs には無い。
     /// 帳票は、元の画面と同じもの（<see cref="ReportFlexAtenaLabel"/>）を使う。
     /// </remarks>
-    public partial class FormOutAtenaLabel2 : FormFrame
+    public partial class FormOutAtenaLabel2 : FormFrame2
     {
         /// <summary>BIZ UDPゴシックが PC に無いときに、見出しや項目名に使うフォント。</summary>
         private const string FallbackFontFamily = "Meiryo UI";
@@ -913,7 +913,7 @@ namespace App
             if (ret != AppAtenaLabelCsvFile.eResut.None)
             {
                 FormLogView2 frm = new FormLogView2();
-                frm.SelectedYM = AppDate.ParseDateFirstDay(DateTime.Now);
+                frm.SelectedYM = AppSDate.ParseDateFirstDay(DateTime.Now);
                 frm.Table = csv.Logs.GetTable();
                 frm.TitleText = "CSV出力結果";
                 frm.ShowDialog();

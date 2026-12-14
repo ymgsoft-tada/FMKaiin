@@ -11,7 +11,7 @@ namespace App
     /// Gc 系・Yc 系のコントロール・コードは使っていない。日付は <see cref="SDateBox"/> を使う。
     /// 出力の処理は、元の画面と同じもの（<see cref="AppExcelFurikomi"/>）を使う。
     /// </remarks>
-    public partial class FormOutExcelFurikomi2 : FormFrame
+    public partial class FormOutExcelFurikomi2 : FormFrame2
     {
         /// <summary>BIZ UDPゴシックが PC に無いときに、見出しや項目名に使うフォント。</summary>
         private const string FallbackFontFamily = "Meiryo UI";
@@ -39,7 +39,7 @@ namespace App
         {
             funcKeys = new FunctionKeyBinder(funckey, FuncOutExcelFurikomi.Functions);
 
-            iDateYM.Value = AppDate.ParseDateFirstDay(DateTime.Now);
+            iDateYM.Value = AppSDate.ParseDateFirstDay(DateTime.Now);
             setShoribi();
 
             // 月分を確定したとき（Enter・フォーカスの移動・カレンダーでの選択）に、処理日を決め直す
@@ -65,7 +65,7 @@ namespace App
             }
 
             // 処理日は月分の翌月15日。土日なら次の月曜にする。祝日は判定できないので手で直す
-            DateTime next = AppDate.ParseDateFirstDay(iDateYM.Value.Value).AddMonths(1);
+            DateTime next = AppSDate.ParseDateFirstDay(iDateYM.Value.Value).AddMonths(1);
             DateTime date = new DateTime(next.Year, next.Month, ShoribiDay);
 
             if (date.DayOfWeek == DayOfWeek.Saturday)
@@ -98,7 +98,7 @@ namespace App
                 return;
             }
 
-            DateTime ym = AppDate.ParseDateFirstDay(iDateYM.Value.Value);
+            DateTime ym = AppSDate.ParseDateFirstDay(iDateYM.Value.Value);
 
             AppExcelFurikomi xls = new AppExcelFurikomi(ym, iDate.Value.Value);
 

@@ -16,7 +16,7 @@ namespace App
     /// 検索欄の入力ルールは <see cref="AppSControlRule"/> を使う。
     /// 追加・訂正は、S 系の入力画面（<see cref="FormMasterBankCode2_DlgEntry"/>）で行う。
     /// </remarks>
-    public partial class FormMasterBankCode2 : FormFrame
+    public partial class FormMasterBankCode2 : FormFrame2
     {
         /// <summary>BIZ UDPゴシックが PC に無いときに、見出しや項目名に使うフォント。</summary>
         private const string FallbackFontFamily = "Meiryo UI";

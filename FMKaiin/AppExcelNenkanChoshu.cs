@@ -301,8 +301,8 @@ namespace App
 
 			for (int m = 0; m < MonthCount; m++)
 			{
-				DateTime first = AppDate.ParseDateFirstDay(year, m + 1);
-				DateTime last = AppDate.ParseDateLastDay(first);
+				DateTime first = AppSDate.ParseDateFirstDay(year, m + 1);
+				DateTime last = AppSDate.ParseDateLastDay(first);
 
 				//¶ 2026/11/16 CC 入会月と退会月は期間中として扱う
 				if ((nyukai != null && nyukai.Value.Date > last) ||

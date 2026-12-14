@@ -12,7 +12,7 @@ namespace App
     /// Gc 系・Yc 系のコントロール・コードは使っていない。会員は <see cref="STableComboBox"/>、書類タイプの選択は <see cref="SRadioButton"/> を使う。
     /// 出力の処理は、元の画面と同じもの（<see cref="AppExcelKaihiShinsei"/>）を使う。
     /// </remarks>
-    public partial class FormOutExcelKaihiShinsei2 : FormFrame
+    public partial class FormOutExcelKaihiShinsei2 : FormFrame2
     {
         /// <summary>BIZ UDPゴシックが PC に無いときに、見出しや項目名に使うフォント。</summary>
         private const string FallbackFontFamily = "Meiryo UI";

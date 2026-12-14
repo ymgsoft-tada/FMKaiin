@@ -137,7 +137,7 @@ namespace App
 				dvKaiin = new DBView(AppGlobal.DB.FillQuery($"SELECT {TableProp.t_kaiin}.{t_kaiin.FCD_Kaiin} FROM {TableProp.t_kaiin} WHERE {where_kaiin}"));
 
 				// 対象月
-				string selected_ym = AppDate.GetYearMonthSeirekiSlash(SelectedDateYM);
+				string selected_ym = AppSDate.GetYearMonthSeirekiSlash(SelectedDateYM);
 				int selectedMonth = Cast.Int(selected_ym.Substring(selected_ym.Length - 2));
 
 				// 会員別に集計しておく
@@ -384,9 +384,9 @@ namespace App
 				}
 
 
-				title = $"{AppDate.GetYearMonth(SelectedDateYM)}分"; // 日付部のみ
+				title = $"{AppSDate.GetYearMonth(SelectedDateYM)}分"; // 日付部のみ
 
-				string datetmp = AppDate.GetYearMonthSlash(SelectedDateYM);
+				string datetmp = AppSDate.GetYearMonthSlash(SelectedDateYM);
 				int selected_m = Cast.Int(datetmp.Substring(datetmp.Length - 2));
 				headerlbl = $"{selected_m, 2}月分会費徴収ですが、指定日に引落が出来ませんでした。（毎月27日）"; // 文章1行目
 

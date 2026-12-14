@@ -17,7 +17,7 @@ namespace App
     /// 合計は、無効にした <see cref="SNumberBox"/>（表示するだけ）を使う。
     /// 引落データの作成・個別再作成の処理は、元の画面と同じ。編集は、S 系の画面（<see cref="FormHikiotoshi2_DlgEntry"/>）を開く。
     /// </remarks>
-    public partial class FormHikiotoshi2 : FormFrame
+    public partial class FormHikiotoshi2 : FormFrame2
     {
         /// <summary>BIZ UDPゴシックが PC に無いときに、見出しや項目名に使うフォント。</summary>
         private const string FallbackFontFamily = "Meiryo UI";
@@ -322,7 +322,7 @@ namespace App
             else
             {
                 //¶ 2026/12/04 CC 作成後のメッセージ（CreateHikiotoshiData）は、文言の側に「度」があるので、「度」を付けない年月を渡す（「12月度度」と表示されていた）
-                string ym = AppDate.GetYearMonth(iDateYM.Value.Value);
+                string ym = AppSDate.GetYearMonth(iDateYM.Value.Value);
                 string date = ym + "度";
 
                 if (dvGrid.Count == 0)

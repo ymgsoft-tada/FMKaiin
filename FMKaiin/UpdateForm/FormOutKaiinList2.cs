@@ -17,7 +17,7 @@ namespace App
     /// 帳票は <see cref="ReportFlexKaiinList"/>（銀行名）と <see cref="ReportFlexKaiinListIkai"/>（参加医会）。
     /// Gc 系・Yc 系のコントロール・コードは使っていない。
     /// </remarks>
-    public partial class FormOutKaiinList2 : FormFrame
+    public partial class FormOutKaiinList2 : FormFrame2
     {
         /// <summary>BIZ UDPゴシックが PC に無いときに、見出しや項目名に使うフォント。</summary>
         private const string FallbackFontFamily = "Meiryo UI";

@@ -16,7 +16,7 @@ namespace App
     /// （FormMasterBasic は、「電話番号 2」と「FAX 番号」の 2 項目を、同じ 3 つの入力欄に結び付けている）。
     /// 「電話番号 2」の項目は、この画面では表示も変更もしない。
     /// </remarks>
-    public partial class FormMasterBasic2 : FormFrame
+    public partial class FormMasterBasic2 : FormFrame2
     {
         /// <summary>BIZ UDPゴシックが PC に無いときに、見出しや項目名に使うフォント。</summary>
         private const string FallbackFontFamily = "Meiryo UI";

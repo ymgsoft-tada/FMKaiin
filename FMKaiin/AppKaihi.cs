@@ -48,22 +48,22 @@ namespace App
 			// テーブルカラム以外で必要な情報を追加 数値カラムの文字型,Enumの文言(検索用,表示用)など
 
 			// 会費区分コード名称用のフィールド
-			DbView.DataTable.Columns.Add(AppTableCombo.Fld_TypeKaihiName, typeof(string));
-			DbView.DataTable.Columns[AppTableCombo.Fld_TypeKaihiName].SetOrdinal(0); // iサーチ項目はViewカラム順表示のようなので、追加項目を任意位置へ修正
+			DbView.DataTable.Columns.Add(AppSTableCombo.Fld_TypeKaihiName, typeof(string));
+			DbView.DataTable.Columns[AppSTableCombo.Fld_TypeKaihiName].SetOrdinal(0); // iサーチ項目はViewカラム順表示のようなので、追加項目を任意位置へ修正
 
 			// 文字列コード
-			//			DbView.DataTable.Columns.Add(AppTableCombo.Fld_CoedString, typeof(string));
-			//			DbView.DataTable.Columns[AppTableCombo.Fld_CoedString].SetOrdinal(0);
+			//			DbView.DataTable.Columns.Add(AppSTableCombo.Fld_CoedString, typeof(string));
+			//			DbView.DataTable.Columns[AppSTableCombo.Fld_CoedString].SetOrdinal(0);
 
 			for (int i = 0 ; i < DbView.Count ; i++)
 			{
 				t_kaihi xrow = new t_kaihi(DbView[i]);
 
 				// 追加行の値セット
-				xrow.Row[AppTableCombo.Fld_TypeKaihiName] = enumKbn.DTypeKaihi[(int)xrow.Kaihi_KaihiType];
+				xrow.Row[AppSTableCombo.Fld_TypeKaihiName] = enumKbn.DTypeKaihi[(int)xrow.Kaihi_KaihiType];
 
 				// 0埋めしたコード
-				//xrow.Row[AppTableCombo.Fld_CoedString] = xrow.CD_Kaihi.ToString().PadLeft(6, '0');
+				//xrow.Row[AppSTableCombo.Fld_CoedString] = xrow.CD_Kaihi.ToString().PadLeft(6, '0');
 
 				Kaihi obj = new Kaihi(xrow);
 
@@ -156,7 +156,7 @@ namespace App
 
 			this.ID = XRow.ID_Kaihi;
 			this.CD = XRow.CD_Kaihi;
-//			this.CodeString = Cast.String(XRow.Row[AppTableCombo.Fld_CoedString]);
+//			this.CodeString = Cast.String(XRow.Row[AppSTableCombo.Fld_CoedString]);
 			this.TypeKaihiName = enumKbn.DTypeKaihi[(int)XRow.Kaihi_KaihiType];
 			this.LinkRow = lrow;
 		}

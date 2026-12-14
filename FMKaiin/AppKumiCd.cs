@@ -46,19 +46,19 @@ namespace App
 
 			// テーブルカラム以外で必要な情報を追加？数値カラムの文字型(検索用)など
 			// 職種タイプ名称用のフィールド
-//			DbView.DataTable.Columns.Add(AppTableCombo.Fld_TypeJobName, typeof(string));
+//			DbView.DataTable.Columns.Add(AppSTableCombo.Fld_TypeJobName, typeof(string));
 			// 文字列コード
-//			DbView.DataTable.Columns.Add(AppTableCombo.Fld_CoedString, typeof(string));
-//			DbView.DataTable.Columns[AppTableCombo.Fld_CoedString].SetOrdinal(0);
+//			DbView.DataTable.Columns.Add(AppSTableCombo.Fld_CoedString, typeof(string));
+//			DbView.DataTable.Columns[AppSTableCombo.Fld_CoedString].SetOrdinal(0);
 
 			for (int i = 0 ; i < DbView.Count ; i++)
 			{
 				t_kumicd xrow = new t_kumicd(DbView[i]);
 
 				// 職種タイプ名称のセット
-//			    xrow.Row[AppTableCombo.Fld_TypeJobName] = enumKbn.DTypeJob[(int)xrow.STF_TypeJob];
+//			    xrow.Row[AppSTableCombo.Fld_TypeJobName] = enumKbn.DTypeJob[(int)xrow.STF_TypeJob];
 				// 0埋めしたコード
-//				xrow.Row[AppTableCombo.Fld_CoedString] = xrow.CD_Kaihi.ToString().PadLeft(6, '0');
+//				xrow.Row[AppSTableCombo.Fld_CoedString] = xrow.CD_Kaihi.ToString().PadLeft(6, '0');
 
 				KumiCode obj = new KumiCode(xrow);
 
@@ -142,7 +142,7 @@ namespace App
 
 			this.ID = XRow.ID_KumiCode;
 			this.CD = XRow.CD_KumiCode;
-//			this.CodeString = Cast.String(XRow.Row[AppTableCombo.Fld_CoedString]);
+//			this.CodeString = Cast.String(XRow.Row[AppSTableCombo.Fld_CoedString]);
 		}
 	}
 }

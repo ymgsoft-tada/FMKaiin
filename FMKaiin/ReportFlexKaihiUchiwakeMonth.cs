@@ -140,7 +140,7 @@ namespace App
 				dvKaiin = new DBView(AppGlobal.DB.FillQuery($"SELECT {TableProp.t_kaiin}.{t_kaiin.FCD_Kaiin} FROM {TableProp.t_kaiin} WHERE {where_kaiin}"));
 
 				// 対象月
-				string selected_ym = AppDate.GetYearMonthSeirekiSlash(SelectedDateYM);
+				string selected_ym = AppSDate.GetYearMonthSeirekiSlash(SelectedDateYM);
 				int selectedMonth = Cast.Int(selected_ym.Substring(selected_ym.Length - 2));
 
 				// 会員別に集計しておく
@@ -396,7 +396,7 @@ namespace App
 				}
 
 
-				title = $"{AppDate.GetYearMonth(SelectedDateYM)}　会費内訳";
+				title = $"{AppSDate.GetYearMonth(SelectedDateYM)}　会費内訳";
 
 				if (maxpages.ContainsKey(kin.ID) == true && maxpages[kin.ID] > 1)
 				{

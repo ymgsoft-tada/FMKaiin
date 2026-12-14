@@ -13,7 +13,7 @@ namespace App
     /// 入力ルールは <see cref="AppSControlRule"/>、区分の一覧は <see cref="AppSCombo"/> を使う。
     /// 異動事由ごとの詳細の欄は、同じ位置に重ねたパネルに置いてあり、選んだ異動事由のものだけを表示する。
     /// </remarks>
-    public partial class FormKaiin2_DlgEntry_Idoinfo : FormFrame
+    public partial class FormKaiin2_DlgEntry_Idoinfo : FormFrame2
     {
         /// <summary>
         /// 処理モード

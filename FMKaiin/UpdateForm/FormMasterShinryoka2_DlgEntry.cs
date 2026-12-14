@@ -13,7 +13,7 @@ namespace App
     /// Gc 系のコントロール・コードは使っていない。項目と入力欄の受け渡しは <see cref="SControlDB"/>、
     /// 入力ルールは <see cref="AppSControlRule"/> を使う。
     /// </remarks>
-    public partial class FormMasterShinryoka2_DlgEntry : FormFrame
+    public partial class FormMasterShinryoka2_DlgEntry : FormFrame2
     {
         /// <summary>
         /// 処理モード

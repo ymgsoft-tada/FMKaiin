@@ -545,7 +545,7 @@ namespace App
 			setFieldValue(rep, CRep17_HikiotoshiKozaShukei.FFldTitle, title);
 
 			// 月分
-			//string date = AppDate.GetYearMonth(SelectedDateYM)+"分";
+			//string date = AppSDate.GetYearMonth(SelectedDateYM)+"分";
 			//setFieldValue(rep, CRep17_HikiotoshiKozaShukei.FFldDateYear, date);
 
 			// 会社名

@@ -13,7 +13,7 @@ namespace App
     /// Gc 系のコントロール・コードは使っていない。グリッド（<see cref="SDataGrid"/>）と列・データの結び付けは <see cref="SGridDB"/> を使う。
     /// 追加・訂正は、S 系の入力画面（<see cref="FormMasterTantosha2_DlgEntry"/>）で行う。
     /// </remarks>
-    public partial class FormMasterTantosha2 : FormFrame
+    public partial class FormMasterTantosha2 : FormFrame2
     {
         /// <summary>BIZ UDPゴシックが PC に無いときに、見出しや項目名に使うフォント。</summary>
         private const string FallbackFontFamily = "Meiryo UI";

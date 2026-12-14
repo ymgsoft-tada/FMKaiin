@@ -16,7 +16,7 @@ namespace App
     /// Gc 系・Yc 系のコントロール・コードは使っていない。チェックは <see cref="SCheckBox"/>、まとまりの見出しは <see cref="SLabel"/>。
     /// チェックと見出しは、取込設定の項目の一覧（<see cref="AppMamisImport.ItemGroups"/>）から作るので、Designer.cs には無い。
     /// </remarks>
-    public partial class FormMamisImport2_DlgItems : FormFrame
+    public partial class FormMamisImport2_DlgItems : FormFrame2
     {
         /// <summary>BIZ UDPゴシックが PC に無いときに、見出しや項目名に使うフォント。</summary>
         private const string FallbackFontFamily = "Meiryo UI";

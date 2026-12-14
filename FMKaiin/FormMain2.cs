@@ -213,7 +213,7 @@ namespace App
 
             //¶ 2026/12/01 CC 旧データ移行は、SUでログインしたときだけ表示する（会費の口座の確認に銀行コードを使う）
             btnMasterKyuDataIko.Visible = (AppGlobal.LoginUser != null && AppGlobal.LoginUser.XRow.TNT_Auth == eAuth.SU);
-            OpenOnClick(btnMasterKyuDataIko, () => new FormKyuDataIko());
+            OpenSideBySideOnClick(btnMasterKyuDataIko, () => new FormKyuDataIko(), () => new FormKyuDataIko2());
         }
 
         /// <summary>

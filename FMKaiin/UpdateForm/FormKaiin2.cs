@@ -20,7 +20,7 @@ namespace App
     /// 会費予定額の調整（<see cref="FormKaiin2_DlgChosei"/>）、在籍期間（<see cref="FormKaiin2_DlgHistory"/>）、
     /// MAMIS データ取込（<see cref="FormMamisImport2"/>）も、S 系の画面を開く。
     /// </remarks>
-    public partial class FormKaiin2 : FormFrame
+    public partial class FormKaiin2 : FormFrame2
     {
         /// <summary>BIZ UDPゴシックが PC に無いときに、見出しや項目名に使うフォント。</summary>
         private const string FallbackFontFamily = "Meiryo UI";
@@ -247,7 +247,7 @@ namespace App
             }
             else
             {
-                return AppDate.GetDateSlash(xrow.Kaiin_DateBirth);
+                return AppSDate.GetDateSlash(xrow.Kaiin_DateBirth);
             }
         }
 
@@ -349,7 +349,7 @@ namespace App
             {
                 if (filter != "")
                     filter += " AND ";
-                filter += $"({t_kaiin.FKaiin_DateBirth} = #{AppDate.GetDateSeirekiSlash(iSearchBirthday.Value.Value)}#)";
+                filter += $"({t_kaiin.FKaiin_DateBirth} = #{AppSDate.GetDateSeirekiSlash(iSearchBirthday.Value.Value)}#)";
             }
 
             // 医籍登録番号
@@ -555,7 +555,7 @@ namespace App
             if (ret != AppKaiinCsvFile.eResut.None)
             {
                 FormLogView2 frm = new FormLogView2();
-                frm.SelectedYM = AppDate.ParseDateFirstDay(DateTime.Now);
+                frm.SelectedYM = AppSDate.ParseDateFirstDay(DateTime.Now);
                 frm.Table = csv.Logs.GetTable();
                 frm.TitleText = "CSV出力結果";
                 frm.ShowDialog();

@@ -14,7 +14,7 @@ namespace App
     /// 入力ルールは <see cref="AppSControlRule"/> を使う。
     /// 銀行名・支店名を入力すると、その読みを、それぞれのカナの欄へ追記する（<see cref="SControlDBRuby"/>）。
     /// </remarks>
-    public partial class FormMasterBankCode2_DlgEntry : FormFrame
+    public partial class FormMasterBankCode2_DlgEntry : FormFrame2
     {
         /// <summary>
         /// 処理モード

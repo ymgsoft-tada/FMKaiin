@@ -150,7 +150,7 @@ namespace App
 			//¶ 2026/11/14 CC 1～3月は翌年
 			int y = (month >= 4) ? year : year + 1;
 
-			return AppDate.ParseDateFirstDay(y, month);
+			return AppSDate.ParseDateFirstDay(y, month);
 		}
 
 		/// <summary>
@@ -200,7 +200,7 @@ namespace App
 				for (int m = 0; m < MonthCount; m++)
 				{
 					DateTime first = getMonthFirstDay(m);
-					DateTime last = AppDate.ParseDateLastDay(first);
+					DateTime last = AppSDate.ParseDateLastDay(first);
 
 					//¶ 2026/11/14 CC 入会月と退会月は在籍として扱う
 					if ((nyukai != null && nyukai.Value.Date > last) ||

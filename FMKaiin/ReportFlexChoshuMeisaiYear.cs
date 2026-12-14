@@ -231,18 +231,18 @@ namespace App
 
 						// 対象月(入会)
 						// 指定年が入会年月日の年である場合、入会月以前を空欄表示 の準備
-						if (AppDate.GetYear(SelectedDateYM) == AppDate.GetYear(kin.XRow.Kaiin_DateNyukai))
+						if (AppSDate.GetYear(SelectedDateYM) == AppSDate.GetYear(kin.XRow.Kaiin_DateNyukai))
 						{
-							string nyukai_ym = AppDate.GetYearMonthSeirekiSlash(kin.XRow.Kaiin_DateNyukai);
+							string nyukai_ym = AppSDate.GetYearMonthSeirekiSlash(kin.XRow.Kaiin_DateNyukai);
 							dics_monthNyukai[kin.CD] = Cast.Int(nyukai_ym.Substring(nyukai_ym.Length - 2));
 						}
 						// 対象月(退会)
 						// 指定年が退会年月日の年である場合、退会月以降を空欄表示 の準備
 						// ※在籍区分:退会 かつ 退会年月日:値あり 以外は考慮しない
 						if (kin.XRow.Kaiin_TypeZaiseki == eTypeZaiseki.Taikai && kin.XRow.Kaiin_DateTaikai_Null != null &&
-							AppDate.GetYear(SelectedDateYM) == AppDate.GetYear(kin.XRow.Kaiin_DateTaikai))
+							AppSDate.GetYear(SelectedDateYM) == AppSDate.GetYear(kin.XRow.Kaiin_DateTaikai))
 						{
-							string taikai_ym = AppDate.GetYearMonthSeirekiSlash(kin.XRow.Kaiin_DateTaikai);
+							string taikai_ym = AppSDate.GetYearMonthSeirekiSlash(kin.XRow.Kaiin_DateTaikai);
 							dics_monthTaikai[kin.CD] = Cast.Int(taikai_ym.Substring(taikai_ym.Length - 2));
 						}
 
@@ -268,7 +268,7 @@ namespace App
 								}
 
 								// 引落データが何月か
-								string selected_ym = AppDate.GetYearMonthSeirekiSlash(tmprow.Hiki_DateYM);
+								string selected_ym = AppSDate.GetYearMonthSeirekiSlash(tmprow.Hiki_DateYM);
 								int selectedMonth = Cast.Int(selected_ym.Substring(selected_ym.Length - 2));
 
 								if (selectedMonth >= dics_monthNyukai[kin.CD] && selectedMonth <= dics_monthTaikai[kin.CD])
@@ -519,11 +519,11 @@ namespace App
 			setFieldValue(rep, CRep16_ChoshuMeisaiYear.FFldTitle, title);
 
 			// 年表示
-			string year = $"{AppDate.GetYearSeireki(SelectedDateYM)}年分";
+			string year = $"{AppSDate.GetYearSeireki(SelectedDateYM)}年分";
 			setFieldValue(rep, CRep16_ChoshuMeisaiYear.FFldDateYear, year);
 
 			// 月分
-			//string date = AppDate.GetYearMonth(SelectedDateYM)+"分";
+			//string date = AppSDate.GetYearMonth(SelectedDateYM)+"分";
 			//setFieldValue(rep, CRep16_ChoshuMeisaiYear.FFldDateYear, date);
 
 			// 会社名,TEL,FAX

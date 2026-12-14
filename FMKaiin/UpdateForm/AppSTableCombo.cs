@@ -136,6 +136,12 @@ namespace App
         }
 
         /// <summary>
+        /// 会員コードを 0 で埋めた文字列（6 桁）の列の名前。会員情報（<see cref="AppKaiin"/>）が、テーブルに追加している列。
+        /// AppTableCombo.Fld_CoedString と同じ値であること。
+        /// </summary>
+        public const string Fld_CoedString = "Fld_CoedString";
+
+        /// <summary>
         /// 会員の一覧を設定する。選択後は氏名を表示し、値は会員の ID。
         /// AppTableCombo.SetComboBox_Kaiin と同じ内容。
         /// </summary>

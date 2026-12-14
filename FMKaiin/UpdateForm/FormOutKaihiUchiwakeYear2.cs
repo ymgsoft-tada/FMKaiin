@@ -12,7 +12,7 @@ namespace App
     /// 帳票は、元の画面と同じもの（<see cref="ReportFlexKaihiUchiwakeYear"/>）を使う。
     /// 対象年は、帳票のタイトル（「令和08年分　会費内訳」）と、その年の会費調整を足すのに使う（2026/12/07 に実装。それまでは「※未実装」と表示していた）。
     /// </remarks>
-    public partial class FormOutKaihiUchiwakeYear2 : FormFrame
+    public partial class FormOutKaihiUchiwakeYear2 : FormFrame2
     {
         /// <summary>BIZ UDPゴシックが PC に無いときに、見出しや項目名に使うフォント。</summary>
         private const string FallbackFontFamily = "Meiryo UI";

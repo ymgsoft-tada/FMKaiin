@@ -16,7 +16,7 @@ namespace App
     /// 標榜科目のグリッドは、セルに入力用のコントロール（診療科のコンボと、診療科目のチェック ボックス）を重ねて入力する
     /// （<see cref="SGridDB"/> の、セルの中で入力する機能）。
     /// </remarks>
-    public partial class FormMasterIryoKikan2_DlgEntry : FormFrame
+    public partial class FormMasterIryoKikan2_DlgEntry : FormFrame2
     {
         SControlDB sctl;
 
@@ -308,6 +308,7 @@ namespace App
             // ■Grid設定
             // 列ごとに、セルに重ねて入力するコントロール（InputControl）と、入力欄を移る順番（InputTabIndex）を指定する
             sgrid_shinryo = new SGridDB(grid_Sinryo, this);
+            AppSGrid.SetInputMarquee(sgrid_shinryo); // 入力できる一覧なので、指しているセルを枠で囲む
 
             sgrid_shinryo.Add(new SGridDBText(t_iryokikan_shinryoka.FID_Shinryoka, "名称", 220, SGridDBCellDisp.Left)
             {

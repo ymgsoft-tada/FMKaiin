@@ -14,7 +14,7 @@ namespace App
     /// 入力ルールは <see cref="AppSControlRule"/>、権限の一覧は <see cref="AppSCombo"/> を使う。
     /// FormMasterTantosha_DlgEntry にある「診療所」の欄は、表示も保存もしていなかった（非表示にしてあった）ので、この画面には置いていない。
     /// </remarks>
-    public partial class FormMasterTantosha2_DlgEntry : FormFrame
+    public partial class FormMasterTantosha2_DlgEntry : FormFrame2
     {
         /// <summary>
         /// 処理モード

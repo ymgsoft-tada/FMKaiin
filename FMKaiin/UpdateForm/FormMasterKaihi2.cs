@@ -17,7 +17,7 @@ namespace App
     /// 追加・訂正・コピー追加は、S 系の入力画面（<see cref="FormMasterKaihi2_DlgEntry"/>）で行う。
     /// 銀行名・支店名の列は、銀行コードの表（AppGlobal.BankCodeMg）から引く。銀行コードの表は、起動時（AppGlobal.Init）に作られる。
     /// </remarks>
-    public partial class FormMasterKaihi2 : FormFrame
+    public partial class FormMasterKaihi2 : FormFrame2
     {
         /// <summary>BIZ UDPゴシックが PC に無いときに、見出しや項目名に使うフォント。</summary>
         private const string FallbackFontFamily = "Meiryo UI";

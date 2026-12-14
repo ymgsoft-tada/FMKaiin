@@ -106,7 +106,7 @@ namespace App
 		/// <param name="shoribi">処理日</param>
 		public AppExcelFurikomi(DateTime ym, DateTime shoribi)
 		{
-			this.ym = AppDate.ParseDateFirstDay(ym);
+			this.ym = AppSDate.ParseDateFirstDay(ym);
 			this.shoribi = shoribi.Date;
 		}
 
@@ -123,7 +123,7 @@ namespace App
 		/// </summary>
 		protected override string DefaultFileName
 		{
-			get { return $"{ym.Year}({AppDate.GetYearWareki(ym, true)}) {ym.Month}月 総合振込.xls"; }
+			get { return $"{ym.Year}({AppSDate.GetYearWareki(ym, true)}) {ym.Month}月 総合振込.xls"; }
 		}
 
 		/// <summary>

@@ -189,7 +189,7 @@ namespace App
 						}
 
 						// 引落年月
-						hd.DateYMHiki = AppDate.GetYearMonthSeireki(SelectedDateYM);
+						hd.DateYMHiki = AppSDate.GetYearMonthSeireki(SelectedDateYM);
 
 						// 引落データのループ
 						int j = 0;
@@ -408,7 +408,7 @@ namespace App
 			setFieldValue(rep, CRep13_HikiotoshiIkaiShukei.FFldTitle, title);
 
 			// 月分
-			//string date = AppDate.GetYearMonth(SelectedDateYM)+"分";
+			//string date = AppSDate.GetYearMonth(SelectedDateYM)+"分";
 			//setFieldValue(rep, CRep13_HikiotoshiIkaiShukei.FFldDateYear, date);
 
 			// 会社名

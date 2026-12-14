@@ -15,7 +15,7 @@ namespace App
     /// 銀行コードの選択は S 系の画面（<see cref="FormSelectorBankCode2"/>）を使う。
     /// 銀行名・支店名とそのカナは、銀行コード・支店コードから引いて表示するだけの欄（入力できない）。
     /// </remarks>
-    public partial class FormMasterBasic2_Bank_DlgEntry : FormFrame
+    public partial class FormMasterBasic2_Bank_DlgEntry : FormFrame2
     {
         /// <summary>
         /// 処理モード

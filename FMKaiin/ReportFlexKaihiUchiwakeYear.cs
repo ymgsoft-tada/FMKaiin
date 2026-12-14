@@ -433,7 +433,7 @@ namespace App
 				}
 
 				//¶ 2026/12/07 CC 対象年を入れる（会費月別内訳の「令和08年12月　会費内訳」にそろえ、年月の書式から年までを使う）
-				string ym = AppDate.GetYearMonth(SelectedDateYear);
+				string ym = AppSDate.GetYearMonth(SelectedDateYear);
 				title = $"{ym.Substring(0, ym.IndexOf('年') + 1)}分　会費内訳";
 
 				if (maxpages.ContainsKey(kin.ID) == true && maxpages[kin.ID] > 1)
@@ -454,7 +454,7 @@ namespace App
 			setFieldValue(rep, CRep05_KaihiUchiwakeYear.FFldTitle, title);
 
 			// 年表示
-			//string year = $"{AppDate.GetYearSeireki(SelectedDateYear)}年分";
+			//string year = $"{AppSDate.GetYearSeireki(SelectedDateYear)}年分";
 			//setFieldValue(rep, CRep.FFldDate, year);
 
 			// 会社名,TEL,FAX

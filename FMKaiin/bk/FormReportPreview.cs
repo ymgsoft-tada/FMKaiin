@@ -57,19 +57,38 @@ namespace App
 			marginName	= "blank";
 			KeyPreview	= true;
 			
+			//¶ 2026/12/14 CC 画面の大きさに合わせる設定と最大化は、ロードのとき（OnLoad）に移した
+			
+			this.SizeChanged += FormReportPreview_SizeChanged;
+		}
+
+		//¶ 2026/12/14 CC ここから 高 DPI 対応を宣言したので、DPI に合わせた拡大の後に、画面の大きさに合わせる設定と最大化を行う
+		/// <summary>
+		/// ロード処理。DPI に合わせた拡大（<see cref="FormFrame.OnLoad"/>）を済ませてから、
+		/// 画面の大きさに合わせる設定と、最大化を行う。
+		/// </summary>
+		/// <remarks>
+		/// この順番を変えないこと。コンストラクターで行うと、表示倍率が 100% より大きい画面で、次の 2 つが起きる。
+		/// 最大化した画面に合わせて広げたコントロールが、その後の拡大でさらに大きくなり、画面からはみ出す。
+		/// FormLayout は、作ったときの位置と大きさを基準にするので、基準が拡大の前のものになり、
+		/// 画面の大きさを変えたときに、帳票の表示の位置が拡大の前に戻る。
+		/// </remarks>
+		protected override void OnLoad(EventArgs e)
+		{
+			base.OnLoad(e);
+
 			layout = new FormLayout(this);
 			layout.AddControl(ppc, FormLayoutRule.None, FormLayoutRule.None, FormLayoutRule.LinkBottom, FormLayoutRule.LinkBottom);
 			layout.EndAdd();
-			
+
 			//// 開発時は邪魔らしいので普通のサイズで・・・
 			//if (System.Diagnostics.Debugger.IsAttached == false)
 			{
 				// 最大化を標準とする。
 				this.WindowState = FormWindowState.Maximized;
 			}
-			
-			this.SizeChanged += FormReportPreview_SizeChanged;
 		}
+		//¶ 2026/12/14 CC ここまで
 
 		/// <summary>
 		/// 初回描画

@@ -17,7 +17,7 @@ namespace App
     /// 元の画面と違う点: 渡された値がスクロール バーの範囲の外でも、例外にせず、範囲の中に収める。
     /// 用紙の絵は、表示倍率に合わせた大きさで描く。
     /// </remarks>
-    public partial class FormOutBlankSetting2 : FormFrame
+    public partial class FormOutBlankSetting2 : FormFrame2
     {
         /// <summary>BIZ UDPゴシックが PC に無いときに、見出しや項目名に使うフォント。</summary>
         private const string FallbackFontFamily = "Meiryo UI";

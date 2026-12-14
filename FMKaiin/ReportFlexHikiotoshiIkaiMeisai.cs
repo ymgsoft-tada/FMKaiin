@@ -191,7 +191,7 @@ namespace App
 							hd.Kaihi_Name = kih.XRow.Kaihi_Name_Null;
 							hd.CD_Kaiin = kin.CodeString;
 							hd.Kaiin_Name = kin.XRow.Kaiin_Name_Null;
-							hd.DateYMHiki = AppDate.GetYearMonthSeireki(tmprow.Hiki_DateYM);
+							hd.DateYMHiki = AppSDate.GetYearMonthSeireki(tmprow.Hiki_DateYM);
 							hd.costHiki = tmprow.Hiki_Cost;
 
 							// 医会ごと引落リスト追加
@@ -424,7 +424,7 @@ namespace App
 			setFieldValue(rep, CRep12_HikiotoshiIkaiMeisai.FFldTitle, title);
 
 			// 月分
-			//string date = AppDate.GetYearMonth(SelectedDateYM)+"分";
+			//string date = AppSDate.GetYearMonth(SelectedDateYM)+"分";
 			//setFieldValue(rep, CRep12_HikiotoshiIkaiMeisai.FFldDateYear, date);
 
 			// 会社名

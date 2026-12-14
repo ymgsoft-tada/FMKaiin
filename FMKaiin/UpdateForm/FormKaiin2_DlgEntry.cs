@@ -24,7 +24,7 @@ namespace App
     /// 異動情報の追加・訂正は <see cref="FormKaiin2_DlgEntry_Idoinfo"/>、銀行コードの選択は <see cref="FormSelectorBankCode2"/> で行う。
     /// </para>
     /// </remarks>
-    public partial class FormKaiin2_DlgEntry : FormFrame
+    public partial class FormKaiin2_DlgEntry : FormFrame2
     {
         /// <summary>BIZ UDPゴシックが PC に無いときに、見出しや項目名に使うフォント。</summary>
         private const string FallbackFontFamily = "Meiryo UI";
@@ -571,6 +571,7 @@ namespace App
             // ■Grid設定
             // 列ごとに、セルに重ねて入力するコントロール（InputControl）と、入力欄を移る順番（InputTabIndex）を指定する
             sgrid_kaihiIshikai = new SGridDB(grid_KaihiIshikai, this);
+            AppSGrid.SetInputMarquee(sgrid_kaihiIshikai); // 入力できる一覧なので、指しているセルを枠で囲む
 
             sgrid_kaihiIshikai.Add(new SGridDBText(t_kaiin_kaihi.FKaihiTypeIkai, "会員区分", 102, SGridDBCellDisp.Center)
             {
@@ -756,6 +757,7 @@ namespace App
 
             // ■Grid設定
             sgrid_shinryo = new SGridDB(grid_Sinryo, this);
+            AppSGrid.SetInputMarquee(sgrid_shinryo); // 入力できる一覧なので、指しているセルを枠で囲む
 
             sgrid_shinryo.Add(new SGridDBText(t_kaiin_shinryoka.FID_Shinryoka, "名称", 0.0f, SGridDBCellDisp.Left)
             {
@@ -788,6 +790,7 @@ namespace App
 
             // ■Grid設定
             sgrid_gakkai = new SGridDB(grid_Gakkai, this);
+            AppSGrid.SetInputMarquee(sgrid_gakkai); // 入力できる一覧なので、指しているセルを枠で囲む
 
             sgrid_gakkai.Add(new SGridDBText(t_kaiin_gakkai.FID_Gakkai, "名称", 0.0f, SGridDBCellDisp.Left)
             {
@@ -824,6 +827,7 @@ namespace App
 
             // ■Grid設定
             sgrid_kaihi = new SGridDB(grid_Kaihi, this);
+            AppSGrid.SetInputMarquee(sgrid_kaihi); // 入力できる一覧なので、指しているセルを枠で囲む
 
             sgrid_kaihi.Add(new SGridDBText(t_kaiin_kaihi.FID_Kaihi, "名称", 250, SGridDBCellDisp.Left)
             {

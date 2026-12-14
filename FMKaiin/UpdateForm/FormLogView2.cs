@@ -16,7 +16,7 @@ namespace App
     /// Gc 系・Yc 系のコントロール・コードは使っていない。一覧は <see cref="SGridDB"/>、ボタンは <see cref="SButton"/> を使う。
     /// 元の画面と同じく、ファンクション キーのバーは無く、下のボタンで操作する。
     /// </remarks>
-    public partial class FormLogView2 : FormFrame
+    public partial class FormLogView2 : FormFrame2
     {
         /// <summary>BIZ UDPゴシックが PC に無いときに、見出しや項目名に使うフォント。</summary>
         private const string FallbackFontFamily = "Meiryo UI";
@@ -125,7 +125,7 @@ namespace App
             // はじめに表示されるフォルダ
             string inipath = Environment.GetFolderPath(Environment.SpecialFolder.Desktop);
             fd.InitialDirectory = inipath;
-            fd.FileName = $"FBログ_{AppDate.GetYearMonth(SelectedYM)}分";
+            fd.FileName = $"FBログ_{AppSDate.GetYearMonth(SelectedYM)}分";
 
             // [ファイルの種類]に表示される選択肢を指定する
             fd.Filter = string.Format("csvファイル|*.csv");

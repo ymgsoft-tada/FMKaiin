@@ -15,7 +15,7 @@ namespace App
     /// （参加医会は <see cref="STableComboBox"/>、金額は <see cref="SNumberBox"/>、備考は <see cref="STextBox"/>）。
     /// 入力欄と行の値の受け渡しは <see cref="SControlDB"/>、入力ルールは <see cref="AppSControlRule"/> を使う。
     /// </remarks>
-    public partial class FormHikiotoshi2_DlgEntry : FormFrame
+    public partial class FormHikiotoshi2_DlgEntry : FormFrame2
     {
         /// <summary>BIZ UDPゴシックが PC に無いときに、見出しや項目名に使うフォント。</summary>
         private const string FallbackFontFamily = "Meiryo UI";
@@ -102,7 +102,7 @@ namespace App
             dvHiki = new DBView(AppGlobal.DB.GetFillTable(TableProp.t_hikiotoshi), this.BindingContext);
             dvHiki.RowFilterQuery($"{t_hikiotoshi.FID_Kaiin} = {SelectKaiin.ID} AND {t_hikiotoshi.FHiki_DateYM} = #{SelectYM}#");
 
-            iDateYM.Text = AppDate.GetYearMonth(SelectYM);
+            iDateYM.Text = AppSDate.GetYearMonth(SelectYM);
             iKaiin.Text = $"{SelectKaiin.CD} {SelectKaiin.XRow.Kaiin_Name}";
 
             // 選択された会員の会費だけで抽出する
@@ -119,6 +119,7 @@ namespace App
             AppSTableCombo.SetComboBox_Kaihi(iKaihi, dvKaihi); // iSearch 参加医会
 
             sgrid = new SGridDB(grid, this);
+            AppSGrid.SetInputMarquee(sgrid); // 入力できる一覧なので、指しているセルを枠で囲む
             sgrid.Add(new SGridDBText(t_hikiotoshi.FID_Kaihi, "参加医会", 180)
             {
                 UnboundFetch = ubIkai,

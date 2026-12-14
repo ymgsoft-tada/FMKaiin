@@ -10,7 +10,7 @@ namespace App
     /// <remarks>
     /// Gc 系のコントロール・コードは使っていない。入力ルールは <see cref="AppSControlRule"/> を使う。
     /// </remarks>
-    public partial class FormMasterTantosha2_DlgPwd : FormFrame
+    public partial class FormMasterTantosha2_DlgPwd : FormFrame2
     {
         /// <summary>BIZ UDPゴシックが PC に無いときに、見出しや項目名に使うフォント。</summary>
         private const string FallbackFontFamily = "Meiryo UI";

@@ -17,7 +17,7 @@ namespace App
     /// 追加・訂正は、S 系の入力画面（<see cref="FormMasterIryoKikan2_DlgEntry"/>）で行う。
     /// 医療機関一覧表・医療機関情報の印刷は、メニューから開く条件の画面（<see cref="FormOutIryoKikan2"/>）で行う（2026/12/03 に、この画面の印刷プレビューのキーを外した）。
     /// </remarks>
-    public partial class FormMasterIryoKikan2 : FormFrame
+    public partial class FormMasterIryoKikan2 : FormFrame2
     {
         /// <summary>BIZ UDPゴシックが PC に無いときに、見出しや項目名に使うフォント。</summary>
         private const string FallbackFontFamily = "Meiryo UI";

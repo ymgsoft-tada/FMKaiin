@@ -16,7 +16,7 @@ namespace App
     /// 銀行コードの選択は S 系の画面（<see cref="FormSelectorBankCode2"/>）を使う。
     /// 銀行名・支店名は、銀行コード・支店コードから引いて表示するだけの欄（入力できない）。月額費用の合計も、表示するだけの欄。
     /// </remarks>
-    public partial class FormMasterKaihi2_DlgEntry : FormFrame
+    public partial class FormMasterKaihi2_DlgEntry : FormFrame2
     {
         /// <summary>
         /// 処理モード

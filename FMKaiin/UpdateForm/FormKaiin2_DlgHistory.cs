@@ -13,7 +13,7 @@ namespace App
     /// Gc 系・Yc 系のコントロール・コードは使っていない。会員名などは、無効にした <see cref="STextBox"/>（表示するだけ）、
     /// 期間の一覧は <see cref="SGridDB"/> を使う。
     /// </remarks>
-    public partial class FormKaiin2_DlgHistory : FormFrame
+    public partial class FormKaiin2_DlgHistory : FormFrame2
     {
         /// <summary>BIZ UDPゴシックが PC に無いときに、見出しや項目名に使うフォント。</summary>
         private const string FallbackFontFamily = "Meiryo UI";
@@ -64,14 +64,14 @@ namespace App
                 nrow[F_Code] = ka.CD;
                 nrow[F_From] = ka.XRow.Kaiin_DateNyukai;
 
-                string str = $"{AppDate.GetDate(ka.XRow.Kaiin_DateNyukai)} ～ ";
+                string str = $"{AppSDate.GetDate(ka.XRow.Kaiin_DateNyukai)} ～ ";
                 if (ka.XRow.Kaiin_DateTaikai_Null == null)
                 {
-                    str += $"{AppDate.GetDate(DateTime.Now)}";
+                    str += $"{AppSDate.GetDate(DateTime.Now)}";
                 }
                 else
                 {
-                    str += $"{AppDate.GetDate(ka.XRow.Kaiin_DateTaikai)}";
+                    str += $"{AppSDate.GetDate(ka.XRow.Kaiin_DateTaikai)}";
                 }
                 str += $"（{ka.GetMembershipYearMonth()}）";
 
