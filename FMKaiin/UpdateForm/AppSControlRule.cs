@@ -46,12 +46,12 @@ namespace App
 
         public const int Code6 = 6;
 
-        private static XControlDBRule _rule;
+        private static SControlDBRule _rule;
 
         /// <summary>
-        /// ルールの表。<see cref="XControlDB.EndAdd(XControlDBRule)"/> に渡す。最初に使うときに作る。
+        /// ルールの表。<see cref="SControlDB.EndAdd(SControlDBRule)"/> に渡す。最初に使うときに作る。
         /// </summary>
-        public static XControlDBRule Rule
+        public static SControlDBRule Rule
         {
             get
             {
@@ -83,102 +83,102 @@ namespace App
             Rule.SetControlByRule(ctls, rowfield);
         }
 
-        private static XControlDBRule Create()
+        private static SControlDBRule Create()
         {
-            var rule = new XControlDBRule();
+            var rule = new SControlDBRule();
 
             // ---- 複数の項目で使い回すルール ----
 
             // コード（左寄せ）
-            XControlRule code = XControlRule.Number(Code6, 0);
+            SControlDBControlRule code = SControlDBControlRule.Number(Code6, 0);
             code.Parts[0].TextAlign = HorizontalAlignment.Left;
             rule.Add(code, "Code");
 
-            XControlRule code4 = XControlRule.Number(4, 0);
+            SControlDBControlRule code4 = SControlDBControlRule.Number(4, 0);
             rule.Add(code4, "Code4");
 
-            XControlRule code3 = XControlRule.Number(3, 0);
+            SControlDBControlRule code3 = SControlDBControlRule.Number(3, 0);
             rule.Add(code3, "Code3");
 
-            XControlRule code7 = XControlRule.Number(7, 0);
+            SControlDBControlRule code7 = SControlDBControlRule.Number(7, 0);
             rule.Add(code7, "Code7");
 
-            XControlRule code10 = XControlRule.Number(10, 0);
+            SControlDBControlRule code10 = SControlDBControlRule.Number(10, 0);
             rule.Add(code10, "Code10");
 
-            rule.Add(XControlRule.Number(12, 0), "Code12");
+            rule.Add(SControlDBControlRule.Number(12, 0), "Code12");
 
             // 合計値フィールド
-            rule.Add(XControlRule.Currency(11, 0), RuleCurrencyTotal);
+            rule.Add(SControlDBControlRule.Currency(11, 0), RuleCurrencyTotal);
 
-            rule.Add(XControlRule.Currency(9, 0), RuleCurrency9);
-            rule.Add(XControlRule.Currency(9, 1), RuleCurrency9_1);
+            rule.Add(SControlDBControlRule.Currency(9, 0), RuleCurrency9);
+            rule.Add(SControlDBControlRule.Currency(9, 1), RuleCurrency9_1);
 
-            XControlRule curr = XControlRule.Currency(7, 0);
+            SControlDBControlRule curr = SControlDBControlRule.Currency(7, 0);
             rule.Add(curr, RuleCurrency);
 
-            rule.Add(XControlRule.Number(1, 1), RuleRatio1);
-            rule.Add(XControlRule.Number(3, 2), RuleRatio2);
-            rule.Add(XControlRule.Number(3, 3), RuleRatio3);
+            rule.Add(SControlDBControlRule.Number(1, 1), RuleRatio1);
+            rule.Add(SControlDBControlRule.Number(3, 2), RuleRatio2);
+            rule.Add(SControlDBControlRule.Number(3, 3), RuleRatio3);
 
             // 郵便番号（住所上段を 30 桁）
-            XControlRule post = XControlRule.PostAddr(30, PostAddrRubyLength);
+            SControlDBControlRule post = SControlDBControlRule.PostAddr(30, PostAddrRubyLength);
 
             // 半角カナのフィールド
             rule.Add(HalfKana(40), "Furigana");
-            XControlRule kana20 = HalfKana(20);
+            SControlDBControlRule kana20 = HalfKana(20);
             rule.Add(kana20, "Furigana20");
             rule.Add(HalfKana(60), "Furigana60");
-            XControlRule kana30 = HalfKana(30);
+            SControlDBControlRule kana30 = HalfKana(30);
             rule.Add(kana30, "Furigana30");
 
             // 英数字のフィールド（IME をオフにするだけで、文字の種類は制限しない）
             rule.Add(TextWithIme(40, ImeMode.Off), "Eisu");
-            XControlRule eisu20 = TextWithIme(20, ImeMode.Off);
+            SControlDBControlRule eisu20 = TextWithIme(20, ImeMode.Off);
             rule.Add(eisu20, "Eisu20");
 
             // IME を使わせないフィールド
-            XControlRule hankaku = TextWithIme(80, ImeMode.Disable);
-            XControlRule numStr13 = TextWithIme(13, ImeMode.Disable);
+            SControlDBControlRule hankaku = TextWithIme(80, ImeMode.Disable);
+            SControlDBControlRule numStr13 = TextWithIme(13, ImeMode.Disable);
 
-            XControlRule memo20 = XControlRule.Text(20);
+            SControlDBControlRule memo20 = SControlDBControlRule.Text(20);
 
             // 検索用などの日付入力フィールド
-            rule.Add(XControlRule.Date(), RuleDate);
+            rule.Add(SControlDBControlRule.Date(), RuleDate);
 
             //¶ 2026/12/14 CC 検索欄（最大文字数 0 は制限なし）
-            rule.Add(XControlRule.Text(0), RuleSearch);
+            rule.Add(SControlDBControlRule.Text(0), RuleSearch);
 
             // ---- t_basic ----
-            rule.Add(XControlRule.Ruby(40, 80), t_basic.FBAS_Name);
-            rule.Add(XControlRule.Text(30), t_basic.FBAS_NameDaihyo);
+            rule.Add(SControlDBControlRule.Ruby(40, 80), t_basic.FBAS_Name);
+            rule.Add(SControlDBControlRule.Text(30), t_basic.FBAS_NameDaihyo);
             rule.Add(post, t_basic.FBAS_Post);
-            rule.Add(XControlRule.Text(30), t_basic.FBAS_Addr2); //¶ 2026/12/11 CC 40 文字から 30 文字に変更（AppDbRule に合わせる）
+            rule.Add(SControlDBControlRule.Text(30), t_basic.FBAS_Addr2); //¶ 2026/12/11 CC 40 文字から 30 文字に変更（AppDbRule に合わせる）
             rule.Add(Phone(), t_basic.FBAS_Tel1);
             rule.Add(Phone(), t_basic.FBAS_Tel2);
             rule.Add(Phone(), t_basic.FBAS_Fax);
 
-            rule.Add(XControlRule.Date(), t_basic.FBAS_DateYM);
-            rule.Add(XControlRule.Date(), t_basic.FBAS_DateYMLatest);
+            rule.Add(SControlDBControlRule.Date(), t_basic.FBAS_DateYM);
+            rule.Add(SControlDBControlRule.Date(), t_basic.FBAS_DateYMLatest);
 
             rule.Add(numStr13, t_basic.FBAS_HojinNo);
             rule.Add(eisu20, t_basic.FBAS_MyNoPWD);
 
             // ---- t_tantosha ----
             rule.Add(code, t_tantosha.FCD_Tanto);
-            rule.Add(XControlRule.Text(20), t_tantosha.FTNT_Name);
+            rule.Add(SControlDBControlRule.Text(20), t_tantosha.FTNT_Name);
             rule.Add(eisu20, t_tantosha.FTNT_Password);
 
             // ---- t_kaiin ----
             rule.Add(code, t_kaiin.FCD_Kaiin);
-            rule.Add(XControlRule.Ruby(15, 30), t_kaiin.FKaiin_Name);
-            rule.Add(XControlRule.Ruby(15, 30), t_kaiin.FKaiin_NameOld);
+            rule.Add(SControlDBControlRule.Ruby(15, 30), t_kaiin.FKaiin_Name);
+            rule.Add(SControlDBControlRule.Ruby(15, 30), t_kaiin.FKaiin_NameOld);
             rule.Add(post, t_kaiin.FKaiin_Post);
-            rule.Add(XControlRule.Text(30), t_kaiin.FKaiin_Addr2); //¶ 2026/12/11 CC 40 文字から 30 文字に変更（AppDbRule に合わせる）
+            rule.Add(SControlDBControlRule.Text(30), t_kaiin.FKaiin_Addr2); //¶ 2026/12/11 CC 40 文字から 30 文字に変更（AppDbRule に合わせる）
             rule.Add(Phone(), t_kaiin.FKaiin_Tel1);
             rule.Add(Phone(), t_kaiin.FKaiin_Tel2);
             rule.Add(Phone(), t_kaiin.FKaiin_Fax);
-            rule.Add(XControlRule.Number(7, 0), t_kaiin.FKaiin_IsekiTorokuNo);
+            rule.Add(SControlDBControlRule.Number(7, 0), t_kaiin.FKaiin_IsekiTorokuNo);
             rule.Add(code4, t_kaiin.FKaiin_BankCode1);
             rule.Add(code3, t_kaiin.FKaiin_BankShitenCode1);
             rule.Add(code7, t_kaiin.FKaiin_BankKozaNo1);
@@ -192,90 +192,90 @@ namespace App
             rule.Add(code7, t_kaiin.FKaiin_BankKozaNo3);
             rule.Add(kana30, t_kaiin.FKaiin_BankKozaName3);
             rule.Add(hankaku, t_kaiin.FKaiin_Mail1);
-            rule.Add(XControlRule.Text(40), t_kaiin.FKaiin_ShusshinKo);
-            rule.Add(XControlRule.Text(40), t_kaiin.FKaiin_ShusshinIn);
-            rule.Add(XControlRule.Text(40), t_kaiin.FKaiin_TaikaiEtcmemo);
+            rule.Add(SControlDBControlRule.Text(40), t_kaiin.FKaiin_ShusshinKo);
+            rule.Add(SControlDBControlRule.Text(40), t_kaiin.FKaiin_ShusshinIn);
+            rule.Add(SControlDBControlRule.Text(40), t_kaiin.FKaiin_TaikaiEtcmemo);
             //¶ 2026/12/11 CC 備考は複数行。貼り付けた文字列の改行を残し、フォーカスが移ってきても全選択にしない（続けて打って全部を消さないように）
-            XControlRule memo = XControlRule.Text(1000);
+            SControlDBControlRule memo = SControlDBControlRule.Text(1000);
             memo.Parts[0].AcceptsCrLf = SCrLfMode.NoControl;
             memo.Parts[0].HighlightText = false;
             rule.Add(memo, t_kaiin.FKaiin_Memo);
-            rule.Add(XControlRule.Date(), t_kaiin.FKaiin_DateBirth);
-            rule.Add(XControlRule.Date(), t_kaiin.FKaiin_DateIsekiToroku);
-            rule.Add(XControlRule.Date(), t_kaiin.FKaiin_DateToroku);
-            rule.Add(XControlRule.Date(), t_kaiin.FKaiin_DateNyukai);
-            rule.Add(XControlRule.Date(), t_kaiin.FKaiin_DateShonin);
-            rule.Add(XControlRule.Date(), t_kaiin.FKaiin_DateSotsugyo);
-            rule.Add(XControlRule.Date(), t_kaiin.FKaiin_DateShuryo);
-            rule.Add(XControlRule.Date(), t_kaiin.FKaiin_DateShutokuGakui);
-            rule.Add(XControlRule.Date(), t_kaiin.FKaiin_DateTaikai);
-            rule.Add(XControlRule.Date(), t_kaiin.FKaiin_DateShinsei);
-            rule.Add(XControlRule.Text(20), t_kaiin.FKaiin_ShiteiiEtc);
+            rule.Add(SControlDBControlRule.Date(), t_kaiin.FKaiin_DateBirth);
+            rule.Add(SControlDBControlRule.Date(), t_kaiin.FKaiin_DateIsekiToroku);
+            rule.Add(SControlDBControlRule.Date(), t_kaiin.FKaiin_DateToroku);
+            rule.Add(SControlDBControlRule.Date(), t_kaiin.FKaiin_DateNyukai);
+            rule.Add(SControlDBControlRule.Date(), t_kaiin.FKaiin_DateShonin);
+            rule.Add(SControlDBControlRule.Date(), t_kaiin.FKaiin_DateSotsugyo);
+            rule.Add(SControlDBControlRule.Date(), t_kaiin.FKaiin_DateShuryo);
+            rule.Add(SControlDBControlRule.Date(), t_kaiin.FKaiin_DateShutokuGakui);
+            rule.Add(SControlDBControlRule.Date(), t_kaiin.FKaiin_DateTaikai);
+            rule.Add(SControlDBControlRule.Date(), t_kaiin.FKaiin_DateShinsei);
+            rule.Add(SControlDBControlRule.Text(20), t_kaiin.FKaiin_ShiteiiEtc);
 
             // ---- t_bank ----
             rule.Add(code4, t_bank.FBNK_Code);
             rule.Add(code3, t_bank.FBNK_CodeShiten);
             rule.Add(code7, t_bank.FBNK_KozaNo);
-            rule.Add(XControlRule.Text(20), t_bank.FBNK_Name);
+            rule.Add(SControlDBControlRule.Text(20), t_bank.FBNK_Name);
             rule.Add(kana20, t_bank.FBNK_NameFurigana);
-            rule.Add(XControlRule.Text(20), t_bank.FBNK_NameShiten);
+            rule.Add(SControlDBControlRule.Text(20), t_bank.FBNK_NameShiten);
             rule.Add(kana20, t_bank.FBNK_NameFuriganaShiten);
             rule.Add(code10, t_bank.FBNK_CodeCompany);
 
             // ---- t_bank_code ----
             rule.Add(code4, t_bank_code.FBCD_Code);
             rule.Add(code3, t_bank_code.FBCD_CodeShiten);
-            rule.Add(XControlRule.Ruby(20, 40), t_bank_code.FBCD_Name);
-            rule.Add(XControlRule.Ruby(20, 40), t_bank_code.FBCD_NameShiten);
+            rule.Add(SControlDBControlRule.Ruby(20, 40), t_bank_code.FBCD_Name);
+            rule.Add(SControlDBControlRule.Ruby(20, 40), t_bank_code.FBCD_NameShiten);
 
             // ---- t_kaihi ----
-            rule.Add(XControlRule.Number(5, 0), t_kaihi.FCD_Kaihi);
-            rule.Add(XControlRule.Text(30), t_kaihi.FKaihi_Name);
-            rule.Add(XControlRule.Text(30), t_kaihi.FKaihi_ShortName); // 完全にフリガナではなさそうなので個別にルール
-            rule.Add(XControlRule.Text(20), t_kaihi.FKaihi_Biko);
-            rule.Add(XControlRule.Number(4, 0), t_kaihi.FKaihi_GunCode);
+            rule.Add(SControlDBControlRule.Number(5, 0), t_kaihi.FCD_Kaihi);
+            rule.Add(SControlDBControlRule.Text(30), t_kaihi.FKaihi_Name);
+            rule.Add(SControlDBControlRule.Text(30), t_kaihi.FKaihi_ShortName); // 完全にフリガナではなさそうなので個別にルール
+            rule.Add(SControlDBControlRule.Text(20), t_kaihi.FKaihi_Biko);
+            rule.Add(SControlDBControlRule.Number(4, 0), t_kaihi.FKaihi_GunCode);
 
-            rule.Add(XControlRule.Currency(7, 0), t_kaihi.FKaihi_GetsugakuCost1);
-            rule.Add(XControlRule.Currency(7, 0), t_kaihi.FKaihi_GetsugakuCost2);
-            rule.Add(XControlRule.Currency(7, 0), t_kaihi.FKaihi_GetsugakuCost3);
-            rule.Add(XControlRule.Currency(7, 0), t_kaihi.FKaihi_GetsugakuCost4);
-            rule.Add(XControlRule.Currency(7, 0), t_kaihi.FKaihi_GetsugakuCost5);
-            rule.Add(XControlRule.Currency(7, 0), t_kaihi.FKaihi_GetsugakuCost6);
-            rule.Add(XControlRule.Currency(7, 0), t_kaihi.FKaihi_GetsugakuCost7);
-            rule.Add(XControlRule.Currency(7, 0), t_kaihi.FKaihi_GetsugakuCost8);
-            rule.Add(XControlRule.Currency(7, 0), t_kaihi.FKaihi_GetsugakuCost9);
-            rule.Add(XControlRule.Currency(7, 0), t_kaihi.FKaihi_GetsugakuCost10);
-            rule.Add(XControlRule.Currency(7, 0), t_kaihi.FKaihi_GetsugakuCost11);
-            rule.Add(XControlRule.Currency(7, 0), t_kaihi.FKaihi_GetsugakuCost12);
+            rule.Add(SControlDBControlRule.Currency(7, 0), t_kaihi.FKaihi_GetsugakuCost1);
+            rule.Add(SControlDBControlRule.Currency(7, 0), t_kaihi.FKaihi_GetsugakuCost2);
+            rule.Add(SControlDBControlRule.Currency(7, 0), t_kaihi.FKaihi_GetsugakuCost3);
+            rule.Add(SControlDBControlRule.Currency(7, 0), t_kaihi.FKaihi_GetsugakuCost4);
+            rule.Add(SControlDBControlRule.Currency(7, 0), t_kaihi.FKaihi_GetsugakuCost5);
+            rule.Add(SControlDBControlRule.Currency(7, 0), t_kaihi.FKaihi_GetsugakuCost6);
+            rule.Add(SControlDBControlRule.Currency(7, 0), t_kaihi.FKaihi_GetsugakuCost7);
+            rule.Add(SControlDBControlRule.Currency(7, 0), t_kaihi.FKaihi_GetsugakuCost8);
+            rule.Add(SControlDBControlRule.Currency(7, 0), t_kaihi.FKaihi_GetsugakuCost9);
+            rule.Add(SControlDBControlRule.Currency(7, 0), t_kaihi.FKaihi_GetsugakuCost10);
+            rule.Add(SControlDBControlRule.Currency(7, 0), t_kaihi.FKaihi_GetsugakuCost11);
+            rule.Add(SControlDBControlRule.Currency(7, 0), t_kaihi.FKaihi_GetsugakuCost12);
 
             rule.Add(code4, t_kaihi.FKaihi_BankCode);
             rule.Add(code3, t_kaihi.FKaihi_BankCodeShiten);
             rule.Add(code7, t_kaihi.FKaihi_BankKozaNo);
-            rule.Add(XControlRule.Ruby(15, 30), t_kaihi.FKaihi_BankKozaName);
+            rule.Add(SControlDBControlRule.Ruby(15, 30), t_kaihi.FKaihi_BankKozaName);
 
             // ---- t_iryokikan ----
-            rule.Add(XControlRule.Number(5, 0), t_iryokikan.FIRK_Code);
-            rule.Add(XControlRule.Text(30), t_iryokikan.FIRK_Name);
-            rule.Add(XControlRule.Text(30), t_iryokikan.FIRK_Kana);
-            rule.Add(XControlRule.Text(30), t_iryokikan.FIRK_Tsusho);
+            rule.Add(SControlDBControlRule.Number(5, 0), t_iryokikan.FIRK_Code);
+            rule.Add(SControlDBControlRule.Text(30), t_iryokikan.FIRK_Name);
+            rule.Add(SControlDBControlRule.Text(30), t_iryokikan.FIRK_Kana);
+            rule.Add(SControlDBControlRule.Text(30), t_iryokikan.FIRK_Tsusho);
 
             rule.Add(post, t_iryokikan.FIRK_Post);
-            rule.Add(XControlRule.Text(30), t_iryokikan.FIRK_Addr2); //¶ 2026/12/11 CC 40 文字から 30 文字に変更（AppDbRule に合わせる）
+            rule.Add(SControlDBControlRule.Text(30), t_iryokikan.FIRK_Addr2); //¶ 2026/12/11 CC 40 文字から 30 文字に変更（AppDbRule に合わせる）
             rule.Add(Phone(), t_iryokikan.FIRK_Tel1);
             rule.Add(Phone(), t_iryokikan.FIRK_Fax1);
-            rule.Add(XControlRule.Number(4, 0), t_iryokikan.FIRK_Kyoka);
+            rule.Add(SControlDBControlRule.Number(4, 0), t_iryokikan.FIRK_Kyoka);
 
             // ---- t_shinryoka ----
-            rule.Add(XControlRule.Number(4, 0), t_shinryoka.FSRK_Code); //¶ 2026/12/03 CC AppDbRule に合わせて 4 桁にした（3桁のコードがあるため）
-            rule.Add(XControlRule.Text(30), t_shinryoka.FSRK_Name);
+            rule.Add(SControlDBControlRule.Number(4, 0), t_shinryoka.FSRK_Code); //¶ 2026/12/03 CC AppDbRule に合わせて 4 桁にした（3桁のコードがあるため）
+            rule.Add(SControlDBControlRule.Text(30), t_shinryoka.FSRK_Name);
 
             // ---- t_kaiin_ido ----
-            rule.Add(XControlRule.Date(), t_kaiin_ido.FIdoDate);
-            rule.Add(XControlRule.Text(20), t_kaiin_ido.FIdoJiyuDetail_IdoMemo);
-            rule.Add(XControlRule.Text(20), t_kaiin_ido.FIdoJiyuDetail_KaiinMemo);
-            rule.Add(XControlRule.Text(20), t_kaiin_ido.FIdoJiyuDetail_ShozaiMemo);
-            rule.Add(XControlRule.Text(20), t_kaiin_ido.FIdoJiyuDetail_AddressMemo);
-            rule.Add(XControlRule.Text(20), t_kaiin_ido.FIdoJiyuDetail_EtcMemo);
+            rule.Add(SControlDBControlRule.Date(), t_kaiin_ido.FIdoDate);
+            rule.Add(SControlDBControlRule.Text(20), t_kaiin_ido.FIdoJiyuDetail_IdoMemo);
+            rule.Add(SControlDBControlRule.Text(20), t_kaiin_ido.FIdoJiyuDetail_KaiinMemo);
+            rule.Add(SControlDBControlRule.Text(20), t_kaiin_ido.FIdoJiyuDetail_ShozaiMemo);
+            rule.Add(SControlDBControlRule.Text(20), t_kaiin_ido.FIdoJiyuDetail_AddressMemo);
+            rule.Add(SControlDBControlRule.Text(20), t_kaiin_ido.FIdoJiyuDetail_EtcMemo);
 
             // ---- t_kaiin_kaihi ----
             rule.Add(code3, t_kaiin_kaihi.FKaihiAtenaPrtNo); //¶ 2026/12/03 CC AppDbRule に合わせて追加（宛名出力の優先順）
@@ -285,7 +285,7 @@ namespace App
             rule.Add(memo20, t_hikiotoshi.FHiki_Memo);
 
             // ---- t_kaiin_chosei ----
-            rule.Add(XControlRule.Date(), t_kaiin_chosei.FKCS_DateYM);
+            rule.Add(SControlDBControlRule.Date(), t_kaiin_chosei.FKCS_DateYM);
             rule.Add(curr, t_kaiin_chosei.FKCS_Cost);
             rule.Add(memo20, t_kaiin_chosei.FKCS_Memo);
 
@@ -296,15 +296,15 @@ namespace App
         private const int PostAddrRubyLength = 50;
 
         /// <summary>電話番号・FAX 番号（市外局番 5 桁・市内局番 4 桁・番号 5 桁まで）。</summary>
-        private static XControlRule Phone()
+        private static SControlDBControlRule Phone()
         {
-            return XControlRule.HyphenSplit(5, 4, 5);
+            return SControlDBControlRule.HyphenSplit(5, 4, 5);
         }
 
         /// <summary>半角カナで入力する欄（半角文字だけ、空白は半角だけ、IME は半角カタカナ）。</summary>
-        private static XControlRule HalfKana(int maxLength)
+        private static SControlDBControlRule HalfKana(int maxLength)
         {
-            XControlRule rule = XControlRule.Text(maxLength);
+            SControlDBControlRule rule = SControlDBControlRule.Text(maxLength);
             rule.Parts[0].Format = "H";
             rule.Parts[0].AllowSpace = SAllowSpace.Narrow;
             rule.Parts[0].ImeMode = ImeMode.KatakanaHalf;
@@ -312,9 +312,9 @@ namespace App
         }
 
         /// <summary>文字の種類は制限せず、IME の状態だけを指定する欄。</summary>
-        private static XControlRule TextWithIme(int maxLength, ImeMode imeMode)
+        private static SControlDBControlRule TextWithIme(int maxLength, ImeMode imeMode)
         {
-            XControlRule rule = XControlRule.Text(maxLength);
+            SControlDBControlRule rule = SControlDBControlRule.Text(maxLength);
             rule.Parts[0].ImeMode = imeMode;
             return rule;
         }

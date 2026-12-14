@@ -93,7 +93,7 @@ namespace App
 				val += 1;
 
 				// コードの桁数の上限は、入力ルール（S 系）から引く。ルールが無い項目と、桁数の指定が無い項目は、上限を調べない
-				XControlRule rule = AppSControlRule.Rule.GetRule(fld);
+				SControlDBControlRule rule = AppSControlRule.Rule.GetRule(fld);
 				int digits = rule != null ? rule.Parts[0].MaxLength : 0;
 
 				if (digits > 0)

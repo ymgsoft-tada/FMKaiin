@@ -38,13 +38,12 @@ namespace App
             this.secBody = new ComponentSUI.SectionPanel();
             this.lblDateYM = new ComponentSUI.SLabel();
             this.iDateYM = new ComponentSUI.SDateBox();
-            this.grid = new C1.Win.C1TrueDBGrid.C1TrueDBGrid();
+            this.grid = new ComponentSUI.SDataGrid();
             this.lblTotalCount = new ComponentSUI.SLabel();
             this.iTotalCount = new ComponentSUI.SNumberBox();
             this.lblTotalCost = new ComponentSUI.SLabel();
             this.iTotalCost = new ComponentSUI.SNumberBox();
             this.secBody.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.grid)).BeginInit();
             this.SuspendLayout();
             // 
             // funckey
@@ -151,23 +150,10 @@ namespace App
             // 
             // grid
             // 
-            this.grid.CaptionHeight = 16;
-            this.grid.GroupByCaption = "列でグループ化するには、ここに列ヘッダをドラッグします。";
-            this.grid.Images.Add(((System.Drawing.Image)(resources.GetObject("grid.Images"))));
             this.grid.Location = new System.Drawing.Point(16, 56);
             this.grid.Name = "grid";
-            this.grid.PreviewInfo.Caption = "印刷プレビューウィンドウ";
-            this.grid.PreviewInfo.Location = new System.Drawing.Point(0, 0);
-            this.grid.PreviewInfo.Size = new System.Drawing.Size(0, 0);
-            this.grid.PreviewInfo.ZoomFactor = 75D;
-            this.grid.PrintInfo.MeasurementDevice = C1.Win.C1TrueDBGrid.PrintInfo.MeasurementDeviceEnum.Screen;
-            this.grid.PrintInfo.MeasurementPrinterName = null;
-            this.grid.PrintInfo.PageSettings = ((System.Drawing.Printing.PageSettings)(resources.GetObject("grid.PrintInfo.PageSettings")));
-            this.grid.PropBag = resources.GetString("grid.PropBag");
-            this.grid.RowHeight = 14;
             this.grid.Size = new System.Drawing.Size(560, 473);
             this.grid.TabIndex = 1;
-            this.grid.UseCompatibleTextRendering = false;
             // 
             // lblTotalCount
             // 
@@ -238,7 +224,6 @@ namespace App
             this.Controls.SetChildIndex(this.lblUpdateUser, 0);
             this.Controls.SetChildIndex(this.secBody, 0);
             this.secBody.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.grid)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -253,7 +238,7 @@ namespace App
         private ComponentSUI.SectionPanel secBody;
         private ComponentSUI.SLabel lblDateYM;
         private ComponentSUI.SDateBox iDateYM;
-        private C1.Win.C1TrueDBGrid.C1TrueDBGrid grid;
+        private ComponentSUI.SDataGrid grid;
         private ComponentSUI.SLabel lblTotalCount;
         private ComponentSUI.SNumberBox iTotalCount;
         private ComponentSUI.SLabel lblTotalCost;

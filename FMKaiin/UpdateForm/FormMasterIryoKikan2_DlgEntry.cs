@@ -11,14 +11,14 @@ namespace App
     /// 医療機関マスタ編集画面。<see cref="FormMasterIryoKikan_DlgEntry"/> と同じ内容を、S 系の部品（comset の UI）で作ったもの。
     /// </summary>
     /// <remarks>
-    /// Gc 系のコントロール・コードは使っていない。項目と入力欄の受け渡しは <see cref="XControlDB"/>、
+    /// Gc 系のコントロール・コードは使っていない。項目と入力欄の受け渡しは <see cref="SControlDB"/>、
     /// 入力ルールは <see cref="AppSControlRule"/>、開設主体・組コード・診療科の一覧は <see cref="AppSTableCombo"/> を使う。
     /// 標榜科目のグリッドは、セルに入力用のコントロール（診療科のコンボと、診療科目のチェック ボックス）を重ねて入力する
-    /// （<see cref="XGridDB"/> の、セルの中で入力する機能）。
+    /// （<see cref="SGridDB"/> の、セルの中で入力する機能）。
     /// </remarks>
     public partial class FormMasterIryoKikan2_DlgEntry : FormFrame
     {
-        XControlDB sctl;
+        SControlDB sctl;
 
         /// <summary>
         /// 処理モード
@@ -68,11 +68,11 @@ namespace App
         /// <summary>
         /// 診療科目Grid
         /// </summary>
-        XGridDB sgrid_shinryo;
+        SGridDB sgrid_shinryo;
         /// <summary>
         /// コントロールとデータ連結クラス_診療科目Grid用
         /// </summary>
-        XControlDB sctl_shinryo;
+        SControlDB sctl_shinryo;
 
         /// <summary>
         /// Enter・Tab でフォーカスを移す順番。初回描画処理で、一覧の準備が終わってから作る
@@ -249,10 +249,10 @@ namespace App
             AppSTableCombo.SetComboBox_KumiCode(iKumiCode, dvKumi); // 組コード
 
             // 画面～DBの紐づけ
-            sctl = new XControlDB(this, getDataRow, AppGlobal.DB.DBZipCode);
+            sctl = new SControlDB(this, getDataRow, AppGlobal.DB.DBZipCode);
 
-            sctl.Add(new XControlDBText(t_iryokikan.FIRK_Code, iCode));
-            sctl.Add(new XControlDBRuby(
+            sctl.Add(new SControlDBText(t_iryokikan.FIRK_Code, iCode));
+            sctl.Add(new SControlDBRuby(
                             new string[] {
                                 t_iryokikan.FIRK_Name,
                                 t_iryokikan.FIRK_Kana},
@@ -261,7 +261,7 @@ namespace App
                                 iShisetsuKana
                             }
             ));
-            sctl.Add(new XControlDBRuby(
+            sctl.Add(new SControlDBRuby(
                             new string[] {
                                 t_iryokikan.FIRK_Tsusho,
                                 t_iryokikan.FIRK_TsushoKana},
@@ -270,7 +270,7 @@ namespace App
                                 iShisetsuTsushoKana
                             }
             ));
-            sctl.Add(new XControlDBPostAddr(
+            sctl.Add(new SControlDBPostAddr(
                             new string[]{
                                 t_iryokikan.FIRK_Post,
                                 t_iryokikan.FIRK_Addr1
@@ -281,17 +281,17 @@ namespace App
                                 iAddr1
                             }
             ));
-            sctl.Add(new XControlDBText(t_iryokikan.FIRK_Addr2, iAddr2));
-            sctl.Add(new XControlDBHyphenSplit(t_iryokikan.FIRK_Tel1, new STextBox[] { iTel1_1, iTel1_2, iTel1_3 }));
-            sctl.Add(new XControlDBHyphenSplit(t_iryokikan.FIRK_Fax1, new STextBox[] { iTel2_1, iTel2_2, iTel2_3 }));
-            sctl.Add(new XControlDBCombo(t_iryokikan.FIRK_KaisetsuShutai, iKaisetsushutai));
-            sctl.Add(new XControlDBCombo(t_iryokikan.FIRK_ByoshoUmu, iByoshoUmu)); // truefalse
-            sctl.Add(new XControlDBText(t_iryokikan.FIRK_Kyoka, iKyokabyosho));
-            sctl.Add(new XControlDBCheckBox(t_iryokikan.FIRK_Kaigo, chkKaigo));
-            sctl.Add(new XControlDBCheckBox(t_iryokikan.FIRK_Etc, chkEtc));
-            sctl.Add(new XControlDBText(t_iryokikan.FIRK_Memo, iHeisetsu));
-            sctl.Add(new XControlDBCombo(t_iryokikan.FIRK_KumiCode, iKumiCode));
-            sctl.Add(new XControlDBCombo(t_iryokikan.FIRK_TaikaiKbn, iTaikaiKbn));
+            sctl.Add(new SControlDBText(t_iryokikan.FIRK_Addr2, iAddr2));
+            sctl.Add(new SControlDBHyphenSplit(t_iryokikan.FIRK_Tel1, new STextBox[] { iTel1_1, iTel1_2, iTel1_3 }));
+            sctl.Add(new SControlDBHyphenSplit(t_iryokikan.FIRK_Fax1, new STextBox[] { iTel2_1, iTel2_2, iTel2_3 }));
+            sctl.Add(new SControlDBCombo(t_iryokikan.FIRK_KaisetsuShutai, iKaisetsushutai));
+            sctl.Add(new SControlDBCombo(t_iryokikan.FIRK_ByoshoUmu, iByoshoUmu)); // truefalse
+            sctl.Add(new SControlDBText(t_iryokikan.FIRK_Kyoka, iKyokabyosho));
+            sctl.Add(new SControlDBCheckBox(t_iryokikan.FIRK_Kaigo, chkKaigo));
+            sctl.Add(new SControlDBCheckBox(t_iryokikan.FIRK_Etc, chkEtc));
+            sctl.Add(new SControlDBText(t_iryokikan.FIRK_Memo, iHeisetsu));
+            sctl.Add(new SControlDBCombo(t_iryokikan.FIRK_KumiCode, iKumiCode));
+            sctl.Add(new SControlDBCombo(t_iryokikan.FIRK_TaikaiKbn, iTaikaiKbn));
 
             sctl.EndAdd(AppSControlRule.Rule);
 
@@ -307,27 +307,29 @@ namespace App
 
             // ■Grid設定
             // 列ごとに、セルに重ねて入力するコントロール（InputControl）と、入力欄を移る順番（InputTabIndex）を指定する
-            sgrid_shinryo = new XGridDB(grid_Sinryo, this);
+            sgrid_shinryo = new SGridDB(grid_Sinryo, this);
 
-            sgrid_shinryo.Add(new XGridDBText(t_iryokikan_shinryoka.FID_Shinryoka, "名称", 220, XGridDBCellDisp.Left)
+            sgrid_shinryo.Add(new SGridDBText(t_iryokikan_shinryoka.FID_Shinryoka, "名称", 220, SGridDBCellDisp.Left)
             {
                 UnboundFetch = ubShinryokaName, // ID→名称変換
                 InputControl = iHyoboKamoku,
+                ClearByDeleteKey = false, // グリッドの上の Delete・BackSpace で、項目を空にしない（C1 版と同じ動き）
                 InputTabIndex = 1,
             });
-            sgrid_shinryo.Add(new XGridDBText(t_iryokikan_shinryoka.FChk_Shinryoka, "診療科目", 0.0f, XGridDBCellDisp.Center)
+            sgrid_shinryo.Add(new SGridDBText(t_iryokikan_shinryoka.FChk_Shinryoka, "診療科目", 0.0f, SGridDBCellDisp.Center)
             {
                 UnboundFetch = ubShinryokaCheckbox, // 名称変換
                 InputControl = iShinryoKamokuChk,
+                ClearByDeleteKey = false, // グリッドの上の Delete・BackSpace で、項目を空にしない（C1 版と同じ動き）
                 InputTabIndex = 2,
             });
 
             sgrid_shinryo.EndAdd(dvIryokikanShinryo);
 
             // コントロールのDBバインド
-            sctl_shinryo = new XControlDB(this, getDataRowShinryo);
-            sctl_shinryo.Add(new XControlDBCombo(t_iryokikan_shinryoka.FID_Shinryoka, iHyoboKamoku));
-            sctl_shinryo.Add(new XControlDBCheckBox(t_iryokikan_shinryoka.FChk_Shinryoka, iShinryoKamokuChk));
+            sctl_shinryo = new SControlDB(this, getDataRowShinryo);
+            sctl_shinryo.Add(new SControlDBCombo(t_iryokikan_shinryoka.FID_Shinryoka, iHyoboKamoku));
+            sctl_shinryo.Add(new SControlDBCheckBox(t_iryokikan_shinryoka.FChk_Shinryoka, iShinryoKamokuChk));
             sctl_shinryo.EndAdd(AppSControlRule.Rule);
 
             // イベント登録
@@ -386,7 +388,7 @@ namespace App
         /// <summary>
         /// IDを基に、Gridに診療科名を表示します。
         /// </summary>
-        string ubShinryokaName(XGridDBColumn col, int row)
+        string ubShinryokaName(SGridDBColumn col, int row)
         {
             t_iryokikan_shinryoka xrow = new t_iryokikan_shinryoka(dvIryokikanShinryo[row]);
 
@@ -404,7 +406,7 @@ namespace App
         /// <summary>
         /// bool値より、Gridに文言を表示します。
         /// </summary>
-        string ubShinryokaCheckbox(XGridDBColumn col, int row)
+        string ubShinryokaCheckbox(SGridDBColumn col, int row)
         {
             t_iryokikan_shinryoka xrow = new t_iryokikan_shinryoka(dvIryokikanShinryo[row]);
 

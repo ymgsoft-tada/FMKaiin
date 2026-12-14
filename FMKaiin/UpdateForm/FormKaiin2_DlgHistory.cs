@@ -11,7 +11,7 @@ namespace App
     /// </summary>
     /// <remarks>
     /// Gc 系・Yc 系のコントロール・コードは使っていない。会員名などは、無効にした <see cref="STextBox"/>（表示するだけ）、
-    /// 期間の一覧は <see cref="XGridDB"/> を使う。
+    /// 期間の一覧は <see cref="SGridDB"/> を使う。
     /// </remarks>
     public partial class FormKaiin2_DlgHistory : FormFrame
     {
@@ -23,7 +23,7 @@ namespace App
         /// </summary>
         public Kaiin SelectKaiin { get; set; }
 
-        XGridDB sgrid;
+        SGridDB sgrid;
         DBView dvGrid;
 
         const string F_Code = "F_Code";
@@ -88,10 +88,10 @@ namespace App
             iTotal.Text = $" {SelectKaiin.GetTotalMembershipYearMonth()}";
 
             // グリッド
-            sgrid = new XGridDB(grid, this);
-            sgrid.Add(new XGridDBUnbound(F_Code, "No", ubNo, 50, XGridDBCellDisp.Right));
-            sgrid.Add(new XGridDBText(F_Code, "会員コード", 100, XGridDBCellDisp.Right));
-            sgrid.Add(new XGridDBText(F_Range, "期間", 0.0f));
+            sgrid = new SGridDB(grid, this);
+            sgrid.Add(new SGridDBUnbound(F_Code, "No", ubNo, 50, SGridDBCellDisp.Right));
+            sgrid.Add(new SGridDBText(F_Code, "会員コード", 100, SGridDBCellDisp.Right));
+            sgrid.Add(new SGridDBText(F_Range, "期間", 0.0f));
             sgrid.EndAdd(dvGrid);
 
             grid.Select();
@@ -102,7 +102,7 @@ namespace App
         /// <summary>
         /// 行の番号（1 から）
         /// </summary>
-        string ubNo(XGridDBColumn col, int row)
+        string ubNo(SGridDBColumn col, int row)
         {
             return $"{row + 1}";
         }

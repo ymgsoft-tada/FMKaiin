@@ -9,7 +9,7 @@ namespace App
     /// 銀行コード選択リスト。<see cref="FormSelectorBankCode"/> と同じ内容を、S 系の部品（comset の UI）で作ったもの。
     /// </summary>
     /// <remarks>
-    /// Gc 系のコントロール・コードは使っていない。グリッド（C1TrueDBGrid）と列・データの結び付けは <see cref="XGridDB"/>、
+    /// Gc 系のコントロール・コードは使っていない。グリッド（<see cref="SDataGrid"/>）と列・データの結び付けは <see cref="SGridDB"/>、
     /// 検索欄の入力ルールは <see cref="AppSControlRule"/> を使う。
     /// </remarks>
     public partial class FormSelectorBankCode2 : FormFrame
@@ -18,7 +18,7 @@ namespace App
         private const string FallbackFontFamily = "Meiryo UI";
 
         DBView dvBC;
-        XGridDB sgrid;
+        SGridDB sgrid;
 
         /// <summary>
         /// 選択された銀行コードのレコード
@@ -77,11 +77,11 @@ namespace App
             dvBC = new DBView(AppGlobal.BankCodeMg.DbView, this.BindingContext);
             dvBC.SortQuery($"{t_bank_code.FBCD_Code}, {t_bank_code.FBCD_CodeShiten}");
 
-            sgrid = new XGridDB(grid, this);
-            sgrid.Add(new XGridDBText(t_bank_code.FBCD_Code, "銀行ｺｰﾄﾞ", 0.15f, XGridDBCellDisp.Right));
-            sgrid.Add(new XGridDBText(t_bank_code.FBCD_FullName, "銀行名", 0.35f));
-            sgrid.Add(new XGridDBText(t_bank_code.FBCD_CodeShiten, "支店ｺｰﾄﾞ", 0.15f, XGridDBCellDisp.Right));
-            sgrid.Add(new XGridDBText(t_bank_code.FBCD_NameShiten, "支店名", 0.0f));
+            sgrid = new SGridDB(grid, this);
+            sgrid.Add(new SGridDBText(t_bank_code.FBCD_Code, "銀行ｺｰﾄﾞ", 0.15f, SGridDBCellDisp.Right));
+            sgrid.Add(new SGridDBText(t_bank_code.FBCD_FullName, "銀行名", 0.35f));
+            sgrid.Add(new SGridDBText(t_bank_code.FBCD_CodeShiten, "支店ｺｰﾄﾞ", 0.15f, SGridDBCellDisp.Right));
+            sgrid.Add(new SGridDBText(t_bank_code.FBCD_NameShiten, "支店名", 0.0f));
             sgrid.EndAdd(dvBC);
 
             if (SelectedBankCode != null)

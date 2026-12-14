@@ -154,7 +154,7 @@ internal static class CheckHarness
             // ---- 既定値 ----
             Check("defaults", box.BoxSize + "/" + box.CornerRadius + "/" + (box.BackColor == Color.Transparent) + "/" + (box.ForeColor == SControlStyle.TextColor) + "/" + box.Font.Equals(SControlStyle.Font)
                 + "/" + box.Checked + "/" + box.AutoCheck, "17/3/True/True/True/False/True");
-            Check("is a CheckBox", (box is CheckBox) + "/" + (new XControlDBCheckBox("F", box) != null), "True/True");
+            Check("is a CheckBox", (box is CheckBox) + "/" + (new SControlDBCheckBox("F", box) != null), "True/True");
 
             // ---- デザイナーへの書き出し: 既定値のままなら書き出さない。変えたものだけ書き出す ----
             Check("serialized (defaults)", Serialized(box), "none");

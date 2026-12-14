@@ -10,7 +10,7 @@ namespace App
     /// 診療科マスタ編集画面。<see cref="FormMasterShinryoka_DlgEntry"/> と同じ内容を、S 系のコントロール（comset の UI）で作ったもの。
     /// </summary>
     /// <remarks>
-    /// Gc 系のコントロール・コードは使っていない。項目と入力欄の受け渡しは <see cref="XControlDB"/>、
+    /// Gc 系のコントロール・コードは使っていない。項目と入力欄の受け渡しは <see cref="SControlDB"/>、
     /// 入力ルールは <see cref="AppSControlRule"/> を使う。
     /// </remarks>
     public partial class FormMasterShinryoka2_DlgEntry : FormFrame
@@ -37,7 +37,7 @@ namespace App
             get; set;
         }
 
-        XControlDB sctl;
+        SControlDB sctl;
 
         /// <summary>
         /// 起動時のレコード状態
@@ -112,9 +112,9 @@ namespace App
         /// </summary>
         protected override void FormFrame_Shown(object sender, EventArgs e)
         {
-            sctl = new XControlDB(this, getDataRow);
-            sctl.Add(new XControlDBText(t_shinryoka.FSRK_Code, iCode));
-            sctl.Add(new XControlDBText(t_shinryoka.FSRK_Name, iName));
+            sctl = new SControlDB(this, getDataRow);
+            sctl.Add(new SControlDBText(t_shinryoka.FSRK_Code, iCode));
+            sctl.Add(new SControlDBText(t_shinryoka.FSRK_Name, iName));
             sctl.EndAdd(AppSControlRule.Rule);
 
             rowFetch();

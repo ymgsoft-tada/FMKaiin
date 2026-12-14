@@ -12,7 +12,7 @@ namespace App
     /// 医会会費マスタ（一覧）。<see cref="FormMasterKaihi"/> と同じ内容を、S 系の部品（comset の UI）で作ったもの。
     /// </summary>
     /// <remarks>
-    /// Gc 系のコントロール・コードは使っていない。グリッド（C1TrueDBGrid）と列・データの結び付けは <see cref="XGridDB"/>、
+    /// Gc 系のコントロール・コードは使っていない。グリッド（<see cref="SDataGrid"/>）と列・データの結び付けは <see cref="SGridDB"/>、
     /// 検索欄の入力ルールは <see cref="AppSControlRule"/>、会費区分の一覧は <see cref="AppSCombo"/> を使う。
     /// 追加・訂正・コピー追加は、S 系の入力画面（<see cref="FormMasterKaihi2_DlgEntry"/>）で行う。
     /// 銀行名・支店名の列は、銀行コードの表（AppGlobal.BankCodeMg）から引く。銀行コードの表は、起動時（AppGlobal.Init）に作られる。
@@ -27,7 +27,7 @@ namespace App
 
         DBView dvKaihi;
 
-        XGridDB sgrid;
+        SGridDB sgrid;
 
         /// <summary>
         /// コンストラクタ
@@ -98,17 +98,17 @@ namespace App
             dvKaihi = new DBView(AppGlobal.DB.GetReFillTable(TableProp.t_kaihi, $"ORDER BY {t_kaihi.FCD_Kaihi}"), this.BindingContext);
 
             // グリッド作成
-            sgrid = new XGridDB(grid, this);
+            sgrid = new SGridDB(grid, this);
 
             // 備考は、右端（残りの幅）。
             // 区分の列の幅は、いちばん長い名称（グループ会費）が収まるよう、元の画面（80）より広げてある
-            sgrid.Add(new XGridDBText(t_kaihi.FKaihi_KaihiType, "区分", 100) { UnboundFetch = ubKaihiKbn });
-            sgrid.Add(new XGridDBText(t_kaihi.FCD_Kaihi, "コード", 70, XGridDBCellDisp.Right));
-            sgrid.Add(new XGridDBText(t_kaihi.FKaihi_Name, "名称", 200));
-            sgrid.Add(new XGridDBText(t_kaihi.FKaihi_SearchUsed, "検索表示", 70, XGridDBCellDisp.Center) { UnboundFetch = ubUsed });
-            sgrid.Add(new XGridDBText(t_kaihi.FKaihi_BankCode, "銀行名", 130) { UnboundFetch = ubBankName });
-            sgrid.Add(new XGridDBText(t_kaihi.FKaihi_BankCodeShiten, "支店名", 130) { UnboundFetch = ubBankNameShiten });
-            sgrid.Add(new XGridDBText(t_kaihi.FKaihi_Biko, "備考", 0.0f));
+            sgrid.Add(new SGridDBText(t_kaihi.FKaihi_KaihiType, "区分", 100) { UnboundFetch = ubKaihiKbn });
+            sgrid.Add(new SGridDBText(t_kaihi.FCD_Kaihi, "コード", 70, SGridDBCellDisp.Right));
+            sgrid.Add(new SGridDBText(t_kaihi.FKaihi_Name, "名称", 200));
+            sgrid.Add(new SGridDBText(t_kaihi.FKaihi_SearchUsed, "検索表示", 70, SGridDBCellDisp.Center) { UnboundFetch = ubUsed });
+            sgrid.Add(new SGridDBText(t_kaihi.FKaihi_BankCode, "銀行名", 130) { UnboundFetch = ubBankName });
+            sgrid.Add(new SGridDBText(t_kaihi.FKaihi_BankCodeShiten, "支店名", 130) { UnboundFetch = ubBankNameShiten });
+            sgrid.Add(new SGridDBText(t_kaihi.FKaihi_Biko, "備考", 0.0f));
 
             sgrid.EndAdd(dvKaihi);
 
@@ -198,7 +198,7 @@ namespace App
         /// <summary>
         /// grid 会費区分の文字列編集
         /// </summary>
-        string ubKaihiKbn(XGridDBColumn col, int row)
+        string ubKaihiKbn(SGridDBColumn col, int row)
         {
             t_kaihi xrow = new t_kaihi(dvKaihi[row]);
             return enumKbn.DTypeKaihi[(int)xrow.Kaihi_KaihiType];
@@ -207,7 +207,7 @@ namespace App
         /// <summary>
         /// grid 検索時表示有無の文字列編集
         /// </summary>
-        string ubUsed(XGridDBColumn col, int row)
+        string ubUsed(SGridDBColumn col, int row)
         {
             t_kaihi xrow = new t_kaihi(dvKaihi[row]);
 
@@ -224,7 +224,7 @@ namespace App
         /// <summary>
         /// grid 銀行名の文字列編集
         /// </summary>
-        string ubBankName(XGridDBColumn col, int row)
+        string ubBankName(SGridDBColumn col, int row)
         {
             t_kaihi xrow = new t_kaihi(dvKaihi[row]);
 
@@ -240,7 +240,7 @@ namespace App
         /// <summary>
         /// grid 銀行支店名の文字列編集
         /// </summary>
-        string ubBankNameShiten(XGridDBColumn col, int row)
+        string ubBankNameShiten(SGridDBColumn col, int row)
         {
             t_kaihi xrow = new t_kaihi(dvKaihi[row]);
 

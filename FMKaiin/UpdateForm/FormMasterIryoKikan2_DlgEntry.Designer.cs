@@ -85,9 +85,8 @@ namespace App
             this.btnKamokuDel = new ComponentSUI.SButton();
             this.iHyoboKamoku = new ComponentSUI.STableComboBox();
             this.iShinryoKamokuChk = new ComponentSUI.SCheckBox();
-            this.grid_Sinryo = new C1.Win.C1TrueDBGrid.C1TrueDBGrid();
+            this.grid_Sinryo = new ComponentSUI.SDataGrid();
             this.secBody.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.grid_Sinryo)).BeginInit();
             this.SuspendLayout();
             // 
             // funckey
@@ -694,23 +693,10 @@ namespace App
             // 
             // grid_Sinryo
             // 
-            this.grid_Sinryo.CaptionHeight = 16;
-            this.grid_Sinryo.GroupByCaption = "列でグループ化するには、ここに列ヘッダをドラッグします。";
-            this.grid_Sinryo.Images.Add(((System.Drawing.Image)(resources.GetObject("grid_Sinryo.Images"))));
             this.grid_Sinryo.Location = new System.Drawing.Point(558, 55);
             this.grid_Sinryo.Name = "grid_Sinryo";
-            this.grid_Sinryo.PreviewInfo.Caption = "印刷プレビューウィンドウ";
-            this.grid_Sinryo.PreviewInfo.Location = new System.Drawing.Point(0, 0);
-            this.grid_Sinryo.PreviewInfo.Size = new System.Drawing.Size(0, 0);
-            this.grid_Sinryo.PreviewInfo.ZoomFactor = 75D;
-            this.grid_Sinryo.PrintInfo.MeasurementDevice = C1.Win.C1TrueDBGrid.PrintInfo.MeasurementDeviceEnum.Screen;
-            this.grid_Sinryo.PrintInfo.MeasurementPrinterName = null;
-            this.grid_Sinryo.PrintInfo.PageSettings = ((System.Drawing.Printing.PageSettings)(resources.GetObject("grid_Sinryo.PrintInfo.PageSettings")));
-            this.grid_Sinryo.PropBag = resources.GetString("grid_Sinryo.PropBag");
-            this.grid_Sinryo.RowHeight = 14;
             this.grid_Sinryo.Size = new System.Drawing.Size(320, 451);
             this.grid_Sinryo.TabIndex = 23;
-            this.grid_Sinryo.UseCompatibleTextRendering = false;
             // 
             // FormMasterIryoKikan2_DlgEntry
             // 
@@ -741,7 +727,6 @@ namespace App
             this.Controls.SetChildIndex(this.oLastUpdateUser, 0);
             this.Controls.SetChildIndex(this.secBody, 0);
             this.secBody.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.grid_Sinryo)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -803,6 +788,6 @@ namespace App
         private ComponentSUI.SButton btnKamokuDel;
         private ComponentSUI.STableComboBox iHyoboKamoku;
         private ComponentSUI.SCheckBox iShinryoKamokuChk;
-        private C1.Win.C1TrueDBGrid.C1TrueDBGrid grid_Sinryo;
+        private ComponentSUI.SDataGrid grid_Sinryo;
     }
 }

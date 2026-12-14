@@ -10,7 +10,7 @@ namespace App
     /// 銀行情報の入力画面。<see cref="FormMasterBank_DlgEntry"/> と同じ内容を、S 系のコントロール（comset の UI）で作ったもの。
     /// </summary>
     /// <remarks>
-    /// Gc 系のコントロール・コードは使っていない。項目と入力欄の受け渡しは <see cref="XControlDB"/>、
+    /// Gc 系のコントロール・コードは使っていない。項目と入力欄の受け渡しは <see cref="SControlDB"/>、
     /// 入力ルールは <see cref="AppSControlRule"/>、口座区分の一覧は <see cref="AppSCombo"/>、
     /// 銀行コードの選択は S 系の画面（<see cref="FormSelectorBankCode2"/>）を使う。
     /// 銀行名・支店名とそのカナは、銀行コード・支店コードから引いて表示するだけの欄（入力できない）。
@@ -38,7 +38,7 @@ namespace App
         /// </summary>
         public eMode Mode { get; set; }
 
-        XControlDB sctl;
+        SControlDB sctl;
 
         /// <summary>
         /// 起動時のレコード状態
@@ -125,13 +125,13 @@ namespace App
             iNameShiten.Enabled = false;
             iNameKanaShiten.Enabled = false;
 
-            sctl = new XControlDB(this, getDataRow);
+            sctl = new SControlDB(this, getDataRow);
 
-            sctl.Add(new XControlDBText(t_bank.FBNK_Code, iBankCode));
-            sctl.Add(new XControlDBText(t_bank.FBNK_CodeShiten, iShitenCode));
-            sctl.Add(new XControlDBCombo(t_bank.FBNK_KozaType, iKozaType));
-            sctl.Add(new XControlDBText(t_bank.FBNK_KozaNo, iKozaNo));
-            sctl.Add(new XControlDBText(t_bank.FBNK_CodeCompany, iCodeCompany));
+            sctl.Add(new SControlDBText(t_bank.FBNK_Code, iBankCode));
+            sctl.Add(new SControlDBText(t_bank.FBNK_CodeShiten, iShitenCode));
+            sctl.Add(new SControlDBCombo(t_bank.FBNK_KozaType, iKozaType));
+            sctl.Add(new SControlDBText(t_bank.FBNK_KozaNo, iKozaNo));
+            sctl.Add(new SControlDBText(t_bank.FBNK_CodeCompany, iCodeCompany));
 
             sctl.EndAdd(AppSControlRule.Rule);
 

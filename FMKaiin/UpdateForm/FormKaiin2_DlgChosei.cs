@@ -10,10 +10,10 @@ namespace App
     /// 会費調整金額入力画面。<see cref="FormKaiin_DlgChosei"/> と同じ内容を、S 系の部品（comset の UI）で作ったもの。
     /// </summary>
     /// <remarks>
-    /// Gc 系・Yc 系のコントロール・コードは使っていない。一覧は <see cref="XGridDB"/> で、セルに入力欄を重ねて、その場で編集する
+    /// Gc 系・Yc 系のコントロール・コードは使っていない。一覧は <see cref="SGridDB"/> で、セルに入力欄を重ねて、その場で編集する
     /// （月分は <see cref="SDateBox"/>、会費は <see cref="STableComboBox"/>、金額は <see cref="SNumberBox"/>、
     /// 支払方法は <see cref="SComboBox"/>、備考は <see cref="STextBox"/>）。
-    /// 入力欄と行の値の受け渡しは <see cref="XControlDB"/>、入力ルールは <see cref="AppSControlRule"/> を使う。
+    /// 入力欄と行の値の受け渡しは <see cref="SControlDB"/>、入力ルールは <see cref="AppSControlRule"/> を使う。
     /// </remarks>
     public partial class FormKaiin2_DlgChosei : FormFrame
     {
@@ -24,8 +24,8 @@ namespace App
 
         DBView dvGrid;
 
-        XGridDB sgrid;
-        XControlDB sctl;
+        SGridDB sgrid;
+        SControlDB sctl;
 
         /// <summary>
         /// コンストラクタ
@@ -108,43 +108,48 @@ namespace App
 
             AppSCombo.SetComboBox(iShiharai, enumKbn.DShiharai, (int)eShiharai.None);
 
-            sgrid = new XGridDB(grid, this);
-            sgrid.Add(new XGridDBText(t_kaiin_chosei.FKCS_DateYM, "月分", 130, XGridDBCellDisp.Center)
+            sgrid = new SGridDB(grid, this);
+            sgrid.Add(new SGridDBText(t_kaiin_chosei.FKCS_DateYM, "月分", 130, SGridDBCellDisp.Center)
             {
                 UnboundFetch = ubYM,
                 InputControl = iDateYM,
+                ClearByDeleteKey = false, // グリッドの上の Delete・BackSpace で、項目を空にしない（C1 版と同じ動き）
                 InputTabIndex = 0,
             });
-            sgrid.Add(new XGridDBText(t_kaiin_chosei.FID_Kaihi, "会費", 200)
+            sgrid.Add(new SGridDBText(t_kaiin_chosei.FID_Kaihi, "会費", 200)
             {
                 UnboundFetch = ubKaihi,
                 InputControl = iKaihi,
+                ClearByDeleteKey = false, // グリッドの上の Delete・BackSpace で、項目を空にしない（C1 版と同じ動き）
                 InputTabIndex = 1,
             });
-            sgrid.Add(new XGridDBCurrency(t_kaiin_chosei.FKCS_Cost, "金額", 120)
+            sgrid.Add(new SGridDBCurrency(t_kaiin_chosei.FKCS_Cost, "金額", 120)
             {
                 InputControl = iCost,
+                ClearByDeleteKey = false, // グリッドの上の Delete・BackSpace で、項目を空にしない（C1 版と同じ動き）
                 InputTabIndex = 2,
             });
-            sgrid.Add(new XGridDBText(t_kaiin_chosei.FKCS_Shiharai, "支払方法", 100, XGridDBCellDisp.Center)
+            sgrid.Add(new SGridDBText(t_kaiin_chosei.FKCS_Shiharai, "支払方法", 100, SGridDBCellDisp.Center)
             {
                 UnboundFetch = ubShiharai,
                 InputControl = iShiharai,
+                ClearByDeleteKey = false, // グリッドの上の Delete・BackSpace で、項目を空にしない（C1 版と同じ動き）
                 InputTabIndex = 3,
             });
-            sgrid.Add(new XGridDBText(t_kaiin_chosei.FKCS_Memo, "備考", 0.0f)
+            sgrid.Add(new SGridDBText(t_kaiin_chosei.FKCS_Memo, "備考", 0.0f)
             {
                 InputControl = iMemo,
+                ClearByDeleteKey = false, // グリッドの上の Delete・BackSpace で、項目を空にしない（C1 版と同じ動き）
                 InputTabIndex = 4,
             });
             sgrid.EndAdd(dvGrid);
 
-            sctl = new XControlDB(this, getDataRow);
-            sctl.Add(new XControlDBDate(t_kaiin_chosei.FKCS_DateYM, iDateYM));
-            sctl.Add(new XControlDBCombo(t_kaiin_chosei.FID_Kaihi, iKaihi));
-            sctl.Add(new XControlDBCombo(t_kaiin_chosei.FKCS_Shiharai, iShiharai));
-            sctl.Add(new XControlDBNumber(t_kaiin_chosei.FKCS_Cost, iCost));
-            sctl.Add(new XControlDBText(t_kaiin_chosei.FKCS_Memo, iMemo));
+            sctl = new SControlDB(this, getDataRow);
+            sctl.Add(new SControlDBDate(t_kaiin_chosei.FKCS_DateYM, iDateYM));
+            sctl.Add(new SControlDBCombo(t_kaiin_chosei.FID_Kaihi, iKaihi));
+            sctl.Add(new SControlDBCombo(t_kaiin_chosei.FKCS_Shiharai, iShiharai));
+            sctl.Add(new SControlDBNumber(t_kaiin_chosei.FKCS_Cost, iCost));
+            sctl.Add(new SControlDBText(t_kaiin_chosei.FKCS_Memo, iMemo));
             sctl.EndAdd(AppSControlRule.Rule);
 
             rowFetch();
@@ -157,7 +162,7 @@ namespace App
             base.FormFrame_Shown(sender, e);
         }
 
-        private void grid_RowColChange(object sender, C1.Win.C1TrueDBGrid.RowColChangeEventArgs e)
+        private void grid_RowColChange(object sender, SDataGridRowColChangeEventArgs e)
         {
             rowFetch();
         }
@@ -165,7 +170,7 @@ namespace App
         /// <summary>
         /// 月分
         /// </summary>
-        string ubYM(XGridDBColumn col, int row)
+        string ubYM(SGridDBColumn col, int row)
         {
             t_kaiin_chosei xrow = new t_kaiin_chosei(dvGrid[row]);
 
@@ -180,7 +185,7 @@ namespace App
         /// <summary>
         /// 支払方法
         /// </summary>
-        string ubShiharai(XGridDBColumn col, int row)
+        string ubShiharai(SGridDBColumn col, int row)
         {
             t_kaiin_chosei xrow = new t_kaiin_chosei(dvGrid[row]);
             return enumKbn.DShiharai[(int)xrow.KCS_Shiharai];
@@ -189,7 +194,7 @@ namespace App
         /// <summary>
         /// 会費
         /// </summary>
-        string ubKaihi(XGridDBColumn col, int row)
+        string ubKaihi(SGridDBColumn col, int row)
         {
             t_kaiin_chosei xrow = new t_kaiin_chosei(dvGrid[row]);
             Kaihi ka = AppGlobal.Kaihis.Get(xrow.ID_Kaihi);

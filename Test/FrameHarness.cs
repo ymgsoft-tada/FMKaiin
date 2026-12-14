@@ -38,7 +38,7 @@ internal static class FrameHarness
         public readonly FunctionKeyBar Bar = new FunctionKeyBar();
 
         public readonly DataTable Rows = new DataTable();
-        public XControlDB Db;
+        public SControlDB Db;
         public int Saved;
         public string ValueAtSave = string.Empty;
 
@@ -101,12 +101,12 @@ internal static class FrameHarness
 
         protected override void FormFrame_Shown(object sender, EventArgs e)
         {
-            Db = new XControlDB(this, delegate { return Rows.Rows[0]; });
-            Db.Add(new XControlDBText("Name", Text1));
-            Db.Add(new XControlDBDate("Birth", Date));
-            Db.Add(new XControlDBCombo("BankId", Bank));
-            Db.Add(new XControlDBCombo("Seireki", Kind));
-            Db.Add(new XControlDBNumber("Cost", Cost));
+            Db = new SControlDB(this, delegate { return Rows.Rows[0]; });
+            Db.Add(new SControlDBText("Name", Text1));
+            Db.Add(new SControlDBDate("Birth", Date));
+            Db.Add(new SControlDBCombo("BankId", Bank));
+            Db.Add(new SControlDBCombo("Seireki", Kind));
+            Db.Add(new SControlDBNumber("Cost", Cost));
             Db.EndAdd();
             Db.FetchAll();
 
@@ -227,7 +227,7 @@ internal static class FrameHarness
             form.Keys_.Exec(Keys.F11);
             Check("function key: table combo is committed before the handler", form.Saved + "/" + form.ValueAtSave + "/" + Active(form), "2/1980-03-05/30/STableComboBox");
 
-            // XControlDB.Update()（保存の処理が呼ぶ）で、フォーカスがある入力欄の値が行に書き戻される
+            // SControlDB.Update()（保存の処理が呼ぶ）で、フォーカスがある入力欄の値が行に書き戻される
             form.Db.Update();
             Check("Update() writes the active control", form.Rows.Rows[0]["BankId"], 30);
 
