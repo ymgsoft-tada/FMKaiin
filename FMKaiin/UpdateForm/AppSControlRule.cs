@@ -41,6 +41,9 @@ namespace App
         /// <summary>検索用などの日付入力フィールド用</summary>
         public const string RuleDate = "Date";
 
+        /// <summary>検索欄（文字を入れて絞り込む欄）用。日本語入力はひらがな、文字数・文字の種類の制限なし</summary>
+        public const string RuleSearch = "Search"; //¶ 2026/12/14 CC 追加
+
         public const int Code6 = 6;
 
         private static XControlDBRule _rule;
@@ -142,6 +145,9 @@ namespace App
 
             // 検索用などの日付入力フィールド
             rule.Add(XControlRule.Date(), RuleDate);
+
+            //¶ 2026/12/14 CC 検索欄（最大文字数 0 は制限なし）
+            rule.Add(XControlRule.Text(0), RuleSearch);
 
             // ---- t_basic ----
             rule.Add(XControlRule.Ruby(40, 80), t_basic.FBAS_Name);

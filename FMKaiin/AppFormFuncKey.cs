@@ -1845,6 +1845,10 @@ namespace App
 		public readonly static FuncKeyDefine[]	Functions =
 		{
 			new FuncKeyDefine(
+					Keys.F7,	
+					"CSV出力",	
+					""),
+			new FuncKeyDefine(
 					Keys.F9,	
 					"印刷プレビュー",	
 					""),
@@ -1855,13 +1859,17 @@ namespace App
 		};
 
 		/// <summary>
+		/// CSV出力
+		/// </summary>
+		public readonly static FuncKeyDefine ExportCSV = Functions[0];
+		/// <summary>
 		/// 印刷プレビュー
 		/// </summary>
-		public readonly static FuncKeyDefine Preview = Functions[0];
+		public readonly static FuncKeyDefine Preview = Functions[1];
 		/// <summary>
 		/// 閉じる
 		/// </summary>
-		public readonly static FuncKeyDefine Close = Functions[1];
+		public readonly static FuncKeyDefine Close = Functions[2];
 	}
 	#endregion
 

@@ -31,6 +31,53 @@ namespace App
 		}
 
 		/// <summary>
+		/// 用紙の種類
+		/// </summary>
+		public enum ePaper
+		{
+			/// <summary>12面（アスクル 399-8546。A4 縦、2列×6段、1枚 86.4×42.3mm）</summary>
+			Label12,
+			/// <summary>20面 余白なし（PLUS ME-511T。A4 横、4列×5段、1枚 74.25×42mm）</summary>
+			Label20A,
+			/// <summary>20面（PLUS ME-508T。A4 横、4列×5段、1枚 69.3×38mm）</summary>
+			Label20B,
+		}
+
+		/// <summary>
+		/// 用紙ごとの定義
+		/// </summary>
+		public class Paper
+		{
+			/// <summary>用紙の種類</summary>
+			public ePaper Type;
+			/// <summary>画面に表示する名称</summary>
+			public string Name;
+			/// <summary>レポートのファイル名</summary>
+			public string FileName;
+			/// <summary>1ページの段数</summary>
+			public int MaxLine;
+			/// <summary>1段の列数</summary>
+			public int MaxCol;
+		}
+
+		//¶ 2026/12/14 CC 用紙の定義。並びは ePaper の順。20面は A4 を横向きに使う（縦向きではラベルの幅が 42mm／38mm になり、住所が入らない）
+		//¶ 2026/12/14 CC 20面のレポートは、12面と同じレポート名・欄名で、列の番号（末尾の 0～3）だけが増える
+		public static readonly Paper[] Papers =
+		{
+			new Paper() { Type = ePaper.Label12,  Name = "12面（アスクル 399-8546）",       FileName = ReportProp.CRepAtenaLabelFilename, MaxLine = 6, MaxCol = 2 },
+			new Paper() { Type = ePaper.Label20A, Name = "20面 余白なし（PLUS ME-511T）", FileName = "AtenaLabel20A.flxr",              MaxLine = 5, MaxCol = 4 },
+			new Paper() { Type = ePaper.Label20B, Name = "20面（PLUS ME-508T）",          FileName = "AtenaLabel20B.flxr",              MaxLine = 5, MaxCol = 4 },
+		};
+
+		/// <summary>
+		/// 用紙の定義を取得する
+		/// </summary>
+		public static Paper GetPaper(ePaper type)
+		{
+			return Papers.First(x => x.Type == type);
+		}
+
+		/// <summary>
 		/// 宛名ラベルの出力条件
 		/// </summary>
 		public class Joken
@@ -45,28 +92,40 @@ namespace App
 			public int? KaiinKbn = null;
 			/// <summary>出力する在籍区分</summary>
 			public List<int> Zaiseki = new List<int>();
+			/// <summary>出力する会員区分。null はすべて（区分が未登録の会員も含む）</summary>
+			public List<int> KaiinKbns = null;
+			/// <summary>true:文書送付先にかかわらず、所属医療機関の住所で出す（所属医療機関が無い会員は自宅）</summary>
+			public bool AllShisetsu = false;
 			/// <summary>出力する参加医会（会費属性）</summary>
 			public List<int> Zokusei = new List<int>();
+			/// <summary>true:出力する参加医会のすべてに所属する会員だけ false:いずれかに所属する会員</summary>
+			public bool IkaiAll = false;
+			/// <summary>この参加医会（会費属性）に所属する会員は出さない</summary>
+			public List<int> ZokuseiExcept = new List<int>();
 			/// <summary>医療機関コード（開始）。null は指定なし</summary>
 			public int? IryoCdFrom = null;
 			/// <summary>医療機関コード（終了）。null は指定なし</summary>
 			public int? IryoCdTo = null;
 			/// <summary>退会した医療機関を除く</summary>
 			public bool ExceptTaikai = true;
-			/// <summary>印字開始位置の行（1～6）</summary>
+			/// <summary>用紙の種類</summary>
+			public ePaper Paper = ePaper.Label12;
+			/// <summary>印字開始位置の行（1～用紙の段数）</summary>
 			public int StartRow = 1;
-			/// <summary>印字開始位置の列（1～2）</summary>
+			/// <summary>印字開始位置の列（1～用紙の列数）</summary>
 			public int StartCol = 1;
 			/// <summary>繰返し枚数（1～）</summary>
 			public int Copies = 1;
 		}
 
+		//¶ 2026/12/14 CC レポートのファイルは、用紙で変わる（CreateView で決まる）
 		private string ReportFile = $"{AppConst.ReportFolder}{ReportProp.CRepAtenaLabelFilename}";
 		private DBView outView;
 
 		//¶ 2026/11/28 CC 1ページの段数と列数。Detail セクション1つがラベル1段（左右2枚）
-		private const int MAX_LINE = 6;
-		private const int MAX_COL = 2;
+		//¶ 2026/12/14 CC 用紙で変わるので、定数をやめた（CreateView で決まる。初期値は12面）
+		private int MAX_LINE = 6;
+		private int MAX_COL = 2;
 
 		//¶ 2026/11/28 CC 出力用テーブルの列名。末尾に列番号（0:左 1:右）を付けて使う
 		private const string F_Post = "Post";
@@ -102,10 +161,78 @@ namespace App
 		}
 
 		/// <summary>
+		/// 宛先1件分の内容。対象一覧の1行、ラベル1枚、CSV の1行に当たる
+		/// </summary>
+		public class Row
+		{
+			/// <summary>行を見分けるキー（会員または医療機関と、参加医会の組）。出力チェックの状態を覚えるのに使う</summary>
+			public string Key = "";
+			/// <summary>同じ会員（医療機関）の行で同じになるキー。重複を数えるのに使う</summary>
+			public string OwnerKey = "";
+			/// <summary>true:医療機関あて false:会員あて</summary>
+			public bool IsIryoKikan = false;
+			/// <summary>参加医会の名称（宛先が参加医会のときだけ）</summary>
+			public string IkaiName = "";
+			/// <summary>会員コード（6桁）</summary>
+			public string KaiinCode = "";
+			/// <summary>会員名（敬称なし）</summary>
+			public string KaiinName = "";
+			/// <summary>会員区分の名称</summary>
+			public string KaiinKbn = "";
+			/// <summary>会員情報の文書送付先（施設／自宅）</summary>
+			public string Sofusaki = "";
+			/// <summary>所属医療機関のコード（5桁）。医療機関あてのときは、その医療機関</summary>
+			public string IryoCode = "";
+			/// <summary>所属医療機関の通称。医療機関あてのときは、その医療機関</summary>
+			public string IryoName = "";
+			/// <summary>ラベルに使った住所（施設／自宅）</summary>
+			public string Dest = "";
+			/// <summary>郵便番号</summary>
+			public string Post = "";
+			/// <summary>住所1</summary>
+			public string AddA = "";
+			/// <summary>住所2</summary>
+			public string AddB = "";
+			/// <summary>ラベルに印字する医療機関名（通称）。自宅あては空</summary>
+			public string Shisetsu = "";
+			/// <summary>宛名（会員名）。医療機関あては空</summary>
+			public string Atena = "";
+			/// <summary>敬称（様／御中）</summary>
+			public string Keisho = "";
+			/// <summary>同じ会員（医療機関）の行の中での番号（1～）。画面が一覧を作るときに入れる。0 は未設定</summary>
+			public int DupNo = 0;
+			/// <summary>同じ会員（医療機関）の行の数。画面が一覧を作るときに入れる。0 は未設定</summary>
+			public int DupCount = 0;
+		}
+
+		//¶ 2026/12/11 CC 一覧・CSV・ラベルで同じ文字を使う
+		public const string DestShisetsu = "施設";
+		public const string DestJitaku = "自宅";
+		private const string KeishoKaiin = "様";
+		private const string KeishoIryo = "御中";
+
+		/// <summary>
 		/// コンストラクタ
 		/// </summary>
 		public ReportFlexAtenaLabel()
 		{
+		}
+
+		/// <summary>
+		/// 出力条件に合う宛先を取得する
+		/// </summary>
+		/// <param name="joken">出力条件</param>
+		public List<Row> GetRows(Joken joken)
+		{
+			switch (joken.Dest)
+			{
+				case eDest.IryoKikan:
+					return getIryoKikan(joken);
+				case eDest.Ikai:
+					return getKaiin(joken, true);
+				default:
+					return getKaiin(joken, false);
+			}
 		}
 
 		/// <summary>
@@ -115,19 +242,24 @@ namespace App
 		/// <returns>宛先の件数（繰返し・空きラベルを含まない）</returns>
 		public int CreateView(Joken joken)
 		{
-			List<LabelData> labels;
-			switch (joken.Dest)
-			{
-				case eDest.IryoKikan:
-					labels = getIryoKikan(joken);
-					break;
-				case eDest.Ikai:
-					labels = getKaiin(joken, true);
-					break;
-				default:
-					labels = getKaiin(joken, false);
-					break;
-			}
+			return CreateView(joken, GetRows(joken));
+		}
+
+		/// <summary>
+		/// 指定した宛先から印刷用のビューを作成する
+		/// </summary>
+		/// <param name="joken">出力条件（印字開始位置と繰返し枚数を使う）</param>
+		/// <param name="rows">印字する宛先。この並びで印字する</param>
+		/// <returns>宛先の件数（繰返し・空きラベルを含まない）</returns>
+		public int CreateView(Joken joken, List<Row> rows)
+		{
+			List<LabelData> labels = rows.Select(x => toLabel(x)).ToList();
+
+			//¶ 2026/12/14 CC 用紙に合わせて、レポートのファイルと面付けを決める
+			Paper paper = GetPaper(joken.Paper);
+			ReportFile = $"{AppConst.ReportFolder}{paper.FileName}";
+			MAX_LINE = paper.MaxLine;
+			MAX_COL = paper.MaxCol;
 
 			// 出力用テーブルの作成
 			DataTable dt = new DataTable();
@@ -184,21 +316,95 @@ namespace App
 		}
 
 		/// <summary>
+		/// 印字するページ数を取得する（印字開始位置より前の空きラベルと、繰返し枚数を含めて数える）
+		/// </summary>
+		/// <param name="joken">出力条件（印字開始位置と繰返し枚数を使う）</param>
+		/// <param name="count">宛先の件数</param>
+		public static int GetPageCount(Joken joken, int count)
+		{
+			if (count <= 0)
+			{
+				return 0;
+			}
+			Paper paper = GetPaper(joken.Paper);
+			int perPage = paper.MaxLine * paper.MaxCol;
+			int skip = (joken.StartRow - 1) * paper.MaxCol + (joken.StartCol - 1);
+			return (skip + count * joken.Copies + perPage - 1) / perPage;
+		}
+
+		/// <summary>
+		/// 宛先1件を、ラベル1枚分の印字内容にする
+		/// </summary>
+		LabelData toLabel(Row row)
+		{
+			LabelData label = new LabelData();
+			label.Post = row.Post;
+			label.AddA = row.AddA;
+			label.AddB = row.AddB;
+			if (row.IsIryoKikan == true)
+			{
+				//¶ 2026/12/11 CC 通称が未登録の医療機関は、名称の行を空のままにする（「御中」だけを印字しない）
+				label.Shisetsu = (row.Shisetsu.Length > 0) ? $"{row.Shisetsu} {row.Keisho}" : "";
+				//¶ 2026/11/28 CC 現行の帳票に合わせ、医療機関コードは会員の氏名の行（名称の次の行）に印字する
+				label.Name = row.IryoCode;
+			}
+			else
+			{
+				label.Shisetsu = row.Shisetsu;
+				label.Name = $"{row.Atena} {row.Keisho}";
+				label.Code = row.KaiinCode;
+			}
+			return label;
+		}
+
+		/// <summary>
+		/// 会員ごとの、所属している参加医会（会費属性）を取得する
+		/// </summary>
+		/// <returns>会員ID → 会費属性の集まり。参加医会が1つも無い会員は含まない</returns>
+		Dictionary<int, HashSet<int>> getIkaiOfKaiin()
+		{
+			string tkk = TableProp.t_kaiin_kaihi;
+			string th = TableProp.t_kaihi;
+
+			string sql = $"SELECT {tkk}.{t_kaiin_kaihi.FID_Kaiin}, {th}.{t_kaihi.FKaihi_Zokusei} " +
+						 $"FROM {tkk} " +
+						 $"INNER JOIN {th} ON {tkk}.{t_kaiin_kaihi.FID_Kaihi} = {th}.{t_kaihi.FID_Kaihi} " +
+						 $"WHERE ({tkk}.{t_kaiin_kaihi.FKaihiTypeIkai} = {(int)eTypeIkai.Etc})";
+
+			Dictionary<int, HashSet<int>> dic = new Dictionary<int, HashSet<int>>();
+			DataTable dt = AppGlobal.DB.FillQuery(sql);
+			foreach (DataRow row in dt.Rows)
+			{
+				int id = Cast.Int(row[t_kaiin_kaihi.FID_Kaiin]);
+				if (dic.ContainsKey(id) == false)
+				{
+					dic.Add(id, new HashSet<int>());
+				}
+				dic[id].Add(Cast.Int(row[t_kaihi.FKaihi_Zokusei]));
+			}
+			return dic;
+		}
+
+		/// <summary>
 		/// 会員の宛先を取得する
 		/// </summary>
 		/// <param name="joken">出力条件</param>
 		/// <param name="byIkai">true:参加医会ごとに1枚 false:1人1枚</param>
-		List<LabelData> getKaiin(Joken joken, bool byIkai)
+		List<Row> getKaiin(Joken joken, bool byIkai)
 		{
-			List<LabelData> labels = new List<LabelData>();
+			List<Row> rows = new List<Row>();
 			//¶ 2026/11/28 CC 在籍区分・参加医会のチェックが1つも無いときは対象なし（IN () は SQL エラーになる）
 			if (joken.Zaiseki.Count == 0)
 			{
-				return labels;
+				return rows;
 			}
 			if (byIkai == true && joken.Zokusei.Count == 0)
 			{
-				return labels;
+				return rows;
+			}
+			if (joken.KaiinKbns != null && joken.KaiinKbns.Count == 0)
+			{
+				return rows;
 			}
 
 			string tk = TableProp.t_kaiin;
@@ -207,15 +413,18 @@ namespace App
 			string th = TableProp.t_kaihi;
 
 			//¶ 2026/11/28 CC 複数テーブルに同名の列（ID_Kaiin 等）があるため「*」は使わず、必要な列だけを明示する
+			//¶ 2026/12/11 CC 医療機関の名称は、正式名ではなく通称を使う（正式名は長いため。2026/12/10 の打合せ）
 			string sql = $"SELECT " +
 						 $"{tk}.{t_kaiin.FID_Kaiin}, " +
 						 $"{tk}.{t_kaiin.FCD_Kaiin}, " +
 						 $"{tk}.{t_kaiin.FKaiin_Name}, " +
+						 $"{tk}.{t_kaiin.FKaiin_TypeKaiin}, " +
 						 $"{tk}.{t_kaiin.FKaiin_Post}, " +
 						 $"{tk}.{t_kaiin.FKaiin_Addr1}, " +
 						 $"{tk}.{t_kaiin.FKaiin_Addr2}, " +
 						 $"{tk}.{t_kaiin.FKaiin_BunshoSofusaki}, " +
-						 $"{ti}.{t_iryokikan.FIRK_Name}, " +
+						 $"{ti}.{t_iryokikan.FIRK_Code}, " +
+						 $"{ti}.{t_iryokikan.FIRK_Tsusho}, " +
 						 $"{ti}.{t_iryokikan.FIRK_Post}, " +
 						 $"{ti}.{t_iryokikan.FIRK_Addr1}, " +
 						 $"{ti}.{t_iryokikan.FIRK_Addr2} ";
@@ -246,6 +455,10 @@ namespace App
 			{
 				sql += $"AND ({tk}.{t_kaiin.FKaiin_TypeKaiin} = {joken.KaiinKbn.Value}) ";
 			}
+			if (joken.KaiinKbns != null)
+			{
+				sql += $"AND ({tk}.{t_kaiin.FKaiin_TypeKaiin} IN ({string.Join(",", joken.KaiinKbns)})) ";
+			}
 			if (byIkai == true)
 			{
 				//¶ 2026/11/28 CC 参加医会（医会区分:その他）の行だけを対象にし、チェックのある会費属性で絞る
@@ -258,57 +471,108 @@ namespace App
 				sql += $"ORDER BY {tk}.{t_kaiin.FCD_Kaiin}";
 			}
 
+			//¶ 2026/12/11 CC 「すべてに所属」と「この医会の会員を除く」は、会員ごとの参加医会を別に読んで判定する
+			bool checkAll = (byIkai == true && joken.IkaiAll == true);
+			bool checkExcept = (joken.ZokuseiExcept.Count > 0);
+			Dictionary<int, HashSet<int>> dicIkai = null;
+			if (checkAll == true || checkExcept == true)
+			{
+				dicIkai = getIkaiOfKaiin();
+			}
+
 			DataTable dt = AppGlobal.DB.FillQuery(sql);
 			HashSet<string> keys = new HashSet<string>();
 			foreach (DataRow row in dt.Rows)
 			{
-				if (byIkai == true)
+				int id = Cast.Int(row[t_kaiin.FID_Kaiin]);
+				int zokusei = (byIkai == true) ? Cast.Int(row[t_kaihi.FKaihi_Zokusei]) : 0;
+
+				if (dicIkai != null)
 				{
-					//¶ 2026/11/28 CC 同じ会費属性の会費を複数持つ会員は、その医会で1枚にまとめる
-					string key = $"{Cast.String(row[t_kaihi.FKaihi_Zokusei])}_{Cast.String(row[t_kaiin.FID_Kaiin])}";
-					if (keys.Add(key) == false)
+					HashSet<int> own = null;
+					dicIkai.TryGetValue(id, out own);
+					if (checkExcept == true && own != null && joken.ZokuseiExcept.Any(x => own.Contains(x)) == true)
+					{
+						continue;
+					}
+					if (checkAll == true && (own == null || joken.Zokusei.All(x => own.Contains(x)) == false))
 					{
 						continue;
 					}
 				}
 
-				LabelData label = new LabelData();
-				string irkName = Cast.String(row[t_iryokikan.FIRK_Name]);
+				Row r = new Row();
+				r.OwnerKey = $"K{id}";
+				r.Key = (byIkai == true) ? $"K{id}_{zokusei}" : $"K{id}";
+				if (byIkai == true)
+				{
+					//¶ 2026/11/28 CC 同じ会費属性の会費を複数持つ会員は、その医会で1枚にまとめる
+					if (keys.Add(r.Key) == false)
+					{
+						continue;
+					}
+					string ikaiName;
+					if (enumKbn.DKaihiZokusei.TryGetValue(zokusei, out ikaiName) == true)
+					{
+						r.IkaiName = ikaiName;
+					}
+				}
+
+				r.KaiinCode = Cast.String(row[t_kaiin.FCD_Kaiin]).PadLeft(6, '0');
+				r.KaiinName = Cast.String(row[t_kaiin.FKaiin_Name]);
+				string kbnName;
+				if (enumKbn.DTypeKaiin.TryGetValue(Cast.Int(row[t_kaiin.FKaiin_TypeKaiin]), out kbnName) == true)
+				{
+					r.KaiinKbn = kbnName;
+				}
+
+				//¶ 2026/12/11 CC 所属医療機関の有無は、医療機関の行が結合できたかどうかで見る（通称は未登録のことがある）
+				bool hasIrk = (row[t_iryokikan.FIRK_Code] != DBNull.Value);
+				if (hasIrk == true)
+				{
+					r.IryoCode = Cast.String(row[t_iryokikan.FIRK_Code]).PadLeft(5, '0');
+					r.IryoName = Cast.String(row[t_iryokikan.FIRK_Tsusho]);
+				}
+
 				//¶ 2026/11/28 CC 文書送付先が施設(true)なら所属医療機関の住所、自宅(false)なら会員の住所。
 				//¶ 2026/11/28 CC 施設でも所属医療機関が無いときは会員の住所にする
+				//¶ 2026/12/11 CC 「全て医療機関宛て」のときは、文書送付先にかかわらず所属医療機関の住所にする（会員情報は書き換えない）
 				bool shisetsu = (row[t_kaiin.FKaiin_BunshoSofusaki] is bool) && ((bool)row[t_kaiin.FKaiin_BunshoSofusaki] == true);
-				if (shisetsu == true && irkName.Length > 0)
+				r.Sofusaki = (shisetsu == true) ? DestShisetsu : DestJitaku;
+				if (hasIrk == true && (shisetsu == true || joken.AllShisetsu == true))
 				{
-					label.Post = Cast.String(row[t_iryokikan.FIRK_Post]);
-					label.AddA = Cast.String(row[t_iryokikan.FIRK_Addr1]);
-					label.AddB = Cast.String(row[t_iryokikan.FIRK_Addr2]);
-					label.Shisetsu = irkName;
+					r.Dest = DestShisetsu;
+					r.Post = Cast.String(row[t_iryokikan.FIRK_Post]);
+					r.AddA = Cast.String(row[t_iryokikan.FIRK_Addr1]);
+					r.AddB = Cast.String(row[t_iryokikan.FIRK_Addr2]);
+					r.Shisetsu = r.IryoName;
 				}
 				else
 				{
-					label.Post = Cast.String(row[t_kaiin.FKaiin_Post]);
-					label.AddA = Cast.String(row[t_kaiin.FKaiin_Addr1]);
-					label.AddB = Cast.String(row[t_kaiin.FKaiin_Addr2]);
+					r.Dest = DestJitaku;
+					r.Post = Cast.String(row[t_kaiin.FKaiin_Post]);
+					r.AddA = Cast.String(row[t_kaiin.FKaiin_Addr1]);
+					r.AddB = Cast.String(row[t_kaiin.FKaiin_Addr2]);
 				}
-				label.Name = $"{Cast.String(row[t_kaiin.FKaiin_Name])} 様";
-				label.Code = Cast.String(row[t_kaiin.FCD_Kaiin]).PadLeft(6, '0');
-				labels.Add(label);
+				r.Atena = r.KaiinName;
+				r.Keisho = KeishoKaiin;
+				rows.Add(r);
 			}
-			return labels;
+			return rows;
 		}
 
 		/// <summary>
 		/// 医療機関の宛先を取得する
 		/// </summary>
 		/// <param name="joken">出力条件</param>
-		List<LabelData> getIryoKikan(Joken joken)
+		List<Row> getIryoKikan(Joken joken)
 		{
-			List<LabelData> labels = new List<LabelData>();
+			List<Row> rows = new List<Row>();
 			string ti = TableProp.t_iryokikan;
 
 			string sql = $"SELECT " +
 						 $"{ti}.{t_iryokikan.FIRK_Code}, " +
-						 $"{ti}.{t_iryokikan.FIRK_Name}, " +
+						 $"{ti}.{t_iryokikan.FIRK_Tsusho}, " +
 						 $"{ti}.{t_iryokikan.FIRK_Post}, " +
 						 $"{ti}.{t_iryokikan.FIRK_Addr1}, " +
 						 $"{ti}.{t_iryokikan.FIRK_Addr2}, " +
@@ -337,16 +601,21 @@ namespace App
 					}
 				}
 
-				LabelData label = new LabelData();
-				label.Post = Cast.String(row[t_iryokikan.FIRK_Post]);
-				label.AddA = Cast.String(row[t_iryokikan.FIRK_Addr1]);
-				label.AddB = Cast.String(row[t_iryokikan.FIRK_Addr2]);
-				label.Shisetsu = $"{Cast.String(row[t_iryokikan.FIRK_Name])} 御中";
-				//¶ 2026/11/28 CC 現行の帳票に合わせ、医療機関コードは会員の氏名の行（名称の次の行）に印字する
-				label.Name = Cast.String(row[t_iryokikan.FIRK_Code]).PadLeft(5, '0');
-				labels.Add(label);
+				Row r = new Row();
+				r.IsIryoKikan = true;
+				r.IryoCode = Cast.String(row[t_iryokikan.FIRK_Code]).PadLeft(5, '0');
+				r.IryoName = Cast.String(row[t_iryokikan.FIRK_Tsusho]);
+				r.Key = $"I{r.IryoCode}";
+				r.OwnerKey = r.Key;
+				r.Dest = DestShisetsu;
+				r.Post = Cast.String(row[t_iryokikan.FIRK_Post]);
+				r.AddA = Cast.String(row[t_iryokikan.FIRK_Addr1]);
+				r.AddB = Cast.String(row[t_iryokikan.FIRK_Addr2]);
+				r.Shisetsu = r.IryoName;
+				r.Keisho = KeishoIryo;
+				rows.Add(r);
 			}
-			return labels;
+			return rows;
 		}
 
 		/// <summary>

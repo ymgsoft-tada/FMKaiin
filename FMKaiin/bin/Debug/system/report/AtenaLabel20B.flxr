@@ -1,0 +1,538 @@
+<?xml version="1.0"?>
+<Reports>
+  <FormatVersion>1.0 1.0.0.0</FormatVersion>
+  <Report ref="1">
+    <Name>AtenaLabel</Name>
+    <DataSourceName>Main</DataSourceName>
+    <ReportInfo>
+      <Author>CC</Author>
+    </ReportInfo>
+    <Layout>
+      <Width>15716</Width>
+      <Margin>561</Margin>
+      <MarginTop>567</MarginTop>
+      <MarginRight>561</MarginRight>
+      <MarginBottom>567</MarginBottom>
+      <Orientation>Landscape</Orientation>
+      <PaperSize>A4</PaperSize>
+    </Layout>
+    <DataSources>
+      <DataSource>
+        <Name>Main</Name>
+      </DataSource>
+    </DataSources>
+    <Sections>
+      <Section>
+        <Name>Detail</Name>
+        <SubSections>
+          <SubSection>
+            <Height>2154</Height>
+          </SubSection>
+        </SubSections>
+        <Type>Detail</Type>
+      </Section>
+      <Section>
+        <Name>Header</Name>
+        <SubSections>
+          <SubSection />
+        </SubSections>
+        <Type>Header</Type>
+      </Section>
+      <Section>
+        <Name>Footer</Name>
+        <SubSections>
+          <SubSection />
+        </SubSections>
+        <Type>Footer</Type>
+      </Section>
+      <Section>
+        <Name>PageHeader</Name>
+        <SubSections>
+          <SubSection />
+        </SubSections>
+        <Type>PageHeader</Type>
+      </Section>
+      <Section>
+        <Name>PageFooter</Name>
+        <SubSections>
+          <SubSection />
+        </SubSections>
+        <Type>PageFooter</Type>
+      </Section>
+    </Sections>
+    <Fields>
+      <TextField>
+        <Name>FldPost0</Name>
+        <Section>Detail</Section>
+        <Left>145</Left>
+        <Top>93</Top>
+        <Width>3640</Width>
+        <Height>227</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>10.5</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">251-0000</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>FldAddA0</Name>
+        <Section>Detail</Section>
+        <Left>145</Left>
+        <Top>320</Top>
+        <Width>3640</Width>
+        <Height>227</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <TextFitMode>AutoFontSize</TextFitMode>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>10.5</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">住所１</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>FldAddB0</Name>
+        <Section>Detail</Section>
+        <Left>145</Left>
+        <Top>546</Top>
+        <Width>3640</Width>
+        <Height>227</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <TextFitMode>AutoFontSize</TextFitMode>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>10.5</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">住所２</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>FldShisetsu0</Name>
+        <Section>Detail</Section>
+        <Left>145</Left>
+        <Top>1000</Top>
+        <Width>3640</Width>
+        <Height>227</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <TextFitMode>AutoFontSize</TextFitMode>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>10.5</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">医療機関名</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>FldName0</Name>
+        <Section>Detail</Section>
+        <Left>145</Left>
+        <Top>1340</Top>
+        <Width>3640</Width>
+        <Height>227</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <TextFitMode>AutoFontSize</TextFitMode>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>10.5</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">氏名 様</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>FldCode0</Name>
+        <Section>Detail</Section>
+        <Left>145</Left>
+        <Top>1680</Top>
+        <Width>3640</Width>
+        <Height>227</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>10.5</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">000000</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>FldPost1</Name>
+        <Section>Detail</Section>
+        <Left>4074</Left>
+        <Top>93</Top>
+        <Width>3640</Width>
+        <Height>227</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>10.5</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">251-0000</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>FldAddA1</Name>
+        <Section>Detail</Section>
+        <Left>4074</Left>
+        <Top>320</Top>
+        <Width>3640</Width>
+        <Height>227</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <TextFitMode>AutoFontSize</TextFitMode>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>10.5</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">住所１</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>FldAddB1</Name>
+        <Section>Detail</Section>
+        <Left>4074</Left>
+        <Top>546</Top>
+        <Width>3640</Width>
+        <Height>227</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <TextFitMode>AutoFontSize</TextFitMode>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>10.5</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">住所２</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>FldShisetsu1</Name>
+        <Section>Detail</Section>
+        <Left>4074</Left>
+        <Top>1000</Top>
+        <Width>3640</Width>
+        <Height>227</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <TextFitMode>AutoFontSize</TextFitMode>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>10.5</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">医療機関名</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>FldName1</Name>
+        <Section>Detail</Section>
+        <Left>4074</Left>
+        <Top>1340</Top>
+        <Width>3640</Width>
+        <Height>227</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <TextFitMode>AutoFontSize</TextFitMode>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>10.5</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">氏名 様</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>FldCode1</Name>
+        <Section>Detail</Section>
+        <Left>4074</Left>
+        <Top>1680</Top>
+        <Width>3640</Width>
+        <Height>227</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>10.5</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">000000</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>FldPost2</Name>
+        <Section>Detail</Section>
+        <Left>8003</Left>
+        <Top>93</Top>
+        <Width>3640</Width>
+        <Height>227</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>10.5</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">251-0000</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>FldAddA2</Name>
+        <Section>Detail</Section>
+        <Left>8003</Left>
+        <Top>320</Top>
+        <Width>3640</Width>
+        <Height>227</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <TextFitMode>AutoFontSize</TextFitMode>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>10.5</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">住所１</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>FldAddB2</Name>
+        <Section>Detail</Section>
+        <Left>8003</Left>
+        <Top>546</Top>
+        <Width>3640</Width>
+        <Height>227</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <TextFitMode>AutoFontSize</TextFitMode>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>10.5</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">住所２</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>FldShisetsu2</Name>
+        <Section>Detail</Section>
+        <Left>8003</Left>
+        <Top>1000</Top>
+        <Width>3640</Width>
+        <Height>227</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <TextFitMode>AutoFontSize</TextFitMode>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>10.5</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">医療機関名</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>FldName2</Name>
+        <Section>Detail</Section>
+        <Left>8003</Left>
+        <Top>1340</Top>
+        <Width>3640</Width>
+        <Height>227</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <TextFitMode>AutoFontSize</TextFitMode>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>10.5</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">氏名 様</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>FldCode2</Name>
+        <Section>Detail</Section>
+        <Left>8003</Left>
+        <Top>1680</Top>
+        <Width>3640</Width>
+        <Height>227</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>10.5</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">000000</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>FldPost3</Name>
+        <Section>Detail</Section>
+        <Left>11932</Left>
+        <Top>93</Top>
+        <Width>3640</Width>
+        <Height>227</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>10.5</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">251-0000</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>FldAddA3</Name>
+        <Section>Detail</Section>
+        <Left>11932</Left>
+        <Top>320</Top>
+        <Width>3640</Width>
+        <Height>227</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <TextFitMode>AutoFontSize</TextFitMode>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>10.5</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">住所１</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>FldAddB3</Name>
+        <Section>Detail</Section>
+        <Left>11932</Left>
+        <Top>546</Top>
+        <Width>3640</Width>
+        <Height>227</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <TextFitMode>AutoFontSize</TextFitMode>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>10.5</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">住所２</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>FldShisetsu3</Name>
+        <Section>Detail</Section>
+        <Left>11932</Left>
+        <Top>1000</Top>
+        <Width>3640</Width>
+        <Height>227</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <TextFitMode>AutoFontSize</TextFitMode>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>10.5</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">医療機関名</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>FldName3</Name>
+        <Section>Detail</Section>
+        <Left>11932</Left>
+        <Top>1340</Top>
+        <Width>3640</Width>
+        <Height>227</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <TextFitMode>AutoFontSize</TextFitMode>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>10.5</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">氏名 様</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>FldCode3</Name>
+        <Section>Detail</Section>
+        <Left>11932</Left>
+        <Top>1680</Top>
+        <Width>3640</Width>
+        <Height>227</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>10.5</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">000000</Value>
+        </Text>
+      </TextField>
+    </Fields>
+  </Report>
+</Reports>

@@ -112,7 +112,7 @@ namespace App
 
             sgrid.EndAdd(dvKaiin);
 
-            AppSControlRule.SetControlByRule(iSearch, t_kaiin.FKaiin_Name);
+            AppSControlRule.SetControlByRule(iSearch, AppSControlRule.RuleSearch); //¶ 2026/12/14 CC 会員名のルール（15 文字まで）から、検索欄用のルール（文字数の制限なし）に変更
             AppSControlRule.SetControlByRule(iSearchBirthday, AppSControlRule.RuleDate);
 
             //¶ 2026/12/07 CC 在籍期間の検索欄は、年数（0～999 の整数）。小数点のキーで 1000 倍する機能と、桁区切りは使わない
