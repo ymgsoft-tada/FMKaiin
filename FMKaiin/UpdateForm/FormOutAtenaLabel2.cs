@@ -344,17 +344,19 @@ namespace App
             pnlKaiin.Visible = (isIryo == false);
             pnlIryo.Visible = isIryo;
 
-            lblIkai.Visible = (isIryo == false);
-            pnlIkaiList.Visible = (isIryo == false);
-            lblIkaiInfo.Visible = (isIryo == false);
-            lblIkaiHead.Visible = (isIryo == false);
+            //¶ 2026/12/14 CC 宛先が会員のときの「除く医会」は、一旦非表示にする（分かりづらいため。同じことは宛先＝参加医会でできる）。
+            //¶ 2026/12/14 CC 医会の欄は、宛先が参加医会のときだけ表示する。戻すときは、下の5つを (isIryo == false) に、ChkExcept の表示を (isIkai == false) に戻し、createJoken の「除く医会」も戻す
+            lblIkai.Visible = isIkai;
+            pnlIkaiList.Visible = isIkai;
+            lblIkaiInfo.Visible = isIkai;
+            lblIkaiHead.Visible = isIkai;
             pnlIkaiMode.Visible = isIkai;
             btnIkaiAll.Visible = isIkai;
-            btnIkaiClear.Visible = (isIryo == false);
+            btnIkaiClear.Visible = isIkai;
             foreach (IkaiItem item in ikaiItems)
             {
                 item.ChkOut.Visible = isIkai;
-                item.ChkExcept.Visible = (isIkai == false);
+                item.ChkExcept.Visible = false; //¶ 2026/12/14 CC 一旦非表示
             }
             if (isIkai == true)
             {
@@ -864,10 +866,11 @@ namespace App
             joken.Zokusei.AddRange(ikaiItems.Where(x => x.ChkOut.Checked == true).Select(x => x.Zokusei));
             joken.IkaiAll = rdoIkaiAll.Checked;
             //¶ 2026/12/14 CC 「除く医会」は、宛先が会員（1人1枚）のときだけ使う
-            if (joken.Dest == ReportFlexAtenaLabel.eDest.Kaiin)
-            {
-                joken.ZokuseiExcept.AddRange(ikaiItems.Where(x => x.ChkExcept.Checked == true).Select(x => x.Zokusei));
-            }
+            //¶ 2026/12/14 CC 一旦非表示にしたので、条件に入れない（joken.ZokuseiExcept は空のまま。帳票側の処理は残してある）
+            //if (joken.Dest == ReportFlexAtenaLabel.eDest.Kaiin)
+            //{
+            //    joken.ZokuseiExcept.AddRange(ikaiItems.Where(x => x.ChkExcept.Checked == true).Select(x => x.Zokusei));
+            //}
 
             // 医療機関の条件
             joken.IryoCdFrom = getCode(iIryoFrom, t_iryokikan.FIRK_Code);
