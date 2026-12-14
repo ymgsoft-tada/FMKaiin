@@ -63,7 +63,9 @@ namespace App
 		public static void Init()
 		{
 			enumKbn.InitEnumDictionary();
-			AppDbRule.Initialize();
+
+			//¶ 2026/12/04 fj bk/ のみで使われているのでコメント
+			//AppDbRule.Initialize();
 
 			RegCommon.SetMasterKey(AppConst.RegKey);
 

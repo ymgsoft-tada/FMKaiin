@@ -87,7 +87,7 @@
     <Compile Include="AppApi.cs" />
     <Compile Include="AppBank.cs" />
     <Compile Include="AppBankFile.cs" />
-    <Compile Include="AppCombo.cs" />
+    <Compile Include="bk\AppCombo.cs" />
     <Compile Include="AppCsvExport.cs" />
     <Compile Include="AppCsvImport.cs" />
     <Compile Include="AppConst.cs" />
@@ -95,7 +95,7 @@
     <Compile Include="bk\AppDate_FMKaiin.cs" />
     <Compile Include="AppDb.cs" />
     <Compile Include="AppDbID.cs" />
-    <Compile Include="AppDbRule.cs" />
+    <Compile Include="bk\AppDbRule.cs" />
     <Compile Include="UpdateForm\AppSControlRule.cs" />
     <Compile Include="AppDbUpdate.cs" />
     <Compile Include="AppDbUpdate.Data.DB.cs" />
@@ -114,7 +114,7 @@
     <Compile Include="AppExcelNenkanChoshu.cs" />
     <Compile Include="AppExcelShiminByoinKaihi.cs" />
     <Compile Include="AppFormFuncKey.cs" />
-    <Compile Include="AppFunctionKey.cs" />
+    <Compile Include="bk\AppFunctionKey.cs" />
     <Compile Include="AppIfaxFile.cs" />
     <Compile Include="AppAtenaLabelCsvFile.cs" />
     <Compile Include="AppKaiinCsvFile.cs" />
@@ -122,7 +122,7 @@
     <Compile Include="AppIfaxGroup.cs" />
     <Compile Include="AppIryoKikan.cs" />
     <Compile Include="AppGlobal.cs" />
-    <Compile Include="AppGridCommon.cs" />
+    <Compile Include="bk\AppGridCommon.cs" />
     <Compile Include="AppGakkai.cs" />
     <Compile Include="AppGakko.cs" />
     <Compile Include="AppKaiin.cs" />
