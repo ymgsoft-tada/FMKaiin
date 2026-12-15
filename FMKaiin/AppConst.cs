@@ -96,6 +96,14 @@ namespace App
 		/// <summary>フォームの背景色</summary>
 		public static readonly Color FormBackColor = Color.WhiteSmoke;
 
+		//¶ 2026/12/15 CC S 系コントロールの配色を、アプリ全体でまとめて変えるための値
+		/// <summary>
+		/// 画面の配色（S 系コントロールの青系の色）の色相を回す量（度）。0 なら、いままでどおりの青系。
+		/// 30 度ごとの値には名前がある（ComponentSUI.SColor.HUE_BLUE・HUE_VIOLET・HUE_RED など）。名前で指定すること。
+		/// 起動時に 1 回、ComponentSUI.SColor.Hue へ設定する（Program.Main）。
+		/// </summary>
+		public const int ColorHue = ComponentSUI.SColor.HUE_BLUE;
+
 		/// <summary>読み取り専用</summary>
 		public static readonly Color ReadonlyFieldColor = Color.FromArgb(235, 240, 255);
 		/// <summary>通常グリッドヘッダー</summary>

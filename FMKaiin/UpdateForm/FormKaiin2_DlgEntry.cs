@@ -429,11 +429,14 @@ namespace App
                 lblMode.ForeColor = System.Drawing.Color.White;
             }
 
+            //¶ 2026/12/15 CC モード名は SLabel にした（訂正のときの青い札が、画面の配色の色相の設定（ComponentSUI.SColor）に合わせて変わるように）。
+            //¶ 2026/12/15 CC 幅は、AutoWidth で文字列に合わせて決まる（Designer）
+
             //¶ 2026/12/07 CC 説明は、モード名のすぐ右から画面の右端まで（モード名の幅が文字数で変わるため、ここで位置を決める）
             //¶ 2026/12/07 CC 訂正では説明を出さないので、ラベルごと隠す（透明なラベルでも、下に重なる最終更新の表示を隠してしまうため）
             lblModeInfo.Text = info;
             lblModeInfo.Visible = (info != "");
-            lblModeInfo.Left = lblMode.Left + lblMode.PreferredSize.Width + 12;
+            lblModeInfo.Left = lblMode.Right + 12;
             lblModeInfo.Width = this.ClientSize.Width - lblModeInfo.Left - 10;
         }
 

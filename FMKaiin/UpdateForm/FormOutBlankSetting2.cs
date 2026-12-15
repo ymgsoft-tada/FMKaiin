@@ -98,6 +98,10 @@ namespace App
         {
             InitializeComponent();
 
+            //¶ 2026/12/15 CC 用紙の絵の枠は標準の PictureBox で、背景色（青系）がそのまま描かれるので、画面の配色の色相の設定（SColor）を当てた色にする。
+            //¶ 2026/12/15 CC 2 回当てると 2 回分回るので、画面を作った直後のここで 1 回だけ行う
+            picPaper.BackColor = SColor.Rotate(picPaper.BackColor);
+
             // 背景の画像と、その上に重ねる透明なコントロールをまとめて描いて、ちらつきを抑える
             DoubleBuffered = true;
 

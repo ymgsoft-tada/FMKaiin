@@ -184,7 +184,7 @@ namespace App
         }
 
         /// <summary>
-        /// 行の文字の色（成功は青、エラーは赤。ほかは、グリッドの文字の色のまま）
+        /// 行の文字の色（成功は緑、エラーは赤。ほかは、グリッドの文字の色のまま）
         /// </summary>
         void rowStyle(int row, SDataGridStyle style)
         {
@@ -192,7 +192,8 @@ namespace App
 
             switch (sts)
             {
-                case LogTable.eStatus.Success: style.ForeColor = Color.Blue; break;
+                //¶ 2026/12/15 CC 成功は青から緑に変えた。青系の色は、画面の配色の色相の設定（ComponentSUI.SColor）で一緒に回り、成功の意味が色で分からなくなるため
+                case LogTable.eStatus.Success: style.ForeColor = Color.FromArgb(46, 139, 87); break;
                 case LogTable.eStatus.Error: style.ForeColor = Color.Red; break;
             }
         }

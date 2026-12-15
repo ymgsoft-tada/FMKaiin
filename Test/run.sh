@@ -6,7 +6,7 @@
 #   sh Test/run.sh DateHarness   指定したテストだけを実行する（複数指定できる）
 #
 # テストの種類:
-#   TextHarness・ComboHarness・TableHarness・NumberHarness・DateHarness・DbHarness・ToolTipHarness・MsgBoxHarness・GridHarness・CheckHarness・RadioHarness・ProgressHarness
+#   TextHarness・ComboHarness・TableHarness・NumberHarness・DateHarness・DbHarness・ToolTipHarness・MsgBoxHarness・GridHarness・CheckHarness・RadioHarness・ProgressHarness・LabelHarness
 #     comset の UI フォルダーのソースと一緒にコンパイルして、コントロールを単体で確かめる
 #     （内部用のクラスも確かめるため。同じクラスが comset.dll にもあるので、ビルドの記録に CS0436 の警告が出るが、ソースのほうが使われる）。
 #     GridHarness は、自前のグリッド（SDataGrid）と SGridDB を確かめる。C1TrueDBGrid は使わない。
@@ -61,7 +61,7 @@ fi
 
 TESTS="$*"
 if [ -z "$TESTS" ]; then
-  TESTS="TextHarness ComboHarness TableHarness NumberHarness DateHarness DbHarness ToolTipHarness MsgBoxHarness GridHarness CheckHarness RadioHarness ProgressHarness RuleHarness FrameHarness"
+  TESTS="TextHarness ComboHarness TableHarness NumberHarness DateHarness DbHarness ToolTipHarness MsgBoxHarness GridHarness CheckHarness RadioHarness ProgressHarness LabelHarness RuleHarness FrameHarness"
 fi
 
 mkdir -p "$OUT"

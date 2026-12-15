@@ -20,6 +20,10 @@ namespace App
 		{
 			Application.EnableVisualStyles();
 			Application.SetCompatibleTextRenderingDefault(false);
+
+			//¶ 2026/12/15 CC S 系コントロールの配色の色相は、最初の画面を作る前に設定する（あとから変えても、開いている画面には反映されない）
+			ComponentSUI.SColor.Hue = AppConst.ColorHue;
+
 			//■ 二重起動をチェックする。
 			_mutex = new System.Threading.Mutex(false, AppConst.AppName);
 			

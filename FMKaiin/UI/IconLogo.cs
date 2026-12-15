@@ -14,6 +14,13 @@ namespace App.Controls
     /// </remarks>
     public class IconLogo : IconBoxBase
     {
+        //¶ 2026/12/15 CC 団体のロゴなので、画面の配色の色相を変えても（ComponentSUI.SColor）、土台のタイルの色は変えない
+        // （ロゴの形は MenuIconPainter.FillShape で描くので、もともと変わらない）
+        protected override bool FollowsColorHue
+        {
+            get { return false; }
+        }
+
         protected override void DrawIcon(Graphics g, RectangleF bounds)
         {
             // 線画ではなく塗りつぶしで描く。形は元の画像の輪郭を写し取ったもの
