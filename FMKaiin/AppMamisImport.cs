@@ -1051,7 +1051,7 @@ namespace App
 			else
 			if (get(src, COL_TaikaiHaigyo) == "1")
 			{
-				jiyu = eTypeTaikaiJiyu.Haiki;
+				jiyu = eTypeTaikaiJiyu.Haigyo;
 			}
 			else
 			if (get(src, COL_TaikaiEtc) == "1")

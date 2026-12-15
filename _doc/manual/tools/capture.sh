@@ -8,6 +8,7 @@
 #   1. FMKaiin/bin/Debug を作業フォルダーへ複製する（Data.db・backup・ログは除く）
 #   2. テンプレート DB（system/Data.mdb）を作業フォルダーの Data.db にして、架空データを入れる（make-demo-db.ps1）
 #      続けて、権限が「一般」の担当者を 1 人足す（make-demo-db.ps1 -AddIppan。担当者マスターの画面例と、手順 4 に使う）
+#      会員データの画面例に使うデータも足す（make-demo-db.ps1 -AddManual）。MAMISデータ取込に使う架空の CSV を、作業フォルダーに置く
 #   3. ManualCapture.cs をコンパイルして、作業フォルダーで実行する。PNG は _doc/manual/img に保存される
 #   4. もう一度実行して、一般の担当者でログインしたメインメニューを撮る
 #
@@ -66,10 +67,18 @@ if [ "${PIPESTATUS:-0}" != "0" ]; then
   echo "一般の担当者の追加に失敗しました。" >&2
   exit 1
 fi
+"$PS32" -NoProfile -ExecutionPolicy Bypass -File "$(cygpath -w "$HERE/make-demo-db.ps1")" -DbPath "$(cygpath -w "$WORK/Data.db")" -AddManual 2>&1 | iconv -f CP932 -t UTF-8
+if [ "${PIPESTATUS:-0}" != "0" ]; then
+  echo "会員データの画面例のデータの追加に失敗しました。" >&2
+  exit 1
+fi
+
+# MAMISデータ取込の画面例に使う、架空の申請情報 CSV（動作検証の D-15 用のファイルをもとにする。メールアドレスの「.d15」だけを取る）
+sed -b 's/\.d15@/@/g' "$ROOT/Test/data/mamis/d15.csv" > "$WORK/申請情報.csv"
 
 # 3. コンパイルと実行（FMKaiin.exe が 32 ビットなので、x86 にする）
 "$CSC" -nologo -langversion:7.3 -platform:x86 -target:exe "-out:$(cygpath -w "$WORK/ManualCapture.exe")" \
-  -r:System.dll -r:System.Core.dll -r:System.Drawing.dll -r:System.Windows.Forms.dll \
+  -r:System.dll -r:System.Core.dll -r:System.Drawing.dll -r:System.Windows.Forms.dll -r:System.Data.dll -r:System.Xml.dll \
   "$(cygpath -w "$HERE/ManualCapture.cs")" 2>&1 | iconv -f CP932 -t UTF-8
 if [ ! -f "$WORK/ManualCapture.exe" ]; then
   echo "ManualCapture.cs のコンパイルに失敗しました。" >&2

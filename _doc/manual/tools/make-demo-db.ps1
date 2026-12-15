@@ -12,11 +12,17 @@
 # 「管理者と一般の違い」のページの画面例（一般でログインしたメインメニュー）を撮るためのもの。
 # 動作検証のシナリオ（Test/run-ui.sh）は担当者の人数を前提にしているので、最初の投入には含めず、capture.sh が別に足す。
 #
+# -AddManual を付けると、架空データを入れた後の DB に、会員データの画面例（第 3 章）に使うデータを足す。
+#   ・会員 1 に、所属学会 2 件・異動情報 2 件・会費額調整 1 件
+#   ・再入会した会員（会員コード 10009 が退会、10010 が同じ人の再入会）。在籍期間表示の画面例に使う
+# 動作検証のシナリオは会員の人数（8 人）を前提にしているので、これも最初の投入には含めず、capture.sh が別に足す。
+#
 # 入れるデータは、すべて架空（実在の会員・医療機関とは関係がない）。
 param(
 	[Parameter(Mandatory = $true)][string]$DbPath,
 	[string]$Password = 'ymg884',
-	[switch]$AddIppan
+	[switch]$AddIppan,
+	[switch]$AddManual
 )
 
 $ErrorActionPreference = 'Stop'
@@ -65,6 +71,68 @@ try {
 			})
 		}
 		'一般の担当者を足しました（担当者 ' + (Get-Scalar 'SELECT COUNT(*) FROM t_tantosha') + ' 件）'
+		return
+	}
+
+	if ($AddManual) {
+		# 架空データを入れた直後の DB（会員が 8 人）にだけ足す
+		if ((Get-Scalar "SELECT COUNT(*) FROM t_tantosha WHERE CD_Tanto = 1 AND TNT_Name = '見本　花子'") -ne 1) { throw '架空データを入れた DB ではありません。' }
+		if ((Get-Scalar 'SELECT COUNT(*) FROM t_kaiin') -ne 8) { throw '会員が 8 人の DB ではありません（すでに足してあるか、別の DB です）。' }
+		$today = D((Get-Date).ToString('yyyy/MM/dd'))
+
+		# 会員 1 の所属学会（学会マスターの先頭の 2 つ）
+		$cmd = $cn.CreateCommand()
+		$cmd.CommandText = 'SELECT TOP 2 ID_Gakkai FROM t_gakkai ORDER BY GKAI_Code'
+		$rd = $cmd.ExecuteReader()
+		$gakkais = @()
+		while ($rd.Read()) { $gakkais += [int]$rd[0] }
+		$rd.Close()
+		foreach ($g in $gakkais) {
+			Add-Row 't_kaiin_gakkai' ([ordered]@{ ID_Kaiin = 1; ID_Gakkai = $g; LastUpdate = $today })
+		}
+
+		# 会員 1 の異動情報（2015 年に会員区分の変更〔開業〕、2022 年に施設所在地変更〔移転〕）
+		$idoId = (Get-Scalar 'SELECT MAX(ID_Ido) FROM t_kaiin_ido') + 1
+		Add-Row 't_kaiin_ido' ([ordered]@{
+			ID_Kaiin = 1; ID_Ido = $idoId; IdoDate = D('2015/04/01'); IdoJiyuKbn = 2; IdoJiyuDetail_Ido = 0
+			IdoJiyuDetail_Kaiin = 1; IdoJiyuDetail_KaiinMemo = '勤務医から診療所長'; IdoJiyuDetail_Shozai = 0; IdoJiyuDetail_Address = 0; IdoJiyuDetail_Etc = 0; LastUpdate = $today
+		})
+		Add-Row 't_kaiin_ido' ([ordered]@{
+			ID_Kaiin = 1; ID_Ido = ($idoId + 1); IdoDate = D('2022/10/01'); IdoJiyuKbn = 3; IdoJiyuDetail_Ido = 0
+			IdoJiyuDetail_Kaiin = 0; IdoJiyuDetail_Shozai = 1; IdoJiyuDetail_ShozaiMemo = '見本町内で移転'; IdoJiyuDetail_Address = 0; IdoJiyuDetail_Etc = 0; LastUpdate = $today
+		})
+
+		# 会員 1 の会費額調整（内科医会に、2027 年 1 月分の 3,000 円を足す）
+		$naika = Get-Scalar "SELECT ID_Kaihi FROM t_kaihi WHERE CD_Kaihi = 40400"
+		Add-Row 't_kaiin_chosei' ([ordered]@{ ID_Kaiin = 1; ID_Kaihi = [int]$naika; KCS_DateYM = D('2027/01/01'); KCS_Cost = 3000; KCS_Memo = '臨時会費'; KCS_Shiharai = 1; LastUpdate = $today })
+
+		# 再入会した会員（10009: 1990/04/01 ～ 2015/03/31 で退会、10010: 同じ人が 2019/04/01 に再入会）
+		$nichiiNone = Get-Scalar "SELECT ID_Kaihi FROM t_kaihi WHERE CD_Kaihi = 19999"
+		$keniNone = Get-Scalar "SELECT ID_Kaihi FROM t_kaihi WHERE CD_Kaihi = 29999"
+		$shiiNone = Get-Scalar "SELECT ID_Kaihi FROM t_kaihi WHERE CD_Kaihi = 39999"
+		$shiiB = Get-Scalar "SELECT ID_Kaihi FROM t_kaihi WHERE CD_Kaihi = 32001"
+		foreach ($m in @(@(9, 10009, 3, '1990/04/01', '2015/03/31'), @(10, 10010, 1, '2019/04/01', $null))) {
+			$row = [ordered]@{
+				ID_Kaiin = $m[0]; ID_KaiinGroup = 9; CD_Kaiin = $m[1]; Kaiin_Name = '善行　清'; Kaiin_NameKana = 'ｾﾞﾝｷﾞｮｳ ｷﾖｼ'
+				Kaiin_Sex = 1; Kaiin_DateBirth = D('1960/03/15')
+				Kaiin_Post = '251-0000'; Kaiin_Addr1 = '藤沢市見本町9-9-9'; Kaiin_Tel1 = '0466-00-0109'
+				Kaiin_IsekiTorokuNo = 300009; Kaiin_DateIsekiToroku = D('1986/05/20')
+				Kaiin_TypeZaiseki = $m[2]; Kaiin_DateToroku = D($m[3]); Kaiin_DateNyukai = D($m[3]); Kaiin_TypeKaiin = 3
+				ID_Shinryoka_Main = 1; ID_Iryokikan = 2; ID_ShisetsuGyomu = 8
+				Kaiin_BunshoSofusaki = $true; Kaiin_FaxSofusaki = $true; Kaiin_KaihiUchiwake = $true; Kaiin_JushoKeisai = $false
+				LastUpdateUser = 1; LastUpdate = $today
+			}
+			if ($null -ne $m[4]) { $row['Kaiin_DateTaikai'] = D($m[4]); $row['Kaiin_TypeTaikaiJiyu'] = 1 }
+			Add-Row 't_kaiin' $row
+			$shii = $shiiB
+			if ($null -ne $m[4]) { $shii = $shiiNone }
+			Add-Row 't_kaiin_kaihi' ([ordered]@{ ID_Kaiin = $m[0]; ID_Kaihi = [int]$nichiiNone; KaihiShiharai = 9; KaihiTypeIkai = 1; LastUpdate = $today })
+			Add-Row 't_kaiin_kaihi' ([ordered]@{ ID_Kaiin = $m[0]; ID_Kaihi = [int]$keniNone; KaihiShiharai = 9; KaihiTypeIkai = 2; LastUpdate = $today })
+			Add-Row 't_kaiin_kaihi' ([ordered]@{ ID_Kaiin = $m[0]; ID_Kaihi = [int]$shii; KaihiShiharai = 9; KaihiTypeIkai = 3; LastUpdate = $today })
+			Add-Row 't_kaiin_shinryoka' ([ordered]@{ ID_Kaiin = $m[0]; ID_Shinryoka = 1; LastUpdate = $today })
+		}
+
+		'会員データの画面例のデータを足しました（会員 ' + (Get-Scalar 'SELECT COUNT(*) FROM t_kaiin') + ' 件、学会 ' + $gakkais.Count + ' 件）'
 		return
 	}
 

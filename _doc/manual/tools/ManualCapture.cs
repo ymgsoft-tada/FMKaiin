@@ -38,7 +38,7 @@ internal static class ManualCapture
 	private const string IppanPassword = "mihon2";
 
 	//¶ 2026/12/04 CC 全体の制限時間。確認のメッセージなどで止まったままにならないよう、過ぎたら終了する
-	private const int TimeoutSeconds = 420;
+	private const int TimeoutSeconds = 1500;
 
 	private const BindingFlags Private = BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public;
 
@@ -155,29 +155,15 @@ internal static class ManualCapture
 			Form main = WaitForm("FormMain2");
 			Capture(main, "main");
 
-			// --- 会員データ（一覧） ---
-			Post(main, delegate ()
-			{
-				using (Form f = (Form)Activator.CreateInstance(AppType("FormKaiin2")))
-				{
-					f.ShowDialog(main);
-				}
-			});
-			Form kaiin = WaitForm("FormKaiin2");
-			Capture(kaiin, "kaiin-list");
-
-			// --- 会員データ（訂正の入力画面） ---
-			Post(kaiin, delegate () { Call(kaiin, "rowEdit"); });
-			Form entry = WaitForm("FormKaiin2_DlgEntry");
-			Capture(entry, "kaiin-entry");
-
-			// --- 後始末 ---
-			Ui(entry, delegate () { entry.Close(); });
-			Thread.Sleep(500);
-			Ui(kaiin, delegate () { kaiin.Close(); });
-			Thread.Sleep(500);
+			CaptureKaiin(main); //¶ 2026/12/15 CC 第 3 章（会員データ）の画面
 
 			CaptureMasters(main); //¶ 2026/12/15 CC 第 2 章（マスター設定）の画面
+
+			CaptureReports(main); //¶ 2026/12/15 CC 第 4 章（会員登録の帳票・Excel出力）の画面。今月の引落データを作る
+
+			CaptureHikiotoshi(main); //¶ 2026/12/15 CC 第 5 章（引落業務）の画面。CaptureReports が作った今月の引落データを使う
+
+			CaptureMamis(main); //¶ 2026/12/15 CC 第 3 章（MAMISデータ取込）の画面。会員の内容が変わるので、最後に撮る
 
 			//¶ 2026/12/15 CC ログアウトの確認のメッセージ。メイン画面を閉じようとすると出る。撮ったら「いいえ」で閉じる
 			Post(main, delegate () { main.Close(); });
@@ -204,6 +190,391 @@ internal static class ManualCapture
 			Environment.Exit(1);
 		}
 	}
+
+	//¶ 2026/12/15 CC ここから 第 3 章（会員登録）の画面
+	/// <summary>会員データの一覧と、そこから開く画面を撮る。どの画面も、登録せずに閉じる。</summary>
+	private static void CaptureKaiin(Form main)
+	{
+		Form kaiin = Open(main, "FormKaiin2");
+		Capture(kaiin, "kaiin-list");
+
+		// 訂正（会員 10001）。情報1 ～ 情報3 と、異動情報の入力画面
+		SetText(kaiin, "iSearch", "10001");
+		Thread.Sleep(1500);
+		Form entry = OpenBy(kaiin, "rowEdit", "FormKaiin2_DlgEntry");
+		Capture(entry, "kaiin-entry");
+		SelectTab(entry, 1);
+		Capture(entry, "kaiin-entry-info2");
+		SelectTab(entry, 2);
+		Capture(entry, "kaiin-entry-info3");
+		Post(entry, delegate () { Call(entry, "btnIdoEdit_Click", null, EventArgs.Empty); });
+		Form ido = WaitForm("FormKaiin2_DlgEntry_Idoinfo");
+		Capture(ido, "kaiin-ido");
+		CloseDiscard(ido);
+		CloseDiscard(entry);
+
+		// コピー追加（会員 10001 をもとにする）
+		Form copy = OpenBy(kaiin, "CopyAdd", "FormKaiin2_DlgEntry");
+		Capture(copy, "kaiin-entry-copy");
+		CloseDiscard(copy);
+
+		// 会費額調整（会員 10001）
+		Form chosei = OpenBy(kaiin, "showChosei", "FormKaiin2_DlgChosei");
+		Capture(chosei, "kaiin-chosei");
+		CloseDiscard(chosei);
+
+		// 追加
+		Form add = OpenBy(kaiin, "rowAdd", "FormKaiin2_DlgEntry");
+		Capture(add, "kaiin-entry-add");
+		CloseDiscard(add);
+
+		// 退会者を含めた一覧 → 再入会（退会した会員 10008）
+		SetText(kaiin, "iSearch", "");
+		Ui(kaiin, delegate () { SetProperty(Field(kaiin, "chkUnUsed"), "Checked", true); });
+		Thread.Sleep(1500);
+		Capture(kaiin, "kaiin-list-taikai");
+		SetText(kaiin, "iSearch", "10008");
+		Thread.Sleep(1500);
+		Form rejoin = OpenBy(kaiin, "RejoinAdd", "FormKaiin2_DlgEntry");
+		Capture(rejoin, "kaiin-entry-rejoin");
+		CloseDiscard(rejoin);
+
+		// 在籍期間表示（再入会した会員 10010）
+		SetText(kaiin, "iSearch", "10010");
+		Thread.Sleep(1500);
+		Form history = OpenBy(kaiin, "showZaiseki", "FormKaiin2_DlgHistory");
+		Capture(history, "kaiin-zaiseki");
+		CloseDiscard(history);
+
+		CloseDiscard(kaiin);
+	}
+
+	/// <summary>MAMISデータ取込の画面を撮る。作業フォルダーの「申請情報.csv」（架空）を、実際に取り込む。</summary>
+	private static void CaptureMamis(Form main)
+	{
+		Form mamis = Open(main, "FormMamisImport2");
+		SetText(mamis, "iFile", "申請情報.csv");
+		Capture(mamis, "mamis");
+
+		// 取込設定
+		Form items = OpenBy(mamis, "showSetting", "FormMamisImport2_DlgItems");
+		Capture(items, "mamis-setting");
+		CloseDiscard(items);
+
+		// 取込開始 → 取込確認 → 実行の確認のメッセージ → 取込結果
+		Form confirm = OpenBy(mamis, "doExec", "FormMamisImport2_DlgConfirm");
+		Capture(confirm, "mamis-confirm");
+		Post(confirm, delegate () { Call(confirm, "doExec"); });
+		Form msg = WaitForm("SMsgBox");
+		Capture(msg, "msgbox-mamis");
+		ClickMsg(msg, DialogResult.Yes);
+		Form result = WaitForm("FormMamisImport2_DlgLog");
+		Capture(result, "mamis-result");
+		CloseDiscard(result);
+
+		// 取込履歴
+		Form log = OpenBy(mamis, "showHistory", "FormMamisImport2_DlgLog");
+		Capture(log, "mamis-history");
+		CloseDiscard(log);
+
+		CloseDiscard(mamis);
+	}
+
+	/// <summary>会員データの入力画面のタブ（情報1 ～ 情報3）を切り替える。</summary>
+	private static void SelectTab(Form entry, int index)
+	{
+		Ui(entry, delegate () { SetProperty(Field(entry, "tabInfo"), "SelectedIndex", index); });
+		Thread.Sleep(700);
+	}
+
+	private static void SetProperty(object target, string name, object value)
+	{
+		PropertyInfo prop = target.GetType().GetProperty(name, Private);
+		if (prop == null)
+		{
+			throw new MissingMemberException(target.GetType().Name, name);
+		}
+		prop.SetValue(target, value, null);
+	}
+
+	/// <summary>画面を閉じる。「入力した内容を破棄しますか」の確認が出たら、「はい」で閉じる。</summary>
+	private static void CloseDiscard(Form form)
+	{
+		Post(form, delegate () { form.Close(); });
+		for (int i = 0; i < 15; i++)
+		{
+			Thread.Sleep(100);
+			Form msg = FindForm("SMsgBox");
+			if (msg != null)
+			{
+				Thread.Sleep(500);
+				ClickMsg(msg, DialogResult.Yes);
+				break;
+			}
+			if (FindFormObject(form) == false)
+			{
+				break;
+			}
+		}
+		Thread.Sleep(700);
+	}
+
+	/// <summary>メッセージ（SMsgBox）のボタンを押す。</summary>
+	private static void ClickMsg(Form msg, DialogResult result)
+	{
+		Control button = null;
+		Ui(msg, delegate () { button = FindButton(msg, result); });
+		if (button == null) { throw new InvalidOperationException("メッセージに、押すボタンがありません: " + result); }
+		MethodInfo onClick = button.GetType().GetMethod("OnClick", BindingFlags.Instance | BindingFlags.NonPublic, null, new Type[] { typeof(EventArgs) }, null);
+		Post(msg, delegate () { onClick.Invoke(button, new object[] { EventArgs.Empty }); });
+		Thread.Sleep(1000);
+	}
+
+	/// <summary>開いている画面から、クラス名が <paramref name="typeName"/> のものを探す（無ければ null）。</summary>
+	private static Form FindForm(string typeName)
+	{
+		try
+		{
+			foreach (Form f in ToArray(Application.OpenForms))
+			{
+				if (f.GetType().Name == typeName && f.IsHandleCreated == true && f.Visible == true)
+				{
+					return f;
+				}
+			}
+		}
+		catch (InvalidOperationException)
+		{
+			// 一覧を見ている間に、画面が開閉された
+		}
+		catch (ArgumentException)
+		{
+		}
+		return null;
+	}
+
+	/// <summary><paramref name="form"/> が、まだ開いているかを返す。</summary>
+	private static bool FindFormObject(Form form)
+	{
+		try
+		{
+			foreach (Form f in ToArray(Application.OpenForms))
+			{
+				if (object.ReferenceEquals(f, form) == true && f.Visible == true)
+				{
+					return true;
+				}
+			}
+		}
+		catch (InvalidOperationException)
+		{
+		}
+		catch (ArgumentException)
+		{
+		}
+		return false;
+	}
+	//¶ 2026/12/15 CC ここまで
+
+	//¶ 2026/12/15 CC ここから 第 4 章（会員登録の帳票・Excel出力）の画面
+	/// <summary>帳票の条件の画面と印刷プレビュー、Excel出力の条件の画面を撮る。会費月別内訳に要るので、先に今月の引落データを作る。</summary>
+	private static void CaptureReports(Form main)
+	{
+		// 今月の引落データを作る（対象年月は、開いたときに今月になっている）
+		Form hiki = Open(main, "FormHikiotoshi2");
+		Post(hiki, delegate () { Call(hiki, "doExec"); });
+		ClickMsg(WaitForm("SMsgBox"), DialogResult.Yes);
+		Thread.Sleep(3000);
+		ClickMsg(WaitForm("SMsgBox"), DialogResult.OK);
+		CloseDiscard(hiki);
+
+		// 会員情報。プレビューの画面と、余白設定もここで撮る
+		Form joho = Open(main, "FormOutKaiinJoho2");
+		Capture(joho, "rep-kaiinjoho");
+		Form preview = Preview(joho, "rep-kaiinjoho-preview");
+		Post(preview, delegate () { Call(preview, "btnSetting_Click", null, EventArgs.Empty); });
+		Form blank = WaitForm("FormOutBlankSetting2");
+		Capture(blank, "rep-blank");
+		CloseDiscard(blank);
+		CloseDiscard(preview);
+		CloseDiscard(joho);
+
+		// 会員一覧表（銀行名 → 参加医会）
+		Form list = Open(main, "FormOutKaiinList2");
+		Capture(list, "rep-kaiinlist");
+		CloseDiscard(Preview(list, "rep-kaiinlist-bank-preview"));
+		Ui(list, delegate () { SetProperty(Field(list, "rdoIkai"), "Checked", true); });
+		CloseDiscard(Preview(list, "rep-kaiinlist-ikai-preview"));
+		CloseDiscard(list);
+
+		// 会費月別内訳、年会費内訳書、会費種別一覧表、年間会費徴収予定通知書
+		CaptureReport(main, "FormOutKaihiUchiwakeMonth2", "rep-uchiwake-month");
+		CaptureReport(main, "FormOutKaihiUchiwakeYear2", "rep-uchiwake-year");
+		CaptureReport(main, "FormOutKaihiList2", "rep-kaihilist");
+		CaptureReport(main, "FormOutKaihiYoteiYear2", "rep-yotei-year");
+
+		// 医療機関情報（1 件選ぶ）、医療機関一覧表
+		Form iryoJoho = OpenIryoKikan(main, "Joho");
+		Ui(iryoJoho, delegate () { SetProperty(Field(iryoJoho, "iIryo"), "SelectedIndex", 0); });
+		Capture(iryoJoho, "rep-iryojoho");
+		CloseDiscard(Preview(iryoJoho, "rep-iryojoho-preview"));
+		CloseDiscard(iryoJoho);
+		Form iryoList = OpenIryoKikan(main, "List");
+		Capture(iryoList, "rep-iryolist");
+		CloseDiscard(Preview(iryoList, "rep-iryolist-preview"));
+		CloseDiscard(iryoList);
+
+		// Excel出力（条件の画面だけ。出力はしない）
+		Form shinsei = Open(main, "FormOutExcelKaihiShinsei2");
+		Ui(shinsei, delegate () { SetProperty(Field(shinsei, "iKaiinFrom"), "SelectedIndex", 0); });
+		Capture(shinsei, "xls-shinsei");
+		CloseDiscard(shinsei);
+		Form shimin = Open(main, "FormOutExcelShimingyoinKaihi2");
+		Capture(shimin, "xls-shimin");
+		CloseDiscard(shimin);
+		Form nenkan = Open(main, "FormOutExcelNenkanChoshu2");
+		Ui(nenkan, delegate () { SetProperty(Field(nenkan, "iKaiinFrom"), "SelectedIndex", 0); });
+		Capture(nenkan, "xls-nenkan");
+		CloseDiscard(nenkan);
+	}
+
+	//¶ 2026/12/15 CC ここから 第 5 章（引落業務）の画面
+	/// <summary>引落データ作成・FBデータ作成・iFAXデータ作成、引落の帳票、宛名ラベル、Excel出力の画面を撮る。</summary>
+	private static void CaptureHikiotoshi(Form main)
+	{
+		// 引落データ作成（今月のデータは、CaptureReports が作ってある）
+		Form hiki = Open(main, "FormHikiotoshi2");
+		Capture(hiki, "hiki");
+		// 編集の画面（先頭の会員）。登録せずに閉じる
+		Form entry = OpenBy(hiki, "showEdit", "FormHikiotoshi2_DlgEntry");
+		Capture(entry, "hiki-entry");
+		CloseDiscard(entry);
+		// 作り直しの確認のメッセージ。撮ったら「いいえ」
+		Post(hiki, delegate () { Call(hiki, "doExec"); });
+		Form remake = WaitForm("SMsgBox");
+		Capture(remake, "msgbox-hiki-remake");
+		ClickMsg(remake, DialogResult.No);
+		CloseDiscard(hiki);
+
+		// FBデータ作成。結果の画面は、保存先を選ぶ画面（Windows の画面）を自動で操作できないので、
+		// 作成の処理を直接呼んで、作業フォルダーに作らせてから、結果の画面を開く
+		Form fb = Open(main, "FormCreateBankFile2");
+		Capture(fb, "fb");
+		Post(fb, delegate ()
+		{
+			object abf = Activator.CreateInstance(AppType("AppBankFile"));
+			abf.GetType().GetField("file", Private).SetValue(abf, Path.Combine(Application.StartupPath, "ZENGIN.TXT"));
+			DateTime ym = (DateTime)Field(fb, "iDateYM").GetType().GetProperty("Value").GetValue(Field(fb, "iDateYM"), null);
+			DateTime day = (DateTime)Field(fb, "iDate").GetType().GetProperty("Value").GetValue(Field(fb, "iDate"), null);
+			object bankId = Field(fb, "iBank").GetType().GetProperty("SelectedValue").GetValue(Field(fb, "iBank"), null);
+			object banks = AppType("AppGlobal").GetProperty("Banks", BindingFlags.Static | BindingFlags.Public).GetValue(null, null);
+			object bank = banks.GetType().GetMethod("Get", new Type[] { typeof(int) }).Invoke(banks, new object[] { Convert.ToInt32(bankId) });
+			abf.GetType().GetMethod("CreateHikiotoshi").Invoke(abf, new object[] { new DateTime(ym.Year, ym.Month, 1), bank, day });
+			object logs = abf.GetType().GetProperty("Logs").GetValue(abf, null);
+			System.Data.DataTable logTable = (System.Data.DataTable)logs.GetType().GetMethod("GetTable").Invoke(logs, null);
+			// 保存先の表示に、作業フォルダーの場所（Windows のユーザー名が入る）が写らないよう、見本の場所に置き換える
+			foreach (System.Data.DataRow row in logTable.Rows)
+			{
+				foreach (System.Data.DataColumn col in logTable.Columns)
+				{
+					if (row[col] is string && ((string)row[col]).Contains(Application.StartupPath) == true)
+					{
+						row[col] = ((string)row[col]).Replace(Application.StartupPath, @"D:\FB");
+					}
+				}
+			}
+			using (Form log = (Form)Activator.CreateInstance(AppType("FormLogView2")))
+			{
+				SetProperty(log, "SelectedYM", new DateTime(ym.Year, ym.Month, 1));
+				SetProperty(log, "Table", logTable);
+				SetProperty(log, "TitleText", "FBデータ作成結果");
+				log.ShowDialog(fb);
+			}
+		});
+		Form fbLog = WaitForm("FormLogView2");
+		Capture(fbLog, "fb-result");
+		CloseDiscard(fbLog);
+		CloseDiscard(fb);
+
+		// iFAXデータ作成（条件の画面だけ）
+		Form ifax = Open(main, "FormCreateIfaxFile2");
+		Capture(ifax, "ifax");
+		CloseDiscard(ifax);
+
+		// 引落の帳票（年間会費徴収明細書は作成途中なので、撮らない）
+		CaptureReport(main, "FormOutHikiotoshiKaiinMeisai2", "rep-hiki-kaiin");
+		CaptureReport(main, "FormOutHikiotoshiIkaiMeisai2", "rep-hiki-ikai");
+		CaptureReport(main, "FormOutHikiotoshiIkaiShukei2", "rep-hiki-shukei");
+		CaptureReport(main, "FormOutHikiotoshiKakunin2", "rep-hiki-kakunin");
+		CaptureReport(main, "FormOutSeikyuMinyukin2", "rep-seikyu");
+		CaptureReport(main, "FormOutHikiotoshiKozaShukei2", "rep-hiki-koza");
+
+		// 宛名ラベル（宛先: 参加医会 → 医療機関 → 会員。プレビューは会員で撮る）
+		Form label = Open(main, "FormOutAtenaLabel2");
+		Capture(label, "label");
+		Ui(label, delegate () { SetProperty(Field(label, "rdoIryo"), "Checked", true); });
+		Thread.Sleep(1500);
+		Capture(label, "label-iryo");
+		Ui(label, delegate () { SetProperty(Field(label, "rdoKaiin"), "Checked", true); });
+		Thread.Sleep(1500);
+		Capture(label, "label-kaiin");
+		CloseDiscard(Preview(label, "label-preview"));
+		CloseDiscard(label);
+
+		// Excel出力（条件の画面だけ。出力はしない）
+		Form furikomi = Open(main, "FormOutExcelFurikomi2");
+		Capture(furikomi, "xls-furikomi");
+		CloseDiscard(furikomi);
+		Form irai = Open(main, "FormOutExcelFurikomiIrai2");
+		Capture(irai, "xls-irai");
+		CloseDiscard(irai);
+		Form nofusho = Open(main, "FormOutExcelNofusho2");
+		Capture(nofusho, "xls-nofusho");
+		CloseDiscard(nofusho);
+	}
+	//¶ 2026/12/15 CC ここまで
+
+	/// <summary>条件の画面を開いて撮り、既定の条件のまま印刷プレビューを撮って、閉じる。</summary>
+	private static void CaptureReport(Form main, string typeName, string name)
+	{
+		Form cond = Open(main, typeName);
+		Capture(cond, name);
+		CloseDiscard(Preview(cond, name + "-preview"));
+		CloseDiscard(cond);
+	}
+
+	/// <summary>条件の画面で印刷プレビュー（F9）を実行して、プレビューの画面を撮って返す。</summary>
+	private static Form Preview(Form cond, string name)
+	{
+		Post(cond, delegate () { Call(cond, "preview"); });
+		Form preview = WaitForm("FormReportPreview2");
+		// プレビューは最大化して開くので、画面の大きさに左右されないよう、決まった大きさに直してから撮る
+		Ui(preview, delegate ()
+		{
+			preview.WindowState = FormWindowState.Normal;
+			preview.Bounds = new Rectangle(40, 20, 1000, 1100);
+			Call(preview, "refreshPane");
+		});
+		Thread.Sleep(2500); // 帳票の描画が終わるまで待つ
+		Capture(preview, name);
+		return preview;
+	}
+
+	/// <summary>医療機関の帳票の条件の画面を開く（どの帳票かを、開くときに渡す画面）。</summary>
+	private static Form OpenIryoKikan(Form owner, string report)
+	{
+		Type type = AppType("FormOutIryoKikan2");
+		object kind = Enum.Parse(type.GetNestedType("eReport"), report);
+		Post(owner, delegate ()
+		{
+			using (Form f = (Form)Activator.CreateInstance(type, kind))
+			{
+				f.ShowDialog(owner);
+			}
+		});
+		return WaitForm("FormOutIryoKikan2");
+	}
+	//¶ 2026/12/15 CC ここまで
 
 	//¶ 2026/12/15 CC ここから 第 2 章（マスター設定）の画面
 	/// <summary>マスター設定の各画面（一覧と、訂正の入力画面）を撮る。どの画面も、何も変えずに閉じる。</summary>
