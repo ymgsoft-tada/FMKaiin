@@ -251,6 +251,7 @@ namespace App
             this.lblShisetsuName.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(86)))), ((int)(((byte)(134)))));
             this.lblShisetsuName.Location = new System.Drawing.Point(26, 55);
             this.lblShisetsuName.Name = "lblShisetsuName";
+            this.lblShisetsuName.Required = true;
             this.lblShisetsuName.Size = new System.Drawing.Size(118, 24);
             this.lblShisetsuName.TabIndex = 104;
             this.lblShisetsuName.TabStop = false;
@@ -260,6 +261,7 @@ namespace App
             // 
             this.iShisetsuName.Location = new System.Drawing.Point(150, 55);
             this.iShisetsuName.Name = "iShisetsuName";
+            this.iShisetsuName.PlaceholderText = "入力必須";
             this.iShisetsuName.Size = new System.Drawing.Size(350, 24);
             this.iShisetsuName.TabIndex = 1;
             // 
