@@ -61,6 +61,9 @@ namespace App
         /// 医療機関-診療科の関連 DBView
         /// </summary>
         DBView dvIryokikanShinryo;
+        /// <summary>
+        /// 医療機関-診療科の関連のビューを受け取る。この画面でバインドするために、同じテーブルを見る別のビューを作って持つ。
+        /// </summary>
         public DBView DvIryokikanShinryo
         {
             set { dvIryokikanShinryo = CreateChildView(value); } // DlgEntry画面でBindするため、DBViewを引数にnewして別Viewを準備(DataTableは同じ)

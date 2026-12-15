@@ -12,7 +12,10 @@
 | --- | --- |
 | `build.sh` | テスト用のビルドを作る |
 | `make-hook.js` | `FormReportPreview2.cs` の写しに、一覧を書く処理を足す(`build.sh` が呼ぶ)。足す先の行が見つからないときは、止まる |
+| `make-program.js` | `Program.cs` の写しから、帳票のフォントを BIZ UD のフォントに置き換える設定(`RepFontSubstitution.UseBizUd`)を外す(`build.sh` が呼ぶ)。外す行が見つからないときは、止まる |
 | `run.sh` | テスト用のビルドでシナリオを実行し、出来た一覧を C1 の出力と比べる |
+
+製品は、起動のときに、帳票のフォントを BIZ UD のフォントに置き換える。比べる相手(C1 の出力)は、定義のとおりのフォント(ＭＳ ゴシック など)で作ってあるので、テスト用のビルドは、置き換えをしないで動かす。置き換えた後の配置は、`sh Test/c1trace/replay.sh --baseline --biz --tol 0.4` で出せる(`Test/c1trace/README.md`)。
 
 ## 使い方(Git Bash)
 
@@ -29,7 +32,7 @@ sh Test/reptest/run.sh --compare-only --head 20 --tail 20   # 前の回の一覧
 - 結果は `<作業フォルダー>/run/rep_<束の名前>` に出る。帳票ごとに、合ったか、合わないものが何件かを表示する。合わないものの中身は `compare/<PDF の名前>.txt` にある。
 - 比べるのは、文字(位置・大きさ・色・中身・はみ出した分を切り取る四角)、線(両端・太さ・色)、四角(位置・大きさ・色)。許す差は 0.02 pt(`--tol` で変えられる)。作った日時の文字は、数字の違いを見ない。切り取りの比べ方は、`Test/c1trace/README.md` にある。
 - `--compare-only` は、シナリオを実行せず、前の回に出来た一覧を比べ直す。`--head <n>`・`--tail <n>` は、先頭と末尾の n ページだけを比べる(ページ数は、いつも比べる)。時間がかかるのはシナリオの実行(1 束 10 ～ 15 分)で、比べる時間は、全ページでも 1 帳票 1 秒ほどである。
-- 新しいエンジンが保存した PDF(Microsoft Print to PDF)は、`out` に残る。こちらは、この道具では比べていない(プリンターの解像度 600 dpi に丸められて、位置が 0.12 pt 刻みになるため)。PDF そのものを C1 の PDF と比べるときは、`Test/c1trace/pdf-drawlist.js` で一覧にしてから、丸めの分を許して比べる。
+- 新しいエンジンが保存した PDF(SkiaSharp で直に書いたもの)は、`out` に残る。こちらは、この道具では比べていない。PDF そのものを C1 の PDF と比べるときは、`sh Test/c1trace/replay.sh --baseline --pdf` を使う(`Test/c1trace/README.md` の「新しいエンジンの PDF を比べる」)。
 - シナリオの実行は `Test/c1trace/run.sh` を使う。DB は `Test/dummy/Data.db`(架空のデータ)。
 - 帳票クラスか comset を変えたら、FMKaiin をビルドし直してから、`build.sh` をやり直す。
 

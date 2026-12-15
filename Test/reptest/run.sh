@@ -17,7 +17,7 @@
 #   <束の名前> は、Test/baseline/C1 の zip の名前で、同じ名前のシナリオ（Test/scenarios/<束の名前>.txt）を実行する。
 #
 #   結果は <作業フォルダー>/run/rep_<束の名前> に出る。
-#     out/*.pdf                 新しいエンジンが保存した PDF（Microsoft Print to PDF）
+#     out/*.pdf                 新しいエンジンが保存した PDF（SkiaSharp で直に書いたもの）
 #     dl/<連番>_<帳票の名前>.dl  新しいエンジンの「描くものの一覧」（PDF を保存した順）
 #     compare/<PDF の名前>.txt   比べた結果
 #   終了コードは、すべての帳票が合えば 0、シナリオが失敗するか、合わない帳票があれば 1。

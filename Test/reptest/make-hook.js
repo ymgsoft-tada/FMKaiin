@@ -12,14 +12,14 @@ const [src, dst] = process.argv.slice(2);
 if (!src || !dst) { console.error('usage: node make-hook.js <FormReportPreview2.cs> <out>'); process.exit(2); }
 
 let s = fs.readFileSync(src, 'utf8');
-const anchor = '            repInfo.SavePDF();';
+const anchor = '            savePdf();';
 if (s.split(anchor).length !== 2) {
   console.error('足す先の行が見つかりません（FormReportPreview2.cs の PDF 作成の処理が変わっています）: ' + anchor.trim());
   process.exit(1);
 }
 const eol = s.includes('\r\n') ? '\r\n' : '\n';
 const hook = [
-  '            if (repInfo.SavePDF() == true)',
+  '            if (savePdf() == true)',
   '            {',
   '                string dlDir = Environment.GetEnvironmentVariable("FMK_DL_DIR");',
   '                if (string.IsNullOrEmpty(dlDir) == false)',

@@ -48,6 +48,7 @@ namespace App
         private readonly MenuPage[] _pages;
         private MenuPage _currentPage;
 
+        /// <summary>メイン画面を作る。</summary>
         public FormMain2()
         {
             InitializeComponent();
@@ -76,6 +77,7 @@ namespace App
             ActiveControl = btnKaiin;
         }
 
+        /// <summary>ウィンドウが作られたときに、タイトルバーの色を付ける。</summary>
         protected override void OnHandleCreated(EventArgs e)
         {
             base.OnHandleCreated(e);
@@ -84,6 +86,7 @@ namespace App
             TitleBarColor.Apply(this, TitleBarBackColor, TitleBarForeColor);
         }
 
+        /// <summary>表示する前に、いまの大きさを最小の大きさにする（縮小できないようにする）。</summary>
         protected override void OnLoad(EventArgs e)
         {
             base.OnLoad(e);
@@ -95,6 +98,7 @@ namespace App
         //¶ 2026/12/04 CC データ復旧後の再起動中かどうか。再起動のときは終了の確認を出さない（FMKyuyo の FormMain と同じ）
         private bool restart = false;
 
+        /// <summary>閉じる前に、終了の確認を出す。「いいえ」なら閉じない。データ復旧後の再起動のときは、確認を出さない。</summary>
         protected override void OnFormClosing(FormClosingEventArgs e)
         {
             //¶ 2026/12/04 CC 終了の確認。「いいえ」なら閉じるのをやめる

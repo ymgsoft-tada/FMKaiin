@@ -23,6 +23,7 @@ namespace App
 
         SGridDB sgrid;
 
+        /// <summary>ログの種類。</summary>
         public enum eLogType
         {
             /// <summary>実行結果</summary>

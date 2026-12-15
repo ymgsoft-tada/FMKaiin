@@ -300,6 +300,7 @@ namespace App
             return "";
         }
 
+        /// <summary>画面を閉じるときに、会員の共通データを読み直す。</summary>
         protected override void FormFrame_FormClosing(object sender, FormClosingEventArgs e)
         {
             // ShownでRefillしているので終了時に共通クラスを初期化し直す。

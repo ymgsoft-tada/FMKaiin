@@ -44,6 +44,7 @@ namespace App
         /// <summary>検索欄（文字を入れて絞り込む欄）用。日本語入力はひらがな、文字数・文字の種類の制限なし</summary>
         public const string RuleSearch = "Search"; //¶ 2026/12/14 CC 追加
 
+        /// <summary>コードの入力欄の桁数（6 桁）</summary>
         public const int Code6 = 6;
 
         private static SControlDBRule _rule;

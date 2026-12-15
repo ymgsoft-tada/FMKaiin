@@ -6,11 +6,11 @@
 # C1 も FMKaiin.exe も実行しない。画面は出ない。
 #
 # 使い方（Git Bash）:
-#   sh Test/c1trace/replay.sh --baseline [<束の名前> ...] [--png <ページ>] [--tol <許す差 pt>] [--show <件数>]
+#   sh Test/c1trace/replay.sh --baseline [<束の名前> ...] [--png <ページ>] [--pdf] [--tol <許す差 pt>] [--show <件数>]
 #     リポジトリに残してある記録（Test/baseline/C1/<束の名前>.zip）で比べる。名前を省くと、すべての束で比べる。
 #     例: sh Test/c1trace/replay.sh --baseline
 #         sh Test/c1trace/replay.sh --baseline R-01b --png 1
-#   sh Test/c1trace/replay.sh <名前> [--png <ページ>] [--tol <許す差 pt>] [--show <件数>]
+#   sh Test/c1trace/replay.sh <名前> [--png <ページ>] [--pdf] [--tol <許す差 pt>] [--show <件数>]
 #     run.sh を FMK_DUMP=1 で実行した結果（<作業フォルダー>/run/<名前>）で比べる。<名前> は、run.sh に渡した名前。
 #     例: FMK_DUMP=1 sh Test/c1trace/run.sh Test/c1trace/scenarios/T1.txt T1d
 #         sh Test/c1trace/replay.sh T1d --png 1
@@ -19,6 +19,16 @@
 #     engine/<帳票の名前>.dl      新しいエンジンの「描くものの一覧」（--png を付けると、そのページの画像も）
 #     c1/<帳票の名前>.dl          C1 の PDF から作った一覧
 #     <帳票の名前>.compare.txt    比べた結果
+#   --pdf を付けると、新しいエンジンに PDF も保存させて（製品と同じ RepPrinter.SavePdf）、その PDF も C1 の PDF と比べる。
+#     engine/<帳票の名前>.pdf          新しいエンジンが保存した PDF
+#     pdf/<帳票の名前>.dl              その PDF から作った一覧
+#     <帳票の名前>.pdf.compare.txt     比べた結果
+#     PDF には、作り方の違いで、合わないものが出る（太字の見出し、破線、切り取り。README.md の「新しいエンジンの PDF を比べる」）。
+#     そのため、PDF の結果は表示するだけで、終了コードには入れない。
+#   --biz を付けると、新しいエンジンに、製品と同じフォントの置き換え（BIZ UD のフォント。RepFontSubstitution.UseBizUd）をさせる。
+#     C1 の出力は定義のとおりのフォントなので、置き換えると、縦の位置が最大 0.32 pt 動き、MS UI Gothic の項目は横の位置も動く。
+#     置き換えた後の配置を確かめるときは、許す差を広げて使う。例: sh Test/c1trace/replay.sh --baseline --biz --tol 0.4
+#     （会員別引落明細表だけは、MS UI Gothic の項目があるので、合わない）
 #   PDF は、out/<帳票の名前>.pdf を使う。名前の合わない帳票と PDF が同じ数だけあるときは、出力した順で対応させる
 #   （順は pdf-order.txt。無ければ、PDF の保存の時刻）。
 #   終了コードは、すべての帳票が合えば 0、合わない帳票・作れない帳票があれば 1。
@@ -27,6 +37,7 @@
 #   作業フォルダーは、build.sh・run.sh と同じ（環境変数 C1TRACE_WORK。既定は %TEMP%/FMKaiinC1Trace）。
 #   帳票の定義は、FMKaiin/bin/Debug/system/report を読む。別の場所を使うときは、環境変数 REP_DEFS に指定する。
 #   comset のソースは、このリポジトリの 2 つ上の _Library/_All/comset/comset/Print。別の場所は、環境変数 COMSET_PRINT に指定する。
+#   PDF を書く SkiaSharp の DLL は、同じく _Library/DLL/SkiaSharp。別の場所は、環境変数 COMSET_SKIA に指定する。
 #   C# コンパイラーの場所が違う場合は、環境変数 CSC に csc.exe のパスを指定する。node と unzip が要る。
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
@@ -34,18 +45,21 @@ ROOT="$(cd "$HERE/../.." && pwd)"
 WORK="${C1TRACE_WORK:-$(cygpath -u "$TEMP")/FMKaiinC1Trace}"
 DEFS="${REP_DEFS:-$ROOT/FMKaiin/bin/Debug/system/report}"
 PRINT="${COMSET_PRINT:-$ROOT/../../_Library/_All/comset/comset/Print}"
+SKIA="${COMSET_SKIA:-$ROOT/../../_Library/DLL/SkiaSharp}"
 BASELINE="$ROOT/Test/baseline/C1"
 
-USAGE="使い方: sh Test/c1trace/replay.sh --baseline [<束の名前> ...] | <名前>  [--png <ページ>] [--tol <許す差>] [--show <件数>]"
+USAGE="使い方: sh Test/c1trace/replay.sh --baseline [<束の名前> ...] | <名前>  [--png <ページ>] [--pdf] [--biz] [--tol <許す差>] [--show <件数>]"
 USE_BASELINE=0
 NAMES=""
 REPLAY_OPT=""
 COMPARE_OPT=""
+WITH_PDF=0
 while [ $# -gt 0 ]; do
   case "$1" in
     --baseline) USE_BASELINE=1; shift ;;
     --png) REPLAY_OPT="$REPLAY_OPT --png $2"; shift 2 ;;
-    --pdf) REPLAY_OPT="$REPLAY_OPT --pdf"; shift ;;
+    --pdf) REPLAY_OPT="$REPLAY_OPT --pdf"; WITH_PDF=1; shift ;;
+    --biz) REPLAY_OPT="$REPLAY_OPT --biz"; shift ;;
     --tol|--show) COMPARE_OPT="$COMPARE_OPT $1 $2"; shift 2 ;;
     --*) echo "分からない指定です: $1" >&2; exit 2 ;;
     */*|*\\*|.*)
@@ -68,6 +82,10 @@ if [ ! -d "$DEFS" ]; then
 fi
 if [ ! -d "$PRINT" ]; then
   echo "comset の Print フォルダーがありません: $PRINT" >&2
+  exit 2
+fi
+if [ ! -f "$SKIA/SkiaSharp.dll" ]; then
+  echo "SkiaSharp の DLL がありません: $SKIA" >&2
   exit 2
 fi
 
@@ -127,11 +145,18 @@ for f in "$PRINT"/*.cs; do
 done
 if ! "$CSC" -nologo -langversion:7.3 -target:exe "-out:$(cygpath -w "$WORK/_replay/RepReplay.exe")" \
     -r:System.dll -r:System.Core.dll -r:System.Xml.dll -r:System.Drawing.dll -r:System.Windows.Forms.dll \
+    "-r:$(cygpath -w "$SKIA/SkiaSharp.dll")" "-r:$(cygpath -w "$SKIA/System.Memory.dll")" \
     $SRC "$(cygpath -w "$HERE/RepReplay.cs")" > "$WORK/_replay/build.log" 2>&1; then
   iconv -c -f CP932 -t UTF-8 "$WORK/_replay/build.log" | head -30
   echo "RepReplay のコンパイルに失敗しました。" >&2
   exit 1
 fi
+# PDF を書くときに読む DLL を、実行ファイルの隣に置く（製品の出力先と同じ形。ネイティブの DLL は、x86・x64・arm64 のフォルダー）
+cp -u "$SKIA"/*.dll "$WORK/_replay/" || exit 1
+for a in x86 x64 arm64; do
+  mkdir -p "$WORK/_replay/$a"
+  cp -u "$SKIA/$a/libSkiaSharp.dll" "$WORK/_replay/$a/" || exit 1
+done
 
 # 1 回分（値の記録 dump.txt と、PDF の out フォルダーがあるフォルダー）を比べる。合わないものがあれば、FAILED を 1 にする
 compare_run() {
@@ -143,7 +168,7 @@ compare_run() {
   if [ -d "$OUT" ]; then
     rm -rf "$OUT"
   fi
-  mkdir -p "$OUT/engine" "$OUT/c1"
+  mkdir -p "$OUT/engine" "$OUT/c1" "$OUT/pdf"
 
   RUN_FAILED=0
   "$WORK/_replay/RepReplay.exe" "$(cygpath -w "$DEFS")" "$(cygpath -w "$RUN/dump.txt")" "$(cygpath -w "$OUT/engine")" $REPLAY_OPT > "$OUT/replay.log" 2>&1 || RUN_FAILED=1
@@ -194,6 +219,18 @@ compare_run() {
     else
       echo "$REP: 合わない（$(grep -m 1 '^結果' "$OUT/$REP.compare.txt")）: $OUT/$REP.compare.txt"
       RUN_FAILED=1
+    fi
+
+    # 新しいエンジンが保存した PDF も、C1 の PDF と比べる（--pdf のとき。結果は表示するだけ）
+    if [ $WITH_PDF -eq 1 ]; then
+      if [ ! -f "$OUT/engine/$REP.pdf" ]; then
+        echo "$REP: PDF が保存されていません（$OUT/replay.log）"
+        RUN_FAILED=1
+      else
+        node "$(cygpath -w "$HERE/pdf-drawlist.js")" "$(cygpath -w "$OUT/engine/$REP.pdf")" --out "$(cygpath -w "$OUT/pdf/$REP.dl")"
+        node "$(cygpath -w "$HERE/drawlist-compare.js")" "$(cygpath -w "$OUT/c1/$REP.dl")" "$(cygpath -w "$OUT/pdf/$REP.dl")" $COMPARE_OPT > "$OUT/$REP.pdf.compare.txt" 2>&1
+        echo "$REP: PDF（$(stat -c %s "$OUT/engine/$REP.pdf") バイト）: $(sed -n 1p "$OUT/$REP.pdf.compare.txt" | sed 's/   許す差.*//')、$(grep -m 1 '^結果' "$OUT/$REP.pdf.compare.txt")"
+      fi
     fi
   done
 

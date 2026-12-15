@@ -38,6 +38,7 @@ namespace App
         /// </summary>
         DBView dvIryokikanShinryoka;
 
+        /// <summary>画面を作る。</summary>
         public FormMasterIryoKikan2()
         {
             InitializeComponent();

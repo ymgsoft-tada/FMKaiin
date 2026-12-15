@@ -109,6 +109,7 @@ namespace App
 		/// <summary>マイナンバー管理の有無</summary>
 		public bool AvailableMyno { get; private set; }
 
+		/// <summary>この担当者の、テーブル t_tantosha の行</summary>
 		public t_tantosha XRow { get; private set; }
 
 		/// <summary>

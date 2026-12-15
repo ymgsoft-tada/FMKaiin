@@ -280,8 +280,11 @@ namespace App
 			public string[] Items;
 		}
 
+		/// <summary>画面の場所：基本情報</summary>
 		public const string CATEGORY_Kihon = "基本情報";
+		/// <summary>画面の場所：情報1（診療科・医療機関）</summary>
 		public const string CATEGORY_Joho1 = "情報1（診療科・医療機関）";
+		/// <summary>画面の場所：情報3（学会・退会）</summary>
 		public const string CATEGORY_Joho3 = "情報3（学会・退会）";
 
 		const string KEY_IsekiNo = "IsekiNo";
@@ -1134,6 +1137,13 @@ namespace App
 		/// <summary>
 		/// 氏名・フリガナ。空白と全角半角の違いだけの場合は変更なしとみなします。
 		/// </summary>
+		/// <param name="p">取込内容を足す会員</param>
+		/// <param name="row">登録済みの会員の行</param>
+		/// <param name="fld">項目のフィールド名</param>
+		/// <param name="title">項目の表示名</param>
+		/// <param name="sei">取り込む姓</param>
+		/// <param name="mei">取り込む名</param>
+		/// <param name="separator">姓と名の間に入れる文字</param>
 		/// <param name="narrow">半角へ変換して登録する：true</param>
 		void addName(Person p, DataRow row, string fld, string title, string sei, string mei, string separator, bool narrow)
 		{
@@ -1157,6 +1167,11 @@ namespace App
 		/// <summary>
 		/// 日付の項目
 		/// </summary>
+		/// <param name="p">取込内容を足す会員</param>
+		/// <param name="row">登録済みの会員の行</param>
+		/// <param name="fld">項目のフィールド名</param>
+		/// <param name="title">項目の表示名</param>
+		/// <param name="val">取り込む日付。null なら何もしない</param>
 		/// <param name="ym">年月までの項目：true（1日付で登録し、年月が同じなら変更なし）</param>
 		void addDate(Person p, DataRow row, string fld, string title, DateTime? val, bool ym)
 		{

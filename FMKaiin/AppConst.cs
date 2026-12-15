@@ -104,6 +104,14 @@ namespace App
 		/// </summary>
 		public const ComponentSUI.eHueColor ColorHue = ComponentSUI.eHueColor.Blue;
 
+		//¶ 2026/12/15 CC 帳票のフォントを、アプリ全体でまとめて切り替えるための値
+		/// <summary>
+		/// 帳票のフォントを、BIZ UD のフォントに置き換えるか。true なら置き換える（ＭＳ ゴシック・MS UI Gothic → BIZ UDゴシック、ＭＳ 明朝 → BIZ UD明朝）。
+		/// false なら、帳票の定義に書いてあるフォントのまま出す。帳票の定義は、どちらでも書き換えない。
+		/// 起動時に 1 回、ComponentPrint.RepFontSubstitution へ設定する（Program.Main）。
+		/// </summary>
+		public static readonly bool ReportFontBizUd = true;
+
 		/// <summary>読み取り専用</summary>
 		public static readonly Color ReadonlyFieldColor = Color.FromArgb(235, 240, 255);
 		/// <summary>通常グリッドヘッダー</summary>

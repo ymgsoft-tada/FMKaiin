@@ -585,7 +585,7 @@ namespace App
 		/// </summary>
 		/// <param name="rep"></param>
 		/// <param name="fldname"></param>
-		/// <param name="dec"></param>
+		/// <param name="val">金額</param>
 		void setCost(RepReport rep, string fldname, object val)
 		{
 			string cost = "";
@@ -603,7 +603,7 @@ namespace App
 		/// </summary>
 		/// <param name="rep"></param>
 		/// <param name="fldname"></param>
-		/// <param name="dec"></param>
+		/// <param name="val">金額</param>
 		void setCost_zero(RepReport rep, string fldname, object val)
 		{
 			string cost = "";

@@ -196,6 +196,7 @@ namespace App
 			get; private set;
 		}
 
+		/// <summary>この会員の、テーブル t_kaiin の行</summary>
 		public t_kaiin XRow
 		{
 			get; private set;

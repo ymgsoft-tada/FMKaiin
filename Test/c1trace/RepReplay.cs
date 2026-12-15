@@ -3,7 +3,7 @@
 // replay.sh が、comset の Print フォルダーのソースと一緒にコンパイルして実行する。C1 も、FMKaiin.exe も使わない。
 //
 // 使い方:
-//   RepReplay.exe <定義ファイルのフォルダー> <値の記録(dump.txt)> <出力するフォルダー> [--png <ページ>] [--dpi <解像度>] [--pdf]
+//   RepReplay.exe <定義ファイルのフォルダー> <値の記録(dump.txt)> <出力するフォルダー> [--png <ページ>] [--dpi <解像度>] [--pdf] [--biz]
 //
 //   記録にある帳票ごとに、<出力するフォルダー>\<帳票の名前>.dl を書く（同じ名前が 2 回目からは、名前の後に _2・_3 を付ける）。
 //   --png を付けると、指定したページの画像（<帳票の名前>.p<ページ>.png）も書く。
@@ -78,7 +78,7 @@ internal static class RepReplay
 
         if (args.Length < 3)
         {
-            Console.Error.WriteLine("usage: RepReplay <定義のフォルダー> <dump.txt> <出力するフォルダー> [--png <ページ>] [--dpi n] [--pdf]");
+            Console.Error.WriteLine("usage: RepReplay <定義のフォルダー> <dump.txt> <出力するフォルダー> [--png <ページ>] [--dpi n] [--pdf] [--biz]");
             return 2;
         }
         int pngPage = 0;
@@ -89,6 +89,14 @@ internal static class RepReplay
             if (args[i] == "--png") { pngPage = int.Parse(args[++i], CultureInfo.InvariantCulture); }
             else if (args[i] == "--dpi") { dpi = float.Parse(args[++i], CultureInfo.InvariantCulture); }
             else if (args[i] == "--pdf") { pdf = true; }
+            else if (args[i] == "--biz")
+            {
+                if (RepFontSubstitution.UseBizUd() == false)
+                {
+                    Console.Error.WriteLine("BIZ UD のフォント（BIZ UDゴシック と BIZ UD明朝）が、この PC にそろっていません。--biz は使えません。");
+                    return 2;
+                }
+            }
             else { Console.Error.WriteLine("分からない指定です: " + args[i]); return 2; }
         }
 

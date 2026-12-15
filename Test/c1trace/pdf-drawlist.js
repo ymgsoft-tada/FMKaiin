@@ -12,9 +12,9 @@
 //   I    <x> <y> <幅> <高さ> <名前>                             画像
 //   座標の単位はポイント（1/72 インチ）。原点はページの左上で、y は下向き。
 //
-// 対象は、C1FlexReport（PdfFilter）が作る PDF。次のものだけを読む:
+// 対象は、C1FlexReport（PdfFilter）が作る PDF と、新しい帳票エンジンが SkiaSharp で書く PDF。次のものだけを読む:
 //   オブジェクトがそのまま並んだ PDF（オブジェクト ストリームは読まない）、FlateDecode の内容ストリーム、
-//   Type0 フォントの ToUnicode。読めない命令は無視する。
+//   Type0 フォントの ToUnicode、線の太さ（w と、SkiaSharp が使う ExtGState の /LW）。読めない命令は無視する。
 'use strict';
 const fs = require('fs');
 const zlib = require('zlib');
@@ -248,9 +248,23 @@ function decode(font, s) {
   return out;
 }
 
+// ページが使う描画の設定（ExtGState）のうち、線の太さ（/LW）を持つもの。名前 → 太さ。
+// SkiaSharp の PDF は、線の太さを w ではなく、gs で設定を呼び出して指定する
+function gstatesOfPage(page) {
+  const out = new Map();
+  const gd = dictOf(page.res || '', 'ExtGState') || '';
+  const re = /\/([^\s\/]+)\s+(\d+)\s+\d+\s+R/g; let m;
+  while ((m = re.exec(gd)) !== null) {
+    const lw = /\/LW\s+([-+]?[\d.]+)/.exec(objText(+m[2]) || '');
+    if (lw) out.set(m[1], parseFloat(lw[1]));
+  }
+  return out;
+}
+
 function drawList(page) {
   const H = page.box[3] - page.box[1];
   const fonts = fontsOfPage(page);
+  const gstates = gstatesOfPage(page);
   let content = '';
   for (const c of page.contents) { const d = objStream(c); if (d) content += d.toString('latin1') + '\n'; }
   const items = [];
@@ -339,6 +353,7 @@ function drawList(page) {
       case 'Q': if (stack.length) gs = stack.pop(); break;
       case 'cm': if (nums.length >= 6) gs.ctm = mul(nums.slice(-6), gs.ctm); break;
       case 'w': gs.lw = nums[nums.length - 1]; break;
+      case 'gs': { const nm = ops.filter((o) => o.t === 'name').pop(); if (nm && gstates.has(nm.v)) gs.lw = gstates.get(nm.v); break; }
       case 'd': {
         const s = ops.findIndex((o) => o.t === '['), e = ops.findIndex((o) => o.t === ']');
         const arr = (s >= 0 && e > s) ? ops.slice(s + 1, e).filter((o) => o.t === 'num').map((o) => r3(o.v * scale(gs.ctm))) : [];

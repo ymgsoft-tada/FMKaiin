@@ -840,6 +840,9 @@ namespace App
 		/// <summary>
 		/// 整数の列を読み取ります。読み取れない場合はエラーにします。
 		/// </summary>
+		/// <param name="src">読み取る行</param>
+		/// <param name="col">列の名前</param>
+		/// <param name="who">エラーの文の先頭に付ける、行を表す文字（「3行目（12345）」など）</param>
 		/// <param name="zeroIsNull">0を未入力として扱うか</param>
 		int? getInt(DataRow src, string col, string who, bool zeroIsNull)
 		{
@@ -867,6 +870,13 @@ namespace App
 		/// <summary>
 		/// 口座の列を読み取ります。
 		/// </summary>
+		/// <param name="src">読み取る行</param>
+		/// <param name="colCode">銀行コードの列の名前</param>
+		/// <param name="colShiten">支店コードの列の名前</param>
+		/// <param name="colType">口座種別の列の名前</param>
+		/// <param name="colNo">口座番号の列の名前</param>
+		/// <param name="colName">口座名義の列の名前</param>
+		/// <param name="who">エラーの文の先頭に付ける、行を表す文字</param>
 		/// <param name="genkin">銀行コードが現金（9999）の場合にtrue</param>
 		BankInfo getBank(DataRow src, string colCode, string colShiten, string colType, string colNo, string colName, string who, out bool genkin)
 		{
@@ -1092,6 +1102,9 @@ namespace App
 		/// <summary>
 		/// 会員の行から、医療機関マスターへ補完する内容を読み取ります。
 		/// </summary>
+		/// <param name="src">会員の行</param>
+		/// <param name="iryokikanId">補完する医療機関の ID</param>
+		/// <param name="who">エラーの文の先頭に付ける、行を表す文字</param>
 		/// <param name="active">在籍・異動の会員の行か（退会者の行は古い内容の可能性がある）</param>
 		void readShisetsuInfo(DataRow src, int iryokikanId, string who, bool active)
 		{

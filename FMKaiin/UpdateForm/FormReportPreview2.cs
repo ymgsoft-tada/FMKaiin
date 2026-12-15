@@ -94,6 +94,13 @@ namespace App
         {
             base.OnLoad(e);
 
+            //¶ 2026/12/15 CC 開く側（帳票クラス）が、開く前に画面の幅を変えている（frm.Width = 1220）。コントロールは元の大きさのままなので、
+            // 先に、いまの画面の大きさに合わせておく。合わせないと、FormLayout が、広がった分を「右の空き」として覚えてしまい、
+            // 最大化しても、右に同じ幅の空きが残る。右と下の空きは、Designer の配置と同じく、左の空きと同じにする
+            int margin = secTool.Left;
+            secTool.Width = ClientSize.Width - margin * 2;
+            ppc.Size = new System.Drawing.Size(ClientSize.Width - margin * 2, ClientSize.Height - ppc.Top - margin);
+
             // 画面の大きさを変えたとき: ツール バーは幅だけ、帳票の表示は幅と高さを、画面に合わせる
             layout = new FormLayout(this);
             layout.AddControl(secTool, FormLayoutRule.None, FormLayoutRule.None, FormLayoutRule.LinkBottom, FormLayoutRule.None);
@@ -389,7 +396,97 @@ namespace App
         void btnSave_Click(object sender, EventArgs e)
         {
             // PDF作成
-            repInfo.SavePDF();
+            savePdf();
+        }
+
+        /// <summary>
+        /// [作成者 CC]
+        /// PDF の保存先を聞くときに、最初に入れておくファイル名（拡張子なし）。「帳票の名前_今日の日付（年月日の 8 桁）」。
+        /// 帳票の名前は、印刷ジョブの名前（DocumentName）。それが空の帳票は、定義ファイルの中の帳票の名前（Reportname）を使う。
+        /// </summary>
+        string defaultPdfName()
+        {
+            string name = repInfo.DocumentName;
+            if (string.IsNullOrEmpty(name) == true)
+            {
+                name = repInfo.Reportname;
+            }
+            // ファイル名に使えない文字は、下線に替える
+            foreach (char c in System.IO.Path.GetInvalidFileNameChars())
+            {
+                name = name.Replace(c, '_');
+            }
+            // 日付は、Windows の暦の設定（和暦など）に関係なく、西暦の 8 桁にする
+            return name + "_" + DateTime.Today.ToString("yyyyMMdd", System.Globalization.CultureInfo.InvariantCulture);
+        }
+
+        /// <summary>
+        /// [作成者 CC]
+        /// 保存先を聞いて、PDF に保存する。書いている間は、進み具合の画面（FormBg_Progress）を出す。
+        /// 保存できなかったときは、理由を画面に出す。
+        /// </summary>
+        /// <returns>保存したら true。取り消したとき・保存できなかったときは false。</returns>
+        bool savePdf()
+        {
+            string path;
+            using (SaveFileDialog sfd = new SaveFileDialog())
+            {
+                sfd.Filter = "Adobe PDF|*.pdf";
+                sfd.DefaultExt = "pdf";
+                sfd.RestoreDirectory = true;
+                //¶ 2026/12/15 CC 最初のファイル名を、「帳票の名前_今日の日付」にしておく（例: 会員別引落明細表_20261215）
+                sfd.FileName = defaultPdfName();
+                if (sfd.ShowDialog(this) != DialogResult.OK)
+                {
+                    return false;
+                }
+                path = sfd.FileName;
+            }
+
+            //¶ 2026/12/15 CC PDF は、進み具合の画面が持つ別のスレッドで書く（帳票エンジンは、画面を出さない）。
+            //¶ 進み具合（%）は、帳票エンジンのイベントで受け取って、画面のバーに出す。
+            //¶ 書いている途中の例外は、別のスレッドの中で消えてしまうので、ここで受けておき、画面を閉じてから扱う
+            Exception error = null;
+            EventHandler<RepProgressEventArgs> onProgress = null;
+            FormBg_Progress prog = new FormBg_Progress();
+            try
+            {
+                prog.TitleText = "しばらくお待ちください。";
+                prog.LabelText = "PDF を保存しています。";
+                onProgress = (s, ev) => prog.SetProgress(ev.Percent);
+                repInfo.SaveProgress += onProgress;
+                prog.DoWorkEvent += (s, ev) =>
+                {
+                    try
+                    {
+                        repInfo.SavePDF(path);
+                    }
+                    catch (Exception ex)
+                    {
+                        error = ex;
+                    }
+                };
+                prog.ShowDialog(this);
+            }
+            finally
+            {
+                repInfo.SaveProgress -= onProgress;
+                prog.Dispose();
+            }
+
+            RepPrintException failure = error as RepPrintException;
+            if (failure != null)
+            {
+                // 保存先に書けない、など。理由の文は、利用者にそのまま見せられる
+                SMsgBox.Show(this, failure.Message, this.Text, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return false;
+            }
+            if (error != null)
+            {
+                // 想定していない例外は、握りつぶさずに、元の例外のまま投げ直す
+                System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(error).Throw();
+            }
+            return true;
         }
 
         /// <summary>

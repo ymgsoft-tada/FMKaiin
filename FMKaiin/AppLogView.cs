@@ -28,8 +28,11 @@ namespace App
 		}
 		DataTable tbl;
 
+		/// <summary>列の名前：番号</summary>
 		public const string F_No		= "F_No";
+		/// <summary>列の名前：状況（<see cref="eStatus"/> の値）</summary>
 		public const string F_Type		= "F_Type";
+		/// <summary>列の名前：メッセージ</summary>
 		public const string F_Message	= "F_Message";
 
 		/// <summary>
@@ -44,6 +47,7 @@ namespace App
 			tbl.Columns.Add(F_Message);
 		}
 
+		/// <summary>ログの内容を、すべて消す</summary>
 		public void Clear()
 		{
 			tbl.Clear();

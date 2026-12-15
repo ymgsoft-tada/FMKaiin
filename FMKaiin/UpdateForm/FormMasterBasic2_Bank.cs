@@ -110,6 +110,7 @@ namespace App
             return enumKbn.DTypeKoza[(int)xrow.BNK_KozaType];
         }
 
+        /// <summary>画面を閉じるときに、基本情報の共通データを読み直す。</summary>
         protected override void FormFrame_FormClosing(object sender, FormClosingEventArgs e)
         {
             // ShownでRefillしているので終了時に共通クラスを初期化し直す。

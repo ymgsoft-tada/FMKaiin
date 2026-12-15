@@ -102,6 +102,9 @@ namespace App
         /// 会員-医会(医師会)の関連 DBView
         /// </summary>
         DBView dvKaiinKaihiIshikai;
+        /// <summary>
+        /// 会員-医会(医師会)の関連のビューを受け取る。この画面でバインドするために、同じテーブルを見る別のビューを作って持つ。
+        /// </summary>
         public DBView DvKaiinKaihiIshikai
         {
             //get { return dvKaiinKaihi; }
@@ -125,6 +128,9 @@ namespace App
         /// 会員-診療科の関連 DBView
         /// </summary>
         DBView dvKaiinShinryo;
+        /// <summary>
+        /// 会員-診療科の関連のビューを受け取る。この画面でバインドするために、同じテーブルを見る別のビューを作って持つ。
+        /// </summary>
         public DBView DvKaiinShinryo
         {
             //get { return dvKaiinShinryo; }
@@ -148,6 +154,9 @@ namespace App
         /// 会員-学会の関連 DBView
         /// </summary>
         DBView dvKaiinGakkai;
+        /// <summary>
+        /// 会員-学会の関連のビューを受け取る。この画面でバインドするために、同じテーブルを見る別のビューを作って持つ。
+        /// </summary>
         public DBView DvKaiinGakkai
         {
             //get { return dvKaiinGakkai; }
@@ -171,6 +180,9 @@ namespace App
         /// 会員-医会の関連 DBView
         /// </summary>
         DBView dvKaiinKaihi;
+        /// <summary>
+        /// 会員-医会の関連のビューを受け取る。この画面でバインドするために、同じテーブルを見る別のビューを作って持つ。
+        /// </summary>
         public DBView DvKaiinKaihi
         {
             //get { return dvKaiinKaihi; }
@@ -190,6 +202,9 @@ namespace App
         /// 会員-異動情報の関連 DBView
         /// </summary>
         DBView dvKaiinIdo;
+        /// <summary>
+        /// 会員-異動情報の関連のビューを受け取る。この画面でバインドするために、同じテーブルを見る別のビューを作って持つ。
+        /// </summary>
         public DBView DvKaiinIdo
         {
             //get { return dvKaiinIdo; }
@@ -1004,9 +1019,9 @@ namespace App
             }
         }
 
-        /// <summary>
-        /// 会員区分コンボボックス変更
-        /// </summary>
+        // <summary>
+        // 会員区分コンボボックス変更
+        // </summary>
         //void iKaiinKbn_SelectedIndexChanged(object sender, EventArgs e)
         //{
         //}
@@ -1396,8 +1411,9 @@ namespace App
         // --医療機関情報関連--
         /// <summary>
         /// 医療機関情報-開設主体の文字列変換
-        /// <param name="data">バインドしたDB値</param>
         /// </summary>
+        /// <param name="row">対象の行</param>
+        /// <param name="data">バインドしたDB値</param>
         object KaisetsuShutaiEx(ISRow row, object data)
         {
             // 開設主体情報の取得
@@ -1416,8 +1432,9 @@ namespace App
 
         /// <summary>
         /// 医療機関情報-病床有無の文字列変換
-        /// <param name="data">バインドしたDB値</param>
         /// </summary>
+        /// <param name="row">対象の行</param>
+        /// <param name="data">バインドしたDB値</param>
         object ByoshoUmuEx(ISRow row, object data)
         {
             // DB値によって名称をreturn
@@ -1433,8 +1450,9 @@ namespace App
 
         /// <summary>
         /// 医療機関情報-組コードの文字列変換
-        /// <param name="data">バインドしたDB値</param>
         /// </summary>
+        /// <param name="row">対象の行</param>
+        /// <param name="data">バインドしたDB値</param>
         object KumiCodeEx(ISRow row, object data)
         {
             // 組コード情報の取得

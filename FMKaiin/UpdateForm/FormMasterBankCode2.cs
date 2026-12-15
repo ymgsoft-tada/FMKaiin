@@ -66,6 +66,7 @@ namespace App
             }
         }
 
+        /// <summary>画面を開くときに、進行状況の画面を出して、データを読み込む。</summary>
         protected override void FormFrame_Load(object sender, EventArgs e)
         {
             // 件数が多いので、読み込みの間は進行状況の画面を出す
@@ -183,6 +184,7 @@ namespace App
             iShiten.TextChanged += iShiten_TextChanged;
         }
 
+        /// <summary>画面を閉じるときに、銀行コードの共通データを読み直す。</summary>
         protected override void FormFrame_FormClosing(object sender, FormClosingEventArgs e)
         {
             // ShownでRefillしているので終了時に共通クラスを初期化し直す。

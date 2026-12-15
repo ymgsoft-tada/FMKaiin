@@ -612,7 +612,7 @@ namespace App
 
 			using (System.Drawing.Bitmap bmp = new System.Drawing.Bitmap(1, 1))
 			using (System.Drawing.Graphics g = System.Drawing.Graphics.FromImage(bmp))
-			using (System.Drawing.Font font = new System.Drawing.Font(fld.Font.Name, (float)fld.Font.Size, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point))
+			using (System.Drawing.Font font = new System.Drawing.Font(fld.Font.DrawName, (float)fld.Font.Size, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point))
 			using (System.Drawing.StringFormat format = new System.Drawing.StringFormat(System.Drawing.StringFormat.GenericTypographic))
 			{
 				g.PageUnit = System.Drawing.GraphicsUnit.Point;

@@ -65,6 +65,7 @@ namespace App.Controls
         private int _badgeLeft;
         private int _textGap = 10;
 
+        /// <summary>見出しを作る。</summary>
         public StepHeaderLabel()
         {
             SetStyle(
@@ -173,11 +174,13 @@ namespace App.Controls
             set { _textGap = Math.Max(0, value); Invalidate(); }
         }
 
+        /// <summary>画面に置いたときの、はじめの大きさ。</summary>
         protected override Size DefaultSize
         {
             get { return new Size(200, 32); }
         }
 
+        /// <summary>丸・工程名・次の工程へつなぐ線を描く。</summary>
         protected override void OnPaint(PaintEventArgs e)
         {
             Graphics g = e.Graphics;
@@ -437,24 +440,28 @@ namespace App.Controls
             }
         }
 
+        /// <summary>工程名が変わったら、描き直す。</summary>
         protected override void OnTextChanged(EventArgs e)
         {
             base.OnTextChanged(e);
             Invalidate();
         }
 
+        /// <summary>フォントが変わったら、描き直す。</summary>
         protected override void OnFontChanged(EventArgs e)
         {
             base.OnFontChanged(e);
             Invalidate();
         }
 
+        /// <summary>文字の色が変わったら、描き直す。</summary>
         protected override void OnForeColorChanged(EventArgs e)
         {
             base.OnForeColorChanged(e);
             Invalidate();
         }
 
+        /// <summary>読み上げソフトなどに、この見出しの内容を伝えるためのオブジェクトを作る。</summary>
         protected override AccessibleObject CreateAccessibilityInstance()
         {
             return new StepHeaderLabelAccessibleObject(this);
