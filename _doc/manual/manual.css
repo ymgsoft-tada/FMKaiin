@@ -1,7 +1,8 @@
 /* 会員管理システム 操作マニュアルの紙面。
    1 ページ = 1 つの <section class="page">（A4 縦）。ページをまたいで流し込まないので、内容がはみ出さないように書く
    （はみ出したページは、ブラウザーで開くと赤い枠で示される。manual.js）。
-   色とフォントは、会員管理システムの画面に合わせてある。 */
+   色は、会員管理システムの画面と同じ紺・青の系統。印刷して読みやすいように、画面より濃い色を使い、淡い色の上には文字を置かない。
+   フォントは Noto Sans JP（Windows 11 に入っている可変フォント）。本文は標準より一段太い 500、見出しと強調は 700。 */
 
 :root {
 	--navy: #204063;        /* タイトル バー（32, 64, 99） */
@@ -9,13 +10,14 @@
 	--blue-sel: #265686;    /* 左メニューの選択中（38, 86, 134） */
 	--blue-pale: #e6f0f8;   /* マウスを乗せたときの背景（230, 240, 248） */
 	--green: #148070;       /* Excel 出力（20, 128, 112） */
-	--band-from: #7fa9dc;   /* セクションの見出し帯（左） */
-	--band-to: #a9c9ee;     /* セクションの見出し帯（右） */
+	--band: #204063;        /* セクションの見出し帯（紺の単色に白い文字） */
+	--band-green: #0f6b5d;  /* Excel 出力の見出し帯 */
+	--head: #105696;        /* 表の見出し */
 	--slash: #7fb2e5;       /* 画面の見出しの「//」 */
-	--line: #cfdfee;
+	--line: #9db3c9;
 	--card: #f4f8fc;
-	--text: #1f2d3d;
-	--muted: #5c6f84;
+	--text: #1a1a1a;
+	--muted: #46586b;
 	--mark: #e4572e;        /* 画面例に重ねる番号と枠 */
 	--warn: #b22222;        /* 注意（退会者の行と同じ Firebrick） */
 }
@@ -25,8 +27,9 @@
 html, body { margin: 0; padding: 0; }
 
 body {
-	font-family: "BIZ UDPGothic", "BIZ UDPゴシック", "Meiryo UI", sans-serif;
-	font-size: 10pt;
+	font-family: "Noto Sans JP", "Meiryo", "BIZ UDPGothic", sans-serif;
+	font-size: 10.5pt;
+	font-weight: 500;
 	line-height: 1.7;
 	color: var(--text);
 	-webkit-print-color-adjust: exact;
@@ -68,8 +71,8 @@ body {
 	right: 16mm; top: 0;
 	height: 11mm;
 	line-height: 11mm;
-	color: #c9d8e8;
-	font-size: 7.5pt;
+	color: #e3ecf5;
+	font-size: 9pt;
 }
 
 /* ページ番号 */
@@ -83,7 +86,7 @@ body {
 	padding: 0 3mm;
 	border-top: 0.4mm solid var(--line);
 	color: var(--navy);
-	font-size: 9pt;
+	font-size: 9.5pt;
 	font-weight: bold;
 	text-align: center;
 }
@@ -109,17 +112,17 @@ body {
 }
 .title .lead { margin: 3mm 0 0; }
 
-/* セクションの見出し帯（メニュー画面の SectionPanel と同じ、左から右へのグラデーション） */
+/* セクションの見出し帯 */
 h2.band {
 	margin: 6mm 0 3mm;
 	padding: 1.2mm 4mm;
 	border-radius: 2mm;
-	background: linear-gradient(90deg, var(--band-from), var(--band-to));
+	background: var(--band);
 	color: #fff;
 	font-size: 11.5pt;
 	line-height: 1.5;
 }
-h2.band.green { background: linear-gradient(90deg, #6fc3ad, #a5dcc8); }
+h2.band.green { background: var(--band-green); }
 
 /* 番号付きの手順 */
 .step { margin: 5mm 0 0; }
@@ -175,7 +178,7 @@ figure.shot > img {
 	border-radius: 50%;
 	background: var(--mark);
 	color: #fff;
-	font-size: 8.5pt;
+	font-size: 9pt;
 	font-weight: bold;
 	line-height: 5.2mm;
 	text-align: center;
@@ -224,11 +227,12 @@ ul.ops > li::before {
 	display: inline-block;
 	margin-right: 1mm;
 	padding: 0 1.8mm;
-	border: 0.3mm solid #8fa9c6;
+	border: 0.4mm solid #6f8bab;
 	border-radius: 1.4mm;
 	background: linear-gradient(#fff, #e3edf7);
 	font-family: inherit;
-	font-size: 8.5pt;
+	font-size: 9pt;
+	font-weight: bold;
 	line-height: 1.55;
 	color: var(--navy);
 }
@@ -239,7 +243,7 @@ ul.ops > li::before {
 	position: relative;
 	margin: 4mm 0 0;
 	padding: 2.6mm 4mm 2.6mm 6mm;
-	border: 0.3mm solid var(--line);
+	border: 0.4mm solid var(--line);
 	border-radius: 2.2mm;
 	background: var(--card);
 }
@@ -253,7 +257,7 @@ ul.ops > li::before {
 }
 .note > h3 { margin: 0 0 0.8mm; font-size: 10pt; color: var(--blue); }
 .note > :last-child { margin-bottom: 0; }
-.note.warn { background: #fdf5f3; border-color: #efd3cd; }
+.note.warn { background: #fdf5f3; border-color: #dba99f; }
 .note.warn::before { background: var(--warn); }
 .note.warn > h3 { color: var(--warn); }
 
@@ -261,7 +265,7 @@ ul.ops > li::before {
 .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
 .card {
 	padding: 3.2mm 4mm;
-	border: 0.3mm solid var(--line);
+	border: 0.4mm solid var(--line);
 	border-radius: 2.4mm;
 	background: #fff;
 	box-shadow: 0 0.5mm 1.8mm rgba(32, 64, 99, 0.14);
@@ -271,26 +275,82 @@ ul.ops > li::before {
 .card.wide { grid-column: 1 / -1; }
 .req { color: #d0342c; font-weight: bold; }
 
+.cards.three { grid-template-columns: 1fr 1fr 1fr; gap: 3mm; }
+
+/* 画面例の一部を切り出して見せる（中の img を、margin で左上へずらす） */
+.crop {
+	overflow: hidden;
+	margin: 2mm auto 0;
+	border-radius: 1.2mm;
+	box-shadow: 0 0.6mm 2.6mm rgba(32, 64, 99, 0.32);
+	line-height: 0;
+}
+.crop > img { display: block; max-width: none; }
+.cap { margin: 1.6mm 0 0; font-size: 9.5pt; color: var(--muted); }
+
+/* 作業の流れ（左に「いつ」、右に「何をするか」） */
+ol.flow { margin: 0; padding: 0; list-style: none; }
+ol.flow > li {
+	position: relative;
+	display: flex;
+	gap: 4mm;
+	align-items: stretch;
+	margin-bottom: 3.4mm;
+}
+ol.flow > li:not(:last-child)::after {
+	content: "▼";
+	position: absolute;
+	left: 14mm; bottom: -3.6mm;
+	transform: translateX(-50%);
+	color: var(--blue);
+	font-size: 8pt;
+	line-height: 1;
+}
+ol.flow .when {
+	flex: none;
+	width: 28mm;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	padding: 2mm 1mm;
+	border-radius: 2mm;
+	background: var(--blue-sel);
+	color: #fff;
+	font-weight: bold;
+	text-align: center;
+	line-height: 1.4;
+}
+ol.flow .when > small { display: block; margin-top: 0.6mm; font-size: 9pt; font-weight: 500; }
+ol.flow .what {
+	flex: 1;
+	padding: 2.4mm 4mm;
+	border: 0.4mm solid var(--line);
+	border-radius: 2mm;
+	background: #fff;
+}
+ol.flow .what > h3 { margin: 0 0 0.6mm; font-size: 10.5pt; color: var(--navy); }
+ol.flow .what > p { margin: 0; }
+
 /* ---------- 表 ---------- */
 
 table.grid {
 	width: 100%;
 	border-collapse: separate;
 	border-spacing: 0;
-	border: 0.3mm solid var(--line);
+	border: 0.4mm solid var(--line);
 	border-radius: 2mm;
 	overflow: hidden;
-	font-size: 9.5pt;
+	font-size: 10pt;
 }
 table.grid th, table.grid td {
 	padding: 1.6mm 3mm;
-	border-bottom: 0.3mm solid var(--line);
+	border-bottom: 0.4mm solid var(--line);
 	text-align: left;
 	vertical-align: top;
 }
 table.grid tr:last-child > td { border-bottom: 0; }
 table.grid thead th {
-	background: #4596d8;   /* 一覧の見出し（AppConst.GridHeaderColor） */
+	background: var(--head);
 	color: #fff;
 	font-weight: bold;
 }
@@ -358,20 +418,20 @@ table.grid td.key { white-space: nowrap; width: 1%; }
 	margin: 6mm 0 1.5mm;
 	padding: 1mm 4mm;
 	border-radius: 2mm;
-	background: linear-gradient(90deg, var(--band-from), var(--band-to));
+	background: var(--band);
 	color: #fff;
 	font-size: 11pt;
 	line-height: 1.5;
 }
-.toc h2.green { background: linear-gradient(90deg, #6fc3ad, #a5dcc8); }
+.toc h2.green { background: var(--band-green); }
 .toc ul { margin: 0; padding: 0 2mm; list-style: none; }
 .toc li { display: flex; align-items: baseline; gap: 2mm; padding: 0.5mm 2mm; }
 .toc li > a { color: inherit; text-decoration: none; }
-.toc li::after { order: 2; content: ""; flex: 1; border-bottom: 0.3mm dotted #9db3c9; }
+.toc li::after { order: 2; content: ""; flex: 1; border-bottom: 0.4mm dotted #7f97b0; }
 .toc li > .no { order: 3; min-width: 6mm; text-align: right; color: var(--navy); font-weight: bold; }
-.toc li.sub { padding-left: 8mm; font-size: 9.5pt; }
-.toc li.later { color: #9aa8b6; }
-.toc li.later > .no { color: #9aa8b6; font-weight: normal; font-size: 8pt; }
+.toc li.sub { padding-left: 8mm; font-size: 10pt; }
+.toc li.later { color: #7d8b99; }
+.toc li.later > .no { color: #7d8b99; font-weight: 500; font-size: 9pt; }
 
 /* ---------- ブラウザーで開いたとき（印刷には出ない） ---------- */
 
@@ -380,3 +440,11 @@ table.grid td.key { white-space: nowrap; width: 1%; }
 	.page { margin: 0 auto 8mm; box-shadow: 0 1mm 5mm rgba(0, 0, 0, 0.35); }
 	.page[data-overflow] { outline: 1.5mm solid #f00; }
 }
+
+/* ○× の表（権限の違い） */
+table.grid.marks th:not(:first-child),
+table.grid.marks td.ok,
+table.grid.marks td.ng { width: 20mm; text-align: center; vertical-align: middle; font-weight: bold; font-size: 12pt; }
+table.grid.marks th:not(:first-child) { font-size: 10pt; }
+table.grid.marks td.ok { color: var(--blue); }
+table.grid.marks td.ng { color: var(--warn); }

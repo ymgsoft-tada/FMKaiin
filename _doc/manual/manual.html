@@ -21,10 +21,10 @@
 		</div>
 	</div>
 	<h1>会員管理システム<small>操作マニュアル</small></h1>
-	<div class="sample">見本（ログイン ～ 会員データ）</div>
+	<div class="sample">作成中の版（第 1 章・第 2 章と、会員データ）</div>
 	<div class="meta">
-		対象バージョン：0.8.0<br>
-		発行日：2026年12月4日（見本）<br>
+		対象バージョン：0.9.0<br>
+		発行日：2026年12月15日（作成中）<br>
 		発行元：株式会社ワイエムジーソフト
 	</div>
 </section>
@@ -33,55 +33,135 @@
 <section class="page toc" data-chapter="目次">
 	<span class="doc-name">藤沢市医師会 会員管理システム 操作マニュアル</span>
 	<div class="title"><h1>目次</h1>
-		<p class="lead">灰色の項目は、この見本には含まれていません。</p></div>
+		<p class="lead">灰色の項目は、まだ書いていません（全体で約 70 ページの予定です）。</p></div>
 
-	<h2>はじめに</h2>
+	<h2>1　はじめに</h2>
 	<ul>
-		<li><a href="#p-screen">操作方法と画面</a><span class="no" data-ref="p-screen"></span></li>
-		<li class="sub"><a href="#p-common">画面に共通する操作</a><span class="no" data-ref="p-common"></span></li>
-		<li><a href="#p-login">ログインする</a><span class="no" data-ref="p-login"></span></li>
+		<li><a href="#p-overview">システムの概要と作業の流れ</a><span class="no" data-ref="p-overview"></span></li>
+		<li><a href="#p-screen">メインメニュー画面</a><span class="no" data-ref="p-screen"></span></li>
+		<li><a href="#p-common">画面に共通する操作</a><span class="no" data-ref="p-common"></span></li>
+		<li class="sub"><a href="#p-common2">入力画面の操作</a><span class="no" data-ref="p-common2"></span></li>
+		<li><a href="#p-login">ログインとログアウト</a><span class="no" data-ref="p-login"></span></li>
+		<li><a href="#p-auth">管理者と一般の違い</a><span class="no" data-ref="p-auth"></span></li>
 	</ul>
 
-	<h2>マスター設定</h2>
+	<h2>2　マスター設定</h2>
 	<ul>
-		<li class="later">基本情報／担当者マスター／銀行マスター<span class="no">省略</span></li>
-		<li class="later">診療科目マスター／医療機関マスター／医会会費マスター<span class="no">省略</span></li>
+		<li><a href="#p-master">マスター設定の画面</a><span class="no" data-ref="p-master"></span></li>
+		<li><a href="#p-basic">基本情報</a><span class="no" data-ref="p-basic"></span></li>
+		<li class="sub"><a href="#p-basic-bank">銀行情報、銀行コード選択</a><span class="no" data-ref="p-basic-bank"></span></li>
+		<li><a href="#p-tanto">担当者マスター</a><span class="no" data-ref="p-tanto"></span></li>
+		<li class="sub"><a href="#p-tanto-pwd">パスワード変更</a><span class="no" data-ref="p-tanto-pwd"></span></li>
+		<li><a href="#p-bankcode">銀行マスター</a><span class="no" data-ref="p-bankcode"></span></li>
+		<li><a href="#p-shinryoka">診療科目マスター</a><span class="no" data-ref="p-shinryoka"></span></li>
+		<li><a href="#p-iryo">医療機関マスター</a><span class="no" data-ref="p-iryo"></span></li>
+		<li class="sub"><a href="#p-iryo-entry">入力（標榜科目）</a><span class="no" data-ref="p-iryo-entry"></span></li>
+		<li><a href="#p-kaihi">医会会費マスター</a><span class="no" data-ref="p-kaihi"></span></li>
+		<li class="sub"><a href="#p-kaihi-entry">入力（会費の基本の項目）</a><span class="no" data-ref="p-kaihi-entry"></span></li>
+		<li class="sub"><a href="#p-kaihi-entry2">月額費用と銀行情報</a><span class="no" data-ref="p-kaihi-entry2"></span></li>
 	</ul>
 
-	<h2>会員登録</h2>
+	<h2>3　会員登録</h2>
 	<ul>
 		<li><a href="#p-kaiin-list">会員データ</a><span class="no" data-ref="p-kaiin-list"></span></li>
 		<li class="sub"><a href="#p-kaiin-entry">会員を追加・訂正する</a><span class="no" data-ref="p-kaiin-entry"></span></li>
 		<li class="sub"><a href="#p-kaiin-other">そのほかの操作</a><span class="no" data-ref="p-kaiin-other"></span></li>
-		<li class="later">MAMISデータ取込<span class="no">省略</span></li>
-		<li class="later">帳票（会員情報、会員一覧表、会費月別内訳 など 8 種）<span class="no">省略</span></li>
-		<li class="later">Excel出力（各種医会等申請書 など 3 種）<span class="no">省略</span></li>
+		<li class="later">MAMISデータ取込<span class="no">未</span></li>
 	</ul>
 
-	<h2>引き落とし業務</h2>
+</section>
+
+<!-- ===== 目次（2 ページ目） ===== -->
+<section class="page toc" data-chapter="目次">
+	<span class="doc-name">藤沢市医師会 会員管理システム 操作マニュアル</span>
+	<h2>4　会員登録の帳票・Excel出力</h2>
 	<ul>
-		<li class="later">引落データ作成／FBデータ作成／iFAXデータ作成<span class="no">省略</span></li>
-		<li class="later">帳票（会員別引落明細表 など 7 種）、宛名ラベル<span class="no">省略</span></li>
-		<li class="later">Excel出力（会費振込依頼書 など 3 種）<span class="no">省略</span></li>
+		<li class="later">帳票（会員情報、会員一覧表、会費月別内訳 など 8 種）<span class="no">未</span></li>
+		<li class="later">Excel出力（各種医会等申請書 など 3 種）<span class="no">未</span></li>
 	</ul>
 
-	<h2>その他</h2>
+	<h2>5　引落業務</h2>
 	<ul>
-		<li class="later">データ保存・データ復旧<span class="no">省略</span></li>
-		<li class="later">遠隔サポート<span class="no">省略</span></li>
+		<li class="later">引落データ作成／FBデータ作成／iFAXデータ作成<span class="no">未</span></li>
+		<li class="later">帳票（会員別引落明細表 など 7 種）、宛名ラベル<span class="no">未</span></li>
+		<li class="later">Excel出力（会費振込依頼書 など 3 種）<span class="no">未</span></li>
+	</ul>
+
+	<h2>6　その他</h2>
+	<ul>
+		<li class="later">データ保存・データ復旧<span class="no">未</span></li>
+		<li class="later">遠隔サポート／給与管理システムとの連携<span class="no">未</span></li>
+		<li class="later">付録（ファンクション キーの一覧、用語）<span class="no">未</span></li>
 	</ul>
 </section>
 
-<!-- ===== はじめに：操作方法と画面 ===== -->
-<section class="page numbered" data-chapter="はじめに" id="p-screen">
+<!-- ===== はじめに：システムの概要と作業の流れ ===== -->
+<section class="page numbered" data-chapter="1　はじめに" id="p-overview">
 	<span class="doc-name">藤沢市医師会 会員管理システム 操作マニュアル</span>
-	<div class="title"><h1>操作方法と画面</h1>
+	<div class="title"><h1>システムの概要と作業の流れ</h1>
 		<p class="lead">『会員管理システム』は、藤沢市医師会の会員と医療機関の情報を管理し、会費の引き落としに使うデータや帳票を作るシステムです。システムをインストールしたパソコンの中にデータを保存します。</p></div>
 
-	<h2 class="band">メインメニュー画面</h2>
-	<p>ログインすると表示される画面です。左のメニューで業務を選び、右側のボタンから各機能の画面を開きます。</p>
+	<h2 class="band">このシステムでできること</h2>
+	<div class="cards three">
+		<div class="card">
+			<h3>会員登録</h3>
+			<p>会員の情報を登録し、会員に関する帳票と Excel の書類を作ります。MAMIS のデータを取り込むこともできます。</p>
+		</div>
+		<div class="card">
+			<h3>引落業務</h3>
+			<p>毎月の会費の引落データを作り、金融機関に渡すデータ、確認用の帳票、宛名ラベルなどを作ります。</p>
+		</div>
+		<div class="card">
+			<h3>マスター設定</h3>
+			<p>担当者・銀行・診療科目・医療機関・医会の会費など、もとになる情報を登録します。</p>
+		</div>
+	</div>
 
-	<figure class="shot" style="width: 158mm; margin-top: 4mm;">
+	<h2 class="band">作業の流れ</h2>
+	<ol class="flow">
+		<li>
+			<div class="when">はじめに<small>変更があったとき</small></div>
+			<div class="what">
+				<h3><span class="scr">マスター設定</span>で、もとになる情報を登録する</h3>
+				<p>基本情報、担当者、銀行、診療科目、医療機関、医会会費を登録します。管理者の担当者が行います。</p>
+			</div>
+		</li>
+		<li>
+			<div class="when">随時<small>入会・異動・退会</small></div>
+			<div class="what">
+				<h3><span class="scr">会員登録</span>で、会員の情報を登録する</h3>
+				<p><span class="scr">会員データ</span>で追加・訂正するか、<span class="scr">MAMISデータ取込</span>で取り込みます。必要に応じて、帳票と Excel の書類を出力します。</p>
+			</div>
+		</li>
+		<li>
+			<div class="when">毎月<small>会費の引き落とし</small></div>
+			<div class="what">
+				<h3><span class="scr">引落業務</span>で、引き落としのデータと帳票を作る</h3>
+				<p><span class="scr">引落データ作成</span>で、その月の引落データを作ります。帳票で内容を確かめてから、<span class="scr">FBデータ作成</span>で金融機関に渡すデータを、<span class="scr">iFAXデータ作成</span>で FAX 送信用の宛先データを作ります。</p>
+			</div>
+		</li>
+		<li>
+			<div class="when">定期的に<small>故障への備え</small></div>
+			<div class="what">
+				<h3><span class="scr">データ保存</span>で、データの控えを取る</h3>
+				<p>メインメニュー画面の<span class="scr">データ保存</span>で、USB メモリーなどへ保存します。</p>
+			</div>
+		</li>
+	</ol>
+
+	<div class="note">
+		<h3>このマニュアルの書き方</h3>
+		<p>画面やボタンの名前は<span class="scr">会員データ</span>、ファンクション キーは<span class="fk"><kbd>F11</kbd>登録</span>のように書きます。操作の順番は「＞」で示します。画面例の氏名や医療機関は、すべて架空のものです。</p>
+	</div>
+</section>
+
+<!-- ===== はじめに：メインメニュー画面 ===== -->
+<section class="page numbered" data-chapter="1　はじめに" id="p-screen">
+	<span class="doc-name">藤沢市医師会 会員管理システム 操作マニュアル</span>
+	<div class="title"><h1>メインメニュー画面</h1>
+		<p class="lead">ログインすると表示される画面です。左のメニューで業務を選び、右側のボタンから各機能の画面を開きます。</p></div>
+
+	<figure class="shot" style="width: 138mm; margin-top: 3mm;">
 		<img src="img/main.png" alt="メインメニュー画面">
 		<span class="box" style="left: 0.9%; top: 20.2%; width: 16%; height: 19.8%;"><b>1</b></span>
 		<span class="box" style="left: 19.3%; top: 26.6%; width: 79%; height: 62.6%;"><b>2</b></span>
@@ -91,7 +171,7 @@
 
 	<dl class="legend">
 		<dt><span class="pin">1</span></dt>
-		<dd><strong>左メニュー</strong>　業務を切り替えます。<span class="scr">会員登録</span><span class="scr">引き落とし業務</span><span class="scr">マスター設定</span>の 3 つがあります。</dd>
+		<dd><strong>左メニュー</strong>　業務を切り替えます。<span class="scr">会員登録</span><span class="scr">引落業務</span><span class="scr">マスター設定</span>の 3 つがあります。</dd>
 		<dt><span class="pin">2</span></dt>
 		<dd><strong>機能のボタン</strong>　選んだ業務の機能が、「入力・データ作成」「帳票」「Excel出力」に分かれて並びます。クリックすると、その機能の画面が開きます。</dd>
 		<dt><span class="pin">3</span></dt>
@@ -100,47 +180,56 @@
 		<dd><strong>ログイン中の担当者</strong>　ログインした担当者の名前が表示されます。</dd>
 	</dl>
 
-	<div class="note">
-		<h3>このマニュアルの書き方</h3>
-		<p>画面やボタンの名前は<span class="scr">会員データ</span>、ファンクション キーは<span class="fk"><kbd>F11</kbd>登録</span>のように書きます。操作の順番は「＞」で示します。画面例の氏名や医療機関は、すべて架空のものです。</p>
+	<h2 class="band">ツールバーのボタン</h2>
+	<table class="grid">
+		<tbody>
+			<tr><td class="key"><span class="scr">データ保存</span></td><td>システムのデータを、1 つのファイルにまとめて保存します。</td></tr>
+			<tr><td class="key"><span class="scr">データ復旧</span></td><td>保存しておいたファイルから、データを元に戻します。</td></tr>
+			<tr><td class="key"><span class="scr">遠隔サポート</span></td><td>サポート担当者が、遠隔でこのパソコンの画面を見ながら案内するときに使います。</td></tr>
+			<tr><td class="key"><span class="scr">ログアウト</span></td><td>システムを終了します。</td></tr>
+		</tbody>
+	</table>
+
+	<div class="note warn">
+		<h3>管理者だけが使える機能</h3>
+		<p><span class="scr">マスター設定</span>と<span class="scr">データ復旧</span>は、権限が「管理者」の担当者でログインしたときだけ表示されます（→「管理者と一般の違い」）。</p>
 	</div>
 </section>
 
 <!-- ===== はじめに：画面に共通する操作 ===== -->
-<section class="page numbered" data-chapter="はじめに" id="p-common">
+<section class="page numbered" data-chapter="1　はじめに" id="p-common">
 	<span class="doc-name">藤沢市医師会 会員管理システム 操作マニュアル</span>
 	<div class="title"><h1>画面に共通する操作</h1>
 		<p class="lead">どの画面でも同じように使える操作です。</p></div>
 
+	<h2 class="band">ファンクション キー</h2>
+	<p>画面の下に並ぶボタンは、キーボードのファンクション キー（F1 ～ F12）に対応しています。ボタンをクリックしても、キーを押しても、同じ動きをします。</p>
+	<!-- 会員一覧の画面例（kaiin-list.png 1100×664）の下端を切り出して見せる -->
+	<div class="crop" style="width: 174mm; height: 9.4mm;"><img src="img/kaiin-list.png" alt="ファンクション キーのボタン" style="width: 174mm; margin-top: -95.3mm;"></div>
+	<p class="cap">会員一覧の画面の例。使えるキーは画面によって変わります。そのとき使えないキーのボタンは、薄い色で表示されます（上の例では F8）。</p>
+	<table class="grid" style="margin-top: 3mm;">
+		<thead><tr><th>よく使うキー</th><th>動き</th></tr></thead>
+		<tbody>
+			<tr><td class="key"><span class="fk"><kbd>F2</kbd>追加</span></td><td>新しいデータを追加する入力画面を開きます。</td></tr>
+			<tr><td class="key"><span class="fk"><kbd>F3</kbd>訂正</span></td><td>一覧で選んだ行の入力画面を開きます。</td></tr>
+			<tr><td class="key"><span class="fk"><kbd>F4</kbd>削除</span></td><td>一覧で選んだ行を削除します。確認のメッセージが表示されます。</td></tr>
+			<tr><td class="key"><span class="fk"><kbd>F9</kbd>印刷プレビュー</span></td><td>帳票の画面で、印刷する内容を画面に表示します。</td></tr>
+			<tr><td class="key"><span class="fk"><kbd>F11</kbd>登録</span></td><td>入力した内容を保存して、画面を閉じます。</td></tr>
+			<tr><td class="key"><span class="fk"><kbd>F12</kbd>閉じる</span><br><span class="fk"><kbd>F12</kbd>キャンセル</span></td><td>画面を閉じて、前の画面に戻ります。</td></tr>
+		</tbody>
+	</table>
+
+	<h2 class="band">一覧の画面</h2>
 	<div class="cards">
-		<div class="card wide">
-			<h3>ファンクション キー</h3>
-			<p>画面の下に並ぶボタンは、キーボードのファンクション キーに対応しています。ボタンをクリックしても、キーを押しても、同じ動きをします。</p>
-			<p>
-				<span class="fk"><kbd>F2</kbd>追加</span>
-				<span class="fk"><kbd>F3</kbd>訂正</span>
-				<span class="fk"><kbd>F4</kbd>削除</span>
-				<span class="fk"><kbd>F11</kbd>登録</span>
-				<span class="fk"><kbd>F12</kbd>閉じる</span>
-			</p>
-			<p>使えるキーは画面によって変わります。その画面で使えないキーのボタンは、薄い色で表示されます。</p>
-		</div>
-
-		<div class="card">
-			<h3>入力が必要な項目</h3>
-			<p>項目名の右に赤い <span class="req">＊</span> が付いている項目は、入力が必要です。空のままでは登録できません。</p>
-			<p>例：氏名<span class="req">＊</span>　会員コード<span class="req">＊</span></p>
-		</div>
-
 		<div class="card">
 			<h3>一覧から選んで開く</h3>
-			<p>一覧の画面では、行を選んで<span class="fk"><kbd>F3</kbd>訂正</span>を押すと、その行の入力画面が開きます。</p>
+			<p>行を選んで<span class="fk"><kbd>F3</kbd>訂正</span>を押すと、その行の入力画面が開きます。</p>
 			<p>行をダブルクリックするか、行を選んで Enter キーを押しても開けます。</p>
 		</div>
-
-		<div class="card wide">
+		<div class="card">
 			<h3>一覧を検索する</h3>
-			<p>一覧の上に検索の欄がある画面では、文字を入れるたびに一覧が絞り込まれます。もとに戻すときは<span class="scr">検索クリア</span>を押します。</p>
+			<p>一覧の上に検索の欄がある画面では、文字を入れるたびに一覧が絞り込まれます。</p>
+			<p>もとに戻すときは<span class="scr">検索クリア</span>を押します。</p>
 		</div>
 	</div>
 
@@ -150,11 +239,63 @@
 	</div>
 </section>
 
-<!-- ===== はじめに：ログインする ===== -->
-<section class="page numbered" data-chapter="はじめに" id="p-login">
+<!-- ===== はじめに：入力画面の操作 ===== -->
+<section class="page numbered" data-chapter="1　はじめに" id="p-common2">
 	<span class="doc-name">藤沢市医師会 会員管理システム 操作マニュアル</span>
-	<div class="title"><h1>ログインする</h1>
-		<p class="lead">『会員管理システム』を使い始める手順です。</p></div>
+	<div class="title"><h1>入力画面の操作</h1>
+		<p class="lead">追加・訂正の入力画面に共通する操作です。</p></div>
+
+	<!-- 会員データの入力画面の例（kaiin-entry.png 1364×997）の左上を切り出して見せる -->
+	<div class="cols">
+		<div class="crop" style="width: 84mm; height: 35mm; flex: none;"><img src="img/kaiin-entry.png" alt="入力画面の例" style="width: 187.5mm; margin: -11mm 0 0 -3.4mm;"></div>
+		<div class="grow">
+			<table class="grid">
+				<tbody>
+					<tr><td class="key"><strong>入力が必要な項目</strong></td><td>項目名の右に赤い <span class="req">＊</span> が付いています。空のままでは登録できません。</td></tr>
+					<tr><td class="key"><strong>次の欄へ移る</strong></td><td>Enter キーか Tab キーを押します。Shift キーを押しながらだと、前の欄へ戻ります。</td></tr>
+				</tbody>
+			</table>
+		</div>
+	</div>
+
+	<h2 class="band">欄の種類</h2>
+	<table class="grid">
+		<thead><tr><th>欄</th><th>入力のしかた</th></tr></thead>
+		<tbody>
+			<tr><td class="key">文字・数字の欄</td><td>キーボードで入力します。欄によって、入力できる文字の種類と文字数が決まっています。</td></tr>
+			<tr><td class="key">日付の欄</td><td>欄を選ぶと「R08/11/25」の形になり、キーボードで入力できます。欄の右端のボタンを押すと、カレンダーから選べます。入力した日付は「令和 08年11月25日」の形で表示されます。</td></tr>
+			<tr><td class="key">選ぶ欄</td><td>欄の右端の <strong>∨</strong> を押して、一覧から選びます。</td></tr>
+			<tr><td class="key">チェックの欄</td><td>クリックするたびに、チェックが付いたり外れたりします。</td></tr>
+		</tbody>
+	</table>
+
+	<h2 class="band">登録とキャンセル</h2>
+	<ul class="ops">
+		<li><span class="fk"><kbd>F11</kbd>登録</span>で、入力した内容を保存して、前の画面に戻ります</li>
+		<li>入力に誤りがあるときは保存されず、その欄のそばにメッセージが表示されます。内容を直して、もう一度<span class="fk"><kbd>F11</kbd>登録</span>を押します</li>
+		<li><span class="fk"><kbd>F12</kbd>キャンセル</span>で、保存せずに前の画面に戻ります。入力を変えていたときは、確認のメッセージが表示されます</li>
+	</ul>
+
+	<h2 class="band">確認のメッセージ</h2>
+	<div class="cols">
+		<figure class="shot" style="width: 70mm;">
+			<img src="img/msgbox-logout.png" alt="確認のメッセージの例">
+		</figure>
+		<div class="grow">
+			<p>削除や終了など、取り消せない操作の前には、確認のメッセージが表示されます。</p>
+			<ul class="ops">
+				<li>そのまま進めるときは<span class="scr">はい</span></li>
+				<li>やめるときは<span class="scr">いいえ</span></li>
+			</ul>
+		</div>
+	</div>
+</section>
+
+<!-- ===== はじめに：ログインとログアウト ===== -->
+<section class="page numbered" data-chapter="1　はじめに" id="p-login">
+	<span class="doc-name">藤沢市医師会 会員管理システム 操作マニュアル</span>
+	<div class="title"><h1>ログインとログアウト</h1>
+		<p class="lead">『会員管理システム』を使い始める手順と、終わる手順です。</p></div>
 
 	<div class="step">
 		<h2><span class="no">1</span>システムを起動する</h2>
@@ -183,9 +324,23 @@
 		</div>
 	</div>
 
+	<div class="step">
+		<h2><span class="no">3</span>終わるときは、ログアウトする</h2>
+		<div class="cols">
+			<figure class="shot" style="width: 66mm;">
+				<img src="img/msgbox-logout.png" alt="終了の確認のメッセージ">
+			</figure>
+			<ul class="ops grow">
+				<li>メインメニュー画面の<span class="scr">ログアウト</span>をクリック</li>
+				<li>確認のメッセージで<span class="scr">はい</span>をクリックすると、システムが終了します</li>
+				<li>右上の × で閉じても、同じ確認が表示されます</li>
+			</ul>
+		</div>
+	</div>
+
 	<div class="note">
 		<h3>担当者コードとパスワード</h3>
-		<p>担当者コードとパスワードは、<span class="scr">マスター設定</span>の<span class="scr">担当者マスター</span>で登録します。</p>
+		<p>担当者コードとパスワードは、管理者が<span class="scr">マスター設定</span>の<span class="scr">担当者マスター</span>で登録します。</p>
 		<p>担当者コードの欄には、前回ログインした担当者のコードが入った状態で開きます。</p>
 	</div>
 
@@ -195,8 +350,514 @@
 	</div>
 </section>
 
+<!-- ===== はじめに：管理者と一般の違い ===== -->
+<section class="page numbered" data-chapter="1　はじめに" id="p-auth">
+	<span class="doc-name">藤沢市医師会 会員管理システム 操作マニュアル</span>
+	<div class="title"><h1>管理者と一般の違い</h1>
+		<p class="lead">担当者の権限には「管理者」と「一般」があります。一般は、マスター設定とデータ復旧を使えません。</p></div>
+
+	<table class="grid marks">
+		<thead><tr><th>機能</th><th>管理者</th><th>一般</th></tr></thead>
+		<tbody>
+			<tr><td><strong>会員登録</strong>（会員データ、MAMISデータ取込、帳票、Excel出力）</td><td class="ok">○</td><td class="ok">○</td></tr>
+			<tr><td><strong>引落業務</strong>（引落・FB・iFAX のデータ作成、帳票、Excel出力）</td><td class="ok">○</td><td class="ok">○</td></tr>
+			<tr><td><strong>マスター設定</strong>（基本情報、担当者、銀行、診療科目、医療機関、医会会費）</td><td class="ok">○</td><td class="ng">×</td></tr>
+			<tr><td><strong>データ保存</strong>、<strong>遠隔サポート</strong>、<strong>ログアウト</strong></td><td class="ok">○</td><td class="ok">○</td></tr>
+			<tr><td><strong>データ復旧</strong></td><td class="ok">○</td><td class="ng">×</td></tr>
+		</tbody>
+	</table>
+
+	<h2 class="band">一般の担当者でログインしたとき</h2>
+	<div class="cols">
+		<figure class="shot" style="width: 92mm;">
+			<img src="img/main-ippan.png" alt="一般の担当者でログインしたメインメニュー画面">
+			<span class="box" style="left: 0.9%; top: 20.2%; width: 16%; height: 13.4%;"><b>1</b></span>
+			<span class="box r" style="left: 2.4%; top: 11.8%; width: 43.5%; height: 4.4%;"><b>2</b></span>
+		</figure>
+		<dl class="legend grow" style="margin-top: 0;">
+			<dt><span class="pin">1</span></dt>
+			<dd>左メニューに<span class="scr">マスター設定</span>が表示されません。</dd>
+			<dt><span class="pin">2</span></dt>
+			<dd>ツールバーに<span class="scr">データ復旧</span>が表示されません。</dd>
+		</dl>
+	</div>
+
+	<h2 class="band">権限を決める</h2>
+	<ul class="ops">
+		<li>権限は、管理者が<span class="scr">マスター設定</span>の<span class="scr">担当者マスター</span>で、担当者ごとに選びます</li>
+		<li>担当者を追加するときは、はじめに「一般」が選ばれています。管理者にするときは「管理者」に変えます</li>
+		<li>権限を変えた担当者は、次にログインしたときから、新しい権限になります</li>
+		<li>パスワードの変更も<span class="scr">担当者マスター</span>で行います。一般の担当者のパスワードは、管理者が変更します</li>
+	</ul>
+
+	<div class="note warn">
+		<h3>管理者は、必ず 1 人以上にします</h3>
+		<p>管理者が 1 人だけのとき、その担当者を「一般」に変えることと、削除することはできません（メッセージが表示されます）。マスター設定を開ける担当者が、いなくなるためです。</p>
+	</div>
+</section>
+
+<!-- ===== マスター設定：入口 ===== -->
+<section class="page numbered" data-chapter="2　マスター設定" id="p-master">
+	<span class="doc-name">藤沢市医師会 会員管理システム 操作マニュアル</span>
+	<div class="title"><h1>マスター設定の画面</h1>
+		<p class="lead">会員登録と引落業務のもとになる情報を登録します。管理者の担当者だけが使えます。</p></div>
+	<ul class="ops">
+		<li>メインメニュー画面の左メニュー<span class="scr">マスター設定</span>をクリック</li>
+	</ul>
+	<figure class="shot" style="width: 128mm; margin-top: 3mm;">
+		<img src="img/main-master.png" alt="メインメニュー画面のマスター設定">
+	</figure>
+	<h2 class="band">マスターの種類</h2>
+	<table class="grid">
+		<thead><tr><th>マスター</th><th>登録する内容</th></tr></thead>
+		<tbody>
+			<tr><td class="key"><span class="scr">基本情報</span></td><td>医師会の名称・住所・電話番号、日付の表示（和暦・西暦）、引き落としに使う医師会の口座</td></tr>
+			<tr><td class="key"><span class="scr">担当者マスター</span></td><td>このシステムを使う担当者の、コード・氏名・パスワード・権限</td></tr>
+			<tr><td class="key"><span class="scr">銀行マスター</span></td><td>全国の銀行と支店のコード・名称</td></tr>
+			<tr><td class="key"><span class="scr">診療科目マスター</span></td><td>診療科目のコードと名称</td></tr>
+			<tr><td class="key"><span class="scr">医療機関マスター</span></td><td>会員が所属する医療機関の、名称・住所・標榜科目など</td></tr>
+			<tr><td class="key"><span class="scr">医会会費マスター</span></td><td>医師会・各医会・グループの会費の、名称・月ごとの金額・口座</td></tr>
+		</tbody>
+	</table>
+	<div class="note">
+		<h3>どのマスターにも共通すること</h3>
+		<p>一覧の画面で<span class="fk"><kbd>F2</kbd>追加</span><span class="fk"><kbd>F3</kbd>訂正</span><span class="fk"><kbd>F4</kbd>削除</span>を使います（基本情報だけは、一覧がなく、入力画面が直接開きます）。</p>
+		<p>コードは、同じマスターの中で重複できません。ほかのデータで使われている行は、削除できません（メッセージが表示されます）。</p>
+	</div>
+</section>
+
+<!-- ===== マスター設定：基本情報 ===== -->
+<section class="page numbered" data-chapter="2　マスター設定" id="p-basic">
+	<span class="doc-name">藤沢市医師会 会員管理システム 操作マニュアル</span>
+	<div class="title"><h1>基本情報</h1>
+		<p class="lead">医師会の名称や住所など、システム全体で使う情報を登録します。</p></div>
+	<ul class="ops">
+		<li><span class="scr">マスター設定</span> ＞ <span class="scr">基本情報</span>をクリック</li>
+		<li>内容を直して<span class="fk"><kbd>F11</kbd>登録</span>。保存せずに閉じるときは<span class="fk"><kbd>F12</kbd>キャンセル</span></li>
+	</ul>
+	<div class="cols">
+		<figure class="shot" style="width: 84mm;">
+			<img src="img/master-basic.png" alt="基本情報の画面">
+		</figure>
+		<div class="grow">
+	<table class="grid">
+			<tbody>
+				<tr><td class="key">名称<span class="req">＊</span></td><td>医師会の名称（40 文字まで）</td></tr>
+				<tr><td class="key">フリガナ<span class="req">＊</span></td><td>名称のフリガナ（半角カナ）</td></tr>
+				<tr><td class="key">代表者名</td><td>30 文字まで</td></tr>
+				<tr><td class="key">郵便番号・住所</td><td>住所は 2 行（各 30 文字まで）</td></tr>
+				<tr><td class="key">電話番号・FAX番号</td><td>市外局番・市内局番・番号の 3 つの欄に分けて入力</td></tr>
+				<tr><td class="key">法人番号</td><td>13 桁</td></tr>
+			</tbody>
+		</table>
+		</div>
+	</div>
+	<h2 class="band">日付表示と振込元銀行</h2>
+	<table class="grid">
+		<thead><tr><th>項目</th><th>内容</th></tr></thead>
+		<tbody>
+			<tr><td class="key">日付表示</td><td>日付の欄を、和暦（令和 08年11月25日）と西暦（2026年11月25日）のどちらで表示するかを選びます。</td></tr>
+			<tr><td class="key">振込元銀行</td><td>引き落としに使う、医師会の口座を選びます。<span class="scr">FBデータ作成</span>の画面を開いたとき、ここで選んだ口座が「引落元銀行」に入ります。選べる口座は、<span class="fk"><kbd>F5</kbd>銀行情報</span>で登録したものです（→ 次のページ）。</td></tr>
+		</tbody>
+	</table>
+	<div class="note">
+		<h3>名称とフリガナ</h3>
+		<p>名称を入力すると、読みがフリガナの欄に入ります。違っているときは、フリガナの欄を直してください。名称とフリガナは、空のままでは登録できません。</p>
+	</div>
+</section>
+
+<!-- ===== マスター設定：銀行情報 ===== -->
+<section class="page numbered" data-chapter="2　マスター設定" id="p-basic-bank">
+	<span class="doc-name">藤沢市医師会 会員管理システム 操作マニュアル</span>
+	<div class="title"><h1>基本情報：銀行情報</h1>
+		<p class="lead">引き落としに使う、医師会の口座を登録します。登録した口座は、基本情報の「振込元銀行」で選べます。</p></div>
+	<div class="step" style="margin-top: 0;">
+		<h2><span class="no">1</span>銀行情報の一覧を開く</h2>
+		<ul class="ops">
+			<li><span class="scr">基本情報</span>の画面で<span class="fk"><kbd>F5</kbd>銀行情報</span></li>
+			<li><span class="fk"><kbd>F2</kbd>追加</span>で新しい口座、<span class="fk"><kbd>F3</kbd>訂正</span>で選んだ口座の入力画面が開きます</li>
+		</ul>
+	</div>
+	<div class="step">
+		<h2><span class="no">2</span>口座を入力して、<span class="fk"><kbd>F11</kbd>登録</span>を押す</h2>
+		<figure class="shot" style="width: 98mm;">
+			<img src="img/master-bank-entry.png" alt="銀行情報の入力画面">
+		</figure>
+	</div>
+	<table class="grid" style="margin-top: 4mm;">
+		<thead><tr><th>項目</th><th>内容</th></tr></thead>
+		<tbody>
+			<tr><td class="key">銀行コード<span class="req">＊</span><br>支店コード<span class="req">＊</span></td><td>コードを入力すると、銀行名・支店名とカナが表示されます（名称の欄は入力できません）。コードが分からないときは<span class="fk"><kbd>F5</kbd>銀行コード選択</span>で探せます。</td></tr>
+			<tr><td class="key">口座区分</td><td>普通・当座から選びます。</td></tr>
+			<tr><td class="key">口座番号<span class="req">＊</span></td><td>7 桁まで</td></tr>
+			<tr><td class="key">会社コード<span class="req">＊</span></td><td>金融機関から指定された委託者コード（10 桁まで）。FB データに出力されます。</td></tr>
+		</tbody>
+	</table>
+	<h2 class="band">銀行コード選択</h2>
+	<div class="cols">
+		<figure class="shot" style="width: 50mm;">
+			<img src="img/selector-bankcode.png" alt="銀行コード選択の画面">
+		</figure>
+		<div class="grow">
+		<ul class="ops">
+			<li>「銀行検索」「支店検索」に、コード（数字）か、名称の一部を入力して絞り込みます</li>
+			<li>行を選んで<span class="fk"><kbd>F11</kbd>選択実行</span>。銀行コードと支店コードが入力画面に入ります</li>
+			<li><span class="fk"><kbd>F2</kbd>検索クリア</span>で絞り込みを戻します。<span class="fk"><kbd>F12</kbd>キャンセル</span>で、選ばずに戻ります</li>
+		</ul>
+		<div class="note warn">
+			<h3>削除できない口座</h3>
+			<p>基本情報の「振込元銀行」に選んでいる口座は、削除できません。</p>
+		</div>
+		</div>
+	</div>
+</section>
+
+<!-- ===== マスター設定：担当者マスター ===== -->
+<section class="page numbered" data-chapter="2　マスター設定" id="p-tanto">
+	<span class="doc-name">藤沢市医師会 会員管理システム 操作マニュアル</span>
+	<div class="title"><h1>担当者マスター</h1>
+		<p class="lead">このシステムを使う担当者を登録します。ログインのときに使う、担当者コードとパスワードを決めます。</p></div>
+	<div class="step" style="margin-top: 0;">
+		<h2><span class="no">1</span>担当者の一覧を開く</h2>
+		<div class="cols">
+			<figure class="shot" style="width: 78mm;">
+				<img src="img/master-tanto.png" alt="担当者マスターの一覧">
+			</figure>
+			<ul class="ops grow">
+				<li><span class="scr">マスター設定</span> ＞ <span class="scr">担当者マスター</span>をクリック</li>
+				<li>新しい担当者は<span class="fk"><kbd>F2</kbd>追加</span></li>
+				<li>登録済みの担当者を直すときは、行を選んで<span class="fk"><kbd>F3</kbd>訂正</span></li>
+				<li>担当者を消すときは、行を選んで<span class="fk"><kbd>F4</kbd>削除</span></li>
+			</ul>
+		</div>
+	</div>
+	<div class="step">
+		<h2><span class="no">2</span>担当者の情報を入力する</h2>
+		<div class="cols">
+			<figure class="shot" style="width: 70mm;">
+				<img src="img/master-tanto-entry.png" alt="担当者マスターの入力画面">
+			</figure>
+			<div class="grow">
+				<table class="grid">
+					<tbody>
+						<tr><td class="key">コード<span class="req">＊</span></td><td>ログインに使う担当者コード（6 桁まで）。追加のときは、空いている次の番号が入ります。</td></tr>
+						<tr><td class="key">氏名<span class="req">＊</span></td><td>20 文字まで</td></tr>
+						<tr><td class="key">パスワード<span class="req">＊</span></td><td>20 文字まで。追加のときに入力します。</td></tr>
+						<tr><td class="key">権限</td><td>「管理者」か「一般」を選びます。追加のときは「一般」が選ばれています。</td></tr>
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</div>
+	<div class="step">
+		<h2><span class="no">3</span>登録する</h2>
+		<ul class="ops">
+			<li><span class="fk"><kbd>F11</kbd>登録</span>で保存して、一覧に戻ります</li>
+		</ul>
+	</div>
+	<div class="note">
+		<h3>権限の違い</h3>
+		<p>「管理者」はすべての機能を、「一般」はマスター設定とデータ復旧を除く機能を使えます（→「管理者と一般の違い」）。</p>
+	</div>
+	<div class="note warn">
+		<h3>削除できない担当者</h3>
+		<p>次の担当者は削除できません。ログイン中の自分自身、最後の 1 人の担当者、ただ 1 人の管理者。</p>
+	</div>
+</section>
+
+<!-- ===== マスター設定：パスワード変更 ===== -->
+<section class="page numbered" data-chapter="2　マスター設定" id="p-tanto-pwd">
+	<span class="doc-name">藤沢市医師会 会員管理システム 操作マニュアル</span>
+	<div class="title"><h1>担当者マスター：パスワード変更</h1>
+		<p class="lead">登録済みの担当者のパスワードを変えます。</p></div>
+	<div class="step" style="margin-top: 0;">
+		<h2><span class="no">1</span>パスワード変更の画面を開く</h2>
+		<ul class="ops">
+			<li>担当者の一覧で、担当者を選んで<span class="fk"><kbd>F3</kbd>訂正</span></li>
+			<li>入力画面で<span class="fk"><kbd>F5</kbd>パスワード変更</span></li>
+		</ul>
+	</div>
+	<div class="step">
+		<h2><span class="no">2</span>現在のパスワードと、新しいパスワードを入力する</h2>
+		<div class="cols">
+			<figure class="shot" style="width: 68mm;">
+				<img src="img/master-tanto-pwd.png" alt="パスワード変更の画面">
+			</figure>
+			<ul class="ops grow">
+				<li>現在のパスワードを入力</li>
+				<li>新しいパスワードを、確認用の欄と合わせて 2 回入力（20 文字まで）</li>
+				<li><span class="fk"><kbd>F11</kbd>登録</span>を押し、確認のメッセージで<span class="scr">はい</span></li>
+			</ul>
+		</div>
+	</div>
+	<div class="step">
+		<h2><span class="no">3</span>担当者の入力画面で、登録する</h2>
+		<ul class="ops">
+			<li>担当者の入力画面に戻るので、<span class="fk"><kbd>F11</kbd>登録</span>を押します</li>
+		</ul>
+	</div>
+	<div class="note warn">
+		<h3>入力画面で登録するまで、パスワードは変わりません</h3>
+		<p>担当者の入力画面で<span class="fk"><kbd>F11</kbd>登録</span>を押したときに、新しいパスワードになります。<span class="fk"><kbd>F12</kbd>キャンセル</span>で閉じると、もとのパスワードのままです。</p>
+	</div>
+	<h2 class="band">登録できないとき</h2>
+	<table class="grid">
+		<thead><tr><th>表示されるメッセージ</th><th>原因</th></tr></thead>
+		<tbody>
+			<tr><td class="key">空欄にする事はできません。</td><td>3 つの欄のどれかが空です。</td></tr>
+			<tr><td class="key">現在のパスワードが異なります。</td><td>現在のパスワードが違います。大文字と小文字は区別されます。</td></tr>
+			<tr><td class="key">新しいパスワードと確認用パスワードが異なっています。</td><td>新しいパスワードの 2 つの欄が、同じ内容になっていません。</td></tr>
+		</tbody>
+	</table>
+	<div class="note">
+		<h3>パスワードを忘れたとき</h3>
+		<p>パスワードの変更には、現在のパスワードが必要です。分からなくなったときは、サポート窓口にご相談ください。</p>
+	</div>
+</section>
+
+<!-- ===== マスター設定：銀行マスター ===== -->
+<section class="page numbered" data-chapter="2　マスター設定" id="p-bankcode">
+	<span class="doc-name">藤沢市医師会 会員管理システム 操作マニュアル</span>
+	<div class="title"><h1>銀行マスター</h1>
+		<p class="lead">全国の銀行と支店の、コードと名称です。銀行情報、医会会費、会員の口座で、銀行コードから名称を表示するのに使います。</p></div>
+	<ul class="ops">
+		<li><span class="scr">マスター設定</span> ＞ <span class="scr">銀行マスター</span>をクリック。約 3 万件を読み込むので、開くまで数秒かかります</li>
+	</ul>
+	<figure class="shot" style="width: 80mm; margin-top: 2mm;">
+		<img src="img/master-bankcode.png" alt="銀行マスターの一覧">
+	</figure>
+	<h2 class="band">検索する</h2>
+	<table class="grid">
+		<thead><tr><th>欄に入れる内容</th><th>残る行</th></tr></thead>
+		<tbody>
+			<tr><td class="key">数字だけ</td><td>銀行検索なら銀行コード、支店検索なら支店コードが一致する行</td></tr>
+			<tr><td class="key">文字</td><td>名称かフリガナに、その文字を含む行</td></tr>
+		</tbody>
+	</table>
+	<p class="cap">上の画面例は、銀行検索に「138」を入れたところ。<span class="scr">検索クリア</span>で、すべての行に戻ります。</p>
+	<h2 class="band">追加・訂正・削除</h2>
+	<ul class="ops">
+		<li>銀行や支店が新しくできたときは<span class="fk"><kbd>F2</kbd>追加</span>、名称が変わったときは行を選んで<span class="fk"><kbd>F3</kbd>訂正</span></li>
+		<li>入力するのは、銀行コード（4 桁）、支店コード（3 桁）、銀行名、支店名、それぞれのフリガナ（半角カナ）、銀行名の正式名称です。どれも空では登録できません</li>
+		<li>同じ銀行コード・支店コードの組み合わせは、登録できません</li>
+		<li>行を選んで<span class="fk"><kbd>F4</kbd>削除</span>を押すと、確認のメッセージが 2 回表示されます。両方で<span class="scr">はい</span>を選ぶと削除されます</li>
+	</ul>
+	<div class="note warn">
+		<h3>削除できない行</h3>
+		<p>銀行情報、医会会費、会員の口座のどれかで使われている銀行・支店は、削除できません。</p>
+	</div>
+</section>
+
+<!-- ===== マスター設定：診療科目マスター ===== -->
+<section class="page numbered" data-chapter="2　マスター設定" id="p-shinryoka">
+	<span class="doc-name">藤沢市医師会 会員管理システム 操作マニュアル</span>
+	<div class="title"><h1>診療科目マスター</h1>
+		<p class="lead">診療科目のコードと名称を登録します。会員の診療科目と、医療機関の標榜科目で選べるようになります。</p></div>
+	<div class="cols">
+		<figure class="shot" style="width: 80mm;">
+			<img src="img/master-shinryoka.png" alt="診療科目マスターの一覧">
+		</figure>
+		<div class="grow">
+			<ul class="ops">
+				<li><span class="scr">マスター設定</span> ＞ <span class="scr">診療科目マスター</span>をクリック</li>
+				<li>新しい診療科目は<span class="fk"><kbd>F2</kbd>追加</span></li>
+				<li>直すときは、行を選んで<span class="fk"><kbd>F3</kbd>訂正</span></li>
+				<li>消すときは、行を選んで<span class="fk"><kbd>F4</kbd>削除</span></li>
+			</ul>
+		</div>
+	</div>
+	<h2 class="band">検索する</h2>
+	<table class="grid">
+		<thead><tr><th>欄</th><th>残る行</th></tr></thead>
+		<tbody>
+			<tr><td class="key">コード</td><td>コードが、入力した数字で始まる行（「1」なら 1、10 ～ 19、100 ～ など）</td></tr>
+			<tr><td class="key">名称</td><td>名称に、入力した文字を含む行</td></tr>
+		</tbody>
+	</table>
+	<h2 class="band">入力する</h2>
+	<div class="cols">
+		<figure class="shot" style="width: 74mm;">
+			<img src="img/master-shinryoka-entry.png" alt="診療科目マスターの入力画面">
+		</figure>
+		<div class="grow">
+			<table class="grid">
+				<tbody>
+					<tr><td class="key">コード<span class="req">＊</span></td><td>4 桁までの数字。ほかの診療科目と同じコードは登録できません。</td></tr>
+					<tr><td class="key">名称<span class="req">＊</span></td><td>30 文字まで</td></tr>
+				</tbody>
+			</table>
+		</div>
+	</div>
+	<ul class="ops">
+		<li><span class="fk"><kbd>F11</kbd>登録</span>で保存して、一覧に戻ります</li>
+	</ul>
+	<div class="note warn">
+		<h3>削除できない診療科目</h3>
+		<p>会員の診療科目か、医療機関の標榜科目に選ばれている診療科目は、削除できません。</p>
+	</div>
+</section>
+
+<!-- ===== マスター設定：医療機関マスター ===== -->
+<section class="page numbered" data-chapter="2　マスター設定" id="p-iryo">
+	<span class="doc-name">藤沢市医師会 会員管理システム 操作マニュアル</span>
+	<div class="title"><h1>医療機関マスター</h1>
+		<p class="lead">会員が所属する医療機関を登録します。会員データの入力画面で、医療機関コードを選ぶと、ここに登録した内容が表示されます。</p></div>
+	<ul class="ops">
+		<li><span class="scr">マスター設定</span> ＞ <span class="scr">医療機関マスター</span>をクリック</li>
+	</ul>
+	<figure class="shot" style="width: 122mm; margin-top: 2mm;">
+		<img src="img/master-iryokikan.png" alt="医療機関マスターの一覧">
+	</figure>
+	<h2 class="band">検索する</h2>
+	<table class="grid">
+		<thead><tr><th>欄</th><th>残る行</th></tr></thead>
+		<tbody>
+			<tr><td class="key">コード</td><td>コードが、入力した数字で始まる医療機関</td></tr>
+			<tr><td class="key">名称</td><td>施設正式名・施設カナ・通称のどれかに、入力した文字を含む医療機関</td></tr>
+			<tr><td class="key">組コード</td><td>選んだ組（グループ）の医療機関</td></tr>
+			<tr><td class="key">退会区分</td><td>「会員」か「退会」の医療機関</td></tr>
+		</tbody>
+	</table>
+	<p class="cap">複数の欄を使うと、すべてに合う医療機関だけが残ります。<span class="scr">検索クリア</span>で、すべての医療機関に戻ります。</p>
+	<h2 class="band">追加・訂正・削除</h2>
+	<ul class="ops">
+		<li>新しい医療機関は<span class="fk"><kbd>F2</kbd>追加</span>。コードには、いちばん大きいコードの次の番号が入ります</li>
+		<li>直すときは、行を選んで<span class="fk"><kbd>F3</kbd>訂正</span>（ダブルクリック、Enter キーでも可）</li>
+		<li>消すときは、行を選んで<span class="fk"><kbd>F4</kbd>削除</span>。確認のメッセージで<span class="scr">はい</span>を選ぶと、標榜科目も一緒に削除されます</li>
+	</ul>
+	<div class="note warn">
+		<h3>削除できない医療機関</h3>
+		<p>会員が所属している医療機関は、削除できません（退会した会員も含みます）。医療機関が閉院したときなどは、削除せずに、入力画面で退会区分を「退会」にしてください。</p>
+	</div>
+</section>
+
+<!-- ===== マスター設定：医療機関マスター：入力 ===== -->
+<section class="page numbered" data-chapter="2　マスター設定" id="p-iryo-entry">
+	<span class="doc-name">藤沢市医師会 会員管理システム 操作マニュアル</span>
+	<div class="title"><h1>医療機関マスター：入力</h1>
+		<p class="lead">医療機関の名称・住所と、標榜科目を入力します。</p></div>
+	<figure class="shot" style="width: 96mm;">
+		<img src="img/master-iryokikan-entry.png" alt="医療機関マスターの入力画面">
+	</figure>
+	<table class="grid" style="margin-top: 4mm;">
+		<thead><tr><th>項目</th><th>内容</th></tr></thead>
+		<tbody>
+			<tr><td class="key">コード<span class="req">＊</span></td><td>5 桁までの数字。ほかの医療機関と同じコードは登録できません。</td></tr>
+			<tr><td class="key">施設正式名<span class="req">＊</span>・施設カナ</td><td>30 文字まで</td></tr>
+			<tr><td class="key">施設漢字通称・カナ</td><td>ふだん使う短い名称（30 文字まで）</td></tr>
+			<tr><td class="key">郵便番号・住所・電話番号・FAX</td><td>住所は 2 行（各 30 文字まで）</td></tr>
+			<tr><td class="key">開設主体</td><td>一覧から選びます。</td></tr>
+			<tr><td class="key">病床有無<span class="req">＊</span>・許可病床数</td><td>許可病床数は、病床有無が「有」のときだけ入力できます。</td></tr>
+			<tr><td class="key">併設施設</td><td>「その他」にチェックを入れると、右の欄に施設名を入力できます。</td></tr>
+			<tr><td class="key">組コード</td><td>医療機関が属する組（グループ）を選びます。</td></tr>
+			<tr><td class="key">退会区分<span class="req">＊</span></td><td>「会員」か「退会」を選びます。</td></tr>
+		</tbody>
+	</table>
+	<h2 class="band">標榜科目</h2>
+	<ul class="ops">
+		<li><span class="scr">追加</span>を押すと、一覧に行が増えます。「名称」で診療科目を選び、「診療科目」の列にチェックを入れます</li>
+		<li>消すときは、行を選んで<span class="scr">削除</span>。確認のメッセージで<span class="scr">はい</span></li>
+		<li>診療科目の一覧にない科目は、先に<span class="scr">診療科目マスター</span>で登録します</li>
+		<li><span class="fk"><kbd>F11</kbd>登録</span>で、医療機関と標榜科目をまとめて保存します。<span class="fk"><kbd>F12</kbd>キャンセル</span>で閉じると、標榜科目の変更も保存されません</li>
+	</ul>
+</section>
+
+<!-- ===== マスター設定：医会会費マスター ===== -->
+<section class="page numbered" data-chapter="2　マスター設定" id="p-kaihi">
+	<span class="doc-name">藤沢市医師会 会員管理システム 操作マニュアル</span>
+	<div class="title"><h1>医会会費マスター</h1>
+		<p class="lead">医師会（日医・県医・市医）と、各医会・グループの会費を登録します。会員データで会員ごとに選ぶ会費と、引き落としの金額のもとになります。</p></div>
+	<ul class="ops">
+		<li><span class="scr">マスター設定</span> ＞ <span class="scr">医会会費マスター</span>をクリック</li>
+	</ul>
+	<figure class="shot" style="width: 110mm; margin-top: 2mm;">
+		<img src="img/master-kaihi.png" alt="医会会費マスターの一覧">
+	</figure>
+	<p class="cap">名称に「内科」を入れて絞り込んだところ。</p>
+	<h2 class="band">検索する</h2>
+	<table class="grid">
+		<thead><tr><th>欄</th><th>残る行</th></tr></thead>
+		<tbody>
+			<tr><td class="key">区分</td><td>「医師会会費」「医会等会費」「グループ会費」のうち、選んだ区分の会費</td></tr>
+			<tr><td class="key">コード</td><td>会費コードが、入力した数字で始まる会費</td></tr>
+			<tr><td class="key">名称</td><td>名称に、入力した文字を含む会費</td></tr>
+			<tr><td class="key">検索表示</td><td>「表示」か「非表示」の会費（→ 次のページの「検索時表示区分」）</td></tr>
+		</tbody>
+	</table>
+	<h2 class="band">追加・訂正・コピー追加・削除</h2>
+	<ul class="ops">
+		<li>新しい会費は<span class="fk"><kbd>F2</kbd>追加</span>、直すときは行を選んで<span class="fk"><kbd>F3</kbd>訂正</span></li>
+		<li><span class="fk"><kbd>F5</kbd>コピー追加</span>は、選んだ会費の内容を写した入力画面を開きます。会費コードだけが空になるので、新しいコードを入れて登録します</li>
+		<li>消すときは、行を選んで<span class="fk"><kbd>F4</kbd>削除</span>。確認のメッセージで<span class="scr">はい</span></li>
+	</ul>
+	<div class="note warn">
+		<h3>削除できない会費</h3>
+		<p>会員が参加している会費、会費額調整や引落データで使われている会費は、削除できません。使わなくなった会費は、削除せずに、検索時表示区分を「表示しない」にしてください。</p>
+	</div>
+</section>
+
+<!-- ===== マスター設定：医会会費マスター：入力 ===== -->
+<section class="page numbered" data-chapter="2　マスター設定" id="p-kaihi-entry">
+	<span class="doc-name">藤沢市医師会 会員管理システム 操作マニュアル</span>
+	<div class="title"><h1>医会会費マスター：入力</h1>
+		<p class="lead">会費の名称・区分と、月ごとの金額、口座を入力します。</p></div>
+	<figure class="shot" style="width: 118mm;">
+		<img src="img/master-kaihi-entry.png" alt="医会会費マスターの入力画面">
+	</figure>
+	<h2 class="band">会費の基本の項目（画面の左側）</h2>
+	<table class="grid">
+		<thead><tr><th>項目</th><th>内容</th></tr></thead>
+		<tbody>
+			<tr><td class="key">会費区分<span class="req">＊</span></td><td>「医師会会費」は、会員データの入力画面の「医師会会費」（日医・県医・市医）で選べます。「医会等会費」と「グループ会費」は、「参加医会」で選べます。</td></tr>
+			<tr><td class="key">会費コード<span class="req">＊</span></td><td>5 桁までの数字。ほかの会費と同じコードは登録できません。</td></tr>
+			<tr><td class="key">会費印刷用名称<span class="req">＊</span></td><td>帳票に印刷される名称（30 文字まで）</td></tr>
+			<tr><td class="key">会費略称<span class="req">＊</span></td><td>30 文字まで</td></tr>
+			<tr><td class="key">備考</td><td>20 文字まで</td></tr>
+			<tr><td class="key">会費群</td><td>4 桁までの数字。所属医会別引落集計表で、会費をまとめる単位です。0 の会費は、この集計表に出ません。</td></tr>
+			<tr><td class="key">検索時表示区分</td><td>「表示する」の会費だけが、会員データの入力画面で選べます。使わなくなった会費は「表示しない」にします。</td></tr>
+			<tr><td class="key">会費属性<span class="req">＊</span></td><td>日本医師会、県医師会、市医師会、各医会など、会費の種類を選びます。Excel 出力の書類で、会費をどの行に出すかを決めるのに使います。</td></tr>
+		</tbody>
+	</table>
+	<ul class="ops">
+		<li><span class="fk"><kbd>F11</kbd>登録</span>で保存して、一覧に戻ります</li>
+	</ul>
+</section>
+
+<!-- ===== マスター設定：月額費用と銀行情報 ===== -->
+<section class="page numbered" data-chapter="2　マスター設定" id="p-kaihi-entry2">
+	<span class="doc-name">藤沢市医師会 会員管理システム 操作マニュアル</span>
+	<div class="title"><h1>医会会費マスター：月額費用と銀行情報</h1>
+		<p class="lead">入力画面の右側の項目です。</p></div>
+	<!-- 入力画面の例（master-kaihi-entry.png 824×681）の右側を切り出して見せる -->
+	<div class="cols">
+		<div class="crop" style="width: 80mm; height: 95mm; flex: none; margin: 0;"><img src="img/master-kaihi-entry.png" alt="月額費用と銀行情報" style="width: 155mm; margin: -16.6mm 0 0 -74.2mm;"></div>
+		<div class="grow">
+			<h2 class="band" style="margin-top: 0;">月額費用</h2>
+			<ul class="ops">
+				<li>1 月 ～ 12 月の、月ごとの会費の金額を入力します（0 ～ 9,999,999 円）</li>
+				<li>引き落としのない月は 0 にします</li>
+				<li>「合計」は、12 か月の金額の合計です。金額を入れるたびに計算されます</li>
+			</ul>
+		</div>
+	</div>
+	<h2 class="band">銀行情報</h2>
+	<table class="grid">
+		<thead><tr><th>項目</th><th>内容</th></tr></thead>
+		<tbody>
+			<tr><td class="key">銀行コード・支店コード</td><td>会費の振込先の口座です。コードを入力すると、銀行名・支店名が表示されます。</td></tr>
+			<tr><td class="key">口座区分・口座番号</td><td>普通・当座から選びます。口座番号は 7 桁まで。</td></tr>
+			<tr><td class="key">口座名義</td><td>上の欄に名義（15 文字まで）、下の欄にカナ（半角カナ 30 文字まで）を入力します。</td></tr>
+			<tr><td class="key">iFaxグループ</td><td><span class="scr">iFAXデータ作成</span>で、この会費をどのグループの宛先に入れるかを選びます。</td></tr>
+		</tbody>
+	</table>
+	<div class="note">
+		<h3>銀行選択（F9）</h3>
+		<p>銀行コードか支店コードの欄にカーソルがあるときだけ、<span class="fk"><kbd>F9</kbd>銀行選択</span>が押せます。銀行コード選択の画面が開くので、銀行と支店を探して<span class="fk"><kbd>F11</kbd>選択実行</span>を押します（→「基本情報：銀行情報」の「銀行コード選択」）。</p>
+	</div>
+</section>
+
 <!-- ===== 会員登録：会員データ ===== -->
-<section class="page numbered" data-chapter="会員登録" id="p-kaiin-list">
+<section class="page numbered" data-chapter="3　会員登録" id="p-kaiin-list">
 	<span class="doc-name">藤沢市医師会 会員管理システム 操作マニュアル</span>
 	<div class="title"><h1>会員データ</h1>
 		<p class="lead"><span class="scr">会員データ</span>では、会員の氏名・住所・所属する医療機関・会費の支払方法などを登録します。</p></div>
@@ -212,7 +873,7 @@
 		<img src="img/kaiin-list.png" alt="会員一覧の画面">
 		<span class="box r" style="left: 2.3%; top: 12.6%; width: 85.5%; height: 10.8%;"><b>1</b></span>
 		<span class="box r" style="left: 2.3%; top: 24.2%; width: 95.4%; height: 56.2%;"><b>2</b></span>
-		<span class="box r" style="left: 2.3%; top: 81.2%; width: 12.6%; height: 4.2%;"><b>3</b></span>
+		<span class="box r" style="left: 2.3%; top: 81.2%; width: 15.4%; height: 4.2%;"><b>3</b></span>
 		<span class="box" style="left: 0.8%; top: 91%; width: 98.4%; height: 8.2%;"><b>4</b></span>
 	</figure>
 
@@ -240,7 +901,7 @@
 </section>
 
 <!-- ===== 会員登録：会員を追加・訂正する ===== -->
-<section class="page numbered" data-chapter="会員登録" id="p-kaiin-entry">
+<section class="page numbered" data-chapter="3　会員登録" id="p-kaiin-entry">
 	<span class="doc-name">藤沢市医師会 会員管理システム 操作マニュアル</span>
 	<div class="title"><h1>会員を追加・訂正する</h1></div>
 
@@ -248,7 +909,7 @@
 		<h2><span class="no">1</span>入力画面を開く</h2>
 		<ul class="ops">
 			<li>新しい会員を登録するとき：会員一覧で<span class="fk"><kbd>F2</kbd>追加</span></li>
-			<li>登録済みの会員を直すとき：会員一覧で会員を選び<span class="fk"><kbd>F3</kbd>訂正</span>（ダブルクリック、Enter キーでも開きます）</li>
+			<li>登録済みの会員を直すとき：会員を選び<span class="fk"><kbd>F3</kbd>訂正</span>（ダブルクリック、Enter キーでも可）</li>
 		</ul>
 	</div>
 
@@ -279,15 +940,10 @@
 			<li>保存せずに戻るときは<span class="fk"><kbd>F12</kbd>キャンセル</span></li>
 		</ul>
 	</div>
-
-	<div class="note">
-		<h3>医療機関の情報</h3>
-		<p>情報1 で「医療機関コード」を選ぶと、施設名・住所・電話番号などが表示されます。これらは<span class="scr">医療機関マスター</span>に登録されている内容です。</p>
-	</div>
 </section>
 
 <!-- ===== 会員登録：そのほかの操作 ===== -->
-<section class="page numbered" data-chapter="会員登録" id="p-kaiin-other">
+<section class="page numbered" data-chapter="3　会員登録" id="p-kaiin-other">
 	<span class="doc-name">藤沢市医師会 会員管理システム 操作マニュアル</span>
 	<div class="title"><h1>そのほかの操作</h1>
 		<p class="lead">会員一覧で会員を選んでから、ファンクション キーを押します。</p></div>
@@ -299,12 +955,14 @@
 				<td>選んだ会員を削除します。確認のメッセージで「はい」を選ぶと削除されます。</td></tr>
 			<tr><td class="key"><span class="fk"><kbd>F5</kbd>コピー追加</span></td>
 				<td>選んだ会員の内容を写して、新しい会員を追加します。会員コードは新しい番号になり、氏名とフリガナは空になります。</td></tr>
-			<tr><td class="key"><span class="fk"><kbd>F6</kbd>再入会</span></td>
-				<td>退会した会員が再び入会するときに使います。選んだ会員の内容を写して、在籍区分が「在籍」の新しい会員を追加します。入会年月日・承認日・申請年月日と、退会に関する項目は空になります。</td></tr>
-			<tr><td class="key"><span class="fk"><kbd>F8</kbd>会費額調整</span></td>
-				<td>選んだ会員の、会費の予定額を調整します。</td></tr>
-			<tr><td class="key"><span class="fk"><kbd>F10</kbd>在籍期間表示</span></td>
+			<tr><td class="key"><span class="fk"><kbd>F6</kbd>在籍期間表示</span></td>
 				<td>選んだ会員の在籍期間を表示します。</td></tr>
+			<tr><td class="key"><span class="fk"><kbd>F8</kbd>再入会</span></td>
+				<td>退会した会員が再び入会するときに使います。退会した会員を選んだときだけ押せます。選んだ会員の内容を写して、在籍区分が「在籍」の新しい会員を追加します。入会年月日・承認日・申請年月日と、退会に関する項目は空になります。</td></tr>
+			<tr><td class="key"><span class="fk"><kbd>F9</kbd>会費額調整</span></td>
+				<td>選んだ会員の、会費の予定額を調整します。</td></tr>
+			<tr><td class="key"><span class="fk"><kbd>F10</kbd>CSV出力</span></td>
+				<td>一覧に表示されている会員（検索で絞り込んだ結果）の情報を、CSV ファイルに保存します。</td></tr>
 			<tr><td class="key"><span class="fk"><kbd>F12</kbd>閉じる</span></td>
 				<td>会員一覧を閉じて、メインメニュー画面に戻ります。</td></tr>
 		</tbody>
@@ -317,7 +975,7 @@
 
 	<div class="note">
 		<h3>再入会とコピー追加の違い</h3>
-		<p><span class="fk"><kbd>F6</kbd>再入会</span>で追加した会員は、もとの会員と同じ人として扱われます。<span class="fk"><kbd>F5</kbd>コピー追加</span>で追加した会員は、別の人として扱われます。</p>
+		<p><span class="fk"><kbd>F8</kbd>再入会</span>で追加した会員は、もとの会員と同じ人として扱われます。<span class="fk"><kbd>F5</kbd>コピー追加</span>で追加した会員は、別の人として扱われます。</p>
 	</div>
 </section>
 

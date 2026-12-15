@@ -8,10 +8,15 @@
 #   ・パスに \bin\ を含む（開発用の出力フォルダー）
 #   ・会員または医療機関が 1 件でも入っている
 #
+# -AddIppan を付けると、架空データを入れた後の DB に、権限が「一般」の担当者（コード 2「見本　次郎」、パスワード mihon2）を 1 人足す。
+# 「管理者と一般の違い」のページの画面例（一般でログインしたメインメニュー）を撮るためのもの。
+# 動作検証のシナリオ（Test/run-ui.sh）は担当者の人数を前提にしているので、最初の投入には含めず、capture.sh が別に足す。
+#
 # 入れるデータは、すべて架空（実在の会員・医療機関とは関係がない）。
 param(
 	[Parameter(Mandatory = $true)][string]$DbPath,
-	[string]$Password = 'ymg884'
+	[string]$Password = 'ymg884',
+	[switch]$AddIppan
 )
 
 $ErrorActionPreference = 'Stop'
@@ -50,6 +55,19 @@ function Add-Row([string]$table, [System.Collections.Specialized.OrderedDictiona
 function D([string]$ymd) { return [datetime]::ParseExact($ymd, 'yyyy/MM/dd', $null) }
 
 try {
+	if ($AddIppan) {
+		# 架空データを入れた DB（担当者コード 1 が「見本　花子」）にだけ足す
+		if ((Get-Scalar "SELECT COUNT(*) FROM t_tantosha WHERE CD_Tanto = 1 AND TNT_Name = '見本　花子'") -ne 1) { throw '架空データを入れた DB ではありません。' }
+		if ((Get-Scalar 'SELECT COUNT(*) FROM t_tantosha WHERE CD_Tanto = 2') -eq 0) {
+			Add-Row 't_tantosha' ([ordered]@{
+				CD_Tanto = 2; ID_Tanto = ((Get-Scalar 'SELECT MAX(ID_Tanto) FROM t_tantosha') + 1); TNT_Name = '見本　次郎'; TNT_Password = 'mihon2'
+				TNT_TypeShinryojo = 0; TNT_Auth = 3; TNT_Used = $true; TNT_AvailableMyNo = $false; LastUpdate = (Get-Date).Date
+			})
+		}
+		'一般の担当者を足しました（担当者 ' + (Get-Scalar 'SELECT COUNT(*) FROM t_tantosha') + ' 件）'
+		return
+	}
+
 	if ((Get-Scalar 'SELECT COUNT(*) FROM t_kaiin') -ne 0) { throw '会員が入っている DB には書き込みません。' }
 	if ((Get-Scalar 'SELECT COUNT(*) FROM t_iryokikan') -ne 0) { throw '医療機関が入っている DB には書き込みません。' }
 

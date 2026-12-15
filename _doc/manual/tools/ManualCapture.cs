@@ -7,7 +7,8 @@
 //   画面の操作は、すべて画面のスレッドに頼んで行う（Control.Invoke）。FMKaiin の型は、名前で探して使う（参照しない）。
 //
 // 使い方:
-//   ManualCapture.exe <PNG の保存先フォルダー>
+//   ManualCapture.exe <PNG の保存先フォルダー>          管理者でログインして、各画面を撮る
+//   ManualCapture.exe <PNG の保存先フォルダー> ippan    一般の担当者でログインして、メインメニューだけを撮る（main-ippan.png）
 //
 // 注意:
 //   FMKaiin.exe は二重起動できないので、アプリを実行している間は撮れない。
@@ -32,8 +33,12 @@ internal static class ManualCapture
 	private const string LoginCode = "1";
 	private const string LoginPassword = "mihon";
 
+	//¶ 2026/12/15 CC 権限が「一般」の架空の担当者（make-demo-db.ps1 -AddIppan が入れる）
+	private const string IppanCode = "2";
+	private const string IppanPassword = "mihon2";
+
 	//¶ 2026/12/04 CC 全体の制限時間。確認のメッセージなどで止まったままにならないよう、過ぎたら終了する
-	private const int TimeoutSeconds = 120;
+	private const int TimeoutSeconds = 420;
 
 	private const BindingFlags Private = BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public;
 
@@ -51,6 +56,7 @@ internal static class ManualCapture
 	}
 
 	private static string _outDir;
+	private static string _mode;
 
 	[STAThread]
 	private static int Main(string[] args)
@@ -77,6 +83,7 @@ internal static class ManualCapture
 		setup.ConfigurationFile = app + ".config";
 		AppDomain domain = AppDomain.CreateDomain("FMKaiin", null, setup);
 		domain.SetData("outDir", Path.GetFullPath(args[0]));
+		domain.SetData("mode", args.Length >= 2 ? args[1] : string.Empty);
 		domain.DoCallBack(StartAutomation);
 		domain.ExecuteAssembly(app);
 
@@ -89,6 +96,7 @@ internal static class ManualCapture
 	private static void StartAutomation()
 	{
 		_outDir = (string)AppDomain.CurrentDomain.GetData("outDir");
+		_mode = (string)AppDomain.CurrentDomain.GetData("mode");
 
 		Thread worker = new Thread(Automate);
 		worker.IsBackground = true;
@@ -108,6 +116,29 @@ internal static class ManualCapture
 	{
 		try
 		{
+			//¶ 2026/12/15 CC 一般の担当者でログインしたメインメニュー（マスター設定とデータ復旧が出ない）だけを撮る
+			if (_mode == "ippan")
+			{
+				Form loginIppan = WaitForm("FormLogin2");
+				WaitUntil(loginIppan, delegate () { return ((Control)Field(loginIppan, "secBody")).Enabled; });
+				Ui(loginIppan, delegate ()
+				{
+					((Control)Field(loginIppan, "iCode")).Text = IppanCode;
+					((Control)Field(loginIppan, "iPwd")).Text = IppanPassword;
+				});
+				Post(loginIppan, delegate () { Call(loginIppan, "btnLogin_Click", null, EventArgs.Empty); });
+
+				Form mainIppan = WaitForm("FormMain2");
+				Capture(mainIppan, "main-ippan");
+				Ui(mainIppan, delegate ()
+				{
+					AppType("AppGlobal").GetMethod("Finish", BindingFlags.Static | BindingFlags.Public).Invoke(null, null);
+				});
+
+				Console.WriteLine("OK: 撮り終えました（一般）。");
+				Environment.Exit(0);
+			}
+
 			// --- ログイン ---
 			Form login = WaitForm("FormLogin2");
 			WaitUntil(login, delegate () { return ((Control)Field(login, "secBody")).Enabled; });
@@ -145,6 +176,19 @@ internal static class ManualCapture
 			Thread.Sleep(500);
 			Ui(kaiin, delegate () { kaiin.Close(); });
 			Thread.Sleep(500);
+
+			CaptureMasters(main); //¶ 2026/12/15 CC 第 2 章（マスター設定）の画面
+
+			//¶ 2026/12/15 CC ログアウトの確認のメッセージ。メイン画面を閉じようとすると出る。撮ったら「いいえ」で閉じる
+			Post(main, delegate () { main.Close(); });
+			Form msg = WaitForm("SMsgBox");
+			Capture(msg, "msgbox-logout");
+			Control no = null;
+			Ui(msg, delegate () { no = FindButton(msg, DialogResult.No); });
+			if (no == null) { throw new InvalidOperationException("確認のメッセージに「いいえ」のボタンがありません。"); }
+			MethodInfo onClick = no.GetType().GetMethod("OnClick", BindingFlags.Instance | BindingFlags.NonPublic, null, new Type[] { typeof(EventArgs) }, null);
+			Post(msg, delegate () { onClick.Invoke(no, new object[] { EventArgs.Empty }); });
+			Thread.Sleep(1000);
 			Ui(main, delegate ()
 			{
 				//¶ 2026/12/04 CC アプリの終了処理（データベースを閉じる）。メイン画面を閉じると確認が出ることがあるので、直接呼ぶ
@@ -161,7 +205,155 @@ internal static class ManualCapture
 		}
 	}
 
+	//¶ 2026/12/15 CC ここから 第 2 章（マスター設定）の画面
+	/// <summary>マスター設定の各画面（一覧と、訂正の入力画面）を撮る。どの画面も、何も変えずに閉じる。</summary>
+	private static void CaptureMasters(Form main)
+	{
+		// メイン メニューの「マスター設定」のページ
+		Ui(main, delegate ()
+		{
+			Array pages = (Array)Field(main, "_pages");
+			Call(main, "SelectPage", pages.GetValue(2));
+		});
+		Thread.Sleep(500);
+		Capture(main, "main-master");
+
+		// 基本情報 → 銀行情報 → 銀行情報の入力 → 銀行コード選択
+		Form basic = Open(main, "FormMasterBasic2");
+		Capture(basic, "master-basic");
+		Form bank = OpenBy(basic, "showBank", "FormMasterBasic2_Bank");
+		Capture(bank, "master-bank");
+		Form bankEntry = OpenBy(bank, "rowEdit", "FormMasterBasic2_Bank_DlgEntry");
+		Capture(bankEntry, "master-bank-entry");
+		Form selector = OpenBy(bankEntry, "showBankCode", "FormSelectorBankCode2");
+		Thread.Sleep(3000);
+		Capture(selector, "selector-bankcode");
+		CloseForm(selector);
+		CloseForm(bankEntry);
+		CloseForm(bank);
+		CloseForm(basic);
+
+		// 担当者マスター → 入力 → パスワード変更
+		Form tanto = Open(main, "FormMasterTantosha2");
+		Capture(tanto, "master-tanto");
+		Form tantoEntry = OpenBy(tanto, "rowEdit", "FormMasterTantosha2_DlgEntry");
+		Capture(tantoEntry, "master-tanto-entry");
+		Form tantoPwd = OpenBy(tantoEntry, "changePWD", "FormMasterTantosha2_DlgPwd");
+		Capture(tantoPwd, "master-tanto-pwd");
+		CloseForm(tantoPwd);
+		CloseForm(tantoEntry);
+		CloseForm(tanto);
+
+		// 銀行マスター（約 3 万行を読み込むので、長めに待つ）→ 横浜銀行 藤沢支店に絞り込んで、入力
+		Form bankCode = Open(main, "FormMasterBankCode2");
+		Thread.Sleep(6000);
+		SetText(bankCode, "iBank", "138");
+		Thread.Sleep(1500);
+		Capture(bankCode, "master-bankcode");
+		SetText(bankCode, "iShiten", "611");
+		Thread.Sleep(1500);
+		Form bankCodeEntry = OpenBy(bankCode, "rowEdit", "FormMasterBankCode2_DlgEntry");
+		Capture(bankCodeEntry, "master-bankcode-entry");
+		CloseForm(bankCodeEntry);
+		CloseForm(bankCode);
+
+		// 診療科目マスター → 入力
+		Form shinryoka = Open(main, "FormMasterShinryoka2");
+		Capture(shinryoka, "master-shinryoka");
+		Form shinryokaEntry = OpenBy(shinryoka, "rowEdit", "FormMasterShinryoka2_DlgEntry");
+		Capture(shinryokaEntry, "master-shinryoka-entry");
+		CloseForm(shinryokaEntry);
+		CloseForm(shinryoka);
+
+		// 医療機関マスター → 入力
+		Form iryo = Open(main, "FormMasterIryoKikan2");
+		Capture(iryo, "master-iryokikan");
+		Form iryoEntry = OpenBy(iryo, "rowEdit", "FormMasterIryoKikan2_DlgEntry");
+		Capture(iryoEntry, "master-iryokikan-entry");
+		CloseForm(iryoEntry);
+		CloseForm(iryo);
+
+		// 医会会費マスター → 内科医会（40400）に絞り込んで、入力
+		Form kaihi = Open(main, "FormMasterKaihi2");
+		SetText(kaihi, "iNameKaihi", "内科");   // 先頭は名称の無い行が続くので、名称で絞り込んでから撮る
+		Thread.Sleep(1500);
+		Capture(kaihi, "master-kaihi");
+		SetText(kaihi, "iNameKaihi", "");
+		SetText(kaihi, "iCodeKaihi", "40400");
+		Thread.Sleep(1500);
+		Form kaihiEntry = OpenBy(kaihi, "rowEdit", "FormMasterKaihi2_DlgEntry");
+		Capture(kaihiEntry, "master-kaihi-entry");
+		CloseForm(kaihiEntry);
+		CloseForm(kaihi);
+
+		// メイン メニューを、最初のページに戻す
+		Ui(main, delegate ()
+		{
+			Array pages = (Array)Field(main, "_pages");
+			Call(main, "SelectPage", pages.GetValue(0));
+		});
+		Thread.Sleep(300);
+	}
+
+	/// <summary>メイン メニューから開くのと同じように、<paramref name="typeName"/> の画面をモーダルで開いて、返す。</summary>
+	private static Form Open(Form owner, string typeName)
+	{
+		Post(owner, delegate ()
+		{
+			using (Form f = (Form)Activator.CreateInstance(AppType(typeName)))
+			{
+				f.ShowDialog(owner);
+			}
+		});
+		return WaitForm(typeName);
+	}
+
+	/// <summary><paramref name="form"/> の処理（ファンクション キーに割り当てられたメソッド）を呼んで、開いた画面を返す。</summary>
+	private static Form OpenBy(Form form, string method, string typeName)
+	{
+		Post(form, delegate () { Call(form, method); });
+		return WaitForm(typeName);
+	}
+
+	/// <summary>画面を閉じる（右上の × と同じ）。何も変えていないので、確認は出ない。</summary>
+	private static void CloseForm(Form form)
+	{
+		Ui(form, delegate () { form.Close(); });
+		Thread.Sleep(700);
+	}
+
+	/// <summary>入力欄にフォーカスを移して、文字を入れる（一覧の検索欄の絞り込みに使う）。</summary>
+	private static void SetText(Form form, string field, string text)
+	{
+		Ui(form, delegate ()
+		{
+			Control c = (Control)Field(form, field);
+			c.Select();
+			c.Text = text;
+		});
+	}
+	//¶ 2026/12/15 CC ここまで
+
 	#region 画面の操作
+
+	//¶ 2026/12/15 CC メッセージ（SMsgBox）のボタンは、Tag に DialogResult を持っている
+	/// <summary><paramref name="parent"/> の中から、押した結果が <paramref name="want"/> になるボタンを探す。</summary>
+	private static Control FindButton(Control parent, DialogResult want)
+	{
+		foreach (Control child in parent.Controls)
+		{
+			if (child.Tag is DialogResult && (DialogResult)child.Tag == want)
+			{
+				return child;
+			}
+			Control found = FindButton(child, want);
+			if (found != null)
+			{
+				return found;
+			}
+		}
+		return null;
+	}
 
 	/// <summary>クラス名が <paramref name="typeName"/> の画面が開くまで待って、返す。</summary>
 	private static Form WaitForm(string typeName)

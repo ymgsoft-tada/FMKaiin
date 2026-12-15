@@ -7,7 +7,9 @@
 # 行うこと:
 #   1. FMKaiin/bin/Debug を作業フォルダーへ複製する（Data.db・backup・ログは除く）
 #   2. テンプレート DB（system/Data.mdb）を作業フォルダーの Data.db にして、架空データを入れる（make-demo-db.ps1）
+#      続けて、権限が「一般」の担当者を 1 人足す（make-demo-db.ps1 -AddIppan。担当者マスターの画面例と、手順 4 に使う）
 #   3. ManualCapture.cs をコンパイルして、作業フォルダーで実行する。PNG は _doc/manual/img に保存される
+#   4. もう一度実行して、一般の担当者でログインしたメインメニューを撮る
 #
 # 前提:
 #   先に FMKaiin を Debug でビルドしてあること。FMKaiin.exe を実行していないこと（二重起動できないため）。
@@ -59,6 +61,11 @@ if [ "${PIPESTATUS:-0}" != "0" ]; then
   echo "架空データの投入に失敗しました。" >&2
   exit 1
 fi
+"$PS32" -NoProfile -ExecutionPolicy Bypass -File "$(cygpath -w "$HERE/make-demo-db.ps1")" -DbPath "$(cygpath -w "$WORK/Data.db")" -AddIppan 2>&1 | iconv -f CP932 -t UTF-8
+if [ "${PIPESTATUS:-0}" != "0" ]; then
+  echo "一般の担当者の追加に失敗しました。" >&2
+  exit 1
+fi
 
 # 3. コンパイルと実行（FMKaiin.exe が 32 ビットなので、x86 にする）
 "$CSC" -nologo -langversion:7.3 -platform:x86 -target:exe "-out:$(cygpath -w "$WORK/ManualCapture.exe")" \
@@ -73,4 +80,12 @@ cd "$WORK" || exit 1
 ./ManualCapture.exe "$(cygpath -w "$IMG")" > capture.log 2>&1
 RESULT=$?
 iconv -f CP932 -t UTF-8 capture.log
+if [ $RESULT -ne 0 ]; then
+  exit $RESULT
+fi
+
+# 一般の担当者でログインしたメインメニュー
+./ManualCapture.exe "$(cygpath -w "$IMG")" ippan > capture-ippan.log 2>&1
+RESULT=$?
+iconv -f CP932 -t UTF-8 capture-ippan.log
 exit $RESULT
