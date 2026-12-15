@@ -50,18 +50,9 @@ namespace App
 		private string yd;
 
 
-		/// <summary>総件数</summary>
-		int rowCount = 0;
-
-		/// <summary>金額総合計</summary>
-		Decimal costTotal = 0m;
-
-		/// <summary>会員ごと最大ページ数</summary>
-		//Dictionary<int, int> maxpages;
-		int maxPage = 0;
+		//¶ 2026/12/15 CC 使われていないフィールド（総件数 rowCount、金額総合計 costTotal、会員ごと最大ページ数 maxPage、dvKaihi）を削除した（ビルドの警告 CS0414・CS0169）
 
 		DBView dvHikiotoshi;
-		DBView dvKaihi;
 
 		/// <summary>
 		/// コンストラクタ

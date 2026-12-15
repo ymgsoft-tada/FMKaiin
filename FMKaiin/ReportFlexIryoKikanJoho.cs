@@ -28,7 +28,6 @@ namespace App
 		private DBView dvKaisetsuShutai;
 		private DBView dvTantosha;
 
-		private int nendo;
 		private int MAX_LINE = 1;
 		private string FldKamoku = "F_Kamoku";
 

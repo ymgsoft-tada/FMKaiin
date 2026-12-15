@@ -577,14 +577,16 @@ namespace App
             {
                 UnboundFetch = ubTypeIshikai, // 名称変換
             });
-            sgrid_kaihiIshikai.Add(new SGridDBText(t_kaiin_kaihi.FID_Kaihi, "医師会名称", 300, SGridDBCellDisp.Left)
+            //¶ 2026/12/15 CC 支払方法の幅を 100 に詰めたので、医師会名称が残りの幅を使う（それまでは 300）
+            sgrid_kaihiIshikai.Add(new SGridDBText(t_kaiin_kaihi.FID_Kaihi, "医師会名称", 0.0f, SGridDBCellDisp.Left)
             {
                 UnboundFetch = ubIkaiNameIshikai, // ID→名称変換
                 InputControl = iIshikai,
                 ClearByDeleteKey = false, // グリッドの上の Delete・BackSpace で、項目を空にしない（C1 版と同じ動き）
                 InputTabIndex = 0,
             });
-            sgrid_kaihiIshikai.Add(new SGridDBText(t_kaiin_kaihi.FKaihiShiharai, "支払方法", 0.0f, SGridDBCellDisp.Center)
+            //¶ 2026/12/15 CC 入力欄（コンボ）の表示に合わせて左寄せにし、幅を詰めた（それまでは中央寄せで、残りの幅）
+            sgrid_kaihiIshikai.Add(new SGridDBText(t_kaiin_kaihi.FKaihiShiharai, "支払方法", 100, SGridDBCellDisp.Left)
             {
                 UnboundFetch = ubShiharaiHohoIshikai, // 名称変換
                 InputControl = iIshikaiShiharai,
@@ -599,6 +601,9 @@ namespace App
             sctl_kaihiIshikai.Add(new SControlDBCombo(t_kaiin_kaihi.FID_Kaihi, iIshikai)); // 医師会ID
             sctl_kaihiIshikai.Add(new SControlDBCombo(t_kaiin_kaihi.FKaihiShiharai, iIshikaiShiharai)); // 支払方法
             sctl_kaihiIshikai.EndAdd(AppSControlRule.Rule);
+
+            //¶ 2026/12/15 CC 行が変わったら、入力欄を読み直す（登録が無く、2行目以降でも1行目の値のままだった）
+            dvKaiinKaihiIshikai.RowFetchDemand += dvKaiinKaihiIshikai_RowFetchDemand;
 
             changeFilterKaihiIshikai(); // 表示中会員の情報のみへフィルタ
             rowFetchKaihiIshikai(); // コントロール値セット(グリッド初期表示値)
@@ -829,7 +834,8 @@ namespace App
             sgrid_kaihi = new SGridDB(grid_Kaihi, this);
             AppSGrid.SetInputMarquee(sgrid_kaihi); // 入力できる一覧なので、指しているセルを枠で囲む
 
-            sgrid_kaihi.Add(new SGridDBText(t_kaiin_kaihi.FID_Kaihi, "名称", 250, SGridDBCellDisp.Left)
+            //¶ 2026/12/15 CC 支払方法の幅を 100 に決めたので、名称が残りの幅を使う（それまでは 250）
+            sgrid_kaihi.Add(new SGridDBText(t_kaiin_kaihi.FID_Kaihi, "名称", 0.0f, SGridDBCellDisp.Left)
             {
                 UnboundFetch = ubIkaiName, // ID→名称変換
                 InputControl = iSankaIkai,
@@ -837,7 +843,8 @@ namespace App
                 InputTabIndex = 1,
             });
             //¶ 2026/12/11 CC 「宛名出力」（宛名ラベルの優先順）の列は削除した（2026/12/10 の打合せで不要になった）。テーブルの列 KaihiAtenaPrtNo は残している
-            sgrid_kaihi.Add(new SGridDBText(t_kaiin_kaihi.FKaihiShiharai, "支払方法", 0.0f, SGridDBCellDisp.Center)
+            //¶ 2026/12/15 CC 医師会会費の一覧と同じく、入力欄（コンボ）の表示に合わせて左寄せにし、幅を 100 にした（それまでは中央寄せで、残りの幅）
+            sgrid_kaihi.Add(new SGridDBText(t_kaiin_kaihi.FKaihiShiharai, "支払方法", 100, SGridDBCellDisp.Left)
             {
                 UnboundFetch = ubShiharaiHoho, // 名称変換
                 InputControl = iShiharai,
@@ -865,12 +872,22 @@ namespace App
             // ■Grid設定
             sgrid_ido = new SGridDB(grid_Ido, this);
 
-            sgrid_ido.Add(new SGridDBDate(t_kaiin_ido.FIdoDate, "年月日", 100));
-            sgrid_ido.Add(new SGridDBText(t_kaiin_ido.FIdoJiyuKbn, "事由", 90, SGridDBCellDisp.Left)
+            //¶ 2026/12/15 CC 1 件を 2 段で表示する（1 段では、事由と詳細が幅に収まらず切れていた）。上段 = 年月日・事由、下段 = 詳細・その他
+            //¶ 2026/12/15 CC 列は、登録した順に 2 列ずつ上段・下段になる。見出しは上段の列のものを 1 段だけ描くので、下段の内容も見出しに書く
+            //¶ 2026/12/15 CC 上段と下段で列の幅をそろえる（左 140、右は残りの幅）。段の数は EndAdd の前に設定する
+            grid_Ido.LinesPerRow = 2;
+
+            // 上段
+            sgrid_ido.Add(new SGridDBDate(t_kaiin_ido.FIdoDate, "年月日／詳細", 140)
+            {
+                CellDisp = SGridDBCellDisp.Left, //¶ 2026/12/15 CC 下段の詳細と頭をそろえるため、左寄せにする（日付の列の既定は中央寄せ）
+            });
+            sgrid_ido.Add(new SGridDBText(t_kaiin_ido.FIdoJiyuKbn, "事由／その他", 0.0f, SGridDBCellDisp.Left)
             {
                 UnboundFetch = ubIdoJiyuKbn, // 名称変換
             });
-            sgrid_ido.Add(new SGridDBUnbound(F_IdoDetail, "詳細", ubIdoJiyuDetail, 110, SGridDBCellDisp.Left)); // 利用DB値が1つではないためSGridDBUnboundを使用
+            // 下段
+            sgrid_ido.Add(new SGridDBUnbound(F_IdoDetail, "詳細", ubIdoJiyuDetail, 140, SGridDBCellDisp.Left)); // 利用DB値が1つではないためSGridDBUnboundを使用
             sgrid_ido.Add(new SGridDBUnbound(F_IdoDetailMemo, "その他", ubIdoJiyuDetailMemo, 0.0f, SGridDBCellDisp.Left));
 
             sgrid_ido.EndAdd(dvKaiinIdo);
@@ -1388,6 +1405,15 @@ namespace App
                 // 現在行を取得
                 sctl_kaihiIshikai.FetchAll();
             }
+        }
+
+        /// <summary>
+        /// 変更要求処理(医師会会員Grid)
+        /// </summary>
+        void dvKaiinKaihiIshikai_RowFetchDemand(object sender, EventArgs e)
+        {
+            // コントロール値セット
+            rowFetchKaihiIshikai();
         }
 
         // --医療機関情報関連--

@@ -95,6 +95,12 @@ namespace App
         {
             base.OnLoad(e);
 
+            //¶ 2026/12/15 CC 開く側が画面の幅を変えている（frm.Width = 1220）ので、基準を取る前に、幅を画面に合わせる。
+            //¶ 2026/12/15 CC 合わせないと、広げた分が右の余白として基準に入り、画面の大きさを変えても余白が残る。右の余白は、左の余白と同じにする
+            int sideMargin = ppc.Left;
+            secTool.Width = this.ClientSize.Width - secTool.Left - sideMargin;
+            ppc.Width = this.ClientSize.Width - ppc.Left - sideMargin;
+
             // 画面の大きさを変えたとき: ツール バーは幅だけ、帳票の表示は幅と高さを、画面に合わせる
             layout = new FormLayout(this);
             layout.AddControl(secTool, FormLayoutRule.None, FormLayoutRule.None, FormLayoutRule.LinkBottom, FormLayoutRule.None);

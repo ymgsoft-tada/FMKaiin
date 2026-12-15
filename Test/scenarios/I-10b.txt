@@ -1,0 +1,112 @@
+# I-10b 入力できる一覧: 行を移ると、入力欄がその行の値に切り替わる。何も変えずに行を移っても、行の値は変わらない（医療機関の標榜科目、引落データの編集）
+#
+# I-10a（会員データの入力画面）と同じ確認を、ほかの画面の入力できる一覧で行う。会費調整の一覧は B-15 が確かめている
+#
+# 医療機関 1（20001。標榜科目は 診療科 1 と 4 の 2 行で、どちらも「診療科目」のチェックあり）
+#   行ごとの違いが見えるように、ログインの前に、診療科 4 の行のチェックを外しておく
+#   一覧 grid_Sinryo の入力欄は iHyoboKamoku（ID_Shinryoka）と iShinryoKamokuChk（チェック）
+# 引落データの編集（架空データの 12 月度。会員 1 は 日医 10,500 → 県医 8,650 → 市医 4,500 → 内科医会 2,000 の 4 行。E-07 と同じ前提）
+#   一覧 grid の入力欄は iKaihi・iCost・iMemo
+# 自信がない点
+#   標榜科目の一覧の行の順（診療科 1・4 の順と見ている。違えば、先頭の確認で NG になる）
+#db demo
+sql UPDATE t_iryokikan_shinryoka SET Chk_Shinryoka = False WHERE ID_Iryokikan = 1 AND ID_Shinryoka = 4
+login 1 mihon
+wait FormMain2
+
+# --- 医療機関の標榜科目 ---
+click navMaster
+click btnMasterIryoKikan
+wait FormMasterIryoKikan2
+select-row grid 0
+key F3
+wait FormMasterIryoKikan2_DlgEntry
+expect-value dvIryokikanShinryo.Count 2
+select-row grid_Sinryo 0 0
+expect-value iHyoboKamoku.SelectedValue 1
+expect-value iShinryoKamokuChk.Checked true
+select-row grid_Sinryo 1 0
+expect-value iHyoboKamoku.SelectedValue 4
+expect-value iShinryoKamokuChk.Checked false
+# 何も変えずに、1 行目で入力を始めて、Tab で チェック → 次の行の名称 へ移る
+select-row grid_Sinryo 0 0
+call sgrid_shinryo.SelectInput
+expect-focus iHyoboKamoku
+expect-value iHyoboKamoku.SelectedValue 1
+press Tab
+expect-focus iShinryoKamokuChk
+expect-value iShinryoKamokuChk.Checked true
+press Tab
+expect-focus iHyoboKamoku
+expect-value iHyoboKamoku.SelectedValue 4
+expect-value iShinryoKamokuChk.Checked false
+select-row grid_Sinryo 0 0
+expect-value iHyoboKamoku.SelectedValue 1
+expect-value iShinryoKamokuChk.Checked true
+key F11
+wait FormMasterIryoKikan2
+expect-sql 2 SELECT COUNT(*) FROM t_iryokikan_shinryoka WHERE ID_Iryokikan = 1
+expect-sql 1 SELECT COUNT(*) FROM t_iryokikan_shinryoka WHERE ID_Iryokikan = 1 AND ID_Shinryoka = 1 AND Chk_Shinryoka = True
+expect-sql 1 SELECT COUNT(*) FROM t_iryokikan_shinryoka WHERE ID_Iryokikan = 1 AND ID_Shinryoka = 4 AND Chk_Shinryoka = False
+key F12
+wait FormMain2
+
+# --- 引落データの編集 ---
+click navHikiotoshi
+click btnHikiotoshi
+wait FormHikiotoshi2
+set iDateYM 2026/12/01
+wait FormHikiotoshi2
+key F5
+msgbox Yes 引落データを作成します
+msgbox OK 引落データを作成しました
+wait FormHikiotoshi2
+expect-value iTotalCost.Value 173550
+select-row grid 0
+key F8
+wait FormHikiotoshi2_DlgEntry
+expect-text iKaiin 10001 見本　太郎
+expect-value dvHiki.Count 4
+select-row grid 0 1
+expect-value iCost.Value 10500
+select-row grid 1 1
+expect-value iCost.Value 8650
+select-row grid 2 1
+expect-value iCost.Value 4500
+select-row grid 3 1
+expect-value iCost.Value 2000
+# 何も変えずに、2 行目の金額で入力を始めて、Tab で 備考 → 次の行 へ移る
+select-row grid 1 1
+call sgrid.SelectInput
+expect-focus iCost
+expect-value iCost.Value 8650
+press Tab
+expect-focus iMemo
+press Tab
+expect-value grid.Row 2
+press Tab
+press Tab
+press Tab
+show-value grid.Row
+show-value grid.Col
+select-row grid 0 1
+expect-value iCost.Value 10500
+select-row grid 1 1
+expect-value iCost.Value 8650
+select-row grid 2 1
+expect-value iCost.Value 4500
+select-row grid 3 1
+expect-value iCost.Value 2000
+expect-value iTotalCost.Value 25650
+key F11
+wait FormHikiotoshi2
+expect-value iTotalCost.Value 173550
+expect-sql 4 SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaiin = 1
+expect-sql 1 SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaiin = 1 AND Hiki_Cost = 10500
+expect-sql 1 SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaiin = 1 AND Hiki_Cost = 8650
+expect-sql 1 SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaiin = 1 AND Hiki_Cost = 4500
+expect-sql 1 SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaiin = 1 AND Hiki_Cost = 2000
+expect-sql 173550 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi
+
+key F12
+wait FormMain2
