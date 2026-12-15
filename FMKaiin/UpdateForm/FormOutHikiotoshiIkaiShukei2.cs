@@ -10,7 +10,7 @@ namespace App
     /// </summary>
     /// <remarks>
     /// Gc 系・Yc 系のコントロール・コードは使っていない。対象年月は <see cref="SDateBox"/>、医会は <see cref="STableComboBox"/>。
-    /// 帳票は、元の画面と同じもの（<see cref="ReportFlexHikiotoshiIkaiShukei"/>）を使い、帳票へは元の画面と同じ値を渡す。
+    /// 帳票は、新しい帳票エンジンの版（<see cref="ReportFlexHikiotoshiIkaiShukei2"/>。元の画面が使う C1 の版は <see cref="ReportFlexHikiotoshiIkaiShukei"/>）を使い、帳票へは元の画面と同じ値を渡す。
     /// </remarks>
     public partial class FormOutHikiotoshiIkaiShukei2 : FormFrame2
     {
@@ -81,7 +81,7 @@ namespace App
         {
             if (validateRow() == true)
             {
-                ReportFlexHikiotoshiIkaiShukei rep = new ReportFlexHikiotoshiIkaiShukei();
+                ReportFlexHikiotoshiIkaiShukei2 rep = new ReportFlexHikiotoshiIkaiShukei2();
                 rep.SelectedDateYM = iTaishoYM.Value.Value;
                 rep.CreateView(iIkaiFrom.SelectedValue, iIkaiTo.SelectedValue);
                 rep.ReportExec();

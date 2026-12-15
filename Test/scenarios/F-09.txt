@@ -1,6 +1,6 @@
 # F-09 年会費内訳書の対象年（2026/12/07 に実装）
 #
-# 期待値の根拠（ReportFlexKaihiUchiwakeYear.cs と、架空データ = _doc/manual/tools/make-demo-db.ps1）
+# 期待値の根拠（ReportFlexKaihiUchiwakeYear2.cs と、架空データ = _doc/manual/tools/make-demo-db.ps1）
 #   会員ごとに、参加している会費の年額（会費マスターの 1～12 月の月額の合計）を 1 行ずつ出し、会員ごとに 17 行へ埋める
 #   対象年の会費調整（t_kaiin_chosei の KCS_DateYM が対象年の 1～12 月）を、会費ごとの行として足し、年間合計に含める
 #   タイトルは「令和08年分　会費内訳」（会費月別内訳と同じ年月の書式から、年までを使う）。タイトルと年間合計は View に無いので capture で見る

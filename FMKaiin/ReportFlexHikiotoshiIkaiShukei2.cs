@@ -15,7 +15,7 @@ namespace App
 	/// [作成者 tanaka]
 	/// 所属医会別引落集計表
 	/// </summary>
-	public class ReportFlexHikiotoshiIkaiShukei
+	public class ReportFlexHikiotoshiIkaiShukei2
 	{
 		/// <summary>レポートファイル名</summary>
 		private string ReportFile = $"{AppConst.ReportFolder}{ReportProp.CRepHikiotoshiFilename}";
@@ -83,7 +83,7 @@ namespace App
 		/// <summary>
 		/// コンストラクタ
 		/// </summary>
-		public ReportFlexHikiotoshiIkaiShukei()
+		public ReportFlexHikiotoshiIkaiShukei2()
 		{
 		}
 

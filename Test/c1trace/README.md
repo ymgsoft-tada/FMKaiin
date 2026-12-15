@@ -8,7 +8,7 @@
 
 ## 仕組み
 
-製品のファイルは変えない。`FMKaiin/ReportFlex.cs` を作業フォルダーへ写し、記録と実験の処理を足したものに差し替えて、別の出力先へビルドする(計測用のビルド)。それを、`Test/run-ui.sh` と同じドライバー(`Test/UiDriver`)で操作する。
+製品のファイルは変えない。`FMKaiin/bk/ReportFlex.cs`(C1 の帳票の共通の処理)を作業フォルダーへ写し、記録と実験の処理を足したものに差し替えて、別の出力先へビルドする(計測用のビルド)。それを、`Test/run-ui.sh` と同じドライバー(`Test/UiDriver`)で操作する。
 
 | ファイル | 役目 |
 | --- | --- |
@@ -49,7 +49,8 @@ node Test/c1trace/trace-pages.js "$TEMP/FMKaiinC1Trace/run/all_R-01b/trace.log"
 - 作業フォルダーは、既定で `%TEMP%/FMKaiinC1Trace`。変えるときは、環境変数 `C1TRACE_WORK` に、リポジトリの外のフォルダーを指定する。
 - 結果は `<作業フォルダー>/run/<名前>` に出る。同じ名前でもう一度実行すると、前の結果は消える。
 - DB は `Test/dummy/Data.db`(架空のデータ)を使う。
-- `FMKaiin/ReportFlex.cs` を変えたら、`build.sh` をやり直す。
+- `FMKaiin/bk/ReportFlex.cs` を変えたら、`build.sh` をやり直す。
+- **いまの画面からは、記録を取り直せない。** いまの画面(`FormOut○○2`)は、新しい帳票エンジンの版(`ReportFlex○○2`)を呼ぶので、C1 を通らない。C1 の版(`FMKaiin/bk/ReportFlex○○.cs`)を呼ぶのは、メニューから開けない古い画面(`bk` の `FormOut○○`)だけである。取ってある記録は `Test/baseline/C1/` にあり、比べ直すには `replay.sh --baseline` を使う。
 
 ## 記録(trace.log)の形
 

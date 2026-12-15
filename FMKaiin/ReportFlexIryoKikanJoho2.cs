@@ -15,7 +15,7 @@ namespace App
 	/// 医療機関情報印刷
 	/// tachi
 	/// </summary>
-	class ReportFlexIryoKikanJoho
+	class ReportFlexIryoKikanJoho2
 	{
 		/// <summary>レポートファイル名</summary>
 		private string ReportFile = $"{AppConst.ReportFolder}{ReportProp.CRepIryoKikanFilename}";
@@ -34,7 +34,7 @@ namespace App
 		/// <summary>
 		/// 
 		/// </summary>
-		public ReportFlexIryoKikanJoho(DBView _outview)
+		public ReportFlexIryoKikanJoho2(DBView _outview)
 		{
 			outView = _outview;
 			dvIryokikan_shinryoka = new DBView(AppGlobal.DB.GetFillTable(TableProp.t_iryokikan_shinryoka));
@@ -70,7 +70,8 @@ namespace App
 												(
 													ReportFile,
 													ReportProp.CRepIryoKikan,
-													"",
+													//¶ 2026/12/15 CC 印刷ジョブ名に、帳票の名前を入れた（以前は空で、PDF の最初のファイル名が定義の中の英字の名前になっていた）
+													"医療機関情報",
 													MAX_LINE,
 													outView
 												);

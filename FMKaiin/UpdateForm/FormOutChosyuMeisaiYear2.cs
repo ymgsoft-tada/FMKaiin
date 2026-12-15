@@ -9,7 +9,7 @@ namespace App
     /// </summary>
     /// <remarks>
     /// Gc 系・Yc 系のコントロール・コードは使っていない。対象年は <see cref="SDateBox"/>、会員・医療機関は <see cref="STableComboBox"/>、
-    /// 在籍区分は <see cref="SComboBox"/> を使う。帳票は、元の画面と同じもの（<see cref="ReportFlexChoshuMeisaiYear"/>）を使う。
+    /// 在籍区分は <see cref="SComboBox"/> を使う。帳票は、新しい帳票エンジンの版（<see cref="ReportFlexChoshuMeisaiYear2"/>。元の画面が使う C1 の版は <see cref="ReportFlexChoshuMeisaiYear"/>）を使う。
     /// 対象年の欄の形（年だけ。カレンダーは、年を選ぶ表示になる）は、元の画面では表示のときに設定していたが、この画面ではデザイナーで設定してある。
     /// </remarks>
     public partial class FormOutChosyuMeisaiYear2 : FormFrame2
@@ -92,7 +92,7 @@ namespace App
         {
             if (validateRow() == true)
             {
-                ReportFlexChoshuMeisaiYear rep = new ReportFlexChoshuMeisaiYear();
+                ReportFlexChoshuMeisaiYear2 rep = new ReportFlexChoshuMeisaiYear2();
                 rep.SelectedDateYM = iTaishoYear.Value.Value;
                 rep.CreateView(
                     iKaiinFrom.SelectedValue, iKaiinTo.SelectedValue,

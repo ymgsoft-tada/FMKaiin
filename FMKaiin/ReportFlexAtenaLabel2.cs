@@ -15,7 +15,7 @@ namespace App
 	/// [作成者 CC]
 	/// 宛名ラベル（12面は A4縦 2列×6段、20面は 4列×5段。用紙は Papers）の帳票処理
 	/// </summary>
-	class ReportFlexAtenaLabel
+	class ReportFlexAtenaLabel2
 	{
 		/// <summary>
 		/// 宛先の種類
@@ -214,7 +214,7 @@ namespace App
 		/// <summary>
 		/// コンストラクタ
 		/// </summary>
-		public ReportFlexAtenaLabel()
+		public ReportFlexAtenaLabel2()
 		{
 		}
 
@@ -642,7 +642,8 @@ namespace App
 			(
 				ReportFile,
 				ReportProp.CRepAtenaLabel,
-				"",
+				//¶ 2026/12/15 CC 印刷ジョブ名に、帳票の名前を入れた（以前は空で、PDF の最初のファイル名が定義の中の英字の名前になっていた）
+				"宛名ラベル",
 				MAX_LINE,
 				outView
 			);

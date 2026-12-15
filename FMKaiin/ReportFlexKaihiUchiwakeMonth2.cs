@@ -15,7 +15,7 @@ namespace App
 	/// [作成者 tanaka]
 	/// 会費月別内訳
 	/// </summary>
-	public class ReportFlexKaihiUchiwakeMonth
+	public class ReportFlexKaihiUchiwakeMonth2
 	{
 		/// <summary>レポートファイル名</summary>
 		private string ReportFile = $"{AppConst.ReportFolder}{ReportProp.CRepKaihiFilename}";
@@ -67,7 +67,7 @@ namespace App
 		/// <summary>
 		/// コンストラクタ
 		/// </summary>
-		public ReportFlexKaihiUchiwakeMonth()
+		public ReportFlexKaihiUchiwakeMonth2()
 		{
 		}
 

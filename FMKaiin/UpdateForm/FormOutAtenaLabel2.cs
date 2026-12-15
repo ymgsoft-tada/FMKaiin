@@ -18,7 +18,7 @@ namespace App
     /// Gc 系・Yc 系のコントロール・コードは使っていない。一覧は <see cref="SGridDB"/> を使う。
     /// 条件を変えると、一覧をその場で作り直す。一覧で外した出力チェックは、画面を閉じるまで覚えている（保存はしない）。
     /// 会員区分のチェックと参加医会の行は、区分・会費属性の一覧から作るので、Designer.cs には無い。
-    /// 帳票は、元の画面と同じもの（<see cref="ReportFlexAtenaLabel"/>）を使う。
+    /// 帳票は、新しい帳票エンジンの版（<see cref="ReportFlexAtenaLabel2"/>。元の画面が使う C1 の版は <see cref="ReportFlexAtenaLabel"/>）を使う。
     /// </remarks>
     public partial class FormOutAtenaLabel2 : FormFrame2
     {
@@ -82,7 +82,7 @@ namespace App
         Dictionary<SCheckBox, int> kbnChks = new Dictionary<SCheckBox, int>();
 
         /// <summary>条件に合う宛先（一覧の絞り込みをする前のもの）</summary>
-        List<ReportFlexAtenaLabel.Row> rows = new List<ReportFlexAtenaLabel.Row>();
+        List<ReportFlexAtenaLabel2.Row> rows = new List<ReportFlexAtenaLabel2.Row>();
         /// <summary>出力チェックを外した行のキー</summary>
         HashSet<string> offKeys = new HashSet<string>();
 
@@ -104,8 +104,8 @@ namespace App
             setNumberRange(numCol, 1, 2);
             setNumberRange(numCopy, 1, 99);
 
-            //¶ 2026/12/14 CC 用紙の選択肢。並びは ReportFlexAtenaLabel.ePaper の順（選んだ位置が、そのまま用紙の種類になる）。初期値は12面
-            foreach (ReportFlexAtenaLabel.Paper paper in ReportFlexAtenaLabel.Papers)
+            //¶ 2026/12/14 CC 用紙の選択肢。並びは ReportFlexAtenaLabel2.ePaper の順（選んだ位置が、そのまま用紙の種類になる）。初期値は12面
+            foreach (ReportFlexAtenaLabel2.Paper paper in ReportFlexAtenaLabel2.Papers)
             {
                 cmbPaper.AddItem(paper.Name, (int)paper.Type);
             }
@@ -318,17 +318,17 @@ namespace App
         /// <summary>
         /// 選んでいる宛先
         /// </summary>
-        ReportFlexAtenaLabel.eDest getDest()
+        ReportFlexAtenaLabel2.eDest getDest()
         {
             if (rdoIryo.Checked == true)
             {
-                return ReportFlexAtenaLabel.eDest.IryoKikan;
+                return ReportFlexAtenaLabel2.eDest.IryoKikan;
             }
             if (rdoIkai.Checked == true)
             {
-                return ReportFlexAtenaLabel.eDest.Ikai;
+                return ReportFlexAtenaLabel2.eDest.Ikai;
             }
-            return ReportFlexAtenaLabel.eDest.Kaiin;
+            return ReportFlexAtenaLabel2.eDest.Kaiin;
         }
 
         /// <summary>
@@ -445,7 +445,7 @@ namespace App
                 return;
             }
 
-            ReportFlexAtenaLabel rep = new ReportFlexAtenaLabel();
+            ReportFlexAtenaLabel2 rep = new ReportFlexAtenaLabel2();
             rows = rep.GetRows(createJoken());
 
             int cnt_out = ikaiItems.Count(x => x.ChkOut.Checked == true);
@@ -471,7 +471,7 @@ namespace App
 
             //¶ 2026/12/11 CC 同じ会員が何行あるか（参加医会で発行すると、参加している医会の数だけ行になる）
             Dictionary<string, int> dupCount = new Dictionary<string, int>();
-            foreach (ReportFlexAtenaLabel.Row r in rows)
+            foreach (ReportFlexAtenaLabel2.Row r in rows)
             {
                 int n;
                 dupCount.TryGetValue(r.OwnerKey, out n);
@@ -482,7 +482,7 @@ namespace App
             Dictionary<string, int> dupNo = new Dictionary<string, int>();
             for (int i = 0; i < rows.Count; i++)
             {
-                ReportFlexAtenaLabel.Row r = rows[i];
+                ReportFlexAtenaLabel2.Row r = rows[i];
                 int cnt = dupCount[r.OwnerKey];
                 int no;
                 dupNo.TryGetValue(r.OwnerKey, out no);
@@ -500,7 +500,7 @@ namespace App
                 {
                     continue;
                 }
-                if (isIryo == false && chkFJitaku.Checked == true && r.Dest != ReportFlexAtenaLabel.DestJitaku)
+                if (isIryo == false && chkFJitaku.Checked == true && r.Dest != ReportFlexAtenaLabel2.DestJitaku)
                 {
                     continue;
                 }
@@ -544,7 +544,7 @@ namespace App
         /// </summary>
         void changePaper()
         {
-            ReportFlexAtenaLabel.Paper paper = ReportFlexAtenaLabel.GetPaper(getPaper());
+            ReportFlexAtenaLabel2.Paper paper = ReportFlexAtenaLabel2.GetPaper(getPaper());
             setNumberRange(numRow, 1, paper.MaxLine);
             setNumberRange(numCol, 1, paper.MaxCol);
             showCount();
@@ -553,13 +553,13 @@ namespace App
         /// <summary>
         /// 選んでいる用紙の種類を取得する
         /// </summary>
-        ReportFlexAtenaLabel.ePaper getPaper()
+        ReportFlexAtenaLabel2.ePaper getPaper()
         {
             if (cmbPaper.SelectedIndex < 0)
             {
-                return ReportFlexAtenaLabel.ePaper.Label12;
+                return ReportFlexAtenaLabel2.ePaper.Label12;
             }
-            return (ReportFlexAtenaLabel.ePaper)cmbPaper.SelectedIndex;
+            return (ReportFlexAtenaLabel2.ePaper)cmbPaper.SelectedIndex;
         }
 
         /// <summary>
@@ -572,9 +572,9 @@ namespace App
                 return;
             }
 
-            List<ReportFlexAtenaLabel.Row> outs = getOutRows();
-            ReportFlexAtenaLabel.Joken joken = createJoken();
-            int pages = ReportFlexAtenaLabel.GetPageCount(joken, outs.Count);
+            List<ReportFlexAtenaLabel2.Row> outs = getOutRows();
+            ReportFlexAtenaLabel2.Joken joken = createJoken();
+            int pages = ReportFlexAtenaLabel2.GetPageCount(joken, outs.Count);
 
             string text = $"抽出 {rows.Count}行　／　出力 {outs.Count * joken.Copies}枚　／　{pages}ページ";
             if (dvGrid.Count != rows.Count)
@@ -608,7 +608,7 @@ namespace App
         /// <summary>
         /// 出力チェックのある宛先を、一覧の並び順で取得する（絞り込みで表示していない行も含む）
         /// </summary>
-        List<ReportFlexAtenaLabel.Row> getOutRows()
+        List<ReportFlexAtenaLabel2.Row> getOutRows()
         {
             return rows.Where(x => offKeys.Contains(x.Key) == false).ToList();
         }
@@ -717,7 +717,7 @@ namespace App
                 return;
             }
 
-            ReportFlexAtenaLabel.Row r = rows[Cast.Int(dvGrid[gridRow][F_Idx])];
+            ReportFlexAtenaLabel2.Row r = rows[Cast.Int(dvGrid[gridRow][F_Idx])];
             bool off = offKeys.Contains(r.Key);
             if (off == true)
             {
@@ -838,9 +838,9 @@ namespace App
         /// <summary>
         /// 画面の内容から出力条件を作成する
         /// </summary>
-        ReportFlexAtenaLabel.Joken createJoken()
+        ReportFlexAtenaLabel2.Joken createJoken()
         {
-            ReportFlexAtenaLabel.Joken joken = new ReportFlexAtenaLabel.Joken();
+            ReportFlexAtenaLabel2.Joken joken = new ReportFlexAtenaLabel2.Joken();
             joken.Dest = getDest();
 
             // 会員の条件
@@ -866,7 +866,7 @@ namespace App
             joken.IkaiAll = rdoIkaiAll.Checked;
             //¶ 2026/12/14 CC 「除く医会」は、宛先が会員（1人1枚）のときだけ使う
             //¶ 2026/12/14 CC 一旦非表示にしたので、条件に入れない（joken.ZokuseiExcept は空のまま。帳票側の処理は残してある）
-            //if (joken.Dest == ReportFlexAtenaLabel.eDest.Kaiin)
+            //if (joken.Dest == ReportFlexAtenaLabel2.eDest.Kaiin)
             //{
             //    joken.ZokuseiExcept.AddRange(ikaiItems.Where(x => x.ChkExcept.Checked == true).Select(x => x.Zokusei));
             //}
@@ -891,7 +891,7 @@ namespace App
         {
             if (validateRow() == true)
             {
-                ReportFlexAtenaLabel rep = new ReportFlexAtenaLabel();
+                ReportFlexAtenaLabel2 rep = new ReportFlexAtenaLabel2();
                 rep.CreateView(createJoken(), getOutRows());
                 rep.ReportExec();
                 rep = null;

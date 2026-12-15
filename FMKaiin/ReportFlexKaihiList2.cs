@@ -15,7 +15,7 @@ namespace App
 	/// [作成者 tanaka]
 	/// 会費種別一覧表
 	/// </summary>
-	public class ReportFlexKaihiList
+	public class ReportFlexKaihiList2
 	{
 		/// <summary>レポートファイル名</summary>
 		private string ReportFile = $"{AppConst.ReportFolder}{ReportProp.CRepKaihiFilename}";
@@ -87,7 +87,7 @@ namespace App
 		/// <summary>
 		/// コンストラクタ
 		/// </summary>
-		public ReportFlexKaihiList()
+		public ReportFlexKaihiList2()
 		{
 		}
 

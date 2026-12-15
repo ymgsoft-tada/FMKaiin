@@ -15,7 +15,7 @@ namespace App
 	/// <summary>
 	/// 会員別引落明細表 tachi
 	/// </summary>
-	class ReportFlexHikiotoshiKaiinMeisai
+	class ReportFlexHikiotoshiKaiinMeisai2
 	{
 		/// <summary>レポートファイル名</summary>
 		private string ReportFile = $"{AppConst.ReportFolder}{ReportProp.CRepHikiotoshiFilename}";
@@ -66,7 +66,7 @@ namespace App
 		/// <summary>
 		/// コンストラクタ
 		/// </summary>
-		public ReportFlexHikiotoshiKaiinMeisai()
+		public ReportFlexHikiotoshiKaiinMeisai2()
 		{
 		}
 

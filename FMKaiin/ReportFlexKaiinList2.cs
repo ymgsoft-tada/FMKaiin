@@ -15,7 +15,7 @@ namespace App
 	/// 会員一覧表（銀行名）印刷
 	/// tachi
 	/// </summary>
-	class ReportFlexKaiinList
+	class ReportFlexKaiinList2
 	{       /// <summary>レポートファイル名</summary>
 		private string ReportFile = $"{AppConst.ReportFolder}{ReportProp.CRepKaiinJohoFilename}";
 
@@ -30,7 +30,7 @@ namespace App
 		/// <summary>
 		/// 
 		/// </summary>
-		public ReportFlexKaiinList(DBView _outview)
+		public ReportFlexKaiinList2(DBView _outview)
 		{
 			outView = _outview;
 			dvBank = new DBView(AppGlobal.DB.GetFillTable(TableProp.t_bank_code));
@@ -61,7 +61,8 @@ namespace App
 												(
 													ReportFile,
 													ReportProp.CRepKaiinList,
-													"",
+													//¶ 2026/12/15 CC 印刷ジョブ名に、帳票の名前を入れた（以前は空で、PDF の最初のファイル名が定義の中の英字の名前になっていた）
+													"会員一覧表（銀行名）",
 													MAX_LINE,
 													outView
 												);

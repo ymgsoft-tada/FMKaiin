@@ -9,7 +9,7 @@ namespace App
     /// </summary>
     /// <remarks>
     /// Gc 系・Yc 系のコントロール・コードは使っていない。会費区分は <see cref="SComboBox"/>、会費は <see cref="STableComboBox"/> を使う。
-    /// 帳票は、元の画面と同じもの（<see cref="ReportFlexKaihiList"/>）を使う。
+    /// 帳票は、新しい帳票エンジンの版（<see cref="ReportFlexKaihiList2"/>。元の画面が使う C1 の版は <see cref="ReportFlexKaihiList"/>）を使う。
     /// </remarks>
     public partial class FormOutKaihiList2 : FormFrame2
     {
@@ -68,7 +68,7 @@ namespace App
             if (iFlgBankList.Checked == true)
             {
                 // 会費種別一覧表（銀行有）
-                ReportFlexKaihiListBank rep = new ReportFlexKaihiListBank();
+                ReportFlexKaihiListBank2 rep = new ReportFlexKaihiListBank2();
                 rep.CreateView(
                     iTypeKaihiFrom.GetValue(iTypeKaihiFrom.SelectedIndex), iTypeKaihiTo.GetValue(iTypeKaihiTo.SelectedIndex),
                     iKaihiFrom.SelectedValue, iKaihiTo.SelectedValue);
@@ -79,7 +79,7 @@ namespace App
             else
             {
                 // 会費種別一覧表
-                ReportFlexKaihiList rep = new ReportFlexKaihiList();
+                ReportFlexKaihiList2 rep = new ReportFlexKaihiList2();
                 rep.CreateView(
                     iTypeKaihiFrom.GetValue(iTypeKaihiFrom.SelectedIndex), iTypeKaihiTo.GetValue(iTypeKaihiTo.SelectedIndex),
                     iKaihiFrom.SelectedValue, iKaihiTo.SelectedValue);

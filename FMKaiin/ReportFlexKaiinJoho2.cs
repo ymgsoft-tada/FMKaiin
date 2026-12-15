@@ -14,7 +14,7 @@ namespace App
 	/// [作成者 CC]
 	/// 会員情報 印刷（1 会員 1 ページ）
 	/// </summary>
-	class ReportFlexKaiinJoho
+	class ReportFlexKaiinJoho2
 	{
 		/// <summary>レポートファイル名</summary>
 		private string ReportFile = $"{AppConst.ReportFolder}{ReportProp.CRepKaiinJohoFilename}";
@@ -43,7 +43,7 @@ namespace App
 		/// コンストラクタ
 		/// </summary>
 		/// <param name="_outview">出力する会員（t_kaiin の行）</param>
-		public ReportFlexKaiinJoho(DBView _outview)
+		public ReportFlexKaiinJoho2(DBView _outview)
 		{
 			outView = _outview;
 
@@ -79,7 +79,8 @@ namespace App
 												(
 													ReportFile,
 													ReportProp.CRepKaiinJoho,
-													"",
+													//¶ 2026/12/15 CC 印刷ジョブ名に、帳票の名前を入れた（以前は空で、PDF の最初のファイル名が定義の中の英字の名前になっていた）
+													"会員情報",
 													MAX_LINE,
 													outView
 												);

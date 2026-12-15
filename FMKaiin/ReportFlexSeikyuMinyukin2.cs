@@ -15,7 +15,7 @@ namespace App
 	/// [作成者 tanaka]
 	/// 未入金者用請求書
 	/// </summary>
-	public class ReportFlexSeikyuMinyukin
+	public class ReportFlexSeikyuMinyukin2
 	{
 		/// <summary>レポートファイル名</summary>
 		private string ReportFile = $"{AppConst.ReportFolder}{ReportProp.CRepHikiotoshiFilename}";
@@ -64,7 +64,7 @@ namespace App
 		/// <summary>
 		/// コンストラクタ
 		/// </summary>
-		public ReportFlexSeikyuMinyukin()
+		public ReportFlexSeikyuMinyukin2()
 		{
 		}
 

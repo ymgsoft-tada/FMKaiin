@@ -15,7 +15,7 @@ namespace App
 	/// 会員一覧表（参加医会）印刷
 	/// 会員ごとに、登録されている会費（医師会の会費と、参加医会の会費）を、1 行に 1 つずつ出す。
 	/// </summary>
-	class ReportFlexKaiinListIkai
+	class ReportFlexKaiinListIkai2
 	{
 		/// <summary>レポートファイル名</summary>
 		private string ReportFile = $"{AppConst.ReportFolder}{ReportProp.CRepKaiinJohoFilename}";
@@ -36,7 +36,7 @@ namespace App
 		/// コンストラクタ
 		/// </summary>
 		/// <param name="kaiins">出力する会員（t_kaiin の行。出力する順）</param>
-		public ReportFlexKaiinListIkai(IEnumerable<DataRow> kaiins)
+		public ReportFlexKaiinListIkai2(IEnumerable<DataRow> kaiins)
 		{
 			outView = new DBView(createTable(kaiins));
 		}
@@ -129,7 +129,8 @@ namespace App
 												(
 													ReportFile,
 													ReportProp.CRepKaiinListIkai,
-													"",
+													//¶ 2026/12/15 CC 印刷ジョブ名に、帳票の名前を入れた（以前は空で、PDF の最初のファイル名が定義の中の英字の名前になっていた）
+													"会員一覧表（参加医会）",
 													MAX_LINE,
 													outView
 												);

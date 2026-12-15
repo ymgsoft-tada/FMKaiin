@@ -5,9 +5,9 @@
 #   sh Test/c1trace/build.sh
 #
 # 行うこと:
-#   1. FMKaiin/ReportFlex.cs を写し、記録と実験の処理を足したものを作る（make-trace.js）
+#   1. FMKaiin/bk/ReportFlex.cs（C1 の帳票の共通の処理）を写し、記録と実験の処理を足したものを作る（make-trace.js）
 #   2. FMKaiin/bin/Debug を、作業フォルダーの bin へ写す（参照先の DLL が出力先に要るため）
-#   3. FMKaiin.csproj を、ReportFlex.cs だけ 1 の写しに差し替えてビルドし、作業フォルダーの bin へ出す
+#   3. FMKaiin.csproj を、bk/ReportFlex.cs だけ 1 の写しに差し替えてビルドし、作業フォルダーの bin へ出す
 #
 # 前提:
 #   先に FMKaiin を Debug でビルドしてあること（bin/Debug と obj/Debug/fmkaiin.exe.licenses を使う）。
@@ -55,7 +55,7 @@ esac
 mkdir -p "$WORK/src" "$WORK/lic" "$WORK/bin" "$WORK/obj"
 
 # 1. 計測用の ReportFlex.cs
-node "$HERE/make-trace.js" "$ROOT/FMKaiin/ReportFlex.cs" "$WORK/src/ReportFlex.cs" || exit 1
+node "$HERE/make-trace.js" "$ROOT/FMKaiin/bk/ReportFlex.cs" "$WORK/src/ReportFlex.cs" || exit 1
 
 # ライセンスのリソース（埋め込むときの名前は、アセンブリの名前と同じにする）
 cp "$LICENSES" "$WORK/lic/FMKaiin.exe.licenses" || exit 1
@@ -64,7 +64,7 @@ cp "$LICENSES" "$WORK/lic/FMKaiin.exe.licenses" || exit 1
 cat > "$WORK/trace.targets" <<EOF
 <Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
-    <Compile Remove="ReportFlex.cs" />
+    <Compile Remove="bk\ReportFlex.cs" />
     <Compile Include="$(cygpath -w "$WORK/src/ReportFlex.cs")" />
     <Compile Include="$(cygpath -w "$HERE/ReportTraceDump.cs")" />
   </ItemGroup>
