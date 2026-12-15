@@ -26,7 +26,7 @@ Gc 系コントロール(InputMan)の置き換えとして作った、名前が 
 
 | 項目 | 内容 |
 | --- | --- |
-| 記載日 | 2026-11-25。2026-11-26 に、その日までの変更を反映して、番号を付け直した |
+| 記載日 | 2026-11-25。2026-11-26 に、その日までの変更を反映して、番号を付け直した。2026-12-15 に、フォーカスに関わる見た目の変更(1.3)と、`STabControl` の 4 隅の線の欠けの修正(16.2)だけを反映した。同じ日に、10 章(`SGridDB`)を、グリッドが `C1TrueDBGrid` から `SDataGrid` に替わった後の内容に書き直した。あわせて、7 章(`SControlDB`。2026-12-14 の改名と、グリッドと組む使い方 7.2.8)と 8 章(テストの件数と内容)を、いまのコードに合わせた |
 | 状態 | 作成済み。これらの部品を使う画面の一覧は、[S画面仕様.md](S画面仕様.md) にある |
 | 置き場所 | 共通ライブラリー comset の `UI/` フォルダー(`_Library/_All/comset/comset/UI/`。FMKaiin とは別のリポジトリ Library にあり、FMKaiin.sln からプロジェクト参照している)。名前空間は `ComponentSUI`。2026-11-26 に、FMKaiin の `Controls/Common/` から移して、名前空間を変えた(1.6) |
 
@@ -89,7 +89,7 @@ S 系の部品で作った画面の進み具合と、メニューからの開き
 | `SFileSelect.cs` | ファイル・フォルダーのパスの入力欄(17 章)。`SEditBase` を継承。ダイアログの種類 `SFileDialogType` を含む |
 | `SFittedFont.cs` | 文字列が幅に収まらないときに、収まる大きさまで縮めたフォントを用意する(1.5)。フォームから直接は使わない |
 | `SPlaceholderFont.cs` | プレースホルダーを描くフォント(入力欄のフォントより 1.5 ポイント小さいもの)を用意する(2.2.3)。フォームから直接は使わない |
-| `SGridDB.cs` / `SGridDBInput.cs` / `SGridDBColumns.cs` / `SGridStyle.cs` | グリッド(C1TrueDBGrid)と、列・データの結び付け。セルの中で入力する機能。列の定義。グリッドの既定の見た目(10 章) |
+| `SGridDB.cs` / `SGridDBInput.cs` / `SGridDBColumns.cs` | グリッド(`SDataGrid`)と、列・データの結び付け。セルの中で入力する機能。列の定義(10 章)。グリッドそのものは、`SDataGrid.cs` と、`SDataGrid` で始まるほかのファイル(10.1) |
 | `STableRowSource.cs` | `STableComboBox` が一覧に出す行の取り出しと検索。フォームから直接は使わない |
 | `SInputFormat.cs` | 入力できる文字の種類を表す書式 |
 | `SInputFilter.cs` | 入力する文字列の選別・自動変換・文字数の制限 |
@@ -114,7 +114,7 @@ S 系のコントロール・S 系の画面が使っている、既存の共通�
 
 団体のロゴ(`OrganizationLogoShape`)は、このアプリに固有の図柄なので、共通の部品には入れていない。以前は、アイコンの種類の 1 つ(`MenuIconKind.OrganizationLogo`)として `MenuIconPainter` に組み込まれていたが、ロゴ専用のコントロール `IconLogo`(`Controls/`)に分けた。`IconLogo` は、`IconBox` と同じ土台(`IconBoxBase`)の上に作ってあり、`MenuIconPainter.FillShape`(アイコンと同じ大きさの決め方で、渡された形を塗る)でロゴを描く。分ける前後で、描いた結果が同じであることを画素ごとに比べて確かめた。
 
-comset の `UI/` フォルダーは、このフォルダーのファイルと、comset のほかの部分(`DBView` など)・グリッド(`C1.Win.C1TrueDBGrid.4.dll`。`SGridDB` が使う)だけでコンパイルできる(GrapeCity の DLL を参照に入れずにコンパイルして確かめた。8.4 の CommonCheck)。comset そのものは、Gc 系のコントロール(`GcTextBoxEx` など)も持っているので、GrapeCity の DLL を参照している。`UI/` の中だけを、Gc 系に依存させない。新しく足すものも、FMKaiin に固有のもの(テーブルの項目名、`AppGlobal` など)と Gc 系に依存させないこと。
+comset の `UI/` フォルダーは、このフォルダーのファイルと、comset のほかの部分(`DBView` など)・グリッド(`C1.Win.C1TrueDBGrid.4.dll`。`UI/` に残っている、はじめの版の `XGridDB` が使う。いまの `SGridDB` は使わない。10.1)だけでコンパイルできる(GrapeCity の DLL を参照に入れずにコンパイルして確かめた。8.4 の CommonCheck)。comset そのものは、Gc 系のコントロール(`GcTextBoxEx` など)も持っているので、GrapeCity の DLL を参照している。`UI/` の中だけを、Gc 系に依存させない。新しく足すものも、FMKaiin に固有のもの(テーブルの項目名、`AppGlobal` など)と Gc 系に依存させないこと。
 
 継承の関係:
 
@@ -169,7 +169,7 @@ Form ─┬─ SMsgBox ──(ボタン)── SMsgBoxButton
 | `BorderStyle` | FixedSingle | None にすると枠線と角丸をなくす(グリッドのセルに重ねる入力欄用)。Fixed3D は FixedSingle と同じ |
 | `BorderColor` | (186, 197, 211) | 枠線の色 |
 | `FocusBorderColor` | (64, 144, 232) | フォーカスがあるときの枠線の色 |
-| `FocusBackColor` | Lavender (230, 230, 250) | フォーカスがあるときの背景色。空にすると背景色を変えない。読み取り専用のときは変えない |
+| `FocusBackColor` | (221, 238, 255) | フォーカスがあるときの背景色。空にすると背景色を変えない。読み取り専用のときは変えない。2026-12-15 に、Lavender (230, 230, 250) から変えた。グリッドで指している行の背景(下の表)と同じ色 |
 | `TextSelectionColor`(入力欄)/ `SelectionColor`(コンボの一覧) | RoyalBlue (65, 105, 225) | 選択の色。選択した文字、一覧で指している行、カレンダーで指している日の背景。その上の文字は、読める色(濃い色の上では白)で描く |
 | `DisabledBackColor` | (236, 238, 241) | 無効(`Enabled = false`)のときの背景色 |
 | `DisabledForeColor` | 空 | 無効のときの文字色。空なら `ForeColor` と同じ(薄い灰色にならない) |
@@ -178,6 +178,19 @@ Form ─┬─ SMsgBox ──(ボタン)── SMsgBoxButton
 | `ShrinkTextToFit` | 部品ごとに違う(1.5) | 文字列が幅に収まらないときに、フォントを縮めて表示するか |
 
 `Font` と `ForeColor` は、既定値のままならデザイナーが Designer.cs に書き出さない。
+
+グリッド(`SDataGrid`)は、フォーカスの有無で、見出しと、指している行の見た目を変える(2026-12-15)。どのグリッドを操作しているかを、分かりやすくするため。
+
+| 状態 | 見出し | 指している行 |
+| --- | --- | --- |
+| フォーカスがある | 背景 (73, 118, 162)、文字は白 | 背景 (221, 238, 255)。左端に、濃い青 (33, 99, 156) の線 |
+| フォーカスが無い | 背景 (243, 246, 250)、文字 (96, 104, 120) | 背景 (245, 250, 255)。左端の線は描かない |
+
+- 「フォーカスがある」のは、グリッドにフォーカスがある間と、セルに重ねた入力欄(10.7)で入力している間。
+- 行の上端と下端の線、指しているセルの枠は、フォーカスが無くても変えない。
+- 既定の色は `SDataGrid.cs` にある。画面ごとに変えるときは、`SDataGrid` の `FocusHeadingBackColor`・`FocusHeadingForeColor`・`InactiveHighlightRowBackColor` を設定する。
+- 入力欄の `FocusBackColor` と、指している行の背景は、同じ値の別々の定数。片方を変えても、もう片方は変わらない。
+- くわしい内容は、comset の `doc/SUI/SDataGrid作成手順.md` の 7.23 にある。グリッドに列とデータを結び付ける `SGridDB` の仕様は、10 章。
 
 ### 1.4 SControlDB の設計方針
 
@@ -343,7 +356,7 @@ S 系の部品を、FMKaiin から共通ライブラリー comset へ移した�
 | 枠と余白の上でのクリック | 入力部分のクリックとして扱う(フォーカスが移り、近い位置にカーソルが入る) |
 | 複数行(`Multiline`) | 使える。枠の内側全体が入力部分になる |
 | 画面以外への描画(`DrawToBitmap`) | 枠も描かれる |
-| フォーカスがあるときの背景色(`FocusBackColor`。既定 Lavender) | フォーカスがある間、入力欄の背景をこの色にする。読み取り専用・無効のときは変えない。空にすると使わない |
+| フォーカスがあるときの背景色(`FocusBackColor`。既定 (221, 238, 255)) | フォーカスがある間、入力欄の背景をこの色にする。読み取り専用・無効のときは変えない。空にすると使わない |
 | `BackColor` と `NormalBackColor` | フォーカスがあるときの背景色で表示している間は、`BackColor` がその色を返す。設定してある色は `NormalBackColor` で読める。背景色を覚えておいて後で戻す処理は、`NormalBackColor` を読むこと(`SControlDB` の読み取り専用の切り替えは、そうしている) |
 | 選択した文字の色(`TextSelectionColor`。既定 RoyalBlue) | 選択した文字の背景をこの色にし、文字はその上で読める色(濃い色の上では白)にする。1 行の入力欄でだけ効く(複数行では Windows の標準の色)。空にすると、Windows の標準の色(濃い青に白い文字)になる |
 | プレースホルダー(`PlaceholderText`。既定は空。色は `PlaceholderColor`、既定 (200, 210, 226)) | 入力欄が空のときに、薄い色で表示する案内の文字。「入力必須」や入力例に使う。文字を入力すると消え、空に戻すとまた表示する。フォーカスがある間も表示する(入力済みの内容を消したその場で、案内が見えるようにするため)。無効・読み取り専用のときと、IME で変換している最中は表示しない。`Text` の値には影響しない。寄せ方は `TextAlign` に従う。フォントは入力欄のフォントより 1.5 ポイント小さく(下限 7 ポイント。`SPlaceholderFont.SizeReduction` の 1 か所で変えられる)、1 行の入力欄では上下の中央に置く。数値・日付・テーブル コンボ・`SFileSelect` でも使える(土台の `SEditBase` が持っている)。`SComboBox` にも同じ名前のプロパティがある(3.2)。必須の欄に入れる文字(テキストは「入力必須」、コンボは「選択必須」)は、画面の側の決まり(S画面仕様の 1.7) |
@@ -391,7 +404,7 @@ S 系の部品を、FMKaiin から共通ライブラリー comset へ移した�
 | 1 | `Text` への代入は選別しない。Gc は、書式に合わない文字を代入時に落とす | DB の値を黙って書き換えないため |
 | 2 | `Format` を変えても `Text` を消さない。Gc は空にする | 設定の順序で値が消えるのを避けるため |
 | 3 | `KeyPress` のハンドラーには、変換前の文字が渡る | 2.2.5 の順序の問題を避けるため |
-| 4 | フォーカスがあるときは、枠線の色と太さが変わり、背景が Lavender になる。Gc は背景色だけを変えていた | どの入力欄を操作しているかを分かりやすくするため |
+| 4 | フォーカスがあるときは、枠線の色と太さが変わり、背景が薄い青 (221, 238, 255) になる。Gc は背景色だけを変えていた | どの入力欄を操作しているかを分かりやすくするため |
 | 10 | 選択した文字は、RoyalBlue の背景に白い文字で表示する。Gc と標準のテキスト ボックスは、Windows の標準の色(濃い青に白い文字) | コンボ ボックスの一覧で指している行と、同じ色にそろえるため |
 | 5 | フォーカス時の色は、アプリ全体の static 設定ではなく、コントロールごとのプロパティ | デザイナーで設定できるようにするため |
 | 6 | 無効のときの文字色の既定は `ForeColor`。Gc は既定が灰色で、54 か所で黒を指定していた | 表示欄として使うことが多いため |
@@ -991,7 +1004,7 @@ SDateBox.DefaultCalendarKind = val ? SDateCalendarKind.Western : SDateCalendarKi
 | --- | --- |
 | `SControlDB.cs` | 本体。登録、読み込み、書き戻し、読み取り専用の切り替え |
 | `SControlDBItems.cs` | 項目とコントロールの対応(`SControlDBText` など 8 種類)と、その土台 `SControlDBItem` |
-| `SControlDBRule.cs` | 入力ルール(`SFieldRule` / `SControlRule`)と、項目名との対応表 `SControlDBRule` |
+| `SControlDBRule.cs` | 入力ルール(`SControlDBFieldRule` / `SControlDBControlRule`)と、項目名との対応表 `SControlDBRule` |
 | `SControlDBRuleConverter.cs`(`Test/`) | Gc 系の画面用のルールの定義(`GControlDBRule`)を S 系のルールに読み替える。テスト専用で、アプリからは使わない |
 | `SRow.cs` | 行の入口 `ISRow` と、`DataRow` を包む `SDataRow` |
 
@@ -1022,9 +1035,10 @@ SDateBox.DefaultCalendarKind = val ? SDateCalendarKind.Western : SDateCalendarKi
 | `SameFieldFetch` / `DataFillLeft` / `RubyZenkaku` | 同じ |
 | データ タグ(`DataTag`、各クラスの最後の引数) | なし(7.4) |
 | `GControlDBRule`(対応表) | `SControlDBRule` |
-| `GControlDBRuleText(項目, n)` などのクラス | `SControlRule.Text(n)` などのメソッド(7.2.4) |
+| `GControlDBRuleText(項目, n)` などのクラス | `SControlDBControlRule.Text(n)` などのメソッド(7.2.4) |
 | `AppDbRule.Rule`(Gc 系の画面用の定義) | `AppSControlRule.Rule`(S 系の画面用の定義)。同じ内容を、S 系のルールで別に書いてある |
 | `AppDbRule.SetControlByRule(コントロール, 項目)` | `rule.SetControlByRule(コントロール, 項目)` |
+| (なし) | `new SControlDB(form, sgrid)` / `(form, sgrid, zipCode)`(グリッドと組む使い方。7.2.8)と、そのためのメンバー `Grid`・`RowEditable`・`FetchRow()`・`RowFetched`・`CellCleared` |
 
 `FormMasterBasic.cs` の登録に当たる書き方は、次の形になる。
 
@@ -1093,18 +1107,18 @@ sctl.FetchAll();
 
 #### 7.2.4 入力ルール
 
-入力ルールは、入力欄 1 つ分の設定 `SFieldRule` を、入力欄の数だけ持つ `SControlRule` で表す。`SControlDBRule` が、項目名との対応表になる。
+入力ルールは、入力欄 1 つ分の設定 `SControlDBFieldRule` を、入力欄の数だけ持つ `SControlDBControlRule` で表す。`SControlDBRule` が、項目名との対応表になる(型の名前は、2026-12-14 の改名で、`SFieldRule` / `SControlRule` から変わった)。
 
 | ルールを作るメソッド | 内容 | 当たる GControlDBRule |
 | --- | --- | --- |
-| `SControlRule.Text(n)` | n 文字まで。IME はひらがな、左寄せ | `GControlDBRuleText` |
-| `SControlRule.Hankaku(n)` | 半角の英数字 n 文字まで。IME は無効 | `GControlDBRuleHankaku` |
-| `SControlRule.Number(n, m)` | 整数 n 桁・小数 m 桁。桁区切りなし、右寄せ、IME は無効 | `GControlDBRuleNumber` |
-| `SControlRule.Currency(n, m)` | 同上で、桁区切りあり | `GControlDBRuleCurrency` |
-| `SControlRule.HyphenSplit(a, b, c)` | 欄ごとに a・b・c 文字までの数字 | `GControlDBRuleHyphenSplit` |
-| `SControlRule.Ruby(a, b)` | 名称 a 文字(半角記号以外)、ふりがな b 文字(半角、IME は半角カタカナ) | `GControlDBRuleRuby` |
-| `SControlRule.PostAddr(a, b)` | 郵便番号 3 桁・4 桁、住所 a 文字、住所のふりがな b 文字 | `GControlDBRulePostAddr` |
-| `SControlRule.Date()` | 中央寄せ、IME は無効 | `GControlDBRuleDate` |
+| `SControlDBControlRule.Text(n)` | n 文字まで。IME はひらがな、左寄せ | `GControlDBRuleText` |
+| `SControlDBControlRule.Hankaku(n)` | 半角の英数字 n 文字まで。IME は無効 | `GControlDBRuleHankaku` |
+| `SControlDBControlRule.Number(n, m)` | 整数 n 桁・小数 m 桁。桁区切りなし、右寄せ、IME は無効 | `GControlDBRuleNumber` |
+| `SControlDBControlRule.Currency(n, m)` | 同上で、桁区切りあり | `GControlDBRuleCurrency` |
+| `SControlDBControlRule.HyphenSplit(a, b, c)` | 欄ごとに a・b・c 文字までの数字 | `GControlDBRuleHyphenSplit` |
+| `SControlDBControlRule.Ruby(a, b)` | 名称 a 文字(半角記号以外)、ふりがな b 文字(半角、IME は半角カタカナ) | `GControlDBRuleRuby` |
+| `SControlDBControlRule.PostAddr(a, b)` | 郵便番号 3 桁・4 桁、住所 a 文字、住所のふりがな b 文字 | `GControlDBRulePostAddr` |
+| `SControlDBControlRule.Date()` | 中央寄せ、IME は無効 | `GControlDBRuleDate` |
 
 作ったルールは、`Parts` の値を変えて調整できる(例: `rule.Parts[0].AllowBlank = true;`)。
 
@@ -1176,6 +1190,29 @@ S 系の画面のルールは、S 系だけで書いた定義 `AppSControlRule`(
 
 移行前の画面(`FormKaiin`・`FormMasterIryoKikan`・`FormMasterTantosha`)も同じメソッドを呼ぶので、S 系の画面と同じく、`AppSControlRule` のルールを見る。採番する項目のルールを変えるときは、`AppDbRule` と `AppSControlRule` の両方を直すこと(7.2.4)。
 
+#### 7.2.8 グリッドと組む使い方
+
+行を返す関数の代わりに、グリッド(`SGridDB`。10 章)を渡して作ると、行は「グリッドが指している行」になり、次のことを `SControlDB` が自分で行う。NAS の出納帳のために、2026-12-13 に足した(作っている間の名前は `SDataControlDB`。2026-12-14 に、いまの名前にした)。FMKaiin の画面は、どれもこの使い方をしていない(行を返す関数を渡す形。10.7)。
+
+```csharp
+sgrid.EndAdd(view);
+sctl = new SControlDB(this, sgrid);
+sctl.Add(new SControlDBNumber(項目, iCost));
+sctl.RowEditable = row => ...;   // その行で入力できるか。指定しなければ、すべての行で入力できる
+sctl.RowFetched += ...;          // 行を読み込んだ後の、画面の処理
+sctl.EndAdd(rule);               // 指している行を読み込む
+```
+
+| 場面 | 動作 |
+| --- | --- |
+| `EndAdd` | 登録を終えたあと、指している行を読み込む(`FetchRow`) |
+| 指している行が変わった | 入力欄に読み込む(行が無ければ空にする)。きっかけは、グリッドの `RowColChange`、データの `RowFetchDemand`(`DBView` の `Add`・`Delete` など)、入力を始める直前(`SGridDB.InputStarting`)。同じ行のままなら、読み込み直さない |
+| `FetchRow()` | 指している行を読み込み、`RowEditable` の結果を `SGridDB.SetInputEnabled` に渡して、`RowFetched` を発生させる。番号が変わらないまま行が入れ替わったとき(並べ替えの後など)に、画面から呼ぶ |
+| `RowEditable` | その行で入力できるかを返す関数。行が無いときは、呼ばずに「入力できない」にする。入力用のコントロールの `Enabled` は変えない |
+| グリッドの上で Delete・BackSpace で項目を空にした | その項目の入力欄を読み直して、`CellCleared` を発生させる |
+| 1 つの入力欄を、グリッドの複数の列で使い回す | 列ごとの項目を、同じコントロールで 1 つずつ登録する。読み書きするのは、グリッドが指している列の項目だけ。指している列が変わると、新しい列の項目の値を読み込む |
+| データの差し替え(`SGridDB.SetView`)・列の作り直し(`SGridDB.ClearColumns`) | そのまま使える(データの `RowFetchDemand` の受け取り先も、付け替える) |
+
 ### 7.3 GControlDB と変えた点
 
 | # | 内容 | 理由 |
@@ -1206,7 +1243,7 @@ S 系の画面のルールは、S 系だけで書いた定義 `AppSControlRule`(
 | `GControlDBCheck`、`GControlDBDateSplit`(日付を 4 つの欄に分けて入力) | FMKaiin で使っていない |
 | ルールの確認用の表示(`GControlDBRule.DebugMode`。設定したコントロールの背景色を変える) | 使っていない |
 | コンボ ボックスへのルールの設定 | 現在も、コンボの項目にはルールが 1 つも登録されていない |
-| グリッドとの連携(comset の `GGridDB`) | SControlDB の側に足したものは無い。グリッドのセルに重ねるコントロールは、「指している行」を返す関数を渡した SControlDB に、ふつうのコントロールと同じように登録する(10.7) |
+| グリッドとの連携(comset の `GGridDB`) | はじめは SControlDB の側に足したものは無く、グリッドのセルに重ねるコントロールは、「指している行」を返す関数を渡した SControlDB に、ふつうのコントロールと同じように登録していた(FMKaiin の画面は、いまもこの形。10.7)。2026-12-13 に、グリッドを渡して組む使い方を足した(7.2.8) |
 | フックのうち、型付きの行クラスを直接受け取る形 | `((SDataRow)row).Row` で取り出せる(7.2.5) |
 | データ タグ(1 つの SControlDB で複数の行を扱うための区別)と、タグ付きのフック(`FetchRunExTag` / `UpdateRunExTag`)、ルールのタグ付きの登録 | 使っている箇所が無い(現在のフォームは、行ごとに GControlDB を分けている)。いったん作ったが削除した。必要になったら追加する |
 
@@ -1237,10 +1274,10 @@ S 系の画面のルールは、S 系だけで書いた定義 `AppSControlRule`(
 | `STableComboBox` のテスト | 69 件合格。値・文字列・位置での選択、絞り込み(かな・数値の列・途中一致)、Enter・Esc・フォーカスの移動での確定と取り消し、該当なし、`FallbackSelectedIndex`、矢印のクリック、`RowFilter` と行の追加・削除の反映、読み取り専用、収まらない文字を縮める表示 |
 | `SNumberBox` のテスト | 65 件合格。表示用と編集用の形の切り替え、桁数・範囲・小数の制限、符号の反転、小数点のキーでの 1000 倍、全角の数字、空欄の扱い、`Text` からの読み取り、読み取り専用、デザイナーの書き出し判定、収まらない文字を縮める表示(既定が false であること) |
 | `SDateBox` のテスト | 133 件合格。表示用・編集用の形(和暦・西暦、4 つの形、元号の境目)、入力の読み方(区切りあり・なし、元号付き、省略形、全角、存在しない日付)、確定・取り消し・範囲、和暦と西暦の切り替え、カレンダーのキー操作(日・月・年)、読み取り専用、デザイナーの書き出し判定、収まらない文字を縮める表示 |
-| `SControlDB` のテスト | 90 件合格。ルールの設定(種類ごと、コントロールの種類ごと)、既存のルール(GControlDBRule)の読み替え、対応 8 種類の読み込みと書き戻し、値なし・行なし、同じ項目の表示し直し、値が変わらないときに書き換えないこと、`ClearAll`、読み取り専用、項目・コントロールからの検索、フック、`Update()`、`ISRow` を返す関数 |
+| `SControlDB` のテスト | 90 件合格(2026-12-15 に、改名に合わせてテストを直したあと、もう一度実行した結果も同じ)。ルールの設定(種類ごと、コントロールの種類ごと)、既存のルール(GControlDBRule)の読み替え、対応 8 種類の読み込みと書き戻し、値なし・行なし、同じ項目の表示し直し、値が変わらないときに書き換えないこと、`ClearAll`、読み取り専用、項目・コントロールからの検索、フック、`Update()`、`ISRow` を返す関数 |
 | `SToolTip` のテスト | 15 件合格。表示と非表示(`Hide`、表示時間、次の表示、フォームの移動・終了、指している入力欄の破棄)、表示する位置(コントロールの下・コントロールからの位置・画面の座標)、フォーカスが動かないこと |
 | `SMsgBox` のテスト | 19 件合格。文字列の解釈(改行・色・太字)、ボタンの並びと最初のフォーカス、ボタンを押したときの結果、Enter・文字のキー(Y など)・Esc、Esc で閉じたときの結果(ボタンの組み合わせごと)、幅の下限と長い文の折り返し |
-| `SGridDB` のテスト | 58 件合格。列の作成(見出し・文字の位置)、列の幅(割合・ピクセル・残り、グリッドの大きさを変えたとき)、表示する文字列(項目の値、プログラムで作る文字列)、指している行と DBView の現在の行の連動、右ボタンでの行の選択、行を指定しての移動、行の追加の反映、誤った使い方での例外、セルの中で入力する機能(10.7)、列の種類(数値・金額・日付・プログラムで作る列)と行ごとの見た目(`RowStyle`。画面の外では描かれないので、`DrawToBitmap` で描かせて確かめる) |
+| `SGridDB` のテスト | 72 件合格(2026-12-15 に、いまの `SGridDB`(`SDataGrid` 向け)を確かめるように書き直した後の結果。それまでの 58 件は、はじめの版(いまの `XGridDB`)のもの)。列の作成(見出し・文字の位置)、列の幅(割合・ピクセル・残り、グリッドの大きさを変えたとき、列の範囲の幅に収まること)、グリッドに付ける設定(入力できる列の有無による Tab と IME の扱い)、表示する文字列(項目の値、プログラムで作る文字列)、表示するデータの差し替え(`SetView`)、文字の幅をそろえる列(`FixedPitch`)、隠した列、指している行と DBView の現在の行の連動、右ボタンでの行の選択、行を指定しての移動、行の追加の反映、誤った使い方での例外、セルの中で入力する機能(10.7)、列の種類(数値・金額・日付・プログラムで作る列)、行ごとの見た目(`RowStyle`。見えている行ごとに呼ばれること、指している行は指している行の色になること、`EndAdd` の後で外せること)とセルごとの見た目(`CellStyle`。指している行の上でも見えること)。見た目は、画面の外では描かれないので、`DrawToBitmap` で描かせて確かめる |
 | 入力ルールの定義の比較 | 136 件合格。`AppSControlRule` の全 133 項目が `AppDbRule` と同じ内容であること、ルール名の定数と銀行の一覧の列名が同じであること |
 | `FormFrame` との組み合わせのテスト | 16 件合格。`FormFrame` を継承した検証用のフォームで、表示倍率に合わせた拡大、Enter での項目の移動と値の確定・行への書き戻し、一覧・カレンダーを開いている間の Enter、ファンクション キーで実行する前の確定 |
 | `STableComboBox` の速さ | 3 万行・10 万行の検証用データで、入力・選択・一覧の開閉・条件の変更・一括読み込みの時間を測った(4.2.5) |
@@ -1251,7 +1288,7 @@ S 系の画面のルールは、S 系だけで書いた定義 `AppSControlRule`(
 | comset の `UI/` のコンパイル | Gc 系の DLL を参照せずにコンパイルできる(8.4 の CommonCheck)。comset へ移して、名前空間を `ComponentSUI` に変えた後の状態で確かめた |
 | `SCheckBox` / `SRadioButton` / `SProgressBar`・`SBusyIndicator` のテスト | `CheckHarness` 20 件、`RadioHarness` 21 件、`ProgressHarness` 25 件が合格 |
 
-テストは、検証用のプログラムからコントロールを実際のフォームに置き、ウィンドウ メッセージを送って結果を調べる方法で行った。検証用のプログラムは、リポジトリの `Test/` にある(8.4)。件数は、8.3 の修正の後のもの(修正した不具合ごとに、再発を防ぐテストを足してある)。件数は、2026-11-26 に、すべてのテストをまとめて実行したときのもの(`sh Test/run.sh`。合わせて 799 件が合格)。`SLabel`・`STabControl`・`SFileSelect` には、自動のテストが無い。
+テストは、検証用のプログラムからコントロールを実際のフォームに置き、ウィンドウ メッセージを送って結果を調べる方法で行った。検証用のプログラムは、リポジトリの `Test/` にある(8.4)。件数は、8.3 の修正の後のもの(修正した不具合ごとに、再発を防ぐテストを足してある)。件数は、2026-11-26 に、すべてのテストをまとめて実行したときのもの(`sh Test/run.sh`。合わせて 799 件が合格)。ただし、`SGridDB` と `SControlDB` の件数は、2026-12-15 に、この 2 つだけを実行し直したときのもの。`SLabel`・`STabControl`・`SFileSelect` には、自動のテストが無い。
 
 ### 8.2 未確認の点(どのコントロールにも共通)
 
@@ -1320,7 +1357,7 @@ S 系の画面のルールは、S 系だけで書いた定義 `AppSControlRule`(
 | --- | --- |
 | 新しいフォームには、Gc 系のコントロール・コードを入れない(将来 Gc 系を外しても動くようにする)。2026-11-25 に決定 | S 系だけで書いたルールの定義 `AppSControlRule` を用意した(7.2.4)。既存のフォームが残っている間は `AppDbRule` と並べて持ち、すべて移し終えたら `AppDbRule` をやめる。採番(`AppDbID.GetNewCode`)も `AppSControlRule` を見るようにした(7.2.7)。`Controls/Common/` が Gc 系を参照せずにコンパイルできることは、テストの実行のたびに確かめている(8.4)。S 系の画面に残っている間接の依存は、8.3.4 |
 | `Controls/Common/` にあるものは、最終的に comset へ移す予定(2026-11-25) | 2026-11-26 に、comset の `UI/` へ移した(1.6)。それまでの経過: S 系のコントロールが使っている共通の部品(`PaintHelper`・`LayoutScale`・`MenuIconPainter`・`MenuIconKind`・`FontFallback`)、`IconBox` と、SControlDB を `Controls/Common/` へ移した(1.2)。このアプリのロゴは、共通のアイコンから外して `IconLogo` に分けた |
-| グリッド(`GGridDB`)の S 系版 `SGridDB` を作る。グリッド本体(ComponentOne の `C1TrueDBGrid`)は使い続ける。置き場所は `Controls/Common/`(2026-11-25 に決定。その後、comset の `UI/` へ移した) | 作った(10 章)。セルに重ねた入力欄へ最初のキーを渡す処理も、Gc 系を参照せずに作った(10.7) |
+| グリッド(`GGridDB`)の S 系版 `SGridDB` を作る。グリッド本体(ComponentOne の `C1TrueDBGrid`)は使い続ける。置き場所は `Controls/Common/`(2026-11-25 に決定。その後、comset の `UI/` へ移した) | 作った(10 章)。セルに重ねた入力欄へ最初のキーを渡す処理も、Gc 系を参照せずに作った(10.7)。その後、2026-12-14 に、グリッド本体も自前の `SDataGrid` に替えた(10.1) |
 | `FormFrame` は、Enter をコントロールより先に処理して次の項目へ移す。カレンダーや一覧を開いている間の Enter(指している日・行の確定)が、コントロールに届かない可能性がある | 対応した(S画面仕様の 1.3)。コントロールが「このキーは自分が使う」と答えるインターフェース `ISKeyUser` を設け、`FormFrame` はそれを尋ねる |
 | ファンクション キーでの処理の前に、フォーカスがあるコントロールの入力を確定させる処理が、`SControlDB` を使わない画面(条件を入力する画面)にも要る | 対応した(S画面仕様の 1.3)。ファンクション キーの処理(`FunctionKeyBinder`)が、メソッドを実行する前に、フォーカスがあるコントロールの入力を確定する |
 | グリッドのセルに重ねる使い方は、FormMasterBasic には無い | 医療機関マスタの入力の画面で確かめた(10.7)。数値・日付の入力欄を重ねる使い方は、10.7.4 の 4 |
@@ -1356,7 +1393,7 @@ S 系のコントロールと SControlDB が仕様どおりに動くかを、自
 | `CheckHarness.cs` | `SCheckBox` |
 | `RadioHarness.cs` | `SRadioButton` |
 | `ProgressHarness.cs` | `SProgressBar`・`SBusyIndicator` |
-| `GridHarness.cs` | `SGridDB`(一覧の表示、列の種類と行ごとの見た目、セルの中で入力する機能)。グリッドのライセンスの情報を、実行ファイルに埋め込んで実行する(`run.sh` が、ライセンス コンパイラー lc.exe で作る。Visual Studio がアプリをビルドするときと同じ仕組み) |
+| `GridHarness.cs` | `SGridDB` と、グリッド `SDataGrid`(一覧の表示、列の種類、行ごと・セルごとの見た目、セルの中で入力する機能)。`SDataGrid` を細かく確かめるチェックは、NAS のリポジトリ(`NAS Test/DataGrid`)にある(10.6) |
 | `RuleHarness.cs` | 入力ルールの定義の比較(`AppSControlRule` と `AppDbRule`)。ビルドした FMKaiin.exe を使う |
 | `FrameHarness.cs` | `FormFrame` と S 系のコントロールの組み合わせ。ビルドした FMKaiin.exe を使う |
 | `SControlDBRuleConverter.cs` | Gc 系の画面用のルールの定義を、S 系のルールに読み替える(7.2.4)。テストからだけ使う |
@@ -1372,7 +1409,7 @@ sh Test/run.sh DateHarness    # 指定したものだけ
 - 先に、FMKaiin を Debug でビルドしておく(`FMKaiin/bin/Debug` の comset.dll などを参照する)。`RuleHarness` と `FrameHarness` は、ビルドした FMKaiin.exe の中のクラスを使うので、FMKaiin.exe が古いと、古い内容を確かめることになる。
 - どのテストも、データベースには接続しない。
 - 各テストは 1 つの実行ファイルになる。画面の外にフォームを作ってコントロールを置き、キー入力を送ったり値を設定したりして、結果が期待どおりかを 1 件ずつ比べる。すべて通ると、テストごとに「○ 件合格」と表示する。
-- あわせて、comset の `UI/` が Gc 系(GrapeCity の DLL)を参照せずにコンパイルできることを確かめる(CommonCheck)。`UI/` のすべての .cs を、comset.dll とグリッドの DLL(`C1.Win.C1TrueDBGrid.4.dll`)だけを参照に入れて、ライブラリ(`Test/bin/CommonCheck.dll`)としてコンパイルする。結果は「comset/UI: Gc 系を参照せずにコンパイルできる」と表示し、できなければ `Test/bin/CommonCheck.log` に理由を書く。テストの名前を指定したときも、毎回行う。
+- あわせて、comset の `UI/` が Gc 系(GrapeCity の DLL)を参照せずにコンパイルできることを確かめる(CommonCheck)。`UI/` のすべての .cs を、comset.dll とグリッドの DLL(`C1.Win.C1TrueDBGrid.4.dll`。`UI/` に残っている、はじめの版の `XGridDB` が使う。テストは使わない)だけを参照に入れて、ライブラリ(`Test/bin/CommonCheck.dll`)としてコンパイルする。結果は「comset/UI: Gc 系を参照せずにコンパイルできる」と表示し、できなければ `Test/bin/CommonCheck.log` に理由を書く。テストの名前を指定したときも、毎回行う。
 - `SLabel`・`STabControl`・`SFileSelect` のテストは、この `Test/` には無い(`SLabel` の入力必須の印と `STabControl` は、画面に表示して確かめた。8.1)。`SLabel` の項目の見出しのチェックは、NAS のリポジトリにある(15.2)。
 - comset の `UI/` のソースは、`Test/` から見て `../../../_Library/_All/comset/comset/UI`(FMKaiin.csproj が参照しているのと同じ場所)から読む。別の場所にある場合は、環境変数 `COMSET_UI` に、`UI` フォルダーを指定する。コントロールを単体で確かめるテストは、内部用のクラスも確かめるので、`UI/` のソースをテストと一緒にコンパイルする。同じクラスが comset.dll にもあるので、ビルドの記録に CS0436 の警告が出るが、ソースのほうが使われる。
 - 実機の IME、実際のマウス操作、見た目は確かめられない(8.2)。
@@ -1460,91 +1497,157 @@ comset の `ComponentForm.ToolTip` の代わり。フォームの上に、アイ
 
 ## 10. SGridDB
 
-comset の `GGridDBCommon`(ファイルは GGridDB.cs)の代わり。グリッド(ComponentOne の `C1TrueDBGrid`)に、列の定義とデータ(`DBView`)を結び付ける。グリッドそのものは、これまでどおり `C1TrueDBGrid` を使う。
+comset の `GGridDBCommon`(ファイルは GGridDB.cs)の代わり。グリッド(comset の `SDataGrid`。自前で描くグリッド)に、列の定義とデータ(`DBView`)を結び付ける。
 
-一覧の表示(10.1〜10.6)と、セルに入力用のコントロールを重ねて入力する機能(10.7)がある。`GGridDBCommon` を使う 17 画面のうち、13 画面は、一覧を表示するだけ(FormHikiotoshi、FormKaiin、FormKaiin_DlgHistory、FormLogView、FormMamisImport_DlgConfirm、FormMamisImport_DlgLog、FormMasterBank、FormMasterBankCode、FormMasterIryoKikan、FormMasterKaihi、FormMasterShinryoka、FormMasterTantosha、FormSelectorBankCode)。文字列以外の列(数値・金額・日付・プログラムで作る文字列)と、行ごとの見た目(`RowStyle`)は、2026-11-26 に足した(10.2)。
+一覧の表示(10.1〜10.6)と、セルに入力用のコントロールを重ねて入力する機能(10.7)がある。`SGridDB` は、ComponentOne の `C1TrueDBGrid` も、Gc 系のコントロールも参照しない。
 
-残りの 4 画面(FormHikiotoshi_DlgEntry、FormKaiin_DlgChosei、FormKaiin_DlgEntry、FormMasterIryoKikan_DlgEntry)は、セルに入力欄を重ねて入力する。この機能は、FormMasterIryoKikan_DlgEntry を移すときに足した(10.7。2026-11-26)。4 画面とも S 系の画面(名前の後ろに 2 が付くもの)を作った。見本のデータで確かめたのは、医療機関マスタの入力(テーブル コンボとチェック ボックス)と、会員の入力のセルでの入力。引落データ(FormHikiotoshi2_DlgEntry)と会費調整(FormKaiin2_DlgChosei)が使う、数値・日付・ふつうの入力欄を重ねる使い方は、実際の DB では確かめていない(10.7.4)。
+経過:
 
-`GGridDBCommon` が Gc 系を参照しているのは、セルの中で入力する機能の中だけ(入力を始めたキーを、重ねた入力欄へ渡す処理など)。`SGridDB` は、セルの中で入力する機能も含めて、Gc 系を参照しない。
+| 時期 | 内容 |
+| --- | --- |
+| 2026-11-25〜26 | はじめの版を作った。グリッドは `C1TrueDBGrid` のままで、列とデータの結び付けだけを S 系にした |
+| 2026-12-13 | NAS の出納帳のために、自前のグリッド `SDataGrid` と、それに結び付ける版(作っている間の名前は `SDataGridDB`)を、comset に作った |
+| 2026-12-14 | はじめの版を `XGridDB` に、新しい版を `SGridDB` に改名した。FMKaiin の画面も、グリッドを `SDataGrid` に替えて、新しい `SGridDB` に移した |
+
+この章は、いまの `SGridDB`(`SDataGrid` 向け)を書く。はじめの版(`XGridDB`)と変えた点は、10.8 にまとめた。`SDataGrid` そのものの仕様(描き方、設定の一覧、作ったときの経過)は、comset の `doc/SUI/SDataGrid作成手順.md` にある(以下「手順書」)。
+
+FMKaiin で使っている画面は 18。
+
+| 使い方 | 画面 |
+| --- | --- |
+| 一覧を表示するだけ(14) | FormHikiotoshi2、FormKaiin2、FormKaiin2_DlgHistory、FormLogView2、FormMamisImport2_DlgConfirm、FormMamisImport2_DlgLog、FormMasterBankCode2、FormMasterBasic2_Bank、FormMasterIryoKikan2、FormMasterKaihi2、FormMasterShinryoka2、FormMasterTantosha2、FormOutAtenaLabel2、FormSelectorBankCode2 |
+| セルに入力欄を重ねて入力する(4) | FormHikiotoshi2_DlgEntry、FormKaiin2_DlgChosei、FormKaiin2_DlgEntry、FormMasterIryoKikan2_DlgEntry |
 
 ### 10.1 ファイル
 
 | ファイル | 内容 |
 | --- | --- |
-| `comset/UI/SGridDB.cs` | 本体。列の登録、グリッドへの列の作成、データの結び付け、列の幅、セルのツールチップ |
+| `comset/UI/SGridDB.cs` | 本体。列の登録、グリッドへの列の作成、データの結び付け、列の幅、セルのツールチップ、Delete・BackSpace で項目を空にする動き |
 | `comset/UI/SGridDBInput.cs` | 本体の続き(同じクラスを 2 つのファイルに分けてある)。セルの中で入力する機能(10.7) |
-| `comset/UI/SGridDBColumns.cs` | 列の定義(土台の `SGridDBColumn` と、`SGridDBText`・`SGridDBNumber`・`SGridDBCurrency`・`SGridDBDate`・`SGridDBUnbound`)、文字の横位置(`SGridDBCellDisp`)、文字列を作る関数の型(`SGridDBUnboundFetch`)、行ごとの見た目を決める関数の型(`SGridDBRowStyle`) |
-| `comset/UI/SGridStyle.cs` | グリッドの既定の見た目と動き(10.3) |
+| `comset/UI/SGridDBColumns.cs` | 列の定義(土台の `SGridDBColumn` と、`SGridDBText`・`SGridDBNumber`・`SGridDBCurrency`・`SGridDBDate`・`SGridDBUnbound`)、文字の横位置(`SGridDBCellDisp`)、関数の型(`SGridDBUnboundFetch`・`SGridDBRowStyle`・`SGridDBCellStyle`)、イベントの引数(`SGridDBCellClearedEventArgs`) |
+| `comset/UI/SDataGrid.cs` と、`SDataGrid` で始まるほかのファイル | グリッドそのもの。既定の見た目と動きも、ここにある |
+| `FMKaiin/UpdateForm/AppSGrid.cs` | FMKaiin の画面に共通の、グリッドの設定(入力できる一覧での、指しているセルの示し方。10.7.2) |
+| `FMKaiin/UpdateForm/AppSFocusOrder.cs` | FMKaiin の入力の画面で、Enter・Tab でフォーカスを移す順番。一覧のセルの入力欄も、順番に入れられる(10.7.1) |
+| `comset/UI/XGridDB.cs`・`XGridDBInput.cs`・`XGridDBColumns.cs`・`XGridStyle.cs` | はじめの版(`C1TrueDBGrid` 向け)。FMKaiin の画面もテストも、もう使っていない(`Test/GridHarness.cs` は、2026-12-15 に `SGridDB` 向けに書き直した) |
 
-名前空間は `ComponentSUI`。comset の `DBView`(`ComponentDB`)と、`C1.Win.C1TrueDBGrid.4.dll` を参照する。
+名前空間は `ComponentSUI`。comset の `DBView`(`ComponentDB`)を使う。
 
 ### 10.2 対応
 
 | GGridDB | SGridDB |
 | --- | --- |
-| `AppGridCommon.StyleSet(grid)` | 要らない(`SGridDB` を作ると、見た目と動きを設定する) |
+| Designer.cs のグリッド(`C1TrueDBGrid`) | `SDataGrid` |
+| `AppGridCommon.StyleSet(grid)` | 要らない(見た目と動きの既定は、`SDataGrid` が持っている。10.3) |
 | `new GGridDBCommon(grid, form)` | `new SGridDB(grid, form)` |
 | `Add(new GGridDBText(項目, 見出し, 幅[, 位置]))` | `Add(new SGridDBText(項目, 見出し, 幅[, 位置]))`。登録した列を返す |
 | `GGridDBCellDisp` | `SGridDBCellDisp`(Default / Left / Center / Right) |
 | `SetUnboundColumnFetch(関数)`(直前に登録した列に設定) | 列の `UnboundFetch` プロパティ。`new SGridDBText(…) { UnboundFetch = 関数 }` |
 | 関数の型 `string f(GGridDBBase col, UnboundColumnFetchEventArgs e)`(行は `e.Row`) | `string f(SGridDBColumn col, int row)` |
 | `col.UnboundValue` | 同じ(その行の、列の項目の値。行が無い場合と、データにその項目が無い場合は null) |
+| (なし) | 列の `View`(グリッドに表示している `DBView`。関数の中から、ほかの行やほかの項目を読むのに使う) |
 | `GGridDBNumber` | `SGridDBNumber(項目, 見出し, 幅)`。右寄せで、値をそのまま表示する(桁区切りは付けない) |
 | `GGridDBCurrency` | `SGridDBCurrency(項目, 見出し, 幅)`。右寄せで、書式 `###,###,###,##0`(`GGridDBCurrency` と同じ)で表示する |
 | `GGridDBDate` | `SGridDBDate(項目, 見出し, 幅)`。中央寄せで、和暦なら「R08/11/26」、西暦なら「2026/11/26」 |
 | `GGridDBUnbound` | `SGridDBUnbound(項目, 見出し, 関数, 幅[, 位置])`。位置を省くと左寄せ |
-| `SetRowStyles` | `RowStyle` プロパティ。関数の型は `void f(int row, C1.Win.C1TrueDBGrid.Style style)`。`EndAdd` の前に設定する |
+| `SetRowStyles` | `RowStyle` プロパティ。関数の型は `void f(int row, SDataGridStyle style)` |
+| `SetCellStyle` | 列の `CellStyle` プロパティ。関数の型は `void f(SGridDBColumn col, int row, SDataGridStyle style)` |
+| `SetFont`・`SetForeColor` | 列の `Font`・`ForeColor` プロパティ |
+| (なし) | 列の `FixedPitch`(どの数字も同じ幅のフォントで描くか。既定は、数値と金額の列で true) |
 | (なし) | `SetView(dv)`(表示するデータの差し替え) |
-| (なし) | `Columns`(登録した列の一覧)、`Grid`(結び付けているグリッド)、列の `Visible`(列を表示するか。既定 true) |
+| `GGridDBCommon` を作り直す | `ClearColumns()`(列をすべて消す。続けて `Add` と `EndAdd` を呼ぶ) |
+| (なし) | `Columns`(登録した列の一覧)、`Grid`(結び付けているグリッド)、`View`(表示しているデータ)、列の `Visible`(列を表示するか。既定 true) |
+| `SelectedField` | `SelectedColumn`(指している列。列が無ければ null) |
 | `EndAdd(dv)` | 同じ |
 | `PerformResize()` | 同じ |
+| `grid.Refresh()` | `Refresh()`(描き直しを予約する) |
 | `AppGridCommon.SetRow(grid, row)` | `SetRow(row)`(その行を指して、グリッドの上下の中央あたりに表示する。行の数より大きい番号は、最後の行にする。行が無ければ何もしない) |
 | `EnableRightClickSelect` | 同じ(既定 true) |
+| `GControlFetched` イベント | `CellCleared` イベント(Delete・BackSpace で項目を空にした後) |
 
 列のクラスは、どれも、幅をピクセル(int)で指定する形と、割合(float)で指定する形の 2 通りのコンストラクターを持つ。項目名(`dataField`)は、どの列でも空にできない(空や null を渡すと `ArgumentException`)。`SGridDBUnbound` の項目名は、データに無い名前でもよい(そのときは `UnboundValue` が null になる)。データに無い列を作るときは、空文字列ではなく、画面の中で決めた名前を渡す(会員の入力画面の異動情報の詳細の列は、`F_IdoDetail` などの名前を付けている)。
+
+行ごと・セルごとの見た目の関数が受け取る `SDataGridStyle` は、文字の色(`ForeColor`)・背景の色(`BackColor`)・フォント(`Font`)を持つ。変えたいものだけを設定する。
 
 使い方(担当者マスタの一覧):
 
 ```csharp
 dvTanto = new DBView(テーブル, this.BindingContext);
 
-sgrid = new SGridDB(grid, this);
-sgrid.Add(new SGridDBText(t_tantosha.FCD_Tanto, "コード", 0.15f, SGridDBCellDisp.Right));
+sgrid = new SGridDB(grid, this);          // grid は、Designer に置いた SDataGrid
+sgrid.Add(new SGridDBText(t_tantosha.FCD_Tanto, "コード", 90, SGridDBCellDisp.Right));
 sgrid.Add(new SGridDBText(t_tantosha.FTNT_Name, "氏名", 0.4f));
 sgrid.Add(new SGridDBText(t_tantosha.FTNT_Auth, "権限", 0.0f) { UnboundFetch = ubAuth });
 sgrid.EndAdd(dvTanto);
 ```
 
+行の内容で文字の色を変える(会員の一覧。退会した会員を Firebrick の文字にする)。指している行の上でも色が見えるように、行ごとの見た目(`RowStyle`)ではなく、どの列にも同じセルごとの見た目(`CellStyle`)を付ける(10.3):
+
+```csharp
+foreach (SGridDBColumn column in sgrid.Columns)
+{
+    column.CellStyle = cellStyleUsed;
+}
+sgrid.EndAdd(dvKaiin);
+
+void cellStyleUsed(SGridDBColumn column, int row, SDataGridStyle style)
+{
+    t_kaiin xrow = new t_kaiin(dvKaiin[row]);
+    if (xrow.Kaiin_TypeZaiseki == eTypeZaiseki.Taikai)
+    {
+        style.ForeColor = Color.Firebrick;
+    }
+}
+```
+
+行ごとの見た目(`RowStyle`)は、`void f(int row, SDataGridStyle style)` の関数を `sgrid.RowStyle` に設定する。指している行では、文字の色と背景の色が指している行の色に替わるので、指している行でも見せたい色には使わない。
+
+グリッドそのものの設定(`MarqueeStyle`・`HScrollBarVisible` など)と、グリッドのイベント(`RowColChange`・`MouseDoubleClick` など)は、画面から `SDataGrid` に直接指定する。
+
 ### 10.3 動作
 
 | 機能 | 動作 |
 | --- | --- |
-| 列の作成 | `EndAdd` で、登録した順に左から列を作る。デザイナーで作った列があれば消す。列の幅は、利用者が変えられない |
-| 列の幅(ピクセル) | 幅を整数で指定する。96 DPI 基準で、表示倍率に合わせて拡大する |
-| 列の幅(割合) | 幅を小数(`0.15f` など)で指定する。グリッドの幅から縦スクロール バーの幅を引いた値に対する割合(残りの幅に対する割合ではない) |
-| 列の幅(残り) | 割合を `0.0f` にすると、ここまでの列の残りの幅をすべて使う。いちばん右の列に指定する |
-| グリッドの大きさが変わったとき | 列の幅を計算し直す |
-| 文字の位置 | 横は `SGridDBCellDisp` に従う(`SGridDBText` は、指定しなければ左寄せ)。縦は中央。見出しは、縦横とも中央。収まらない文字は、末尾を「…」にする |
-| 表示する文字列をプログラムで作る列 | 列の `UnboundFetch` に関数を指定すると、項目の値をそのまま表示せず、関数が返した文字列を表示する(区分の値を名称にする、など)。関数の中では、`col.UnboundValue` でその行の項目の値を読める。関数が null を返すと空欄。`SGridDBUnbound` は、関数を必ず受け取る(null なら `ArgumentNullException`) |
-| 数値・金額の列 | 右寄せ。金額(`SGridDBCurrency`)は、グリッドの列の `NumberFormat` に `###,###,###,##0` を渡して、3 桁ごとに区切る。`UnboundFetch` を指定した列では、書式は使わない |
-| 日付の列(`SGridDBDate`) | 中央寄せ。値を、`SDateBox` の編集用の形(年月日)で表示する。和暦・西暦は、表示するときのアプリ全体の設定(`SDateBox.DefaultCalendarKind`)に従う。値が空・`DBNull`・日付として読めない・`DateTime.MinValue` のときは、空欄にする。中では `UnboundFetch` を使っているので、自分で `UnboundFetch` を指定しないこと |
-| 列を隠す | 列の `Visible` を false にすると、列は作るが表示しない |
-| 行ごとの見た目(`RowStyle`) | `EndAdd` の時点で関数が設定してあれば、グリッドに行ごとの見た目を尋ねさせ(`FetchRowStyles`)、行ごとに関数を呼ぶ。関数は、渡された `Style` の文字の色(`ForeColor`)などを設定する(会員の一覧では、退会した会員を Firebrick の文字にしている)。`EndAdd` の時点で null なら、後から設定しても使われない。指している行を選択の色で塗る設定(既定。`MarqueeStyle` が HighlightRow / HighlightRowRaiseCell)のときは、指している行には適用しない(選択の色の上で文字が読めなくならないように) |
+| 列の作成 | `EndAdd` で、登録した順に左から列を作る。デザイナーなどで作った列があれば消す。グリッドの列の番号(`SDataGrid.Col`)と、登録した列の番号は、同じになる。列の幅は、利用者が変えられない(グリッドに、その機能が無い) |
+| 列の幅(ピクセル) | 幅を整数で指定する。96 DPI 基準で、表示倍率に合わせて拡大する。指定した幅は、右端の区切り線を含まない幅(`SGridDB` が、区切り線の 1 ピクセルを足してグリッドへ渡す) |
+| 列の幅(割合) | 幅を小数(`0.15f` など)で指定する。列を並べられる幅(グリッドの幅から、外枠と縦スクロール バーを除いたもの。`SDataGrid.ColumnAreaWidth`)に対する割合(残りの幅に対する割合ではない)。負の値は `ArgumentOutOfRangeException` |
+| 列の幅(残り) | 割合を `0.0f` にする(ピクセルで 0 以下を指定しても同じ)と、表示するほかの列の幅をすべて除いた、残りの幅を使う。列の全体が、列を並べられる幅にちょうど収まる。どの位置の列にも指定できる。2 つ以上の列に指定すると、残りを等しく分ける(割り切れない分は、最後の列に足す)。幅の決まった列の合計が、列を並べられる幅を超えるとき(横にスクロールして使う画面)は、残りが無いので、この列の幅は 0 になる |
+| 1 件を複数の段で表示するグリッド | グリッドの `LinesPerRow` が 2 以上のときは、列の幅を段ごとに計算する。段の数は、`EndAdd` の前に、グリッドに設定しておく。FMKaiin の画面は、使っていない |
+| グリッドの大きさが変わったとき | 列の幅を計算し直す。入力中なら、先に入力を終える |
+| 文字の位置 | 横は `SGridDBCellDisp` に従う(Default は左寄せ)。縦は中央。見出しは、縦横とも中央。収まらない文字は、末尾を「…」にする |
+| 表示する文字列をプログラムで作る列 | 列の `UnboundFetch` に関数を指定すると、項目の値をそのまま表示せず、関数が返した文字列を表示する(区分の値を名称にする、など)。関数の中では、`col.UnboundValue` でその行の項目の値を、`col.View` でグリッドのデータを読める。関数が null を返すと空欄。`SGridDBUnbound` は、関数を必ず受け取る(null なら `ArgumentNullException`)。関数は、描くときに、見えているセルについてだけ呼ばれる |
+| 数値・金額の列 | 右寄せ。金額(`SGridDBCurrency`)は、グリッドの列の書式(`Format`)に `###,###,###,##0` を渡して、3 桁ごとに区切る。`UnboundFetch` を指定した列では、書式は使わない。どちらの列も、どの数字も同じ幅のフォントで描く(`FixedPitch`。桁の位置を、行によってずらさないため) |
+| 日付の列(`SGridDBDate`) | 中央寄せ。値を、`SDateBox` の編集用の形(年月日)で表示する。和暦・西暦は、表示するときのアプリ全体の設定(`SDateBox.DefaultCalendarKind`)に従う。値が空・`DBNull`・日付として読めない・`DateTime.MinValue` のときは、空欄にする。中では `UnboundFetch` を使っているので、自分で `UnboundFetch` を指定すると、日付の形にならない。空の日付に別の文字を出したい画面は、自分の関数の中で `SGridDBDate.FormatValue(値)` を使う |
+| 列を隠す | 列の `Visible` を false にすると、列は作るが表示しない。残りの幅の計算にも入れない |
+| 列ごとのフォント・文字の色 | 列の `Font`・`ForeColor`。`EndAdd` の前に設定する。指定しなければ、グリッドの既定。`Font` を指定した列では、`FixedPitch` は働かない。フォントは、指定した側が破棄する |
+| 行ごとの見た目(`RowStyle`) | 描くときに、見えている行ごとに関数を呼ぶ。関数は、渡された `SDataGridStyle` の文字の色などを設定する。`EndAdd` の後でも設定・差し替えができる(その後、`Refresh()` で描き直す)。指している行についても呼ぶが、指している行を色で示す設定(既定)のときは、文字の色と背景の色は、指している行の色のほうが使われる。フォントは、指している行でも使われる。指している行でも色を見せたいもの(会員の一覧の、退会した会員の Firebrick の文字)は、セルごとの見た目で付ける(10.2) |
+| セルごとの見た目(列の `CellStyle`) | 関数を指定した列のセルについてだけ、描くときに呼ぶ。`EndAdd` の前に設定する。ここで設定した見た目は、行ごとの見た目と、指している行の色より優先される(指している行の上でも見える)。関数の中では、`col.UnboundValue` でその行の項目の値を読める |
+| 見た目を重ねる順番 | グリッドの既定 → 列の指定 → 行ごとの見た目 → 指している行の色 → セルごとの見た目 → 指しているセルの枠。後のものが、前のものを上書きする(手順書の 4.4) |
+| 描き直し(`Refresh()`) | 描き直しを予約する(次の描画のときに、まとめて描く)。行の値を変えたときは、グリッドが自動で描き直すので、呼ばなくてよい。見た目の関数や、文字列を作る関数が見ている、行の値以外のものを変えたときに呼ぶ |
+| データの結び付け | `EndAdd(dv)` で、`dv` の内容を表示する。`dv` をフォームの `BindingContext` を渡して作っておくと、グリッドの「指している行」と `dv` の現在の行(`CurrentRow`)が連動する。行の追加・削除・変更は、すぐグリッドに反映される。結び付けたとき、グリッドは `dv` の現在の行を指す |
 | データの差し替え(`SetView(dv)`) | 条件を変えて読み直したときなどに、表示するデータを別の `DBView` に替える。列は作り直さない。入力中なら入力を終え、セルのツールチップを消してから差し替える。`EndAdd` の前に呼ぶと例外 |
-| データの結び付け | `EndAdd(dv)` で、`dv` の内容を表示する。`dv` をフォームの `BindingContext` を渡して作っておくと、グリッドの「指している行」と `dv` の現在の行(`CurrentRow`)が連動する。行の追加・削除・変更は、すぐグリッドに反映される |
-| キー操作 | 独自の処理は無い(↑ ↓・PageUp / PageDown などは、グリッドに備わっている動き)。Enter で訂正の画面を開く、などは、画面の側で書く(`GGridDBCommon` でも同じ) |
-| マウスの右ボタン | 押した行を、指している行にする(`EnableRightClickSelect`。既定 true) |
-| セルに収まらない文字列 | マウスを載せると、全体をツールチップ(`SToolTip`)で、セルのすぐ下に表示する。ほかのセルへ移る・グリッドの外へ出ると消える |
-| 既定の動き(`SGridStyle`) | 並べ替え・列の移動・列や行の選択・行の高さの変更・行の追加と更新・複数行の選択は、させない。指している行は、行の全体を色で示す。横スクロール バーは出さず、縦スクロール バーは常に出す。`AppGridCommon.StyleSet` と同じ設定 |
-| 既定の見た目(`SGridStyle`) | フォントは S 系の入力欄と同じ(10.5 pt)。行の高さ 24、見出しの高さ 28(96 DPI 基準。表示倍率に合わせる)。見出しと罫線の色は、テーブル コンボの一覧(`STablePopup`)と同じ。外枠は、入力欄の枠線と同じ色。指している行は、選択の色(`SControlStyle.SelectionBackColor`。RoyalBlue)に白い文字 |
+| 列の作り直し(`ClearColumns()`) | 入力中なら入力を終え、入力用のコントロールとグリッドに付けた設定とイベントを外して、列をすべて消す(`EndAdd` の前の状態に戻る)。続けて `Add` と `EndAdd` を呼ぶ。データの結び付けは外さないので、同じデータで作り直すと、指している行とスクロールの位置は変わらない(指している列は、先頭の列になる)。`RowStyle`・`EnableRightClickSelect`・`SetInputEnabled` の設定と、`CellCleared` の登録は残る。FMKaiin の画面は、使っていない |
+| キー操作 | グリッドに備わっている動き。↑ ↓ で上下の行、PageUp・PageDown で 1 画面分、← → で左右の列、Home・End で最初・最後の列へ移る。Enter では何もしない(フォームの既定のボタンも押さない)。Tab は、ふつうはフォームの決まりどおりに次のコントロールへ移る(入力用のコントロールを持つ列があるグリッドでは、セルの間を移る。10.7.2)。Enter で訂正の画面を開く、などは、画面の側で書く(`GGridDBCommon` でも同じ) |
+| Delete・BackSpace | 入力用のコントロールを持つ列で、項目を空にする(10.7.2)。入力用のコントロールを持たない列では、何もしない |
+| マウス | クリックしたセルを、指している行と列にする。右ボタンでも同じ(`EnableRightClickSelect`。既定 true。右クリックで出すメニューが、押した行を対象にできるように) |
+| セルに収まらない文字列 | マウスを載せて 0.3 秒たつと、全体をツールチップ(`SToolTip`)で、セルのすぐ下(2 ピクセル下。96 DPI 基準)に表示する。ほかのセルへ移る・グリッドの外へ出ると消える |
+| 既定の動き(`SDataGrid`) | 並べ替え・列の移動・列や行の選択・行の高さの変更・セルの書き換え・行の追加・複数行の選択は、できない(グリッドに、その機能が無い)。指している行は、行の全体を色で示す(`MarqueeStyle` が `SDataGridMarquee.Row`)。横スクロール バーは出さず(`HScrollBarVisible` が false)、縦スクロール バーは常に出す |
+| 既定の見た目(`SDataGrid`) | フォントは `SDataGrid.StandardFont`(BIZ UDゴシック。PC に無ければ ＭＳ ゴシック。大きさは S 系の入力欄と同じ 10.5 pt。半角の文字が、全角のちょうど半分の幅になるフォント)。行の高さ 24、見出しの高さ 28(96 DPI 基準。表示倍率に合わせる)。背景は白、文字の色は S 系の入力欄と同じ。見出しと罫線の色は、テーブル コンボの一覧(`STablePopup`)と同じ。外枠は、入力欄の枠線と同じ色。指している行と見出しの色は、フォーカスの有無で変わる(1.3) |
+| 後始末 | グリッドが破棄されるときに、グリッドと入力用のコントロールに登録したイベントを外し、ツールチップ用のタイマーを破棄する。画面の側で呼ぶものは無い |
+
+FMKaiin の画面が、既定から変えている設定:
+
+| 画面 | 設定 | 理由 |
+| --- | --- | --- |
+| FormLogView2、FormMamisImport2_DlgConfirm と FormMamisImport2_DlgLog の明細の一覧 | `MarqueeStyle = SDataGridMarquee.None`(指している行を示さない) | 見るだけの一覧のため(元の画面と同じ) |
+| FormOutAtenaLabel2 | `HScrollBarVisible = true` | 列を広くして、収まらない分を横スクロールで見るため。横スクロール バーは、列が収まっていても出したままになる |
+| セルに入力欄を重ねる 4 画面 | `AppSGrid.SetInputMarquee(sgrid)` | 指しているセルを枠で囲むため(10.7.2) |
 
 ### 10.4 GGridDBCommon と変えた点
 
 | # | 内容 | 理由 |
 | ---: | --- | --- |
-| 1 | 見た目の設定を、`SGridDB` の中に入れた。`AppGridCommon.StyleSet` は、画面ごとに呼ぶ必要があった | 呼び忘れを防ぐため。新しいデザインの見た目を、1 か所で持つため |
-| 2 | 表示する文字列を作る関数は、列のプロパティで指定する。`GGridDBCommon` は「直前に登録した列」に設定するメソッドだった | 呼ぶ順番を入れ替えると別の列に設定される、という誤りを防ぐため |
+| 1 | 見た目と動きの既定を、グリッド(`SDataGrid`)が持つ。`AppGridCommon.StyleSet` は、画面ごとに呼ぶ必要があった | 呼び忘れを防ぐため。新しいデザインの見た目を、1 か所で持つため |
+| 2 | 表示する文字列を作る関数などは、列のプロパティで指定する。`GGridDBCommon` は「直前に登録した列」に設定するメソッドだった | 呼ぶ順番を入れ替えると別の列に設定される、という誤りを防ぐため |
 | 3 | その関数の引数から、グリッドのイベントの型(`UnboundColumnFetchEventArgs`)をなくし、行の番号を渡す | 画面のコードが使っていたのは、行の番号(`e.Row`)だけのため |
 | 4 | ピクセルで指定した列の幅、行の高さ、見出しの高さを、表示倍率に合わせる。`GGridDBCommon` と `StyleSet` は、ピクセルのまま使っていた | 表示倍率が高い PC で、文字に対して列や行が狭くなるのを防ぐため |
 | 5 | セルの文字の縦位置を、中央にした。`GGridDBCommon` の既定は下寄せ | 行の高さを広げたので、下寄せでは文字が下に寄って見えるため |
@@ -1552,9 +1655,13 @@ sgrid.EndAdd(dvTanto);
 | 7 | 引数の誤り(グリッドやフォームが null、`EndAdd` の後の `Add`、`EndAdd` を 2 回)は、例外にする。`GGridDBCommon` は、フォームに null を渡すと、別の場所で例外になっていた | 画面を作っている段階で気づけるようにするため |
 | 8 | グリッドが破棄されるときに、イベントの登録を外す。`GGridDBCommon` は、`Dispose()` を呼ばないと外れず、どの画面も呼んでいなかった | 登録が残り続けるのを防ぐため |
 | 9 | 見出しをクリックしても、並べ替えない。`GGridDBCommon` には並べ替えの仕組みがあったが、`HeadClick` イベントを受け取る画面が無く、どの画面でも働いていなかった | 使われていないため(10.5) |
-| 10 | 行ごとの見た目は、指している行には適用しない | 選択の色(RoyalBlue)の上に、行ごとの文字の色(Firebrick など)を重ねると、読めなくなるため |
+| 10 | 指している行では、行ごとの見た目の文字の色と背景の色は使われず、指している行の色になる。見た目を重ねる順番は `C1TrueDBGrid` と同じにしてあるので、この点は `GGridDBCommon` と変わらない。変わったのは、指している行の色(濃い色に白い文字から、薄い青にふつうの文字の色へ。1.3) | 重ねる順番を、グリッドの 1 か所で決めるため。指している行の上でも色を見せたいものは、セルごとの見た目(`CellStyle`)で付ける |
 | 11 | 列の項目名を空にすると、例外にする(データに無い列も、名前を付けて登録する)。元の会員の入力画面は、項目名を空にした `GGridDBUnbound` を使っていた | 登録の誤りに、画面を作っている段階で気づけるようにするため |
 | 12 | 表示するデータを差し替えるメソッド `SetView` がある | 条件を変えて読み直す画面(引落データの一覧など)で、列を作り直さずにデータだけを替えるため |
+| 13 | 残りの幅を使う列は、表示するほかの列をすべて除いた幅を使う。`GGridDBCommon` は、その列より左の列だけを除くので、右に列があると、その列がグリッドの外に出る | 「残りの幅を使う」は、列の全体をグリッドの幅に収めるための指定のため。途中の列を伸び縮みさせる画面でも使える |
+| 14 | グリッドの既定のフォントを、半角の文字が全角の半分の幅になるフォント(BIZ UDゴシック)にした。数値・金額の列は、どの数字も同じ幅のフォントで描く | 置き換える前のグリッドは ＭＳ ゴシックで、数字やコードが半角の幅で並んでいた。S 系の入力欄のフォント(BIZ UDPゴシック)は、文字ごとに幅が違うため |
+| 15 | グリッドを結び付けたとき、`DBView` の現在の行を指す。`C1TrueDBGrid` は、グリッドだけが先頭の行を指して、`DBView` の現在の行と食い違うことがあった | グリッドの行とデータの行を、食い違わせないため。結び付けた後で先頭の行を指したいときは、画面の側で `grid.Row = 0` にする |
+| 16 | 列の作り直しは、`ClearColumns()` で行う。`GGridDBCommon` は、作り直すたびに `new` し直していた | 同じデータで作り直したときに、指している行とスクロールの位置を変えないため |
 
 ### 10.5 入れていないもの
 
@@ -1562,29 +1669,39 @@ sgrid.EndAdd(dvTanto);
 
 | GGridDB の機能 | 使っている画面 |
 | --- | --- |
-| セルの中で入力する機能のうち、入力の開始・終了の通知(`InputEnter`・`InputLeave`・`InputDisabled`)、Enter で下の行へ移る設定(`EnterFocusMoveDown`)、セルに重ねないコントロールへ移す指定(`SetFocusControl`) | 使っている画面は無い |
-| 列を書き換えられないようにする指定(`SetLocked`)、後から文字の位置を変える指定(`SetCellDisp`) | FormLogView、FormMasterKaihi など。S 系の画面では、`SetLocked` は要らない(グリッドそのものでセルを書き換えられない設定にしてある。10.7.1)。文字の位置は、列を作るときの引数で決める |
-| 分割(スプリット)が 2 つ以上あるグリッド | 使っている画面は無い(どの画面も、分割は 1 つ) |
-| 見出しのクリックでの並べ替え、チェック ボックスの列、年・年月・月日の列、列ごとの色・フォント、ボタンの列、複数行の選択、1 件を複数行で表示する機能 | 使っている画面は無い |
+| セルの中で入力する機能のうち、入力の終了の通知(`InputLeave`・`InputDisabled`)、Enter で下の行へ移る設定(`EnterFocusMoveDown`)、セルに重ねないコントロールへ移す指定(`SetFocusControl`) | 使っている画面は無い。入力を始める直前の通知(`InputStarting`)はある(10.7.2) |
+| 列を書き換えられないようにする指定(`SetLocked`)、後から文字の位置を変える指定(`SetCellDisp`) | 元の FormLogView、FormMasterKaihi など。`SetLocked` は要らない(グリッドには、セルを書き換える機能が無い)。文字の位置は、列を作るときの引数で決める |
+| 分割(スプリット)が 2 つ以上あるグリッド | FMKaiin には無い。左の列を固定して残りを横にスクロールする使い方は、`SDataGrid` の `FrozenColumns` でできる(NAS の収入内訳の画面のためのもの。手順書の 11.3) |
+| 見出しのクリックでの並べ替え、チェック ボックスの列、年・年月・月日の列、ボタンの列、複数行の選択 | 使っている画面は無い |
 
 ### 10.6 未確認の点
 
+この章は、2026-12-15 に、いまのコード(comset の `SGridDB`・`SDataGrid` と、FMKaiin の `UpdateForm/` の画面)を読んで書き直した。書き直すときに、画面を動かして確かめてはいない。
+
 | # | 内容 |
 | ---: | --- |
-| 1 | セルに収まらない文字列のツールチップ。グリッドが、実際のマウス カーソルの位置を見てイベントを起こすので、自動では確かめられなかった。長い氏名のセルにマウスを載せて、確かめる |
-| 2 | 実際のデータベースにつないだ表示(S画面仕様の 2.4) |
-| 3 | 表示倍率 100%・150% での見た目。確認したのは、開発 PC(120%)だけ |
-| 4 | Enter を押したときの、グリッドに備わっている動き(行が動くかどうか)。`GGridDBCommon` も一覧の画面では設定していないので、これまでと同じはず |
-| 5 | 数値・金額・日付の列と行ごとの見た目を、実際のデータで表示したとき(会員の一覧の退会者の赤い文字は、見本のデータで確かめた)。行ごとの見た目は、テストでは画面の外のグリッドに描かれないので、`DrawToBitmap` で描かせて確かめた |
-| 6 | `SetView` で差し替えた後の、実際の DB での表示(引落データの一覧) |
+| 1 | FMKaiin の画面を `SDataGrid` に移した後(2026-12-14)の、画面ごとの確認の記録が、`_doc/control/` に無い(S画面仕様のグリッドの記述は、2026-12-15 に `SDataGrid` に直した) |
+| 2 | (確認済み)FMKaiin の `Test/GridHarness.cs` を、2026-12-15 に、いまの `SGridDB` を確かめるように書き直し、72 件すべて通った(8.1)。`SDataGrid` を細かく確かめるチェックは、NAS の `NAS Test/DataGrid`(`GridDBChecks.cs` など)にある。2026-12-13 の時点で 492 件すべて通った、という記録が手順書の 7.9 にある(その後の変更の分は、手順書のそれぞれの節にある)。NAS のチェックは、この章を書き直すときには実行していない |
+| 3 | セルに収まらない文字列のツールチップを、実際のマウスで出したときの見た目と位置 |
+| 4 | 実際のデータベースにつないだ表示(S画面仕様の 2.4)。`SetView` で差し替えた後の表示(引落データの一覧)を含む |
+| 5 | 表示倍率 100%・150% での見た目。手順書の自動チェックの記録は、125% のもの |
+| 6 | 一覧の画面で Enter を押したときに、画面の側の処理(訂正の画面を開く、など)が、移す前と同じに働くか。グリッドは Enter では何もしないので、動きは画面の `FormFrame_KeyDown` で決まる |
+| 7 | 会員の一覧で、退会した会員の行を指したときに、Firebrick の文字が見えること。2026-12-15 に、行ごとの見た目からセルごとの見た目に変えた(10.2)。セルごとの見た目が指している行の上でも見えることは、`GridHarness` で確かめた。画面では見ていない |
 
 ### 10.7 セルの中で入力する機能
 
-グリッドのセルに、入力用のコントロール(テーブル コンボ、チェック ボックスなど)を重ねて入力する。`GGridDBCommon` の `SetFocusControlInGrid` などに当たる。コードは `SGridDBInput.cs`。最初に使った画面は、医療機関マスタの入力(S画面仕様の 6 章)の、標榜科目のグリッド。
+グリッドのセルに、入力用のコントロール(テーブル コンボ、チェック ボックス、数値の入力欄など)を重ねて入力する。`GGridDBCommon` の `SetFocusControlInGrid` などに当たる。コードは `SGridDBInput.cs`。最初に使った画面は、医療機関マスタの入力(S画面仕様の 6 章)の、標榜科目のグリッド。
 
-仕組みは、`GGridDBCommon` と同じ。列ごとに、入力に使うコントロールを 1 つ決めておく。コントロールは、ふだんは見えない位置に置いておき、入力を始めるときにフォーカスを移す。フォーカスが入った時点で、指している行のセルの位置と大きさに合わせて表示し、フォーカスが出た時点で、見えない位置へ戻す。
+仕組みは、`GGridDBCommon` と同じ。列ごとに、入力に使うコントロールを決めておく。コントロールは、ふだんは見えない位置に置いておき、入力を始めるときにフォーカスを移す。フォーカスが入った時点で、指している行のセルの位置と大きさに合わせて表示し、フォーカスが出た時点で、見えない位置へ戻す。入力用のコントロールは、グリッドの子ではなく、フォームに置いたコントロール。
 
-コントロールと行の値の受け渡しは、`SGridDB` では行わない。画面の側で、「グリッドが指している行」を返す関数を渡した `SControlDB` を用意して、入力用のコントロールを登録する(ふつうのコントロールと同じ)。フォーカスが出たときに、`SControlDB` が値を行へ書き戻す。指している行が変わったときの読み込み(`FetchAll`)は、画面の側で行う(`DBView` の `RowFetchDemand` イベント。元の画面と同じ)。
+1 つのコントロールを、複数の列の入力用に指定してよい(同じ種類の項目が並ぶ列で、入力欄を使い回す)。その場合、コントロールがどの列のものかは、グリッドが指している列で決まる。列を移るときは、必ず先にフォーカスをグリッドへ戻すので、コントロールの値は、移る前の列に書き戻される。FMKaiin の画面は、この使い方をしていない。
+
+コントロールと行の値の受け渡しは、`SGridDB` では行わない。`SControlDB` が受け持つ。組み方は 2 つある。
+
+| 組み方 | 内容 |
+| --- | --- |
+| 行を返す関数を渡す(`new SControlDB(form, getDataRow)`) | FMKaiin の画面は、すべてこの形。画面の側で、「グリッドが指している行」を返す関数を渡した `SControlDB` を用意して、入力用のコントロールを登録する(ふつうのコントロールと同じ)。フォーカスが出たときに、`SControlDB` が値を行へ書き戻す。指している行が変わったときの読み込み(`FetchAll`)は、画面の側で行う(`DBView` の `RowFetchDemand` イベント。元の画面と同じ) |
+| グリッドを渡す(`new SControlDB(form, sgrid)`) | 行は、グリッドの指している行になる。指している行が変わったときの読み込み、行ごとの入力の可否(`RowEditable` の結果を `SetInputEnabled` へ渡す)、Delete・BackSpace で空にした項目の読み直しを、`SControlDB` が行う。1 つの入力欄を複数の列で使い回す画面にも対応する。説明は、comset の `SControlDB.cs` の先頭にある |
 
 #### 10.7.1 対応
 
@@ -1593,28 +1710,37 @@ sgrid.EndAdd(dvTanto);
 | `gcom.SetFocusControlInGrid(コントロール)`(直前に登録した列に設定) | 列の `InputControl` プロパティ |
 | `gcom.SetTabIndex(n)`(同上) | 列の `InputTabIndex` プロパティ。指定しなければ、左の列から順 |
 | `gcom.SetCellDisp(位置)`(同上) | 列を作るときの引数(10.2) |
-| `gcom.SetLocked(true)` | 要らない(グリッドそのものでは、セルを書き換えられない設定にしてある) |
+| `gcom.SetLocked(true)` | 要らない(グリッドには、セルを書き換える機能が無い) |
 | `gcom.SelectInput()` | 同じ |
 | `gcom.SelectNextControl(forward)` | `SelectNextInput(forward)` |
+| `gcom.SelectAndMoveY` の後に `SelectInput` | `MoveInputRow(up)`(上・下の行へ移って、同じ列で入力を続ける) |
+| (なし) | `MoveInputLine(up)`(1 件を複数の段で表示するグリッドで、1 段上・下へ移って入力を続ける) |
 | `gcom.CheckFocusControl(コントロール)` | `IsInputControl(コントロール)` |
 | `gcom.Select()` | 同じ |
 | (なし) | `IsInputActive`(セルで入力している最中か) |
+| 入力用のコントロールの `Enabled` と `ShortCutLocked` を、行ごとに切り替える | `SetInputEnabled(bool)`(指している行で入力できるか)と、列の `InputEnabled`(その列で入力できるか)。入力用のコントロールの `Enabled` を切り替える書き方でも働く(10.7.2) |
+| 列の `ShortCutLocked` | 列の `ClearByDeleteKey`(Delete・BackSpace で、その列の項目を空にするか) |
+| (なし) | `InputStarting` イベント(入力を始める直前)、`FillCurrentCellOnlyIfInputAllowed`(指しているセルの枠の中を、入力できるセルだけ塗るか) |
 | `uc.ComboBox` を `GControlDBCombo` に登録 | `STableComboBox` そのものを `SControlDBCombo` に登録 |
 
 使い方(医療機関マスタの入力の、標榜科目のグリッド):
 
 ```csharp
 sgrid_shinryo = new SGridDB(grid_Sinryo, this);
+AppSGrid.SetInputMarquee(sgrid_shinryo);   // 入力できる一覧なので、指しているセルを枠で囲む
+
 sgrid_shinryo.Add(new SGridDBText(t_iryokikan_shinryoka.FID_Shinryoka, "名称", 220, SGridDBCellDisp.Left)
 {
     UnboundFetch = ubShinryokaName,
     InputControl = iHyoboKamoku,          // STableComboBox
+    ClearByDeleteKey = false,             // グリッドの上の Delete・BackSpace で、項目を空にしない
     InputTabIndex = 1,
 });
 sgrid_shinryo.Add(new SGridDBText(t_iryokikan_shinryoka.FChk_Shinryoka, "診療科目", 0.0f, SGridDBCellDisp.Center)
 {
     UnboundFetch = ubShinryokaCheckbox,
-    InputControl = iShinryoKamokuChk,     // CheckBox
+    InputControl = iShinryoKamokuChk,     // チェック ボックス
+    ClearByDeleteKey = false,
     InputTabIndex = 2,
 });
 sgrid_shinryo.EndAdd(dvIryokikanShinryo);
@@ -1626,53 +1752,97 @@ sctl_shinryo.Add(new SControlDBCheckBox(t_iryokikan_shinryoka.FChk_Shinryoka, iS
 sctl_shinryo.EndAdd(AppSControlRule.Rule);
 ```
 
-`FormFrame` を継承する画面は、フォームが Enter を先に受け取って、次の項目へ移る。グリッドと入力用のコントロールでの Enter は、画面の `FormFrame_KeyDown` で、先に処理する(元の画面と同じ書き方)。S 系では、一覧を開いている間の Enter をコントロールに任せる判定(`CheckEnabledFormKeyPreview`。S画面仕様の 1.3)を足す。
+FMKaiin の 4 画面は、どの列にも `ClearByDeleteKey = false` を指定している(グリッドの上の Delete・BackSpace で項目を空にしない。移す前の画面と同じ動きにするため)。
+
+`FormFrame2` を継承する画面は、フォームが Enter を先に受け取って、次の項目へ移る。グリッドと入力用のコントロールでの Enter は、画面の `FormFrame_KeyDown` で、先に処理する。書き方は 2 つある。
+
+1 つ目は、画面の `FormFrame_KeyDown` に直接書く形(引落データの入力 FormHikiotoshi2_DlgEntry、会費調整 FormKaiin2_DlgChosei)。一覧を開いている間の Enter・Esc をコントロールに任せる判定(`CheckEnabledFormKeyPreview`。S画面仕様の 1.3)を入れる。
 
 ```csharp
 protected override void FormFrame_KeyDown(object sender, KeyEventArgs e)
 {
-    switch (e.KeyCode)
+    if (sgrid != null)
     {
-        case Keys.Enter:
-            if (this.ActiveControl == grid_Sinryo)
-            {
-                sgrid_shinryo.SelectInput();          // 指しているセルで、入力を始める
-                return;
-            }
-            else if (sgrid_shinryo.IsInputControl(this.ActiveControl))
-            {
-                // 一覧を開いている間の Enter は、コントロールが使う(指している行の確定)
-                if (base.CheckEnabledFormKeyPreview(e.KeyCode) == true)
+        switch (e.KeyCode)
+        {
+            case Keys.Enter:
+                if (this.ActiveControl == grid)
                 {
+                    sgrid.SelectInput();          // 指しているセルで、入力を始める
                     return;
                 }
-                sgrid_shinryo.SelectNextInput(!e.Shift);   // 次の入力欄へ
-                return;
-            }
-            break;
+                if (sgrid.IsInputControl(this.ActiveControl))
+                {
+                    // 一覧を開いている間の Enter は、コントロールが使う(指している行の確定)
+                    if (base.CheckEnabledFormKeyPreview(e.KeyCode) == true)
+                    {
+                        return;
+                    }
+                    sgrid.SelectNextInput(!e.Shift);   // 次の入力欄へ。端まで来たら、グリッドへ戻る
+                    return;
+                }
+                break;
+
+            case Keys.Escape:
+                if (sgrid.IsInputControl(this.ActiveControl))
+                {
+                    // 一覧を開いている間の Esc は、コントロールが使う(一覧を閉じる)
+                    if (base.CheckEnabledFormKeyPreview(e.KeyCode) == true)
+                    {
+                        return;
+                    }
+                    sgrid.Select();               // 入力をやめて、グリッドへ戻る
+                    return;
+                }
+                break;
+        }
     }
     base.FormFrame_KeyDown(sender, e);
 }
+```
+
+2 つ目は、移る順番の表(`AppSFocusOrder`)に、入力欄と一覧をまとめて登録する形(医療機関マスタの入力 FormMasterIryoKikan2_DlgEntry、会員の入力 FormKaiin2_DlgEntry)。一覧は、行の中で最初と最後に入力する列の番号を付けて登録する。Enter では、セルの入力欄を順に移り、端まで来たら一覧の外の次の入力欄へ移る。
+
+```csharp
+AppSFocusOrder order = new AppSFocusOrder(this);
+order.Add(iCode, iShisetsuName, …);        // 入力欄を、移る順に
+order.AddGrid(sgrid_shinryo, 0, 1);         // 標榜科目の一覧(名称・診療科目)
+focusOrder = order;
+
+// FormFrame_KeyDown の中(一覧を開いている間でなければ)
+case Keys.Enter:
+    if (e.Control == false && focusOrder.Move(!e.Shift, true) == true)   // true: グリッドの上なら、入力を始める
+    {
+        e.Handled = true;
+        return;
+    }
+    break;
 ```
 
 #### 10.7.2 動作
 
 | 場面 | 動作 |
 | --- | --- |
-| `EndAdd` | 入力用のコントロールを、見えない位置(親の左上の外)へ移して、Tab での移動先から外す。グリッドは、Tab でセルの間を移り、Enter では何もしない設定にする。入力用のコントロールを持つ列が 1 つも無ければ、何も変えない |
-| 入力を始める | `SelectInput()`、グリッドで Enter、グリッドで文字を入力、セルのダブルクリック。指しているセルの列の入力用のコントロールを、セルに重ねて表示して、フォーカスを移す |
-| 表示する位置 | セルの位置と大きさ(右と下の罫線の 1 ピクセルを除く)。コントロールの親は、グリッドと違っていてもよい(画面上の位置で合わせる) |
-| 入力を始めない場合 | 行が無い、その列に入力用のコントロールが無い、コントロールが無効(`Enabled = false`)。グリッドにフォーカスを置くだけ |
-| 指している行が見えていない | 行が見える位置までスクロールしてから、入力を始める |
-| グリッドで文字を入力して始めた | その文字を、入力用のコントロールへ渡す(キーボードから入力したのと同じ経路。テーブル コンボなら、一覧の絞り込みが始まる)。チェック ボックスは、Space でオン・オフを切り替える(ほかの文字では、フォーカスが移るだけ)。Ctrl・Alt との組み合わせは、対象外 |
-| 次の入力欄へ移る(`SelectNextInput(true)`) | `InputTabIndex` の小さい順(同じ値なら左から)で、次の入力欄へ移る。行の最後の入力欄からは、次の行の最初の入力欄へ移る。無効のコントロールと、表示していない列は飛ばす。前へ移る(`false`)は、その逆 |
-| 移る先が無い | 最後の行の最後の入力欄から次へ、最初の行の最初の入力欄から前へ移ろうとすると、false を返す。入力を終えて、フォーカスはグリッドにある |
+| `EndAdd` | 入力用のコントロールを、見えない位置(親の左上の外)へ移して、Tab での移動先から外す(`TabStop = false`)。グリッドは、Tab でセルの間を移る設定(`TabNavigatesCells`)にして、IME を止める(`ImeMode.Disable`)。入力用のコントロールを持つ列が 1 つも無ければ、何も変えない。フォームに置いていないコントロールを指定していると、例外 |
+| 入力を始める | `SelectInput()`、グリッドで Enter、グリッドで文字を入力、セルのダブルクリック(左ボタン)。指しているセルの列の入力用のコントロールを、セルに重ねて表示して、フォーカスを移す。始める直前に、`InputStarting` イベントが発生する(入力の可否の判定は、その後) |
+| 入力できる条件 | 次の 3 つが、すべて true のとき: グリッド全体(`SetInputEnabled`。既定 true。行ごとの切り替えに使う)、列(`InputEnabled`。既定 true)、入力用のコントロールの `Enabled`。入力の開始、次の入力欄へ移る先、Delete・BackSpace の 3 つの場面を、同じ条件で決める |
+| 入力を始めない場合 | 行が無い、その列に入力用のコントロールが無い、上の条件で入力できない。グリッドにフォーカスを置くだけ |
+| 表示する位置 | セルの位置と大きさ(右と下の罫線の 1 ピクセルを除く)。コントロールの親は、グリッドと違っていてもよい(画面上の位置で合わせる)。横にスクロールして一部が隠れているセルでは、見えている部分だけに重ねる |
+| フォント | 入力を始めるときに、入力用のコントロールのフォントを、重ねるセルのフォント(列のフォント。無ければ、桁をそろえる列ではそのフォント、ほかはグリッドのフォント)に合わせる。同じ内容のフォントなら、何もしない |
+| 指している行・列が見えていない | 見える位置までスクロールしてから、入力を始める。下端で一部だけ見えている行は、見えていない行と同じに扱う(入力欄が、グリッドの下にはみ出さないように) |
+| グリッドで文字を入力して始めた | 入力用のコントロールの IME が開いていれば、文字は渡さずに、押されたキーをもう一度 Windows へ送る(変換が、入力欄の中で始まる)。IME が開いていなければ(数値・日付の入力欄など)、その文字を、キーボードから入力したのと同じ経路(WM_CHAR)で渡す(テーブル コンボなら、一覧の絞り込みが始まる)。チェック ボックスは、Space でオン・オフを切り替える(ほかの文字では、フォーカスが移るだけ)。Ctrl・Alt との組み合わせは、対象外 |
+| 次の入力欄へ移る(`SelectNextInput(true)`) | `InputTabIndex` の小さい順(同じ値なら左から)で、次の入力欄へ移る。行の最後の入力欄からは、次の行の最初の入力欄へ移る。入力できない列と、表示していない列は飛ばす。前へ移る(`false`)は、その逆。入力欄の無い列を指しているときは、その行の最初(前へ移るときは最後)の入力欄へ移る |
+| 移る先が無い | 最後の行の最後の入力欄から次へ、最初の行の最初の入力欄から前へ移ろうとしたとき、移った先の行に入力できる列が無いときは、false を返す。入力を終えて、フォーカスはグリッドにある(行は、移っていることがある) |
 | 移る前の書き戻し | 移る前に、いったんフォーカスをグリッドへ移す。これで、いまの入力欄の内容が行へ書き戻されてから(`SControlDB`)、行が移る |
 | 移った先の行が端にある | 見えている範囲のいちばん上・いちばん下の行へ移ったときは、その行が上下の中央あたりに来るようにスクロールする |
-| 入力用のコントロールでの Tab | 次の入力欄へ移る(Shift+Tab は前へ)。Enter(画面の側の処理)と同じ動き |
-| チェック ボックスなど、入力欄でないコントロールでの矢印キー | 何もしない |
-| 入力を終える | フォーカスがほかのコントロールへ移った、`Select()` を呼んだ(グリッドにフォーカスを移す。入力中だった列を、指している列にする)、グリッドの大きさ・位置が変わった、グリッドをスクロールした |
-| 指しているセルの表示 | 指している行の全体を色で示すだけで、どの列を指しているかは表示しない(一覧の画面と同じ見た目。`GGridDBCommon` を使う画面でも同じ) |
+| 上・下の行へ移って入力を続ける(`MoveInputRow`) | いまの入力欄の内容を書き戻させてから、上・下の行へ移り、同じ列で入力を始める。いちばん上・下の行では移れず、同じ行で入力を続ける。入力欄の検証でフォーカスを移せなかったときは、行を移らない。FMKaiin の画面は、使っていない |
+| 入力用のコントロールでの Tab | 次の入力欄へ移る(Shift+Tab は前へ)。`SelectNextInput` と同じ動き |
+| チェック ボックスなど、入力欄でないコントロールでの矢印キー | フォームのフォーカスの移動には使わせない |
+| 入力を終える | フォーカスがほかのコントロールへ移った、`Select()` を呼んだ(グリッドにフォーカスを移す。入力中だった列を、指している列にする)、グリッドの大きさ・位置が変わった、グリッドを縦・横にスクロールした、入力中に `SetInputEnabled(false)` にした・その列の `InputEnabled` を false にした、`SetView`・`ClearColumns` を呼んだ |
+| グリッドでの Delete・BackSpace | 指しているセルの項目を空(`DBNull`)にして、`CellCleared` イベントを発生させる。空にするのは、入力できる条件を満たし、列の `ClearByDeleteKey` が true のとき(既定は、入力用のコントロールを持つ列で true)。計算で作る列(`SGridDBUnbound`)、一覧から選ぶコントロール(`ListControl`。コンボ ボックスなど)を入力用に指定した列、項目がデータに無い列は、空にしない。Shift・Ctrl・Alt を押しているときは、何もしない。もともと空の項目でも、イベントは発生する |
+| 指しているセルの表示(既定) | 指している行の全体を色で示すだけで、どの列を指しているかは表示しない(一覧の画面と同じ見た目) |
+| 指しているセルの表示(`AppSGrid.SetInputMarquee`) | FMKaiin の、セルに入力欄を重ねる画面は、これを呼ぶ。指している行を色で示して、指しているセルを枠(濃い青 (33, 99, 156))で囲む(`MarqueeStyle = SDataGridMarquee.RowAndCell`)。枠の中を白くするのは、入力を始められるセルだけ(`FillCurrentCellOnlyIfInputAllowed = true`)。入力できないセルでは、枠だけを描く。入力用のコントロールの `Enabled` を変えただけでは描き直さないので、そのときは `Refresh()` を呼ぶ |
+| 入力中の、グリッドの見た目 | 入力用のコントロールにフォーカスがある間も、グリッドは「フォーカスがある」見た目(見出しの色、指している行の背景と左端の線。1.3)で描く。入力の開始と終了を、`SGridDB` がグリッドへ知らせている |
 
 #### 10.7.3 GGridDBCommon と変えた点
 
@@ -1680,26 +1850,62 @@ protected override void FormFrame_KeyDown(object sender, KeyEventArgs e)
 | ---: | --- | --- |
 | 1 | 入力用のコントロールと、移る順番は、列のプロパティで指定する | 10.4 の 2 と同じ |
 | 2 | 入力用のコントロールで Tab を押すと、次の入力欄へ移る。`GGridDBCommon` は、Tab を効かなくしていた(押しても何も起きない) | 見えない位置に置いたコントロールなので、フォームの Tab の順番で移らせるわけにはいかないが、何も起きないよりは、Enter と同じ動きのほうが分かりやすいため |
-| 3 | チェック ボックスなどでの矢印キーを、効かなくした。標準の動きでは、フォームの中の別のコントロールへフォーカスが移る | 入力中のセルから、脈絡のないところへフォーカスが飛ぶのを防ぐため |
-| 4 | グリッドで入力した文字は、メッセージ(WM_CHAR)で入力用のコントロールへ渡す。`GGridDBCommon` は、キー入力を送り直す仕組み(SendKeys)と、コントロールの種類(GcNumber・GcTextBox)ごとの処理を使い分けていた | コントロールの種類ごとの分岐を持たないため。入力できる文字の選別は、受け取ったコントロールが行う |
-| 5 | 入力を始めた直後に、続きの文字がグリッドへ届いた場合も、入力用のコントロールへ渡す。`GGridDBCommon` は、捨てていた | IME で確定した文字列は、1 文字ずつ続けて届く。2 文字目以降が、フォーカスが移る前のグリッドに届いた場合に備えたもの(実機の IME では未確認。10.7.4) |
-| 6 | 見えない位置へ移すとき、コントロールの大きさは変えない。`GGridDBCommon` は、8 × 8 に縮めて (0, -20) に置いていた | S 系の入力欄は、高さを縮められない場合があり、(0, -20) では下端が見えてしまうため |
-| 7 | 入力用のコントロールのフォントを、書き換えない。`GGridDBCommon` は、入力を始めるたびに、グリッドのフォントを設定していた | グリッドも S 系のコントロールも、同じ既定のフォント(`SControlStyle`)を使っているため |
+| 3 | チェック ボックスなどでの矢印キーを、フォームのフォーカスの移動に使わせない。標準の動きでは、フォームの中の別のコントロールへフォーカスが移る | 入力中のセルから、脈絡のないところへフォーカスが飛ぶのを防ぐため |
+| 4 | グリッドで入力した文字の渡し方。IME が開いている入力欄へは、押されたキーそのものを送り直す(`SendInput`)。開いていない入力欄へは、メッセージ(WM_CHAR)で文字を渡す。`GGridDBCommon` は、文字を送り直す仕組み(SendKeys)と、コントロールの種類(GcNumber・GcTextBox)ごとの処理を使い分けていた | コントロールの種類ごとの分岐を持たないため。入力できる文字の選別は、受け取ったコントロールが行う。キーそのものを送るので、かな入力でも同じキーが届く。グリッドの IME を止めて、変換を入力欄の中で始める方式は、`GGridDBCommon` と同じ |
+| 5 | 入力を始めた直後に、続きの文字がグリッドへ届いた場合も、入力用のコントロールへ渡す。`GGridDBCommon` は、捨てていた | 2 文字目以降が、フォーカスが移る前のグリッドに届いた場合に備えたもの |
+| 6 | 見えない位置へ移すとき、コントロールの大きさは変えない(親の左上の外へ、コントロールの幅・高さと 32 ピクセルの分だけ離して置く)。`GGridDBCommon` は、8 × 8 に縮めて (0, -20) に置いていた | S 系の入力欄は、高さを縮められない場合があり、(0, -20) では下端が見えてしまうため |
+| 7 | 入力用のコントロールのフォントを、重ねるセルのフォントに合わせる。`GGridDBCommon` は、入力を始めるたびに、グリッドのフォントを設定していた | セルは、列ごとのフォントや、桁をそろえる列のフォントで描くことがある。入力欄が別のフォントのままだと、入力を始めたときに数字の幅が変わって見えるため |
 | 8 | 移る順番(`InputTabIndex`)が同じ値の列は、左から順に移る。`GGridDBCommon` は、同じ値の列へは移れなかった | 順番を指定しなくても、左から順に移れるようにするため |
 | 9 | 入力中かどうかを、入力用のコントロールにフォーカスがあるかどうかで判定する。`GGridDBCommon` は、入力を始めたときに立てる目印で持っていて、ほかのコントロールへフォーカスが移っても、次にグリッドへフォーカスが入るまで立ったままだった | 実際の状態と食い違わないようにするため |
 | 10 | 指している行が見えていないときは、スクロールしてから入力を始める。`GGridDBCommon` は、エラー ログを出して、グリッドへフォーカスを戻していた | 入力を始められるようにするため |
-| 11 | 同じコントロールを 2 つの列に指定した場合と、フォームに置いていないコントロールを指定した場合は、`EndAdd` で例外にする | 10.4 の 7 と同じ |
+| 11 | フォームに置いていないコントロールを入力用に指定した場合は、`EndAdd` で例外にする。1 つのコントロールを複数の列に指定するのは、誤りではない(10.7) | 10.4 の 7 と同じ |
+| 12 | 入力できるかを、グリッド全体・列・入力用のコントロールの `Enabled` の 3 つで決める。`GGridDBCommon` は、入力用のコントロールの `Enabled` だけで決めていた | 入力用のコントロールは見えない位置にあるので、無効の見た目にする意味が無い。1 つの入力欄を複数の列で使い回す画面では、コントロールの `Enabled` で列を区別できない。`Enabled` を切り替える書き方のままでも働く |
+| 13 | Delete・BackSpace で項目を空にするのは、入力できる条件を満たす列だけ。Shift・Ctrl・Alt を押しているときは、空にしない。`GGridDBCommon` は、入力用のコントロールの `Enabled` を見ずに、列の `ShortCutLocked` だけで決めていて、Shift などを押していても空にした | 入力できない列は、空にもできないようにそろえるため。画面が Ctrl+Delete などを、別の操作に使えるようにするため |
+| 14 | 入力できる一覧では、指しているセルを枠で囲める(`AppSGrid.SetInputMarquee`)。`GGridDBCommon` を使う画面は、行の全体を色で示すだけだった | どのセルで入力が始まるかを、分かりやすくするため |
 
 #### 10.7.4 未確認の点
 
+10.6 に書いたとおり、書き直すときに、画面を動かして確かめてはいない。下は、手順書に記録がある分を除いて、確認の記録が無いもの。
+
 | # | 内容 |
 | ---: | --- |
-| 1 | セルのダブルクリックで入力を始める動き。グリッドが、マウスの左ボタンでは実際のマウス カーソルの位置を見るので、自動では確かめられなかった |
-| 2 | 実機の IME での入力(グリッドにフォーカスがある状態で、ひらがなを入力して確定したときに、文字が入力用のコントロールへ渡るか) |
-| 3 | 実際のキーボードでの Tab・Shift+Tab と、チェック ボックスでの矢印キー。テストでは、キーのメッセージをコントロールへ直接送っているので、その手前の判定(フォームがキーを先に処理するかどうか)は通っていない |
-| 4 | 数値・日付の入力欄(`SNumberBox`・`SDateBox`)と、ふつうの入力欄(`STextBox`)を、セルに重ねる使い方。この使い方をしているのは、引落データの入力(FormHikiotoshi2_DlgEntry。金額・メモ)と会費調整(FormKaiin2_DlgChosei。年月・金額・メモなど)。実際の DB では確かめていない。医療機関マスタの入力で確かめたのは、テーブル コンボとチェック ボックス(テストでは、標準の `TextBox` と `CheckBox`)。数値の入力欄は、グリッドで「-」や「.」から入力を始めたときの動きを、使う画面を移すときに確かめること(`GGridDBCommon` には、GcNumber 用の特別な処理があった) |
+| 1 | FMKaiin の画面で、セルのダブルクリックで入力を始める動き。手順書の 7.8 には、確認用の画面(`FormDemoDB`)で、メッセージを送って確かめた記録がある |
+| 2 | 実機の IME での入力。手順書の 7.8 には、確認用の画面で、実際のキー(MS-IME、ローマ字入力)を送って確かめた記録がある。人の手での速い入力、かな入力、ATOK など MS-IME 以外の IME は、確かめていないとある |
+| 3 | 実際のキーボードでの Tab・Shift+Tab と、チェック ボックスでの矢印キー。フォームがキーを先に処理する判定(`FormFrame2`・`AppSFocusOrder`)を通した動き |
+| 4 | 数値・日付の入力欄(`SNumberBox`・`SDateBox`)と、ふつうの入力欄(`STextBox`)を、セルに重ねる使い方を、FMKaiin の画面で動かしたとき。この使い方をしているのは、引落データの入力(FormHikiotoshi2_DlgEntry。金額・備考)と会費調整(FormKaiin2_DlgChosei。年月・金額・備考など)。数値の入力欄は、グリッドで「-」や「.」から入力を始めたときの動きを確かめること(`GGridDBCommon` には、GcNumber 用の特別な処理があった) |
 | 5 | マウスのホイールなどでグリッドをスクロールしたときに、入力を終える動き |
-| 6 | 表示倍率 100%・150% での、入力用のコントロールとセルの重なり方。確認したのは、開発 PC(120%)だけ |
+| 6 | 表示倍率 100%・150% での、入力用のコントロールとセルの重なり方 |
+| 7 | 入力を始めたときに、入力欄のフォントがセルのフォント(BIZ UDゴシック)に替わることの、FMKaiin の画面での見え方 |
+| 8 | Shift・Ctrl・Alt を押しながらの Delete・BackSpace(手順書の 7.9 に、自動チェックでは確かめていないとある)。FMKaiin の 4 画面は、どの列も `ClearByDeleteKey = false` なので、Delete・BackSpace では空にならない |
+
+### 10.8 はじめの版(XGridDB)と変えた点
+
+はじめの版(`C1TrueDBGrid` 向け。2026-12-14 に `XGridDB` に改名)と、いまの `SGridDB` の違い。作ったときの経過と理由は、手順書の 7.8・7.9 にある(手順書は、作っている間の名前 `SDataGridDB` で書いている所がある)。
+
+| 項目 | はじめの版(XGridDB) | いまの SGridDB |
+| --- | --- | --- |
+| グリッド | `C1TrueDBGrid`。.resx への埋め込みと、ライセンスの情報が要る | `SDataGrid`。どちらも要らない |
+| 既定の見た目と動き | `SGridStyle`(いまの `XGridStyle`)が、`SGridDB` を作るときに設定していた | `SDataGrid` の既定値 |
+| 既定のフォント | S 系の入力欄と同じ(BIZ UDPゴシック) | `SDataGrid.StandardFont`(BIZ UDゴシック) |
+| 指している行の色 | 選択の色(RoyalBlue)に白い文字 | 薄い青 (221, 238, 255) に、ふつうの文字の色。上下の端と左端に線。フォーカスの有無で変わる(1.3) |
+| 残りの幅を使う列 | その列より左の列だけを除いた幅。いちばん右の列に指定する | 表示するほかの列をすべて除いた幅。どの位置の列にも指定でき、2 つ以上なら等しく分ける |
+| 列の幅の基準 | グリッドの幅から、縦スクロール バーを除いた幅 | そこから、さらに外枠を除いた幅(`SDataGrid.ColumnAreaWidth`) |
+| 行ごとの見た目(`RowStyle`) | 関数の型は `(int row, C1 の Style)`。指している行については、関数を呼ばない。`EndAdd` の前に設定する | 関数の型は `(int row, SDataGridStyle)`。指している行についても呼び、色は、グリッドが指している行の色を上に重ねる。`EndAdd` の後でも設定できる |
+| セルごとの見た目、列ごとのフォント・文字の色 | 無い | 列の `CellStyle`・`Font`・`ForeColor` |
+| 数値・金額の列 | グリッドのフォントで描く | どの数字も同じ幅のフォントで描く(`FixedPitch`) |
+| 列の作り直し、描き直し、指している列 | 無い | `ClearColumns()`、`Refresh()`、`SelectedColumn` |
+| ツールチップを出すきっかけ | C1 の `FetchCellTips` | `SDataGrid.HoverCellChanged` を受けて、0.3 秒待ってから出す |
+| キー操作 | C1 に備わっている動き。入力用のコントロールを持つ列があるときは、Enter で何もしない設定にしていた | `SDataGrid` に備わっている動き(C1 を測って合わせたもの。手順書の 7.7)。Enter では、いつも何もしない |
+| グリッドの IME | 変えない | 入力用のコントロールを持つ列があれば、止める。打ったキーを、入力欄へ送り直す(10.7.2) |
+| 入力用のコントロールのフォント | 書き換えない | 重ねるセルのフォントに合わせる |
+| 1 つのコントロールを複数の列に指定 | `EndAdd` で例外 | 指定してよい |
+| 入力の可否 | 入力用のコントロールの `Enabled` | グリッド全体(`SetInputEnabled`)・列(`InputEnabled`)・コントロールの `Enabled` の 3 つ |
+| Delete・BackSpace で項目を空にする | 無い | ある(`ClearByDeleteKey`・`CellCleared`) |
+| 行を移って入力を続ける、入力を始める直前の通知 | 無い | `MoveInputRow`・`MoveInputLine`、`InputStarting` |
+| スクロールで入力を終える | C1 の `Scroll` イベント | `SDataGrid` の `FirstRowChange`(縦)・`LeftOffsetChange`(横) |
+| 下端で一部だけ見えている行での入力 | 入力欄を重ねる | 全体が見える位置までスクロールしてから重ねる |
+| 指しているセルの表示 | 行の全体を色で示すだけ | 枠で囲める(`AppSGrid.SetInputMarquee`。10.7.2) |
+| `SControlDB` との組み方 | 行を返す関数を渡す形だけ | グリッドを渡す形もある(10.7) |
 
 ---
 
@@ -1735,7 +1941,7 @@ comset の `ComponentForm.MsgBox` の代わり。メッセージ ボックス(�
 
 | 機能 | 動作 |
 | --- | --- |
-| 見た目 | 白い背景に、アイコンと文字。下に、ボタンを置く帯(グリッドの見出しと同じ色)。タイトル バーは Windows のもので、色は、画面と同じ濃い紺色にしている(`TitleBarColor.ApplyStandard`。色を指定できるのは Windows 11 以降)。フォントは S 系の入力欄と同じ(10.5 pt) |
+| 見た目 | 白い背景に、アイコンと文字。下に、ボタンを置く帯(フォーカスが無いときのグリッドの見出しと同じ色。1.3)。タイトル バーは Windows のもので、色は、画面と同じ濃い紺色にしている(`TitleBarColor.ApplyStandard`。色を指定できるのは Windows 11 以降)。フォントは S 系の入力欄と同じ(10.5 pt) |
 | アイコン | `MessageBoxIcon.Question` は青い丸に白い ?、`Information` は青い丸に白い i、`Warning` は橙色の三角に白い !、`Error` は赤い丸に白い ×、`None` はアイコンなし。ツールチップと同じ図柄・色(`MenuIconKind` の `QuestionFilled` などで描く) |
 | ボタン | 角丸。右寄せで並べる。フォーカスがあるボタンを、濃い青に白い文字で示す(Enter を押したときに働くボタンが分かるように)。色は、ファンクション キーのボタンと同じ |
 | ボタンの文字 | はい(Y) / いいえ(N) / OK / キャンセル / 再試行(R) / 中止(A) / 無視(I)。並びは、標準の MessageBox と同じ |
@@ -2020,14 +2226,22 @@ comset の `ComponentForm.MsgBox` の代わり。メッセージ ボックス(�
 | `FrameColor`(既定 (196, 206, 220)) | ページとタブの枠線の色 |
 | `AccentColor`(既定 (32, 100, 161)) | 選んでいるタブの上に引く線の色。線の太さは 3(96 DPI 基準。最小 2) |
 | ページの枠 | 角丸(半径 6。96 DPI 基準)の四角を、`PageColor` で塗って `FrameColor` の線で囲む |
-| 選んでいるタブ | 上の 2 つの角を丸めた形を `PageColor` で塗り、下の辺は線を引かずにページとつなげる。文字は見出しの色(`SControlStyle.HeadingTextColor`) |
+| 選んでいるタブ | 上の 2 つの角を丸めた形を `PageColor` で塗り、下の辺は線を引かずにページとつなげる。文字は見出しの色(`SControlStyle.HeadingTextColor`)。ページの枠線は、選んでいるタブの下(タブの左の線と右の線の間)には引かない(2026-12-15。下の「4 隅の線の欠け」) |
 | 選んでいないタブ | 塗らない。文字は薄い色 (92, 108, 134)。マウスを載せると、半透明の白で塗る |
 | 無効のとき | タブの文字と線を薄くする(コントロール全体が無効のとき、またはページが無効のとき) |
 | 見出しの右の空いている部分、角丸の外側 | 親コントロールの見た目を写す(背景の画像の上に置いても、四角く抜けない) |
-| ページを置く範囲(`DisplayRectangle`) | 見出しの下から、枠線 1 本の内側まで。標準は、立体の枠の分だけ内側に取る |
+| ページを置く範囲(`DisplayRectangle`) | 見出しの下から、枠の内側まで。枠の外側の端からの間隔(`PageInset`)は、枠線 1 本の分に、角の丸みが斜めに入り込む分を足したもの(1 + 半径 × (1 − 1/√2) の切り上げ。半径は表示倍率を掛けた値)。表示倍率 100% で 3、120%〜150% で 4。標準は、立体の枠の分だけ内側に取る |
 | 見出しの大きさ | フォントと `Padding` から決まる(表示倍率が変わっても、文字に合う) |
 | キー操作 | 標準と同じ。Ctrl+Tab / Ctrl+Shift+Tab と、見出しにフォーカスがあるときの ← → で切り替える。見出しにフォーカスがあるときは、選んでいるタブの内側に点線の枠を描く(キーボードで操作を始めたとき。Windows の設定に従う) |
 | アクセス キー | 見出しの文字の `&` の下線は、キーボードで操作を始めるまで表示しない |
+
+4 隅の線の欠け(2026-12-15 に直した):
+
+- ページの枠の 4 隅で、角の丸い線が切れて見えていた。ページを置く範囲を、枠線 1 本の内側までにしていたので、四角いページが角の線を隠していたため。
+  - ページを置く範囲を、角の線に重ならないところまで内側に取るようにした(上の表の `PageInset`)。
+  - その分、ページは小さくなる。表示倍率 100% では、ページの左と上が 2 ピクセル内側へ寄り、幅と高さが 4 ピクセル小さくなる。
+- 左端のタブを選んでいるとき、タブの内側に、枠の角の線が薄く残っていた。左端のタブは枠の角の丸みの上に載り、角の線は見出しの下端より下まで回り込むので、タブの塗りだけでは隠れないため。
+  - 枠線を描くときに、選んでいるタブの下を、描く範囲から外すようにした(`ExcludeSelectedTabFromFrameLine`)。外す範囲は、横がタブの左右の線の内側、縦が角の丸みの届く高さ。
 
 ### 16.3 入れていないもの
 

@@ -108,7 +108,12 @@ namespace App
             sgrid.Add(new SGridDBText(t_kaiin.FKaiin_DateNyukai, "在籍期間", 100, SGridDBCellDisp.Right) { UnboundFetch = ubZaisekiKikan }); //¶ 2026/12/07 CC 在籍期間の合計（F10 の在籍期間表示の「在籍期間」と同じ値）
             sgrid.Add(new SGridDBText(t_kaiin.FKaiin_TypeKaiin, "会員区分", 120, SGridDBCellDisp.Center) { UnboundFetch = ubKaiinKbn }); //¶ 2026/12/04 CC 残りの幅をすべて使う列から、幅 120 にした（最長の「藤沢市勤務会員」が収まる幅）
             sgrid.Add(new SGridDBText(t_kaiin.FID_Iryokikan, "所属医療機関", 0.0f) { UnboundFetch = ubIryoKikan }); //¶ 2026/12/04 CC 所属医療機関の名称。残りの幅をすべて使う
-            sgrid.RowStyle = rowStyleUsed;
+            //¶ 2026/12/15 CC 退会した会員の赤い文字は、行ごとの見た目（RowStyle）から、セルごとの見た目（CellStyle）に変えた。
+            // 行ごとの見た目の文字の色は、指している行では、指している行の色で上書きされて見えなくなる。セルごとの見た目は、指している行の上でも見える
+            foreach (SGridDBColumn column in sgrid.Columns)
+            {
+                column.CellStyle = cellStyleUsed;
+            }
 
             sgrid.EndAdd(dvKaiin);
 
@@ -150,9 +155,9 @@ namespace App
         }
 
         /// <summary>
-        /// 退会レコードの表現設定（退会した会員の行は、文字を赤くする）
+        /// 退会レコードの表現設定（退会した会員の行は、文字を赤くする）。どの列のセルにも、同じ関数を設定している
         /// </summary>
-        void rowStyleUsed(int row, SDataGridStyle style)
+        void cellStyleUsed(SGridDBColumn column, int row, SDataGridStyle style)
         {
             t_kaiin xrow = new t_kaiin(dvKaiin[row]);
 

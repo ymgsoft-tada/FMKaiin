@@ -34,7 +34,7 @@ S 系のコントロール(名前が S で始まる部品)で作り直した画�
 
 | 項目 | 内容 |
 | --- | --- |
-| 記載日 | 2026-11-26(Sコントロール仕様.md から分けた日)。同じ日に、その時点までに作った画面を反映して、番号を付け直した |
+| 記載日 | 2026-11-26(Sコントロール仕様.md から分けた日)。同じ日に、その時点までに作った画面を反映して、番号を付け直した。2026-12-15 に、グリッドが `C1TrueDBGrid` から `SDataGrid` に替わった(2026-12-14)ことに関わる記述と、会員の一覧の退会した会員の文字の色(17.2・17.7)だけを直した(1.6 の 13、2 章、14.1、19.3) |
 | 状態 | 作成済み。S 系の画面は、`FMKaiin/UpdateForm/` の 44 画面(下の「画面の一覧」)。進行状況の画面(8 章)は、名前を変えずに、見た目を作り替えた。S 系の画面を作っていない画面も、「画面の一覧」に書いた |
 | 置き場所 | 新しい画面は `FMKaiin/UpdateForm/`。進行状況の画面(`FormBg_Progress`)だけは、名前と置き場所を変えていないので、`FMKaiin/` の直下。S 系の画面のために足した、アプリの側のコード(`AppSControlRule.cs`・`AppSTableCombo.cs`・`AppSCombo.cs`・`AppBankCodeFilter.cs`・`RowSnapshot.cs`)も、`FMKaiin/UpdateForm/` にある(2026-11-26 に、`FMKaiin/` の直下と `FormHelpers/` から移した。名前空間は `App` のまま)。S 系の部品そのものは、共通ライブラリー comset の `UI/` フォルダーにある(名前空間 `ComponentSUI`。19.5) |
 
@@ -178,7 +178,7 @@ FormMasterBasic2 を作ったときの手順。ほかの画面を移すときも
 | 10 | 見た目を新しいデザインにする場合は、項目の配置と色を 1.7 の値にする |
 | 11 | グリッド: `GGridDBCommon` → `SGridDB`、`GGridDBText` → `SGridDBText`、`GGridDBCellDisp` → `SGridDBCellDisp`。`AppGridCommon.StyleSet(grid)` の行は消す(`SGridDB` が設定する)。`gcom.SetUnboundColumnFetch(関数)` は、列のプロパティにする(`new SGridDBText(…) { UnboundFetch = 関数 }`)。関数の引数は `(SGridDBColumn col, int row)`(Sコントロール仕様の 10.2) |
 | 12 | `AppCombo.SetComboBox` → `AppSCombo.SetComboBox`(引数は同じ) |
-| 13 | Designer.cs のグリッド(`C1TrueDBGrid`)は、そのまま使う。新しく画面を作る場合は、元の画面の .resx にある `grid.Images`・`grid.PrintInfo.PageSettings`・`grid.PropBag` の 3 つを、新しい画面の .resx に写す |
+| 13 | Designer.cs のグリッド(`C1TrueDBGrid`)は、`SDataGrid` にする。.resx の `grid.Images`・`grid.PrintInfo.PageSettings`・`grid.PropBag` は要らない(写さない)。置き換えるときの書き換えは、Sコントロール仕様の 10.2。【2026-12-15 に追記】2026-12-14 までは、`C1TrueDBGrid` をそのまま使い、この 3 つを .resx に写していた |
 | 14 | セルの中で入力するグリッド: `gcom.SetFocusControlInGrid(コントロール)` と `gcom.SetTabIndex(n)` は、列のプロパティにする(`new SGridDBText(…) { InputControl = コントロール, InputTabIndex = n }`)。`SetLocked` の行は消す。`CheckFocusControl` → `IsInputControl`、`SelectNextControl` → `SelectNextInput`、`AppGridCommon.SetRow(grid, 行)` → `sgrid.SetRow(行)`。`FormFrame_KeyDown` の Enter の処理には、一覧を開いている間の Enter をコントロールに任せる判定を足す(Sコントロール仕様の 10.7.1) |
 | 15 | `YcCheckBoxEx` は、`SCheckBox` にする(Sコントロール仕様の 13 章)。`GControlDBCheckBox` → `SControlDBCheckBox` |
 | 16 | 標準の `RadioButton` は、`SRadioButton` にする(Sコントロール仕様の 13.6)。Designer.cs の `BackColor`・`Font`・`ForeColor`・`UseVisualStyleBackColor` の行は、要らない(既定で、S 系の見た目になる) |
@@ -250,7 +250,7 @@ FormMasterBasic2 で、Visual Studio のデザイナーを使って決めた値(
 
 処理は、元の画面と同じ構成(同じメソッド名)にしてある。ファンクション キーの定義(`FuncMasterTanto` など)と、入力ルール(`AppSControlRule`。コード・氏名・パスワード)は、すでにあるものを使う。3 つとも、Gc 系のコントロール・コードは使っていない。
 
-一覧の .resx は、元の画面のものを写した(グリッドの初期状態 `grid.PropBag` などを持っている)。入力の 2 画面の .resx は、空。
+一覧の .resx は、元の画面のものを写した(グリッドの初期状態 `grid.PropBag` などを持っている)。入力の 2 画面の .resx は、空。【2026-12-15 に追記】グリッドを `SDataGrid` に替えた(2026-12-14)後は、`UpdateForm/` のどの .resx にも、グリッドの情報は無い。3 章・6 章の .resx の記述も同じ。
 
 ### 2.2 画面の構成
 
@@ -258,7 +258,7 @@ FormMasterBasic2 で、Visual Studio のデザイナーを使って決めた値(
 
 | 画面 | 項目 | コントロール | 行の項目 |
 | --- | --- | --- | --- |
-| 一覧 | グリッド(コード・氏名・権限) | `grid`(`C1TrueDBGrid`。`SGridDB` で結び付ける) | `CD_Tanto`・`TNT_Name`・`TNT_Auth`(権限は、区分の値を名称にして表示) |
+| 一覧 | グリッド(コード・氏名・権限) | `grid`(`SDataGrid`。`SGridDB` で結び付ける。2026-12-14 までは `C1TrueDBGrid`) | `CD_Tanto`・`TNT_Name`・`TNT_Auth`(権限は、区分の値を名称にして表示) |
 | 入力 | コード | `iCode`(`STextBox`。入力必須) | `CD_Tanto` |
 | 入力 | 氏名 | `iName`(`STextBox`。入力必須) | `TNT_Name` |
 | 入力 | パスワード | `iPwd`(`STextBox`。入力必須。伏せ字。訂正のときは無効にして、F5 の画面で変える) | `TNT_Password` |
@@ -1038,7 +1038,7 @@ Excel へ出力する画面のうち、会費納付書(9 章)のほかの 5 つ�
 
 | 項目 | コントロール | 内容 |
 | --- | --- | --- |
-| 一覧 | `grid`(`SGridDB`) | No(幅 50)・状況(50、中央寄せ。成功は「〇」、警告は「△」、エラーは「×」)・内容(残りの幅)。成功の行は青、エラーの行は赤の文字。見るだけの一覧なので、指している行を選択の色で塗らない(`MarqueeStyle` は `NoMarquee`。元の画面と同じ) |
+| 一覧 | `grid`(`SGridDB`) | No(幅 50)・状況(50、中央寄せ。成功は「〇」、警告は「△」、エラーは「×」)・内容(残りの幅)。成功の行は青、エラーの行は赤の文字。見るだけの一覧なので、指している行を選択の色で塗らない(`MarqueeStyle` は `SDataGridMarquee.None`。元の画面の `NoMarquee` と同じ) |
 | 閉じる | `btnClose`(`SButton`。強調の色) | 閉じる |
 | 実行・キャンセル | `btnExec`(強調の色)・`btnCancel`(`SButton`) | 確認のための表示(`LogType = TestResult`)のときだけ出す(このときは、閉じるのボタンを出さない)。実行は、確認のメッセージ(`AppMsgBoxIndex.ExecImportCSV`)で「はい」なら、`FormCloseReason.Exec` で閉じる。キャンセルと × は、閉じる前に確認のメッセージ(`AppMsgBoxIndex.CancelImportCSV`)を出し、「いいえ」なら閉じない |
 | ログ出力 | `btnLog`(`SButton`) | 一覧を CSV(Shift-JIS)に保存する。初めのファイル名は「FBログ_(年月)分」(元の画面と同じ。iFAX データ作成から開いたときも、この名前) |
@@ -1215,7 +1215,7 @@ MAMIS の CSV を取り込む 3 つの画面(ファイルの指定・取込確�
 | 医籍登録番号 | `iSearchIsekiTorokuNo`(`STextBox`。幅 100) | 数字だけのとき、番号が一致するものに絞り込む |
 | 在籍期間 | `iSearchZaisekiFrom`・`iSearchZaisekiTo`(`SNumberBox`。幅 60。0～999 の整数。検索の 2 行目) | 「n 年以上 ～ m 年未満」。入力するたびに、在籍期間の合計(`Kaiin.GetTotalMembershipMonths`。在籍期間の画面の「在籍期間」と同じ値)が n × 12 か月以上、m × 12 か月未満の会員に絞り込む。片方だけの入力でもよい(2026-12-07 に追加) |
 | 検索クリア | `btnClear`(`SButton`) | 検索欄(検索・生年月日・医籍登録番号・在籍期間)を空にして、絞り込み直す(退会者を含めるかどうかは、そのまま) |
-| グリッド | `grid`(`SGridDB`) | コード(80、右寄せ)・氏　名(140。2026-12-07 に 200 から詰めた)・性別(60、中央)・生年月日(120、中央)・医籍登録番号(110、右寄せ)・在籍区分(80、中央)・在籍期間(100、右寄せ。「n年nヶ月」)・会員区分(120、中央)・所属医療機関(残り)。退会した会員の行は、文字を Firebrick にする(`SGridDB.RowStyle`)。開いたときに、会員コードの順で読み込む。最初のフォーカスは、グリッド |
+| グリッド | `grid`(`SGridDB`) | コード(80、右寄せ)・氏　名(140。2026-12-07 に 200 から詰めた)・性別(60、中央)・生年月日(120、中央)・医籍登録番号(110、右寄せ)・在籍区分(80、中央)・在籍期間(100、右寄せ。「n年nヶ月」)・会員区分(120、中央)・所属医療機関(残り)。退会した会員の行は、文字を Firebrick にする(どの列にも付けた、セルごとの見た目 `CellStyle`。指している行でも赤く見える。2026-12-15 に `SGridDB.RowStyle` から変えた。Sコントロール仕様の 10.2)。開いたときに、会員コードの順で読み込む。最初のフォーカスは、グリッド |
 | 退会者を含める | `chkUnUsed`(`SCheckBox`。グリッドの下) | オフの間は、退会した会員を出さない |
 
 検索の行は、1.7 の決まり(項目名の幅は「文字数 × 14 + 4」、項目名と入力欄の間 6、項目と項目の間 32、最後の入力欄とボタンの間 18)で並べてある。検索の条件は、すべてを満たす行だけを表示する(AND)。
@@ -1295,7 +1295,7 @@ MAMIS の CSV を取り込む 3 つの画面(ファイルの指定・取込確�
 | ---: | --- | --- |
 | 1 | 検索欄の上にあった説明の文字(「コード、氏名、フリガナで検索」)を、検索欄のプレースホルダーにした | 欄の中に出せば、説明の文字の行が要らないため |
 | 2 | 生年月日の列を 90 から 120、医籍登録番号の列を 90 から 110 にした | フォントが大きくなり、値が切れたため |
-| 3 | 退会した会員の行の色は、`SGridDB.RowStyle` で付ける | S 系の部品での書き方 |
+| 3 | 退会した会員の行の色は、列ごとの `CellStyle` で付ける(2026-12-15 に `SGridDB.RowStyle` から変えた) | S 系の部品での書き方。`RowStyle` の文字の色は、指している行では、指している行の色に替わって見えなくなるため |
 | 4 | 開く画面を、すべて 2 系の画面にした(入力・会費調整・在籍期間・MAMIS データ取込) | 2 系の画面から、移行前の画面を開かないため |
 | 5 | 在籍期間の列と、在籍期間(年数)の検索欄を追加した(2026-12-07) | 利用者の要望 |
 | 6 | 氏名の列を 200 から 140 にした(2026-12-07) | 在籍期間の列を足して狭くなった所属医療機関の列を、広げるため(利用者の指示)。140 は、全角 8 文字が収まる幅 |
@@ -1437,7 +1437,7 @@ FormMain2 のメニューは、これまでの画面と S 系の画面を、左�
 
 | 対象 | 結果 |
 | --- | --- |
-| Gc 系・Yc 系・Uc 系のコントロールや型の直接の使用 | 無い。using は `ComponentSUI`(S 系の部品の名前空間。検査の時点では `App.Controls` だった。19.5)・`C1.Win.C1TrueDBGrid`・`ComponentDB`・`ComponentDebug`・`ComponentIO`・`System.*` だけ。Designer.cs の部品は、S 系と `SectionPanel`・`IconBox`・`IconLogo`・`FunctionKeyBar`・`BufferedPanel`・`C1TrueDBGrid`・`Panel`・`TabPage` だけ。resx の埋め込みのデータにも、Gc 系・Yc 系の型は無い |
+| Gc 系・Yc 系・Uc 系のコントロールや型の直接の使用 | 無い。using は `ComponentSUI`(S 系の部品の名前空間。検査の時点では `App.Controls` だった。19.5)・`C1.Win.C1TrueDBGrid`・`ComponentDB`・`ComponentDebug`・`ComponentIO`・`System.*` だけ。Designer.cs の部品は、S 系と `SectionPanel`・`IconBox`・`IconLogo`・`FunctionKeyBar`・`BufferedPanel`・`C1TrueDBGrid`・`Panel`・`TabPage` だけ。resx の埋め込みのデータにも、Gc 系・Yc 系の型は無い。【2026-12-15 に追記】2026-12-14 に、グリッドを `SDataGrid` に替えたので、いまは、画面の using にも Designer.cs にも `C1TrueDBGrid` は無い(C1 を使うのは、印刷プレビューの `FormReportPreview2` のビューアだけ) |
 | 標準のコントロール(TextBox・ComboBox・Label・Button・CheckBox・RadioButton など)の直接の配置 | 無い(`FormLogView2` が、保存先を尋ねるのに `SaveFileDialog` を使っているだけ) |
 | 2 系の画面から開く、移行前の画面 | `FormBg_Progress`(S 系の見た目に作り替え済み。8 章)と、帳票クラス(`ReportFlex～`)を経由して開く `FormReportPreview`(Gc 系ではないが、S 系の見た目でもない。C1 のビューアと標準の ToolStrip)だけ。`FormSelector～` などは開かない。【2026-12-15 に訂正】帳票クラスが開く印刷プレビューは、18 本とも `FormReportPreview2` になった。`FormReportPreview` は `bk` へ移してあり、開く所は無い |
 
