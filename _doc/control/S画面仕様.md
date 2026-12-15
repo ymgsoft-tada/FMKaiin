@@ -34,7 +34,7 @@ S 系のコントロール(名前が S で始まる部品)で作り直した画�
 
 | 項目 | 内容 |
 | --- | --- |
-| 記載日 | 2026-11-26(Sコントロール仕様.md から分けた日)。同じ日に、その時点までに作った画面を反映して、番号を付け直した |
+| 記載日 | 2026-11-26(Sコントロール仕様.md から分けた日)。同じ日に、その時点までに作った画面を反映して、番号を付け直した。2026-12-15 に、グリッドが `C1TrueDBGrid` から `SDataGrid` に替わった(2026-12-14)ことに関わる記述と、会員の一覧の退会した会員の文字の色(17.2・17.7)だけを直した(1.6 の 13、2 章、14.1、19.3) |
 | 状態 | 作成済み。S 系の画面は、`FMKaiin/UpdateForm/` の 44 画面(下の「画面の一覧」)。進行状況の画面(8 章)は、名前を変えずに、見た目を作り替えた。S 系の画面を作っていない画面も、「画面の一覧」に書いた |
 | 置き場所 | 新しい画面は `FMKaiin/UpdateForm/`。進行状況の画面(`FormBg_Progress`)だけは、名前と置き場所を変えていないので、`FMKaiin/` の直下。S 系の画面のために足した、アプリの側のコード(`AppSControlRule.cs`・`AppSTableCombo.cs`・`AppSCombo.cs`・`AppBankCodeFilter.cs`・`RowSnapshot.cs`)も、`FMKaiin/UpdateForm/` にある(2026-11-26 に、`FMKaiin/` の直下と `FormHelpers/` から移した。名前空間は `App` のまま)。S 系の部品そのものは、共通ライブラリー comset の `UI/` フォルダーにある(名前空間 `ComponentSUI`。19.5) |
 
@@ -178,7 +178,7 @@ FormMasterBasic2 を作ったときの手順。ほかの画面を移すときも
 | 10 | 見た目を新しいデザインにする場合は、項目の配置と色を 1.7 の値にする |
 | 11 | グリッド: `GGridDBCommon` → `SGridDB`、`GGridDBText` → `SGridDBText`、`GGridDBCellDisp` → `SGridDBCellDisp`。`AppGridCommon.StyleSet(grid)` の行は消す(`SGridDB` が設定する)。`gcom.SetUnboundColumnFetch(関数)` は、列のプロパティにする(`new SGridDBText(…) { UnboundFetch = 関数 }`)。関数の引数は `(SGridDBColumn col, int row)`(Sコントロール仕様の 10.2) |
 | 12 | `AppCombo.SetComboBox` → `AppSCombo.SetComboBox`(引数は同じ) |
-| 13 | Designer.cs のグリッド(`C1TrueDBGrid`)は、そのまま使う。新しく画面を作る場合は、元の画面の .resx にある `grid.Images`・`grid.PrintInfo.PageSettings`・`grid.PropBag` の 3 つを、新しい画面の .resx に写す |
+| 13 | Designer.cs のグリッド(`C1TrueDBGrid`)は、`SDataGrid` にする。.resx の `grid.Images`・`grid.PrintInfo.PageSettings`・`grid.PropBag` は要らない(写さない)。置き換えるときの書き換えは、Sコントロール仕様の 10.2。【2026-12-15 に追記】2026-12-14 までは、`C1TrueDBGrid` をそのまま使い、この 3 つを .resx に写していた |
 | 14 | セルの中で入力するグリッド: `gcom.SetFocusControlInGrid(コントロール)` と `gcom.SetTabIndex(n)` は、列のプロパティにする(`new SGridDBText(…) { InputControl = コントロール, InputTabIndex = n }`)。`SetLocked` の行は消す。`CheckFocusControl` → `IsInputControl`、`SelectNextControl` → `SelectNextInput`、`AppGridCommon.SetRow(grid, 行)` → `sgrid.SetRow(行)`。`FormFrame_KeyDown` の Enter の処理には、一覧を開いている間の Enter をコントロールに任せる判定を足す(Sコントロール仕様の 10.7.1) |
 | 15 | `YcCheckBoxEx` は、`SCheckBox` にする(Sコントロール仕様の 13 章)。`GControlDBCheckBox` → `SControlDBCheckBox` |
 | 16 | 標準の `RadioButton` は、`SRadioButton` にする(Sコントロール仕様の 13.6)。Designer.cs の `BackColor`・`Font`・`ForeColor`・`UseVisualStyleBackColor` の行は、要らない(既定で、S 系の見た目になる) |
@@ -250,7 +250,7 @@ FormMasterBasic2 で、Visual Studio のデザイナーを使って決めた値(
 
 処理は、元の画面と同じ構成(同じメソッド名)にしてある。ファンクション キーの定義(`FuncMasterTanto` など)と、入力ルール(`AppSControlRule`。コード・氏名・パスワード)は、すでにあるものを使う。3 つとも、Gc 系のコントロール・コードは使っていない。
 
-一覧の .resx は、元の画面のものを写した(グリッドの初期状態 `grid.PropBag` などを持っている)。入力の 2 画面の .resx は、空。
+一覧の .resx は、元の画面のものを写した(グリッドの初期状態 `grid.PropBag` などを持っている)。入力の 2 画面の .resx は、空。【2026-12-15 に追記】グリッドを `SDataGrid` に替えた(2026-12-14)後は、`UpdateForm/` のどの .resx にも、グリッドの情報は無い。3 章・6 章の .resx の記述も同じ。
 
 ### 2.2 画面の構成
 
@@ -258,7 +258,7 @@ FormMasterBasic2 で、Visual Studio のデザイナーを使って決めた値(
 
 | 画面 | 項目 | コントロール | 行の項目 |
 | --- | --- | --- | --- |
-| 一覧 | グリッド(コード・氏名・権限) | `grid`(`C1TrueDBGrid`。`SGridDB` で結び付ける) | `CD_Tanto`・`TNT_Name`・`TNT_Auth`(権限は、区分の値を名称にして表示) |
+| 一覧 | グリッド(コード・氏名・権限) | `grid`(`SDataGrid`。`SGridDB` で結び付ける。2026-12-14 までは `C1TrueDBGrid`) | `CD_Tanto`・`TNT_Name`・`TNT_Auth`(権限は、区分の値を名称にして表示) |
 | 入力 | コード | `iCode`(`STextBox`。入力必須) | `CD_Tanto` |
 | 入力 | 氏名 | `iName`(`STextBox`。入力必須) | `TNT_Name` |
 | 入力 | パスワード | `iPwd`(`STextBox`。入力必須。伏せ字。訂正のときは無効にして、F5 の画面で変える) | `TNT_Password` |
@@ -1038,7 +1038,7 @@ Excel へ出力する画面のうち、会費納付書(9 章)のほかの 5 つ�
 
 | 項目 | コントロール | 内容 |
 | --- | --- | --- |
-| 一覧 | `grid`(`SGridDB`) | No(幅 50)・状況(50、中央寄せ。成功は「〇」、警告は「△」、エラーは「×」)・内容(残りの幅)。成功の行は青、エラーの行は赤の文字。見るだけの一覧なので、指している行を選択の色で塗らない(`MarqueeStyle` は `NoMarquee`。元の画面と同じ) |
+| 一覧 | `grid`(`SGridDB`) | No(幅 50)・状況(50、中央寄せ。成功は「〇」、警告は「△」、エラーは「×」)・内容(残りの幅)。成功の行は青、エラーの行は赤の文字。見るだけの一覧なので、指している行を選択の色で塗らない(`MarqueeStyle` は `SDataGridMarquee.None`。元の画面の `NoMarquee` と同じ) |
 | 閉じる | `btnClose`(`SButton`。強調の色) | 閉じる |
 | 実行・キャンセル | `btnExec`(強調の色)・`btnCancel`(`SButton`) | 確認のための表示(`LogType = TestResult`)のときだけ出す(このときは、閉じるのボタンを出さない)。実行は、確認のメッセージ(`AppMsgBoxIndex.ExecImportCSV`)で「はい」なら、`FormCloseReason.Exec` で閉じる。キャンセルと × は、閉じる前に確認のメッセージ(`AppMsgBoxIndex.CancelImportCSV`)を出し、「いいえ」なら閉じない |
 | ログ出力 | `btnLog`(`SButton`) | 一覧を CSV(Shift-JIS)に保存する。初めのファイル名は「FBログ_(年月)分」(元の画面と同じ。iFAX データ作成から開いたときも、この名前) |
@@ -1215,7 +1215,7 @@ MAMIS の CSV を取り込む 3 つの画面(ファイルの指定・取込確�
 | 医籍登録番号 | `iSearchIsekiTorokuNo`(`STextBox`。幅 100) | 数字だけのとき、番号が一致するものに絞り込む |
 | 在籍期間 | `iSearchZaisekiFrom`・`iSearchZaisekiTo`(`SNumberBox`。幅 60。0～999 の整数。検索の 2 行目) | 「n 年以上 ～ m 年未満」。入力するたびに、在籍期間の合計(`Kaiin.GetTotalMembershipMonths`。在籍期間の画面の「在籍期間」と同じ値)が n × 12 か月以上、m × 12 か月未満の会員に絞り込む。片方だけの入力でもよい(2026-12-07 に追加) |
 | 検索クリア | `btnClear`(`SButton`) | 検索欄(検索・生年月日・医籍登録番号・在籍期間)を空にして、絞り込み直す(退会者を含めるかどうかは、そのまま) |
-| グリッド | `grid`(`SGridDB`) | コード(80、右寄せ)・氏　名(140。2026-12-07 に 200 から詰めた)・性別(60、中央)・生年月日(120、中央)・医籍登録番号(110、右寄せ)・在籍区分(80、中央)・在籍期間(100、右寄せ。「n年nヶ月」)・会員区分(120、中央)・所属医療機関(残り)。退会した会員の行は、文字を Firebrick にする(`SGridDB.RowStyle`)。開いたときに、会員コードの順で読み込む。最初のフォーカスは、グリッド |
+| グリッド | `grid`(`SGridDB`) | コード(80、右寄せ)・氏　名(140。2026-12-07 に 200 から詰めた)・性別(60、中央)・生年月日(120、中央)・医籍登録番号(110、右寄せ)・在籍区分(80、中央)・在籍期間(100、右寄せ。「n年nヶ月」)・会員区分(120、中央)・所属医療機関(残り)。退会した会員の行は、文字を Firebrick にする(どの列にも付けた、セルごとの見た目 `CellStyle`。指している行でも赤く見える。2026-12-15 に `SGridDB.RowStyle` から変えた。Sコントロール仕様の 10.2)。開いたときに、会員コードの順で読み込む。最初のフォーカスは、グリッド |
 | 退会者を含める | `chkUnUsed`(`SCheckBox`。グリッドの下) | オフの間は、退会した会員を出さない |
 
 検索の行は、1.7 の決まり(項目名の幅は「文字数 × 14 + 4」、項目名と入力欄の間 6、項目と項目の間 32、最後の入力欄とボタンの間 18)で並べてある。検索の条件は、すべてを満たす行だけを表示する(AND)。
@@ -1295,7 +1295,7 @@ MAMIS の CSV を取り込む 3 つの画面(ファイルの指定・取込確�
 | ---: | --- | --- |
 | 1 | 検索欄の上にあった説明の文字(「コード、氏名、フリガナで検索」)を、検索欄のプレースホルダーにした | 欄の中に出せば、説明の文字の行が要らないため |
 | 2 | 生年月日の列を 90 から 120、医籍登録番号の列を 90 から 110 にした | フォントが大きくなり、値が切れたため |
-| 3 | 退会した会員の行の色は、`SGridDB.RowStyle` で付ける | S 系の部品での書き方 |
+| 3 | 退会した会員の行の色は、列ごとの `CellStyle` で付ける(2026-12-15 に `SGridDB.RowStyle` から変えた) | S 系の部品での書き方。`RowStyle` の文字の色は、指している行では、指している行の色に替わって見えなくなるため |
 | 4 | 開く画面を、すべて 2 系の画面にした(入力・会費調整・在籍期間・MAMIS データ取込) | 2 系の画面から、移行前の画面を開かないため |
 | 5 | 在籍期間の列と、在籍期間(年数)の検索欄を追加した(2026-12-07) | 利用者の要望 |
 | 6 | 氏名の列を 200 から 140 にした(2026-12-07) | 在籍期間の列を足して狭くなった所属医療機関の列を、広げるため(利用者の指示)。140 は、全角 8 文字が収まる幅 |
@@ -1437,9 +1437,9 @@ FormMain2 のメニューは、これまでの画面と S 系の画面を、左�
 
 | 対象 | 結果 |
 | --- | --- |
-| Gc 系・Yc 系・Uc 系のコントロールや型の直接の使用 | 無い。using は `ComponentSUI`(S 系の部品の名前空間。検査の時点では `App.Controls` だった。19.5)・`C1.Win.C1TrueDBGrid`・`ComponentDB`・`ComponentDebug`・`ComponentIO`・`System.*` だけ。Designer.cs の部品は、S 系と `SectionPanel`・`IconBox`・`IconLogo`・`FunctionKeyBar`・`BufferedPanel`・`C1TrueDBGrid`・`Panel`・`TabPage` だけ。resx の埋め込みのデータにも、Gc 系・Yc 系の型は無い |
+| Gc 系・Yc 系・Uc 系のコントロールや型の直接の使用 | 無い。using は `ComponentSUI`(S 系の部品の名前空間。検査の時点では `App.Controls` だった。19.5)・`C1.Win.C1TrueDBGrid`・`ComponentDB`・`ComponentDebug`・`ComponentIO`・`System.*` だけ。Designer.cs の部品は、S 系と `SectionPanel`・`IconBox`・`IconLogo`・`FunctionKeyBar`・`BufferedPanel`・`C1TrueDBGrid`・`Panel`・`TabPage` だけ。resx の埋め込みのデータにも、Gc 系・Yc 系の型は無い。【2026-12-15 に追記】2026-12-14 に、グリッドを `SDataGrid` に替えたので、いまは、画面の using にも Designer.cs にも `C1TrueDBGrid` は無い(C1 を使うのは、印刷プレビューの `FormReportPreview2` のビューアだけ) |
 | 標準のコントロール(TextBox・ComboBox・Label・Button・CheckBox・RadioButton など)の直接の配置 | 無い(`FormLogView2` が、保存先を尋ねるのに `SaveFileDialog` を使っているだけ) |
-| 2 系の画面から開く、移行前の画面 | `FormBg_Progress`(S 系の見た目に作り替え済み。8 章)と、帳票クラス(`ReportFlex～`)を経由して開く `FormReportPreview`(Gc 系ではないが、S 系の見た目でもない。C1 のビューアと標準の ToolStrip)だけ。`FormSelector～` などは開かない |
+| 2 系の画面から開く、移行前の画面 | `FormBg_Progress`(S 系の見た目に作り替え済み。8 章)と、帳票クラス(`ReportFlex～`)を経由して開く `FormReportPreview`(Gc 系ではないが、S 系の見た目でもない。C1 のビューアと標準の ToolStrip)だけ。`FormSelector～` などは開かない。【2026-12-15 に訂正】帳票クラスが開く印刷プレビューは、18 本とも `FormReportPreview2` になった。`FormReportPreview` は `bk` へ移してあり、開く所は無い |
 
 共通のコードに残っている Gc 依存:
 
@@ -1588,7 +1588,7 @@ S 系の部品は、2026-11-26 に、FMKaiin の `Controls/Common/` から、共
 | 会員の条件(`pnlKaiin`) | 会員コード `iKaiinFrom` ～ `iKaiinTo`(`STableComboBox`。幅 160)、会員区分 `iKaiinKbn`(`SComboBox`。幅 160)、在籍区分 `chkZaiseki`・`chkIdo`・`chkTaikai`(`SCheckBox`) | 宛先が会員・参加医会のときに出す。会員コードは、`AppSTableCombo.SetComboBox_KaiinCode`(選択後は会員コードを表示)。会員区分は、先頭が「すべて」で、初期値も「すべて」。在籍区分の初期値は、在籍だけにチェック |
 | 医療機関の条件(`pnlIryo`) | 医療機関コード `iIryoFrom` ～ `iIryoTo`(`STableComboBox`。幅 160)、退会区分 `chkTaikaiNozoku`(「退会した医療機関を除く」) | 宛先が医療機関のときに、会員の条件と同じ位置に出す。医療機関コードは、`AppSTableCombo.SetComboBox_IryoKikan`(選択後は医療機関コードを表示)。退会区分の初期値は、チェックあり |
 | 参加医会 | `btnIkaiSelect`(`SButton`「選択…」)、`lblIkaiInfo`・`lblIkaiOff`(`SLabel`) | 宛先が参加医会のときだけ出す。ボタンで、参加医会の選択の画面を開く。右に「○件中 ○件を出力」、次の行に「(除外: …)」を出す。初期状態は、すべて出力 |
-| 印刷設定(まとまりの見出し `lblPrint`) | 印字開始位置 `numRow`(行。1 ～ 6)・`numCol`(列。1 ～ 2)、繰返し枚数 `numCopy`(1 ～ 99)。どれも `SNumberBox`(幅 50) | 初期値は、どれも 1。範囲は、コンストラクターで設定する(`MinValue`・`MaxValue`)。範囲の外の値は、入力欄が受け付けない |
+| 印刷設定(まとまりの見出し `lblPrint`) | 印字開始位置 `numRow`(行。1 ～ 6)・`numCol`(列。1 ～ 2)、繰返し枚数 `numCopy`(1 ～ 99)。どれも `SNumberBox`(幅 50) | 初期値は、どれも 1。範囲は、コンストラクターで設定する(`MinValue`・`MaxValue`)。範囲の外の値は、入力欄が受け付けない。【2026-12-15 に訂正】`numRow`・`numCol` の範囲は、用紙を選ぶたびに、その用紙の段数・列数に変わる(12面は 6・2、20面は 5・4。`setNumberRange`) |
 
 宛先を変えても、画面の大きさは変えない(元の画面と同じ)。会員の条件と医療機関の条件は、同じ位置に重ねて置いた 2 つの `Panel` を、切り替えて出す。
 
@@ -1665,7 +1665,7 @@ S 系の部品は、2026-11-26 に、FMKaiin の `Controls/Common/` から、共
 | 帳票 | レポート名 | 内容 |
 | --- | --- | --- |
 | 会員情報 | `KaiinJoho` | 2026-12-03 に作り直した(それまでの定義は、医療機関情報の写しで、出力の処理も無かった)。A4 縦、1 会員 1 ページ。旧システムの帳票を元にして、DB に項目が無い 6 つ(旧医籍登録番号、届人名・続柄、入会区分、日医・県医・市医の会員区分、iFAX送付区分、新規区分)は、欄ごと外した。併設施設は、同じ理由でいったん外したが、所属医療機関(`t_iryokikan` の `IRK_Kaigo`・`IRK_Etc`・`IRK_Memo`)に項目があるので、2026-12-11 に「開設主体・病床有無」の下の行に戻した |
-| 会員一覧表(参加医会) | `KaiinListIkai` | 2026-12-03 に新設。A4 縦、1 ページ 68 行。会員ごとに、登録されている会費(医師会の会費を含む)を、会費コードの順に 1 行ずつ出す。会員コードと氏名は、会員の先頭の行だけ |
+| 会員一覧表(参加医会) | `KaiinListIkai` | 2026-12-03 に新設。A4 縦、1 ページ 70 行(【2026-12-15 に訂正】68 行から直した。23.4 の 4)。会員ごとに、登録されている会費(医師会の会費を含む)を、会費コードの順に 1 行ずつ出す。会員コードと氏名は、会員の先頭の行だけ |
 | 会員一覧表(銀行名) | `KaiinList` | 指定口座②③も出す(1 人分の枠に 3 行)。新規区分の列は外した(DB に項目が無い)。銀行名・支店名は、銀行コードと支店コードの組で引く(それまでは、支店名に、その銀行の先頭の支店の名前が出ていた) |
 | 医療機関情報 | `IryoKikan` | 2026-12-03 に調整。複数行の項目名を、1 行ずつの欄に分けた。値の文字を 9.75 pt にした。「最終更新日」に、その医療機関の最終更新日を出す(それまでは、印刷した日時) |
 | 医療機関一覧表 | `IryoKikanList` | 変えていない |
@@ -1677,7 +1677,7 @@ S 系の部品は、2026-11-26 に、FMKaiin の `Controls/Common/` から、共
 | 表の幅と余白 | 表の幅は 10550 twip(186 mm)。左右の余白は 11.9 mm ずつ。A4 縦の幅から左の余白と表の幅を引いた残りが 5 mm ほどしか無いと、プリンターの印刷できない範囲に入って、右の枠線が消える(会員情報で起きた)。上の余白は、会員情報・医療機関情報は 15 mm |
 | 1 つの欄に複数行の文字を入れない | 1 つの欄に、改行を含む文字を入れると、行が重なって印字されることがある(医療機関情報の項目名、会員情報の診療科名で起きた。どちらも、上下の中央にそろえる欄)。1 行ずつの欄に分ける |
 | 文字が欄に収まらないとき | 1 行の欄は、折り返しを切る(定義の `WordWrap` = false)。収まらないときだけ、文字を縮める(`TextFitMode` = `AutoFontSize`)。`AutoFontSize` は、収まる文字も、欄いっぱいまで拡大するので、定義には書かない。出力の処理(`setFieldValue` → `isOverflow`)で、設計したフォントの大きさで文字の幅を測って、収まらない欄にだけ設定する |
-| 日付 | 基本情報の「日付表示」(和暦・西暦)に従う(`AppDate.GetDate`・`GetYearMonth`) |
+| 日付 | 基本情報の「日付表示」(和暦・西暦)に従う(`AppSDate.GetDate`・`GetYearMonth`。【2026-12-15 に訂正】以前は `AppDate` と書いていた。`AppDate` は従来の画面用で、`bk` へ移してある) |
 | レポート定義の改行 | CRLF(LF で書くと、Git で全行が差分になる) |
 
 ### 23.3 関連して変えた点(2026-12-03)
@@ -1697,7 +1697,7 @@ S 系の部品は、2026-11-26 に、FMKaiin の `Controls/Common/` から、共
 | 1 | 条件の画面と帳票(会員情報、会員一覧表(銀行名・参加医会)、医療機関情報、医療機関一覧表)は、2026-12-03 に、利用者が実機で確かめた。作成時に確かめたのは、コンパイルと、レポート定義の検査(XML として正しいこと、欄の重複・はみ出しが無いこと)だけ |
 | 2 | 文字を縮める処理が、どこまで文字を小さくするか(下限)。文字の幅は Windows の描画機能で測っていて、帳票の実際の印字とは、数 % ずれることがある(5% の余裕を見て判定している) |
 | 3 | 医療機関情報は、1 ページの高さの余裕が 1 mm ほどしか無い(上の余白を広げた分、明細の縦方向を 2% 詰めた)。プリンターによっては、検印の枠が次のページへ送られる可能性がある |
-| 4 | 会員一覧表(参加医会)の、1 ページ 68 行は、計算で決めた値 |
+| 4 | 会員一覧表(参加医会)の、1 ページ 68 行は、計算で決めた値。【2026-12-15 に訂正】実際には 1 ページに 70 行入り、印刷と PDF は 70 行ずつで出ていた。そのとき、ページの変わり目の 2 行が次のページにも出て、その分、一覧の最後の行が出なかった(プレビューは 68 行ずつで、正しく出ていた)。コードを 70 行に直した |
 | 5 | Visual Studio のデザイナーで開いたときの表示。Designer.cs は、処理で組み立てて作った |
 
 ## 24. 会員別引落明細表の印刷条件(FormOutHikiotoshiKaiinMeisai2)

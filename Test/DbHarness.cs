@@ -1,4 +1,4 @@
-﻿// XControlDB の検証用（FMKaiin のプロジェクトには含めない。実行は Test/run.sh）
+﻿// SControlDB の検証用（FMKaiin のプロジェクトには含めない。実行は Test/run.sh）
 using System;
 using System.Data;
 using System.Drawing;
@@ -67,37 +67,37 @@ internal static class DbHarness
     {
         // S 系のルール
         var text = new STextBox();
-        XControlRule.Text(30).Apply(text);
+        SControlDBControlRule.Text(30).Apply(text);
         Check("rule Text", Describe(text), "30//Both/Hiragana/Left/True/Filter/TextElement");
 
         var code = new STextBox();
-        XControlRule.Number(4, 0).Apply(code);
+        SControlDBControlRule.Number(4, 0).Apply(code);
         Check("rule Number on STextBox", Describe(code), "4/9/None/Disable/Right/True/Filter/TextElement");
 
         var num = new SNumberBox();
-        XControlRule cur = XControlRule.Currency(7, 0);
+        SControlDBControlRule cur = SControlDBControlRule.Currency(7, 0);
         cur.Parts[0].AllowBlank = true;
         cur.Apply(num);
         Check("rule Currency on SNumberBox", num.MaxValue + "/" + num.MinValue + "/" + num.DecimalPlaces + "/" + num.ThousandsSeparator + "/" + num.AllowBlank, "9999999/-9999999/0/True/True");
 
         var t1 = new STextBox(); var t2 = new STextBox(); var t3 = new STextBox();
-        XControlRule.HyphenSplit(5, 4, 5).Apply(t1, t2, t3);
+        SControlDBControlRule.HyphenSplit(5, 4, 5).Apply(t1, t2, t3);
         Check("rule HyphenSplit", t1.MaxLength + "/" + t2.MaxLength + "/" + t3.MaxLength + "/" + t2.Format + "/" + t2.ImeMode, "5/4/5/9/Disable");
 
         var name = new STextBox(); var kana = new STextBox();
-        XControlRule.Ruby(15, 30).Apply(name, kana);
+        SControlDBControlRule.Ruby(15, 30).Apply(name, kana);
         Check("rule Ruby", Describe(name) + " | " + Describe(kana), "15/^@/Both/Hiragana/Left/True/Filter/TextElement | 30/H/Narrow/KatakanaHalf/Left/True/Filter/TextElement");
 
         var date = new SDateBox();
-        XControlRule.Date().Apply(date);
+        SControlDBControlRule.Date().Apply(date);
         Check("rule Date", date.TextAlign + "/" + date.HighlightText, "Center/True");
 
         // 対応表
-        var table = new XControlDBRule();
-        table.Add(XControlRule.Text(20), "Name");
+        var table = new SControlDBRule();
+        table.Add(SControlDBControlRule.Text(20), "Name");
         Check("rule lookup", table.GetRule("Name").Parts[0].MaxLength + "/" + (table.GetRule("None") == null), "20/True");
         bool duplicateRejected = false;
-        try { table.Add(XControlRule.Text(40), "Name"); } catch (ArgumentException) { duplicateRejected = true; }
+        try { table.Add(SControlDBControlRule.Text(40), "Name"); } catch (ArgumentException) { duplicateRejected = true; }
         Check("rule duplicate is rejected", duplicateRejected, true);
 
         // 既存のルール（GControlDBRule）の読み替え
@@ -121,7 +121,7 @@ internal static class DbHarness
         gPost.MaxLength[2] = 30;
         g.Add(gPost, "GPost");
 
-        XControlDBRule wrapped = XControlDBRuleConverter.Wrap(g);
+        SControlDBRule wrapped = SControlDBRuleConverter.Wrap(g);
         var c1 = new STextBox(); wrapped.SetControlByRule(c1, "GName");
         Check("converted Text", Describe(c1), "30//Both/Hiragana/Left/True/Filter/TextElement");
         var c2 = new STextBox(); wrapped.SetControlByRule(c2, "GKana");
@@ -200,30 +200,30 @@ internal static class DbHarness
             form.ClientSize = new Size(300, y + 10);
 
             // DataRow を返す関数を渡す（GControlDB と同じ書き方）
-            var db = new XControlDB(form, delegate { return rowIndex < 0 ? null : dt.Rows[rowIndex]; });
-            db.Add(new XControlDBRuby(new[] { "Name", "Kana" }, new[] { iName, iKana }));
-            db.Add(new XControlDBHyphenSplit("Tel", new[] { iTel1, iTel2, iTel3 }));
-            db.Add(new XControlDBPostAddr(new[] { "Post", "Addr" }, new[] { iPost1, iPost2, iAddr }));
-            db.Add(new XControlDBNumber("Cost", iCost));
-            db.Add(new XControlDBNumber("Rate", iRate));
-            db.Add(new XControlDBNumber("Code", iCode));
-            db.Add(new XControlDBDate("Birth", iBirth));
-            db.Add(new XControlDBCombo("Kbn", iKbn));
-            db.Add(new XControlDBCombo("BankId", iBank));
-            db.Add(new XControlDBCheckBox("Flag", iFlag));
-            db.Add(new XControlDBText("Memo", iMemo));
-            db.Add(new XControlDBText("Memo", iMemoCopy));
+            var db = new SControlDB(form, delegate { return rowIndex < 0 ? null : dt.Rows[rowIndex]; });
+            db.Add(new SControlDBRuby(new[] { "Name", "Kana" }, new[] { iName, iKana }));
+            db.Add(new SControlDBHyphenSplit("Tel", new[] { iTel1, iTel2, iTel3 }));
+            db.Add(new SControlDBPostAddr(new[] { "Post", "Addr" }, new[] { iPost1, iPost2, iAddr }));
+            db.Add(new SControlDBNumber("Cost", iCost));
+            db.Add(new SControlDBNumber("Rate", iRate));
+            db.Add(new SControlDBNumber("Code", iCode));
+            db.Add(new SControlDBDate("Birth", iBirth));
+            db.Add(new SControlDBCombo("Kbn", iKbn));
+            db.Add(new SControlDBCombo("BankId", iBank));
+            db.Add(new SControlDBCheckBox("Flag", iFlag));
+            db.Add(new SControlDBText("Memo", iMemo));
+            db.Add(new SControlDBText("Memo", iMemoCopy));
 
-            var rule = new XControlDBRule();
-            rule.Add(XControlRule.Ruby(15, 30), "Name");
-            rule.Add(XControlRule.HyphenSplit(5, 4, 5), "Tel");
-            rule.Add(XControlRule.PostAddr(30, 50), "Post");
-            XControlRule cost = XControlRule.Currency(7, 0);
+            var rule = new SControlDBRule();
+            rule.Add(SControlDBControlRule.Ruby(15, 30), "Name");
+            rule.Add(SControlDBControlRule.HyphenSplit(5, 4, 5), "Tel");
+            rule.Add(SControlDBControlRule.PostAddr(30, 50), "Post");
+            SControlDBControlRule cost = SControlDBControlRule.Currency(7, 0);
             cost.Parts[0].AllowBlank = true;
             rule.Add(cost, "Cost");
-            rule.Add(XControlRule.Number(3, 1), "Rate");
-            rule.Add(XControlRule.Number(4, 0), "Code");
-            rule.Add(XControlRule.Text(20), "Memo");
+            rule.Add(SControlDBControlRule.Number(3, 1), "Rate");
+            rule.Add(SControlDBControlRule.Number(4, 0), "Code");
+            rule.Add(SControlDBControlRule.Text(20), "Memo");
             db.EndAdd(rule);
 
             db.FetchAll();
@@ -324,7 +324,7 @@ internal static class DbHarness
             Check("row gets the name and the ruby", dt.Rows[0]["Name"] + "/" + dt.Rows[0]["Kana"], "佐藤/ｻﾄｳ");
             // 空欄を許さない数値の欄は、値が無いと 0 になる
             var strict = new SNumberBox { AllowBlank = false };
-            new XControlDBNumber("Cost", strict).Fetch(new SDataRow(dt.Rows[1]));
+            new SControlDBNumber("Cost", strict).Fetch(new SDataRow(dt.Rows[1]));
             Check("number without blank shows 0 for null", strict.Text, "0");
             iName.Focus(); Application.DoEvents();
             Type(iName, "\b");
@@ -375,10 +375,10 @@ internal static class DbHarness
             dt.Rows[0]["Tel"] = "03-1234-5678";
             Check("FetchByControl", db.FetchByControl(iTel3) + "/" + iTel1.Text + "-" + iTel2.Text + "-" + iTel3.Text, "True/03-1234-5678");
             Check("FetchByField unknown", db.FetchByField("Unknown"), false);
-            Check("GetControl/GetField", (db.GetControl("Kana") == iKana) + "/" + db.GetField(iPost2) + "/" + db.GetField(iAddr) + "/" + (db.GetItem(iBank) is XControlDBCombo), "True/Post/Addr/True");
+            Check("GetControl/GetField", (db.GetControl("Kana") == iKana) + "/" + db.GetField(iPost2) + "/" + db.GetField(iAddr) + "/" + (db.GetItem(iBank) is SControlDBCombo), "True/Post/Addr/True");
 
             // フック
-            XControlDBItem memoItem = db.GetItem("Memo");
+            SControlDBItem memoItem = db.GetItem("Memo");
             memoItem.FetchRunEx = delegate(ISRow r, object data) { return "[" + data + "]"; };
             memoItem.UpdateRunEx = delegate(ISRow r, object data) { r["Addr"] = "フックで設定"; return Convert.ToString(data).Trim('[', ']'); };
             db.FetchByField("Memo");
@@ -398,10 +398,10 @@ internal static class DbHarness
             Check("Update() active control", dt.Rows[0]["Memo"], "確定前");
 
             // ISRow を返す関数を渡す
-            var db2 = new XControlDB(form, delegate { return (ISRow)new SDataRow(dt.Rows[0]); });
+            var db2 = new SControlDB(form, delegate { return (ISRow)new SDataRow(dt.Rows[0]); });
             var extra = new STextBox();
             form.Controls.Add(extra);
-            db2.Add(new XControlDBText("Name", extra));
+            db2.Add(new SControlDBText("Name", extra));
             db2.EndAdd();
             dt.Rows[0]["Name"] = "ISRow";
             db2.FetchAll();
@@ -421,7 +421,7 @@ internal static class DbHarness
         }
     }
 
-    // ---- 郵便番号を入力している最中に、住所を探す（XControlDBPostAddr）----
+    // ---- 郵便番号を入力している最中に、住所を探す（SControlDBPostAddr）----
     // 郵便番号の DB の代わりに、番号と住所の対応を返す関数を差し込んで、探しに行く時機と回数を確かめる
     private static void PostTests()
     {
@@ -445,7 +445,7 @@ internal static class DbHarness
             // 待つ時間は、テストが長くならないよう、短くしておく（既定は 500）
             const int Delay = 150;
             int calls = 0; string lastPost = null;
-            var item = new XControlDBPostAddr(new[] { "Post", "Addr", "AddrKana" }, new[] { iPost1, iPost2, iAddr, iKana });
+            var item = new SControlDBPostAddr(new[] { "Post", "Addr", "AddrKana" }, new[] { iPost1, iPost2, iAddr, iKana });
             Check("post: default delay", item.AutoLookupDelay, 500);
             item.AutoLookupDelay = Delay;
             item.AddressLookup = delegate(string post)
@@ -455,10 +455,10 @@ internal static class DbHarness
                 return post == "251-0052" ? new[] { "神奈川県藤沢市藤沢", "ｶﾅｶﾞﾜｹﾝﾌｼﾞｻﾜｼﾌｼﾞｻﾜ" } : new[] { "", "" };
             };
 
-            var db = new XControlDB(form, delegate { return dt.Rows[0]; });
+            var db = new SControlDB(form, delegate { return dt.Rows[0]; });
             db.Add(item);
-            var rule = new XControlDBRule();
-            rule.Add(XControlRule.PostAddr(30, 50), "Post");
+            var rule = new SControlDBRule();
+            rule.Add(SControlDBControlRule.PostAddr(30, 50), "Post");
             db.EndAdd(rule);
             db.FetchAll();
 
@@ -561,10 +561,10 @@ internal static class DbHarness
         var g = new GControlDBRule();
         g.Add(new GControlDBRuleCurrency("GMonthly", 7, 0));
         var converted = new SNumberBox();
-        XControlDBRuleConverter.Wrap(g).SetControlByRule(converted, "GMonthly");
+        SControlDBRuleConverter.Wrap(g).SetControlByRule(converted, "GMonthly");
         Check("converted Currency allows blank", converted.AllowBlank + "/" + converted.MaxValue + "/" + converted.ThousandsSeparator, "True/9999999/True");
         var direct = new SNumberBox();
-        XControlRule.Currency(7, 0).Apply(direct);
+        SControlDBControlRule.Currency(7, 0).Apply(direct);
         Check("Currency rule allows blank", direct.AllowBlank, true);
 
         using (var form = new Form())
@@ -592,12 +592,12 @@ internal static class DbHarness
             int y = 5;
             foreach (Control c in new Control[] { other, iBirth, iBank, iCost }) { c.Location = new Point(5, y); y += 30; form.Controls.Add(c); }
 
-            var db = new XControlDB(form, delegate { return dt.Rows[0]; });
-            db.Add(new XControlDBDate("Birth", iBirth));
-            db.Add(new XControlDBCombo("BankId", iBank));
-            db.Add(new XControlDBNumber("Cost", iCost));
-            var rule = new XControlDBRule();
-            rule.Add(XControlRule.Currency(7, 0), "Cost");
+            var db = new SControlDB(form, delegate { return dt.Rows[0]; });
+            db.Add(new SControlDBDate("Birth", iBirth));
+            db.Add(new SControlDBCombo("BankId", iBank));
+            db.Add(new SControlDBNumber("Cost", iCost));
+            var rule = new SControlDBRule();
+            rule.Add(SControlDBControlRule.Currency(7, 0), "Cost");
             db.EndAdd(rule);
             db.FetchAll();
 
@@ -641,8 +641,8 @@ internal static class DbHarness
             dt.Columns.Add("Memo", typeof(string));
             var memo = new STextBox { Location = new Point(5, 200) };
             form.Controls.Add(memo);
-            var db3 = new XControlDB(form, delegate { return dt.Rows[0]; });
-            db3.Add(new XControlDBText("Memo", memo));
+            var db3 = new SControlDB(form, delegate { return dt.Rows[0]; });
+            db3.Add(new SControlDBText("Memo", memo));
             memo.Focus();
             Application.DoEvents();
             Check("focused when EndAdd is called", memo.BackColor == memo.FocusBackColor, true);
