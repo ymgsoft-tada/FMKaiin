@@ -131,7 +131,7 @@ namespace App
 
             nrow.ID_Tanto = AppDbID.GetNewID(TableProp.t_tantosha, t_tantosha.FID_Tanto);
             nrow.CD_Tanto_Null = AppDbID.GetNewCode(TableProp.t_tantosha, t_tantosha.FCD_Tanto);
-            nrow.TNT_Auth = eAuth.Admin;
+            nrow.TNT_Auth = eAuth.Ippan; //¶ 2026/12/15 CC 初期値を管理者から一般にした（マスター設定を使える担当者を、意図せず増やさないように）
             nrow.TNT_Used = true;
 
             FormMasterTantosha2_DlgEntry frm = new FormMasterTantosha2_DlgEntry();
@@ -212,6 +212,13 @@ namespace App
                 if (dvTanto.Count <= 1)
                 {
                     AppMsgBox.Show(this, AppMsgBoxIndex.CannotDeleteLastTanto, str);
+                    return;
+                }
+
+                //¶ 2026/12/15 CC ただ 1 人の管理者は削除できない（マスター設定を開ける担当者がいなくなるため）
+                if (AppGlobal.Tantos.IsLastAdmin(xrow.ID_Tanto) == true)
+                {
+                    AppMsgBox.Show(this, AppMsgBoxIndex.CannotRemoveLastAdmin, str);
                     return;
                 }
 

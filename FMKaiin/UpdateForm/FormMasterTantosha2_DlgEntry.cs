@@ -239,6 +239,14 @@ namespace App
             // 管理者以外はマイナンバー管理者にはなれない。
             t_tantosha xrow = new t_tantosha(editrow);
 
+            //¶ 2026/12/15 CC ただ 1 人の管理者は、管理者以外に変えられない（マスター設定を開ける担当者がいなくなるため）
+            if (Mode == eMode.Edit && xrow.TNT_Auth != eAuth.Admin && AppGlobal.Tantos.IsLastAdmin(xrow.ID_Tanto) == true)
+            {
+                iAuth.Select();
+                AppMsgBox.Show(this, AppMsgBoxIndex.CannotRemoveLastAdmin, string.Format("{0} : {1}", xrow.CD_Tanto, xrow.TNT_Name));
+                return false;
+            }
+
             if (xrow.TNT_Auth != eAuth.Admin && xrow.TNT_AvailableMyNo == true)
             {
                 xrow.TNT_AvailableMyNo = false;

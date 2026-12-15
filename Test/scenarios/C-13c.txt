@@ -1,0 +1,77 @@
+# C-13c 権限: SuperUser には、すべて出る。ただ 1 人の管理者は削除できない。管理者が 2 人なら、一般への変更も削除もできる
+#
+# 期待値の根拠（2026/12/15）
+#   FormMasterTantosha2.rowDelete の検査の順: ほかの表での使用 → ログイン中の自分 → 一覧の最後の 1 人 → ただ 1 人の管理者（IsLastAdmin）→ 確認
+#   ログイン中の自分は先に止まるので、ただ 1 人の管理者の削除は、SuperUser でログインして確かめる（SuperUser は管理者の人数に数えない）
+#   sql で、一般の担当者（コード 2「検証　三郎」）を足す。一覧は 花子（行 0。管理者）と 三郎（行 1。一般）
+#   SU のパスワードは、テンプレート DB の初期値
+#db demo
+sql INSERT INTO t_tantosha (CD_Tanto, ID_Tanto, TNT_Name, TNT_Password, TNT_TypeShinryojo, TNT_Auth, TNT_Used, TNT_AvailableMyNo, LastUpdate) VALUES (2, 3, '検証　三郎', 'kensho', 0, 3, True, False, #2026/12/15#)
+login 0 adm
+wait FormMain2
+expect-visible navMaster true
+expect-visible btnDataRestore true
+click navMaster
+expect-visible btnMasterKyuDataIko true
+click btnMasterTantosha
+wait FormMasterTantosha2
+expect-value dvTanto.Count 2
+
+# 1 ただ 1 人の管理者（花子）は削除できない
+select-row grid 0
+key F4
+msgbox OK 管理者が1人もいなくなるため、
+wait FormMasterTantosha2
+expect-sql 3 SELECT COUNT(*) FROM t_tantosha
+
+# 2 一般に変えることもできない
+key F3
+wait FormMasterTantosha2_DlgEntry
+expect-text iName 見本　花子
+set iAuth index:1
+key F11
+msgbox OK 管理者が1人もいなくなるため、
+wait FormMasterTantosha2_DlgEntry
+key F12
+msgbox Yes 入力内容をキャンセルします。
+wait FormMasterTantosha2
+expect-sql 1 SELECT COUNT(*) FROM t_tantosha WHERE CD_Tanto = 1 AND TNT_Auth = 2
+
+# 3 三郎を管理者にする（管理者が 2 人になる）
+select-row grid 1
+key F3
+wait FormMasterTantosha2_DlgEntry
+expect-text iName 検証　三郎
+set iAuth index:0
+key F11
+wait FormMasterTantosha2
+expect-sql 2 SELECT COUNT(*) FROM t_tantosha WHERE TNT_Auth = 2
+
+# 4 管理者が 2 人なら、花子を一般に変えられる
+select-row grid 0
+key F3
+wait FormMasterTantosha2_DlgEntry
+expect-text iName 見本　花子
+set iAuth index:1
+key F11
+wait FormMasterTantosha2
+expect-sql 1 SELECT COUNT(*) FROM t_tantosha WHERE CD_Tanto = 1 AND TNT_Auth = 3
+
+# 5 今度は三郎がただ 1 人の管理者なので、削除できない
+select-row grid 1
+key F4
+msgbox OK 管理者が1人もいなくなるため、
+wait FormMasterTantosha2
+expect-sql 3 SELECT COUNT(*) FROM t_tantosha
+
+# 6 一般の花子は削除できる
+select-row grid 0
+key F4
+msgbox Yes
+wait FormMasterTantosha2
+expect-sql 2 SELECT COUNT(*) FROM t_tantosha
+expect-sql 0 SELECT COUNT(*) FROM t_tantosha WHERE CD_Tanto = 1
+expect-sql 1 SELECT COUNT(*) FROM t_tantosha WHERE CD_Tanto = 2 AND TNT_Auth = 2
+
+key F12
+wait FormMain2

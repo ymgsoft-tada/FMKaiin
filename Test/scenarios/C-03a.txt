@@ -2,7 +2,7 @@
 #
 # 期待値の根拠
 #   一覧 FormMasterTantosha2 は、権限が SU でない担当者（CD_Tanto 順）。テンプレートの SU（コード 0）は出ない → 架空データでは 1 人（コード 1 見本　花子。管理者）
-#   追加（rowAdd）: コードは、t_tantosha の最大値 + 1（SU の 0 も数える → 2）、ID は最大 + 1（SU が ID 1、花子が ID 2 → 3）、権限は管理者、使用 = True で始まる
+#   追加（rowAdd）: コードは、t_tantosha の最大値 + 1（SU の 0 も数える → 2）、ID は最大 + 1（SU が ID 1、花子が ID 2 → 3）、権限は一般（2026/12/15 に、管理者から変えた）、使用 = True で始まる
 #     権限のコンボは、なし・SuperUser を除いた 管理者 = index:0（値 2）、一般 = index:1（値 3）
 #   必須（validateRow）: iCode → iName → iPwd の順に、最初の空欄で「空欄にする事はできません。」
 #   重複: AppGlobal.Tantos.GetCode（SU を含む）に同じコードがあり、それが編集中の担当者でなければ「重複しています。/ 入力されたコードは既に使用されています。」
@@ -29,7 +29,8 @@ key F2
 wait FormMasterTantosha2_DlgEntry
 expect-title 担当者マスタ：追加
 expect-text iCode 2
-expect-value iAuth.SelectedIndex 0
+# 権限の初期値は一般（2026/12/15 に、管理者から変えた）
+expect-value iAuth.SelectedIndex 1
 # 氏名が空
 key F11
 expect-tooltip 空欄にする事はできません。
