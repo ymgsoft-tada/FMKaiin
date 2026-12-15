@@ -4,6 +4,8 @@
 
 `pdf-drawlist.js` は、C1 を外した後も使う。`Test/baseline/C1/` の PDF を描画の一覧に直して、新しいエンジンの出力と比べる元にする。
 
+新しいエンジン(comset の `Print` フォルダー)の出力を C1 と比べる道具(`replay.sh`)も、ここにある。C1 に渡された値の記録は、C1 を外すと取れなくなるので、外す前に、全部の帳票の分を取って残しておくこと。
+
 ## 仕組み
 
 製品のファイルは変えない。`FMKaiin/ReportFlex.cs` を作業フォルダーへ写し、記録と実験の処理を足したものに差し替えて、別の出力先へビルドする(計測用のビルド)。それを、`Test/run-ui.sh` と同じドライバー(`Test/UiDriver`)で操作する。
@@ -20,6 +22,11 @@
 | `pdf-drawlist.js` | PDF を、ページごとの描画の一覧(文字・線・四角・画像と、その位置)に直す |
 | `drawlist-shift.js` | 同じ帳票の 2 つの描画の一覧を突き合わせて、位置の差を集計する |
 | `drawlist-rows.js` | 描画の一覧の 1 ページ分を、明細の行ごとに並べて表示する |
+| `ReportTraceDump.cs` | 一括の描画(PDF の保存)で、帳票クラスが項目に入れた値を、ファイルへ書く(`build.sh` が、計測用のビルドに足す) |
+| `replay.sh` | 値の記録を新しいエンジンに流し込んでページを作らせ、描くものの位置を、C1 の PDF と比べる |
+| `RepReplay.cs` | 値の記録を読んで、新しいエンジンにページを作らせる(`replay.sh` が、comset の `Print` フォルダーのソースと一緒にコンパイルする) |
+| `drawlist-compare.js` | C1 の描画の一覧と、新しいエンジンの描画の一覧を、1 つずつ対応させて比べる |
+| `pack-baseline.sh` | 値の記録と、そのとき C1 が保存した PDF を、1 つの zip にまとめて `Test/baseline/C1` に残す |
 | `drawlist-pagenumbers.js` | 描画の一覧から、ページごとのページ番号(「1/3」の形)を取り出して、番号の並びを確かめる |
 
 ## 使い方(Git Bash)
@@ -83,6 +90,57 @@ FMK_EXP="print;3;FldIkaiCode;fontsize;16,start;18;FldIkaiCode;fontsize;16" sh Te
 ```sh
 FMK_MARGIN="100,100" sh Test/c1trace/run.sh Test/c1trace/scenarios/T1.txt T1m
 ```
+
+## 新しいエンジンの出力を、C1 と比べる
+
+帳票クラスを動かさずに、新しいエンジンの配置の決まりだけを確かめる方法である。C1 での出力のときに、帳票クラスが項目に入れた値(文字、位置、フォントなど)を記録しておき、同じ値を新しいエンジンに渡して、出来たページを C1 の PDF と比べる。
+
+```sh
+FMK_DUMP=1 sh Test/c1trace/run.sh Test/c1trace/scenarios/T1.txt T1d
+sh Test/c1trace/replay.sh T1d --png 1
+```
+
+- `FMK_DUMP=1` を付けると、`run.sh` は、PDF を保存したときの値を `<作業フォルダー>/run/<名前>/dump.txt` に記録する。行の多い帳票では、大きなファイルになる。
+- `replay.sh` は、C1 も FMKaiin.exe も実行しない。エンジンを直したら、`replay.sh` だけをやり直せばよい。
+- 結果は `<作業フォルダー>/run/<名前>/replay` に出る。帳票ごとに、合ったか、合わないものが何件かを表示する。合わないものの中身は `<帳票の名前>.compare.txt` にある。
+- `--png 1` を付けると、新しいエンジンが描いた 1 ページ目の画像(`engine/<帳票の名前>.p1.png`)も出る。
+- 比べるのは、文字(位置・大きさ・色・中身)、線(両端・太さ・色)、四角(位置・大きさ・色)。許す差は 0.02 pt(`--tol` で変えられる)。フォントの名前は比べない。
+- 実験(`FMK_EXP`)と一緒に使うと、決めた文字を C1 に出させて、新しいエンジンが同じ所で折り返すかを確かめられる(`text` で文字を入れる。結果は comset の `doc\\Print\\07_試作の結果.md` の 4.6)。
+- 帳票の名前と同じ名前の PDF が無いときは、出力した順で対応させる(宛名ラベルは、3 つの定義とも、帳票の名前が同じである)。順は、`run.sh` がシナリオから書き出す `pdf-order.txt`(PDF を保存する順。1 行に 1 つ)を使う。
+- 記録の当て方: 区画ごとに、StartSection の後の値をすべて当て、PrintSection の後の値は、文字と描き方だけを当てる(位置・大きさ・表示するかどうかは、StartSection の時点で決まるため。comset の `doc\Print\06_C1の実測.md` の 3 章)。
+
+### 残してある記録で比べる
+
+全部の帳票の値の記録と PDF は、シナリオ 1 本分ずつ zip にまとめて、`Test/baseline/C1` に残してある(`R-01a.zip`・`R-01b.zip`・`R-01c.zip`)。C1 を外した後は、これで比べる。
+
+```sh
+sh Test/c1trace/replay.sh --baseline          # すべての束
+sh Test/c1trace/replay.sh --baseline R-01b    # 1 つの束だけ
+```
+
+- zip は、`<作業フォルダー>/run/baseline_<束の名前>` に取り出してから比べる。リポジトリの中には、何も書かない。unzip が要る。
+- 記録を作り直すのは、C1 がある間だけできる。`FMK_DUMP=1` で `run.sh` を実行してから、`pack-baseline.sh` でまとめる。
+
+```sh
+FMK_DUMP=1 sh Test/c1trace/run.sh Test/scenarios/R-01b.txt all_R-01b
+sh Test/c1trace/pack-baseline.sh all_R-01b R-01b
+```
+
+- `pack-baseline.sh` は、zip(`dump.txt`・`pdf-order.txt`・`out/*.pdf`)を作り直し、同じ PDF を `Test/baseline/C1` にも写す。PDF の写しは、開いて見るためのもので、Git には入れない(`.gitignore`)。zip は、Windows の `tar.exe` で作る。
+
+### 値の記録(dump.txt)の形
+
+1 行に 1 つ。タブ区切り。文字の中のタブ・改行・`\` は、`\t`・`\n`・`\r`・`\\` に置き換えてある。位置と大きさの単位は twip。
+
+| 先頭 | 内容 |
+| --- | --- |
+| `REP` | 帳票の名前、1 ページの行数(MaxLine)、最大ページ数、行数、定義ファイルの名前 |
+| `PAGE` | `start`・`end`、C1 のページ |
+| `SEC` | `S`(StartSection の後)・`P`(PrintSection の後)、区画、C1 のページ、区画を表示するか(1・0) |
+| `T` | 文字の項目。名前、表示、Left、Top、Width、Height、内側の余白(左・上・右・下)、フォントの名前、大きさ、太字、斜体、下線、Align、TextFitMode、WordWrap、文字の色、文字 |
+| `H` | そのほかの項目(線など)。名前、表示、Left、Top、Width、Height |
+
+`T`・`H` は、直前の `SEC` の区画に置かれた項目である。
 
 ## PDF を比べる
 

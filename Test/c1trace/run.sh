@@ -5,11 +5,13 @@
 #   sh Test/c1trace/run.sh <シナリオのファイル> <名前>
 #     例: sh Test/c1trace/run.sh Test/c1trace/scenarios/T1.txt T1
 #         sh Test/c1trace/run.sh Test/scenarios/R-01b.txt all_R-01b
-#   結果は <作業フォルダー>/run/<名前>（trace.log、driver.log、result、シナリオが保存した out）。
+#   結果は <作業フォルダー>/run/<名前>（trace.log、driver.log、result、pdf-order.txt、シナリオが保存した out）。
+#   pdf-order.txt は、シナリオが PDF を保存する順（1 行に 1 つ、ファイル名だけ）。replay.sh と pack-baseline.sh が使う。
 #
 # 実験と余白は、環境変数で指定する（README.md）:
 #   FMK_EXP     1 ページ目の指定した行で、項目の値を書き換える
 #   FMK_MARGIN  余白の設定（横,縦。0 ～ 100）を、レジストリを書き換えずに当てる
+#   FMK_DUMP=1  一括の描画（PDF の保存）で帳票に渡された値を、dump.txt に記録する
 #
 # 前提:
 #   先に build.sh を実行してあること。FMKaiin.exe を実行していないこと。
@@ -28,6 +30,8 @@ if [ -z "$SCN" ] || [ -z "$NAME" ] || [ ! -f "$SCN" ]; then
   echo "使い方: sh Test/c1trace/run.sh <シナリオのファイル> <名前>" >&2
   exit 2
 fi
+# シナリオは、実行するフォルダーへ移る前に、絶対パスにしておく
+SCN="$(cd "$(dirname "$SCN")" && pwd)/$(basename "$SCN")"
 case "$NAME" in
   */*|*\\*|.*)
     echo "名前に、フォルダーの区切りと先頭の「.」は使えません: $NAME" >&2
@@ -91,10 +95,21 @@ robocopy "$(cygpath -w "$WORK/bin")" "$(cygpath -w "$RUN")" //E //XF "*.pdb" "*.
 cp "$DUMMY_DB" "$RUN/Data.db"
 cp "$WORK/_driver/UiDriver.exe" "$RUN/"
 
+# シナリオが PDF を保存する順（「filedialog out\X.pdf」の行の順）。
+# 帳票の名前と PDF の名前が合わない帳票（宛名ラベル）を、この順で対応させる
+tr -d '\r' < "$SCN" | sed -n 's/^filedialog[ \t]*out[\\/]\(.*\.pdf\)[ \t]*$/\1/p' > "$RUN/pdf-order.txt"
+
 FMK_TRACE="$(cygpath -w "$RUN/trace.log")"
 export FMK_TRACE
+# 値の記録は、FMK_DUMP=1 のときだけ取る（行の多い帳票では、大きなファイルになる）
+if [ "$FMK_DUMP" = "1" ]; then
+  FMK_DUMP="$(cygpath -w "$RUN/dump.txt")"
+  export FMK_DUMP
+else
+  unset FMK_DUMP
+fi
 LIMIT="$(grep -m 1 '^#timeout ' "$SCN" | tr -d '\r' | awk '{print $2}')"
-(cd "$RUN" && ./UiDriver.exe "$(cygpath -w "$(cd "$(dirname "$SCN")" && pwd)/$(basename "$SCN")")" result "${LIMIT:-180}" > driver.log 2>&1)
+(cd "$RUN" && ./UiDriver.exe "$(cygpath -w "$SCN")" result "${LIMIT:-180}" > driver.log 2>&1)
 RESULT=$?
 
 if [ $RESULT -eq 0 ]; then

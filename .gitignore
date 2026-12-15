@@ -12,3 +12,7 @@ AppSetup/Release/
 
 # 動作検証の M-07 で使う 5 万行の CSV（37 MB）。Test/data/mamis/make_csv.py で作る
 Test/data/mamis/m07-huge.csv
+
+# C1 での出力（PDF）は、開いて見るためのローカルの写し。Git には、同じ PDF と値の記録をまとめた zip を入れる
+# （作り方と、zip から PDF を戻す方法は、Test/baseline/C1/README.md）
+Test/baseline/C1/*.pdf

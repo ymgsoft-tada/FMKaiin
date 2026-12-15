@@ -131,6 +131,10 @@ rep('\t\t\t\t\tStartSection?.Invoke(sender, new ReportEventArgsEx(e, View, repor
 rep('\t\t\t\t\tPrintSection?.Invoke(sender, new ReportEventArgsEx(e, View, reportPage, line, allLine));\n',
     '\t\t\t\t\tPrintSection?.Invoke(sender, new ReportEventArgsEx(e, View, reportPage, line, allLine));\n\t\t\t\t\tReportTrace.Apply("print", sender, reportPage, line);\n');
 
+// 値の記録（ReportTraceDump.cs。FMK_DUMP を指定したときだけ動く）。一括の描画に使う帳票に、ReportFlex.cs のイベントの後からつなぐ
+rep('\t\t\t\tout_rep.EndPage\t\t\t+= Rep_EndPage;\n',
+    '\t\t\t\tout_rep.EndPage\t\t\t+= Rep_EndPage;\n\t\t\t\tReportTraceDump.Hook(out_rep, delegate () { return Reportname + "\\t" + MaxLine + "\\t" + MaxPage + "\\t" + View.Count + "\\t" + System.IO.Path.GetFileName(Filename); });\n');
+
 // 呼び出しの前後
 rep('\t\t\t\tReport.Clear();\n\t\t\t\tReport.Load(Filename, Reportname);\n',
     '\t\t\t\tReportTrace.Log("CALL\\tLoadReport\\t" + Reportname + "\\tReport=" + ReportTrace.Id(Report) + "\\tout_rep=" + ReportTrace.Id(out_rep) + "\\tmaxLine=" + MaxLine + "\\tmaxPage=" + MaxPage + "\\trows=" + View.Count);\n\t\t\t\tReport.Clear();\n\t\t\t\tReport.Load(Filename, Reportname);\n\t\t\t\tReportTrace.Log("CALL\\tLoadReport.loaded\\tmargin LTRB=" + Report.Layout.MarginLeft + "," + Report.Layout.MarginTop + "," + Report.Layout.MarginRight + "," + Report.Layout.MarginBottom + "\\tpaper=" + Report.Layout.PaperSize + "\\torient=" + Report.Layout.Orientation + "\\twidth=" + Report.Layout.Width);\n');

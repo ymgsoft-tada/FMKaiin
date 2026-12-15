@@ -66,6 +66,7 @@ cat > "$WORK/trace.targets" <<EOF
   <ItemGroup>
     <Compile Remove="ReportFlex.cs" />
     <Compile Include="$(cygpath -w "$WORK/src/ReportFlex.cs")" />
+    <Compile Include="$(cygpath -w "$HERE/ReportTraceDump.cs")" />
   </ItemGroup>
   <Target Name="CompileLicxFiles">
     <ItemGroup>
