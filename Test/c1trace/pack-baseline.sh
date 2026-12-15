@@ -1,12 +1,12 @@
 #!/bin/sh
 # C1 での出力（PDF）と、そのとき C1 に渡された値の記録を、1 つの zip にまとめて、Test/baseline/C1 に残す。
 # C1 を外した後に、新しい帳票エンジンの出力を比べる元にする（比べるのは replay.sh --baseline）。
+# 値の記録は計測用のビルド（2026-12-16 に削除した build.sh で作ったもの）でしか取れないので、今は使えない。
 #
 # 使い方（Git Bash）:
 #   sh Test/c1trace/pack-baseline.sh <名前> <束の名前>
-#     例: FMK_DUMP=1 sh Test/c1trace/run.sh Test/scenarios/R-01b.txt all_R-01b
-#         sh Test/c1trace/pack-baseline.sh all_R-01b R-01b
-#   <名前> は、run.sh に渡した名前（FMK_DUMP=1 を付けて実行したもの）。
+#     例: sh Test/c1trace/pack-baseline.sh all_R-01b R-01b
+#   <名前> は、計測用のビルドで FMK_DUMP=1 を付けて run.sh を実行したときに渡した名前。
 #
 # 行うこと:
 #   1. Test/baseline/C1/<束の名前>.zip を作る（同じ名前の zip があれば、作り直す）。Git に入れるのは、この zip。
@@ -15,7 +15,7 @@
 #      こちらは、開いて見るためのもので、Git には入れない（.gitignore に書いてある）。
 #
 # 前提:
-#   作業フォルダーは、build.sh・run.sh と同じ（環境変数 C1TRACE_WORK。既定は %TEMP%/FMKaiinC1Trace）。
+#   作業フォルダーは、run.sh と同じ（環境変数 C1TRACE_WORK。既定は %TEMP%/FMKaiinC1Trace）。
 #   zip は、Windows の tar.exe で作る。別の場所にある場合は、環境変数 WINTAR に指定する。
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
@@ -38,7 +38,7 @@ case "$NAME$PACK" in
 esac
 RUN="$WORK/run/$NAME"
 if [ ! -f "$RUN/dump.txt" ]; then
-  echo "値の記録がありません: $RUN/dump.txt（FMK_DUMP=1 を付けて run.sh を実行してください）" >&2
+  echo "値の記録がありません: $RUN/dump.txt（値の記録は計測用のビルドでしか取れず、今は新しく取れません）" >&2
   exit 2
 fi
 if [ ! -f "$RUN/pdf-order.txt" ] || [ ! -s "$RUN/pdf-order.txt" ]; then

@@ -10,8 +10,8 @@
 #     comset の UI フォルダーのソースと一緒にコンパイルして、コントロールを単体で確かめる
 #     （内部用のクラスも確かめるため。同じクラスが comset.dll にもあるので、ビルドの記録に CS0436 の警告が出るが、ソースのほうが使われる）。
 #     GridHarness は、自前のグリッド（SDataGrid）と SGridDB を確かめる。C1TrueDBGrid は使わない。
-#   RuleHarness・FrameHarness
-#     ビルドした FMKaiin.exe の中のクラスを使う（入力ルールの定義の比較、FormFrame2 との組み合わせ）。
+#   FrameHarness
+#     ビルドした FMKaiin.exe の中のクラスを使う（FormFrame2 との組み合わせ）。
 #     FMKaiin.exe が古いとコンパイルできない、または古い内容を確かめることになるので、先にビルドし直すこと。
 #
 # 前提:
@@ -32,7 +32,7 @@
 #
 # どれを実行するか:
 #   変更した部分に関係するテストだけを、名前を指定して実行する。変更のたびに、すべてを実行する必要はない。
-#   例: テーブル コンボの動作を変えた → TableHarness。入力ルールを変えた → RuleHarness。
+#   例: テーブル コンボの動作を変えた → TableHarness。
 #       アイコンや色・配置だけの変更 → テストは実行せず、ビルドと画面の表示で確かめる。
 #   すべてを実行するのは、共通の土台（SEditBase など）や、複数のコントロールにまたがる変更のとき。
 
@@ -61,7 +61,7 @@ fi
 
 TESTS="$*"
 if [ -z "$TESTS" ]; then
-  TESTS="TextHarness ComboHarness TableHarness NumberHarness DateHarness DbHarness ToolTipHarness MsgBoxHarness GridHarness CheckHarness RadioHarness ProgressHarness LabelHarness RuleHarness FrameHarness"
+  TESTS="TextHarness ComboHarness TableHarness NumberHarness DateHarness DbHarness ToolTipHarness MsgBoxHarness GridHarness CheckHarness RadioHarness ProgressHarness LabelHarness FrameHarness"
 fi
 
 mkdir -p "$OUT"
@@ -105,7 +105,7 @@ for t in $TESTS; do
   fi
 
   case "$t" in
-    RuleHarness|FrameHarness)
+    FrameHarness)
       # ビルドした FMKaiin.exe の中のクラスを使う。FMKaiin.exe は 32 ビットなので、テストも 32 ビットにする
       "$CSC" -nologo -langversion:7.3 -platform:x86 -target:exe "-out:$(cygpath -w "$OUT/$t.exe")" $REFS "$COMSET" "$GRAPECITY" \
         "-r:$(cygpath -w "$OUT/FMKaiin.exe")" "$(cygpath -w "$HERE/$t.cs")" "$CONVERTER" > "$OUT/$t.build.log" 2>&1

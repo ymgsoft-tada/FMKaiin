@@ -6,17 +6,6 @@ namespace App
     /// <summary>
     /// 入力ルール（S 系のコントロールを使う画面用）。項目名から、入力欄の桁数・入力できる文字・IME などを引く。
     /// </summary>
-    /// <remarks>
-    /// <para>
-    /// Gc 系のコントロールを使う画面用の <see cref="AppDbRule"/> と、同じ内容を S 系のルールで書いたもの。
-    /// 画面を S 系へ移している間は、両方を持つ。ルールを変えるときは、両方を同じように直すこと
-    /// （Test/RuleHarness.cs が、2 つが同じ内容になっているかを項目ごとに比べる。実行は Test/run.sh）。
-    /// すべての画面を S 系へ移したら、AppDbRule をやめる。
-    /// </para>
-    /// <para>
-    /// このクラスは Gc 系（GrapeCity のコントロールや、comset の GControlDBRule）を参照しない。
-    /// </para>
-    /// </remarks>
     public static class AppSControlRule
     {
         /// <summary>合計用ルール名</summary>

@@ -8,13 +8,13 @@
 
 ## 仕組み
 
-製品のファイルは変えない。`FMKaiin/bk/ReportFlex.cs`(C1 の帳票の共通の処理)を作業フォルダーへ写し、記録と実験の処理を足したものに差し替えて、別の出力先へビルドする(計測用のビルド)。それを、`Test/run-ui.sh` と同じドライバー(`Test/UiDriver`)で操作する。
+製品のファイルは変えない。`FMKaiin/bk/ReportFlex.cs`(C1 の帳票の共通の処理)を作業フォルダーへ写し、記録と実験の処理を足したものに差し替えて、別の出力先へビルドしていた(計測用のビルド)。それを、`Test/run-ui.sh` と同じドライバー(`Test/UiDriver`)で操作する。
+
+**計測用のビルドは、もう作れない。** bk の帳票を使わないことに決まったので、計測用のビルドを作る `build.sh` と、そこから呼ぶ `make-trace.js`、計測用のビルドに足して値の記録(dump.txt)を書いていた `ReportTraceDump.cs` は、2026-12-16 に削除した。このため、下の「使い方」「実験」と、`FMK_DUMP=1` で記録を取る手順は、記録を取った当時の手順として残してあるもので、今は実行できない。取ってある記録は `Test/baseline/C1/` にあり、比べ直すには `replay.sh --baseline` を使う。
 
 | ファイル | 役目 |
 | --- | --- |
-| `build.sh` | 計測用のビルドを作る |
-| `make-trace.js` | `ReportFlex.cs` の写しに、記録と実験の処理を足す(`build.sh` が呼ぶ)。足す先の行が見つからないときは、止まる |
-| `run.sh` | 計測用のビルドでシナリオを 1 本実行し、記録(`trace.log`)を取る |
+| `run.sh` | シナリオを 1 本実行し、記録(`trace.log`)を取る。計測用のビルドは作れなくなったので、今は、`Test/reptest/run.sh` が、テスト用のビルドでシナリオを実行するのに使う |
 | `scenarios/T1.txt` | 所属医会別引落集計表(3 ページ)を、プレビュー → ページ送り → 拡大 → PDF 保存の順に操作する |
 | `scenarios/T2.txt`・`T3.txt` | ページ番号の不具合が起きる条件を、実行する DB の写しのデータを変えて作り、PDF に保存する(T2: まとまりが、ちょうどページの終わりで終わる。T3: 最後のページが、ちょうど埋まる) |
 | `trace-summary.js` | 記録を、明細の続きを 1 行にまとめて表示する |
@@ -22,7 +22,6 @@
 | `pdf-drawlist.js` | PDF を、ページごとの描画の一覧(文字・線・四角・画像と、その位置)に直す |
 | `drawlist-shift.js` | 同じ帳票の 2 つの描画の一覧を突き合わせて、位置の差を集計する |
 | `drawlist-rows.js` | 描画の一覧の 1 ページ分を、明細の行ごとに並べて表示する |
-| `ReportTraceDump.cs` | 一括の描画(PDF の保存)で、帳票クラスが項目に入れた値を、ファイルへ書く(`build.sh` が、計測用のビルドに足す) |
 | `replay.sh` | 値の記録を新しいエンジンに流し込んでページを作らせ、描くものの位置を、C1 の PDF と比べる |
 | `RepReplay.cs` | 値の記録を読んで、新しいエンジンにページを作らせる(`replay.sh` が、comset の `Print` フォルダーのソースと一緒にコンパイルする) |
 | `drawlist-compare.js` | C1 の描画の一覧と、新しいエンジンの描画の一覧を、1 つずつ対応させて比べる |
@@ -31,10 +30,9 @@
 
 ## 使い方(Git Bash)
 
-先に FMKaiin を Debug でビルドし、FMKaiin.exe を閉じておく。node が要る。
+計測用のビルドが作れた当時の手順である(上の「仕組み」)。当時は、先に FMKaiin を Debug でビルドし、FMKaiin.exe を閉じてから、計測用のビルドを作った。node が要る。
 
 ```sh
-sh Test/c1trace/build.sh
 sh Test/c1trace/run.sh Test/c1trace/scenarios/T1.txt T1
 node Test/c1trace/trace-summary.js "$TEMP/FMKaiinC1Trace/run/T1/trace.log"
 ```
@@ -49,7 +47,6 @@ node Test/c1trace/trace-pages.js "$TEMP/FMKaiinC1Trace/run/all_R-01b/trace.log"
 - 作業フォルダーは、既定で `%TEMP%/FMKaiinC1Trace`。変えるときは、環境変数 `C1TRACE_WORK` に、リポジトリの外のフォルダーを指定する。
 - 結果は `<作業フォルダー>/run/<名前>` に出る。同じ名前でもう一度実行すると、前の結果は消える。
 - DB は `Test/dummy/Data.db`(架空のデータ)を使う。
-- `FMKaiin/bk/ReportFlex.cs` を変えたら、`build.sh` をやり直す。
 - **いまの画面からは、記録を取り直せない。** いまの画面(`FormOut○○2`)は、新しい帳票エンジンの版(`Report○○`)を呼ぶので、C1 を通らない。C1 の版(`FMKaiin/bk/ReportFlex○○.cs`)を呼ぶのは、メニューから開けない古い画面(`bk` の `FormOut○○`)だけである。取ってある記録は `Test/baseline/C1/` にあり、比べ直すには `replay.sh --baseline` を使う。
 
 ## 記録(trace.log)の形
@@ -191,6 +188,6 @@ sh Test/c1trace/replay.sh --baseline --pdf
 
 ## 注意
 
-- 計測用のビルドには、製品のビルドで出来たライセンスのリソース(`FMKaiin/obj/Debug/fmkaiin.exe.licenses`)を、そのまま埋め込む。出力先を変えたビルドでは、ライセンスのコンパイル(lc.exe)が失敗するためである。
-- 計測用のビルドは、配らない。作業フォルダーは、リポジトリの外に置く。
-- 記録を取るので、帳票を出すのに、製品より時間がかかる。
+- 計測用のビルドには、製品のビルドで出来たライセンスのリソース(`FMKaiin/obj/Debug/fmkaiin.exe.licenses`)を、そのまま埋め込んでいた。出力先を変えたビルドでは、ライセンスのコンパイル(lc.exe)が失敗するためである。`Test/reptest/build.sh` も同じことをしている。
+- 計測用のビルドは、配らなかった。作業フォルダーは、リポジトリの外に置く。
+- 記録を取るので、帳票を出すのに、製品より時間がかかった。

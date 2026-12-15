@@ -18,10 +18,7 @@ namespace App
 	/// S 系のコントロール（comset の UI）で作った画面のスーパークラス。
 	/// </summary>
 	/// <remarks>
-	/// [作成者 K.Tada] の FormFrame から、Gc 系・C1 のコントロールに向けた処理（GControlDB への書き戻し、
-	/// GcFunctionKey、GcComboBoxEx・GcDateEx・C1TrueDBGrid のキーの判定）を除いたもの。
-	/// 従来の画面（bk フォルダー）は、元の FormFrame を継承する。
-	/// 継承する画面が上書きするメソッドの名前（FormFrame_Shown など）は、元のクラスと同じにしてある。
+	/// [作成者 K.Tada] の FormFrame をもとに作った。
 	/// </remarks>
 	public partial class FormFrame2 : Form
 	{

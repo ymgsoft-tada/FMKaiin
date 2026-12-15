@@ -1,5 +1,8 @@
 #!/bin/sh
-# 計測用のビルド（build.sh で作ったもの）で、シナリオを 1 本実行し、C1 のイベントの記録（trace.log）を取る。
+# シナリオを 1 本実行する。今は、Test/reptest/run.sh が、テスト用のビルド（Test/reptest/build.sh で作ったもの）で
+# シナリオを実行するのに使う（作業フォルダーを C1TRACE_WORK で渡す）。
+# 以前は、計測用のビルド（2026-12-16 に削除した build.sh で作ったもの）で、C1 のイベントの記録（trace.log）を取るのに使った。
+# 計測用のビルドはもう作れないので、trace.log と下の FMK_EXP・FMK_MARGIN・FMK_DUMP は、今は働かない。
 #
 # 使い方（Git Bash）:
 #   sh Test/c1trace/run.sh <シナリオのファイル> <名前>
@@ -14,9 +17,9 @@
 #   FMK_DUMP=1  一括の描画（PDF の保存）で帳票に渡された値を、dump.txt に記録する
 #
 # 前提:
-#   先に build.sh を実行してあること。FMKaiin.exe を実行していないこと。
+#   作業フォルダーの bin に、実行するビルドがあること。FMKaiin.exe を実行していないこと。
 #   DB は Test/dummy/Data.db（架空のデータ）を使う。別のファイルを使うときは、環境変数 UITEST_DUMMY_DB に指定する。
-#   作業フォルダーは、build.sh と同じ（環境変数 C1TRACE_WORK。既定は %TEMP%/FMKaiinC1Trace）。
+#   作業フォルダーは、環境変数 C1TRACE_WORK（既定は %TEMP%/FMKaiinC1Trace）。Test/reptest/run.sh は、自分の作業フォルダーを渡す。
 #   C# コンパイラーの場所が違う場合は、環境変数 CSC に csc.exe のパスを指定する。
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
@@ -45,7 +48,7 @@ case "$(cygpath -m "$WORK")/" in
     ;;
 esac
 if [ ! -f "$WORK/bin/FMKaiin.exe" ]; then
-  echo "計測用のビルドがありません: $WORK/bin（先に sh Test/c1trace/build.sh を実行してください）" >&2
+  echo "実行するビルドがありません: $WORK/bin（計測用のビルドは作れなくなりました。帳票のシナリオは sh Test/reptest/run.sh で実行してください）" >&2
   exit 2
 fi
 if [ ! -f "$DUMMY_DB" ]; then
@@ -113,7 +116,7 @@ LIMIT="$(grep -m 1 '^#timeout ' "$SCN" | tr -d '\r' | awk '{print $2}')"
 RESULT=$?
 
 if [ $RESULT -eq 0 ]; then
-  # 記録（trace.log）は、計測用のビルドだけが書く（Test/reptest のビルドでは、出来ない）
+  # 記録（trace.log）は、計測用のビルドだけが書いた（Test/reptest のビルドでは、出来ない）
   if [ -f "$RUN/trace.log" ]; then
     echo "$NAME: 合格（記録 $(wc -l < "$RUN/trace.log") 行）: $RUN"
   else

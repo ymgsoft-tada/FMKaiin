@@ -11,9 +11,9 @@
 #     例: sh Test/c1trace/replay.sh --baseline
 #         sh Test/c1trace/replay.sh --baseline R-01b --png 1
 #   sh Test/c1trace/replay.sh <名前> [--png <ページ>] [--pdf] [--tol <許す差 pt>] [--show <件数>]
-#     run.sh を FMK_DUMP=1 で実行した結果（<作業フォルダー>/run/<名前>）で比べる。<名前> は、run.sh に渡した名前。
-#     例: FMK_DUMP=1 sh Test/c1trace/run.sh Test/c1trace/scenarios/T1.txt T1d
-#         sh Test/c1trace/replay.sh T1d --png 1
+#     作業フォルダーに残っている値の記録（<作業フォルダー>/run/<名前>/dump.txt）で比べる。<名前> は、記録を取ったときに run.sh に渡した名前。
+#     値の記録は、計測用のビルド（2026-12-16 に削除した build.sh で作ったもの）で FMK_DUMP=1 を付けたときだけ取れたので、今は新しく取れない。
+#     例: sh Test/c1trace/replay.sh T1d --png 1
 #
 #   結果は <作業フォルダー>/run/<名前>/replay に書く（--baseline のときの名前は baseline_<束の名前>）。
 #     engine/<帳票の名前>.dl      新しいエンジンの「描くものの一覧」（--png を付けると、そのページの画像も）
@@ -34,7 +34,7 @@
 #   終了コードは、すべての帳票が合えば 0、合わない帳票・作れない帳票があれば 1。
 #
 # 前提:
-#   作業フォルダーは、build.sh・run.sh と同じ（環境変数 C1TRACE_WORK。既定は %TEMP%/FMKaiinC1Trace）。
+#   作業フォルダーは、run.sh と同じ（環境変数 C1TRACE_WORK。既定は %TEMP%/FMKaiinC1Trace）。
 #   帳票の定義は、FMKaiin/bin/Debug/system/report を読む。別の場所を使うときは、環境変数 REP_DEFS に指定する。
 #   comset のソースは、このリポジトリの 2 つ上の _Library/_All/comset/comset/Print。別の場所は、環境変数 COMSET_PRINT に指定する。
 #   PDF を書く SkiaSharp の DLL は、同じく _Library/DLL/SkiaSharp。別の場所は、環境変数 COMSET_SKIA に指定する。
@@ -111,7 +111,7 @@ elif [ -z "$NAMES" ]; then
 else
   for n in $NAMES; do
     if [ ! -f "$WORK/run/$n/dump.txt" ]; then
-      echo "値の記録がありません: $WORK/run/$n/dump.txt（FMK_DUMP=1 を付けて run.sh を実行してください）" >&2
+      echo "値の記録がありません: $WORK/run/$n/dump.txt（値の記録は計測用のビルドでしか取れず、今は新しく取れません。残してある記録で比べるときは --baseline を使ってください）" >&2
       exit 2
     fi
   done
