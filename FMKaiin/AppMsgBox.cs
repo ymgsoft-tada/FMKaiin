@@ -288,6 +288,10 @@ namespace App
 		/// 指定されたファイルは、会員管理システムのデータではありません。データ復旧を中止しました。
 		/// </summary>
 		RestoreNotKaiinData,
+		/// <summary>
+		/// 管理者が1人もいなくなるため、{0}を一般に変更、または削除することはできません。
+		/// </summary>
+		CannotRemoveLastAdmin,
 	};
 	
 	/// <summary>
@@ -603,6 +607,12 @@ namespace App
 				MessageBoxDefaultButton.Button1,
 				"警告",
 				"指定されたファイルは、会員管理システムのデータではありません。データ復旧を中止しました。"),
+			new AppMsgBoxData(
+				MessageBoxButtons.OK,
+				MessageBoxIcon.Warning,
+				MessageBoxDefaultButton.Button1,
+				"警告",
+				"管理者が1人もいなくなるため、{0}を一般に変更、または削除することはできません。"),
 		};
 	}
 	
