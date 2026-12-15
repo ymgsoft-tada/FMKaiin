@@ -398,7 +398,8 @@ namespace App
 			//医師会会費ｺｰﾄﾞ
 			if(Cast.String(row[F_CD_Ikai]) != "")
 			{
-				setFieldValue(rep, CRep11_HikiotoshiKaiinMeisai.FFldCodeIkai, Cast.String(row[F_CD_Ikai]).PadRight(5, '0'));
+				//¶ 2026/12/15 CC PadRight → PadLeft。5 桁に足りない会費コードは、左を 0 で埋める（以前は右を埋めていて、3 が 30000 と出た。ほかの帳票の会費コードは PadLeft）
+				setFieldValue(rep, CRep11_HikiotoshiKaiinMeisai.FFldCodeIkai, Cast.String(row[F_CD_Ikai]).PadLeft(5, '0'));
 			}
 			else
 			{

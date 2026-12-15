@@ -296,6 +296,9 @@ namespace App
 			// 登録順のまま出力ビューへ反映
 			OutView = new DBView(dt);
 
+			//¶ 2026/12/15 CC 最大ページ数は、最後の行のページ番号から決める。以前は空行を足すときにだけ設定していたので、最後のページがちょうど埋まると 0 のままになり、複数ページでもページ番号が出なかった
+			maxPage = (OutView.Count > 0) ? Cast.Int(OutView[OutView.Count - 1][F_Page]) : 0;
+
 			// 会員別の最大ページ数を取得
 			//for (int i = 0; i < OutView.Count; i++)
 			//{
@@ -329,7 +332,8 @@ namespace App
 												(
 													ReportFile,
 													ReportProp.CRep13_HikiotoshiIkaiShukei,
-													"所属医会別引落明細表",
+													//¶ 2026/12/15 CC 印刷ジョブ名を、この帳票の名前に直した（以前は、明細表から写したままの「所属医会別引落明細表」だった）
+													"所属医会別引落集計表",
 													LINE_MAX_PAGE,
 													OutView
 												);

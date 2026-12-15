@@ -22,7 +22,8 @@ namespace App
 		private string ReportFile = $"{AppConst.ReportFolder}{ReportProp.CRepKaiinJohoFilename}";
 
 		//¶ 2026/12/03 CC 1 ページの行数（レポート定義の、明細 1 行の高さ 195 に合わせた値）
-		private int MAX_LINE = 68;
+		//¶ 2026/12/15 CC 68 → 70。レポート定義には 1 ページに 70 行入り、印刷と PDF は 70 行ずつで出ていた。68 のままだと、印刷と PDF で、ページの変わり目の 2 行が次のページにも出て、その分、最後の行が出なかった（プレビューは 68 行ずつで正しく出ていた）
+		private int MAX_LINE = 70;
 
 		//¶ 2026/12/03 CC 出力用のテーブルの項目
 		const string F_Code = "Code";

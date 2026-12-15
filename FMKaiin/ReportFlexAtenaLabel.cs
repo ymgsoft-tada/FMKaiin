@@ -13,7 +13,7 @@ namespace App
 {
 	/// <summary>
 	/// [作成者 CC]
-	/// 宛名ラベル（A4縦 2列×6段）の帳票処理
+	/// 宛名ラベル（12面は A4縦 2列×6段、20面は 4列×5段。用紙は Papers）の帳票処理
 	/// </summary>
 	class ReportFlexAtenaLabel
 	{
@@ -296,7 +296,7 @@ namespace App
 				cells.Add(new LabelData());
 			}
 
-			// 1行＝ラベル1段（左右2枚）
+			// 1行＝ラベル1段（横に MAX_COL 枚。12面は 2枚、20面は 4枚）
 			for (int i = 0; i < cells.Count; i += MAX_COL)
 			{
 				DataRow row = dt.NewRow();

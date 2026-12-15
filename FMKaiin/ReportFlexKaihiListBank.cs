@@ -107,8 +107,8 @@ namespace App
 		/// 出力用ビュー作成
 		/// <param name="fromKbnCd">出力対象会費区分From</param>
 		/// <param name="toKbnCd">出力対象会費区分To</param>
-		/// <param name="fromId">出力対象医会From</param>
-		/// <param name="toId">出力対象医会To</param>
+		/// <param name="fromId">出力対象会費From（会費の ID）</param>
+		/// <param name="toId">出力対象会費To（会費の ID）</param>
 		/// </summary>
 		public void CreateView(object fromKbnCd = null, object toKbnCd = null, object fromId = null, object toId = null)
 		{
@@ -305,7 +305,8 @@ namespace App
 						}
 					}
 
-					if (line == LINE_MAX_PAGE) 
+					//¶ 2026/12/15 CC ちょうど最大行で終わったときは、上のループで line が 0 に戻っている。以前の条件（line == LINE_MAX_PAGE）は成り立たず、次の対象のページ番号が 1 に戻らなかった
+					if (line == 0) 
 					{
 						// 最大行まで表示されていれば、対象が変わるので改ページ
 						page = 1;
