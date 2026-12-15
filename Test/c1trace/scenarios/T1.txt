@@ -1,0 +1,30 @@
+# T1 イベントの順番: 所属医会別引落集計表（3 ページ）。プレビュー → 次ページ ×2 → 前ページ → 拡大 → PDF 保存
+#timeout 300
+login 0 adm
+wait FormMain2
+click navHikiotoshi
+click btnRepHikiIkaiShukei
+wait FormOutHikiotoshiIkaiShukei2
+set iTaishoYM 2026/12/01
+key F9
+wait FormReportPreview2
+sleep 2000
+capture p1
+click btnPageNext
+sleep 2000
+click btnPageNext
+sleep 2000
+capture p3
+click btnPagePrev
+sleep 2000
+click btnZoomIn
+sleep 2000
+click btnSave
+filedialog out\t1.pdf
+wait-long FormReportPreview2 300
+sleep 1000
+expect-file out\t1.pdf exists
+close
+wait FormOutHikiotoshiIkaiShukei2
+key F12
+wait FormMain2
