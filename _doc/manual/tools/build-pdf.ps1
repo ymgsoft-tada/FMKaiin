@@ -14,7 +14,7 @@ $ErrorActionPreference = 'Stop'
 
 $manualDir = Split-Path -Parent $PSScriptRoot
 $html = Join-Path $manualDir 'manual.html'
-if ($OutFile -eq '') { $OutFile = Join-Path $manualDir 'out\会員管理システム マニュアル（見本）.pdf' }
+if ($OutFile -eq '') { $OutFile = Join-Path $manualDir 'out\会員管理システム 操作マニュアル.pdf' }
 $OutFile = [System.IO.Path]::GetFullPath($OutFile)
 [void][System.IO.Directory]::CreateDirectory((Split-Path -Parent $OutFile))
 

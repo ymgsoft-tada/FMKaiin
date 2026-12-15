@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<title>藤沢市医師会 会員管理システム 操作マニュアル（見本）</title>
+<title>藤沢市医師会 会員管理システム 操作マニュアル</title>
 <link rel="stylesheet" href="manual.css">
 </head>
 <body>
@@ -181,7 +181,7 @@
 			<div class="when">はじめに<small>変更があったとき</small></div>
 			<div class="what">
 				<h3><span class="scr">マスター設定</span>で、もとになる情報を登録する</h3>
-				<p>基本情報、担当者、銀行、診療科目、医療機関、医会会費を登録します。管理者の担当者が行います。</p>
+				<p>基本情報、担当者、銀行、診療科目、医療機関、医会会費を登録します。管理者が行います。</p>
 			</div>
 		</li>
 		<li>
@@ -287,7 +287,7 @@
 		<div class="card">
 			<h3>一覧を検索する</h3>
 			<p>一覧の上に検索の欄がある画面では、文字を入れるたびに一覧が絞り込まれます。</p>
-			<p>もとに戻すときは<span class="scr">検索クリア</span>を押します。</p>
+			<p>元に戻すときは<span class="scr">検索クリア</span>を押します。</p>
 		</div>
 	</div>
 
@@ -360,7 +360,7 @@
 		<div class="cols">
 			<img src="img/app-icon.png" alt="" style="width: 14mm; height: 14mm; flex: none;">
 			<ul class="ops grow">
-				<li>デスクトップの<span class="scr">藤沢市医師会 会員管理システム</span>のアイコンをダブルクリック</li>
+				<li>デスクトップの<span class="scr">会員管理システム</span>のアイコンをダブルクリック</li>
 				<li>ログイン画面が開きます。「起動しています…」の表示が消えるまで、数秒お待ちください</li>
 			</ul>
 		</div>
@@ -458,7 +458,7 @@
 <section class="page numbered" data-chapter="2　マスター設定" id="p-master">
 	<span class="doc-name">藤沢市医師会 会員管理システム 操作マニュアル</span>
 	<div class="title"><h1>マスター設定の画面</h1>
-		<p class="lead">会員登録と引落業務のもとになる情報を登録します。管理者の担当者だけが使えます。</p></div>
+		<p class="lead">会員登録と引落業務のもとになる情報を登録します。管理者だけが使えます。</p></div>
 	<ul class="ops">
 		<li>メインメニュー画面の左メニュー<span class="scr">マスター設定</span>をクリック</li>
 	</ul>
@@ -548,7 +548,7 @@
 			<tr><td class="key">銀行コード<span class="req">＊</span><br>支店コード<span class="req">＊</span></td><td>コードを入力すると、銀行名・支店名とカナが表示されます（名称の欄は入力できません）。コードが分からないときは<span class="fk"><kbd>F5</kbd>銀行コード選択</span>で探せます。</td></tr>
 			<tr><td class="key">口座区分</td><td>普通・当座から選びます。</td></tr>
 			<tr><td class="key">口座番号<span class="req">＊</span></td><td>7 桁まで</td></tr>
-			<tr><td class="key">会社コード<span class="req">＊</span></td><td>金融機関から指定された委託者コード（10 桁まで）。FB データに出力されます。</td></tr>
+			<tr><td class="key">会社コード<span class="req">＊</span></td><td>金融機関から指定された委託者コード（10 桁まで）。FBデータに出力されます。</td></tr>
 		</tbody>
 	</table>
 	<h2 class="band">銀行コード選択</h2>
@@ -871,9 +871,9 @@
 			<tr><td class="key">会費印刷用名称<span class="req">＊</span></td><td>帳票に印刷される名称（30 文字まで）</td></tr>
 			<tr><td class="key">会費略称<span class="req">＊</span></td><td>30 文字まで</td></tr>
 			<tr><td class="key">備考</td><td>20 文字まで</td></tr>
-			<tr><td class="key">会費群</td><td>4 桁までの数字。所属医会別引落集計表で、会費をまとめる単位です。0 の会費は、この集計表に出ません。</td></tr>
+			<tr><td class="key">会費群</td><td>4 桁までの数字。引落口座別集計表で、小計を出すまとまりです。0 の会費は、まとまりに入らず、会費ごとに出ます。</td></tr>
 			<tr><td class="key">検索時表示区分</td><td>「表示する」の会費だけが、会員データの入力画面で選べます。使わなくなった会費は「表示しない」にします。</td></tr>
-			<tr><td class="key">会費属性<span class="req">＊</span></td><td>日本医師会、県医師会、市医師会、各医会など、会費の種類を選びます。Excel 出力の書類で、会費をどの行に出すかを決めるのに使います。</td></tr>
+			<tr><td class="key">会費属性<span class="req">＊</span></td><td>日本医師会、県医師会、市医師会、各医会など、会費の種類を選びます。Excel出力の書類で、会費をどの行に出すかを決めるのに使います。</td></tr>
 		</tbody>
 	</table>
 	<ul class="ops">
@@ -946,9 +946,9 @@
 		<dd><strong>ファンクション キー</strong>　選んだ会員に対する操作を行います。</dd>
 	</dl>
 
-	<h2 class="band">検索・在籍期間の欄に入れる内容</h2>
+	<h2 class="band">検索・在籍期間の欄の入力内容</h2>
 	<table class="grid">
-		<thead><tr><th>入れる内容</th><th>絞り込まれる会員</th></tr></thead>
+		<thead><tr><th>入力内容</th><th>表示される会員</th></tr></thead>
 		<tbody>
 			<tr><td class="key">数字だけ</td><td>会員コードが一致する会員</td></tr>
 			<tr><td class="key">文字を 1 文字</td><td>氏名またはフリガナが、その文字で始まる会員</td></tr>
@@ -1097,7 +1097,7 @@
 	</table>
 	<div class="note">
 		<h3>医療機関が一覧にないとき</h3>
-		<p>先に<span class="scr">マスター設定</span> ＞ <span class="scr">医療機関マスター</span>で登録してから、会員データを入力します。マスター設定は、管理者の担当者だけが使えます。</p>
+		<p>先に<span class="scr">マスター設定</span> ＞ <span class="scr">医療機関マスター</span>で登録してから、会員データを入力します。マスター設定は、管理者だけが使えます。</p>
 	</div>
 </section>
 
@@ -2215,7 +2215,7 @@
 	<h2 class="band">個別再作成（会員 1 人分）</h2>
 	<ul class="ops">
 		<li>一覧で会員を選んで<span class="fk"><kbd>F6</kbd>個別再作成</span>。確認のメッセージで<span class="scr">はい</span>を選ぶと、その会員の、その月のデータだけを作り直します</li>
-		<li>退会した会員は、個別再作成できません。引落から外すときは、編集の画面で行を削除します</li>
+		<li>退会した会員は、個別再作成できません。引き落としから外すときは、編集の画面で行を削除します</li>
 	</ul>
 </section>
 
@@ -2751,7 +2751,7 @@
 		<li>対象は、その月の引落データのうち、支払方法が口座①～③の会費です。現金の会費は入りません</li>
 		<li>医会会費マスターの会費属性と、送金先の口座（銀行情報）ごとに 1 行になります。金額が 0 円の送金先は出ません</li>
 		<li>手数料は、送金先が神奈川県医師信用組合なら 0 円、ほかの金融機関なら 200 円が入ります</li>
-		<li>送金先の口座が登録されていない会費に引落があると、口座の欄が空の行が、最後に出ます。医会会費マスターの「銀行情報」を登録して、出力し直してください</li>
+		<li>送金先の口座が登録されていない会費に引き落としがあると、口座の欄が空の行が、最後に出ます。医会会費マスターの「銀行情報」を登録して、出力し直してください</li>
 	</ul>
 	<div class="note">
 		<h3>ファイル名</h3>
@@ -2783,7 +2783,7 @@
 		<thead><tr><th style="white-space: nowrap;">シート</th><th>内容</th></tr></thead>
 		<tbody>
 			<tr><td class="key" style="white-space: nowrap;">振込依頼書</td><td>医会（会費属性）ごとの送金額が、その年の 1 月分から指定した月分まで、月ごとに入ります。前月との差と、手数料も入ります</td></tr>
-			<tr><td class="key" style="white-space: nowrap;">送金通知</td><td>医会あての送金の通知です。シートの右上の欄で医会を選ぶと、宛先と金額が表示されます。宛先は、「送金通知送付先一覧」のシートにあります</td></tr>
+			<tr><td class="key" style="white-space: nowrap;">送金通知</td><td>医会あての送金の通知です。シートの右上の欄で医会を選ぶと、宛先と金額が表示されます。宛先は、4 つ目のシート「送金通知送付先一覧」にあります</td></tr>
 			<tr><td class="key" style="white-space: nowrap;">人数変更通知</td><td>宛先だけが表示されます。在籍人数などは、Excel で入力します</td></tr>
 		</tbody>
 	</table>
@@ -2865,7 +2865,7 @@
 		<thead><tr><th style="white-space: nowrap;">とき</th><th>理由</th></tr></thead>
 		<tbody>
 			<tr><td class="key" style="white-space: nowrap;">定期的に（毎週、毎月 など）</td><td>パソコンの故障に備えます</td></tr>
-			<tr><td class="key" style="white-space: nowrap;">MAMISデータ取込の前</td><td>取り込みを誤ったときに、取り込む前の状態に戻せます</td></tr>
+			<tr><td class="key" style="white-space: nowrap;">MAMISデータ取込の前</td><td>取込を誤ったときに、取り込む前の状態に戻せます</td></tr>
 			<tr><td class="key" style="white-space: nowrap;">引落データを作り直す前</td><td>作り直しは、元に戻せません</td></tr>
 			<tr><td class="key" style="white-space: nowrap;">システムを新しいバージョンにする前</td><td>更新の前の状態を残しておきます</td></tr>
 		</tbody>
@@ -2884,7 +2884,7 @@
 <section class="page numbered" data-chapter="6　その他" id="p-restore">
 	<span class="doc-name">藤沢市医師会 会員管理システム 操作マニュアル</span>
 	<div class="title"><h1>データ復旧</h1>
-		<p class="lead">データ保存で保存したファイルから、システムのデータを、保存したときの状態に戻します。管理者の担当者だけが行えます。</p></div>
+		<p class="lead">データ保存で保存したファイルから、システムのデータを、保存したときの状態に戻します。管理者だけが行えます。</p></div>
 	<div class="note warn">
 		<h3>復旧すると、いまのデータは、保存したときの内容に置き換わります</h3>
 		<p>保存した後に入力・変更した内容は、すべてなくなります。確認のメッセージは表示されず、ファイルを選んで開くと、すぐに復旧が始まります。復旧の前に、いまのデータを<span class="scr">データ保存</span>で保存しておくことをお勧めします。</p>
@@ -2943,7 +2943,7 @@
 	<ul class="ops">
 		<li>会員（医師）の氏名・住所などを、給与管理システムのスタッフ情報に取り込むことができます</li>
 		<li>このシステムでは、会員データの一覧から、CSV のファイルを出力します（→ 第 3 章「在籍期間表示・CSV出力」）</li>
-		<li>出力したファイルを、給与管理システムで取り込みます。取り込みの操作は、給与管理システムのマニュアルをご覧ください</li>
+		<li>出力したファイルを、給与管理システムで取り込みます。取込の操作は、給与管理システムのマニュアルをご覧ください</li>
 	</ul>
 	<table class="grid" style="margin-top: 3mm;">
 		<thead><tr><th style="white-space: nowrap;">項目</th><th>内容</th></tr></thead>
@@ -2998,7 +2998,7 @@
 		<thead><tr><th style="white-space: nowrap;">こんなとき</th><th>確かめること</th></tr></thead>
 		<tbody>
 			<tr><td class="key" style="white-space: normal; width: 34%;">パスワードを忘れた</td><td>パスワードの変更には、現在のパスワードが必要です。サポート窓口にご相談ください（→ 第 2 章「担当者マスター：パスワード変更」）</td></tr>
-			<tr><td class="key" style="white-space: normal; width: 34%;"><span class="scr">マスター設定</span>や<span class="scr">データ復旧</span>が表示されない</td><td>権限が「一般」の担当者でログインしています。管理者の担当者でログインします（→ 第 1 章「管理者と一般の違い」）</td></tr>
+			<tr><td class="key" style="white-space: normal; width: 34%;"><span class="scr">マスター設定</span>や<span class="scr">データ復旧</span>が表示されない</td><td>権限が「一般」の担当者でログインしています。管理者でログインします（→ 第 1 章「管理者と一般の違い」）</td></tr>
 			<tr><td class="key" style="white-space: normal; width: 34%;">入力画面で、登録できない</td><td>入力が必要な欄（<span class="req">＊</span>）が空か、内容に誤りがあります。欄のそばに表示される説明を確かめます（→ 第 3 章「入力画面：登録できないとき」）</td></tr>
 			<tr><td class="key" style="white-space: normal; width: 34%;">マスターの行を削除できない</td><td>会員データなどで使われている行は、削除できません。使っている側を先に直します</td></tr>
 			<tr><td class="key" style="white-space: normal; width: 34%;">帳票が出ない（メッセージが表示される）</td><td>条件に合うデータがありません。引落業務の帳票は、その月の引落データを先に作成します</td></tr>
@@ -3020,12 +3020,12 @@
 <section class="page numbered" data-chapter="付録" id="p-app-fkey">
 	<span class="doc-name">藤沢市医師会 会員管理システム 操作マニュアル</span>
 	<div class="title"><h1>ファンクション キーの一覧</h1>
-		<p class="lead">画面の下に表示されるボタンと、キーボードのファンクション キーの対応です。どの画面でも、同じ働きのキーは、同じ位置にあります。</p></div>
-	<h2 class="band">どの画面でも共通のキー</h2>
+		<p class="lead">画面の下に表示されるボタンと、キーボードのファンクション キーの対応です。同じ働きのキーは、多くの画面で、同じ位置にあります。</p></div>
+	<h2 class="band">多くの画面で共通のキー</h2>
 	<table class="grid">
 		<thead><tr><th style="white-space: nowrap;">キー</th><th>働き</th><th>使う画面</th></tr></thead>
 		<tbody>
-			<tr><td class="key" style="white-space: nowrap;">F2</td><td>追加</td><td>一覧の画面、引落データの編集</td></tr>
+			<tr><td class="key" style="white-space: nowrap;">F2</td><td>追加</td><td>一覧の画面、引落データの編集、会費額調整</td></tr>
 			<tr><td class="key" style="white-space: nowrap;">F3</td><td>訂正</td><td>一覧の画面</td></tr>
 			<tr><td class="key" style="white-space: nowrap;">F4</td><td>削除</td><td>一覧の画面、引落データの編集、会費額調整</td></tr>
 			<tr><td class="key" style="white-space: nowrap;">F9</td><td>印刷プレビュー</td><td>帳票の条件の画面、宛名ラベル</td></tr>
@@ -3041,10 +3041,10 @@
 			<tr><td class="key" style="white-space: nowrap;">会員データ（入力）</td><td>F5 情報1表示、F6 情報2表示、F7 情報3表示、F9 銀行選択</td></tr>
 			<tr><td class="key" style="white-space: nowrap;">MAMISデータ取込</td><td>F8 取込設定、F9 履歴、F11 取込開始（確認の画面では F11 実行）</td></tr>
 			<tr><td class="key" style="white-space: nowrap;">基本情報</td><td>F5 銀行情報（銀行情報の入力では F5 銀行コード選択）</td></tr>
+			<tr><td class="key" style="white-space: nowrap;">銀行コード選択、取込設定</td><td>F2 検索クリア（銀行コード選択）、F2 全て選択（取込設定）</td></tr>
 			<tr><td class="key" style="white-space: nowrap;">担当者マスター（入力）</td><td>F5 パスワード変更</td></tr>
 			<tr><td class="key" style="white-space: nowrap;">医会会費マスター</td><td>F5 コピー追加（入力では F9 銀行選択）</td></tr>
 			<tr><td class="key" style="white-space: nowrap;">引落データ作成</td><td>F5 作成実行、F6 個別再作成、F8 編集</td></tr>
-			<tr><td class="key" style="white-space: nowrap;">FBデータ作成、iFAXデータ作成</td><td>F11 作成実行</td></tr>
 			<tr><td class="key" style="white-space: nowrap;">宛名ラベル</td><td>F7 CSV出力、F9 印刷プレビュー</td></tr>
 		</tbody>
 	</table>
