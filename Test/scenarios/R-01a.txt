@@ -1,0 +1,154 @@
+# R-01a 帳票の出力を PDF に残す（会員・医療機関・会費の 9 帳票）。ダミーの DB で全件を出し、プレビューの「PDF 作成」で out\<レポート名>.pdf に保存する
+#   目的: 帳票エンジンを置き換える前の、いまの出力（C1FlexReport）を残す。置き換えた後の出力と比べる元にする
+#   対象年月は、実行する日に左右されないよう、2026/12（ダミーの DB に引落データがある月）と 2026 年に固定する
+#   会員情報・年会費内訳書・年間会費徴収予定通知書は、会員ごとに 1 ページ以上になる（数百ページ）。保存に時間がかかるので wait-long を使う
+#   ページ数は show-value で結果に残す（合否には使わない）
+#   保存した PDF は、作業フォルダーの out に残る。比べる元にするものは、Test/baseline/C1 に置いてある（作り直したときは、そこへ写す）
+#db dummy
+#timeout 5400
+login 0 adm
+wait FormMain2
+click navKaiin
+
+# ---- 会員情報（KaiinJoho.flxr / KaiinJoho）----
+click btnRepKaiinJoho
+wait FormOutKaiinJoho2
+key F9
+wait FormReportPreview2
+show-value repInfo.Reportname
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\KaiinJoho.pdf
+wait-long FormReportPreview2 1800
+expect-file out\KaiinJoho.pdf exists
+close
+wait FormOutKaiinJoho2
+key F12
+wait FormMain2
+
+# ---- 会員一覧表（銀行名）（KaiinJoho.flxr / KaiinList）----
+click btnRepKaiinList
+wait FormOutKaiinList2
+key F9
+wait FormReportPreview2
+show-value repInfo.Reportname
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\KaiinList.pdf
+wait-long FormReportPreview2 900
+expect-file out\KaiinList.pdf exists
+close
+wait FormOutKaiinList2
+
+# ---- 会員一覧表（参加医会）（KaiinJoho.flxr / KaiinListIkai）----
+set rdoIkai checked:true
+key F9
+wait FormReportPreview2
+show-value repInfo.Reportname
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\KaiinListIkai.pdf
+wait-long FormReportPreview2 900
+expect-file out\KaiinListIkai.pdf exists
+close
+wait FormOutKaiinList2
+key F12
+wait FormMain2
+
+# ---- 医療機関情報（IryoKikan.flxr / IryoKikan）。1 件を選ぶ ----
+click btnRepIryoKikanJoho
+wait FormOutIryoKikan2
+set iIryo index:0
+key F9
+wait FormReportPreview2
+show-value repInfo.Reportname
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\IryoKikan.pdf
+wait-long FormReportPreview2 900
+expect-file out\IryoKikan.pdf exists
+close
+wait FormOutIryoKikan2
+key F12
+wait FormMain2
+
+# ---- 医療機関一覧表（IryoKikan.flxr / IryoKikanList）。退会した医療機関も出す ----
+click btnRepIryoKikanList
+wait FormOutIryoKikan2
+set chkTaikaiNozoku checked:false
+key F9
+wait FormReportPreview2
+show-value repInfo.Reportname
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\IryoKikanList.pdf
+wait-long FormReportPreview2 900
+expect-file out\IryoKikanList.pdf exists
+close
+wait FormOutIryoKikan2
+key F12
+wait FormMain2
+
+# ---- 年会費内訳書（Kaihi.flxr / 05_KaihiUchiwakeYear）----
+click btnRepKaihiUchiwakeYear
+wait FormOutKaihiUchiwakeYear2
+set iTaishoYear 2026/01/01
+key F9
+wait FormReportPreview2
+show-value repInfo.Reportname
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\05_KaihiUchiwakeYear.pdf
+wait-long FormReportPreview2 1800
+expect-file out\05_KaihiUchiwakeYear.pdf exists
+close
+wait FormOutKaihiUchiwakeYear2
+key F12
+wait FormMain2
+
+# ---- 会費種別一覧表（Kaihi.flxr / 06_KaihiList）----
+click btnRepKaihiList
+wait FormOutKaihiList2
+set iFlgBankList checked:false
+key F9
+wait FormReportPreview2
+show-value repInfo.Reportname
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\06_KaihiList.pdf
+wait-long FormReportPreview2 900
+expect-file out\06_KaihiList.pdf exists
+close
+wait FormOutKaihiList2
+
+# ---- 会費種別一覧表（銀行有）（Kaihi.flxr / 07_KaihiListBank）----
+set iFlgBankList checked:true
+key F9
+wait FormReportPreview2
+show-value repInfo.Reportname
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\07_KaihiListBank.pdf
+wait-long FormReportPreview2 900
+expect-file out\07_KaihiListBank.pdf exists
+close
+wait FormOutKaihiList2
+key F12
+wait FormMain2
+
+# ---- 年間会費徴収予定通知書（Kaihi.flxr / 10_KaihiYoteiYear）----
+click btnRepKaihiYoteiYear
+wait FormOutKaihiYoteiYear2
+set iTaishoYM 2026/12/01
+key F9
+wait FormReportPreview2
+show-value repInfo.Reportname
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\10_KaihiYoteiYear.pdf
+wait-long FormReportPreview2 1800
+expect-file out\10_KaihiYoteiYear.pdf exists
+close
+wait FormOutKaihiYoteiYear2
+key F12
+wait FormMain2

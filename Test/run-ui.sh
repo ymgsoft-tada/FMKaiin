@@ -10,6 +10,8 @@
 #   2. 検証用の Data.db を用意する。シナリオの先頭の「#db」の行で選ぶ
 #        #db demo   テンプレート DB（system/Data.mdb）に、架空データを入れる（既定。_doc/manual/tools/make-demo-db.ps1）
 #        #db copy   開発用の Data.db をコピーする（件数の多い帳票・改ページ・処理時間の確認用。実データが入っている）
+#        #db dummy  開発用の Data.db の個人の情報を、架空の値に置き換えた DB を使う（Test/dummy/Data.db。無ければ Test/make-dummy-db.ps1 で作る）
+#                   件数・金額は開発用の DB と同じで、氏名・住所などが架空。帳票の出力を残すとき（R のシナリオ）に使う
 #      制限時間は 180 秒。長いシナリオは、先頭に「#timeout 秒」の行を書く
 #   3. Test/UiDriver/UiDriver.cs をコンパイルして、作業フォルダーで実行する
 #   結果は <作業フォルダー>/<ID>/result（result.log と画像）。
@@ -17,6 +19,7 @@
 # 前提:
 #   先に FMKaiin を Debug でビルドしてあること。FMKaiin.exe を実行していないこと（二重起動できないため、1 本ずつ順に実行する）。
 #   作業フォルダーは、既定で %TEMP%/FMKaiinUiTest。変えるときは、環境変数 UITEST_WORK にリポジトリの外のフォルダーを指定する。
+#   「#db dummy」の DB は、既定で Test/dummy/Data.db。別のファイルを使うときは、環境変数 UITEST_DUMMY_DB に指定する。
 #   C# コンパイラーの場所が違う場合は、環境変数 CSC に csc.exe のパスを指定する。
 #
 # 注意:
@@ -28,6 +31,8 @@ ROOT="$HERE/.."
 SRC="$ROOT/FMKaiin/bin/Debug"
 SCENARIOS="$HERE/scenarios"
 DEMO="$ROOT/_doc/manual/tools/make-demo-db.ps1"
+DUMMY_MAKE="$HERE/make-dummy-db.ps1"
+DUMMY_DB="${UITEST_DUMMY_DB:-$HERE/dummy/Data.db}"
 PS32="/c/Windows/SysWOW64/WindowsPowerShell/v1.0/powershell.exe"
 WORKROOT="${UITEST_WORK:-$(cygpath -u "$TEMP")/FMKaiinUiTest}"
 
@@ -122,8 +127,21 @@ for id in $IDS; do
     copy)
       cp "$SRC/Data.db" "$WORK/Data.db"
       ;;
+    dummy)
+      if [ ! -f "$DUMMY_DB" ]; then
+        mkdir -p "$(dirname "$DUMMY_DB")"
+        "$PS32" -NoProfile -ExecutionPolicy Bypass -File "$(cygpath -w "$DUMMY_MAKE")" -Source "$(cygpath -w "$SRC/Data.db")" -Out "$(cygpath -w "$DUMMY_DB")" > "$WORK/db.log" 2>&1
+        if [ $? -ne 0 ]; then
+          echo "$id: ダミーの DB を作れませんでした"
+          iconv -f CP932 -t UTF-8 "$WORK/db.log"
+          FAILED=1
+          continue
+        fi
+      fi
+      cp "$DUMMY_DB" "$WORK/Data.db"
+      ;;
     *)
-      echo "$id: #db の指定が誤っています（demo か copy）: $DB"
+      echo "$id: #db の指定が誤っています（demo・copy・dummy）: $DB"
       FAILED=1
       continue
       ;;

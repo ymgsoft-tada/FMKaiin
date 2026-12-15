@@ -1,0 +1,145 @@
+# R-01b 帳票の出力を PDF に残す（会費月別内訳と、引落の 7 帳票）。ダミーの DB で全件を出し、out\<レポート名>.pdf に保存する
+#   目的と決まりは R-01a と同じ。前提: ダミーの DB に、2026/12 の引落データが入っていること（0 件なら、帳票が「出力するデータがありません」で止まり NG になる）
+#db dummy
+#timeout 5400
+login 0 adm
+wait FormMain2
+show-sql SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01#
+
+# ---- 会費月別内訳（Kaihi.flxr / 04_KaihiUchiwakeMonth）----
+click navKaiin
+click btnRepKaihiUchiwakeMonth
+wait FormOutKaihiUchiwakeMonth2
+set iTaishoYM 2026/12/01
+key F9
+wait FormReportPreview2
+show-value repInfo.Reportname
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\04_KaihiUchiwakeMonth.pdf
+wait-long FormReportPreview2 1800
+expect-file out\04_KaihiUchiwakeMonth.pdf exists
+close
+wait FormOutKaihiUchiwakeMonth2
+key F12
+wait FormMain2
+
+# ---- 会員別引落明細表（Hikiotoshi.flxr / 11_HikiotoshiKaiinMeisai）----
+click navHikiotoshi
+click btnRepHikiMeisai
+wait FormOutHikiotoshiKaiinMeisai2
+set iTaishoYM 2026/12/01
+key F9
+wait FormReportPreview2
+show-value repInfo.Reportname
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\11_HikiotoshiKaiinMeisai.pdf
+wait-long FormReportPreview2 900
+expect-file out\11_HikiotoshiKaiinMeisai.pdf exists
+close
+wait FormOutHikiotoshiKaiinMeisai2
+key F12
+wait FormMain2
+
+# ---- 引落金額確認表（Hikiotoshi.flxr / 14_HikiotoshiKakunin）----
+click btnRepHikiotoshiKakunin
+wait FormOutHikiotoshiKakunin2
+set iTaishoYM 2026/12/01
+key F9
+wait FormReportPreview2
+show-value repInfo.Reportname
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\14_HikiotoshiKakunin.pdf
+wait-long FormReportPreview2 900
+expect-file out\14_HikiotoshiKakunin.pdf exists
+close
+wait FormOutHikiotoshiKakunin2
+key F12
+wait FormMain2
+
+# ---- 未入金者用請求書（Hikiotoshi.flxr / 15_SeikyuMinyukin）----
+click btnRepSeikyuMinyukin
+wait FormOutSeikyuMinyukin2
+set iTaishoYM 2026/12/01
+key F9
+wait FormReportPreview2
+show-value repInfo.Reportname
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\15_SeikyuMinyukin.pdf
+wait-long FormReportPreview2 1800
+expect-file out\15_SeikyuMinyukin.pdf exists
+close
+wait FormOutSeikyuMinyukin2
+key F12
+wait FormMain2
+
+# ---- 年間会費徴収明細書（Hikiotoshi.flxr / 16_ChoshuMeisaiYear）----
+click btnRepChosyuMeisaiYear
+wait FormOutChosyuMeisaiYear2
+set iTaishoYear 2026/01/01
+key F9
+wait FormReportPreview2
+show-value repInfo.Reportname
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\16_ChoshuMeisaiYear.pdf
+wait-long FormReportPreview2 1800
+expect-file out\16_ChoshuMeisaiYear.pdf exists
+close
+wait FormOutChosyuMeisaiYear2
+key F12
+wait FormMain2
+
+# ---- 所属医会別引落明細表（Hikiotoshi.flxr / 12_HikiotoshiIkaiMeisai）----
+click btnRepHikiIkaiMeisai
+wait FormOutHikiotoshiIkaiMeisai2
+set iTaishoYM 2026/12/01
+key F9
+wait FormReportPreview2
+show-value repInfo.Reportname
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\12_HikiotoshiIkaiMeisai.pdf
+wait-long FormReportPreview2 900
+expect-file out\12_HikiotoshiIkaiMeisai.pdf exists
+close
+wait FormOutHikiotoshiIkaiMeisai2
+key F12
+wait FormMain2
+
+# ---- 所属医会別引落集計表（Hikiotoshi.flxr / 13_HikiotoshiIkaiShukei）----
+click btnRepHikiIkaiShukei
+wait FormOutHikiotoshiIkaiShukei2
+set iTaishoYM 2026/12/01
+key F9
+wait FormReportPreview2
+show-value repInfo.Reportname
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\13_HikiotoshiIkaiShukei.pdf
+wait-long FormReportPreview2 900
+expect-file out\13_HikiotoshiIkaiShukei.pdf exists
+close
+wait FormOutHikiotoshiIkaiShukei2
+key F12
+wait FormMain2
+
+# ---- 引落口座別集計表（Hikiotoshi.flxr / 17_HikiotoshiKozaShukei）----
+click btnRepHikiKozaShukei
+wait FormOutHikiotoshiKozaShukei2
+set iTaishoYM 2026/12/01
+key F9
+wait FormReportPreview2
+show-value repInfo.Reportname
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\17_HikiotoshiKozaShukei.pdf
+wait-long FormReportPreview2 900
+expect-file out\17_HikiotoshiKozaShukei.pdf exists
+close
+wait FormOutHikiotoshiKozaShukei2
+key F12
+wait FormMain2

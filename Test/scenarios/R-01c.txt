@@ -1,0 +1,53 @@
+# R-01c 帳票の出力を PDF に残す（宛名ラベル。用紙 3 種類）。ダミーの DB で、宛先を「会員」にして全件を出し、out\AtenaLabel○○.pdf に保存する
+#   目的と決まりは R-01a と同じ。用紙は cmbPaper の並び順（0 = 12面、1 = 20面 余白なし、2 = 20面）
+#   宛名ラベルの仕様は確定していない（Test/cases/H_宛名ラベル.md）。ここでは、いまの出力を残すだけ
+#db dummy
+#timeout 3600
+login 0 adm
+wait FormMain2
+click navHikiotoshi
+click btnRepAtenaLabel
+wait FormOutAtenaLabel2
+set rdoKaiin checked:true
+
+# ---- 12面（AtenaLabel.flxr）----
+set cmbPaper index:0
+show-value lblCount.Text
+key F9
+wait FormReportPreview2
+show-value repInfo.Filename
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\AtenaLabel12.pdf
+wait-long FormReportPreview2 900
+expect-file out\AtenaLabel12.pdf exists
+close
+wait FormOutAtenaLabel2
+
+# ---- 20面 余白なし（AtenaLabel20A.flxr）----
+set cmbPaper index:1
+key F9
+wait FormReportPreview2
+show-value repInfo.Filename
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\AtenaLabel20A.pdf
+wait-long FormReportPreview2 900
+expect-file out\AtenaLabel20A.pdf exists
+close
+wait FormOutAtenaLabel2
+
+# ---- 20面（AtenaLabel20B.flxr）----
+set cmbPaper index:2
+key F9
+wait FormReportPreview2
+show-value repInfo.Filename
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\AtenaLabel20B.pdf
+wait-long FormReportPreview2 900
+expect-file out\AtenaLabel20B.pdf exists
+close
+wait FormOutAtenaLabel2
+key F12
+wait FormMain2

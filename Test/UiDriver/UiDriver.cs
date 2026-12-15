@@ -315,6 +315,13 @@ internal static class UiDriver
 				_current = WaitTop(arg, WaitFormTimeout);
 				return "タイトル: " + TextOf(_current);
 
+			//¶ 2026/12/15 CC 時間のかかる処理（全ページの PDF 保存など）の後に、画面が戻るのを待つ
+			case "wait-long":
+				// wait-long <画面のクラス名> <待つ秒数>
+				Split(arg, out a, out b);
+				_current = WaitTop(a, int.Parse(b) * 1000);
+				return "タイトル: " + TextOf(_current);
+
 			case "click":
 				// click <コントロールのフィールド名>
 				Click(arg);
