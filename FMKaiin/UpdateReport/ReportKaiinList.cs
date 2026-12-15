@@ -15,7 +15,7 @@ namespace App
 	/// 会員一覧表（銀行名）印刷
 	/// tachi
 	/// </summary>
-	class ReportFlexKaiinList2
+	class ReportKaiinList
 	{       /// <summary>レポートファイル名</summary>
 		private string ReportFile = $"{AppConst.ReportFolder}{ReportProp.CRepKaiinJohoFilename}";
 
@@ -30,7 +30,7 @@ namespace App
 		/// <summary>
 		/// 
 		/// </summary>
-		public ReportFlexKaiinList2(DBView _outview)
+		public ReportKaiinList(DBView _outview)
 		{
 			outView = _outview;
 			dvBank = new DBView(AppGlobal.DB.GetFillTable(TableProp.t_bank_code));

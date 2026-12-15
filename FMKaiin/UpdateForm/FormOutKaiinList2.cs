@@ -14,7 +14,7 @@ namespace App
     /// <remarks>
     /// 会員一覧表（銀行名）は、以前は、会員データの一覧の画面から、絞り込んだ結果を出していた。
     /// メニューから開くようにしたので、出す範囲を、この画面で指定する。
-    /// 帳票は <see cref="ReportFlexKaiinList2"/>（銀行名）と <see cref="ReportFlexKaiinListIkai2"/>（参加医会）。
+    /// 帳票は <see cref="ReportKaiinList"/>（銀行名）と <see cref="ReportKaiinListIkai"/>（参加医会）。
     /// Gc 系・Yc 系のコントロール・コードは使っていない。
     /// </remarks>
     public partial class FormOutKaiinList2 : FormFrame2
@@ -152,7 +152,7 @@ namespace App
             if (rdoBank.Checked == true)
             {
                 //¶ 2026/12/03 CC 会員一覧表（銀行名）
-                ReportFlexKaiinList2 rep = new ReportFlexKaiinList2(new DBView(kaiins));
+                ReportKaiinList rep = new ReportKaiinList(new DBView(kaiins));
                 rep.ReportExec();
                 rep = null;
             }
@@ -165,7 +165,7 @@ namespace App
                     rows.Add(row);
                 }
 
-                ReportFlexKaiinListIkai2 rep = new ReportFlexKaiinListIkai2(rows);
+                ReportKaiinListIkai rep = new ReportKaiinListIkai(rows);
                 rep.ReportExec();
                 rep = null;
             }

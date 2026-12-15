@@ -15,7 +15,7 @@ namespace App
 	/// 医療機関一覧印刷
 	/// tachi
 	/// </summary>
-	class ReportFlexIryoKikan2
+	class ReportIryoKikan
 	{
 		/// <summary>レポートファイル名</summary>
 		private string ReportFile = $"{AppConst.ReportFolder}{ReportProp.CRepIryoKikanFilename}";
@@ -30,7 +30,7 @@ namespace App
 		/// <summary>
 		/// 
 		/// </summary>
-		public ReportFlexIryoKikan2(DBView _outview)
+		public ReportIryoKikan(DBView _outview)
 		{
 			outView = _outview;
 			dvIryokikan_shinryoka = new DBView(AppGlobal.DB.GetFillTable(TableProp.t_iryokikan_shinryoka));

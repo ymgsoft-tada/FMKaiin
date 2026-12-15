@@ -15,7 +15,7 @@ namespace App
 	/// [作成者 CC]
 	/// 宛名ラベル（12面は A4縦 2列×6段、20面は 4列×5段。用紙は Papers）の帳票処理
 	/// </summary>
-	class ReportFlexAtenaLabel2
+	class ReportAtenaLabel
 	{
 		/// <summary>
 		/// 宛先の種類
@@ -214,7 +214,7 @@ namespace App
 		/// <summary>
 		/// コンストラクタ
 		/// </summary>
-		public ReportFlexAtenaLabel2()
+		public ReportAtenaLabel()
 		{
 		}
 

@@ -50,7 +50,7 @@ node Test/c1trace/trace-pages.js "$TEMP/FMKaiinC1Trace/run/all_R-01b/trace.log"
 - 結果は `<作業フォルダー>/run/<名前>` に出る。同じ名前でもう一度実行すると、前の結果は消える。
 - DB は `Test/dummy/Data.db`(架空のデータ)を使う。
 - `FMKaiin/bk/ReportFlex.cs` を変えたら、`build.sh` をやり直す。
-- **いまの画面からは、記録を取り直せない。** いまの画面(`FormOut○○2`)は、新しい帳票エンジンの版(`ReportFlex○○2`)を呼ぶので、C1 を通らない。C1 の版(`FMKaiin/bk/ReportFlex○○.cs`)を呼ぶのは、メニューから開けない古い画面(`bk` の `FormOut○○`)だけである。取ってある記録は `Test/baseline/C1/` にあり、比べ直すには `replay.sh --baseline` を使う。
+- **いまの画面からは、記録を取り直せない。** いまの画面(`FormOut○○2`)は、新しい帳票エンジンの版(`Report○○`)を呼ぶので、C1 を通らない。C1 の版(`FMKaiin/bk/ReportFlex○○.cs`)を呼ぶのは、メニューから開けない古い画面(`bk` の `FormOut○○`)だけである。取ってある記録は `Test/baseline/C1/` にあり、比べ直すには `replay.sh --baseline` を使う。
 
 ## 記録(trace.log)の形
 

@@ -1,7 +1,7 @@
 # F-07 会員一覧表は、（銀行名）と（参加医会）を切り替えられる（目視用の capture つき）
 #
 # 期待値の根拠
-#   FormOutKaiinList2.preview: rdoBank.Checked == true なら ReportFlexKaiinList2（定義名 KaiinList）、そうでなければ ReportFlexKaiinListIkai2（定義名 KaiinListIkai）
+#   FormOutKaiinList2.preview: rdoBank.Checked == true なら ReportKaiinList（定義名 KaiinList）、そうでなければ ReportKaiinListIkai（定義名 KaiinListIkai）
 #   どちらの帳票かは、プレビューの repInfo.Reportname で判定できる。ファイルは、どちらも KaiinJoho.flxr
 #   ページの形の違い（架空データ。在籍・異動の既定で会員 1～7 の 7 人）
 #     銀行名: 1 会員 1 行、15 行で改ページ（最後のページを空行で埋める）→ View.Count 15、MaxPage 1

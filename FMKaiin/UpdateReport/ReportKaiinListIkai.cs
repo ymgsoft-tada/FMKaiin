@@ -15,7 +15,7 @@ namespace App
 	/// 会員一覧表（参加医会）印刷
 	/// 会員ごとに、登録されている会費（医師会の会費と、参加医会の会費）を、1 行に 1 つずつ出す。
 	/// </summary>
-	class ReportFlexKaiinListIkai2
+	class ReportKaiinListIkai
 	{
 		/// <summary>レポートファイル名</summary>
 		private string ReportFile = $"{AppConst.ReportFolder}{ReportProp.CRepKaiinJohoFilename}";
@@ -36,7 +36,7 @@ namespace App
 		/// コンストラクタ
 		/// </summary>
 		/// <param name="kaiins">出力する会員（t_kaiin の行。出力する順）</param>
-		public ReportFlexKaiinListIkai2(IEnumerable<DataRow> kaiins)
+		public ReportKaiinListIkai(IEnumerable<DataRow> kaiins)
 		{
 			outView = new DBView(createTable(kaiins));
 		}

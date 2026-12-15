@@ -13,7 +13,7 @@ namespace App
     /// <remarks>
     /// 以前は、医療機関マスタの一覧の画面から、絞り込んだ結果（医療機関一覧表）と、選んでいる 1 件（医療機関情報）を出していた。
     /// メニューから開くようにしたので、出す範囲を、この画面で指定する。
-    /// 帳票は、新しい帳票エンジンの版（<see cref="ReportFlexIryoKikan2"/>・<see cref="ReportFlexIryoKikanJoho2"/>）を使う。元の画面は、C1 の版（<see cref="ReportFlexIryoKikan"/>・<see cref="ReportFlexIryoKikanJoho"/>）を使う。
+    /// 帳票は、新しい帳票エンジンの版（<see cref="ReportIryoKikan"/>・<see cref="ReportIryoKikanJoho"/>）を使う。元の画面は、C1 の版（<see cref="ReportFlexIryoKikan"/>・<see cref="ReportFlexIryoKikanJoho"/>）を使う。
     /// Gc 系・Yc 系のコントロール・コードは使っていない。
     /// </remarks>
     public partial class FormOutIryoKikan2 : FormFrame2
@@ -194,7 +194,7 @@ namespace App
                 return;
             }
 
-            ReportFlexIryoKikan2 rep = new ReportFlexIryoKikan2(new DBView(dst));
+            ReportIryoKikan rep = new ReportIryoKikan(new DBView(dst));
             rep.ReportExec();
             rep = null;
         }
@@ -215,7 +215,7 @@ namespace App
             DBView view = new DBView(row.Table.Clone());
             view.DataTable.ImportRow(row);
 
-            ReportFlexIryoKikanJoho2 rep = new ReportFlexIryoKikanJoho2(view);
+            ReportIryoKikanJoho rep = new ReportIryoKikanJoho(view);
             rep.ReportExec();
             rep = null;
         }

@@ -96,7 +96,7 @@ namespace App
 			{
 				//プレビュー
 				//¶ 2026/12/15 CC C1 の版として bk へ移した。プレビューは、C1 のビューアを持つ古い画面（FormReportPreview）で開く
-				//¶ （FormReportPreview2 は、新しい帳票エンジンの版 ReportFlexIryoKikanJoho2 が使う画面になったため）
+				//¶ （FormReportPreview2 は、新しい帳票エンジンの版 ReportIryoKikanJoho が使う画面になったため）
 				FormReportPreview frm = new FormReportPreview();
 				frm.Width = 1220;
 				frm.SetReport(repinfo);

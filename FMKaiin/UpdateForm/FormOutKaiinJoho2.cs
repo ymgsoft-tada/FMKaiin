@@ -11,7 +11,7 @@ namespace App
     /// 会員情報の印刷条件の画面。条件に合う会員を、1 会員 1 ページで出す。
     /// </summary>
     /// <remarks>
-    /// 帳票は <see cref="ReportFlexKaiinJoho2"/>。1 人だけ出すときは、会員コードの範囲の両方に、同じ会員を選ぶ。
+    /// 帳票は <see cref="ReportKaiinJoho"/>。1 人だけ出すときは、会員コードの範囲の両方に、同じ会員を選ぶ。
     /// Gc 系・Yc 系のコントロール・コードは使っていない。
     /// </remarks>
     public partial class FormOutKaiinJoho2 : FormFrame2
@@ -87,7 +87,7 @@ namespace App
                 return;
             }
 
-            ReportFlexKaiinJoho2 rep = new ReportFlexKaiinJoho2(new DBView(kaiins));
+            ReportKaiinJoho rep = new ReportKaiinJoho(new DBView(kaiins));
             rep.ReportExec();
             rep = null;
         }

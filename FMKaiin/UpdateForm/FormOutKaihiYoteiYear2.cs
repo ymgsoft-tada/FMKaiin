@@ -9,7 +9,7 @@ namespace App
     /// </summary>
     /// <remarks>
     /// Gc 系・Yc 系のコントロール・コードは使っていない。対象年月は <see cref="SDateBox"/>、会員・医療機関は <see cref="STableComboBox"/>、在籍区分は <see cref="SComboBox"/> を使う。
-    /// 帳票は、新しい帳票エンジンの版（<see cref="ReportFlexKaihiYoteiYear2"/>。元の画面が使う C1 の版は <see cref="ReportFlexKaihiYoteiYear"/>）を使う。
+    /// 帳票は、新しい帳票エンジンの版（<see cref="ReportKaihiYoteiYear"/>。元の画面が使う C1 の版は <see cref="ReportFlexKaihiYoteiYear"/>）を使う。
     /// </remarks>
     public partial class FormOutKaihiYoteiYear2 : FormFrame2
     {
@@ -90,7 +90,7 @@ namespace App
         {
             if (validateRow() == true)
             {
-                ReportFlexKaihiYoteiYear2 rep = new ReportFlexKaihiYoteiYear2();
+                ReportKaihiYoteiYear rep = new ReportKaihiYoteiYear();
                 rep.SelectedDateYM = iTaishoYM.Value.Value;
                 rep.CreateView(
                     iKaiinFrom.SelectedValue, iKaiinTo.SelectedValue,

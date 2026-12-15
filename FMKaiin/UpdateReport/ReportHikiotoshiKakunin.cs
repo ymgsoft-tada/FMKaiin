@@ -15,7 +15,7 @@ namespace App
 	/// [作成者 tanaka]
 	/// 引落金額確認表
 	/// </summary>
-	public class ReportFlexHikiotoshiKakunin2
+	public class ReportHikiotoshiKakunin
 	{
 		/// <summary>レポートファイル名</summary>
 		private string ReportFile = $"{AppConst.ReportFolder}{ReportProp.CRepHikiotoshiFilename}";
@@ -85,7 +85,7 @@ namespace App
 		/// <summary>
 		/// コンストラクタ
 		/// </summary>
-		public ReportFlexHikiotoshiKakunin2()
+		public ReportHikiotoshiKakunin()
 		{
 		}
 

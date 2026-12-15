@@ -14,7 +14,7 @@ namespace App
 	/// [作成者 CC]
 	/// 会員情報 印刷（1 会員 1 ページ）
 	/// </summary>
-	class ReportFlexKaiinJoho2
+	class ReportKaiinJoho
 	{
 		/// <summary>レポートファイル名</summary>
 		private string ReportFile = $"{AppConst.ReportFolder}{ReportProp.CRepKaiinJohoFilename}";
@@ -43,7 +43,7 @@ namespace App
 		/// コンストラクタ
 		/// </summary>
 		/// <param name="_outview">出力する会員（t_kaiin の行）</param>
-		public ReportFlexKaiinJoho2(DBView _outview)
+		public ReportKaiinJoho(DBView _outview)
 		{
 			outView = _outview;
 

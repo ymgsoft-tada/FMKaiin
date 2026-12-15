@@ -1,7 +1,7 @@
 # F-08 会員情報は 1 会員 1 ページ（MaxPage = 対象の会員数）で、会員コードの範囲と在籍区分で絞り込める
 #
 # 期待値の根拠
-#   ReportFlexKaiinJoho2 は MAX_LINE = 1。MaxPage = View.Count = 条件に合う会員の数
+#   ReportKaiinJoho は MAX_LINE = 1。MaxPage = View.Count = 条件に合う会員の数
 #   FormOutKaiinList2.SelectKaiin: 在籍区分は、チェックした区分（在籍 1・異動 2・退会 3）の会員。会員コードは From 以上・To 以下（片方が空なら、その側は絞らない）
 #   会員コードのコンボの並びは、会員コードの昇順（index:0 = 10001 … index:7 = 10008）
 #   架空データ: 会員 1～7 は在籍、会員 8 は退会。この画面では、会員 2（10002）を異動に変えて、3 つの区分がそろうようにする

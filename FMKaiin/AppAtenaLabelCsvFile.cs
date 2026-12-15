@@ -73,7 +73,7 @@ namespace App
 		/// CSV ファイルを作成します。保存先が指定されていない場合は何もしません。
 		/// </summary>
 		/// <param name="rows">出力する宛先。この並びで出力します</param>
-		public eResut Create(List<ReportFlexAtenaLabel2.Row> rows)
+		public eResut Create(List<ReportAtenaLabel.Row> rows)
 		{
 			eResut result = eResut.None;
 
@@ -98,7 +98,7 @@ namespace App
 
 				sb.AppendLine(string.Join(",", Headers));
 
-				foreach (ReportFlexAtenaLabel2.Row row in rows)
+				foreach (ReportAtenaLabel.Row row in rows)
 				{
 					//¶ 2026/12/11 CC 並びは Headers と同じにすること
 					string[] vals =

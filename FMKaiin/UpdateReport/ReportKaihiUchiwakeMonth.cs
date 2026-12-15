@@ -13,14 +13,14 @@ namespace App
 {
 	/// <summary>
 	/// [作成者 tanaka]
-	/// 未入金者用請求書
+	/// 会費月別内訳
 	/// </summary>
-	public class ReportFlexSeikyuMinyukin2
+	public class ReportKaihiUchiwakeMonth
 	{
 		/// <summary>レポートファイル名</summary>
-		private string ReportFile = $"{AppConst.ReportFolder}{ReportProp.CRepHikiotoshiFilename}";
+		private string ReportFile = $"{AppConst.ReportFolder}{ReportProp.CRepKaihiFilename}";
 
-		private int LINE_MAX_PAGE = 10;
+		private int LINE_MAX_PAGE = 17;
 
 		/// <summary>選択中の年月</summary>
 		public DateTime SelectedDateYM { get; set; }
@@ -31,9 +31,10 @@ namespace App
 		const string F_Line		= "F_Line";
 		const string F_Page		= "F_Page";
 		const string F_ID_Kaiin = "F_ID_Kaiin";
-		const string F_CodeKaihi = "F_CodeKaihi";
 		const string F_KaihiName = "F_KaihiName";
 		const string F_Cost	= "F_Cost";
+		const string F_BankIdx	= "F_BankIdx";
+		const string F_Biko	= "F_Biko";
 
 		/// <summary>会員ごと最大ページ数</summary>
 		Dictionary<int, int> maxpages;
@@ -41,7 +42,8 @@ namespace App
 		DBView dvHikiotoshi;
 		DBView dvKaiin;
 
-		SortedDictionary<int, Decimal?> dics_costTotal;
+		SortedDictionary<int, List<eShiharai>> dics_shiharaiKoza;
+		SortedDictionary<int, decimal?> dics_costTotal;
 
 		/// <summary>
 		/// 引落管理クラス(明細1行)
@@ -49,9 +51,10 @@ namespace App
 		class HikiotoshiData
 		{
 			public Kaiin Kaiin;
-			public int CodeKaihi;
 			public string KaihiName;
 			public decimal? Cost;
+			public int BankIdx;
+			public string Biko;
 
 			/// <summary>
 			/// コンストラクタ
@@ -64,7 +67,7 @@ namespace App
 		/// <summary>
 		/// コンストラクタ
 		/// </summary>
-		public ReportFlexSeikyuMinyukin2()
+		public ReportKaihiUchiwakeMonth()
 		{
 		}
 
@@ -72,49 +75,31 @@ namespace App
 		/// 出力用ビュー作成
 		/// <param name="fromId">出力対象会員From</param>
 		/// <param name="toId">出力対象会員To</param>
-		/// <param name="fromShiharai">出力対象支払方法From</param>
-		/// <param name="toShiharai">出力対象支払方法To</param>
+		/// <param name="fromZaiseki">出力対象在籍区分From</param>
+		/// <param name="toZaiseki">出力対象在籍区分To</param>
+		/// <param name="fromUchiwake">出力対象月別会費内訳From</param>
 		/// </summary>
-		public void CreateView(object fromId = null, object toId = null, object fromShiharai = null, object toShiharai = null)
+		public void CreateView(object fromId = null, object toId = null, object fromZaiseki = null, object toZaiseki = null, object fromUchiwake = null)
 		{
 			// 出力用テーブルの作成
 			DataTable dt = new DataTable();
 			dt.Columns.Add(F_Line, typeof(int));
 			dt.Columns.Add(F_Page, typeof(int));
 			dt.Columns.Add(F_ID_Kaiin, typeof(int));
-			dt.Columns.Add(F_CodeKaihi, typeof(string));
 			dt.Columns.Add(F_KaihiName, typeof(string));
 			dt.Columns.Add(F_Cost, typeof(string));
+			dt.Columns.Add(F_BankIdx, typeof(string));
+			dt.Columns.Add(F_Biko, typeof(string));
 
 			DBView dv = new DBView(dt);
 			dv.SortQuery($"{F_ID_Kaiin},{F_Page},{F_Line}");
 
-			// 年指定のため、該当年の1月1日を作成
-			//DateTime taishoDateFrom = new DateTime(SelectedDateYM.Year, 1, 1);
-			//DateTime taishoDateTo = taishoDateFrom.AddYears(1); // 次年の1月1日 ※Whereでは含まないよう設定
-			//dvHikiotoshi = new DBView(AppGlobal.DB.FillQuery($"SELECT * FROM {TableProp.t_hikiotoshi} WHERE {t_hikiotoshi.FHiki_DateYM} >= #{taishoDateFrom}# AND {t_hikiotoshi.FHiki_DateYM } < #{taishoDateTo}#"));
-
 			string where_hikiotoshi = $"{TableProp.t_hikiotoshi}.{t_hikiotoshi.FHiki_DateYM} = #{SelectedDateYM}#"; // 対象年月
-
-			// 抽出条件:支払方法
-			int fromSh = Cast.Int(fromShiharai);
-			int toSh = Cast.Int(toShiharai);
-
-			// コードの指定が降順の場合の対応
-			if (fromSh != 0 && toSh != 0 && fromSh > toSh)
-			{
-				int sh = fromSh;
-				fromSh = toSh;
-				toSh = sh;
-			}
-
-			if (fromSh != 0) where_hikiotoshi += $" AND {TableProp.t_hikiotoshi}.{t_hikiotoshi.FHiki_Shiharai} >= {fromSh}";
-			if (toSh != 0) where_hikiotoshi += $" AND {TableProp.t_hikiotoshi}.{t_hikiotoshi.FHiki_Shiharai} <= {toSh}";
 
 			dvHikiotoshi = new DBView(AppGlobal.DB.FillQuery($"SELECT * FROM {TableProp.t_hikiotoshi} WHERE {where_hikiotoshi}"));
 			dvHikiotoshi.SortQuery($"{t_hikiotoshi.FID_Kaiin}, {t_hikiotoshi.FID_Kaihi}");
 
-			// 対象年月に引落データあり
+			// 引落情報にデータあり
 			if (dvHikiotoshi.Count > 0)
 			{
 				string where_kaiin = $"1 = 1";
@@ -133,6 +118,24 @@ namespace App
 				if (fromKaiin != null) where_kaiin += $" AND {TableProp.t_kaiin}.{t_kaiin.FCD_Kaiin} >= {fromKaiin.CD}"; 
 				if (toKaiin != null)   where_kaiin += $" AND {TableProp.t_kaiin}.{t_kaiin.FCD_Kaiin} <= {toKaiin.CD}";
 
+				// 条件:在籍区分
+				int fromZai = Cast.Int(fromZaiseki);
+				int toZai = Cast.Int(toZaiseki);
+
+				// コードの指定が降順の場合の対応
+				if (fromZai != 0 && toZai != 0 && fromZai > toZai)
+				{
+					int zai = fromZai;
+					fromZai = toZai;
+					toZai = zai;
+				}
+
+				if (fromZai != 0) where_kaiin += $" AND {TableProp.t_kaiin}.{t_kaiin.FKaiin_TypeZaiseki} >= {fromZai}";
+				if (toZai != 0) where_kaiin += $" AND {TableProp.t_kaiin}.{t_kaiin.FKaiin_TypeZaiseki} <= {toZai}";
+
+				// 条件:月別会費内訳 2択のため選択した対象のみ。コントロールは1つ。両方出す場合は空欄で。
+				if (fromUchiwake != null) where_kaiin += $" AND {TableProp.t_kaiin}.{t_kaiin.FKaiin_KaihiUchiwake} = {fromUchiwake}";
+
 				// 会員情報
 				dvKaiin = new DBView(AppGlobal.DB.FillQuery($"SELECT {TableProp.t_kaiin}.{t_kaiin.FCD_Kaiin} FROM {TableProp.t_kaiin} WHERE {where_kaiin}"));
 
@@ -142,7 +145,8 @@ namespace App
 
 				// 会員別に集計しておく
 				SortedDictionary<int, List<HikiotoshiData>> dics  = new SortedDictionary<int, List<HikiotoshiData>>();
-				dics_costTotal = new SortedDictionary<int, Decimal?>();
+				dics_shiharaiKoza = new SortedDictionary<int, List<eShiharai>>();
+				dics_costTotal = new SortedDictionary<int, decimal?>();
 
 				maxpages = new Dictionary<int, int>();
 
@@ -161,7 +165,8 @@ namespace App
 						if (dics.ContainsKey(kin.CD) == false)
 						{
 							dics.Add(kin.CD, new List<HikiotoshiData>());
-							dics_costTotal.Add(kin.CD, new Decimal());
+							dics_shiharaiKoza.Add(kin.CD, new List<eShiharai>());
+							dics_costTotal.Add(kin.CD, new decimal());
 						}
 
 						HikiotoshiData hd;
@@ -177,14 +182,21 @@ namespace App
 							// 引落情報の格納
 							hd = new HikiotoshiData();
 							hd.Kaiin = kin;
-							hd.CodeKaihi = kh.CD;
 							hd.KaihiName = kh.XRow.Kaihi_Name_Null;
 							hd.Cost = tmprow.Hiki_Cost;
+							hd.BankIdx = (int)tmprow.Hiki_Shiharai;
+							hd.Biko = kh.XRow.Kaihi_Biko_Null;
 
-							// 会員ごと引落リスト追加
+							// 会員ごと会費リスト追加
 							dics[kin.CD].Add(hd);
 
-							// 引落合計の処理
+							// 支払方法リストの処理
+							if (dics_shiharaiKoza[kin.CD].Contains(tmprow.Hiki_Shiharai) == false)
+							{
+								dics_shiharaiKoza[kin.CD].Add(tmprow.Hiki_Shiharai);
+							}
+
+							// 会費合計の処理
 							dics_costTotal[kin.CD] += hd.Cost;
 						}
 					}
@@ -207,9 +219,10 @@ namespace App
 						if (no < LINE_MAX_PAGE)
 						{
 							nrow = dt.NewRow();
-							nrow[F_CodeKaihi] = hd.CodeKaihi;
 							nrow[F_KaihiName] = hd.KaihiName;
 							nrow[F_Cost] = hd.Cost;
+							nrow[F_BankIdx] = hd.BankIdx;
+							nrow[F_Biko] = hd.Biko;
 							nrow[F_ID_Kaiin] = kin.ID;
 							nrow[F_Line] = line;
 							nrow[F_Page] = page;
@@ -289,8 +302,8 @@ namespace App
 			RepReportInfo repinfo = new RepReportInfo
 												(
 													ReportFile,
-													ReportProp.CRep15_SeikyuMinyukin,
-													"未入金者用請求書",
+													ReportProp.CRep04_KaihiUchiwakeMonth,
+													"会費月別内訳",
 													LINE_MAX_PAGE,
 													OutView
 												);
@@ -359,7 +372,6 @@ namespace App
 			string addr2 = "";
 			string kikanname = "";
 			string title = "";
-			string headerlbl = "";
 			string pageno = "";
 
 			if (kin != null)
@@ -385,11 +397,7 @@ namespace App
 				}
 
 
-				title = $"{AppSDate.GetYearMonth(SelectedDateYM)}分"; // 日付部のみ
-
-				string datetmp = AppSDate.GetYearMonthSlash(SelectedDateYM);
-				int selected_m = Cast.Int(datetmp.Substring(datetmp.Length - 2));
-				headerlbl = $"{selected_m, 2}月分会費徴収ですが、指定日に引落が出来ませんでした。（毎月27日）"; // 文章1行目
+				title = $"{AppSDate.GetYearMonth(SelectedDateYM)}　会費内訳";
 
 				if (maxpages.ContainsKey(kin.ID) == true && maxpages[kin.ID] > 1)
 				{
@@ -398,46 +406,109 @@ namespace App
 			}
 
 			// 会員情報
-			setFieldValue(rep, CRep15_SeikyuMinyukin.FFldCode, cd);
-			setFieldValue(rep, CRep15_SeikyuMinyukin.FFldPost, post);
-			setFieldValue(rep, CRep15_SeikyuMinyukin.FFldAddr1, addr1);
-			setFieldValue(rep, CRep15_SeikyuMinyukin.FFldAddr2, addr2);
-			setFieldValue(rep, CRep15_SeikyuMinyukin.FFldNameKikan, kikanname);
-			setFieldValue(rep, CRep15_SeikyuMinyukin.FFldName, name);
+			setFieldValue(rep, CRep04_KaihiUchiwakeMonth.FFldCode, cd);
+			setFieldValue(rep, CRep04_KaihiUchiwakeMonth.FFldPost, post);
+			setFieldValue(rep, CRep04_KaihiUchiwakeMonth.FFldAddr1, addr1);
+			setFieldValue(rep, CRep04_KaihiUchiwakeMonth.FFldAddr2, addr2);
+			setFieldValue(rep, CRep04_KaihiUchiwakeMonth.FFldNameKikan, kikanname);
+			setFieldValue(rep, CRep04_KaihiUchiwakeMonth.FFldName, name);
 
-			// タイトル(日付部)
-			setFieldValue(rep, CRep15_SeikyuMinyukin.FFldTitle1, title);
-
-			// 文章1行目
-			setFieldValue(rep, CRep15_SeikyuMinyukin.FFldHeaderLabel1, headerlbl);
+			// タイトル
+			setFieldValue(rep, CRep04_KaihiUchiwakeMonth.FFldTitle, title);
 
 			// 会社名,TEL,FAX
-			setFieldValue(rep, CRep15_SeikyuMinyukin.FFldCompanyName, AppGlobal.Basic.BAS_Name);
-			setFieldValue(rep, CRep15_SeikyuMinyukin.FFldCompanyTel, "TEL:" + AppGlobal.Basic.BAS_Tel1);
-			setFieldValue(rep, CRep15_SeikyuMinyukin.FFldCompanyFax, "FAX:" + AppGlobal.Basic.BAS_Fax);
+			setFieldValue(rep, CRep04_KaihiUchiwakeMonth.FFldCompanyName, AppGlobal.Basic.BAS_Name);
+			setFieldValue(rep, CRep04_KaihiUchiwakeMonth.FFldCompanyTel, "TEL:" + AppGlobal.Basic.BAS_Tel1);
+			setFieldValue(rep, CRep04_KaihiUchiwakeMonth.FFldCompanyFax, "FAX:" + AppGlobal.Basic.BAS_Fax);
 
 			// 会費合計
-			setCost_zero(rep, CRep15_SeikyuMinyukin.FFldCostTotal, dics_costTotal[kin.CD]);
+			setCost_zero(rep, CRep04_KaihiUchiwakeMonth.FFldCostTotal, dics_costTotal[kin.CD]);
 
-			// 振込先銀行(基本情報より)
-			string bankname_shitenname = "";
-			string bankkozatype_No = "";
-			string bankkozaName = "";
+			// 扱銀行
+			string lblbank1 = "";
+			string bankname1 = "";
+			string bankshitenname1 = "";
+			string bankkozatype1 = "";
+			string bankkozano1 = "";
+			string lblbank2 = "";
+			string bankname2 = "";
+			string bankshitenname2 = "";
+			string bankkozatype2 = "";
+			string bankkozano2 = "";
+			string lblbank3 = "";
+			string bankname3 = "";
+			string bankshitenname3 = "";
+			string bankkozatype3 = "";
+			string bankkozano3 = "";
 
-			t_bank_code bank;
-			bank = AppGlobal.BankCodeMg.GetBankCodeRow(AppGlobal.BasicBank.XRow.BNK_Code, AppGlobal.BasicBank.XRow.BNK_CodeShiten);
-			if (bank != null)
+			for (int i = 0; i < dics_shiharaiKoza[kin.CD].Count; i++)
 			{
-				bankname_shitenname = $"{bank.BCD_FullName}　{bank.BCD_NameShiten}";
-				bankkozatype_No = $"{enumKbn.DTypeKoza[(int)AppGlobal.BasicBank.XRow.BNK_KozaType]}　{AppGlobal.BasicBank.XRow.BNK_KozaNo.PadLeft(7, '0')}";
-				bankkozaName = AppGlobal.Basic.BAS_Name;
+				t_bank_code bank;
+
+				switch (dics_shiharaiKoza[kin.CD][i])
+				{
+					case eShiharai.Koza1:
+						bank = AppGlobal.BankCodeMg.GetBankCodeRow(kin.XRow.Kaiin_BankCode1_Null, kin.XRow.Kaiin_BankShitenCode1_Null);
+						if (bank != null)
+						{
+							lblbank1 = "扱銀行 １．";
+							bankname1 = bank.BCD_FullName;
+							bankshitenname1 = bank.BCD_NameShiten;
+							bankkozatype1 = enumKbn.DTypeKoza[(int)kin.XRow.Kaiin_BankKozaType1];
+							bankkozano1 = kin.XRow.Kaiin_BankKozaNo1.PadLeft(7, '0');
+
+						}
+						break;
+
+					case eShiharai.Koza2:
+						bank = AppGlobal.BankCodeMg.GetBankCodeRow(kin.XRow.Kaiin_BankCode2_Null, kin.XRow.Kaiin_BankShitenCode2_Null);
+						if (bank != null)
+						{
+							lblbank2 = "扱銀行 ２．";
+							bankname2 = bank.BCD_FullName;
+							bankshitenname2 = bank.BCD_NameShiten;
+							bankkozatype2 = enumKbn.DTypeKoza[(int)kin.XRow.Kaiin_BankKozaType2];
+							bankkozano2 = kin.XRow.Kaiin_BankKozaNo2.PadLeft(7, '0');
+						}
+						break;
+
+					case eShiharai.Koza3:
+						bank = AppGlobal.BankCodeMg.GetBankCodeRow(kin.XRow.Kaiin_BankCode3_Null, kin.XRow.Kaiin_BankShitenCode3_Null);
+						if (bank != null)
+						{
+							lblbank3 = "扱銀行 ３．";
+							bankname3 = bank.BCD_FullName;
+							bankshitenname3 = bank.BCD_NameShiten;
+							bankkozatype3 = enumKbn.DTypeKoza[(int)kin.XRow.Kaiin_BankKozaType3];
+							bankkozano3 = kin.XRow.Kaiin_BankKozaNo3.PadLeft(7, '0');
+						}
+						break;
+				}
 			}
-			setFieldValue(rep, CRep15_SeikyuMinyukin.FFldBankName, bankname_shitenname);
-			setFieldValue(rep, CRep15_SeikyuMinyukin.FFldBankTypeAndNo, bankkozatype_No);
-			setFieldValue(rep, CRep15_SeikyuMinyukin.FFldBankKozaName, bankkozaName);
+
+			setFieldValue(rep, CRep04_KaihiUchiwakeMonth.FFldBanklbl1, lblbank1);
+			setFieldValue(rep, CRep04_KaihiUchiwakeMonth.FFldBankName1, bankname1);
+			setFieldValue(rep, CRep04_KaihiUchiwakeMonth.FFldBankShitenName1, bankshitenname1);
+			setFieldValue(rep, CRep04_KaihiUchiwakeMonth.FFldBankType1, bankkozatype1);
+			setFieldValue(rep, CRep04_KaihiUchiwakeMonth.FFldBankNo1, bankkozano1);
+
+			setFieldValue(rep, CRep04_KaihiUchiwakeMonth.FFldBanklbl2, lblbank2);
+			setFieldValue(rep, CRep04_KaihiUchiwakeMonth.FFldBankName2, bankname2);
+			setFieldValue(rep, CRep04_KaihiUchiwakeMonth.FFldBankShitenName2, bankshitenname2);
+			setFieldValue(rep, CRep04_KaihiUchiwakeMonth.FFldBankType2, bankkozatype2);
+			setFieldValue(rep, CRep04_KaihiUchiwakeMonth.FFldBankNo2, bankkozano2);
+
+			setFieldValue(rep, CRep04_KaihiUchiwakeMonth.FFldBanklbl3, lblbank3);
+			setFieldValue(rep, CRep04_KaihiUchiwakeMonth.FFldBankName3, bankname3);
+			setFieldValue(rep, CRep04_KaihiUchiwakeMonth.FFldBankShitenName3, bankshitenname3);
+			setFieldValue(rep, CRep04_KaihiUchiwakeMonth.FFldBankType3, bankkozatype3);
+			setFieldValue(rep, CRep04_KaihiUchiwakeMonth.FFldBankNo3, bankkozano3);
+
+			// 発行日
+			setFieldValue(rep, CRep04_KaihiUchiwakeMonth.FFldDateOut, $"{DateTime.Now:yyyy年MM月dd日}");
 
 			// ページ番号
-			setFieldValue(rep, CRep15_SeikyuMinyukin.FFldPage, pageno);
+			setFieldValue(rep, CRep04_KaihiUchiwakeMonth.FFldPage, pageno);
 		}
 
 		private void Repinfo_StartSection(object sender, RepReportEventArgs e)
@@ -465,18 +536,20 @@ namespace App
 
 			DataRow row = OutView[lineNo].Row;
 
-			if (row[F_KaihiName] != DBNull.Value) // 会費名が空なら空行とみなす
+			if (row[F_KaihiName] != DBNull.Value) // 会費名が空なら空行とみなす (0円会費は\0、空行は空欄を実現するため下記コードとなっている)
 			{
-				setFieldValue(rep, CRep15_SeikyuMinyukin.FFldCodeKaihi, row[F_CodeKaihi]);
-				setFieldValue(rep, CRep15_SeikyuMinyukin.FFldKaihiName, row[F_KaihiName]);
-				setCost_zero(rep, CRep15_SeikyuMinyukin.FFldCost, row[F_Cost]);
+				setFieldValue(rep, CRep04_KaihiUchiwakeMonth.FFldKaihiName, row[F_KaihiName]);
+				setCost_zero(rep, CRep04_KaihiUchiwakeMonth.FFldCost, row[F_Cost]);
+				setFieldValue(rep, CRep04_KaihiUchiwakeMonth.FFldBankIdx, row[F_BankIdx]);
+				setFieldValue(rep, CRep04_KaihiUchiwakeMonth.FFldBiko, row[F_Biko]);
 			}
 			else
 			{
 				// 各項目に空をセット
-				setFieldValue(rep, CRep15_SeikyuMinyukin.FFldCodeKaihi, "");
-				setFieldValue(rep, CRep15_SeikyuMinyukin.FFldKaihiName, "");
-				setFieldValue(rep, CRep15_SeikyuMinyukin.FFldCost, "");
+				setFieldValue(rep, CRep04_KaihiUchiwakeMonth.FFldKaihiName, "");
+				setFieldValue(rep, CRep04_KaihiUchiwakeMonth.FFldCost, "");
+				setFieldValue(rep, CRep04_KaihiUchiwakeMonth.FFldBankIdx, "");
+				setFieldValue(rep, CRep04_KaihiUchiwakeMonth.FFldBiko, "");
 			}
 		}
 

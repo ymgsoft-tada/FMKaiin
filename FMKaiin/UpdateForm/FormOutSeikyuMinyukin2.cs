@@ -9,7 +9,7 @@ namespace App
     /// </summary>
     /// <remarks>
     /// Gc 系・Yc 系のコントロール・コードは使っていない。対象年月は <see cref="SDateBox"/>、会員は <see cref="STableComboBox"/>、支払方法は <see cref="SComboBox"/> を使う。
-    /// 帳票は、新しい帳票エンジンの版（<see cref="ReportFlexSeikyuMinyukin2"/>。元の画面が使う C1 の版は <see cref="ReportFlexSeikyuMinyukin"/>）を使う。
+    /// 帳票は、新しい帳票エンジンの版（<see cref="ReportSeikyuMinyukin"/>。元の画面が使う C1 の版は <see cref="ReportFlexSeikyuMinyukin"/>）を使う。
     /// </remarks>
     public partial class FormOutSeikyuMinyukin2 : FormFrame2
     {
@@ -85,7 +85,7 @@ namespace App
         {
             if (validateRow() == true)
             {
-                ReportFlexSeikyuMinyukin2 rep = new ReportFlexSeikyuMinyukin2();
+                ReportSeikyuMinyukin rep = new ReportSeikyuMinyukin();
                 rep.SelectedDateYM = iTaishoYM.Value.Value;
                 rep.CreateView(
                     iKaiinFrom.SelectedValue, iKaiinTo.SelectedValue,

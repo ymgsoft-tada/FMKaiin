@@ -13,9 +13,9 @@ namespace App
 {
 	/// <summary>
 	/// [作成者 tanaka]
-	/// 会費種別一覧表
+	/// 会費種別一覧表（銀行有）
 	/// </summary>
-	public class ReportFlexKaihiList2
+	public class ReportKaihiListBank
 	{
 		/// <summary>レポートファイル名</summary>
 		private string ReportFile = $"{AppConst.ReportFolder}{ReportProp.CRepKaihiFilename}";
@@ -25,15 +25,15 @@ namespace App
 		/// <summary>選択中の月度</summary>
 		public DateTime SelectedDateYM { get; set; }
 		/// <summary>出力するビュー</summary>
-		public DBView OutView { get; private set; }
+		public DBView OutView { get; private set;}
 
 		// 出力用DataTableのカラム
-		const string F_Line = "F_Line";
-		const string F_Page = "F_Page";
+		const string F_Line		= "F_Line";
+		const string F_Page		= "F_Page";
 		const string F_KaihiType = "F_KaihiType";
 		const string F_CD_Kaihi = "F_CD_Kaihi";
 		const string F_KaihiName = "F_KaihiName";
-		const string F_Cost1 = "F_Cost1";
+		const string F_Cost1	= "F_Cost1";
 		const string F_Cost2 = "F_Cost2";
 		const string F_Cost3 = "F_Cost3";
 		const string F_Cost4 = "F_Cost4";
@@ -46,6 +46,11 @@ namespace App
 		const string F_Cost11 = "F_Cost11";
 		const string F_Cost12 = "F_Cost12";
 		const string F_CostTotal = "F_CostTotal";
+		const string F_BankName = "F_BankName";
+		const string F_BankNameShiten = "F_BankNameShiten";
+		const string F_BankKozaType = "F_BankKozaType";
+		const string F_BankKozaNo = "F_BankKozaNo";
+		const string F_BankKozaName = "F_BankKozaName";
 		const string F_BankIfax = "F_BankIfax";
 
 		/// <summary>会員ごと最大ページ数</summary>
@@ -74,6 +79,13 @@ namespace App
 			public decimal? Cost11;
 			public decimal? Cost12;
 			public decimal? CostTotal;
+			public int BankCode;
+			public string BankName;
+			public int BankCodeShiten;
+			public string BankNameShiten;
+			public eTypeKoza BankKozaType;
+			public string BankKozaNo;
+			public string BankKozaName;
 			public int BankIfax;
 
 			/// <summary>
@@ -87,7 +99,7 @@ namespace App
 		/// <summary>
 		/// コンストラクタ
 		/// </summary>
-		public ReportFlexKaihiList2()
+		public ReportKaihiListBank()
 		{
 		}
 
@@ -120,6 +132,11 @@ namespace App
 			dt.Columns.Add(F_Cost11, typeof(string));
 			dt.Columns.Add(F_Cost12, typeof(string));
 			dt.Columns.Add(F_CostTotal, typeof(string));
+			dt.Columns.Add(F_BankName, typeof(string));
+			dt.Columns.Add(F_BankNameShiten, typeof(string));
+			dt.Columns.Add(F_BankKozaType, typeof(string));
+			dt.Columns.Add(F_BankKozaNo, typeof(string));
+			dt.Columns.Add(F_BankKozaName, typeof(string));
 			dt.Columns.Add(F_BankIfax, typeof(string));
 
 			DBView dv = new DBView(dt);
@@ -147,18 +164,18 @@ namespace App
 
 			// 会費コード条件
 			Kaihi fromKaihi = AppGlobal.Kaihis.Get(Cast.Int(fromId));
-			Kaihi toKaihi = AppGlobal.Kaihis.Get(Cast.Int(toId));
+			Kaihi toKaihi	= AppGlobal.Kaihis.Get(Cast.Int(toId));
 
 			// コードの指定が降順の場合の対応
 			if (fromKaihi != null && toKaihi != null && fromKaihi.CD > toKaihi.CD)
 			{
-				Kaihi kai = fromKaihi;
+				Kaihi kai	= fromKaihi;
 				fromKaihi = toKaihi;
 				toKaihi = kai;
 			}
-
-			if (fromKaihi != null) where_kaihi += $" AND {TableProp.t_kaihi}.{t_kaihi.FCD_Kaihi} >= {fromKaihi.CD}";
-			if (toKaihi != null) where_kaihi += $" AND {TableProp.t_kaihi}.{t_kaihi.FCD_Kaihi} <= {toKaihi.CD}";
+			
+			if (fromKaihi != null) where_kaihi += $" AND {TableProp.t_kaihi}.{t_kaihi.FCD_Kaihi} >= {fromKaihi.CD}"; 
+			if (toKaihi != null)   where_kaihi += $" AND {TableProp.t_kaihi}.{t_kaihi.FCD_Kaihi} <= {toKaihi.CD}";
 
 			// 会費情報
 			dvKaihi = new DBView(AppGlobal.DB.FillQuery($"SELECT * FROM {TableProp.t_kaihi} WHERE {where_kaihi}"));
@@ -167,7 +184,7 @@ namespace App
 			if (dvKaihi.Count > 0)
 			{
 				// 会費区分別に集計しておく
-				SortedDictionary<int, List<KaihiData>> dics = new SortedDictionary<int, List<KaihiData>>();
+				SortedDictionary<int, List<KaihiData>> dics  = new SortedDictionary<int, List<KaihiData>>();
 
 				maxpages = new Dictionary<int, int>();
 
@@ -184,6 +201,7 @@ namespace App
 					for (int i = 0; i < dvKaihi.Count; i++)
 					{
 						KaihiData kd;
+						t_bank_code bank;
 
 						// 会費情報の格納
 						kd = new KaihiData();
@@ -208,6 +226,18 @@ namespace App
 									   krow.Kaihi_GetsugakuCost5 + krow.Kaihi_GetsugakuCost6 + krow.Kaihi_GetsugakuCost7 + krow.Kaihi_GetsugakuCost8 +
 									   krow.Kaihi_GetsugakuCost9 + krow.Kaihi_GetsugakuCost10 + krow.Kaihi_GetsugakuCost11 + krow.Kaihi_GetsugakuCost12;
 
+						bank = AppGlobal.BankCodeMg.GetBankCodeRow(krow.Kaihi_BankCode_Null, krow.Kaihi_BankCodeShiten_Null);
+						if (bank != null)
+						{
+							kd.BankCode = krow.Kaihi_BankCode;
+							kd.BankName = bank.BCD_FullName;
+							kd.BankCodeShiten = krow.Kaihi_BankCodeShiten;
+							kd.BankNameShiten = bank.BCD_NameShiten;
+							kd.BankKozaType = krow.Kaihi_BankKozaType;
+							kd.BankKozaNo = krow.Kaihi_BankKozaNo.PadLeft(7, '0');
+							kd.BankKozaName = krow.Kaihi_BankKozaNameKana_Null;
+						}
+
 						kd.BankIfax = krow.Kaihi_BankIfax;
 
 						// 会費区分コードごとに会費リスト追加
@@ -218,13 +248,13 @@ namespace App
 				int page = 1;
 
 				// 出力用DBViewにデータ行を追加
-				foreach (var kvp in dics)
+				foreach(var kvp in dics)
 				{
 					int kaihitype = kvp.Key;
 
-					int line = 0;
-					int no = 0;
-					for (int i = 0; i < kvp.Value.Count; i++)
+					int line	= 0;
+					int no		= 0;
+					for(int i = 0; i < kvp.Value.Count; i++)
 					{
 						KaihiData kd = kvp.Value[i];
 						DataRow nrow = null;
@@ -232,6 +262,9 @@ namespace App
 						if (no < LINE_MAX_PAGE)
 						{
 							string kaihiNm = kd.CD_Kaihi == 0 ? null : $"{Cast.String(kd.CD_Kaihi).PadLeft(5, '0')} {kd.KaihiName}";
+							string bankNm = kd.BankCode == 0 ? null : $"{Cast.String(kd.BankCode).PadLeft(4, '0')} {kd.BankName}";
+							string bankshitenNm = kd.BankCodeShiten == 0 ? null : $"{Cast.String(kd.BankCodeShiten).PadLeft(3, '0')} {kd.BankNameShiten}";
+							string bankkozatypeNm = kd.BankKozaType == eTypeKoza.None ? null : $"{(int)kd.BankKozaType} {enumKbn.DTypeKoza[(int)kd.BankKozaType]}";
 							string bankifax = kd.BankIfax == 0 ? null : Cast.String(kd.BankIfax).PadLeft(2, '0');
 
 							nrow = dt.NewRow();
@@ -251,6 +284,11 @@ namespace App
 							nrow[F_Cost11] = kd.Cost11;
 							nrow[F_Cost12] = kd.Cost12;
 							nrow[F_CostTotal] = kd.CostTotal;
+							nrow[F_BankName] = bankNm;
+							nrow[F_BankNameShiten] = bankshitenNm;
+							nrow[F_BankKozaType] = bankkozatypeNm;
+							nrow[F_BankKozaNo] = kd.BankKozaNo;
+							nrow[F_BankKozaName] = kd.BankKozaName;
 							nrow[F_BankIfax] = bankifax;
 							nrow[F_Line] = line;
 							nrow[F_Page] = page;
@@ -262,13 +300,13 @@ namespace App
 						if (no >= LINE_MAX_PAGE)
 						{
 							page++;
-							line = 0;
-							no = 0;
+							line	= 0;
+							no		= 0;
 						}
 					}
 
 					//¶ 2026/12/15 CC ちょうど最大行で終わったときは、上のループで line が 0 に戻っている。以前の条件（line == LINE_MAX_PAGE）は成り立たず、次の対象のページ番号が 1 に戻らなかった
-					if (line == 0)
+					if (line == 0) 
 					{
 						// 最大行まで表示されていれば、対象が変わるので改ページ
 						page = 1;
@@ -280,9 +318,9 @@ namespace App
 						for (int i = line; i < LINE_MAX_PAGE; i++)
 						{
 							DataRow nrow = dv.NewRow();
-							nrow[F_KaihiType] = kaihitype;
-							nrow[F_Line] = line;
-							nrow[F_Page] = page;
+							nrow[F_KaihiType]	= kaihitype;
+							nrow[F_Line]		= line;
+							nrow[F_Page]		= page;
 							dv.Add(nrow);
 
 							line++;
@@ -302,7 +340,7 @@ namespace App
 			// 会費区分コード別の最大ページ数を取得
 			for (int i = 0; i < OutView.Count; i++)
 			{
-				int id = Cast.Int(OutView[i][F_KaihiType]);
+				int id	 = Cast.Int(OutView[i][F_KaihiType]);
 				int page = Cast.Int(OutView[i][F_Page]);
 
 				if (maxpages.ContainsKey(id) == false)
@@ -329,18 +367,18 @@ namespace App
 			RepReportInfo repinfo = new RepReportInfo
 												(
 													ReportFile,
-													ReportProp.CRep06_KaihiList,
-													"会費種別一覧表",
+													ReportProp.CRep07_KaihiListBank,
+													"会費種別一覧表（銀行有）",
 													LINE_MAX_PAGE,
 													OutView
 												);
 
-			repinfo.StartPage += Repinfo_StartPage;
-			repinfo.StartSection += Repinfo_StartSection;
-			repinfo.PrintSection += Repinfo_PrintSection;
-			repinfo.EndPage += Repinfo_EndPage;
+			repinfo.StartPage		+= Repinfo_StartPage;
+			repinfo.StartSection	+= Repinfo_StartSection;
+			repinfo.PrintSection	+= Repinfo_PrintSection;
+			repinfo.EndPage			+= Repinfo_EndPage;
 
-			if (repinfo.View.Count == 0)
+			if(repinfo.View.Count == 0)
 			{
 				//出力するデータがない
 				AppMsgBox.Show(AppMsgBoxIndex.NoPrintData);
@@ -348,7 +386,7 @@ namespace App
 			}
 
 			//直接印刷
-			if (isDirect == true)
+			if(isDirect == true)
 			{
 				repinfo.LoadReport();
 				repinfo.Print();
@@ -392,7 +430,7 @@ namespace App
 
 			int kaihiKbn = Cast.Int(row[F_KaihiType]);
 			string kaihiKbnName = enumKbn.DTypeKaihi[kaihiKbn];
-			string title = $"会費種別一覧表";
+			string title = $"会費種別一覧表（銀行有）";
 			string pageno = "";
 			if (maxpages.ContainsKey(kaihiKbn) == true && maxpages[kaihiKbn] > 1)
 			{
@@ -400,20 +438,20 @@ namespace App
 			}
 
 			// タイトル
-			setFieldValue(rep, CRep06_KaihiList.FFldTitle, title);
+			setFieldValue(rep, CRep07_KaihiListBank.FFldTitle, title);
 
 			// 会社名,TEL,FAX
-			setFieldValue(rep, CRep06_KaihiList.FFldCompanyName, AppGlobal.Basic.BAS_Name);
+			setFieldValue(rep, CRep07_KaihiListBank.FFldCompanyName, AppGlobal.Basic.BAS_Name);
 
 			// 会費区分コード情報
-			setFieldValue(rep, CRep06_KaihiList.FFldKaihiKbnCode, Cast.String(kaihiKbn));
-			setFieldValue(rep, CRep06_KaihiList.FFldKaihiKbnName, kaihiKbnName);
+			setFieldValue(rep, CRep07_KaihiListBank.FFldKaihiKbnCode, Cast.String(kaihiKbn));
+			setFieldValue(rep, CRep07_KaihiListBank.FFldKaihiKbnName, kaihiKbnName);
 
 			// 作成日時
-			setFieldValue(rep, CRep06_KaihiList.FFldDate, $"{DateTime.Now:yyyy/MM/dd HH:mm} 作成");
+			setFieldValue(rep, CRep07_KaihiListBank.FFldDate, $"{DateTime.Now:yyyy/MM/dd HH:mm} 作成");
 
 			// ページ番号
-			setFieldValue(rep, CRep06_KaihiList.FFldPage, pageno);
+			setFieldValue(rep, CRep07_KaihiListBank.FFldPage, pageno);
 		}
 
 		private void Repinfo_StartSection(object sender, RepReportEventArgs e)
@@ -440,22 +478,64 @@ namespace App
 			RepReport rep = (RepReport)sender;
 
 			DataRow row = OutView[lineNo].Row;
+			RepTextField f;
 
-			setFieldValue(rep, CRep06_KaihiList.FFldKaihiName, row[F_KaihiName]);
-			setCost(rep, CRep06_KaihiList.FFldCost1, row[F_Cost1]);
-			setCost(rep, CRep06_KaihiList.FFldCost2, row[F_Cost2]);
-			setCost(rep, CRep06_KaihiList.FFldCost3, row[F_Cost3]);
-			setCost(rep, CRep06_KaihiList.FFldCost4, row[F_Cost4]);
-			setCost(rep, CRep06_KaihiList.FFldCost5, row[F_Cost5]);
-			setCost(rep, CRep06_KaihiList.FFldCost6, row[F_Cost6]);
-			setCost(rep, CRep06_KaihiList.FFldCost7, row[F_Cost7]);
-			setCost(rep, CRep06_KaihiList.FFldCost8, row[F_Cost8]);
-			setCost(rep, CRep06_KaihiList.FFldCost9, row[F_Cost9]);
-			setCost(rep, CRep06_KaihiList.FFldCost10, row[F_Cost10]);
-			setCost(rep, CRep06_KaihiList.FFldCost11, row[F_Cost11]);
-			setCost(rep, CRep06_KaihiList.FFldCost12, row[F_Cost12]);
-			setCost(rep, CRep06_KaihiList.FFldCostTotal, row[F_CostTotal]);
-			setFieldValue(rep, CRep06_KaihiList.FFldBankIfax, row[F_BankIfax]);
+			setFieldValue(rep, CRep07_KaihiListBank.FFldKaihiName, row[F_KaihiName]);
+			setCost(rep, CRep07_KaihiListBank.FFldCost1, row[F_Cost1]);
+			setCost(rep, CRep07_KaihiListBank.FFldCost2, row[F_Cost2]);
+			setCost(rep, CRep07_KaihiListBank.FFldCost3, row[F_Cost3]);
+			setCost(rep, CRep07_KaihiListBank.FFldCost4, row[F_Cost4]);
+			setCost(rep, CRep07_KaihiListBank.FFldCost5, row[F_Cost5]);
+			setCost(rep, CRep07_KaihiListBank.FFldCost6, row[F_Cost6]);
+			setCost(rep, CRep07_KaihiListBank.FFldCost7, row[F_Cost7]);
+			setCost(rep, CRep07_KaihiListBank.FFldCost8, row[F_Cost8]);
+			setCost(rep, CRep07_KaihiListBank.FFldCost9, row[F_Cost9]);
+			setCost(rep, CRep07_KaihiListBank.FFldCost10, row[F_Cost10]);
+			setCost(rep, CRep07_KaihiListBank.FFldCost11, row[F_Cost11]);
+			setCost(rep, CRep07_KaihiListBank.FFldCost12, row[F_Cost12]);
+			setCost(rep, CRep07_KaihiListBank.FFldCostTotal, row[F_CostTotal]);
+
+			// 銀行名(フォントサイズ調整)
+			f = (RepTextField)rep.Fields[CRep07_KaihiListBank.FFldBankName];
+			if (Cast.String(row[F_BankName]).Length > 15)
+			{
+				f.Font.Size = 6;
+			}
+			else
+			{
+				f.Font.Size = (float)8.25;
+			}
+			setFieldValue(rep, CRep07_KaihiListBank.FFldBankName, row[F_BankName]);
+
+			// 銀行支店名(フォントサイズ調整)
+			f = (RepTextField)rep.Fields[CRep07_KaihiListBank.FFldBankNameShiten];
+			if (Cast.String(row[F_BankNameShiten]).Length > 10)
+			{
+				f.Font.Size = 6;
+			}
+			else
+			{
+				f.Font.Size = (float)8.25;
+			}
+			setFieldValue(rep, CRep07_KaihiListBank.FFldBankNameShiten, row[F_BankNameShiten]);
+
+			setFieldValue(rep, CRep07_KaihiListBank.FFldBankKozaType, row[F_BankKozaType]);
+			setFieldValue(rep, CRep07_KaihiListBank.FFldBankKozaNo, row[F_BankKozaNo]);
+
+			// 銀行口座名義(フォントサイズ調整)
+			f = (RepTextField)rep.Fields[CRep07_KaihiListBank.FFldBankKozaName];
+			if (Cast.String(row[F_BankKozaName]).Length > 26)
+			{
+				f.Font.Size = 6;
+			}
+			else
+			{
+				f.Font.Size = (float)8.25;
+			}
+			setFieldValue(rep, CRep07_KaihiListBank.FFldBankKozaName, row[F_BankKozaName]);
+
+			setFieldValue(rep, CRep07_KaihiListBank.FFldBankIfax, row[F_BankIfax]);
+
 		}
 
 		/// <summary>
@@ -476,7 +556,7 @@ namespace App
 				ErrLog.Assert($"illegal field name '{name}'");
 				return null;
 			}
-			if (!(rep.Fields[name] is RepTextField))
+			if (!( rep.Fields[name] is RepTextField ))
 			{
 				ErrLog.Assert($"not FlexReport's RepTextField '{name}'");
 				return null;
