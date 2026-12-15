@@ -256,10 +256,11 @@ function drawList(page) {
   const items = [];
   const flip = (p) => [r3(p[0] - page.box[0]), r3(H - (p[1] - page.box[1]))];
 
-  let gs = { ctm: [1, 0, 0, 1, 0, 0], fill: [0, 0, 0], stroke: [0, 0, 0], lw: 1, dash: '', font: null, fontName: '', size: 0, tc: 0, tz: 100 };
+  let gs = { ctm: [1, 0, 0, 1, 0, 0], fill: [0, 0, 0], stroke: [0, 0, 0], lw: 1, dash: '', font: null, fontName: '', size: 0, tc: 0, tz: 100, clip: null };
   const stack = [];
   let tm = [1, 0, 0, 1, 0, 0], tlm = [1, 0, 0, 1, 0, 0];
   let path = [];        // { k:'m'|'l'|'c'|'re'|'h', pts:[...] }
+  let pendingClip = false;   // W・W* の後。次に道を終える命令で、いまの道を切り取りの範囲にする
   let ops = [];
 
   const scale = (m) => Math.sqrt(Math.abs(m[0] * m[3] - m[1] * m[2]));
@@ -312,11 +313,26 @@ function drawList(page) {
     if (angle !== 0) it.angle = angle;
     if (gs.tc !== 0) it.tc = r3(gs.tc * scale(m));
     if (gs.tz !== 100) it.tz = gs.tz;
+    if (gs.clip) it.clip = gs.clip;
     items.push(it);
+  };
+
+  const applyClip = () => {
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    const add = (x, y) => { const q = flip(apply(gs.ctm, x, y)); x0 = Math.min(x0, q[0]); y0 = Math.min(y0, q[1]); x1 = Math.max(x1, q[0]); y1 = Math.max(y1, q[1]); };
+    for (const p of path) {
+      if (p.k === 're') { add(p.pts[0], p.pts[1]); add(p.pts[0] + p.pts[2], p.pts[1] + p.pts[3]); }
+      else for (let k = 0; k + 1 < p.pts.length; k += 2) add(p.pts[k], p.pts[k + 1]);
+    }
+    if (x0 === Infinity) return;
+    if (gs.clip) { x0 = Math.max(x0, gs.clip[0]); y0 = Math.max(y0, gs.clip[1]); x1 = Math.min(x1, gs.clip[2]); y1 = Math.min(y1, gs.clip[3]); }
+    gs.clip = [r3(x0), r3(y0), r3(x1), r3(y1)];
   };
 
   for (const tk of tokens(content)) {
     if (tk.t !== 'op') { ops.push(tk); continue; }
+    // 道を終える命令の前に、切り取りの指定（W）が出ていたら、その道を切り取りの範囲にする
+    if (pendingClip && ['S', 's', 'f', 'F', 'f*', 'B', 'B*', 'b', 'b*', 'n'].indexOf(tk.v) >= 0) { applyClip(); pendingClip = false; }
     const nums = ops.filter((o) => o.t === 'num').map((o) => o.v);
     switch (tk.v) {
       case 'q': stack.push(Object.assign({}, gs, { ctm: gs.ctm.slice() })); break;
@@ -344,7 +360,7 @@ function drawList(page) {
       case 'f': case 'F': case 'f*': flushPath('fill'); break;
       case 'B': case 'B*': case 'b': case 'b*': flushPath('both'); break;
       case 'n': path = []; break;
-      case 'W': case 'W*': break;
+      case 'W': case 'W*': pendingClip = true; break;
       case 'BT': tm = [1, 0, 0, 1, 0, 0]; tlm = [1, 0, 0, 1, 0, 0]; break;
       case 'ET': break;
       case 'Tf': {
@@ -386,7 +402,7 @@ for (let p = pageFrom; p <= last; p++) {
   if (asJson) { out.push(JSON.stringify({ page: p, width: dl.width, height: dl.height, items: dl.items })); continue; }
   out.push(['P', p, dl.width, dl.height].join('\t'));
   for (const it of dl.items) {
-    if (it.t === 'T') out.push(['T', it.x, it.y, it.size, it.font, it.text.replace(/\t/g, ' '), it.angle !== undefined ? 'angle=' + it.angle : '', it.tc !== undefined ? 'tc=' + it.tc : '', it.kern !== undefined ? 'kern=' + it.kern : '', it.color !== '0,0,0' ? 'color=' + it.color : ''].filter((v, i) => i < 6 || v !== '').join('\t'));
+    if (it.t === 'T') out.push(['T', it.x, it.y, it.size, it.font, it.text.replace(/\t/g, ' '), it.angle !== undefined ? 'angle=' + it.angle : '', it.tc !== undefined ? 'tc=' + it.tc : '', it.clip !== undefined ? 'clip=' + it.clip.join(',') : '', it.kern !== undefined ? 'kern=' + it.kern : '', it.color !== '0,0,0' ? 'color=' + it.color : ''].filter((v, i) => i < 6 || v !== '').join('\t'));
     else if (it.t === 'L') out.push(['L', it.x1, it.y1, it.x2, it.y2, it.lw, it.dash === '' ? '-' : it.dash, it.color].join('\t'));
     else if (it.t === 'R' || it.t === 'C') out.push([it.t, it.x, it.y, it.w, it.h, it.mode, it.color, it.lw].join('\t'));
     else if (it.t === 'I') out.push(['I', it.x, it.y, it.w, it.h, it.name].join('\t'));

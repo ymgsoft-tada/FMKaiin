@@ -4,7 +4,7 @@ using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using C1.Win.FlexReport;
+using ComponentPrint;
 using ComponentDB;
 using ComponentDebug;
 using ComponentIO;
@@ -56,7 +56,7 @@ namespace App
 				outView.Add(outView.NewRow());
 			}
 
-			ReportFlex.ReportInfo repinfo = new ReportFlex.ReportInfo
+			RepReportInfo repinfo = new RepReportInfo
 												(
 													ReportFile,
 													ReportProp.CRepIryoKikanList,
@@ -102,9 +102,9 @@ namespace App
 			return success;
 		}
 
-		private void Repinfo_StartPage(object sender, ReportFlex.ReportEventArgsEx e)
+		private void Repinfo_StartPage(object sender, RepReportEventArgs e)
 		{
-			C1FlexReport rep = (C1FlexReport)sender;
+			RepReport rep = (RepReport)sender;
 			
 			//¶ 2026/12/07 CC ほかの帳票と同じく、月・日・時・分を 2 桁にする
 			setFieldValue(rep, CRepIryoKikanList.FFldDate, $"{DateTime.Now.ToString("yyyy/MM/dd HH:mm")} 作成");
@@ -113,14 +113,14 @@ namespace App
 			setFieldValue(rep, CRepIryoKikanList.FFldCompanyName, AppGlobal.Basic.BAS_Name);
 		}
 
-		private void Repinfo_PrintSection(object sender, ReportFlex.ReportEventArgsEx e)
+		private void Repinfo_PrintSection(object sender, RepReportEventArgs e)
 		{
-			if (e.Source.Section != SectionTypeEnum.Detail)
+			if (e.Source.Section != RepSectionType.Detail)
 			{
 				return;
 			}
 
-			C1FlexReport rep = (C1FlexReport)sender;
+			RepReport rep = (RepReport)sender;
 			DataRow xrow = outView[(e.Page - 1)* MAX_LINE + e.Line].Row;
 
 			setFieldValue(rep, CRepIryoKikanList.FFldShisetsuCode, xrow[t_iryokikan.FIRK_Code]);
@@ -129,7 +129,7 @@ namespace App
 			setFieldValue(rep, CRepIryoKikanList.FFldPost, xrow[t_iryokikan.FIRK_Post]);
 
 			//住所
-			TextField f = (TextField)rep.Fields[CRepIryoKikanList.FFldAdd];
+			RepTextField f = (RepTextField)rep.Fields[CRepIryoKikanList.FFldAdd];
 			if (Cast.String(xrow[t_iryokikan.FIRK_Addr1]).Length + Cast.String(xrow[t_iryokikan.FIRK_Addr2]).Length > 60)
 			{				
 				f.Font.Size = 6;
@@ -206,7 +206,7 @@ namespace App
 		/// <param name="rep"></param>
 		/// <param name="name"></param>
 		/// <returns></returns>
-		TextField getField(C1FlexReport rep, string name)
+		RepTextField getField(RepReport rep, string name)
 		{
 			if (rep == null)
 			{
@@ -218,13 +218,13 @@ namespace App
 				ErrLog.Assert($"illegal field name '{name}'");
 				return null;
 			}
-			if (!( rep.Fields[name] is TextField ))
+			if (!( rep.Fields[name] is RepTextField ))
 			{
-				ErrLog.Assert($"not FlexReport's TextField '{name}'");
+				ErrLog.Assert($"not FlexReport's RepTextField '{name}'");
 				return null;
 			}
 
-			return (TextField)rep.Fields[name];
+			return (RepTextField)rep.Fields[name];
 		}
 
 		/// <summary>
@@ -233,9 +233,9 @@ namespace App
 		/// <param name="rep"></param>
 		/// <param name="fldname"></param>
 		/// <param name="value"></param>
-		void setFieldValue(C1FlexReport rep, string fldname, object value)
+		void setFieldValue(RepReport rep, string fldname, object value)
 		{
-			TextField fld = getField(rep, fldname);
+			RepTextField fld = getField(rep, fldname);
 
 			if (fld != null)
 			{

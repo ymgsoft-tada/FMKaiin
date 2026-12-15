@@ -45,9 +45,8 @@
             this.lblMaxPage = new ComponentSUI.SLabel();
             this.btnPageNext = new ComponentSUI.ToolbarButton();
             this.btnPageLast = new ComponentSUI.ToolbarButton();
-            this.ppc = new C1.Win.FlexViewer.C1FlexViewerPane();
+            this.ppc = new ComponentPrint.RepPreviewControl();
             this.secTool.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.ppc)).BeginInit();
             this.SuspendLayout();
             //
             // secTool
@@ -310,7 +309,6 @@
             this.Controls.SetChildIndex(this.secTool, 0);
             this.secTool.ResumeLayout(false);
             this.secTool.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.ppc)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -334,6 +332,6 @@
         private ComponentSUI.SLabel lblMaxPage;
         private ComponentSUI.ToolbarButton btnPageNext;
         private ComponentSUI.ToolbarButton btnPageLast;
-        private C1.Win.FlexViewer.C1FlexViewerPane ppc;
+        private ComponentPrint.RepPreviewControl ppc;
     }
 }

@@ -1,9 +1,8 @@
 ﻿using System;
 using System.Windows.Forms;
-using C1.Win.FlexReport;
-using C1.Win.FlexViewer;
 using ComponentForm;
 using ComponentIO;
+using ComponentPrint;
 using ComponentRegistry;
 using ComponentSUI;
 
@@ -13,7 +12,7 @@ namespace App
     /// 印刷プレビュー。<see cref="FormReportPreview"/> と同じ内容で、上のツール バーだけを、S 系の画面の見た目に作り替えたもの。
     /// </summary>
     /// <remarks>
-    /// 帳票を表示する部分（C1 のビューア）は、元の画面と同じものを使っている。
+    /// 帳票を表示する部分は、自前の帳票エンジンの表示部品（<see cref="RepPreviewControl"/>）で、1 ページずつ表示する。
     /// ツール バーは、標準の ToolStrip をやめて、半透明のパネルの上に、アイコン付きのボタン（<see cref="ToolbarButton"/>）と、
     /// S 系の入力欄・コンボ ボックスを並べた。帳票のクラス（ReportFlex○○）が、<see cref="SetReport"/> で帳票を渡してから開く。
     /// 元の画面と違う点:
@@ -36,7 +35,7 @@ namespace App
         /// <summary>
         /// レポート
         /// </summary>
-        ReportFlex.ReportInfo repInfo;
+        RepReportInfo repInfo;
         /// <summary>
         /// カレントページ
         /// </summary>
@@ -161,7 +160,7 @@ namespace App
         void FormReportPreview_SizeChanged(object sender, EventArgs e)
         {
             // ページ全体の場合にフォームサイズに合わせて倍率表示を変更
-            if (ppc.ZoomMode == FlexViewerZoomMode.WholePage)
+            if (ppc.ZoomMode == RepZoomMode.WholePage)
             {
                 updateZoom(0);
             }
@@ -171,7 +170,7 @@ namespace App
         /// レポートをセットする
         /// </summary>
         /// <param name="_repinfo">レポート情報クラス</param>
-        public void SetReport(ReportFlex.ReportInfo _repinfo)
+        public void SetReport(RepReportInfo _repinfo)
         {
             repInfo = _repinfo;
         }
@@ -181,7 +180,7 @@ namespace App
         /// </summary>
         /// <param name="reportName">レポート名</param>
         /// <returns>レポート情報</returns>
-        public ReportFlex.ReportInfo GetReport(string reportName)
+        public RepReportInfo GetReport(string reportName)
         {
             return repInfo;
         }
@@ -443,19 +442,19 @@ namespace App
 
             if (zoom == 100)
             {
-                ppc.ZoomMode = FlexViewerZoomMode.ActualSize;
+                ppc.ZoomMode = RepZoomMode.ActualSize;
                 // 「実際のサイズ」を選んだときは、そのままにする（100% と同じ意味）
                 choice = Cast.Int(iZoomList.SelectedValue, -1) == ZoomChoiceActualSize ? ZoomChoiceActualSize : 100;
             }
             else if (zoom == 0)
             {
-                ppc.ZoomMode = FlexViewerZoomMode.WholePage;
+                ppc.ZoomMode = RepZoomMode.WholePage;
                 choice = ZoomChoiceWholePage;
                 zoom = (int)(ppc.ZoomFactor * 100);
             }
             else
             {
-                ppc.ZoomMode = FlexViewerZoomMode.Custom;
+                ppc.ZoomMode = RepZoomMode.Custom;
                 ppc.ZoomFactor = (float)zoom / 100;
                 if (Array.IndexOf(ZoomChoices, zoom) >= 0)
                 {
@@ -485,12 +484,10 @@ namespace App
 
             secTool.Enabled = false;
 
-            C1FlexReport rep = repInfo.Report;
-
-            // 現在のページを表示
+            // 現在のページを表示（ページの並びは、最初に使うときに、全ページ分をまとめて作る）
             repInfo.SetCurrentPage(currentPage);
 
-            ppc.DocumentSource = rep;
+            ppc.Page = repInfo.Pages[currentPage - 1];
             ppc.Select();
 
             iPage.Text = currentPage.ToString();

@@ -45,6 +45,7 @@ while [ $# -gt 0 ]; do
   case "$1" in
     --baseline) USE_BASELINE=1; shift ;;
     --png) REPLAY_OPT="$REPLAY_OPT --png $2"; shift 2 ;;
+    --pdf) REPLAY_OPT="$REPLAY_OPT --pdf"; shift ;;
     --tol|--show) COMPARE_OPT="$COMPARE_OPT $1 $2"; shift 2 ;;
     --*) echo "分からない指定です: $1" >&2; exit 2 ;;
     */*|*\\*|.*)
@@ -118,10 +119,14 @@ fi
 mkdir -p "$WORK/_replay"
 SRC=""
 for f in "$PRINT"/*.cs; do
+  # RepReportInfo.cs は、comset のほかの部分（DBView）を使うので、ここでは一緒にコンパイルしない（配置の確認には要らない）
+  case "$(basename "$f")" in
+    RepReportInfo.cs) continue ;;
+  esac
   SRC="$SRC $(cygpath -w "$f")"
 done
 if ! "$CSC" -nologo -langversion:7.3 -target:exe "-out:$(cygpath -w "$WORK/_replay/RepReplay.exe")" \
-    -r:System.dll -r:System.Core.dll -r:System.Xml.dll -r:System.Drawing.dll \
+    -r:System.dll -r:System.Core.dll -r:System.Xml.dll -r:System.Drawing.dll -r:System.Windows.Forms.dll \
     $SRC "$(cygpath -w "$HERE/RepReplay.cs")" > "$WORK/_replay/build.log" 2>&1; then
   iconv -c -f CP932 -t UTF-8 "$WORK/_replay/build.log" | head -30
   echo "RepReplay のコンパイルに失敗しました。" >&2

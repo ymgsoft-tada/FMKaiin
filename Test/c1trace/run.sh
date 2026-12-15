@@ -113,7 +113,12 @@ LIMIT="$(grep -m 1 '^#timeout ' "$SCN" | tr -d '\r' | awk '{print $2}')"
 RESULT=$?
 
 if [ $RESULT -eq 0 ]; then
-  echo "$NAME: 合格（記録 $(wc -l < "$RUN/trace.log" 2>/dev/null) 行）: $RUN"
+  # 記録（trace.log）は、計測用のビルドだけが書く（Test/reptest のビルドでは、出来ない）
+  if [ -f "$RUN/trace.log" ]; then
+    echo "$NAME: 合格（記録 $(wc -l < "$RUN/trace.log") 行）: $RUN"
+  else
+    echo "$NAME: 合格: $RUN"
+  fi
 else
   echo "$NAME: 失敗（終了コード $RESULT）: $RUN/driver.log"
   grep -A 12 '^NG ' "$RUN/driver.log" | cut -c1-300

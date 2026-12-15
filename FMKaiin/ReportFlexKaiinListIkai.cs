@@ -3,8 +3,7 @@ using System.Collections.Generic;
 using System.Data;
 using System.Linq;
 using System.Text;
-using C1.Win.C1Document;
-using C1.Win.FlexReport;
+using ComponentPrint;
 using ComponentDB;
 using ComponentDebug;
 using ComponentIO;
@@ -126,7 +125,7 @@ namespace App
 				outView.Add(outView.NewRow());
 			}
 
-			ReportFlex.ReportInfo repinfo = new ReportFlex.ReportInfo
+			RepReportInfo repinfo = new RepReportInfo
 												(
 													ReportFile,
 													ReportProp.CRepKaiinListIkai,
@@ -165,23 +164,23 @@ namespace App
 			return success;
 		}
 
-		private void Repinfo_StartPage(object sender, ReportFlex.ReportEventArgsEx e)
+		private void Repinfo_StartPage(object sender, RepReportEventArgs e)
 		{
-			C1FlexReport rep = (C1FlexReport)sender;
+			RepReport rep = (RepReport)sender;
 
 			setFieldValue(rep, CRepKaiinListIkai.FFldDate, $"{DateTime.Now:yyyy/MM/dd HH:mm} 作成");
 			setFieldValue(rep, CRepKaiinListIkai.FFldPage, $"-{e.Page}-");
 			setFieldValue(rep, CRepKaiinListIkai.FFldTitle2, AppGlobal.Basic.BAS_Name);
 		}
 
-		private void Repinfo_PrintSection(object sender, ReportFlex.ReportEventArgsEx e)
+		private void Repinfo_PrintSection(object sender, RepReportEventArgs e)
 		{
-			if (e.Source.Section != SectionTypeEnum.Detail)
+			if (e.Source.Section != RepSectionType.Detail)
 			{
 				return;
 			}
 
-			C1FlexReport rep = (C1FlexReport)sender;
+			RepReport rep = (RepReport)sender;
 			DataRow xrow = outView[( e.Page - 1 ) * MAX_LINE + e.Line].Row;
 
 			setFieldValue(rep, CRepKaiinListIkai.FFldCode, xrow[F_Code]);
@@ -194,7 +193,7 @@ namespace App
 		/// <summary>
 		/// 指定したレポートのフィールドを取得します。
 		/// </summary>
-		TextField getField(C1FlexReport rep, string name)
+		RepTextField getField(RepReport rep, string name)
 		{
 			if (rep == null)
 			{
@@ -206,20 +205,20 @@ namespace App
 				ErrLog.Assert($"illegal field name '{name}'");
 				return null;
 			}
-			if (!( rep.Fields[name] is TextField ))
+			if (!( rep.Fields[name] is RepTextField ))
 			{
-				ErrLog.Assert($"not FlexReport's TextField '{name}'");
+				ErrLog.Assert($"not FlexReport's RepTextField '{name}'");
 				return null;
 			}
 
-			return (TextField)rep.Fields[name];
+			return (RepTextField)rep.Fields[name];
 		}
 
 		/// <summary>
 		/// フィールドの文字が、設計したフォントの大きさのままでは、欄に収まらないかどうかを調べる。
 		/// 折り返さない欄（WordWrap が false）は幅で、折り返す欄は、折り返した後の高さで判定する。
 		/// </summary>
-		bool isOverflow(TextField fld)
+		bool isOverflow(RepTextField fld)
 		{
 			string text = fld.Text;
 			if (string.IsNullOrEmpty(text) == true)
@@ -263,17 +262,17 @@ namespace App
 		/// <summary>
 		/// レポートのフィールドに値を登録します。
 		/// </summary>
-		void setFieldValue(C1FlexReport rep, string fldname, object value)
+		void setFieldValue(RepReport rep, string fldname, object value)
 		{
-			TextField fld = getField(rep, fldname);
+			RepTextField fld = getField(rep, fldname);
 
 			if (fld != null)
 			{
 				fld.Text = Cast.String(value);
 
 				//¶ 2026/12/03 CC 文字が欄に収まらないときだけ、文字を縮める。
-				//¶ 2026/12/03 CC TextFitMode.AutoFontSize は、収まる文字も欄いっぱいまで拡大するので、収まるときは None に戻す
-				fld.TextFitMode = isOverflow(fld) ? TextFitMode.AutoFontSize : TextFitMode.None;
+				//¶ 2026/12/03 CC RepTextFitMode.AutoFontSize は、収まる文字も欄いっぱいまで拡大するので、収まるときは None に戻す
+				fld.TextFitMode = isOverflow(fld) ? RepTextFitMode.AutoFontSize : RepTextFitMode.None;
 			}
 			else
 			{

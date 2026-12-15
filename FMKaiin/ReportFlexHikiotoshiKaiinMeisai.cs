@@ -4,7 +4,7 @@ using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using C1.Win.FlexReport;
+using ComponentPrint;
 using ComponentDB;
 using ComponentDebug;
 using ComponentIO;
@@ -269,7 +269,7 @@ namespace App
 				return false;
 			}
 
-			ReportFlex.ReportInfo repinfo = new ReportFlex.ReportInfo
+			RepReportInfo repinfo = new RepReportInfo
 												(
 													ReportFile,
 													ReportProp.CRep11_HikiotoshiKaiinMeisai,
@@ -316,7 +316,7 @@ namespace App
 			return success;
 		}
 
-		private void Repinfo_EndPage(object sender, ReportFlex.ReportEventArgsEx e)
+		private void Repinfo_EndPage(object sender, RepReportEventArgs e)
 		{
 		}
 
@@ -325,9 +325,9 @@ namespace App
 		/// </summary>
 		/// <param name="sender"></param>
 		/// <param name="e"></param>
-		private void Repinfo_StartPage(object sender, ReportFlex.ReportEventArgsEx e)
+		private void Repinfo_StartPage(object sender, RepReportEventArgs e)
 		{
-			C1FlexReport rep = (C1FlexReport)sender;
+			RepReport rep = (RepReport)sender;
 
 			int lineNo = ( e.Page - 1 ) * LINE_MAX_PAGE + e.Line;
 			DataRow row = OutView[lineNo].Row;
@@ -347,16 +347,16 @@ namespace App
 		/// </summary>
 		/// <param name="sender"></param>
 		/// <param name="e"></param>
-		private void Repinfo_PrintSection(object sender, ReportFlex.ReportEventArgsEx e)
+		private void Repinfo_PrintSection(object sender, RepReportEventArgs e)
 		{
-			if (e.Source.Section != SectionTypeEnum.Detail)
+			if (e.Source.Section != RepSectionType.Detail)
 			{
 				return;
 			}
 
 			int lineNo = ( e.Page - 1 ) * LINE_MAX_PAGE + e.Line;
 
-			C1FlexReport rep = (C1FlexReport)sender;
+			RepReport rep = (RepReport)sender;
 
 			DataRow row = OutView[lineNo].Row;
 
@@ -411,13 +411,13 @@ namespace App
 			setFieldValue(rep, CRep11_HikiotoshiKaiinMeisai.FFldNameIkai, row[F_Ikai_Name]);
 			if(Cast.Int(row[F_RowType]) == 0)
 			{
-				var tf =(TextField)rep.Fields[CRep11_HikiotoshiKaiinMeisai.FFldNameIkai];
-				tf.Align = FieldAlignEnum.LeftMiddle;
+				var tf =(RepTextField)rep.Fields[CRep11_HikiotoshiKaiinMeisai.FFldNameIkai];
+				tf.Align = RepAlign.LeftMiddle;
 			}
 			else
 			{
-				var tf = (TextField)rep.Fields[CRep11_HikiotoshiKaiinMeisai.FFldNameIkai];
-				tf.Align = FieldAlignEnum.RightMiddle;
+				var tf = (RepTextField)rep.Fields[CRep11_HikiotoshiKaiinMeisai.FFldNameIkai];
+				tf.Align = RepAlign.RightMiddle;
 			}
 
 
@@ -446,7 +446,7 @@ namespace App
 			/// <param name="rep"></param>
 			/// <param name="name"></param>
 			/// <returns></returns>
-			TextField getField(C1FlexReport rep, string name)
+			RepTextField getField(RepReport rep, string name)
 		{
 			if (rep == null)
 			{
@@ -458,13 +458,13 @@ namespace App
 				ErrLog.Assert($"illegal field name '{name}'");
 				return null;
 			}
-			if (!( rep.Fields[name] is TextField ))
+			if (!( rep.Fields[name] is RepTextField ))
 			{
-				ErrLog.Assert($"not FlexReport's TextField '{name}'");
+				ErrLog.Assert($"not FlexReport's RepTextField '{name}'");
 				return null;
 			}
 
-			return (TextField)rep.Fields[name];
+			return (RepTextField)rep.Fields[name];
 		}
 
 		/// <summary>
@@ -473,7 +473,7 @@ namespace App
 		/// <param name="rep"></param>
 		/// <param name="fldname"></param>
 		/// <param name="dec"></param>
-		void setCost_zero(C1FlexReport rep, string fldname, object val)
+		void setCost_zero(RepReport rep, string fldname, object val)
 		{
 			string cost = "";
 
@@ -491,9 +491,9 @@ namespace App
 		/// <param name="rep"></param>
 		/// <param name="fldname"></param>
 		/// <param name="value"></param>
-		void setFieldValue(C1FlexReport rep, string fldname, object value)
+		void setFieldValue(RepReport rep, string fldname, object value)
 		{
-			TextField fld = getField(rep, fldname);
+			RepTextField fld = getField(rep, fldname);
 
 			if (fld != null)
 			{

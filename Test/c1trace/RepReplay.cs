@@ -3,10 +3,11 @@
 // replay.sh が、comset の Print フォルダーのソースと一緒にコンパイルして実行する。C1 も、FMKaiin.exe も使わない。
 //
 // 使い方:
-//   RepReplay.exe <定義ファイルのフォルダー> <値の記録(dump.txt)> <出力するフォルダー> [--png <ページ>] [--dpi <解像度>]
+//   RepReplay.exe <定義ファイルのフォルダー> <値の記録(dump.txt)> <出力するフォルダー> [--png <ページ>] [--dpi <解像度>] [--pdf]
 //
 //   記録にある帳票ごとに、<出力するフォルダー>\<帳票の名前>.dl を書く（同じ名前が 2 回目からは、名前の後に _2・_3 を付ける）。
 //   --png を付けると、指定したページの画像（<帳票の名前>.p<ページ>.png）も書く。
+//   --pdf を付けると、全ページを PDF（<帳票の名前>.pdf）にも保存する（製品と同じ RepPrinter.SavePdf を通す）。
 //   定義は、記録にある定義ファイルの名前で、フォルダーから読む。古い記録（ファイルの名前が無い）では、帳票の名前で探す。
 //   終了コードは、すべての帳票でページを作れたら 0、作れない帳票があれば 1。
 //
@@ -77,15 +78,17 @@ internal static class RepReplay
 
         if (args.Length < 3)
         {
-            Console.Error.WriteLine("usage: RepReplay <定義のフォルダー> <dump.txt> <出力するフォルダー> [--png <ページ>] [--dpi n]");
+            Console.Error.WriteLine("usage: RepReplay <定義のフォルダー> <dump.txt> <出力するフォルダー> [--png <ページ>] [--dpi n] [--pdf]");
             return 2;
         }
         int pngPage = 0;
         float dpi = 150;
+        bool pdf = false;
         for (int i = 3; i < args.Length; i++)
         {
             if (args[i] == "--png") { pngPage = int.Parse(args[++i], CultureInfo.InvariantCulture); }
             else if (args[i] == "--dpi") { dpi = float.Parse(args[++i], CultureInfo.InvariantCulture); }
+            else if (args[i] == "--pdf") { pdf = true; }
             else { Console.Error.WriteLine("分からない指定です: " + args[i]); return 2; }
         }
 
@@ -117,6 +120,10 @@ internal static class RepReplay
                 RepDrawList.Save(Path.Combine(args[2], outName + ".dl"), pages);
                 Console.WriteLine(outName + ": " + pages.Count + " ページ、" + record.RowCount + " 行（1 ページ " + record.MaxLine + " 行）");
 
+                if (pdf == true)
+                {
+                    RepPrinter.SavePdf(pages, Path.Combine(args[2], outName + ".pdf"), outName);
+                }
                 if (pngPage >= 1 && pngPage <= pages.Count)
                 {
                     using (Bitmap bitmap = RepRenderer.ToBitmap(pages[pngPage - 1], dpi))
