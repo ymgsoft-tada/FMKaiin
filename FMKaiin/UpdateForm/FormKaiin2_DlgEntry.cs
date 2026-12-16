@@ -883,12 +883,23 @@ namespace App
             // ■Grid設定
             sgrid_ido = new SGridDB(grid_Ido, this);
 
+            //¶ 2026/12/16 CC 事由・詳細・その他は、横に並べると幅が足りず、ほとんどが「…」になる。1 件を 3 段にして、縦に積む
+            //¶ 年月日は、3 段分の高さの 1 つのセルにする（下の 2 段の同じ位置に SGridDBMergeAbove を置く）。見出しも 3 段で出す
+            //¶ 段の数は、列の幅を決める EndAdd の前に設定する。列は「1 段に 2 列 × 3 段」の順に登録する
+            grid_Ido.LinesPerRow = 3;
+            grid_Ido.MultiLineHeading = true;
+
+            // 1 段目
             sgrid_ido.Add(new SGridDBDate(t_kaiin_ido.FIdoDate, "年月日", 100));
-            sgrid_ido.Add(new SGridDBText(t_kaiin_ido.FIdoJiyuKbn, "事由", 90, SGridDBCellDisp.Left)
+            sgrid_ido.Add(new SGridDBText(t_kaiin_ido.FIdoJiyuKbn, "事由", 0.0f, SGridDBCellDisp.Left)
             {
                 UnboundFetch = ubIdoJiyuKbn, // 名称変換
             });
-            sgrid_ido.Add(new SGridDBUnbound(F_IdoDetail, "詳細", ubIdoJiyuDetail, 110, SGridDBCellDisp.Left)); // 利用DB値が1つではないためSGridDBUnboundを使用
+            // 2 段目
+            sgrid_ido.Add(new SGridDBMergeAbove()); // 年月日とつなげる
+            sgrid_ido.Add(new SGridDBUnbound(F_IdoDetail, "詳細", ubIdoJiyuDetail, 0.0f, SGridDBCellDisp.Left)); // 利用DB値が1つではないためSGridDBUnboundを使用
+            // 3 段目
+            sgrid_ido.Add(new SGridDBMergeAbove()); // 年月日とつなげる
             sgrid_ido.Add(new SGridDBUnbound(F_IdoDetailMemo, "その他", ubIdoJiyuDetailMemo, 0.0f, SGridDBCellDisp.Left));
 
             sgrid_ido.EndAdd(dvKaiinIdo);
