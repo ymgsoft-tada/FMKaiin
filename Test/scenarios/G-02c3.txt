@@ -15,7 +15,7 @@
 #   どちらも、明細が合計行・年間金額・銀行情報の行を上書きしていないこと、行の数式が行の追加後の範囲（N12:N36、N16:N40）に書き直されていることを確かめる
 # 自信がない点:
 #   ・引落データの作成が、特殊な会費（グループ会の重複、勤務医用など）も 1 行ずつ作る想定（会員の会費の設定どおり）
-#   ・印刷範囲の広がり方（C1Excel の行の挿入で広がる想定。Excel出力.md では 1 枚目のシートは自動で広がる）
+#   ・印刷範囲の広がり方（1 枚目のシートは、ComponentExcel の行の挿入で広がる想定。AppExcel2.insertCopyRows のコメントによる。2 枚目からは AppExcelNenkanChoshu2 が広げる）
 #   ・sql の INSERT ... SELECT は Jet で通る想定（未検証）
 #db demo
 sql INSERT INTO t_kaiin_kaihi (ID_Kaiin, ID_Kaihi, KaihiShiharai, KaihiTypeIkai, LastUpdate) SELECT 2, ID_Kaihi, 1, 4, Now() FROM t_kaihi WHERE ID_Kaihi IN (1020, 1022, 1023, 1025, 1026, 1027, 1028, 1029, 1030, 1031, 1032, 1033, 1034, 1035, 1036, 1037, 1038, 1039, 1042, 1043, 1046, 1047)
@@ -46,19 +46,19 @@ expect-value iKaiinFrom.SelectedValue 2
 # 予定通知書
 expect-value rdoYotei.Checked true
 key F11
-filedialog out\yotei-m2.xls
+filedialog out\yotei-m2.xlsx
 msgbox OK Excelの出力が完了しました
 wait FormOutExcelNenkanChoshu2
-expect-file out\yotei-m2.xls exists
+expect-file out\yotei-m2.xlsx exists
 
 # 徴収明細書
 set rdoJisseki checked:true
 expect-value rdoJisseki.Checked true
 key F11
-filedialog out\meisai-m2.xls
+filedialog out\meisai-m2.xlsx
 msgbox OK Excelの出力が完了しました
 wait FormOutExcelNenkanChoshu2
-expect-file out\meisai-m2.xls exists
+expect-file out\meisai-m2.xlsx exists
 
 key F12
 wait FormMain2

@@ -1,4 +1,4 @@
-# G-02c1 の出力（年間会費徴収予定通知書。xls、会員 1・4・5・7）を確かめる。期待値の根拠は G-02c1.txt の先頭。
+# G-02c1 の出力（年間会費徴収予定通知書。xlsx、会員 1・4・5・7）を確かめる。期待値の根拠は G-02c1.txt の先頭。
 # 使い方: python G-02c1.check.py <作業フォルダー>
 import datetime
 import os
@@ -41,7 +41,7 @@ def rows_with_totals(label, sh, expected, month_totals, total):
 
 # ---- 会員 1 ----
 label = "会員 1"
-book = g.load(ck, os.path.join(work, "out", "yotei-m1.xls"), label)
+book = g.load(ck, os.path.join(work, "out", "yotei-m1.xlsx"), label)
 if book is not None:
     ck.check(label + ": シートの構成", ["010001"], book.names())
     sh = book.sheets[0]
@@ -74,7 +74,7 @@ if book is not None:
 
 # ---- 会員 4（6 月入会、文書送付先が自宅）----
 label = "会員 4"
-book = g.load(ck, os.path.join(work, "out", "yotei-m4.xls"), label)
+book = g.load(ck, os.path.join(work, "out", "yotei-m4.xlsx"), label)
 if book is not None:
     ck.check(label + ": シートの構成", ["010004"], book.names())
     sh = book.sheets[0]
@@ -92,7 +92,7 @@ if book is not None:
 
 # ---- 会員 5（9 月に退会日。在籍区分は在籍のまま）----
 label = "会員 5"
-book = g.load(ck, os.path.join(work, "out", "yotei-m5.xls"), label)
+book = g.load(ck, os.path.join(work, "out", "yotei-m5.xlsx"), label)
 if book is not None:
     ck.check(label + ": シートの構成", ["010005"], book.names())
     sh = book.sheets[0]
@@ -109,7 +109,7 @@ if book is not None:
 
 # ---- 会員 7（現金）----
 label = "会員 7"
-book = g.load(ck, os.path.join(work, "out", "yotei-m7.xls"), label)
+book = g.load(ck, os.path.join(work, "out", "yotei-m7.xlsx"), label)
 if book is not None:
     ck.check(label + ": シートの構成", ["010007"], book.names())
     sh = book.sheets[0]

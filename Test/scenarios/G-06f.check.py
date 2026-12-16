@@ -4,7 +4,7 @@
 # 期待値は G-02f の市医と同じ（1 月度も会費・会員は同じ）。前月（2026 年 12 月）の引落データがあるので、前月比（G 列）は 0。
 #   6 行目「　A」 4,500 × 3 人 = 13,500、7 行目「　B」 4,500 × 4 人 = 18,000。合計 31,500、会員数 7
 #   処理日: 1 月分の初期値は 2027/02/15（月曜）
-#   out フォルダーの xls は shii-jan.xls だけ（12 月分は保存を取り消したので、できていない）
+#   out フォルダーの Excel のファイル（.xls・.xlsx）は shii-jan.xlsx だけ（12 月分は保存を取り消したので、できていない）
 import datetime
 import os
 import sys
@@ -17,7 +17,7 @@ files = sorted(x for x in os.listdir(out) if x.lower().endswith((".xls", ".xlsx"
 
 import xlsdump  # noqa: E402
 
-path = os.path.join(out, "shii-jan.xls")
+path = os.path.join(out, "shii-jan.xlsx")
 ng = 0
 SP = "　"
 
@@ -35,7 +35,7 @@ def serial(y, m, d):
     return (datetime.date(y, m, d) - datetime.date(1899, 12, 30)).days
 
 
-check("out の Excel ファイルは 1 月分の 1 つだけ（取り消した 12 月分と、0 件の 11 月分は作られていない）", ["shii-jan.xls"], files)
+check("out の Excel ファイルは 1 月分の 1 つだけ（取り消した 12 月分と、0 件の 11 月分は作られていない）", ["shii-jan.xlsx"], files)
 
 try:
     book = xlsdump.load(path)

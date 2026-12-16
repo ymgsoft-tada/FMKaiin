@@ -2,7 +2,7 @@
 #
 # ファイルの中身（年度・見出しの月、どの会員が載るか、金額と '-'）は G-06b.check.py が確かめる。
 # 仕様は CC/調査/Excel出力.md の「市民病院会費請求」（年度は 4 月始まり。Ⅰ期=4～7 月、Ⅱ期=8～11 月、Ⅲ期=12～3 月で、1～3 月は翌年）。
-#   0 件のときは AppExcelShiminByoinKaihi.writeBook が NotFoundData を返し、画面が「対象となるデータがありません。」（NotFoundDataExport。OK だけ）を出す。保存のダイアログは出ない
+#   0 件のときは AppExcelShiminByoinKaihi2.writeBook が NotFoundData を返し、画面が「対象となるデータがありません。」（NotFoundDataExport。OK だけ）を出す。保存のダイアログは出ない
 #
 # 架空データの手当て（sql）
 #   医療機関 2（会員 3・4・5 が所属）を組コード 11（市民病院）にする。会員 3・4・5 の会費の支払方法を現金にする（県医 8,650 円/月）
@@ -18,7 +18,7 @@
 #   5. 2026 年度Ⅰ期で保存のキャンセル: ファイルができず、メッセージも出ない
 # 自信がない点:
 #   ・年度の入力欄（iYear、SDateBox）に 1980/04/01 が入る想定（最小の日付の制限があれば、NG になる）
-#   ・0 件のメッセージは、保存のダイアログより前に出る想定（AppExcel.Execute は、writeBook が Success でなければ保存先を尋ねない）
+#   ・0 件のメッセージは、保存のダイアログより前に出る想定（AppExcel2.Execute は、writeBook が Success でなければ保存先を尋ねない）
 #db demo
 sql UPDATE t_iryokikan SET IRK_KumiCode = 11 WHERE ID_Iryokikan = 2
 sql UPDATE t_kaiin_kaihi SET KaihiShiharai = 9 WHERE ID_Kaiin IN (3, 4, 5)
@@ -44,30 +44,30 @@ set iYear 2026/04/01
 set iPeriod index:2
 expect-value iPeriod.SelectedValue 3
 key F11
-filedialog out\p3-2026.xls
+filedialog out\p3-2026.xlsx
 msgbox OK Excelの出力が完了しました
 wait FormOutExcelShimingyoinKaihi2
-expect-file out\p3-2026.xls exists
+expect-file out\p3-2026.xlsx exists
 
 # 3. 2027 年度Ⅰ期
 set iYear 2027/04/01
 set iPeriod index:0
 expect-value iPeriod.SelectedValue 1
 key F11
-filedialog out\p1-2027.xls
+filedialog out\p1-2027.xlsx
 msgbox OK Excelの出力が完了しました
 wait FormOutExcelShimingyoinKaihi2
-expect-file out\p1-2027.xls exists
+expect-file out\p1-2027.xlsx exists
 
 # 4. 2026 年度Ⅱ期
 set iYear 2026/04/01
 set iPeriod index:1
 expect-value iPeriod.SelectedValue 2
 key F11
-filedialog out\p2-2026.xls
+filedialog out\p2-2026.xlsx
 msgbox OK Excelの出力が完了しました
 wait FormOutExcelShimingyoinKaihi2
-expect-file out\p2-2026.xls exists
+expect-file out\p2-2026.xlsx exists
 
 # 5. 保存のキャンセル（2026 年度Ⅰ期。会員 3・5 が載る）
 set iPeriod index:0
@@ -75,7 +75,7 @@ key F11
 filedialog cancel
 sleep 1500
 wait FormOutExcelShimingyoinKaihi2
-expect-file out\cancel.xls missing
+expect-file out\cancel.xlsx missing
 
 key F12
 wait FormMain2

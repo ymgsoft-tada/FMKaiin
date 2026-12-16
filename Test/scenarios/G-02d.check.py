@@ -1,4 +1,4 @@
-# G-02d の出力（医師信用組合振込データ一覧＝総合振込。xls）を確かめる。仕様は CC/調査/Excel出力.md の「総合振込」。
+# G-02d の出力（医師信用組合振込データ一覧＝総合振込。xlsx）を確かめる。仕様は CC/調査/Excel出力.md の「総合振込」。
 # 使い方: python G-02d.check.py <作業フォルダー>
 #
 # 期待値の根拠は G-02d.txt の先頭のコメント。
@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import xlsdump  # noqa: E402
 
 work = sys.argv[1]
-path = os.path.join(work, "out", "furikomi.xls")
+path = os.path.join(work, "out", "furikomi.xlsx")
 ng = 0
 
 

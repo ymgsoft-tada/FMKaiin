@@ -9,7 +9,7 @@ namespace App
     /// </summary>
     /// <remarks>
     /// Gc 系・Yc 系のコントロール・コードは使っていない。年は <see cref="SDateBox"/>、期は <see cref="SComboBox"/>、
-    /// 医会の選択は <see cref="SRadioButton"/> を使う。出力の処理は、元の画面と同じもの（<see cref="AppExcelShiminByoinKaihi"/>）を使う。
+    /// 医会の選択は <see cref="SRadioButton"/> を使う。出力の処理は <see cref="AppExcelShiminByoinKaihi2"/>（ComponentExcel を使う版）を使う。
     /// </remarks>
     public partial class FormOutExcelShimingyoinKaihi2 : FormFrame2
     {
@@ -67,19 +67,19 @@ namespace App
             int period = Cast.Int(iPeriod.SelectedValue);
             eTypeIkai ikai = (rdoKen.Checked == true) ? eTypeIkai.Keni : eTypeIkai.Shii;
 
-            AppExcelShiminByoinKaihi xls = new AppExcelShiminByoinKaihi(year, period, ikai);
+            AppExcelShiminByoinKaihi2 xls = new AppExcelShiminByoinKaihi2(year, period, ikai);
 
             switch (xls.Execute())
             {
-                case AppExcel.eResult.Success:
+                case AppExcel2.eResult.Success:
                     AppMsgBox.Show(this, AppMsgBoxIndex.CreateExcelFile);
                     break;
-                case AppExcel.eResult.Cancel:
+                case AppExcel2.eResult.Cancel:
                     break;
-                case AppExcel.eResult.NotExistTemplate:
+                case AppExcel2.eResult.NotExistTemplate:
                     AppMsgBox.Show(this, AppMsgBoxIndex.NotExistFile);
                     break;
-                case AppExcel.eResult.NotFoundData:
+                case AppExcel2.eResult.NotFoundData:
                     AppMsgBox.Show(this, AppMsgBoxIndex.NotFoundDataExport);
                     break;
                 default:

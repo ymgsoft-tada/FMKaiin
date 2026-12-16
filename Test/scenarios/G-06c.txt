@@ -2,7 +2,7 @@
 #
 # ファイルの中身（どの月が期間中か、金額、空欄と 0）は G-06c.check.py が確かめる。
 # 仕様は CC/調査/Excel出力.md の「年間会費徴収書類」。年は暦年（1～12 月）。入会期間は入会月～退会月（両端を含む）。
-#   0 件のときは AppExcelNenkanChoshu.writeBook が NotFoundData を返し、画面が「対象となるデータがありません。」（NotFoundDataExport。OK だけ）を出す。保存のダイアログは出ない
+#   0 件のときは AppExcelNenkanChoshu2.writeBook が NotFoundData を返し、画面が「対象となるデータがありません。」（NotFoundDataExport。OK だけ）を出す。保存のダイアログは出ない
 #   予定通知書は、対象年に入会期間が無い会員（createYotei が null）。徴収明細書は、対象年の引落データが無い会員（createMeisai が 0 件）
 #
 # 架空データの手当て（sql）
@@ -65,18 +65,18 @@ wait FormOutExcelNenkanChoshu2
 # b. 徴収明細書 会員 1・2026 年（1 月だけ）
 set iYear 2026/01/01
 key F11
-filedialog out\meisai-2026.xls
+filedialog out\meisai-2026.xlsx
 msgbox OK Excelの出力が完了しました
 wait FormOutExcelNenkanChoshu2
-expect-file out\meisai-2026.xls exists
+expect-file out\meisai-2026.xlsx exists
 
 # c. 徴収明細書 会員 1・2025 年（12 月だけ）
 set iYear 2025/01/01
 key F11
-filedialog out\meisai-2025.xls
+filedialog out\meisai-2025.xlsx
 msgbox OK Excelの出力が完了しました
 wait FormOutExcelNenkanChoshu2
-expect-file out\meisai-2025.xls exists
+expect-file out\meisai-2025.xlsx exists
 
 # d. 予定通知書 会員 3・2026 年: 0 件
 set rdoYotei checked:true
@@ -91,20 +91,20 @@ wait FormOutExcelNenkanChoshu2
 # e. 予定通知書 会員 3・2027 年（1 月から）
 set iYear 2027/01/01
 key F11
-filedialog out\yotei-m3-2027.xls
+filedialog out\yotei-m3-2027.xlsx
 msgbox OK Excelの出力が完了しました
 wait FormOutExcelNenkanChoshu2
-expect-file out\yotei-m3-2027.xls exists
+expect-file out\yotei-m3-2027.xlsx exists
 
 # f. 予定通知書 会員 8・2025 年（3 月まで）
 set iKaiinFrom index:7
 expect-value iKaiinFrom.SelectedValue 8
 set iYear 2025/01/01
 key F11
-filedialog out\yotei-m8-2025.xls
+filedialog out\yotei-m8-2025.xlsx
 msgbox OK Excelの出力が完了しました
 wait FormOutExcelNenkanChoshu2
-expect-file out\yotei-m8-2025.xls exists
+expect-file out\yotei-m8-2025.xlsx exists
 
 # g. 予定通知書 会員 8・2026 年: 0 件
 set iYear 2026/01/01
@@ -119,7 +119,7 @@ key F11
 filedialog cancel
 sleep 1500
 wait FormOutExcelNenkanChoshu2
-expect-file out\cancel.xls missing
+expect-file out\cancel.xlsx missing
 
 key F12
 wait FormMain2

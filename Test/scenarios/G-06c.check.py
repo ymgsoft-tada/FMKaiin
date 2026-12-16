@@ -36,12 +36,12 @@ def meisai(fname, month, year):
     g.check_nenkan_total_row(ck, label, sh, lay, len(rows), month_list(25650, month), 25650)
 
 
-meisai("meisai-2026.xls", 1, 2026)
-meisai("meisai-2025.xls", 12, 2025)
+meisai("meisai-2026.xlsx", 1, 2026)
+meisai("meisai-2025.xlsx", 12, 2025)
 
 # e. 会員 3・2027 年。入会月の 1 月から 12 か月とも期間中
 label = "予定通知書 会員 3・2027 年"
-book = g.load(ck, os.path.join(work, "out", "yotei-m3-2027.xls"), label)
+book = g.load(ck, os.path.join(work, "out", "yotei-m3-2027.xlsx"), label)
 if book is not None:
     ck.check(label + ": シートの構成", ["010003"], book.names())
     sh = book.sheets[0]
@@ -58,7 +58,7 @@ if book is not None:
 
 # f. 会員 8・2025 年。退会日 3/31 → 1～3 月だけ期間中
 label = "予定通知書 会員 8・2025 年"
-book = g.load(ck, os.path.join(work, "out", "yotei-m8-2025.xls"), label)
+book = g.load(ck, os.path.join(work, "out", "yotei-m8-2025.xlsx"), label)
 if book is not None:
     ck.check(label + ": シートの構成", ["010008"], book.names())
     sh = book.sheets[0]

@@ -33,23 +33,23 @@ set iDateYM 2026/11/01
 wait FormOutExcelNofusho2
 show-value iDate.Value
 key F11
-filedialog out\nichii.xls
+filedialog out\nichii.xlsx
 msgbox OK 出力が完了しました
 wait FormOutExcelNofusho2
-expect-file out\nichii.xls exists
+expect-file out\nichii.xlsx exists
 
 set rdoKeni checked:true
 key F11
-filedialog out\keni.xls
+filedialog out\keni.xlsx
 msgbox OK 出力が完了しました
 wait FormOutExcelNofusho2
-expect-file out\keni.xls exists
+expect-file out\keni.xlsx exists
 
 set rdoShii checked:true
 key F11
-filedialog out\shii.xls
+filedialog out\shii.xlsx
 msgbox OK 出力が完了しました
 wait FormOutExcelNofusho2
-expect-file out\shii.xls exists
+expect-file out\shii.xlsx exists
 key F12
 wait FormMain2

@@ -12,7 +12,7 @@ namespace App
 	/// 会員の会費（t_kaiin_kaihi）を作り直す。Excelにある会員の会費はExcelの内容に入れ替え、Excelにない会員は変更しない。
 	/// 会員が登録済みであること（先に会員を移行していること）が前提。
 	/// </summary>
-	public class AppExcelImportSankaIkai : AppExcelImport
+	public class AppExcelImportSankaIkai : AppExcelImport2
 	{
 		#region *** 見出し名 ***
 		//¶ 2026/12/02 CC 半角カナ・全角数字は元ファイルの表記のまま。

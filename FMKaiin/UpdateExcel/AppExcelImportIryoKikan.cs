@@ -10,7 +10,7 @@ namespace App
 	/// 医療機関マスターのExcel取込
 	/// 医療機関コードをキーに、あれば上書き・なければ追加する。Excelにない医療機関は変更しない。
 	/// </summary>
-	public class AppExcelImportIryoKikan : AppExcelImport
+	public class AppExcelImportIryoKikan : AppExcelImport2
 	{
 		// Excelの見出し名（半角カナ・全角数字は元ファイルの表記のまま）
 		const string COL_Code = "医療機関ｺｰﾄﾞ";

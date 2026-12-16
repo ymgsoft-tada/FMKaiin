@@ -12,7 +12,7 @@ namespace App
 	/// 会費コードをキーに、あれば上書き・なければ追加する。Excelにない会費は変更しない。
 	/// 会費区分（医師会会費／医会等会費）は、表の上に書かれた会費区分コードから判定する。
 	/// </summary>
-	public class AppExcelImportKaihi : AppExcelImport
+	public class AppExcelImportKaihi : AppExcelImport2
 	{
 		// Excelの見出し名（半角カナ・全角数字は元ファイルの表記のまま）
 		const string COL_Code = "会費ｺｰﾄﾞ";

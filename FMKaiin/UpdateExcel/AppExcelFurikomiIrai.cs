@@ -12,7 +12,8 @@ namespace App
 	/// [作成者 CC]
 	/// 会費振込依頼書（医師信用組合）のExcel出力
 	/// 引落データを会費属性ごと・月ごとに集計し、その年の1月から指定した月までを1つのファイルに出力する。
-	/// 送金通知のプルダウン（入力規則）を残すため、C1Excelを使わずにxlsxを直接書き換える。
+	/// 送金通知のプルダウン（入力規則）を残すため、C1Excelを使わずにxlsxを直接書き換える形で作った（AppXlsx）。
+	/// ほかのExcel出力のようにComponentExcelへ替えていない理由は、AppXlsxのコメントにある。
 	/// </summary>
 	public class AppExcelFurikomiIrai
 	{
@@ -127,13 +128,13 @@ namespace App
 		/// <summary>
 		/// Excelファイルを出力します。
 		/// </summary>
-		public AppExcel.eResult Execute()
+		public AppExcel2.eResult Execute()
 		{
 			string template = $"{AppConst.ExcelFolder}{TemplateFile}";
 
 			if (File.Exists(template) == false)
 			{
-				return AppExcel.eResult.NotExistTemplate;
+				return AppExcel2.eResult.NotExistTemplate;
 			}
 
 			string temp = null;
@@ -145,13 +146,13 @@ namespace App
 				//¶ 2026/11/16 CC 指定した月の引落データがなければ出力しない
 				if (months[months.Count - 1].HasData == false)
 				{
-					return AppExcel.eResult.NotFoundData;
+					return AppExcel2.eResult.NotFoundData;
 				}
 
 				string path = showSaveFilePath();
 				if (path == null)
 				{
-					return AppExcel.eResult.Cancel;
+					return AppExcel2.eResult.Cancel;
 				}
 
 				//¶ 2026/11/16 CC 書き込みの途中で失敗しても保存先に壊れたファイルを残さないように、一時ファイルで作ってからコピーする
@@ -175,12 +176,12 @@ namespace App
 				{
 					//¶ 2026/11/16 CC 保存先のファイルがExcelで開かれている場合など
 					ErrLog.WriteException(ex);
-					return AppExcel.eResult.CannotFileSave;
+					return AppExcel2.eResult.CannotFileSave;
 				}
 				catch (UnauthorizedAccessException ex)
 				{
 					ErrLog.WriteException(ex);
-					return AppExcel.eResult.CannotFileSave;
+					return AppExcel2.eResult.CannotFileSave;
 				}
 
 				FilePath = path;
@@ -189,12 +190,12 @@ namespace App
 				Properties.Settings.Default.ExcelFurikomiIraiSavePath = path;
 				Properties.Settings.Default.Save();
 
-				return AppExcel.eResult.Success;
+				return AppExcel2.eResult.Success;
 			}
 			catch (Exception ex)
 			{
 				ErrLog.WriteException(ex);
-				return AppExcel.eResult.Error;
+				return AppExcel2.eResult.Error;
 			}
 			finally
 			{
@@ -387,12 +388,12 @@ namespace App
 		{
 			//¶ 2026/11/16 CC 総合振込の手数料の合計と合うように、指定した月に振込のある行だけに入れる
 			//¶ 2026/11/16 CC 医師信用組合への振込は手数料なし。金額は総合振込の定数を使う
-			if (cost == 0 || bankCode == 0 || bankCode == AppExcelFurikomi.BankCodeIshishin)
+			if (cost == 0 || bankCode == 0 || bankCode == AppExcelFurikomi2.BankCodeIshishin)
 			{
 				return 0;
 			}
 
-			return AppExcelFurikomi.FeeOtherBank;
+			return AppExcelFurikomi2.FeeOtherBank;
 		}
 
 		/// <summary>

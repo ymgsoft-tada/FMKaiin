@@ -28,7 +28,7 @@ for i in INDEXES:
             continue
         exp_kihon, exp_ikai = kihon[n], ikai[n]
         n += 1
-        book = g.load(ck, os.path.join(work, "out", "a%d-%s.xls" % (i, key)), label)
+        book = g.load(ck, os.path.join(work, "out", "a%d-%s.xlsx" % (i, key)), label)
         if book is None:
             continue
         sh = book.sheets[0]

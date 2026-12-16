@@ -12,7 +12,7 @@ namespace App
 	/// 会員本体のほか、医師会会費（日医・県医・市医の3レコード）・担当診療科・所属学会・異動情報を登録する。
 	/// 参加医会（医会等会費）はExcelにないため取り込まない（別のExcelから取り込む予定）。
 	/// </summary>
-	public class AppExcelImportKaiin : AppExcelImport
+	public class AppExcelImportKaiin : AppExcelImport2
 	{
 		#region *** Excelの見出し名 ***
 		// 半角カナ・全角数字は元ファイルの表記のまま。

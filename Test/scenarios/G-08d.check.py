@@ -11,7 +11,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import xlsdump  # noqa: E402
 
 work = sys.argv[1]
-path = os.path.join(work, "out", "furikomi.xls")
+path = os.path.join(work, "out", "furikomi.xlsx")
 ng = 0
 ISHISHIN = "医師信用組合"
 

@@ -11,7 +11,7 @@
 | 5 | 振込依頼書 | `FormOutExcelFurikomiIrai2` | `btnXlsFurikomiIrai` |
 | 6 | 会費納付書（市医・県医・日医） | `FormOutExcelNofusho2` | `btnXlsNofusho` |
 
-保存先は OS 標準のダイアログで選ぶ。シナリオでは `filedialog` 命令で答える。できたファイルは `<ID>.check.py` が `xlsdump.py` で読んで判定する（`Test/xls-dump.ps1` が Excel の COM で読み取り専用で開き、計算し直したセルの値・数式・印刷範囲・入力規則・非表示の行と列を JSON に書き出す。この処理で起動した Excel だけを終わらせる）。`.xls`（振込依頼書以外）も `.xlsx`（振込依頼書）も読める。シナリオの ID の末尾の英字は書類の番号（a = 1 … f = 6）。
+保存先は OS 標準のダイアログで選ぶ。シナリオでは `filedialog` 命令で答える。できたファイルは `<ID>.check.py` が `xlsdump.py` で読んで判定する（`Test/xls-dump.ps1` が Excel の COM で読み取り専用で開き、計算し直したセルの値・数式・印刷範囲・入力規則・非表示の行と列を JSON に書き出す。この処理で起動した Excel だけを終わらせる）。出力するファイルは、すべて `.xlsx`（2026/12/16 から。それまでは、振込依頼書のほかは `.xls`）。`xls-dump.ps1` は `.xls` も `.xlsx` も読める。シナリオの ID の末尾の英字は書類の番号（a = 1 … f = 6）。
 
 | ID | 内容 | DB | 方法 | 状態 | 備考 |
 |---|---|---|---|---|---|

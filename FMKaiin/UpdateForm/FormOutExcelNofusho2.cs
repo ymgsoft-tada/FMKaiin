@@ -8,7 +8,7 @@ namespace App
     /// </summary>
     /// <remarks>
     /// Gc 系・Yc 系のコントロール・コードは使っていない。日付は <see cref="SDateBox"/>、医師会の選択は <see cref="SRadioButton"/> を使う。
-    /// 出力の処理は、元の画面と同じもの（<see cref="AppExcelNofusho"/>）を使う。
+    /// 出力の処理は <see cref="AppExcelNofusho2"/>（ComponentExcel を使う版）を使う。
     /// </remarks>
     public partial class FormOutExcelNofusho2 : FormFrame2
     {
@@ -111,19 +111,19 @@ namespace App
                 ikai = eTypeIkai.Keni;
             }
 
-            AppExcelNofusho xls = new AppExcelNofusho(ym, iDate.Value.Value, ikai);
+            AppExcelNofusho2 xls = new AppExcelNofusho2(ym, iDate.Value.Value, ikai);
 
             switch (xls.Execute())
             {
-                case AppExcel.eResult.Success:
+                case AppExcel2.eResult.Success:
                     AppMsgBox.Show(this, AppMsgBoxIndex.CreateExcelFile);
                     break;
-                case AppExcel.eResult.Cancel:
+                case AppExcel2.eResult.Cancel:
                     break;
-                case AppExcel.eResult.NotExistTemplate:
+                case AppExcel2.eResult.NotExistTemplate:
                     AppMsgBox.Show(this, AppMsgBoxIndex.NotExistFile);
                     break;
-                case AppExcel.eResult.NotFoundData:
+                case AppExcel2.eResult.NotFoundData:
                     AppMsgBox.Show(this, AppMsgBoxIndex.NotFoundDataExport);
                     break;
                 default:

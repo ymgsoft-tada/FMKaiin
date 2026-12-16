@@ -1,7 +1,7 @@
-# G-02a 各種医会等申請書（会費申請書類。xls）: 会員 1（10001 見本　太郎）で、書類タイプ 5 種類すべてを出力する
+# G-02a 各種医会等申請書（会費申請書類。xlsx）: 会員 1（10001 見本　太郎）で、書類タイプ 5 種類すべてを出力する
 #
 # ファイルの中身（開けること、宛名、基本会費の金額、○の付く行、組グループ会費の名称と月額、印刷範囲）は G-02a.check.py が確かめる。
-# 仕様は CC/調査/Excel出力.md の「会費申請書類」（2026/12/04 の変更の節を含む）。コードは FMKaiin/AppExcelKaihiShinsei.cs。
+# 仕様は CC/調査/Excel出力.md の「会費申請書類」（2026/12/04 の変更の節を含む）。コードは FMKaiin/UpdateExcel/AppExcelKaihiShinsei2.cs。
 #
 # 期待値の根拠
 #   会員 1 の会費（#db demo）: 日医A①（12000）、県医A①A（21000）、市医A（31001）、内科医会（40400。会費属性 7）
@@ -34,46 +34,46 @@ capture g02a-form
 
 # nyukai
 key F11
-filedialog out\nyukai.xls
+filedialog out\nyukai.xlsx
 msgbox OK Excelの出力が完了しました
 wait FormOutExcelKaihiShinsei2
-expect-file out\nyukai.xls exists
+expect-file out\nyukai.xlsx exists
 
 # kenshui
 set rdoNyukaiKenshui checked:true
 expect-value rdoNyukaiKenshui.Checked true
 key F11
-filedialog out\kenshui.xls
+filedialog out\kenshui.xlsx
 msgbox OK Excelの出力が完了しました
 wait FormOutExcelKaihiShinsei2
-expect-file out\kenshui.xls exists
+expect-file out\kenshui.xlsx exists
 
 # henko
 set rdoHenko checked:true
 expect-value rdoHenko.Checked true
 key F11
-filedialog out\henko.xls
+filedialog out\henko.xlsx
 msgbox OK Excelの出力が完了しました
 wait FormOutExcelKaihiShinsei2
-expect-file out\henko.xls exists
+expect-file out\henko.xlsx exists
 
 # korei
 set rdoHenkoKorei checked:true
 expect-value rdoHenkoKorei.Checked true
 key F11
-filedialog out\korei.xls
+filedialog out\korei.xlsx
 msgbox OK Excelの出力が完了しました
 wait FormOutExcelKaihiShinsei2
-expect-file out\korei.xls exists
+expect-file out\korei.xlsx exists
 
 # henko4joc
 set rdoHenko4joC checked:true
 expect-value rdoHenko4joC.Checked true
 key F11
-filedialog out\henko4joc.xls
+filedialog out\henko4joc.xlsx
 msgbox OK Excelの出力が完了しました
 wait FormOutExcelKaihiShinsei2
-expect-file out\henko4joc.xls exists
+expect-file out\henko4joc.xlsx exists
 
 key F12
 wait FormMain2

@@ -1,7 +1,7 @@
 # G-08b 市民病院会費請求（開発用 DB のコピー）: 全会員を市民病院の所属にして、2026 年度Ⅰ期の県医と、2026 年度Ⅲ期の市医を出力する（全件・行の追加・年またぎの期）
 #
 # 実データなので、期待値は決め打ちにしない。会員の行数と月ごとの金額は SQL の集計（driver.log の show-sql）と比べる（G-08b.check.py。氏名などは出力しない）。
-# 仕様は CC/調査/Excel出力.md の「市民病院会費請求」。コードは FMKaiin/AppExcelShiminByoinKaihi.cs。
+# 仕様は CC/調査/Excel出力.md の「市民病院会費請求」。コードは FMKaiin/UpdateExcel/AppExcelShiminByoinKaihi2.cs。
 #
 # 開発用 DB には、組コード 11（市民病院）の医療機関が無い（Excel出力.md の「未検証」）。そのままでは 0 件になるので、コピーの DB で、医療機関すべてを組コード 11 にする（sql）。
 #   → 在籍期間のある全会員が載り、テンプレートの明細 1 行を、会員の数だけ複製して挿入する（行あふれ・合計行の位置・数式の書き直し・印刷範囲の広がりを確かめる）
@@ -36,10 +36,10 @@ show-sql SELECT SUM(v) FROM (SELECT SUM(h.Kaihi_GetsugakuCost5) AS v FROM ((t_ka
 show-sql SELECT SUM(v) FROM (SELECT SUM(h.Kaihi_GetsugakuCost6) AS v FROM ((t_kaiin AS m INNER JOIN t_iryokikan AS i ON m.ID_Iryokikan = i.ID_Iryokikan) INNER JOIN t_kaiin_kaihi AS k ON m.ID_Kaiin = k.ID_Kaiin) INNER JOIN t_kaihi AS h ON k.ID_Kaihi = h.ID_Kaihi WHERE i.IRK_KumiCode = (SELECT ID_KumiCode FROM t_kumicd WHERE CD_KumiCode = 11) AND (m.Kaiin_TypeZaiseki <> 3 OR m.Kaiin_DateTaikai IS NOT NULL) AND (m.Kaiin_DateNyukai IS NULL OR m.Kaiin_DateNyukai <= #2026/06/30#) AND (m.Kaiin_DateTaikai IS NULL OR m.Kaiin_DateTaikai >= #2026/06/01#) AND k.KaihiTypeIkai = 2 AND k.KaihiShiharai = 9 UNION ALL SELECT SUM(ch.KCS_Cost) AS v FROM ((t_kaiin AS m INNER JOIN t_iryokikan AS i ON m.ID_Iryokikan = i.ID_Iryokikan) INNER JOIN t_kaiin_chosei AS ch ON m.ID_Kaiin = ch.ID_Kaiin) INNER JOIN t_kaiin_kaihi AS k ON ch.ID_Kaiin = k.ID_Kaiin AND ch.ID_Kaihi = k.ID_Kaihi WHERE i.IRK_KumiCode = (SELECT ID_KumiCode FROM t_kumicd WHERE CD_KumiCode = 11) AND (m.Kaiin_TypeZaiseki <> 3 OR m.Kaiin_DateTaikai IS NOT NULL) AND (m.Kaiin_DateNyukai IS NULL OR m.Kaiin_DateNyukai <= #2026/06/30#) AND (m.Kaiin_DateTaikai IS NULL OR m.Kaiin_DateTaikai >= #2026/06/01#) AND ch.KCS_DateYM = #2026/06/01# AND ch.KCS_Shiharai = 9 AND k.KaihiTypeIkai = 2)
 show-sql SELECT SUM(v) FROM (SELECT SUM(h.Kaihi_GetsugakuCost7) AS v FROM ((t_kaiin AS m INNER JOIN t_iryokikan AS i ON m.ID_Iryokikan = i.ID_Iryokikan) INNER JOIN t_kaiin_kaihi AS k ON m.ID_Kaiin = k.ID_Kaiin) INNER JOIN t_kaihi AS h ON k.ID_Kaihi = h.ID_Kaihi WHERE i.IRK_KumiCode = (SELECT ID_KumiCode FROM t_kumicd WHERE CD_KumiCode = 11) AND (m.Kaiin_TypeZaiseki <> 3 OR m.Kaiin_DateTaikai IS NOT NULL) AND (m.Kaiin_DateNyukai IS NULL OR m.Kaiin_DateNyukai <= #2026/07/31#) AND (m.Kaiin_DateTaikai IS NULL OR m.Kaiin_DateTaikai >= #2026/07/01#) AND k.KaihiTypeIkai = 2 AND k.KaihiShiharai = 9 UNION ALL SELECT SUM(ch.KCS_Cost) AS v FROM ((t_kaiin AS m INNER JOIN t_iryokikan AS i ON m.ID_Iryokikan = i.ID_Iryokikan) INNER JOIN t_kaiin_chosei AS ch ON m.ID_Kaiin = ch.ID_Kaiin) INNER JOIN t_kaiin_kaihi AS k ON ch.ID_Kaiin = k.ID_Kaiin AND ch.ID_Kaihi = k.ID_Kaihi WHERE i.IRK_KumiCode = (SELECT ID_KumiCode FROM t_kumicd WHERE CD_KumiCode = 11) AND (m.Kaiin_TypeZaiseki <> 3 OR m.Kaiin_DateTaikai IS NOT NULL) AND (m.Kaiin_DateNyukai IS NULL OR m.Kaiin_DateNyukai <= #2026/07/31#) AND (m.Kaiin_DateTaikai IS NULL OR m.Kaiin_DateTaikai >= #2026/07/01#) AND ch.KCS_DateYM = #2026/07/01# AND ch.KCS_Shiharai = 9 AND k.KaihiTypeIkai = 2)
 key F11
-filedialog out\b-keni.xls
+filedialog out\b-keni.xlsx
 msgbox OK Excelの出力が完了しました
 wait FormOutExcelShimingyoinKaihi2
-expect-file out\b-keni.xls exists
+expect-file out\b-keni.xlsx exists
 
 # 市医・2026 年度Ⅲ期
 set iYear 2026/04/01
@@ -53,10 +53,10 @@ show-sql SELECT SUM(v) FROM (SELECT SUM(h.Kaihi_GetsugakuCost1) AS v FROM ((t_ka
 show-sql SELECT SUM(v) FROM (SELECT SUM(h.Kaihi_GetsugakuCost2) AS v FROM ((t_kaiin AS m INNER JOIN t_iryokikan AS i ON m.ID_Iryokikan = i.ID_Iryokikan) INNER JOIN t_kaiin_kaihi AS k ON m.ID_Kaiin = k.ID_Kaiin) INNER JOIN t_kaihi AS h ON k.ID_Kaihi = h.ID_Kaihi WHERE i.IRK_KumiCode = (SELECT ID_KumiCode FROM t_kumicd WHERE CD_KumiCode = 11) AND (m.Kaiin_TypeZaiseki <> 3 OR m.Kaiin_DateTaikai IS NOT NULL) AND (m.Kaiin_DateNyukai IS NULL OR m.Kaiin_DateNyukai <= #2027/02/28#) AND (m.Kaiin_DateTaikai IS NULL OR m.Kaiin_DateTaikai >= #2027/02/01#) AND k.KaihiTypeIkai = 3 AND k.KaihiShiharai = 9 UNION ALL SELECT SUM(ch.KCS_Cost) AS v FROM ((t_kaiin AS m INNER JOIN t_iryokikan AS i ON m.ID_Iryokikan = i.ID_Iryokikan) INNER JOIN t_kaiin_chosei AS ch ON m.ID_Kaiin = ch.ID_Kaiin) INNER JOIN t_kaiin_kaihi AS k ON ch.ID_Kaiin = k.ID_Kaiin AND ch.ID_Kaihi = k.ID_Kaihi WHERE i.IRK_KumiCode = (SELECT ID_KumiCode FROM t_kumicd WHERE CD_KumiCode = 11) AND (m.Kaiin_TypeZaiseki <> 3 OR m.Kaiin_DateTaikai IS NOT NULL) AND (m.Kaiin_DateNyukai IS NULL OR m.Kaiin_DateNyukai <= #2027/02/28#) AND (m.Kaiin_DateTaikai IS NULL OR m.Kaiin_DateTaikai >= #2027/02/01#) AND ch.KCS_DateYM = #2027/02/01# AND ch.KCS_Shiharai = 9 AND k.KaihiTypeIkai = 3)
 show-sql SELECT SUM(v) FROM (SELECT SUM(h.Kaihi_GetsugakuCost3) AS v FROM ((t_kaiin AS m INNER JOIN t_iryokikan AS i ON m.ID_Iryokikan = i.ID_Iryokikan) INNER JOIN t_kaiin_kaihi AS k ON m.ID_Kaiin = k.ID_Kaiin) INNER JOIN t_kaihi AS h ON k.ID_Kaihi = h.ID_Kaihi WHERE i.IRK_KumiCode = (SELECT ID_KumiCode FROM t_kumicd WHERE CD_KumiCode = 11) AND (m.Kaiin_TypeZaiseki <> 3 OR m.Kaiin_DateTaikai IS NOT NULL) AND (m.Kaiin_DateNyukai IS NULL OR m.Kaiin_DateNyukai <= #2027/03/31#) AND (m.Kaiin_DateTaikai IS NULL OR m.Kaiin_DateTaikai >= #2027/03/01#) AND k.KaihiTypeIkai = 3 AND k.KaihiShiharai = 9 UNION ALL SELECT SUM(ch.KCS_Cost) AS v FROM ((t_kaiin AS m INNER JOIN t_iryokikan AS i ON m.ID_Iryokikan = i.ID_Iryokikan) INNER JOIN t_kaiin_chosei AS ch ON m.ID_Kaiin = ch.ID_Kaiin) INNER JOIN t_kaiin_kaihi AS k ON ch.ID_Kaiin = k.ID_Kaiin AND ch.ID_Kaihi = k.ID_Kaihi WHERE i.IRK_KumiCode = (SELECT ID_KumiCode FROM t_kumicd WHERE CD_KumiCode = 11) AND (m.Kaiin_TypeZaiseki <> 3 OR m.Kaiin_DateTaikai IS NOT NULL) AND (m.Kaiin_DateNyukai IS NULL OR m.Kaiin_DateNyukai <= #2027/03/31#) AND (m.Kaiin_DateTaikai IS NULL OR m.Kaiin_DateTaikai >= #2027/03/01#) AND ch.KCS_DateYM = #2027/03/01# AND ch.KCS_Shiharai = 9 AND k.KaihiTypeIkai = 3)
 key F11
-filedialog out\b-shii.xls
+filedialog out\b-shii.xlsx
 msgbox OK Excelの出力が完了しました
 wait FormOutExcelShimingyoinKaihi2
-expect-file out\b-shii.xls exists
+expect-file out\b-shii.xlsx exists
 
 key F12
 wait FormMain2

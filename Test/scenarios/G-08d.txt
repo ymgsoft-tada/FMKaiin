@@ -30,9 +30,9 @@ set iDateYM 2026/11/01
 wait FormOutExcelFurikomi2
 show-value iDate.Value
 key F11
-filedialog out\furikomi.xls
+filedialog out\furikomi.xlsx
 msgbox OK 出力が完了しました
 wait FormOutExcelFurikomi2
-expect-file out\furikomi.xls exists
+expect-file out\furikomi.xlsx exists
 key F12
 wait FormMain2

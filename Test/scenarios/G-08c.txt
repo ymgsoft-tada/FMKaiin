@@ -1,7 +1,7 @@
 # G-08c 年間会費徴収書類（開発用 DB のコピー）: 会員 2 人で、予定通知書と徴収明細書を出力する（行あふれ・金額の集計）
 #
 # 実データなので、期待値は決め打ちにしない。行数・月ごとの金額・合計は SQL の集計（driver.log の show-sql）と比べる（G-08c.check.py。氏名・住所などは出力しない）。
-# 仕様は CC/調査/Excel出力.md の「年間会費徴収書類」。コードは FMKaiin/AppExcelNenkanChoshu.cs。
+# 仕様は CC/調査/Excel出力.md の「年間会費徴収書類」。コードは FMKaiin/UpdateExcel/AppExcelNenkanChoshu2.cs。
 #
 # 対象の会員: 会員コードの昇順の 1 番目（会員 A）と 8 番目（会員 B）。1 人ずつしか出力できない画面なので、2 人を代表にする
 # 開発用 DB のコピーに加える手当て（sql。コピーなので実 DB は変わらない）
@@ -77,19 +77,19 @@ show-sql SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE ID_Kaiin = (SELECT TOP 1 
 set rdoYotei checked:true
 expect-value rdoYotei.Checked true
 key F11
-filedialog out\c-yotei-A.xls
+filedialog out\c-yotei-A.xlsx
 msgbox OK Excelの出力が完了しました
 wait FormOutExcelNenkanChoshu2
-expect-file out\c-yotei-A.xls exists
+expect-file out\c-yotei-A.xlsx exists
 
 # 徴収明細書
 set rdoJisseki checked:true
 expect-value rdoJisseki.Checked true
 key F11
-filedialog out\c-meisai-A.xls
+filedialog out\c-meisai-A.xlsx
 msgbox OK Excelの出力が完了しました
 wait FormOutExcelNenkanChoshu2
-expect-file out\c-meisai-A.xls exists
+expect-file out\c-meisai-A.xlsx exists
 
 # ======== 会員 B（会員コード昇順の 8 番目）========
 set iKaiinFrom index:7
@@ -121,19 +121,19 @@ show-sql SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE ID_Kaiin = (SELECT TOP 1 
 set rdoYotei checked:true
 expect-value rdoYotei.Checked true
 key F11
-filedialog out\c-yotei-B.xls
+filedialog out\c-yotei-B.xlsx
 msgbox OK Excelの出力が完了しました
 wait FormOutExcelNenkanChoshu2
-expect-file out\c-yotei-B.xls exists
+expect-file out\c-yotei-B.xlsx exists
 
 # 徴収明細書
 set rdoJisseki checked:true
 expect-value rdoJisseki.Checked true
 key F11
-filedialog out\c-meisai-B.xls
+filedialog out\c-meisai-B.xlsx
 msgbox OK Excelの出力が完了しました
 wait FormOutExcelNenkanChoshu2
-expect-file out\c-meisai-B.xls exists
+expect-file out\c-meisai-B.xlsx exists
 
 key F12
 wait FormMain2
