@@ -6,7 +6,7 @@ login 0 adm
 wait FormMain2
 show-sql SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01#
 
-# ---- 会費月別内訳（Kaihi.flxr / 04_KaihiUchiwakeMonth）----
+# ---- 会費月別内訳（Kaihi.rep / 04_KaihiUchiwakeMonth）----
 click navKaiin
 click btnRepKaihiUchiwakeMonth
 wait FormOutKaihiUchiwakeMonth2
@@ -24,7 +24,7 @@ wait FormOutKaihiUchiwakeMonth2
 key F12
 wait FormMain2
 
-# ---- 会員別引落明細表（Hikiotoshi.flxr / 11_HikiotoshiKaiinMeisai）----
+# ---- 会員別引落明細表（Hikiotoshi.rep / 11_HikiotoshiKaiinMeisai）----
 click navHikiotoshi
 click btnRepHikiMeisai
 wait FormOutHikiotoshiKaiinMeisai2
@@ -42,7 +42,7 @@ wait FormOutHikiotoshiKaiinMeisai2
 key F12
 wait FormMain2
 
-# ---- 引落金額確認表（Hikiotoshi.flxr / 14_HikiotoshiKakunin）----
+# ---- 引落金額確認表（Hikiotoshi.rep / 14_HikiotoshiKakunin）----
 click btnRepHikiotoshiKakunin
 wait FormOutHikiotoshiKakunin2
 set iTaishoYM 2026/12/01
@@ -59,7 +59,7 @@ wait FormOutHikiotoshiKakunin2
 key F12
 wait FormMain2
 
-# ---- 未入金者用請求書（Hikiotoshi.flxr / 15_SeikyuMinyukin）----
+# ---- 未入金者用請求書（Hikiotoshi.rep / 15_SeikyuMinyukin）----
 click btnRepSeikyuMinyukin
 wait FormOutSeikyuMinyukin2
 set iTaishoYM 2026/12/01
@@ -76,7 +76,7 @@ wait FormOutSeikyuMinyukin2
 key F12
 wait FormMain2
 
-# ---- 年間会費徴収明細書（Hikiotoshi.flxr / 16_ChoshuMeisaiYear）----
+# ---- 年間会費徴収明細書（Hikiotoshi.rep / 16_ChoshuMeisaiYear）----
 click btnRepChosyuMeisaiYear
 wait FormOutChosyuMeisaiYear2
 set iTaishoYear 2026/01/01
@@ -93,7 +93,7 @@ wait FormOutChosyuMeisaiYear2
 key F12
 wait FormMain2
 
-# ---- 所属医会別引落明細表（Hikiotoshi.flxr / 12_HikiotoshiIkaiMeisai）----
+# ---- 所属医会別引落明細表（Hikiotoshi.rep / 12_HikiotoshiIkaiMeisai）----
 click btnRepHikiIkaiMeisai
 wait FormOutHikiotoshiIkaiMeisai2
 set iTaishoYM 2026/12/01
@@ -110,7 +110,7 @@ wait FormOutHikiotoshiIkaiMeisai2
 key F12
 wait FormMain2
 
-# ---- 所属医会別引落集計表（Hikiotoshi.flxr / 13_HikiotoshiIkaiShukei）----
+# ---- 所属医会別引落集計表（Hikiotoshi.rep / 13_HikiotoshiIkaiShukei）----
 click btnRepHikiIkaiShukei
 wait FormOutHikiotoshiIkaiShukei2
 set iTaishoYM 2026/12/01
@@ -127,7 +127,7 @@ wait FormOutHikiotoshiIkaiShukei2
 key F12
 wait FormMain2
 
-# ---- 引落口座別集計表（Hikiotoshi.flxr / 17_HikiotoshiKozaShukei）----
+# ---- 引落口座別集計表（Hikiotoshi.rep / 17_HikiotoshiKozaShukei）----
 click btnRepHikiKozaShukei
 wait FormOutHikiotoshiKozaShukei2
 set iTaishoYM 2026/12/01

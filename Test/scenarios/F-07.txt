@@ -2,7 +2,7 @@
 #
 # 期待値の根拠
 #   FormOutKaiinList2.preview: rdoBank.Checked == true なら ReportKaiinList（定義名 KaiinList）、そうでなければ ReportKaiinListIkai（定義名 KaiinListIkai）
-#   どちらの帳票かは、プレビューの repInfo.Reportname で判定できる。ファイルは、どちらも KaiinJoho.flxr
+#   どちらの帳票かは、プレビューの repInfo.Reportname で判定できる。ファイルは、どちらも KaiinJoho.rep
 #   ページの形の違い（架空データ。在籍・異動の既定で会員 1～7 の 7 人）
 #     銀行名: 1 会員 1 行、15 行で改ページ（最後のページを空行で埋める）→ View.Count 15、MaxPage 1
 #     参加医会: 1 会費 1 行（会員 1・4・6・7 は 4 行、2・3・5 は 3 行 = 25 行）、68 行に埋める → View.Count 68、MaxPage 1

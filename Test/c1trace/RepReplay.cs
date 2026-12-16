@@ -119,6 +119,12 @@ internal static class RepReplay
                 if (record.FileName != null)
                 {
                     definition = Path.Combine(args[0], record.FileName);
+                    // 記録は、C1 のとき（.flxr）に取った。同じ名前の .rep があれば、それを読む
+                    string asRep = Path.ChangeExtension(definition, ".rep");
+                    if (File.Exists(asRep) == true)
+                    {
+                        definition = asRep;
+                    }
                 }
                 else if (definitions.TryGetValue(record.Name, out definition) == false)
                 {
@@ -251,8 +257,9 @@ internal static class RepReplay
     {
         Dictionary<string, string> map = new Dictionary<string, string>(StringComparer.Ordinal);
         List<string> files = new List<string>();
-        files.AddRange(Directory.GetFiles(folder, "*.flxr"));
+        // 同じ帳票が両方にあるときは、新しい帳票エンジンが読む .rep を使う（FMKaiin の .flxr は 2026-12-16 に消した。.flxr も読むのは、まだ .rep にしていない定義のフォルダーを REP_DEFS で指したときのため）
         files.AddRange(Directory.GetFiles(folder, "*.rep"));
+        files.AddRange(Directory.GetFiles(folder, "*.flxr"));
         foreach (string file in files)
         {
             XmlDocument doc = new XmlDocument();

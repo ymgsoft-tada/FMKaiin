@@ -10,7 +10,7 @@ login 0 adm
 wait FormMain2
 click navKaiin
 
-# ---- 会員情報（KaiinJoho.flxr / KaiinJoho）----
+# ---- 会員情報（KaiinJoho.rep / KaiinJoho）----
 click btnRepKaiinJoho
 wait FormOutKaiinJoho2
 key F9
@@ -26,7 +26,7 @@ wait FormOutKaiinJoho2
 key F12
 wait FormMain2
 
-# ---- 会員一覧表（銀行名）（KaiinJoho.flxr / KaiinList）----
+# ---- 会員一覧表（銀行名）（KaiinJoho.rep / KaiinList）----
 click btnRepKaiinList
 wait FormOutKaiinList2
 key F9
@@ -40,7 +40,7 @@ expect-file out\KaiinList.pdf exists
 close
 wait FormOutKaiinList2
 
-# ---- 会員一覧表（参加医会）（KaiinJoho.flxr / KaiinListIkai）----
+# ---- 会員一覧表（参加医会）（KaiinJoho.rep / KaiinListIkai）----
 set rdoIkai checked:true
 key F9
 wait FormReportPreview2
@@ -55,7 +55,7 @@ wait FormOutKaiinList2
 key F12
 wait FormMain2
 
-# ---- 医療機関情報（IryoKikan.flxr / IryoKikan）。1 件を選ぶ ----
+# ---- 医療機関情報（IryoKikan.rep / IryoKikan）。1 件を選ぶ ----
 click btnRepIryoKikanJoho
 wait FormOutIryoKikan2
 set iIryo index:0
@@ -72,7 +72,7 @@ wait FormOutIryoKikan2
 key F12
 wait FormMain2
 
-# ---- 医療機関一覧表（IryoKikan.flxr / IryoKikanList）。退会した医療機関も出す ----
+# ---- 医療機関一覧表（IryoKikan.rep / IryoKikanList）。退会した医療機関も出す ----
 click btnRepIryoKikanList
 wait FormOutIryoKikan2
 set chkTaikaiNozoku checked:false
@@ -89,7 +89,7 @@ wait FormOutIryoKikan2
 key F12
 wait FormMain2
 
-# ---- 年会費内訳書（Kaihi.flxr / 05_KaihiUchiwakeYear）----
+# ---- 年会費内訳書（Kaihi.rep / 05_KaihiUchiwakeYear）----
 click btnRepKaihiUchiwakeYear
 wait FormOutKaihiUchiwakeYear2
 set iTaishoYear 2026/01/01
@@ -106,7 +106,7 @@ wait FormOutKaihiUchiwakeYear2
 key F12
 wait FormMain2
 
-# ---- 会費種別一覧表（Kaihi.flxr / 06_KaihiList）----
+# ---- 会費種別一覧表（Kaihi.rep / 06_KaihiList）----
 click btnRepKaihiList
 wait FormOutKaihiList2
 set iFlgBankList checked:false
@@ -121,7 +121,7 @@ expect-file out\06_KaihiList.pdf exists
 close
 wait FormOutKaihiList2
 
-# ---- 会費種別一覧表（銀行有）（Kaihi.flxr / 07_KaihiListBank）----
+# ---- 会費種別一覧表（銀行有）（Kaihi.rep / 07_KaihiListBank）----
 set iFlgBankList checked:true
 key F9
 wait FormReportPreview2
@@ -136,7 +136,7 @@ wait FormOutKaihiList2
 key F12
 wait FormMain2
 
-# ---- 年間会費徴収予定通知書（Kaihi.flxr / 10_KaihiYoteiYear）----
+# ---- 年間会費徴収予定通知書（Kaihi.rep / 10_KaihiYoteiYear）----
 click btnRepKaihiYoteiYear
 wait FormOutKaihiYoteiYear2
 set iTaishoYM 2026/12/01

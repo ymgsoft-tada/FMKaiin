@@ -65,8 +65,9 @@ namespace App
 		public static readonly Paper[] Papers =
 		{
 			new Paper() { Type = ePaper.Label12,  Name = "12面（アスクル 399-8546）",       FileName = ReportProp.CRepAtenaLabelFilename, MaxLine = 6, MaxCol = 2 },
-			new Paper() { Type = ePaper.Label20A, Name = "20面 余白なし（PLUS ME-511T）", FileName = "AtenaLabel20A.flxr",              MaxLine = 5, MaxCol = 4 },
-			new Paper() { Type = ePaper.Label20B, Name = "20面（PLUS ME-508T）",          FileName = "AtenaLabel20B.flxr",              MaxLine = 5, MaxCol = 4 },
+			//¶ 2026/12/16 CC 定義ファイルの拡張子を .flxr から .rep に変えた（新しい帳票エンジンが読むファイル。.flxr は、同じ日に消した）
+			new Paper() { Type = ePaper.Label20A, Name = "20面 余白なし（PLUS ME-511T）", FileName = "AtenaLabel20A.rep",              MaxLine = 5, MaxCol = 4 },
+			new Paper() { Type = ePaper.Label20B, Name = "20面（PLUS ME-508T）",          FileName = "AtenaLabel20B.rep",              MaxLine = 5, MaxCol = 4 },
 		};
 
 		/// <summary>

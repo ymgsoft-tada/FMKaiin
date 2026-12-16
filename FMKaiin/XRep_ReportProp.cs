@@ -14,7 +14,7 @@ namespace App
 		{
 			get
 			{
-				return "AtenaLabel.flxr";
+				return "AtenaLabel.rep";
 			}
 		}
 		/// <summary>
@@ -24,7 +24,7 @@ namespace App
 		{
 			get
 			{
-				return "Hikiotoshi.flxr";
+				return "Hikiotoshi.rep";
 			}
 		}
 		/// <summary>
@@ -34,7 +34,7 @@ namespace App
 		{
 			get
 			{
-				return "IryoKikan.flxr";
+				return "IryoKikan.rep";
 			}
 		}
 		/// <summary>
@@ -44,7 +44,7 @@ namespace App
 		{
 			get
 			{
-				return "Kaihi.flxr";
+				return "Kaihi.rep";
 			}
 		}
 		/// <summary>
@@ -54,7 +54,7 @@ namespace App
 		{
 			get
 			{
-				return "KaiinJoho.flxr";
+				return "KaiinJoho.rep";
 			}
 		}
 		

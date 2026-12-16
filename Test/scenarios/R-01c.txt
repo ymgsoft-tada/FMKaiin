@@ -10,7 +10,7 @@ click btnRepAtenaLabel
 wait FormOutAtenaLabel2
 set rdoKaiin checked:true
 
-# ---- 12面（AtenaLabel.flxr）----
+# ---- 12面（AtenaLabel.rep）----
 set cmbPaper index:0
 show-value lblCount.Text
 key F9
@@ -24,7 +24,7 @@ expect-file out\AtenaLabel12.pdf exists
 close
 wait FormOutAtenaLabel2
 
-# ---- 20面 余白なし（AtenaLabel20A.flxr）----
+# ---- 20面 余白なし（AtenaLabel20A.rep）----
 set cmbPaper index:1
 key F9
 wait FormReportPreview2
@@ -37,7 +37,7 @@ expect-file out\AtenaLabel20A.pdf exists
 close
 wait FormOutAtenaLabel2
 
-# ---- 20面（AtenaLabel20B.flxr）----
+# ---- 20面（AtenaLabel20B.rep）----
 set cmbPaper index:2
 key F9
 wait FormReportPreview2
