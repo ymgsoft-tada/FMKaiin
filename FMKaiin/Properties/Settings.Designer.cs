@@ -154,5 +154,17 @@ namespace App.Properties {
                 this["KyuDataIkoPaths"] = value;
             }
         }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string ReportOffsets {
+            get {
+                return ((string)(this["ReportOffsets"]));
+            }
+            set {
+                this["ReportOffsets"] = value;
+            }
+        }
     }
 }

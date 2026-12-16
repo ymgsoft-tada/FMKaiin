@@ -91,6 +91,7 @@
     <Compile Include="AppCsvExport.cs" />
     <Compile Include="AppCsvImport.cs" />
     <Compile Include="AppConst.cs" />
+    <Compile Include="AppReportMargin.cs" />
     <Compile Include="bk\AppDate.cs" />
     <Compile Include="bk\AppDate_FMKaiin.cs" />
     <Compile Include="AppDb.cs" />

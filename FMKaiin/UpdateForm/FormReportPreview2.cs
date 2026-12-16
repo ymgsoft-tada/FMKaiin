@@ -3,7 +3,6 @@ using System.Windows.Forms;
 using ComponentForm;
 using ComponentIO;
 using ComponentPrint;
-using ComponentRegistry;
 using ComponentSUI;
 
 namespace App
@@ -41,18 +40,6 @@ namespace App
         /// </summary>
         int currentPage;
         /// <summary>
-        /// 余白設定に使用されるレジストリヘッダ
-        /// </summary>
-        string marginName;
-        /// <summary>
-        /// 横のマージン
-        /// </summary>
-        int marginLeft;
-        /// <summary>
-        /// 縦のマージン
-        /// </summary>
-        int marginTop;
-        /// <summary>
         /// 倍率の欄に、最後に表示した文字列。欄の内容がこれと違うときだけ、倍率として反映する
         /// （「ページ全体」で表示している間に、欄を通り過ぎただけで、倍率の指定に変わってしまわないようにするため）。
         /// </summary>
@@ -71,7 +58,6 @@ namespace App
             FontFallback.ReplaceMissingFamilies(this, FallbackFontFamily);
 
             currentPage = 1;
-            marginName = "blank";
             KeyPreview = true;
 
             //¶ 2026/12/14 CC 画面の大きさに合わせる設定と最大化は、ロードのとき（OnLoad）に移した
@@ -117,12 +103,8 @@ namespace App
         /// </summary>
         protected override void FormFrame_Shown(object sender, EventArgs e)
         {
-            // マージンの初期化
-            int hval = Cast.Int(RegCommon.Read(marginName + "_H"), 50);
-            int vval = Cast.Int(RegCommon.Read(marginName + "_V"), 50);
-
-            marginLeft = Math.Max(0, Math.Min(100, hval));
-            marginTop = Math.Max(0, Math.Min(100, vval));
+            //¶ 2026/12/16 CC 保存してある余白設定は、ここでは読まない。下の LoadReport の中で、帳票エンジンが当てる
+            //¶ （ComponentPrint.RepReportInfo.MarginProvider に設定した AppReportMargin.Load。Program.Main）
 
             // 倍率の一覧
             iZoomList.BeginUpdate();
@@ -363,18 +345,29 @@ namespace App
         void btnSetting_Click(object sender, EventArgs e)
         {
             //■ 余白設定画面の表示
-            FormOutBlankSetting2 form = new FormOutBlankSetting2("blank", marginLeft, marginTop);
+            //¶ 2026/12/16 CC 最初の表示は、開いている帳票が、いま実際に動いている量にする
+            //¶ （値は帳票ごとに覚えている。以前のレジストリの値で動いている間は、動く量が帳票の余白で決まる。AppReportMargin）
+            FormOutBlankSetting2 form = new FormOutBlankSetting2(
+                "blank",
+                FormOutBlankSetting2.ToScrollValue(repInfo.OffsetXMm),
+                FormOutBlankSetting2.ToScrollValue(repInfo.OffsetYMm));
             form.ShowDialog();
 
             if (form.Cancel == false)
             {
-                RegCommon.Write(marginName + "_H", form.MarginH);
-                RegCommon.Write(marginName + "_V", form.MarginV);
-                marginLeft = form.MarginH;
-                marginTop = form.MarginV;
+                //¶ 2026/12/16 CC 画面に出ているミリの値を、この帳票の値として保存して、その量だけ、ページ全体を動かす。ほかの帳票の値は変えない
+                double xMm = FormOutBlankSetting2.ToMillimeters(form.MarginH);
+                double yMm = FormOutBlankSetting2.ToMillimeters(form.MarginV);
+                bool saved = AppReportMargin.Save(repInfo, xMm, yMm);
 
-                repInfo.SetMargin(marginLeft, marginTop);
+                repInfo.SetOffset(xMm, yMm);
                 refreshPane();
+
+                if (saved == false)
+                {
+                    //¶ 2026/12/16 CC 保存できなかったことを伝える。黙っていると、次に開いたときに元へ戻った理由が分からない（理由はエラーログにある）
+                    SMsgBox.Show(this, "余白設定を保存できませんでした。\nいま開いているプレビューと印刷には反映されますが、次に開いたときは元に戻ります。", this.Text, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                }
             }
 
             form.Dispose();

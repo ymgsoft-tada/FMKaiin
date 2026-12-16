@@ -1,4 +1,4 @@
-// 起動の処理（Program.cs）の写しから、帳票のフォントを置き換える設定を外す。製品のファイルは変えない。
+// 起動の処理（Program.cs）の写しから、帳票のフォントを置き換える設定と、保存してある余白設定を当てる設定を外す。製品のファイルは変えない。
 //
 // 使い方: node make-program.js <元の Program.cs> <書き出す先>
 //
@@ -19,4 +19,13 @@ if (s.split(anchor).length !== 2) {
   process.exit(1);
 }
 s = s.replace(anchor, () => '// （テスト用のビルド）帳票のフォントは置き換えない');
+
+// 保存してある余白設定（印字の位置の調整）を当てる設定も外す。
+// 比べる相手（C1 の出力）は、印字の位置を動かさずに作ってある。この PC に保存してある値で位置が動くと、数値で比べられない。
+const marginAnchor = 'ComponentPrint.RepReportInfo.MarginProvider = AppReportMargin.Load;';
+if (s.split(marginAnchor).length !== 2) {
+  console.error('外す行が見つかりません（Program.cs の、帳票の余白設定を当てる設定が変わっています）: ' + marginAnchor);
+  process.exit(1);
+}
+s = s.replace(marginAnchor, () => '// （テスト用のビルド）保存してある余白設定は当てない');
 fs.writeFileSync(dst, s, 'utf8');

@@ -1,19 +1,17 @@
-# F-10 余白設定（一部だけ）: 余白設定の画面を開いて、「クリア」「OK」で保存し、次にプレビューを開いたときの余白に反映される。取り消しでは変わらない
-#   余白の値を 50 以外へ変える操作（スクロール バーの Value を設定する命令）が無いので、「変えた値が残る」ことは、このシナリオでは確かめられない（報告の「必要だが無い命令」）
+# F-10 余白設定: 余白設定の画面で印字の位置を動かして保存し、プレビューに反映され、次にプレビューを開いたときも同じ量だけ動くこと。値は帳票ごとで、別の帳票には当たらないこと
 #
 # 期待値の根拠
-#   保存先: FormReportPreview2.btnSetting_Click が、OK のとき RegCommon.Write("blank_H", 横)・RegCommon.Write("blank_V", 縦) で、レジストリ
-#   （HKEY_LOCAL_MACHINE\SOFTWARE\<アプリのキー>）へ書く。読むのは、プレビューを開いたとき（FormFrame_Shown）の RegCommon.Read("blank_H" / "blank_V")、
-#   既定は 50。0～100 に丸めて、フィールド marginLeft（横）・marginTop（縦）に入れる。シナリオから読めるのは、この 2 つのフィールドと、余白設定の画面のスクロール バー
-#   余白設定の画面（FormOutBlankSetting2）: 横 = hScroll（HScrollBar）、縦 = vScroll（VScrollBar）。範囲は 0～100（Maximum 109、LargeChange 10）。
-#     btnClear は両方を 50（中央 = 0.0mm）に戻す。btnOK は、スクロール バーの値を MarginH・MarginV に入れて閉じる（Cancel = false）。btnCancel は、変えずに閉じる（Cancel = true）
-#   表示 lblH・lblV は「横　0.0mm」「縦　0.0mm」（50 = 0.0mm、1 目盛り 0.254mm）
-#   OK のあと、プレビューは SetMargin して再描画する。取り消しでは、フィールドは変わらない
-#   この画面の既定の 50 → クリア → OK で、フィールドは 50 のまま。次にプレビューを開いても 50（レジストリに 50 が書かれたことの確認にはならない。値を変える命令が要る）
+#   保存先: FormReportPreview2.btnSetting_Click が、OK のとき AppReportMargin.Save で、user.config に、開いている帳票の動かす量（mm）を書く。ほかの帳票の値は変えない
+#   当てる時機: 帳票エンジンが定義を読んだとき（RepReportInfo.LoadReport が、RepReportInfo.MarginProvider に設定した AppReportMargin.Load を呼ぶ）
+#   シナリオから読めるのは、開いている帳票がいま動いている量 repInfo.OffsetXMm・repInfo.OffsetYMm（mm。右・下が正）
+#   余白設定の画面（FormOutBlankSetting2）: 横 = hScroll、縦 = vScroll。値は 0～100 で、50 が「動かさない」。値と mm の換算は ToMillimeters・ToScrollValue
+#     70 は +5.08mm（表示は「横　5.1mm」）、30 は -5.08mm（表示は「縦　-5.1mm」）。btnClear は両方を 50 に戻す
+#     開いたときの値は、開いている帳票がいま動いている量に、いちばん近い目盛り
+#   取り消しでは、動いている量は変わらない
 # 自信がない点
-#   レジストリは HKEY_LOCAL_MACHINE への書き込み。管理者の権限が無いと、RegCommon.Write が失敗して、err.log に「キーのアクセスに失敗しました」と書く（その場合は、実行結果が NG になる）
-#   最初の余白（show-value）は、この PC のレジストリに残っている値。50 とは限らないので、expect は書かない
-#   プレビューへの反映は、capture だけ（sleep 2000 は、ビューアの描画待ち）
+#   最初の量（show-value）は、この PC に残っている値で決まるので、expect は書かない
+#     （user.config にその帳票の値が無いときは、以前のレジストリの値を、以前の式で当てる。AppReportMargin.Load）
+#   user.config は、実行ファイルの場所ごとにできる。同じ作業フォルダーで前に実行していると、前の値が残っている。最後にクリアして、0 に戻す
 #db demo
 login 1 mihon
 wait FormMain2
@@ -22,8 +20,8 @@ click btnRepKaiinList
 wait FormOutKaiinList2
 key F9
 wait FormReportPreview2
-show-value marginLeft
-show-value marginTop
+show-value repInfo.OffsetXMm
+show-value repInfo.OffsetYMm
 sleep 2000
 capture f10-before
 
@@ -43,31 +41,105 @@ expect-value vScroll.Value 50
 expect-text lblH 横　0.0mm
 expect-text lblV 縦　0.0mm
 
-# 取り消し: フィールドは変わらない（開いたときの値のまま）
+# 値を変えて取り消し: 動いている量は変わらない。保存もされない（開き直すと、同じ値で開く）
+set hScroll value:70
+set vScroll value:30
+expect-text lblH 横　5.1mm
+expect-text lblV 縦　-5.1mm
 click btnCancel
 wait FormReportPreview2
-show-value marginLeft
-show-value marginTop
+show-value repInfo.OffsetXMm
+show-value repInfo.OffsetYMm
 
-# 開き直して OK: 50 / 50 になる
+# 開き直して、右へ 5.08mm・上へ 5.08mm にして OK: その量だけ動く
 click btnSetting
 wait FormOutBlankSetting2
-click btnClear
+set hScroll value:70
+set vScroll value:30
 click btnOK
 wait FormReportPreview2
-expect-value marginLeft 50
-expect-value marginTop 50
+expect-value repInfo.OffsetXMm 5.08
+expect-value repInfo.OffsetYMm -5.08
 sleep 2000
 capture f10-after
 close
 wait FormOutKaiinList2
 
-# 次にプレビューを開いたときも 50（レジストリから読み直す）
+# 次にプレビューを開いたときも、同じ量（開いた時点で当たっている）。余白設定の画面も、その値で開く
 key F9
 wait FormReportPreview2
-expect-value marginLeft 50
-expect-value marginTop 50
+expect-value repInfo.OffsetXMm 5.08
+expect-value repInfo.OffsetYMm -5.08
+click btnSetting
+wait FormOutBlankSetting2
+expect-value hScroll.Value 70
+expect-value vScroll.Value 30
+click btnCancel
+wait FormReportPreview2
 close
 wait FormOutKaiinList2
 key F12
 wait FormMain2
+
+# 別の帳票（医療機関一覧表）には、会員一覧表の値は当たらない（値は帳票ごと。最初の量は、この PC に残っている値で決まる）
+click btnRepIryoKikanList
+wait FormOutIryoKikan2
+key F9
+wait FormReportPreview2
+show-value repInfo.OffsetXMm
+show-value repInfo.OffsetYMm
+
+# こちらは、右へ 2.54mm・下へ 2.54mm にして OK
+click btnSetting
+wait FormOutBlankSetting2
+set hScroll value:60
+set vScroll value:60
+click btnOK
+wait FormReportPreview2
+expect-value repInfo.OffsetXMm 2.54
+expect-value repInfo.OffsetYMm 2.54
+close
+wait FormOutIryoKikan2
+key F12
+wait FormMain2
+
+# 会員一覧表は、自分の値のまま。クリアして OK で 0 に戻り、次に開いたときも 0
+click btnRepKaiinList
+wait FormOutKaiinList2
+key F9
+wait FormReportPreview2
+expect-value repInfo.OffsetXMm 5.08
+expect-value repInfo.OffsetYMm -5.08
+click btnSetting
+wait FormOutBlankSetting2
+click btnClear
+click btnOK
+wait FormReportPreview2
+expect-value repInfo.OffsetXMm 0
+expect-value repInfo.OffsetYMm 0
+close
+wait FormOutKaiinList2
+key F9
+wait FormReportPreview2
+expect-value repInfo.OffsetXMm 0
+expect-value repInfo.OffsetYMm 0
+close
+wait FormOutKaiinList2
+key F12
+wait FormMain2
+
+# 医療機関一覧表も、自分の値のまま。こちらもクリアして、0 に戻す
+click btnRepIryoKikanList
+wait FormOutIryoKikan2
+key F9
+wait FormReportPreview2
+expect-value repInfo.OffsetXMm 2.54
+expect-value repInfo.OffsetYMm 2.54
+click btnSetting
+wait FormOutBlankSetting2
+click btnClear
+click btnOK
+wait FormReportPreview2
+expect-value repInfo.OffsetXMm 0
+expect-value repInfo.OffsetYMm 0
+close
