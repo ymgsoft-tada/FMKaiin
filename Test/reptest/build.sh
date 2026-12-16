@@ -7,7 +7,7 @@
 # 行うこと:
 #   1. FMKaiin/UpdateForm/FormReportPreview2.cs を写し、「PDF 作成」のときに描くものの一覧も書く処理を足す（make-hook.js）
 #      FMKaiin/Program.cs も写し、帳票のフォントを BIZ UD に置き換える設定を外す（make-program.js。C1 の出力と同じフォントで比べるため）
-#   2. FMKaiin/bin/Debug を、作業フォルダーの bin へ写す（参照先の DLL が出力先に要るため）
+#   2. FMKaiin/bin/Debug を、作業フォルダーの bin へ写す（参照先の DLL と、帳票の定義 system/report/*.rep が出力先に要るため）
 #   3. FMKaiin.csproj を、この 2 つのファイルだけ 1 の写しに差し替えてビルドし、作業フォルダーの bin へ出す
 #
 # 前提:

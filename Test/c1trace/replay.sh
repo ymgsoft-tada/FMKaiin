@@ -6,11 +6,11 @@
 # C1 も FMKaiin.exe も実行しない。画面は出ない。
 #
 # 使い方（Git Bash）:
-#   sh Test/c1trace/replay.sh --baseline [<束の名前> ...] [--png <ページ>] [--pdf] [--tol <許す差 pt>] [--show <件数>]
+#   sh Test/c1trace/replay.sh --baseline [<束の名前> ...] [--png <ページ>] [--pdf] [--biz] [--tol <許す差 pt>] [--show <件数>]
 #     リポジトリに残してある記録（Test/baseline/C1/<束の名前>.zip）で比べる。名前を省くと、すべての束で比べる。
 #     例: sh Test/c1trace/replay.sh --baseline
 #         sh Test/c1trace/replay.sh --baseline R-01b --png 1
-#   sh Test/c1trace/replay.sh <名前> [--png <ページ>] [--pdf] [--tol <許す差 pt>] [--show <件数>]
+#   sh Test/c1trace/replay.sh <名前> [--png <ページ>] [--pdf] [--biz] [--tol <許す差 pt>] [--show <件数>]
 #     作業フォルダーに残っている値の記録（<作業フォルダー>/run/<名前>/dump.txt）で比べる。<名前> は、記録を取ったときに run.sh に渡した名前。
 #     値の記録は、計測用のビルド（2026-12-16 に削除した build.sh で作ったもの）で FMK_DUMP=1 を付けたときだけ取れたので、今は新しく取れない。
 #     例: sh Test/c1trace/replay.sh T1d --png 1
@@ -36,6 +36,7 @@
 # 前提:
 #   作業フォルダーは、run.sh と同じ（環境変数 C1TRACE_WORK。既定は %TEMP%/FMKaiinC1Trace）。
 #   帳票の定義は、FMKaiin/bin/Debug/system/report を読む。別の場所を使うときは、環境変数 REP_DEFS に指定する。
+#   記録にある定義ファイルの名前は、記録を取った時点の .flxr である。同じ名前の .rep があれば、.rep を読む（RepReplay.cs）。
 #   comset のソースは、このリポジトリの 2 つ上の _Library/_All/comset/comset/Print。別の場所は、環境変数 COMSET_PRINT に指定する。
 #   PDF を書く SkiaSharp の DLL は、同じく _Library/DLL/SkiaSharp。別の場所は、環境変数 COMSET_SKIA に指定する。
 #   C# コンパイラーの場所が違う場合は、環境変数 CSC に csc.exe のパスを指定する。node と unzip が要る。

@@ -9,6 +9,8 @@
 #   1. FMKaiin/bin/Debug を、作業フォルダー <作業フォルダー>/<ID> へ複製する（Data.db・backup・ログは除く）
 #   2. 検証用の Data.db を用意する。シナリオの先頭の「#db」の行で選ぶ
 #        #db demo   テンプレート DB（system/Data.mdb）に、架空データを入れる（既定。_doc/manual/tools/make-demo-db.ps1）
+#                   2026-12-16 の時点で、このスクリプトは flexrep のブランチに無い（リモートの dev のブランチにある）。
+#                   無いと架空データを入れられないので、demo のシナリオは実行できない
 #        #db copy   開発用の Data.db をコピーする（件数の多い帳票・改ページ・処理時間の確認用。実データが入っている）
 #        #db dummy  開発用の Data.db の個人の情報を、架空の値に置き換えた DB を使う（Test/dummy/Data.db。無ければ Test/make-dummy-db.ps1 で作る）
 #                   件数・金額は開発用の DB と同じで、氏名・住所などが架空。帳票の出力を残すとき（R のシナリオ）に使う

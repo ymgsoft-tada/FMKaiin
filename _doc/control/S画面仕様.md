@@ -34,7 +34,7 @@ S 系のコントロール(名前が S で始まる部品)で作り直した画�
 
 | 項目 | 内容 |
 | --- | --- |
-| 記載日 | 2026-11-26(Sコントロール仕様.md から分けた日)。同じ日に、その時点までに作った画面を反映して、番号を付け直した。2026-12-15 に、グリッドが `C1TrueDBGrid` から `SDataGrid` に替わった(2026-12-14)ことに関わる記述と、会員の一覧の退会した会員の文字の色(17.2・17.7)だけを直した(1.6 の 13、2 章、14.1、19.3)。同じ日に、画面の色相の変更(19.6)を足し、関係する 1.7・14 章・17 章を直した。あわせて、「画面の一覧」に印刷プレビューと余白の設定の画面を足し、その下の注の古い記述を直した。同じ日の後で、色の指定を 12 色の `eHueColor` に変えたことを、19.6 に反映した |
+| 記載日 | 2026-11-26(Sコントロール仕様.md から分けた日)。同じ日に、その時点までに作った画面を反映して、番号を付け直した。2026-12-15 に、グリッドが `C1TrueDBGrid` から `SDataGrid` に替わった(2026-12-14)ことに関わる記述と、会員の一覧の退会した会員の文字の色(17.2・17.7)だけを直した(1.6 の 13、2 章、14.1、19.3)。同じ日に、画面の色相の変更(19.6)を足し、関係する 1.7・14 章・17 章を直した。あわせて、「画面の一覧」に印刷プレビューと余白の設定の画面を足し、その下の注の古い記述を直した。同じ日の後で、色の指定を 12 色の `eHueColor` に変えたことを、19.6 に反映した。2026-12-16 に、Excel 出力の処理が C1Excel から ComponentExcel の版(`AppExcel～2`)に替わったことに関わる記述だけを直した(9.1・9.4・11 章・11.3)。同じ日に、帳票が C1FlexReport から comset の帳票エンジン(名前空間 `ComponentPrint`)に替わったことに関わる記述だけを直した(「画面の一覧」の表と注、10.1・10.4、12 章・12.1、19.3、20 章・20.1・20.2、22 章・22.1、23.1・23.2、24 章・24.2)。同じ日の後で、帳票のクラス名を今の名前(`Report～`)にそろえる直しの残りとして、12.1 の会費種別一覧表の「銀行情報」の注と、17.2 の印刷プレビュー(F9)の記述に、注を足した |
 | 状態 | 作成済み。S 系の画面は、`FMKaiin/UpdateForm/` の 44 画面(下の「画面の一覧」)。進行状況の画面(8 章)は、名前を変えずに、見た目を作り替えた。S 系の画面を作っていない画面も、「画面の一覧」に書いた |
 | 置き場所 | 新しい画面は `FMKaiin/UpdateForm/`。進行状況の画面(`FormBg_Progress`)だけは、名前と置き場所を変えていないので、`FMKaiin/` の直下。S 系の画面のために足した、アプリの側のコード(`AppSControlRule.cs`・`AppSTableCombo.cs`・`AppSCombo.cs`・`AppBankCodeFilter.cs`・`RowSnapshot.cs`)も、`FMKaiin/UpdateForm/` にある(2026-11-26 に、`FMKaiin/` の直下と `FormHelpers/` から移した。名前空間は `App` のまま)。S 系の部品そのものは、共通ライブラリー comset の `UI/` フォルダーにある(名前空間 `ComponentSUI`。19.5) |
 
@@ -69,11 +69,11 @@ S 系のコントロール(名前が S で始まる部品)で作り直した画�
 | `FormHikiotoshi` / `_DlgEntry` | `FormHikiotoshi2` / `_DlgEntry` | 15 章 | 一覧はメニュー(`btnHikiotoshi`)。編集は一覧から |
 | `FormMamisImport` / `_DlgConfirm` / `_DlgLog` | `FormMamisImport2` / `_DlgConfirm` / `_DlgLog` | 16 章 | `FormMamisImport2` は、メニュー(`btnMamisImport`)と、`FormKaiin2` の MAMIS取込(F7)。ほかの 2 つは `FormMamisImport2` から |
 | `FormKaiin` / `_DlgEntry` / `_DlgEntry_Idoinfo` / `_DlgChosei` / `_DlgHistory` | `FormKaiin2` / `_DlgEntry` / `_DlgEntry_Idoinfo` / `_DlgChosei` / `_DlgHistory` | 17 章 | 一覧はメニュー(`btnKaiin`)。異動情報は入力の画面から、ほかは一覧から |
-| `FormReportPreview`(帳票の印刷プレビュー) | `FormReportPreview2` | なし(comset の `doc/Print/05_出力の仕組み.md` の 8 章) | 帳票のクラス(`ReportFlex～`。18 本)。元の画面は `bk` へ移した(19.3) |
-| `FormOutBlankSetting`(帳票の余白の設定) | `FormOutBlankSetting2` | なし(comset の `doc/Print/05_出力の仕組み.md` の 9 章。色相の扱いは 19.6) | `FormReportPreview2` の「余白設定」。元の画面は `bk` へ移した |
+| `FormReportPreview`(帳票の印刷プレビュー) | `FormReportPreview2` | なし(_Library の `_All/doc/Print/05_出力の仕組み.md` の 8 章) | 帳票のクラス(`UpdateReport/` の `Report～`。18 本)。元の画面は `bk` へ移した(19.3)。【2026-12-16 に訂正】以前は、帳票のクラスを `ReportFlex～` と書いていた。`ReportFlex～` は C1 の版として `bk` に残してあり、元の画面(`FormReportPreview`)を開く |
+| `FormOutBlankSetting`(帳票の余白の設定) | `FormOutBlankSetting2` | なし(_Library の `_All/doc/Print/05_出力の仕組み.md` の 9 章。色相の扱いは 19.6) | `FormReportPreview2` の「余白設定」。元の画面は `bk` へ移した |
 | `FormBg_Progress`(「しばらくお待ちください」の画面) | 同じ名前のまま、中身を作り替えた(`FMKaiin/` の直下) | 8 章 | 20 か所あまり。名前と使い方は変えていないので、これを使うすべての箇所が、新しい見た目になる |
 
-帳票の余白の設定(`FormOutBlankSetting`)と印刷プレビュー(`FormReportPreview`)も、S 系の画面(`FormOutBlankSetting2`・`FormReportPreview2`)に替えてある(上の表。2026-11-26)。余白の設定の画面は、スクロール バーと用紙の絵だけ、S 系に当たる部品が無いので、標準のコントロールのまま。2 つの画面の仕様は、この文書には章が無く、comset の `doc/Print/05_出力の仕組み.md` の 8 章・9 章に書いてある。【2026-12-15 に訂正】以前は、ここに「S 系の画面を作っていない画面: `FormOutBlankSetting`。S 系にスクロール バーに当たる部品が無いため」と書いていた。
+帳票の余白の設定(`FormOutBlankSetting`)と印刷プレビュー(`FormReportPreview`)も、S 系の画面(`FormOutBlankSetting2`・`FormReportPreview2`)に替えてある(上の表。2026-11-26)。余白の設定の画面は、スクロール バーと用紙の絵だけ、S 系に当たる部品が無いので、標準のコントロールのまま。2 つの画面の仕様は、この文書には章が無く、_Library の `_All/doc/Print/05_出力の仕組み.md` の 8 章・9 章に書いてある。【2026-12-15 に訂正】以前は、ここに「S 系の画面を作っていない画面: `FormOutBlankSetting`。S 系にスクロール バーに当たる部品が無いため」と書いていた。【2026-12-16 に追記】`FormReportPreview2` の帳票を表示する部品は、C1 のビューアから、comset の帳票エンジン(名前空間 `ComponentPrint`)の `RepPreviewControl` に替わった。印刷は `RepReportInfo.Print()`、PDF の保存は `RepReportInfo.SavePDF(path)`(SkiaSharp で直に書く)。PDF の保存では、保存先のダイアログに「帳票の名前_yyyyMMdd」を最初から入れ、書いている間は `FormBg_Progress` を出す。`05_出力の仕組み.md` は、替える前のコードを調べたもの。替えた後のことは、_Library の `_All/doc/Print/07_試作の結果.md` の 8 章・10 章・12 章・14 章にある。
 
 FormMain2 のメニューのボタンは、どれも、開く画面か処理が割り当ててある(2026-12-15 に確かめた)。ツール バーの 4 つ(データ保存・データ復元・リモート サポート・ログアウト)は、`RegisterMenuActions` ではなく、別の所で割り当てている。【2026-12-15 に訂正】以前は、`RegisterMenuActions` のコメントにある「開く画面がまだ無いもの」として、会員情報・会員一覧表などの帳票のボタンと、会費マスターの `btnMasterKaihi` を挙げていた。帳票のボタンには 2026-12-03 に画面を足し(23 章)、`btnMasterKaihi` はメニューに無い。
 
@@ -801,7 +801,7 @@ prog.Dispose();
 | --- | --- | --- |
 | `UpdateForm/FormOutExcelNofusho2`(.cs / .Designer.cs / .resx) | `FormOutExcelNofusho` | 月分・処理日・医師会を指定して、Excel 出力(F11)・閉じる(F12) |
 
-出力の処理(`AppExcelNofusho`)と、ファンクション キーの定義(`FuncOutExcelNofusho`)は、元の画面と同じものを使う。Gc 系・Yc 系のコントロール・コードは使っていない。
+ファンクション キーの定義(`FuncOutExcelNofusho`)は、元の画面と同じものを使う。出力の処理は `AppExcelNofusho2`(`UpdateExcel/`。元の画面の `AppExcelNofusho` を、C1Excel の代わりに ComponentExcel で書き直したもの。保存するファイルは .xlsx)を使う。【2026-12-16 に訂正】以前は、出力の処理も元の画面と同じもの(`AppExcelNofusho`。保存するファイルは .xls)を使うと書いていた。`AppExcelNofusho` は `bk` へ移してある。Gc 系・Yc 系のコントロール・コードは使っていない。
 
 ### 9.2 画面の構成
 
@@ -830,7 +830,7 @@ prog.Dispose();
 
 | # | 内容 |
 | ---: | --- |
-| 1 | 実際の Excel 出力(`AppExcelNofusho.Execute`)と、その後のメッセージ。検証は、データベースにつながずに、表示・月分からの処理日の計算(土曜・日曜・平日)・キーでの月分の入力・ラジオ ボタンの切り替え・空欄のときの動きを、画面の処理をそのまま動かして行った。グループのパネルと、広げた処理日の欄(「令和 08年12月15日」が収まること)は、画像で確かめた |
+| 1 | 実際の Excel 出力(`AppExcelNofusho2.Execute`)と、その後のメッセージ。検証は、データベースにつながずに、表示・月分からの処理日の計算(土曜・日曜・平日)・キーでの月分の入力・ラジオ ボタンの切り替え・空欄のときの動きを、画面の処理をそのまま動かして行った。グループのパネルと、広げた処理日の欄(「令和 08年12月15日」が収まること)は、画像で確かめた |
 | 2 | Visual Studio のデザイナーで開いたときの表示。表示倍率 100%・150% での見た目(検証は 120%) |
 
 メニュー(FormMain2 の `btnXlsNofusho`)から、これまでの画面と並べて開く(「画面の一覧」の注)。
@@ -848,7 +848,7 @@ prog.Dispose();
 | `UpdateForm/FormOutChosyuMeisaiYear2`(.cs / .Designer.cs / .resx) | `FormOutChosyuMeisaiYear` | 対象年と、会員・在籍区分・医療機関の範囲を指定して、印刷プレビュー(F9)・閉じる(F12) |
 | `UpdateForm/AppSTableCombo.cs` | `AppTableCombo` | 会員の一覧(`SetComboBox_Kaiin`。コード・氏名・フリガナ。選択後は氏名を表示、値は会員の ID)と、医療機関の一覧(`SetComboBox_IryoKikan`。コード・名称。選択後はコードを表示、値は医療機関の ID)を足した。どちらも、元の設定と同じ列・幅・並び順 |
 
-帳票(`ReportFlexChoshuMeisaiYear`)と、ファンクション キーの定義(`FuncOutChosyuMeisaiYear`)は、元の画面と同じものを使う。Gc 系・Yc 系のコントロール・コードは使っていない。
+ファンクション キーの定義(`FuncOutChosyuMeisaiYear`)は、元の画面と同じものを使う。帳票は `ReportChoshuMeisaiYear`(`UpdateReport/`。元の画面の帳票 `ReportFlexChoshuMeisaiYear` を、C1FlexReport の代わりに comset の帳票エンジン(`ComponentPrint`)で動くように書き換えたもの)を使う。【2026-12-16 に訂正】以前は、帳票も元の画面と同じもの(`ReportFlexChoshuMeisaiYear`)を使うと書いていた。`ReportFlexChoshuMeisaiYear` は、C1 の版として `bk` に残してあり、元の画面が使う。Gc 系・Yc 系のコントロール・コードは使っていない。
 
 ### 10.2 画面の構成
 
@@ -877,7 +877,7 @@ prog.Dispose();
 
 | # | 内容 |
 | ---: | --- |
-| 1 | 実際の帳票の出力(`ReportFlexChoshuMeisaiYear`)。検証は、データベースにつながずに、アプリのデータベース管理クラスに見本の会員(5 件)・医療機関(3 件)を入れて、表示・一覧の内容・選んだときの表示と帳票へ渡す値・会員の欄での入力による絞り込み・対象年が空欄のときの動き・キーでの対象年の入力を、画面の処理をそのまま動かして行った |
+| 1 | 実際の帳票の出力(`ReportChoshuMeisaiYear`。【2026-12-16 に訂正】以前は `ReportFlexChoshuMeisaiYear` と書いていた。10.1)。検証は、データベースにつながずに、アプリのデータベース管理クラスに見本の会員(5 件)・医療機関(3 件)を入れて、表示・一覧の内容・選んだときの表示と帳票へ渡す値・会員の欄での入力による絞り込み・対象年が空欄のときの動き・キーでの対象年の入力を、画面の処理をそのまま動かして行った |
 | 2 | 会員・医療機関の件数が多いときの、一覧の表示の速さ |
 | 3 | Visual Studio のデザイナーで開いたときの表示。表示倍率 100%・150% での見た目(検証は 120%) |
 | 4 | 在籍区分のコンボで、数字のキー(「1」〜「3」)を押して区分を選べること(表示は画像で確かめた) |
@@ -888,7 +888,7 @@ prog.Dispose();
 
 ## 11. Excel 出力の 5 画面
 
-Excel へ出力する画面のうち、会費納付書(9 章)のほかの 5 つを、S 系の部品で作り直したもの(2026-11-26)。作り方は、どれも会費納付書と同じ。出力の処理(`AppExcel～`)と、ファンクション キーの定義(`FuncOutExcel～`。Excel 出力 F11・閉じる F12)は、元の画面と同じものを使う。Gc 系・Yc 系のコントロール・コードは使っていない。
+Excel へ出力する画面のうち、会費納付書(9 章)のほかの 5 つを、S 系の部品で作り直したもの(2026-11-26)。作り方は、どれも会費納付書と同じ。ファンクション キーの定義(`FuncOutExcel～`。Excel 出力 F11・閉じる F12)は、元の画面と同じものを使う。出力の処理は、振込依頼書だけ元の画面と同じもの(`AppExcelFurikomiIrai`)を使い、ほかの 4 つは `AppExcel～2`(`UpdateExcel/`。9.1 の `AppExcelNofusho2` と同じく、C1Excel の代わりに ComponentExcel で書き直したもの)を使う。保存するファイルは、5 つとも .xlsx。【2026-12-16 に訂正】以前は、5 つとも出力の処理は元の画面と同じもの(`AppExcel～`)を使うと書いていた。振込依頼書のほかの 4 つの元の処理(保存するファイルは .xls)は、`bk` へ移してある。Gc 系・Yc 系のコントロール・コードは使っていない。
 
 ### 11.1 ファイルと、画面の構成
 
@@ -922,7 +922,7 @@ Excel へ出力する画面のうち、会費納付書(9 章)のほかの 5 つ�
 
 | # | 内容 |
 | ---: | --- |
-| 1 | 実際の Excel 出力(`AppExcel～.Execute`)と、その後のメッセージ。銀行コードの読み込み(年間会費徴収書類・振込データ一覧)。検証は、データベースにつながずに、見本の会員(5 件)を入れて、表示・初期値・月分からの処理日の計算・キーでの月分の入力・ラジオ ボタンの切り替えと書類タイプの値・会員と期の選択・入力必須の欄が空のときの動きを、画面の処理をそのまま動かして行った |
+| 1 | 実際の Excel 出力(`AppExcel～2.Execute`・`AppExcelFurikomiIrai.Execute`)と、その後のメッセージ。銀行コードの読み込み(年間会費徴収書類・振込データ一覧)。検証は、データベースにつながずに、見本の会員(5 件)を入れて、表示・初期値・月分からの処理日の計算・キーでの月分の入力・ラジオ ボタンの切り替えと書類タイプの値・会員と期の選択・入力必須の欄が空のときの動きを、画面の処理をそのまま動かして行った |
 | 2 | メニューから開いたときの動き(これまでの画面と並べて開く)。`FormMain2.cs` の登録の行を書き換えて、ビルドが通ることまでを確かめた |
 | 3 | Visual Studio のデザイナーで開いたときの表示。表示倍率 100%・150% での見た目(検証は 120%) |
 
@@ -930,7 +930,7 @@ Excel へ出力する画面のうち、会費納付書(9 章)のほかの 5 つ�
 
 ## 12. 帳票の印刷条件の 7 画面
 
-帳票の印刷条件の画面のうち、年間会費徴収明細書(10 章)のほかの 7 つを、S 系の部品で作り直したもの(2026-11-26)。作り方は、どれも年間会費徴収明細書と同じ。帳票(`ReportFlex～`)と、ファンクション キーの定義(`FuncOut～`。印刷プレビュー F9・閉じる F12)は、元の画面と同じものを使い、帳票へは元の画面と同じ値を渡す。Gc 系・Yc 系のコントロール・コードは使っていない。
+帳票の印刷条件の画面のうち、年間会費徴収明細書(10 章)のほかの 7 つを、S 系の部品で作り直したもの(2026-11-26)。作り方は、どれも年間会費徴収明細書と同じ。ファンクション キーの定義(`FuncOut～`。印刷プレビュー F9・閉じる F12)は、元の画面と同じものを使う。帳票は `Report～`(`UpdateReport/`。10.1 と同じく、元の画面の帳票 `ReportFlex～` を、comset の帳票エンジンで動くように書き換えたもの)を使い、帳票へは元の画面と同じ値を渡す。【2026-12-16 に訂正】以前は、帳票も元の画面と同じもの(`ReportFlex～`)を使うと書いていた。12.1 の表の帳票の名前も、いまある画面の行は、`ReportFlex～` から `Report～` に直した(削除した `FormOutKaihiListBank2` の行と、表の下の注は、元の画面の帳票の名前のまま)。Gc 系・Yc 系のコントロール・コードは使っていない。
 
 ### 12.1 ファイルと、画面の構成
 
@@ -938,17 +938,17 @@ Excel へ出力する画面のうち、会費納付書(9 章)のほかの 5 つ�
 
 | 画面(元の画面は、末尾の 2 が無い名前) | タイトル | 項目(上から) | 帳票 | メニューのボタン | 大きさ(元の画面) |
 | --- | --- | --- | --- | --- | --- |
-| `FormOutHikiotoshiKakunin2` | 引落金額確認表 | 対象年月、会員、支払方法 | `ReportFlexHikiotoshiKakunin` | `btnRepHikiotoshiKakunin` | 580 × 274(491 × 255) |
-| `FormOutSeikyuMinyukin2` | 未入金者用請求書 | 対象年月、会員、支払方法 | `ReportFlexSeikyuMinyukin` | `btnRepSeikyuMinyukin` | 580 × 274(491 × 247) |
-| `FormOutKaihiList2` | 会費種別一覧表 | 会費区分、会費、銀行情報(チェック「出力する」) | `ReportFlexKaihiList`。銀行情報にチェックがあるときは `ReportFlexKaihiListBank` | `btnRepKaihiList` | 580 × 274(491 × 288) |
+| `FormOutHikiotoshiKakunin2` | 引落金額確認表 | 対象年月、会員、支払方法 | `ReportHikiotoshiKakunin` | `btnRepHikiotoshiKakunin` | 580 × 274(491 × 255) |
+| `FormOutSeikyuMinyukin2` | 未入金者用請求書 | 対象年月、会員、支払方法 | `ReportSeikyuMinyukin` | `btnRepSeikyuMinyukin` | 580 × 274(491 × 247) |
+| `FormOutKaihiList2` | 会費種別一覧表 | 会費区分、会費、銀行情報(チェック「出力する」) | `ReportKaihiList`。銀行情報にチェックがあるときは `ReportKaihiListBank` | `btnRepKaihiList` | 580 × 274(491 × 288) |
 | `FormOutKaihiListBank2`(2026-12-03 に削除。下の注) | 会費種別一覧表(銀行有) | 会費区分、会費 | `ReportFlexKaihiListBank` | なし(「画面の一覧」) | 580 × 243(491 × 288) |
-| `FormOutKaihiUchiwakeMonth2` | 会費月別内訳 | 対象年月、会員、在籍区分、月別会費内訳 | `ReportFlexKaihiUchiwakeMonth` | `btnRepKaihiUchiwakeMonth` | 580 × 305(491 × 300) |
-| `FormOutKaihiUchiwakeYear2` | 年会費内訳書 | 対象年、会員、在籍区分、月別会費内訳 | `ReportFlexKaihiUchiwakeYear` | `btnRepKaihiUchiwakeYear` | 580 × 305(491 × 300) |
-| `FormOutKaihiYoteiYear2` | 年間会費徴収予定通知書 | 対象年月、会員、在籍区分、医療機関 | `ReportFlexKaihiYoteiYear` | `btnRepKaihiYoteiYear` | 580 × 305(491 × 303) |
+| `FormOutKaihiUchiwakeMonth2` | 会費月別内訳 | 対象年月、会員、在籍区分、月別会費内訳 | `ReportKaihiUchiwakeMonth` | `btnRepKaihiUchiwakeMonth` | 580 × 305(491 × 300) |
+| `FormOutKaihiUchiwakeYear2` | 年会費内訳書 | 対象年、会員、在籍区分、月別会費内訳 | `ReportKaihiUchiwakeYear` | `btnRepKaihiUchiwakeYear` | 580 × 305(491 × 300) |
+| `FormOutKaihiYoteiYear2` | 年間会費徴収予定通知書 | 対象年月、会員、在籍区分、医療機関 | `ReportKaihiYoteiYear` | `btnRepKaihiYoteiYear` | 580 × 305(491 × 303) |
 
 メニューの登録は、どれも `needsBankCode: true`(元の登録と同じ)。
 
-会費種別一覧表の「銀行情報」(2026-12-03): 元の画面 `FormOutKaihiList` に、チェック「銀行情報出力有」(`iFlgBankList`)が足されて、チェックがあるときは、銀行有の帳票(`ReportFlexKaihiListBank`)を出すようになった(銀行有の条件の画面 `FormOutKaihiListBank` は、削除された)。`FormOutKaihiList2` も同じにした。会費の行の下に、項目名「銀行情報」(`lblBankList`)と、チェック「出力する」(`iFlgBankList`。`SCheckBox`)を置き、フォームの高さを 31 広げた(243 → 274)。帳票へ渡す値は、どちらの帳票も同じ。`FormOutKaihiListBank2` は、削除した。この章の「7 画面」は、いまは 6 画面。
+会費種別一覧表の「銀行情報」(2026-12-03): 元の画面 `FormOutKaihiList` に、チェック「銀行情報出力有」(`iFlgBankList`)が足されて、チェックがあるときは、銀行有の帳票(`ReportFlexKaihiListBank`)を出すようになった(銀行有の条件の画面 `FormOutKaihiListBank` は、削除された)。`FormOutKaihiList2` も同じにした(`FormOutKaihiList2` が出す銀行有の帳票は、いまは `ReportKaihiListBank`。上の表)。会費の行の下に、項目名「銀行情報」(`lblBankList`)と、チェック「出力する」(`iFlgBankList`。`SCheckBox`)を置き、フォームの高さを 31 広げた(243 → 274)。帳票へ渡す値は、どちらの帳票も同じ。`FormOutKaihiListBank2` は、削除した。この章の「7 画面」は、いまは 6 画面。
 
 項目ごとの作り:
 
@@ -1226,7 +1226,7 @@ MAMIS の CSV を取り込む 3 つの画面(ファイルの指定・取込確�
 
 【2026-12-07 に追記】在籍期間の列と検索欄を追加した(利用者の要望)。検索欄は 2 行目(y = 52)に置き、項目名を生年月日の位置(x = 328)にそろえた。その分、グリッドを 32 下げて、高さを 407 から 375 にした。在籍期間は DB の項目ではないので、条件に合う会員の ID を `AppGlobal.Kaiins` から集めて、`ID_Kaiin IN (…)` で絞り込む(合う会員がいなければ `(1 = 0)`)。在籍期間で絞り込んでいる間は、追加・訂正・コピー追加・再入会を保存した後に絞り込み直す(`refreshZaisekiFilter`)。条件が無いときは、これまでと同じ動き。再入会した会員は、新しいほうの行に合計が出る。もとの(退会した)行は、その行の期間だけ(在籍期間の画面と同じ)。入会年月日が無い会員は「0年0ヶ月」。
 
-追加・訂正・コピー追加・再入会・削除の処理(子の表の行の準備と、入力の画面から戻ったときの保存・取り消し)は、元の画面のまま。新しい会員コードは `AppDbID.GetNewCode` で採番する(19.3)。MAMIS取込(F7)は `FormMamisImport2`(16 章)を開き、閉じたら一覧を描き直す。印刷プレビュー(F9)は、帳票 `ReportFlexKaiinList` に、いまの一覧(絞り込んだまま)を渡す。
+追加・訂正・コピー追加・再入会・削除の処理(子の表の行の準備と、入力の画面から戻ったときの保存・取り消し)は、元の画面のまま。新しい会員コードは `AppDbID.GetNewCode` で採番する(19.3)。MAMIS取込(F7)は `FormMamisImport2`(16 章)を開き、閉じたら一覧を描き直す。印刷プレビュー(F9)は、帳票 `ReportFlexKaiinList` に、いまの一覧(絞り込んだまま)を渡す。【2026-12-16 に訂正】MAMIS取込(F7)と印刷プレビュー(F9)は、2026-12-03 に外した(この節の初めの注)。いまの `FormKaiin2` は、帳票を出さない。会員一覧表は、メニューから開く `FormOutKaiinList2`(23 章)が、`ReportKaiinList` で出す。
 
 ### 17.3 入力の画面の構成
 
@@ -1441,9 +1441,9 @@ FormMain2 のメニューは、これまでの画面と S 系の画面を、左�
 
 | 対象 | 結果 |
 | --- | --- |
-| Gc 系・Yc 系・Uc 系のコントロールや型の直接の使用 | 無い。using は `ComponentSUI`(S 系の部品の名前空間。検査の時点では `App.Controls` だった。19.5)・`C1.Win.C1TrueDBGrid`・`ComponentDB`・`ComponentDebug`・`ComponentIO`・`System.*` だけ。Designer.cs の部品は、S 系と `SectionPanel`・`IconBox`・`IconLogo`・`FunctionKeyBar`・`BufferedPanel`・`C1TrueDBGrid`・`Panel`・`TabPage` だけ。resx の埋め込みのデータにも、Gc 系・Yc 系の型は無い。【2026-12-15 に追記】2026-12-14 に、グリッドを `SDataGrid` に替えたので、いまは、画面の using にも Designer.cs にも `C1TrueDBGrid` は無い(C1 を使うのは、印刷プレビューの `FormReportPreview2` のビューアだけ) |
+| Gc 系・Yc 系・Uc 系のコントロールや型の直接の使用 | 無い。using は `ComponentSUI`(S 系の部品の名前空間。検査の時点では `App.Controls` だった。19.5)・`C1.Win.C1TrueDBGrid`・`ComponentDB`・`ComponentDebug`・`ComponentIO`・`System.*` だけ。Designer.cs の部品は、S 系と `SectionPanel`・`IconBox`・`IconLogo`・`FunctionKeyBar`・`BufferedPanel`・`C1TrueDBGrid`・`Panel`・`TabPage` だけ。resx の埋め込みのデータにも、Gc 系・Yc 系の型は無い。【2026-12-15 に追記】2026-12-14 に、グリッドを `SDataGrid` に替えたので、いまは、画面の using にも Designer.cs にも `C1TrueDBGrid` は無い(C1 を使うのは、印刷プレビューの `FormReportPreview2` のビューアだけ)。【2026-12-16 に訂正】`FormReportPreview2` の帳票を表示する部品は、comset の `RepPreviewControl`(名前空間 `ComponentPrint`)に替わった。いまは、`UpdateForm` の画面に、C1 を使う所は無い |
 | 標準のコントロール(TextBox・ComboBox・Label・Button・CheckBox・RadioButton など)の直接の配置 | 無い(`FormLogView2` が、保存先を尋ねるのに `SaveFileDialog` を使っているだけ) |
-| 2 系の画面から開く、移行前の画面 | `FormBg_Progress`(S 系の見た目に作り替え済み。8 章)と、帳票クラス(`ReportFlex～`)を経由して開く `FormReportPreview`(Gc 系ではないが、S 系の見た目でもない。C1 のビューアと標準の ToolStrip)だけ。`FormSelector～` などは開かない。【2026-12-15 に訂正】帳票クラスが開く印刷プレビューは、18 本とも `FormReportPreview2` になった。`FormReportPreview` は `bk` へ移してあり、開く所は無い |
+| 2 系の画面から開く、移行前の画面 | `FormBg_Progress`(S 系の見た目に作り替え済み。8 章)と、帳票クラス(`ReportFlex～`)を経由して開く `FormReportPreview`(Gc 系ではないが、S 系の見た目でもない。C1 のビューアと標準の ToolStrip)だけ。`FormSelector～` などは開かない。【2026-12-15 に訂正】帳票クラスが開く印刷プレビューは、18 本とも `FormReportPreview2` になった。`FormReportPreview` は `bk` へ移してあり、開く所は無い。【2026-12-16 に訂正】2 系の画面が使う帳票クラスは、`UpdateReport/` の `Report～`(18 本)で、印刷プレビューは `FormReportPreview2`。`bk` の `FormReportPreview` は、`bk` に残してある C1 の版の帳票クラス(`ReportFlex～`)が開く。C1 の版を使うのは `bk` の元の画面だけで、メニューからは開けない |
 
 共通のコードに残っている Gc 依存:
 
@@ -1483,7 +1483,7 @@ S 系の部品の青系の色を、アプリ全体でまとめて別の色相に
 
 | 項目 | 内容 |
 | --- | --- |
-| 色の設定 | `AppConst.ColorHue`(型は `ComponentSUI.eHueColor`)。いまは `ComponentSUI.eHueColor.Blue` で、回さない。色を変えるときは、ここを `ComponentSUI.eHueColor.Rose` など(12 色。Sコントロール仕様の 18.1)に書き換えて、ビルドし直す。12 色の見た目は、comset の `doc/色見本.png` で見られる |
+| 色の設定 | `AppConst.ColorHue`(型は `ComponentSUI.eHueColor`)。いまは `ComponentSUI.eHueColor.Blue` で、回さない。色を変えるときは、ここを `ComponentSUI.eHueColor.Rose` など(12 色。Sコントロール仕様の 18.1)に書き換えて、ビルドし直す。12 色の見た目は、_Library の `_All/doc/色見本.png` で見られる |
 | 設定する場所 | `Program.Main`。`SetCompatibleTextRenderingDefault` の直後、最初の画面を作る前に `ComponentSUI.SColor.Hue = AppConst.ColorHue;` を 1 回行う。あとから変えても、開いている画面には反映されない |
 | 対象の画面 | S 系の部品を使う、すべての画面(メイン画面 `FormMain2`、ログイン、進行状況の画面、メッセージ ボックスを含む)。画面ごとの設定は要らない |
 | ロゴ(`IconLogo`) | 回さない(団体のマークの色を変えないため)。`FollowsColorHue` を false にして、背景色も回さないようにした |
@@ -1512,7 +1512,7 @@ FMKaiin のコードの中で色を設定している所を調べ、色相を変
 
 ## 20. 所属医会別引落明細表・集計表、引落口座別集計表の印刷条件の 3 画面
 
-元の画面(2026-11-27 から 12-02 に足された、3 つの帳票の印刷条件の画面)を、S 系の部品で作り直したもの(2026-12-03)。作り方は、引落金額確認表(12 章の `FormOutHikiotoshiKakunin2`)と同じで、その Designer.cs を元にして作った。帳票(`ReportFlex～`)と、ファンクション キーの定義(`FuncOut～`。印刷プレビュー F9・閉じる F12)は、元の画面と同じものを使い、帳票へは元の画面と同じ値を渡す。Gc 系・Yc 系のコントロール・コードは使っていない。
+元の画面(2026-11-27 から 12-02 に足された、3 つの帳票の印刷条件の画面)を、S 系の部品で作り直したもの(2026-12-03)。作り方は、引落金額確認表(12 章の `FormOutHikiotoshiKakunin2`)と同じで、その Designer.cs を元にして作った。ファンクション キーの定義(`FuncOut～`。印刷プレビュー F9・閉じる F12)は、元の画面と同じものを使う。帳票は `Report～`(`UpdateReport/`。12 章と同じく、元の画面の帳票 `ReportFlex～` を、comset の帳票エンジンで動くように書き換えたもの)を使い、帳票へは元の画面と同じ値を渡す。【2026-12-16 に訂正】以前は、帳票も元の画面と同じもの(`ReportFlex～`)を使うと書いていた。20.1 の表の帳票の名前も、`Report～` に直した。Gc 系・Yc 系のコントロール・コードは使っていない。
 
 ### 20.1 ファイルと、画面の構成
 
@@ -1520,9 +1520,9 @@ FMKaiin のコードの中で色を設定している所を調べ、色相を変
 
 | 画面(元の画面は、末尾の 2 が無い名前) | タイトル | 項目(上から) | 帳票 | メニューのボタン | 大きさ(元の画面) |
 | --- | --- | --- | --- | --- | --- |
-| `FormOutHikiotoshiIkaiMeisai2` | 所属医会別引落明細表 | 対象年月、医会、金額 | `ReportFlexHikiotoshiIkaiMeisai` | `btnRepHikiIkaiMeisai`(`needsBankCode: false`) | 580 × 274(491 × 214) |
-| `FormOutHikiotoshiIkaiShukei2` | 所属医会別引落集計表 | 対象年月、医会 | `ReportFlexHikiotoshiIkaiShukei` | `btnRepHikiIkaiShukei`(`needsBankCode: true`) | 580 × 243(491 × 192) |
-| `FormOutHikiotoshiKozaShukei2` | 引落口座別集計表 | 対象年月 | `ReportFlexHikiotoshiKozaShukei` | `btnRepHikiKozaShukei`(`needsBankCode: true`) | 580 × 212(491 × 167) |
+| `FormOutHikiotoshiIkaiMeisai2` | 所属医会別引落明細表 | 対象年月、医会、金額 | `ReportHikiotoshiIkaiMeisai` | `btnRepHikiIkaiMeisai`(`needsBankCode: false`) | 580 × 274(491 × 214) |
+| `FormOutHikiotoshiIkaiShukei2` | 所属医会別引落集計表 | 対象年月、医会 | `ReportHikiotoshiIkaiShukei` | `btnRepHikiIkaiShukei`(`needsBankCode: true`) | 580 × 243(491 × 192) |
+| `FormOutHikiotoshiKozaShukei2` | 引落口座別集計表 | 対象年月 | `ReportHikiotoshiKozaShukei` | `btnRepHikiKozaShukei`(`needsBankCode: true`) | 580 × 212(491 × 167) |
 
 メニューの登録は、`OpenSideBySideOnClick`(元の画面と並べて開く。19.1)。`needsBankCode` は、元の登録と同じ。
 
@@ -1545,7 +1545,7 @@ FMKaiin のコードの中で色を設定している所を調べ、色相を変
 | 3 | 対象年月に、プレースホルダーと、項目名の `*` を付けた | 1.7 |
 | 4 | ファンクション キーのバーを、`FunctionKeyBar` にした。元の画面は、高さ 25 の `GcFunctionKey` | ほかの S 系の画面と、同じにするため |
 | 5 | フォームの大きさを、1.7 の余白に合わせた(20.1 の表) | 1.7 |
-| 6 | 3 つの帳票の印刷プレビューを、`FormReportPreview2` にした(帳票のクラスの中の 1 行。元の画面から出したときも、同じ) | ほかの 11 の帳票と、同じにするため |
+| 6 | 3 つの帳票の印刷プレビューを、`FormReportPreview2` にした(帳票のクラスの中の 1 行。元の画面から出したときも、同じ)。【2026-12-16 に訂正】いまは、元の画面から出したときは、同じではない。元の画面は、`bk` の C1 の版の帳票クラス(`ReportFlex～`)を使い、その印刷プレビューは `bk` の `FormReportPreview` | ほかの 11 の帳票と、同じにするため |
 
 ### 20.3 未確認の点
 
@@ -1604,7 +1604,7 @@ FMKaiin のコードの中で色を設定している所を調べ、色相を変
 
 ## 22. 宛名ラベルの印刷条件(FormOutAtenaLabel2)と、参加医会の選択(FormOutAtenaLabel2_DlgIkai)
 
-元の画面 `FormOutAtenaLabel`・`FormOutAtenaLabel_DlgIkai`(2026-11-28 に足された画面)を、S 系の部品で作り直したもの(2026-12-03)。帳票(`ReportFlexAtenaLabel`)と、ファンクション キーの定義(`FuncOutAtenaLabel`・`FuncOutAtenaLabel_DlgIkai`)は、元の画面と同じものを使い、帳票へは元の画面と同じ値(`ReportFlexAtenaLabel.Joken`)を渡す。Gc 系・Yc 系のコントロール・コードは使っていない。
+元の画面 `FormOutAtenaLabel`・`FormOutAtenaLabel_DlgIkai`(2026-11-28 に足された画面)を、S 系の部品で作り直したもの(2026-12-03)。ファンクション キーの定義(`FuncOutAtenaLabel`・`FuncOutAtenaLabel_DlgIkai`)は、元の画面と同じものを使う。帳票は `ReportAtenaLabel`(`UpdateReport/`。12 章と同じく、元の画面の帳票 `ReportFlexAtenaLabel` を、comset の帳票エンジンで動くように書き換えたもの)を使い、帳票へは元の画面と同じ値(`ReportAtenaLabel.Joken`)を渡す。【2026-12-16 に訂正】以前は、帳票も元の画面と同じもの(`ReportFlexAtenaLabel`。値は `ReportFlexAtenaLabel.Joken`)を使うと書いていた。Gc 系・Yc 系のコントロール・コードは使っていない。
 
 ### 22.1 ファイルと、画面の構成
 
@@ -1629,7 +1629,7 @@ FMKaiin のコードの中で色を設定している所を調べ、色相を変
 
 帳票へ渡すコード: 会員コード・医療機関コードの欄は、値として ID を持つので、選んだ行(`SelectedRow`)から、コードの項目(`CD_Kaiin`・`IRK_Code`)を取り出して、数値にして渡す(`getCode`)。選んでいない側は、絞り込まない。
 
-ファンクション キーは、プレビュー(F9)・閉じる(F12)。プレビューのときに、印字開始位置・繰返し枚数が空欄なら、その欄へフォーカスを移して、ツールチップ(「空欄にする事はできません」)を出す。印刷プレビューは `FormReportPreview2`(帳票のクラスの中の 1 行を変えたので、元の画面から出したときも同じ)。
+ファンクション キーは、プレビュー(F9)・閉じる(F12)。プレビューのときに、印字開始位置・繰返し枚数が空欄なら、その欄へフォーカスを移して、ツールチップ(「空欄にする事はできません」)を出す。印刷プレビューは `FormReportPreview2`(帳票のクラスの中の 1 行を変えたので、元の画面から出したときも同じ)。【2026-12-16 に訂正】いまは、元の画面から出したときは、同じではない。元の画面は、`bk` の C1 の版の `ReportFlexAtenaLabel` を使い、その印刷プレビューは `bk` の `FormReportPreview`。
 
 参加医会の選択: 説明文(`lblGuide`「チェックした参加医会のラベルだけを出力します。」)の下に、参加医会(会費属性のうち、未指定・日医・県医・市医を除いたもの。いまは 39)のチェック(`SCheckBox`)を、3 列で、番号の順に、上から下、左の列から右の列へ並べる(元の画面と同じ順)。列の幅は 250、行の間隔は 31。チェックは、取込設定(21 章)と同じく、コンストラクターで作り、パネルとフォームの高さを、行の数に合わせる。ファンクション キーは、全て選択(F2)・全て解除(F3)・登録(F11)・キャンセル(F12)。登録で閉じたときだけ、選択を呼び出し元へ返す(`Selected`)。
 
@@ -1666,12 +1666,12 @@ FMKaiin のコードの中で色を設定している所を調べ、色相を変
 
 | 画面 | タイトル | メニューのボタン | 項目(上から) | 帳票 | 大きさ |
 | --- | --- | --- | --- | --- | --- |
-| `FormOutKaiinJoho2` | 会員情報 | `btnRepKaiinJoho` | 会員コード(範囲)、在籍区分 | `ReportFlexKaiinJoho`(1 会員 1 ページ) | 580 × 243 |
-| `FormOutKaiinList2` | 会員一覧表 | `btnRepKaiinList` | 帳票(会員一覧表(銀行名) / 会員一覧表(参加医会))、会員コード(範囲)、在籍区分 | `ReportFlexKaiinList`(銀行名)・`ReportFlexKaiinListIkai`(参加医会) | 580 × 315 |
-| `FormOutIryoKikan2`(医療機関一覧表として開く) | 医療機関一覧表 | `btnRepIryoKikanList` | 医療機関コード(範囲)、組コード、退会区分 | `ReportFlexIryoKikan` | 580 × 274 |
-| `FormOutIryoKikan2`(医療機関情報として開く) | 医療機関情報 | `btnRepIryoKikanJoho` | 医療機関(1 件。選択必須) | `ReportFlexIryoKikanJoho` | 580 × 212 |
+| `FormOutKaiinJoho2` | 会員情報 | `btnRepKaiinJoho` | 会員コード(範囲)、在籍区分 | `ReportKaiinJoho`(1 会員 1 ページ) | 580 × 243 |
+| `FormOutKaiinList2` | 会員一覧表 | `btnRepKaiinList` | 帳票(会員一覧表(銀行名) / 会員一覧表(参加医会))、会員コード(範囲)、在籍区分 | `ReportKaiinList`(銀行名)・`ReportKaiinListIkai`(参加医会) | 580 × 315 |
+| `FormOutIryoKikan2`(医療機関一覧表として開く) | 医療機関一覧表 | `btnRepIryoKikanList` | 医療機関コード(範囲)、組コード、退会区分 | `ReportIryoKikan` | 580 × 274 |
+| `FormOutIryoKikan2`(医療機関情報として開く) | 医療機関情報 | `btnRepIryoKikanJoho` | 医療機関(1 件。選択必須) | `ReportIryoKikanJoho` | 580 × 212 |
 
-メニューの登録は、どれも `OpenOnClick`(従来の画面が無いので、並べて開かない)。会員の 2 つは `needsBankCode: true`(口座の銀行名・支店名を、銀行コードの管理 `AppGlobal.BankCodeMg` から引くため)。ファンクション キーは、どれも、印刷プレビュー(F9)・閉じる(F12)。定義は、`FuncOutKaiinJoho`・`FuncOutKaiinList`(2026-12-03 に追加)と、`FuncOutIryoKikan`(従来の印刷範囲の画面のもの)。
+メニューの登録は、どれも `OpenOnClick`(従来の画面が無いので、並べて開かない)。会員の 2 つは `needsBankCode: true`(口座の銀行名・支店名を、銀行コードの管理 `AppGlobal.BankCodeMg` から引くため)。ファンクション キーは、どれも、印刷プレビュー(F9)・閉じる(F12)。定義は、`FuncOutKaiinJoho`・`FuncOutKaiinList`(2026-12-03 に追加)と、`FuncOutIryoKikan`(従来の印刷範囲の画面のもの)。【2026-12-16 に訂正】上の表の帳票は、`UpdateReport/` の新しい帳票エンジンの版。以前は、C1 の版の名前(`ReportFlexKaiinJoho` など)で書いていた。C1 の版は `bk` に残してある。
 
 項目ごとの作り:
 
@@ -1690,12 +1690,12 @@ FMKaiin のコードの中で色を設定している所を調べ、色相を変
 | 点 | 内容 |
 | --- | --- |
 | 会員の抽出 | `FormOutKaiinList2.SelectKaiin`(2 つの会員の画面で共通)。読み込み直した会員の表から、条件に合う行だけを、別のテーブルに写して返す。該当が無ければ、「条件に合う会員がいません。」を出す |
-| 医療機関の抽出 | 条件に合う行だけを、別のテーブルに写して、帳票へ渡す。`ReportFlexIryoKikan` は、渡されたビューに空の行を足す(1 ページの行数にそろえるため)ので、読み込み済みのテーブルを、そのままは渡さない |
+| 医療機関の抽出 | 条件に合う行だけを、別のテーブルに写して、帳票へ渡す。`ReportIryoKikan` は、渡されたビューに空の行を足す(1 ページの行数にそろえるため)ので、読み込み済みのテーブルを、そのままは渡さない |
 | `FormOutIryoKikan2` の切り替え | どちらの帳票かは、コンストラクターの引数(`eReport`)で決まり、画面の中では変えられない。条件の欄は、2 つの `Panel`(`pnlList`・`pnlJoho`)を切り替える。医療機関情報のときは、条件が 1 行なので、その分、画面を低くする |
 
 ### 23.2 帳票(レポート定義と、出力の処理)
 
-レポート定義は `bin/Debug/system/report/` の .flxr(XML)。会員の帳票(`KaiinJoho.flxr`)は、スクリプト(`CC/帳票/補助/会員帳票_定義生成.py`)で生成する。医療機関情報(`IryoKikan.flxr` の `IryoKikan`)は、帳票デザイナーで作られた定義を、スクリプト(`CC/帳票/補助/医療機関情報_定義変換.py`)で変換した。位置や大きさを直すときは、スクリプトの数値を直して、実行し直す(使い方は、スクリプトの先頭)。欄の名前や数を変えたときは、`XRep_～.cs` の再生成が要る。
+レポート定義は `bin/Debug/system/report/` の .rep(XML)。【2026-12-16 に訂正】以前は .flxr と書いていた。2026-12-16 に、新しい帳票エンジンの帳票クラスが読む定義ファイルを .rep にした(ファイルの名前は `XRep_ReportProp.cs`。宛名ラベルの 20 面の 2 つだけは `ReportAtenaLabel.cs` に直に書いてある。中身の書き方は .flxr と同じ。_Library の `_All/doc/Print/07_試作の結果.md` の 15 章)。`bk` の C1 の版の帳票クラスも、同じ `XRep_ReportProp.cs` の名前(.rep)を使う。ただし、`bk` の `ReportFlexAtenaLabel.cs` の 20 面の 2 つは、.flxr の名前のまま。C1 が .rep を読めるかは確かめていない(C1 の版はメニューから開けず、動かしていない)。.flxr の 7 つは、2026-12-16 に利用者が消した(C1 の版しか使わないファイルになったため)。いま、このフォルダーにある定義ファイルは .rep の 7 つだけ。会員の帳票(`KaiinJoho.flxr`)は、スクリプト(`CC/帳票/補助/会員帳票_定義生成.py`)で生成する。医療機関情報(`IryoKikan.flxr` の `IryoKikan`)は、帳票デザイナーで作られた定義を、スクリプト(`CC/帳票/補助/医療機関情報_定義変換.py`)で変換した。位置や大きさを直すときは、スクリプトの数値を直して、実行し直す(使い方は、スクリプトの先頭)。欄の名前や数を変えたときは、`XRep_～.cs` の再生成が要る。
 
 | 帳票 | レポート名 | 内容 |
 | --- | --- | --- |
@@ -1711,7 +1711,7 @@ FMKaiin のコードの中で色を設定している所を調べ、色相を変
 | --- | --- |
 | 表の幅と余白 | 表の幅は 10550 twip(186 mm)。左右の余白は 11.9 mm ずつ。A4 縦の幅から左の余白と表の幅を引いた残りが 5 mm ほどしか無いと、プリンターの印刷できない範囲に入って、右の枠線が消える(会員情報で起きた)。上の余白は、会員情報・医療機関情報は 15 mm |
 | 1 つの欄に複数行の文字を入れない | 1 つの欄に、改行を含む文字を入れると、行が重なって印字されることがある(医療機関情報の項目名、会員情報の診療科名で起きた。どちらも、上下の中央にそろえる欄)。1 行ずつの欄に分ける |
-| 文字が欄に収まらないとき | 1 行の欄は、折り返しを切る(定義の `WordWrap` = false)。収まらないときだけ、文字を縮める(`TextFitMode` = `AutoFontSize`)。`AutoFontSize` は、収まる文字も、欄いっぱいまで拡大するので、定義には書かない。出力の処理(`setFieldValue` → `isOverflow`)で、設計したフォントの大きさで文字の幅を測って、収まらない欄にだけ設定する |
+| 文字が欄に収まらないとき | 1 行の欄は、折り返しを切る(定義の `WordWrap` = false)。収まらないときだけ、文字を縮める(`TextFitMode` = `AutoFontSize`)。`AutoFontSize` は、収まる文字も、欄いっぱいまで拡大するので、定義には書かない。出力の処理(`setFieldValue` → `isOverflow`)で、設計したフォントの大きさで文字の幅を測って、収まらない欄にだけ設定する。【2026-12-16 に追記】幅を測るフォントは、置き換えた後のフォント(`fld.Font.DrawName`)。起動のとき(`Program.cs`)に、`AppConst.ReportFontBizUd`(既定は true)なら、ＭＳ ゴシック・MS UI Gothic を BIZ UDゴシック に、ＭＳ 明朝 を BIZ UD明朝 に置き換える(`RepFontSubstitution.UseBizUd`。定義は書き換えない)。BIZ UD のフォントが片方でも無い PC では、置き換えない |
 | 日付 | 基本情報の「日付表示」(和暦・西暦)に従う(`AppSDate.GetDate`・`GetYearMonth`。【2026-12-15 に訂正】以前は `AppDate` と書いていた。`AppDate` は従来の画面用で、`bk` へ移してある) |
 | レポート定義の改行 | CRLF(LF で書くと、Git で全行が差分になる) |
 
@@ -1737,7 +1737,7 @@ FMKaiin のコードの中で色を設定している所を調べ、色相を変
 
 ## 24. 会員別引落明細表の印刷条件(FormOutHikiotoshiKaiinMeisai2)
 
-元の画面(`FormOutHikiotoshiKaiinMeisai`。2026-12-03 から 12-04 に別の担当者が作成)を、S 系の部品で作り直したもの(2026-12-04)。所属医会別引落明細表(20 章の `FormOutHikiotoshiIkaiMeisai2`)と項目の構成が同じなので、その 3 ファイルを元にして作った。帳票(`ReportFlexHikiotoshiKaiinMeisai`)と、ファンクション キーの定義(`FuncOutHikiotoshiKaiinMeisai`。印刷プレビュー・閉じる)は、元の画面と同じものを使う。
+元の画面(`FormOutHikiotoshiKaiinMeisai`。2026-12-03 から 12-04 に別の担当者が作成)を、S 系の部品で作り直したもの(2026-12-04)。所属医会別引落明細表(20 章の `FormOutHikiotoshiIkaiMeisai2`)と項目の構成が同じなので、その 3 ファイルを元にして作った。ファンクション キーの定義(`FuncOutHikiotoshiKaiinMeisai`。印刷プレビュー・閉じる)は、元の画面と同じものを使う。帳票は `ReportHikiotoshiKaiinMeisai`(`UpdateReport/`。12 章と同じく、元の画面の帳票 `ReportFlexHikiotoshiKaiinMeisai` を、comset の帳票エンジンで動くように書き換えたもの)を使う。【2026-12-16 に訂正】以前は、帳票も元の画面と同じもの(`ReportFlexHikiotoshiKaiinMeisai`)を使うと書いていた。
 
 ### 24.1 画面の構成
 
@@ -1755,7 +1755,7 @@ FMKaiin のコードの中で色を設定している所を調べ、色相を変
 | ---: | --- | --- |
 | 1 | 会員の欄の項目名を「会員」から「会員コード」にして、選択後の表示を、氏名から会員コードにした(2026-12-04 に合意) | 新UI のほかの帳票条件(会員情報、宛名ラベル)と同じにするため。範囲は会員コードの順で効く。一覧には、コード・氏名・フリガナが並ぶ |
 | 2 | そのほかは、20.2 の 1 ～ 5 と同じ(範囲の「～」と幅 160、金額を `SNumberBox`、対象年月の `*` とプレースホルダー、`FunctionKeyBar`、フォームの大きさ) | 20.2 |
-| 3 | 帳票の印刷プレビューを、`FormReportPreview2` にした(帳票のクラスの中の 1 行。元の画面から出したときも、同じ)。これで、`FormReportPreview` を使う帳票は無くなった | ほかの帳票と、同じにするため |
+| 3 | 帳票の印刷プレビューを、`FormReportPreview2` にした(帳票のクラスの中の 1 行。元の画面から出したときも、同じ)。これで、`FormReportPreview` を使う帳票は無くなった。【2026-12-16 に訂正】いまは、`bk` の C1 の版の帳票クラス(`ReportFlex～`。元の画面が使う)が、`bk` の `FormReportPreview` を使う。S 系の画面が使う `UpdateReport/` の `Report～` は、どれも `FormReportPreview2` を使う | ほかの帳票と、同じにするため |
 
 ### 24.3 未確認の点
 

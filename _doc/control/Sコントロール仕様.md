@@ -194,7 +194,7 @@ Form ─┬─ SMsgBox ──(ボタン)── SMsgBoxButton
 - 行の上端と下端の線、指しているセルの枠は、フォーカスが無くても変えない。
 - 既定の色は `SDataGrid.cs` にある。画面ごとに変えるときは、`SDataGrid` の `FocusHeadingBackColor`・`FocusHeadingForeColor`・`InactiveHighlightRowBackColor` を設定する。
 - 入力欄の `FocusBackColor` と、指している行の背景は、同じ値の別々の定数。片方を変えても、もう片方は変わらない。
-- くわしい内容は、comset の `doc/SUI/SDataGrid作成手順.md` の 7.23 にある。グリッドに列とデータを結び付ける `SGridDB` の仕様は、10 章。
+- くわしい内容は、_Library の `_All/doc/SUI/SDataGrid作成手順.md` の 7.23 にある。グリッドに列とデータを結び付ける `SGridDB` の仕様は、10 章。
 
 ### 1.4 SControlDB の設計方針
 
@@ -1515,7 +1515,7 @@ comset の `GGridDBCommon`(ファイルは GGridDB.cs)の代わり。グリッ�
 | 2026-12-13 | NAS の出納帳のために、自前のグリッド `SDataGrid` と、それに結び付ける版(作っている間の名前は `SDataGridDB`)を、comset に作った |
 | 2026-12-14 | はじめの版を `XGridDB` に、新しい版を `SGridDB` に改名した。FMKaiin の画面も、グリッドを `SDataGrid` に替えて、新しい `SGridDB` に移した |
 
-この章は、いまの `SGridDB`(`SDataGrid` 向け)を書く。はじめの版(`XGridDB`)と変えた点は、10.8 にまとめた。`SDataGrid` そのものの仕様(描き方、設定の一覧、作ったときの経過)は、comset の `doc/SUI/SDataGrid作成手順.md` にある(以下「手順書」)。
+この章は、いまの `SGridDB`(`SDataGrid` 向け)を書く。はじめの版(`XGridDB`)と変えた点は、10.8 にまとめた。`SDataGrid` そのものの仕様(描き方、設定の一覧、作ったときの経過)は、_Library の `_All/doc/SUI/SDataGrid作成手順.md` にある(以下「手順書」)。
 
 FMKaiin で使っている画面は 18。
 
@@ -2352,7 +2352,7 @@ ComponentSUI.SColor.Hue = ComponentSUI.eHueColor.Rose;   // 青を、濃いピ�
 | 鮮やかさ | 回すときは、鮮やかさも上げる(18.2)。`Blue` のときは何もしないので、いままでの青は変わらない |
 | 画面を開いた後に変えたとき | すでに開いている画面は、描き直されるまで前の色のまま。タイトル バーは、開き直すまで変わらない。途中で変える使い方は想定していない |
 | デザイナー | Visual Studio のデザイナーは、アプリの起動の処理を通らないので、`Hue` は `Blue` のまま。Designer.cs には、回す前の色が書き出される |
-| 色見本 | 12 色で部品を並べた画像を、comset の `doc/色見本.png` に置いてある |
+| 色見本 | 12 色で部品を並べた画像を、_Library の `_All/doc/色見本.png` に置いてある |
 
 | `eHueColor` | 値 | 見た目 |
 | --- | ---: | --- |
@@ -2448,7 +2448,7 @@ ComponentSUI.SColor.Hue = ComponentSUI.eHueColor.Rose;   // 青を、濃いピ�
 確認した内容:
 
 - 白い文字を載せる色(主なボタン・見出しの帯・選択の色・タイトル バー)と、白い文字との明るさの比。鮮やかさを上げた後で、`Olive` 以外は、どの色でも 4.3 : 1 以上(回す前の青は、主なボタンで 4.65 : 1)。`Olive` は、主なボタン 3.2、見出しの帯 4.9、選択の色 3.1、タイトル バー 6.1(確認用のプログラムで計算した)。
-- 12 色で、部品を並べた確認用の画面を描いて、見た目を確かめた(comset の `doc/色見本.png`)。
+- 12 色で、部品を並べた確認用の画面を描いて、見た目を確かめた(_Library の `_All/doc/色見本.png`)。
 - FMKaiin の 3 か所(S画面仕様の 19.6)を直した後の見た目を、`Blue`・`Rose`・`Red`・`Green` で確かめた(鮮やかさを上げる前)。
 - `Hue` が `Blue` のときは、`Rotate` が計算をせずに元の色を返すので、いままでと見た目が変わらないこと(コードで確かめた)。
 - ソリューションのビルドと、S 系のテスト(8.4)。
