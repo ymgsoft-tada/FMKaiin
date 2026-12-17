@@ -14,7 +14,7 @@ namespace App
 {
 	public partial class FormOutIryoKikan:FormFrame
 	{
-		private DBView outview;
+		private readonly DBView outview;
 
 		public FormOutIryoKikan(DBView _outview)
 		{

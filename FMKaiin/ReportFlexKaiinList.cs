@@ -22,10 +22,8 @@ namespace App
 		private DBView outView;
 		private DBView dvBank;
 
-		private int nendo;
 		private int MAX_LINE = 15;
 		private int dataCount = 0; //¶ 2026/12/07 CC 空行を足す前の件数（これより後ろの行は空行）
-		private string FldKamoku = "FldKamoku";
 
 		/// <summary>
 		/// 

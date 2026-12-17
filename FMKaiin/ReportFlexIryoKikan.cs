@@ -18,14 +18,13 @@ namespace App
 	class ReportFlexIryoKikan
 	{
 		/// <summary>レポートファイル名</summary>
-		private string ReportFile = $"{AppConst.ReportFolder}{ReportProp.CRepIryoKikanFilename}";
+		private readonly string ReportFile = $"{AppConst.ReportFolder}{ReportProp.CRepIryoKikanFilename}";
 
-		private DBView outView;
-		private DBView dvIryokikan_shinryoka;
+		private readonly DBView outView;
+		private readonly DBView dvIryokikan_shinryoka;
 
-		private int nendo;
-		private int MAX_LINE = 15;
-		private string FldKamoku = "FldKamoku";
+		private readonly int MAX_LINE = 15;
+		private readonly string FldKamoku = "FldKamoku";
 
 		/// <summary>
 		/// 

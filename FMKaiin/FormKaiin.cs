@@ -412,15 +412,15 @@ namespace App
 			}
 		}
 
-		/// <summary>
-		/// プレビュー
-		/// </summary>
-		void preview()
-		{
-			ReportFlexKaiinList rep = new ReportFlexKaiinList(dvKaiin);
-			rep.ReportExec();
-			rep = null;
-		}
+		///// <summary>
+		///// プレビュー
+		///// </summary>
+		//void preview()
+		//{
+		//	ReportFlexKaiinList rep = new ReportFlexKaiinList(dvKaiin);
+		//	rep.ReportExec();
+		//	rep = null;
+		//}
 
 		/// <summary>
 		/// 追加

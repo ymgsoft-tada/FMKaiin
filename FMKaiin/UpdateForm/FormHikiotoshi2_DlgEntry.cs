@@ -5,6 +5,7 @@ using ComponentSUI;
 using C1.Win.C1TrueDBGrid;
 using ComponentDB;
 using ComponentIO;
+using ComponentGControlDB;
 
 namespace App
 {
@@ -30,7 +31,7 @@ namespace App
         DBView dvHiki;
 
         XGridDB sgrid;
-        XControlDB sctl;
+        GControlDB sctl;
 
         /// <summary>
         /// コンストラクタ

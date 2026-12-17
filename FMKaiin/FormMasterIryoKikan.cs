@@ -298,16 +298,16 @@ namespace App
 			funcKeys.On(FuncMasterIryoKikan.Close, formClose);
 		}
 
-		/// <summary>
-		/// 印刷プレビュー
-		/// </summary>
-		void preview()
-		{
-			FormOutIryoKikan frm = new FormOutIryoKikan(dvKikan);
-			frm.ShowDialog();
-			frm.Dispose();
-			frm = null;
-		}
+		///// <summary>
+		///// 印刷プレビュー
+		///// </summary>
+		//void preview()
+		//{
+		//	FormOutIryoKikan frm = new FormOutIryoKikan(dvKikan);
+		//	frm.ShowDialog();
+		//	frm.Dispose();
+		//	frm = null;
+		//}
 
 		/// <summary>
 		/// 追加
