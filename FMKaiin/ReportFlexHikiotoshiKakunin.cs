@@ -20,7 +20,7 @@ namespace App
 		/// <summary>レポートファイル名</summary>
 		private string ReportFile = $"{AppConst.ReportFolder}{ReportProp.CRepHikiotoshiFilename}";
 
-		private int LINE_MAX_PAGE = 31;
+		private int LINE_MAX_PAGE = 32;
 
 		/// <summary>選択中の月度</summary>
 		public DateTime SelectedDateYM { get; set; } // 呼出し時にセットしておく
@@ -42,12 +42,6 @@ namespace App
 		const string F_Kaiin_BankKozaType = "F_Kaiin_BankKozaType";
 		const string F_Kaiin_BankKozaNo = "F_Kaiin_BankKozaNo";
 		const string F_costHiki = "F_costHiki";
-
-		/// <summary>総件数</summary>
-		int rowCount = 0;
-
-		/// <summary>金額総合計</summary>
-		Decimal costTotal = 0m;
 
 		/// <summary>会員ごと最大ページ数</summary>
 		//Dictionary<int, int> maxpages;
@@ -98,6 +92,11 @@ namespace App
 		/// </summary>
 		public void CreateView(object fromId = null, object toId = null, object fromShiharai = null, object toShiharai = null)
 		{
+			/// <summary>総件数</summary>
+			int rowCount = 0;
+			/// <summary>金額総合計</summary>
+			decimal costTotal = 0m;
+
 			// 出力用テーブルの作成
 			DataTable dt = new DataTable();
 			dt.Columns.Add(F_Line, typeof(int));
@@ -336,6 +335,27 @@ namespace App
 
 					}
 				}
+				// 総合計行をAdd フッタ表示から明細行表示へ変更 #6250
+				DataRow nrowTotal = null;
+				nrowTotal = dt.NewRow();
+				nrowTotal[F_CD_Kaiin] = "";
+				nrowTotal[F_Kaiin_Name] = "";
+				nrowTotal[F_Kaiin_BankKozaNameKana] = "";
+				nrowTotal[F_Kaiin_BankCode] = "";
+				nrowTotal[F_Kaiin_BankName] = "";
+				nrowTotal[F_Kaiin_BankShitenCode] = "";
+				nrowTotal[F_Kaiin_BankShitenName] = "";
+				nrowTotal[F_Kaiin_BankKozaType] = "【総合計】";
+				nrowTotal[F_Kaiin_BankKozaNo] = $"{ rowCount.ToString("#,##0")}件";
+				nrowTotal[F_costHiki] = costTotal;
+
+				nrowTotal[F_ID_Kaiin] = -2; // 総合計行はIDなし→-2としておく
+				nrowTotal[F_Line] = line;
+				nrowTotal[F_Page] = page;
+
+				dv.Add(nrowTotal);
+				line++;
+
 				// 会員別集計を全出力した後、lineがMAXでなければ空行を追加
 				if (line == LINE_MAX_PAGE)
 				{
@@ -473,6 +493,7 @@ namespace App
 			if (maxPage > 1)
 			{
 				pageno = $"{row[F_Page]}/{maxPage}";
+				//pageno = $"-{e.Page}-"; // 現行帳票踏襲の場合
 			}
 
 			// タイトル
@@ -484,10 +505,6 @@ namespace App
 
 			// 会社名
 			setFieldValue(rep, CRep14_HikiotoshiKakunin.FFldCompanyName, AppGlobal.Basic.BAS_Name);
-
-			// 引落合計
-			setFieldValue(rep, CRep14_HikiotoshiKakunin.FFldTotalCount, $"{rowCount.ToString("#,##0")}件");
-			setCost_zero(rep, CRep14_HikiotoshiKakunin.FFldCostTotalFooter, costTotal);
 
 			// 作成日時
 			setFieldValue(rep, CRep14_HikiotoshiKakunin.FFldDate, $"{DateTime.Now:yyyy/MM/dd HH:mm} 作成");
@@ -565,7 +582,18 @@ namespace App
 			}
 			setFieldValue(rep, CRep14_HikiotoshiKakunin.FFldBankNameShiten, row[F_Kaiin_BankShitenName]);
 
+			f = (TextField)rep.Fields[CRep14_HikiotoshiKakunin.FFldBankKozaType];
+			if (Cast.Int(row[F_ID_Kaiin]) < 0) // 合計行の場合、入りきらなかったためラベル用フォントサイズへ
+			{
+				f.Font.Size = 7;
+				f.Align = FieldAlignEnum.CenterMiddle; // 中央(右寄せかも)
+			}
+			else
+			{
+				f.Font.Size = (float)8.25;
+			}
 			setFieldValue(rep, CRep14_HikiotoshiKakunin.FFldBankKozaType, row[F_Kaiin_BankKozaType]);
+
 			setFieldValue(rep, CRep14_HikiotoshiKakunin.FFldBankKozaNo, row[F_Kaiin_BankKozaNo]);
 
 			if (row[F_ID_Kaiin] != DBNull.Value) // 会員IDが空を空行と判断

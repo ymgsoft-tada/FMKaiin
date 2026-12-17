@@ -20,7 +20,7 @@ namespace App
 		/// <summary>レポートファイル名</summary>
 		private string ReportFile = $"{AppConst.ReportFolder}{ReportProp.CRepHikiotoshiFilename}";
 
-		private int LINE_MAX_PAGE = 31;
+		private int LINE_MAX_PAGE = 32;
 
 		/// <summary>選択中の月度</summary>
 		public DateTime SelectedDateYM { get; set; } // 呼出し時にセットしておく
@@ -41,9 +41,6 @@ namespace App
 		const string F_Kaihi_BankKozaNo = "F_Kaihi_BankKozaNo";
 		const string F_Kaihi_BankKozaNameKana = "F_Kaihi_BankKozaNameKana";
 		const string F_costHiki = "F_costHiki";
-
-		/// <summary>金額総合計</summary>
-		Decimal costTotal = 0m;
 
 		/// <summary>会員ごと最大ページ数</summary>
 		//Dictionary<int, int> maxpages;
@@ -92,6 +89,9 @@ namespace App
 		/// </summary>
 		public void CreateView(object fromId = null, object toId = null)
 		{
+			/// <summary>金額総合計</summary>
+			decimal costTotal = 0m;
+
 			// 出力用テーブルの作成
 			DataTable dt = new DataTable();
 			dt.Columns.Add(F_Line, typeof(int));
@@ -401,6 +401,26 @@ namespace App
 				}
 				//--ここまで--
 
+				// 総合計行をAdd フッタ表示から明細行表示へ変更 #6250
+				DataRow nrowTotal = null;
+				nrowTotal = dt.NewRow();
+				nrowTotal[F_KaihiGun] = "";
+				nrowTotal[F_Kaihi_Name] = "";
+				nrowTotal[F_Kaihi_BankCode] = "";
+				nrowTotal[F_Kaihi_BankName] = "";
+				nrowTotal[F_Kaihi_BankShitenCode] = "";
+				nrowTotal[F_Kaihi_BankShitenName] = "";
+				nrowTotal[F_Kaihi_BankKozaNo] = "";
+				nrowTotal[F_Kaihi_BankKozaNameKana] = "　　　　　　　　　　【総合計】";
+				nrowTotal[F_costHiki] = costTotal;
+
+				nrowTotal[F_ID_Kaihi] = -2; // 総合計行はIDなし→-2としておく
+				nrowTotal[F_Line] = line;
+				nrowTotal[F_Page] = page;
+
+				dv.Add(nrowTotal);
+				line++;
+
 				// 集計を全出力した後、lineがMAXでなければ空行を追加
 				if (line == LINE_MAX_PAGE)
 				{
@@ -539,6 +559,7 @@ namespace App
 			if (maxPage > 1)
 			{
 				pageno = $"{row[F_Page]}/{maxPage}";
+				//pageno = $"-{e.Page}-"; // 現行帳票踏襲の場合
 			}
 
 			// タイトル
@@ -550,9 +571,6 @@ namespace App
 
 			// 会社名
 			setFieldValue(rep, CRep17_HikiotoshiKozaShukei.FFldCompanyName, AppGlobal.Basic.BAS_Name);
-
-			// 引落総合計
-			setCost_zero(rep, CRep17_HikiotoshiKozaShukei.FFldCostTotalFooter, costTotal);
 
 			// 作成日時
 			setFieldValue(rep, CRep17_HikiotoshiKozaShukei.FFldDate, $"{DateTime.Now:yyyy/MM/dd HH:mm} 作成");
