@@ -53,10 +53,8 @@ namespace App
 		DBView dvHikiotoshi;
 		DBView dvKaiin;
 
-		//SortedDictionary<int, Decimal?> dics_costTotal; // 会員別の総合計
-		//SortedDictionary<int, Dictionary<int, Decimal?>> dics_costTotalMonth; // 会員別の月別合計 <会員CD, <月, 費用>>
-		SortedDictionary<ShukeiKey, Decimal?> dics_costTotal; // 会員別の総合計
-		SortedDictionary<ShukeiKey, Dictionary<int, Decimal?>> dics_costTotalMonth; // 会員別の月別合計 <会員CD, <月, 費用>>
+		Dictionary<ShukeiKey, Decimal?> dics_costTotal; // 会員,支払方法別の総合計
+		Dictionary<ShukeiKey, Dictionary<int, Decimal?>> dics_costTotalMonth; // 会員,支払方法別の月別合計 <key, <月, 費用>>
 
 		Dictionary<int, int> dics_monthNyukai; // <会員CD, 入会月> 出力対象年に該当なければ月=0
 		Dictionary<int, int> dics_monthTaikai; // <会員CD, 退会月> 出力対象年に該当なければ月=13
@@ -64,18 +62,37 @@ namespace App
 		/// <summary>
 		/// 集計用Keyクラス(会員CD,支払方法)
 		/// </summary>
-		class ShukeiKey
+		class ShukeiKey : IEquatable<ShukeiKey>
 		{
-			public int CD_Kaiin;
-			public int shiharaiInfo;
+			public int CD_Kaiin { get; }
+			public int shiharaiInfo { get; }
 
-			/// <summary>
-			/// コンストラクタ
-			/// </summary>
 			public ShukeiKey(int cdKaiin, int shiharai)
 			{
 				CD_Kaiin = cdKaiin;
 				shiharaiInfo = shiharai;
+			}
+
+			// 以下実装がないと、複合keyの値比較ができない
+			// ※Dictionaryはクラスのインスタンスを"参照"で比較するため、変数が同値である別インスタンスは不一致となる
+			public bool Equals(ShukeiKey other)
+			{
+				return other != null
+					&& CD_Kaiin == other.CD_Kaiin
+					&& shiharaiInfo == other.shiharaiInfo;
+			}
+
+			public override bool Equals(object obj)
+			{
+				return Equals(obj as ShukeiKey);
+			}
+
+			public override int GetHashCode()
+			{
+				unchecked
+				{
+					return (CD_Kaiin * 397) ^ shiharaiInfo;
+				}
 			}
 		}
 
@@ -214,23 +231,24 @@ namespace App
 				// 会員情報
 				string sqlstr = $"SELECT {TableProp.t_kaiin}.{t_kaiin.FCD_Kaiin} FROM {TableProp.t_kaiin} LEFT OUTER JOIN {TableProp.t_iryokikan} ON {TableProp.t_kaiin}.{t_kaiin.FID_Iryokikan} = {TableProp.t_iryokikan}.{t_iryokikan.FID_Iryokikan}";
 				dvKaiin = new DBView(AppGlobal.DB.FillQuery($"{sqlstr} WHERE {where_kaiin}"));
+				dvKaiin.SortQuery($"{t_kaiin.FCD_Kaiin}"); // 会員コード順に参照する
 
-				// 会員別に集計の準備
-				// Dictionary<会員CD, <会費ID, 引落情報(1-12月)>>
-				//SortedDictionary<int, Dictionary<int, HikiotoshiData>> dics = new SortedDictionary<int, Dictionary<int, HikiotoshiData>>();
-				// Dictionary<会員CD-支払方法, <会費ID, 引落情報(1-12月)>>
-				SortedDictionary<ShukeiKey, Dictionary<int, HikiotoshiData>> dics = new SortedDictionary<ShukeiKey, Dictionary<int, HikiotoshiData>>();
-				dics_costTotal = new SortedDictionary<ShukeiKey, Decimal?>();
-				dics_costTotalMonth = new SortedDictionary<ShukeiKey, Dictionary<int, Decimal?>>();
+				// 会員,支払方法別に集計の準備
+				// Dictionary<支払方法, <会費ID, 引落情報(1-12月)>>
+				SortedDictionary<int, Dictionary<int, HikiotoshiData>> dics;
+
+				dics_costTotal = new Dictionary<ShukeiKey, Decimal?>();
+				dics_costTotalMonth = new Dictionary<ShukeiKey, Dictionary<int, Decimal?>>();
 				dics_monthNyukai = new Dictionary<int, int>();
 				dics_monthTaikai = new Dictionary<int, int>();
 
-				//maxpages = new Dictionary<int, int>();
 				maxpages = new Dictionary<ShukeiKey, int>();
 
 				// --会員のループ--
 				for (int i = 0; i < dvKaiin.Count; i++)
 				{
+					dics = new SortedDictionary<int, Dictionary<int, HikiotoshiData>>();
+
 					// 会員情報取得
 					t_kaiin xrow = new t_kaiin(dvKaiin[i]);
 					//Kaiin kin = AppGlobal.Kaiins.Get(xrow.ID_Kaiin);
@@ -238,196 +256,104 @@ namespace App
 
 					if (kin != null)
 					{
-						//dvHikiotoshi.RowFilterQuery($"{t_hikiotoshi.FID_Kaiin} = {kin.ID}"); // 条件の会員でフィルタ
+						// 該当会員の 支払方法別の<会費ID, 引落情報(1-12月)>を作成
+						createData(kin, dics);
+					}
 
-						// 会費管理用Dictionary
-						Dictionary<int, HikiotoshiData> dics_kaihi = new Dictionary<int, HikiotoshiData>();
+					int page = 1;
 
-						// 対象月(入会)
-						if (dics_monthNyukai.ContainsKey(kin.CD) == false)
-						{
-							dics_monthNyukai.Add(kin.CD, 0); // 初期値0
-						}
-						// 指定年が入会年月日の年である場合、入会月以前を空欄表示 の準備
-						if (AppSDate.GetYear(SelectedDateYM) == AppSDate.GetYear(kin.XRow.Kaiin_DateNyukai))
-						{
-							string nyukai_ym = AppSDate.GetYearMonthSeirekiSlash(kin.XRow.Kaiin_DateNyukai);
-							dics_monthNyukai[kin.CD] = Cast.Int(nyukai_ym.Substring(nyukai_ym.Length - 2));
-						}
-						// 対象月(退会)
-						if (dics_monthTaikai.ContainsKey(kin.CD) == false)
-						{
-							dics_monthTaikai.Add(kin.CD, 13); // 初期値13
-						}
-						// 指定年が退会年月日の年である場合、退会月以降を空欄表示 の準備
-						// ※在籍区分:退会 かつ 退会年月日:値あり 以外は考慮しない
-						if (kin.XRow.Kaiin_TypeZaiseki == eTypeZaiseki.Taikai && kin.XRow.Kaiin_DateTaikai_Null != null &&
-							AppSDate.GetYear(SelectedDateYM) == AppSDate.GetYear(kin.XRow.Kaiin_DateTaikai))
-						{
-							string taikai_ym = AppSDate.GetYearMonthSeirekiSlash(kin.XRow.Kaiin_DateTaikai);
-							dics_monthTaikai[kin.CD] = Cast.Int(taikai_ym.Substring(taikai_ym.Length - 2));
-						}
+					// 出力用DBViewにデータ行を追加
+					foreach (var kvp in dics) // key:支払方法
+					{
+						int shiharai = kvp.Key;
 
-						// 支払方法ループ
-						foreach (eShiharai hoho in new eShiharai[] { eShiharai.None, eShiharai.Koza1, eShiharai.Koza2, eShiharai.Koza3, eShiharai.Genkin })
+						int line = 0;
+						int no = 0;
+
+						foreach (var kvp2 in kvp.Value) // key:会費ID value:月別会費
 						{
-							dvHikiotoshi.RowFilterQuery($"{t_hikiotoshi.FID_Kaiin} = {kin.ID} AND {t_hikiotoshi.FHiki_Shiharai} = {(int)hoho}"); // 条件の会員+支払方法でフィルタ
+							DataRow nrow = null;
 
-							// key値の作成
-							ShukeiKey key = new ShukeiKey(kin.CD, (int)hoho);
-
-							// 引落データ
-							int j = 0;
-							for (j = 0; j < dvHikiotoshi.Count; j++)
+							if (no < LINE_MAX_PAGE)
 							{
-								t_hikiotoshi tmprow = new t_hikiotoshi(dvHikiotoshi[j]);
-
-								if (dics.ContainsKey(key) == false)
+								nrow = dt.NewRow();
+								nrow[F_KaihiName] = kvp2.Value.KaihiName;
+								for (int j = 1; j <= 12; j++)
 								{
-									dics.Add(key, new Dictionary<int, HikiotoshiData>());
-									dics_costTotal.Add(key, new Decimal());
-									dics_costTotalMonth.Add(key, new Dictionary<int, Decimal?>());
-								}
-
-								// 引落データの会費情報(コード,名称)
-								Kaihi kh = AppGlobal.Kaihis.Get(tmprow.ID_Kaihi);
-								if (kh != null)
-								{
-									if (dics_kaihi.ContainsKey(tmprow.ID_Kaihi) == false)
+									if (kvp2.Value.dics_cost.TryGetValue(j, out Decimal? dec))
 									{
-										dics_kaihi.Add(tmprow.ID_Kaihi, new HikiotoshiData());
-
-										// 引落情報の格納
-										dics_kaihi[tmprow.ID_Kaihi].Kaiin = kin;
-										dics_kaihi[tmprow.ID_Kaihi].ID_Kaihi = kh.ID;
-										dics_kaihi[tmprow.ID_Kaihi].CD_Kaihi = kh.CD;
-										dics_kaihi[tmprow.ID_Kaihi].KaihiName = kh.XRow.Kaihi_Name_Null;
-										dics_kaihi[tmprow.ID_Kaihi].CostTotalKaihi = 0; // 行合計の初期化
+										nrow[F_Costs[j - 1]] = kvp2.Value.dics_cost[j];
 									}
-
-									// 引落データが何月か
-									string selected_ym = AppSDate.GetYearMonthSeirekiSlash(tmprow.Hiki_DateYM);
-									int selectedMonth = Cast.Int(selected_ym.Substring(selected_ym.Length - 2));
-
-									if (selectedMonth >= dics_monthNyukai[kin.CD] && selectedMonth <= dics_monthTaikai[kin.CD])
+									else
 									{
-										// 該当会費の該当月へ値をセット
-										dics_kaihi[tmprow.ID_Kaihi].dics_cost[selectedMonth] = tmprow.Hiki_Cost; // 月額
-										dics_kaihi[tmprow.ID_Kaihi].CostTotalKaihi += tmprow.Hiki_Cost; // 該当月を行合計に含める
-										AddFee(dics_costTotalMonth, key, selectedMonth, tmprow.Hiki_Cost); // 該当月の列合計に含める
-										dics_costTotal[key] += tmprow.Hiki_Cost; // 全体合計へ1レコードずつ加算
+										nrow[F_Costs[j - 1]] = 0; // 空欄用
 									}
 								}
+								nrow[F_CostTotalKaihi] = kvp2.Value.CostTotalKaihi;
+
+								nrow[F_ID_Kaiin] = kin.ID;
+								nrow[F_Shiharai] = shiharai;
+								nrow[F_ID_Kaihi] = kvp2.Key;
+								nrow[F_CD_Kaiin] = kin.CD;
+								nrow[F_Line] = line;
+								nrow[F_Page] = page;
+
+								dv.Add(nrow);
+								line++;
 							}
 
-							if (j > 0)
+							no++;
+							if (no >= LINE_MAX_PAGE)
 							{
-								// 引落データが存在した場合、会員ごと支払方法ごとに会費Dicを追加
-								dics[key] = dics_kaihi;
-							}
-
-						}
-					}
-				}
-
-				int page = 1;
-
-				// 出力用DBViewにデータ行を追加
-				foreach(var kvp in dics) // 会員CD+支払方法
-				{
-					Kaiin kin = AppGlobal.Kaiins.GetCode(kvp.Key.CD_Kaiin);
-					int shiharai = kvp.Key.shiharaiInfo;
-
-					int line = 0;
-					int no = 0;
-
-					foreach (var kvp2 in kvp.Value) // 会費ID-月別会費
-					{
-						DataRow nrow = null;
-
-						if (no < LINE_MAX_PAGE)
-						{
-							nrow = dt.NewRow();
-							nrow[F_KaihiName] = kvp2.Value.KaihiName;
-							for (int j = 1; j <= 12; j++)
-							{
-								if (kvp2.Value.dics_cost.TryGetValue(j, out Decimal? dec))
-								{
-									nrow[F_Costs[j - 1]] = kvp2.Value.dics_cost[j];
-								}
-								else
-								{
-									nrow[F_Costs[j - 1]] = 0; // 空欄用
-								}
-							}
-							nrow[F_CostTotalKaihi] = kvp2.Value.CostTotalKaihi;
-
-							nrow[F_ID_Kaiin] = kin.ID;
-							nrow[F_Shiharai] = shiharai;
-							nrow[F_ID_Kaihi] = kvp2.Key;
-							nrow[F_CD_Kaiin] = kin.CD;
-							nrow[F_Line] = line;
-							nrow[F_Page] = page;
-
-							dv.Add(nrow);
-							line++;
-						}
-
-						no++;
-						if (no >= LINE_MAX_PAGE)
-						{
-							page++;
-							line = 0;
-							no = 0;
-						}
-
-					}
-
-					if (line == LINE_MAX_PAGE) 
-					{
-						// 最大行まで表示されていれば、対象者が変わるので改ページ
-						page = 1;
-					}
-					else
-					if (line > 0)
-					{
-						// 残行を空欄で埋めて改ページ
-						for (int i = line; i < LINE_MAX_PAGE; i++)
-						{
-							DataRow nrow = dv.NewRow();
-							nrow[F_ID_Kaiin] = kin.ID;
-							nrow[F_Shiharai] = shiharai;
-							nrow[F_Line] = line;
-							nrow[F_Page] = page;
-							dv.Add(nrow);
-
-							line++;
-							if (line >= LINE_MAX_PAGE)
-							{
-								page = 1;
+								page++;
 								line = 0;
+								no = 0;
+							}
+						}
+
+						if (line == LINE_MAX_PAGE)
+						{
+							// 最大行まで表示されていれば、対象者が変わるので改ページ
+							page = 1;
+						}
+						else
+						if (line > 0)
+						{
+							// 残行を空欄で埋めて改ページ
+							for (int k = line; k < LINE_MAX_PAGE; k++)
+							{
+								DataRow nrow = dv.NewRow();
+								nrow[F_ID_Kaiin] = kin.ID;
+								nrow[F_Shiharai] = shiharai;
+								nrow[F_Line] = line;
+								nrow[F_Page] = page;
+								dv.Add(nrow);
+
+								line++;
+								if (line >= LINE_MAX_PAGE)
+								{
+									page = 1;
+									line = 0;
+								}
 							}
 						}
 					}
+
 				}
 			}
 
 			// 登録順のまま出力ビューへ反映
 			OutView = new DBView(dt);
 
-			// 会員別の最大ページ数を取得
+			// 会員別の最大ページ数を取得 会員ごとページ数にするならidを利用
 			for (int i = 0; i < OutView.Count; i++)
 			{
-				int id	 = Cast.Int(OutView[i][F_ID_Kaiin]);
+				//int id	 = Cast.Int(OutView[i][F_ID_Kaiin]);
+				int cd = Cast.Int(OutView[i][F_CD_Kaiin]);
 				int shiharai = Cast.Int(OutView[i][F_Shiharai]);
 				int page = Cast.Int(OutView[i][F_Page]);
-				ShukeiKey key = new ShukeiKey(id, shiharai);
+				ShukeiKey key = new ShukeiKey(cd, shiharai);
 
-				//if (maxpages.ContainsKey(id) == false)
-				//{
-				//	maxpages.Add(id, 0);
-				//}
-				//maxpages[id] = page;
 				if (maxpages.ContainsKey(key) == false)
 				{
 					maxpages.Add(key, 0);
@@ -515,7 +441,7 @@ namespace App
 
 			Kaiin kin = AppGlobal.Kaiins.Get(Cast.Int(row[F_ID_Kaiin]));
 			int shiharai = Cast.Int(row[F_Shiharai]);
-			ShukeiKey key = new ShukeiKey(kin.ID, shiharai);
+			ShukeiKey key = new ShukeiKey(kin.CD, shiharai);
 
 			string cd = "";
 			string name = "";
@@ -624,7 +550,30 @@ namespace App
 				bankname = bank.BCD_FullName;
 				bankshitenname = bank.BCD_NameShiten;
 			}
+
+			TextField f;
+			// 銀行名(フォントサイズ調整)
+			f = (TextField)rep.Fields[CRep16_ChoshuMeisaiYear.FFldBankName];
+			if (bankname.Length > 11)
+			{
+				f.Font.Size = 6;
+			}
+			else
+			{
+				f.Font.Size = (float)8.25;
+			}
 			setFieldValue(rep, CRep16_ChoshuMeisaiYear.FFldBankName, bankname);
+
+			// 銀行支店名(フォントサイズ調整)
+			f = (TextField)rep.Fields[CRep16_ChoshuMeisaiYear.FFldBankNameShiten];
+			if (bankshitenname.Length > 11)
+			{
+				f.Font.Size = 6;
+			}
+			else
+			{
+				f.Font.Size = (float)8.25;
+			}
 			setFieldValue(rep, CRep16_ChoshuMeisaiYear.FFldBankNameShiten, bankshitenname);
 
 			// 発行日
@@ -776,15 +725,19 @@ namespace App
 
 		/// <summary>
 		/// 列合計のDictionaryセット
+		/// <param name="dics">列合計のDictionary</param>
+		/// <param name="key">会員CD,支払方法の複合key</param>
+		/// <param name="month">該当月 1～12</param>
+		/// <param name="fee">任意医会の該当月引落金額</param>
 		/// </summary>
 		//void AddFee(SortedDictionary<int, Dictionary<int, Decimal?>> dics, int memberId, int month, decimal? fee)
-		void AddFee(SortedDictionary<ShukeiKey, Dictionary<int, Decimal?>> dics, ShukeiKey memberId, int month, decimal? fee)
+		void AddFee(Dictionary<ShukeiKey, Dictionary<int, Decimal?>> dics, ShukeiKey key, int month, decimal? fee)
 		{
-			// ① 会員ID(key)がまだ存在しない場合は、月別Dictionaryを新規作成して登録
-			if (!dics.TryGetValue(memberId, out Dictionary<int, decimal?> monthlyFeeDics))
+			// ① 複合keyがまだ存在しない場合は、月別Dictionaryを新規作成して登録
+			if (!dics.TryGetValue(key, out Dictionary<int, decimal?> monthlyFeeDics))
 			{
 				monthlyFeeDics = new Dictionary<int, decimal?>();
-				dics[memberId] = monthlyFeeDics;
+				dics[key] = monthlyFeeDics;
 			}
 
 			// ② 該当月(key)がまだ存在しない場合は 0 として初期化、存在する場合は加算
@@ -795,6 +748,102 @@ namespace App
 			else
 			{
 				monthlyFeeDics[month] = fee;
+			}
+		}
+
+		/// <summary>
+		/// 該当会員の支払方法-明細行Dictionaryをセット
+		/// <param name="kin">会員情報</param>
+		/// <param name="dtDics">支払方法-明細行Dictionary 参照渡し</param>
+		/// </summary>
+		void createData(Kaiin kin, SortedDictionary<int, Dictionary<int, HikiotoshiData>> dtDics)
+		{
+			// 対象月(入会)
+			if (dics_monthNyukai.ContainsKey(kin.CD) == false)
+			{
+				dics_monthNyukai.Add(kin.CD, 0); // 初期値0
+			}
+			// 指定年が入会年月日の年である場合、入会月以前を空欄表示 の準備
+			if (AppSDate.GetYear(SelectedDateYM) == AppSDate.GetYear(kin.XRow.Kaiin_DateNyukai))
+			{
+				string nyukai_ym = AppSDate.GetYearMonthSeirekiSlash(kin.XRow.Kaiin_DateNyukai);
+				dics_monthNyukai[kin.CD] = Cast.Int(nyukai_ym.Substring(nyukai_ym.Length - 2));
+			}
+			// 対象月(退会)
+			if (dics_monthTaikai.ContainsKey(kin.CD) == false)
+			{
+				dics_monthTaikai.Add(kin.CD, 13); // 初期値13
+			}
+			// 指定年が退会年月日の年である場合、退会月以降を空欄表示 の準備
+			// ※在籍区分:退会 かつ 退会年月日:値あり 以外は考慮しない
+			if (kin.XRow.Kaiin_TypeZaiseki == eTypeZaiseki.Taikai && kin.XRow.Kaiin_DateTaikai_Null != null &&
+				AppSDate.GetYear(SelectedDateYM) == AppSDate.GetYear(kin.XRow.Kaiin_DateTaikai))
+			{
+				string taikai_ym = AppSDate.GetYearMonthSeirekiSlash(kin.XRow.Kaiin_DateTaikai);
+				dics_monthTaikai[kin.CD] = Cast.Int(taikai_ym.Substring(taikai_ym.Length - 2));
+			}
+
+			// 支払方法ループ
+			foreach (eShiharai hoho in new eShiharai[] { eShiharai.None, eShiharai.Koza1, eShiharai.Koza2, eShiharai.Koza3, eShiharai.Genkin })
+			{
+				// 会費管理用Dictionary
+				Dictionary<int, HikiotoshiData> dics_kaihi = new Dictionary<int, HikiotoshiData>();
+
+				// 条件の会員+支払方法でフィルタ
+				dvHikiotoshi.RowFilterQuery($"{t_hikiotoshi.FID_Kaiin} = {kin.ID} AND {t_hikiotoshi.FHiki_Shiharai} = {(int)hoho}");
+
+				// key値の作成
+				ShukeiKey key = new ShukeiKey(kin.CD, (int)hoho);
+
+				// 引落データ
+				int j = 0;
+				for (j = 0; j < dvHikiotoshi.Count; j++)
+				{
+					t_hikiotoshi tmprow = new t_hikiotoshi(dvHikiotoshi[j]);
+
+					if (dtDics.ContainsKey((int)hoho) == false)
+					{
+						dtDics.Add((int)hoho, new Dictionary<int, HikiotoshiData>());
+						dics_costTotal.Add(key, new Decimal());
+						dics_costTotalMonth.Add(key, new Dictionary<int, Decimal?>());
+					}
+
+					// 引落データの会費情報(コード,名称)
+					Kaihi kh = AppGlobal.Kaihis.Get(tmprow.ID_Kaihi);
+					if (kh != null)
+					{
+						if (dics_kaihi.ContainsKey(tmprow.ID_Kaihi) == false)
+						{
+							dics_kaihi.Add(tmprow.ID_Kaihi, new HikiotoshiData());
+
+							// 引落情報の格納
+							dics_kaihi[tmprow.ID_Kaihi].Kaiin = kin;
+							dics_kaihi[tmprow.ID_Kaihi].ID_Kaihi = kh.ID;
+							dics_kaihi[tmprow.ID_Kaihi].CD_Kaihi = kh.CD;
+							dics_kaihi[tmprow.ID_Kaihi].KaihiName = kh.XRow.Kaihi_Name_Null;
+							dics_kaihi[tmprow.ID_Kaihi].CostTotalKaihi = 0; // 行合計の初期化
+						}
+
+						// 引落データが何月か
+						string selected_ym = AppSDate.GetYearMonthSeirekiSlash(tmprow.Hiki_DateYM);
+						int selectedMonth = Cast.Int(selected_ym.Substring(selected_ym.Length - 2));
+
+						if (selectedMonth >= dics_monthNyukai[kin.CD] && selectedMonth <= dics_monthTaikai[kin.CD])
+						{
+							// 該当会費の該当月へ値をセット
+							dics_kaihi[tmprow.ID_Kaihi].dics_cost[selectedMonth] = tmprow.Hiki_Cost; // 月額
+							dics_kaihi[tmprow.ID_Kaihi].CostTotalKaihi += tmprow.Hiki_Cost; // 該当月を行合計に含める
+							AddFee(dics_costTotalMonth, key, selectedMonth, tmprow.Hiki_Cost); // 該当月の列合計に含める
+							dics_costTotal[key] += tmprow.Hiki_Cost; // 全体合計へ1レコードずつ加算
+						}
+					}
+				}
+
+				if (j > 0)
+				{
+					// 引落データが存在した場合、会員ごと支払方法ごとに会費Dicを追加
+					dtDics[(int)hoho] = dics_kaihi;
+				}
 			}
 		}
 	}
