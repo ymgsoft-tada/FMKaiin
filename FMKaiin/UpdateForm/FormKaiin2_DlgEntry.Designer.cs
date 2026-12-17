@@ -110,7 +110,7 @@ namespace App
 			this.iGenmen = new ComponentSUI.SComboBox();
 			this.iIshikai = new ComponentSUI.STableComboBox();
 			this.iIshikaiShiharai = new ComponentSUI.SComboBox();
-			this.grid_KaihiIshikai = new C1.Win.C1TrueDBGrid.C1TrueDBGrid();
+			this.grid_KaihiIshikai = new ComponentSUI.SDataGrid();
 			this.tabInfo = new ComponentSUI.STabControl();
 			this.tabPage1 = new System.Windows.Forms.TabPage();
 			this.lblTantoMainKamoku = new ComponentSUI.SLabel();
@@ -119,7 +119,7 @@ namespace App
 			this.btnKamokuAdd = new ComponentSUI.SButton();
 			this.btnKamokuDel = new ComponentSUI.SButton();
 			this.iTantoKamoku = new ComponentSUI.STableComboBox();
-			this.grid_Sinryo = new C1.Win.C1TrueDBGrid.C1TrueDBGrid();
+			this.grid_Sinryo = new ComponentSUI.SDataGrid();
 			this.lblIryoKikan = new ComponentSUI.SLabel();
 			this.iIryoKikan = new ComponentSUI.STableComboBox();
 			this.lblIryoShisetsuName = new ComponentSUI.SLabel();
@@ -177,7 +177,7 @@ namespace App
 			this.btnKaihiDel = new ComponentSUI.SButton();
 			this.iSankaIkai = new ComponentSUI.STableComboBox();
 			this.iShiharai = new ComponentSUI.SComboBox();
-			this.grid_Kaihi = new C1.Win.C1TrueDBGrid.C1TrueDBGrid();
+			this.grid_Kaihi = new ComponentSUI.SDataGrid();
 			this.lblBank = new ComponentSUI.SLabel();
 			this.secBank = new ComponentSUI.SectionPanel();
 			this.lblKoza1 = new ComponentSUI.SLabel();
@@ -224,12 +224,12 @@ namespace App
 			this.btnGakkaiAdd = new ComponentSUI.SButton();
 			this.btnGakkaiDel = new ComponentSUI.SButton();
 			this.iSyozokuGakkai = new ComponentSUI.STableComboBox();
-			this.grid_Gakkai = new C1.Win.C1TrueDBGrid.C1TrueDBGrid();
+			this.grid_Gakkai = new ComponentSUI.SDataGrid();
 			this.lblIdo = new ComponentSUI.SLabel();
 			this.btnIdoAdd = new ComponentSUI.SButton();
 			this.btnIdoEdit = new ComponentSUI.SButton();
 			this.btnIdoDel = new ComponentSUI.SButton();
-			this.grid_Ido = new C1.Win.C1TrueDBGrid.C1TrueDBGrid();
+			this.grid_Ido = new ComponentSUI.SDataGrid();
 			this.lblTaikaiDate = new ComponentSUI.SLabel();
 			this.iTaikaiDate = new ComponentSUI.SDateBox();
 			this.lblTaikaiJiyu = new ComponentSUI.SLabel();
@@ -251,16 +251,11 @@ namespace App
 			this.lblTorokuDate = new ComponentSUI.SLabel();
 			this.iTorokuDate = new ComponentSUI.SDateBox();
 			this.secBody.SuspendLayout();
-			((System.ComponentModel.ISupportInitialize)(this.grid_KaihiIshikai)).BeginInit();
 			this.tabInfo.SuspendLayout();
 			this.tabPage1.SuspendLayout();
-			((System.ComponentModel.ISupportInitialize)(this.grid_Sinryo)).BeginInit();
 			this.tabPage2.SuspendLayout();
-			((System.ComponentModel.ISupportInitialize)(this.grid_Kaihi)).BeginInit();
 			this.secBank.SuspendLayout();
 			this.tabPage3.SuspendLayout();
-			((System.ComponentModel.ISupportInitialize)(this.grid_Gakkai)).BeginInit();
-			((System.ComponentModel.ISupportInitialize)(this.grid_Ido)).BeginInit();
 			this.secShori.SuspendLayout();
 			this.SuspendLayout();
 			// 
@@ -1162,23 +1157,10 @@ namespace App
 			// 
 			// grid_KaihiIshikai
 			// 
-			this.grid_KaihiIshikai.CaptionHeight = 16;
-			this.grid_KaihiIshikai.GroupByCaption = "列でグループ化するには、ここに列ヘッダをドラッグします。";
-			this.grid_KaihiIshikai.Images.Add(((System.Drawing.Image)(resources.GetObject("grid_KaihiIshikai.Images"))));
 			this.grid_KaihiIshikai.Location = new System.Drawing.Point(26, 714);
 			this.grid_KaihiIshikai.Name = "grid_KaihiIshikai";
-			this.grid_KaihiIshikai.PreviewInfo.Caption = "印刷プレビューウィンドウ";
-			this.grid_KaihiIshikai.PreviewInfo.Location = new System.Drawing.Point(0, 0);
-			this.grid_KaihiIshikai.PreviewInfo.Size = new System.Drawing.Size(0, 0);
-			this.grid_KaihiIshikai.PreviewInfo.ZoomFactor = 75D;
-			this.grid_KaihiIshikai.PrintInfo.MeasurementDevice = C1.Win.C1TrueDBGrid.PrintInfo.MeasurementDeviceEnum.Screen;
-			this.grid_KaihiIshikai.PrintInfo.MeasurementPrinterName = null;
-			this.grid_KaihiIshikai.PrintInfo.PageSettings = ((System.Drawing.Printing.PageSettings)(resources.GetObject("grid_KaihiIshikai.PrintInfo.PageSettings")));
-			this.grid_KaihiIshikai.PropBag = resources.GetString("grid_KaihiIshikai.PropBag");
-			this.grid_KaihiIshikai.RowHeight = 14;
 			this.grid_KaihiIshikai.Size = new System.Drawing.Size(590, 110);
 			this.grid_KaihiIshikai.TabIndex = 35;
-			this.grid_KaihiIshikai.UseCompatibleTextRendering = false;
 			// 
 			// tabInfo
 			// 
@@ -1321,23 +1303,10 @@ namespace App
 			// 
 			// grid_Sinryo
 			// 
-			this.grid_Sinryo.CaptionHeight = 16;
-			this.grid_Sinryo.GroupByCaption = "列でグループ化するには、ここに列ヘッダをドラッグします。";
-			this.grid_Sinryo.Images.Add(((System.Drawing.Image)(resources.GetObject("grid_Sinryo.Images"))));
 			this.grid_Sinryo.Location = new System.Drawing.Point(144, 38);
 			this.grid_Sinryo.Name = "grid_Sinryo";
-			this.grid_Sinryo.PreviewInfo.Caption = "印刷プレビューウィンドウ";
-			this.grid_Sinryo.PreviewInfo.Location = new System.Drawing.Point(0, 0);
-			this.grid_Sinryo.PreviewInfo.Size = new System.Drawing.Size(0, 0);
-			this.grid_Sinryo.PreviewInfo.ZoomFactor = 75D;
-			this.grid_Sinryo.PrintInfo.MeasurementDevice = C1.Win.C1TrueDBGrid.PrintInfo.MeasurementDeviceEnum.Screen;
-			this.grid_Sinryo.PrintInfo.MeasurementPrinterName = null;
-			this.grid_Sinryo.PrintInfo.PageSettings = ((System.Drawing.Printing.PageSettings)(resources.GetObject("grid_Sinryo.PrintInfo.PageSettings")));
-			this.grid_Sinryo.PropBag = resources.GetString("grid_Sinryo.PropBag");
-			this.grid_Sinryo.RowHeight = 14;
 			this.grid_Sinryo.Size = new System.Drawing.Size(278, 196);
 			this.grid_Sinryo.TabIndex = 2;
-			this.grid_Sinryo.UseCompatibleTextRendering = false;
 			// 
 			// lblIryoKikan
 			// 
@@ -1888,23 +1857,10 @@ namespace App
 			// 
 			// grid_Kaihi
 			// 
-			this.grid_Kaihi.CaptionHeight = 16;
-			this.grid_Kaihi.GroupByCaption = "列でグループ化するには、ここに列ヘッダをドラッグします。";
-			this.grid_Kaihi.Images.Add(((System.Drawing.Image)(resources.GetObject("grid_Kaihi.Images"))));
 			this.grid_Kaihi.Location = new System.Drawing.Point(144, 10);
 			this.grid_Kaihi.Name = "grid_Kaihi";
-			this.grid_Kaihi.PreviewInfo.Caption = "印刷プレビューウィンドウ";
-			this.grid_Kaihi.PreviewInfo.Location = new System.Drawing.Point(0, 0);
-			this.grid_Kaihi.PreviewInfo.Size = new System.Drawing.Size(0, 0);
-			this.grid_Kaihi.PreviewInfo.ZoomFactor = 75D;
-			this.grid_Kaihi.PrintInfo.MeasurementDevice = C1.Win.C1TrueDBGrid.PrintInfo.MeasurementDeviceEnum.Screen;
-			this.grid_Kaihi.PrintInfo.MeasurementPrinterName = null;
-			this.grid_Kaihi.PrintInfo.PageSettings = ((System.Drawing.Printing.PageSettings)(resources.GetObject("grid_Kaihi.PrintInfo.PageSettings")));
-			this.grid_Kaihi.PropBag = resources.GetString("grid_Kaihi.PropBag");
-			this.grid_Kaihi.RowHeight = 14;
 			this.grid_Kaihi.Size = new System.Drawing.Size(364, 190);
 			this.grid_Kaihi.TabIndex = 1;
-			this.grid_Kaihi.UseCompatibleTextRendering = false;
 			// 
 			// lblBank
 			// 
@@ -2408,23 +2364,10 @@ namespace App
 			// 
 			// grid_Gakkai
 			// 
-			this.grid_Gakkai.CaptionHeight = 16;
-			this.grid_Gakkai.GroupByCaption = "列でグループ化するには、ここに列ヘッダをドラッグします。";
-			this.grid_Gakkai.Images.Add(((System.Drawing.Image)(resources.GetObject("grid_Gakkai.Images"))));
 			this.grid_Gakkai.Location = new System.Drawing.Point(144, 10);
 			this.grid_Gakkai.Name = "grid_Gakkai";
-			this.grid_Gakkai.PreviewInfo.Caption = "印刷プレビューウィンドウ";
-			this.grid_Gakkai.PreviewInfo.Location = new System.Drawing.Point(0, 0);
-			this.grid_Gakkai.PreviewInfo.Size = new System.Drawing.Size(0, 0);
-			this.grid_Gakkai.PreviewInfo.ZoomFactor = 75D;
-			this.grid_Gakkai.PrintInfo.MeasurementDevice = C1.Win.C1TrueDBGrid.PrintInfo.MeasurementDeviceEnum.Screen;
-			this.grid_Gakkai.PrintInfo.MeasurementPrinterName = null;
-			this.grid_Gakkai.PrintInfo.PageSettings = ((System.Drawing.Printing.PageSettings)(resources.GetObject("grid_Gakkai.PrintInfo.PageSettings")));
-			this.grid_Gakkai.PropBag = resources.GetString("grid_Gakkai.PropBag");
-			this.grid_Gakkai.RowHeight = 14;
 			this.grid_Gakkai.Size = new System.Drawing.Size(435, 150);
 			this.grid_Gakkai.TabIndex = 0;
-			this.grid_Gakkai.UseCompatibleTextRendering = false;
 			// 
 			// lblIdo
 			// 
@@ -2470,22 +2413,10 @@ namespace App
 			// 
 			// grid_Ido
 			// 
-			this.grid_Ido.CaptionHeight = 16;
-			this.grid_Ido.GroupByCaption = "列でグループ化するには、ここに列ヘッダをドラッグします。";
 			this.grid_Ido.Location = new System.Drawing.Point(144, 170);
 			this.grid_Ido.Name = "grid_Ido";
-			this.grid_Ido.PreviewInfo.Caption = "印刷プレビューウィンドウ";
-			this.grid_Ido.PreviewInfo.Location = new System.Drawing.Point(0, 0);
-			this.grid_Ido.PreviewInfo.Size = new System.Drawing.Size(0, 0);
-			this.grid_Ido.PreviewInfo.ZoomFactor = 75D;
-			this.grid_Ido.PrintInfo.MeasurementDevice = C1.Win.C1TrueDBGrid.PrintInfo.MeasurementDeviceEnum.Screen;
-			this.grid_Ido.PrintInfo.MeasurementPrinterName = null;
-			this.grid_Ido.PrintInfo.PageSettings = ((System.Drawing.Printing.PageSettings)(resources.GetObject("grid_Ido.PrintInfo.PageSettings")));
-			this.grid_Ido.PropBag = resources.GetString("grid_Ido.PropBag");
-			this.grid_Ido.RowHeight = 14;
 			this.grid_Ido.Size = new System.Drawing.Size(435, 230);
 			this.grid_Ido.TabIndex = 1;
-			this.grid_Ido.UseCompatibleTextRendering = false;
 			// 
 			// lblTaikaiDate
 			// 
@@ -2736,16 +2667,11 @@ namespace App
 			this.Controls.SetChildIndex(this.lblModeInfo, 0);
 			this.Controls.SetChildIndex(this.secBody, 0);
 			this.secBody.ResumeLayout(false);
-			((System.ComponentModel.ISupportInitialize)(this.grid_KaihiIshikai)).EndInit();
 			this.tabInfo.ResumeLayout(false);
 			this.tabPage1.ResumeLayout(false);
-			((System.ComponentModel.ISupportInitialize)(this.grid_Sinryo)).EndInit();
 			this.tabPage2.ResumeLayout(false);
-			((System.ComponentModel.ISupportInitialize)(this.grid_Kaihi)).EndInit();
 			this.secBank.ResumeLayout(false);
 			this.tabPage3.ResumeLayout(false);
-			((System.ComponentModel.ISupportInitialize)(this.grid_Gakkai)).EndInit();
-			((System.ComponentModel.ISupportInitialize)(this.grid_Ido)).EndInit();
 			this.secShori.ResumeLayout(false);
 			this.ResumeLayout(false);
 			this.PerformLayout();
@@ -2834,7 +2760,7 @@ namespace App
         private ComponentSUI.SComboBox iGenmen;
         private ComponentSUI.STableComboBox iIshikai;
         private ComponentSUI.SComboBox iIshikaiShiharai;
-        private C1.Win.C1TrueDBGrid.C1TrueDBGrid grid_KaihiIshikai;
+        private ComponentSUI.SDataGrid grid_KaihiIshikai;
         private ComponentSUI.STabControl tabInfo;
         private System.Windows.Forms.TabPage tabPage1;
         private ComponentSUI.SLabel lblTantoMainKamoku;
@@ -2843,7 +2769,7 @@ namespace App
         private ComponentSUI.SButton btnKamokuAdd;
         private ComponentSUI.SButton btnKamokuDel;
         private ComponentSUI.STableComboBox iTantoKamoku;
-        private C1.Win.C1TrueDBGrid.C1TrueDBGrid grid_Sinryo;
+        private ComponentSUI.SDataGrid grid_Sinryo;
         private ComponentSUI.SLabel lblIryoKikan;
         private ComponentSUI.STableComboBox iIryoKikan;
         private ComponentSUI.SLabel lblIryoShisetsuName;
@@ -2901,7 +2827,7 @@ namespace App
         private ComponentSUI.SButton btnKaihiDel;
         private ComponentSUI.STableComboBox iSankaIkai;
         private ComponentSUI.SComboBox iShiharai;
-        private C1.Win.C1TrueDBGrid.C1TrueDBGrid grid_Kaihi;
+        private ComponentSUI.SDataGrid grid_Kaihi;
         private ComponentSUI.SLabel lblBank;
         private ComponentSUI.SectionPanel secBank;
         private ComponentSUI.SLabel lblKoza1;
@@ -2948,12 +2874,12 @@ namespace App
         private ComponentSUI.SButton btnGakkaiAdd;
         private ComponentSUI.SButton btnGakkaiDel;
         private ComponentSUI.STableComboBox iSyozokuGakkai;
-        private C1.Win.C1TrueDBGrid.C1TrueDBGrid grid_Gakkai;
+        private ComponentSUI.SDataGrid grid_Gakkai;
         private ComponentSUI.SLabel lblIdo;
         private ComponentSUI.SButton btnIdoAdd;
         private ComponentSUI.SButton btnIdoEdit;
         private ComponentSUI.SButton btnIdoDel;
-        private C1.Win.C1TrueDBGrid.C1TrueDBGrid grid_Ido;
+        private ComponentSUI.SDataGrid grid_Ido;
         private ComponentSUI.SLabel lblTaikaiDate;
         private ComponentSUI.SDateBox iTaikaiDate;
         private ComponentSUI.SLabel lblTaikaiJiyu;

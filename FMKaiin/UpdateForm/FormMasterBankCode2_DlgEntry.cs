@@ -10,11 +10,11 @@ namespace App
     /// 銀行コードマスタ登録画面。<see cref="FormMasterBankCode_DlgEntry"/> と同じ内容を、S 系のコントロール（comset の UI）で作ったもの。
     /// </summary>
     /// <remarks>
-    /// Gc 系のコントロール・コードは使っていない。項目と入力欄の受け渡しは <see cref="XControlDB"/>、
+    /// Gc 系のコントロール・コードは使っていない。項目と入力欄の受け渡しは <see cref="SControlDB"/>、
     /// 入力ルールは <see cref="AppSControlRule"/> を使う。
-    /// 銀行名・支店名を入力すると、その読みを、それぞれのカナの欄へ追記する（<see cref="XControlDBRuby"/>）。
+    /// 銀行名・支店名を入力すると、その読みを、それぞれのカナの欄へ追記する（<see cref="SControlDBRuby"/>）。
     /// </remarks>
-    public partial class FormMasterBankCode2_DlgEntry : FormFrame
+    public partial class FormMasterBankCode2_DlgEntry : FormFrame2
     {
         /// <summary>
         /// 処理モード
@@ -37,7 +37,7 @@ namespace App
         /// </summary>
         public eMode Mode { get; set; }
 
-        XControlDB sctl;
+        SControlDB sctl;
 
         /// <summary>
         /// 起動時のレコード状態
@@ -116,12 +116,12 @@ namespace App
         /// </summary>
         protected override void FormFrame_Shown(object sender, EventArgs e)
         {
-            sctl = new XControlDB(this, getDataRow);
+            sctl = new SControlDB(this, getDataRow);
 
-            sctl.Add(new XControlDBText(t_bank_code.FBCD_Code, iBankCode));
-            sctl.Add(new XControlDBText(t_bank_code.FBCD_CodeShiten, iShitenCode));
+            sctl.Add(new SControlDBText(t_bank_code.FBCD_Code, iBankCode));
+            sctl.Add(new SControlDBText(t_bank_code.FBCD_CodeShiten, iShitenCode));
 
-            sctl.Add(new XControlDBRuby(
+            sctl.Add(new SControlDBRuby(
                             new string[]{
                                 t_bank_code.FBCD_Name,
                                 t_bank_code.FBCD_NameFurigana,
@@ -131,7 +131,7 @@ namespace App
                                 iNameKanaBank,
                             }));
 
-            sctl.Add(new XControlDBRuby(
+            sctl.Add(new SControlDBRuby(
                             new string[]{
                                 t_bank_code.FBCD_NameShiten,
                                 t_bank_code.FBCD_NameShitenFurigana,
@@ -140,7 +140,7 @@ namespace App
                                 iNameShiten,
                                 iNameKanaShiten,
                             }));
-            sctl.Add(new XControlDBText(t_bank_code.FBCD_FullName, iFullNameBank));
+            sctl.Add(new SControlDBText(t_bank_code.FBCD_FullName, iFullNameBank));
 
             sctl.EndAdd(AppSControlRule.Rule);
 

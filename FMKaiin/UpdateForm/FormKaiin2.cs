@@ -14,19 +14,19 @@ namespace App
     /// 会員情報（一覧）。<see cref="FormKaiin"/> と同じ内容を、S 系の部品（comset の UI）で作ったもの。
     /// </summary>
     /// <remarks>
-    /// この画面は、Gc 系・Yc 系のコントロール・コードを使っていない。グリッド（C1TrueDBGrid）と列・データの結び付けは <see cref="XGridDB"/>、
+    /// この画面は、Gc 系・Yc 系のコントロール・コードを使っていない。グリッド（<see cref="SDataGrid"/>）と列・データの結び付けは <see cref="SGridDB"/>、
     /// 検索欄の入力ルールは <see cref="AppSControlRule"/> を使う。
     /// 追加・訂正・コピー追加・再入会は、S 系の入力画面（<see cref="FormKaiin2_DlgEntry"/>）で行う。
     /// 会費予定額の調整（<see cref="FormKaiin2_DlgChosei"/>）、在籍期間（<see cref="FormKaiin2_DlgHistory"/>）、
     /// MAMIS データ取込（<see cref="FormMamisImport2"/>）も、S 系の画面を開く。
     /// </remarks>
-    public partial class FormKaiin2 : FormFrame
+    public partial class FormKaiin2 : FormFrame2
     {
         /// <summary>BIZ UDPゴシックが PC に無いときに、見出しや項目名に使うフォント。</summary>
         private const string FallbackFontFamily = "Meiryo UI";
 
         DBView dvKaiin;
-        XGridDB sgrid;
+        SGridDB sgrid;
 
         /// <summary>
         /// 会員-診療科の関連 DBView (_DlgEntryにて操作)
@@ -98,16 +98,16 @@ namespace App
             // 追加時の動作仕様のため、再表示時(Shown()時)のみソートする(GetReFillTable()の利用)
             dvKaiin = new DBView(AppGlobal.DB.GetReFillTable(TableProp.t_kaiin, $"ORDER BY {t_kaiin.FCD_Kaiin}"), this.BindingContext);
 
-            sgrid = new XGridDB(grid, this);
-            sgrid.Add(new XGridDBText(t_kaiin.FCD_Kaiin, "コード", 80, XGridDBCellDisp.Right) { UnboundFetch = ubCode });
-            sgrid.Add(new XGridDBText(t_kaiin.FKaiin_Name, "氏　名", 140)); //¶ 2026/12/07 CC 幅を 200 から 140 にした（全角 8 文字が収まる幅）。空いた分は、所属医療機関の列が使う
-            sgrid.Add(new XGridDBText(t_kaiin.FKaiin_Sex, "性別", 60, XGridDBCellDisp.Center) { UnboundFetch = ubSex });
-            sgrid.Add(new XGridDBText(t_kaiin.FKaiin_DateBirth, "生年月日", 120, XGridDBCellDisp.Center) { UnboundFetch = ubDateBirth });
-            sgrid.Add(new XGridDBText(t_kaiin.FKaiin_IsekiTorokuNo, "医籍登録番号", 110, XGridDBCellDisp.Right));
-            sgrid.Add(new XGridDBText(t_kaiin.FKaiin_TypeZaiseki, "在籍区分", 80, XGridDBCellDisp.Center) { UnboundFetch = ubZaiseki });
-            sgrid.Add(new XGridDBText(t_kaiin.FKaiin_DateNyukai, "在籍期間", 100, XGridDBCellDisp.Right) { UnboundFetch = ubZaisekiKikan }); //¶ 2026/12/07 CC 在籍期間の合計（F10 の在籍期間表示の「在籍期間」と同じ値）
-            sgrid.Add(new XGridDBText(t_kaiin.FKaiin_TypeKaiin, "会員区分", 120, XGridDBCellDisp.Center) { UnboundFetch = ubKaiinKbn }); //¶ 2026/12/04 CC 残りの幅をすべて使う列から、幅 120 にした（最長の「藤沢市勤務会員」が収まる幅）
-            sgrid.Add(new XGridDBText(t_kaiin.FID_Iryokikan, "所属医療機関", 0.0f) { UnboundFetch = ubIryoKikan }); //¶ 2026/12/04 CC 所属医療機関の名称。残りの幅をすべて使う
+            sgrid = new SGridDB(grid, this);
+            sgrid.Add(new SGridDBText(t_kaiin.FCD_Kaiin, "コード", 80, SGridDBCellDisp.Right) { UnboundFetch = ubCode });
+            sgrid.Add(new SGridDBText(t_kaiin.FKaiin_Name, "氏　名", 140)); //¶ 2026/12/07 CC 幅を 200 から 140 にした（全角 8 文字が収まる幅）。空いた分は、所属医療機関の列が使う
+            sgrid.Add(new SGridDBText(t_kaiin.FKaiin_Sex, "性別", 60, SGridDBCellDisp.Center) { UnboundFetch = ubSex });
+            sgrid.Add(new SGridDBText(t_kaiin.FKaiin_DateBirth, "生年月日", 120, SGridDBCellDisp.Center) { UnboundFetch = ubDateBirth });
+            sgrid.Add(new SGridDBText(t_kaiin.FKaiin_IsekiTorokuNo, "医籍登録番号", 110, SGridDBCellDisp.Right));
+            sgrid.Add(new SGridDBText(t_kaiin.FKaiin_TypeZaiseki, "在籍区分", 80, SGridDBCellDisp.Center) { UnboundFetch = ubZaiseki });
+            sgrid.Add(new SGridDBText(t_kaiin.FKaiin_DateNyukai, "在籍期間", 100, SGridDBCellDisp.Right) { UnboundFetch = ubZaisekiKikan }); //¶ 2026/12/07 CC 在籍期間の合計（F10 の在籍期間表示の「在籍期間」と同じ値）
+            sgrid.Add(new SGridDBText(t_kaiin.FKaiin_TypeKaiin, "会員区分", 120, SGridDBCellDisp.Left) { UnboundFetch = ubKaiinKbn }); //¶ 2026/12/04 CC 残りの幅をすべて使う列から、幅 120 にした（最長の「藤沢市勤務会員」が収まる幅）
+            sgrid.Add(new SGridDBText(t_kaiin.FID_Iryokikan, "所属医療機関", 0.0f) { UnboundFetch = ubIryoKikan }); //¶ 2026/12/04 CC 所属医療機関の名称。残りの幅をすべて使う
             sgrid.RowStyle = rowStyleUsed;
 
             sgrid.EndAdd(dvKaiin);
@@ -152,7 +152,7 @@ namespace App
         /// <summary>
         /// 退会レコードの表現設定（退会した会員の行は、文字を赤くする）
         /// </summary>
-        void rowStyleUsed(int row, C1.Win.C1TrueDBGrid.Style style)
+        void rowStyleUsed(int row, SDataGridStyle style)
         {
             t_kaiin xrow = new t_kaiin(dvKaiin[row]);
 
@@ -216,7 +216,7 @@ namespace App
             iSearchZaisekiTo.ValueChanged += iSearchZaiseki_ValueChanged;
         }
 
-        string ubCode(XGridDBColumn col, int row)
+        string ubCode(SGridDBColumn col, int row)
         {
             t_kaiin xrow = new t_kaiin(dvKaiin[row]);
 
@@ -230,14 +230,14 @@ namespace App
             return null;
         }
 
-        string ubSex(XGridDBColumn col, int row)
+        string ubSex(SGridDBColumn col, int row)
         {
             t_kaiin xrow = new t_kaiin(dvKaiin[row]);
 
             return Regex.Replace(enumKbn.DSex[(int)xrow.Kaiin_Sex], "性", "");
         }
 
-        string ubDateBirth(XGridDBColumn col, int row)
+        string ubDateBirth(SGridDBColumn col, int row)
         {
             t_kaiin xrow = new t_kaiin(dvKaiin[row]);
 
@@ -247,11 +247,11 @@ namespace App
             }
             else
             {
-                return AppDate.GetDateSlash(xrow.Kaiin_DateBirth);
+                return AppSDate.GetDateSlash(xrow.Kaiin_DateBirth);
             }
         }
 
-        string ubZaiseki(XGridDBColumn col, int row)
+        string ubZaiseki(SGridDBColumn col, int row)
         {
             t_kaiin xrow = new t_kaiin(dvKaiin[row]);
 
@@ -259,7 +259,7 @@ namespace App
         }
 
         //¶ 2026/12/07 CC 在籍期間の合計を「n年nヶ月」で返す。再入会の前の分を含む（F10 の在籍期間表示の「在籍期間」と同じ値）
-        string ubZaisekiKikan(XGridDBColumn col, int row)
+        string ubZaisekiKikan(SGridDBColumn col, int row)
         {
             t_kaiin xrow = new t_kaiin(dvKaiin[row]);
 
@@ -273,7 +273,7 @@ namespace App
             return "";
         }
 
-        string ubKaiinKbn(XGridDBColumn col, int row)
+        string ubKaiinKbn(SGridDBColumn col, int row)
         {
             t_kaiin xrow = new t_kaiin(dvKaiin[row]);
 
@@ -281,7 +281,7 @@ namespace App
         }
 
         //¶ 2026/12/04 CC 所属医療機関の名称を返す。所属が無い会員と、医療機関マスターに無い ID は、空欄にする
-        string ubIryoKikan(XGridDBColumn col, int row)
+        string ubIryoKikan(SGridDBColumn col, int row)
         {
             t_kaiin xrow = new t_kaiin(dvKaiin[row]);
 
@@ -349,7 +349,7 @@ namespace App
             {
                 if (filter != "")
                     filter += " AND ";
-                filter += $"({t_kaiin.FKaiin_DateBirth} = #{AppDate.GetDateSeirekiSlash(iSearchBirthday.Value.Value)}#)";
+                filter += $"({t_kaiin.FKaiin_DateBirth} = #{AppSDate.GetDateSeirekiSlash(iSearchBirthday.Value.Value)}#)";
             }
 
             // 医籍登録番号
@@ -419,7 +419,7 @@ namespace App
             changeFuncKey();
         }
 
-        private void grid_RowColChange(object sender, C1.Win.C1TrueDBGrid.RowColChangeEventArgs e)
+        private void grid_RowColChange(object sender, SDataGridRowColChangeEventArgs e)
         {
             changeFuncKey();
         }
@@ -555,7 +555,7 @@ namespace App
             if (ret != AppKaiinCsvFile.eResut.None)
             {
                 FormLogView2 frm = new FormLogView2();
-                frm.SelectedYM = AppDate.ParseDateFirstDay(DateTime.Now);
+                frm.SelectedYM = AppSDate.ParseDateFirstDay(DateTime.Now);
                 frm.Table = csv.Logs.GetTable();
                 frm.TitleText = "CSV出力結果";
                 frm.ShowDialog();

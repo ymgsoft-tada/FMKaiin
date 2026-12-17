@@ -10,18 +10,18 @@ namespace App
     /// 基本情報。<see cref="FormMasterBasic"/> と同じ内容を、S 系のコントロール（comset の UI）で作ったもの。
     /// </summary>
     /// <remarks>
-    /// Gc 系のコントロール・コードは使っていない。項目と入力欄の受け渡しは <see cref="XControlDB"/>、
+    /// Gc 系のコントロール・コードは使っていない。項目と入力欄の受け渡しは <see cref="SControlDB"/>、
     /// 入力ルールは <see cref="AppSControlRule"/>、銀行の一覧は <see cref="AppSTableCombo"/> を使う。
     /// FormMasterBasic との違いは、FAX 番号の入力欄を電話番号とは別に持つこと
     /// （FormMasterBasic は、「電話番号 2」と「FAX 番号」の 2 項目を、同じ 3 つの入力欄に結び付けている）。
     /// 「電話番号 2」の項目は、この画面では表示も変更もしない。
     /// </remarks>
-    public partial class FormMasterBasic2 : FormFrame
+    public partial class FormMasterBasic2 : FormFrame2
     {
         /// <summary>BIZ UDPゴシックが PC に無いときに、見出しや項目名に使うフォント。</summary>
         private const string FallbackFontFamily = "Meiryo UI";
 
-        private XControlDB sctl;
+        private SControlDB sctl;
         private DBView dvBasic;
 
         /// <summary>
@@ -89,9 +89,9 @@ namespace App
 
             dvBasic = new DBView(AppGlobal.DB.GetFillTable(TableProp.t_basic));
 
-            sctl = new XControlDB(this, getDataRow, AppGlobal.DB.DBZipCode);
+            sctl = new SControlDB(this, getDataRow, AppGlobal.DB.DBZipCode);
 
-            sctl.Add(new XControlDBRuby(
+            sctl.Add(new SControlDBRuby(
                             new string[]{
                                 t_basic.FBAS_Name,
                                 t_basic.FBAS_NameFurigana,
@@ -101,9 +101,9 @@ namespace App
                                 iNameFurigana,
                             }));
 
-            sctl.Add(new XControlDBText(t_basic.FBAS_NameDaihyo, iNameDaihyo));
+            sctl.Add(new SControlDBText(t_basic.FBAS_NameDaihyo, iNameDaihyo));
 
-            sctl.Add(new XControlDBPostAddr(
+            sctl.Add(new SControlDBPostAddr(
                             new string[]{
                                 t_basic.FBAS_Post,
                                 t_basic.FBAS_Addr1
@@ -114,12 +114,12 @@ namespace App
                                 iAddr1
                             }));
 
-            sctl.Add(new XControlDBText(t_basic.FBAS_Addr2, iAddr2));
-            sctl.Add(new XControlDBHyphenSplit(t_basic.FBAS_Tel1, new STextBox[] { iTel1_1, iTel1_2, iTel1_3 }));
-            sctl.Add(new XControlDBHyphenSplit(t_basic.FBAS_Fax, new STextBox[] { iFax_1, iFax_2, iFax_3 }));
-            sctl.Add(new XControlDBText(t_basic.FBAS_HojinNo, iHojinNo));
-            sctl.Add(new XControlDBCombo(t_basic.FBAS_DispSeireki, iDispSeireki));
-            sctl.Add(new XControlDBCombo(t_basic.FID_Bank, iBank));
+            sctl.Add(new SControlDBText(t_basic.FBAS_Addr2, iAddr2));
+            sctl.Add(new SControlDBHyphenSplit(t_basic.FBAS_Tel1, new STextBox[] { iTel1_1, iTel1_2, iTel1_3 }));
+            sctl.Add(new SControlDBHyphenSplit(t_basic.FBAS_Fax, new STextBox[] { iFax_1, iFax_2, iFax_3 }));
+            sctl.Add(new SControlDBText(t_basic.FBAS_HojinNo, iHojinNo));
+            sctl.Add(new SControlDBCombo(t_basic.FBAS_DispSeireki, iDispSeireki));
+            sctl.Add(new SControlDBCombo(t_basic.FID_Bank, iBank));
 
             sctl.EndAdd(AppSControlRule.Rule);
 

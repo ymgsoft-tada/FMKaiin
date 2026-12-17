@@ -1,0 +1,155 @@
+# I-10a 入力できる一覧: 行を移ると、入力欄がその行の値に切り替わる。何も変えずに行を移っても、行の値は変わらない（会員データの入力画面の 4 つの一覧）
+#
+# 2026/12/15 の不具合の再発防止。医師会会費（日医・県医・市医）の一覧だけ、行が変わったときの読み直し（RowFetchDemand）が登録されておらず、
+#   入力欄が 1 行目の値のままになり、2 行目以降で入力欄からフォーカスが外れると、1 行目の値がその行へ書き戻されていた
+#
+# 対象は 会員 1（見本　太郎。医師会会費は 日医（CD 12000）・県医・市医（CD 31001）の 3 行で、支払方法はどれも 口座①。診療科目は 内科 の 1 行、参加医会は 内科医会 の 1 行、所属学会は 0 行）
+# 期待値の根拠
+#   行ごとの違いが見えるように、ログインの前に、県医の支払方法を 口座②（2）、市医を 口座③（3）にしておく
+#   医師会会費の一覧（grid_KaihiIshikai）は、タブの外（画面の左下）。入力欄は iIshikai（ID_Kaihi）と iIshikaiShiharai（口座①・②・③・現金。index 0～3、DB の値は 1・2・3・9）
+#   診療科目（F5 情報 1）・参加医会（F6 情報 2）・所属学会（F7 情報 3）は、追加ボタンで 2 行目を足してから、行を移って確かめる
+# 自信がない点
+#   医師会会費の一覧の行の順（日医・県医・市医の順と見ている。違えば、入力欄と SQL の比較で NG になる）
+#   テーブル コンボ（iTantoKamoku・iSyozokuGakkai）の SelectedIndex が読めること
+#db demo
+sql UPDATE t_kaiin_kaihi SET KaihiShiharai = 2 WHERE ID_Kaiin = 1 AND KaihiTypeIkai = 2
+sql UPDATE t_kaiin_kaihi SET KaihiShiharai = 3 WHERE ID_Kaiin = 1 AND KaihiTypeIkai = 3
+login 1 mihon
+wait FormMain2
+click btnKaiin
+wait FormKaiin2
+
+select-row grid 0
+key F3
+wait FormKaiin2_DlgEntry
+expect-text iName 見本　太郎
+
+# --- 医師会会費（日医・県医・市医）---
+expect-value dvKaiinKaihiIshikai.Count 3
+# 開いた直後は 1 行目（日医）
+expect-value-sql iIshikai.SelectedValue SELECT ID_Kaihi FROM t_kaiin_kaihi WHERE ID_Kaiin = 1 AND KaihiTypeIkai = 1
+expect-value iIshikaiShiharai.SelectedIndex 0
+# 2 行目（県医）へ移ると、入力欄が県医の値になる
+select-row grid_KaihiIshikai 1
+expect-value-sql iIshikai.SelectedValue SELECT ID_Kaihi FROM t_kaiin_kaihi WHERE ID_Kaiin = 1 AND KaihiTypeIkai = 2
+expect-value iIshikaiShiharai.SelectedIndex 1
+# 何も変えずに、入力を始めて、Tab で 支払方法 → 次の行（市医）の名称 へ移る
+#   1 列目（会員区分）は入力できない列なので、2 列目（医師会名称）のセルを指してから始める
+select-row grid_KaihiIshikai 1 1
+expect-value grid_KaihiIshikai.Col 1
+call sgrid_kaihiIshikai.SelectInput
+expect-focus iIshikai
+press Tab
+expect-focus iIshikaiShiharai
+press Tab
+expect-focus iIshikai
+expect-value-sql iIshikai.SelectedValue SELECT ID_Kaihi FROM t_kaiin_kaihi WHERE ID_Kaiin = 1 AND KaihiTypeIkai = 3
+expect-value iIshikaiShiharai.SelectedIndex 2
+# 市医の支払方法だけを 現金 に変える
+press Tab
+expect-focus iIshikaiShiharai
+set iIshikaiShiharai index:3
+# 1 行目・2 行目に戻ると、それぞれの値が出る（変えていない行は、元のまま）
+select-row grid_KaihiIshikai 0
+expect-value-sql iIshikai.SelectedValue SELECT ID_Kaihi FROM t_kaiin_kaihi WHERE ID_Kaiin = 1 AND KaihiTypeIkai = 1
+expect-value iIshikaiShiharai.SelectedIndex 0
+select-row grid_KaihiIshikai 1
+expect-value-sql iIshikai.SelectedValue SELECT ID_Kaihi FROM t_kaiin_kaihi WHERE ID_Kaiin = 1 AND KaihiTypeIkai = 2
+expect-value iIshikaiShiharai.SelectedIndex 1
+select-row grid_KaihiIshikai 2
+expect-value-sql iIshikai.SelectedValue SELECT ID_Kaihi FROM t_kaiin_kaihi WHERE ID_Kaiin = 1 AND KaihiTypeIkai = 3
+expect-value iIshikaiShiharai.SelectedIndex 3
+capture ishikai
+
+# --- 診療科目（情報 1）: 内科 の 1 行に、2 行目を足す ---
+key F5
+expect-value dvKaiinShinryo.Count 1
+select-row grid_Sinryo 0
+expect-value iTantoKamoku.SelectedValue 1
+click btnKamokuAdd
+set iTantoKamoku index:2
+show-value iTantoKamoku.SelectedValue
+# 1 行目へ移ると 内科、2 行目へ戻ると 足した科目
+select-row grid_Sinryo 0
+expect-value iTantoKamoku.SelectedValue 1
+select-row grid_Sinryo 1
+expect-value iTantoKamoku.SelectedIndex 2
+# 何も変えずに、1 行目で入力を始めて、Tab で次の行へ移る
+select-row grid_Sinryo 0
+call sgrid_shinryo.SelectInput
+expect-focus iTantoKamoku
+press Tab
+expect-value iTantoKamoku.SelectedIndex 2
+select-row grid_Sinryo 0
+expect-value iTantoKamoku.SelectedValue 1
+
+# --- 参加医会（情報 2）: 内科医会（口座①）の 1 行に、2 行目（現金）を足す ---
+key F6
+expect-value dvKaiinKaihi.Count 1
+click btnKaihiAdd
+set iSankaIkai index:1
+set iShiharai index:3
+select-row grid_Kaihi 0
+expect-value-sql iSankaIkai.SelectedValue SELECT ID_Kaihi FROM t_kaihi WHERE CD_Kaihi = 40400
+expect-value iShiharai.SelectedIndex 0
+select-row grid_Kaihi 1
+expect-value iSankaIkai.SelectedIndex 1
+expect-value iShiharai.SelectedIndex 3
+# 何も変えずに、1 行目で入力を始めて、Tab で 支払方法 → 次の行 へ移る
+select-row grid_Kaihi 0 0
+call sgrid_kaihi.SelectInput
+expect-focus iSankaIkai
+press Tab
+expect-focus iShiharai
+expect-value iShiharai.SelectedIndex 0
+press Tab
+expect-focus iSankaIkai
+expect-value iSankaIkai.SelectedIndex 1
+expect-value iShiharai.SelectedIndex 3
+select-row grid_Kaihi 0
+expect-value iShiharai.SelectedIndex 0
+
+# --- 所属学会（情報 3）: 2 行足す ---
+key F7
+expect-value dvKaiinGakkai.Count 0
+click btnGakkaiAdd
+set iSyozokuGakkai index:0
+click btnGakkaiAdd
+set iSyozokuGakkai index:1
+expect-value dvKaiinGakkai.Count 2
+select-row grid_Gakkai 0
+expect-value iSyozokuGakkai.SelectedIndex 0
+select-row grid_Gakkai 1
+expect-value iSyozokuGakkai.SelectedIndex 1
+select-row grid_Gakkai 0
+call sgrid_gakkai.SelectInput
+expect-focus iSyozokuGakkai
+press Tab
+expect-value iSyozokuGakkai.SelectedIndex 1
+select-row grid_Gakkai 0
+expect-value iSyozokuGakkai.SelectedIndex 0
+
+key F11
+wait FormKaiin2
+
+# DB: 医師会会費は、市医の支払方法だけが 現金（9）に変わる。会費（ID_Kaihi）は 3 行とも元のまま
+expect-sql 3 SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = 1 AND KaihiTypeIkai IN (1, 2, 3)
+expect-sql 1 SELECT KaihiShiharai FROM t_kaiin_kaihi WHERE ID_Kaiin = 1 AND KaihiTypeIkai = 1
+expect-sql 2 SELECT KaihiShiharai FROM t_kaiin_kaihi WHERE ID_Kaiin = 1 AND KaihiTypeIkai = 2
+expect-sql 9 SELECT KaihiShiharai FROM t_kaiin_kaihi WHERE ID_Kaiin = 1 AND KaihiTypeIkai = 3
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin_kaihi AS k INNER JOIN t_kaihi AS h ON k.ID_Kaihi = h.ID_Kaihi WHERE k.ID_Kaiin = 1 AND k.KaihiTypeIkai = 1 AND h.CD_Kaihi = 12000
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin_kaihi AS k INNER JOIN t_kaihi AS h ON k.ID_Kaihi = h.ID_Kaihi WHERE k.ID_Kaiin = 1 AND k.KaihiTypeIkai = 2 AND h.Kaihi_Zokusei = 2
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin_kaihi AS k INNER JOIN t_kaihi AS h ON k.ID_Kaihi = h.ID_Kaihi WHERE k.ID_Kaiin = 1 AND k.KaihiTypeIkai = 3 AND h.CD_Kaihi = 31001
+# 診療科目: 内科 と 足した 1 行
+expect-sql 2 SELECT COUNT(*) FROM t_kaiin_shinryoka WHERE ID_Kaiin = 1
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin_shinryoka WHERE ID_Kaiin = 1 AND ID_Shinryoka = 1
+# 参加医会: 内科医会（口座①）と 足した 1 行（現金）
+expect-sql 2 SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = 1 AND KaihiTypeIkai = 4
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin_kaihi AS k INNER JOIN t_kaihi AS h ON k.ID_Kaihi = h.ID_Kaihi WHERE k.ID_Kaiin = 1 AND k.KaihiTypeIkai = 4 AND h.CD_Kaihi = 40400 AND k.KaihiShiharai = 1
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin_kaihi AS k INNER JOIN t_kaihi AS h ON k.ID_Kaihi = h.ID_Kaihi WHERE k.ID_Kaiin = 1 AND k.KaihiTypeIkai = 4 AND h.CD_Kaihi <> 40400 AND k.KaihiShiharai = 9
+# 所属学会: 別々の学会が 2 行
+expect-sql 2 SELECT COUNT(*) FROM t_kaiin_gakkai WHERE ID_Kaiin = 1
+expect-sql 2 SELECT COUNT(*) FROM (SELECT DISTINCT ID_Gakkai FROM t_kaiin_gakkai WHERE ID_Kaiin = 1)
+
+key F12
+wait FormMain2

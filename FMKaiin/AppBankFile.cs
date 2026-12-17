@@ -344,7 +344,7 @@ namespace App
 
 			if (cnt_detail == 0)
 			{
-				Logs.Apend(LogTable.eStatus.Warning, $"{AppDate.GetYearMonth(ym)}度の引落明細データが作成されていません。");
+				Logs.Apend(LogTable.eStatus.Warning, $"{AppSDate.GetYearMonth(ym)}度の引落明細データが作成されていません。");
 				result = eResut.DataNotFound;
 			}
 			else
@@ -356,7 +356,7 @@ namespace App
 			else
 			if (cnt_record == 0)
 			{
-				Logs.Apend(LogTable.eStatus.Warning, $"{AppDate.GetYearMonth(ym)}度に口座引落の対象となる明細がありません。");
+				Logs.Apend(LogTable.eStatus.Warning, $"{AppSDate.GetYearMonth(ym)}度に口座引落の対象となる明細がありません。");
 				result = eResut.DataNotFound;
 			}
 			else

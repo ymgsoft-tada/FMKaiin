@@ -479,7 +479,7 @@ namespace App
 			setFieldValue(rep, CRep14_HikiotoshiKakunin.FFldTitle, title);
 
 			// 月分
-			//string date = AppDate.GetYearMonth(SelectedDateYM)+"分";
+			//string date = AppSDate.GetYearMonth(SelectedDateYM)+"分";
 			//setFieldValue(rep, CRep14_HikiotoshiKakunin.FFldDateYear, date);
 
 			// 会社名

@@ -28,7 +28,6 @@ namespace App
 		private DBView dvKaisetsuShutai;
 		private DBView dvTantosha;
 
-		private int nendo;
 		private int MAX_LINE = 1;
 		private string FldKamoku = "F_Kamoku";
 
@@ -121,7 +120,7 @@ namespace App
 			//¶ 2026/12/03 CC 「最終更新日」には、その医療機関の最終更新日を出す（それまでは、印刷した日時を出していた）。
 			//¶ 2026/12/03 CC 表示は、基本情報の日付表示（和暦・西暦）に従う
 			object lastUpdate = xrow[t_iryokikan.FLastUpdate];
-			setFieldValue(rep, CRepIryoKikan.FF_Date, ( lastUpdate == null || lastUpdate == DBNull.Value ) ? "" : AppDate.GetDate(Cast.DateTime(lastUpdate)));
+			setFieldValue(rep, CRepIryoKikan.FF_Date, ( lastUpdate == null || lastUpdate == DBNull.Value ) ? "" : AppSDate.GetDate(Cast.DateTime(lastUpdate)));
 			
 			//担当者
 			dvTantosha.FindRow(xrow[t_iryokikan.FLastUpdateUser]);

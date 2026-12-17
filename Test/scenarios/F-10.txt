@@ -26,6 +26,18 @@ show-value marginLeft
 show-value marginTop
 sleep 2000
 capture f10-before
+# ツール バーと帳票の表示が、画面の右端まで広がっている（右の余白 = 左の余白）。最大化のときも、解除したときも
+#   2026/12/15 の不具合の再発防止: 開く側が画面の幅を 1220 に変えた後で、配置の基準を取っていたので、広げた分が右の余白として残っていた
+expect-value WindowState Maximized
+expect-side-margins secTool
+expect-side-margins ppc
+window-state Normal
+expect-value WindowState Normal
+expect-side-margins secTool
+expect-side-margins ppc
+capture f10-normal
+window-state Maximized
+expect-side-margins ppc
 
 # 余白設定を開く
 click btnSetting

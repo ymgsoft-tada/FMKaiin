@@ -34,12 +34,10 @@ namespace App
             this.icoHeading = new ComponentSUI.IconBox();
             this.lblHeading = new ComponentSUI.SLabel();
             this.secBody = new ComponentSUI.SectionPanel();
-            this.gridHead = new C1.Win.C1TrueDBGrid.C1TrueDBGrid();
+            this.gridHead = new ComponentSUI.SDataGrid();
             this.lblDetail = new ComponentSUI.SLabel();
-            this.gridDetail = new C1.Win.C1TrueDBGrid.C1TrueDBGrid();
+            this.gridDetail = new ComponentSUI.SDataGrid();
             this.secBody.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.gridHead)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.gridDetail)).BeginInit();
             this.SuspendLayout();
             // 
             // funckey
@@ -93,23 +91,10 @@ namespace App
             // 
             // gridHead
             // 
-            this.gridHead.CaptionHeight = 16;
-            this.gridHead.GroupByCaption = "列でグループ化するには、ここに列ヘッダをドラッグします。";
-            this.gridHead.Images.Add(((System.Drawing.Image)(resources.GetObject("gridHead.Images"))));
             this.gridHead.Location = new System.Drawing.Point(16, 16);
             this.gridHead.Name = "gridHead";
-            this.gridHead.PreviewInfo.Caption = "印刷プレビューウィンドウ";
-            this.gridHead.PreviewInfo.Location = new System.Drawing.Point(0, 0);
-            this.gridHead.PreviewInfo.Size = new System.Drawing.Size(0, 0);
-            this.gridHead.PreviewInfo.ZoomFactor = 75D;
-            this.gridHead.PrintInfo.MeasurementDevice = C1.Win.C1TrueDBGrid.PrintInfo.MeasurementDeviceEnum.Screen;
-            this.gridHead.PrintInfo.MeasurementPrinterName = null;
-            this.gridHead.PrintInfo.PageSettings = ((System.Drawing.Printing.PageSettings)(resources.GetObject("gridHead.PrintInfo.PageSettings")));
-            this.gridHead.PropBag = resources.GetString("gridHead.PropBag");
-            this.gridHead.RowHeight = 14;
             this.gridHead.Size = new System.Drawing.Size(1048, 192);
             this.gridHead.TabIndex = 0;
-            this.gridHead.UseCompatibleTextRendering = false;
             // 
             // lblDetail
             // 
@@ -125,23 +110,10 @@ namespace App
             // 
             // gridDetail
             // 
-            this.gridDetail.CaptionHeight = 16;
-            this.gridDetail.GroupByCaption = "列でグループ化するには、ここに列ヘッダをドラッグします。";
-            this.gridDetail.Images.Add(((System.Drawing.Image)(resources.GetObject("gridDetail.Images"))));
             this.gridDetail.Location = new System.Drawing.Point(16, 248);
             this.gridDetail.Name = "gridDetail";
-            this.gridDetail.PreviewInfo.Caption = "印刷プレビューウィンドウ";
-            this.gridDetail.PreviewInfo.Location = new System.Drawing.Point(0, 0);
-            this.gridDetail.PreviewInfo.Size = new System.Drawing.Size(0, 0);
-            this.gridDetail.PreviewInfo.ZoomFactor = 75D;
-            this.gridDetail.PrintInfo.MeasurementDevice = C1.Win.C1TrueDBGrid.PrintInfo.MeasurementDeviceEnum.Screen;
-            this.gridDetail.PrintInfo.MeasurementPrinterName = null;
-            this.gridDetail.PrintInfo.PageSettings = ((System.Drawing.Printing.PageSettings)(resources.GetObject("gridDetail.PrintInfo.PageSettings")));
-            this.gridDetail.PropBag = resources.GetString("gridDetail.PropBag");
-            this.gridDetail.RowHeight = 14;
             this.gridDetail.Size = new System.Drawing.Size(1048, 326);
             this.gridDetail.TabIndex = 1;
-            this.gridDetail.UseCompatibleTextRendering = false;
             // 
             // FormMamisImport2_DlgLog
             // 
@@ -166,8 +138,6 @@ namespace App
             this.Controls.SetChildIndex(this.lblHeading, 0);
             this.Controls.SetChildIndex(this.secBody, 0);
             this.secBody.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.gridHead)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.gridDetail)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -178,8 +148,8 @@ namespace App
         private ComponentSUI.IconBox icoHeading;
         private ComponentSUI.SLabel lblHeading;
         private ComponentSUI.SectionPanel secBody;
-        private C1.Win.C1TrueDBGrid.C1TrueDBGrid gridHead;
+        private ComponentSUI.SDataGrid gridHead;
         private ComponentSUI.SLabel lblDetail;
-        private C1.Win.C1TrueDBGrid.C1TrueDBGrid gridDetail;
+        private ComponentSUI.SDataGrid gridDetail;
     }
 }

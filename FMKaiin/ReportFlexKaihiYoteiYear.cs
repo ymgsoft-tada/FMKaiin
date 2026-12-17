@@ -197,7 +197,7 @@ namespace App
 				dvKaiin = new DBView(AppGlobal.DB.FillQuery($"{sqlstr} WHERE {where_kaiin}"));
 
 				// 対象月
-				string selected_ym = AppDate.GetYearMonthSeirekiSlash(SelectedDateYM);
+				string selected_ym = AppSDate.GetYearMonthSeirekiSlash(SelectedDateYM);
 				selectedMonth = Cast.Int(selected_ym.Substring(selected_ym.Length - 2));
 
 				// 会員別に集計しておく
@@ -270,7 +270,7 @@ namespace App
 						{
 							t_kaiin_chosei tmprow = new t_kaiin_chosei(dvKaiinChosei[j]);
 
-							string selected_ym2 = AppDate.GetYearMonthSeirekiSlash(tmprow.KCS_DateYM);
+							string selected_ym2 = AppSDate.GetYearMonthSeirekiSlash(tmprow.KCS_DateYM);
 							int selectedMonth2 = Cast.Int(selected_ym2.Substring(selected_ym.Length - 2)); // 調整額の月
 
 							// 調整データの会費情報
@@ -525,11 +525,11 @@ namespace App
 			setFieldValue(rep, CRep10_KaihiYoteiYear.FFldTitle, title);
 
 			// 年表示
-			string year = $"{AppDate.GetYearSeireki(SelectedDateYM)}年分";
+			string year = $"{AppSDate.GetYearSeireki(SelectedDateYM)}年分";
 			setFieldValue(rep, CRep10_KaihiYoteiYear.FFldDateYear, year);
 
 			// 月分
-			//string date = AppDate.GetYearMonth(SelectedDateYM)+"分";
+			//string date = AppSDate.GetYearMonth(SelectedDateYM)+"分";
 			//setFieldValue(rep, CRep10_KaihiYoteiYear.FFldDateYear, date);
 
 			// 会社名,TEL,FAX

@@ -396,7 +396,7 @@ namespace App
 		/// </summary>
 		public static string GetDate(DateTime dt)
 		{
-			return AppDate.GetDate(dt, " ");
+			return AppSDate.GetDate(dt, " ");
 		}
 
 		/// <summary>
@@ -405,7 +405,7 @@ namespace App
 		/// </summary>
 		public static string GetYear(DateTime dt)
 		{
-			return AppDate.GetYear(dt);
+			return AppSDate.GetYear(dt);
 		}
 
 		/// <summary>
@@ -414,7 +414,7 @@ namespace App
 		/// </summary>
 		public static string GetYearMonth(DateTime dt)
 		{
-			return AppDate.GetYearMonth(dt, " ");
+			return AppSDate.GetYearMonth(dt, " ");
 		}
 
 		/// <summary>

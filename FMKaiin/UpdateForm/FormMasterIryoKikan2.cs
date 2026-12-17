@@ -12,12 +12,12 @@ namespace App
     /// 医療機関マスタ（一覧）。<see cref="FormMasterIryoKikan"/> と同じ内容を、S 系の部品（comset の UI）で作ったもの。
     /// </summary>
     /// <remarks>
-    /// この画面は、Gc 系のコントロール・コードを使っていない。グリッド（C1TrueDBGrid）と列・データの結び付けは <see cref="XGridDB"/>、
+    /// この画面は、Gc 系のコントロール・コードを使っていない。グリッド（<see cref="SDataGrid"/>）と列・データの結び付けは <see cref="SGridDB"/>、
     /// 検索欄の入力ルールは <see cref="AppSControlRule"/>、組コードの一覧は <see cref="AppSTableCombo"/> を使う。
     /// 追加・訂正は、S 系の入力画面（<see cref="FormMasterIryoKikan2_DlgEntry"/>）で行う。
     /// 医療機関一覧表・医療機関情報の印刷は、メニューから開く条件の画面（<see cref="FormOutIryoKikan2"/>）で行う（2026/12/03 に、この画面の印刷プレビューのキーを外した）。
     /// </remarks>
-    public partial class FormMasterIryoKikan2 : FormFrame
+    public partial class FormMasterIryoKikan2 : FormFrame2
     {
         /// <summary>BIZ UDPゴシックが PC に無いときに、見出しや項目名に使うフォント。</summary>
         private const string FallbackFontFamily = "Meiryo UI";
@@ -26,7 +26,7 @@ namespace App
         private const string KbnTaikaiAll = "all";
 
         DBView dvKikan;
-        XGridDB sgrid;
+        SGridDB sgrid;
 
         /// <summary>
         /// 組コード情報 DBView iSearch
@@ -101,12 +101,12 @@ namespace App
             // 追加時の動作仕様のため、再表示時(Shown()時)のみソートする(GetReFillTable()の利用)
             dvKikan = new DBView(AppGlobal.DB.GetReFillTable(TableProp.t_iryokikan, $"ORDER BY {t_iryokikan.FIRK_Code}"), this.BindingContext);
 
-            sgrid = new XGridDB(grid, this);
-            sgrid.Add(new XGridDBText(t_iryokikan.FIRK_Code, "コード", 0.10f, XGridDBCellDisp.Right));
-            sgrid.Add(new XGridDBText(t_iryokikan.FIRK_Name, "施設正式名", 0.5f));
-            sgrid.Add(new XGridDBText(t_iryokikan.FIRK_KumiCode, "組コード", 0.15f, XGridDBCellDisp.Left) { UnboundFetch = ubKumiCode });
-            sgrid.Add(new XGridDBText(t_iryokikan.FIRK_KaisetsuShutai, "開設主体", 0.15f) { UnboundFetch = ubKaisetsuShutai });
-            sgrid.Add(new XGridDBText(t_iryokikan.FIRK_TaikaiKbn, "退会区分", 0.0f, XGridDBCellDisp.Center) { UnboundFetch = ubTaikaiKbn });
+            sgrid = new SGridDB(grid, this);
+            sgrid.Add(new SGridDBText(t_iryokikan.FIRK_Code, "コード", 0.10f, SGridDBCellDisp.Right));
+            sgrid.Add(new SGridDBText(t_iryokikan.FIRK_Name, "施設正式名", 0.5f));
+            sgrid.Add(new SGridDBText(t_iryokikan.FIRK_KumiCode, "組コード", 0.15f, SGridDBCellDisp.Left) { UnboundFetch = ubKumiCode });
+            sgrid.Add(new SGridDBText(t_iryokikan.FIRK_KaisetsuShutai, "開設主体", 0.15f) { UnboundFetch = ubKaisetsuShutai });
+            sgrid.Add(new SGridDBText(t_iryokikan.FIRK_TaikaiKbn, "退会区分", 0.0f, SGridDBCellDisp.Center) { UnboundFetch = ubTaikaiKbn });
             sgrid.EndAdd(dvKikan);
 
             // _DlgEntry画面のGrid用データ取得
@@ -128,7 +128,7 @@ namespace App
         /// <summary>
         /// grid 開設主体の文字列編集（ID を名称にする）
         /// </summary>
-        string ubKaisetsuShutai(XGridDBColumn col, int row)
+        string ubKaisetsuShutai(SGridDBColumn col, int row)
         {
             t_iryokikan xrow = new t_iryokikan(dvKikan[row]);
 
@@ -149,7 +149,7 @@ namespace App
         /// <summary>
         /// grid 組コードの文字列編集（ID を名称にする）
         /// </summary>
-        string ubKumiCode(XGridDBColumn col, int row)
+        string ubKumiCode(SGridDBColumn col, int row)
         {
             t_iryokikan xrow = new t_iryokikan(dvKikan[row]);
 
@@ -170,7 +170,7 @@ namespace App
         /// <summary>
         /// grid 退会区分の文字列編集
         /// </summary>
-        string ubTaikaiKbn(XGridDBColumn col, int row)
+        string ubTaikaiKbn(SGridDBColumn col, int row)
         {
             t_iryokikan xrow = new t_iryokikan(dvKikan[row]);
 

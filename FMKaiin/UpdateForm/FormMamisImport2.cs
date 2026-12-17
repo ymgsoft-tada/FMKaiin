@@ -13,7 +13,7 @@ namespace App
     /// 読込・照合・取込の処理は、元の画面と同じもの（<see cref="AppMamisImport"/>）を使う。
     /// 取込確認と、取込結果・取込履歴は、S 系の画面（<see cref="FormMamisImport2_DlgConfirm"/>・<see cref="FormMamisImport2_DlgLog"/>）を開く。
     /// </remarks>
-    public partial class FormMamisImport2 : FormFrame
+    public partial class FormMamisImport2 : FormFrame2
     {
         /// <summary>BIZ UDPゴシックが PC に無いときに、見出しや項目名に使うフォント。</summary>
         private const string FallbackFontFamily = "Meiryo UI";

@@ -14,17 +14,17 @@ namespace App
     /// </summary>
     /// <remarks>
     /// <para>
-    /// Gc 系・Yc 系のコントロール・コードは使っていない。項目と入力欄の受け渡しは <see cref="XControlDB"/>、
+    /// Gc 系・Yc 系のコントロール・コードは使っていない。項目と入力欄の受け渡しは <see cref="SControlDB"/>、
     /// 入力ルールは <see cref="AppSControlRule"/>、区分の一覧は <see cref="AppSCombo"/>、
     /// 表から選ぶ一覧（医療機関・医師会・診療科・学会・会費など）は <see cref="AppSTableCombo"/> を使う。
     /// 情報1 ～ 情報3 の切り替えは <see cref="STabControl"/>。
     /// </para>
     /// <para>
-    /// 一覧（医師会の会費・診療科目・参加医会・所属学会）は <see cref="XGridDB"/> で、セルに入力欄を重ねて、その場で編集する。
+    /// 一覧（医師会の会費・診療科目・参加医会・所属学会）は <see cref="SGridDB"/> で、セルに入力欄を重ねて、その場で編集する。
     /// 異動情報の追加・訂正は <see cref="FormKaiin2_DlgEntry_Idoinfo"/>、銀行コードの選択は <see cref="FormSelectorBankCode2"/> で行う。
     /// </para>
     /// </remarks>
-    public partial class FormKaiin2_DlgEntry : FormFrame
+    public partial class FormKaiin2_DlgEntry : FormFrame2
     {
         /// <summary>BIZ UDPゴシックが PC に無いときに、見出しや項目名に使うフォント。</summary>
         private const string FallbackFontFamily = "Meiryo UI";
@@ -67,7 +67,7 @@ namespace App
         /// <summary>
         /// コントロールとデータ連結クラス
         /// </summary>
-        XControlDB sctl;
+        SControlDB sctl;
 
         /// <summary>
         /// 医療機関マスタ DBView iSearch用
@@ -91,7 +91,7 @@ namespace App
         /// <summary>
         /// コントロールとデータ連結クラス 医療機関情報用
         /// </summary>
-        XControlDB sctl_iryo;
+        SControlDB sctl_iryo;
 
         // --医師会会員Grid--
         /// <summary>
@@ -110,11 +110,11 @@ namespace App
         /// <summary>
         /// 医師会会員Grid
         /// </summary>
-        XGridDB sgrid_kaihiIshikai;
+        SGridDB sgrid_kaihiIshikai;
         /// <summary>
         /// コントロールとデータ連結クラス_医師会会員Grid用
         /// </summary>
-        XControlDB sctl_kaihiIshikai;
+        SControlDB sctl_kaihiIshikai;
 
         // --診療科目Grid--
         /// <summary>
@@ -133,11 +133,11 @@ namespace App
         /// <summary>
         /// 診療科目Grid
         /// </summary>
-        XGridDB sgrid_shinryo;
+        SGridDB sgrid_shinryo;
         /// <summary>
         /// コントロールとデータ連結クラス_診療科目Grid用
         /// </summary>
-        XControlDB sctl_shinryo;
+        SControlDB sctl_shinryo;
 
         // --所属学会Grid--
         /// <summary>
@@ -156,11 +156,11 @@ namespace App
         /// <summary>
         /// 所属学会Grid
         /// </summary>
-        XGridDB sgrid_gakkai;
+        SGridDB sgrid_gakkai;
         /// <summary>
         /// コントロールとデータ連結クラス_所属学会Grid用
         /// </summary>
-        XControlDB sctl_gakkai;
+        SControlDB sctl_gakkai;
 
         // --参加医会Grid--
         /// <summary>
@@ -179,11 +179,11 @@ namespace App
         /// <summary>
         /// 参加医会Grid
         /// </summary>
-        XGridDB sgrid_kaihi;
+        SGridDB sgrid_kaihi;
         /// <summary>
         /// コントロールとデータ連結クラス_参加医会Grid用
         /// </summary>
-        XControlDB sctl_kaihi;
+        SControlDB sctl_kaihi;
 
         // --異動情報Grid--
         /// <summary>
@@ -198,7 +198,7 @@ namespace App
         /// <summary>
         /// 異動情報Grid
         /// </summary>
-        XGridDB sgrid_ido;
+        SGridDB sgrid_ido;
 
         /// <summary>
         /// Enter・Tab でフォーカスを移す順番。初回描画処理で、一覧の準備が終わってから作る
@@ -498,13 +498,13 @@ namespace App
             setBoolCombo(iFaxSofu, "施設", "自宅"); // FAX送付先
             setBoolCombo(iKaihiUchiwake, "不要", "必要"); // 月別会費内訳
 
-            sctl = new XControlDB(this, getDataRow, AppGlobal.DB.DBZipCode);
+            sctl = new SControlDB(this, getDataRow, AppGlobal.DB.DBZipCode);
 
-            sctl.Add(new XControlDBText(t_kaiin.FCD_Kaiin, iCode)); // 会員コード
-            sctl.Add(new XControlDBText(t_kaiin.FKaiin_Mail1, iMail1)); // メールアドレス
-            sctl.Add(new XControlDBNumber(t_kaiin.FKaiin_IsekiTorokuNo, iIsekiTourokuNo)); // 医籍登録番号
-            sctl.Add(new XControlDBDate(t_kaiin.FKaiin_DateIsekiToroku, iIsekiTorokuDate)); // 医籍登録年月日
-            sctl.Add(new XControlDBRuby(
+            sctl.Add(new SControlDBText(t_kaiin.FCD_Kaiin, iCode)); // 会員コード
+            sctl.Add(new SControlDBText(t_kaiin.FKaiin_Mail1, iMail1)); // メールアドレス
+            sctl.Add(new SControlDBNumber(t_kaiin.FKaiin_IsekiTorokuNo, iIsekiTourokuNo)); // 医籍登録番号
+            sctl.Add(new SControlDBDate(t_kaiin.FKaiin_DateIsekiToroku, iIsekiTorokuDate)); // 医籍登録年月日
+            sctl.Add(new SControlDBRuby(
                 new string[] {
                                 t_kaiin.FKaiin_Name,    // 氏名
                                 t_kaiin.FKaiin_NameKana // 氏名カナ
@@ -514,7 +514,7 @@ namespace App
                                 iNameFurigana
                 }
             ));
-            sctl.Add(new XControlDBRuby(
+            sctl.Add(new SControlDBRuby(
                 new string[] {
                                 t_kaiin.FKaiin_NameOld,    // 旧氏名
                                 t_kaiin.FKaiin_NameKanaOld // 氏名カナ
@@ -524,7 +524,7 @@ namespace App
                                 iNameFuriganaOld
                 }
             ));
-            sctl.Add(new XControlDBPostAddr(
+            sctl.Add(new SControlDBPostAddr(
                 new string[]{
                                 t_kaiin.FKaiin_Post, // 郵便番号
                                 t_kaiin.FKaiin_Addr1 // 住所1
@@ -535,28 +535,28 @@ namespace App
                                 iAddr1
                 }
             ));
-            sctl.Add(new XControlDBText(t_kaiin.FKaiin_Addr2, iAddr2)); // 住所2
-            sctl.Add(new XControlDBHyphenSplit(t_kaiin.FKaiin_Tel1, new STextBox[] { iTel1_1, iTel1_2, iTel1_3 })); // 電話番号
-            sctl.Add(new XControlDBHyphenSplit(t_kaiin.FKaiin_Tel2, new STextBox[] { iTel2_1, iTel2_2, iTel2_3 })); // 携帯電話番号
-            sctl.Add(new XControlDBHyphenSplit(t_kaiin.FKaiin_Fax, new STextBox[] { iFax_1, iFax_2, iFax_3 })); // FAX
-            sctl.Add(new XControlDBDate(t_kaiin.FKaiin_DateBirth, iBirthday)); // 生年月日
-            sctl.Add(new XControlDBCombo(t_kaiin.FKaiin_Sex, iSex)); // 性別
+            sctl.Add(new SControlDBText(t_kaiin.FKaiin_Addr2, iAddr2)); // 住所2
+            sctl.Add(new SControlDBHyphenSplit(t_kaiin.FKaiin_Tel1, new STextBox[] { iTel1_1, iTel1_2, iTel1_3 })); // 電話番号
+            sctl.Add(new SControlDBHyphenSplit(t_kaiin.FKaiin_Tel2, new STextBox[] { iTel2_1, iTel2_2, iTel2_3 })); // 携帯電話番号
+            sctl.Add(new SControlDBHyphenSplit(t_kaiin.FKaiin_Fax, new STextBox[] { iFax_1, iFax_2, iFax_3 })); // FAX
+            sctl.Add(new SControlDBDate(t_kaiin.FKaiin_DateBirth, iBirthday)); // 生年月日
+            sctl.Add(new SControlDBCombo(t_kaiin.FKaiin_Sex, iSex)); // 性別
 
-            sctl.Add(new XControlDBText(t_kaiin.FKaiin_ShusshinKo, iShusshinKou)); // 出身校
-            sctl.Add(new XControlDBDate(t_kaiin.FKaiin_DateSotsugyo, iSotsugyoNengetsu)); // 卒業年月
-            sctl.Add(new XControlDBText(t_kaiin.FKaiin_ShusshinIn, iShusshinDaigakuin)); // 出身校(大学院)
-            sctl.Add(new XControlDBDate(t_kaiin.FKaiin_DateShuryo, iShuryoNengetsu)); // 修了年月
-            sctl.Add(new XControlDBDate(t_kaiin.FKaiin_DateShutokuGakui, iGakuiNengetsu)); // 学位取得年月
-            sctl.Add(new XControlDBDate(t_kaiin.FKaiin_DateToroku, iTorokuDate)); // 登録日
-            sctl.Add(new XControlDBCombo(t_kaiin.FKaiin_TypeKaiin, iKaiinKbn)); // 会員区分
-            sctl.Add(new XControlDBDate(t_kaiin.FKaiin_DateNyukai, iNyukaiDate)); // 入会年月日
-            sctl.Add(new XControlDBDate(t_kaiin.FKaiin_DateShonin, iShoninDate)); // 承認日
-            sctl.Add(new XControlDBDate(t_kaiin.FKaiin_DateShinsei, iShinseiDate)); // 申請年月日
+            sctl.Add(new SControlDBText(t_kaiin.FKaiin_ShusshinKo, iShusshinKou)); // 出身校
+            sctl.Add(new SControlDBDate(t_kaiin.FKaiin_DateSotsugyo, iSotsugyoNengetsu)); // 卒業年月
+            sctl.Add(new SControlDBText(t_kaiin.FKaiin_ShusshinIn, iShusshinDaigakuin)); // 出身校(大学院)
+            sctl.Add(new SControlDBDate(t_kaiin.FKaiin_DateShuryo, iShuryoNengetsu)); // 修了年月
+            sctl.Add(new SControlDBDate(t_kaiin.FKaiin_DateShutokuGakui, iGakuiNengetsu)); // 学位取得年月
+            sctl.Add(new SControlDBDate(t_kaiin.FKaiin_DateToroku, iTorokuDate)); // 登録日
+            sctl.Add(new SControlDBCombo(t_kaiin.FKaiin_TypeKaiin, iKaiinKbn)); // 会員区分
+            sctl.Add(new SControlDBDate(t_kaiin.FKaiin_DateNyukai, iNyukaiDate)); // 入会年月日
+            sctl.Add(new SControlDBDate(t_kaiin.FKaiin_DateShonin, iShoninDate)); // 承認日
+            sctl.Add(new SControlDBDate(t_kaiin.FKaiin_DateShinsei, iShinseiDate)); // 申請年月日
 
-            sctl.Add(new XControlDBCombo(t_kaiin.FKaiin_TypeZaiseki, iZaiseki)); // 在籍区分
-            sctl.Add(new XControlDBCombo(t_kaiin.FID_Ishikai_Idomae, iIshikaiIdomae)); // 異動前医師会
+            sctl.Add(new SControlDBCombo(t_kaiin.FKaiin_TypeZaiseki, iZaiseki)); // 在籍区分
+            sctl.Add(new SControlDBCombo(t_kaiin.FID_Ishikai_Idomae, iIshikaiIdomae)); // 異動前医師会
 
-            sctl.Add(new XControlDBCombo(t_kaiin.FKaiin_TypeGenmen, iGenmen)); // 会費減免事由
+            sctl.Add(new SControlDBCombo(t_kaiin.FKaiin_TypeGenmen, iGenmen)); // 会費減免事由
 
             // 医師会会員Grid準備
             // ■コントロール設定
@@ -570,75 +570,83 @@ namespace App
 
             // ■Grid設定
             // 列ごとに、セルに重ねて入力するコントロール（InputControl）と、入力欄を移る順番（InputTabIndex）を指定する
-            sgrid_kaihiIshikai = new XGridDB(grid_KaihiIshikai, this);
+            sgrid_kaihiIshikai = new SGridDB(grid_KaihiIshikai, this);
+            AppSGrid.SetInputMarquee(sgrid_kaihiIshikai); // 入力できる一覧なので、指しているセルを枠で囲む
 
-            sgrid_kaihiIshikai.Add(new XGridDBText(t_kaiin_kaihi.FKaihiTypeIkai, "会員区分", 102, XGridDBCellDisp.Center)
+            sgrid_kaihiIshikai.Add(new SGridDBText(t_kaiin_kaihi.FKaihiTypeIkai, "会員区分", 102, SGridDBCellDisp.Center)
             {
                 UnboundFetch = ubTypeIshikai, // 名称変換
             });
-            sgrid_kaihiIshikai.Add(new XGridDBText(t_kaiin_kaihi.FID_Kaihi, "医師会名称", 300, XGridDBCellDisp.Left)
+            //¶ 2026/12/15 CC 支払方法の幅を 100 に詰めたので、医師会名称が残りの幅を使う（それまでは 300）
+            sgrid_kaihiIshikai.Add(new SGridDBText(t_kaiin_kaihi.FID_Kaihi, "医師会名称", 0.0f, SGridDBCellDisp.Left)
             {
                 UnboundFetch = ubIkaiNameIshikai, // ID→名称変換
                 InputControl = iIshikai,
+                ClearByDeleteKey = false, // グリッドの上の Delete・BackSpace で、項目を空にしない（C1 版と同じ動き）
                 InputTabIndex = 0,
             });
-            sgrid_kaihiIshikai.Add(new XGridDBText(t_kaiin_kaihi.FKaihiShiharai, "支払方法", 0.0f, XGridDBCellDisp.Center)
+            //¶ 2026/12/15 CC 入力欄（コンボ）の表示に合わせて左寄せにし、幅を詰めた（それまでは中央寄せで、残りの幅）
+            sgrid_kaihiIshikai.Add(new SGridDBText(t_kaiin_kaihi.FKaihiShiharai, "支払方法", 100, SGridDBCellDisp.Left)
             {
                 UnboundFetch = ubShiharaiHohoIshikai, // 名称変換
                 InputControl = iIshikaiShiharai,
+                ClearByDeleteKey = false, // グリッドの上の Delete・BackSpace で、項目を空にしない（C1 版と同じ動き）
                 InputTabIndex = 1,
             });
 
             sgrid_kaihiIshikai.EndAdd(dvKaiinKaihiIshikai);
 
             // コントロールのDBバインド
-            sctl_kaihiIshikai = new XControlDB(this, getDataRowKaihiIshikai);
-            sctl_kaihiIshikai.Add(new XControlDBCombo(t_kaiin_kaihi.FID_Kaihi, iIshikai)); // 医師会ID
-            sctl_kaihiIshikai.Add(new XControlDBCombo(t_kaiin_kaihi.FKaihiShiharai, iIshikaiShiharai)); // 支払方法
+            sctl_kaihiIshikai = new SControlDB(this, getDataRowKaihiIshikai);
+            sctl_kaihiIshikai.Add(new SControlDBCombo(t_kaiin_kaihi.FID_Kaihi, iIshikai)); // 医師会ID
+            sctl_kaihiIshikai.Add(new SControlDBCombo(t_kaiin_kaihi.FKaihiShiharai, iIshikaiShiharai)); // 支払方法
             sctl_kaihiIshikai.EndAdd(AppSControlRule.Rule);
+
+            //¶ 2026/12/15 CC 行が変わったら、入力欄を読み直す（登録が無く、2行目以降でも1行目の値のままだった）
+            dvKaiinKaihiIshikai.RowFetchDemand += dvKaiinKaihiIshikai_RowFetchDemand;
 
             changeFilterKaihiIshikai(); // 表示中会員の情報のみへフィルタ
             rowFetchKaihiIshikai(); // コントロール値セット(グリッド初期表示値)
 
             // --タブ1--
-            sctl.Add(new XControlDBCombo(t_kaiin.FID_Shinryoka_Main, iTantoMainKamoku)); // 診療科目(主)
+            sctl.Add(new SControlDBCombo(t_kaiin.FID_Shinryoka_Main, iTantoMainKamoku)); // 診療科目(主)
 
             // 医療機関
-            sctl.Add(new XControlDBCombo(t_kaiin.FID_Iryokikan, iIryoKikan)); // 医療機関コード
-            sctl.Add(new XControlDBCombo(t_kaiin.FID_ShisetsuGyomu, iIryoShisetsugyomu)); // 施設・業務
+            sctl.Add(new SControlDBCombo(t_kaiin.FID_Iryokikan, iIryoKikan)); // 医療機関コード
+            sctl.Add(new SControlDBCombo(t_kaiin.FID_ShisetsuGyomu, iIryoShisetsugyomu)); // 施設・業務
             // 指定医chkbox → バインドでなく個別に対応(fetchIryoShiteii())
-            sctl.Add(new XControlDBText(t_kaiin.FKaiin_ShiteiiEtc, iIryoShiteiiEtc)); // 指定医:その他入力欄
+            sctl.Add(new SControlDBText(t_kaiin.FKaiin_ShiteiiEtc, iIryoShiteiiEtc)); // 指定医:その他入力欄
 
             // --タブ2--
             // 銀行
-            sctl.Add(new XControlDBText(t_kaiin.FKaiin_BankCode1, iBankCD1)); // 銀行コード
-            sctl.Add(new XControlDBText(t_kaiin.FKaiin_BankShitenCode1, iShitenCD1)); // 支店コード
-            sctl.Add(new XControlDBCombo(t_kaiin.FKaiin_BankKozaType1, iKozaType1)); // 口座区分
-            sctl.Add(new XControlDBText(t_kaiin.FKaiin_BankKozaNo1, iKozaNo1)); // 口座番号
-            sctl.Add(new XControlDBText(t_kaiin.FKaiin_BankKozaName1, iKozaName1)); // 口座名義
-            sctl.Add(new XControlDBText(t_kaiin.FKaiin_BankCode2, iBankCD2));
-            sctl.Add(new XControlDBText(t_kaiin.FKaiin_BankShitenCode2, iShitenCD2));
-            sctl.Add(new XControlDBCombo(t_kaiin.FKaiin_BankKozaType2, iKozaType2));
-            sctl.Add(new XControlDBText(t_kaiin.FKaiin_BankKozaNo2, iKozaNo2));
-            sctl.Add(new XControlDBText(t_kaiin.FKaiin_BankKozaName2, iKozaName2));
-            sctl.Add(new XControlDBText(t_kaiin.FKaiin_BankCode3, iBankCD3));
-            sctl.Add(new XControlDBText(t_kaiin.FKaiin_BankShitenCode3, iShitenCD3));
-            sctl.Add(new XControlDBCombo(t_kaiin.FKaiin_BankKozaType3, iKozaType3));
-            sctl.Add(new XControlDBText(t_kaiin.FKaiin_BankKozaNo3, iKozaNo3));
-            sctl.Add(new XControlDBText(t_kaiin.FKaiin_BankKozaName3, iKozaName3));
+            sctl.Add(new SControlDBText(t_kaiin.FKaiin_BankCode1, iBankCD1)); // 銀行コード
+            sctl.Add(new SControlDBText(t_kaiin.FKaiin_BankShitenCode1, iShitenCD1)); // 支店コード
+            sctl.Add(new SControlDBCombo(t_kaiin.FKaiin_BankKozaType1, iKozaType1)); // 口座区分
+            sctl.Add(new SControlDBText(t_kaiin.FKaiin_BankKozaNo1, iKozaNo1)); // 口座番号
+            sctl.Add(new SControlDBText(t_kaiin.FKaiin_BankKozaName1, iKozaName1)); // 口座名義
+            sctl.Add(new SControlDBText(t_kaiin.FKaiin_BankCode2, iBankCD2));
+            sctl.Add(new SControlDBText(t_kaiin.FKaiin_BankShitenCode2, iShitenCD2));
+            sctl.Add(new SControlDBCombo(t_kaiin.FKaiin_BankKozaType2, iKozaType2));
+            sctl.Add(new SControlDBText(t_kaiin.FKaiin_BankKozaNo2, iKozaNo2));
+            sctl.Add(new SControlDBText(t_kaiin.FKaiin_BankKozaName2, iKozaName2));
+            sctl.Add(new SControlDBText(t_kaiin.FKaiin_BankCode3, iBankCD3));
+            sctl.Add(new SControlDBText(t_kaiin.FKaiin_BankShitenCode3, iShitenCD3));
+            sctl.Add(new SControlDBCombo(t_kaiin.FKaiin_BankKozaType3, iKozaType3));
+            sctl.Add(new SControlDBText(t_kaiin.FKaiin_BankKozaNo3, iKozaNo3));
+            sctl.Add(new SControlDBText(t_kaiin.FKaiin_BankKozaName3, iKozaName3));
 
             // --タブ3--
             // 退会
-            sctl.Add(new XControlDBDate(t_kaiin.FKaiin_DateTaikai, iTaikaiDate)); // 退会年月日
-            sctl.Add(new XControlDBCombo(t_kaiin.FKaiin_TypeTaikaiJiyu, iTaikaiJiyu)); // 退会事由
-            sctl.Add(new XControlDBText(t_kaiin.FKaiin_TaikaiEtcmemo, iTaikaiJiyuEtc)); // 退会事由その他
-            sctl.Add(new XControlDBCombo(t_kaiin.FID_Ishikai_Idosaki, iIshikaiIdosaki)); // 異動先医師会
+            sctl.Add(new SControlDBDate(t_kaiin.FKaiin_DateTaikai, iTaikaiDate)); // 退会年月日
+            sctl.Add(new SControlDBCombo(t_kaiin.FKaiin_TypeTaikaiJiyu, iTaikaiJiyu)); // 退会事由
+            sctl.Add(new SControlDBText(t_kaiin.FKaiin_TaikaiEtcmemo, iTaikaiJiyuEtc)); // 退会事由その他
+            sctl.Add(new SControlDBCombo(t_kaiin.FID_Ishikai_Idosaki, iIshikaiIdosaki)); // 異動先医師会
 
             // 処理区分
-            sctl.Add(new XControlDBCombo(t_kaiin.FKaiin_BunshoSofusaki, iBunshoSofu)); // 文書送付先
-            sctl.Add(new XControlDBCombo(t_kaiin.FKaiin_FaxSofusaki, iFaxSofu)); // FAX送付先
-            sctl.Add(new XControlDBText(t_kaiin.FKaiin_Memo, iMemo)); //¶ 2026/12/11 CC 備考（複数行の自由記述）
-            sctl.Add(new XControlDBCombo(t_kaiin.FKaiin_KaihiUchiwake, iKaihiUchiwake)); // 月別会費内訳
+            sctl.Add(new SControlDBCombo(t_kaiin.FKaiin_BunshoSofusaki, iBunshoSofu)); // 文書送付先
+            sctl.Add(new SControlDBCombo(t_kaiin.FKaiin_FaxSofusaki, iFaxSofu)); // FAX送付先
+            sctl.Add(new SControlDBText(t_kaiin.FKaiin_Memo, iMemo)); //¶ 2026/12/11 CC 備考（複数行の自由記述）
+            sctl.Add(new SControlDBCombo(t_kaiin.FKaiin_KaihiUchiwake, iKaihiUchiwake)); // 月別会費内訳
 
             sctl.EndAdd(AppSControlRule.Rule);
 
@@ -698,26 +706,26 @@ namespace App
 
             // 医療機関情報準備
             // 医療機関情報バインド（表示するだけ。入力は、医療機関マスタで行う）
-            sctl_iryo = new XControlDB(this, getDataRowIryo);
+            sctl_iryo = new SControlDB(this, getDataRowIryo);
 
-            sctl_iryo.Add(new XControlDBText(t_iryokikan.FIRK_Tsusho, iIryoShisetsuName)); // 通称
-            sctl_iryo.Add(new XControlDBText(t_iryokikan.FIRK_TsushoKana, iIryoShisetsuNameKana)); // 通称カナ
-            sctl_iryo.Add(new XControlDBHyphenSplit(t_iryokikan.FIRK_Post, new STextBox[] { iIryoPost1, iIryoPost2 })); // 郵便番号
-            sctl_iryo.Add(new XControlDBText(t_iryokikan.FIRK_Addr1, iIryoAddr1)); // 住所1
-            sctl_iryo.Add(new XControlDBText(t_iryokikan.FIRK_Addr2, iIryoAddr2)); // 住所2
-            sctl_iryo.Add(new XControlDBHyphenSplit(t_iryokikan.FIRK_Tel1, new STextBox[] { iIryoTel1_1, iIryoTel1_2, iIryoTel1_3 })); // TEL
-            sctl_iryo.Add(new XControlDBHyphenSplit(t_iryokikan.FIRK_Fax1, new STextBox[] { iIryoFax1_1, iIryoFax1_2, iIryoFax1_3 })); // FAX
-            XControlDBText txtKaisetsuShutai = new XControlDBText(t_iryokikan.FIRK_KaisetsuShutai, iIryoKaisetsushutai); // 開設主体 (ID→名称へ)
+            sctl_iryo.Add(new SControlDBText(t_iryokikan.FIRK_Tsusho, iIryoShisetsuName)); // 通称
+            sctl_iryo.Add(new SControlDBText(t_iryokikan.FIRK_TsushoKana, iIryoShisetsuNameKana)); // 通称カナ
+            sctl_iryo.Add(new SControlDBHyphenSplit(t_iryokikan.FIRK_Post, new STextBox[] { iIryoPost1, iIryoPost2 })); // 郵便番号
+            sctl_iryo.Add(new SControlDBText(t_iryokikan.FIRK_Addr1, iIryoAddr1)); // 住所1
+            sctl_iryo.Add(new SControlDBText(t_iryokikan.FIRK_Addr2, iIryoAddr2)); // 住所2
+            sctl_iryo.Add(new SControlDBHyphenSplit(t_iryokikan.FIRK_Tel1, new STextBox[] { iIryoTel1_1, iIryoTel1_2, iIryoTel1_3 })); // TEL
+            sctl_iryo.Add(new SControlDBHyphenSplit(t_iryokikan.FIRK_Fax1, new STextBox[] { iIryoFax1_1, iIryoFax1_2, iIryoFax1_3 })); // FAX
+            SControlDBText txtKaisetsuShutai = new SControlDBText(t_iryokikan.FIRK_KaisetsuShutai, iIryoKaisetsushutai); // 開設主体 (ID→名称へ)
             txtKaisetsuShutai.FetchRunEx = KaisetsuShutaiEx; // 文言変換用メソッドへ
             sctl_iryo.Add(txtKaisetsuShutai);
-            XControlDBText txtByoshoUmu = new XControlDBText(t_iryokikan.FIRK_ByoshoUmu, iIryoByoshoUmu); // 病床有無
+            SControlDBText txtByoshoUmu = new SControlDBText(t_iryokikan.FIRK_ByoshoUmu, iIryoByoshoUmu); // 病床有無
             txtByoshoUmu.FetchRunEx = ByoshoUmuEx; // 文言変換用メソッドへ
             sctl_iryo.Add(txtByoshoUmu);
-            sctl_iryo.Add(new XControlDBNumber(t_iryokikan.FIRK_Kyoka, iIryoByoshoCnt)); // 許可病床数
-            sctl_iryo.Add(new XControlDBCheckBox(t_iryokikan.FIRK_Kaigo, iIryoHeisetsu)); // 併設の施設-介護施設
-            sctl_iryo.Add(new XControlDBCheckBox(t_iryokikan.FIRK_Etc, iIryoHeisetsuEtc)); // 併設の施設-その他
-            sctl_iryo.Add(new XControlDBText(t_iryokikan.FIRK_Memo, iIryoHeisetsuName)); // 併設の施設-その他名称
-            XControlDBText txtKumiCode = new XControlDBText(t_iryokikan.FIRK_KumiCode, iIryoKumi); // 組コード
+            sctl_iryo.Add(new SControlDBNumber(t_iryokikan.FIRK_Kyoka, iIryoByoshoCnt)); // 許可病床数
+            sctl_iryo.Add(new SControlDBCheckBox(t_iryokikan.FIRK_Kaigo, iIryoHeisetsu)); // 併設の施設-介護施設
+            sctl_iryo.Add(new SControlDBCheckBox(t_iryokikan.FIRK_Etc, iIryoHeisetsuEtc)); // 併設の施設-その他
+            sctl_iryo.Add(new SControlDBText(t_iryokikan.FIRK_Memo, iIryoHeisetsuName)); // 併設の施設-その他名称
+            SControlDBText txtKumiCode = new SControlDBText(t_iryokikan.FIRK_KumiCode, iIryoKumi); // 組コード
             txtKumiCode.FetchRunEx = KumiCodeEx; // 文言変換用メソッドへ
             sctl_iryo.Add(txtKumiCode);
 
@@ -753,20 +761,22 @@ namespace App
             AppSTableCombo.SetComboBox_Shinryoka(iTantoKamoku, dvShinryo); // iSearch
 
             // ■Grid設定
-            sgrid_shinryo = new XGridDB(grid_Sinryo, this);
+            sgrid_shinryo = new SGridDB(grid_Sinryo, this);
+            AppSGrid.SetInputMarquee(sgrid_shinryo); // 入力できる一覧なので、指しているセルを枠で囲む
 
-            sgrid_shinryo.Add(new XGridDBText(t_kaiin_shinryoka.FID_Shinryoka, "名称", 0.0f, XGridDBCellDisp.Left)
+            sgrid_shinryo.Add(new SGridDBText(t_kaiin_shinryoka.FID_Shinryoka, "名称", 0.0f, SGridDBCellDisp.Left)
             {
                 UnboundFetch = ubShinryokaName, // ID→名称変換
                 InputControl = iTantoKamoku,
+                ClearByDeleteKey = false, // グリッドの上の Delete・BackSpace で、項目を空にしない（C1 版と同じ動き）
                 InputTabIndex = 1,
             });
 
             sgrid_shinryo.EndAdd(dvKaiinShinryo);
 
             // コントロールのDBバインド
-            sctl_shinryo = new XControlDB(this, getDataRowShinryo);
-            sctl_shinryo.Add(new XControlDBCombo(t_kaiin_shinryoka.FID_Shinryoka, iTantoKamoku));
+            sctl_shinryo = new SControlDB(this, getDataRowShinryo);
+            sctl_shinryo.Add(new SControlDBCombo(t_kaiin_shinryoka.FID_Shinryoka, iTantoKamoku));
             sctl_shinryo.EndAdd(AppSControlRule.Rule);
 
             // イベント登録
@@ -784,20 +794,22 @@ namespace App
             AppSTableCombo.SetComboBox_Gakkai(iSyozokuGakkai, dvGakkai); // iSearch
 
             // ■Grid設定
-            sgrid_gakkai = new XGridDB(grid_Gakkai, this);
+            sgrid_gakkai = new SGridDB(grid_Gakkai, this);
+            AppSGrid.SetInputMarquee(sgrid_gakkai); // 入力できる一覧なので、指しているセルを枠で囲む
 
-            sgrid_gakkai.Add(new XGridDBText(t_kaiin_gakkai.FID_Gakkai, "名称", 0.0f, XGridDBCellDisp.Left)
+            sgrid_gakkai.Add(new SGridDBText(t_kaiin_gakkai.FID_Gakkai, "名称", 0.0f, SGridDBCellDisp.Left)
             {
                 UnboundFetch = ubGakkaiName, // ID→名称変換
                 InputControl = iSyozokuGakkai,
+                ClearByDeleteKey = false, // グリッドの上の Delete・BackSpace で、項目を空にしない（C1 版と同じ動き）
                 InputTabIndex = 1,
             });
 
             sgrid_gakkai.EndAdd(dvKaiinGakkai);
 
             // コントロールのDBバインド
-            sctl_gakkai = new XControlDB(this, getDataRowGakkai);
-            sctl_gakkai.Add(new XControlDBCombo(t_kaiin_gakkai.FID_Gakkai, iSyozokuGakkai));
+            sctl_gakkai = new SControlDB(this, getDataRowGakkai);
+            sctl_gakkai.Add(new SControlDBCombo(t_kaiin_gakkai.FID_Gakkai, iSyozokuGakkai));
             sctl_gakkai.EndAdd(AppSControlRule.Rule);
 
             // イベント登録
@@ -819,28 +831,33 @@ namespace App
             AppSTableCombo.SetComboBox_Kaihi2(iSankaIkai, dvKaihi); // iSearch 参加医会
 
             // ■Grid設定
-            sgrid_kaihi = new XGridDB(grid_Kaihi, this);
+            sgrid_kaihi = new SGridDB(grid_Kaihi, this);
+            AppSGrid.SetInputMarquee(sgrid_kaihi); // 入力できる一覧なので、指しているセルを枠で囲む
 
-            sgrid_kaihi.Add(new XGridDBText(t_kaiin_kaihi.FID_Kaihi, "名称", 250, XGridDBCellDisp.Left)
+            //¶ 2026/12/15 CC 支払方法の幅を 100 に決めたので、名称が残りの幅を使う（それまでは 250）
+            sgrid_kaihi.Add(new SGridDBText(t_kaiin_kaihi.FID_Kaihi, "名称", 0.0f, SGridDBCellDisp.Left)
             {
                 UnboundFetch = ubIkaiName, // ID→名称変換
                 InputControl = iSankaIkai,
+                ClearByDeleteKey = false, // グリッドの上の Delete・BackSpace で、項目を空にしない（C1 版と同じ動き）
                 InputTabIndex = 1,
             });
             //¶ 2026/12/11 CC 「宛名出力」（宛名ラベルの優先順）の列は削除した（2026/12/10 の打合せで不要になった）。テーブルの列 KaihiAtenaPrtNo は残している
-            sgrid_kaihi.Add(new XGridDBText(t_kaiin_kaihi.FKaihiShiharai, "支払方法", 0.0f, XGridDBCellDisp.Center)
+            //¶ 2026/12/15 CC 医師会会費の一覧と同じく、入力欄（コンボ）の表示に合わせて左寄せにし、幅を 100 にした（それまでは中央寄せで、残りの幅）
+            sgrid_kaihi.Add(new SGridDBText(t_kaiin_kaihi.FKaihiShiharai, "支払方法", 100, SGridDBCellDisp.Left)
             {
                 UnboundFetch = ubShiharaiHoho, // 名称変換
                 InputControl = iShiharai,
+                ClearByDeleteKey = false, // グリッドの上の Delete・BackSpace で、項目を空にしない（C1 版と同じ動き）
                 InputTabIndex = 2,
             });
 
             sgrid_kaihi.EndAdd(dvKaiinKaihi);
 
             // コントロールのDBバインド
-            sctl_kaihi = new XControlDB(this, getDataRowKaihi);
-            sctl_kaihi.Add(new XControlDBCombo(t_kaiin_kaihi.FID_Kaihi, iSankaIkai));
-            sctl_kaihi.Add(new XControlDBCombo(t_kaiin_kaihi.FKaihiShiharai, iShiharai));
+            sctl_kaihi = new SControlDB(this, getDataRowKaihi);
+            sctl_kaihi.Add(new SControlDBCombo(t_kaiin_kaihi.FID_Kaihi, iSankaIkai));
+            sctl_kaihi.Add(new SControlDBCombo(t_kaiin_kaihi.FKaihiShiharai, iShiharai));
             sctl_kaihi.EndAdd(AppSControlRule.Rule);
 
             // イベント登録
@@ -853,15 +870,25 @@ namespace App
 
             //-----異動情報Grid準備-----
             // ■Grid設定
-            sgrid_ido = new XGridDB(grid_Ido, this);
+            sgrid_ido = new SGridDB(grid_Ido, this);
 
-            sgrid_ido.Add(new XGridDBDate(t_kaiin_ido.FIdoDate, "年月日", 100));
-            sgrid_ido.Add(new XGridDBText(t_kaiin_ido.FIdoJiyuKbn, "事由", 90, XGridDBCellDisp.Left)
+            //¶ 2026/12/15 CC 1 件を 2 段で表示する（1 段では、事由と詳細が幅に収まらず切れていた）。上段 = 年月日・事由、下段 = 詳細・その他
+            //¶ 2026/12/15 CC 列は、登録した順に 2 列ずつ上段・下段になる。見出しは上段の列のものを 1 段だけ描くので、下段の内容も見出しに書く
+            //¶ 2026/12/15 CC 上段と下段で列の幅をそろえる（左 140、右は残りの幅）。段の数は EndAdd の前に設定する
+            grid_Ido.LinesPerRow = 2;
+
+            // 上段
+            sgrid_ido.Add(new SGridDBDate(t_kaiin_ido.FIdoDate, "年月日／詳細", 140)
+            {
+                CellDisp = SGridDBCellDisp.Left, //¶ 2026/12/15 CC 下段の詳細と頭をそろえるため、左寄せにする（日付の列の既定は中央寄せ）
+            });
+            sgrid_ido.Add(new SGridDBText(t_kaiin_ido.FIdoJiyuKbn, "事由／その他", 0.0f, SGridDBCellDisp.Left)
             {
                 UnboundFetch = ubIdoJiyuKbn, // 名称変換
             });
-            sgrid_ido.Add(new XGridDBUnbound(F_IdoDetail, "詳細", ubIdoJiyuDetail, 110, XGridDBCellDisp.Left)); // 利用DB値が1つではないためXGridDBUnboundを使用
-            sgrid_ido.Add(new XGridDBUnbound(F_IdoDetailMemo, "その他", ubIdoJiyuDetailMemo, 0.0f, XGridDBCellDisp.Left));
+            // 下段
+            sgrid_ido.Add(new SGridDBUnbound(F_IdoDetail, "詳細", ubIdoJiyuDetail, 140, SGridDBCellDisp.Left)); // 利用DB値が1つではないためSGridDBUnboundを使用
+            sgrid_ido.Add(new SGridDBUnbound(F_IdoDetailMemo, "その他", ubIdoJiyuDetailMemo, 0.0f, SGridDBCellDisp.Left));
 
             sgrid_ido.EndAdd(dvKaiinIdo);
 
@@ -1278,7 +1305,7 @@ namespace App
         /// <summary>
         ///  Enum値より、Gridに医会区分名を表示します。
         /// </summary>
-        string ubTypeIshikai(XGridDBColumn col, int row)
+        string ubTypeIshikai(SGridDBColumn col, int row)
         {
             t_kaiin_kaihi xrow = new t_kaiin_kaihi(dvKaiinKaihiIshikai[row]);
 
@@ -1293,7 +1320,7 @@ namespace App
         /// <summary>
         /// IDを基に、Gridに医会名を表示します。
         /// </summary>
-        string ubIkaiNameIshikai(XGridDBColumn col, int row)
+        string ubIkaiNameIshikai(SGridDBColumn col, int row)
         {
             t_kaiin_kaihi xrow = new t_kaiin_kaihi(dvKaiinKaihiIshikai[row]);
 
@@ -1311,7 +1338,7 @@ namespace App
         /// <summary>
         /// Enum値より、Gridに支払方法名を表示します。
         /// </summary>
-        string ubShiharaiHohoIshikai(XGridDBColumn col, int row)
+        string ubShiharaiHohoIshikai(SGridDBColumn col, int row)
         {
             t_kaiin_kaihi xrow = new t_kaiin_kaihi(dvKaiinKaihiIshikai[row]);
             //			eShiharai hoho = Cast.Enumelate<eShiharai>(xrow.KaihiShiharai_Null, eShiharai.None);
@@ -1364,7 +1391,7 @@ namespace App
         {
             if (sctl_kaihiIshikai == null)
             {
-                //				Debug.WriteLine("XControlDBが設定されていません。");
+                //				Debug.WriteLine("SControlDBが設定されていません。");
                 return;
             }
 
@@ -1378,6 +1405,15 @@ namespace App
                 // 現在行を取得
                 sctl_kaihiIshikai.FetchAll();
             }
+        }
+
+        /// <summary>
+        /// 変更要求処理(医師会会員Grid)
+        /// </summary>
+        void dvKaiinKaihiIshikai_RowFetchDemand(object sender, EventArgs e)
+        {
+            // コントロール値セット
+            rowFetchKaihiIshikai();
         }
 
         // --医療機関情報関連--
@@ -1585,7 +1621,7 @@ namespace App
         {
             if (sctl_iryo == null)
             {
-                //				Debug.WriteLine("XControlDBが設定されていません。");
+                //				Debug.WriteLine("SControlDBが設定されていません。");
                 return;
             }
 
@@ -1616,7 +1652,7 @@ namespace App
         /// <summary>
         /// IDを基に、Gridに診療科名を表示します。
         /// </summary>
-        string ubShinryokaName(XGridDBColumn col, int row)
+        string ubShinryokaName(SGridDBColumn col, int row)
         {
             t_kaiin_shinryoka xrow = new t_kaiin_shinryoka(dvKaiinShinryo[row]);
 
@@ -1669,7 +1705,7 @@ namespace App
         {
             if (sctl_shinryo == null)
             {
-//				Debug.WriteLine("XControlDBが設定されていません。");
+//				Debug.WriteLine("SControlDBが設定されていません。");
                 return;
             }
 
@@ -1763,7 +1799,7 @@ namespace App
         /// <summary>
         /// IDを基に、Gridに学会名を表示します。
         /// </summary>
-        string ubGakkaiName(XGridDBColumn col, int row)
+        string ubGakkaiName(SGridDBColumn col, int row)
         {
             t_kaiin_gakkai xrow = new t_kaiin_gakkai(dvKaiinGakkai[row]);
 
@@ -1816,7 +1852,7 @@ namespace App
         {
             if (sctl_gakkai == null)
             {
-//				Debug.WriteLine("XControlDBが設定されていません。");
+//				Debug.WriteLine("SControlDBが設定されていません。");
                 return;
             }
 
@@ -1910,7 +1946,7 @@ namespace App
         /// <summary>
         /// IDを基に、Gridに医会名を表示します。
         /// </summary>
-        string ubIkaiName(XGridDBColumn col, int row)
+        string ubIkaiName(SGridDBColumn col, int row)
         {
             t_kaiin_kaihi xrow = new t_kaiin_kaihi(dvKaiinKaihi[row]);
 
@@ -1928,7 +1964,7 @@ namespace App
         /// <summary>
         /// Enum値より、Gridに支払方法名を表示します。
         /// </summary>
-        string ubShiharaiHoho(XGridDBColumn col, int row)
+        string ubShiharaiHoho(SGridDBColumn col, int row)
         {
             t_kaiin_kaihi xrow = new t_kaiin_kaihi(dvKaiinKaihi[row]);
 //			eShiharai hoho = Cast.Enumelate<eShiharai>(xrow.KaihiShiharai_Null, eShiharai.None);
@@ -1981,7 +2017,7 @@ namespace App
         {
             if (sctl_kaihi == null)
             {
-//				Debug.WriteLine("XControlDBが設定されていません。");
+//				Debug.WriteLine("SControlDBが設定されていません。");
                 return;
             }
 
@@ -2079,7 +2115,7 @@ namespace App
         /// <summary>
         /// Gridに異動事由名称を表示します(Enum値より)。
         /// </summary>
-        string ubIdoJiyuKbn(XGridDBColumn col, int row)
+        string ubIdoJiyuKbn(SGridDBColumn col, int row)
         {
             t_kaiin_ido xrow = new t_kaiin_ido(dvKaiinIdo[row]);
 
@@ -2089,7 +2125,7 @@ namespace App
         /// <summary>
         /// Gridに異動詳細名称を表示します(Enum値より)。
         /// </summary>
-        string ubIdoJiyuDetail(XGridDBColumn col, int row)
+        string ubIdoJiyuDetail(SGridDBColumn col, int row)
         {
             t_kaiin_ido xrow = new t_kaiin_ido(dvKaiinIdo[row]);
             string name = "";
@@ -2132,7 +2168,7 @@ namespace App
         /// <summary>
         /// Gridに異動詳細その他のメモを表示します。
         /// </summary>
-        string ubIdoJiyuDetailMemo(XGridDBColumn col, int row)
+        string ubIdoJiyuDetailMemo(SGridDBColumn col, int row)
         {
             t_kaiin_ido xrow = new t_kaiin_ido(dvKaiinIdo[row]);
             string memo = "";
@@ -2370,7 +2406,7 @@ namespace App
         /// </summary>
         void updateFocusedInput()
         {
-            foreach (XControlDB ctl in new XControlDB[] { sctl, sctl_iryo, sctl_kaihiIshikai, sctl_shinryo, sctl_gakkai, sctl_kaihi })
+            foreach (SControlDB ctl in new SControlDB[] { sctl, sctl_iryo, sctl_kaihiIshikai, sctl_shinryo, sctl_gakkai, sctl_kaihi })
             {
                 if (ctl != null)
                 {
@@ -2549,7 +2585,7 @@ namespace App
         /// <param name="sgrid">一覧</param>
         /// <param name="grid">一覧のグリッド</param>
         /// <param name="input">名称の入力欄</param>
-        bool checkBlankListRow(DBView dv, string field, XGridDB sgrid, C1.Win.C1TrueDBGrid.C1TrueDBGrid grid, Control input)
+        bool checkBlankListRow(DBView dv, string field, SGridDB sgrid, SDataGrid grid, Control input)
         {
             for (int i = 0; i < dv.Count; i++)
             {

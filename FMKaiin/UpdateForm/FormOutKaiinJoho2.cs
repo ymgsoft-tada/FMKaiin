@@ -14,7 +14,7 @@ namespace App
     /// 帳票は <see cref="ReportFlexKaiinJoho"/>。1 人だけ出すときは、会員コードの範囲の両方に、同じ会員を選ぶ。
     /// Gc 系・Yc 系のコントロール・コードは使っていない。
     /// </remarks>
-    public partial class FormOutKaiinJoho2 : FormFrame
+    public partial class FormOutKaiinJoho2 : FormFrame2
     {
         /// <summary>BIZ UDPゴシックが PC に無いときに、見出しや項目名に使うフォント。</summary>
         private const string FallbackFontFamily = "Meiryo UI";

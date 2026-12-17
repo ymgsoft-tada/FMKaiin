@@ -11,12 +11,12 @@ namespace App
     /// 医会会費マスタ 情報画面。<see cref="FormMasterKaihi_DlgEntry"/> と同じ内容を、S 系の部品（comset の UI）で作ったもの。
     /// </summary>
     /// <remarks>
-    /// Gc 系のコントロール・コードは使っていない。項目と入力欄の受け渡しは <see cref="XControlDB"/>、
+    /// Gc 系のコントロール・コードは使っていない。項目と入力欄の受け渡しは <see cref="SControlDB"/>、
     /// 入力ルールは <see cref="AppSControlRule"/>、区分の一覧は <see cref="AppSCombo"/>、iFAX グループの一覧は <see cref="AppSTableCombo"/>、
     /// 銀行コードの選択は S 系の画面（<see cref="FormSelectorBankCode2"/>）を使う。
     /// 銀行名・支店名は、銀行コード・支店コードから引いて表示するだけの欄（入力できない）。月額費用の合計も、表示するだけの欄。
     /// </remarks>
-    public partial class FormMasterKaihi2_DlgEntry : FormFrame
+    public partial class FormMasterKaihi2_DlgEntry : FormFrame2
     {
         /// <summary>
         /// 処理モード
@@ -47,7 +47,7 @@ namespace App
         /// <summary>
         /// 画面項目とDBとの関連情報
         /// </summary>
-        XControlDB sctl;
+        SControlDB sctl;
 
         /// <summary>
         /// 画面起動時のレコード状態
@@ -173,11 +173,11 @@ namespace App
             iSearchUsed.EndUpdate();
 
             // 画面～DBの紐づけ
-            sctl = new XControlDB(this, getDataRow);
+            sctl = new SControlDB(this, getDataRow);
 
-            sctl.Add(new XControlDBCombo(t_kaihi.FKaihi_KaihiType, iKbnKaihi)); // 会費区分
-            sctl.Add(new XControlDBText(t_kaihi.FCD_Kaihi, iCode)); // 会費コード
-            sctl.Add(new XControlDBRuby( // 2つ目にカナ入力される
+            sctl.Add(new SControlDBCombo(t_kaihi.FKaihi_KaihiType, iKbnKaihi)); // 会費区分
+            sctl.Add(new SControlDBText(t_kaihi.FCD_Kaihi, iCode)); // 会費コード
+            sctl.Add(new SControlDBRuby( // 2つ目にカナ入力される
                             new string[] {
                                 t_kaihi.FKaihi_Name, // 会費印刷用名称
                                 t_kaihi.FKaihi_ShortName}, // 会費略称 ※RuleはRubyにしていない(略称は完全にカナではないようであるため)
@@ -186,22 +186,22 @@ namespace App
                                 iShortName
                             }
             ));
-            sctl.Add(new XControlDBText(t_kaihi.FKaihi_Biko, iBiko)); // 備考
-            sctl.Add(new XControlDBNumber(t_kaihi.FKaihi_GunCode, iKaihiGunCode)); // 会費群
-            sctl.Add(new XControlDBCombo(t_kaihi.FKaihi_SearchUsed, iSearchUsed)); // 検索時表示区分
+            sctl.Add(new SControlDBText(t_kaihi.FKaihi_Biko, iBiko)); // 備考
+            sctl.Add(new SControlDBNumber(t_kaihi.FKaihi_GunCode, iKaihiGunCode)); // 会費群
+            sctl.Add(new SControlDBCombo(t_kaihi.FKaihi_SearchUsed, iSearchUsed)); // 検索時表示区分
 
             // 月額費用
             for (int i = 0; i < iCosts.Length; i++)
             {
-                sctl.Add(new XControlDBNumber(costsField[i], iCosts[i]));
+                sctl.Add(new SControlDBNumber(costsField[i], iCosts[i]));
             }
 
             // 銀行情報
-            sctl.Add(new XControlDBText(t_kaihi.FKaihi_BankCode, iBankCD));
-            sctl.Add(new XControlDBText(t_kaihi.FKaihi_BankCodeShiten, iShitenCD));
-            sctl.Add(new XControlDBCombo(t_kaihi.FKaihi_BankKozaType, iKozaType));
-            sctl.Add(new XControlDBText(t_kaihi.FKaihi_BankKozaNo, iKozaNo));
-            sctl.Add(new XControlDBRuby( // 2つ目にカナ入力される
+            sctl.Add(new SControlDBText(t_kaihi.FKaihi_BankCode, iBankCD));
+            sctl.Add(new SControlDBText(t_kaihi.FKaihi_BankCodeShiten, iShitenCD));
+            sctl.Add(new SControlDBCombo(t_kaihi.FKaihi_BankKozaType, iKozaType));
+            sctl.Add(new SControlDBText(t_kaihi.FKaihi_BankKozaNo, iKozaNo));
+            sctl.Add(new SControlDBRuby( // 2つ目にカナ入力される
                             new string[] {
                                 t_kaihi.FKaihi_BankKozaName, // 口座名義
                                 t_kaihi.FKaihi_BankKozaNameKana}, // カナ
@@ -210,8 +210,8 @@ namespace App
                                 iKozaNameKana
                             }
             ));
-            sctl.Add(new XControlDBCombo(t_kaihi.FKaihi_BankIfax, iBankIfax));
-            sctl.Add(new XControlDBCombo(t_kaihi.FKaihi_Zokusei, iKaihiZokusei));
+            sctl.Add(new SControlDBCombo(t_kaihi.FKaihi_BankIfax, iBankIfax));
+            sctl.Add(new SControlDBCombo(t_kaihi.FKaihi_Zokusei, iKaihiZokusei));
 
             sctl.EndAdd(AppSControlRule.Rule);
 

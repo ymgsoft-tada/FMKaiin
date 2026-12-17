@@ -44,7 +44,7 @@ namespace App
 
 			DbView = new DBView(AppGlobal.DB.GetFillTable(TableProp.t_bank).Copy());
 			// 銀行＋支店名のフィールド
-			DbView.DataTable.Columns.Add(AppTableCombo.Fld_BankName, typeof(string));
+			DbView.DataTable.Columns.Add(AppSTableCombo.Fld_BankName, typeof(string));
 
 			for (int i = 0; i < DbView.Count; i++)
 			{
@@ -57,7 +57,7 @@ namespace App
 					if (bc != null)
 					{
 						// 銀行名＋支店名をセット
-						xrow.Row[AppTableCombo.Fld_BankName] = $"{bc.BCD_FullName} {BankCodeManager.GetShitenDispName(bc)} {xrow.BNK_KozaNo}";
+						xrow.Row[AppSTableCombo.Fld_BankName] = $"{bc.BCD_FullName} {BankCodeManager.GetShitenDispName(bc)} {xrow.BNK_KozaNo}";
 					}
 				}
 

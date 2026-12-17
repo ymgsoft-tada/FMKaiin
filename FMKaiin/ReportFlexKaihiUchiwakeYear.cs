@@ -166,6 +166,8 @@ namespace App
 
 				maxpages = new Dictionary<int, int>();
 
+				AppSDate.GetYearMonth(SelectedDateYear);
+
 				// --会員のループ--
 				for (int i = 0; i < dvKaiin.Count; i++)
 				{
@@ -185,6 +187,14 @@ namespace App
 
 						KaihiData kd;
 
+						// 入会月の算出 #6246
+						int monthNyukai = 0;
+						if (AppSDate.GetYear(SelectedDateYear) == AppSDate.GetYear(kin.XRow.Kaiin_DateNyukai))
+						{
+							string nyukai_ym = AppSDate.GetYearMonthSeirekiSlash(kin.XRow.Kaiin_DateNyukai);
+							monthNyukai = Cast.Int(nyukai_ym.Substring(nyukai_ym.Length - 2));
+						}
+
 						// 参加医会データ
 						for (int k = 0; k < kin.Kaihis.Count; k++)
 						{
@@ -195,7 +205,11 @@ namespace App
 							kd.Cost = 0;
 							for (int j = 1; j <= 12; j++)
 							{
-								kd.Cost += kin.Kaihis[k].GetCost(j); // 年合計
+								// #6246 指定年の入会者の場合、入会月以前は加算しない
+								if (j >= monthNyukai)
+								{
+									kd.Cost += kin.Kaihis[k].GetCost(j); // 年合計
+								}
 							}
 							kd.BankIdx = (int)kin.GetShiharai(kin.Kaihis[k].ID);
 							kd.Biko = kin.Kaihis[k].XRow.Kaihi_Biko;
@@ -433,7 +447,7 @@ namespace App
 				}
 
 				//¶ 2026/12/07 CC 対象年を入れる（会費月別内訳の「令和08年12月　会費内訳」にそろえ、年月の書式から年までを使う）
-				string ym = AppDate.GetYearMonth(SelectedDateYear);
+				string ym = AppSDate.GetYearMonth(SelectedDateYear);
 				title = $"{ym.Substring(0, ym.IndexOf('年') + 1)}分　会費内訳";
 
 				if (maxpages.ContainsKey(kin.ID) == true && maxpages[kin.ID] > 1)
@@ -454,7 +468,7 @@ namespace App
 			setFieldValue(rep, CRep05_KaihiUchiwakeYear.FFldTitle, title);
 
 			// 年表示
-			//string year = $"{AppDate.GetYearSeireki(SelectedDateYear)}年分";
+			//string year = $"{AppSDate.GetYearSeireki(SelectedDateYear)}年分";
 			//setFieldValue(rep, CRep.FFldDate, year);
 
 			// 会社名,TEL,FAX

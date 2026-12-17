@@ -7,22 +7,23 @@ using System.Linq;
 using System.Text;
 using System.Windows.Forms;
 using ComponentForm;
-using GControlGcComboBoxEx;
-using GControlGcDateEx;
-using C1.Win.C1TrueDBGrid;
 using ComponentRegistry;
 using ComponentIO;
-using ComponentGControlDB;
 using ComponentDB;
 using ComponentSUI;
 
 namespace App
 {
 	/// <summary>
-	/// [作成者 K.Tada]
-	/// フォームのスーパークラス
+	/// S 系のコントロール（comset の UI）で作った画面のスーパークラス。
 	/// </summary>
-	public partial class FormFrame : Form
+	/// <remarks>
+	/// [作成者 K.Tada] の FormFrame から、Gc 系・C1 のコントロールに向けた処理（GControlDB への書き戻し、
+	/// GcFunctionKey、GcComboBoxEx・GcDateEx・C1TrueDBGrid のキーの判定）を除いたもの。
+	/// 従来の画面（bk フォルダー）は、元の FormFrame を継承する。
+	/// 継承する画面が上書きするメソッドの名前（FormFrame_Shown など）は、元のクラスと同じにしてある。
+	/// </remarks>
+	public partial class FormFrame2 : Form
 	{
 		#region *** API ***
 		/// <summary>
@@ -57,13 +58,8 @@ namespace App
 		/// </summary>
 		protected AppToolTip appToolTip = null;
 		/// <summary>
-		/// ファンクションキー
-		/// </summary>
-		protected AppFunctionKey appFuncKey = null;
-		/// <summary>
-		/// ファンクションキー（FunctionKeyBar を使う画面用）。
-		/// GcFunctionKey を使う画面では null のままで、その場合は appFuncKey を使う。
-		/// このクラスでは参照していないので、null でも、appFuncKey と同時に設定されていても動作に影響しない。
+		/// ファンクションキー（FunctionKeyBar に、キーごとの処理を結び付けるもの）。
+		/// このクラスでは参照していないので、ファンクション キーのバーが無い画面では null のままでよい。
 		/// </summary>
 		protected FunctionKeyBinder funcKeys = null;
 		/// <summary>
@@ -128,16 +124,6 @@ namespace App
 		}
 
 		/// <summary>
-		/// ファンクションキー操作時に、ファンクションにフォーカスを遷移させるかどうか
-		/// </summary>
-		public bool SendFocusForFunckey
-		{
-			get { return sendFocusForFunckey; }
-			set { sendFocusForFunckey = value; }
-		}
-		bool sendFocusForFunckey = true;
-
-		/// <summary>
 		/// エンターキーによるフォーカス遷移
 		/// </summary>
 		public bool EnterFocus { get; set; }
@@ -147,7 +133,7 @@ namespace App
 		/// <summary>
 		/// コンストラクタ
 		/// </summary>
-		public FormFrame()
+		public FormFrame2()
 		{
 			initialize();
 		}
@@ -198,9 +184,11 @@ namespace App
 		/// しかし、その自動拡大を InitializeComponent の中で働かせると、Label の大きさだけが 2 回拡大されてしまう。
 		/// このクラスがフォントを先に設定しているので、Label はフォームへ追加された時点でフォントが変わり、
 		/// 自分の大きさを設定し直す。その設定し直した大きさが、もう一度拡大の対象になるため。
-		/// そこで、InitializeComponent の間は AutoScaleMode = None にして自動拡大を止めておき（FormFrame.Designer.cs）、
+		/// そこで、InitializeComponent の間は AutoScaleMode = None にして自動拡大を止めておき（FormFrame2.Designer.cs）、
 		/// すべてのコントロールが追加され終わったここで、基準を設定し直して 1 回だけ拡大する。
-		/// FormFrame.Designer.cs の AutoScaleMode = None を消すと、上記の 2 回拡大が起きるので消さないこと。
+		/// FormFrame2.Designer.cs の AutoScaleMode = None を消すと、上記の 2 回拡大が起きるので消さないこと。
+		/// 最大化して開く画面と、画面の大きさに合わせてコントロールを動かす画面（FormLayout）は、その設定を、この拡大の後
+		/// （OnLoad で base を呼んだ後）に行うこと。先に行うと、広げたコントロールがさらに拡大されて、画面からはみ出す（例: FormReportPreview2）。
 		/// </remarks>
 		void scaleForDeviceDpi()
 		{
@@ -217,7 +205,8 @@ namespace App
 			}
 
 			// 文字が実際に描かれる DPI を取得する。
-			// DeviceDpi プロパティは使えない（このアプリは高 DPI 対応を宣言していないので、実際の DPI にかかわらず 96 を返す）
+			//¶ 2026/12/14 CC アプリのマニフェスト（app.manifest）で高 DPI 対応を宣言したので、ここで実際の DPI が得られる。
+			// 宣言を外すと、実際の DPI にかかわらず 96 になり、この拡大は働かない（Windows が画面を引き伸ばすので、ぼやける）
 			float scale;
 			using (Graphics g = this.CreateGraphics())
 			{
@@ -349,28 +338,10 @@ namespace App
 			this.KeyDown	+= new KeyEventHandler(FormFrame_KeyDown);
 			this.KeyPress	+= new KeyPressEventHandler(FormFrame_KeyPress);
 
-			if (appFuncKey != null)
-			{
-				appFuncKey.Function.FunctionKeyDown += Function_FunctionKeyDown;
-			}
-
 			this.PerformAutoScale();
 
 			// 最後にマスクを外す
 			pnlMask.Visible = false;
-		}
-
-		/// <summary>
-		/// ファンクションキー操作
-		/// </summary>
-		void Function_FunctionKeyDown(object sender, KeyEventArgs e)
-		{
-			if (appFuncKey != null)
-			{
-				appFuncKey.Exec(e.KeyCode);
-			}
-
-			e.Handled = true;
 		}
 
 		/// <summary>
@@ -396,33 +367,6 @@ namespace App
 			if (EnterFocus == true)
 			{
 				FormCommon.EnterFocusKeyDown(sender, e);
-			}
-		}
-
-		/// <summary>
-		/// ファンクションキーの押下処理
-		/// </summary>
-		protected virtual void FormFrame_FunctionKeyDown(object sender, KeyEventArgs e)
-		{
-			// アクティブフォームでなければ無視。
-            if (this != Form.ActiveForm)
-			{
-				return;
-			}
-			
-			if (appFuncKey != null)
-			{
-				if (sendFocusForFunckey == true)
-				{
-					// フォーカスを FunctionKey に。
-					if (appFuncKey.Function != null)
-					{
-						appFuncKey.Function.Select();
-					}
-				}
-				
-				// ファンクション処理の実行。
-				appFuncKey.Exec(e.KeyCode);
 			}
 		}
 
@@ -471,67 +415,6 @@ namespace App
 			}
 			//¶ 2026/11/25 ClaudeCode ここまで
 
-			switch (keycode)
-			{
-				case Keys.Escape :
-					// ?
-					//if (this.ActiveControl is C1TrueDBGrid)
-					//{
-					//    // GGridDB に委ねる。
-					//}
-					break;
-				case Keys.Enter :
-					//if (this.ActiveControl is UcTableComboBox)
-					//{
-					//	UcTableComboBox	c = (UcTableComboBox)this.ActiveControl;
-						
-					//	if (c.DroppedDown == true)	handled = true;
-					//}
-					//else 
-					if (this.ActiveControl is GcComboBoxEx)
-					{
-						GcComboBoxEx		c = (GcComboBoxEx)this.ActiveControl;
-						
-						if (c.DroppedDown == true)	handled = true;
-					}
-					else if (this.ActiveControl is GcDateEx)
-					{
-						GcDateEx		c = (GcDateEx)this.ActiveControl;
-						
-						if (c.DroppedDown == true)	handled = true;
-					}
-					break;
-				case Keys.Up :
-				case Keys.Down :
-					if (this.ActiveControl is C1TrueDBGrid)
-					{
-						// GGridDB に委ねる。
-					}
-					else
-					{
-						//if (this.ActiveControl is UcTableComboBox)
-						//{
-						//	// ComboEx は上下で項目変更。
-						//	handled = true;
-						//}
-						//else 
-						if (this.ActiveControl is GcComboBoxEx)
-						{
-							// ComboEx は上下で項目変更。
-							handled = true;
-						}
-						else
-						if (this.ActiveControl is GcDateEx)
-						{
-							// DateEx は上下で日付変更。
-							handled = true;
-						}
-					}
-					break;
-				default :
-					break;
-			}
-			
 			return handled;
 		}
 
@@ -588,33 +471,6 @@ namespace App
 				// フォーム内フォームを想定
 				this.FormBorderStyle = FormBorderStyle.None;
 				this.StartPosition = FormStartPosition.Manual;
-			}
-		}
-
-		/// <summary>
-		/// カレントコントロールの内容をＤＢへ反映します。
-		/// </summary>
-		/// <param name="gc">ＤＢとの通信クラス</param>
-		protected void updateCurrentControlValue(GControlDB gc)
-		{
-			if (gc != null)
-			{
-				Control ctl = this.ActiveControl;
-
-				if (ctl is UcTableComboBox)
-				{
-					ctl = ((UcTableComboBox)ctl).ComboBox;
-				}
-				else
-				if (ctl is UcDate)
-				{
-					ctl = ((UcDate)ctl).UcDateCtl;
-				}
-
-				if (ctl != null)
-				{
-					gc.UpdateByControl(ctl);
-				}
 			}
 		}
 

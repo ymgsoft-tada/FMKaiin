@@ -1,8 +1,8 @@
 # B-25 備考（情報 3 の複数行の入力欄。t_kaiin.Kaiin_Memo）: 登録して開き直すと同じ値。変更の検知。コピー追加では空、再入会では引き継ぐ
 #
 # 期待値の根拠
-#   備考は XControlDBText で t_kaiin.Kaiin_Memo に結び付く（FormKaiin2_DlgEntry）。入力ルールは 1,000 文字（AppSControlRule）
-#   空にして登録すると NULL（XControlDBText は空文字列を NULL にする）
+#   備考は SControlDBText で t_kaiin.Kaiin_Memo に結び付く（FormKaiin2_DlgEntry）。入力ルールは 1,000 文字（AppSControlRule）
+#   空にして登録すると NULL（SControlDBText は空文字列を NULL にする）
 #   コピー追加（F5）は、別の会員として登録するので備考を空にする（FormKaiin2.CopyAdd）。再入会（F8）は同じ人なので引き継ぐ（RejoinAdd）
 #   起動のときに DB が 0.3.0 → 0.4.0 に上がる（テンプレートには備考の列が既にある。列があっても更新が失敗しないこと）
 #   架空データの会員は 8 人。会員 2 は、ログインの前に、退会にして備考を入れておく（再入会は退会の会員だけ押せる）

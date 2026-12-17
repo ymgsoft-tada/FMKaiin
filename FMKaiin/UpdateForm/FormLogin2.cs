@@ -14,7 +14,7 @@ namespace App
     /// 上の団体のロゴと名前は、メイン画面（<see cref="FormMain2"/>）の見出しと同じ部品・同じ色。
     /// ファンクション キーのバーは無い（操作は、ログイン ボタンだけ）。
     /// </remarks>
-    public partial class FormLogin2 : FormFrame
+    public partial class FormLogin2 : FormFrame2
     {
         /// <summary>BIZ UDPゴシックが PC に無いときに、見出しや項目名に使うフォント。</summary>
         private const string FallbackFontFamily = "Meiryo UI";

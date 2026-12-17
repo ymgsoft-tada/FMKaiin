@@ -1,0 +1,38 @@
+# C-13a 権限: 一般の担当者には、左メニューの「マスター設定」と、ツールバーの「データ復旧」が出ない。会員登録・引落業務は使える
+#
+# 期待値の根拠（FormMain2.ApplyAuth・Tanto.CanUseMaster。2026/12/15）
+#   CanUseMaster は、権限が 管理者（2）か SuperUser（1）のとき true。一般（3）と、権限が空（0）は false
+#   false のとき: navMaster と btnDataRestore を隠し、btnRemoteSupport と btnLogout を、btnDataRestore のあった分だけ左へ詰める
+#   sql で、一般の担当者（コード 2「検証　三郎」。パスワード kensho）を足して、その担当者でログインする
+# 目で確かめる点
+#   画像 C-13a-main.png で、ツールバーのボタンの間が空いていないこと
+#db demo
+sql INSERT INTO t_tantosha (CD_Tanto, ID_Tanto, TNT_Name, TNT_Password, TNT_TypeShinryojo, TNT_Auth, TNT_Used, TNT_AvailableMyNo, LastUpdate) VALUES (2, 3, '検証　三郎', 'kensho', 0, 3, True, False, #2026/12/15#)
+login 2 kensho
+wait FormMain2
+expect-text lblLoginUser ログイン：検証　三郎
+expect-visible navKaiin true
+expect-visible navHikiotoshi true
+expect-visible navMaster false
+expect-visible btnDataSave true
+expect-visible btnDataRestore false
+expect-visible btnRemoteSupport true
+expect-visible btnLogout true
+show-value btnDataSave.Left
+show-value btnRemoteSupport.Left
+show-value btnLogout.Left
+capture C-13a-main
+
+# 会員登録の画面は開ける
+click btnKaiin
+wait FormKaiin2
+key F12
+wait FormMain2
+
+# 引落業務のページへ切り替えられ、画面も開ける
+click navHikiotoshi
+expect-visible btnHikiotoshi true
+click btnHikiotoshi
+wait FormHikiotoshi2
+key F12
+wait FormMain2

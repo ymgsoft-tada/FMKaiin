@@ -724,7 +724,7 @@ namespace App
 				// 退会
 				//¶ 2026/11/14 CC 退会事由は1つしか持てないので、複数チェックがある場合は 死亡→廃棄・退職→医師会の異動→その他 の順で採用する
 				if (isOn(src, COL_TaikaiShibo) == true) rec.TaikaiJiyu = (int)eTypeTaikaiJiyu.Shibo;
-				else if (isOn(src, COL_TaikaiHaiki) == true) rec.TaikaiJiyu = (int)eTypeTaikaiJiyu.Haiki;
+				else if (isOn(src, COL_TaikaiHaiki) == true) rec.TaikaiJiyu = (int)eTypeTaikaiJiyu.Haigyo;
 				else if (isOn(src, COL_TaikaiIdo) == true) rec.TaikaiJiyu = (int)eTypeTaikaiJiyu.Ido;
 				else if (isOn(src, COL_TaikaiEtc) == true) rec.TaikaiJiyu = (int)eTypeTaikaiJiyu.Etc;
 

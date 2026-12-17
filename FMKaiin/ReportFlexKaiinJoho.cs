@@ -500,7 +500,7 @@ namespace App
 			{
 				return "";
 			}
-			return AppDate.GetDate(Cast.DateTime(value));
+			return AppSDate.GetDate(Cast.DateTime(value));
 		}
 
 		/// <summary>
@@ -512,7 +512,7 @@ namespace App
 			{
 				return "";
 			}
-			return AppDate.GetYearMonth(Cast.DateTime(value));
+			return AppSDate.GetYearMonth(Cast.DateTime(value));
 		}
 
 		/// <summary>

@@ -10,11 +10,11 @@ namespace App
     /// 担当者マスタ編集画面。<see cref="FormMasterTantosha_DlgEntry"/> と同じ内容を、S 系のコントロール（comset の UI）で作ったもの。
     /// </summary>
     /// <remarks>
-    /// Gc 系のコントロール・コードは使っていない。項目と入力欄の受け渡しは <see cref="XControlDB"/>、
+    /// Gc 系のコントロール・コードは使っていない。項目と入力欄の受け渡しは <see cref="SControlDB"/>、
     /// 入力ルールは <see cref="AppSControlRule"/>、権限の一覧は <see cref="AppSCombo"/> を使う。
     /// FormMasterTantosha_DlgEntry にある「診療所」の欄は、表示も保存もしていなかった（非表示にしてあった）ので、この画面には置いていない。
     /// </remarks>
-    public partial class FormMasterTantosha2_DlgEntry : FormFrame
+    public partial class FormMasterTantosha2_DlgEntry : FormFrame2
     {
         /// <summary>
         /// 処理モード
@@ -38,7 +38,7 @@ namespace App
             get; set;
         }
 
-        XControlDB sctl;
+        SControlDB sctl;
 
         /// <summary>
         /// 起動時のレコード状態
@@ -116,11 +116,11 @@ namespace App
             // コンボの作成
             AppSCombo.SetComboBox(iAuth, enumKbn.DAuth, (int)eAuth.None, (int)eAuth.SU);
 
-            sctl = new XControlDB(this, getDataRow);
-            sctl.Add(new XControlDBText(t_tantosha.FCD_Tanto, iCode));
-            sctl.Add(new XControlDBText(t_tantosha.FTNT_Name, iName));
-            sctl.Add(new XControlDBText(t_tantosha.FTNT_Password, iPwd));
-            sctl.Add(new XControlDBCombo(t_tantosha.FTNT_Auth, iAuth));
+            sctl = new SControlDB(this, getDataRow);
+            sctl.Add(new SControlDBText(t_tantosha.FCD_Tanto, iCode));
+            sctl.Add(new SControlDBText(t_tantosha.FTNT_Name, iName));
+            sctl.Add(new SControlDBText(t_tantosha.FTNT_Password, iPwd));
+            sctl.Add(new SControlDBCombo(t_tantosha.FTNT_Auth, iAuth));
             sctl.EndAdd(AppSControlRule.Rule);
 
             rowFetch();
@@ -238,6 +238,14 @@ namespace App
 
             // 管理者以外はマイナンバー管理者にはなれない。
             t_tantosha xrow = new t_tantosha(editrow);
+
+            //¶ 2026/12/15 CC ただ 1 人の管理者は、管理者以外に変えられない（マスター設定を開ける担当者がいなくなるため）
+            if (Mode == eMode.Edit && xrow.TNT_Auth != eAuth.Admin && AppGlobal.Tantos.IsLastAdmin(xrow.ID_Tanto) == true)
+            {
+                iAuth.Select();
+                AppMsgBox.Show(this, AppMsgBoxIndex.CannotRemoveLastAdmin, string.Format("{0} : {1}", xrow.CD_Tanto, xrow.TNT_Name));
+                return false;
+            }
 
             if (xrow.TNT_Auth != eAuth.Admin && xrow.TNT_AvailableMyNo == true)
             {

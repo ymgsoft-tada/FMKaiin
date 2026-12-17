@@ -12,7 +12,7 @@ namespace App
     /// Gc 系・Yc 系のコントロール・コードは使っていない。iFAX グループは <see cref="STableComboBox"/> で選ぶ。
     /// 作成の処理は、元の画面と同じもの（<see cref="AppIfaxFile"/>）を使う。結果は、S 系の結果の画面（<see cref="FormLogView2"/>）で表示する。
     /// </remarks>
-    public partial class FormCreateIfaxFile2 : FormFrame
+    public partial class FormCreateIfaxFile2 : FormFrame2
     {
         /// <summary>BIZ UDPゴシックが PC に無いときに、見出しや項目名に使うフォント。</summary>
         private const string FallbackFontFamily = "Meiryo UI";
@@ -85,7 +85,7 @@ namespace App
                 case AppIfaxFile.eResut.CannotFileSave:
                     // 結果画面を表示
                     FormLogView2 frm = new FormLogView2();
-                    frm.SelectedYM = AppDate.ParseDateFirstDay(DateTime.Now); // 年月の指定はないため、システム日付の年月
+                    frm.SelectedYM = AppSDate.ParseDateFirstDay(DateTime.Now); // 年月の指定はないため、システム日付の年月
                     frm.Table = aif.Logs.GetTable();
                     frm.TitleText = "iFAXデータ作成結果";
                     frm.ShowDialog();

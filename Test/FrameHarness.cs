@@ -1,5 +1,5 @@
-﻿// FormFrame と S 系のコントロールの組み合わせの検証用（FMKaiin のプロジェクトには含めない。実行は Test/run.sh）
-// FormFrame を継承した検証用のフォームに S 系のコントロールを置き、Enter での項目の移動、一覧・カレンダーを開いている間の Enter、
+﻿// FormFrame2 と S 系のコントロールの組み合わせの検証用（FMKaiin のプロジェクトには含めない。実行は Test/run.sh）
+// FormFrame2 を継承した検証用のフォームに S 系のコントロールを置き、Enter での項目の移動、一覧・カレンダーを開いている間の Enter、
 // ファンクション キーでの実行（フォーカスを動かさない）で、入力の途中の内容が確定されることを確かめる。
 // ビルドした FMKaiin.exe の中のクラスを使うので、先に FMKaiin をビルドしておくこと。データベースには接続しない。
 using System;
@@ -26,8 +26,8 @@ internal static class FrameHarness
 
     private static int _failed;
 
-    /// <summary>FormFrame を継承した、検証用のフォーム。</summary>
-    private sealed class TestForm : FormFrame
+    /// <summary>FormFrame2 を継承した、検証用のフォーム。</summary>
+    private sealed class TestForm : FormFrame2
     {
         public readonly STextBox Text1 = new STextBox();
         public readonly SDateBox Date = new SDateBox { CalendarKind = SDateCalendarKind.Western };
@@ -38,13 +38,13 @@ internal static class FrameHarness
         public readonly FunctionKeyBar Bar = new FunctionKeyBar();
 
         public readonly DataTable Rows = new DataTable();
-        public XControlDB Db;
+        public SControlDB Db;
         public int Saved;
         public string ValueAtSave = string.Empty;
 
         public TestForm()
         {
-            // FormFrame を継承するフォームの Designer と同じ指定
+            // FormFrame2 を継承するフォームの Designer と同じ指定
             AutoScaleMode = AutoScaleMode.Font;
             FormBorderStyle = FormBorderStyle.FixedSingle;
             ClientSize = new Size(420, 320);
@@ -101,12 +101,12 @@ internal static class FrameHarness
 
         protected override void FormFrame_Shown(object sender, EventArgs e)
         {
-            Db = new XControlDB(this, delegate { return Rows.Rows[0]; });
-            Db.Add(new XControlDBText("Name", Text1));
-            Db.Add(new XControlDBDate("Birth", Date));
-            Db.Add(new XControlDBCombo("BankId", Bank));
-            Db.Add(new XControlDBCombo("Seireki", Kind));
-            Db.Add(new XControlDBNumber("Cost", Cost));
+            Db = new SControlDB(this, delegate { return Rows.Rows[0]; });
+            Db.Add(new SControlDBText("Name", Text1));
+            Db.Add(new SControlDBDate("Birth", Date));
+            Db.Add(new SControlDBCombo("BankId", Bank));
+            Db.Add(new SControlDBCombo("Seireki", Kind));
+            Db.Add(new SControlDBNumber("Cost", Cost));
             Db.EndAdd();
             Db.FetchAll();
 
@@ -175,13 +175,13 @@ internal static class FrameHarness
 
             Check("fetched", form.Text1.Text + "/" + form.Date.Value.Value.ToString("yyyy-MM-dd") + "/" + form.Bank.Text + "/" + form.Kind.Text + "/" + form.Cost.Value, "藤沢/1965-03-03/横浜銀行/和暦/1000");
 
-            // 表示倍率に合わせた拡大（FormFrame がロード時に行う）で、入力欄の大きさが変わっても、文字が収まっている
+            // 表示倍率に合わせた拡大（FormFrame2 がロード時に行う）で、入力欄の大きさが変わっても、文字が収まっている
             float scale;
             using (Graphics g = form.CreateGraphics()) scale = g.DpiX / 96f;
-            Check("scaled by FormFrame", Math.Abs(form.Text1.Width - 200 * scale) <= 2f, true);
+            Check("scaled by FormFrame2", Math.Abs(form.Text1.Width - 200 * scale) <= 2f, true);
             Check("text fits in the scaled box", form.Text1.ClientSize.Height >= TextRenderer.MeasureText("あg", form.Text1.Font, Size.Empty, TextFormatFlags.NoPadding).Height, true);
 
-            // ---- Enter で次の項目へ移る（FormFrame の処理）。移るときに、入力の途中の内容が確定して、行に書き戻される ----
+            // ---- Enter で次の項目へ移る（FormFrame2 の処理）。移るときに、入力の途中の内容が確定して、行に書き戻される ----
             form.Text1.Focus();
             Application.DoEvents();
             Key(form.Text1, Keys.Enter);
@@ -227,7 +227,7 @@ internal static class FrameHarness
             form.Keys_.Exec(Keys.F11);
             Check("function key: table combo is committed before the handler", form.Saved + "/" + form.ValueAtSave + "/" + Active(form), "2/1980-03-05/30/STableComboBox");
 
-            // XControlDB.Update()（保存の処理が呼ぶ）で、フォーカスがある入力欄の値が行に書き戻される
+            // SControlDB.Update()（保存の処理が呼ぶ）で、フォーカスがある入力欄の値が行に書き戻される
             form.Db.Update();
             Check("Update() writes the active control", form.Rows.Rows[0]["BankId"], 30);
 

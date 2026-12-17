@@ -12,7 +12,7 @@ namespace App
     /// 在籍区分は <see cref="SComboBox"/> を使う。帳票は、元の画面と同じもの（<see cref="ReportFlexChoshuMeisaiYear"/>）を使う。
     /// 対象年の欄の形（年だけ。カレンダーは、年を選ぶ表示になる）は、元の画面では表示のときに設定していたが、この画面ではデザイナーで設定してある。
     /// </remarks>
-    public partial class FormOutChosyuMeisaiYear2 : FormFrame
+    public partial class FormOutChosyuMeisaiYear2 : FormFrame2
     {
         /// <summary>BIZ UDPゴシックが PC に無いときに、見出しや項目名に使うフォント。</summary>
         private const string FallbackFontFamily = "Meiryo UI";

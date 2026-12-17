@@ -389,8 +389,7 @@ namespace App
 			dispSeireki = val;
 			UcDate.SetKoyomiSeirekiOn(val);
 			GGridDBCommon.KoyomiSeirekiOn = val;
-			//¶ 2026/11/25 ClaudeCode S 系の日付の入力欄（SDateBox）にも、同じ設定を伝える
-			ComponentSUI.SDateBox.DefaultCalendarKind = val ? ComponentSUI.SDateCalendarKind.Western : ComponentSUI.SDateCalendarKind.Japanese;
+			//¶ 2026/12/15 CC S 系の日付の入力欄（SDateBox）への設定は、AppSDate.SetDispSeireki が行う
 		}
 
 		/// <summary>

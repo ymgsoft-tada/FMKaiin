@@ -63,7 +63,9 @@ namespace App
 		public static void Init()
 		{
 			enumKbn.InitEnumDictionary();
-			AppDbRule.Initialize();
+
+			//¶ 2026/12/04 fj bk/ のみで使われているのでコメント
+			//AppDbRule.Initialize();
 
 			RegCommon.SetMasterKey(AppConst.RegKey);
 
@@ -104,6 +106,8 @@ namespace App
 
 			// 日付西暦和暦表示
 			AppDate.SetDispSeireki(Basic.BAS_DispSeireki);
+			//¶ 2026/12/15 CC S 系の画面用の AppSDate は、設定を別に持つので、同じ値を設定する
+			AppSDate.SetDispSeireki(Basic.BAS_DispSeireki);
 		}
 
 		/// <summary>

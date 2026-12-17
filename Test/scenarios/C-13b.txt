@@ -1,0 +1,54 @@
+# C-13b 権限: 管理者には、マスター設定とデータ復旧が出る。ただ 1 人の管理者は、一般に変えられない。担当者の追加の初期値は一般
+#
+# 期待値の根拠（2026/12/15）
+#   FormMain2.ApplyAuth: 管理者は何も隠さない。旧データ移行は SuperUser だけ（従来どおり）
+#   FormMasterTantosha2_DlgEntry.validateRow: 訂正で、権限が管理者以外になり、AppTanto.IsLastAdmin（保存済みの内容で、その担当者がただ 1 人の管理者）なら
+#     「管理者が1人もいなくなるため、…を一般に変更、または削除することはできません。」で、画面に留まる
+#   sql で、一般の担当者（コード 2）を足す。管理者は「見本　花子」（コード 1）だけ
+#   権限のコンボ: 管理者 = index:0、一般 = index:1
+#db demo
+sql INSERT INTO t_tantosha (CD_Tanto, ID_Tanto, TNT_Name, TNT_Password, TNT_TypeShinryojo, TNT_Auth, TNT_Used, TNT_AvailableMyNo, LastUpdate) VALUES (2, 3, '検証　三郎', 'kensho', 0, 3, True, False, #2026/12/15#)
+login 1 mihon
+wait FormMain2
+expect-visible navMaster true
+expect-visible btnDataRestore true
+show-value btnRemoteSupport.Left
+show-value btnLogout.Left
+capture C-13b-main
+click navMaster
+expect-visible btnMasterTantosha true
+expect-visible btnMasterKyuDataIko false
+click btnMasterTantosha
+wait FormMasterTantosha2
+expect-value dvTanto.Count 2
+
+# ただ 1 人の管理者（自分）を、一般には変えられない
+select-row grid 0
+key F3
+wait FormMasterTantosha2_DlgEntry
+expect-text iName 見本　花子
+expect-value iAuth.SelectedIndex 0
+set iAuth index:1
+key F11
+msgbox OK 管理者が1人もいなくなるため、
+wait FormMasterTantosha2_DlgEntry
+expect-sql 1 SELECT COUNT(*) FROM t_tantosha WHERE CD_Tanto = 1 AND TNT_Auth = 2
+# 管理者のままなら、ほかの項目は変えて登録できる
+set iAuth index:0
+set iName 見本　花代
+key F11
+wait FormMasterTantosha2
+expect-sql 1 SELECT COUNT(*) FROM t_tantosha WHERE CD_Tanto = 1 AND TNT_Auth = 2 AND TNT_Name = '見本　花代'
+
+# 追加の初期値は一般
+key F2
+wait FormMasterTantosha2_DlgEntry
+expect-value iAuth.SelectedIndex 1
+set iName 検証　五郎
+set iPwd kensho5
+key F11
+wait FormMasterTantosha2
+expect-sql 1 SELECT COUNT(*) FROM t_tantosha WHERE TNT_Name = '検証　五郎' AND TNT_Auth = 3
+
+key F12
+wait FormMain2

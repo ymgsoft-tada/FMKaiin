@@ -36,6 +36,9 @@
   <PropertyGroup>
     <ApplicationIcon>Resources\icon.ico</ApplicationIcon>
   </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
   <ItemGroup>
     <Reference Include="C1.C1Excel.4, Version=4.0.20183.338, Culture=neutral, PublicKeyToken=79882d576c6336da, processorArchitecture=MSIL" />
     <Reference Include="C1.C1Pdf.4, Version=4.0.20183.338, Culture=neutral, PublicKeyToken=79882d576c6336da" />
@@ -84,15 +87,15 @@
     <Compile Include="AppApi.cs" />
     <Compile Include="AppBank.cs" />
     <Compile Include="AppBankFile.cs" />
-    <Compile Include="AppCombo.cs" />
+    <Compile Include="bk\AppCombo.cs" />
     <Compile Include="AppCsvExport.cs" />
     <Compile Include="AppCsvImport.cs" />
     <Compile Include="AppConst.cs" />
-    <Compile Include="AppDate.cs" />
-    <Compile Include="AppDate_FMKaiin.cs" />
+    <Compile Include="bk\AppDate.cs" />
+    <Compile Include="bk\AppDate_FMKaiin.cs" />
     <Compile Include="AppDb.cs" />
     <Compile Include="AppDbID.cs" />
-    <Compile Include="AppDbRule.cs" />
+    <Compile Include="bk\AppDbRule.cs" />
     <Compile Include="UpdateForm\AppSControlRule.cs" />
     <Compile Include="AppDbUpdate.cs" />
     <Compile Include="AppDbUpdate.Data.DB.cs" />
@@ -111,7 +114,7 @@
     <Compile Include="AppExcelNenkanChoshu.cs" />
     <Compile Include="AppExcelShiminByoinKaihi.cs" />
     <Compile Include="AppFormFuncKey.cs" />
-    <Compile Include="AppFunctionKey.cs" />
+    <Compile Include="bk\AppFunctionKey.cs" />
     <Compile Include="AppIfaxFile.cs" />
     <Compile Include="AppAtenaLabelCsvFile.cs" />
     <Compile Include="AppKaiinCsvFile.cs" />
@@ -119,7 +122,7 @@
     <Compile Include="AppIfaxGroup.cs" />
     <Compile Include="AppIryoKikan.cs" />
     <Compile Include="AppGlobal.cs" />
-    <Compile Include="AppGridCommon.cs" />
+    <Compile Include="bk\AppGridCommon.cs" />
     <Compile Include="AppGakkai.cs" />
     <Compile Include="AppGakko.cs" />
     <Compile Include="AppKaiin.cs" />
@@ -130,14 +133,17 @@
     <Compile Include="AppLogView.cs" />
     <Compile Include="AppMsgBox.cs" />
     <Compile Include="AppKaihi.cs" />
-    <Compile Include="AppTableCombo.cs" />
+    <Compile Include="bk\AppTableCombo.cs" />
     <Compile Include="UpdateForm\AppSTableCombo.cs" />
     <Compile Include="UpdateForm\AppSCombo.cs" />
+    <Compile Include="UpdateForm\AppSDate.cs" />
+    <Compile Include="UpdateForm\AppSDate_FMKaiin.cs" />
+    <Compile Include="UpdateForm\AppSGrid.cs" />
     <Compile Include="UpdateForm\AppBankCodeFilter.cs" />
     <Compile Include="AppTanto.cs" />
     <Compile Include="AppToolTip.cs" />
     <Compile Include="BankCodeManager.cs" />
-    <Compile Include="UI\GradientForm.cs">
+    <Compile Include="bk\GradientForm.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="UI\IconLogo.cs">
@@ -147,28 +153,28 @@
     <Compile Include="UI\StepHeaderLabel.cs">
       <SubType>Component</SubType>
     </Compile>
-    <Compile Include="DlgSplash2.cs">
+    <Compile Include="bk\DlgSplash2.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="DlgSplash2.Designer.cs">
+    <Compile Include="bk\DlgSplash2.Designer.cs">
       <DependentUpon>DlgSplash2.cs</DependentUpon>
     </Compile>
-    <Compile Include="Form1.cs">
+    <Compile Include="bk\Form1.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Form1.Designer.cs">
+    <Compile Include="bk\Form1.Designer.cs">
       <DependentUpon>Form1.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormCreateBankFile.cs">
+    <Compile Include="bk\FormCreateBankFile.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormCreateBankFile.Designer.cs">
+    <Compile Include="bk\FormCreateBankFile.Designer.cs">
       <DependentUpon>FormCreateBankFile.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormCreateIfaxFile.cs">
+    <Compile Include="bk\FormCreateIfaxFile.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormCreateIfaxFile.Designer.cs">
+    <Compile Include="bk\FormCreateIfaxFile.Designer.cs">
       <DependentUpon>FormCreateIfaxFile.cs</DependentUpon>
     </Compile>
     <Compile Include="FormMain2.cs">
@@ -177,84 +183,84 @@
     <Compile Include="FormMain2.Designer.cs">
       <DependentUpon>FormMain2.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormOutHikiotoshiIkaiMeisai.cs">
+    <Compile Include="bk\FormOutHikiotoshiIkaiMeisai.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormOutHikiotoshiIkaiMeisai.Designer.cs">
+    <Compile Include="bk\FormOutHikiotoshiIkaiMeisai.Designer.cs">
       <DependentUpon>FormOutHikiotoshiIkaiMeisai.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormOutHikiotoshiKozaShukei.cs">
+    <Compile Include="bk\FormOutHikiotoshiKozaShukei.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormOutHikiotoshiKozaShukei.Designer.cs">
+    <Compile Include="bk\FormOutHikiotoshiKozaShukei.Designer.cs">
       <DependentUpon>FormOutHikiotoshiKozaShukei.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormOutHikiotoshiIkaiShukei.cs">
+    <Compile Include="bk\FormOutHikiotoshiIkaiShukei.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormOutHikiotoshiIkaiShukei.Designer.cs">
+    <Compile Include="bk\FormOutHikiotoshiIkaiShukei.Designer.cs">
       <DependentUpon>FormOutHikiotoshiIkaiShukei.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormOutHikiotoshiKaiinMeisai.cs">
+    <Compile Include="bk\FormOutHikiotoshiKaiinMeisai.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormOutHikiotoshiKaiinMeisai.Designer.cs">
+    <Compile Include="bk\FormOutHikiotoshiKaiinMeisai.Designer.cs">
       <DependentUpon>FormOutHikiotoshiKaiinMeisai.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormReportMenu2.cs">
+    <Compile Include="bk\FormReportMenu2.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormReportMenu2.Designer.cs">
+    <Compile Include="bk\FormReportMenu2.Designer.cs">
       <DependentUpon>FormReportMenu2.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormReportMenu1.cs">
+    <Compile Include="bk\FormReportMenu1.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormReportMenu1.Designer.cs">
+    <Compile Include="bk\FormReportMenu1.Designer.cs">
       <DependentUpon>FormReportMenu1.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormExcelMenu.cs">
+    <Compile Include="bk\FormExcelMenu.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormExcelMenu.Designer.cs">
+    <Compile Include="bk\FormExcelMenu.Designer.cs">
       <DependentUpon>FormExcelMenu.cs</DependentUpon>
     </Compile>
     <Compile Include="UpdateForm\RowSnapshot.cs" />
     <Compile Include="UpdateForm\AppSFocusOrder.cs" />
-    <Compile Include="FormHikiotoshi.cs">
+    <Compile Include="bk\FormHikiotoshi.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormHikiotoshi.Designer.cs">
+    <Compile Include="bk\FormHikiotoshi.Designer.cs">
       <DependentUpon>FormHikiotoshi.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormHikiotoshi_DlgEntry.cs">
+    <Compile Include="bk\FormHikiotoshi_DlgEntry.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormHikiotoshi_DlgEntry.Designer.cs">
+    <Compile Include="bk\FormHikiotoshi_DlgEntry.Designer.cs">
       <DependentUpon>FormHikiotoshi_DlgEntry.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormKaiin_DlgChosei.cs">
+    <Compile Include="bk\FormKaiin_DlgChosei.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormKaiin_DlgChosei.Designer.cs">
+    <Compile Include="bk\FormKaiin_DlgChosei.Designer.cs">
       <DependentUpon>FormKaiin_DlgChosei.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormKaiin_DlgHistory.cs">
+    <Compile Include="bk\FormKaiin_DlgHistory.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormKaiin_DlgHistory.Designer.cs">
+    <Compile Include="bk\FormKaiin_DlgHistory.Designer.cs">
       <DependentUpon>FormKaiin_DlgHistory.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormLogin.cs">
+    <Compile Include="bk\FormLogin.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormLogin.Designer.cs">
+    <Compile Include="bk\FormLogin.Designer.cs">
       <DependentUpon>FormLogin.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormLogView.cs">
+    <Compile Include="bk\FormLogView.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormLogView.Designer.cs">
+    <Compile Include="bk\FormLogView.Designer.cs">
       <DependentUpon>FormLogView.cs</DependentUpon>
     </Compile>
     <Compile Include="FormBg_Progress.cs">
@@ -263,52 +269,52 @@
     <Compile Include="FormBg_Progress.Designer.cs">
       <DependentUpon>FormBg_Progress.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormBg_Worker.cs">
+    <Compile Include="bk\FormBg_Worker.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormBg_Worker.Designer.cs">
+    <Compile Include="bk\FormBg_Worker.Designer.cs">
       <DependentUpon>FormBg_Worker.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormFrame.cs">
+    <Compile Include="bk\FormFrame.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormFrame.Designer.cs">
+    <Compile Include="bk\FormFrame.Designer.cs">
       <DependentUpon>FormFrame.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormMasterBank.cs">
+    <Compile Include="bk\FormMasterBank.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormMasterBank.designer.cs">
+    <Compile Include="bk\FormMasterBank.Designer.cs">
       <DependentUpon>FormMasterBank.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormMasterBank_DlgEntry.cs">
+    <Compile Include="bk\FormMasterBank_DlgEntry.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormMasterBank_DlgEntry.designer.cs">
+    <Compile Include="bk\FormMasterBank_DlgEntry.Designer.cs">
       <DependentUpon>FormMasterBank_DlgEntry.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormMasterIryoKikan.cs">
+    <Compile Include="bk\FormMasterIryoKikan.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormMasterIryoKikan.Designer.cs">
+    <Compile Include="bk\FormMasterIryoKikan.Designer.cs">
       <DependentUpon>FormMasterIryoKikan.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormMasterBankCode.cs">
+    <Compile Include="bk\FormMasterBankCode.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormMasterBankCode.Designer.cs">
+    <Compile Include="bk\FormMasterBankCode.Designer.cs">
       <DependentUpon>FormMasterBankCode.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormMasterBankCode_DlgEntry.cs">
+    <Compile Include="bk\FormMasterBankCode_DlgEntry.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormMasterBankCode_DlgEntry.Designer.cs">
+    <Compile Include="bk\FormMasterBankCode_DlgEntry.Designer.cs">
       <DependentUpon>FormMasterBankCode_DlgEntry.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormMasterBasic.cs">
+    <Compile Include="bk\FormMasterBasic.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormMasterBasic.Designer.cs">
+    <Compile Include="bk\FormMasterBasic.Designer.cs">
       <DependentUpon>FormMasterBasic.cs</DependentUpon>
     </Compile>
     <Compile Include="UpdateForm\FormMasterBasic2.cs">
@@ -551,6 +557,18 @@
     <Compile Include="UpdateForm\FormCreateBankFile2.Designer.cs">
       <DependentUpon>FormCreateBankFile2.cs</DependentUpon>
     </Compile>
+    <Compile Include="UpdateForm\FormFrame2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UpdateForm\FormFrame2.Designer.cs">
+      <DependentUpon>FormFrame2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UpdateForm\FormKyuDataIko2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UpdateForm\FormKyuDataIko2.Designer.cs">
+      <DependentUpon>FormKyuDataIko2.cs</DependentUpon>
+    </Compile>
     <Compile Include="UpdateForm\FormMamisImport2.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -635,220 +653,220 @@
     <Compile Include="UpdateForm\FormReportPreview2.Designer.cs">
       <DependentUpon>FormReportPreview2.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormMasterIryoKikan_DlgEntry.cs">
+    <Compile Include="bk\FormMasterIryoKikan_DlgEntry.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormMasterIryoKikan_DlgEntry.Designer.cs">
+    <Compile Include="bk\FormMasterIryoKikan_DlgEntry.Designer.cs">
       <DependentUpon>FormMasterIryoKikan_DlgEntry.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormMasterShinryoka.cs">
+    <Compile Include="bk\FormMasterShinryoka.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormMasterShinryoka.designer.cs">
+    <Compile Include="bk\FormMasterShinryoka.designer.cs">
       <DependentUpon>FormMasterShinryoka.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormMamisImport.cs">
+    <Compile Include="bk\FormMamisImport.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormMamisImport.Designer.cs">
+    <Compile Include="bk\FormMamisImport.Designer.cs">
       <DependentUpon>FormMamisImport.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormMamisImport_DlgConfirm.cs">
+    <Compile Include="bk\FormMamisImport_DlgConfirm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormMamisImport_DlgConfirm.Designer.cs">
+    <Compile Include="bk\FormMamisImport_DlgConfirm.Designer.cs">
       <DependentUpon>FormMamisImport_DlgConfirm.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormMamisImport_DlgItems.cs">
+    <Compile Include="bk\FormMamisImport_DlgItems.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormMamisImport_DlgItems.Designer.cs">
+    <Compile Include="bk\FormMamisImport_DlgItems.Designer.cs">
       <DependentUpon>FormMamisImport_DlgItems.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormMamisImport_DlgLog.cs">
+    <Compile Include="bk\FormMamisImport_DlgLog.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormMamisImport_DlgLog.Designer.cs">
+    <Compile Include="bk\FormMamisImport_DlgLog.Designer.cs">
       <DependentUpon>FormMamisImport_DlgLog.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormKyuDataIko.cs">
+    <Compile Include="bk\FormKyuDataIko.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormKyuDataIko.Designer.cs">
+    <Compile Include="bk\FormKyuDataIko.Designer.cs">
       <DependentUpon>FormKyuDataIko.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormMasterImport.cs">
+    <Compile Include="bk\FormMasterImport.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormMasterImport.Designer.cs">
+    <Compile Include="bk\FormMasterImport.Designer.cs">
       <DependentUpon>FormMasterImport.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormMasterKaihi.cs">
+    <Compile Include="bk\FormMasterKaihi.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormMasterKaihi.designer.cs">
+    <Compile Include="bk\FormMasterKaihi.designer.cs">
       <DependentUpon>FormMasterKaihi.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormMasterKaihi_DlgEntry.cs">
+    <Compile Include="bk\FormMasterKaihi_DlgEntry.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormMasterKaihi_DlgEntry.designer.cs">
+    <Compile Include="bk\FormMasterKaihi_DlgEntry.designer.cs">
       <DependentUpon>FormMasterKaihi_DlgEntry.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormMasterShinryoka_DlgEntry.cs">
+    <Compile Include="bk\FormMasterShinryoka_DlgEntry.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormMasterShinryoka_DlgEntry.Designer.cs">
+    <Compile Include="bk\FormMasterShinryoka_DlgEntry.Designer.cs">
       <DependentUpon>FormMasterShinryoka_DlgEntry.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormMasterTantosha.cs">
+    <Compile Include="bk\FormMasterTantosha.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormMasterTantosha.Designer.cs">
+    <Compile Include="bk\FormMasterTantosha.Designer.cs">
       <DependentUpon>FormMasterTantosha.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormMasterTantosha_DlgEntry.cs">
+    <Compile Include="bk\FormMasterTantosha_DlgEntry.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormMasterTantosha_DlgEntry.Designer.cs">
+    <Compile Include="bk\FormMasterTantosha_DlgEntry.Designer.cs">
       <DependentUpon>FormMasterTantosha_DlgEntry.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormMasterTantosha_DlgPwd.cs">
+    <Compile Include="bk\FormMasterTantosha_DlgPwd.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormMasterTantosha_DlgPwd.Designer.cs">
+    <Compile Include="bk\FormMasterTantosha_DlgPwd.Designer.cs">
       <DependentUpon>FormMasterTantosha_DlgPwd.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormOutBlankSetting.cs">
+    <Compile Include="bk\FormOutBlankSetting.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormOutBlankSetting.Designer.cs">
+    <Compile Include="bk\FormOutBlankSetting.Designer.cs">
       <DependentUpon>FormOutBlankSetting.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormOutChosyuMeisaiYear.cs">
+    <Compile Include="bk\FormOutChosyuMeisaiYear.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormOutChosyuMeisaiYear.Designer.cs">
+    <Compile Include="bk\FormOutChosyuMeisaiYear.Designer.cs">
       <DependentUpon>FormOutChosyuMeisaiYear.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormOutExcelFurikomiIrai.cs">
+    <Compile Include="bk\FormOutExcelFurikomiIrai.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormOutExcelFurikomiIrai.Designer.cs">
+    <Compile Include="bk\FormOutExcelFurikomiIrai.Designer.cs">
       <DependentUpon>FormOutExcelFurikomiIrai.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormOutExcelNofusho.cs">
+    <Compile Include="bk\FormOutExcelNofusho.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormOutExcelNofusho.Designer.cs">
+    <Compile Include="bk\FormOutExcelNofusho.Designer.cs">
       <DependentUpon>FormOutExcelNofusho.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormOutExcelFurikomi.cs">
+    <Compile Include="bk\FormOutExcelFurikomi.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormOutExcelFurikomi.Designer.cs">
+    <Compile Include="bk\FormOutExcelFurikomi.Designer.cs">
       <DependentUpon>FormOutExcelFurikomi.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormOutExcelKaihiShinsei.cs">
+    <Compile Include="bk\FormOutExcelKaihiShinsei.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormOutExcelKaihiShinsei.Designer.cs">
+    <Compile Include="bk\FormOutExcelKaihiShinsei.Designer.cs">
       <DependentUpon>FormOutExcelKaihiShinsei.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormOutExcelNenkanChoshu.cs">
+    <Compile Include="bk\FormOutExcelNenkanChoshu.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormOutExcelNenkanChoshu.Designer.cs">
+    <Compile Include="bk\FormOutExcelNenkanChoshu.Designer.cs">
       <DependentUpon>FormOutExcelNenkanChoshu.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormOutExcelShimingyoinKaihi.cs">
+    <Compile Include="bk\FormOutExcelShimingyoinKaihi.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormOutExcelShimingyoinKaihi.Designer.cs">
+    <Compile Include="bk\FormOutExcelShimingyoinKaihi.Designer.cs">
       <DependentUpon>FormOutExcelShimingyoinKaihi.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormOutHikiotoshiKakunin.cs">
+    <Compile Include="bk\FormOutHikiotoshiKakunin.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormOutHikiotoshiKakunin.Designer.cs">
+    <Compile Include="bk\FormOutHikiotoshiKakunin.Designer.cs">
       <DependentUpon>FormOutHikiotoshiKakunin.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormOutAtenaLabel.cs">
+    <Compile Include="bk\FormOutAtenaLabel.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormOutAtenaLabel.Designer.cs">
+    <Compile Include="bk\FormOutAtenaLabel.Designer.cs">
       <DependentUpon>FormOutAtenaLabel.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormOutAtenaLabel_DlgIkai.cs">
+    <Compile Include="bk\FormOutAtenaLabel_DlgIkai.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormOutAtenaLabel_DlgIkai.Designer.cs">
+    <Compile Include="bk\FormOutAtenaLabel_DlgIkai.Designer.cs">
       <DependentUpon>FormOutAtenaLabel_DlgIkai.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormOutIryoKikan.cs">
+    <Compile Include="bk\FormOutIryoKikan.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormOutIryoKikan.Designer.cs">
+    <Compile Include="bk\FormOutIryoKikan.Designer.cs">
       <DependentUpon>FormOutIryoKikan.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormOutKaihiList.cs">
+    <Compile Include="bk\FormOutKaihiList.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormOutKaihiList.Designer.cs">
+    <Compile Include="bk\FormOutKaihiList.Designer.cs">
       <DependentUpon>FormOutKaihiList.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormOutKaihiUchiwakeMonth.cs">
+    <Compile Include="bk\FormOutKaihiUchiwakeMonth.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormOutKaihiUchiwakeMonth.Designer.cs">
+    <Compile Include="bk\FormOutKaihiUchiwakeMonth.Designer.cs">
       <DependentUpon>FormOutKaihiUchiwakeMonth.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormOutKaihiYoteiYear.cs">
+    <Compile Include="bk\FormOutKaihiYoteiYear.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormOutKaihiYoteiYear.Designer.cs">
+    <Compile Include="bk\FormOutKaihiYoteiYear.Designer.cs">
       <DependentUpon>FormOutKaihiYoteiYear.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormOutKaihiUchiwakeYear.cs">
+    <Compile Include="bk\FormOutKaihiUchiwakeYear.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormOutKaihiUchiwakeYear.Designer.cs">
+    <Compile Include="bk\FormOutKaihiUchiwakeYear.Designer.cs">
       <DependentUpon>FormOutKaihiUchiwakeYear.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormOutSeikyuMinyukin.cs">
+    <Compile Include="bk\FormOutSeikyuMinyukin.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormOutSeikyuMinyukin.Designer.cs">
+    <Compile Include="bk\FormOutSeikyuMinyukin.Designer.cs">
       <DependentUpon>FormOutSeikyuMinyukin.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormReportPreview.cs">
+    <Compile Include="bk\FormReportPreview.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormReportPreview.Designer.cs">
+    <Compile Include="bk\FormReportPreview.Designer.cs">
       <DependentUpon>FormReportPreview.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormSelectorBankCode.cs">
+    <Compile Include="bk\FormSelectorBankCode.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormSelectorBankCode.Designer.cs">
+    <Compile Include="bk\FormSelectorBankCode.Designer.cs">
       <DependentUpon>FormSelectorBankCode.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormKaiin.cs">
+    <Compile Include="bk\FormKaiin.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormKaiin.Designer.cs">
+    <Compile Include="bk\FormKaiin.Designer.cs">
       <DependentUpon>FormKaiin.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormKaiin_DlgEntry.cs">
+    <Compile Include="bk\FormKaiin_DlgEntry.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormKaiin_DlgEntry.Designer.cs">
+    <Compile Include="bk\FormKaiin_DlgEntry.Designer.cs">
       <DependentUpon>FormKaiin_DlgEntry.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormKaiin_DlgEntry_Idoinfo.cs">
+    <Compile Include="bk\FormKaiin_DlgEntry_Idoinfo.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormKaiin_DlgEntry_Idoinfo.Designer.cs">
+    <Compile Include="bk\FormKaiin_DlgEntry_Idoinfo.Designer.cs">
       <DependentUpon>FormKaiin_DlgEntry_Idoinfo.cs</DependentUpon>
     </Compile>
     <Compile Include="Program.cs" />
@@ -873,40 +891,40 @@
     <Compile Include="ReportFlexKaiinList.cs" />
     <Compile Include="ReportFlexKaiinListIkai.cs" />
     <Compile Include="ReportFlexSeikyuMinyukin.cs" />
-    <Compile Include="UcDate.cs">
+    <Compile Include="bk\UcDate.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="UcDate.Designer.cs">
+    <Compile Include="bk\UcDate.Designer.cs">
       <DependentUpon>UcDate.cs</DependentUpon>
     </Compile>
-    <Compile Include="UcFileSelect.cs">
+    <Compile Include="bk\UcFileSelect.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="UcFileSelect.Designer.cs">
+    <Compile Include="bk\UcFileSelect.Designer.cs">
       <DependentUpon>UcFileSelect.cs</DependentUpon>
     </Compile>
-    <Compile Include="UcImgButton.cs">
+    <Compile Include="bk\UcImgButton.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="UcImgButton.designer.cs">
+    <Compile Include="bk\UcImgButton.designer.cs">
       <DependentUpon>UcImgButton.cs</DependentUpon>
     </Compile>
-    <Compile Include="UcImgButton2.cs">
+    <Compile Include="bk\UcImgButton2.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="UcImgButton2.designer.cs">
+    <Compile Include="bk\UcImgButton2.designer.cs">
       <DependentUpon>UcImgButton2.cs</DependentUpon>
     </Compile>
-    <Compile Include="UcInputControl_Super.cs">
+    <Compile Include="bk\UcInputControl_Super.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="UcInputControl_Super.Designer.cs">
+    <Compile Include="bk\UcInputControl_Super.Designer.cs">
       <DependentUpon>UcInputControl_Super.cs</DependentUpon>
     </Compile>
-    <Compile Include="UcTableComboBox.cs">
+    <Compile Include="bk\UcTableComboBox.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="UcTableComboBox.Designer.cs">
+    <Compile Include="bk\UcTableComboBox.Designer.cs">
       <DependentUpon>UcTableComboBox.cs</DependentUpon>
     </Compile>
     <Compile Include="WindowsConst.cs" />
@@ -945,10 +963,10 @@
     <Compile Include="XRep_Kaihi.cs" />
     <Compile Include="XRep_KaiinJoho.cs" />
     <Compile Include="XRep_ReportProp.cs" />
-    <EmbeddedResource Include="DlgSplash2.resx">
+    <EmbeddedResource Include="bk\DlgSplash2.resx">
       <DependentUpon>DlgSplash2.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Form1.resx">
+    <EmbeddedResource Include="bk\Form1.resx">
       <DependentUpon>Form1.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FormMain2.resx">
@@ -957,73 +975,73 @@
     <EmbeddedResource Include="FormBg_Progress.resx">
       <DependentUpon>FormBg_Progress.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormBg_Worker.resx">
+    <EmbeddedResource Include="bk\FormBg_Worker.resx">
       <DependentUpon>FormBg_Worker.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormCreateBankFile.resx">
+    <EmbeddedResource Include="bk\FormCreateBankFile.resx">
       <DependentUpon>FormCreateBankFile.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormCreateIfaxFile.resx">
+    <EmbeddedResource Include="bk\FormCreateIfaxFile.resx">
       <DependentUpon>FormCreateIfaxFile.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormOutHikiotoshiIkaiMeisai.resx">
+    <EmbeddedResource Include="bk\FormOutHikiotoshiIkaiMeisai.resx">
       <DependentUpon>FormOutHikiotoshiIkaiMeisai.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormOutHikiotoshiKozaShukei.resx">
+    <EmbeddedResource Include="bk\FormOutHikiotoshiKozaShukei.resx">
       <DependentUpon>FormOutHikiotoshiKozaShukei.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormOutHikiotoshiIkaiShukei.resx">
+    <EmbeddedResource Include="bk\FormOutHikiotoshiIkaiShukei.resx">
       <DependentUpon>FormOutHikiotoshiIkaiShukei.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormOutHikiotoshiKaiinMeisai.resx">
+    <EmbeddedResource Include="bk\FormOutHikiotoshiKaiinMeisai.resx">
       <DependentUpon>FormOutHikiotoshiKaiinMeisai.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormReportMenu2.resx">
+    <EmbeddedResource Include="bk\FormReportMenu2.resx">
       <DependentUpon>FormReportMenu2.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormReportMenu1.resx">
+    <EmbeddedResource Include="bk\FormReportMenu1.resx">
       <DependentUpon>FormReportMenu1.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormExcelMenu.resx">
+    <EmbeddedResource Include="bk\FormExcelMenu.resx">
       <DependentUpon>FormExcelMenu.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormFrame.resx">
+    <EmbeddedResource Include="bk\FormFrame.resx">
       <DependentUpon>FormFrame.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormHikiotoshi.resx">
+    <EmbeddedResource Include="bk\FormHikiotoshi.resx">
       <DependentUpon>FormHikiotoshi.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormHikiotoshi_DlgEntry.resx">
+    <EmbeddedResource Include="bk\FormHikiotoshi_DlgEntry.resx">
       <DependentUpon>FormHikiotoshi_DlgEntry.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormKaiin_DlgChosei.resx">
+    <EmbeddedResource Include="bk\FormKaiin_DlgChosei.resx">
       <DependentUpon>FormKaiin_DlgChosei.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormKaiin_DlgHistory.resx">
+    <EmbeddedResource Include="bk\FormKaiin_DlgHistory.resx">
       <DependentUpon>FormKaiin_DlgHistory.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormLogin.resx">
+    <EmbeddedResource Include="bk\FormLogin.resx">
       <DependentUpon>FormLogin.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormLogView.resx">
+    <EmbeddedResource Include="bk\FormLogView.resx">
       <DependentUpon>FormLogView.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormMasterBank.resx">
+    <EmbeddedResource Include="bk\FormMasterBank.resx">
       <DependentUpon>FormMasterBank.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormMasterBank_DlgEntry.resx">
+    <EmbeddedResource Include="bk\FormMasterBank_DlgEntry.resx">
       <DependentUpon>FormMasterBank_DlgEntry.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormMasterIryoKikan.resx">
+    <EmbeddedResource Include="bk\FormMasterIryoKikan.resx">
       <DependentUpon>FormMasterIryoKikan.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormMasterBankCode.resx">
+    <EmbeddedResource Include="bk\FormMasterBankCode.resx">
       <DependentUpon>FormMasterBankCode.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormMasterBankCode_DlgEntry.resx">
+    <EmbeddedResource Include="bk\FormMasterBankCode_DlgEntry.resx">
       <DependentUpon>FormMasterBankCode_DlgEntry.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormMasterBasic.resx">
+    <EmbeddedResource Include="bk\FormMasterBasic.resx">
       <DependentUpon>FormMasterBasic.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UpdateForm\FormMasterBasic2.resx">
@@ -1146,6 +1164,12 @@
     <EmbeddedResource Include="UpdateForm\FormCreateBankFile2.resx">
       <DependentUpon>FormCreateBankFile2.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="UpdateForm\FormFrame2.resx">
+      <DependentUpon>FormFrame2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UpdateForm\FormKyuDataIko2.resx">
+      <DependentUpon>FormKyuDataIko2.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="UpdateForm\FormMamisImport2.resx">
       <DependentUpon>FormMamisImport2.cs</DependentUpon>
     </EmbeddedResource>
@@ -1188,112 +1212,112 @@
     <EmbeddedResource Include="UpdateForm\FormReportPreview2.resx">
       <DependentUpon>FormReportPreview2.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormMasterIryoKikan_DlgEntry.resx">
+    <EmbeddedResource Include="bk\FormMasterIryoKikan_DlgEntry.resx">
       <DependentUpon>FormMasterIryoKikan_DlgEntry.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormMasterShinryoka.resx">
+    <EmbeddedResource Include="bk\FormMasterShinryoka.resx">
       <DependentUpon>FormMasterShinryoka.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormMamisImport.resx">
+    <EmbeddedResource Include="bk\FormMamisImport.resx">
       <DependentUpon>FormMamisImport.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormMamisImport_DlgConfirm.resx">
+    <EmbeddedResource Include="bk\FormMamisImport_DlgConfirm.resx">
       <DependentUpon>FormMamisImport_DlgConfirm.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormMamisImport_DlgItems.resx">
+    <EmbeddedResource Include="bk\FormMamisImport_DlgItems.resx">
       <DependentUpon>FormMamisImport_DlgItems.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormMamisImport_DlgLog.resx">
+    <EmbeddedResource Include="bk\FormMamisImport_DlgLog.resx">
       <DependentUpon>FormMamisImport_DlgLog.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormKyuDataIko.resx">
+    <EmbeddedResource Include="bk\FormKyuDataIko.resx">
       <DependentUpon>FormKyuDataIko.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormMasterImport.resx">
+    <EmbeddedResource Include="bk\FormMasterImport.resx">
       <DependentUpon>FormMasterImport.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormMasterKaihi.resx">
+    <EmbeddedResource Include="bk\FormMasterKaihi.resx">
       <DependentUpon>FormMasterKaihi.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormMasterKaihi_DlgEntry.resx">
+    <EmbeddedResource Include="bk\FormMasterKaihi_DlgEntry.resx">
       <DependentUpon>FormMasterKaihi_DlgEntry.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormMasterShinryoka_DlgEntry.resx">
+    <EmbeddedResource Include="bk\FormMasterShinryoka_DlgEntry.resx">
       <DependentUpon>FormMasterShinryoka_DlgEntry.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormMasterTantosha.resx">
+    <EmbeddedResource Include="bk\FormMasterTantosha.resx">
       <DependentUpon>FormMasterTantosha.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormMasterTantosha_DlgEntry.resx">
+    <EmbeddedResource Include="bk\FormMasterTantosha_DlgEntry.resx">
       <DependentUpon>FormMasterTantosha_DlgEntry.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormMasterTantosha_DlgPwd.resx">
+    <EmbeddedResource Include="bk\FormMasterTantosha_DlgPwd.resx">
       <DependentUpon>FormMasterTantosha_DlgPwd.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormOutBlankSetting.resx">
+    <EmbeddedResource Include="bk\FormOutBlankSetting.resx">
       <DependentUpon>FormOutBlankSetting.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormOutChosyuMeisaiYear.resx">
+    <EmbeddedResource Include="bk\FormOutChosyuMeisaiYear.resx">
       <DependentUpon>FormOutChosyuMeisaiYear.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormOutExcelFurikomiIrai.resx">
+    <EmbeddedResource Include="bk\FormOutExcelFurikomiIrai.resx">
       <DependentUpon>FormOutExcelFurikomiIrai.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormOutExcelNofusho.resx">
+    <EmbeddedResource Include="bk\FormOutExcelNofusho.resx">
       <DependentUpon>FormOutExcelNofusho.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormOutExcelFurikomi.resx">
+    <EmbeddedResource Include="bk\FormOutExcelFurikomi.resx">
       <DependentUpon>FormOutExcelFurikomi.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormOutExcelKaihiShinsei.resx">
+    <EmbeddedResource Include="bk\FormOutExcelKaihiShinsei.resx">
       <DependentUpon>FormOutExcelKaihiShinsei.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormOutExcelNenkanChoshu.resx">
+    <EmbeddedResource Include="bk\FormOutExcelNenkanChoshu.resx">
       <DependentUpon>FormOutExcelNenkanChoshu.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormOutExcelShimingyoinKaihi.resx">
+    <EmbeddedResource Include="bk\FormOutExcelShimingyoinKaihi.resx">
       <DependentUpon>FormOutExcelShimingyoinKaihi.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormOutHikiotoshiKakunin.resx">
+    <EmbeddedResource Include="bk\FormOutHikiotoshiKakunin.resx">
       <DependentUpon>FormOutHikiotoshiKakunin.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormOutAtenaLabel.resx">
+    <EmbeddedResource Include="bk\FormOutAtenaLabel.resx">
       <DependentUpon>FormOutAtenaLabel.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormOutAtenaLabel_DlgIkai.resx">
+    <EmbeddedResource Include="bk\FormOutAtenaLabel_DlgIkai.resx">
       <DependentUpon>FormOutAtenaLabel_DlgIkai.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormOutIryoKikan.resx">
+    <EmbeddedResource Include="bk\FormOutIryoKikan.resx">
       <DependentUpon>FormOutIryoKikan.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormOutKaihiList.resx">
+    <EmbeddedResource Include="bk\FormOutKaihiList.resx">
       <DependentUpon>FormOutKaihiList.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormOutKaihiUchiwakeMonth.resx">
+    <EmbeddedResource Include="bk\FormOutKaihiUchiwakeMonth.resx">
       <DependentUpon>FormOutKaihiUchiwakeMonth.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormOutKaihiYoteiYear.resx">
+    <EmbeddedResource Include="bk\FormOutKaihiYoteiYear.resx">
       <DependentUpon>FormOutKaihiYoteiYear.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormOutKaihiUchiwakeYear.resx">
+    <EmbeddedResource Include="bk\FormOutKaihiUchiwakeYear.resx">
       <DependentUpon>FormOutKaihiUchiwakeYear.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormOutSeikyuMinyukin.resx">
+    <EmbeddedResource Include="bk\FormOutSeikyuMinyukin.resx">
       <DependentUpon>FormOutSeikyuMinyukin.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormReportPreview.resx">
+    <EmbeddedResource Include="bk\FormReportPreview.resx">
       <DependentUpon>FormReportPreview.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormSelectorBankCode.resx">
+    <EmbeddedResource Include="bk\FormSelectorBankCode.resx">
       <DependentUpon>FormSelectorBankCode.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormKaiin.resx">
+    <EmbeddedResource Include="bk\FormKaiin.resx">
       <DependentUpon>FormKaiin.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormKaiin_DlgEntry.resx">
+    <EmbeddedResource Include="bk\FormKaiin_DlgEntry.resx">
       <DependentUpon>FormKaiin_DlgEntry.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormKaiin_DlgEntry_Idoinfo.resx">
+    <EmbeddedResource Include="bk\FormKaiin_DlgEntry_Idoinfo.resx">
       <DependentUpon>FormKaiin_DlgEntry_Idoinfo.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\licenses.licx" />
@@ -1307,19 +1331,19 @@
       <DependentUpon>Resources.resx</DependentUpon>
       <DesignTime>True</DesignTime>
     </Compile>
-    <EmbeddedResource Include="UcDate.resx">
+    <EmbeddedResource Include="bk\UcDate.resx">
       <DependentUpon>UcDate.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UcFileSelect.resx">
+    <EmbeddedResource Include="bk\UcFileSelect.resx">
       <DependentUpon>UcFileSelect.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UcImgButton.resx">
+    <EmbeddedResource Include="bk\UcImgButton.resx">
       <DependentUpon>UcImgButton.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UcImgButton2.resx">
+    <EmbeddedResource Include="bk\UcImgButton2.resx">
       <DependentUpon>UcImgButton2.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UcTableComboBox.resx">
+    <EmbeddedResource Include="bk\UcTableComboBox.resx">
       <DependentUpon>UcTableComboBox.cs</DependentUpon>
     </EmbeddedResource>
     <None Include="ClassDiagram1.cd" />
@@ -1335,6 +1359,7 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
+    <None Include="app.manifest" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\..\_Library\_All\comset\comset\comset.csproj">

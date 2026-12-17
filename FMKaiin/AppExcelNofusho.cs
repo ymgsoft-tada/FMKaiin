@@ -111,7 +111,7 @@ namespace App
 		/// <param name="ikai">医会区分（日医・県医・市医）</param>
 		public AppExcelNofusho(DateTime ym, DateTime shoribi, eTypeIkai ikai)
 		{
-			this.ym = AppDate.ParseDateFirstDay(ym);
+			this.ym = AppSDate.ParseDateFirstDay(ym);
 			this.shoribi = shoribi.Date;
 			this.ikai = ikai;
 		}

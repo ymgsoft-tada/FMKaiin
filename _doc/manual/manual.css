@@ -1,0 +1,450 @@
+/* 会員管理システム 操作マニュアルの紙面。
+   1 ページ = 1 つの <section class="page">（A4 縦）。ページをまたいで流し込まないので、内容がはみ出さないように書く
+   （はみ出したページは、ブラウザーで開くと赤い枠で示される。manual.js）。
+   色は、会員管理システムの画面と同じ紺・青の系統。印刷して読みやすいように、画面より濃い色を使い、淡い色の上には文字を置かない。
+   フォントは Noto Sans JP（Windows 11 に入っている可変フォント）。本文は標準より一段太い 500、見出しと強調は 700。 */
+
+:root {
+	--navy: #204063;        /* タイトル バー（32, 64, 99） */
+	--blue: #105696;        /* メニューのアイコン（16, 86, 150） */
+	--blue-sel: #265686;    /* 左メニューの選択中（38, 86, 134） */
+	--blue-pale: #e6f0f8;   /* マウスを乗せたときの背景（230, 240, 248） */
+	--green: #148070;       /* Excel 出力（20, 128, 112） */
+	--band: #204063;        /* セクションの見出し帯（紺の単色に白い文字） */
+	--band-green: #0f6b5d;  /* Excel 出力の見出し帯 */
+	--head: #105696;        /* 表の見出し */
+	--slash: #7fb2e5;       /* 画面の見出しの「//」 */
+	--line: #9db3c9;
+	--card: #f4f8fc;
+	--text: #1a1a1a;
+	--muted: #46586b;
+	--mark: #e4572e;        /* 画面例に重ねる番号と枠 */
+	--warn: #b22222;        /* 注意（退会者の行と同じ Firebrick） */
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+	font-family: "Noto Sans JP", "Meiryo", "BIZ UDPGothic", sans-serif;
+	font-size: 10.5pt;
+	font-weight: 500;
+	line-height: 1.7;
+	color: var(--text);
+	-webkit-print-color-adjust: exact;
+	print-color-adjust: exact;
+	counter-reset: pg;
+}
+
+@page { size: A4 portrait; margin: 0; }
+
+/* ---------- ページ ---------- */
+
+.page {
+	position: relative;
+	width: 210mm;
+	height: 297mm;
+	padding: 21mm 16mm 17mm;
+	overflow: hidden;
+	background: #fff;
+	break-after: page;
+}
+.page:last-child { break-after: auto; }
+
+/* 上の帯（アプリのタイトル バーと同じ紺） */
+.page[data-chapter]::before {
+	content: attr(data-chapter);
+	position: absolute;
+	left: 0; top: 0;
+	width: 100%; height: 11mm;
+	padding: 0 16mm;
+	background: var(--navy);
+	color: #fff;
+	font-weight: bold;
+	font-size: 10.5pt;
+	line-height: 11mm;
+	letter-spacing: 0.08em;
+}
+.page[data-chapter] > .doc-name {
+	position: absolute;
+	right: 16mm; top: 0;
+	height: 11mm;
+	line-height: 11mm;
+	color: #e3ecf5;
+	font-size: 9pt;
+}
+
+/* ページ番号 */
+.page.numbered { counter-increment: pg; }
+.page.numbered::after {
+	content: counter(pg);
+	position: absolute;
+	left: 50%; bottom: 7mm;
+	transform: translateX(-50%);
+	min-width: 12mm;
+	padding: 0 3mm;
+	border-top: 0.4mm solid var(--line);
+	color: var(--navy);
+	font-size: 9.5pt;
+	font-weight: bold;
+	text-align: center;
+}
+
+/* ---------- 見出し ---------- */
+
+.title { margin: 0 0 5mm; }
+.title h1 {
+	display: inline-block;
+	margin: 0;
+	padding-bottom: 1.2mm;
+	font-size: 19pt;
+	line-height: 1.3;
+	color: var(--navy);
+	background: linear-gradient(var(--blue), var(--blue)) left bottom / 14mm 0.9mm no-repeat;
+}
+.title h1::before {
+	content: "//";
+	margin-right: 2.5mm;
+	color: var(--slash);
+	font-weight: normal;
+	letter-spacing: -0.05em;
+}
+.title .lead { margin: 3mm 0 0; }
+
+/* セクションの見出し帯 */
+h2.band {
+	margin: 6mm 0 3mm;
+	padding: 1.2mm 4mm;
+	border-radius: 2mm;
+	background: var(--band);
+	color: #fff;
+	font-size: 11.5pt;
+	line-height: 1.5;
+}
+h2.band.green { background: var(--band-green); }
+
+/* 番号付きの手順 */
+.step { margin: 5mm 0 0; }
+.step > h2 {
+	display: flex;
+	align-items: center;
+	gap: 2.5mm;
+	margin: 0 0 2.5mm;
+	font-size: 12.5pt;
+	line-height: 1.4;
+	color: var(--navy);
+}
+.step > h2 > .no {
+	flex: none;
+	width: 7mm; height: 7mm;
+	border-radius: 50%;
+	background: var(--blue-sel);
+	color: #fff;
+	font-size: 11pt;
+	line-height: 7mm;
+	text-align: center;
+}
+
+p { margin: 0 0 2mm; }
+
+/* ---------- 画面例 ---------- */
+
+.cols { display: flex; gap: 6mm; align-items: flex-start; }
+.cols > .grow { flex: 1; min-width: 0; }
+
+figure.shot {
+	position: relative;
+	flex: none;
+	margin: 0 auto;
+	line-height: 0;
+}
+figure.shot > img {
+	display: block;
+	width: 100%;
+	border-radius: 1.2mm;
+	box-shadow: 0 0.6mm 2.6mm rgba(32, 64, 99, 0.32);
+}
+/* 画面例に重ねる枠と番号。位置と大きさは、画像に対する％で指定する（画像を撮り直しても残る） */
+.shot > .box {
+	position: absolute;
+	border: 0.6mm solid var(--mark);
+	border-radius: 1mm;
+}
+.shot > .box > b,
+.pin {
+	display: inline-block;
+	width: 5.2mm; height: 5.2mm;
+	border-radius: 50%;
+	background: var(--mark);
+	color: #fff;
+	font-size: 9pt;
+	font-weight: bold;
+	line-height: 5.2mm;
+	text-align: center;
+}
+.shot > .box > b {
+	position: absolute;
+	left: -2.9mm; top: -2.9mm;
+	box-shadow: 0 0 0 0.4mm #fff;
+}
+.shot > .box.r > b { left: auto; right: -2.9mm; }
+
+/* 画面例の番号の説明 */
+dl.legend {
+	display: grid;
+	grid-template-columns: 7mm 1fr;
+	gap: 1.6mm 0;
+	margin: 4mm 0 0;
+}
+dl.legend > dt { padding-top: 0.6mm; line-height: 0; }
+dl.legend > dd { margin: 0; }
+dl.legend > dd > strong { color: var(--navy); }
+dl.legend.two { grid-template-columns: 7mm 1fr 7mm 1fr; column-gap: 0; }
+dl.legend.two > dd { padding-right: 5mm; }
+
+/* ---------- 操作の書き方 ---------- */
+
+/* 「＞」で始まる操作の並び */
+ul.ops { margin: 0; padding: 0; list-style: none; }
+ul.ops > li { position: relative; padding-left: 5mm; margin-bottom: 1.2mm; }
+ul.ops > li::before {
+	content: "＞";
+	position: absolute;
+	left: 0;
+	color: var(--blue);
+	font-weight: bold;
+}
+
+/* 画面名・ボタン名 */
+.scr { color: var(--navy); font-weight: bold; white-space: nowrap; }
+.scr::before { content: "【"; }
+.scr::after { content: "】"; }
+
+/* ファンクション キー（画面下のボタンと同じ、キーの名前を囲んだ見た目） */
+.fk { margin: 0 0.8mm; font-weight: bold; color: var(--navy); white-space: nowrap; }
+.fk > kbd {
+	display: inline-block;
+	margin-right: 1mm;
+	padding: 0 1.8mm;
+	border: 0.4mm solid #6f8bab;
+	border-radius: 1.4mm;
+	background: linear-gradient(#fff, #e3edf7);
+	font-family: inherit;
+	font-size: 9pt;
+	font-weight: bold;
+	line-height: 1.55;
+	color: var(--navy);
+}
+
+/* ---------- 囲み ---------- */
+
+.note {
+	position: relative;
+	margin: 4mm 0 0;
+	padding: 2.6mm 4mm 2.6mm 6mm;
+	border: 0.4mm solid var(--line);
+	border-radius: 2.2mm;
+	background: var(--card);
+}
+.note::before {
+	content: "";
+	position: absolute;
+	left: 0; top: 0; bottom: 0;
+	width: 1.4mm;
+	border-radius: 2.2mm 0 0 2.2mm;
+	background: var(--blue);
+}
+.note > h3 { margin: 0 0 0.8mm; font-size: 10pt; color: var(--blue); }
+.note > :last-child { margin-bottom: 0; }
+.note.warn { background: #fdf5f3; border-color: #dba99f; }
+.note.warn::before { background: var(--warn); }
+.note.warn > h3 { color: var(--warn); }
+
+/* 白いカード（メニューのボタンと同じ、角丸と影） */
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+.card {
+	padding: 3.2mm 4mm;
+	border: 0.4mm solid var(--line);
+	border-radius: 2.4mm;
+	background: #fff;
+	box-shadow: 0 0.5mm 1.8mm rgba(32, 64, 99, 0.14);
+}
+.card > h3 { margin: 0 0 1.2mm; font-size: 10.5pt; color: var(--navy); }
+.card > :last-child { margin-bottom: 0; }
+.card.wide { grid-column: 1 / -1; }
+.req { color: #d0342c; font-weight: bold; }
+
+.cards.three { grid-template-columns: 1fr 1fr 1fr; gap: 3mm; }
+
+/* 画面例の一部を切り出して見せる（中の img を、margin で左上へずらす） */
+.crop {
+	overflow: hidden;
+	margin: 2mm auto 0;
+	border-radius: 1.2mm;
+	box-shadow: 0 0.6mm 2.6mm rgba(32, 64, 99, 0.32);
+	line-height: 0;
+}
+.crop > img { display: block; max-width: none; }
+.cap { margin: 1.6mm 0 0; font-size: 9.5pt; color: var(--muted); }
+
+/* 作業の流れ（左に「いつ」、右に「何をするか」） */
+ol.flow { margin: 0; padding: 0; list-style: none; }
+ol.flow > li {
+	position: relative;
+	display: flex;
+	gap: 4mm;
+	align-items: stretch;
+	margin-bottom: 3.4mm;
+}
+ol.flow > li:not(:last-child)::after {
+	content: "▼";
+	position: absolute;
+	left: 14mm; bottom: -3.6mm;
+	transform: translateX(-50%);
+	color: var(--blue);
+	font-size: 8pt;
+	line-height: 1;
+}
+ol.flow .when {
+	flex: none;
+	width: 28mm;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	padding: 2mm 1mm;
+	border-radius: 2mm;
+	background: var(--blue-sel);
+	color: #fff;
+	font-weight: bold;
+	text-align: center;
+	line-height: 1.4;
+}
+ol.flow .when > small { display: block; margin-top: 0.6mm; font-size: 9pt; font-weight: 500; }
+ol.flow .what {
+	flex: 1;
+	padding: 2.4mm 4mm;
+	border: 0.4mm solid var(--line);
+	border-radius: 2mm;
+	background: #fff;
+}
+ol.flow .what > h3 { margin: 0 0 0.6mm; font-size: 10.5pt; color: var(--navy); }
+ol.flow .what > p { margin: 0; }
+
+/* ---------- 表 ---------- */
+
+table.grid {
+	width: 100%;
+	border-collapse: separate;
+	border-spacing: 0;
+	border: 0.4mm solid var(--line);
+	border-radius: 2mm;
+	overflow: hidden;
+	font-size: 10pt;
+}
+table.grid th, table.grid td {
+	padding: 1.6mm 3mm;
+	border-bottom: 0.4mm solid var(--line);
+	text-align: left;
+	vertical-align: top;
+}
+table.grid tr:last-child > td { border-bottom: 0; }
+table.grid thead th {
+	background: var(--head);
+	color: #fff;
+	font-weight: bold;
+}
+table.grid tbody tr:nth-child(even) > td { background: #f7fafd; }
+table.grid td.key { white-space: nowrap; width: 1%; }
+
+/* ---------- 表紙 ---------- */
+
+.page.cover {
+	padding: 0;
+	background: #eef6fd url("img/bg-wave.png") center / cover no-repeat;
+	color: var(--navy);
+}
+.cover .top {
+	position: absolute;
+	left: 0; top: 0;
+	width: 100%; height: 11mm;
+	background: var(--navy);
+}
+.cover .brand {
+	position: absolute;
+	left: 22mm; top: 62mm;
+	display: flex;
+	align-items: center;
+	gap: 5mm;
+}
+.cover .brand img { width: 20mm; height: 20mm; border-radius: 3mm; }
+.cover .brand .org-small { font-size: 11pt; line-height: 1.3; }
+.cover .brand .org { font-size: 21pt; font-weight: bold; line-height: 1.3; }
+.cover h1 {
+	position: absolute;
+	left: 22mm; top: 100mm;
+	margin: 0;
+	font-size: 36pt;
+	line-height: 1.35;
+	color: var(--blue);
+}
+.cover h1 small {
+	display: block;
+	margin-top: 4mm;
+	font-size: 20pt;
+	color: var(--navy);
+}
+.cover h1 small::before { content: "//"; margin-right: 3mm; color: var(--slash); font-weight: normal; }
+.cover .sample {
+	position: absolute;
+	left: 22mm; top: 150mm;
+	padding: 1.5mm 5mm;
+	border-radius: 2mm;
+	background: var(--mark);
+	color: #fff;
+	font-weight: bold;
+	font-size: 11pt;
+}
+.cover .meta {
+	position: absolute;
+	left: 22mm; bottom: 26mm;
+	font-size: 10.5pt;
+	line-height: 1.9;
+}
+
+/* ---------- 目次 ---------- */
+
+.toc h2 {
+	margin: 6mm 0 1.5mm;
+	padding: 1mm 4mm;
+	border-radius: 2mm;
+	background: var(--band);
+	color: #fff;
+	font-size: 11pt;
+	line-height: 1.5;
+}
+.toc h2.green { background: var(--band-green); }
+.toc ul { margin: 0; padding: 0 2mm; list-style: none; }
+.toc li { display: flex; align-items: baseline; gap: 2mm; padding: 0.5mm 2mm; }
+.toc li > a { color: inherit; text-decoration: none; }
+.toc li::after { order: 2; content: ""; flex: 1; border-bottom: 0.4mm dotted #7f97b0; }
+.toc li > .no { order: 3; min-width: 6mm; text-align: right; color: var(--navy); font-weight: bold; }
+.toc li.sub { padding-left: 8mm; font-size: 10pt; }
+.toc li.later { color: #7d8b99; }
+.toc li.later > .no { color: #7d8b99; font-weight: 500; font-size: 9pt; }
+
+/* ---------- ブラウザーで開いたとき（印刷には出ない） ---------- */
+
+@media screen {
+	body { background: #8a97a6; padding: 8mm 0; }
+	.page { margin: 0 auto 8mm; box-shadow: 0 1mm 5mm rgba(0, 0, 0, 0.35); }
+	.page[data-overflow] { outline: 1.5mm solid #f00; }
+}
+
+/* ○× の表（権限の違い） */
+table.grid.marks th:not(:first-child),
+table.grid.marks td.ok,
+table.grid.marks td.ng { width: 20mm; text-align: center; vertical-align: middle; font-weight: bold; font-size: 12pt; }
+table.grid.marks th:not(:first-child) { font-size: 10pt; }
+table.grid.marks td.ok { color: var(--blue); }
+table.grid.marks td.ng { color: var(--warn); }

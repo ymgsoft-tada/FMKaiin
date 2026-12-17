@@ -11,7 +11,7 @@ namespace App
     /// Gc 系・Yc 系のコントロール・コードは使っていない。月度・引落日は <see cref="SDateBox"/>、引落元銀行は <see cref="STableComboBox"/> を使う。
     /// 作成の処理は、元の画面と同じもの（<see cref="AppBankFile"/>）を使う。結果は、S 系の結果の画面（<see cref="FormLogView2"/>）で表示する。
     /// </remarks>
-    public partial class FormCreateBankFile2 : FormFrame
+    public partial class FormCreateBankFile2 : FormFrame2
     {
         /// <summary>BIZ UDPゴシックが PC に無いときに、見出しや項目名に使うフォント。</summary>
         private const string FallbackFontFamily = "Meiryo UI";
@@ -36,7 +36,7 @@ namespace App
         {
             AppSTableCombo.SetComboBox_Bank(iBank);
 
-            DateTime date = AppDate.ParseDateFirstDay(DateTime.Now);
+            DateTime date = AppSDate.ParseDateFirstDay(DateTime.Now);
             iDateYM.Value = date;
             iBank.SelectedValue = AppGlobal.Basic.ID_Bank;
             // 引落日の初期値は、今月の25日
@@ -85,7 +85,7 @@ namespace App
                 return;
             }
 
-            DateTime ym = AppDate.ParseDateFirstDay(iDateYM.Value.Value);
+            DateTime ym = AppSDate.ParseDateFirstDay(iDateYM.Value.Value);
             Bank bank = AppGlobal.Banks.Get(Cast.Int(iBank.SelectedValue));
 
             AppBankFile abf = new AppBankFile();

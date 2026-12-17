@@ -1,13 +1,12 @@
 ﻿using System.Collections.Generic;
 using System.Windows.Forms;
-using C1.Win.C1TrueDBGrid;
 using ComponentSUI;
 
 namespace App
 {
     /// <summary>
     /// [作成者 CC]
-    /// 入力の画面で、Enter・Tab でフォーカスを移す順番。入力欄と、セルの中で入力する一覧（<see cref="XGridDB"/>）を、
+    /// 入力の画面で、Enter・Tab でフォーカスを移す順番。入力欄と、セルの中で入力する一覧（<see cref="SGridDB"/>）を、
     /// 移る順に登録しておき、<see cref="Move"/> で次・前へ移す。
     /// </summary>
     /// <remarks>
@@ -18,7 +17,7 @@ namespace App
     /// （表示していないページの中へは、フォーカスを移せない）。最後まで来たら、最初へ戻る。
     /// </para>
     /// <para>
-    /// 使い方: 一覧の準備（XGridDB.EndAdd）が終わったあとで作り、<see cref="Add"/>・<see cref="AddGrid"/>・<see cref="AddPass"/> を、移る順に呼ぶ。
+    /// 使い方: 一覧の準備（SGridDB.EndAdd）が終わったあとで作り、<see cref="Add"/>・<see cref="AddGrid"/>・<see cref="AddPass"/> を、移る順に呼ぶ。
     /// フォームの KeyDown（Enter と、一覧の中の Tab）と ProcessDialogKey（そのほかの Tab）から <see cref="Move"/> を呼ぶ。
     /// </para>
     /// </remarks>
@@ -30,7 +29,7 @@ namespace App
             /// <summary>入力欄。一覧のときは、グリッド</summary>
             public Control Control;
             /// <summary>一覧。入力欄のときは null</summary>
-            public XGridDB Grid;
+            public SGridDB Grid;
             /// <summary>一覧で、次へ移ってきたときに入力を始める列</summary>
             public int FirstCol;
             /// <summary>一覧で、前へ移ってきたときに入力を始める列</summary>
@@ -63,7 +62,7 @@ namespace App
         /// <param name="sgrid">一覧。</param>
         /// <param name="firstCol">行の中で、最初に入力する列の番号。</param>
         /// <param name="lastCol">行の中で、最後に入力する列の番号。</param>
-        public void AddGrid(XGridDB sgrid, int firstCol, int lastCol)
+        public void AddGrid(SGridDB sgrid, int firstCol, int lastCol)
         {
             _stops.Add(new Stop { Control = sgrid.Grid, Grid = sgrid, FirstCol = firstCol, LastCol = lastCol });
         }
@@ -188,7 +187,7 @@ namespace App
 
             if (stop.Grid != null)
             {
-                C1TrueDBGrid grid = stop.Grid.Grid;
+                SDataGrid grid = stop.Grid.Grid;
                 if (grid.RowCount <= 0)
                 {
                     return false;

@@ -71,6 +71,7 @@ namespace App
 
             RegisterToolbarActions();
             RegisterMenuActions();
+            ApplyAuth(); //¶ 2026/12/15 CC 権限による表示の切り替え
 
             // 起動直後に Enter キーで先頭のメニューを実行できるよう、最初のページの先頭のボタンにフォーカスを置く
             ActiveControl = btnKaiin;
@@ -213,7 +214,7 @@ namespace App
 
             //¶ 2026/12/01 CC 旧データ移行は、SUでログインしたときだけ表示する（会費の口座の確認に銀行コードを使う）
             btnMasterKyuDataIko.Visible = (AppGlobal.LoginUser != null && AppGlobal.LoginUser.XRow.TNT_Auth == eAuth.SU);
-            OpenOnClick(btnMasterKyuDataIko, () => new FormKyuDataIko());
+            OpenSideBySideOnClick(btnMasterKyuDataIko, () => new FormKyuDataIko(), () => new FormKyuDataIko2());
         }
 
         /// <summary>
@@ -347,6 +348,30 @@ namespace App
             // ログアウトは、この画面を閉じてアプリを終了する
             btnLogout.Click += delegate { Close(); };
         }
+
+        //¶ 2026/12/15 CC ここから 権限による表示の切り替え
+        /// <summary>
+        /// ログインした担当者の権限に合わせて、使えない機能を隠す。
+        /// 一般の担当者には、左メニューの「マスター設定」と、ツールバーの「データ復旧」を表示しない
+        /// （データ復旧は、担当者とマスターを含む全データを置き換えるため）。
+        /// マスターの画面を開く入口はこのメニューだけなので、各マスターの画面では権限を調べていない。
+        /// </summary>
+        private void ApplyAuth()
+        {
+            if (AppGlobal.LoginUser != null && AppGlobal.LoginUser.CanUseMaster == true)
+            {
+                return;
+            }
+
+            navMaster.Visible = false;
+
+            // データ復旧を隠した分、その右のボタンを左へ詰める
+            int shift = btnRemoteSupport.Left - btnDataRestore.Left;
+            btnDataRestore.Visible = false;
+            btnRemoteSupport.Left -= shift;
+            btnLogout.Left -= shift;
+        }
+        //¶ 2026/12/15 CC ここまで
 
         /// <summary>
         /// データ保存。保存先を選んでもらい、データベースをバックアップ ファイルへ書き出す。

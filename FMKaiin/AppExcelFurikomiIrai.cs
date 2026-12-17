@@ -98,7 +98,7 @@ namespace App
 		/// <param name="shoribi">処理日（月分の送金指定日）</param>
 		public AppExcelFurikomiIrai(DateTime ym, DateTime shoribi)
 		{
-			this.ym = AppDate.ParseDateFirstDay(ym);
+			this.ym = AppSDate.ParseDateFirstDay(ym);
 			this.shoribi = shoribi.Date;
 		}
 
@@ -109,7 +109,7 @@ namespace App
 		public static DateTime GetDefaultShoribi(DateTime ym)
 		{
 			//¶ 2026/11/16 CC 月分の翌月15日。土日なら次の月曜にする。祝日は判定できないので手で直す（総合振込と同じ）
-			DateTime next = AppDate.ParseDateFirstDay(ym).AddMonths(1);
+			DateTime next = AppSDate.ParseDateFirstDay(ym).AddMonths(1);
 			DateTime date = new DateTime(next.Year, next.Month, ShoribiDay);
 
 			if (date.DayOfWeek == DayOfWeek.Saturday)
@@ -249,7 +249,7 @@ namespace App
 			{
 				t_hikiotoshi hrow = new t_hikiotoshi(dt.Rows[i]);
 
-				DateTime key = AppDate.ParseDateFirstDay(hrow.Hiki_DateYM);
+				DateTime key = AppSDate.ParseDateFirstDay(hrow.Hiki_DateYM);
 				if (dics.ContainsKey(key) == false)
 				{
 					continue;
@@ -435,7 +435,7 @@ namespace App
 			using (SaveFileDialog fd = new SaveFileDialog())
 			{
 				fd.InitialDirectory = inipath;
-				fd.FileName = $"{AppDate.GetYearWareki(ym, true)}会費振込依頼書（医師信組）.xlsx";
+				fd.FileName = $"{AppSDate.GetYearWareki(ym, true)}会費振込依頼書（医師信組）.xlsx";
 				fd.Filter = XLSX_EXT;
 				fd.FilterIndex = 0;
 				fd.Title = "保存先を指定してください。";

@@ -9,11 +9,11 @@ namespace App
     /// 会員-異動情報登録画面。<see cref="FormKaiin_DlgEntry_Idoinfo"/> と同じ内容を、S 系の部品（comset の UI）で作ったもの。
     /// </summary>
     /// <remarks>
-    /// Gc 系・Yc 系のコントロール・コードは使っていない。項目と入力欄の受け渡しは <see cref="XControlDB"/>、
+    /// Gc 系・Yc 系のコントロール・コードは使っていない。項目と入力欄の受け渡しは <see cref="SControlDB"/>、
     /// 入力ルールは <see cref="AppSControlRule"/>、区分の一覧は <see cref="AppSCombo"/> を使う。
     /// 異動事由ごとの詳細の欄は、同じ位置に重ねたパネルに置いてあり、選んだ異動事由のものだけを表示する。
     /// </remarks>
-    public partial class FormKaiin2_DlgEntry_Idoinfo : FormFrame
+    public partial class FormKaiin2_DlgEntry_Idoinfo : FormFrame2
     {
         /// <summary>
         /// 処理モード
@@ -37,7 +37,7 @@ namespace App
         /// <summary>
         /// コントロールとデータ連結クラス_異動情報用
         /// </summary>
-        XControlDB sctl;
+        SControlDB sctl;
 
         /// <summary>
         /// 起動時のレコード状態
@@ -122,21 +122,21 @@ namespace App
             AppSCombo.SetComboBox(iIdoEtc, enumKbn.DIdoEtc); // その他:詳細
 
             // 画面～DBの紐づけ
-            sctl = new XControlDB(this, getDataRow);
+            sctl = new SControlDB(this, getDataRow);
 
-            sctl.Add(new XControlDBDate(t_kaiin_ido.FIdoDate, iIdoDate));
-            sctl.Add(new XControlDBCombo(t_kaiin_ido.FIdoJiyuKbn, iIdoKbn));
+            sctl.Add(new SControlDBDate(t_kaiin_ido.FIdoDate, iIdoDate));
+            sctl.Add(new SControlDBCombo(t_kaiin_ido.FIdoJiyuKbn, iIdoKbn));
 
-            sctl.Add(new XControlDBCombo(t_kaiin_ido.FIdoJiyuDetail_Ido, iIdoIdo));
-            sctl.Add(new XControlDBText(t_kaiin_ido.FIdoJiyuDetail_IdoMemo, iIdoIdoMemo));
-            sctl.Add(new XControlDBCombo(t_kaiin_ido.FIdoJiyuDetail_Kaiin, iIdoKaiin));
-            sctl.Add(new XControlDBText(t_kaiin_ido.FIdoJiyuDetail_KaiinMemo, iIdoKaiinMemo)); //¶ 2026/12/03 CC 元の画面に足された欄（旧システムにある欄。移行用）
-            sctl.Add(new XControlDBCombo(t_kaiin_ido.FIdoJiyuDetail_Shozai, iIdoShozai));
-            sctl.Add(new XControlDBText(t_kaiin_ido.FIdoJiyuDetail_ShozaiMemo, iIdoShozaiMemo));
-            sctl.Add(new XControlDBCombo(t_kaiin_ido.FIdoJiyuDetail_Address, iIdoAddress));
-            sctl.Add(new XControlDBText(t_kaiin_ido.FIdoJiyuDetail_AddressMemo, iIdoAddressMemo));
-            sctl.Add(new XControlDBCombo(t_kaiin_ido.FIdoJiyuDetail_Etc, iIdoEtc));
-            sctl.Add(new XControlDBText(t_kaiin_ido.FIdoJiyuDetail_EtcMemo, iIdoEtcMemo));
+            sctl.Add(new SControlDBCombo(t_kaiin_ido.FIdoJiyuDetail_Ido, iIdoIdo));
+            sctl.Add(new SControlDBText(t_kaiin_ido.FIdoJiyuDetail_IdoMemo, iIdoIdoMemo));
+            sctl.Add(new SControlDBCombo(t_kaiin_ido.FIdoJiyuDetail_Kaiin, iIdoKaiin));
+            sctl.Add(new SControlDBText(t_kaiin_ido.FIdoJiyuDetail_KaiinMemo, iIdoKaiinMemo)); //¶ 2026/12/03 CC 元の画面に足された欄（旧システムにある欄。移行用）
+            sctl.Add(new SControlDBCombo(t_kaiin_ido.FIdoJiyuDetail_Shozai, iIdoShozai));
+            sctl.Add(new SControlDBText(t_kaiin_ido.FIdoJiyuDetail_ShozaiMemo, iIdoShozaiMemo));
+            sctl.Add(new SControlDBCombo(t_kaiin_ido.FIdoJiyuDetail_Address, iIdoAddress));
+            sctl.Add(new SControlDBText(t_kaiin_ido.FIdoJiyuDetail_AddressMemo, iIdoAddressMemo));
+            sctl.Add(new SControlDBCombo(t_kaiin_ido.FIdoJiyuDetail_Etc, iIdoEtc));
+            sctl.Add(new SControlDBText(t_kaiin_ido.FIdoJiyuDetail_EtcMemo, iIdoEtcMemo));
 
             sctl.EndAdd(AppSControlRule.Rule);
 

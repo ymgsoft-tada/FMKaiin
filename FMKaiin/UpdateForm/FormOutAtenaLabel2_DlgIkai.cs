@@ -15,7 +15,7 @@ namespace App
     /// Gc 系・Yc 系のコントロール・コードは使っていない。チェックは <see cref="SCheckBox"/>。
     /// チェックは、参加医会（会費属性）の一覧から作るので、Designer.cs には無い。
     /// </remarks>
-    public partial class FormOutAtenaLabel2_DlgIkai : FormFrame
+    public partial class FormOutAtenaLabel2_DlgIkai : FormFrame2
     {
         /// <summary>BIZ UDPゴシックが PC に無いときに、見出しや項目名に使うフォント。</summary>
         private const string FallbackFontFamily = "Meiryo UI";

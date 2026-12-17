@@ -93,6 +93,34 @@ namespace App
 
 			return null;
 		}
+
+		//¶ 2026/12/15 CC ここから 管理者が 1 人もいなくなる登録・削除を止めるための判定
+		/// <summary>
+		/// 指定した担当者が、登録されているただ 1 人の管理者かどうかを返します。
+		/// SuperUser は数えません（担当者マスターの一覧に出ないため）。
+		/// </summary>
+		/// <param name="id">担当者ID</param>
+		/// <returns>true: ただ 1 人の管理者</returns>
+		public bool IsLastAdmin(int id)
+		{
+			Tanto target = Get(id);
+
+			if (target == null || target.XRow.TNT_Auth != eAuth.Admin)
+			{
+				return false;
+			}
+
+			foreach (Tanto obj in all_list)
+			{
+				if (obj.ID != id && obj.XRow.TNT_Auth == eAuth.Admin)
+				{
+					return false;
+				}
+			}
+
+			return true;
+		}
+		//¶ 2026/12/15 CC ここまで
 	}
 
 	/// <summary>
@@ -108,6 +136,15 @@ namespace App
 		public string Name { get; private set; }
 		/// <summary>マイナンバー管理の有無</summary>
 		public bool AvailableMyno { get; private set; }
+		//¶ 2026/12/15 CC 権限による機能の制限は、このプロパティで判定する。権限が空の担当者は一般として扱う
+		/// <summary>マスター設定とデータ復旧を使えるかどうか（管理者と SuperUser が true）</summary>
+		public bool CanUseMaster
+		{
+			get
+			{
+				return (XRow.TNT_Auth == eAuth.Admin || XRow.TNT_Auth == eAuth.SU);
+			}
+		}
 
 		public t_tantosha XRow { get; private set; }
 

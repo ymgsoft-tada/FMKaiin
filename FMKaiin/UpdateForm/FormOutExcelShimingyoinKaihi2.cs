@@ -11,7 +11,7 @@ namespace App
     /// Gc 系・Yc 系のコントロール・コードは使っていない。年は <see cref="SDateBox"/>、期は <see cref="SComboBox"/>、
     /// 医会の選択は <see cref="SRadioButton"/> を使う。出力の処理は、元の画面と同じもの（<see cref="AppExcelShiminByoinKaihi"/>）を使う。
     /// </remarks>
-    public partial class FormOutExcelShimingyoinKaihi2 : FormFrame
+    public partial class FormOutExcelShimingyoinKaihi2 : FormFrame2
     {
         /// <summary>BIZ UDPゴシックが PC に無いときに、見出しや項目名に使うフォント。</summary>
         private const string FallbackFontFamily = "Meiryo UI";
@@ -36,7 +36,7 @@ namespace App
         {
             funcKeys = new FunctionKeyBinder(funckey, FuncOutExcelShimingyoinKaihi.Functions);
 
-            iYear.Value = AppDate.ParseDateFirstDay(DateTime.Now);
+            iYear.Value = AppSDate.ParseDateFirstDay(DateTime.Now);
 
             iPeriod.BeginUpdate();
             iPeriod.AddItem("Ⅰ期", 1);

@@ -4,7 +4,6 @@ using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
-using C1.Win.C1TrueDBGrid;
 using ComponentSUI;
 using ComponentDB;
 using ComponentIO;
@@ -16,12 +15,12 @@ namespace App
     /// 宛名ラベルの画面。左で条件を指定し、右の対象一覧で出力する宛先を確かめてから、印刷プレビューまたは CSV 出力する。
     /// </summary>
     /// <remarks>
-    /// Gc 系・Yc 系のコントロール・コードは使っていない。一覧は <see cref="XGridDB"/> を使う。
+    /// Gc 系・Yc 系のコントロール・コードは使っていない。一覧は <see cref="SGridDB"/> を使う。
     /// 条件を変えると、一覧をその場で作り直す。一覧で外した出力チェックは、画面を閉じるまで覚えている（保存はしない）。
     /// 会員区分のチェックと参加医会の行は、区分・会費属性の一覧から作るので、Designer.cs には無い。
     /// 帳票は、元の画面と同じもの（<see cref="ReportFlexAtenaLabel"/>）を使う。
     /// </remarks>
-    public partial class FormOutAtenaLabel2 : FormFrame
+    public partial class FormOutAtenaLabel2 : FormFrame2
     {
         /// <summary>BIZ UDPゴシックが PC に無いときに、見出しや項目名に使うフォント。</summary>
         private const string FallbackFontFamily = "Meiryo UI";
@@ -87,7 +86,7 @@ namespace App
         /// <summary>出力チェックを外した行のキー</summary>
         HashSet<string> offKeys = new HashSet<string>();
 
-        XGridDB sgrid;
+        SGridDB sgrid;
         DBView dvGrid;
 
         /// <summary>true の間は、条件が変わっても一覧を作り直さない（初期化中と、チェックをまとめて切り替えている間）</summary>
@@ -221,21 +220,22 @@ namespace App
 
             // 一覧
             dvGrid = new DBView(createTable());
-            sgrid = new XGridDB(grid, this);
-            sgrid.Add(new XGridDBText(F_Out, "出力", ColWidths[ColOut], XGridDBCellDisp.Center));
-            sgrid.Add(new XGridDBText(F_Ikai, "参加医会", ColWidths[ColIkai]));
-            sgrid.Add(new XGridDBText(F_Dup, "重複", ColWidths[ColDup], XGridDBCellDisp.Center));
-            sgrid.Add(new XGridDBText(F_Code, "会員コード", ColWidths[ColCode], XGridDBCellDisp.Right));
-            sgrid.Add(new XGridDBText(F_Name, "会員名", ColWidths[ColName]));
-            sgrid.Add(new XGridDBText(F_Kbn, "会員区分", ColWidths[ColKbn]));
-            sgrid.Add(new XGridDBText(F_Dest, "宛先", ColWidths[ColDest], XGridDBCellDisp.Center));
-            sgrid.Add(new XGridDBText(F_Irk, "所属医療機関", ColWidths[ColIrk]));
-            sgrid.Add(new XGridDBText(F_Post, "郵便番号", ColWidths[ColPost]));
-            sgrid.Add(new XGridDBText(F_Addr, "住所", ColWidths[ColAddr]));
+            sgrid = new SGridDB(grid, this);
+            sgrid.Add(new SGridDBText(F_Out, "出力", ColWidths[ColOut], SGridDBCellDisp.Center));
+            sgrid.Add(new SGridDBText(F_Ikai, "参加医会", ColWidths[ColIkai]));
+            sgrid.Add(new SGridDBText(F_Dup, "重複", ColWidths[ColDup], SGridDBCellDisp.Center));
+            sgrid.Add(new SGridDBText(F_Code, "会員コード", ColWidths[ColCode], SGridDBCellDisp.Right));
+            sgrid.Add(new SGridDBText(F_Name, "会員名", ColWidths[ColName]));
+            sgrid.Add(new SGridDBText(F_Kbn, "会員区分", ColWidths[ColKbn]));
+            sgrid.Add(new SGridDBText(F_Dest, "宛先", ColWidths[ColDest], SGridDBCellDisp.Center));
+            sgrid.Add(new SGridDBText(F_Irk, "所属医療機関", ColWidths[ColIrk]));
+            sgrid.Add(new SGridDBText(F_Post, "郵便番号", ColWidths[ColPost]));
+            sgrid.Add(new SGridDBText(F_Addr, "住所", ColWidths[ColAddr]));
             sgrid.RowStyle = rowStyle;
             sgrid.EndAdd(dvGrid);
-            //¶ 2026/12/14 CC 列を広くして、収まらない分は横スクロールで見る（XGridDB の標準は、横スクロール バーなし）
-            grid.HScrollBar.Style = ScrollBarStyleEnum.Automatic;
+            //¶ 2026/12/14 CC 列を広くして、収まらない分は横スクロールで見る（SGridDB の標準は、横スクロール バーなし）
+            //¶ 2026/12/14 CC SDataGrid の横スクロール バーは、列が収まっていても出したままになる（C1 版は、収まらないときだけ出していた）
+            grid.HScrollBarVisible = true;
 
             // 初期値
             //¶ 2026/12/11 CC 退会した会員は出力しない（在籍区分に「退会」は置かない。2026/12/10 の打合せ）
@@ -387,10 +387,9 @@ namespace App
             visibles[ColKbn] = (isIryo == false);
             visibles[ColDest] = (isIryo == false);
 
-            C1DisplayColumnCollection dispCols = grid.Splits[0].DisplayColumns;
             for (int i = 0; i < visibles.Length; i++)
             {
-                dispCols[i].Visible = visibles[i];
+                grid.Columns[i].Visible = visibles[i];
                 //¶ 2026/12/11 CC 表示しない列は幅を 1 にする（宛先を切り替えたときに、元の幅へ戻す）
                 if (ColWidths[i] > 0)
                 {
@@ -617,7 +616,7 @@ namespace App
         /// <summary>
         /// 出力しない行は、文字を灰色にする
         /// </summary>
-        void rowStyle(int row, Style style)
+        void rowStyle(int row, SDataGridStyle style)
         {
             if (row < 0 || row >= dvGrid.Count)
             {
@@ -638,7 +637,7 @@ namespace App
             {
                 return;
             }
-            if (grid.PointAt(e.Location) != PointAtEnum.AtDataArea)
+            if (grid.PointAt(e.Location) != SDataGridArea.DataArea)
             {
                 return;
             }
@@ -914,7 +913,7 @@ namespace App
             if (ret != AppAtenaLabelCsvFile.eResut.None)
             {
                 FormLogView2 frm = new FormLogView2();
-                frm.SelectedYM = AppDate.ParseDateFirstDay(DateTime.Now);
+                frm.SelectedYM = AppSDate.ParseDateFirstDay(DateTime.Now);
                 frm.Table = csv.Logs.GetTable();
                 frm.TitleText = "CSV出力結果";
                 frm.ShowDialog();

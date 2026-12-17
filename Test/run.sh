@@ -12,7 +12,7 @@
 #     GridHarness は、グリッド（C1TrueDBGrid）を使うので、そのライセンスの情報を実行ファイルに埋め込む
 #     （Visual Studio がアプリをビルドするときと同じ仕組み。ライセンス コンパイラー lc.exe を使う）。
 #   RuleHarness・FrameHarness
-#     ビルドした FMKaiin.exe の中のクラスを使う（入力ルールの定義の比較、FormFrame との組み合わせ）。
+#     ビルドした FMKaiin.exe の中のクラスを使う（入力ルールの定義の比較、FormFrame2 との組み合わせ）。
 #     FMKaiin.exe が古いとコンパイルできない、または古い内容を確かめることになるので、先にビルドし直すこと。
 #
 # 前提:
@@ -78,9 +78,9 @@ REFS="-r:System.dll -r:System.Core.dll -r:System.Data.dll -r:System.Xml.dll -r:S
 COMSET="-r:$(cygpath -w "$REF/comset.dll")"
 # グリッド（C1TrueDBGrid）。XGridDB が使う。Gc 系ではないので、UI フォルダーから参照してよい
 C1GRID="-r:$(cygpath -w "$REF/C1.Win.C1TrueDBGrid.4.dll")"
-# 既存のルールの読み替え（XControlDBRuleConverter）は Gc 系の定義を使うので、テストでは GrapeCity の DLL も参照に入れる
+# 既存のルールの読み替え（SControlDBRuleConverter）は Gc 系の定義を使うので、テストでは GrapeCity の DLL も参照に入れる
 GRAPECITY="-r:$(cygpath -w "$REF/GrapeCity.Win.Editors.v60.dll")"
-CONVERTER="$(cygpath -w "$HERE/XControlDBRuleConverter.cs")"
+CONVERTER="$(cygpath -w "$HERE/SControlDBRuleConverter.cs")"
 
 SRC=""
 for f in "$UI"/*.cs; do

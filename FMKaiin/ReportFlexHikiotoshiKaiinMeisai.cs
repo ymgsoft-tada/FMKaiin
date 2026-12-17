@@ -49,7 +49,11 @@ namespace App
 		private string cd;
 		private string yd;
 
+
+		//¶ 2026/12/15 CC 使われていないフィールド（総件数 rowCount、金額総合計 costTotal、会員ごと最大ページ数 maxPage、dvKaihi）を削除した（ビルドの警告 CS0414・CS0169）
+
 		DBView dvHikiotoshi;
+
 		/// <summary>
 		/// コンストラクタ
 		/// </summary>

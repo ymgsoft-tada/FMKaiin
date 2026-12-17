@@ -195,6 +195,18 @@
         }
         "Entry"
         {
+        "MsmKey" = "8:_6CE61E1D35D94C72B9A2AD63E0738366"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_C2190DC139DC48CE979927AEAF3809A2"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
         "MsmKey" = "8:_EE52FA8284FC470A8D7347278BA5C5BB"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
@@ -1309,6 +1321,46 @@
             "TargetName" = "8:AtenaLabel.flxr"
             "Tag" = "8:"
             "Folder" = "8:_115869CCB1E04D97810FF1A75E8FDCFA"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_6CE61E1D35D94C72B9A2AD63E0738366"
+            {
+            "SourcePath" = "8:..\\_doc\\manual\\out\\会員管理システム 操作マニュアル.pdf"
+            "TargetName" = "8:会員管理システム 操作マニュアル.pdf"
+            "Tag" = "8:"
+            "Folder" = "8:_10BD1700BCF04419A3DCB643490DAB34"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_C2190DC139DC48CE979927AEAF3809A2"
+            {
+            "SourcePath" = "8:..\\_img\\pdf.ico"
+            "TargetName" = "8:pdf.ico"
+            "Tag" = "8:"
+            "Folder" = "8:_948A6DE1F26D485AAB9E20B206AA69BA"
             "Condition" = "8:"
             "Transitive" = "11:FALSE"
             "Vital" = "11:TRUE"
@@ -2651,6 +2703,20 @@
         }
         "Shortcut"
         {
+            "{970C0BB2-C7D0-45D7-ABFA-7EC378858BC0}:_638145732EF34E1E84DEF5B4BB1F0700"
+            {
+            "Name" = "8:会員管理システム 操作マニュアル"
+            "Arguments" = "8:"
+            "Description" = "8:"
+            "ShowCmd" = "3:1"
+            "IconIndex" = "3:0"
+            "Transitive" = "11:FALSE"
+            "Target" = "8:_6CE61E1D35D94C72B9A2AD63E0738366"
+            "Folder" = "8:_4E53277139954A7AB898FBC122132B26"
+            "WorkingFolder" = "8:_10BD1700BCF04419A3DCB643490DAB34"
+            "Icon" = "8:_C2190DC139DC48CE979927AEAF3809A2"
+            "Feature" = "8:"
+            }
             "{970C0BB2-C7D0-45D7-ABFA-7EC378858BC0}:_57C20C928A0C48EC94101EBFDB4DD863"
             {
             "Name" = "8:会員管理システム"

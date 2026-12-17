@@ -13,11 +13,11 @@ namespace App
     /// 引落データの一覧画面。<see cref="FormHikiotoshi"/> と同じ内容を、S 系の部品（comset の UI）で作ったもの。
     /// </summary>
     /// <remarks>
-    /// Gc 系・Yc 系のコントロール・コードは使っていない。処理月度は <see cref="SDateBox"/>、一覧は <see cref="XGridDB"/>、
+    /// Gc 系・Yc 系のコントロール・コードは使っていない。処理月度は <see cref="SDateBox"/>、一覧は <see cref="SGridDB"/>、
     /// 合計は、無効にした <see cref="SNumberBox"/>（表示するだけ）を使う。
     /// 引落データの作成・個別再作成の処理は、元の画面と同じ。編集は、S 系の画面（<see cref="FormHikiotoshi2_DlgEntry"/>）を開く。
     /// </remarks>
-    public partial class FormHikiotoshi2 : FormFrame
+    public partial class FormHikiotoshi2 : FormFrame2
     {
         /// <summary>BIZ UDPゴシックが PC に無いときに、見出しや項目名に使うフォント。</summary>
         private const string FallbackFontFamily = "Meiryo UI";
@@ -26,7 +26,7 @@ namespace App
         DBView dvHiki;
         DBView dvGrid;
 
-        XGridDB sgrid;
+        SGridDB sgrid;
 
         /// <summary>グリッドに、データを結び付けたか（最初の読み込みで結び付け、その後は差し替える）</summary>
         bool gridBound = false;
@@ -86,10 +86,10 @@ namespace App
             DateTime dt = DateTime.Now;
             iDateYM.Value = new DateTime(dt.Year, dt.Month, 1);
 
-            sgrid = new XGridDB(grid, this);
-            sgrid.Add(new XGridDBNumber(t_kaiin.FCD_Kaiin, "会員コード", 120));
-            sgrid.Add(new XGridDBText(t_kaiin.FKaiin_Name, "氏名", 200));
-            sgrid.Add(new XGridDBCurrency(F_Hiki_CostTotal, "引落金額", 0.0f));
+            sgrid = new SGridDB(grid, this);
+            sgrid.Add(new SGridDBNumber(t_kaiin.FCD_Kaiin, "会員コード", 120));
+            sgrid.Add(new SGridDBText(t_kaiin.FKaiin_Name, "氏名", 200));
+            sgrid.Add(new SGridDBCurrency(F_Hiki_CostTotal, "引落金額", 0.0f));
 
             // 読み込んで、グリッドに結び付ける
             dataLoad();
@@ -322,7 +322,7 @@ namespace App
             else
             {
                 //¶ 2026/12/04 CC 作成後のメッセージ（CreateHikiotoshiData）は、文言の側に「度」があるので、「度」を付けない年月を渡す（「12月度度」と表示されていた）
-                string ym = AppDate.GetYearMonth(iDateYM.Value.Value);
+                string ym = AppSDate.GetYearMonth(iDateYM.Value.Value);
                 string date = ym + "度";
 
                 if (dvGrid.Count == 0)

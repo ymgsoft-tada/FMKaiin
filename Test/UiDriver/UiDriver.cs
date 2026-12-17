@@ -415,6 +415,32 @@ internal static class UiDriver
 				}
 				return null;
 
+			//¶ 2026/12/15 CC 画面の幅に合わせて広がるコントロールが、右端まで届いているか（右の余白が、左の余白と同じか）を確かめる
+			case "expect-side-margins":
+				// expect-side-margins <コントロールのフィールド名>
+				{
+					Control ctl = ControlOf(arg.Trim());
+					int left = 0;
+					int right = 0;
+					Ui(Current(), delegate ()
+					{
+						left = ctl.Left;
+						right = ctl.Parent.ClientSize.Width - ctl.Right;
+					});
+					Expect("左 " + left + " / 右 " + left, "左 " + left + " / 右 " + right);
+				}
+				return null;
+
+			//¶ 2026/12/15 CC 画面を最大化する・元の大きさに戻す（タイトル バーのボタンを押したのと同じ状態にする）
+			case "window-state":
+				// window-state <Normal|Maximized>
+				{
+					FormWindowState state = (FormWindowState)Enum.Parse(typeof(FormWindowState), arg.Trim(), true);
+					Form form = Current();
+					Ui(form, delegate () { form.WindowState = state; });
+				}
+				return null;
+
 			//¶ 2026/12/07 CC ここから Enter・Tab でのフォーカスの移動を確かめる命令
 			case "press":
 				// press <Enter|Tab|Shift+Enter|Shift+Tab>   （フォーカスのあるコントロールで、キーを押す）
@@ -540,7 +566,10 @@ internal static class UiDriver
 				Split(arg, out a, out b);
 				{
 					Control grid = ControlOf(a);
-					int row = int.Parse(b);
+					//¶ 2026/12/15 CC 行の後ろに列（0 始まり）を書くと、その列も指す（1 列目が入力できない一覧で、入力できる列のセルをクリックしたのと同じにする）
+					string[] rowCol = b.Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+					int row = int.Parse(rowCol[0]);
+					int col = rowCol.Length > 1 ? int.Parse(rowCol[1]) : -1;
 					//¶ 2026/12/04 CC 実際に行をクリックしたときと同じように、先に一覧へフォーカスを移す（入力欄からフォーカスが外れて、入力中の値が、それまでの行へ書き戻される）
 					Ui(Current(), delegate ()
 					{
@@ -549,6 +578,10 @@ internal static class UiDriver
 							grid.Select();
 						}
 						FindProperty(grid.GetType(), "Row").SetValue(grid, row, null);
+						if (col >= 0)
+						{
+							FindProperty(grid.GetType(), "Col").SetValue(grid, col, null);
+						}
 					});
 				}
 				return null;

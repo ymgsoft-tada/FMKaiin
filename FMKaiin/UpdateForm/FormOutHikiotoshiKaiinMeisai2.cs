@@ -12,7 +12,7 @@ namespace App
     /// Gc 系・Yc 系のコントロール・コードは使っていない。対象年月は <see cref="SDateBox"/>、会員は <see cref="STableComboBox"/>、金額は <see cref="SNumberBox"/>。
     /// 帳票は、元の画面と同じもの（<see cref="ReportFlexHikiotoshiKaiinMeisai"/>）を使い、帳票へは元の画面と同じ値を渡す。
     /// </remarks>
-    public partial class FormOutHikiotoshiKaiinMeisai2 : FormFrame
+    public partial class FormOutHikiotoshiKaiinMeisai2 : FormFrame2
     {
         /// <summary>BIZ UDPゴシックが PC に無いときに、見出しや項目名に使うフォント。</summary>
         private const string FallbackFontFamily = "Meiryo UI";
@@ -36,7 +36,7 @@ namespace App
         protected override void FormFrame_Shown(object sender, EventArgs e)
         {
             //¶ 2026/12/04 CC 対象年月の初期値: 今月（引落データは○月1日登録のため、月の 1 日にする）
-            iTaishoYM.Value = AppDate.ParseDateFirstDay(DateTime.Now);
+            iTaishoYM.Value = AppSDate.ParseDateFirstDay(DateTime.Now);
 
             //¶ 2026/12/04 CC 会員の一覧（会員の全件。元の画面と同じ）。選択後は、新UIのほかの帳票条件と同じく会員コードを表示する。値は会員の ID
             DBView dv = new DBView(AppGlobal.DB.GetFillTable(TableProp.t_kaiin));

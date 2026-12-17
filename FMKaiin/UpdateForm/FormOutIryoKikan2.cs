@@ -16,7 +16,7 @@ namespace App
     /// 帳票は、これまでと同じもの（<see cref="ReportFlexIryoKikan"/>・<see cref="ReportFlexIryoKikanJoho"/>）を使う。
     /// Gc 系・Yc 系のコントロール・コードは使っていない。
     /// </remarks>
-    public partial class FormOutIryoKikan2 : FormFrame
+    public partial class FormOutIryoKikan2 : FormFrame2
     {
         /// <summary>
         /// 出す帳票

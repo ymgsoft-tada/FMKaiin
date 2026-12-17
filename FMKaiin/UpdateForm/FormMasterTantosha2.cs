@@ -10,16 +10,16 @@ namespace App
     /// 担当者マスタ（一覧）。<see cref="FormMasterTantosha"/> と同じ内容を、S 系の部品（comset の UI）で作ったもの。
     /// </summary>
     /// <remarks>
-    /// Gc 系のコントロール・コードは使っていない。グリッド（C1TrueDBGrid）と列・データの結び付けは <see cref="XGridDB"/> を使う。
+    /// Gc 系のコントロール・コードは使っていない。グリッド（<see cref="SDataGrid"/>）と列・データの結び付けは <see cref="SGridDB"/> を使う。
     /// 追加・訂正は、S 系の入力画面（<see cref="FormMasterTantosha2_DlgEntry"/>）で行う。
     /// </remarks>
-    public partial class FormMasterTantosha2 : FormFrame
+    public partial class FormMasterTantosha2 : FormFrame2
     {
         /// <summary>BIZ UDPゴシックが PC に無いときに、見出しや項目名に使うフォント。</summary>
         private const string FallbackFontFamily = "Meiryo UI";
 
         DBView dvTanto;
-        XGridDB sgrid;
+        SGridDB sgrid;
 
         /// <summary>
         /// コンストラクタ
@@ -72,12 +72,12 @@ namespace App
             dvTanto = new DBView(AppGlobal.DB.GetReFillTable(TableProp.t_tantosha, $"ORDER BY {t_tantosha.FCD_Tanto}"), this.BindingContext);
             dvTanto.RowFilterQuery($"{t_tantosha.FTNT_Auth} <> {(int)eAuth.SU}");
 
-            sgrid = new XGridDB(grid, this);
+            sgrid = new SGridDB(grid, this);
             //¶ 2026/12/07 CC コードの列を、一覧の幅の 15%（約 61px）から固定の 90px に広げた（6 桁のコードが収まらなかった）
-            sgrid.Add(new XGridDBText(t_tantosha.FCD_Tanto, "コード", 90, XGridDBCellDisp.Right));
-            sgrid.Add(new XGridDBText(t_tantosha.FTNT_Name, "氏名", 0.4f));
+            sgrid.Add(new SGridDBText(t_tantosha.FCD_Tanto, "コード", 90, SGridDBCellDisp.Right));
+            sgrid.Add(new SGridDBText(t_tantosha.FTNT_Name, "氏名", 0.4f));
             // 権限は、区分の値を名称にして表示する。幅は、残りいっぱい
-            sgrid.Add(new XGridDBText(t_tantosha.FTNT_Auth, "権限", 0.0f) { UnboundFetch = ubAuth });
+            sgrid.Add(new SGridDBText(t_tantosha.FTNT_Auth, "権限", 0.0f) { UnboundFetch = ubAuth });
             sgrid.EndAdd(dvTanto);
 
             //■ イベント
@@ -86,7 +86,7 @@ namespace App
             base.FormFrame_Shown(sender, e);
         }
 
-        string ubAuth(XGridDBColumn col, int row)
+        string ubAuth(SGridDBColumn col, int row)
         {
             t_tantosha xrow = new t_tantosha(dvTanto[row]);
 
@@ -131,7 +131,7 @@ namespace App
 
             nrow.ID_Tanto = AppDbID.GetNewID(TableProp.t_tantosha, t_tantosha.FID_Tanto);
             nrow.CD_Tanto_Null = AppDbID.GetNewCode(TableProp.t_tantosha, t_tantosha.FCD_Tanto);
-            nrow.TNT_Auth = eAuth.Admin;
+            nrow.TNT_Auth = eAuth.Ippan; //¶ 2026/12/15 CC 初期値を管理者から一般にした（マスター設定を使える担当者を、意図せず増やさないように）
             nrow.TNT_Used = true;
 
             FormMasterTantosha2_DlgEntry frm = new FormMasterTantosha2_DlgEntry();
@@ -212,6 +212,13 @@ namespace App
                 if (dvTanto.Count <= 1)
                 {
                     AppMsgBox.Show(this, AppMsgBoxIndex.CannotDeleteLastTanto, str);
+                    return;
+                }
+
+                //¶ 2026/12/15 CC ただ 1 人の管理者は削除できない（マスター設定を開ける担当者がいなくなるため）
+                if (AppGlobal.Tantos.IsLastAdmin(xrow.ID_Tanto) == true)
+                {
+                    AppMsgBox.Show(this, AppMsgBoxIndex.CannotRemoveLastAdmin, str);
                     return;
                 }
 
