@@ -36,7 +36,7 @@ sh Test/reptest/run.sh --compare-only --head 20 --tail 20   # 前の回の一覧
 - `--compare-only` は、シナリオを実行せず、前の回に出来た一覧を比べ直す。`--head <n>`・`--tail <n>` は、先頭と末尾の n ページだけを比べる(ページ数は、いつも比べる)。時間がかかるのはシナリオの実行(1 束 10 ～ 15 分)で、比べる時間は、全ページでも 1 帳票 1 秒ほどである。
 - 新しいエンジンが保存した PDF(SkiaSharp で直に書いたもの)は、`out` に残る。こちらは、この道具では比べていない。PDF そのものを C1 の PDF と比べるときは、`sh Test/c1trace/replay.sh --baseline --pdf` を使う(`Test/c1trace/README.md` の「新しいエンジンの PDF を比べる」)。
 - シナリオの実行は `Test/c1trace/run.sh` を使う。DB は `Test/dummy/Data.db`(架空のデータ)。
-- 帳票クラスか comset を変えたら、FMKaiin をビルドし直してから、`build.sh` をやり直す。
+- 帳票クラスか comset を変えたら、FMKaiin をビルドし直してから、`build.sh` をやり直す。`build.sh` は comset をビルドしない(`BuildProjectReferences=false`)。テスト用のビルドに入る comset.dll は、製品の `FMKaiin/bin/Debug` にあるものの写しである(`build.sh` が写す)。FMKaiin をビルドし直さずに、帳票エンジン(comset の `Print`)の直しを確かめるときは、`build.sh` の後で、作業フォルダーの `bin` の comset.dll を、いまの `_Library` のソースからビルドしたものに入れ替えてから流す(製品の `bin/Debug` は変えない)。
 
 ## 注意
 
