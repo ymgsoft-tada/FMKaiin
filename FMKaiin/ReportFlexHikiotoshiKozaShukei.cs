@@ -608,7 +608,19 @@ namespace App
 			setFieldValue(rep, CRep17_HikiotoshiKozaShukei.FFldKaihiGun, row[F_KaihiGun]);
 			setFieldValue(rep, CRep17_HikiotoshiKozaShukei.FFldIkaiName, row[F_Kaihi_Name]);
 			setFieldValue(rep, CRep17_HikiotoshiKozaShukei.FFldBankCode, row[F_Kaihi_BankCode]);
+
+			// 銀行名(フォントサイズ調整)
+			f = (TextField)rep.Fields[CRep17_HikiotoshiKozaShukei.FFldBankName];
+			if (Cast.String(row[F_Kaihi_BankName]).Length > 10)
+			{
+				f.Font.Size = 6;
+			}
+			else
+			{
+				f.Font.Size = (float)8.25;
+			}
 			setFieldValue(rep, CRep17_HikiotoshiKozaShukei.FFldBankName, row[F_Kaihi_BankName]);
+
 			setFieldValue(rep, CRep17_HikiotoshiKozaShukei.FFldBankCodeShiten, row[F_Kaihi_BankShitenCode]);
 			setFieldValue(rep, CRep17_HikiotoshiKozaShukei.FFldBankNameShiten, row[F_Kaihi_BankShitenName]);
 			setFieldValue(rep, CRep17_HikiotoshiKozaShukei.FFldBankKozaNo, row[F_Kaihi_BankKozaNo]);

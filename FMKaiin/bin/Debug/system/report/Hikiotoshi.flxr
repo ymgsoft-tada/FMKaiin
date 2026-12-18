@@ -599,7 +599,7 @@
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>70</MarginBottom>
-        <Align>LeftTop</Align>
+        <Align>LeftMiddle</Align>
         <Font>
           <Name>ＭＳ 明朝</Name>
           <Size>9.75</Size>
@@ -617,7 +617,7 @@
         <Width>300</Width>
         <Height>320</Height>
         <MarginBottom>70</MarginBottom>
-        <Align>LeftTop</Align>
+        <Align>LeftMiddle</Align>
         <Font>
           <Name>ＭＳ 明朝</Name>
           <Size>9.75</Size>
@@ -637,7 +637,7 @@
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>70</MarginBottom>
-        <Align>LeftTop</Align>
+        <Align>LeftMiddle</Align>
         <Font>
           <Name>ＭＳ 明朝</Name>
           <Size>9.75</Size>
@@ -657,7 +657,7 @@
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>70</MarginBottom>
-        <Align>LeftTop</Align>
+        <Align>LeftMiddle</Align>
         <Font>
           <Name>ＭＳ 明朝</Name>
           <Size>9.75</Size>
@@ -675,7 +675,7 @@
         <Width>300</Width>
         <Height>320</Height>
         <MarginBottom>70</MarginBottom>
-        <Align>LeftTop</Align>
+        <Align>LeftMiddle</Align>
         <Font>
           <Name>ＭＳ 明朝</Name>
           <Size>9.75</Size>
@@ -695,7 +695,7 @@
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>70</MarginBottom>
-        <Align>LeftTop</Align>
+        <Align>LeftMiddle</Align>
         <Font>
           <Name>ＭＳ 明朝</Name>
           <Size>9.75</Size>
@@ -715,7 +715,7 @@
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>70</MarginBottom>
-        <Align>LeftTop</Align>
+        <Align>LeftMiddle</Align>
         <Font>
           <Name>ＭＳ 明朝</Name>
           <Size>9.75</Size>
@@ -733,7 +733,7 @@
         <Width>300</Width>
         <Height>320</Height>
         <MarginBottom>70</MarginBottom>
-        <Align>LeftTop</Align>
+        <Align>LeftMiddle</Align>
         <Font>
           <Name>ＭＳ 明朝</Name>
           <Size>9.75</Size>
@@ -753,7 +753,7 @@
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>70</MarginBottom>
-        <Align>LeftTop</Align>
+        <Align>LeftMiddle</Align>
         <Font>
           <Name>ＭＳ 明朝</Name>
           <Size>9.75</Size>
