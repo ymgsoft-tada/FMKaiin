@@ -510,6 +510,7 @@ namespace App
 				if (maxpages.ContainsKey(kin.ID) == true && maxpages[kin.ID] > 1)
 				{
 					pageno = $"{row[F_Page]}/{maxpages[kin.ID]}";
+					//pageno = $"-{e.Page}-"; // 現行帳票踏襲の場合
 				}
 			}
 

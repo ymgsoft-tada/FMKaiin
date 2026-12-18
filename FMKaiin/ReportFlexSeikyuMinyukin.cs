@@ -383,7 +383,6 @@ namespace App
 					addr2 = $"{kin.XRow.Kaiin_Addr2}";
 				}
 
-
 				title = $"{AppSDate.GetYearMonth(SelectedDateYM)}分"; // 日付部のみ
 
 				string datetmp = AppSDate.GetYearMonthSlash(SelectedDateYM);
@@ -393,6 +392,7 @@ namespace App
 				if (maxpages.ContainsKey(kin.ID) == true && maxpages[kin.ID] > 1)
 				{
 					pageno = $"{row[F_Page]}/{maxpages[kin.ID]}";
+					//pageno = $"-{e.Page}-"; // 現行帳票踏襲の場合
 				}
 			}
 

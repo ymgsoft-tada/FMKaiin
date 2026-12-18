@@ -904,7 +904,7 @@
         <Name>PageFooter</Name>
         <SubSections>
           <SubSection>
-            <Height>681</Height>
+            <Height>280</Height>
           </SubSection>
         </SubSections>
         <Type>PageFooter</Type>
@@ -1057,8 +1057,8 @@
       <TextField>
         <Name>FldPage</Name>
         <Section>PageFooter</Section>
-        <Left>20</Left>
-        <Top>406</Top>
+        <Left>0</Left>
+        <Top>5</Top>
         <Width>15430</Width>
         <Height>275</Height>
         <MarginLeft>10</MarginLeft>
@@ -1181,8 +1181,8 @@
       <TextField>
         <Name>FldDate</Name>
         <Section>PageFooter</Section>
-        <Left>20</Left>
-        <Top>401</Top>
+        <Left>0</Left>
+        <Top>0</Top>
         <Width>2372</Width>
         <Height>275</Height>
         <MarginLeft>10</MarginLeft>
@@ -1612,117 +1612,6 @@
         <Height>275</Height>
         <Shape type="LineShape" />
       </ShapeField>
-      <ShapeField>
-        <Name>Field27</Name>
-        <Section>PageFooter</Section>
-        <Left>0</Left>
-        <Top>0</Top>
-        <Width>0</Width>
-        <Height>280</Height>
-        <Shape type="LineShape" />
-      </ShapeField>
-      <ShapeField>
-        <Name>Field28</Name>
-        <Section>PageFooter</Section>
-        <Left>15430</Left>
-        <Top>0</Top>
-        <Width>0</Width>
-        <Height>280</Height>
-        <Shape type="LineShape" />
-      </ShapeField>
-      <ShapeField>
-        <Name>Field29</Name>
-        <Section>PageFooter</Section>
-        <Left>0</Left>
-        <Top>280</Top>
-        <Width>15430</Width>
-        <Height>0</Height>
-        <Shape type="LineShape" />
-      </ShapeField>
-      <ShapeField>
-        <Name>Field30</Name>
-        <Section>PageFooter</Section>
-        <Left>12110</Left>
-        <Top>0</Top>
-        <Width>0</Width>
-        <Height>280</Height>
-        <Shape type="LineShape" />
-      </ShapeField>
-      <ShapeField>
-        <Name>Field31</Name>
-        <Section>PageFooter</Section>
-        <Left>13020</Left>
-        <Top>0</Top>
-        <Width>0</Width>
-        <Height>280</Height>
-        <Shape type="LineShape" />
-      </ShapeField>
-      <ShapeField>
-        <Name>Field32</Name>
-        <Section>PageFooter</Section>
-        <Left>14035</Left>
-        <Top>0</Top>
-        <Width>0</Width>
-        <Height>280</Height>
-        <Shape type="LineShape" />
-      </ShapeField>
-      <TextField>
-        <Name>FldCostTotalFooter</Name>
-        <Section>PageFooter</Section>
-        <Left>14035</Left>
-        <Top>0</Top>
-        <Width>1395</Width>
-        <Height>275</Height>
-        <MarginLeft>50</MarginLeft>
-        <MarginRight>50</MarginRight>
-        <MarginBottom>30</MarginBottom>
-        <Align>RightMiddle</Align>
-        <Font>
-          <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
-          <GdiCharSet>128</GdiCharSet>
-        </Font>
-        <Text>
-          <Value sys="string">999,999,999</Value>
-        </Text>
-      </TextField>
-      <TextField>
-        <Name>lbl6</Name>
-        <Section>PageFooter</Section>
-        <Left>12110</Left>
-        <Top>5</Top>
-        <Width>910</Width>
-        <Height>275</Height>
-        <Align>CenterMiddle</Align>
-        <Font>
-          <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
-          <GdiCharSet>128</GdiCharSet>
-        </Font>
-        <Text>
-          <Value sys="string">【総合計】</Value>
-        </Text>
-      </TextField>
-      <TextField>
-        <Name>FldTotalCount</Name>
-        <Section>PageFooter</Section>
-        <Left>13020</Left>
-        <Top>0</Top>
-        <Width>1015</Width>
-        <Height>275</Height>
-        <MarginLeft>50</MarginLeft>
-        <MarginRight>50</MarginRight>
-        <MarginBottom>30</MarginBottom>
-        <Align>RightMiddle</Align>
-        <Font>
-          <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
-          <GdiCharSet>128</GdiCharSet>
-        </Font>
-        <Text>
-          <Value sys="string">99,999件</Value>
-        </Text>
-      </TextField>
     </Fields>
   </Report>
   <Report ref="1">
@@ -3687,7 +3576,7 @@
         <Name>PageFooter</Name>
         <SubSections>
           <SubSection>
-            <Height>690</Height>
+            <Height>275</Height>
           </SubSection>
         </SubSections>
         <Type>PageFooter</Type>
@@ -3841,7 +3730,7 @@
         <Name>FldPage</Name>
         <Section>PageFooter</Section>
         <Left>0</Left>
-        <Top>365</Top>
+        <Top>0</Top>
         <Width>15430</Width>
         <Height>275</Height>
         <MarginLeft>10</MarginLeft>
@@ -3925,7 +3814,7 @@
         <Name>FldDate</Name>
         <Section>PageFooter</Section>
         <Left>0</Left>
-        <Top>365</Top>
+        <Top>0</Top>
         <Width>2372</Width>
         <Height>275</Height>
         <MarginLeft>10</MarginLeft>
@@ -4194,133 +4083,10 @@
         <Shape type="LineShape" />
       </ShapeField>
       <ShapeField>
-        <Name>Field27</Name>
-        <Section>PageFooter</Section>
-        <Left>0</Left>
-        <Top>0</Top>
-        <Width>0</Width>
-        <Height>280</Height>
-        <Shape type="LineShape" />
-      </ShapeField>
-      <ShapeField>
-        <Name>Field28</Name>
-        <Section>PageFooter</Section>
-        <Left>15430</Left>
-        <Top>0</Top>
-        <Width>0</Width>
-        <Height>280</Height>
-        <Shape type="LineShape" />
-      </ShapeField>
-      <ShapeField>
-        <Name>Field29</Name>
-        <Section>PageFooter</Section>
-        <Left>0</Left>
-        <Top>280</Top>
-        <Width>15430</Width>
-        <Height>0</Height>
-        <Shape type="LineShape" />
-      </ShapeField>
-      <ShapeField>
-        <Name>Field30</Name>
-        <Section>PageFooter</Section>
-        <Left>8200</Left>
-        <Top>0</Top>
-        <Width>0</Width>
-        <Height>280</Height>
-        <Shape type="LineShape" />
-      </ShapeField>
-      <ShapeField>
-        <Name>Field31</Name>
-        <Section>PageFooter</Section>
-        <Left>9300</Left>
-        <Top>0</Top>
-        <Width>0</Width>
-        <Height>280</Height>
-        <Shape type="LineShape" />
-      </ShapeField>
-      <ShapeField>
-        <Name>Field32</Name>
-        <Section>PageFooter</Section>
-        <Left>10695</Left>
-        <Top>0</Top>
-        <Width>0</Width>
-        <Height>280</Height>
-        <Shape type="LineShape" />
-      </ShapeField>
-      <TextField>
-        <Name>FldCostTotalFooter</Name>
-        <Section>PageFooter</Section>
-        <Left>9300</Left>
-        <Top>0</Top>
-        <Width>1395</Width>
-        <Height>280</Height>
-        <MarginLeft>50</MarginLeft>
-        <MarginRight>50</MarginRight>
-        <MarginBottom>30</MarginBottom>
-        <Align>RightMiddle</Align>
-        <Font>
-          <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
-          <GdiCharSet>128</GdiCharSet>
-        </Font>
-        <Text>
-          <Value sys="string">999,999,999</Value>
-        </Text>
-      </TextField>
-      <TextField>
-        <Name>lbl6</Name>
-        <Section>PageFooter</Section>
-        <Left>5300</Left>
-        <Top>0</Top>
-        <Width>2900</Width>
-        <Height>275</Height>
-        <MarginLeft>50</MarginLeft>
-        <MarginRight>50</MarginRight>
-        <MarginBottom>30</MarginBottom>
-        <Align>RightMiddle</Align>
-        <Font>
-          <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
-          <GdiCharSet>128</GdiCharSet>
-        </Font>
-        <Text>
-          <Value sys="string">【総合計】</Value>
-        </Text>
-      </TextField>
-      <TextField>
-        <Name>FldTotalCount</Name>
-        <Section>PageFooter</Section>
-        <Left>8200</Left>
-        <Top>0</Top>
-        <Width>1100</Width>
-        <Height>280</Height>
-        <MarginLeft>50</MarginLeft>
-        <MarginRight>50</MarginRight>
-        <MarginBottom>30</MarginBottom>
-        <Align>RightMiddle</Align>
-        <Font>
-          <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
-          <GdiCharSet>128</GdiCharSet>
-        </Font>
-        <Text>
-          <Value sys="string">99,999件</Value>
-        </Text>
-      </TextField>
-      <ShapeField>
         <Name>Field8</Name>
         <Section>PageHeader</Section>
         <Left>10695</Left>
         <Top>1172</Top>
-        <Width>0</Width>
-        <Height>280</Height>
-        <Shape type="LineShape" />
-      </ShapeField>
-      <ShapeField>
-        <Name>Field10</Name>
-        <Section>PageFooter</Section>
-        <Left>5300</Left>
-        <Top>0</Top>
         <Width>0</Width>
         <Height>280</Height>
         <Shape type="LineShape" />
@@ -4384,7 +4150,7 @@
         <Name>PageFooter</Name>
         <SubSections>
           <SubSection>
-            <Height>690</Height>
+            <Height>275</Height>
           </SubSection>
         </SubSections>
         <Type>PageFooter</Type>
@@ -4538,7 +4304,7 @@
         <Name>FldPage</Name>
         <Section>PageFooter</Section>
         <Left>0</Left>
-        <Top>365</Top>
+        <Top>0</Top>
         <Width>15430</Width>
         <Height>275</Height>
         <MarginLeft>10</MarginLeft>
@@ -4622,7 +4388,7 @@
         <Name>FldDate</Name>
         <Section>PageFooter</Section>
         <Left>0</Left>
-        <Top>365</Top>
+        <Top>0</Top>
         <Width>2372</Width>
         <Height>275</Height>
         <MarginLeft>10</MarginLeft>
@@ -4853,91 +4619,6 @@
         <Height>275</Height>
         <Shape type="LineShape" />
       </ShapeField>
-      <ShapeField>
-        <Name>Field27</Name>
-        <Section>PageFooter</Section>
-        <Left>0</Left>
-        <Top>0</Top>
-        <Width>0</Width>
-        <Height>280</Height>
-        <Shape type="LineShape" />
-      </ShapeField>
-      <ShapeField>
-        <Name>Field28</Name>
-        <Section>PageFooter</Section>
-        <Left>15430</Left>
-        <Top>0</Top>
-        <Width>0</Width>
-        <Height>280</Height>
-        <Shape type="LineShape" />
-      </ShapeField>
-      <ShapeField>
-        <Name>Field29</Name>
-        <Section>PageFooter</Section>
-        <Left>0</Left>
-        <Top>280</Top>
-        <Width>15430</Width>
-        <Height>0</Height>
-        <Shape type="LineShape" />
-      </ShapeField>
-      <ShapeField>
-        <Name>Field30</Name>
-        <Section>PageFooter</Section>
-        <Left>12935</Left>
-        <Top>0</Top>
-        <Width>0</Width>
-        <Height>280</Height>
-        <Shape type="LineShape" />
-      </ShapeField>
-      <ShapeField>
-        <Name>Field31</Name>
-        <Section>PageFooter</Section>
-        <Left>14035</Left>
-        <Top>0</Top>
-        <Width>0</Width>
-        <Height>280</Height>
-        <Shape type="LineShape" />
-      </ShapeField>
-      <TextField>
-        <Name>FldCostTotalFooter</Name>
-        <Section>PageFooter</Section>
-        <Left>14035</Left>
-        <Top>0</Top>
-        <Width>1395</Width>
-        <Height>280</Height>
-        <MarginLeft>50</MarginLeft>
-        <MarginRight>50</MarginRight>
-        <MarginBottom>30</MarginBottom>
-        <Align>RightMiddle</Align>
-        <Font>
-          <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
-          <GdiCharSet>128</GdiCharSet>
-        </Font>
-        <Text>
-          <Value sys="string">999,999,999</Value>
-        </Text>
-      </TextField>
-      <TextField>
-        <Name>lblTotal</Name>
-        <Section>PageFooter</Section>
-        <Left>12935</Left>
-        <Top>0</Top>
-        <Width>1100</Width>
-        <Height>280</Height>
-        <MarginLeft>50</MarginLeft>
-        <MarginRight>50</MarginRight>
-        <MarginBottom>30</MarginBottom>
-        <Align>RightMiddle</Align>
-        <Font>
-          <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
-          <GdiCharSet>128</GdiCharSet>
-        </Font>
-        <Text>
-          <Value sys="string">【総合計】</Value>
-        </Text>
-      </TextField>
       <ShapeField>
         <Name>Field8</Name>
         <Section>PageHeader</Section>
@@ -5186,7 +4867,7 @@
       <Author>tada</Author>
     </ReportInfo>
     <Layout>
-      <Width>15645</Width>
+      <Width>15630</Width>
       <Margin>676.8</Margin>
       <MarginTop>561.6</MarginTop>
       <MarginRight>561.6</MarginRight>
@@ -5236,7 +4917,7 @@
         <Name>PageFooter</Name>
         <SubSections>
           <SubSection>
-            <Height>690</Height>
+            <Height>275</Height>
           </SubSection>
         </SubSections>
         <Type>PageFooter</Type>
@@ -5390,7 +5071,7 @@
         <Name>FldPage</Name>
         <Section>PageFooter</Section>
         <Left>0</Left>
-        <Top>365</Top>
+        <Top>0</Top>
         <Width>15430</Width>
         <Height>275</Height>
         <MarginLeft>10</MarginLeft>
@@ -5454,7 +5135,7 @@
         <Name>FldDate</Name>
         <Section>PageFooter</Section>
         <Left>0</Left>
-        <Top>365</Top>
+        <Top>0</Top>
         <Width>2372</Width>
         <Height>275</Height>
         <MarginLeft>10</MarginLeft>
@@ -5668,71 +5349,6 @@
         <Height>275</Height>
         <Shape type="LineShape" />
       </ShapeField>
-      <ShapeField>
-        <Name>Field27</Name>
-        <Section>PageFooter</Section>
-        <Left>0</Left>
-        <Top>0</Top>
-        <Width>0</Width>
-        <Height>280</Height>
-        <Shape type="LineShape" />
-      </ShapeField>
-      <ShapeField>
-        <Name>Field28</Name>
-        <Section>PageFooter</Section>
-        <Left>15430</Left>
-        <Top>0</Top>
-        <Width>0</Width>
-        <Height>280</Height>
-        <Shape type="LineShape" />
-      </ShapeField>
-      <ShapeField>
-        <Name>Field29</Name>
-        <Section>PageFooter</Section>
-        <Left>0</Left>
-        <Top>280</Top>
-        <Width>15430</Width>
-        <Height>0</Height>
-        <Shape type="LineShape" />
-      </ShapeField>
-      <ShapeField>
-        <Name>Field30</Name>
-        <Section>PageFooter</Section>
-        <Left>12935</Left>
-        <Top>0</Top>
-        <Width>0</Width>
-        <Height>280</Height>
-        <Shape type="LineShape" />
-      </ShapeField>
-      <ShapeField>
-        <Name>Field31</Name>
-        <Section>PageFooter</Section>
-        <Left>14330</Left>
-        <Top>0</Top>
-        <Width>0</Width>
-        <Height>280</Height>
-        <Shape type="LineShape" />
-      </ShapeField>
-      <TextField>
-        <Name>FldCostTotalFooter</Name>
-        <Section>PageFooter</Section>
-        <Left>12935</Left>
-        <Top>0</Top>
-        <Width>1395</Width>
-        <Height>280</Height>
-        <MarginLeft>50</MarginLeft>
-        <MarginRight>50</MarginRight>
-        <MarginBottom>30</MarginBottom>
-        <Align>RightMiddle</Align>
-        <Font>
-          <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
-          <GdiCharSet>128</GdiCharSet>
-        </Font>
-        <Text>
-          <Value sys="string">999,999,999</Value>
-        </Text>
-      </TextField>
       <ShapeField>
         <Name>Field8</Name>
         <Section>PageHeader</Section>
@@ -5972,26 +5588,6 @@
         <Height>275</Height>
         <Shape type="LineShape" />
       </ShapeField>
-      <TextField>
-        <Name>lblTotal</Name>
-        <Section>PageFooter</Section>
-        <Left>10215</Left>
-        <Top>0</Top>
-        <Width>2720</Width>
-        <Height>280</Height>
-        <MarginLeft>50</MarginLeft>
-        <MarginRight>50</MarginRight>
-        <MarginBottom>30</MarginBottom>
-        <Align>RightMiddle</Align>
-        <Font>
-          <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
-          <GdiCharSet>128</GdiCharSet>
-        </Font>
-        <Text>
-          <Value sys="string">【総合計】</Value>
-        </Text>
-      </TextField>
     </Fields>
   </Report>
   <Report ref="1">

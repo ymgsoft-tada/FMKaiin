@@ -434,6 +434,7 @@ namespace App
 			if (maxpages.ContainsKey(kaihiKbn) == true && maxpages[kaihiKbn] > 1)
 			{
 				pageno = $"{row[F_Page]}/{maxpages[kaihiKbn]}";
+				//pageno = $"-{e.Page}-"; // 現行帳票踏襲の場合
 			}
 
 			// タイトル
