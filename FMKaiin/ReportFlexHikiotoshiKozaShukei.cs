@@ -617,7 +617,7 @@ namespace App
 			}
 			else
 			{
-				f.Font.Size = (float)8.25;
+				f.Font.Size = (float)9.75;
 			}
 			setFieldValue(rep, CRep17_HikiotoshiKozaShukei.FFldBankName, row[F_Kaihi_BankName]);
 
@@ -633,7 +633,7 @@ namespace App
 			}
 			else
 			{
-				f.Font.Size = (float)8.25;
+				f.Font.Size = (float)9.75;
 			}
 			setFieldValue(rep, CRep17_HikiotoshiKozaShukei.FFldBankKozaName, row[F_Kaihi_BankKozaNameKana]);
 
