@@ -483,6 +483,8 @@ namespace App
 			string title = "";
 			string pageno = "";
 
+			TextField f;
+
 			if (kin != null)
 			{
 				post = $"〒{kin.XRow.Kaiin_Post}";
@@ -571,6 +573,9 @@ namespace App
 			string bankshitenname3 = "";
 			string bankkozatype3 = "";
 			string bankkozano3 = "";
+			string lblbank9 = "";
+			string bankname9 = "";
+			//string bankgenkintxt = ""; // 使用しないかも
 
 			for (int i = 0; i < dics_shiharaiKoza[kin.CD].Count; i++)
 			{
@@ -614,26 +619,109 @@ namespace App
 							bankkozano3 = kin.XRow.Kaiin_BankKozaNo3.PadLeft(7, '0');
 						}
 						break;
+
+					case eShiharai.Genkin: // #6268
+						lblbank9 = "扱銀行 ９．";
+						bankname9 = "現金";
+						//bankgenkintxt = "※扱銀行 ９．は現金支払を示す"; // 注釈文言でも対応できるように準備
+						break;
 				}
 			}
 
+			// --扱銀行1--
 			setFieldValue(rep, CRep10_KaihiYoteiYear.FFldBanklbl1, lblbank1);
+
+			// 銀行名(フォントサイズ調整)
+			f = (TextField)rep.Fields[CRep10_KaihiYoteiYear.FFldBankName1];
+			if (bankname1.Length > 10)
+			{
+				f.Font.Size = 6;
+			}
+			else
+			{
+				f.Font.Size = (float)9.75;
+			}
 			setFieldValue(rep, CRep10_KaihiYoteiYear.FFldBankName1, bankname1);
+
+			// 銀行支店名(フォントサイズ調整)
+			f = (TextField)rep.Fields[CRep10_KaihiYoteiYear.FFldBankShitenName1];
+			if (bankshitenname1.Length > 10)
+			{
+				f.Font.Size = 6;
+			}
+			else
+			{
+				f.Font.Size = (float)9.75;
+			}
 			setFieldValue(rep, CRep10_KaihiYoteiYear.FFldBankShitenName1, bankshitenname1);
+
 			setFieldValue(rep, CRep10_KaihiYoteiYear.FFldBankType1, bankkozatype1);
 			setFieldValue(rep, CRep10_KaihiYoteiYear.FFldBankNo1, bankkozano1);
 
+			// --扱銀行2--
 			setFieldValue(rep, CRep10_KaihiYoteiYear.FFldBanklbl2, lblbank2);
+
+			// 銀行名(フォントサイズ調整)
+			f = (TextField)rep.Fields[CRep10_KaihiYoteiYear.FFldBankName2];
+			if (bankname2.Length > 10)
+			{
+				f.Font.Size = 6;
+			}
+			else
+			{
+				f.Font.Size = (float)9.75;
+			}
 			setFieldValue(rep, CRep10_KaihiYoteiYear.FFldBankName2, bankname2);
+
+			// 銀行支店名(フォントサイズ調整)
+			f = (TextField)rep.Fields[CRep10_KaihiYoteiYear.FFldBankShitenName2];
+			if (bankshitenname2.Length > 10)
+			{
+				f.Font.Size = 6;
+			}
+			else
+			{
+				f.Font.Size = (float)9.75;
+			}
 			setFieldValue(rep, CRep10_KaihiYoteiYear.FFldBankShitenName2, bankshitenname2);
+
 			setFieldValue(rep, CRep10_KaihiYoteiYear.FFldBankType2, bankkozatype2);
 			setFieldValue(rep, CRep10_KaihiYoteiYear.FFldBankNo2, bankkozano2);
 
+			// --扱銀行3--
 			setFieldValue(rep, CRep10_KaihiYoteiYear.FFldBanklbl3, lblbank3);
+
+			// 銀行名(フォントサイズ調整)
+			f = (TextField)rep.Fields[CRep10_KaihiYoteiYear.FFldBankName3];
+			if (bankname3.Length > 10)
+			{
+				f.Font.Size = 6;
+			}
+			else
+			{
+				f.Font.Size = (float)9.75;
+			}
 			setFieldValue(rep, CRep10_KaihiYoteiYear.FFldBankName3, bankname3);
+
+			// 銀行支店名(フォントサイズ調整)
+			f = (TextField)rep.Fields[CRep10_KaihiYoteiYear.FFldBankShitenName3];
+			if (bankshitenname3.Length > 10)
+			{
+				f.Font.Size = 6;
+			}
+			else
+			{
+				f.Font.Size = (float)9.75;
+			}
 			setFieldValue(rep, CRep10_KaihiYoteiYear.FFldBankShitenName3, bankshitenname3);
+
 			setFieldValue(rep, CRep10_KaihiYoteiYear.FFldBankType3, bankkozatype3);
 			setFieldValue(rep, CRep10_KaihiYoteiYear.FFldBankNo3, bankkozano3);
+
+			// --扱銀行9--
+			setFieldValue(rep, CRep10_KaihiYoteiYear.FFldBanklbl4, lblbank9);
+			setFieldValue(rep, CRep10_KaihiYoteiYear.FFldBankName4, bankname9);
+			//setFieldValue(rep, CRep10_KaihiYoteiYear.FFldBanklblTxt, bankgenkintxt);
 
 			// 発行日
 			setFieldValue(rep, CRep10_KaihiYoteiYear.FFldDateOut, $"{DateTime.Now:yyyy年MM月dd日 発行}");
