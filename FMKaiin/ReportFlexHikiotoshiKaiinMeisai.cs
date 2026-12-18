@@ -134,6 +134,7 @@ namespace App
 			int id_kaiin = 0;
 			decimal totalCost = 0;
 			int line = 0;
+			decimal allTotal = 0;
 			// 対象年月に引落データあり
 			if (dvHikiotoshi.Count > 0)
 			{
@@ -183,6 +184,7 @@ namespace App
 					nrow[F_DateYMHiki] = xrow[t_hikiotoshi.FHiki_DateYM];
 					nrow[F_costHiki] = xrow[t_hikiotoshi.FHiki_Cost];
 					totalCost += Cast.Decimal(xrow[t_hikiotoshi.FHiki_Cost]);
+					allTotal += Cast.Decimal(xrow[t_hikiotoshi.FHiki_Cost]);
 
 					nrow[F_CD_Ikai] = kih.CD;
 					nrow[F_Ikai_Name] = kih.XRow.Kaihi_Name_Null;
@@ -195,6 +197,12 @@ namespace App
 						nrow[F_CD_Kaiin] = 0;
 						nrow[F_Kaiin_Name] = "";
 						nrow[F_DateYMHiki] = "";
+
+						//次頁の先頭は名前を表示する。(計行は表示しない)
+						if ((line-1) % (LINE_MAX_PAGE) == 0)
+						{
+							nrow[F_Kaiin_Name] = kn.XRow.Kaiin_Name;
+						}
 					}
 
 					dv.Add(nrow);
@@ -232,12 +240,21 @@ namespace App
 			dv.Add(trow3);
 			dv.Add(trow4);
 
-			while(dv.Count%LINE_MAX_PAGE != 0)
+			DataRow allTotalrow = dv.NewRow();
+			allTotalrow[F_Ikai_Name] = "【総合計】";
+			allTotalrow[F_costHiki] = allTotal;
+			allTotalrow[F_RowType] = 3;
+			line++;
+			allTotalrow[F_Line] = line;
+			dv.Add(allTotalrow);
+
+
+			while (dv.Count%LINE_MAX_PAGE != 0)
 			{
 				DataRow nrow = dv.NewRow();
 
 				nrow[F_ID_Kaiin] = 9999999;
-				nrow[F_RowType] = 3;
+				nrow[F_RowType] = 4;
 
 				nrow[F_Line] = line++;
 
@@ -245,6 +262,7 @@ namespace App
 			}
 
 			OutView = dv;
+			OutView.SortQuery(F_Line);
 		}
 
 		/// <summary>
@@ -412,21 +430,13 @@ namespace App
 
 
 			//金額
-			if (Cast.Int(row[F_RowType]) != 3)
+			if (Cast.Int(row[F_RowType]) != 4)
 			{
 				setCost_zero(rep, CRep11_HikiotoshiKaiinMeisai.FFldCost, row[F_costHiki]);
 			}
 			else
 			{
 				setFieldValue(rep, CRep11_HikiotoshiKaiinMeisai.FFldCost, "");
-			}
-
-			//次頁かつ、次頁始まりの会員データでない場合、会員ｺｰﾄﾞと名前と日付を再度出力
-			if(Cast.Int(row[F_Line])%(LINE_MAX_PAGE +1) == 0 && Cast.String(row[F_Kaiin_Name]) == "")
-			{
-				setFieldValue(rep, CRep11_HikiotoshiKaiinMeisai.FFldCodeKaiin, cd);
-				setFieldValue(rep, CRep11_HikiotoshiKaiinMeisai.FFldNameKaiin, name);
-				setFieldValue(rep, CRep11_HikiotoshiKaiinMeisai.FFldHikiotoshiDate, yd);
 			}
 		}
 

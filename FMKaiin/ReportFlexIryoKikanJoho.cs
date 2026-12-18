@@ -205,7 +205,7 @@ namespace App
 					{
 						dvKamoku.FindRow(rows[i][t_shinryoka.FID_Shinryoka]);
 
-						setFieldValue(rep, FldKamoku + i, $"{Cast.String(rows[i][t_shinryoka.FID_Shinryoka]).PadLeft(2, '0')}　{dvKamoku.CurrentRow[t_shinryoka.FSRK_Name]}");
+						setFieldValue(rep, FldKamoku + i, $"{Cast.String(dvKamoku.CurrentRow[t_shinryoka.FSRK_Code]).PadLeft(2, '0')}　{dvKamoku.CurrentRow[t_shinryoka.FSRK_Name]}");
 					}
 					else
 					{
