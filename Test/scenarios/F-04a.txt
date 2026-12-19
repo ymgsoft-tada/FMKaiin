@@ -10,6 +10,8 @@
 #   会員一覧表（参加医会）: 1 会費 1 行。内科医会の行は、主たる診療科が内科（1）の在籍会員 1・4・6・7 の 4 行
 #   年会費内訳書: 会員ごとに会費の行（t_kaiin_kaihi）を 17 行へ埋める。会費の行がある会員 8 人 → MaxPage 8（SQL: 会費の行がある会員の数）
 #   会費種別一覧表: 会費区分ごとに 14 行で改ページ。区分 1 が 51 件、区分 2 が 1,094 件 → ceil(51/14) + ceil(1094/14) = 4 + 79 = 83
+#     （2026/12/19 から、検索時表示区分が「表示しない」の 443 件は既定で出ない → 区分 2 は 651 件）
+#     ceil(51/14) + ceil(651/14) = 4 + 47 = 51、View.Count 714。区分 2 だけなら 47 ページ・658
 #     会費区分を 1 だけにすると 4 ページ（View.Count 56）、2 だけにすると 79 ページ（View.Count 1,106）
 #   年間会費徴収予定通知書: 会員ごとに会費の行と調整データ（架空データには無い）を 15 行へ埋める。会費の行がある会員 8 人 → MaxPage 8
 # 自信がない点
@@ -84,9 +86,9 @@ click btnRepKaihiList
 wait FormOutKaihiList2
 key F9
 wait FormReportPreview2
-expect-value-sql repInfo.MaxPage SELECT SUM(INT((c + 13) / 14)) FROM (SELECT COUNT(*) AS c FROM t_kaihi WHERE Kaihi_KaihiType IN (1, 2, 3) GROUP BY Kaihi_KaihiType)
-expect-value repInfo.MaxPage 83
-expect-value repInfo.View.Count 1162
+expect-value-sql repInfo.MaxPage SELECT SUM(INT((c + 13) / 14)) FROM (SELECT COUNT(*) AS c FROM t_kaihi WHERE Kaihi_KaihiType IN (1, 2, 3) AND Kaihi_SearchUsed = TRUE GROUP BY Kaihi_KaihiType)
+expect-value repInfo.MaxPage 51
+expect-value repInfo.View.Count 714
 close
 wait FormOutKaihiList2
 set iTypeKaihiFrom index:1
@@ -101,8 +103,8 @@ set iTypeKaihiFrom index:2
 set iTypeKaihiTo index:2
 key F9
 wait FormReportPreview2
-expect-value repInfo.MaxPage 79
-expect-value repInfo.View.Count 1106
+expect-value repInfo.MaxPage 47
+expect-value repInfo.View.Count 658
 close
 wait FormOutKaihiList2
 key F12

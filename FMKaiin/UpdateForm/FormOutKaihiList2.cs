@@ -65,13 +65,15 @@ namespace App
         {
             //¶ 2026/12/03 CC 元の画面（FormOutKaihiList）と同じく、「銀行情報」にチェックがあれば、銀行有の帳票を出す
             //¶ 2026/12/03 CC （銀行有の条件の画面 FormOutKaihiListBank は、元の画面でこの画面へまとめられた）
+            //¶ 2026/12/19 CC 「非表示の会費」にチェックが無ければ、検索時表示区分が「表示しない」の会費は出さない
             if (iFlgBankList.Checked == true)
             {
                 // 会費種別一覧表（銀行有）
                 ReportFlexKaihiListBank rep = new ReportFlexKaihiListBank();
                 rep.CreateView(
                     iTypeKaihiFrom.GetValue(iTypeKaihiFrom.SelectedIndex), iTypeKaihiTo.GetValue(iTypeKaihiTo.SelectedIndex),
-                    iKaihiFrom.SelectedValue, iKaihiTo.SelectedValue);
+                    iKaihiFrom.SelectedValue, iKaihiTo.SelectedValue,
+                    iFlgHidden.Checked);
                 rep.ReportExec();
 
                 rep = null;
@@ -82,7 +84,8 @@ namespace App
                 ReportFlexKaihiList rep = new ReportFlexKaihiList();
                 rep.CreateView(
                     iTypeKaihiFrom.GetValue(iTypeKaihiFrom.SelectedIndex), iTypeKaihiTo.GetValue(iTypeKaihiTo.SelectedIndex),
-                    iKaihiFrom.SelectedValue, iKaihiTo.SelectedValue);
+                    iKaihiFrom.SelectedValue, iKaihiTo.SelectedValue,
+                    iFlgHidden.Checked);
                 rep.ReportExec();
 
                 rep = null;

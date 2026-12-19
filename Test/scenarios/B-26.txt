@@ -1,0 +1,142 @@
+# B-26 会員の入力: 同じ人（同じ会員グループ）の別の会員データと、在籍期間が重なると登録できない（2026/12/19 に追加。FormKaiin2_DlgEntry.validateRow）
+#
+# きっかけ: 再入会で、もとの会員の退会年月日以前の入会年月日でも登録できた。在籍期間の合計は期間を単純に足すので、重なった分が二重に数えられる
+# 検査の内容（追加・訂正・コピー追加・再入会のどれでも通る）
+#   相手は、同じ会員グループ（ID_KaiinGroup）で、会員 ID が違う会員。退会年月日が空の相手は、在籍中なら「終わりなし」として比べる（在籍区分が退会で空なら比べない）
+#   退会年月日の当日は在籍に含めるので、相手の退会年月日と同じ日の入会も重なり
+#   1 入会年月日が、相手の退会年月日以前                 → 入会年月日「前回の退会年月日（…）より後の日付を指定してください。」
+#   2 相手より前に入会していて、相手の入会年月日以降も在籍 → 退会年月日「再入会後の入会年月日（…）より前の日付を指定してください。」
+#   3 在籍中の相手の入会年月日以降に入会                 → 入会年月日「同じ人の在籍中の会員データの入会年月日（…）より前の日付を指定してください。」
+# エラーのときは、画面が閉じず、DB も変わらない
+# 対象は 会員 8（辻堂　修。退会。入会 1982/04/01、退会 2025/03/31、生年月日 1948/12/01、会員グループ 8）。退会者を含めた一覧の行 7
+# 手順
+#   再入会（F8）: 入会 = 2025/03/31（退会と同じ日）→ 1 / 2000/01/01（期間の中）→ 1 / 1980/01/01（もとの入会より前。退会は空）→ 1 / 2025/04/01（翌日）→ 登録できる（会員 9）
+#   会員 8 を訂正: 退会 = 2025/04/01（会員 9 の入会と同じ日）→ 2 / 2025/03/30 → 登録できる
+#   会員 9 を訂正: 入会 = 2025/03/30（会員 8 の退会と同じ日）→ 1 / 2025/03/31 → 登録できる
+#   会員 8 から、もう一度 再入会: 入会 = 2026/01/01（会員 9 が在籍中）→ 3。破棄して閉じる
+#   会員グループが違えば調べない: 追加（F2）で 入会 = 2000/01/01（会員 8 の期間の中）→ 登録できる。会員 1 の訂正も、これまでどおり登録できる
+# 自信がない点
+#   メッセージの中の日付は、基本情報の西暦・和暦の設定に従う（AppSDate.GetDateSlash）。架空データは和暦の設定なので「R07/03/31」の形で出る（1 回目の実行で確かめた）
+#db demo
+login 1 mihon
+wait FormMain2
+click btnKaiin
+wait FormKaiin2
+set chkUnUsed checked:true
+expect-value dvKaiin.Count 8
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 8 AND ID_KaiinGroup = 8 AND Kaiin_DateNyukai = #1982/04/01# AND Kaiin_DateTaikai = #2025/03/31#
+
+# 再入会（行 7 の会員 8 から）
+select-row grid 7
+key F8
+wait FormKaiin2_DlgEntry
+expect-text iName 辻堂　修
+
+# 1 退会と同じ日
+set iNyukaiDate 2025/03/31
+key F11
+expect-tooltip 前回の退会年月日（R07/03/31）より後の日付を指定してください。
+wait FormKaiin2_DlgEntry
+expect-focus iNyukaiDate
+expect-sql 8 SELECT COUNT(*) FROM t_kaiin
+capture error1
+
+# 1 期間の中
+set iNyukaiDate 2000/01/01
+key F11
+expect-tooltip 前回の退会年月日（R07/03/31）より後の日付を指定してください。
+wait FormKaiin2_DlgEntry
+expect-sql 8 SELECT COUNT(*) FROM t_kaiin
+
+# 1 もとの入会より前（退会は空なので、もとの期間をまたぐ）
+set iNyukaiDate 1980/01/01
+key F11
+expect-tooltip 前回の退会年月日（R07/03/31）より後の日付を指定してください。
+wait FormKaiin2_DlgEntry
+expect-focus iNyukaiDate
+expect-sql 8 SELECT COUNT(*) FROM t_kaiin
+
+# 退会の翌日: 登録できる
+set iNyukaiDate 2025/04/01
+key F11
+wait FormKaiin2
+expect-value dvKaiin.Count 9
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 9 AND ID_KaiinGroup = 8 AND Kaiin_DateNyukai = #2025/04/01# AND Kaiin_DateTaikai Is Null
+
+# 2 もとの会員 8 を訂正して、退会年月日を、再入会後の入会年月日と同じ日にする
+select-row grid 7
+key F3
+wait FormKaiin2_DlgEntry
+expect-text iName 辻堂　修
+key F7
+set iTaikaiDate 2025/04/01
+key F11
+expect-tooltip 再入会後の入会年月日（R07/04/01）より前の日付を指定してください。
+wait FormKaiin2_DlgEntry
+expect-focus iTaikaiDate
+expect-sql 2025/03/31 SELECT Kaiin_DateTaikai FROM t_kaiin WHERE ID_Kaiin = 8
+capture error2
+
+# 前の日なら登録できる
+set iTaikaiDate 2025/03/30
+key F11
+wait FormKaiin2
+expect-sql 2025/03/30 SELECT Kaiin_DateTaikai FROM t_kaiin WHERE ID_Kaiin = 8
+
+# 1 再入会後の会員 9（行 8）を訂正して、入会年月日を、もとの退会年月日と同じ日にする
+select-row grid 8
+key F3
+wait FormKaiin2_DlgEntry
+expect-text iName 辻堂　修
+set iNyukaiDate 2025/03/30
+key F11
+expect-tooltip 前回の退会年月日（R07/03/30）より後の日付を指定してください。
+wait FormKaiin2_DlgEntry
+expect-focus iNyukaiDate
+expect-sql 2025/04/01 SELECT Kaiin_DateNyukai FROM t_kaiin WHERE ID_Kaiin = 9
+
+# 翌日なら登録できる
+set iNyukaiDate 2025/03/31
+key F11
+wait FormKaiin2
+expect-sql 2025/03/31 SELECT Kaiin_DateNyukai FROM t_kaiin WHERE ID_Kaiin = 9
+
+# 3 会員 8 から、もう一度 再入会（会員 9 が在籍中）
+select-row grid 7
+key F8
+wait FormKaiin2_DlgEntry
+expect-text iName 辻堂　修
+set iNyukaiDate 2026/01/01
+key F11
+expect-tooltip 同じ人の在籍中の会員データの入会年月日（R07/03/31）より前の日付を指定してください。
+wait FormKaiin2_DlgEntry
+expect-focus iNyukaiDate
+expect-sql 9 SELECT COUNT(*) FROM t_kaiin
+capture error3
+key F12
+msgbox Yes 破棄
+wait FormKaiin2
+expect-sql 9 SELECT COUNT(*) FROM t_kaiin
+
+# 会員グループが違えば調べない: 追加で、会員 8 の期間の中の入会年月日
+key F2
+wait FormKaiin2_DlgEntry
+set iName 検証　別人
+set iNameFurigana ｹﾝｼｮｳ ﾍﾞﾂｼﾞﾝ
+set iNyukaiDate 2000/01/01
+key F11
+wait FormKaiin2
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 10 AND Kaiin_DateNyukai = #2000/01/01# AND ID_KaiinGroup <> 8
+
+# 再入会していない会員 1（行 0）の訂正は、これまでどおり登録できる
+select-row grid 0
+key F3
+wait FormKaiin2_DlgEntry
+expect-text iName 見本　太郎
+set iNyukaiDate 1998/04/02
+key F11
+wait FormKaiin2
+expect-sql 1998/04/02 SELECT Kaiin_DateNyukai FROM t_kaiin WHERE ID_Kaiin = 1
+
+key F12
+wait FormMain2

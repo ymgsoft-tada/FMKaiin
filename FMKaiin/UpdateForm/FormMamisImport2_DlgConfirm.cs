@@ -197,7 +197,7 @@ namespace App
         }
 
         /// <summary>
-        /// 状況ごとの文字色（変更なしは灰色、取込できないものは赤。ほかは、グリッドの文字の色のまま）
+        /// 状況ごとの文字色（変更なしは灰色、取込できないものと氏名が変わるものは赤。ほかは、グリッドの文字の色のまま）
         /// </summary>
         void rowStyleHead(int row, SDataGridStyle style)
         {
@@ -207,6 +207,8 @@ namespace App
             {
                 case AppMamisImport.eStatus.Same: style.ForeColor = Color.Gray; break;
                 case AppMamisImport.eStatus.NotFound:
+                case AppMamisImport.eStatus.Taikai: //¶ 2026/12/19 CC 追加（対象外（退会）。取込できないので、同じ赤にする）
+                case AppMamisImport.eStatus.OkNameChange: //¶ 2026/12/19 CC 追加（氏名が変わる。取り込めるが、実行の前に必ず目に留まるように赤にする）
                 case AppMamisImport.eStatus.Mismatch: style.ForeColor = Color.Red; break;
             }
         }

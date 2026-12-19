@@ -106,6 +106,8 @@ namespace App
                     frm.SelectedYM = ym;
                     frm.Table = abf.Logs.GetTable();
                     frm.TitleText = "FBデータ作成結果";
+                    //¶ 2026/12/19 CC ログ出力のファイル名は、これまでと同じ（処理月度つき）
+                    frm.LogFileName = $"FBログ_{AppSDate.GetYearMonth(ym)}分";
                     frm.ShowDialog();
                     break;
             }

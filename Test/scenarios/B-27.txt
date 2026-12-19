@@ -1,0 +1,63 @@
+# B-27 結果の画面の「ログ出力」で、はじめに入るファイル名は、処理ごとの名前になる（会員データの CSV 出力は「CSV出力結果」）
+#
+# 期待値の根拠
+#   FormLogView2.InitialLogFileName: LogFileName の指定があればそれ、無ければ画面の見出し（TitleText）。btnLog_Click が、これを保存ダイアログの FileName に入れる
+#   会員データ ＞ CSV出力（FormKaiin2.exportCsv）: 見出しは「CSV出力結果」。LogFileName は指定しない → 「CSV出力結果」
+#     （2026/12/19 までは、どの処理でも「FBログ_{今日の年月}分」だった）
+#   FB データ作成（FormCreateBankFile2）: LogFileName に「FBログ_{処理月度}分」を指定する → これまでと同じ名前
+#     架空データは和暦の表示なので、2026 年 12 月度は「FBログ_令和08年12月分」
+#   ログ出力そのもの（保存と、保存後のメッセージ）も、これまでどおり動く
+# 確かめられないこと
+#   保存ダイアログに実際に表示されるファイル名は、UI ドライバーから読めない（filedialog 命令が上書きする）。InitialLogFileName の値で確かめる
+#db demo
+login 1 mihon
+wait FormMain2
+
+# ---- 会員データ ＞ CSV出力 ----
+click navKaiin
+click btnKaiin
+wait FormKaiin2
+key F10
+filedialog out\kaiin.csv
+wait FormLogView2
+expect-value TitleText CSV出力結果
+expect-value InitialLogFileName CSV出力結果
+click btnLog
+filedialog out\kaiin-log.csv
+msgbox OK
+wait FormLogView2
+click btnClose
+wait FormKaiin2
+key F12
+wait FormMain2
+
+# ---- FB データ作成（引落データを作ってから）----
+click navHikiotoshi
+click btnHikiotoshi
+wait FormHikiotoshi2
+set iDateYM 2026/12/01
+wait FormHikiotoshi2
+key F5
+msgbox Yes 引落データを作成します
+msgbox OK 引落データを作成しました
+wait FormHikiotoshi2
+key F12
+wait FormMain2
+click navHikiotoshi
+click btnCreateBankFile
+wait FormCreateBankFile2
+set iDateYM 2026/12/01
+set iDate 2026/12/25
+key F11
+filedialog out\fb.TXT
+wait FormLogView2
+expect-value TitleText FBデータ作成結果
+expect-value InitialLogFileName FBログ_令和08年12月分
+click btnLog
+filedialog out\fb-log.csv
+msgbox OK
+wait FormLogView2
+click btnClose
+wait FormCreateBankFile2
+key F12
+wait FormMain2

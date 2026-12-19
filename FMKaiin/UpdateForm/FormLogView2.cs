@@ -55,6 +55,12 @@ namespace App
         /// </summary>
         public DateTime SelectedYM { get; set; }
 
+        //¶ 2026/12/19 CC どの処理の結果でも「FBログ_{年月}分」になっていたので、呼び出し側で指定できるようにした
+        /// <summary>
+        /// ログ出力で、はじめに入れておくファイル名（拡張子なし）。指定が無ければ、タイトルラベルの文字を使う
+        /// </summary>
+        public string LogFileName { get; set; }
+
         DBView dv;
 
         /// <summary>
@@ -118,6 +124,30 @@ namespace App
             }
         }
 
+        /// <summary>
+        /// ログ出力で、はじめに入れておくファイル名（拡張子なし。LogFileName が無ければタイトルラベル）
+        /// </summary>
+        string InitialLogFileName
+        {
+            get
+            {
+                //¶ 2026/12/19 CC 指定が無ければ、画面の見出し（「CSV出力結果」など）をファイル名にする
+                string name = LogFileName;
+                if (string.IsNullOrEmpty(name) == true)
+                {
+                    name = TitleText;
+                }
+
+                // ファイル名に使えない文字は、置き換える
+                foreach (char c in System.IO.Path.GetInvalidFileNameChars())
+                {
+                    name = name.Replace(c, '_');
+                }
+
+                return name;
+            }
+        }
+
         private void btnLog_Click(object sender, EventArgs e)
         {
             SaveFileDialog fd = new SaveFileDialog();
@@ -125,7 +155,7 @@ namespace App
             // はじめに表示されるフォルダ
             string inipath = Environment.GetFolderPath(Environment.SpecialFolder.Desktop);
             fd.InitialDirectory = inipath;
-            fd.FileName = $"FBログ_{AppSDate.GetYearMonth(SelectedYM)}分";
+            fd.FileName = InitialLogFileName;
 
             // [ファイルの種類]に表示される選択肢を指定する
             fd.Filter = string.Format("csvファイル|*.csv");

@@ -54,6 +54,10 @@ namespace App
 			NotFound,
 			/// <summary>不一致</summary>
 			Mismatch,
+			/// <summary>対象外（一致する会員が、退会した会員しかいない）</summary>
+			Taikai, //¶ 2026/12/19 CC 追加
+			/// <summary>取込可（医籍登録番号と生年月日が一致し、氏名が変わる）</summary>
+			OkNameChange, //¶ 2026/12/19 CC 追加
 		}
 
 		/// <summary>
@@ -110,7 +114,7 @@ namespace App
 			/// <summary>取込対象：true</summary>
 			public bool IsTarget
 			{
-				get { return Status == eStatus.Ok || Status == eStatus.OkByName; }
+				get { return Status == eStatus.Ok || Status == eStatus.OkByName || Status == eStatus.OkNameChange; }
 			}
 
 			/// <summary>状況の表示名</summary>
@@ -125,6 +129,8 @@ namespace App
 						case eStatus.Same:		return "変更なし";
 						case eStatus.NotFound:	return "会員なし";
 						case eStatus.Mismatch:	return "不一致";
+						case eStatus.Taikai:	return "対象外（退会）"; //¶ 2026/12/19 CC 追加
+						case eStatus.OkNameChange:	return "取込可（氏名変更）"; //¶ 2026/12/19 CC 追加
 					}
 					return "";
 				}
@@ -292,6 +298,9 @@ namespace App
 		const string KEY_Gakkai = "Gakkai";
 		const string KEY_Taikai = "Taikai";
 
+		/// <summary>項目を空欄にするときの、変更後の表示（確認画面と取込履歴）</summary>
+		const string AfterBlank = "（空欄）"; //¶ 2026/12/19 CC 追加
+
 		/// <summary>
 		/// 取込設定で選択する項目の一覧。
 		/// 片方だけ更新すると食い違う項目は1つにまとめています（ユーザー了承）。
@@ -301,7 +310,8 @@ namespace App
 			new ItemGroup() { Key = "Name",			Category = CATEGORY_Kihon, Name = "氏名・フリガナ",				Items = new string[] { "氏名", "フリガナ" } },
 			new ItemGroup() { Key = "NameOld",		Category = CATEGORY_Kihon, Name = "旧氏名・フリガナ",			Items = new string[] { "旧氏名", "旧氏名フリガナ" } },
 			new ItemGroup() { Key = "Sex",			Category = CATEGORY_Kihon, Name = "性別",						Items = new string[] { "性別" } },
-			new ItemGroup() { Key = "Birth",		Category = CATEGORY_Kihon, Name = "生年月日",					Items = new string[] { "生年月日" } },
+			//¶ 2026/12/19 CC 生年月日は照合に使うので、違えば「不一致」になり、入るのは登録が空のときだけ。選ぶ意味が無いので、常に取り込む
+			new ItemGroup() { Key = "Birth",		Category = CATEGORY_Kihon, Name = "生年月日",					Items = new string[] { "生年月日" }, Fixed = true },
 			new ItemGroup() { Key = "Addr",			Category = CATEGORY_Kihon, Name = "郵便番号・住所",				Items = new string[] { "郵便番号", "住所", "住所（建物名）" } },
 			new ItemGroup() { Key = "Tel",			Category = CATEGORY_Kihon, Name = "電話番号",					Items = new string[] { "電話番号" } },
 			new ItemGroup() { Key = "Mobile",		Category = CATEGORY_Kihon, Name = "携帯電話番号",				Items = new string[] { "携帯電話番号" } },
@@ -747,10 +757,15 @@ namespace App
 			int sex = getSex(get(src, COL_Sex));
 			DateTime? birth = parseDate(get(src, COL_Birth));
 
+			//¶ 2026/12/19 CC 退会した会員は、取込先にしない（退会前の会員データが、再入会後の氏名や住所で書き換わるのを防ぐ）。
+			//¶ 2026/12/19 CC 一致したのに退会のため外した会員は、ここに覚えておき、ほかに取込先が無ければ「対象外（退会）」として理由を出す
+			List<DataRow> taikais = new List<DataRow>();
+
 			// 1. 医籍登録番号
-			if (iseki > 0 && dicIseki.ContainsKey(iseki) == true)
+			List<DataRow> isekiRows = (iseki > 0 && dicIseki.ContainsKey(iseki) == true) ? exceptTaikai(dicIseki[iseki], taikais) : new List<DataRow>();
+			if (isekiRows.Count > 0)
 			{
-				DataRow row = chooseRow(dicIseki[iseki]);
+				DataRow row = chooseRow(isekiRows);
 				if (row == null)
 				{
 					p.Status = eStatus.Mismatch;
@@ -759,15 +774,35 @@ namespace App
 				}
 
 				//¶ 2026/11/21 CC 番号が一致しても、氏名か生年月日が食い違う場合は取り込まない
+				//¶ 2026/12/19 CC 氏名だけが違う場合は、生年月日が両方に入っていて一致すれば、同じ人の氏名の変更（結婚など）として取り込む。
+				//¶ 2026/12/19 CC 生年月日で確かめられない（どちらかが空・違う）ときは、これまでどおり取り込まない（番号の入力誤りで、別人の氏名になるのを防ぐ）
+				DateTime? cbirth = getDate(row[t_kaiin.FKaiin_DateBirth]);
+				bool sameBirth = (cbirth != null && birth != null && cbirth.Value == birth.Value);
+
 				string cname = removeSpace(Cast.String(row[t_kaiin.FKaiin_Name]));
 				if (cname != name)
 				{
-					p.Status = eStatus.Mismatch;
-					p.Notes.Add($"氏名が一致しません（登録 {Cast.String(row[t_kaiin.FKaiin_Name])} ／ MAMIS {get(src, COL_Sei)}　{get(src, COL_Mei)}）");
-					return null;
+					if (sameBirth == false)
+					{
+						p.Status = eStatus.Mismatch;
+						p.Notes.Add($"氏名が一致しません（登録 {Cast.String(row[t_kaiin.FKaiin_Name])} ／ MAMIS {get(src, COL_Sei)}　{get(src, COL_Mei)}）");
+						return null;
+					}
+
+					if (isOn(getItemKey("氏名")) == true)
+					{
+						p.Status = eStatus.OkNameChange;
+						p.Notes.Add($"氏名が変わります（登録 {Cast.String(row[t_kaiin.FKaiin_Name])} → MAMIS {get(src, COL_Sei)}　{get(src, COL_Mei)}）");
+					}
+					else
+					{
+						// 取込設定で氏名を外しているときは、氏名は変えずに、ほかの項目だけ取り込む
+						p.Status = eStatus.Ok;
+						p.Notes.Add($"氏名が違います（登録 {Cast.String(row[t_kaiin.FKaiin_Name])} ／ MAMIS {get(src, COL_Sei)}　{get(src, COL_Mei)}）。取込設定で「氏名・フリガナ」を外しているため、氏名は変えません");
+					}
+					return row;
 				}
 
-				DateTime? cbirth = getDate(row[t_kaiin.FKaiin_DateBirth]);
 				if (cbirth != null && birth != null && cbirth.Value != birth.Value)
 				{
 					p.Status = eStatus.Mismatch;
@@ -784,25 +819,41 @@ namespace App
 			if (key != null && dicName.ContainsKey(key) == true)
 			{
 				//¶ 2026/11/21 CC 別の医籍登録番号が登録されている会員は、別人の可能性があるため対象外（ユーザー了承）
-				List<DataRow> cands = dicName[key].Where(x => Cast.Int(x[t_kaiin.FKaiin_IsekiTorokuNo]) == 0).ToList();
+				//¶ 2026/12/19 CC 退会した会員は、先に外す。外した会員は、医籍登録番号が未登録のものだけを覚える（別の番号の会員は、別人の可能性がある）
+				List<DataRow> nameRows = dicName[key].Where(x => Cast.Int(x[t_kaiin.FKaiin_IsekiTorokuNo]) == 0).ToList();
+				List<DataRow> cands = exceptTaikai(nameRows, taikais);
 
-				if (cands.Count == 0)
+				if (cands.Count > 0)
+				{
+					DataRow row = chooseRow(cands);
+					if (row == null)
+					{
+						p.Status = eStatus.Mismatch;
+						p.Notes.Add("氏名・性別・生年月日が一致する会員が複数登録されているため、対象を決められません");
+						return null;
+					}
+
+					p.Status = eStatus.OkByName;
+					return row;
+				}
+
+				//¶ 2026/12/19 CC 一致するのが退会した会員だけのときは、下で「対象外（退会）」にする
+				if (taikais.Count == 0)
 				{
 					p.Status = eStatus.Mismatch;
 					p.Notes.Add("氏名・性別・生年月日が一致する会員はいますが、登録されている医籍登録番号が異なります");
 					return null;
 				}
+			}
 
-				DataRow row = chooseRow(cands);
-				if (row == null)
-				{
-					p.Status = eStatus.Mismatch;
-					p.Notes.Add("氏名・性別・生年月日が一致する会員が複数登録されているため、対象を決められません");
-					return null;
-				}
+			//¶ 2026/12/19 CC 一致する会員が、退会した会員しかいない
+			if (taikais.Count > 0)
+			{
+				string codes = string.Join("、", taikais.Select(x => Cast.Int(x[t_kaiin.FCD_Kaiin]).ToString().PadLeft(6, '0')));
 
-				p.Status = eStatus.OkByName;
-				return row;
+				p.Status = eStatus.Taikai;
+				p.Notes.Add($"退会した会員（会員コード {codes}）のため取り込みません。再入会の場合は、会員データで再入会を登録してから取り込んでください");
+				return null;
 			}
 
 			p.Status = eStatus.NotFound;
@@ -811,14 +862,40 @@ namespace App
 		}
 
 		/// <summary>
-		/// 候補から対象の会員を1人選びます。退会していない会員を優先し、絞れなければnullを返します（ユーザー了承）。
+		/// 候補から、退会した会員を除きます。
+		/// </summary>
+		/// <param name="rows">候補</param>
+		/// <param name="taikais">除いた会員を足す先（同じ会員は重ねて足さない）</param>
+		/// <returns>退会していない会員</returns>
+		List<DataRow> exceptTaikai(List<DataRow> rows, List<DataRow> taikais)
+		{
+			//¶ 2026/12/19 CC 追加。在籍中かどうかは、在籍区分で判定する（退会以外が在籍中。2026/12/07 に確定）
+			List<DataRow> zaiseki = new List<DataRow>();
+
+			foreach (DataRow row in rows)
+			{
+				if (Cast.Int(row[t_kaiin.FKaiin_TypeZaiseki]) != (int)eTypeZaiseki.Taikai)
+				{
+					zaiseki.Add(row);
+				}
+				else
+				if (taikais.Contains(row) == false)
+				{
+					taikais.Add(row);
+				}
+			}
+
+			return zaiseki;
+		}
+
+		/// <summary>
+		/// 候補から対象の会員を1人選びます。絞れなければnullを返します（ユーザー了承）。
+		/// 候補は、退会した会員を除いたもの（exceptTaikai の結果）を渡します。
 		/// </summary>
 		DataRow chooseRow(List<DataRow> rows)
 		{
-			List<DataRow> zaiseki = rows.Where(x => Cast.Int(x[t_kaiin.FKaiin_TypeZaiseki]) != (int)eTypeZaiseki.Taikai).ToList();
-			List<DataRow> cands = (zaiseki.Count > 0) ? zaiseki : rows;
-
-			return (cands.Count == 1) ? cands[0] : null;
+			//¶ 2026/12/19 CC 以前は、退会していない会員を優先し、いなければ退会した会員からも選んでいた。退会した会員は取込先にしないことにしたので、呼び出し側で先に除く
+			return (rows.Count == 1) ? rows[0] : null;
 		}
 
 		/// <summary>
@@ -842,8 +919,20 @@ namespace App
 
 			addDate(p, row, t_kaiin.FKaiin_DateBirth, "生年月日", parseDate(get(src, COL_Birth)), false);
 			addText(p, row, t_kaiin.FKaiin_Post, "郵便番号", get(src, COL_Post));
-			addText(p, row, t_kaiin.FKaiin_Addr1, "住所", get(src, COL_Pref) + get(src, COL_Addr));
-			addText(p, row, t_kaiin.FKaiin_Addr2, "住所（建物名）", get(src, COL_AddrBuild));
+			string addr1 = get(src, COL_Pref) + get(src, COL_Addr);
+			string addr2 = get(src, COL_AddrBuild);
+			addText(p, row, t_kaiin.FKaiin_Addr1, "住所", addr1);
+			addText(p, row, t_kaiin.FKaiin_Addr2, "住所（建物名）", addr2);
+
+			//¶ 2026/12/19 CC 住所（上段）が変わるのに、MAMIS の建物名が空のときは、住所（建物名）を空欄にする（転居で、前の住所の建物名が残るのを防ぐ）。
+			//¶ 2026/12/19 CC 「MAMIS 側が空欄の項目は、登録済みの値を残す」の例外は、この項目だけ（ユーザー了承）。
+			//¶ 2026/12/19 CC 住所（上段）が変わらない行と、住所の列が空の行では消さない（本人が MAMIS に建物名を入れていないだけの会員の建物名を、消さないため）
+			string curAddr1 = Cast.String(row[t_kaiin.FKaiin_Addr1]).Trim();
+			string curAddr2 = Cast.String(row[t_kaiin.FKaiin_Addr2]).Trim();
+			if (addr1 != "" && addr1 != curAddr1 && addr2 == "" && curAddr2 != "")
+			{
+				addItem(p, new Item() { Name = "住所（建物名）", Field = t_kaiin.FKaiin_Addr2, Value = DBNull.Value, Before = curAddr2, After = AfterBlank });
+			}
 			addText(p, row, t_kaiin.FKaiin_Tel1, "電話番号", getTel(get(src, COL_Tel)));
 			addText(p, row, t_kaiin.FKaiin_Tel2, "携帯電話番号", getTel(get(src, COL_Mobile)));
 			addText(p, row, t_kaiin.FKaiin_Fax, "FAX", getTel(get(src, COL_Fax)));

@@ -1,0 +1,84 @@
+# F-17 会費種別一覧表は、検索時表示区分が「表示しない」の会費を、「非表示の会費 出力する」にチェックがあるときだけ出す
+#
+# 期待値の根拠
+#   ReportFlexKaihiList / ReportFlexKaihiListBank の CreateView: includeHidden == false なら Kaihi_SearchUsed = TRUE の会費だけを読む
+#   FormOutKaihiList2.preview: iFlgHidden.Checked を includeHidden に渡す。チェックの初期値は、なし
+#   架空データの会費マスター: 区分 1 が 51 件（すべて表示）、区分 2 が 1,094 件（表示 651 件、表示しない 443 件）
+#   区分ごとに 14 行で改ページ
+#     チェックなし: ceil(51/14) + ceil(651/14)  = 4 + 47 = 51 ページ、View.Count 714
+#     チェックあり: ceil(51/14) + ceil(1094/14) = 4 + 79 = 83 ページ、View.Count 1,162
+#     区分 2 だけ : チェックなし 47 ページ / チェックあり 79 ページ（範囲指定と併せて効く）
+#   0 件のときは F-17b
+#db demo
+expect-sql 443 SELECT COUNT(*) FROM t_kaihi WHERE Kaihi_SearchUsed = FALSE
+expect-sql 0 SELECT COUNT(*) FROM t_kaihi WHERE Kaihi_SearchUsed = FALSE AND Kaihi_KaihiType <> 2
+login 1 mihon
+wait FormMain2
+click navKaiin
+click btnRepKaihiList
+wait FormOutKaihiList2
+
+# 初期値は、チェックなし
+expect-value iFlgHidden.Checked false
+
+# ---- 銀行情報なし ----
+# チェックなし: 「表示しない」は出ない
+set iFlgBankList checked:false
+key F9
+wait FormReportPreview2
+expect-value repInfo.Reportname 06_KaihiList
+expect-value-sql repInfo.MaxPage SELECT SUM(INT((c + 13) / 14)) FROM (SELECT COUNT(*) AS c FROM t_kaihi WHERE Kaihi_KaihiType IN (1, 2, 3) AND Kaihi_SearchUsed = TRUE GROUP BY Kaihi_KaihiType)
+expect-value repInfo.MaxPage 51
+expect-value repInfo.View.Count 714
+close
+wait FormOutKaihiList2
+
+# チェックあり: 全件
+set iFlgHidden checked:true
+key F9
+wait FormReportPreview2
+expect-value repInfo.Reportname 06_KaihiList
+expect-value-sql repInfo.MaxPage SELECT SUM(INT((c + 13) / 14)) FROM (SELECT COUNT(*) AS c FROM t_kaihi WHERE Kaihi_KaihiType IN (1, 2, 3) GROUP BY Kaihi_KaihiType)
+expect-value repInfo.MaxPage 83
+expect-value repInfo.View.Count 1162
+sleep 2000
+capture f17-hidden
+close
+wait FormOutKaihiList2
+
+# ---- 銀行情報あり ----
+set iFlgBankList checked:true
+key F9
+wait FormReportPreview2
+expect-value repInfo.Reportname 07_KaihiListBank
+expect-value repInfo.MaxPage 83
+close
+wait FormOutKaihiList2
+set iFlgHidden checked:false
+key F9
+wait FormReportPreview2
+expect-value repInfo.Reportname 07_KaihiListBank
+expect-value repInfo.MaxPage 51
+close
+wait FormOutKaihiList2
+
+# ---- 会費区分の範囲指定と併せて（区分 2 だけ）----
+set iFlgBankList checked:false
+set iTypeKaihiFrom index:2
+set iTypeKaihiTo index:2
+key F9
+wait FormReportPreview2
+expect-value repInfo.MaxPage 47
+expect-value repInfo.View.Count 658
+close
+wait FormOutKaihiList2
+set iFlgHidden checked:true
+key F9
+wait FormReportPreview2
+expect-value repInfo.MaxPage 79
+expect-value repInfo.View.Count 1106
+close
+wait FormOutKaihiList2
+
+key F12
+wait FormMain2

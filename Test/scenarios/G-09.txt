@@ -1,0 +1,72 @@
+# G-09 各種医会等申請書（変更）: 医会会費マスタで月額を変えた後、会員データを開かなくても、組グループ会費の月額が変更後の金額で出る（2026/12/19 に修正。AppGlobal.InitKaihi）
+#
+# きっかけ: マスタで月額を変えて登録した後、会員データを開かずに「変更」を出力すると、組グループ会費の行が変更前の月額のままだった
+#   会員（Kaiin.Kaihis）は、作られた時点の会費マスターの行を持つ。マスタ画面の登録は会費マスターだけを作り直し、会員を作り直していなかった
+#   修正: AppGlobal.InitKaihi() の最後で、会員情報も作り直す（InitKaiin）
+# 手順
+#   会員 1（10001 見本　太郎）に、第3グループ会（ID_Kaihi 1048、50300、会費属性 23、1 月の月額 4,000）を足す（login の前）
+#   申請書「変更」を出力（before.xls）→ 組グループ会費の行は 4,000
+#   医会会費マスタで 50300 を訂正して、1 月の月額を 4,444 にして登録。会員データの画面は開かない
+#   申請書「変更」を出力（after.xls）→ 組グループ会費の行は 4,444
+# ファイルの中身は G-09.check.py が確かめる（「変更」の組グループ会費の行は 46。B = 名称、C = 1 月の月額、D = ○）
+# 期待値の根拠
+#   ID_Kaihi 1048 = 50300 第3グループ会（会費区分 2、属性 23、月額 4,000）は、system\Data.mdb を読んで確かめた
+#   AppExcelKaihiShinsei.writeIkai: 変更の書式は、入会中のグループ会費の名称と 1 月の月額を出して○
+# 修正を一時的に外した exe では、after の月額が「期待 4444 / 実際 4000」で失敗する（2026/12/19 に確かめた。このシナリオは元の不具合を検出できる）
+# 確かめていないこと
+#   同じ原因で古い値になっていた、年間徴収・市民病院会費・会費内訳（年）・会費予定（年）
+#db demo
+sql INSERT INTO t_kaiin_kaihi (ID_Kaiin, ID_Kaihi, KaihiShiharai, KaihiTypeIkai, LastUpdate) SELECT 1, ID_Kaihi, 1, 4, Now() FROM t_kaihi WHERE ID_Kaihi = 1048
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin_kaihi AS k INNER JOIN t_kaihi AS h ON k.ID_Kaihi = h.ID_Kaihi WHERE k.ID_Kaiin = 1 AND h.CD_Kaihi = 50300 AND h.Kaihi_Zokusei = 23 AND h.Kaihi_GetsugakuCost1 = 4000
+login 1 mihon
+wait FormMain2
+
+# 変更前の出力
+click navKaiin
+click btnXlsKaihiShinsei
+wait FormOutExcelKaihiShinsei2
+set iKaiinFrom index:0
+expect-value iKaiinFrom.SelectedValue 1
+set rdoHenko checked:true
+expect-value rdoHenko.Checked true
+key F11
+filedialog out\before.xls
+msgbox OK Excelの出力が完了しました
+wait FormOutExcelKaihiShinsei2
+expect-file out\before.xls exists
+key F12
+wait FormMain2
+
+# 医会会費マスタで、1 月の月額を変えて登録する
+click navMaster
+click btnMasterIkaiKaihi
+wait FormMasterKaihi2
+set iCodeKaihi 50300
+expect-value dvKaihi.Count 1
+select-row grid 0
+key F3
+wait FormMasterKaihi2_DlgEntry
+expect-text iName 第3グループ会
+expect-value iCost1.Value 4000
+set iCost1 4444
+key F11
+wait FormMasterKaihi2
+expect-sql 4444 SELECT Kaihi_GetsugakuCost1 FROM t_kaihi WHERE CD_Kaihi = 50300
+key F12
+wait FormMain2
+
+# 会員データを開かずに、変更後の出力
+click navKaiin
+click btnXlsKaihiShinsei
+wait FormOutExcelKaihiShinsei2
+set iKaiinFrom index:0
+expect-value iKaiinFrom.SelectedValue 1
+set rdoHenko checked:true
+expect-value rdoHenko.Checked true
+key F11
+filedialog out\after.xls
+msgbox OK Excelの出力が完了しました
+wait FormOutExcelKaihiShinsei2
+expect-file out\after.xls exists
+key F12
+wait FormMain2

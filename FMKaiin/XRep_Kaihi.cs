@@ -319,6 +319,21 @@ namespace App
 		/// フィールド[FldBankNo3]。
 		/// </summary>
 		public const string FFldBankNo3 = "FldBankNo3";
+
+		/// <summary>
+		/// フィールド[FldBanklbl4]。
+		/// </summary>
+		public const string FFldBanklbl4 = "FldBanklbl4";
+
+		/// <summary>
+		/// フィールド[FldBankName4]。
+		/// </summary>
+		public const string FFldBankName4 = "FldBankName4";
+
+		/// <summary>
+		/// フィールド[FldBanklblTxt]。
+		/// </summary>
+		public const string FFldBanklblTxt = "FldBanklblTxt";
 	}
 
 	/// <summary>
@@ -1401,6 +1416,21 @@ namespace App
 		/// フィールド[FldCostColTotal12]。
 		/// </summary>
 		public const string FFldCostColTotal12 = "FldCostColTotal12";
+
+		/// <summary>
+		/// フィールド[FldBanklbl4]。
+		/// </summary>
+		public const string FFldBanklbl4 = "FldBanklbl4";
+
+		/// <summary>
+		/// フィールド[FldBankName4]。
+		/// </summary>
+		public const string FFldBankName4 = "FldBankName4";
+
+		/// <summary>
+		/// フィールド[FldBanklblTxt]。
+		/// </summary>
+		public const string FFldBanklblTxt = "FldBanklblTxt";
 	}
 
 	/// <summary>
@@ -1722,6 +1752,21 @@ namespace App
 		/// フィールド[FldBankNo3]。
 		/// </summary>
 		public const string FFldBankNo3 = "FldBankNo3";
+
+		/// <summary>
+		/// フィールド[FldBanklbl4]。
+		/// </summary>
+		public const string FFldBanklbl4 = "FldBanklbl4";
+
+		/// <summary>
+		/// フィールド[FldBankName4]。
+		/// </summary>
+		public const string FFldBankName4 = "FldBankName4";
+
+		/// <summary>
+		/// フィールド[FldBanklblTxt]。
+		/// </summary>
+		public const string FFldBanklblTxt = "FldBanklblTxt";
 	}
 
 	/// <summary>

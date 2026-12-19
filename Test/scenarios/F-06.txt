@@ -6,6 +6,7 @@
 #     銀行情報なし: 06_KaihiList（ReportProp.CRep06_KaihiList）/ 銀行情報あり: 07_KaihiListBank（ReportProp.CRep07_KaihiListBank）。ファイルは、どちらも Kaihi.flxr
 #   行の組み立ては同じなので、ページ数は同じ（83 ページ = 医師会会費 51 件 4 ページ + 医会等会費 1,094 件 79 ページ。1 ページ 14 行）
 #   銀行情報ありの列（銀行名・支店名・口座）は、F-05 の目視で見る。ここは capture を出すだけ
+#   2026/12/19 から、検索時表示区分が「表示しない」の 443 件は既定で出ない → 51 ページ = 4 + 47（区分 2 は 651 件）。出す場合は F-17
 #   切り替えを何度か繰り返しても、そのたびに正しい帳票が出る（ありなし ありなし）
 # 自信がない点
 #   Reportname が repInfo の公開プロパティとして、パス repInfo.Reportname で読めること
@@ -22,7 +23,7 @@ set iFlgBankList checked:false
 key F9
 wait FormReportPreview2
 expect-value repInfo.Reportname 06_KaihiList
-expect-value repInfo.MaxPage 83
+expect-value repInfo.MaxPage 51
 sleep 2000
 capture f06-nobank
 close
@@ -33,7 +34,7 @@ set iFlgBankList checked:true
 key F9
 wait FormReportPreview2
 expect-value repInfo.Reportname 07_KaihiListBank
-expect-value repInfo.MaxPage 83
+expect-value repInfo.MaxPage 51
 sleep 2000
 capture f06-bank
 close

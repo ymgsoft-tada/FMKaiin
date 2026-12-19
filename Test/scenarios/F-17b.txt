@@ -1,0 +1,31 @@
+# F-17b 会費種別一覧表: 「表示しない」の会費しか該当しないとき、チェックなしでは 0 件のメッセージ、チェックありでは出る
+#
+# 期待値の根拠
+#   ReportFlexKaihiList.CreateView: includeHidden == false なら Kaihi_SearchUsed = TRUE の会費だけを読む。0 件ならビューが空で、
+#   ReportExec がメッセージ（出力するデータがありません）を出してプレビューへ進まない（0 件のときの動きは、これまでと同じ）
+#   区分 1（51 件）をすべて「表示しない」にしてから、区分 1 だけを指定する
+#     チェックなし: 出すものが無い → メッセージ
+#     チェックあり: ceil(51/14) = 4 ページ
+#   sql は、ログインの前にしか使えない（途中で使うと、ログイン画面を待って失敗する）ので、F-17 と分けた
+#db demo
+sql UPDATE t_kaihi SET Kaihi_SearchUsed = FALSE WHERE Kaihi_KaihiType = 1
+expect-sql 0 SELECT COUNT(*) FROM t_kaihi WHERE Kaihi_SearchUsed = TRUE AND Kaihi_KaihiType = 1
+login 1 mihon
+wait FormMain2
+click navKaiin
+click btnRepKaihiList
+wait FormOutKaihiList2
+set iTypeKaihiFrom index:1
+set iTypeKaihiTo index:1
+key F9
+msgbox OK
+wait FormOutKaihiList2
+set iFlgHidden checked:true
+key F9
+wait FormReportPreview2
+expect-value repInfo.MaxPage 4
+expect-value repInfo.View.Count 56
+close
+wait FormOutKaihiList2
+key F12
+wait FormMain2
