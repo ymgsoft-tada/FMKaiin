@@ -1668,7 +1668,7 @@
         <Left>1700</Left>
         <Top>1190</Top>
         <Width>0</Width>
-        <Height>330</Height>
+        <Height>660</Height>
         <Shape type="LineShape" />
         <Line>
           <Width>10</Width>
@@ -1679,7 +1679,7 @@
         <Section>Detail</Section>
         <Left>0</Left>
         <Top>1520</Top>
-        <Width>1500</Width>
+        <Width>1700</Width>
         <Height>330</Height>
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
@@ -1696,9 +1696,9 @@
       <TextField>
         <Name>FldIsekiNo</Name>
         <Section>Detail</Section>
-        <Left>1500</Left>
+        <Left>1700</Left>
         <Top>1520</Top>
-        <Width>1300</Width>
+        <Width>1100</Width>
         <Height>330</Height>
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
@@ -1745,18 +1745,6 @@
         <Width>0</Width>
         <Height>330</Height>
         <Shape type="LineShape" />
-      </ShapeField>
-      <ShapeField>
-        <Name>Ln044</Name>
-        <Section>Detail</Section>
-        <Left>1500</Left>
-        <Top>1520</Top>
-        <Width>0</Width>
-        <Height>330</Height>
-        <Shape type="LineShape" />
-        <Line>
-          <Width>10</Width>
-        </Line>
       </ShapeField>
       <TextField>
         <Name>lbl045</Name>

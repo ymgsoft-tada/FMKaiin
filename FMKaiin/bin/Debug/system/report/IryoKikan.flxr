@@ -607,82 +607,14 @@
       <TextField>
         <Name>FldKamoku0</Name>
         <Section>Detail</Section>
-        <Left>12972</Left>
+        <Left>13392</Left>
         <Top>0</Top>
-        <Width>490</Width>
+        <Width>2037</Width>
         <Height>550</Height>
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
-        <Align>CenterMiddle</Align>
-        <Font>
-          <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
-          <GdiCharSet>128</GdiCharSet>
-        </Font>
-      </TextField>
-      <TextField>
-        <Name>FldKamoku1</Name>
-        <Section>Detail</Section>
-        <Left>13462</Left>
-        <Top>0</Top>
-        <Width>490</Width>
-        <Height>550</Height>
-        <MarginLeft>50</MarginLeft>
-        <MarginRight>50</MarginRight>
-        <MarginBottom>30</MarginBottom>
-        <Align>CenterMiddle</Align>
-        <Font>
-          <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
-          <GdiCharSet>128</GdiCharSet>
-        </Font>
-      </TextField>
-      <TextField>
-        <Name>FldKamoku3</Name>
-        <Section>Detail</Section>
-        <Left>14442</Left>
-        <Top>0</Top>
-        <Width>490</Width>
-        <Height>550</Height>
-        <MarginLeft>50</MarginLeft>
-        <MarginRight>50</MarginRight>
-        <MarginBottom>30</MarginBottom>
-        <Align>CenterMiddle</Align>
-        <Font>
-          <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
-          <GdiCharSet>128</GdiCharSet>
-        </Font>
-      </TextField>
-      <TextField>
-        <Name>FldKamoku2</Name>
-        <Section>Detail</Section>
-        <Left>13952</Left>
-        <Top>0</Top>
-        <Width>490</Width>
-        <Height>550</Height>
-        <MarginLeft>50</MarginLeft>
-        <MarginRight>50</MarginRight>
-        <MarginBottom>30</MarginBottom>
-        <Align>CenterMiddle</Align>
-        <Font>
-          <Name>ＭＳ ゴシック</Name>
-          <Size>8.25</Size>
-          <GdiCharSet>128</GdiCharSet>
-        </Font>
-      </TextField>
-      <TextField>
-        <Name>FldKamoku4</Name>
-        <Section>Detail</Section>
-        <Left>14932</Left>
-        <Top>0</Top>
-        <Width>490</Width>
-        <Height>550</Height>
-        <MarginLeft>50</MarginLeft>
-        <MarginRight>50</MarginRight>
-        <MarginBottom>30</MarginBottom>
-        <Align>CenterMiddle</Align>
+        <Align>LeftMiddle</Align>
         <Font>
           <Name>ＭＳ ゴシック</Name>
           <Size>8.25</Size>

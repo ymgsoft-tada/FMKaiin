@@ -297,7 +297,7 @@ namespace App
 				shiten = $"{Cast.String(shitenCode).PadLeft(3, '0')}　{( si == null ? "" : si.BCD_NameShiten )}".Trim();
 
 				kbn = kbnName(enumKbn.DTypeKoza, kozaType);
-				no = Cast.String(kozaNo);
+				no = Cast.String(kozaNo).PadLeft(7, '0');
 				name = Cast.String(kozaName);
 			}
 

@@ -382,21 +382,6 @@ namespace App
 		public const string FFldBankNameShiten = "FldBankNameShiten";
 
 		/// <summary>
-		/// フィールド[FldCostTotalFooter]。
-		/// </summary>
-		public const string FFldCostTotalFooter = "FldCostTotalFooter";
-
-		/// <summary>
-		/// フィールド[lbl6]。
-		/// </summary>
-		public const string Flbl6 = "lbl6";
-
-		/// <summary>
-		/// フィールド[FldTotalCount]。
-		/// </summary>
-		public const string FFldTotalCount = "FldTotalCount";
-
-		/// <summary>
 		/// フィールド[Field6]。
 		/// </summary>
 		public const string FField6 = "Field6";
@@ -530,36 +515,6 @@ namespace App
 		/// フィールド[Field26]。
 		/// </summary>
 		public const string FField26 = "Field26";
-
-		/// <summary>
-		/// フィールド[Field27]。
-		/// </summary>
-		public const string FField27 = "Field27";
-
-		/// <summary>
-		/// フィールド[Field28]。
-		/// </summary>
-		public const string FField28 = "Field28";
-
-		/// <summary>
-		/// フィールド[Field29]。
-		/// </summary>
-		public const string FField29 = "Field29";
-
-		/// <summary>
-		/// フィールド[Field30]。
-		/// </summary>
-		public const string FField30 = "Field30";
-
-		/// <summary>
-		/// フィールド[Field31]。
-		/// </summary>
-		public const string FField31 = "Field31";
-
-		/// <summary>
-		/// フィールド[Field32]。
-		/// </summary>
-		public const string FField32 = "Field32";
 	}
 
 	/// <summary>
@@ -1294,21 +1249,6 @@ namespace App
 		public const string FFldIkaiName = "FldIkaiName";
 
 		/// <summary>
-		/// フィールド[FldCostTotalFooter]。
-		/// </summary>
-		public const string FFldCostTotalFooter = "FldCostTotalFooter";
-
-		/// <summary>
-		/// フィールド[lbl6]。
-		/// </summary>
-		public const string Flbl6 = "lbl6";
-
-		/// <summary>
-		/// フィールド[FldTotalCount]。
-		/// </summary>
-		public const string FFldTotalCount = "FldTotalCount";
-
-		/// <summary>
 		/// フィールド[Field6]。
 		/// </summary>
 		public const string FField6 = "Field6";
@@ -1414,44 +1354,9 @@ namespace App
 		public const string FField26 = "Field26";
 
 		/// <summary>
-		/// フィールド[Field27]。
-		/// </summary>
-		public const string FField27 = "Field27";
-
-		/// <summary>
-		/// フィールド[Field28]。
-		/// </summary>
-		public const string FField28 = "Field28";
-
-		/// <summary>
-		/// フィールド[Field29]。
-		/// </summary>
-		public const string FField29 = "Field29";
-
-		/// <summary>
-		/// フィールド[Field30]。
-		/// </summary>
-		public const string FField30 = "Field30";
-
-		/// <summary>
-		/// フィールド[Field31]。
-		/// </summary>
-		public const string FField31 = "Field31";
-
-		/// <summary>
-		/// フィールド[Field32]。
-		/// </summary>
-		public const string FField32 = "Field32";
-
-		/// <summary>
 		/// フィールド[Field8]。
 		/// </summary>
 		public const string FField8 = "Field8";
-
-		/// <summary>
-		/// フィールド[Field10]。
-		/// </summary>
-		public const string FField10 = "Field10";
 	}
 
 	/// <summary>
@@ -1533,16 +1438,6 @@ namespace App
 		/// フィールド[FldIkaiName]。
 		/// </summary>
 		public const string FFldIkaiName = "FldIkaiName";
-
-		/// <summary>
-		/// フィールド[FldCostTotalFooter]。
-		/// </summary>
-		public const string FFldCostTotalFooter = "FldCostTotalFooter";
-
-		/// <summary>
-		/// フィールド[lblTotal]。
-		/// </summary>
-		public const string FlblTotal = "lblTotal";
 
 		/// <summary>
 		/// フィールド[lbl2]。
@@ -1698,31 +1593,6 @@ namespace App
 		/// フィールド[Field26]。
 		/// </summary>
 		public const string FField26 = "Field26";
-
-		/// <summary>
-		/// フィールド[Field27]。
-		/// </summary>
-		public const string FField27 = "Field27";
-
-		/// <summary>
-		/// フィールド[Field28]。
-		/// </summary>
-		public const string FField28 = "Field28";
-
-		/// <summary>
-		/// フィールド[Field29]。
-		/// </summary>
-		public const string FField29 = "Field29";
-
-		/// <summary>
-		/// フィールド[Field30]。
-		/// </summary>
-		public const string FField30 = "Field30";
-
-		/// <summary>
-		/// フィールド[Field31]。
-		/// </summary>
-		public const string FField31 = "Field31";
 
 		/// <summary>
 		/// フィールド[Field8]。
@@ -1826,11 +1696,6 @@ namespace App
 		public const string FFldIkaiName = "FldIkaiName";
 
 		/// <summary>
-		/// フィールド[FldCostTotalFooter]。
-		/// </summary>
-		public const string FFldCostTotalFooter = "FldCostTotalFooter";
-
-		/// <summary>
 		/// フィールド[lbl2]。
 		/// </summary>
 		public const string Flbl2 = "lbl2";
@@ -1879,11 +1744,6 @@ namespace App
 		/// フィールド[FldBankKozaName]。
 		/// </summary>
 		public const string FFldBankKozaName = "FldBankKozaName";
-
-		/// <summary>
-		/// フィールド[lblTotal]。
-		/// </summary>
-		public const string FlblTotal = "lblTotal";
 
 		/// <summary>
 		/// フィールド[Field6]。
@@ -1989,31 +1849,6 @@ namespace App
 		/// フィールド[Field26]。
 		/// </summary>
 		public const string FField26 = "Field26";
-
-		/// <summary>
-		/// フィールド[Field27]。
-		/// </summary>
-		public const string FField27 = "Field27";
-
-		/// <summary>
-		/// フィールド[Field28]。
-		/// </summary>
-		public const string FField28 = "Field28";
-
-		/// <summary>
-		/// フィールド[Field29]。
-		/// </summary>
-		public const string FField29 = "Field29";
-
-		/// <summary>
-		/// フィールド[Field30]。
-		/// </summary>
-		public const string FField30 = "Field30";
-
-		/// <summary>
-		/// フィールド[Field31]。
-		/// </summary>
-		public const string FField31 = "Field31";
 
 		/// <summary>
 		/// フィールド[Field8]。

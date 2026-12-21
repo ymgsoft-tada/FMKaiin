@@ -169,7 +169,7 @@ namespace App
 
 				int type = Cast.Int(kozaType);
 				kbn = enumKbn.DTypeKoza.ContainsKey(type) ? enumKbn.DTypeKoza[type] : "";
-				no = Cast.String(kozaNo);
+				no = Cast.String(kozaNo).PadLeft(7, '0');
 				name = Cast.String(kozaName);
 			}
 
