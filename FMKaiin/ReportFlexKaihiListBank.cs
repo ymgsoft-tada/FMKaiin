@@ -528,7 +528,7 @@ namespace App
 
 			// 銀行口座名義(フォントサイズ調整)
 			f = (TextField)rep.Fields[CRep07_KaihiListBank.FFldBankKozaName];
-			if (Cast.String(row[F_BankKozaName]).Length > 26)
+			if (Cast.String(row[F_BankKozaName]).Length > 34)
 			{
 				f.Font.Size = 6;
 			}

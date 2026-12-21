@@ -4867,7 +4867,7 @@
       <Author>tada</Author>
     </ReportInfo>
     <Layout>
-      <Width>15630</Width>
+      <Width>15725</Width>
       <Margin>676.8</Margin>
       <MarginTop>561.6</MarginTop>
       <MarginRight>561.6</MarginRight>
@@ -4978,7 +4978,7 @@
       <TextField>
         <Name>lbl19</Name>
         <Section>PageHeader</Section>
-        <Left>3800</Left>
+        <Left>4220</Left>
         <Top>1172</Top>
         <Width>1000</Width>
         <Height>275</Height>
@@ -4995,7 +4995,7 @@
       <TextField>
         <Name>FldBankCode</Name>
         <Section>Detail</Section>
-        <Left>3800</Left>
+        <Left>4220</Left>
         <Top>0</Top>
         <Width>1000</Width>
         <Height>275</Height>
@@ -5155,7 +5155,7 @@
         <Section>PageHeader</Section>
         <Left>1000</Left>
         <Top>1172</Top>
-        <Width>2800</Width>
+        <Width>3220</Width>
         <Height>275</Height>
         <Align>CenterMiddle</Align>
         <Font>
@@ -5170,7 +5170,7 @@
       <TextField>
         <Name>FldCostTotal</Name>
         <Section>Detail</Section>
-        <Left>12935</Left>
+        <Left>14035</Left>
         <Top>0</Top>
         <Width>1395</Width>
         <Height>275</Height>
@@ -5207,7 +5207,7 @@
       <TextField>
         <Name>lbl3</Name>
         <Section>PageHeader</Section>
-        <Left>12935</Left>
+        <Left>14035</Left>
         <Top>1172</Top>
         <Width>1395</Width>
         <Height>275</Height>
@@ -5226,7 +5226,7 @@
         <Section>Detail</Section>
         <Left>1000</Left>
         <Top>0</Top>
-        <Width>2800</Width>
+        <Width>3220</Width>
         <Height>275</Height>
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
@@ -5253,7 +5253,7 @@
       <ShapeField>
         <Name>Field2</Name>
         <Section>PageHeader</Section>
-        <Left>3800</Left>
+        <Left>4220</Left>
         <Top>1172</Top>
         <Width>0</Width>
         <Height>280</Height>
@@ -5262,7 +5262,7 @@
       <ShapeField>
         <Name>Field5</Name>
         <Section>PageHeader</Section>
-        <Left>4800</Left>
+        <Left>5220</Left>
         <Top>1172</Top>
         <Width>0</Width>
         <Height>280</Height>
@@ -5271,7 +5271,7 @@
       <ShapeField>
         <Name>Field7</Name>
         <Section>PageHeader</Section>
-        <Left>6550</Left>
+        <Left>7220</Left>
         <Top>1172</Top>
         <Width>0</Width>
         <Height>280</Height>
@@ -5280,7 +5280,7 @@
       <ShapeField>
         <Name>Field13</Name>
         <Section>PageHeader</Section>
-        <Left>7550</Left>
+        <Left>8220</Left>
         <Top>1172</Top>
         <Width>0</Width>
         <Height>280</Height>
@@ -5289,7 +5289,7 @@
       <ShapeField>
         <Name>Field16</Name>
         <Section>PageHeader</Section>
-        <Left>9200</Left>
+        <Left>10020</Left>
         <Top>1172</Top>
         <Width>0</Width>
         <Height>280</Height>
@@ -5307,7 +5307,7 @@
       <ShapeField>
         <Name>Field19</Name>
         <Section>Detail</Section>
-        <Left>3800</Left>
+        <Left>4220</Left>
         <Top>0</Top>
         <Width>0</Width>
         <Height>275</Height>
@@ -5316,7 +5316,7 @@
       <ShapeField>
         <Name>Field20</Name>
         <Section>Detail</Section>
-        <Left>4800</Left>
+        <Left>5220</Left>
         <Top>0</Top>
         <Width>0</Width>
         <Height>275</Height>
@@ -5325,7 +5325,7 @@
       <ShapeField>
         <Name>Field21</Name>
         <Section>Detail</Section>
-        <Left>7550</Left>
+        <Left>8220</Left>
         <Top>0</Top>
         <Width>0</Width>
         <Height>275</Height>
@@ -5334,7 +5334,7 @@
       <ShapeField>
         <Name>Field22</Name>
         <Section>Detail</Section>
-        <Left>6550</Left>
+        <Left>7220</Left>
         <Top>0</Top>
         <Width>0</Width>
         <Height>275</Height>
@@ -5343,7 +5343,7 @@
       <ShapeField>
         <Name>Field26</Name>
         <Section>Detail</Section>
-        <Left>9200</Left>
+        <Left>10020</Left>
         <Top>0</Top>
         <Width>0</Width>
         <Height>275</Height>
@@ -5352,7 +5352,7 @@
       <ShapeField>
         <Name>Field8</Name>
         <Section>PageHeader</Section>
-        <Left>10215</Left>
+        <Left>11035</Left>
         <Top>1172</Top>
         <Width>0</Width>
         <Height>280</Height>
@@ -5361,9 +5361,9 @@
       <TextField>
         <Name>lbl2</Name>
         <Section>PageHeader</Section>
-        <Left>4800</Left>
+        <Left>5220</Left>
         <Top>1172</Top>
-        <Width>1750</Width>
+        <Width>2000</Width>
         <Height>275</Height>
         <Align>CenterMiddle</Align>
         <Font>
@@ -5378,7 +5378,7 @@
       <TextField>
         <Name>lbl5</Name>
         <Section>PageHeader</Section>
-        <Left>6550</Left>
+        <Left>7220</Left>
         <Top>1172</Top>
         <Width>1000</Width>
         <Height>275</Height>
@@ -5395,9 +5395,9 @@
       <TextField>
         <Name>lbl17</Name>
         <Section>PageHeader</Section>
-        <Left>7550</Left>
+        <Left>8220</Left>
         <Top>1172</Top>
-        <Width>1650</Width>
+        <Width>1800</Width>
         <Height>275</Height>
         <Align>CenterMiddle</Align>
         <Font>
@@ -5412,7 +5412,7 @@
       <TextField>
         <Name>lbl6</Name>
         <Section>PageHeader</Section>
-        <Left>9200</Left>
+        <Left>10020</Left>
         <Top>1172</Top>
         <Width>1015</Width>
         <Height>275</Height>
@@ -5429,9 +5429,9 @@
       <TextField>
         <Name>lbl7</Name>
         <Section>PageHeader</Section>
-        <Left>10215</Left>
+        <Left>11035</Left>
         <Top>1172</Top>
-        <Width>2720</Width>
+        <Width>3000</Width>
         <Height>275</Height>
         <Align>CenterMiddle</Align>
         <Font>
@@ -5446,7 +5446,7 @@
       <ShapeField>
         <Name>Field12</Name>
         <Section>PageHeader</Section>
-        <Left>12935</Left>
+        <Left>14035</Left>
         <Top>1172</Top>
         <Width>0</Width>
         <Height>280</Height>
@@ -5455,9 +5455,9 @@
       <TextField>
         <Name>FldBankName</Name>
         <Section>Detail</Section>
-        <Left>4800</Left>
+        <Left>5220</Left>
         <Top>0</Top>
-        <Width>1750</Width>
+        <Width>2000</Width>
         <Height>275</Height>
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
@@ -5475,7 +5475,7 @@
       <TextField>
         <Name>FldBankCodeShiten</Name>
         <Section>Detail</Section>
-        <Left>6550</Left>
+        <Left>7220</Left>
         <Top>0</Top>
         <Width>1000</Width>
         <Height>275</Height>
@@ -5495,9 +5495,9 @@
       <TextField>
         <Name>FldBankNameShiten</Name>
         <Section>Detail</Section>
-        <Left>7550</Left>
+        <Left>8220</Left>
         <Top>0</Top>
-        <Width>1650</Width>
+        <Width>1800</Width>
         <Height>275</Height>
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
@@ -5515,7 +5515,7 @@
       <TextField>
         <Name>FldBankKozaNo</Name>
         <Section>Detail</Section>
-        <Left>9200</Left>
+        <Left>10020</Left>
         <Top>0</Top>
         <Width>1015</Width>
         <Height>275</Height>
@@ -5535,7 +5535,7 @@
       <ShapeField>
         <Name>Field24</Name>
         <Section>Detail</Section>
-        <Left>10215</Left>
+        <Left>11035</Left>
         <Top>0</Top>
         <Width>0</Width>
         <Height>275</Height>
@@ -5544,7 +5544,7 @@
       <ShapeField>
         <Name>Field25</Name>
         <Section>Detail</Section>
-        <Left>12935</Left>
+        <Left>14035</Left>
         <Top>0</Top>
         <Width>0</Width>
         <Height>275</Height>
@@ -5553,9 +5553,9 @@
       <TextField>
         <Name>FldBankKozaName</Name>
         <Section>Detail</Section>
-        <Left>10215</Left>
+        <Left>11035</Left>
         <Top>0</Top>
-        <Width>2720</Width>
+        <Width>3000</Width>
         <Height>275</Height>
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
@@ -5570,24 +5570,6 @@
           <Value sys="string">口座名義(ｶﾅ)</Value>
         </Text>
       </TextField>
-      <ShapeField>
-        <Name>Field10</Name>
-        <Section>PageHeader</Section>
-        <Left>14330</Left>
-        <Top>1172</Top>
-        <Width>0</Width>
-        <Height>280</Height>
-        <Shape type="LineShape" />
-      </ShapeField>
-      <ShapeField>
-        <Name>Field23</Name>
-        <Section>Detail</Section>
-        <Left>14330</Left>
-        <Top>0</Top>
-        <Width>0</Width>
-        <Height>275</Height>
-        <Shape type="LineShape" />
-      </ShapeField>
     </Fields>
   </Report>
   <Report ref="1">
