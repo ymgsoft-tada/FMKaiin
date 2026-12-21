@@ -66,6 +66,7 @@ namespace App
 				kaihis[Cast.Int(row[t_kaihi.FID_Kaihi])] = row;
 			}
 
+			int c = 0;
 			foreach (DataRow kaiin in kaiins)
 			{
 				string code = Cast.String(kaiin[t_kaiin.FCD_Kaiin]).PadLeft(6, '0');
@@ -87,12 +88,22 @@ namespace App
 				{
 					//¶ 2026/12/03 CC 会費の登録が無い会員は、会員コードと氏名だけの行を出す
 					dt.Rows.Add(code, name, "", "");
+					c++;
 					continue;
 				}
 
 				for (int i = 0; i < rows.Count; i++)
 				{
-					dt.Rows.Add(i == 0 ? code : "", i == 0 ? name : "", Cast.String(rows[i][t_kaihi.FCD_Kaihi]), Cast.String(rows[i][t_kaihi.FKaihi_Name]));
+					if(c%MAX_LINE == 0)
+					{
+						dt.Rows.Add(code, name, Cast.String(rows[i][t_kaihi.FCD_Kaihi]), Cast.String(rows[i][t_kaihi.FKaihi_Name]));
+						c++;
+					}
+					else
+					{
+						dt.Rows.Add(i == 0 ? code : "", i == 0 ? name : "", Cast.String(rows[i][t_kaihi.FCD_Kaihi]), Cast.String(rows[i][t_kaihi.FKaihi_Name]));
+						c++;
+					}
 				}
 			}
 

@@ -202,6 +202,8 @@ namespace App
 						if ((line-1) % (LINE_MAX_PAGE) == 0)
 						{
 							nrow[F_Kaiin_Name] = kn.XRow.Kaiin_Name;
+							nrow[F_CD_Kaiin] = kn.CD;
+							nrow[F_DateYMHiki] = xrow[t_hikiotoshi.FHiki_DateYM];
 						}
 					}
 

@@ -111,26 +111,6 @@ namespace App
 		public const string FFldKamoku0 = "FldKamoku0";
 
 		/// <summary>
-		/// フィールド[FldKamoku1]。
-		/// </summary>
-		public const string FFldKamoku1 = "FldKamoku1";
-
-		/// <summary>
-		/// フィールド[FldKamoku3]。
-		/// </summary>
-		public const string FFldKamoku3 = "FldKamoku3";
-
-		/// <summary>
-		/// フィールド[FldKamoku2]。
-		/// </summary>
-		public const string FFldKamoku2 = "FldKamoku2";
-
-		/// <summary>
-		/// フィールド[FldKamoku4]。
-		/// </summary>
-		public const string FFldKamoku4 = "FldKamoku4";
-
-		/// <summary>
 		/// フィールド[FldDate]。
 		/// </summary>
 		public const string FFldDate = "FldDate";
