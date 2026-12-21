@@ -1399,7 +1399,7 @@
         <Section>Detail</Section>
         <Left>11110</Left>
         <Top>275</Top>
-        <Width>2280</Width>
+        <Width>3040</Width>
         <Height>275</Height>
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
@@ -1866,6 +1866,7 @@
         <Top>2337</Top>
         <Width>2280</Width>
         <Height>275</Height>
+        <MarginLeft>50</MarginLeft>
         <Align>CenterMiddle</Align>
         <Font>
           <Name>ＭＳ ゴシック</Name>
@@ -1873,7 +1874,7 @@
           <GdiCharSet>128</GdiCharSet>
         </Font>
         <Text>
-          <Value sys="string">銀　　行　　名</Value>
+          <Value sys="string">銀　　　行　　　名</Value>
         </Text>
       </TextField>
       <TextField>
@@ -1883,6 +1884,7 @@
         <Top>2337</Top>
         <Width>1520</Width>
         <Height>275</Height>
+        <MarginLeft>50</MarginLeft>
         <Align>CenterMiddle</Align>
         <Font>
           <Name>ＭＳ ゴシック</Name>
@@ -1900,6 +1902,7 @@
         <Top>2337</Top>
         <Width>1520</Width>
         <Height>275</Height>
+        <MarginLeft>50</MarginLeft>
         <Align>CenterMiddle</Align>
         <Font>
           <Name>ＭＳ ゴシック</Name>
@@ -1917,6 +1920,7 @@
         <Top>2337</Top>
         <Width>1520</Width>
         <Height>275</Height>
+        <MarginRight>50</MarginRight>
         <Align>CenterMiddle</Align>
         <Font>
           <Name>ＭＳ ゴシック</Name>
@@ -1932,8 +1936,9 @@
         <Section>PageHeader</Section>
         <Left>11110</Left>
         <Top>2337</Top>
-        <Width>2280</Width>
+        <Width>3040</Width>
         <Height>275</Height>
+        <MarginLeft>50</MarginLeft>
         <Align>CenterMiddle</Align>
         <Font>
           <Name>ＭＳ ゴシック</Name>
@@ -1941,7 +1946,7 @@
           <GdiCharSet>128</GdiCharSet>
         </Font>
         <Text>
-          <Value sys="string">口　座　名　義</Value>
+          <Value sys="string">口　　座　　名　　義</Value>
         </Text>
       </TextField>
       <TextField>
@@ -2031,7 +2036,7 @@
         <Left>6525</Left>
         <Top>2062</Top>
         <Width>0</Width>
-        <Height>275</Height>
+        <Height>550</Height>
         <Shape type="LineShape" />
         <Line>
           <Width>10</Width>
@@ -2055,7 +2060,7 @@
         <Left>8045</Left>
         <Top>2062</Top>
         <Width>0</Width>
-        <Height>275</Height>
+        <Height>550</Height>
         <Shape type="LineShape" />
         <Line>
           <Width>10</Width>
@@ -2079,7 +2084,7 @@
         <Left>9590</Left>
         <Top>2062</Top>
         <Width>0</Width>
-        <Height>275</Height>
+        <Height>550</Height>
         <Shape type="LineShape" />
         <Line>
           <Width>10</Width>
@@ -2103,7 +2108,7 @@
         <Left>11110</Left>
         <Top>2062</Top>
         <Width>0</Width>
-        <Height>275</Height>
+        <Height>550</Height>
         <Shape type="LineShape" />
         <Line>
           <Width>10</Width>
@@ -2414,6 +2419,141 @@
           <Value sys="string">999,999</Value>
         </Text>
       </TextField>
+      <ShapeField>
+        <Name>Field30</Name>
+        <Section>Detail</Section>
+        <Left>4245</Left>
+        <Top>0</Top>
+        <Width>0</Width>
+        <Height>550</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Field31</Name>
+        <Section>Detail</Section>
+        <Left>14150</Left>
+        <Top>0</Top>
+        <Width>0</Width>
+        <Height>550</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Field32</Name>
+        <Section>Detail</Section>
+        <Left>6525</Left>
+        <Top>0</Top>
+        <Width>0</Width>
+        <Height>550</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Field33</Name>
+        <Section>Detail</Section>
+        <Left>8045</Left>
+        <Top>0</Top>
+        <Width>0</Width>
+        <Height>550</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Field34</Name>
+        <Section>Detail</Section>
+        <Left>9590</Left>
+        <Top>0</Top>
+        <Width>0</Width>
+        <Height>550</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Field35</Name>
+        <Section>Detail</Section>
+        <Left>11110</Left>
+        <Top>0</Top>
+        <Width>0</Width>
+        <Height>550</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Field36</Name>
+        <Section>Detail</Section>
+        <Left>4245</Left>
+        <Top>275</Top>
+        <Width>9905</Width>
+        <Height>0</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Field37</Name>
+        <Section>Detail</Section>
+        <Left>5005</Left>
+        <Top>0</Top>
+        <Width>0</Width>
+        <Height>275</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Field38</Name>
+        <Section>Detail</Section>
+        <Left>5765</Left>
+        <Top>0</Top>
+        <Width>0</Width>
+        <Height>275</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Field39</Name>
+        <Section>Detail</Section>
+        <Left>7285</Left>
+        <Top>0</Top>
+        <Width>0</Width>
+        <Height>275</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Field40</Name>
+        <Section>Detail</Section>
+        <Left>8805</Left>
+        <Top>0</Top>
+        <Width>0</Width>
+        <Height>275</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Field41</Name>
+        <Section>Detail</Section>
+        <Left>10350</Left>
+        <Top>0</Top>
+        <Width>0</Width>
+        <Height>275</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Field42</Name>
+        <Section>Detail</Section>
+        <Left>11870</Left>
+        <Top>0</Top>
+        <Width>0</Width>
+        <Height>275</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Field43</Name>
+        <Section>Detail</Section>
+        <Left>12630</Left>
+        <Top>0</Top>
+        <Width>0</Width>
+        <Height>275</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Field44</Name>
+        <Section>Detail</Section>
+        <Left>13390</Left>
+        <Top>0</Top>
+        <Width>0</Width>
+        <Height>275</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
     </Fields>
   </Report>
   <Report ref="1">
@@ -6767,6 +6907,132 @@
           <Value sys="string">999,999</Value>
         </Text>
       </TextField>
+      <ShapeField>
+        <Name>Field29</Name>
+        <Section>Detail</Section>
+        <Left>4245</Left>
+        <Top>0</Top>
+        <Width>0</Width>
+        <Height>550</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Field30</Name>
+        <Section>Detail</Section>
+        <Left>14150</Left>
+        <Top>0</Top>
+        <Width>0</Width>
+        <Height>550</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Field31</Name>
+        <Section>Detail</Section>
+        <Left>5005</Left>
+        <Top>0</Top>
+        <Width>0</Width>
+        <Height>550</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Field32</Name>
+        <Section>Detail</Section>
+        <Left>5765</Left>
+        <Top>0</Top>
+        <Width>0</Width>
+        <Height>550</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Field33</Name>
+        <Section>Detail</Section>
+        <Left>6525</Left>
+        <Top>0</Top>
+        <Width>0</Width>
+        <Height>550</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Field34</Name>
+        <Section>Detail</Section>
+        <Left>7285</Left>
+        <Top>0</Top>
+        <Width>0</Width>
+        <Height>550</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Field35</Name>
+        <Section>Detail</Section>
+        <Left>8045</Left>
+        <Top>0</Top>
+        <Width>0</Width>
+        <Height>550</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Field36</Name>
+        <Section>Detail</Section>
+        <Left>8805</Left>
+        <Top>0</Top>
+        <Width>0</Width>
+        <Height>550</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Field37</Name>
+        <Section>Detail</Section>
+        <Left>9590</Left>
+        <Top>0</Top>
+        <Width>0</Width>
+        <Height>550</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Field38</Name>
+        <Section>Detail</Section>
+        <Left>10350</Left>
+        <Top>0</Top>
+        <Width>0</Width>
+        <Height>550</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Field39</Name>
+        <Section>Detail</Section>
+        <Left>11110</Left>
+        <Top>0</Top>
+        <Width>0</Width>
+        <Height>550</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Field40</Name>
+        <Section>Detail</Section>
+        <Left>11870</Left>
+        <Top>0</Top>
+        <Width>0</Width>
+        <Height>550</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Field41</Name>
+        <Section>Detail</Section>
+        <Left>12630</Left>
+        <Top>0</Top>
+        <Width>0</Width>
+        <Height>550</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Field42</Name>
+        <Section>Detail</Section>
+        <Left>13390</Left>
+        <Top>0</Top>
+        <Width>0</Width>
+        <Height>550</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
     </Fields>
   </Report>
 </Reports>
