@@ -95,7 +95,7 @@ namespace App
 			decimal toCt = Cast.Decimal(toCost);
 
 			// コードの指定が降順の場合の対応
-			if (fromCt != 0 && toCt != 0 && fromCt > toCt)
+			if (fromCost != null && toCost != null && fromCt > toCt)
 			{
 				decimal ct = fromCt;
 				fromCt = toCt;
@@ -110,6 +110,7 @@ namespace App
 			// 条件:会費マスタ
 			Kaiin fromKkaiin = AppGlobal.Kaiins.Get(Cast.Int(fromId));
 			Kaiin toKaiin = AppGlobal.Kaiins.Get(Cast.Int(toId));
+
 			// コードの指定が降順の場合の対応
 			if (fromKkaiin != null && toKaiin != null && fromKkaiin.ID > toKaiin.ID)
 			{
