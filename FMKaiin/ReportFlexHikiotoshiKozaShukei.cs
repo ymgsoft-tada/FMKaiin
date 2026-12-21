@@ -305,7 +305,7 @@ namespace App
 						nrowSub[F_Kaihi_BankShitenCode] = "";
 						nrowSub[F_Kaihi_BankShitenName] = "";
 						nrowSub[F_Kaihi_BankKozaNo] = "";
-						nrowSub[F_Kaihi_BankKozaNameKana] = "　　　　　　　　　　　【小計】";
+						nrowSub[F_Kaihi_BankKozaNameKana] = "　　　　　　　　　　　　【小計】";
 						nrowSub[F_costHiki] = dics_costSubtotal[kvp.Key];
 
 						nrowSub[F_ID_Kaihi] = kvp.Key; // 小計行はIDなし→会費群を記録
@@ -378,7 +378,7 @@ namespace App
 					nrowSub[F_Kaihi_BankShitenCode] = "";
 					nrowSub[F_Kaihi_BankShitenName] = "";
 					nrowSub[F_Kaihi_BankKozaNo] = "";
-					nrowSub[F_Kaihi_BankKozaNameKana] = "　　　　　　　　　　　【小計】";
+					nrowSub[F_Kaihi_BankKozaNameKana] = "　　　　　　　　　　　　【小計】"; // 会費群なしのデータ合計分
 					nrowSub[F_costHiki] = etcSubtotal;
 
 					nrowSub[F_ID_Kaihi] = -1; // 小計行はIDなし→-1としておく
@@ -411,7 +411,7 @@ namespace App
 				nrowTotal[F_Kaihi_BankShitenCode] = "";
 				nrowTotal[F_Kaihi_BankShitenName] = "";
 				nrowTotal[F_Kaihi_BankKozaNo] = "";
-				nrowTotal[F_Kaihi_BankKozaNameKana] = "　　　　　　　　　　【総合計】";
+				nrowTotal[F_Kaihi_BankKozaNameKana] = "　　　　　　　　　　　　【総合計】";
 				nrowTotal[F_costHiki] = costTotal;
 
 				nrowTotal[F_ID_Kaihi] = -2; // 総合計行はIDなし→-2としておく
@@ -606,34 +606,58 @@ namespace App
 			TextField f;
 
 			setFieldValue(rep, CRep17_HikiotoshiKozaShukei.FFldKaihiGun, row[F_KaihiGun]);
+
+			// 医会名(フォントサイズ調整)
+			f = (TextField)rep.Fields[CRep17_HikiotoshiKozaShukei.FFldIkaiName];
+			if (Cast.String(row[F_Kaihi_Name]).Length > 18)
+			{
+				f.Font.Size = 6;
+			}
+			else
+			{
+				f.Font.Size = (float)8.25;
+			}
 			setFieldValue(rep, CRep17_HikiotoshiKozaShukei.FFldIkaiName, row[F_Kaihi_Name]);
+
 			setFieldValue(rep, CRep17_HikiotoshiKozaShukei.FFldBankCode, row[F_Kaihi_BankCode]);
 
 			// 銀行名(フォントサイズ調整)
 			f = (TextField)rep.Fields[CRep17_HikiotoshiKozaShukei.FFldBankName];
-			if (Cast.String(row[F_Kaihi_BankName]).Length > 10)
+			if (Cast.String(row[F_Kaihi_BankName]).Length > 11)
 			{
 				f.Font.Size = 6;
 			}
 			else
 			{
-				f.Font.Size = (float)9.75;
+				f.Font.Size = (float)8.25;
 			}
 			setFieldValue(rep, CRep17_HikiotoshiKozaShukei.FFldBankName, row[F_Kaihi_BankName]);
 
 			setFieldValue(rep, CRep17_HikiotoshiKozaShukei.FFldBankCodeShiten, row[F_Kaihi_BankShitenCode]);
-			setFieldValue(rep, CRep17_HikiotoshiKozaShukei.FFldBankNameShiten, row[F_Kaihi_BankShitenName]);
-			setFieldValue(rep, CRep17_HikiotoshiKozaShukei.FFldBankKozaNo, row[F_Kaihi_BankKozaNo]);
 
-			// 銀行口座名義(フォントサイズ調整)
-			f = (TextField)rep.Fields[CRep17_HikiotoshiKozaShukei.FFldBankKozaName];
-			if (Cast.String(row[F_Kaihi_BankKozaNameKana]).Length > 25)
+			// 銀行支店名(フォントサイズ調整)
+			f = (TextField)rep.Fields[CRep17_HikiotoshiKozaShukei.FFldBankNameShiten];
+			if (Cast.String(row[F_Kaihi_BankShitenName]).Length > 10)
 			{
 				f.Font.Size = 6;
 			}
 			else
 			{
-				f.Font.Size = (float)9.75;
+				f.Font.Size = (float)8.25;
+			}
+			setFieldValue(rep, CRep17_HikiotoshiKozaShukei.FFldBankNameShiten, row[F_Kaihi_BankShitenName]);
+
+			setFieldValue(rep, CRep17_HikiotoshiKozaShukei.FFldBankKozaNo, row[F_Kaihi_BankKozaNo]);
+
+			// 銀行口座名義(フォントサイズ調整)
+			f = (TextField)rep.Fields[CRep17_HikiotoshiKozaShukei.FFldBankKozaName];
+			if (Cast.String(row[F_Kaihi_BankKozaNameKana]).Length > 35)
+			{
+				f.Font.Size = 6;
+			}
+			else
+			{
+				f.Font.Size = (float)8.25;
 			}
 			setFieldValue(rep, CRep17_HikiotoshiKozaShukei.FFldBankKozaName, row[F_Kaihi_BankKozaNameKana]);
 
