@@ -226,6 +226,23 @@ namespace App
 							dics_costTotalMonth.Add(kin.CD, new Dictionary<int, Decimal?>());
 						}
 
+						// 入会月の算出 #6270
+						int monthNyukai = 0;
+						if (AppSDate.GetYear(SelectedDateYM) == AppSDate.GetYear(kin.XRow.Kaiin_DateNyukai))
+						{
+							string nyukai_ym = AppSDate.GetYearMonthSeirekiSlash(kin.XRow.Kaiin_DateNyukai);
+							monthNyukai = Cast.Int(nyukai_ym.Substring(nyukai_ym.Length - 2));
+						}
+						// 退会月の算出 #6270
+						// ※在籍区分:退会 かつ 退会年月日:値あり 以外は考慮しない
+						int monthTaikai = 13;
+						if (kin.XRow.Kaiin_TypeZaiseki == eTypeZaiseki.Taikai && kin.XRow.Kaiin_DateTaikai_Null != null &&
+							AppSDate.GetYear(SelectedDateYM) == AppSDate.GetYear(kin.XRow.Kaiin_DateTaikai))
+						{
+							string taikai_ym = AppSDate.GetYearMonthSeirekiSlash(kin.XRow.Kaiin_DateTaikai);
+							monthTaikai = Cast.Int(taikai_ym.Substring(taikai_ym.Length - 2));
+						}
+
 						// 参加医会データ
 						KaihiData kd;
 						for (int j = 0; j < kin.Kaihis.Count; j++)
@@ -239,9 +256,10 @@ namespace App
 							for (int k = 1; k <= 12; k++)
 							{
 								kd.dics_cost[k] = 0m; // 月額の初期化
-								if (k >= selectedMonth)
+								if (k >= selectedMonth && k >= monthNyukai && k <= monthTaikai)
 								{
-									// 基準月から印字あり？
+									// 基準月から印字あり
+									// 当年で入会/退会の場合、入会月以前や退会月以降は印字なし
 									kd.dics_cost[k] = kin.Kaihis[j].GetCost(k); // 月額
 									kd.CostTotalKaihi += kin.Kaihis[j].GetCost(k); // 該当月を行合計に含める
 									AddFee(dics_costTotalMonth, kin.CD, k, kin.Kaihis[j].GetCost(k)); // 該当月の列合計に含める
