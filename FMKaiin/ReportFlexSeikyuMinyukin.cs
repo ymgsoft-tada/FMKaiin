@@ -431,8 +431,32 @@ namespace App
 				bankkozatype_No = $"{enumKbn.DTypeKoza[(int)AppGlobal.BasicBank.XRow.BNK_KozaType]}　{AppGlobal.BasicBank.XRow.BNK_KozaNo.PadLeft(7, '0')}";
 				bankkozaName = AppGlobal.Basic.BAS_Name;
 			}
+
+			TextField f;
+			// 銀行名+支店名(フォントサイズ調整)
+			f = (TextField)rep.Fields[CRep15_SeikyuMinyukin.FFldBankName];
+			if (bankname_shitenname.Length > 15)
+			{
+				f.Font.Size = 6;
+			}
+			else
+			{
+				f.Font.Size = (float)9.75;
+			}
 			setFieldValue(rep, CRep15_SeikyuMinyukin.FFldBankName, bankname_shitenname);
+
 			setFieldValue(rep, CRep15_SeikyuMinyukin.FFldBankTypeAndNo, bankkozatype_No);
+
+			// 口座名義(フォントサイズ調整)
+			f = (TextField)rep.Fields[CRep15_SeikyuMinyukin.FFldBankKozaName];
+			if (bankkozaName.Length > 15)
+			{
+				f.Font.Size = 6;
+			}
+			else
+			{
+				f.Font.Size = (float)9.75;
+			}
 			setFieldValue(rep, CRep15_SeikyuMinyukin.FFldBankKozaName, bankkozaName);
 
 			// ページ番号

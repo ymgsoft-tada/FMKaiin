@@ -2543,6 +2543,69 @@ namespace App
             }
             //¶ 2026/12/04 CC ここまで
 
+            //¶ 2026/12/19 CC ここから 同じ人（同じ会員グループ）の別の会員データと、在籍期間が重なっていないかの検査。
+            //¶ 2026/12/19 CC 在籍期間の合計（Kaiin.GetTotalMembershipMonths）は期間を単純に足すので、重なった分が二重に数えられる。
+            //¶ 2026/12/19 CC 再入会の登録だけでなく、訂正で入会年月日・退会年月日を動かしたときも調べる。
+            //¶ 2026/12/19 CC 相手の退会年月日が空のときは、在籍中の相手なら「終わりなし」の期間として比べる（在籍期間の合計では、今日までを数える）。
+            //¶ 2026/12/19 CC 在籍区分が退会なのに退会年月日が空の相手は、比べない（在籍期間の合計でも数えない。比べると、その会員からの再入会ができなくなる）。
+            //¶ 2026/12/19 CC 退会年月日の当日は在籍に含めて数えるので、相手の退会年月日と同じ日の入会も重なりとする
+            int groupId = Cast.Int(editrow[t_kaiin.FID_KaiinGroup]);
+            if (nyukai != null && groupId > 0)
+            {
+                int kaiinId = Cast.Int(editrow[t_kaiin.FID_Kaiin]);
+                DateTime from = nyukai.Value.Date;
+                DateTime to = (taikai != null) ? taikai.Value.Date : DateTime.MaxValue.Date;
+
+                foreach (DataRow other in editrow.Table.Rows)
+                {
+                    if (other.RowState == DataRowState.Deleted || other.RowState == DataRowState.Detached)
+                    {
+                        continue;
+                    }
+                    if (Cast.Int(other[t_kaiin.FID_Kaiin]) == kaiinId || Cast.Int(other[t_kaiin.FID_KaiinGroup]) != groupId)
+                    {
+                        continue;
+                    }
+
+                    DateTime? otherNyukai = other[t_kaiin.FKaiin_DateNyukai] as DateTime?;
+                    DateTime? otherTaikai = other[t_kaiin.FKaiin_DateTaikai] as DateTime?;
+                    if (otherNyukai == null)
+                    {
+                        continue;
+                    }
+                    if (otherTaikai == null && Cast.Int(other[t_kaiin.FKaiin_TypeZaiseki]) == (int)eTypeZaiseki.Taikai)
+                    {
+                        continue;
+                    }
+
+                    DateTime otherFrom = otherNyukai.Value.Date;
+                    DateTime otherTo = (otherTaikai != null) ? otherTaikai.Value.Date : DateTime.MaxValue.Date;
+
+                    if (from > otherTo || otherFrom > to)
+                    {
+                        continue; // 重なっていない
+                    }
+
+                    if (from < otherFrom && (taikai != null || otherTaikai == null))
+                    {
+                        //¶ 2026/12/19 CC 相手より前に入会していて、相手の入会年月日までに退会していない（元の会員の退会年月日を後ろへ動かした、など）: 退会年月日を直してもらう
+                        showInputError(iTaikaiDate, AppToolTipIndex.InvalidDateOrder, $"再入会後の入会年月日（{AppSDate.GetDateSlash(otherFrom)}）", "前");
+                    }
+                    else if (otherTaikai != null)
+                    {
+                        //¶ 2026/12/19 CC 入会年月日が、相手の退会年月日以前（再入会での入力ミス）: 入会年月日を直してもらう
+                        showInputError(iNyukaiDate, AppToolTipIndex.InvalidDateOrder, $"前回の退会年月日（{AppSDate.GetDateSlash(otherTo)}）", "後");
+                    }
+                    else
+                    {
+                        //¶ 2026/12/19 CC 同じ人の在籍中の会員データが既にあり、その入会年月日以降に入会しようとしている（同じ退会データから2回目の再入会、など）
+                        showInputError(iNyukaiDate, AppToolTipIndex.InvalidDateOrder, $"同じ人の在籍中の会員データの入会年月日（{AppSDate.GetDateSlash(otherFrom)}）", "前");
+                    }
+                    return false;
+                }
+            }
+            //¶ 2026/12/19 CC ここまで
+
             //¶ 2026/12/07 CC ここから 在籍区分と退会年月日の食い違いの検査。
             //¶ 2026/12/07 CC 在籍中かどうかは在籍区分で判定する（退会以外が在籍中。2026/12/07 に確定）。
             //¶ 2026/12/07 CC 引落データの作成と iFAX は在籍区分、在籍期間と年間徴収の Excel は退会年月日で判定するので、食い違うと機能ごとに結果が割れる。

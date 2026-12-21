@@ -329,7 +329,7 @@
         <Name>FldFooterLabel1</Name>
         <Section>PageFooter</Section>
         <Left>180</Left>
-        <Top>2188</Top>
+        <Top>2268</Top>
         <Width>6589</Width>
         <Height>655</Height>
         <Align>LeftTop</Align>
@@ -360,7 +360,7 @@
         <Name>FldCompanyName</Name>
         <Section>PageFooter</Section>
         <Left>5558</Left>
-        <Top>2831</Top>
+        <Top>2911</Top>
         <Width>3951</Width>
         <Height>300</Height>
         <MarginLeft>10</MarginLeft>
@@ -399,7 +399,7 @@
         <Name>FldDateOut</Name>
         <Section>PageFooter</Section>
         <Left>1033</Left>
-        <Top>2931</Top>
+        <Top>3011</Top>
         <Width>1881</Width>
         <Height>320</Height>
         <Align>RightTop</Align>
@@ -419,7 +419,8 @@
         <Top>759</Top>
         <Width>1285</Width>
         <Height>320</Height>
-        <Align>LeftTop</Align>
+        <MarginBottom>70</MarginBottom>
+        <Align>LeftMiddle</Align>
         <Font>
           <Name>ＭＳ 明朝</Name>
           <Size>9.75</Size>
@@ -436,17 +437,16 @@
         <Top>759</Top>
         <Width>2200</Width>
         <Height>320</Height>
-        <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>70</MarginBottom>
-        <Align>LeftTop</Align>
+        <Align>LeftMiddle</Align>
         <Font>
           <Name>ＭＳ 明朝</Name>
           <Size>9.75</Size>
           <GdiCharSet>128</GdiCharSet>
         </Font>
         <Text>
-          <Value sys="string">銀行名</Value>
+          <Value sys="string">銀行名＠＠＠＠＠＠＠</Value>
         </Text>
       </TextField>
       <TextField>
@@ -459,7 +459,7 @@
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>70</MarginBottom>
-        <Align>LeftTop</Align>
+        <Align>LeftMiddle</Align>
         <Font>
           <Name>ＭＳ 明朝</Name>
           <Size>9.75</Size>
@@ -479,7 +479,7 @@
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>70</MarginBottom>
-        <Align>LeftTop</Align>
+        <Align>LeftMiddle</Align>
         <Font>
           <Name>ＭＳ 明朝</Name>
           <Size>9.75</Size>
@@ -499,7 +499,7 @@
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>70</MarginBottom>
-        <Align>RightTop</Align>
+        <Align>RightMiddle</Align>
         <Font>
           <Name>ＭＳ 明朝</Name>
           <Size>9.75</Size>
@@ -530,7 +530,7 @@
         <Name>FldCompanyTel</Name>
         <Section>PageFooter</Section>
         <Left>7034</Left>
-        <Top>3131</Top>
+        <Top>3211</Top>
         <Width>2446</Width>
         <Height>210</Height>
         <Align>RightMiddle</Align>
@@ -547,7 +547,7 @@
         <Name>FldCompanyFax</Name>
         <Section>PageFooter</Section>
         <Left>7034</Left>
-        <Top>3341</Top>
+        <Top>3421</Top>
         <Width>2446</Width>
         <Height>210</Height>
         <Align>RightMiddle</Align>
@@ -854,7 +854,8 @@
         <Top>1079</Top>
         <Width>1285</Width>
         <Height>320</Height>
-        <Align>LeftTop</Align>
+        <MarginBottom>70</MarginBottom>
+        <Align>LeftMiddle</Align>
         <Font>
           <Name>ＭＳ 明朝</Name>
           <Size>9.75</Size>
@@ -871,17 +872,16 @@
         <Top>1079</Top>
         <Width>2200</Width>
         <Height>320</Height>
-        <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>70</MarginBottom>
-        <Align>LeftTop</Align>
+        <Align>LeftMiddle</Align>
         <Font>
           <Name>ＭＳ 明朝</Name>
           <Size>9.75</Size>
           <GdiCharSet>128</GdiCharSet>
         </Font>
         <Text>
-          <Value sys="string">銀行名</Value>
+          <Value sys="string">銀行名＠＠＠＠＠＠＠</Value>
         </Text>
       </TextField>
       <TextField>
@@ -894,7 +894,7 @@
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>70</MarginBottom>
-        <Align>LeftTop</Align>
+        <Align>LeftMiddle</Align>
         <Font>
           <Name>ＭＳ 明朝</Name>
           <Size>9.75</Size>
@@ -914,7 +914,7 @@
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>70</MarginBottom>
-        <Align>LeftTop</Align>
+        <Align>LeftMiddle</Align>
         <Font>
           <Name>ＭＳ 明朝</Name>
           <Size>9.75</Size>
@@ -934,7 +934,7 @@
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>70</MarginBottom>
-        <Align>RightTop</Align>
+        <Align>RightMiddle</Align>
         <Font>
           <Name>ＭＳ 明朝</Name>
           <Size>9.75</Size>
@@ -951,7 +951,8 @@
         <Top>1399</Top>
         <Width>1285</Width>
         <Height>320</Height>
-        <Align>LeftTop</Align>
+        <MarginBottom>70</MarginBottom>
+        <Align>LeftMiddle</Align>
         <Font>
           <Name>ＭＳ 明朝</Name>
           <Size>9.75</Size>
@@ -968,17 +969,16 @@
         <Top>1399</Top>
         <Width>2200</Width>
         <Height>320</Height>
-        <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>70</MarginBottom>
-        <Align>LeftTop</Align>
+        <Align>LeftMiddle</Align>
         <Font>
           <Name>ＭＳ 明朝</Name>
           <Size>9.75</Size>
           <GdiCharSet>128</GdiCharSet>
         </Font>
         <Text>
-          <Value sys="string">銀行名</Value>
+          <Value sys="string">銀行名＠＠＠＠＠＠＠</Value>
         </Text>
       </TextField>
       <TextField>
@@ -991,7 +991,7 @@
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>70</MarginBottom>
-        <Align>LeftTop</Align>
+        <Align>LeftMiddle</Align>
         <Font>
           <Name>ＭＳ 明朝</Name>
           <Size>9.75</Size>
@@ -1011,7 +1011,7 @@
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>70</MarginBottom>
-        <Align>LeftTop</Align>
+        <Align>LeftMiddle</Align>
         <Font>
           <Name>ＭＳ 明朝</Name>
           <Size>9.75</Size>
@@ -1031,7 +1031,7 @@
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>70</MarginBottom>
-        <Align>RightTop</Align>
+        <Align>RightMiddle</Align>
         <Font>
           <Name>ＭＳ 明朝</Name>
           <Size>9.75</Size>
@@ -1053,6 +1053,58 @@
           <Width>5</Width>
         </Line>
       </ShapeField>
+      <TextField>
+        <Name>FldBanklbl4</Name>
+        <Section>PageFooter</Section>
+        <Left>1449</Left>
+        <Top>1719</Top>
+        <Width>1285</Width>
+        <Height>320</Height>
+        <MarginBottom>70</MarginBottom>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ 明朝</Name>
+          <Size>9.75</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">扱銀行 ９．</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>FldBankName4</Name>
+        <Section>PageFooter</Section>
+        <Left>2914</Left>
+        <Top>1719</Top>
+        <Width>2200</Width>
+        <Height>320</Height>
+        <MarginRight>50</MarginRight>
+        <MarginBottom>70</MarginBottom>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ 明朝</Name>
+          <Size>9.75</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">現金</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>FldBanklblTxt</Name>
+        <Section>PageFooter</Section>
+        <Left>1449</Left>
+        <Top>1724</Top>
+        <Width>8227</Width>
+        <Height>320</Height>
+        <MarginBottom>70</MarginBottom>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ 明朝</Name>
+          <Size>9.75</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+      </TextField>
     </Fields>
   </Report>
   <Report ref="1">
@@ -3361,7 +3413,8 @@
         <Top>660</Top>
         <Width>1285</Width>
         <Height>320</Height>
-        <Align>LeftTop</Align>
+        <MarginBottom>70</MarginBottom>
+        <Align>LeftMiddle</Align>
         <Font>
           <Name>ＭＳ 明朝</Name>
           <Size>9.75</Size>
@@ -3378,17 +3431,16 @@
         <Top>660</Top>
         <Width>2200</Width>
         <Height>320</Height>
-        <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>70</MarginBottom>
-        <Align>LeftTop</Align>
+        <Align>LeftMiddle</Align>
         <Font>
           <Name>ＭＳ 明朝</Name>
           <Size>9.75</Size>
           <GdiCharSet>128</GdiCharSet>
         </Font>
         <Text>
-          <Value sys="string">銀行名</Value>
+          <Value sys="string">銀行名＠＠＠＠＠＠＠</Value>
         </Text>
       </TextField>
       <TextField>
@@ -3401,7 +3453,7 @@
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>70</MarginBottom>
-        <Align>LeftTop</Align>
+        <Align>LeftMiddle</Align>
         <Font>
           <Name>ＭＳ 明朝</Name>
           <Size>9.75</Size>
@@ -3421,7 +3473,7 @@
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>70</MarginBottom>
-        <Align>LeftTop</Align>
+        <Align>LeftMiddle</Align>
         <Font>
           <Name>ＭＳ 明朝</Name>
           <Size>9.75</Size>
@@ -3441,7 +3493,7 @@
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>70</MarginBottom>
-        <Align>RightTop</Align>
+        <Align>RightMiddle</Align>
         <Font>
           <Name>ＭＳ 明朝</Name>
           <Size>9.75</Size>
@@ -3458,7 +3510,8 @@
         <Top>980</Top>
         <Width>1285</Width>
         <Height>320</Height>
-        <Align>LeftTop</Align>
+        <MarginBottom>70</MarginBottom>
+        <Align>LeftMiddle</Align>
         <Font>
           <Name>ＭＳ 明朝</Name>
           <Size>9.75</Size>
@@ -3475,17 +3528,16 @@
         <Top>980</Top>
         <Width>2200</Width>
         <Height>320</Height>
-        <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>70</MarginBottom>
-        <Align>LeftTop</Align>
+        <Align>LeftMiddle</Align>
         <Font>
           <Name>ＭＳ 明朝</Name>
           <Size>9.75</Size>
           <GdiCharSet>128</GdiCharSet>
         </Font>
         <Text>
-          <Value sys="string">銀行名</Value>
+          <Value sys="string">銀行名＠＠＠＠＠＠＠</Value>
         </Text>
       </TextField>
       <TextField>
@@ -3498,7 +3550,7 @@
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>70</MarginBottom>
-        <Align>LeftTop</Align>
+        <Align>LeftMiddle</Align>
         <Font>
           <Name>ＭＳ 明朝</Name>
           <Size>9.75</Size>
@@ -3518,7 +3570,7 @@
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>70</MarginBottom>
-        <Align>LeftTop</Align>
+        <Align>LeftMiddle</Align>
         <Font>
           <Name>ＭＳ 明朝</Name>
           <Size>9.75</Size>
@@ -3538,7 +3590,7 @@
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>70</MarginBottom>
-        <Align>RightTop</Align>
+        <Align>RightMiddle</Align>
         <Font>
           <Name>ＭＳ 明朝</Name>
           <Size>9.75</Size>
@@ -3555,7 +3607,8 @@
         <Top>1300</Top>
         <Width>1285</Width>
         <Height>320</Height>
-        <Align>LeftTop</Align>
+        <MarginBottom>70</MarginBottom>
+        <Align>LeftMiddle</Align>
         <Font>
           <Name>ＭＳ 明朝</Name>
           <Size>9.75</Size>
@@ -3572,17 +3625,16 @@
         <Top>1300</Top>
         <Width>2200</Width>
         <Height>320</Height>
-        <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>70</MarginBottom>
-        <Align>LeftTop</Align>
+        <Align>LeftMiddle</Align>
         <Font>
           <Name>ＭＳ 明朝</Name>
           <Size>9.75</Size>
           <GdiCharSet>128</GdiCharSet>
         </Font>
         <Text>
-          <Value sys="string">銀行名</Value>
+          <Value sys="string">銀行名＠＠＠＠＠＠＠</Value>
         </Text>
       </TextField>
       <TextField>
@@ -3595,7 +3647,7 @@
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>70</MarginBottom>
-        <Align>LeftTop</Align>
+        <Align>LeftMiddle</Align>
         <Font>
           <Name>ＭＳ 明朝</Name>
           <Size>9.75</Size>
@@ -3615,7 +3667,7 @@
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>70</MarginBottom>
-        <Align>LeftTop</Align>
+        <Align>LeftMiddle</Align>
         <Font>
           <Name>ＭＳ 明朝</Name>
           <Size>9.75</Size>
@@ -3635,7 +3687,7 @@
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>70</MarginBottom>
-        <Align>RightTop</Align>
+        <Align>RightMiddle</Align>
         <Font>
           <Name>ＭＳ 明朝</Name>
           <Size>9.75</Size>
@@ -4442,6 +4494,58 @@
         <Height>5</Height>
         <Shape type="LineShape" />
       </ShapeField>
+      <TextField>
+        <Name>FldBanklbl4</Name>
+        <Section>PageFooter</Section>
+        <Left>223</Left>
+        <Top>1620</Top>
+        <Width>1285</Width>
+        <Height>320</Height>
+        <MarginBottom>70</MarginBottom>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ 明朝</Name>
+          <Size>9.75</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">扱銀行 ９．</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>FldBankName4</Name>
+        <Section>PageFooter</Section>
+        <Left>1688</Left>
+        <Top>1620</Top>
+        <Width>2200</Width>
+        <Height>320</Height>
+        <MarginRight>50</MarginRight>
+        <MarginBottom>70</MarginBottom>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ 明朝</Name>
+          <Size>9.75</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">現金</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>FldBanklblTxt</Name>
+        <Section>PageFooter</Section>
+        <Left>223</Left>
+        <Top>1625</Top>
+        <Width>8227</Width>
+        <Height>320</Height>
+        <MarginBottom>70</MarginBottom>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ 明朝</Name>
+          <Size>9.75</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+      </TextField>
     </Fields>
   </Report>
   <Report ref="1">
@@ -4772,7 +4876,7 @@
         <Name>FldFooterLabel1</Name>
         <Section>PageFooter</Section>
         <Left>180</Left>
-        <Top>2188</Top>
+        <Top>2268</Top>
         <Width>6589</Width>
         <Height>655</Height>
         <Align>LeftTop</Align>
@@ -4803,7 +4907,7 @@
         <Name>FldCompanyName</Name>
         <Section>PageFooter</Section>
         <Left>5558</Left>
-        <Top>2831</Top>
+        <Top>2911</Top>
         <Width>3951</Width>
         <Height>300</Height>
         <MarginLeft>10</MarginLeft>
@@ -4842,7 +4946,7 @@
         <Name>FldDateOut</Name>
         <Section>PageFooter</Section>
         <Left>1033</Left>
-        <Top>2931</Top>
+        <Top>3011</Top>
         <Width>1881</Width>
         <Height>320</Height>
         <Align>RightTop</Align>
@@ -4862,7 +4966,8 @@
         <Top>759</Top>
         <Width>1285</Width>
         <Height>320</Height>
-        <Align>LeftTop</Align>
+        <MarginBottom>70</MarginBottom>
+        <Align>LeftMiddle</Align>
         <Font>
           <Name>ＭＳ 明朝</Name>
           <Size>9.75</Size>
@@ -4879,17 +4984,16 @@
         <Top>759</Top>
         <Width>2200</Width>
         <Height>320</Height>
-        <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>70</MarginBottom>
-        <Align>LeftTop</Align>
+        <Align>LeftMiddle</Align>
         <Font>
           <Name>ＭＳ 明朝</Name>
           <Size>9.75</Size>
           <GdiCharSet>128</GdiCharSet>
         </Font>
         <Text>
-          <Value sys="string">銀行名</Value>
+          <Value sys="string">銀行名＠＠＠＠＠＠＠</Value>
         </Text>
       </TextField>
       <TextField>
@@ -4902,7 +5006,7 @@
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>70</MarginBottom>
-        <Align>LeftTop</Align>
+        <Align>LeftMiddle</Align>
         <Font>
           <Name>ＭＳ 明朝</Name>
           <Size>9.75</Size>
@@ -4922,7 +5026,7 @@
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>70</MarginBottom>
-        <Align>LeftTop</Align>
+        <Align>LeftMiddle</Align>
         <Font>
           <Name>ＭＳ 明朝</Name>
           <Size>9.75</Size>
@@ -4942,7 +5046,7 @@
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>70</MarginBottom>
-        <Align>RightTop</Align>
+        <Align>RightMiddle</Align>
         <Font>
           <Name>ＭＳ 明朝</Name>
           <Size>9.75</Size>
@@ -4973,7 +5077,7 @@
         <Name>FldCompanyTel</Name>
         <Section>PageFooter</Section>
         <Left>7034</Left>
-        <Top>3131</Top>
+        <Top>3211</Top>
         <Width>2446</Width>
         <Height>210</Height>
         <Align>RightMiddle</Align>
@@ -4990,7 +5094,7 @@
         <Name>FldCompanyFax</Name>
         <Section>PageFooter</Section>
         <Left>7034</Left>
-        <Top>3341</Top>
+        <Top>3421</Top>
         <Width>2446</Width>
         <Height>210</Height>
         <Align>RightMiddle</Align>
@@ -5297,7 +5401,8 @@
         <Top>1079</Top>
         <Width>1285</Width>
         <Height>320</Height>
-        <Align>LeftTop</Align>
+        <MarginBottom>70</MarginBottom>
+        <Align>LeftMiddle</Align>
         <Font>
           <Name>ＭＳ 明朝</Name>
           <Size>9.75</Size>
@@ -5314,17 +5419,16 @@
         <Top>1079</Top>
         <Width>2200</Width>
         <Height>320</Height>
-        <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>70</MarginBottom>
-        <Align>LeftTop</Align>
+        <Align>LeftMiddle</Align>
         <Font>
           <Name>ＭＳ 明朝</Name>
           <Size>9.75</Size>
           <GdiCharSet>128</GdiCharSet>
         </Font>
         <Text>
-          <Value sys="string">銀行名</Value>
+          <Value sys="string">銀行名＠＠＠＠＠＠＠</Value>
         </Text>
       </TextField>
       <TextField>
@@ -5337,7 +5441,7 @@
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>70</MarginBottom>
-        <Align>LeftTop</Align>
+        <Align>LeftMiddle</Align>
         <Font>
           <Name>ＭＳ 明朝</Name>
           <Size>9.75</Size>
@@ -5357,7 +5461,7 @@
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>70</MarginBottom>
-        <Align>LeftTop</Align>
+        <Align>LeftMiddle</Align>
         <Font>
           <Name>ＭＳ 明朝</Name>
           <Size>9.75</Size>
@@ -5377,7 +5481,7 @@
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>70</MarginBottom>
-        <Align>RightTop</Align>
+        <Align>RightMiddle</Align>
         <Font>
           <Name>ＭＳ 明朝</Name>
           <Size>9.75</Size>
@@ -5394,7 +5498,8 @@
         <Top>1399</Top>
         <Width>1285</Width>
         <Height>320</Height>
-        <Align>LeftTop</Align>
+        <MarginBottom>70</MarginBottom>
+        <Align>LeftMiddle</Align>
         <Font>
           <Name>ＭＳ 明朝</Name>
           <Size>9.75</Size>
@@ -5411,17 +5516,16 @@
         <Top>1399</Top>
         <Width>2200</Width>
         <Height>320</Height>
-        <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>70</MarginBottom>
-        <Align>LeftTop</Align>
+        <Align>LeftMiddle</Align>
         <Font>
           <Name>ＭＳ 明朝</Name>
           <Size>9.75</Size>
           <GdiCharSet>128</GdiCharSet>
         </Font>
         <Text>
-          <Value sys="string">銀行名</Value>
+          <Value sys="string">銀行名＠＠＠＠＠＠＠</Value>
         </Text>
       </TextField>
       <TextField>
@@ -5434,7 +5538,7 @@
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>70</MarginBottom>
-        <Align>LeftTop</Align>
+        <Align>LeftMiddle</Align>
         <Font>
           <Name>ＭＳ 明朝</Name>
           <Size>9.75</Size>
@@ -5454,7 +5558,7 @@
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>70</MarginBottom>
-        <Align>LeftTop</Align>
+        <Align>LeftMiddle</Align>
         <Font>
           <Name>ＭＳ 明朝</Name>
           <Size>9.75</Size>
@@ -5474,7 +5578,7 @@
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
         <MarginBottom>70</MarginBottom>
-        <Align>RightTop</Align>
+        <Align>RightMiddle</Align>
         <Font>
           <Name>ＭＳ 明朝</Name>
           <Size>9.75</Size>
@@ -5496,6 +5600,58 @@
           <Width>5</Width>
         </Line>
       </ShapeField>
+      <TextField>
+        <Name>FldBanklbl4</Name>
+        <Section>PageFooter</Section>
+        <Left>1449</Left>
+        <Top>1719</Top>
+        <Width>1285</Width>
+        <Height>320</Height>
+        <MarginBottom>70</MarginBottom>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ 明朝</Name>
+          <Size>9.75</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">扱銀行 ９．</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>FldBankName4</Name>
+        <Section>PageFooter</Section>
+        <Left>2914</Left>
+        <Top>1719</Top>
+        <Width>2200</Width>
+        <Height>320</Height>
+        <MarginRight>50</MarginRight>
+        <MarginBottom>70</MarginBottom>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ 明朝</Name>
+          <Size>9.75</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">現金</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>FldBanklblTxt</Name>
+        <Section>PageFooter</Section>
+        <Left>1449</Left>
+        <Top>1724</Top>
+        <Width>8227</Width>
+        <Height>320</Height>
+        <MarginBottom>70</MarginBottom>
+        <Align>LeftMiddle</Align>
+        <Font>
+          <Name>ＭＳ 明朝</Name>
+          <Size>9.75</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+      </TextField>
     </Fields>
   </Report>
   <Report ref="1">

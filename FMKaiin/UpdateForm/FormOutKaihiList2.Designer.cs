@@ -43,12 +43,14 @@ namespace App
             this.iKaihiTo = new ComponentSUI.STableComboBox();
             this.lblBankList = new ComponentSUI.SLabel();
             this.iFlgBankList = new ComponentSUI.SCheckBox();
+            this.lblHidden = new ComponentSUI.SLabel();
+            this.iFlgHidden = new ComponentSUI.SCheckBox();
             this.secBody.SuspendLayout();
             this.SuspendLayout();
             // 
             // funckey
             // 
-            this.funckey.Location = new System.Drawing.Point(0, 208);
+            this.funckey.Location = new System.Drawing.Point(0, 239);
             this.funckey.Name = "funckey";
             this.funckey.Size = new System.Drawing.Size(580, 66);
             this.funckey.TabIndex = 1;
@@ -92,6 +94,8 @@ namespace App
             this.secBody.Controls.Add(this.iKaihiTo);
             this.secBody.Controls.Add(this.lblBankList);
             this.secBody.Controls.Add(this.iFlgBankList);
+            this.secBody.Controls.Add(this.lblHidden);
+            this.secBody.Controls.Add(this.iFlgHidden);
             this.secBody.CornerRadius = 8;
             this.secBody.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(108)))), ((int)(((byte)(245)))), ((int)(((byte)(245)))), ((int)(((byte)(255)))));
             this.secBody.HeaderHeight = 0;
@@ -99,7 +103,7 @@ namespace App
             this.secBody.Name = "secBody";
             this.secBody.ShadowColor = System.Drawing.Color.FromArgb(((int)(((byte)(60)))), ((int)(((byte)(84)))), ((int)(((byte)(120)))));
             this.secBody.ShadowSize = 6;
-            this.secBody.Size = new System.Drawing.Size(560, 142);
+            this.secBody.Size = new System.Drawing.Size(560, 173);
             this.secBody.TabIndex = 0;
             // 
             // lblTypeKaihi
@@ -203,13 +207,34 @@ namespace App
             this.iFlgBankList.Text = "出力する";
             this.iFlgBankList.UseVisualStyleBackColor = false;
             // 
+            // lblHidden
+            // 
+            this.lblHidden.BackColor = System.Drawing.Color.Transparent;
+            this.lblHidden.Font = new System.Drawing.Font("BIZ UDPゴシック", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
+            this.lblHidden.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(86)))), ((int)(((byte)(134)))));
+            this.lblHidden.Location = new System.Drawing.Point(26, 117);
+            this.lblHidden.Name = "lblHidden";
+            this.lblHidden.Size = new System.Drawing.Size(118, 24);
+            this.lblHidden.TabIndex = 115;
+            this.lblHidden.TabStop = false;
+            this.lblHidden.Text = "非表示の会費";
+            // 
+            // iFlgHidden
+            // 
+            this.iFlgHidden.Location = new System.Drawing.Point(150, 117);
+            this.iFlgHidden.Name = "iFlgHidden";
+            this.iFlgHidden.Size = new System.Drawing.Size(100, 24);
+            this.iFlgHidden.TabIndex = 5;
+            this.iFlgHidden.Text = "出力する";
+            this.iFlgHidden.UseVisualStyleBackColor = false;
+            // 
             // FormOutKaihiList2
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(10F, 24F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackgroundImage = global::App.Properties.Resources.BackgroundWave;
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.ClientSize = new System.Drawing.Size(580, 274);
+            this.ClientSize = new System.Drawing.Size(580, 305);
             this.Controls.Add(this.secBody);
             this.Controls.Add(this.lblHeading);
             this.Controls.Add(this.icoHeading);
@@ -246,5 +271,7 @@ namespace App
         private ComponentSUI.STableComboBox iKaihiTo;
         private ComponentSUI.SLabel lblBankList;
         private ComponentSUI.SCheckBox iFlgBankList;
+        private ComponentSUI.SLabel lblHidden;
+        private ComponentSUI.SCheckBox iFlgHidden;
     }
 }

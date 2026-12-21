@@ -1,0 +1,66 @@
+# D-19 MAMIS データ取込: 退会した会員は取込先にしない（2026/12/19 に変更。AppMamisImport.matchKaiin）
+#
+# きっかけ: 一致する会員が退会した会員 1 人だけのとき、その会員が取込先になり、氏名や住所が書き換わっていた
+#   （再入会の入会申請が MAMIS にあり、こちらで再入会を登録する前に取り込むと、退会前の会員データが再入会後の内容になる）
+# 変更後: 在籍区分が退会の会員は、医籍登録番号でも氏名等でも、取込先に選ばない。一致する会員が退会した会員しかいない行は、
+#   状況「対象外（退会）」、内容「退会した会員（会員コード …）のため取り込みません。再入会の場合は、会員データで再入会を登録してから取り込んでください」
+#   在籍の会員と退会の会員が並ぶ場合に在籍の会員が選ばれるのは、これまでどおり（D-06 の組 1、D-07 の組 1）
+# 準備（sql）
+#   会員 3（藤沢　一郎）を退会にして、医籍登録番号を 0（未登録）にする（氏名・性別・生年月日だけで一致する、退会の会員）
+#   会員 8（辻堂　修）は、架空データのまま（退会。医籍登録番号 300008）
+# 取込元: Test/data/mamis/d19.csv（3 行）
+#   会員 8: 番号 300008。姓を「大庭」に変え、メールも変えた行（退会前と再入会後で姓が変わった形）
+#   会員 3: 登録と同じ値で、メールだけが違う行（番号 300003 は、登録側が 0 なので一致しない）
+#   会員 1: 登録と同じ値で、メールだけが違う行（在籍。取込可）
+# 期待値の根拠
+#   会員 8: 番号が一致するのは退会の会員だけ → 氏名等でも一致しない（姓が違う）→ 対象外（退会）。会員コード 010008
+#   会員 3: 番号は一致しない → 氏名等で一致するのは退会の会員（番号 未登録）だけ → 対象外（退会）。会員コード 010003
+#   会員 1: Ok「取込可」。差分はメールの 1 項目
+#   確認画面の集計: CSV 3 名、取込できる 1 名、変更なし 0 名、取込できない 2 名
+#db demo
+sql UPDATE t_kaiin SET Kaiin_TypeZaiseki = 3, Kaiin_IsekiTorokuNo = 0 WHERE ID_Kaiin = 3
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 8 AND Kaiin_TypeZaiseki = 3 AND Kaiin_IsekiTorokuNo = 300008 AND Kaiin_Name = '辻堂　修' AND Kaiin_Mail1 = 'member08@example.jp'
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 3 AND Kaiin_TypeZaiseki = 3 AND Kaiin_Name = '藤沢　一郎' AND Kaiin_Mail1 = 'member03@example.jp'
+login 1 mihon
+wait FormMain2
+click btnMamisImport
+wait FormMamisImport2
+set iFile data\mamis\d19.csv
+key F11
+wait FormMamisImport2_DlgConfirm
+
+expect-value dvHead.Count 3
+expect-text lblSummary CSVの会員数：3名　／　取込できる：1名　／　変更なし：0名　／　取込できない：2名
+show-table dvHead
+expect-table-contains dvHead 対象外（退会）
+expect-table-contains dvHead 退会した会員（会員コード 010008）のため取り込みません。再入会の場合は、会員データで再入会を登録してから取り込んでください
+expect-table-contains dvHead 退会した会員（会員コード 010003）のため取り込みません。再入会の場合は、会員データで再入会を登録してから取り込んでください
+expect-table-contains dvHead 取込可
+expect-table-contains dvHead 010001
+capture confirm
+
+# 対象外の行は、下段が空。会員 1 の差分は 1 項目
+select-row gridHead 0
+expect-value dvDetail.Count 0
+select-row gridHead 1
+expect-value dvDetail.Count 0
+select-row gridHead 2
+expect-value dvDetail.Count 1
+expect-table-contains dvDetail taro.d19@example.jp
+
+key F11
+msgbox Yes 1名の会員情報をMAMISのデータで更新します。
+wait FormMamisImport2_DlgLog
+
+# 会員 1 だけが更新される
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 1 AND Kaiin_Mail1 = 'taro.d19@example.jp'
+# 退会の会員 8・3 は、氏名も、メールも、医籍登録番号も変わらない
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 8 AND Kaiin_TypeZaiseki = 3 AND Kaiin_IsekiTorokuNo = 300008 AND Kaiin_Name = '辻堂　修' AND Kaiin_Mail1 = 'member08@example.jp'
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 3 AND Kaiin_TypeZaiseki = 3 AND Kaiin_IsekiTorokuNo = 0 AND Kaiin_Name = '藤沢　一郎' AND Kaiin_Mail1 = 'member03@example.jp'
+expect-sql 1 SELECT COUNT(*) FROM t_mamis_log WHERE MLG_CntKaiin = 1 AND MLG_CntItem = 1
+expect-sql 0 SELECT COUNT(*) FROM t_mamis_log_detail WHERE ID_Kaiin IN (3, 8)
+
+key F12
+wait FormMamisImport2
+key F12
+wait FormMain2

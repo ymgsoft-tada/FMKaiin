@@ -17,6 +17,8 @@
 #       → ここでは、チェックを外して全件にする（既定のままの動きは F-03a、「除く」の正しさは F-04e）
 #     会費種別一覧表: 会費マスターは、医師会会費（区分 1）51 件、医会等会費（区分 2）1,094 件（テンプレート DB の t_kaihi）
 #       区分ごとに 14 行で改ページ（最後のページは空行で埋める）→ ceil(51/14) + ceil(1094/14) = 4 + 79 = 83 ページ、View.Count 83 × 14 = 1,162
+#       （2026/12/19 から、検索時表示区分が「表示しない」の 443 件は既定で出ない → 区分 2 は 651 件）
+#       ceil(51/14) + ceil(651/14) = 4 + 47 = 51 ページ、View.Count 51 × 14 = 714
 #       「銀行情報 出力する」の有無で、帳票の定義名（Reportname）が 06_KaihiList / 07_KaihiListBank に変わる（ページ数は同じ）
 #     年会費内訳書: 会員ごとに会費の行（t_kaiin_kaihi）を出し、会員ごとに 17 行へ埋める。在籍区分の絞り込みは無いので、退会の会員 8（3 行）も出る → 8 会員 8 ページ、View.Count 136
 #     年間会費徴収予定通知書: 会員ごとに 15 行へ埋める。同じく退会の会員 8 も出る → 8 ページ、View.Count 120
@@ -134,8 +136,8 @@ set iFlgBankList checked:false
 key F9
 wait FormReportPreview2
 expect-value repInfo.Reportname 06_KaihiList
-expect-value repInfo.MaxPage 83
-expect-value repInfo.View.Count 1162
+expect-value repInfo.MaxPage 51
+expect-value repInfo.View.Count 714
 sleep 2000
 capture f01-08-p1
 click btnPageNext
@@ -148,7 +150,7 @@ set iFlgBankList checked:true
 key F9
 wait FormReportPreview2
 expect-value repInfo.Reportname 07_KaihiListBank
-expect-value repInfo.MaxPage 83
+expect-value repInfo.MaxPage 51
 sleep 2000
 capture f01-08-bank-p1
 close

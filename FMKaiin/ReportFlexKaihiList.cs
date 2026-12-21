@@ -97,8 +97,9 @@ namespace App
 		/// <param name="toKbnCd">出力対象会費区分To</param>
 		/// <param name="fromId">出力対象医会From</param>
 		/// <param name="toId">出力対象医会To</param>
+		/// <param name="includeHidden">検索時表示区分が「表示しない」の会費も出すか</param>
 		/// </summary>
-		public void CreateView(object fromKbnCd = null, object toKbnCd = null, object fromId = null, object toId = null)
+		public void CreateView(object fromKbnCd = null, object toKbnCd = null, object fromId = null, object toId = null, bool includeHidden = false)
 		{
 			// 出力用テーブルの作成
 			DataTable dt = new DataTable();
@@ -159,6 +160,9 @@ namespace App
 
 			if (fromKaihi != null) where_kaihi += $" AND {TableProp.t_kaihi}.{t_kaihi.FCD_Kaihi} >= {fromKaihi.CD}";
 			if (toKaihi != null) where_kaihi += $" AND {TableProp.t_kaihi}.{t_kaihi.FCD_Kaihi} <= {toKaihi.CD}";
+
+			//¶ 2026/12/19 CC 検索時表示区分が「表示しない」の会費（コンバートで入った名称なしの行など）は、指定があったときだけ出す
+			if (includeHidden == false) where_kaihi += $" AND {TableProp.t_kaihi}.{t_kaihi.FKaihi_SearchUsed} = TRUE";
 
 			// 会費情報
 			dvKaihi = new DBView(AppGlobal.DB.FillQuery($"SELECT * FROM {TableProp.t_kaihi} WHERE {where_kaihi}"));

@@ -7,7 +7,7 @@
 #   会員一覧表（銀行名）: 15 行 = ceil(会員数 / 15)
 #   会員一覧表（参加医会）: 1 会費 1 行（会費の登録が無い会員は 1 行）、68 行。行数 = 会員の会費の行（会費マスターに存在するもの）+ 会費の行が無い会員の数 → ceil(行数 / 68)
 #   医療機関一覧表: 15 行。「退会した医療機関を除く」を外して全件 → ceil(医療機関数 / 15)
-#   会費種別一覧表: 会費区分ごとに 14 行 → 区分ごとの ceil(件数 / 14) の合計
+#   会費種別一覧表: 会費区分ごとに 14 行 → 区分ごとの ceil(件数 / 14) の合計（2026/12/19 から、検索時表示区分が「表示しない」の会費は既定で出ないので、数えない）
 #   年会費内訳書: 会員ごとに 17 行 → 会員ごとの ceil(会費の行数 / 17) の合計（在籍区分は絞らない）
 #   年間会費徴収予定通知書: 会員ごとに 15 行。会費の行のほかに、調整データ（t_kaiin_chosei）の行も入るので、MaxPage は show-value で出すだけ（計算が合うかの見比べ用に SQL も出す）
 # 自信がない点
@@ -127,7 +127,7 @@ wait FormOutKaihiList2
 set iFlgBankList checked:false
 key F9
 wait FormReportPreview2
-expect-value-sql repInfo.MaxPage SELECT SUM(INT((c + 13) / 14)) FROM (SELECT COUNT(*) AS c FROM t_kaihi WHERE Kaihi_KaihiType IN (1, 2, 3) GROUP BY Kaihi_KaihiType)
+expect-value-sql repInfo.MaxPage SELECT SUM(INT((c + 13) / 14)) FROM (SELECT COUNT(*) AS c FROM t_kaihi WHERE Kaihi_KaihiType IN (1, 2, 3) AND Kaihi_SearchUsed = TRUE GROUP BY Kaihi_KaihiType)
 sleep 2000
 capture f12-08-p1
 click btnPageLast
@@ -149,7 +149,7 @@ wait FormOutKaihiList2
 set iFlgBankList checked:true
 key F9
 wait FormReportPreview2
-expect-value-sql repInfo.MaxPage SELECT SUM(INT((c + 13) / 14)) FROM (SELECT COUNT(*) AS c FROM t_kaihi WHERE Kaihi_KaihiType IN (1, 2, 3) GROUP BY Kaihi_KaihiType)
+expect-value-sql repInfo.MaxPage SELECT SUM(INT((c + 13) / 14)) FROM (SELECT COUNT(*) AS c FROM t_kaihi WHERE Kaihi_KaihiType IN (1, 2, 3) AND Kaihi_SearchUsed = TRUE GROUP BY Kaihi_KaihiType)
 sleep 2000
 capture f12-08-bank-p1
 close

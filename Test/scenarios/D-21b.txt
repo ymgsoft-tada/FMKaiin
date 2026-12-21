@@ -1,0 +1,56 @@
+# D-21b MAMIS データ取込: 取込設定で「氏名・フリガナ」を外していると、氏名が違う会員は、氏名を変えずにほかの項目だけ取り込む。生年月日は外せない（2026/12/19）
+#
+# 外した状態は、D-12 と同じく sql で t_basic.BAS_MamisOffItems に入れて作る。Birth は「常に取込」なので、入っていても無視される
+#   GetOffKeys: Fixed の項目のキーは無視 → 外れるのは Name だけ → 「23項目中 22項目を取り込みます」
+# 取込元: Test/data/mamis/d21.csv（D-21 と同じ）
+#   会員 2: 番号・生年月日が一致、氏名が違う。氏名を外している → 状況は「取込可」。内容「氏名が違います（…）。取込設定で「氏名・フリガナ」を外しているため、氏名は変えません」
+#           差分は 旧氏名・旧氏名フリガナ の 2 項目（旧氏名は別の選択の単位）
+#   会員 6: 不一致（D-21 と同じ）
+#   会員 4: 取込可（メール）
+#   会員 5: 取込可（生年月日。設定に Birth が入っていても取り込む）
+#   確認画面の集計: CSV 4 名、取込できる 3 名、変更なし 0 名、取込できない 1 名。履歴は会員 3 名・項目 4
+# 取込設定の画面（F8）で、生年月日が「（常に取込）」で選べないことは、capture items の画像で見る
+#db demo
+sql UPDATE t_kaiin SET Kaiin_DateBirth = NULL WHERE ID_Kaiin IN (5, 6)
+sql UPDATE t_basic SET BAS_MamisOffItems = 'Name,Birth'
+login 1 mihon
+wait FormMain2
+click btnMamisImport
+wait FormMamisImport2
+expect-text lblSetting 23項目中 22項目を取り込みます
+expect-text lblSettingOff （取り込まない：氏名・フリガナ）
+key F8
+wait FormMamisImport2_DlgItems
+capture items
+key F12
+wait FormMamisImport2
+set iFile data\mamis\d21.csv
+key F11
+wait FormMamisImport2_DlgConfirm
+
+expect-value dvHead.Count 4
+expect-text lblSummary CSVの会員数：4名　／　取込できる：3名　／　変更なし：0名　／　取込できない：1名
+show-table dvHead
+expect-table-lacks dvHead 取込可（氏名変更）
+expect-table-contains dvHead 氏名が違います（登録 見本　花子 ／ MAMIS 鎌倉　花子）。取込設定で「氏名・フリガナ」を外しているため、氏名は変えません
+expect-table-contains dvHead 氏名が一致しません（登録 片瀬　陽子 ／ MAMIS 茅崎　陽子）
+select-row gridHead 0
+show-table dvDetail
+expect-value dvDetail.Count 2
+expect-table-lacks dvDetail 鎌倉
+select-row gridHead 3
+expect-value dvDetail.Count 1
+expect-table-contains dvDetail 生年月日
+
+key F11
+msgbox Yes 3名の会員情報をMAMISのデータで更新します。
+wait FormMamisImport2_DlgLog
+
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 2 AND Kaiin_Name = '見本　花子' AND Kaiin_NameKana = 'ﾐﾎﾝ ﾊﾅｺ' AND Kaiin_NameOld = '見本　花子'
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 5 AND Kaiin_DateBirth = #1976/07/07#
+expect-sql 1 SELECT COUNT(*) FROM t_mamis_log WHERE MLG_CntKaiin = 3 AND MLG_CntItem = 4
+
+key F12
+wait FormMamisImport2
+key F12
+wait FormMain2

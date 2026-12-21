@@ -1522,21 +1522,26 @@
 			<tr><td class="key">取込可</td><td>医籍登録番号で会員が見つかり、変わる項目がある</td><td style="white-space: nowrap;">される</td></tr>
 			<tr><td class="key">取込可（注意）</td><td>取り込めるが、取り込まれない項目がある（「内容」の列に理由）</td><td style="white-space: nowrap;">される</td></tr>
 			<tr><td class="key">取込可（氏名等で照合）</td><td>医籍登録番号では見つからず、氏名・性別・生年月日で会員が見つかった。取り込むと、医籍登録番号も登録される</td><td style="white-space: nowrap;">される</td></tr>
+			<tr><td class="key">取込可（氏名変更）</td><td>医籍登録番号と生年月日が同じで、氏名が違う（赤い行）。取り込むと、氏名が MAMIS の氏名に変わる</td><td style="white-space: nowrap;">される</td></tr>
 			<tr><td class="key">変更なし</td><td>会員は見つかったが、変わる項目がない（灰色の行）</td><td style="white-space: nowrap;">されない</td></tr>
 			<tr><td class="key">会員なし</td><td>あてはまる会員が、登録されていない（赤い行）</td><td style="white-space: nowrap;">されない</td></tr>
-			<tr><td class="key">不一致</td><td>会員を 1 人に決められない。または、番号は同じでも氏名か生年月日が違う（赤い行）</td><td style="white-space: nowrap;">されない</td></tr>
+			<tr><td class="key">不一致</td><td>会員を 1 人に決められない。または、番号は同じでも生年月日が違う、氏名が違って生年月日で本人と確かめられない（赤い行）</td><td style="white-space: nowrap;">されない</td></tr>
+			<tr><td class="key">対象外（退会）</td><td>あてはまる会員が、退会した会員しかいない（赤い行）。「内容」の列に、その会員の会員コード</td><td style="white-space: nowrap;">されない</td></tr>
 		</tbody>
 	</table>
 	<h2 class="band">会員の照合</h2>
 	<ul class="ops">
 		<li>まず、医籍登録番号が同じ会員を探します</li>
 		<li>見つからないときは、氏名・性別・生年月日の 3 つが同じ会員を探します</li>
-		<li>あてはまる会員が 2 人以上いるときは、退会していない会員が選ばれます。それでも 1 人に決まらないときは、「不一致」になります</li>
+		<li>退会した会員（在籍区分が「退会」）は、取り込む相手になりません。あてはまる会員が退会した会員だけのときは、「対象外（退会）」になります</li>
+		<li>退会していない会員が 2 人以上あてはまるときは、「不一致」になります</li>
 		<li>CSV に、同じ人の行がいくつもあるときは、MAMIS での更新日時がいちばん新しい行が使われます</li>
 	</ul>
 	<div class="note">
 		<h3>「会員なし」「不一致」の会員を取り込むには</h3>
-		<p><span class="scr">会員データ</span>で、その会員の医籍登録番号・氏名・生年月日が MAMIS と同じになっているかを確かめます。登録されていない会員は、先に追加します。直してから、もう一度<span class="fk"><kbd>F11</kbd>取込開始</span>を押してください。</p>
+		<p><span class="scr">会員データ</span>で、その会員の医籍登録番号・氏名・生年月日が MAMIS と同じになっているかを確かめます。登録されていない会員は、先に追加します。直してから、もう一度<span class="fk"><kbd>F11</kbd>取込開始</span>を押してください。氏名が変わった会員は、医籍登録番号と生年月日を登録しておけば、「取込可（氏名変更）」として氏名も更新されます。</p>
+		<h3>「対象外（退会）」の会員を取り込むには</h3>
+		<p>退会した会員のデータは、MAMIS の内容で書き換えません。再入会した人の場合は、先に<span class="scr">会員データ</span>で再入会を登録します。そのあとで取り込むと、再入会した会員データのほうに取り込まれます。</p>
 	</div>
 </section>
 
@@ -1590,7 +1595,8 @@
 	<table class="grid" style="margin-top: 3mm;">
 		<thead><tr><th>項目</th><th>内容</th></tr></thead>
 		<tbody>
-			<tr><td class="key">医籍登録番号（常に取込）</td><td>会員の照合に使うので、チェックを外せません。</td></tr>
+			<tr><td class="key">医籍登録番号・生年月日（常に取込）</td><td>会員の照合に使うので、チェックを外せません。生年月日は、登録されていない会員にだけ入ります。</td></tr>
+			<tr><td class="key">氏名・フリガナ</td><td>チェックを外すと、氏名が違う会員（→「取込可（氏名変更）」）も、氏名は変わらず、ほかの項目だけ取り込まれます。</td></tr>
 			<tr><td class="key">退会（年月日・事由・異動先医師会）</td><td>チェックを入れると、退会年月日・退会事由・異動先医師会のほか、在籍区分も更新されます（→ 次のページ）。</td></tr>
 			<tr><td class="key">そのほかの項目</td><td>項目名は、会員データの入力画面の項目に対応しています。</td></tr>
 		</tbody>
@@ -1610,7 +1616,7 @@
 	<table class="grid">
 		<thead><tr><th>場合</th><th>取込</th></tr></thead>
 		<tbody>
-			<tr><td class="key">MAMIS の項目が空</td><td>登録済みの内容が、そのまま残ります。</td></tr>
+			<tr><td class="key">MAMIS の項目が空</td><td>登録済みの内容が、そのまま残ります。ただし、住所が変わるのに MAMIS の建物名が空のときは、住所の下段（建物名）が空欄になります（前の住所の建物名を残さないため）。</td></tr>
 			<tr><td class="key">氏名・フリガナの、空白や全角・半角だけの違い</td><td>変更なしとして扱われます。</td></tr>
 			<tr><td class="key">電話番号・携帯電話番号・FAX が 9 桁より短い</td><td>入力の誤りとして、取り込まれません。</td></tr>
 			<tr><td class="key">診療科目・施設業務・学会のコードが、マスターにない</td><td>その項目だけ取り込まれず、「取込可（注意）」になります。マスターには追加されません。</td></tr>
@@ -1623,6 +1629,7 @@
 		<li>藤沢市医師会の退会（または、ほかの医師会への異動）が、MAMIS で承認済みの場合だけ、退会年月日・退会事由・異動先医師会が取り込まれます</li>
 		<li>退会年月日が今日以前なら、在籍区分も「退会」になります</li>
 		<li>退会年月日が明日以降なら、在籍区分は変わりません。退会年月日を過ぎてから、もう一度取り込むと、「退会」になります</li>
+		<li>在籍区分が「退会」になった会員は、それ以降の取込では「対象外（退会）」になり、内容は変わりません</li>
 	</ul>
 	<div class="note">
 		<h3>医療機関の照合</h3>
@@ -1901,9 +1908,10 @@
 			<tr><td class="key">会費区分</td><td>出す会費区分の範囲（医師会会費、医会等会費、グループ会費）。</td></tr>
 			<tr><td class="key">会費</td><td>出す会費の範囲。</td></tr>
 			<tr><td class="key">銀行情報</td><td>「出力する」にチェックを入れると、会費ごとの口座（銀行・支店・口座番号・口座名義）が入った帳票になります。</td></tr>
+			<tr><td class="key">非表示の会費</td><td>医会会費マスターの検索時表示区分が「表示しない」の会費は、ふだんは出ません。「出力する」にチェックを入れると、その会費も出ます。</td></tr>
 		</tbody>
 	</table>
-	<div style="margin-top: 4mm;"><div class="crop" style="width: 150.0mm; height: 106.0mm;"><img src="img/rep-kaihilist-preview.png" alt="会費種別一覧表" style="width: 160.1mm; margin: -18.7mm 0 0 -3.7mm;"></div></div>
+	<div style="margin-top: 4mm;"><div class="crop" style="width: 150.0mm; height: 90.0mm;"><img src="img/rep-kaihilist-preview.png" alt="会費種別一覧表" style="width: 160.1mm; margin: -18.7mm 0 0 -3.7mm;"></div></div>
 	<ul class="ops" style="margin-top: 3mm;">
 		<li>会費ごとに、1 月 ～ 12 月の月額と、合計が出ます</li>
 		<li>会費区分が変わると、ページが変わります</li>

@@ -165,6 +165,13 @@ namespace App
 		{
 			Kaihis = new AppKaihi();
 			Kaihis.Init();
+
+			//¶ 2026/12/19 CC 会員は会費マスターの行を持っているので、会費マスターを作り直したら会員も作り直す。
+			//¶ 2026/12/19 CC 起動時（Init）は会員情報がまだ無く、最後に InitKaiin が呼ばれるので、ここでは何もしない
+			if (Kaiins != null)
+			{
+				InitKaiin();
+			}
 		}
 
 		/// <summary>

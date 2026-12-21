@@ -1,4 +1,5 @@
 # D-06 MAMIS データ取込: 氏名・性別・生年月日が一致する候補が複数いる場合は、退会していない会員が選ばれ、絞れなければ取り込まれない
+# 2026/12/19: 退会した会員は取込先にしないことになった（D-19）。組 3（2 人とも退会）の期待値を「不一致」から「対象外（退会）」に変えた
 #
 # 準備（sql）: 会員 1～5・7 の医籍登録番号を 0（未登録）にして、同じ 3 項目の組を 3 つ作る
 #   組 1: 会員 1（在籍）と会員 3（見本　太郎・1965/04/12 に変え、退会にする）。どちらも男
@@ -7,9 +8,10 @@
 # 取込元: Test/data/mamis/d06.csv（3 行。会員 1・2・5 の登録と同じ値で、メールだけが違う）
 # 期待値の根拠
 #   AppMamisImport.matchKaiin: 番号は dicIseki に無い → 3 項目のキーで dicName を引く。医籍登録番号が未登録の候補が 2 人
-#   AppMamisImport.chooseRow: 退会していない会員に絞る。絞った結果が 1 人ならその会員、0 人なら全員から選び、1 人でなければ null
+#   AppMamisImport.exceptTaikai で退会した会員を除き、chooseRow で 1 人に絞る（1 人でなければ null）。退会した会員しか一致しなければ「対象外（退会）」
 #     組 1 → 会員 1 が選ばれる（OkByName「取込可（氏名等で照合）」）。差分は医籍登録番号（追加）とメールの 2 項目
-#     組 2・組 3 → null。Mismatch「氏名・性別・生年月日が一致する会員が複数登録されているため、対象を決められません」
+#     組 2 → null。Mismatch「氏名・性別・生年月日が一致する会員が複数登録されているため、対象を決められません」
+#     組 3 → Taikai「対象外（退会）」。内容は「退会した会員（会員コード 010005、010007）のため取り込みません。…」
 #   確認画面の集計: CSV 3 名、取込できる 1 名、変更なし 0 名、取込できない 2 名
 #db demo
 sql UPDATE t_kaiin SET Kaiin_IsekiTorokuNo = 0 WHERE ID_Kaiin IN (1, 2, 3, 4, 5, 7)
@@ -32,9 +34,10 @@ expect-text lblSummary CSVの会員数：3名　／　取込できる：1名　�
 expect-table-contains dvHead 取込可（氏名等で照合）
 expect-table-contains dvHead 010001
 expect-table-contains dvHead 氏名・性別・生年月日が一致する会員が複数登録されているため、対象を決められません
+expect-table-contains dvHead 対象外（退会）
+expect-table-contains dvHead 退会した会員（会員コード 010005、010007）のため取り込みません。再入会の場合は、会員データで再入会を登録してから取り込んでください
 expect-table-lacks dvHead 010003
 expect-table-lacks dvHead 010004
-expect-table-lacks dvHead 010007
 capture confirm
 
 # 組 1: 会員 1 の差分は 2 項目

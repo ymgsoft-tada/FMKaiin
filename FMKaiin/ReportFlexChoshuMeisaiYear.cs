@@ -560,7 +560,7 @@ namespace App
 			}
 			else
 			{
-				f.Font.Size = (float)8.25;
+				f.Font.Size = (float)9.75;
 			}
 			setFieldValue(rep, CRep16_ChoshuMeisaiYear.FFldBankName, bankname);
 
@@ -572,7 +572,7 @@ namespace App
 			}
 			else
 			{
-				f.Font.Size = (float)8.25;
+				f.Font.Size = (float)9.75;
 			}
 			setFieldValue(rep, CRep16_ChoshuMeisaiYear.FFldBankNameShiten, bankshitenname);
 

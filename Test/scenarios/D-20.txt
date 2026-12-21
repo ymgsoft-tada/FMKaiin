@@ -1,0 +1,91 @@
+# D-20 MAMIS データ取込: 住所（上段）が変わるのに MAMIS の建物名が空のときは、住所（建物名）を空欄にする（2026/12/19 に追加。AppMamisImport.createItems）
+#
+# きっかけ: マンションから戸建てへの転居などで、上段だけが新しい住所に変わり、下段に前の住所の建物名が残っていた
+#   「MAMIS 側が空欄の項目は、登録済みの値を残す」（仕様 8。D-08）の例外は、この項目だけ
+# 空欄にする条件（3 つとも成り立つとき）
+#   MAMIS の住所（都道府県 + 住所）に値があり、登録済みの住所（上段）と違う / MAMIS の住所建物名が空 / 登録済みの住所（建物名）に値がある
+#   確認画面と取込履歴では、項目「住所（建物名）」、区分「置換」、変更後「（空欄）」
+# 住所（上段）が変わらない行と、住所の列が空の行では、建物名は残る（本人が MAMIS に建物名を入れていないだけの会員の建物名を、消さないため）
+# 準備（sql）: 会員 1～4 の住所（建物名）に値を入れる。会員 5 は空のまま
+# 取込元: Test/data/mamis/d20.csv（5 行。架空データの住所（上段）は「藤沢市見本町n-n-n」）
+#   会員 1: 住所 = 藤沢市新町1-2-3、建物名 空           → 住所（置換）と 住所（建物名）（置換。見本マンション101 → （空欄））の 2 項目
+#   会員 2: 住所は同じ、建物名 空、メールだけが違う     → メールの 1 項目。建物名は残る
+#   会員 3: 住所の列が空、携帯電話番号だけ             → 携帯電話番号の 1 項目。建物名は残る
+#   会員 4: 住所 = 藤沢市新町4-5-6、建物名 = 新町ビル5F → 住所と 住所（建物名）（置換。旧マンション404 → 新町ビル5F）の 2 項目
+#   会員 5: 住所 = 藤沢市新町5-6-7、建物名 空。登録側も空 → 住所の 1 項目
+#   確認画面の集計: CSV 5 名、取込できる 5 名。取込履歴は 5 名・7 項目
+# 確かめていないこと
+#   取込設定で「郵便番号・住所」を外したとき（項目を外す仕組みは、ほかの項目と同じ addItem を通る）
+#db demo
+sql UPDATE t_kaiin SET Kaiin_Addr2 = '見本マンション101' WHERE ID_Kaiin = 1
+sql UPDATE t_kaiin SET Kaiin_Addr2 = '見本ハイツ202' WHERE ID_Kaiin = 2
+sql UPDATE t_kaiin SET Kaiin_Addr2 = '見本コーポ303' WHERE ID_Kaiin = 3
+sql UPDATE t_kaiin SET Kaiin_Addr2 = '旧マンション404' WHERE ID_Kaiin = 4
+expect-sql 4 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin IN (1, 2, 3, 4) AND Kaiin_Addr2 Is Not Null
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 5 AND (Kaiin_Addr2 Is Null OR Kaiin_Addr2 = '')
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 1 AND Kaiin_Addr1 = '藤沢市見本町1-1-1'
+login 1 mihon
+wait FormMain2
+click btnMamisImport
+wait FormMamisImport2
+set iFile data\mamis\d20.csv
+key F11
+wait FormMamisImport2_DlgConfirm
+
+expect-value dvHead.Count 5
+expect-text lblSummary CSVの会員数：5名　／　取込できる：5名　／　変更なし：0名　／　取込できない：0名
+
+# 会員 1: 住所と、住所（建物名）を空欄にする項目
+select-row gridHead 0
+expect-value dvDetail.Count 2
+show-table dvDetail
+expect-table-contains dvDetail 藤沢市新町1-2-3
+expect-table-contains dvDetail 住所（建物名）
+expect-table-contains dvDetail 見本マンション101
+expect-table-contains dvDetail （空欄）
+capture confirm
+# 会員 2: メールだけ
+select-row gridHead 1
+expect-value dvDetail.Count 1
+expect-table-contains dvDetail hanako.d20@example.jp
+expect-table-lacks dvDetail 住所
+# 会員 3: 携帯電話番号だけ
+select-row gridHead 2
+expect-value dvDetail.Count 1
+expect-table-contains dvDetail 090-0000-0003
+expect-table-lacks dvDetail 住所
+# 会員 4: 住所と、住所（建物名）の置き換え
+select-row gridHead 3
+expect-value dvDetail.Count 2
+expect-table-contains dvDetail 旧マンション404
+expect-table-contains dvDetail 新町ビル5F
+expect-table-lacks dvDetail （空欄）
+# 会員 5: 住所だけ
+select-row gridHead 4
+expect-value dvDetail.Count 1
+expect-table-contains dvDetail 藤沢市新町5-6-7
+expect-table-lacks dvDetail 住所（建物名）
+
+key F11
+msgbox Yes 5名の会員情報をMAMISのデータで更新します。
+wait FormMamisImport2_DlgLog
+
+# 会員 1: 住所が変わり、住所（建物名）は空
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 1 AND Kaiin_Addr1 = '藤沢市新町1-2-3' AND (Kaiin_Addr2 Is Null OR Kaiin_Addr2 = '')
+show-sql SELECT IIf(Kaiin_Addr2 Is Null, 'NULL', 'EMPTY') FROM t_kaiin WHERE ID_Kaiin = 1
+# 会員 2・3: 建物名は残る
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 2 AND Kaiin_Addr1 = '藤沢市見本町2-2-2' AND Kaiin_Addr2 = '見本ハイツ202' AND Kaiin_Mail1 = 'hanako.d20@example.jp'
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 3 AND Kaiin_Addr1 = '藤沢市見本町3-3-3' AND Kaiin_Addr2 = '見本コーポ303' AND Kaiin_Tel2 = '090-0000-0003'
+# 会員 4: 建物名は MAMIS の値
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 4 AND Kaiin_Addr1 = '藤沢市新町4-5-6' AND Kaiin_Addr2 = '新町ビル5F'
+# 会員 5: 住所だけ
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 5 AND Kaiin_Addr1 = '藤沢市新町5-6-7' AND (Kaiin_Addr2 Is Null OR Kaiin_Addr2 = '')
+# 取込履歴: 5 名・7 項目。会員 1 の 住所（建物名）は、置換（2）で、変更後が「（空欄）」
+expect-sql 1 SELECT COUNT(*) FROM t_mamis_log WHERE MLG_CntKaiin = 5 AND MLG_CntItem = 7
+expect-sql 1 SELECT COUNT(*) FROM t_mamis_log_detail WHERE ID_Kaiin = 1 AND MLD_ItemName = '住所（建物名）' AND MLD_Type = 2 AND MLD_Before = '見本マンション101' AND MLD_After = '（空欄）'
+expect-sql 0 SELECT COUNT(*) FROM t_mamis_log_detail WHERE ID_Kaiin IN (2, 3, 5) AND MLD_ItemName = '住所（建物名）'
+
+key F12
+wait FormMamisImport2
+key F12
+wait FormMain2
