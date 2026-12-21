@@ -194,6 +194,15 @@ namespace App
 							string nyukai_ym = AppSDate.GetYearMonthSeirekiSlash(kin.XRow.Kaiin_DateNyukai);
 							monthNyukai = Cast.Int(nyukai_ym.Substring(nyukai_ym.Length - 2));
 						}
+						// 退会月の算出 #6246考慮漏れ
+						// ※在籍区分:退会 かつ 退会年月日:値あり 以外は考慮しない
+						int monthTaikai = 13;
+						if (kin.XRow.Kaiin_TypeZaiseki == eTypeZaiseki.Taikai && kin.XRow.Kaiin_DateTaikai_Null != null &&
+							AppSDate.GetYear(SelectedDateYear) == AppSDate.GetYear(kin.XRow.Kaiin_DateTaikai))
+						{
+							string taikai_ym = AppSDate.GetYearMonthSeirekiSlash(kin.XRow.Kaiin_DateTaikai);
+							monthTaikai = Cast.Int(taikai_ym.Substring(taikai_ym.Length - 2));
+						}
 
 						// 参加医会データ
 						for (int k = 0; k < kin.Kaihis.Count; k++)
@@ -206,7 +215,8 @@ namespace App
 							for (int j = 1; j <= 12; j++)
 							{
 								// #6246 指定年の入会者の場合、入会月以前は加算しない
-								if (j >= monthNyukai)
+								//       指定年の退会者の場合、退会月以降は加算しない
+								if (j >= monthNyukai && j <= monthTaikai)
 								{
 									kd.Cost += kin.Kaihis[k].GetCost(j); // 年合計
 								}
