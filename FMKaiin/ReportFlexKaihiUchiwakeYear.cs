@@ -20,7 +20,7 @@ namespace App
 		/// <summary>レポートファイル名</summary>
 		private string ReportFile = $"{AppConst.ReportFolder}{ReportProp.CRepKaihiFilename}";
 
-		private int LINE_MAX_PAGE = 17;
+		private int LINE_MAX_PAGE = 14;
 
 		/// <summary>選択中の年</summary>
 		public DateTime SelectedDateYear { get; set; }

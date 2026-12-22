@@ -121,6 +121,41 @@ namespace App
 		public const string FField15 = "Field15";
 
 		/// <summary>
+		/// フィールド[Field43]。
+		/// </summary>
+		public const string FField43 = "Field43";
+
+		/// <summary>
+		/// フィールド[Field44]。
+		/// </summary>
+		public const string FField44 = "Field44";
+
+		/// <summary>
+		/// フィールド[Field45]。
+		/// </summary>
+		public const string FField45 = "Field45";
+
+		/// <summary>
+		/// フィールド[Field48]。
+		/// </summary>
+		public const string FField48 = "Field48";
+
+		/// <summary>
+		/// フィールド[Field49]。
+		/// </summary>
+		public const string FField49 = "Field49";
+
+		/// <summary>
+		/// フィールド[Field46]。
+		/// </summary>
+		public const string FField46 = "Field46";
+
+		/// <summary>
+		/// フィールド[Field47]。
+		/// </summary>
+		public const string FField47 = "Field47";
+
+		/// <summary>
 		/// フィールド[FldPost]。
 		/// </summary>
 		public const string FFldPost = "FldPost";
@@ -334,6 +369,21 @@ namespace App
 		/// フィールド[FldBanklblTxt]。
 		/// </summary>
 		public const string FFldBanklblTxt = "FldBanklblTxt";
+
+		/// <summary>
+		/// フィールド[FldDate2]。
+		/// </summary>
+		public const string FFldDate2 = "FldDate2";
+
+		/// <summary>
+		/// フィールド[FldDate3]。
+		/// </summary>
+		public const string FFldDate3 = "FldDate3";
+
+		/// <summary>
+		/// フィールド[FldDate4]。
+		/// </summary>
+		public const string FFldDate4 = "FldDate4";
 	}
 
 	/// <summary>
@@ -490,6 +540,81 @@ namespace App
 		/// フィールド[Field29]。
 		/// </summary>
 		public const string FField29 = "Field29";
+
+		/// <summary>
+		/// フィールド[Field30]。
+		/// </summary>
+		public const string FField30 = "Field30";
+
+		/// <summary>
+		/// フィールド[Field31]。
+		/// </summary>
+		public const string FField31 = "Field31";
+
+		/// <summary>
+		/// フィールド[Field32]。
+		/// </summary>
+		public const string FField32 = "Field32";
+
+		/// <summary>
+		/// フィールド[Field33]。
+		/// </summary>
+		public const string FField33 = "Field33";
+
+		/// <summary>
+		/// フィールド[Field34]。
+		/// </summary>
+		public const string FField34 = "Field34";
+
+		/// <summary>
+		/// フィールド[Field35]。
+		/// </summary>
+		public const string FField35 = "Field35";
+
+		/// <summary>
+		/// フィールド[Field36]。
+		/// </summary>
+		public const string FField36 = "Field36";
+
+		/// <summary>
+		/// フィールド[Field37]。
+		/// </summary>
+		public const string FField37 = "Field37";
+
+		/// <summary>
+		/// フィールド[Field38]。
+		/// </summary>
+		public const string FField38 = "Field38";
+
+		/// <summary>
+		/// フィールド[Field39]。
+		/// </summary>
+		public const string FField39 = "Field39";
+
+		/// <summary>
+		/// フィールド[Field40]。
+		/// </summary>
+		public const string FField40 = "Field40";
+
+		/// <summary>
+		/// フィールド[Field41]。
+		/// </summary>
+		public const string FField41 = "Field41";
+
+		/// <summary>
+		/// フィールド[Field42]。
+		/// </summary>
+		public const string FField42 = "Field42";
+
+		/// <summary>
+		/// フィールド[Field43]。
+		/// </summary>
+		public const string FField43 = "Field43";
+
+		/// <summary>
+		/// フィールド[Field44]。
+		/// </summary>
+		public const string FField44 = "Field44";
 
 		/// <summary>
 		/// フィールド[FldCompanyName]。
@@ -1554,6 +1679,41 @@ namespace App
 		public const string FField15 = "Field15";
 
 		/// <summary>
+		/// フィールド[Field43]。
+		/// </summary>
+		public const string FField43 = "Field43";
+
+		/// <summary>
+		/// フィールド[Field44]。
+		/// </summary>
+		public const string FField44 = "Field44";
+
+		/// <summary>
+		/// フィールド[Field45]。
+		/// </summary>
+		public const string FField45 = "Field45";
+
+		/// <summary>
+		/// フィールド[Field48]。
+		/// </summary>
+		public const string FField48 = "Field48";
+
+		/// <summary>
+		/// フィールド[Field49]。
+		/// </summary>
+		public const string FField49 = "Field49";
+
+		/// <summary>
+		/// フィールド[Field46]。
+		/// </summary>
+		public const string FField46 = "Field46";
+
+		/// <summary>
+		/// フィールド[Field47]。
+		/// </summary>
+		public const string FField47 = "Field47";
+
+		/// <summary>
 		/// フィールド[FldPost]。
 		/// </summary>
 		public const string FFldPost = "FldPost";
@@ -1767,6 +1927,21 @@ namespace App
 		/// フィールド[FldBanklblTxt]。
 		/// </summary>
 		public const string FFldBanklblTxt = "FldBanklblTxt";
+
+		/// <summary>
+		/// フィールド[FldDate2]。
+		/// </summary>
+		public const string FFldDate2 = "FldDate2";
+
+		/// <summary>
+		/// フィールド[FldDate3]。
+		/// </summary>
+		public const string FFldDate3 = "FldDate3";
+
+		/// <summary>
+		/// フィールド[FldDate4]。
+		/// </summary>
+		public const string FFldDate4 = "FldDate4";
 	}
 
 	/// <summary>
@@ -1918,6 +2093,76 @@ namespace App
 		/// フィールド[Field28]。
 		/// </summary>
 		public const string FField28 = "Field28";
+
+		/// <summary>
+		/// フィールド[Field29]。
+		/// </summary>
+		public const string FField29 = "Field29";
+
+		/// <summary>
+		/// フィールド[Field30]。
+		/// </summary>
+		public const string FField30 = "Field30";
+
+		/// <summary>
+		/// フィールド[Field31]。
+		/// </summary>
+		public const string FField31 = "Field31";
+
+		/// <summary>
+		/// フィールド[Field32]。
+		/// </summary>
+		public const string FField32 = "Field32";
+
+		/// <summary>
+		/// フィールド[Field33]。
+		/// </summary>
+		public const string FField33 = "Field33";
+
+		/// <summary>
+		/// フィールド[Field34]。
+		/// </summary>
+		public const string FField34 = "Field34";
+
+		/// <summary>
+		/// フィールド[Field35]。
+		/// </summary>
+		public const string FField35 = "Field35";
+
+		/// <summary>
+		/// フィールド[Field36]。
+		/// </summary>
+		public const string FField36 = "Field36";
+
+		/// <summary>
+		/// フィールド[Field37]。
+		/// </summary>
+		public const string FField37 = "Field37";
+
+		/// <summary>
+		/// フィールド[Field38]。
+		/// </summary>
+		public const string FField38 = "Field38";
+
+		/// <summary>
+		/// フィールド[Field39]。
+		/// </summary>
+		public const string FField39 = "Field39";
+
+		/// <summary>
+		/// フィールド[Field40]。
+		/// </summary>
+		public const string FField40 = "Field40";
+
+		/// <summary>
+		/// フィールド[Field41]。
+		/// </summary>
+		public const string FField41 = "Field41";
+
+		/// <summary>
+		/// フィールド[Field42]。
+		/// </summary>
+		public const string FField42 = "Field42";
 
 		/// <summary>
 		/// フィールド[FldCompanyName]。

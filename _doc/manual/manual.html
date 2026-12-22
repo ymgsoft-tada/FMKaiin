@@ -105,7 +105,7 @@
 		<li><a href="#p-rep-iryo">医療機関情報・医療機関一覧表</a><span class="no" data-ref="p-rep-iryo"></span></li>
 		<li><a href="#p-xls-common">Excel出力のしかた</a><span class="no" data-ref="p-xls-common"></span></li>
 		<li class="sub"><a href="#p-xls-shinsei">各種医会等申請書</a><span class="no" data-ref="p-xls-shinsei"></span></li>
-		<li class="sub"><a href="#p-xls-shimin">市民病院在籍者一覧</a><span class="no" data-ref="p-xls-shimin"></span></li>
+		<li class="sub"><a href="#p-xls-shimin">市民病院会費請求</a><span class="no" data-ref="p-xls-shimin"></span></li>
 		<li class="sub"><a href="#p-xls-nenkan">年間会費予定通知・徴収明細書</a><span class="no" data-ref="p-xls-nenkan"></span></li>
 	</ul>
 </section>
@@ -1309,16 +1309,17 @@
 			<li><span class="fk"><kbd>F8</kbd>再入会</span>を押します。在籍区分が「退会」の会員を選んだときだけ押せます</li>
 			<li>入力画面が開くので、入会年月日を入力して、<span class="fk"><kbd>F11</kbd>登録</span>を押します</li>
 		</ul>
-		<div class="crop" style="width: 160mm; height: 8.4mm; margin-top: 2mm;"><img src="img/kaiin-entry-rejoin.png" alt="再入会の入力画面の見出し" style="width: 232mm; margin: -5.6mm 0 0 -2mm;"></div>
+		<div class="crop" style="width: 166mm; height: 8.4mm; margin-top: 2mm;"><img src="img/kaiin-entry-rejoin.png" alt="再入会の入力画面の見出し" style="width: 232mm; margin: -5.6mm 0 0 -2mm;"></div>
 	</div>
 
 	<div class="step">
 		<h2><span class="no">2</span>似た内容の、別の会員を登録するとき（コピー追加）</h2>
 		<ul class="ops">
 			<li>もとにする会員を選んで、<span class="fk"><kbd>F5</kbd>コピー追加</span>を押します</li>
-			<li>氏名とフリガナが空になっているので、入力します。ほかの項目も、新しい会員に合わせて直して、<span class="fk"><kbd>F11</kbd>登録</span>を押します</li>
+			<li>所属が同じ会員を登録するときに使います。会員区分・会費・医療機関などは、写されています</li>
+			<li>本人の情報（氏名・連絡先など）は空になっているので、入力して、<span class="fk"><kbd>F11</kbd>登録</span>を押します</li>
 		</ul>
-		<div class="crop" style="width: 160mm; height: 8.4mm; margin-top: 2mm;"><img src="img/kaiin-entry-copy.png" alt="コピー追加の入力画面の見出し" style="width: 232mm; margin: -5.6mm 0 0 -2mm;"></div>
+		<div class="crop" style="width: 166mm; height: 8.4mm; margin-top: 2mm;"><img src="img/kaiin-entry-copy.png" alt="コピー追加の入力画面の見出し" style="width: 232mm; margin: -5.6mm 0 0 -2mm;"></div>
 	</div>
 
 	<h2 class="band">写される内容の違い</h2>
@@ -1326,13 +1327,11 @@
 		<thead><tr><th>項目</th><th>再入会</th><th>コピー追加</th></tr></thead>
 		<tbody>
 			<tr><td class="key">会員コード・登録日</td><td>新しい番号・今日の日付</td><td>新しい番号・今日の日付</td></tr>
-			<tr><td class="key">氏名・フリガナ</td><td>写される</td><td>空になる</td></tr>
+			<tr><td class="key" style="white-space: normal; min-width: 66mm;">氏名、住所・連絡先、生年月日、医籍登録、学歴、指定口座、異動前医師会、会費減免事由、備考</td><td>写される</td><td>空になる</td></tr>
 			<tr><td class="key">入会年月日・承認日・申請年月日</td><td>空になる</td><td>写される</td></tr>
-			<tr><td class="key">在籍区分</td><td>「在籍」になる</td><td>写される</td></tr>
-			<tr><td class="key">退会年月日・退会事由など</td><td>空になる</td><td>写される</td></tr>
+			<tr><td class="key">在籍区分（退会年月日・退会事由など）</td><td>「在籍」になる（空になる）</td><td>「在籍」になる（空になる）</td></tr>
 			<tr><td class="key">異動情報</td><td>写される</td><td>写されない</td></tr>
-			<tr><td class="key">備考</td><td>写される</td><td>空になる</td></tr>
-			<tr><td class="key">そのほかの項目（住所、会費、口座など）</td><td>写される</td><td>写される</td></tr>
+			<tr><td class="key" style="white-space: normal; min-width: 66mm;">そのほかの項目（性別、会員区分、会費、診療科目、医療機関、参加医会など）</td><td>写される</td><td>写される</td></tr>
 			<tr><td class="key">在籍期間</td><td>もとの会員の期間と合算される</td><td>合算されない</td></tr>
 		</tbody>
 	</table>
@@ -1533,15 +1532,15 @@
 	<ul class="ops">
 		<li>まず、医籍登録番号が同じ会員を探します</li>
 		<li>見つからないときは、氏名・性別・生年月日の 3 つが同じ会員を探します</li>
-		<li>退会した会員（在籍区分が「退会」）は、取り込む相手になりません。あてはまる会員が退会した会員だけのときは、「対象外（退会）」になります</li>
+		<li>退会した会員は、取り込む相手になりません（退会した会員だけなら「対象外（退会）」）</li>
 		<li>退会していない会員が 2 人以上あてはまるときは、「不一致」になります</li>
 		<li>CSV に、同じ人の行がいくつもあるときは、MAMIS での更新日時がいちばん新しい行が使われます</li>
 	</ul>
 	<div class="note">
 		<h3>「会員なし」「不一致」の会員を取り込むには</h3>
-		<p><span class="scr">会員データ</span>で、その会員の医籍登録番号・氏名・生年月日が MAMIS と同じになっているかを確かめます。登録されていない会員は、先に追加します。直してから、もう一度<span class="fk"><kbd>F11</kbd>取込開始</span>を押してください。氏名が変わった会員は、医籍登録番号と生年月日を登録しておけば、「取込可（氏名変更）」として氏名も更新されます。</p>
+		<p><span class="scr">会員データ</span>で、その会員の医籍登録番号・氏名・生年月日が MAMIS と同じになっているかを確かめます。登録されていない会員は、先に追加します。直してから、もう一度<span class="fk"><kbd>F11</kbd>取込開始</span>を押します。氏名が変わった会員は、医籍登録番号と生年月日が同じなら、氏名も更新されます。</p>
 		<h3>「対象外（退会）」の会員を取り込むには</h3>
-		<p>退会した会員のデータは、MAMIS の内容で書き換えません。再入会した人の場合は、先に<span class="scr">会員データ</span>で再入会を登録します。そのあとで取り込むと、再入会した会員データのほうに取り込まれます。</p>
+		<p>退会した会員のデータは、MAMIS の内容で書き換えません。再入会した人は、先に<span class="scr">会員データ</span>で再入会を登録します。そのあと取り込むと、再入会した会員データに取り込まれます。</p>
 	</div>
 </section>
 
@@ -1584,7 +1583,7 @@
 	<ul class="ops">
 		<li>MAMISデータ取込の画面で、<span class="fk"><kbd>F8</kbd>取込設定</span>を押します</li>
 	</ul>
-	<figure class="shot" style="width: 125mm; margin-top: 2mm;">
+	<figure class="shot" style="width: 118mm; margin-top: 2mm;">
 		<img src="img/mamis-setting.png" alt="取込設定の画面">
 	</figure>
 	<ul class="ops" style="margin-top: 3mm;">
@@ -1974,7 +1973,7 @@
 		<thead><tr><th>メニューの名前</th><th>書類</th><th>対象</th></tr></thead>
 		<tbody>
 			<tr><td class="key">各種医会等申請書</td><td>各種医会等（入会・変更・退会）申請書</td><td>会員 1 人</td></tr>
-			<tr><td class="key">市民病院在籍者一覧</td><td>市民病院に在籍する会員の、会費の請求の一覧</td><td>年度と期（4 か月）</td></tr>
+			<tr><td class="key">市民病院会費請求</td><td>市民病院に在籍する会員の、会費の請求の一覧</td><td>年度と期（4 か月）</td></tr>
 			<tr><td class="key">年間会費予定通知・徴収明細書</td><td>年間会費徴収予定通知書、年間会費徴収明細書</td><td>年と、会員 1 人</td></tr>
 		</tbody>
 	</table>
@@ -2032,16 +2031,16 @@
 	</div>
 </section>
 
-<!-- ===== 帳票・Excel出力：Excel出力：市民病院在籍者一覧 ===== -->
+<!-- ===== 帳票・Excel出力：Excel出力：市民病院会費請求 ===== -->
 <section class="page numbered" data-chapter="4　会員登録の帳票・Excel出力" id="p-xls-shimin">
 	<span class="doc-name">藤沢市医師会 会員管理システム 操作マニュアル</span>
-	<div class="title"><h1>Excel出力：市民病院在籍者一覧</h1>
+	<div class="title"><h1>Excel出力：市民病院会費請求</h1>
 		<p class="lead">市民病院に在籍する会員の会費を、期ごとにまとめて請求するための一覧を出力します。</p></div>
 	<div class="cols">
-		<figure class="shot" style="width: 72mm; flex: none; margin: 0;"><img src="img/xls-shimin.png" alt="市民病院在籍者一覧の条件の画面"></figure>
+		<figure class="shot" style="width: 72mm; flex: none; margin: 0;"><img src="img/xls-shimin.png" alt="市民病院会費請求の条件の画面"></figure>
 		<div class="grow">
 		<ul class="ops">
-		<li>会員登録 ＞ Excel出力の<span class="scr">市民病院在籍者一覧</span>をクリック</li>
+		<li>会員登録 ＞ Excel出力の<span class="scr">市民病院会費請求</span>をクリック</li>
 		<li>「出力期間」<span class="req">＊</span>で、年度と期を選びます</li>
 		<li>「医会」で、県医か市医を選びます</li>
 		<li><span class="fk"><kbd>F11</kbd>Excel出力</span>を押して、保存します</li>
@@ -2373,10 +2372,10 @@
 		<thead><tr><th style="white-space: nowrap;">帳票</th><th>内容</th><th>条件</th></tr></thead>
 		<tbody>
 			<tr><td class="key" style="white-space: nowrap;">会員別引落明細表</td><td>会員ごとの、会費の内訳と合計</td><td>会員、金額</td></tr>
-			<tr><td class="key" style="white-space: nowrap;">所属医会別引落明細表</td><td>医会（会費）ごとの、会員と金額の一覧</td><td>医会、金額</td></tr>
-			<tr><td class="key" style="white-space: nowrap;">所属医会別引落集計表</td><td>医会（会費）ごとの合計と、送金先の口座</td><td>医会</td></tr>
+			<tr><td class="key" style="white-space: nowrap;">所属医会別引落明細表</td><td>医会（会費）ごとの、会員と金額の一覧</td><td>期間、医会、金額</td></tr>
+			<tr><td class="key" style="white-space: nowrap;">所属医会別引落集計表</td><td>医会（会費）ごとの合計と、送金先の口座</td><td>期間、医会</td></tr>
 			<tr><td class="key" style="white-space: nowrap;">引落金額確認表</td><td>会員の口座ごとの、引落金額の一覧</td><td>会員、支払方法</td></tr>
-			<tr><td class="key" style="white-space: nowrap;">引落口座別集計表</td><td>送金先の口座ごとの、会費の合計</td><td>なし</td></tr>
+			<tr><td class="key" style="white-space: nowrap;">引落口座別集計表</td><td>送金先の口座ごとの、会費の合計</td><td>期間</td></tr>
 			<tr><td class="key" style="white-space: nowrap;">未入金者用請求書</td><td>引き落とせなかった会員に送る、振込の依頼</td><td>会員、支払方法</td></tr>
 		</tbody>
 	</table>
@@ -2389,6 +2388,7 @@
 		<thead><tr><th style="white-space: nowrap;">条件</th><th>内容</th></tr></thead>
 		<tbody>
 			<tr><td class="key" style="white-space: nowrap;">対象年月<span class="req">＊</span></td><td>帳票を出す月。はじめは、今月になっています</td></tr>
+			<tr><td class="key" style="white-space: nowrap;">期間指定</td><td>「単月」か「複数月」。「複数月」を選ぶと、対象年月を「○月 ～ ○月」の範囲で指定できます。所属医会別引落明細表・集計表と、引落口座別集計表にあります</td></tr>
 			<tr><td class="key" style="white-space: nowrap;">会員・医会</td><td>出す範囲（○ ～ ○）。空のままなら、すべて出ます</td></tr>
 			<tr><td class="key" style="white-space: nowrap;">金額</td><td>会費 1 件の金額の範囲。たとえば、左に「1」を入れると、0 円の行を除けます</td></tr>
 			<tr><td class="key" style="white-space: nowrap;">支払方法</td><td>口座①・口座②・口座③・現金の範囲。口座振替の分だけを出すときは「口座① ～ 口座③」にします</td></tr>
@@ -2438,30 +2438,36 @@
 		<p class="lead">医会（会費）ごとに、誰からいくら徴収するかを出します。明細表は会員の一覧、集計表は医会ごとの合計です。</p></div>
 	<h2 class="band">所属医会別引落明細表</h2>
 	<div class="cols">
-		<div class="crop" style="width: 94.0mm; height: 66.4mm; flex: none;"><img src="img/rep-hiki-ikai-preview.png" alt="所属医会別引落明細表" style="width: 100.3mm; margin: -11.7mm 0 0 -2.3mm;"></div>
+		<div class="crop" style="width: 65.8mm; height: 46.5mm; flex: none;"><img src="img/rep-hiki-ikai-preview.png" alt="所属医会別引落明細表" style="width: 70.2mm; margin: -8.2mm 0 0 -1.6mm;"></div>
 		<div class="grow">
 	<ul class="ops">
-		<li>医会（会費）ごとに、会員と金額が出ます</li>
+		<li>医会（会費）ごとに、会員コードの順で、会員と金額が出ます</li>
 		<li>医会の最後の行に、【合計】の件数と金額が出ます</li>
 		<li>最後に【総合計】が出ます</li>
-		<li>条件: 対象年月<span class="req">＊</span>、医会の範囲、金額の範囲</li>
+		<li>条件: 期間指定、対象年月<span class="req">＊</span>、医会の範囲、金額の範囲</li>
 	</ul>
 		</div>
 	</div>
 	<h2 class="band">所属医会別引落集計表</h2>
 	<div class="cols">
-		<div class="crop" style="width: 94.0mm; height: 66.4mm; flex: none;"><img src="img/rep-hiki-shukei-preview.png" alt="所属医会別引落集計表" style="width: 100.3mm; margin: -11.7mm 0 0 -2.3mm;"></div>
+		<div class="crop" style="width: 65.8mm; height: 46.5mm; flex: none;"><img src="img/rep-hiki-shukei-preview.png" alt="所属医会別引落集計表" style="width: 70.2mm; margin: -8.2mm 0 0 -1.6mm;"></div>
 		<div class="grow">
 	<ul class="ops">
 		<li>医会（会費）ごとに、合計の金額が 1 行で出ます</li>
 		<li>医会会費マスターに登録した、送金先の口座（銀行・支店・口座番号・口座名義）が出ます</li>
-		<li>条件: 対象年月<span class="req">＊</span>、医会の範囲</li>
+		<li>条件: 期間指定、対象年月<span class="req">＊</span>、医会の範囲</li>
 	</ul>
 		</div>
 	</div>
+	<h2 class="band">複数月をまとめて出すとき</h2>
+	<ul class="ops">
+		<li>期間指定で「複数月」を選び、対象年月を「○月 ～ ○月」で指定します。見出しの右に、対象年月が出ます</li>
+		<li>明細表: 会員ごとに、月の行が並びます。会員コードと氏名は、その会員の最初の行だけに出ます</li>
+		<li>集計表: 医会ごとに、月の行が並び、最後に【合計】（期間の合計）が出ます</li>
+	</ul>
 	<div class="note">
 		<h3>2 つの帳票の【総合計】</h3>
-		<p>同じ月の、同じ医会の範囲で出したとき、明細表と集計表の総合計は同じ金額になります。</p>
+		<p>同じ期間の、同じ医会の範囲で出したとき、明細表と集計表の総合計は同じ金額になります。</p>
 	</div>
 	<div class="note">
 		<h3>送金先の口座が空のとき</h3>
@@ -2514,7 +2520,7 @@
 	<ul class="ops">
 		<li>引落業務 ＞ 帳票の<span class="scr">引落口座別集計表</span>をクリック</li>
 		<li>対象年月<span class="req">＊</span>を指定して<span class="fk"><kbd>F9</kbd>印刷プレビュー</span></li>
-		<li>条件は、対象年月だけです</li>
+		<li>条件は、期間指定と対象年月だけです</li>
 	</ul>
 		</div>
 	</div>
@@ -2523,6 +2529,7 @@
 		<li>医会会費マスターに登録した送金先の口座ごとに、会費と金額が出ます</li>
 		<li>会費のまとまり（会費群）ごとに、小計が出ます</li>
 		<li>最後に、【総合計】が出ます</li>
+		<li>期間指定で「複数月」を選ぶと、表の形は同じで、金額が期間の合計になります。月ごとの金額は、所属医会別引落集計表で見ます</li>
 	</ul>
 	<div class="note">
 		<h3>所属医会別引落集計表との違い</h3>
