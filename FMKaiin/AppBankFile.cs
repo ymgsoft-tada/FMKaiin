@@ -250,10 +250,13 @@ namespace App
 
 				prog.SetProgress((i + 1) * 100 / records.Count);
 
+				//¶ 2026/12/22 CC ログの状況は、FB の作成を止める原因（会員情報なし、口座情報の不足）を Error（×）、
+				//¶ 2026/12/22 CC 作成を止めない注意（0円以下で対象外、銀行コードマスタに名称なし）を Warning（▲）に分ける。
+				//¶ 2026/12/22 CC 以前はどちらも ▲ で、止めた原因の行を見分けられなかった
 				// 会員情報が存在しない
 				if (rec.Kaiin.CD_Kaiin_Null == null)
 				{
-					Logs.Apend(LogTable.eStatus.Warning, $"会員ID:{rec.ID_Kaiin}の会員情報が存在しません。");
+					Logs.Apend(LogTable.eStatus.Error, $"会員ID:{rec.ID_Kaiin}の会員情報が存在しません。");
 					cnt_error++;
 					continue;
 				}
@@ -281,27 +284,27 @@ namespace App
 
 				if (noBank == true)
 				{
-					Logs.Apend(LogTable.eStatus.Warning, $"{who}の銀行コードが登録されていません。");
+					Logs.Apend(LogTable.eStatus.Error, $"{who}の銀行コードが登録されていません。");
 					check = false;
 				}
 				if (noShiten == true)
 				{
-					Logs.Apend(LogTable.eStatus.Warning, $"{who}の支店コードが登録されていません。");
+					Logs.Apend(LogTable.eStatus.Error, $"{who}の支店コードが登録されていません。");
 					check = false;
 				}
 				if (rec.Koza.KozaType == eTypeKoza.None)
 				{
-					Logs.Apend(LogTable.eStatus.Warning, $"{who}の口座区分が登録されていません。");
+					Logs.Apend(LogTable.eStatus.Error, $"{who}の口座区分が登録されていません。");
 					check = false;
 				}
 				if (rec.Koza.KozaNo == "")
 				{
-					Logs.Apend(LogTable.eStatus.Warning, $"{who}の口座番号が登録されていません。");
+					Logs.Apend(LogTable.eStatus.Error, $"{who}の口座番号が登録されていません。");
 					check = false;
 				}
 				if (rec.Koza.KozaName == "")
 				{
-					Logs.Apend(LogTable.eStatus.Warning, $"{who}の口座名が登録されていません。");
+					Logs.Apend(LogTable.eStatus.Error, $"{who}の口座名が登録されていません。");
 					check = false;
 				}
 
@@ -350,7 +353,7 @@ namespace App
 			else
 			if (cnt_error > 0)
 			{
-				Logs.Apend(LogTable.eStatus.Warning, $"{cnt_error}件の引落データに不整合があります。内容を確認してください。");
+				Logs.Apend(LogTable.eStatus.Error, $"{cnt_error}件の引落データに不整合があります。×の行の内容を確認してください。");
 				result = eResut.UnmatchData;
 			}
 			else
