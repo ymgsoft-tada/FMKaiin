@@ -73,7 +73,7 @@ namespace App
             this.lblHeading.Size = new System.Drawing.Size(300, 30);
             this.lblHeading.TabIndex = 3;
             this.lblHeading.TabStop = false;
-            this.lblHeading.Text = "市民病院在籍者一覧";
+            this.lblHeading.Text = "市民病院会費請求";
             // 
             // secBody
             // 
@@ -188,7 +188,7 @@ namespace App
             this.MinimizeBox = false;
             this.Name = "FormOutExcelShimingyoinKaihi2";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.Text = "Excel出力：市民病院在籍者一覧";
+            this.Text = "Excel出力：市民病院会費請求";
             this.Controls.SetChildIndex(this.funckey, 0);
             this.Controls.SetChildIndex(this.icoHeading, 0);
             this.Controls.SetChildIndex(this.lblHeading, 0);
