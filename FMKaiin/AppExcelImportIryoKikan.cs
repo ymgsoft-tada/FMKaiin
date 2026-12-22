@@ -775,16 +775,18 @@ namespace App
 						}
 					}
 
+					//¶ 2026/12/22 CC 移行で登録・変更した行は、最終更新者を空にする（移行した担当者（SU）が、帳票の最終更新者に出ていた）。
+					//¶ 2026/12/22 CC 画面で保存した時点で、その担当者が入る
 					if (isnew == true)
 					{
-						row[t_iryokikan.FLastUpdateUser] = AppGlobal.LoginUser.ID;
+						row[t_iryokikan.FLastUpdateUser] = DBNull.Value;
 						tblKikan.Rows.Add(row);
 						cnt_add++;
 					}
 					else
 					if (changed == true)
 					{
-						row[t_iryokikan.FLastUpdateUser] = AppGlobal.LoginUser.ID;
+						row[t_iryokikan.FLastUpdateUser] = DBNull.Value;
 						cnt_update++;
 					}
 					else

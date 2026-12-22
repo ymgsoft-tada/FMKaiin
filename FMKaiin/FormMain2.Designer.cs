@@ -881,7 +881,7 @@
 			this.btnXlsShiminByoin.ShadowSize = 6;
 			this.btnXlsShiminByoin.Size = new System.Drawing.Size(270, 55);
 			this.btnXlsShiminByoin.TabIndex = 1;
-			this.btnXlsShiminByoin.Text = "市民病院在籍者一覧";
+			this.btnXlsShiminByoin.Text = "市民病院会費請求";
 			this.btnXlsShiminByoin.TextGap = 15;
 			// 
 			// btnXlsNenkanChoshu

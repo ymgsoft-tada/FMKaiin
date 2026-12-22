@@ -352,6 +352,12 @@ namespace App
 				sfd.Filter = filter;
 				sfd.RestoreDirectory = true;
 				
+				//¶ 2026/12/22 CC ファイル名の初期値に帳票名を入れる（空のままだった）。ファイル名に使えない文字は _ に置き換える
+				if (string.IsNullOrEmpty(docName) == false)
+				{
+					sfd.FileName = string.Join("_", docName.Split(System.IO.Path.GetInvalidFileNameChars()));
+				}
+				
 				if (sfd.ShowDialog() == DialogResult.OK)
 				{
 					// レポート生成

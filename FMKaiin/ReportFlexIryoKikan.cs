@@ -62,7 +62,7 @@ namespace App
 												(
 													ReportFile,
 													ReportProp.CRepIryoKikanList,
-													"",
+													"医療機関一覧表", //¶ 2026/12/22 CC 帳票名を入れた（PDF 保存のファイル名の初期値と、印刷のスプール名になる）
 													MAX_LINE,
 													outView
 												);

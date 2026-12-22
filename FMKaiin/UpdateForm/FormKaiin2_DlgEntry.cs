@@ -409,7 +409,7 @@ namespace App
                 case eMode.Copy:
                     lblMode.Text = "コピー追加";
                     modeColor = System.Drawing.Color.FromArgb(217, 130, 43);
-                    info = $"コピー元：{SourceKaiin}　　この内容をもとに、別の会員として新しく登録します（異動情報は引き継ぎません）";
+                    info = $"コピー元：{SourceKaiin}　　本人の情報（氏名・連絡先・生年月日・医籍・学歴・口座・経歴・備考）は引き継ぎません"; //¶ 2026/12/22 CC 引き継がない項目を明示した（ラベルの幅に収まるよう、元の文より短くしてある）
                     break;
 
                 case eMode.Rejoin:
