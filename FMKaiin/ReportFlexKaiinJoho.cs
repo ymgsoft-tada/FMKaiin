@@ -61,6 +61,8 @@ namespace App
 			dtKumi = AppGlobal.DB.GetFillTable(TableProp.t_kumicd);
 			dtKaisetsuShutai = AppGlobal.DB.GetFillTable(TableProp.t_kaisetsushutai);
 			dtTantosha = AppGlobal.DB.GetFillTable(TableProp.t_tantosha);
+
+		
 		}
 
 		/// <summary>
@@ -189,7 +191,13 @@ namespace App
 				setFieldValue(rep, CRepKaiinJoho.FFldShisetsuTel, telText(irk[t_iryokikan.FIRK_Tel1], null, irk[t_iryokikan.FIRK_Fax1]));
 				setFieldValue(rep, CRepKaiinJoho.FFldShisetsuPost, irk[t_iryokikan.FIRK_Post]);
 				setFieldValue(rep, CRepKaiinJoho.FFldShisetsuAddr, $"{irk[t_iryokikan.FIRK_Addr1]}　{irk[t_iryokikan.FIRK_Addr2]}".Trim());
-				setFieldValue(rep, CRepKaiinJoho.FFldKaisetsu, lookup(dtKaisetsuShutai, t_kaisetsushutai.FID_Kaisetsushutai, irk[t_iryokikan.FIRK_KaisetsuShutai], t_kaisetsushutai.FKST_Name));
+				
+				DataRow krow = find(dtKaisetsuShutai,t_kaisetsushutai.FID_Kaisetsushutai, irk[t_iryokikan.FIRK_KaisetsuShutai]);
+				string kId = "";
+				if(krow != null)
+				kId = Cast.String(krow[t_kaisetsushutai.FKST_Code]);
+
+				setFieldValue(rep, CRepKaiinJoho.FFldKaisetsu, $"{kId}　{lookup(dtKaisetsuShutai, t_kaisetsushutai.FID_Kaisetsushutai, irk[t_iryokikan.FIRK_KaisetsuShutai], t_kaisetsushutai.FKST_Name)}");
 
 				string byosho = Cast.Bool(irk[t_iryokikan.FIRK_ByoshoUmu]) ? "有" : "無";
 				if (Cast.Int(irk[t_iryokikan.FIRK_Kyoka]) > 0)
@@ -259,7 +267,9 @@ namespace App
 			setFieldValue(rep, CRepKaiinJoho.FFldShusshinIn, xrow[t_kaiin.FKaiin_ShusshinIn]);
 			setFieldValue(rep, CRepKaiinJoho.FFldShuryo, yearMonthText(xrow[t_kaiin.FKaiin_DateShuryo]));
 			setFieldValue(rep, CRepKaiinJoho.FFldGakui, yearMonthText(xrow[t_kaiin.FKaiin_DateShutokuGakui]));
+
 			setFieldValue(rep, CRepKaiinJoho.FFldGakkai, gakkaiText(id_kaiin));
+
 			setFieldValue(rep, CRepKaiinJoho.FFldShiteii, shiteiiText(Cast.Int(xrow[t_kaiin.FKaiin_Shiteii]), Cast.String(xrow[t_kaiin.FKaiin_ShiteiiEtc])));
 
 			//¶ 2026/12/03 CC --- 銀行（指定口座①〜③）---
@@ -428,7 +438,9 @@ namespace App
 				string name = lookup(dtGakkai, t_gakkai.FID_Gakkai, row[t_kaiin_gakkai.FID_Gakkai], t_gakkai.FGKAI_Name);
 				if (name != "")
 				{
-					names.Add(name);
+					DataRow grow = find(dtGakkai, t_gakkai.FID_Gakkai, row[t_kaiin_gakkai.FID_Gakkai]);
+
+					names.Add($"{grow[t_gakkai.FGKAI_Code]} {name}");
 				}
 			}
 
