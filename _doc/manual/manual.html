@@ -2371,7 +2371,7 @@
 	<table class="grid" style="margin-top: 4mm;">
 		<thead><tr><th style="white-space: nowrap;">帳票</th><th>内容</th><th>条件</th></tr></thead>
 		<tbody>
-			<tr><td class="key" style="white-space: nowrap;">会員別引落明細表</td><td>会員ごとの、会費の内訳と合計</td><td>会員、金額</td></tr>
+			<tr><td class="key" style="white-space: nowrap;">会員別引落明細表</td><td>会員ごとの、会費の内訳と合計</td><td>期間、会員、金額</td></tr>
 			<tr><td class="key" style="white-space: nowrap;">所属医会別引落明細表</td><td>医会（会費）ごとの、会員と金額の一覧</td><td>期間、医会、金額</td></tr>
 			<tr><td class="key" style="white-space: nowrap;">所属医会別引落集計表</td><td>医会（会費）ごとの合計と、送金先の口座</td><td>期間、医会</td></tr>
 			<tr><td class="key" style="white-space: nowrap;">引落金額確認表</td><td>会員の口座ごとの、引落金額の一覧</td><td>会員、支払方法</td></tr>
@@ -2388,7 +2388,7 @@
 		<thead><tr><th style="white-space: nowrap;">条件</th><th>内容</th></tr></thead>
 		<tbody>
 			<tr><td class="key" style="white-space: nowrap;">対象年月<span class="req">＊</span></td><td>帳票を出す月。はじめは、今月になっています</td></tr>
-			<tr><td class="key" style="white-space: nowrap;">期間指定</td><td>「単月」か「複数月」。「複数月」を選ぶと、対象年月を「○月 ～ ○月」の範囲で指定できます。所属医会別引落明細表・集計表と、引落口座別集計表にあります</td></tr>
+			<tr><td class="key" style="white-space: nowrap;">期間指定</td><td>「単月」か「複数月」。「複数月」を選ぶと、対象年月を「○月 ～ ○月」の範囲で指定できます。未入金者用請求書と引落金額確認表にはありません</td></tr>
 			<tr><td class="key" style="white-space: nowrap;">会員・医会</td><td>出す範囲（○ ～ ○）。空のままなら、すべて出ます</td></tr>
 			<tr><td class="key" style="white-space: nowrap;">金額</td><td>会費 1 件の金額の範囲。たとえば、左に「1」を入れると、0 円の行を除けます</td></tr>
 			<tr><td class="key" style="white-space: nowrap;">支払方法</td><td>口座①・口座②・口座③・現金の範囲。口座振替の分だけを出すときは「口座① ～ 口座③」にします</td></tr>
@@ -2404,7 +2404,7 @@
 <section class="page numbered" data-chapter="5　引落業務" id="p-hrep-kaiin">
 	<span class="doc-name">藤沢市医師会 会員管理システム 操作マニュアル</span>
 	<div class="title"><h1>会員別引落明細表</h1>
-		<p class="lead">会員ごとに、その月の会費の内訳と合計を出します。会員からの問い合わせや、個別の確認に使います。</p></div>
+		<p class="lead">会員ごとに、会費の内訳と合計を出します。会員からの問い合わせや、個別の確認に使います。</p></div>
 	<div class="cols">
 		<div class="crop" style="width: 80.0mm; height: 113.0mm; flex: none; margin: 0;"><img src="img/rep-hiki-kaiin-preview.png" alt="会員別引落明細表" style="width: 118.8mm; margin: -13.9mm 0 0 -18.4mm;"></div>
 		<div class="grow">
@@ -2412,11 +2412,12 @@
 		<figure class="shot" style="width: 80mm; flex: none; margin: 0;"><img src="img/rep-hiki-kaiin.png" alt="会員別引落明細表の条件の画面"></figure>
 	<ul class="ops" style="margin-top: 3mm;">
 		<li>引落業務 ＞ 帳票の<span class="scr">会員別引落明細表</span>をクリック</li>
-		<li>対象年月を指定して<span class="fk"><kbd>F9</kbd>印刷プレビュー</span></li>
+		<li>期間指定と対象年月を指定して<span class="fk"><kbd>F9</kbd>印刷プレビュー</span></li>
 	</ul>
 	<ul class="ops" style="margin-top: 3mm;">
-		<li>会員ごとに、会費コード・会費名・金額が 1 行ずつ出ます</li>
+		<li>会員コードの順に、会員ごとに、会費コード・会費名・金額が 1 行ずつ出ます</li>
 		<li>会員の最後に、【月計】と【会員計】が出ます</li>
+		<li>複数月のときは、月の順に並び、月ごとに【月計】、会員の最後に期間の【会員計】が出ます</li>
 		<li>0 円の会費（未入会の区分など）も出ます。除くときは、金額の左に「1」を指定します</li>
 	</ul>
 		</div>
@@ -2424,7 +2425,8 @@
 	<table class="grid" style="margin-top: 4mm;">
 		<thead><tr><th style="white-space: nowrap;">条件</th><th>内容</th></tr></thead>
 		<tbody>
-			<tr><td class="key" style="white-space: nowrap;">対象年月<span class="req">＊</span></td><td>明細を出す月</td></tr>
+			<tr><td class="key" style="white-space: nowrap;">期間指定</td><td>「単月」か「複数月」。「複数月」を選ぶと、対象年月を「○月 ～ ○月」の範囲で指定できます</td></tr>
+			<tr><td class="key" style="white-space: nowrap;">対象年月<span class="req">＊</span></td><td>明細を出す月。見出しの右に出ます</td></tr>
 			<tr><td class="key" style="white-space: nowrap;">会員</td><td>出す会員の範囲。1 人だけ出すときは、左右に同じ会員を選びます</td></tr>
 			<tr><td class="key" style="white-space: nowrap;">金額</td><td>会費 1 件の金額の範囲</td></tr>
 		</tbody>

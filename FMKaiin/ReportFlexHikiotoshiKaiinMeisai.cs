@@ -56,6 +56,13 @@ namespace App
 		private string cd;
 		private string yd;
 
+		//¶ 2026/12/23 CC 見出しの対象年月の欄の名前。レイアウト（Hikiotoshi.flxr の 11_HikiotoshiKaiinMeisai）に足した欄。
+		//¶ 2026/12/23 CC XRep_Hikiotoshi.cs（自動生成）を作り直すと CRep11_HikiotoshiKaiinMeisai.FFldDateYear ができるので、そのときは置き換えられる
+		const string FldDateYear = "FldDateYear";
+
+		/// <summary>見出しに出す対象年月（CreateView で作る）</summary>
+		string taishoYMText = "";
+
 
 		//¶ 2026/12/15 CC 使われていないフィールド（総件数 rowCount、金額総合計 costTotal、会員ごと最大ページ数 maxPage、dvKaihi）を削除した（ビルドの警告 CS0414・CS0169）
 
@@ -104,11 +111,18 @@ namespace App
 				SelectedDateYMTo = t;
 			}
 
+			//¶ 2026/12/23 CC 見出しに出す対象年月（単月は「2026年12月」、複数月は「2026年10月 ～ 2026年12月」。ほかの引落の帳票と同じ書式）
+			taishoYMText = $"対象年月：{AppSDate.GetYearMonthSeireki(SelectedDateYMFrom)}";
+			if (SelectedDateYMFrom.Year != SelectedDateYMTo.Year || SelectedDateYMFrom.Month != SelectedDateYMTo.Month)
+			{
+				taishoYMText += $" ～ {AppSDate.GetYearMonthSeireki(SelectedDateYMTo)}";
+			}
+
 			string where_hikiotoshi = $"{TableProp.t_hikiotoshi}.{t_hikiotoshi.FHiki_DateYM} >= #{SelectedDateYMFrom}#";
 
 			if (SelectedDateYMTo != null)
 			{
-				where_hikiotoshi +=	$"AND {TableProp.t_hikiotoshi}.{t_hikiotoshi.FHiki_DateYM} <= #{SelectedDateYMTo}#"; // 対象年月
+				where_hikiotoshi +=	$" AND {TableProp.t_hikiotoshi}.{t_hikiotoshi.FHiki_DateYM} <= #{SelectedDateYMTo}#"; // 対象年月
 			}
 
 			// 抽出条件:金額
@@ -150,13 +164,14 @@ namespace App
 			dvIkai.SortQuery(t_ishikai.FID_Ishikai);
 
 			int id_kaiin = 0;
-			int month = 0;
+			DateTime ymPrev = DateTime.MinValue; //¶ 2026/12/23 CC 直前の行の引落年月（月だけでなく、年も比べる）
 			decimal monthcost = 0;
 			decimal totalCost = 0;
 			int line = 0;
 			decimal allTotal = 0;
 
 			//¶ 2026/12/22 CC 会員の範囲（コード）で絞り、会員コード → 会費コードの順に並べる（以前は会員 ID → 会費 ID の順）
+			//¶ 2026/12/23 CC 複数月のときは、会員の中を 年月 → 会費コードの順にする（月が変わるたびに【月計】を足すため）
 			List<DataRow> hikiRows = new List<DataRow>();
 			for (int i = 0; i < dvHikiotoshi.Count; i++)
 			{
@@ -180,6 +195,7 @@ namespace App
 			hikiRows = hikiRows
 				.OrderBy(x => sortKaiinCode(x))
 				.ThenBy(x => Cast.Int(x[t_hikiotoshi.FID_Kaiin]))
+				.ThenBy(x => Cast.DateTime(x[t_hikiotoshi.FHiki_DateYM]))
 				.ThenBy(x => sortKaihiCode(x))
 				.ToList();
 
@@ -194,7 +210,13 @@ namespace App
 					Kaihi kih = AppGlobal.Kaihis.Get(Cast.Int(xrow[t_hikiotoshi.FID_Kaihi]));
 
 
-					if(id_kaiin != 0 &&  Cast.DateTime(xrow[t_hikiotoshi.FHiki_DateYM]).Month != month)
+					//¶ 2026/12/23 CC 【月計】は、会員が変わったときと、同じ会員で年月が変わったときに足す
+					//¶ 2026/12/23 CC （以前は、複数月で会員が変わっても月が同じだと【月計】が出ず、金額が次の会員へ持ち越されていた。月だけを比べていたので、年も比べる）
+					DateTime ym = Cast.DateTime(xrow[t_hikiotoshi.FHiki_DateYM]);
+					bool kaiinChanged = id_kaiin != 0 && id_kaiin != kn.ID;
+					bool monthChanged = id_kaiin != 0 && (ym.Year != ymPrev.Year || ym.Month != ymPrev.Month);
+
+					if(kaiinChanged == true || monthChanged == true)
 					{
 						DataRow trow = dv.NewRow();
 
@@ -215,29 +237,8 @@ namespace App
 						dv.Add(trow);
 					}
 
-					if(id_kaiin != 0 && id_kaiin != kn.ID)
+					if(kaiinChanged == true)
 					{
-						if(SelectedDateYMFrom.Year == SelectedDateYMTo.Year && SelectedDateYMFrom.Month == SelectedDateYMTo.Month)
-						{
-							DataRow trow = dv.NewRow();
-
-							trow[F_ID_Kaiin] = id_kaiin;
-							trow[F_CD_Kaiin] = kn.CD;
-
-							trow[F_Ikai_Name] = "【月計】";
-
-							trow[F_costHiki] = monthcost;
-
-							trow[F_RowType] = 1;
-
-							line++;
-							trow[F_Line] = line;
-
-							monthcost = 0;
-
-							dv.Add(trow);
-						}
-
 						DataRow trow2 = dv.NewRow();
 
 						trow2[F_ID_Kaiin] = id_kaiin;
@@ -294,7 +295,7 @@ namespace App
 					dv.Add(nrow);
 
 					id_kaiin = kn.ID;
-					month = Cast.DateTime(xrow[t_hikiotoshi.FHiki_DateYM]).Month;
+					ymPrev = ym;
 				}
 			}
 			else
@@ -469,6 +470,9 @@ namespace App
 
 			//会社名
 			setFieldValue(rep, CRep11_HikiotoshiKaiinMeisai.FFldCompanyName, AppGlobal.Basic.BAS_Name);
+
+			//¶ 2026/12/23 CC 対象年月（単月・複数月の範囲）を、見出しの右側に出す
+			setFieldValue(rep, FldDateYear, taishoYMText);
 		}
 
 		/// <summary>

@@ -5862,6 +5862,25 @@
           <Value sys="string">藤沢市医師会</Value>
         </Text>
       </TextField>
+      <TextField>
+        <Name>FldDateYear</Name>
+        <Section>PageHeader</Section>
+        <Left>3793</Left>
+        <Top>540</Top>
+        <Width>4400</Width>
+        <Height>263</Height>
+        <MarginLeft>10</MarginLeft>
+        <MarginRight>10</MarginRight>
+        <Align>RightMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">対象年月：2026年12月</Value>
+        </Text>
+      </TextField>
       <ShapeField>
         <Name>Field4</Name>
         <Section>PageHeader</Section>
