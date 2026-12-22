@@ -35,6 +35,9 @@ namespace App
         //¶ 2026/12/03 CC 出す帳票（開くときに決まる。画面の中では変えられない）
         eReport report;
 
+        //¶ 2026/12/22 CC 「サイン」の行（なし／OP前／OP後）。帳票の右上に出す OP前・OP後サインを選ぶ。医療機関情報のときだけ作る
+        OpSignSelector opSign;
+
         /// <summary>
         /// コンストラクタ
         /// </summary>
@@ -61,6 +64,12 @@ namespace App
                 funckey.Top -= diff;
                 this.ClientSize = new System.Drawing.Size(this.ClientSize.Width, this.ClientSize.Height - diff);
             }
+            //¶ 2026/12/22 CC 医療機関情報のときは、条件の枠のいちばん下に「サイン」の行を足す（医療機関一覧表は対象外）
+            if (report == eReport.Joho)
+            {
+                opSign = new OpSignSelector(this, secBody, funckey);
+            }
+
             //¶ 2026/12/04 CC 見出しのラベルは、フォームのタイトルと同じにする
             lblHeading.Text = this.Text;
 
@@ -216,6 +225,7 @@ namespace App
             view.DataTable.ImportRow(row);
 
             ReportFlexIryoKikanJoho rep = new ReportFlexIryoKikanJoho(view);
+            rep.OpSign = opSign.Kind; //¶ 2026/12/22 CC OP前・OP後サイン
             rep.ReportExec();
             rep = null;
         }

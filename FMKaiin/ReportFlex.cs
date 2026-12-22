@@ -184,6 +184,9 @@ namespace App
 			}
 			/// <summary>両面印刷の有無</summary>
 			public bool Duplex { get; set; }
+
+			/// <summary>OP前・OP後サインの指定。null なら出さない</summary>
+			public ReportFlexCommon.OpSignInfo OpSign { get; set; }
 			
 			/// <summary>印刷時のスプール名</summary>
 			string			docName;
@@ -271,6 +274,8 @@ namespace App
 
 				Report.Clear();
 				Report.Load(Filename, Reportname);
+				//¶ 2026/12/22 CC OP前・OP後サインを足す（指定があるときだけ）
+				ReportFlexCommon.AddOpSign(Report, OpSign);
 				
 				marginBottom = Report.Layout.MarginBottom;
 				marginLeft	 = Report.Layout.MarginLeft;
@@ -547,6 +552,8 @@ namespace App
 
 				// 印刷・外部出力用のレポートファイルを再読み込み
 				orep.Load(Filename, Reportname);
+				//¶ 2026/12/22 CC OP前・OP後サインを足す（指定があるときだけ）
+				ReportFlexCommon.AddOpSign(orep, OpSign);
 				// 印刷ジョブ名を設定
 				orep.DefaultPrintOptions.PrintJobName = docName;
 				
@@ -593,6 +600,8 @@ namespace App
 				// 印刷・外部出力用のレポートファイルを再読み込み
 				out_rep.Clear();
 				out_rep.Load(Filename, Reportname);
+				//¶ 2026/12/22 CC OP前・OP後サインを足す（指定があるときだけ）
+				ReportFlexCommon.AddOpSign(out_rep, OpSign);
 				// 印刷ジョブ名を設定
 				out_rep.DefaultPrintOptions.PrintJobName = docName;
 				

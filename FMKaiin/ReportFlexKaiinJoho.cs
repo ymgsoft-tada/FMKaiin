@@ -21,6 +21,9 @@ namespace App
 		private string ReportFile = $"{AppConst.ReportFolder}{ReportProp.CRepKaiinJohoFilename}";
 
 		//¶ 2026/12/03 CC 1 ページに 1 会員
+		/// <summary>OP前・OP後サイン（右上の赤い丸囲みの文字）。初期値は「出さない」</summary>
+		public ReportFlexCommon.eOpSign OpSign { get; set; }
+
 		private int MAX_LINE = 1;
 
 		private DBView outView;
@@ -88,6 +91,9 @@ namespace App
 												);
 
 			repinfo.PrintSection += Repinfo_PrintSection;
+
+			//¶ 2026/12/22 CC OP前・OP後サイン。題名の行の右端。直径 700（約 12mm）。すぐ下（760）に所属医師会の行があるので、これより大きくできない
+			repinfo.OpSign = new ReportFlexCommon.OpSignInfo(OpSign, SectionTypeEnum.Detail, 9850, 0, 700);
 
 			if (repinfo.View.Count == 0)
 			{

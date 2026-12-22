@@ -28,6 +28,9 @@ namespace App
 		private DBView dvKaisetsuShutai;
 		private DBView dvTantosha;
 
+		/// <summary>OP前・OP後サイン（右上の赤い丸囲みの文字）。初期値は「出さない」</summary>
+		public ReportFlexCommon.eOpSign OpSign { get; set; }
+
 		private int MAX_LINE = 1;
 		private string FldKamoku = "F_Kamoku";
 
@@ -77,6 +80,9 @@ namespace App
 
 			repinfo.StartPage += Repinfo_StartPage;
 			repinfo.PrintSection += Repinfo_PrintSection;
+
+			//¶ 2026/12/22 CC OP前・OP後サイン。題名の右端。直径 850（約 15mm）。ページヘッダーの高さ（876）に収める
+			repinfo.OpSign = new ReportFlexCommon.OpSignInfo(OpSign, SectionTypeEnum.PageHeader, 9700, 0, 850);
 
 			if (repinfo.View.Count == 0)
 			{

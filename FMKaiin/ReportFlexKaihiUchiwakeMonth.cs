@@ -20,6 +20,9 @@ namespace App
 		/// <summary>レポートファイル名</summary>
 		private string ReportFile = $"{AppConst.ReportFolder}{ReportProp.CRepKaihiFilename}";
 
+		/// <summary>OP前・OP後サイン（右上の赤い丸囲みの文字）。初期値は「出さない」</summary>
+		public ReportFlexCommon.eOpSign OpSign { get; set; }
+
 		private int LINE_MAX_PAGE = 17; //¶ 2026/12/22 CC 14 → 17。レイアウト（Kaihi.flxr）のヘッダーとフッターを詰めたので、17 行で 1 ページに収まる
 
 		/// <summary>選択中の年月</summary>
@@ -316,6 +319,9 @@ namespace App
 			repinfo.StartSection	+= Repinfo_StartSection;
 			repinfo.PrintSection	+= Repinfo_PrintSection;
 			repinfo.EndPage			+= Repinfo_EndPage;
+
+			//¶ 2026/12/22 CC OP前・OP後サイン。右上の「コード:」（下線が 542）の下。直径 850（約 15mm）
+			repinfo.OpSign = new ReportFlexCommon.OpSignInfo(OpSign, SectionTypeEnum.PageHeader, 8810, 620, 850);
 
 			if(repinfo.View.Count == 0)
 			{

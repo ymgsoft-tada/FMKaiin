@@ -586,5 +586,104 @@ namespace App
 			}
 		}
 
+		/// <summary>
+		/// OP前・OP後サインの区分
+		/// </summary>
+		public enum eOpSign
+		{
+			/// <summary>出さない</summary>
+			None = 0,
+			/// <summary>OP前</summary>
+			Mae = 1,
+			/// <summary>OP後</summary>
+			Ato = 2,
+		}
+
+		/// <summary>
+		/// [作成者 CC]
+		/// OP前・OP後サイン（帳票の右上に出す、赤い丸囲みの文字）の指定。
+		/// 位置と大きさは twip。位置は、置くセクションの左上から測る。
+		/// </summary>
+		public class OpSignInfo
+		{
+			/// <summary>区分</summary>
+			public eOpSign Kind { get; set; }
+			/// <summary>置くセクション</summary>
+			public SectionTypeEnum Section { get; set; }
+			/// <summary>丸の左端</summary>
+			public double Left { get; set; }
+			/// <summary>丸の上端</summary>
+			public double Top { get; set; }
+			/// <summary>丸の直径</summary>
+			public double Size { get; set; }
+
+			/// <summary>
+			/// コンストラクタ
+			/// </summary>
+			/// <param name="kind">区分</param>
+			/// <param name="section">置くセクション</param>
+			/// <param name="left">丸の左端</param>
+			/// <param name="top">丸の上端</param>
+			/// <param name="size">丸の直径</param>
+			public OpSignInfo(eOpSign kind, SectionTypeEnum section, double left, double top, double size)
+			{
+				Kind = kind;
+				Section = section;
+				Left = left;
+				Top = top;
+				Size = size;
+			}
+		}
+
+		/// <summary>OP前・OP後サインの丸のフィールド名</summary>
+		public const string OpSignCircleName = "FldOpSignCircle";
+		/// <summary>OP前・OP後サインの文字のフィールド名</summary>
+		public const string OpSignTextName = "FldOpSignText";
+
+		/// <summary>
+		/// 読み込んだレポートに、OP前・OP後サイン（赤い丸と、その中の文字）を足す。
+		/// レイアウト定義（flxr）には項目を置かず、ここで足す。区分が「出さない」のときは何もしない。
+		/// </summary>
+		/// <param name="rep">読み込み済みのレポート</param>
+		/// <param name="info">サインの指定。null なら何もしない</param>
+		public static void AddOpSign(C1FlexReport rep, OpSignInfo info)
+		{
+			if (info == null || info.Kind == eOpSign.None)
+			{
+				return;
+			}
+
+			Color color = Color.Red;
+
+			//¶ 2026/12/22 CC 丸（塗りつぶしなし）
+			ShapeField circle = new ShapeField();
+			circle.Name = OpSignCircleName;
+			circle.Left = info.Left;
+			circle.Top = info.Top;
+			circle.Width = info.Size;
+			circle.Height = info.Size;
+			circle.Shape = new C1.Win.C1Document.EllipseShape();
+			circle.Line = new C1.Win.C1Document.Line(25, color, C1.Win.C1Document.DashStyle.Solid);
+			rep.Sections[info.Section].Fields.Add(circle);
+
+			//¶ 2026/12/22 CC 文字（丸と同じ位置・大きさの欄の中央に置く）。文字の大きさは丸の直径に合わせる（15mm で 14pt、12mm で 12pt）
+			TextField text = new TextField();
+			text.Name = OpSignTextName;
+			text.Left = info.Left;
+			text.Top = info.Top;
+			text.Width = info.Size;
+			//¶ 2026/12/23 CC 文字が丸の中心より少し下に出るので、欄の高さを縮めて上へ寄せる（直径の 2% ぶん。上の位置は変えない＝負の値にしない）
+			text.Height = info.Size - 2 * Math.Round(info.Size * 0.02);
+			text.Align = FieldAlignEnum.CenterMiddle;
+			text.WordWrap = false;
+			text.ForeColor = color;
+			//¶ 2026/12/23 CC 文字を太く大きくした（ＭＳ ゴシックの太字は線が細いので、太字の字形を持つ Meiryo UI にした。大きさは 直径 / 70 → 直径 / 60）
+			text.Font.Name = "Meiryo UI";
+			text.Font.Size = (float)Math.Round(info.Size / 60);
+			text.Font.Bold = true;
+			text.Text = (info.Kind == eOpSign.Mae) ? "OP前" : "OP後";
+			rep.Sections[info.Section].Fields.Add(text);
+		}
+
 	}
 }

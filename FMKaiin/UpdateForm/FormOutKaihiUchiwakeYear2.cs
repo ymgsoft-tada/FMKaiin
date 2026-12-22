@@ -17,12 +17,18 @@ namespace App
         /// <summary>BIZ UDPゴシックが PC に無いときに、見出しや項目名に使うフォント。</summary>
         private const string FallbackFontFamily = "Meiryo UI";
 
+        //¶ 2026/12/22 CC 「サイン」の行（なし／OP前／OP後）。帳票の右上に出す OP前・OP後サインを選ぶ
+        OpSignSelector opSign;
+
         /// <summary>
         /// コンストラクタ
         /// </summary>
         public FormOutKaihiUchiwakeYear2()
         {
             InitializeComponent();
+
+            //¶ 2026/12/22 CC 条件の枠のいちばん下に、「サイン」の行を足す
+            opSign = new OpSignSelector(this, secBody, funckey);
 
             // 背景の画像と、その上に重ねる透明なコントロールをまとめて描いて、ちらつきを抑える
             DoubleBuffered = true;
@@ -96,6 +102,7 @@ namespace App
                 ReportFlexKaihiUchiwakeYear rep = new ReportFlexKaihiUchiwakeYear();
                 //¶ 2026/12/07 CC 対象年は表の作成（CreateView）で会費調整を読むのに使うので、先に渡す
                 rep.SelectedDateYear = iTaishoYear.Value.Value;
+                rep.OpSign = opSign.Kind; //¶ 2026/12/22 CC OP前・OP後サイン
                 rep.CreateView(
                     iKaiinFrom.SelectedValue, iKaiinTo.SelectedValue,
                     iZaisekiFrom.GetValue(iZaisekiFrom.SelectedIndex), iZaisekiTo.GetValue(iZaisekiTo.SelectedIndex),

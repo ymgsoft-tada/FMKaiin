@@ -874,6 +874,7 @@
     <Compile Include="ReportFlex.cs" />
     <Compile Include="ReportFlexChoshuMeisaiYear.cs" />
     <Compile Include="ReportFlexCommon.cs" />
+    <Compile Include="UpdateForm\OpSignSelector.cs" />
     <Compile Include="ReportFlexHikiotoshiIkaiMeisai.cs" />
     <Compile Include="ReportFlexHikiotoshiKozaShukei.cs" />
     <Compile Include="ReportFlexHikiotoshiIkaiShukei.cs" />

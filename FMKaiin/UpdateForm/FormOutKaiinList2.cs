@@ -22,12 +22,21 @@ namespace App
         /// <summary>BIZ UDPゴシックが PC に無いときに、見出しや項目名に使うフォント。</summary>
         private const string FallbackFontFamily = "Meiryo UI";
 
+        //¶ 2026/12/22 CC 「サイン」の行（なし／OP前／OP後）。帳票の右上に出す OP前・OP後サインを選ぶ
+        OpSignSelector opSign;
+
         /// <summary>
         /// コンストラクタ
         /// </summary>
         public FormOutKaiinList2()
         {
             InitializeComponent();
+
+            //¶ 2026/12/22 CC 条件の枠のいちばん下に、「サイン」の行を足す
+            opSign = new OpSignSelector(this, secBody, funckey);
+            //¶ 2026/12/22 CC サインの対象は、会員一覧表（銀行名）だけ。参加医会を選んでいるときは行を隠す
+            opSign.Visible = rdoBank.Checked;
+            rdoBank.CheckedChanged += (s, e) => { opSign.Visible = rdoBank.Checked; };
 
             //¶ 2026/12/03 CC 背景の画像と、その上に重ねる透明なコントロールをまとめて描いて、ちらつきを抑える
             DoubleBuffered = true;
@@ -153,6 +162,7 @@ namespace App
             {
                 //¶ 2026/12/03 CC 会員一覧表（銀行名）
                 ReportFlexKaiinList rep = new ReportFlexKaiinList(new DBView(kaiins));
+                rep.OpSign = opSign.Kind; //¶ 2026/12/22 CC OP前・OP後サイン
                 rep.ReportExec();
                 rep = null;
             }

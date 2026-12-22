@@ -22,6 +22,9 @@ namespace App
 		private DBView outView;
 		private DBView dvBank;
 
+		/// <summary>OP前・OP後サイン（右上の赤い丸囲みの文字）。初期値は「出さない」</summary>
+		public ReportFlexCommon.eOpSign OpSign { get; set; }
+
 		private int MAX_LINE = 15;
 		private int dataCount = 0; //¶ 2026/12/07 CC 空行を足す前の件数（これより後ろの行は空行）
 
@@ -66,6 +69,9 @@ namespace App
 
 			repinfo.StartPage += Repinfo_StartPage;
 			repinfo.PrintSection += Repinfo_PrintSection;
+
+			//¶ 2026/12/22 CC OP前・OP後サイン。題名の右端。直径 850（約 15mm）
+			repinfo.OpSign = new ReportFlexCommon.OpSignInfo(OpSign, SectionTypeEnum.PageHeader, 14579, 90, 850);
 
 			if (repinfo.View.Count == 0)
 			{

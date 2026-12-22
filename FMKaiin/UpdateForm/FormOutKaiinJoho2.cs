@@ -19,12 +19,18 @@ namespace App
         /// <summary>BIZ UDPゴシックが PC に無いときに、見出しや項目名に使うフォント。</summary>
         private const string FallbackFontFamily = "Meiryo UI";
 
+        //¶ 2026/12/22 CC 「サイン」の行（なし／OP前／OP後）。帳票の右上に出す OP前・OP後サインを選ぶ
+        OpSignSelector opSign;
+
         /// <summary>
         /// コンストラクタ
         /// </summary>
         public FormOutKaiinJoho2()
         {
             InitializeComponent();
+
+            //¶ 2026/12/22 CC 条件の枠のいちばん下に、「サイン」の行を足す
+            opSign = new OpSignSelector(this, secBody, funckey);
 
             //¶ 2026/12/03 CC 背景の画像と、その上に重ねる透明なコントロールをまとめて描いて、ちらつきを抑える
             DoubleBuffered = true;
@@ -88,6 +94,7 @@ namespace App
             }
 
             ReportFlexKaiinJoho rep = new ReportFlexKaiinJoho(new DBView(kaiins));
+            rep.OpSign = opSign.Kind; //¶ 2026/12/22 CC OP前・OP後サイン
             rep.ReportExec();
             rep = null;
         }
