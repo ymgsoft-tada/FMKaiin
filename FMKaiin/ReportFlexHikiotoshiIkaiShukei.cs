@@ -348,7 +348,7 @@ namespace App
 												(
 													ReportFile,
 													ReportProp.CRep13_HikiotoshiIkaiShukei,
-													"所属医会別引落明細表",
+													"所属医会別引落集計表", //¶ 2026/12/22 CC 帳票名の誤りを直した（「明細表」になっていた）
 													LINE_MAX_PAGE,
 													OutView
 												);

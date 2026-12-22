@@ -642,7 +642,7 @@ namespace App
 			(
 				ReportFile,
 				ReportProp.CRepAtenaLabel,
-				"",
+				"宛名ラベル", //¶ 2026/12/22 CC 帳票名を入れた（PDF 保存のファイル名の初期値と、印刷のスプール名になる）
 				MAX_LINE,
 				outView
 			);
