@@ -20,7 +20,7 @@ namespace App
 		/// <summary>レポートファイル名</summary>
 		private string ReportFile = $"{AppConst.ReportFolder}{ReportProp.CRepKaihiFilename}";
 
-		private int LINE_MAX_PAGE = 14;
+		private int LINE_MAX_PAGE = 17; //¶ 2026/12/22 CC 14 → 17。レイアウト（Kaihi.flxr）のヘッダーとフッターを詰めたので、17 行で 1 ページに収まる
 
 		/// <summary>選択中の年</summary>
 		public DateTime SelectedDateYear { get; set; }
@@ -205,12 +205,14 @@ namespace App
 						}
 
 						// 参加医会データ
-						for (int k = 0; k < kin.Kaihis.Count; k++)
+						//¶ 2026/12/22 CC 会費コードの順に出す（以前は会員への登録順）
+						List<Kaihi> sortedKaihis = kin.Kaihis.OrderBy(x => x.CD).ToList();
+						for (int k = 0; k < sortedKaihis.Count; k++)
 						{
 							// 会費情報の格納
 							kd = new KaihiData();
 							kd.Kaiin = kin;
-							kd.KaihiName = kin.Kaihis[k].XRow.Kaihi_Name_Null;
+							kd.KaihiName = sortedKaihis[k].XRow.Kaihi_Name_Null;
 							kd.Cost = 0;
 							for (int j = 1; j <= 12; j++)
 							{
@@ -218,19 +220,19 @@ namespace App
 								//       指定年の退会者の場合、退会月以降は加算しない
 								if (j >= monthNyukai && j <= monthTaikai)
 								{
-									kd.Cost += kin.Kaihis[k].GetCost(j); // 年合計
+									kd.Cost += sortedKaihis[k].GetCost(j); // 年合計
 								}
 							}
-							kd.BankIdx = (int)kin.GetShiharai(kin.Kaihis[k].ID);
-							kd.Biko = kin.Kaihis[k].XRow.Kaihi_Biko;
+							kd.BankIdx = (int)kin.GetShiharai(sortedKaihis[k].ID);
+							kd.Biko = sortedKaihis[k].XRow.Kaihi_Biko;
 
 							// 会員ごと会費リスト追加
 							dics[kin.CD].Add(kd);
 
 							// 支払方法リストの処理
-							if (dics_shiharaiKoza[kin.CD].Contains(kin.GetShiharai(kin.Kaihis[k].ID)) == false)
+							if (dics_shiharaiKoza[kin.CD].Contains(kin.GetShiharai(sortedKaihis[k].ID)) == false)
 							{
-								dics_shiharaiKoza[kin.CD].Add(kin.GetShiharai(kin.Kaihis[k].ID));
+								dics_shiharaiKoza[kin.CD].Add(kin.GetShiharai(sortedKaihis[k].ID));
 							}
 
 							// 会費合計の処理
@@ -239,9 +241,16 @@ namespace App
 
 						//¶ 2026/12/07 CC 対象年の会費調整を、会費ごとの行として足し、年間合計に含める
 						dvKaiinChosei.RowFilterQuery($"{t_kaiin_chosei.FID_Kaiin} = {kin.ID}");
+						//¶ 2026/12/22 CC 調整の行は、年月 → 会費コードの順に出す（以前は年月 → 会費 ID の順）
+						List<t_kaiin_chosei> choseis = new List<t_kaiin_chosei>();
 						for (int k = 0; k < dvKaiinChosei.Count; k++)
 						{
-							t_kaiin_chosei crow = new t_kaiin_chosei(dvKaiinChosei[k]);
+							choseis.Add(new t_kaiin_chosei(dvKaiinChosei[k]));
+						}
+						choseis = choseis.OrderBy(x => x.KCS_DateYM).ThenBy(x => { Kaihi c = AppGlobal.Kaihis.Get(x.ID_Kaihi); return c == null ? int.MaxValue : c.CD; }).ToList();
+						for (int k = 0; k < choseis.Count; k++)
+						{
+							t_kaiin_chosei crow = choseis[k];
 							Kaihi kh = AppGlobal.Kaihis.Get(crow.ID_Kaihi);
 
 							kd = new KaihiData();

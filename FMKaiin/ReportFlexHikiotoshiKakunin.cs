@@ -285,7 +285,8 @@ namespace App
 				{
 					Kaiin kin = AppGlobal.Kaiins.GetCode(kvp.Key);
 
-					foreach (var kvp2 in kvp.Value) // Dic支払方法-引落クラス
+					//¶ 2026/12/22 CC 支払方法の順（口座 1 → 2 → 3 → 現金）に出す（以前は、会費 ID の順で最初に現れた支払方法の順）
+					foreach (var kvp2 in kvp.Value.OrderBy(x => (int)x.Key)) // Dic支払方法-引落クラス
 					{
 						DataRow nrow = null;
 

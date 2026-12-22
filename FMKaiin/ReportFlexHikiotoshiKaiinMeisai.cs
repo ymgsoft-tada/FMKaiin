@@ -112,17 +112,13 @@ namespace App
 			Kaiin toKaiin = AppGlobal.Kaiins.Get(Cast.Int(toId));
 
 			// コードの指定が降順の場合の対応
-			if (fromKkaiin != null && toKaiin != null && fromKkaiin.ID > toKaiin.ID)
+			//¶ 2026/12/22 CC 会員の範囲は、ID ではなく会員コードで比べる（画面に出ているのはコード）。引落テーブルには ID しか無いので、読み込んだ後に絞る
+			if (fromKkaiin != null && toKaiin != null && fromKkaiin.CD > toKaiin.CD)
 			{
 				Kaiin kh = fromKkaiin;
 				fromKkaiin = toKaiin;
 				toKaiin = kh;
 			}
-
-			if (fromKkaiin != null)
-				where_hikiotoshi += $" AND {TableProp.t_hikiotoshi}.{t_hikiotoshi.FID_Kaiin} >= {fromKkaiin.ID}";
-			if (toKaiin != null)
-				where_hikiotoshi += $" AND {TableProp.t_hikiotoshi}.{t_hikiotoshi.FID_Kaiin} <= {toKaiin.ID}";
 
 			dvHikiotoshi = new DBView(AppGlobal.DB.FillQuery($"SELECT * FROM {TableProp.t_hikiotoshi} WHERE {where_hikiotoshi}"));
 			dvHikiotoshi.SortQuery($"{t_hikiotoshi.FID_Kaiin},{t_hikiotoshi.FID_Kaihi} ");
@@ -136,12 +132,40 @@ namespace App
 			decimal totalCost = 0;
 			int line = 0;
 			decimal allTotal = 0;
-			// 対象年月に引落データあり
-			if (dvHikiotoshi.Count > 0)
+
+			//¶ 2026/12/22 CC 会員の範囲（コード）で絞り、会員コード → 会費コードの順に並べる（以前は会員 ID → 会費 ID の順）
+			List<DataRow> hikiRows = new List<DataRow>();
+			for (int i = 0; i < dvHikiotoshi.Count; i++)
 			{
-				for(int i = 0; i < dvHikiotoshi.Count;i++)
+				DataRow hrow = dvHikiotoshi[i].Row;
+				Kaiin hkn = AppGlobal.Kaiins.Get(Cast.Int(hrow[t_hikiotoshi.FID_Kaiin]));
+
+				if (hkn != null)
 				{
-					DataRow xrow = dvHikiotoshi[i].Row;
+					if (fromKkaiin != null && hkn.CD < fromKkaiin.CD)
+					{
+						continue;
+					}
+					if (toKaiin != null && hkn.CD > toKaiin.CD)
+					{
+						continue;
+					}
+				}
+
+				hikiRows.Add(hrow);
+			}
+			hikiRows = hikiRows
+				.OrderBy(x => sortKaiinCode(x))
+				.ThenBy(x => Cast.Int(x[t_hikiotoshi.FID_Kaiin]))
+				.ThenBy(x => sortKaihiCode(x))
+				.ToList();
+
+			// 対象年月に引落データあり
+			if (hikiRows.Count > 0)
+			{
+				for(int i = 0; i < hikiRows.Count;i++)
+				{
+					DataRow xrow = hikiRows[i];
 					DataRow nrow = dv.NewRow();
 					Kaiin kn = AppGlobal.Kaiins.Get(Cast.Int(xrow[t_hikiotoshi.FID_Kaiin]));
 					Kaihi kih = AppGlobal.Kaihis.Get(Cast.Int(xrow[t_hikiotoshi.FID_Kaihi]));
@@ -266,6 +290,20 @@ namespace App
 
 			OutView = dv;
 			OutView.SortQuery(F_Line);
+		}
+
+		//¶ 2026/12/22 CC 並べ替え用。引落の行の会員コード（会員マスタに無ければ最後）
+		int sortKaiinCode(DataRow hrow)
+		{
+			Kaiin kn = AppGlobal.Kaiins.Get(Cast.Int(hrow[t_hikiotoshi.FID_Kaiin]));
+			return kn == null ? int.MaxValue : kn.CD;
+		}
+
+		//¶ 2026/12/22 CC 並べ替え用。引落の行の会費コード（会費マスタに無ければ最後）
+		int sortKaihiCode(DataRow hrow)
+		{
+			Kaihi kih = AppGlobal.Kaihis.Get(Cast.Int(hrow[t_hikiotoshi.FID_Kaihi]));
+			return kih == null ? int.MaxValue : kih.CD;
 		}
 
 		/// <summary>

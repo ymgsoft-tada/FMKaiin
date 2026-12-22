@@ -270,7 +270,8 @@ namespace App
 						int line = 0;
 						int no = 0;
 
-						foreach (var kvp2 in kvp.Value) // key:会費ID value:月別会費
+						//¶ 2026/12/22 CC 会費コードの順に出す（以前は会費 ID の順）
+						foreach (var kvp2 in kvp.Value.OrderBy(x => x.Value.CD_Kaihi)) // key:会費ID value:月別会費
 						{
 							DataRow nrow = null;
 

@@ -179,7 +179,10 @@ namespace App
 			string kamoku = "";
 			if(Cast.String(xrow[t_iryokikan.FID_Iryokikan]) != "")
 			{
-				DataRowView[] rows = dvIryokikan_shinryoka.DataView.FindRows(Cast.String(xrow[t_iryokikan.FID_Iryokikan]));
+				//¶ 2026/12/22 CC チェックの付いた診療科を、診療科コードの順に出す（以前は、登録順の先頭 10 行のうちチェックの付いたもの）
+				DataRowView[] rows = dvIryokikan_shinryoka.DataView.FindRows(Cast.String(xrow[t_iryokikan.FID_Iryokikan]))
+					.Where(x => Cast.Bool(x[t_iryokikan_shinryoka.FChk_Shinryoka]) == true)
+					.OrderBy(x => shinryokaCode(x[t_shinryoka.FID_Shinryoka])).ToArray();
 
 				for (int i = 0 ; i <= 9 ; i++)
 				{
@@ -207,6 +210,16 @@ namespace App
 			{
 				setFieldValue(rep, CRepIryoKikanList.FFldKamoku0, "");
 			}
+		}
+
+		//¶ 2026/12/22 CC 並べ替え用。診療科のコード（診療科マスタに無ければ最後）
+		int shinryokaCode(object id)
+		{
+			if (dvKamoku.FindRow(id) == false)
+			{
+				return int.MaxValue;
+			}
+			return Cast.Int(dvKamoku.CurrentRow[t_shinryoka.FSRK_Code]);
 		}
 
 		/// <summary>

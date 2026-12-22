@@ -165,7 +165,8 @@ namespace App
 			if (includeHidden == false) where_kaihi += $" AND {TableProp.t_kaihi}.{t_kaihi.FKaihi_SearchUsed} = TRUE";
 
 			// 会費情報
-			dvKaihi = new DBView(AppGlobal.DB.FillQuery($"SELECT * FROM {TableProp.t_kaihi} WHERE {where_kaihi}"));
+			//¶ 2026/12/22 CC 会費コードの順に読む（以前は並びの指定が無かった）
+			dvKaihi = new DBView(AppGlobal.DB.FillQuery($"SELECT * FROM {TableProp.t_kaihi} WHERE {where_kaihi} ORDER BY {TableProp.t_kaihi}.{t_kaihi.FCD_Kaihi}"));
 
 			// 会費マスタが0件でなければ処理
 			if (dvKaihi.Count > 0)

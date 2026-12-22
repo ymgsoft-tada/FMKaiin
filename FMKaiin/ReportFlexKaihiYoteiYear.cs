@@ -245,12 +245,14 @@ namespace App
 
 						// 参加医会データ
 						KaihiData kd;
-						for (int j = 0; j < kin.Kaihis.Count; j++)
+						//¶ 2026/12/22 CC 会費コードの順に出す（以前は会員への登録順）
+						List<Kaihi> sortedKaihis = kin.Kaihis.OrderBy(x => x.CD).ToList();
+						for (int j = 0; j < sortedKaihis.Count; j++)
 						{
 							// 会費情報の格納
 							kd = new KaihiData();
 							kd.Kaiin = kin;
-							kd.KaihiName = kin.Kaihis[j].XRow.Kaihi_Name_Null;
+							kd.KaihiName = sortedKaihis[j].XRow.Kaihi_Name_Null;
 
 							kd.CostTotalKaihi = 0;
 							for (int k = 1; k <= 12; k++)
@@ -260,20 +262,20 @@ namespace App
 								{
 									// 基準月から印字あり
 									// 当年で入会/退会の場合、入会月以前や退会月以降は印字なし
-									kd.dics_cost[k] = kin.Kaihis[j].GetCost(k); // 月額
-									kd.CostTotalKaihi += kin.Kaihis[j].GetCost(k); // 該当月を行合計に含める
-									AddFee(dics_costTotalMonth, kin.CD, k, kin.Kaihis[j].GetCost(k)); // 該当月の列合計に含める
+									kd.dics_cost[k] = sortedKaihis[j].GetCost(k); // 月額
+									kd.CostTotalKaihi += sortedKaihis[j].GetCost(k); // 該当月を行合計に含める
+									AddFee(dics_costTotalMonth, kin.CD, k, sortedKaihis[j].GetCost(k)); // 該当月の列合計に含める
 								}
 							}
-							kd.BankIdx = (int)kin.GetShiharai(kin.Kaihis[j].ID);
+							kd.BankIdx = (int)kin.GetShiharai(sortedKaihis[j].ID);
 
 							// 会員ごと会費リストへ追加
 							dics[kin.CD].Add(kd);
 
 							// 支払方法リストの処理
-							if (dics_shiharaiKoza[kin.CD].Contains(kin.GetShiharai(kin.Kaihis[j].ID)) == false)
+							if (dics_shiharaiKoza[kin.CD].Contains(kin.GetShiharai(sortedKaihis[j].ID)) == false)
 							{
-								dics_shiharaiKoza[kin.CD].Add(kin.GetShiharai(kin.Kaihis[j].ID));
+								dics_shiharaiKoza[kin.CD].Add(kin.GetShiharai(sortedKaihis[j].ID));
 							}
 
 							//  会費合計(全行)の処理
@@ -284,9 +286,16 @@ namespace App
 						KaihiData kd2;
 
 						dvKaiinChosei.RowFilterQuery($"{t_kaiin_chosei.FID_Kaiin} = {kin.ID}"); // 条件の会員でフィルタ
+						//¶ 2026/12/22 CC 調整の行は、会費コード → 年月の順に出す（以前は会費 ID の順）
+						List<t_kaiin_chosei> choseis = new List<t_kaiin_chosei>();
 						for (int j = 0; j < dvKaiinChosei.Count; j++)
 						{
-							t_kaiin_chosei tmprow = new t_kaiin_chosei(dvKaiinChosei[j]);
+							choseis.Add(new t_kaiin_chosei(dvKaiinChosei[j]));
+						}
+						choseis = choseis.OrderBy(x => { Kaihi c = AppGlobal.Kaihis.Get(x.ID_Kaihi); return c == null ? int.MaxValue : c.CD; }).ThenBy(x => x.KCS_DateYM).ToList();
+						for (int j = 0; j < choseis.Count; j++)
+						{
+							t_kaiin_chosei tmprow = choseis[j];
 
 							string selected_ym2 = AppSDate.GetYearMonthSeirekiSlash(tmprow.KCS_DateYM);
 							int selectedMonth2 = Cast.Int(selected_ym2.Substring(selected_ym.Length - 2)); // 調整額の月

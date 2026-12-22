@@ -325,7 +325,9 @@ namespace App
 		{
 			List<string> names = new List<string>();
 
-			foreach (DataRow row in dtKaiinKaihi.Select($"{t_kaiin_kaihi.FID_Kaiin} = {id_kaiin} AND {t_kaiin_kaihi.FKaihiTypeIkai} = {(int)type}"))
+			//¶ 2026/12/22 CC 会費コードの順に出す（以前は登録順）
+			foreach (DataRow row in dtKaiinKaihi.Select($"{t_kaiin_kaihi.FID_Kaiin} = {id_kaiin} AND {t_kaiin_kaihi.FKaihiTypeIkai} = {(int)type}")
+				.OrderBy(x => masterCode(dtKaihi, t_kaihi.FID_Kaihi, x[t_kaiin_kaihi.FID_Kaihi], t_kaihi.FCD_Kaihi)))
 			{
 				DataRow kaihi = find(dtKaihi, t_kaihi.FID_Kaihi, row[t_kaiin_kaihi.FID_Kaihi]);
 				if (kaihi != null)
@@ -401,7 +403,9 @@ namespace App
 		string shinryoTantoText(int id_kaiin)
 		{
 			List<string> tanto = new List<string>();
-			foreach (DataRow row in dtKaiinShinryoka.Select($"{t_kaiin_shinryoka.FID_Kaiin} = {id_kaiin}"))
+			//¶ 2026/12/22 CC 診療科コードの順に出す（以前は登録順）
+			foreach (DataRow row in dtKaiinShinryoka.Select($"{t_kaiin_shinryoka.FID_Kaiin} = {id_kaiin}")
+				.OrderBy(x => masterCode(dtShinryoka, t_shinryoka.FID_Shinryoka, x[t_kaiin_shinryoka.FID_Shinryoka], t_shinryoka.FSRK_Code)))
 			{
 				string name = shinryokaName(row[t_kaiin_shinryoka.FID_Shinryoka]);
 				if (name != "")
@@ -426,6 +430,13 @@ namespace App
 			return $"{Cast.String(row[t_shinryoka.FSRK_Code]).PadLeft(2, '0')} {row[t_shinryoka.FSRK_Name]}".Trim();
 		}
 
+		//¶ 2026/12/22 CC 並べ替え用。マスターのコード（マスターに無ければ最後）
+		int masterCode(DataTable table, string idField, object id, string codeField)
+		{
+			DataRow row = find(table, idField, id);
+			return row == null ? int.MaxValue : Cast.Int(row[codeField]);
+		}
+
 		/// <summary>
 		/// 所属学会の名称
 		/// </summary>
@@ -433,7 +444,9 @@ namespace App
 		{
 			List<string> names = new List<string>();
 
-			foreach (DataRow row in dtKaiinGakkai.Select($"{t_kaiin_gakkai.FID_Kaiin} = {id_kaiin}"))
+			//¶ 2026/12/22 CC 学会コードの順に出す（以前は登録順）
+			foreach (DataRow row in dtKaiinGakkai.Select($"{t_kaiin_gakkai.FID_Kaiin} = {id_kaiin}")
+				.OrderBy(x => masterCode(dtGakkai, t_gakkai.FID_Gakkai, x[t_kaiin_gakkai.FID_Gakkai], t_gakkai.FGKAI_Code)))
 			{
 				string name = lookup(dtGakkai, t_gakkai.FID_Gakkai, row[t_kaiin_gakkai.FID_Gakkai], t_gakkai.FGKAI_Name);
 				if (name != "")

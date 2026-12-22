@@ -20,7 +20,7 @@ namespace App
 		/// <summary>レポートファイル名</summary>
 		private string ReportFile = $"{AppConst.ReportFolder}{ReportProp.CRepKaihiFilename}";
 
-		private int LINE_MAX_PAGE = 14;
+		private int LINE_MAX_PAGE = 17; //¶ 2026/12/22 CC 14 → 17。レイアウト（Kaihi.flxr）のヘッダーとフッターを詰めたので、17 行で 1 ページに収まる
 
 		/// <summary>選択中の年月</summary>
 		public DateTime SelectedDateYM { get; set; }
@@ -51,6 +51,7 @@ namespace App
 		class HikiotoshiData
 		{
 			public Kaiin Kaiin;
+			public int CD_Kaihi; //¶ 2026/12/22 CC 並べ替え用の会費コード
 			public string KaihiName;
 			public decimal? Cost;
 			public int BankIdx;
@@ -182,6 +183,7 @@ namespace App
 							// 引落情報の格納
 							hd = new HikiotoshiData();
 							hd.Kaiin = kin;
+							hd.CD_Kaihi = kh.CD;
 							hd.KaihiName = kh.XRow.Kaihi_Name_Null;
 							hd.Cost = tmprow.Hiki_Cost;
 							hd.BankIdx = (int)tmprow.Hiki_Shiharai;
@@ -199,6 +201,9 @@ namespace App
 							// 会費合計の処理
 							dics_costTotal[kin.CD] += hd.Cost;
 						}
+
+						//¶ 2026/12/22 CC 会員の中の行を、会費コードの順に並べる（以前は会費 ID の順）
+						dics[kin.CD] = dics[kin.CD].OrderBy(x => x.CD_Kaihi).ToList();
 					}
 				}
 

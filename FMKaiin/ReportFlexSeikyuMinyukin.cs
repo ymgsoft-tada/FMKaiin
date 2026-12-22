@@ -187,6 +187,9 @@ namespace App
 							// 引落合計の処理
 							dics_costTotal[kin.CD] += hd.Cost;
 						}
+
+						//¶ 2026/12/22 CC 会員の中の行を、会費コードの順に並べる（以前は会費 ID の順）
+						dics[kin.CD] = dics[kin.CD].OrderBy(x => x.CodeKaihi).ToList();
 					}
 				}
 
