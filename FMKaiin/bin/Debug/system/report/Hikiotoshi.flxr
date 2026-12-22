@@ -3603,6 +3603,25 @@
         </Text>
       </TextField>
       <TextField>
+        <Name>FldDateYear</Name>
+        <Section>PageHeader</Section>
+        <Left>10430</Left>
+        <Top>632</Top>
+        <Width>5000</Width>
+        <Height>320</Height>
+        <MarginLeft>10</MarginLeft>
+        <MarginRight>10</MarginRight>
+        <Align>RightMiddle</Align>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>9.75</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">対象年月：2026年12月</Value>
+        </Text>
+      </TextField>
+      <TextField>
         <Name>FBackColor1</Name>
         <Background type="Solid">
           <Color>FFDCDCDC</Color>
