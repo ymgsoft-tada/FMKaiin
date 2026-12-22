@@ -31,7 +31,7 @@ namespace App
 		{
 			this.iCostTo = new GControlGcTextBoxEx.GcTextBoxEx();
 			this.iCostFrom = new GControlGcTextBoxEx.GcTextBoxEx();
-			this.iTaishoYM = new App.UcDate();
+			this.iTaishoYMFrom = new App.UcDate();
 			this.ycLabelEx33 = new YControlLabelEx.YcLabelEx();
 			this.ycLabelEx14 = new YControlLabelEx.YcLabelEx();
 			this.iKaiinTo = new App.UcTableComboBox();
@@ -40,6 +40,7 @@ namespace App
 			this.funckey = new GrapeCity.Win.Bars.GcFunctionKey();
 			this.lblTitle = new YControlLabelEx.YcLabelEx();
 			this.ycLabelEx3 = new YControlLabelEx.YcLabelEx();
+			this.iTaishoYMTo = new App.UcDate();
 			((System.ComponentModel.ISupportInitialize)(this.iCostTo)).BeginInit();
 			((System.ComponentModel.ISupportInitialize)(this.iCostFrom)).BeginInit();
 			this.SuspendLayout();
@@ -66,24 +67,24 @@ namespace App
 			this.iCostFrom.Size = new System.Drawing.Size(88, 23);
 			this.iCostFrom.TabIndex = 422;
 			// 
-			// iTaishoYM
+			// iTaishoYMFrom
 			// 
-			this.iTaishoYM.DisabledBackColor = System.Drawing.SystemColors.Control;
-			this.iTaishoYM.DisabledForeColor = System.Drawing.Color.Black;
-			this.iTaishoYM.Location = new System.Drawing.Point(135, 53);
-			this.iTaishoYM.Name = "iTaishoYM";
-			this.iTaishoYM.SingleBorderColor = System.Drawing.Color.DarkGray;
-			this.iTaishoYM.Size = new System.Drawing.Size(115, 25);
-			this.iTaishoYM.TabIndex = 419;
-			this.iTaishoYM.UcBackColor = System.Drawing.SystemColors.Window;
-			this.iTaishoYM.UcBorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-			this.iTaishoYM.UcCalenderMaxDate = new System.DateTime(2100, 12, 31, 23, 59, 59, 0);
-			this.iTaishoYM.UcCalenderMinDate = new System.DateTime(1868, 1, 1, 0, 0, 0, 0);
-			this.iTaishoYM.UcEnabled = true;
-			this.iTaishoYM.UcFormat = App.UcDate.UcDateFormat.YYYYMMDD;
-			this.iTaishoYM.UcReadOnly = false;
-			this.iTaishoYM.UcSideButton = true;
-			this.iTaishoYM.UcValue = new System.DateTime(2023, 3, 23, 15, 30, 51, 214);
+			this.iTaishoYMFrom.DisabledBackColor = System.Drawing.SystemColors.Control;
+			this.iTaishoYMFrom.DisabledForeColor = System.Drawing.Color.Black;
+			this.iTaishoYMFrom.Location = new System.Drawing.Point(135, 53);
+			this.iTaishoYMFrom.Name = "iTaishoYMFrom";
+			this.iTaishoYMFrom.SingleBorderColor = System.Drawing.Color.DarkGray;
+			this.iTaishoYMFrom.Size = new System.Drawing.Size(115, 25);
+			this.iTaishoYMFrom.TabIndex = 419;
+			this.iTaishoYMFrom.UcBackColor = System.Drawing.SystemColors.Window;
+			this.iTaishoYMFrom.UcBorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+			this.iTaishoYMFrom.UcCalenderMaxDate = new System.DateTime(2100, 12, 31, 23, 59, 59, 0);
+			this.iTaishoYMFrom.UcCalenderMinDate = new System.DateTime(1868, 1, 1, 0, 0, 0, 0);
+			this.iTaishoYMFrom.UcEnabled = true;
+			this.iTaishoYMFrom.UcFormat = App.UcDate.UcDateFormat.YYYYMMDD;
+			this.iTaishoYMFrom.UcReadOnly = false;
+			this.iTaishoYMFrom.UcSideButton = true;
+			this.iTaishoYMFrom.UcValue = new System.DateTime(2023, 3, 23, 15, 30, 51, 214);
 			// 
 			// ycLabelEx33
 			// 
@@ -219,14 +220,34 @@ namespace App
 			this.ycLabelEx3.Size = new System.Drawing.Size(10, 29);
 			this.ycLabelEx3.TabIndex = 424;
 			// 
+			// iTaishoYMTo
+			// 
+			this.iTaishoYMTo.DisabledBackColor = System.Drawing.SystemColors.Control;
+			this.iTaishoYMTo.DisabledForeColor = System.Drawing.Color.Black;
+			this.iTaishoYMTo.Location = new System.Drawing.Point(320, 53);
+			this.iTaishoYMTo.Name = "iTaishoYMTo";
+			this.iTaishoYMTo.SingleBorderColor = System.Drawing.Color.DarkGray;
+			this.iTaishoYMTo.Size = new System.Drawing.Size(115, 25);
+			this.iTaishoYMTo.TabIndex = 430;
+			this.iTaishoYMTo.UcBackColor = System.Drawing.SystemColors.Window;
+			this.iTaishoYMTo.UcBorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+			this.iTaishoYMTo.UcCalenderMaxDate = new System.DateTime(2100, 12, 31, 23, 59, 59, 0);
+			this.iTaishoYMTo.UcCalenderMinDate = new System.DateTime(1868, 1, 1, 0, 0, 0, 0);
+			this.iTaishoYMTo.UcEnabled = true;
+			this.iTaishoYMTo.UcFormat = App.UcDate.UcDateFormat.YYYYMMDD;
+			this.iTaishoYMTo.UcReadOnly = false;
+			this.iTaishoYMTo.UcSideButton = true;
+			this.iTaishoYMTo.UcValue = new System.DateTime(2023, 3, 23, 15, 30, 51, 214);
+			// 
 			// FormOutHikiotoshiKaiinMeisai
 			// 
 			this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
 			this.ClientSize = new System.Drawing.Size(491, 214);
+			this.Controls.Add(this.iTaishoYMTo);
 			this.Controls.Add(this.iCostTo);
 			this.Controls.Add(this.iCostFrom);
-			this.Controls.Add(this.iTaishoYM);
+			this.Controls.Add(this.iTaishoYMFrom);
 			this.Controls.Add(this.ycLabelEx33);
 			this.Controls.Add(this.ycLabelEx14);
 			this.Controls.Add(this.iKaiinTo);
@@ -248,9 +269,10 @@ namespace App
 			this.Controls.SetChildIndex(this.iKaiinTo, 0);
 			this.Controls.SetChildIndex(this.ycLabelEx14, 0);
 			this.Controls.SetChildIndex(this.ycLabelEx33, 0);
-			this.Controls.SetChildIndex(this.iTaishoYM, 0);
+			this.Controls.SetChildIndex(this.iTaishoYMFrom, 0);
 			this.Controls.SetChildIndex(this.iCostFrom, 0);
 			this.Controls.SetChildIndex(this.iCostTo, 0);
+			this.Controls.SetChildIndex(this.iTaishoYMTo, 0);
 			((System.ComponentModel.ISupportInitialize)(this.iCostTo)).EndInit();
 			((System.ComponentModel.ISupportInitialize)(this.iCostFrom)).EndInit();
 			this.ResumeLayout(false);
@@ -262,7 +284,7 @@ namespace App
 
 		private GControlGcTextBoxEx.GcTextBoxEx iCostTo;
 		private GControlGcTextBoxEx.GcTextBoxEx iCostFrom;
-		private UcDate iTaishoYM;
+		private UcDate iTaishoYMFrom;
 		private YControlLabelEx.YcLabelEx ycLabelEx33;
 		private YControlLabelEx.YcLabelEx ycLabelEx14;
 		private UcTableComboBox iKaiinTo;
@@ -271,5 +293,6 @@ namespace App
 		private GrapeCity.Win.Bars.GcFunctionKey funckey;
 		private YControlLabelEx.YcLabelEx lblTitle;
 		private YControlLabelEx.YcLabelEx ycLabelEx3;
+		private UcDate iTaishoYMTo;
 	}
 }

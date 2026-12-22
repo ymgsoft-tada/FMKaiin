@@ -36,7 +36,8 @@ namespace App
         protected override void FormFrame_Shown(object sender, EventArgs e)
         {
             //¶ 2026/12/04 CC 対象年月の初期値: 今月（引落データは○月1日登録のため、月の 1 日にする）
-            iTaishoYM.Value = AppSDate.ParseDateFirstDay(DateTime.Now);
+            iTaishoYMFrom.Value = AppSDate.ParseDateFirstDay(DateTime.Now);
+            iTaishoYMTo.Value = AppSDate.ParseDateLastDay(DateTime.Now);
 
             //¶ 2026/12/04 CC 会員の一覧（会員の全件。元の画面と同じ）。選択後は、新UIのほかの帳票条件と同じく会員コードを表示する。値は会員の ID
             DBView dv = new DBView(AppGlobal.DB.GetFillTable(TableProp.t_kaiin));
@@ -68,10 +69,10 @@ namespace App
         bool validateRow()
         {
             //¶ 2026/12/04 CC 空白チェック（入力必須は、対象年月だけ。ほかの欄は、空欄なら絞り込まない）
-            if (iTaishoYM.Value == null)
+            if (iTaishoYMFrom.Value == null)
             {
-                iTaishoYM.Select();
-                appToolTip.Show(iTaishoYM, AppToolTipIndex.CannotUseBlank);
+                iTaishoYMFrom.Select();
+                appToolTip.Show(iTaishoYMFrom, AppToolTipIndex.CannotUseBlank);
                 return false;
             }
 
@@ -86,7 +87,8 @@ namespace App
             if (validateRow() == true)
             {
                 ReportFlexHikiotoshiKaiinMeisai rep = new ReportFlexHikiotoshiKaiinMeisai();
-                rep.SelectedDateYM = iTaishoYM.Value.Value;
+                rep.SelectedDateYMFrom = iTaishoYMFrom.Value.Value;
+                rep.SelectedDateYMTo = iTaishoYMTo.Value.Value;
                 rep.CreateView(iKaiinFrom.SelectedValue, iKaiinTo.SelectedValue, iCostFrom.Value, iCostTo.Value);
                 rep.ReportExec();
 

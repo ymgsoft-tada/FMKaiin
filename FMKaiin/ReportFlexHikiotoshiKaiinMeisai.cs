@@ -23,7 +23,13 @@ namespace App
 		private int LINE_MAX_PAGE = 73;
 
 		/// <summary>選択中の月度</summary>
-		public DateTime SelectedDateYM
+		public DateTime SelectedDateYMFrom
+		{
+			get; set;
+		} // 呼出し時にセットしておく
+
+		/// <summary>選択中の月度</summary>
+		public DateTime SelectedDateYMTo
 		{
 			get; set;
 		} // 呼出し時にセットしておく
@@ -39,6 +45,7 @@ namespace App
 		const string F_CD_Kaiin = "F_CD_Kaiin";
 		const string F_Kaiin_Name = "F_Kaiin_Name";
 		const string F_DateYMHiki = "F_DateYMHiki";
+		const string F_Date = "F_Date";
 		const string F_costHiki = "F_costHiki";
 		const string F_CD_Ikai = "F_CD_Ikai";
 		const string F_Ikai_Name = "F_Ikai_Name";
@@ -77,6 +84,7 @@ namespace App
 
 			dt.Columns.Add(F_Kaiin_Name, typeof(string));
 			dt.Columns.Add(F_DateYMHiki, typeof(string));
+			dt.Columns.Add(F_Date, typeof(string));
 			dt.Columns.Add(F_costHiki, typeof(string));
 
 			dt.Columns.Add(F_CD_Ikai, typeof(int));
@@ -88,7 +96,20 @@ namespace App
 			DBView dv = new DBView(dt);
 			dv.SortQuery($"{F_ID_Kaiin},{F_RowType},{F_CD_Ikai}");
 
-			string where_hikiotoshi = $"{TableProp.t_hikiotoshi}.{t_hikiotoshi.FHiki_DateYM} = #{SelectedDateYM}#"; // 対象年月
+			if(SelectedDateYMFrom > SelectedDateYMTo)
+			{
+				DateTime f = AppSDate.ParseDateFirstDay(SelectedDateYMTo);
+				DateTime t = AppSDate.ParseDateLastDay(SelectedDateYMFrom);
+				SelectedDateYMFrom = f;
+				SelectedDateYMTo = t;
+			}
+
+			string where_hikiotoshi = $"{TableProp.t_hikiotoshi}.{t_hikiotoshi.FHiki_DateYM} >= #{SelectedDateYMFrom}#";
+
+			if (SelectedDateYMTo != null)
+			{
+				where_hikiotoshi +=	$"AND {TableProp.t_hikiotoshi}.{t_hikiotoshi.FHiki_DateYM} <= #{SelectedDateYMTo}#"; // 対象年月
+			}
 
 			// 抽出条件:金額
 			decimal fromCt = Cast.Decimal(fromCost);
@@ -121,7 +142,7 @@ namespace App
 			}
 
 			dvHikiotoshi = new DBView(AppGlobal.DB.FillQuery($"SELECT * FROM {TableProp.t_hikiotoshi} WHERE {where_hikiotoshi}"));
-			dvHikiotoshi.SortQuery($"{t_hikiotoshi.FID_Kaiin},{t_hikiotoshi.FID_Kaihi} ");
+			dvHikiotoshi.SortQuery($"{t_hikiotoshi.FID_Kaiin},{t_hikiotoshi.FHiki_DateYM},{t_hikiotoshi.FID_Kaihi} ");
 
 			DBView dvKaiin = new DBView(AppGlobal.DB.GetFillTable(TableProp.t_kaiin));
 			dvKaiin.SortQuery(t_kaiin.FID_Kaiin);
@@ -129,6 +150,8 @@ namespace App
 			dvIkai.SortQuery(t_ishikai.FID_Ishikai);
 
 			int id_kaiin = 0;
+			int month = 0;
+			decimal monthcost = 0;
 			decimal totalCost = 0;
 			int line = 0;
 			decimal allTotal = 0;
@@ -171,34 +194,67 @@ namespace App
 					Kaihi kih = AppGlobal.Kaihis.Get(Cast.Int(xrow[t_hikiotoshi.FID_Kaihi]));
 
 
-					if(id_kaiin != 0 && id_kaiin != kn.ID)
+					if(id_kaiin != 0 &&  Cast.DateTime(xrow[t_hikiotoshi.FHiki_DateYM]).Month != month)
 					{
 						DataRow trow = dv.NewRow();
-						DataRow trow2 = dv.NewRow();
 
 						trow[F_ID_Kaiin] = id_kaiin;
 						trow[F_CD_Kaiin] = kn.CD;
-						trow2[F_ID_Kaiin] = id_kaiin;
-						trow2[F_CD_Kaiin] = kn.CD;
 
 						trow[F_Ikai_Name] = "【月計】";
-						trow2[F_Ikai_Name] = "【会員計】";
 
-						trow[F_costHiki] = totalCost;
-						trow2[F_costHiki] = totalCost;
+						trow[F_costHiki] = monthcost;
 
 						trow[F_RowType] = 1;
-						trow2[F_RowType] = 2;
 
 						line++;
 						trow[F_Line] = line;
+
+						monthcost = 0;
+
+						dv.Add(trow);
+					}
+
+					if(id_kaiin != 0 && id_kaiin != kn.ID)
+					{
+						if(SelectedDateYMFrom.Year == SelectedDateYMTo.Year && SelectedDateYMFrom.Month == SelectedDateYMTo.Month)
+						{
+							DataRow trow = dv.NewRow();
+
+							trow[F_ID_Kaiin] = id_kaiin;
+							trow[F_CD_Kaiin] = kn.CD;
+
+							trow[F_Ikai_Name] = "【月計】";
+
+							trow[F_costHiki] = monthcost;
+
+							trow[F_RowType] = 1;
+
+							line++;
+							trow[F_Line] = line;
+
+							monthcost = 0;
+
+							dv.Add(trow);
+						}
+
+						DataRow trow2 = dv.NewRow();
+
+						trow2[F_ID_Kaiin] = id_kaiin;
+						trow2[F_CD_Kaiin] = kn.CD;
+
+						trow2[F_Ikai_Name] = "【会員計】";
+
+						trow2[F_costHiki] = totalCost;
+
+						trow2[F_RowType] = 2;
+
 						line++;
 						trow2[F_Line] = line;
 
 						//id_kaiin = kn.ID;
 						totalCost = 0;
 
-						dv.Add(trow);
 						dv.Add(trow2);
 					}
 
@@ -207,7 +263,9 @@ namespace App
 					nrow[F_Kaiin_Name] = kn.XRow.Kaiin_Name;
 
 					nrow[F_DateYMHiki] = xrow[t_hikiotoshi.FHiki_DateYM];
+					nrow[F_Date] = xrow[t_hikiotoshi.FHiki_DateYM];
 					nrow[F_costHiki] = xrow[t_hikiotoshi.FHiki_Cost];
+					monthcost += Cast.Decimal(xrow[t_hikiotoshi.FHiki_Cost]);
 					totalCost += Cast.Decimal(xrow[t_hikiotoshi.FHiki_Cost]);
 					allTotal += Cast.Decimal(xrow[t_hikiotoshi.FHiki_Cost]);
 
@@ -222,6 +280,7 @@ namespace App
 						nrow[F_CD_Kaiin] = 0;
 						nrow[F_Kaiin_Name] = "";
 						nrow[F_DateYMHiki] = "";
+						nrow[F_Date] = xrow[t_hikiotoshi.FHiki_DateYM];
 
 						//次頁の先頭は名前を表示する。(計行は表示しない)
 						if ((line-1) % (LINE_MAX_PAGE) == 0)
@@ -235,6 +294,7 @@ namespace App
 					dv.Add(nrow);
 
 					id_kaiin = kn.ID;
+					month = Cast.DateTime(xrow[t_hikiotoshi.FHiki_DateYM]).Month;
 				}
 			}
 			else
@@ -253,7 +313,7 @@ namespace App
 			trow3[F_Ikai_Name] = "【月計】";
 			trow4[F_Ikai_Name] = "【会員計】";
 
-			trow3[F_costHiki] = totalCost;
+			trow3[F_costHiki] = monthcost;
 			trow4[F_costHiki] = totalCost;
 
 			trow3[F_RowType] = 1;
@@ -274,7 +334,26 @@ namespace App
 			line++;
 			allTotalrow[F_Line] = line;
 			dv.Add(allTotalrow);
+			dv.SortQuery(F_Line);
 
+			//月替わりの行に年月日を入れる
+			bool monthflag = false;
+			for(int i = 0; i < dv.Count; i++)
+			{
+				DataRow xrow = dv[i].Row;
+
+				if(Cast.Int(xrow[F_RowType]) == 1)
+				{
+					monthflag =true;
+				}
+
+				if(monthflag == true && Cast.Int(xrow[F_RowType]) == 0)
+				{					
+					xrow[F_DateYMHiki] = xrow[F_Date];
+
+					monthflag = false;
+				}
+			}
 
 			while (dv.Count%LINE_MAX_PAGE != 0)
 			{
