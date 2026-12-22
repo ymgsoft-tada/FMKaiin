@@ -739,6 +739,35 @@ namespace App
             changeFuncKey(); //¶ 2026/12/07 CC 訂正で在籍区分が変わったとき、登録した会員へ移ったときに切り替える
         }
 
+        //¶ 2026/12/22 CC ここから コピー追加で引き継がない項目（本人にしかない情報）
+        /// <summary>
+        /// コピー追加で空にする会員の項目。
+        /// 氏名・フリガナ・備考・退会事由・在籍区分は <see cref="CopyAdd"/> の中で個別に設定している。異動情報（t_kaiin_ido）は写していない。
+        /// </summary>
+        static readonly string[] copyAddClearFields =
+        {
+            // 氏名
+            t_kaiin.FKaiin_NameOld, t_kaiin.FKaiin_NameKanaOld,
+            // 連絡先
+            t_kaiin.FKaiin_Mail1, t_kaiin.FKaiin_Mail2, t_kaiin.FKaiin_Post, t_kaiin.FKaiin_Addr1, t_kaiin.FKaiin_Addr2,
+            t_kaiin.FKaiin_Tel1, t_kaiin.FKaiin_Tel2, t_kaiin.FKaiin_Fax,
+            // 本人の属性
+            t_kaiin.FKaiin_DateBirth, t_kaiin.FKaiin_IsekiTorokuNo, t_kaiin.FKaiin_DateIsekiToroku,
+            // 学歴
+            t_kaiin.FKaiin_ShusshinKo, t_kaiin.FKaiin_DateSotsugyo, t_kaiin.FKaiin_ShusshinIn, t_kaiin.FKaiin_DateShuryo, t_kaiin.FKaiin_DateShutokuGakui,
+            // 指定口座①～③
+            t_kaiin.FKaiin_BankCode1, t_kaiin.FKaiin_BankShitenCode1, t_kaiin.FKaiin_BankKozaType1, t_kaiin.FKaiin_BankKozaNo1, t_kaiin.FKaiin_BankKozaName1,
+            t_kaiin.FKaiin_BankCode2, t_kaiin.FKaiin_BankShitenCode2, t_kaiin.FKaiin_BankKozaType2, t_kaiin.FKaiin_BankKozaNo2, t_kaiin.FKaiin_BankKozaName2,
+            t_kaiin.FKaiin_BankCode3, t_kaiin.FKaiin_BankShitenCode3, t_kaiin.FKaiin_BankKozaType3, t_kaiin.FKaiin_BankKozaNo3, t_kaiin.FKaiin_BankKozaName3,
+            // 経歴
+            t_kaiin.FID_Ishikai_Idomae, t_kaiin.FKaiin_TypeGenmen,
+            // 退会
+            t_kaiin.FKaiin_DateTaikai, t_kaiin.FID_Ishikai_Idosaki, t_kaiin.FKaiin_TaikaiEtcmemo,
+            // 最終更新者（コピー元の更新者を持ち込まない。保存時にログイン担当者が入る）
+            t_kaiin.FLastUpdateUser,
+        };
+        //¶ 2026/12/22 CC ここまで
+
         /// <summary>
         /// コピー追加
         /// </summary>
@@ -759,7 +788,16 @@ namespace App
                 nrow.Kaiin_Name = null; // 氏名:クリア ※コピー追加時、そのまま同じ氏名で誤登録 を防ぐため、必須を空とした
                 nrow.Kaiin_NameKana = null;
                 nrow.Kaiin_Memo_Null = null; //¶ 2026/12/11 CC 備考:クリア（別の会員として登録するので、もとの会員の記録は引き継がない。再入会は引き継ぐ）
-                // その他セット項目、クリア項目あれば追記
+
+                //¶ 2026/12/22 CC コピー追加は、同じ病院の人など、所属が同じ会員を続けて登録するために使う（利用者の決定）。
+                //¶ 2026/12/22 CC 本人にしかない情報だけを空にして、それ以外（入会年月日・会員区分・医師会の会費・情報1・参加医会・所属学会・送付先など）は引き継ぐ。
+                //¶ 2026/12/22 CC 空にする項目は copyAddClearFields に並べる。項目を足したときは、本人の情報かどうかで、ここへ入れるかを決める
+                foreach (string field in copyAddClearFields)
+                {
+                    nrow.Row[field] = DBNull.Value;
+                }
+                nrow.Kaiin_TypeTaikaiJiyu = eTypeTaikaiJiyu.None; //¶ 2026/12/22 CC 退会事由:クリア（再入会と同じ値）
+                nrow.Kaiin_TypeZaiseki = eTypeZaiseki.Zaiseki; //¶ 2026/12/22 CC 在籍区分:在籍（コピー元が退会・異動でも、新しい会員は在籍で登録する）
 
                 // 会員に紐づくデータのコピー
                 // 医会
