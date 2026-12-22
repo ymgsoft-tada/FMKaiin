@@ -58,7 +58,7 @@
         <Name>PageFooter</Name>
         <SubSections>
           <SubSection>
-            <Height>4309</Height>
+            <Height>5659</Height>
           </SubSection>
         </SubSections>
         <Type>PageFooter</Type>
@@ -329,7 +329,7 @@
         <Name>FldFooterLabel1</Name>
         <Section>PageFooter</Section>
         <Left>180</Left>
-        <Top>2268</Top>
+        <Top>2493</Top>
         <Width>6589</Width>
         <Height>655</Height>
         <Align>LeftTop</Align>
@@ -360,7 +360,7 @@
         <Name>FldCompanyName</Name>
         <Section>PageFooter</Section>
         <Left>5558</Left>
-        <Top>2911</Top>
+        <Top>3136</Top>
         <Width>3951</Width>
         <Height>300</Height>
         <MarginLeft>10</MarginLeft>
@@ -379,8 +379,8 @@
       <TextField>
         <Name>FldPage</Name>
         <Section>PageFooter</Section>
-        <Left>0</Left>
-        <Top>3989</Top>
+        <Left>16</Left>
+        <Top>5339</Top>
         <Width>9660</Width>
         <Height>320</Height>
         <MarginLeft>10</MarginLeft>
@@ -399,7 +399,7 @@
         <Name>FldDateOut</Name>
         <Section>PageFooter</Section>
         <Left>1033</Left>
-        <Top>3011</Top>
+        <Top>3236</Top>
         <Width>1881</Width>
         <Height>320</Height>
         <Align>RightTop</Align>
@@ -530,7 +530,7 @@
         <Name>FldCompanyTel</Name>
         <Section>PageFooter</Section>
         <Left>7034</Left>
-        <Top>3211</Top>
+        <Top>3436</Top>
         <Width>2446</Width>
         <Height>210</Height>
         <Align>RightMiddle</Align>
@@ -547,7 +547,7 @@
         <Name>FldCompanyFax</Name>
         <Section>PageFooter</Section>
         <Left>7034</Left>
-        <Top>3421</Top>
+        <Top>3646</Top>
         <Width>2446</Width>
         <Height>210</Height>
         <Align>RightMiddle</Align>
@@ -748,6 +748,7 @@
         <Top>0</Top>
         <Width>3373</Width>
         <Height>450</Height>
+        <MarginBottom>50</MarginBottom>
         <Align>CenterBottom</Align>
         <Font>
           <Name>ＭＳ 明朝</Name>
@@ -1104,6 +1105,138 @@
           <Size>9.75</Size>
           <GdiCharSet>128</GdiCharSet>
         </Font>
+      </TextField>
+      <ShapeField>
+        <Name>Field43</Name>
+        <Section>PageFooter</Section>
+        <Left>6949</Left>
+        <Top>4054</Top>
+        <Width>2700</Width>
+        <Height>0</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Field44</Name>
+        <Section>PageFooter</Section>
+        <Left>6949</Left>
+        <Top>5254</Top>
+        <Width>2700</Width>
+        <Height>0</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Field45</Name>
+        <Section>PageFooter</Section>
+        <Left>6949</Left>
+        <Top>4054</Top>
+        <Width>0</Width>
+        <Height>1200</Height>
+        <Shape type="LineShape" />
+        <Line>
+          <Width>10</Width>
+        </Line>
+      </ShapeField>
+      <ShapeField>
+        <Name>Field48</Name>
+        <Section>PageFooter</Section>
+        <Left>9649</Left>
+        <Top>4054</Top>
+        <Width>0</Width>
+        <Height>1200</Height>
+        <Shape type="LineShape" />
+        <Line>
+          <Width>10</Width>
+        </Line>
+      </ShapeField>
+      <ShapeField>
+        <Name>Field49</Name>
+        <Section>PageFooter</Section>
+        <Left>6949</Left>
+        <Top>4329</Top>
+        <Width>2700</Width>
+        <Height>0</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <TextField>
+        <Name>FldDate2</Name>
+        <Section>PageFooter</Section>
+        <Left>6949</Left>
+        <Top>4054</Top>
+        <Width>900</Width>
+        <Height>275</Height>
+        <MarginLeft>10</MarginLeft>
+        <MarginRight>10</MarginRight>
+        <Align>CenterMiddle</Align>
+        <Font>
+          <Name>ＭＳ 明朝</Name>
+          <Size>9.75</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">検印</Value>
+        </Text>
+      </TextField>
+      <ShapeField>
+        <Name>Field46</Name>
+        <Section>PageFooter</Section>
+        <Left>7849</Left>
+        <Top>4054</Top>
+        <Width>0</Width>
+        <Height>1200</Height>
+        <Shape type="LineShape" />
+        <Line>
+          <Width>10</Width>
+        </Line>
+      </ShapeField>
+      <ShapeField>
+        <Name>Field47</Name>
+        <Section>PageFooter</Section>
+        <Left>8749</Left>
+        <Top>4054</Top>
+        <Width>0</Width>
+        <Height>1200</Height>
+        <Shape type="LineShape" />
+        <Line>
+          <Width>10</Width>
+        </Line>
+      </ShapeField>
+      <TextField>
+        <Name>FldDate3</Name>
+        <Section>PageFooter</Section>
+        <Left>7849</Left>
+        <Top>4054</Top>
+        <Width>900</Width>
+        <Height>275</Height>
+        <MarginLeft>10</MarginLeft>
+        <MarginRight>10</MarginRight>
+        <Align>CenterMiddle</Align>
+        <Font>
+          <Name>ＭＳ 明朝</Name>
+          <Size>9.75</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">照査</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>FldDate4</Name>
+        <Section>PageFooter</Section>
+        <Left>8755</Left>
+        <Top>4054</Top>
+        <Width>900</Width>
+        <Height>275</Height>
+        <MarginLeft>10</MarginLeft>
+        <MarginRight>10</MarginRight>
+        <Align>CenterMiddle</Align>
+        <Font>
+          <Name>ＭＳ 明朝</Name>
+          <Size>9.75</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">係</Value>
+        </Text>
       </TextField>
     </Fields>
   </Report>
@@ -4745,7 +4878,7 @@
         <Name>PageFooter</Name>
         <SubSections>
           <SubSection>
-            <Height>4309</Height>
+            <Height>5659</Height>
           </SubSection>
         </SubSections>
         <Type>PageFooter</Type>
@@ -5016,7 +5149,7 @@
         <Name>FldFooterLabel1</Name>
         <Section>PageFooter</Section>
         <Left>180</Left>
-        <Top>2268</Top>
+        <Top>2493</Top>
         <Width>6589</Width>
         <Height>655</Height>
         <Align>LeftTop</Align>
@@ -5047,7 +5180,7 @@
         <Name>FldCompanyName</Name>
         <Section>PageFooter</Section>
         <Left>5558</Left>
-        <Top>2911</Top>
+        <Top>3136</Top>
         <Width>3951</Width>
         <Height>300</Height>
         <MarginLeft>10</MarginLeft>
@@ -5067,7 +5200,7 @@
         <Name>FldPage</Name>
         <Section>PageFooter</Section>
         <Left>0</Left>
-        <Top>3989</Top>
+        <Top>5339</Top>
         <Width>9660</Width>
         <Height>320</Height>
         <MarginLeft>10</MarginLeft>
@@ -5086,7 +5219,7 @@
         <Name>FldDateOut</Name>
         <Section>PageFooter</Section>
         <Left>1033</Left>
-        <Top>3011</Top>
+        <Top>3236</Top>
         <Width>1881</Width>
         <Height>320</Height>
         <Align>RightTop</Align>
@@ -5217,7 +5350,7 @@
         <Name>FldCompanyTel</Name>
         <Section>PageFooter</Section>
         <Left>7034</Left>
-        <Top>3211</Top>
+        <Top>3436</Top>
         <Width>2446</Width>
         <Height>210</Height>
         <Align>RightMiddle</Align>
@@ -5234,7 +5367,7 @@
         <Name>FldCompanyFax</Name>
         <Section>PageFooter</Section>
         <Left>7034</Left>
-        <Top>3421</Top>
+        <Top>3646</Top>
         <Width>2446</Width>
         <Height>210</Height>
         <Align>RightMiddle</Align>
@@ -5435,6 +5568,7 @@
         <Top>0</Top>
         <Width>3373</Width>
         <Height>450</Height>
+        <MarginBottom>50</MarginBottom>
         <Align>CenterBottom</Align>
         <Font>
           <Name>ＭＳ 明朝</Name>
@@ -5791,6 +5925,138 @@
           <Size>9.75</Size>
           <GdiCharSet>128</GdiCharSet>
         </Font>
+      </TextField>
+      <ShapeField>
+        <Name>Field43</Name>
+        <Section>PageFooter</Section>
+        <Left>6949</Left>
+        <Top>4054</Top>
+        <Width>2700</Width>
+        <Height>0</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Field44</Name>
+        <Section>PageFooter</Section>
+        <Left>6949</Left>
+        <Top>5254</Top>
+        <Width>2700</Width>
+        <Height>0</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <ShapeField>
+        <Name>Field45</Name>
+        <Section>PageFooter</Section>
+        <Left>6949</Left>
+        <Top>4054</Top>
+        <Width>0</Width>
+        <Height>1200</Height>
+        <Shape type="LineShape" />
+        <Line>
+          <Width>10</Width>
+        </Line>
+      </ShapeField>
+      <ShapeField>
+        <Name>Field48</Name>
+        <Section>PageFooter</Section>
+        <Left>9649</Left>
+        <Top>4054</Top>
+        <Width>0</Width>
+        <Height>1200</Height>
+        <Shape type="LineShape" />
+        <Line>
+          <Width>10</Width>
+        </Line>
+      </ShapeField>
+      <ShapeField>
+        <Name>Field49</Name>
+        <Section>PageFooter</Section>
+        <Left>6949</Left>
+        <Top>4329</Top>
+        <Width>2700</Width>
+        <Height>0</Height>
+        <Shape type="LineShape" />
+      </ShapeField>
+      <TextField>
+        <Name>FldDate2</Name>
+        <Section>PageFooter</Section>
+        <Left>6949</Left>
+        <Top>4054</Top>
+        <Width>900</Width>
+        <Height>275</Height>
+        <MarginLeft>10</MarginLeft>
+        <MarginRight>10</MarginRight>
+        <Align>CenterMiddle</Align>
+        <Font>
+          <Name>ＭＳ 明朝</Name>
+          <Size>9.75</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">検印</Value>
+        </Text>
+      </TextField>
+      <ShapeField>
+        <Name>Field46</Name>
+        <Section>PageFooter</Section>
+        <Left>7849</Left>
+        <Top>4054</Top>
+        <Width>0</Width>
+        <Height>1200</Height>
+        <Shape type="LineShape" />
+        <Line>
+          <Width>10</Width>
+        </Line>
+      </ShapeField>
+      <ShapeField>
+        <Name>Field47</Name>
+        <Section>PageFooter</Section>
+        <Left>8749</Left>
+        <Top>4054</Top>
+        <Width>0</Width>
+        <Height>1200</Height>
+        <Shape type="LineShape" />
+        <Line>
+          <Width>10</Width>
+        </Line>
+      </ShapeField>
+      <TextField>
+        <Name>FldDate3</Name>
+        <Section>PageFooter</Section>
+        <Left>7849</Left>
+        <Top>4054</Top>
+        <Width>900</Width>
+        <Height>275</Height>
+        <MarginLeft>10</MarginLeft>
+        <MarginRight>10</MarginRight>
+        <Align>CenterMiddle</Align>
+        <Font>
+          <Name>ＭＳ 明朝</Name>
+          <Size>9.75</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">照査</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>FldDate4</Name>
+        <Section>PageFooter</Section>
+        <Left>8755</Left>
+        <Top>4054</Top>
+        <Width>900</Width>
+        <Height>275</Height>
+        <MarginLeft>10</MarginLeft>
+        <MarginRight>10</MarginRight>
+        <Align>CenterMiddle</Align>
+        <Font>
+          <Name>ＭＳ 明朝</Name>
+          <Size>9.75</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">係</Value>
+        </Text>
       </TextField>
     </Fields>
   </Report>
