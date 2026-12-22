@@ -38,6 +38,15 @@ namespace App
             //¶ 2026/12/03 CC 対象年月の初期値: 今月（引落データは○月1日登録のため、月の 1 日にする）
             iTaishoYM.Value = AppSDate.ParseDateFirstDay(DateTime.Now);
 
+            //¶ 2026/12/22 CC 期間指定の初期値は「単月」（開いてすぐ印刷プレビューすると、今月の単月の帳票になる）
+            rdoTangetsu.Checked = true;
+            changeKikan();
+            //¶ 2026/12/22 CC ラジオボタンは、外れた側と選ばれた側の両方で変更の通知が来るので、選ばれた側だけで処理する
+            foreach (SRadioButton rdo in new SRadioButton[] { rdoTangetsu, rdoFukusu })
+            {
+                rdo.CheckedChanged += (s, ev) => { if (((SRadioButton)s).Checked == true) { changeKikan(); } };
+            }
+
             base.FormFrame_Shown(sender, e);
         }
 
@@ -50,6 +59,24 @@ namespace App
 
             funcKeys.On(FuncOutHikiotoshiKozaShukei.Preview, preview);
             funcKeys.On(FuncOutHikiotoshiKozaShukei.Close, formClose);
+        }
+
+        /// <summary>
+        /// 期間指定（単月・複数月）に合わせて、対象年月の終了の欄を切り替える
+        /// </summary>
+        void changeKikan()
+        {
+            bool fukusu = rdoFukusu.Checked;
+
+            //¶ 2026/12/22 CC 単月のときは、終了の欄と「～」を使えなくする（欄の場所は残す。入れてあった値も消さない）
+            iTaishoYMTo.Enabled = fukusu;
+            lblTaishoYMRange.Enabled = fukusu;
+
+            //¶ 2026/12/22 CC 複数月に切り替えたとき、終了が空欄なら、開始と同じ月を入れる
+            if (fukusu == true && iTaishoYMTo.Value == null)
+            {
+                iTaishoYMTo.Value = iTaishoYM.Value;
+            }
         }
 
         /// <summary>
@@ -66,6 +93,14 @@ namespace App
                 return false;
             }
 
+            //¶ 2026/12/22 CC 複数月のときは、終了も入力必須
+            if (rdoFukusu.Checked == true && iTaishoYMTo.Value == null)
+            {
+                iTaishoYMTo.Select();
+                appToolTip.Show(iTaishoYMTo, AppToolTipIndex.CannotUseBlank);
+                return false;
+            }
+
             return true;
         }
 
@@ -78,6 +113,11 @@ namespace App
             {
                 ReportFlexHikiotoshiKozaShukei rep = new ReportFlexHikiotoshiKozaShukei();
                 rep.SelectedDateYM = iTaishoYM.Value.Value;
+                //¶ 2026/12/22 CC 複数月のときだけ、終了の月を渡す（単月のときは、終了の欄に値が残っていても渡さない）
+                if (rdoFukusu.Checked == true)
+                {
+                    rep.SelectedDateYMTo = iTaishoYMTo.Value;
+                }
                 rep.CreateView();
                 rep.ReportExec();
 
