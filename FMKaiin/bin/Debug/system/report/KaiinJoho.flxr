@@ -4116,7 +4116,7 @@
         <Height>330</Height>
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
-        <Align>CenterMiddle</Align>
+        <Align>RightMiddle</Align>
         <WordWrap>false</WordWrap>
         <Font>
           <Name>ＭＳ ゴシック</Name>
@@ -4133,7 +4133,7 @@
         <Height>330</Height>
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
-        <Align>CenterMiddle</Align>
+        <Align>RightMiddle</Align>
         <WordWrap>false</WordWrap>
         <Font>
           <Name>ＭＳ ゴシック</Name>
@@ -4150,7 +4150,7 @@
         <Height>330</Height>
         <MarginLeft>50</MarginLeft>
         <MarginRight>50</MarginRight>
-        <Align>CenterMiddle</Align>
+        <Align>RightMiddle</Align>
         <WordWrap>false</WordWrap>
         <Font>
           <Name>ＭＳ ゴシック</Name>
