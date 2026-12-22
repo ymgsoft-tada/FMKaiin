@@ -27,9 +27,9 @@ namespace App
 		protected override void FormFrame_Shown(object sender, EventArgs e)
 		{
 			// 年月初期値:当日
-			iTaishoYM.UcFormat = UcDate.UcDateFormat.YYYYMM;
-			iTaishoYM.UcDateCtl.DropDownCalendar.CalendarType = GrapeCity.Win.Editors.CalendarType.YearMonth;
-			iTaishoYM.UcValue = AppDate.ParseDateFirstDay(DateTime.Now); // 引落データは○月1日登録のため加工する
+			iTaishoYMFrom.UcFormat = UcDate.UcDateFormat.YYYYMM;
+			iTaishoYMFrom.UcDateCtl.DropDownCalendar.CalendarType = GrapeCity.Win.Editors.CalendarType.YearMonth;
+			iTaishoYMFrom.UcValue = AppDate.ParseDateFirstDay(DateTime.Now); // 引落データは○月1日登録のため加工する
 
 			// コンボの作成
 			// 医会コード
@@ -66,7 +66,7 @@ namespace App
 			// 空白チェック
 			Control[] ctls =
 			{
-				iTaishoYM,
+				iTaishoYMFrom,
 			};
 
 			foreach (Control ctl in ctls)
@@ -110,7 +110,8 @@ namespace App
 			if (validateRow() == true)
 			{
 				ReportFlexHikiotoshiKaiinMeisai rep = new ReportFlexHikiotoshiKaiinMeisai();
-				rep.SelectedDateYM = Cast.DateTime(iTaishoYM.UcValue);
+				rep.SelectedDateYMFrom = Cast.DateTime(iTaishoYMFrom.UcValue);
+				rep.SelectedDateYMTo = Cast.DateTime(iTaishoYMTo.UcValue);
 				rep.CreateView(iKaiinFrom.Value, iKaiinTo.Value, iCostFrom.Text, iCostTo.Text);
 				rep.ReportExec();
 
