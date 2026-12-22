@@ -25,6 +25,9 @@ namespace App
 		/// <summary>選択中の月度</summary>
 		public DateTime SelectedDateYM { get; set; } // 呼出し時にセットしておく
 
+		/// <summary>複数月のときの終了の月度。単月のときは null のままにする</summary>
+		public DateTime? SelectedDateYMTo { get; set; } //¶ 2026/12/22 CC 追加
+
 		/// <summary>出力するビュー</summary>
 		public DBView OutView { get; private set;}
 
@@ -47,8 +50,17 @@ namespace App
 		//Dictionary<int, int> maxpages;
 		int maxPage = 0;
 
+		//¶ 2026/12/22 CC 見出しの対象年月の欄の名前。レイアウト（Hikiotoshi.flxr の 13_HikiotoshiIkaiShukei）に足した欄。
+		//¶ 2026/12/22 CC XRep_Hikiotoshi.cs（自動生成）を作り直すと CRep13_HikiotoshiIkaiShukei.FFldDateYear ができるので、そのときは置き換えられる
+		const string FldDateYear = "FldDateYear";
+
+		//¶ 2026/12/22 CC SQL で合計した金額の列の名前（Hiki_Cost と同じ名前にすると、Jet が循環参照のエラーにする）
+		const string F_SumCost = "SumCost";
+
+		/// <summary>見出しに出す対象年月（CreateView で作る）</summary>
+		string taishoYMText = "";
+
 		DBView dvHikiotoshi;
-		DBView dvKaihi;
 
 		/// <summary>
 		/// 引落管理クラス(明細1行)
@@ -65,6 +77,8 @@ namespace App
 			public string Kaihi_BankKozaNameKana; // 口座名義
 			public string DateYMHiki; // 引落年月
 			public decimal costHiki; // 引落金額
+			public DateTime DateYM; //¶ 2026/12/22 CC 引落年月（並べ替え用）
+			public bool IsTotal; //¶ 2026/12/22 CC 医会ごとの【合計】の行なら true
 
 			/// <summary>
 			/// コンストラクタ
@@ -111,15 +125,41 @@ namespace App
 			DBView dv = new DBView(dt);
 			dv.SortQuery($"{F_ID_Kaihi},{F_Page},{F_Line}");
 
-			string where_hikiotoshi = $"{TableProp.t_hikiotoshi}.{t_hikiotoshi.FHiki_DateYM} = #{SelectedDateYM}#"; // 対象年月
-			dvHikiotoshi = new DBView(AppGlobal.DB.FillQuery($"SELECT * FROM {TableProp.t_hikiotoshi} WHERE {where_hikiotoshi}"));
-			dvHikiotoshi.SortQuery($"{t_hikiotoshi.FID_Kaihi}, {t_hikiotoshi.FID_Kaiin}");
+			//¶ 2026/12/22 CC 対象年月。終了の月が無いとき・開始と同じときは単月（以前と同じ条件）。複数月のときは範囲
+			DateTime ymFrom = SelectedDateYM;
+			DateTime ymTo = SelectedDateYMTo == null ? SelectedDateYM : SelectedDateYMTo.Value;
+			if (ymFrom > ymTo)
+			{
+				// 開始と終了が逆の場合の対応
+				DateTime ym = ymFrom;
+				ymFrom = ymTo;
+				ymTo = ym;
+			}
+			bool fukusu = (ymFrom != ymTo); //¶ 2026/12/22 CC 複数月か
+
+			//¶ 2026/12/22 CC 見出しに出す対象年月（単月は「2026年12月」、複数月は「2026年10月 ～ 2026年12月」）
+			taishoYMText = $"対象年月：{AppSDate.GetYearMonthSeireki(ymFrom)}";
+			if (fukusu == true)
+			{
+				taishoYMText += $" ～ {AppSDate.GetYearMonthSeireki(ymTo)}";
+			}
+
+			string where_hikiotoshi = $"{TableProp.t_hikiotoshi}.{t_hikiotoshi.FHiki_DateYM} = #{ymFrom}#"; // 対象年月
+			if (fukusu == true)
+			{
+				where_hikiotoshi = $"{TableProp.t_hikiotoshi}.{t_hikiotoshi.FHiki_DateYM} >= #{ymFrom}# AND {TableProp.t_hikiotoshi}.{t_hikiotoshi.FHiki_DateYM} <= #{ymTo}#";
+			}
+
+			//¶ 2026/12/22 CC SQL の側で、医会 × 年月ごとに金額を合計して読む。
+			//¶ 2026/12/22 CC 以前は、引落の全行を読み、会費マスタの件数ぶん絞り込み直して足していた（会費マスタの件数 × 引落の行数）
+			dvHikiotoshi = new DBView(AppGlobal.DB.FillQuery(
+				$"SELECT {t_hikiotoshi.FID_Kaihi}, {t_hikiotoshi.FHiki_DateYM}, SUM({t_hikiotoshi.FHiki_Cost}) AS {F_SumCost}" +
+				$" FROM {TableProp.t_hikiotoshi} WHERE {where_hikiotoshi}" +
+				$" GROUP BY {t_hikiotoshi.FID_Kaihi}, {t_hikiotoshi.FHiki_DateYM}"));
 
 			// 対象年月に引落データあり
 			if (dvHikiotoshi.Count > 0)
 			{
-				string where_kaihi = $"1 = 1";
-
 				// 条件:会費マスタ
 				Kaihi fromKaihi = AppGlobal.Kaihis.Get(Cast.Int(fromId));
 				Kaihi toKaihi = AppGlobal.Kaihis.Get(Cast.Int(toId));
@@ -132,92 +172,74 @@ namespace App
 					toKaihi = kh;
 				}
 
-				if (fromKaihi != null) where_kaihi += $" AND {TableProp.t_kaihi}.{t_kaihi.FCD_Kaihi} >= {fromKaihi.CD}";
-				if (toKaihi != null) where_kaihi += $" AND {TableProp.t_kaihi}.{t_kaihi.FCD_Kaihi} <= {toKaihi.CD}";
-
-				// 会費情報
-				//where_kaihi += $" AND {TableProp.t_kaihi}.{t_kaihi.FKaihi_GunCode} > 0"; // 会費群の条件追加
-				dvKaihi = new DBView(AppGlobal.DB.FillQuery($"SELECT {TableProp.t_kaihi}.{t_kaihi.FCD_Kaihi} FROM {TableProp.t_kaihi} WHERE {where_kaihi}"));
-
 				// 医会別に集計の準備
-				// Dictionary<医会CD, 引落>
-				SortedDictionary<int, HikiotoshiData> dics = new SortedDictionary<int, HikiotoshiData>();
+				// Dictionary<医会CD, List引落（月ごと）>
+				SortedDictionary<int, List<HikiotoshiData>> dics = new SortedDictionary<int, List<HikiotoshiData>>();
 
-				//maxpages = new Dictionary<int, int>();
-
-				// --会費のループ--
-				for (int i = 0; i < dvKaihi.Count; i++)
+				// --医会 × 年月の合計のループ--
+				for (int j = 0; j < dvHikiotoshi.Count; j++)
 				{
+					DataRow srow = dvHikiotoshi[j].Row;
+
 					// 医会会費情報取得
-					t_kaihi xrow = new t_kaihi(dvKaihi[i]);
-					//Kaihi kih = AppGlobal.Kaihis.Get(xrow.ID_Kaihi);
-					Kaihi kih = AppGlobal.Kaihis.GetCode(xrow.CD_Kaihi);
-
-					if (kih != null)
+					Kaihi kih = AppGlobal.Kaihis.Get(Cast.Int(srow[t_hikiotoshi.FID_Kaihi]));
+					if (kih == null)
 					{
-						dvHikiotoshi.RowFilterQuery($"{t_hikiotoshi.FID_Kaihi} = {kih.ID}"); // 条件の医会でフィルタ
-
-						HikiotoshiData hd = new HikiotoshiData();
-						hd.costHiki = 0m;
-
-						// 医会会費情報
-						hd.CD_Kaihi = Cast.String(kih.CD);
-						hd.Kaihi_Name = kih.XRow.Kaihi_Name_Null;
-
-						// 銀行情報
-						t_bank_code bank;
-						bank = AppGlobal.BankCodeMg.GetBankCodeRow(kih.XRow.Kaihi_BankCode_Null, kih.XRow.Kaihi_BankCodeShiten_Null);
-						if (bank != null)
-						{
-							hd.Kaihi_BankCode = Cast.String(kih.XRow.Kaihi_BankCode_Null).PadLeft(4, '0');
-							hd.Kaihi_BankName = bank.BCD_FullName;
-							hd.Kaihi_BankShitenCode = Cast.String(kih.XRow.Kaihi_BankCodeShiten_Null).PadLeft(3, '0');
-							hd.Kaihi_BankShitenName = bank.BCD_NameShiten;
-							hd.Kaihi_BankKozaNo = kih.XRow.Kaihi_BankKozaNo.PadLeft(7, '0');
-							hd.Kaihi_BankKozaNameKana = kih.XRow.Kaihi_BankKozaNameKana_Null;
-						}
-						else // 初期値をセット
-						{
-							hd.Kaihi_BankCode = "0000";
-							hd.Kaihi_BankName = "";
-							hd.Kaihi_BankShitenCode = "000";
-							hd.Kaihi_BankShitenName = "";
-							hd.Kaihi_BankKozaNo = "";
-							hd.Kaihi_BankKozaNameKana = "";
-						}
-
-						// 引落年月
-						hd.DateYMHiki = AppSDate.GetYearMonthSeireki(SelectedDateYM);
-
-						// 引落データのループ
-						int j = 0;
-						for (j = 0; j < dvHikiotoshi.Count; j++)
-						{
-							t_hikiotoshi tmprow = new t_hikiotoshi(dvHikiotoshi[j]);
-
-							// 引落金額の加算
-							hd.costHiki += tmprow.Hiki_Cost;
-						}
-
-						if (j == 0) // ループ未処理
-						{
-							// 引落実績がない医会はデータセットしない
-						}
-						else
-						{
-							// 該当医会のデータなしの場合、Dictionaryへ追加
-							if (dics.ContainsKey(kih.CD) == false)
-							{
-								dics.Add(kih.CD, new HikiotoshiData());
-							}
-
-							// 該当医会の集計データをDictionaryへセット
-							dics[kih.CD] = hd;
-
-							// 総合計の処理
-							costTotal += hd.costHiki;
-						}
+						continue;
 					}
+
+					// 条件の医会の範囲外
+					if (fromKaihi != null && kih.CD < fromKaihi.CD)
+					{
+						continue;
+					}
+					if (toKaihi != null && kih.CD > toKaihi.CD)
+					{
+						continue;
+					}
+
+					HikiotoshiData hd = new HikiotoshiData();
+
+					// 医会会費情報
+					hd.CD_Kaihi = Cast.String(kih.CD);
+					hd.Kaihi_Name = kih.XRow.Kaihi_Name_Null;
+
+					// 銀行情報
+					t_bank_code bank;
+					bank = AppGlobal.BankCodeMg.GetBankCodeRow(kih.XRow.Kaihi_BankCode_Null, kih.XRow.Kaihi_BankCodeShiten_Null);
+					if (bank != null)
+					{
+						hd.Kaihi_BankCode = Cast.String(kih.XRow.Kaihi_BankCode_Null).PadLeft(4, '0');
+						hd.Kaihi_BankName = bank.BCD_FullName;
+						hd.Kaihi_BankShitenCode = Cast.String(kih.XRow.Kaihi_BankCodeShiten_Null).PadLeft(3, '0');
+						hd.Kaihi_BankShitenName = bank.BCD_NameShiten;
+						hd.Kaihi_BankKozaNo = kih.XRow.Kaihi_BankKozaNo.PadLeft(7, '0');
+						hd.Kaihi_BankKozaNameKana = kih.XRow.Kaihi_BankKozaNameKana_Null;
+					}
+					else // 初期値をセット
+					{
+						hd.Kaihi_BankCode = "0000";
+						hd.Kaihi_BankName = "";
+						hd.Kaihi_BankShitenCode = "000";
+						hd.Kaihi_BankShitenName = "";
+						hd.Kaihi_BankKozaNo = "";
+						hd.Kaihi_BankKozaNameKana = "";
+					}
+
+					// 引落年月・引落金額（その医会の、その月の合計）
+					hd.DateYM = Convert.ToDateTime(srow[t_hikiotoshi.FHiki_DateYM]);
+					hd.DateYMHiki = AppSDate.GetYearMonthSeireki(hd.DateYM);
+					hd.costHiki = Cast.Decimal(srow[F_SumCost]);
+
+					// 該当医会のデータなしの場合、Dictionaryへ追加
+					if (dics.ContainsKey(kih.CD) == false)
+					{
+						dics.Add(kih.CD, new List<HikiotoshiData>());
+					}
+					dics[kih.CD].Add(hd);
+
+					// 総合計の処理
+					costTotal += hd.costHiki;
 				}
 
 				int page = 1;
@@ -229,37 +251,61 @@ namespace App
 				{
 					Kaihi kih = AppGlobal.Kaihis.GetCode(kvp.Key);
 
-					HikiotoshiData hd = kvp.Value;
-					DataRow nrow = null;
+					//¶ 2026/12/22 CC 医会の中は、年月の順
+					List<HikiotoshiData> list = kvp.Value.OrderBy(x => x.DateYM).ToList();
 
-					if (no < LINE_MAX_PAGE)
+					//¶ 2026/12/22 CC 複数月のときだけ、医会ごとの【合計】（期間の合計）の行を足す。単月は、医会ごとに 1 行なので足さない
+					if (fukusu == true)
 					{
-						nrow = dt.NewRow();
-						nrow[F_CD_Kaihi] = hd.CD_Kaihi;
-						nrow[F_Kaihi_Name] = hd.Kaihi_Name;
-						nrow[F_Kaihi_BankCode] = hd.Kaihi_BankCode;
-						nrow[F_Kaihi_BankName] = hd.Kaihi_BankName;
-						nrow[F_Kaihi_BankShitenCode] = hd.Kaihi_BankShitenCode;
-						nrow[F_Kaihi_BankShitenName] = hd.Kaihi_BankShitenName;
-						nrow[F_Kaihi_BankKozaNo] = hd.Kaihi_BankKozaNo;
-						nrow[F_Kaihi_BankKozaNameKana] = hd.Kaihi_BankKozaNameKana;
-						nrow[F_DateYMHiki] = hd.DateYMHiki;
-						nrow[F_costHiki] = hd.costHiki;
-
-						nrow[F_ID_Kaihi] = kih.ID; // 医会会費ID
-						nrow[F_Line] = line;
-						nrow[F_Page] = page;
-
-						dv.Add(nrow);
-						line++;
+						HikiotoshiData hdSum = new HikiotoshiData();
+						hdSum.CD_Kaihi = list[0].CD_Kaihi;
+						hdSum.Kaihi_Name = list[0].Kaihi_Name;
+						hdSum.DateYMHiki = "【合計】";
+						hdSum.costHiki = list.Sum(x => x.costHiki);
+						hdSum.IsTotal = true;
+						list.Add(hdSum);
 					}
 
-					no++;
-					if (no >= LINE_MAX_PAGE)
+					for (int i = 0; i < list.Count; i++)
 					{
-						page++; // 改ページ
-						line = 0;
-						no = 0;
+						HikiotoshiData hd = list[i];
+						DataRow nrow = null;
+
+						if (no < LINE_MAX_PAGE)
+						{
+							nrow = dt.NewRow();
+
+							//¶ 2026/12/22 CC 医会の情報（コード・名前・銀行・口座）は、医会の 1 行目と、ページの先頭行だけに出す。
+							//¶ 2026/12/22 CC 【合計】の行は、ページの先頭に来たときだけ、どの医会の合計か分かるように、コードと名前を出す
+							bool showKaihi = (i == 0 || line == 0);
+							bool showBank = (showKaihi == true && hd.IsTotal == false);
+
+							nrow[F_CD_Kaihi] = showKaihi == true ? hd.CD_Kaihi : "";
+							nrow[F_Kaihi_Name] = showKaihi == true ? hd.Kaihi_Name : "";
+							nrow[F_Kaihi_BankCode] = showBank == true ? hd.Kaihi_BankCode : "";
+							nrow[F_Kaihi_BankName] = showBank == true ? hd.Kaihi_BankName : "";
+							nrow[F_Kaihi_BankShitenCode] = showBank == true ? hd.Kaihi_BankShitenCode : "";
+							nrow[F_Kaihi_BankShitenName] = showBank == true ? hd.Kaihi_BankShitenName : "";
+							nrow[F_Kaihi_BankKozaNo] = showBank == true ? hd.Kaihi_BankKozaNo : "";
+							nrow[F_Kaihi_BankKozaNameKana] = showBank == true ? hd.Kaihi_BankKozaNameKana : "";
+							nrow[F_DateYMHiki] = hd.DateYMHiki;
+							nrow[F_costHiki] = hd.costHiki;
+
+							nrow[F_ID_Kaihi] = kih.ID; // 医会会費ID
+							nrow[F_Line] = line;
+							nrow[F_Page] = page;
+
+							dv.Add(nrow);
+							line++;
+						}
+
+						no++;
+						if (no >= LINE_MAX_PAGE)
+						{
+							page++; // 改ページ
+							line = 0;
+							no = 0;
+						}
 					}
 				}
 				// 総合計行をAdd フッタ表示から明細行表示へ変更 #6250
@@ -434,6 +480,8 @@ namespace App
 			// 月分
 			//string date = AppSDate.GetYearMonth(SelectedDateYM)+"分";
 			//setFieldValue(rep, CRep13_HikiotoshiIkaiShukei.FFldDateYear, date);
+			//¶ 2026/12/22 CC 対象年月（単月・複数月の範囲）を、見出しの右側に出す
+			setFieldValue(rep, FldDateYear, taishoYMText);
 
 			// 会社名
 			setFieldValue(rep, CRep13_HikiotoshiIkaiShukei.FFldCompanyName, AppGlobal.Basic.BAS_Name);
