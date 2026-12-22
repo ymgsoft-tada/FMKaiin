@@ -123,8 +123,14 @@ namespace App
 			setFieldValue(rep, CRepIryoKikan.FF_Date, ( lastUpdate == null || lastUpdate == DBNull.Value ) ? "" : AppSDate.GetDate(Cast.DateTime(lastUpdate)));
 			
 			//担当者
-			dvTantosha.FindRow(xrow[t_iryokikan.FLastUpdateUser]);
-			setFieldValue(rep, CRepIryoKikan.FF_LastUpdate, $"{dvTantosha.CurrentRow[t_tantosha.FTNT_Name]}");
+			//¶ 2026/12/22 CC 最終更新者が空、または担当者マスターに無いときは空欄にする
+			//¶ 2026/12/22 CC （FindRow は見つからないと先頭の行へ移るので、戻り値を見ないと先頭の担当者（SU）の名前が出ていた）
+			string lastUser = "";
+			if (dvTantosha.FindRow(xrow[t_iryokikan.FLastUpdateUser]) == true)
+			{
+				lastUser = $"{dvTantosha.CurrentRow[t_tantosha.FTNT_Name]}";
+			}
+			setFieldValue(rep, CRepIryoKikan.FF_LastUpdate, lastUser);
 		}
 
 		private void Repinfo_PrintSection(object sender, ReportFlex.ReportEventArgsEx e)
