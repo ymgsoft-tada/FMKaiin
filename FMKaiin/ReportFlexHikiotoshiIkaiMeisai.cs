@@ -20,7 +20,7 @@ namespace App
 		/// <summary>レポートファイル名</summary>
 		private string ReportFile = $"{AppConst.ReportFolder}{ReportProp.CRepHikiotoshiFilename}";
 
-		private int LINE_MAX_PAGE = 32;
+		private int LINE_MAX_PAGE = 50; // #6310 横→縦のため行数修正
 
 		/// <summary>選択中の月度</summary>
 		public DateTime SelectedDateYM { get; set; } // 呼出し時にセットしておく

@@ -3545,12 +3545,12 @@
       <Author>tada</Author>
     </ReportInfo>
     <Layout>
-      <Width>15645</Width>
+      <Width>10860</Width>
       <Margin>676.8</Margin>
       <MarginTop>561.6</MarginTop>
       <MarginRight>561.6</MarginRight>
       <MarginBottom>676.8</MarginBottom>
-      <Orientation>Landscape</Orientation>
+      <Orientation>Portrait</Orientation>
       <PaperSize>A4</PaperSize>
     </Layout>
     <DataSources>
@@ -3624,7 +3624,7 @@
       <TextField>
         <Name>FldDateYear</Name>
         <Section>PageHeader</Section>
-        <Left>10430</Left>
+        <Left>5705</Left>
         <Top>632</Top>
         <Width>5000</Width>
         <Height>320</Height>
@@ -3648,7 +3648,7 @@
         <Section>PageHeader</Section>
         <Left>0</Left>
         <Top>1172</Top>
-        <Width>15430</Width>
+        <Width>10695</Width>
         <Height>280</Height>
         <ZOrder>-3</ZOrder>
         <MarginLeft>50</MarginLeft>
@@ -3657,7 +3657,7 @@
       <ShapeField>
         <Name>Field6</Name>
         <Section>PageHeader</Section>
-        <Left>15430</Left>
+        <Left>10695</Left>
         <Top>1172</Top>
         <Width>0</Width>
         <Height>280</Height>
@@ -3668,7 +3668,7 @@
         <Section>PageHeader</Section>
         <Left>0</Left>
         <Top>1172</Top>
-        <Width>15430</Width>
+        <Width>10695</Width>
         <Height>0</Height>
         <Shape type="LineShape" />
       </ShapeField>
@@ -3734,7 +3734,7 @@
         <Section>PageHeader</Section>
         <Left>0</Left>
         <Top>90</Top>
-        <Width>15430</Width>
+        <Width>10695</Width>
         <Height>473</Height>
         <Align>CenterMiddle</Align>
         <Font>
@@ -3749,7 +3749,7 @@
       <ShapeField>
         <Name>Field111</Name>
         <Section>PageHeader</Section>
-        <Left>5820</Left>
+        <Left>3510</Left>
         <Top>563</Top>
         <Width>3675</Width>
         <Height>0</Height>
@@ -3769,7 +3769,7 @@
         <Section>PageFooter</Section>
         <Left>0</Left>
         <Top>0</Top>
-        <Width>15430</Width>
+        <Width>10695</Width>
         <Height>275</Height>
         <MarginLeft>10</MarginLeft>
         <MarginRight>10</MarginRight>
@@ -3817,7 +3817,7 @@
         <Section>PageHeader</Section>
         <Left>0</Left>
         <Top>1452</Top>
-        <Width>15430</Width>
+        <Width>10695</Width>
         <Height>0</Height>
         <Shape type="LineShape" />
       </ShapeField>
@@ -3833,7 +3833,7 @@
       <ShapeField>
         <Name>Field9</Name>
         <Section>Detail</Section>
-        <Left>15430</Left>
+        <Left>10695</Left>
         <Top>0</Top>
         <Width>0</Width>
         <Height>275</Height>
@@ -3844,7 +3844,7 @@
         <Section>Detail</Section>
         <Left>0</Left>
         <Top>275</Top>
-        <Width>15430</Width>
+        <Width>10695</Width>
         <Height>0</Height>
         <Shape type="LineShape" />
       </ShapeField>
