@@ -1,4 +1,4 @@
-# G-02c1 の出力（年間会費徴収予定通知書。xls、会員 1・4・5・7）を確かめる。期待値の根拠は G-02c1.txt の先頭。
+# G-02c1 の出力（年間会費徴収予定通知書。xls、会員 1・4・5・7・8）を確かめる。期待値の根拠は G-02c1.txt の先頭。
 # 使い方: python G-02c1.check.py <作業フォルダー>
 import datetime
 import os
@@ -81,14 +81,18 @@ if book is not None:
     check_header(label, sh, "010004", 2026, "251-0000", "藤沢市見本町4-4-4", "見本ビル401", "サンプル総合病院", "湘南　美咲")
     def seven(v):
         return [None] * 5 + [v] * 7
+    # 3 月（入会前）の調整額 1,234 は、日医の行と合計行に出る（2026/12/23 から、調整額は入会期間に関係なく出す）
+    nichii = seven(10500)
+    nichii[2] = 1234
     expected = {
-        NICHII: (seven(10500), 73500, 1),
+        NICHII: (nichii, 74734, 1),
         KENI: (seven(8650), 60550, 1),
         SHII_B: (seven(4500), 31500, 1),
         NAIKA: (seven(2000), 14000, 1),
     }
     mt = [None] * 5 + [25650] * 7
-    rows_with_totals(label, sh, expected, mt, 179550)
+    mt[2] = 1234
+    rows_with_totals(label, sh, expected, mt, 180784)
 
 # ---- 会員 5（9 月に退会日。在籍区分は在籍のまま）----
 label = "会員 5"
@@ -99,13 +103,16 @@ if book is not None:
     check_header(label, sh, "010005", 2026, "251-0000", "藤沢市見本町4-5-6", "", "サンプル総合病院", "江島　健")
     def nine(v):
         return [v] * 9 + [None] * 3
+    # 11 月（退会後）の調整額 2,345 は、会費設定にない会費（会費未納分）なので行が足され、合計行にも出る（2026/12/23 から）
+    miharai = [0] * 9 + [None, 2345, None]
     expected = {
         NICHII: (nine(10500), 94500, 1),
         KENI: (nine(8650), 77850, 1),
         SHII_B: (nine(4500), 40500, 1),
+        "会費未納分": (miharai, 2345, 1),
     }
-    mt = [23650] * 9 + [None] * 3
-    rows_with_totals(label, sh, expected, mt, 212850)
+    mt = [23650] * 9 + [None, 2345, None]
+    rows_with_totals(label, sh, expected, mt, 215195)
 
 # ---- 会員 7（現金）----
 label = "会員 7"
@@ -121,6 +128,22 @@ if book is not None:
         NAIKA: (full_year(2000), 24000, None),
     }
     rows_with_totals(label, sh, expected, full_year(25650), 307800)
+    ck.check(label + ": A37 は空（現金だけなので銀行情報の行が出ない）", True, g.blank(sh.value("A37")))
+
+# ---- 会員 8（退会。2026 年に入会期間が無い。4 月に調整額 777。2026/12/23 に追加）----
+label = "会員 8"
+book = g.load(ck, os.path.join(work, "out", "yotei-m8.xls"), label)
+if book is not None:
+    ck.check(label + ": シートの構成", ["010008"], book.names())
+    sh = book.sheets[0]
+    check_header(label, sh, "010008", 2026, "251-0000", "藤沢市例示台7-8-9", "", "湘南みほん小児科医院", "辻堂　修")
+    # 会費設定の行は出ない。調整額のある会費（日医A①）の行だけが出る
+    chosei = [None] * 12
+    chosei[3] = 777
+    expected = {
+        NICHII: (chosei, 777, None),
+    }
+    rows_with_totals(label, sh, expected, chosei, 777)
     ck.check(label + ": A37 は空（現金だけなので銀行情報の行が出ない）", True, g.blank(sh.value("A37")))
 
 sys.exit(ck.finish())

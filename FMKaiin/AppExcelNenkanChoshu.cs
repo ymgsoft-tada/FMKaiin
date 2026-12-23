@@ -365,11 +365,9 @@ namespace App
 		{
 			bool[] period = getPeriod(ka.XRow);
 
-			if (Array.IndexOf(period, true) < 0)
-			{
-				// 対象年に入会期間がない
-				return null;
-			}
+			//¶ 2026/12/23 CC 対象年に入会期間がない会員でも、ここでは「対象なし」にしない。
+			//¶ 2026/12/23 CC 対象年の調整額があれば、その行だけを出す（以前は、調整額を見る前に対象なしにしていた）
+			bool hasPeriod = (Array.IndexOf(period, true) >= 0);
 
 			SheetData sd = new SheetData();
 			sd.Kaiin = ka;
@@ -378,6 +376,12 @@ namespace App
 			// 会費設定
 			foreach (Kaihi k in ka.Kaihis)
 			{
+				//¶ 2026/12/23 CC 対象年に入会期間がないときは、会費設定の行を作らない（全部の月が空欄の行になるため）
+				if (hasPeriod == false)
+				{
+					break;
+				}
+
 				Detail d = newDetail(k.ID, Cast.String(k.XRow.Kaihi_Name_Null), ka.GetShiharai(k), period);
 
 				for (int m = 0; m < MonthCount; m++)
@@ -394,11 +398,12 @@ namespace App
 
 			//¶ 2026/11/16 CC 調整額は、支払方法に関係なく同じ会費の行へ合算する
 			//¶ 2026/12/23 CC 調整額がある月は、上で月額を入れていないので、その月の金額は調整額だけになる
+			//¶ 2026/12/23 CC 調整額は、入会月より前・退会月より後の月でも出す（帳票の年間会費徴収予定表と同じ。以前は、期間外の月の調整額を読み飛ばしていた）
 			foreach (KeyValuePair<DateTime, List<t_kaiin_chosei>> kvp in ka.Choseis)
 			{
 				int m = kvp.Key.Month - 1;
 
-				if (kvp.Key.Year != year || period[m] == false)
+				if (kvp.Key.Year != year)
 				{
 					continue;
 				}
@@ -418,6 +423,7 @@ namespace App
 				}
 			}
 
+			//¶ 2026/12/23 CC 対象年に入会期間がなく、調整額もない会員は、ここで対象なしになる
 			if (sd.Details.Count == 0)
 			{
 				return null;

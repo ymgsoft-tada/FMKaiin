@@ -1,4 +1,4 @@
-# G-02c1 年間会費徴収書類（予定通知書。xls）: 2026 年分を、会員 1・4・5・7 の 4 人で出力する
+# G-02c1 年間会費徴収書類（予定通知書。xls）: 2026 年分を、会員 1・4・5・7・8 の 5 人で出力する
 #
 # ファイルの中身（開けること、宛先・コード・年・発行日、会費ごとの月額と合計、期間外の月が空欄、調整額、扱銀行、数式、印刷範囲）は G-02c1.check.py が確かめる。
 # 仕様は CC/調査/Excel出力.md の「年間会費徴収書類」（2026/11/24 の変更を含む）。コードは FMKaiin/AppExcelNenkanChoshu.cs。
@@ -9,6 +9,10 @@
 #   会員 4: 入会日 2026/06/15（6 月から在籍）。文書送付先を自宅にする（Kaiin_BunshoSofusaki = False）。住所 2 = 見本ビル401
 #   会員 5: 退会日 2026/09/10（在籍区分は在籍のまま。在籍区分は判定に使わないので、9 月まで在籍）
 #   会員 7: そのまま（支払方法は現金）
+#   入会前・退会後の月の調整額（2026/12/23 に追加。調整額は、入会期間に関係なく出す。以前は、期間外の月の調整額を読み飛ばしていた）
+#     会員 4: 2026/03（入会前）の日医A①（ID 1。会費設定にある）1,234 円（口座①）
+#     会員 5: 2026/11（退会後）の会費未納分（ID 210。会費設定にない）2,345 円（口座①）
+#     会員 8（退会。退会日 2025/03/31 → 2026 年に入会期間が無い）: 2026/04 の日医A①（ID 1）777 円（現金）
 # 期待値の根拠（月額は system\Data.mdb の t_kaihi。日医A①は 10,500、県医A①Aは 8,650、市医A・Bは 4,500、内科医会は 2,000。1～12 月とも同じ）
 #   会員 1（入会 1998/04/01、退会日なし → 2026 年は 12 か月とも期間中）
 #     日医A①: 1～12 月 10,500、ただし 3 月は調整額の 1,500 だけ（2026/12/23 に仕様変更。同じ会費・年月の調整額がある月は、月額を入れずに調整額を優先する。以前は 10,500 + 1,500 = 12,000）。合計 117,000。扱銀行 1
@@ -17,9 +21,13 @@
 #     月の合計: 25,650 が基本。3 月 16,650（25,650 - 10,500 + 1,500）、5 月 28,650。年間 = 307,800 - 10,500 + 1,500 + 3,000 = 301,800
 #     宛先: 文書送付先が医療機関（デモは True）→ 医療機関 1 の郵便番号・住所。氏名は「見本　太郎　様」
 #     扱銀行: A37 = 口座 1、A38 = 口座 2（どちらも 横浜銀行 藤沢 普通。口座番号 1000001 と 2000001）
-#   会員 4（6～12 月が期間中）: 日医 10,500、県医 8,650、市医B 4,500、内科 2,000 を 7 か月。年間 179,550（25,650 × 7）。1～5 月は空欄（合計行も空欄）
+#   会員 4（6～12 月が期間中）: 日医 10,500、県医 8,650、市医B 4,500、内科 2,000 を 7 か月。1～5 月は空欄（合計行も空欄）。ただし 3 月は、日医の行と合計行に調整額 1,234 が出る
+#     日医の合計 73,500 + 1,234 = 74,734。年間 179,550（25,650 × 7）+ 1,234 = 180,784
 #     宛先: 文書送付先が自宅 → 自宅の郵便番号 251-0000・住所 藤沢市見本町4-4-4・住所 2 見本ビル401。1 行目は医療機関名（サンプル総合病院）
-#   会員 5（1～9 月が期間中）: 日医 10,500、県医 8,650、市医B 4,500 を 9 か月 = 212,850。10～12 月は空欄
+#   会員 5（1～9 月が期間中）: 日医 10,500、県医 8,650、市医B 4,500 を 9 か月 = 212,850。10～12 月は空欄。ただし 11 月は、会費未納分の行（足された行）と合計行に調整額 2,345 が出る
+#     会費未納分の行: 1～9 月は 0（期間中）、10・12 月は空欄、11 月 2,345。合計 2,345。扱銀行 1。年間 212,850 + 2,345 = 215,195
+#   会員 8（2026 年に入会期間が無い）: 会費設定の行は出ない。日医A①の行だけが出て、4 月 777、ほかの月は空欄。年間 777。扱銀行は空欄（現金）
+#     宛先は医療機関 3（会員 7 と同じ医療機関）。一覧で選ぶには「退会者を含める」にチェックが要る
 #   会員 7（現金。入会 2018/04/01）: 日医・県医・市医B・内科 = 25,650 × 12 = 307,800。扱銀行は空欄、銀行情報の行も出ない
 #   発行日: 実行した日（M6）
 # 自信がない点:
@@ -34,6 +42,9 @@ sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Sh
 sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Shiharai, LastUpdate) VALUES (1, 1, #2025/12/01#, 999, 9, Now())
 sql UPDATE t_kaiin SET Kaiin_DateNyukai = #2026/06/15#, Kaiin_BunshoSofusaki = False, Kaiin_Addr2 = '見本ビル401' WHERE ID_Kaiin = 4
 sql UPDATE t_kaiin SET Kaiin_DateTaikai = #2026/09/10# WHERE ID_Kaiin = 5
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Shiharai, LastUpdate) VALUES (4, 1, #2026/03/01#, 1234, 1, Now())
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Shiharai, LastUpdate) VALUES (5, 210, #2026/11/01#, 2345, 1, Now())
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Shiharai, LastUpdate) VALUES (8, 1, #2026/04/01#, 777, 9, Now())
 login 1 mihon
 wait FormMain2
 click navKaiin
@@ -78,6 +89,16 @@ filedialog out\yotei-m7.xls
 msgbox OK Excelの出力が完了しました
 wait FormOutExcelNenkanChoshu2
 expect-file out\yotei-m7.xls exists
+
+# 会員 8（退会。2026 年に入会期間が無いが、4 月に調整額がある）
+set chkTaikai checked:true
+set iKaiinFrom index:7
+expect-value iKaiinFrom.SelectedValue 8
+key F11
+filedialog out\yotei-m8.xls
+msgbox OK Excelの出力が完了しました
+wait FormOutExcelNenkanChoshu2
+expect-file out\yotei-m8.xls exists
 
 key F12
 wait FormMain2
