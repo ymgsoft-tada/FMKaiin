@@ -1272,7 +1272,7 @@
 			<tr><td class="key"><span class="fk"><kbd>F8</kbd>再入会</span></td>
 				<td>退会した会員が再び入会するときに使います。退会した会員を選んだときだけ押せます（→「再入会とコピー追加」）。</td></tr>
 			<tr><td class="key"><span class="fk"><kbd>F9</kbd>会費額調整</span></td>
-				<td>選んだ会員の会費に、ある月だけ金額を足したり引いたりします（→「会費額調整」）。</td></tr>
+				<td>選んだ会員の会費を、ある月だけ別の金額にします（→「会費額調整」）。</td></tr>
 			<tr><td class="key"><span class="fk"><kbd>F10</kbd>CSV出力</span></td>
 				<td>一覧に表示されている会員の情報を、CSV ファイルに保存します（→「在籍期間表示・CSV出力」）。</td></tr>
 			<tr><td class="key"><span class="fk"><kbd>F12</kbd>閉じる</span></td>
@@ -1345,11 +1345,11 @@
 <section class="page numbered" data-chapter="3　会員登録" id="p-kaiin-chosei">
 	<span class="doc-name">藤沢市医師会 会員管理システム 操作マニュアル</span>
 	<div class="title"><h1>会費額調整</h1>
-		<p class="lead">ある月の会費の予定額に、金額を足したり引いたりするときに使います。ここでは予定額を設定するだけで、実際の引落データは、引落データ作成を実行したときに作られます。</p></div>
+		<p class="lead">ある月だけ、会費の予定額を別の金額にするときに使います。ここでは予定額を設定するだけで、実際の引落データは、引落データ作成を実行したときに作られます。</p></div>
 	<ul class="ops">
 		<li>会員一覧で会員を選んで、<span class="fk"><kbd>F9</kbd>会費額調整</span>を押します</li>
 	</ul>
-	<figure class="shot" style="width: 98mm; margin-top: 2mm;">
+	<figure class="shot" style="width: 90mm; margin-top: 2mm;">
 		<img src="img/kaiin-chosei.png" alt="会費予定額調整の画面">
 	</figure>
 	<h2 class="band">調整を追加する</h2>
@@ -1362,9 +1362,9 @@
 		<thead><tr><th>項目</th><th>内容</th></tr></thead>
 		<tbody>
 			<tr><td class="key">月分<span class="req">＊</span></td><td>調整する月（引落データの月分）</td></tr>
-			<tr><td class="key">会費<span class="req">＊</span></td><td>調整する会費</td></tr>
-			<tr><td class="key">金額<span class="req">＊</span></td><td>足す金額。引くときは、マイナスの金額を入力します。0 は登録できません。</td></tr>
-			<tr><td class="key">支払方法</td><td>口座①～③、現金から選びます。</td></tr>
+			<tr><td class="key">会費<span class="req">＊</span></td><td>調整する会費。会員が登録していない会費も選べます</td></tr>
+			<tr><td class="key">金額<span class="req">＊</span></td><td>その月に徴収する金額（月額に足し引きする額ではなく、月額の代わりになる金額）。マイナスも入力できます。0 は登録できません。</td></tr>
+			<tr><td class="key">支払方法</td><td>口座①～③、現金から選びます。その月は、この支払方法で徴収します。</td></tr>
 			<tr><td class="key">備考</td><td>調整の理由などを入力します。</td></tr>
 		</tbody>
 	</table>
@@ -1847,7 +1847,7 @@
 	<h2 class="band">金額の決まり</h2>
 	<ul class="ops">
 		<li>会員が登録している会費ごとに、医会会費マスターの 1 月 ～ 12 月の月額を合計した金額が出ます</li>
-		<li>対象年に会費額調整を登録している場合は、その金額が、会費ごとの行として加わります</li>
+		<li>対象年に会費額調整を登録している場合は、その金額が、会費ごとの行として加わります。調整した月の月額は、会費の金額に含めません</li>
 		<li>対象年に入会した会員は、入会した月からの金額を合計します</li>
 	</ul>
 	<div class="note">
@@ -1885,7 +1885,7 @@
 	<ul class="ops">
 		<li>会費ごとに、対象年月から、その年の 12 月までの月ごとの予定額と合計が出ます（左の例は、12 月を指定したもの）</li>
 		<li>1 年分を出すときは、対象年月を 1 月にします</li>
-		<li>会費額調整を登録している月は、その金額が加わります</li>
+		<li>会費額調整を登録している月は、会費の行が 0 になり、調整した金額が別の行に出ます</li>
 		<li>下に、扱銀行の口座と、年間徴収予定金額が出ます</li>
 	</ul>
 </section>
@@ -2064,7 +2064,7 @@
 		<li>所属する医療機関の組コードが 11（市民病院）の会員が、会員コードの順に出ます</li>
 		<li>期間の 4 か月のうち、1 か月でも在籍している会員が出ます。在籍していない月は「-」になります</li>
 		<li>金額は、選んだ医会（県医か市医）の会費のうち、支払方法が「現金」のものの月額です。支払方法が口座の会費は、0 になります</li>
-		<li>支払方法が「現金」の会費額調整を登録している月は、その金額が加わります</li>
+		<li>会費額調整を登録している月は、月額の代わりに、調整した金額になります。調整の支払方法が口座のときは、0 になります</li>
 		<li>備考の欄は空です。出力した後に、Excel で入力します</li>
 	</ul>
 	<div class="note warn">
@@ -2103,7 +2103,7 @@
 	<h2 class="band">予定通知書</h2>
 	<ul class="ops">
 		<li>会費ごとに、月ごとの予定額が出ます。入会する前の月と、退会した後の月は、空になります</li>
-		<li>会費額調整を登録している月は、その金額が加わります</li>
+		<li>会費額調整を登録している月は、月額の代わりに、調整した金額になります</li>
 		<li>下に、使っている口座の銀行情報が出ます</li>
 	</ul>
 	<h2 class="band">徴収明細書（実績）</h2>
@@ -2201,7 +2201,7 @@
 		<tbody>
 			<tr><td class="key" style="white-space: nowrap;">対象の会員</td><td>在籍区分が「退会」ではない会員（在籍・異動）</td></tr>
 			<tr><td class="key" style="white-space: nowrap;">会費</td><td>会員データに登録している医師会会費と参加医会の会費。金額は、医会会費マスターの、その月の月額です</td></tr>
-			<tr><td class="key" style="white-space: nowrap;">会費額調整</td><td>その月に登録している会費額調整が、1 件ずつ加わります</td></tr>
+			<tr><td class="key" style="white-space: nowrap;">会費額調整</td><td>その月に会費額調整を登録している会費は、月額の代わりに、調整した金額と支払方法になります。会員データに登録していない会費の調整は、行が加わります</td></tr>
 			<tr><td class="key" style="white-space: nowrap;">支払方法</td><td>会員データで会費ごとに選んだ支払方法（口座①～③、現金）が写されます。現金の会費も引落データに入りますが、FBデータ（口座振替のデータ）には入りません</td></tr>
 		</tbody>
 	</table>
@@ -2256,7 +2256,7 @@
 	</ul>
 	<div class="note">
 		<h3>編集は、その月の引落データだけに効きます</h3>
-		<p>会員データや医会会費マスターは変わりません。翌月以降も同じ金額にするときは、会員データの会費を直してください。決まった月だけ金額を足し引きするときは、あらかじめ会員データの「会費額調整」に登録しておく方法もあります。</p>
+		<p>会員データや医会会費マスターは変わりません。翌月以降も同じ金額にするときは、会員データの会費を直してください。決まった月だけ金額を変えるときは、あらかじめ会員データの「会費額調整」に登録しておく方法もあります。</p>
 	</div>
 </section>
 
@@ -2378,7 +2378,7 @@
 			<tr><td class="key" style="white-space: nowrap;">会員別引落明細表</td><td>会員ごとの、会費の内訳と合計</td><td>期間、会員、金額</td></tr>
 			<tr><td class="key" style="white-space: nowrap;">所属医会別引落明細表</td><td>医会（会費）ごとの、会員と金額の一覧</td><td>期間、医会、金額</td></tr>
 			<tr><td class="key" style="white-space: nowrap;">所属医会別引落集計表</td><td>医会（会費）ごとの合計と、送金先の口座</td><td>期間、医会</td></tr>
-			<tr><td class="key" style="white-space: nowrap;">引落金額確認表</td><td>会員の口座ごとの、引落金額の一覧</td><td>会員、支払方法</td></tr>
+			<tr><td class="key" style="white-space: nowrap;">引落金額確認表</td><td>会員の口座ごとの、引落金額の一覧</td><td>期間、会員、支払方法</td></tr>
 			<tr><td class="key" style="white-space: nowrap;">引落口座別集計表</td><td>送金先の口座ごとの、会費の合計</td><td>期間</td></tr>
 			<tr><td class="key" style="white-space: nowrap;">未入金者用請求書</td><td>引き落とせなかった会員に送る、振込の依頼</td><td>会員、支払方法</td></tr>
 		</tbody>
@@ -2392,7 +2392,7 @@
 		<thead><tr><th style="white-space: nowrap;">条件</th><th>内容</th></tr></thead>
 		<tbody>
 			<tr><td class="key" style="white-space: nowrap;">対象年月<span class="req">＊</span></td><td>帳票を出す月。はじめは、今月になっています</td></tr>
-			<tr><td class="key" style="white-space: nowrap;">期間指定</td><td>「単月」か「複数月」。「複数月」を選ぶと、対象年月を「○月 ～ ○月」の範囲で指定できます。未入金者用請求書と引落金額確認表にはありません</td></tr>
+			<tr><td class="key" style="white-space: nowrap;">期間指定</td><td>「単月」か「複数月」。「複数月」を選ぶと、対象年月を「○月 ～ ○月」の範囲で指定できます。未入金者用請求書にはありません</td></tr>
 			<tr><td class="key" style="white-space: nowrap;">会員・医会</td><td>出す範囲（○ ～ ○）。空のままなら、すべて出ます</td></tr>
 			<tr><td class="key" style="white-space: nowrap;">金額</td><td>会費 1 件の金額の範囲。たとえば、左に「1」を入れると、0 円の行を除けます</td></tr>
 			<tr><td class="key" style="white-space: nowrap;">支払方法</td><td>口座①・口座②・口座③・現金の範囲。口座振替の分だけを出すときは「口座① ～ 口座③」にします</td></tr>
@@ -2491,12 +2491,12 @@
 		<div class="grow">
 	<ul class="ops">
 		<li>引落業務 ＞ 帳票の<span class="scr">引落金額確認表</span>をクリック</li>
-		<li>対象年月を指定して<span class="fk"><kbd>F9</kbd>印刷プレビュー</span></li>
-		<li>FBデータと見比べるときは、支払方法に「口座① ～ 口座③」を指定します</li>
+		<li>期間指定と対象年月を指定して<span class="fk"><kbd>F9</kbd>印刷プレビュー</span></li>
+		<li>FBデータと見比べるときは、期間指定を「単月」に、支払方法を「口座① ～ 口座③」にします</li>
 	</ul>
 		</div>
 	</div>
-	<div style="margin-top: 4mm;"><div class="crop" style="width: 108.0mm; height: 76.3mm; margin: 0 auto;"><img src="img/rep-hiki-kakunin-preview.png" alt="引落金額確認表" style="width: 115.2mm; margin: -13.4mm 0 0 -2.7mm;"></div></div>
+	<div style="margin-top: 4mm;"><div class="crop" style="width: 91.8mm; height: 64.9mm; margin: 0 auto;"><img src="img/rep-hiki-kakunin-preview.png" alt="引落金額確認表" style="width: 97.9mm; margin: -11.4mm 0 0 -2.3mm;"></div></div>
 	<ul class="ops" style="margin-top: 3mm;">
 		<li>会員と支払方法ごとに 1 行で、口座名義・銀行・支店・口座区分・口座番号・引落金額が出ます。最後に、【総合計】の件数と金額が出ます</li>
 		<li>支払方法が現金の行は、銀行・支店のコードが「9999」「999」と出ます</li>
@@ -2504,7 +2504,8 @@
 	<table class="grid" style="margin-top: 3mm;">
 		<thead><tr><th style="white-space: nowrap;">条件</th><th>内容</th></tr></thead>
 		<tbody>
-			<tr><td class="key" style="white-space: nowrap;">対象年月<span class="req">＊</span></td><td>確認する月</td></tr>
+			<tr><td class="key" style="white-space: nowrap;">期間指定</td><td>「単月」か「複数月」。複数月では、表の形は同じで、引落金額が期間の合計になります</td></tr>
+			<tr><td class="key" style="white-space: nowrap;">対象年月<span class="req">＊</span></td><td>確認する月。見出しの右に出ます</td></tr>
 			<tr><td class="key" style="white-space: nowrap;">会員</td><td>出す会員の範囲</td></tr>
 			<tr><td class="key" style="white-space: nowrap;">支払方法</td><td>出す支払方法の範囲。空のままなら、現金も含めて、すべて出ます</td></tr>
 		</tbody>
@@ -2854,7 +2855,7 @@
 	</ul>
 	<div class="note">
 		<h3>会費額調整を登録しているとき</h3>
-		<p>会員区分の会費に登録した会費額調整は、その区分の金額の合計に含まれます。会員数には数えません。</p>
+		<p>会員区分の会費に登録した会費額調整は、その区分の金額の合計に含まれます。その会員は、会員数に数えます（会員データに登録していない会費の調整だけの会員は、数えません）。</p>
 	</div>
 	<div class="note">
 		<h3>ファイル名</h3>

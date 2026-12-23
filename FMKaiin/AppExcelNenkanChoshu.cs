@@ -382,7 +382,8 @@ namespace App
 
 				for (int m = 0; m < MonthCount; m++)
 				{
-					if (period[m] == true)
+					//¶ 2026/12/23 CC 同じ会費・年月の調整額がある月は、月額を入れない（調整額を優先。引落データ作成と同じ規則）
+					if (period[m] == true && ka.HasChosei(k.ID, new DateTime(year, m + 1, 1)) == false)
 					{
 						d.Costs[m] = k.GetCost(m + 1) ?? 0;
 					}
@@ -392,6 +393,7 @@ namespace App
 			}
 
 			//¶ 2026/11/16 CC 調整額は、支払方法に関係なく同じ会費の行へ合算する
+			//¶ 2026/12/23 CC 調整額がある月は、上で月額を入れていないので、その月の金額は調整額だけになる
 			foreach (KeyValuePair<DateTime, List<t_kaiin_chosei>> kvp in ka.Choseis)
 			{
 				int m = kvp.Key.Month - 1;

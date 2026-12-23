@@ -1,0 +1,28 @@
+# F-09b 年間会費徴収予定通知書（帳票）: 会費調整のある月は、会費の月額を出さず、調整の行だけにする（2026/12/23 に追加）
+#
+# 期待値の根拠（ReportFlexKaihiYoteiYear.cs と、架空データ = _doc/manual/tools/make-demo-db.ps1）
+#   会員ごとに、会費の行（基準月以降の月額と、行の合計）と、調整の行（調整の月だけ金額）を出す
+#   2026/12/23 に仕様変更: 同じ会費・年月の調整がある月は、会費の行にその月の月額を出さない（調整を優先。引落データ作成と同じ規則）
+#   調整は、会員 1・日医A①（ID 1。月額 10,500）・2026/10・1,234 円。基準月は 2026/01（1～12 月を出す）
+#   会員 1 の日医の行: 10 月は 0、行の合計は 126,000 - 10,500 = 115,500（調整が無い会員 2～7 の日医は 126,000 のまま）
+#   会員 1 の調整の行: 10 月 1,234、行の合計 1,234
+#   会員 1 の 10 月の合計は 25,650 - 10,500 + 1,234 = 16,384、年間は 307,800 - 10,500 + 1,234 = 298,534（View に無ければ capture で見る）
+#db demo
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Shiharai, KCS_Memo, LastUpdate) VALUES (1, 1, #2026/10/01#, 1234, 1, 'F-09b', #2026/12/23#)
+login 1 mihon
+wait FormMain2
+click navKaiin
+click btnRepKaihiYoteiYear
+wait FormOutKaihiYoteiYear2
+set iTaishoYM 2026/01/01
+key F9
+wait FormReportPreview2
+expect-table-contains repInfo.View 1234
+expect-table-contains repInfo.View 115500
+expect-table-contains repInfo.View 126000
+sleep 2000
+capture f09b-p1
+close
+wait FormOutKaihiYoteiYear2
+key F12
+wait FormMain2

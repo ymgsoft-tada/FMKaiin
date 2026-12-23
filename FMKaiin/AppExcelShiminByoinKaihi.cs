@@ -250,6 +250,12 @@ namespace App
 
 				ids.Add(k.ID);
 
+				//¶ 2026/12/23 CC 同じ会費・年月の調整金額がある会費は、月額を足さない（調整金額を優先。引落データ作成と同じ規則）
+				if (ka.HasChosei(k.ID, ym) == true)
+				{
+					continue;
+				}
+
 				if (k.LinkRow.KaihiShiharai == eShiharai.Genkin)
 				{
 					cost += k.GetCost(ym) ?? 0;

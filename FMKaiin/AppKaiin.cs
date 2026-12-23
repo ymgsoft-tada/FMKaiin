@@ -344,6 +344,34 @@ namespace App
 		}
 
 		/// <summary>
+		/// 指定した会費・年月の調整金額が登録されているかを返します。
+		/// 登録されている月は、会費設定の月額ではなく、調整金額を優先します（引落データ作成・予定の帳票で共通の規則）。
+		/// </summary>
+		/// <param name="kaihiID">会費ID</param>
+		/// <param name="ym">年月（日は見ない）</param>
+		public bool HasChosei(int kaihiID, DateTime ym)
+		{
+			//¶ 2026/12/23 CC 年と月だけで比べる（登録された年月の日・時刻に左右されないようにする）
+			foreach (KeyValuePair<DateTime, List<t_kaiin_chosei>> kvp in Choseis)
+			{
+				if (kvp.Key.Year != ym.Year || kvp.Key.Month != ym.Month)
+				{
+					continue;
+				}
+
+				foreach (t_kaiin_chosei crow in kvp.Value)
+				{
+					if (crow.ID_Kaihi == kaihiID)
+					{
+						return true;
+					}
+				}
+			}
+
+			return false;
+		}
+
+		/// <summary>
 		/// 履歴の登録
 		/// </summary>
 		/// <param name="vals"></param>

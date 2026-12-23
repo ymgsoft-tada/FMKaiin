@@ -243,6 +243,15 @@ namespace App
 							monthTaikai = Cast.Int(taikai_ym.Substring(taikai_ym.Length - 2));
 						}
 
+						//¶ 2026/12/23 CC 調整額がある会費・月（キーは 会費ID_月）。この月は、会費設定の月額を出さず、調整額の行だけにする（調整額を優先。引落データ作成と同じ規則）
+						HashSet<string> choseiMonths = new HashSet<string>();
+						dvKaiinChosei.RowFilterQuery($"{t_kaiin_chosei.FID_Kaiin} = {kin.ID}");
+						for (int j = 0; j < dvKaiinChosei.Count; j++)
+						{
+							t_kaiin_chosei crow = new t_kaiin_chosei(dvKaiinChosei[j]);
+							choseiMonths.Add($"{crow.ID_Kaihi}_{crow.KCS_DateYM.Month}");
+						}
+
 						// 参加医会データ
 						KaihiData kd;
 						//¶ 2026/12/22 CC 会費コードの順に出す（以前は会員への登録順）
@@ -258,7 +267,8 @@ namespace App
 							for (int k = 1; k <= 12; k++)
 							{
 								kd.dics_cost[k] = 0m; // 月額の初期化
-								if (k >= selectedMonth && k >= monthNyukai && k <= monthTaikai)
+								if (k >= selectedMonth && k >= monthNyukai && k <= monthTaikai
+									&& choseiMonths.Contains($"{sortedKaihis[j].ID}_{k}") == false) //¶ 2026/12/23 CC 調整額がある月は、月額を出さない
 								{
 									// 基準月から印字あり
 									// 当年で入会/退会の場合、入会月以前や退会月以降は印字なし

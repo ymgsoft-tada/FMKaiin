@@ -342,6 +342,15 @@ namespace App
 			{
 				t_kaiin_chosei crow = new t_kaiin_chosei(dtc.Rows[i]);
 
+				//¶ 2026/12/23 CC 会員がその会費を会費設定に持っているときは、調整金額の行を除かない。
+				//¶ 2026/12/23 CC 引落データ作成が「同じ会費・年月の調整金額があれば、会費設定の行を作らない」に変わり、調整金額の行がその会員の会費の行になったため
+				//¶ 2026/12/23 CC （除くと、行が残らず会員数から漏れる）。会費設定にない会費の調整金額は、今までどおり除く
+				Kaiin cka = AppGlobal.Kaiins.Get(crow.ID_Kaiin);
+				if (cka != null && cka.Kaihis.Exists(x => x.ID == crow.ID_Kaihi) == true)
+				{
+					continue;
+				}
+
 				string key = $"{crow.ID_Kaiin}_{crow.ID_Kaihi}";
 				if (costs.ContainsKey(key) == true)
 				{

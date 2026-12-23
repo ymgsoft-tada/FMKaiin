@@ -47,22 +47,22 @@ if book is not None:
     sh = book.sheets[0]
     check_header(label, sh, "010001", 2026, "251-0000", "藤沢市見本町1-2-3", "", "医療法人見本会　みほん内科クリニック", "見本　太郎")
     nichii = full_year(10500)
-    nichii[2] = 12000
+    nichii[2] = 1500  # 3 月は調整額 1,500 だけ（2026/12/23 から、調整額がある月は月額を入れない）
     kaihi_miharai = [0] * 12
     kaihi_miharai[4] = 3000
     expected = {
-        NICHII: (nichii, 127500, 1),
+        NICHII: (nichii, 117000, 1),
         KENI: (full_year(8650), 103800, 2),
         SHII_A: (full_year(4500), 54000, 1),
         NAIKA: (full_year(2000), 24000, 1),
         "会費未納分": (kaihi_miharai, 3000, 1),
     }
     mt = full_year(25650)
-    mt[2] = 27150
+    mt[2] = 16650
     mt[4] = 28650
-    rows_with_totals(label, sh, expected, mt, 312300)
+    rows_with_totals(label, sh, expected, mt, 301800)
     # 2025/12 の調整額（+999）は 2026 年ではないので、どの月にも入らない
-    ck.check(label + ": 2025 年の調整額は入らない（日医A①の合計 127,500）", 127500, g.num([r for r in g.read_details(sh, lay) if r[1] == NICHII][0][3]))
+    ck.check(label + ": 2025 年の調整額は入らない（日医A①の合計 117,000）", 117000, g.num([r for r in g.read_details(sh, lay) if r[1] == NICHII][0][3]))
     # 扱銀行の情報（口座 1 と口座 2）
     for i, (no, kozano) in enumerate([(1, "1000001"), (2, "2000001")]):
         text = g.norm(sh.value("A%d" % (37 + i)))

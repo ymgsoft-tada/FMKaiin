@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Windows.Forms;
@@ -451,6 +452,9 @@ namespace App
 
                 if (ka != null)
                 {
+                    //¶ 2026/12/23 CC 会費設定から作った行（キーは会費ID）。下の「調整金額」で、同じ会費の行を上書きするために覚えておく
+                    Dictionary<int, t_hikiotoshi> kaihiRows = new Dictionary<int, t_hikiotoshi>();
+
                     foreach (Kaihi k in ka.Kaihis)
                     {
                         t_hikiotoshi nrow = new t_hikiotoshi(dvHiki.NewRow());
@@ -462,6 +466,11 @@ namespace App
                         nrow.Hiki_Shiharai = ka.GetShiharai(k);
                         nrow.LastUpdateUser = AppGlobal.LoginUser.ID;
                         dvHiki.Add(nrow.Row);
+
+                        if (kaihiRows.ContainsKey(k.ID) == false)
+                        {
+                            kaihiRows.Add(k.ID, nrow);
+                        }
                     }
 
                     // 調整金額
@@ -469,6 +478,18 @@ namespace App
                     {
                         foreach (var crow in ka.Choseis[ym])
                         {
+                            //¶ 2026/12/23 CC 同じ会費の行（会費設定から作った行）があれば、行を足さずに、その行の金額と支払方法を調整金額のものに書き換える（調整金額を優先）。
+                            //¶ 2026/12/23 CC 行の位置は会費設定のままになる（調整金額の行だけを作ると、編集画面でその会費が一番下に並んだ）。
+                            //¶ 2026/12/23 CC 書き換えるのは 1 回だけ。同じ会費の調整金額が 2 件以上あるときと、会費設定にない会費の調整金額は、今までどおり下に行を足す
+                            if (kaihiRows.ContainsKey(crow.ID_Kaihi) == true)
+                            {
+                                t_hikiotoshi krow = kaihiRows[crow.ID_Kaihi];
+                                krow.Hiki_Cost_Null = crow.KCS_Cost_Null;
+                                krow.Hiki_Shiharai = crow.KCS_Shiharai;
+                                kaihiRows.Remove(crow.ID_Kaihi);
+                                continue;
+                            }
+
                             t_hikiotoshi nrow = new t_hikiotoshi(dvHiki.NewRow());
                             nrow.ID_Hikiotoshi = id++;
                             nrow.ID_Kaihi = crow.ID_Kaihi;

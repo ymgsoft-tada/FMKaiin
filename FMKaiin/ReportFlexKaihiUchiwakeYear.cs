@@ -207,6 +207,15 @@ namespace App
 							monthTaikai = Cast.Int(taikai_ym.Substring(taikai_ym.Length - 2));
 						}
 
+						//¶ 2026/12/23 CC 調整額がある会費・月（キーは 会費ID_月）。この月は、会費設定の月額を年合計に入れず、調整額の行だけにする（調整額を優先。引落データ作成と同じ規則）
+						HashSet<string> choseiMonths = new HashSet<string>();
+						dvKaiinChosei.RowFilterQuery($"{t_kaiin_chosei.FID_Kaiin} = {kin.ID}");
+						for (int k = 0; k < dvKaiinChosei.Count; k++)
+						{
+							t_kaiin_chosei crow = new t_kaiin_chosei(dvKaiinChosei[k]);
+							choseiMonths.Add($"{crow.ID_Kaihi}_{crow.KCS_DateYM.Month}");
+						}
+
 						// 参加医会データ
 						//¶ 2026/12/22 CC 会費コードの順に出す（以前は会員への登録順）
 						List<Kaihi> sortedKaihis = kin.Kaihis.OrderBy(x => x.CD).ToList();
@@ -221,7 +230,8 @@ namespace App
 							{
 								// #6246 指定年の入会者の場合、入会月以前は加算しない
 								//       指定年の退会者の場合、退会月以降は加算しない
-								if (j >= monthNyukai && j <= monthTaikai)
+								if (j >= monthNyukai && j <= monthTaikai
+									&& choseiMonths.Contains($"{sortedKaihis[k].ID}_{j}") == false) //¶ 2026/12/23 CC 調整額がある月は、月額を足さない
 								{
 									kd.Cost += sortedKaihis[k].GetCost(j); // 年合計
 								}
