@@ -1949,6 +1949,26 @@
         </Font>
       </TextField>
       <TextField>
+        <Name>FldKamokuNote</Name>
+        <Section>Detail</Section>
+        <Left>128</Left>
+        <Top>12170</Top>
+        <Width>4000</Width>
+        <Height>215</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <WordWrap>false</WordWrap>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>8.25</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">*：主たる診療科名</Value>
+        </Text>
+      </TextField>
+      <TextField>
         <Name>F_Kamoku1</Name>
         <Section>Detail</Section>
         <Left>1624</Left>
