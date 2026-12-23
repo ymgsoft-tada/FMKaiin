@@ -2737,7 +2737,7 @@
         <Name>PageHeader</Name>
         <SubSections>
           <SubSection>
-            <Height>4162</Height>
+            <Height>4152</Height>
           </SubSection>
         </SubSections>
         <Type>PageHeader</Type>
@@ -2746,7 +2746,7 @@
         <Name>PageFooter</Name>
         <SubSections>
           <SubSection>
-            <Height>4675</Height>
+            <Height>4695</Height>
           </SubSection>
         </SubSections>
         <Type>PageFooter</Type>
@@ -2850,7 +2850,7 @@
         <Name>FldPage</Name>
         <Section>PageFooter</Section>
         <Left>0</Left>
-        <Top>4400</Top>
+        <Top>4420</Top>
         <Width>10785</Width>
         <Height>275</Height>
         <MarginLeft>10</MarginLeft>
@@ -2874,23 +2874,11 @@
         <Height>445</Height>
         <Shape type="LineShape" />
       </ShapeField>
-      <ShapeField>
-        <Name>Field12</Name>
-        <Section>PageHeader</Section>
-        <Left>10210</Left>
-        <Top>3697</Top>
-        <Width>0</Width>
-        <Height>445</Height>
-        <Shape type="LineShape" />
-        <Line>
-          <Width>10</Width>
-        </Line>
-      </ShapeField>
       <TextField>
         <Name>lbl3</Name>
         <Section>PageHeader</Section>
         <Left>10210</Left>
-        <Top>3707</Top>
+        <Top>3697</Top>
         <Width>575</Width>
         <Height>445</Height>
         <Align>CenterMiddle</Align>
@@ -2925,7 +2913,7 @@
         <Name>lbl4</Name>
         <Section>PageHeader</Section>
         <Left>2400</Left>
-        <Top>3717</Top>
+        <Top>3697</Top>
         <Width>580</Width>
         <Height>445</Height>
         <Align>CenterMiddle</Align>
@@ -2942,7 +2930,7 @@
         <Name>lbl5</Name>
         <Section>PageHeader</Section>
         <Left>2980</Left>
-        <Top>3717</Top>
+        <Top>3697</Top>
         <Width>580</Width>
         <Height>445</Height>
         <Align>CenterMiddle</Align>
@@ -2959,7 +2947,7 @@
         <Name>lbl6</Name>
         <Section>PageHeader</Section>
         <Left>3560</Left>
-        <Top>3707</Top>
+        <Top>3697</Top>
         <Width>580</Width>
         <Height>445</Height>
         <Align>CenterMiddle</Align>
@@ -2976,7 +2964,7 @@
         <Name>lbl7</Name>
         <Section>PageHeader</Section>
         <Left>4140</Left>
-        <Top>3717</Top>
+        <Top>3697</Top>
         <Width>580</Width>
         <Height>445</Height>
         <Align>CenterMiddle</Align>
@@ -2993,7 +2981,7 @@
         <Name>lbl8</Name>
         <Section>PageHeader</Section>
         <Left>4720</Left>
-        <Top>3707</Top>
+        <Top>3697</Top>
         <Width>580</Width>
         <Height>445</Height>
         <Align>CenterMiddle</Align>
@@ -3010,7 +2998,7 @@
         <Name>lbl9</Name>
         <Section>PageHeader</Section>
         <Left>5300</Left>
-        <Top>3707</Top>
+        <Top>3697</Top>
         <Width>580</Width>
         <Height>445</Height>
         <Align>CenterMiddle</Align>
@@ -3027,7 +3015,7 @@
         <Name>lbl10</Name>
         <Section>PageHeader</Section>
         <Left>5880</Left>
-        <Top>3707</Top>
+        <Top>3697</Top>
         <Width>580</Width>
         <Height>445</Height>
         <Align>CenterMiddle</Align>
@@ -3044,7 +3032,7 @@
         <Name>lbl11</Name>
         <Section>PageHeader</Section>
         <Left>6460</Left>
-        <Top>3717</Top>
+        <Top>3697</Top>
         <Width>580</Width>
         <Height>445</Height>
         <Align>CenterMiddle</Align>
@@ -3061,7 +3049,7 @@
         <Name>lbl12</Name>
         <Section>PageHeader</Section>
         <Left>7040</Left>
-        <Top>3707</Top>
+        <Top>3697</Top>
         <Width>580</Width>
         <Height>445</Height>
         <Align>CenterMiddle</Align>
@@ -3078,7 +3066,7 @@
         <Name>lbl13</Name>
         <Section>PageHeader</Section>
         <Left>7620</Left>
-        <Top>3717</Top>
+        <Top>3697</Top>
         <Width>580</Width>
         <Height>445</Height>
         <Align>CenterMiddle</Align>
@@ -3095,7 +3083,7 @@
         <Name>lbl14</Name>
         <Section>PageHeader</Section>
         <Left>8200</Left>
-        <Top>3717</Top>
+        <Top>3697</Top>
         <Width>580</Width>
         <Height>445</Height>
         <Align>CenterMiddle</Align>
@@ -3112,7 +3100,7 @@
         <Name>lbl15</Name>
         <Section>PageHeader</Section>
         <Left>8780</Left>
-        <Top>3717</Top>
+        <Top>3697</Top>
         <Width>580</Width>
         <Height>445</Height>
         <Align>CenterMiddle</Align>
@@ -3129,7 +3117,7 @@
         <Name>lbl22</Name>
         <Section>PageHeader</Section>
         <Left>9360</Left>
-        <Top>3707</Top>
+        <Top>3697</Top>
         <Width>850</Width>
         <Height>445</Height>
         <Align>CenterMiddle</Align>
@@ -4819,6 +4807,18 @@
           <GdiCharSet>128</GdiCharSet>
         </Font>
       </TextField>
+      <ShapeField>
+        <Name>Field12</Name>
+        <Section>PageHeader</Section>
+        <Left>10210</Left>
+        <Top>3697</Top>
+        <Width>0</Width>
+        <Height>445</Height>
+        <Shape type="LineShape" />
+        <Line>
+          <Width>10</Width>
+        </Line>
+      </ShapeField>
     </Fields>
   </Report>
   <Report ref="1">
