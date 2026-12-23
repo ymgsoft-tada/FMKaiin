@@ -98,6 +98,9 @@ namespace App
             dvKumi = new DBView(AppGlobal.DB.GetFillTable(TableProp.t_kumicd)); // ソートはAppSTableCombo側実施
             AppSTableCombo.SetComboBox_KumiCode(iKumiCode, dvKumi); // 組コード
 
+            //¶ 2026/12/23 CC コードの検索欄も、追加・訂正画面と同じく数字だけにする（会費マスターの検索欄と同じ）
+            AppSControlRule.SetControlByRule(iCodeIryo, t_iryokikan.FIRK_Code);
+
             // 追加時の動作仕様のため、再表示時(Shown()時)のみソートする(GetReFillTable()の利用)
             dvKikan = new DBView(AppGlobal.DB.GetReFillTable(TableProp.t_iryokikan, $"ORDER BY {t_iryokikan.FIRK_Code}"), this.BindingContext);
 

@@ -71,7 +71,9 @@ namespace App
         /// </summary>
         protected override void FormFrame_Shown(object sender, EventArgs e)
         {
-            // 名称検索欄の入力ルール（コードの検索欄には、元の画面と同じく、ルールを設定しない）
+            //¶ 2026/12/23 CC コードの検索欄も、追加・訂正画面と同じく数字だけにする（会費マスターの検索欄と同じ）
+            AppSControlRule.SetControlByRule(iCodeShinryoka, t_shinryoka.FSRK_Code);
+            // 名称検索欄の入力ルール
             AppSControlRule.SetControlByRule(iNameShinryoka, t_shinryoka.FSRK_Name);
 
             // 追加時の動作仕様のため、再表示時(Shown()時)のみソートする(GetReFillTable()の利用)
