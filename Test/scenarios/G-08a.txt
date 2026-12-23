@@ -20,6 +20,8 @@ wait FormMain2
 click navKaiin
 click btnXlsKaihiShinsei
 wait FormOutExcelKaihiShinsei2
+# 会員を「全会員のコード順の何番目か」で選ぶので、退会者も一覧に出す（2026/12/23。チェックなしでは退会者が一覧から外れ、位置がずれる）
+set chkTaikai checked:true
 show-sql SELECT COUNT(*) FROM t_kaiin
 
 # ---- 会員コード昇順の 1 番目 ----

@@ -41,7 +41,32 @@ namespace App
             DBView dv = new DBView(AppGlobal.DB.GetFillTable(TableProp.t_kaiin));
             AppSTableCombo.SetComboBox_Kaiin(iKaiinFrom, dv);
 
+            //¶ 2026/12/23 CC 会員の一覧は、退会者を除く。「退会者を含める」にチェックを付けたときだけ、退会者も出す
+            setKaiinFilter();
+            chkTaikai.CheckedChanged += chkTaikai_CheckedChanged;
+
             base.FormFrame_Shown(sender, e);
+        }
+
+        /// <summary>
+        /// 「退会者を含める」のチェックに合わせて、会員の一覧を絞り込む。
+        /// 選んでいる会員が一覧から外れたときは、未選択に戻る（<see cref="STableComboBox.RowFilter"/> の動き）。
+        /// </summary>
+        void setKaiinFilter()
+        {
+            if (chkTaikai.Checked == true)
+            {
+                iKaiinFrom.RowFilter = "";
+            }
+            else
+            {
+                iKaiinFrom.RowFilter = DBQuery.GetSql($"{t_kaiin.FKaiin_TypeZaiseki} <> {(int)eTypeZaiseki.Taikai}"); // 在籍区分:退会以外
+            }
+        }
+
+        private void chkTaikai_CheckedChanged(object sender, EventArgs e)
+        {
+            setKaiinFilter();
         }
 
         /// <summary>

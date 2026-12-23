@@ -97,6 +97,8 @@ wait FormOutExcelNenkanChoshu2
 expect-file out\yotei-m3-2027.xls exists
 
 # f. 予定通知書 会員 8・2025 年（3 月まで）
+# 会員 8 は退会しているので、「退会者を含める」にチェックを付けて選ぶ（2026/12/23。チェックなしでは一覧に出ない）
+set chkTaikai checked:true
 set iKaiinFrom index:7
 expect-value iKaiinFrom.SelectedValue 8
 set iYear 2025/01/01

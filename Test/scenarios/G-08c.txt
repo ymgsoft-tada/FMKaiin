@@ -44,6 +44,8 @@ wait FormMain2
 click navKaiin
 click btnXlsNenkanChoshu
 wait FormOutExcelNenkanChoshu2
+# 会員を「全会員のコード順の何番目か」で選ぶので、退会者も一覧に出す（2026/12/23。チェックなしでは退会者が一覧から外れ、位置がずれる）
+set chkTaikai checked:true
 set iYear 2026/01/01
 show-sql SELECT COUNT(*) FROM t_kaiin
 

@@ -18,6 +18,28 @@ click navKaiin
 click btnXlsKaihiShinsei
 wait FormOutExcelKaihiShinsei2
 
+# 0. 「退会者を含める」（2026/12/23）: 初期値はチェックなしで、会員の一覧は退会以外（架空データでは 7 人）。チェックを付けると全員（8 人）
+expect-value chkTaikai.Checked false
+expect-value-sql iKaiinFrom.RowCount SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_TypeZaiseki <> 3
+expect-value iKaiinFrom.RowCount 7
+set chkTaikai checked:true
+expect-value-sql iKaiinFrom.RowCount SELECT COUNT(*) FROM t_kaiin
+expect-value iKaiinFrom.RowCount 8
+# 退会した会員を選んだままチェックを外すと、未選択に戻る。退会以外の会員は、チェックを切り替えても選択が残る
+set iKaiinFrom index:7
+expect-value iKaiinFrom.SelectedValue 8
+set chkTaikai checked:false
+expect-value iKaiinFrom.SelectedValue 
+expect-value iKaiinFrom.RowCount 7
+set iKaiinFrom index:6
+expect-value iKaiinFrom.SelectedValue 7
+set chkTaikai checked:true
+expect-value iKaiinFrom.SelectedValue 7
+set chkTaikai checked:false
+expect-value iKaiinFrom.SelectedValue 7
+set iKaiinFrom 
+expect-value iKaiinFrom.SelectedValue 
+
 # 1. 会員を選ばない
 key F11
 expect-tooltip 空欄にする事はできません。
@@ -32,7 +54,8 @@ sleep 1500
 wait FormOutExcelKaihiShinsei2
 expect-file out\cancel.xls missing
 
-# 3. 退会した会員（会員 8。コードの昇順の 8 番目）で、変更の書式
+# 3. 退会した会員（会員 8。コードの昇順の 8 番目）で、変更の書式。「退会者を含める」にチェックを付けて選ぶ
+set chkTaikai checked:true
 set iKaiinFrom index:7
 expect-value iKaiinFrom.SelectedValue 8
 set rdoHenko checked:true

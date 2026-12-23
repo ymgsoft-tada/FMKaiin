@@ -36,6 +36,7 @@ namespace App
             this.secType = new ComponentSUI.SectionPanel();
             this.lblKaiin = new ComponentSUI.SLabel();
             this.iKaiinFrom = new ComponentSUI.STableComboBox();
+            this.chkTaikai = new ComponentSUI.SCheckBox();
             this.lblType = new ComponentSUI.SLabel();
             this.rdoNyukai = new ComponentSUI.SRadioButton();
             this.rdoNyukaiKenshui = new ComponentSUI.SRadioButton();
@@ -48,7 +49,7 @@ namespace App
             // 
             // funckey
             // 
-            this.funckey.Location = new System.Drawing.Point(0, 306);
+            this.funckey.Location = new System.Drawing.Point(0, 336);
             this.funckey.Name = "funckey";
             this.funckey.Size = new System.Drawing.Size(460, 66);
             this.funckey.TabIndex = 1;
@@ -84,6 +85,7 @@ namespace App
             this.secBody.BorderGradientColor = System.Drawing.Color.FromArgb(((int)(((byte)(150)))), ((int)(((byte)(196)))), ((int)(((byte)(208)))), ((int)(((byte)(222)))));
             this.secBody.Controls.Add(this.lblKaiin);
             this.secBody.Controls.Add(this.iKaiinFrom);
+            this.secBody.Controls.Add(this.chkTaikai);
             this.secBody.Controls.Add(this.lblType);
             this.secBody.Controls.Add(this.secType);
             this.secBody.CornerRadius = 8;
@@ -93,7 +95,7 @@ namespace App
             this.secBody.Name = "secBody";
             this.secBody.ShadowColor = System.Drawing.Color.FromArgb(((int)(((byte)(60)))), ((int)(((byte)(84)))), ((int)(((byte)(120)))));
             this.secBody.ShadowSize = 6;
-            this.secBody.Size = new System.Drawing.Size(440, 240);
+            this.secBody.Size = new System.Drawing.Size(440, 270);
             this.secBody.TabIndex = 0;
             // 
             // lblKaiin
@@ -117,12 +119,21 @@ namespace App
             this.iKaiinFrom.Size = new System.Drawing.Size(220, 24);
             this.iKaiinFrom.TabIndex = 0;
             // 
+            // chkTaikai
+            // 
+            this.chkTaikai.Location = new System.Drawing.Point(150, 55);
+            this.chkTaikai.Name = "chkTaikai";
+            this.chkTaikai.Size = new System.Drawing.Size(220, 24);
+            this.chkTaikai.TabIndex = 1;
+            this.chkTaikai.Text = "退会者を含める";
+            this.chkTaikai.UseVisualStyleBackColor = false;
+            // 
             // lblType
             // 
             this.lblType.BackColor = System.Drawing.Color.Transparent;
             this.lblType.Font = new System.Drawing.Font("BIZ UDPゴシック", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
             this.lblType.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(86)))), ((int)(((byte)(134)))));
-            this.lblType.Location = new System.Drawing.Point(26, 60);
+            this.lblType.Location = new System.Drawing.Point(26, 90);
             this.lblType.Name = "lblType";
             this.lblType.Size = new System.Drawing.Size(118, 24);
             this.lblType.TabIndex = 105;
@@ -141,10 +152,10 @@ namespace App
             this.secType.CornerRadius = 6;
             this.secType.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(120)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
             this.secType.HeaderHeight = 0;
-            this.secType.Location = new System.Drawing.Point(150, 55);
+            this.secType.Location = new System.Drawing.Point(150, 85);
             this.secType.Name = "secType";
             this.secType.Size = new System.Drawing.Size(220, 158);
-            this.secType.TabIndex = 1;
+            this.secType.TabIndex = 2;
             // 
             // rdoNyukai
             // 
@@ -202,7 +213,7 @@ namespace App
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackgroundImage = global::App.Properties.Resources.BackgroundWave;
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.ClientSize = new System.Drawing.Size(460, 372);
+            this.ClientSize = new System.Drawing.Size(460, 402);
             this.Controls.Add(this.secBody);
             this.Controls.Add(this.lblHeading);
             this.Controls.Add(this.icoHeading);
@@ -233,6 +244,7 @@ namespace App
         private ComponentSUI.SectionPanel secType;
         private ComponentSUI.SLabel lblKaiin;
         private ComponentSUI.STableComboBox iKaiinFrom;
+        private ComponentSUI.SCheckBox chkTaikai;
         private ComponentSUI.SLabel lblType;
         private ComponentSUI.SRadioButton rdoNyukai;
         private ComponentSUI.SRadioButton rdoNyukaiKenshui;
