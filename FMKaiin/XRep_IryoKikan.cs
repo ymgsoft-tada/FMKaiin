@@ -457,6 +457,11 @@ namespace App
 		public const string FF_Kamoku0 = "F_Kamoku0";
 
 		/// <summary>
+		/// フィールド[FldKamokuNote]。
+		/// </summary>
+		public const string FFldKamokuNote = "FldKamokuNote";
+
+		/// <summary>
 		/// フィールド[F_Kamoku1]。
 		/// </summary>
 		public const string FF_Kamoku1 = "F_Kamoku1";

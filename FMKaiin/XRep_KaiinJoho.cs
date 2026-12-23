@@ -151,6 +151,21 @@ namespace App
 		public const string FFldKozaName3 = "FldKozaName3";
 
 		/// <summary>
+		/// フィールド[FldDate2]。
+		/// </summary>
+		public const string FFldDate2 = "FldDate2";
+
+		/// <summary>
+		/// フィールド[FldDate3]。
+		/// </summary>
+		public const string FFldDate3 = "FldDate3";
+
+		/// <summary>
+		/// フィールド[FldDate4]。
+		/// </summary>
+		public const string FFldDate4 = "FldDate4";
+
+		/// <summary>
 		/// フィールド[Field6]。
 		/// </summary>
 		public const string FField6 = "Field6";
@@ -254,6 +269,41 @@ namespace App
 		/// フィールド[Field19]。
 		/// </summary>
 		public const string FField19 = "Field19";
+
+		/// <summary>
+		/// フィールド[Field43]。
+		/// </summary>
+		public const string FField43 = "Field43";
+
+		/// <summary>
+		/// フィールド[Field44]。
+		/// </summary>
+		public const string FField44 = "Field44";
+
+		/// <summary>
+		/// フィールド[Field45]。
+		/// </summary>
+		public const string FField45 = "Field45";
+
+		/// <summary>
+		/// フィールド[Field48]。
+		/// </summary>
+		public const string FField48 = "Field48";
+
+		/// <summary>
+		/// フィールド[Field49]。
+		/// </summary>
+		public const string FField49 = "Field49";
+
+		/// <summary>
+		/// フィールド[Field46]。
+		/// </summary>
+		public const string FField46 = "Field46";
+
+		/// <summary>
+		/// フィールド[Field47]。
+		/// </summary>
+		public const string FField47 = "Field47";
 	}
 
 	/// <summary>
@@ -1076,11 +1126,6 @@ namespace App
 		/// フィールド[Ln043]。
 		/// </summary>
 		public const string FLn043 = "Ln043";
-
-		/// <summary>
-		/// フィールド[Ln044]。
-		/// </summary>
-		public const string FLn044 = "Ln044";
 
 		/// <summary>
 		/// フィールド[Ln046]。

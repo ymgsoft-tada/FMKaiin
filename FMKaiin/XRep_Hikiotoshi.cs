@@ -262,6 +262,11 @@ namespace App
 		public const string FFldCompanyName = "FldCompanyName";
 
 		/// <summary>
+		/// フィールド[FldDateYear]。
+		/// </summary>
+		public const string FFldDateYear = "FldDateYear";
+
+		/// <summary>
 		/// フィールド[FBackColor1]。
 		/// </summary>
 		public const string FFBackColor1 = "FBackColor1";
@@ -1169,6 +1174,11 @@ namespace App
 		public const string FFldCompanyName = "FldCompanyName";
 
 		/// <summary>
+		/// フィールド[FldDateYear]。
+		/// </summary>
+		public const string FFldDateYear = "FldDateYear";
+
+		/// <summary>
 		/// フィールド[FBackColor1]。
 		/// </summary>
 		public const string FFBackColor1 = "FBackColor1";
@@ -1368,6 +1378,11 @@ namespace App
 		/// フィールド[FldCompanyName]。
 		/// </summary>
 		public const string FFldCompanyName = "FldCompanyName";
+
+		/// <summary>
+		/// フィールド[FldDateYear]。
+		/// </summary>
+		public const string FFldDateYear = "FldDateYear";
 
 		/// <summary>
 		/// フィールド[FBackColor1]。
@@ -1636,6 +1651,11 @@ namespace App
 		public const string FFldCompanyName = "FldCompanyName";
 
 		/// <summary>
+		/// フィールド[FldDateYear]。
+		/// </summary>
+		public const string FFldDateYear = "FldDateYear";
+
+		/// <summary>
 		/// フィールド[FBackColor1]。
 		/// </summary>
 		public const string FFBackColor1 = "FBackColor1";
@@ -1869,16 +1889,6 @@ namespace App
 		/// フィールド[Field25]。
 		/// </summary>
 		public const string FField25 = "Field25";
-
-		/// <summary>
-		/// フィールド[Field10]。
-		/// </summary>
-		public const string FField10 = "Field10";
-
-		/// <summary>
-		/// フィールド[Field23]。
-		/// </summary>
-		public const string FField23 = "Field23";
 	}
 
 	/// <summary>
@@ -1915,6 +1925,11 @@ namespace App
 		/// フィールド[FldCompanyName]。
 		/// </summary>
 		public const string FFldCompanyName = "FldCompanyName";
+
+		/// <summary>
+		/// フィールド[FldDateYear]。
+		/// </summary>
+		public const string FFldDateYear = "FldDateYear";
 
 		/// <summary>
 		/// フィールド[lbl1]。

@@ -25,7 +25,6 @@ namespace App
 		private DBView dvIryokikan_shinryoka;
 
 		private int MAX_LINE = 15;
-		private string FldKamoku = "FldKamoku";
 
 		/// <summary>
 		/// 
