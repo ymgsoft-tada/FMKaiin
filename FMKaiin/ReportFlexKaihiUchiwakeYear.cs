@@ -207,14 +207,29 @@ namespace App
 							monthTaikai = Cast.Int(taikai_ym.Substring(taikai_ym.Length - 2));
 						}
 
-						//¶ 2026/12/23 CC 調整額がある会費・月（キーは 会費ID_月）。この月は、会費設定の月額を年合計に入れず、調整額の行だけにする（調整額を優先。引落データ作成と同じ規則）
-						HashSet<string> choseiMonths = new HashSet<string>();
+						//¶ 2026/12/23 CC 会費調整は、調整の行を作らず、同じ会費の行の金額に入れる（調整がある月は、月額の代わりに調整の金額。引落データ作成と同じ規則。利用者の指示）。
+						//¶ 2026/12/23 CC 対象年の会員の調整を、会費コード → 年月の順に読み、会費・月ごとの金額（キーは 会費ID_月。同じ会費・月に 2 件以上あれば合計）にまとめる
 						dvKaiinChosei.RowFilterQuery($"{t_kaiin_chosei.FID_Kaiin} = {kin.ID}");
+						List<t_kaiin_chosei> choseis = new List<t_kaiin_chosei>();
 						for (int k = 0; k < dvKaiinChosei.Count; k++)
 						{
-							t_kaiin_chosei crow = new t_kaiin_chosei(dvKaiinChosei[k]);
-							choseiMonths.Add($"{crow.ID_Kaihi}_{crow.KCS_DateYM.Month}");
+							choseis.Add(new t_kaiin_chosei(dvKaiinChosei[k]));
 						}
+						choseis = choseis.OrderBy(x => { Kaihi c = AppGlobal.Kaihis.Get(x.ID_Kaihi); return c == null ? int.MaxValue : c.CD; }).ThenBy(x => x.KCS_DateYM).ToList();
+
+						Dictionary<string, decimal> choseiCosts = new Dictionary<string, decimal>();
+						for (int k = 0; k < choseis.Count; k++)
+						{
+							string ckey = $"{choseis[k].ID_Kaihi}_{choseis[k].KCS_DateYM.Month}";
+							if (choseiCosts.ContainsKey(ckey) == false)
+							{
+								choseiCosts.Add(ckey, 0m);
+							}
+							choseiCosts[ckey] += choseis[k].KCS_Cost;
+						}
+
+						//¶ 2026/12/23 CC 行を作った会費（会員の会費設定にある会費）。調整を入れるのは、その会費の最初の行だけ
+						HashSet<int> settingKaihiIDs = new HashSet<int>();
 
 						// 参加医会データ
 						//¶ 2026/12/22 CC 会費コードの順に出す（以前は会員への登録順）
@@ -225,13 +240,26 @@ namespace App
 							kd = new KaihiData();
 							kd.Kaiin = kin;
 							kd.KaihiName = sortedKaihis[k].XRow.Kaihi_Name_Null;
+
+							bool firstRow = (settingKaihiIDs.Contains(sortedKaihis[k].ID) == false);
+							settingKaihiIDs.Add(sortedKaihis[k].ID);
+
 							kd.Cost = 0;
 							for (int j = 1; j <= 12; j++)
 							{
+								string ckey = $"{sortedKaihis[k].ID}_{j}";
+								if (choseiCosts.ContainsKey(ckey) == true)
+								{
+									//¶ 2026/12/23 CC 調整がある月は、月額の代わりに調整の金額を足す（入会・退会の月には左右されない。以前の調整の行と同じ扱い）
+									if (firstRow == true)
+									{
+										kd.Cost += choseiCosts[ckey];
+									}
+								}
+								else
 								// #6246 指定年の入会者の場合、入会月以前は加算しない
 								//       指定年の退会者の場合、退会月以降は加算しない
-								if (j >= monthNyukai && j <= monthTaikai
-									&& choseiMonths.Contains($"{sortedKaihis[k].ID}_{j}") == false) //¶ 2026/12/23 CC 調整額がある月は、月額を足さない
+								if (j >= monthNyukai && j <= monthTaikai)
 								{
 									kd.Cost += sortedKaihis[k].GetCost(j); // 年合計
 								}
@@ -252,35 +280,39 @@ namespace App
 							dics_costTotal[kin.CD] += kd.Cost;
 						}
 
-						//¶ 2026/12/07 CC 対象年の会費調整を、会費ごとの行として足し、年間合計に含める
-						dvKaiinChosei.RowFilterQuery($"{t_kaiin_chosei.FID_Kaiin} = {kin.ID}");
-						//¶ 2026/12/22 CC 調整の行は、年月 → 会費コードの順に出す（以前は年月 → 会費 ID の順）
-						List<t_kaiin_chosei> choseis = new List<t_kaiin_chosei>();
-						for (int k = 0; k < dvKaiinChosei.Count; k++)
-						{
-							choseis.Add(new t_kaiin_chosei(dvKaiinChosei[k]));
-						}
-						choseis = choseis.OrderBy(x => x.KCS_DateYM).ThenBy(x => { Kaihi c = AppGlobal.Kaihis.Get(x.ID_Kaihi); return c == null ? int.MaxValue : c.CD; }).ToList();
+						//¶ 2026/12/23 CC 会費設定にない会費の調整だけ、行を足す（会費ごとに 1 行で、対象年の合計。扱銀行は、その会費の最初の調整の支払方法）
+						Dictionary<int, KaihiData> extraRows = new Dictionary<int, KaihiData>();
 						for (int k = 0; k < choseis.Count; k++)
 						{
 							t_kaiin_chosei crow = choseis[k];
-							Kaihi kh = AppGlobal.Kaihis.Get(crow.ID_Kaihi);
 
-							kd = new KaihiData();
-							kd.Kaiin = kin;
-							kd.KaihiName = kh == null ? "" : kh.XRow.Kaihi_Name_Null;
-							kd.Cost = crow.KCS_Cost;
-							kd.BankIdx = (int)crow.KCS_Shiharai;
-							kd.Biko = "";
-
-							dics[kin.CD].Add(kd);
-
-							if (dics_shiharaiKoza[kin.CD].Contains(crow.KCS_Shiharai) == false)
+							if (settingKaihiIDs.Contains(crow.ID_Kaihi) == true)
 							{
-								dics_shiharaiKoza[kin.CD].Add(crow.KCS_Shiharai);
+								continue;
 							}
 
-							dics_costTotal[kin.CD] += kd.Cost;
+							if (extraRows.ContainsKey(crow.ID_Kaihi) == false)
+							{
+								Kaihi kh = AppGlobal.Kaihis.Get(crow.ID_Kaihi);
+
+								kd = new KaihiData();
+								kd.Kaiin = kin;
+								kd.KaihiName = kh == null ? "" : kh.XRow.Kaihi_Name_Null;
+								kd.Cost = 0;
+								kd.BankIdx = (int)crow.KCS_Shiharai;
+								kd.Biko = "";
+								extraRows.Add(crow.ID_Kaihi, kd);
+
+								dics[kin.CD].Add(kd);
+
+								if (dics_shiharaiKoza[kin.CD].Contains(crow.KCS_Shiharai) == false)
+								{
+									dics_shiharaiKoza[kin.CD].Add(crow.KCS_Shiharai);
+								}
+							}
+
+							extraRows[crow.ID_Kaihi].Cost += crow.KCS_Cost;
+							dics_costTotal[kin.CD] += crow.KCS_Cost;
 						}
 					}
 				}

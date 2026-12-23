@@ -243,14 +243,29 @@ namespace App
 							monthTaikai = Cast.Int(taikai_ym.Substring(taikai_ym.Length - 2));
 						}
 
-						//¶ 2026/12/23 CC 調整額がある会費・月（キーは 会費ID_月）。この月は、会費設定の月額を出さず、調整額の行だけにする（調整額を優先。引落データ作成と同じ規則）
-						HashSet<string> choseiMonths = new HashSet<string>();
-						dvKaiinChosei.RowFilterQuery($"{t_kaiin_chosei.FID_Kaiin} = {kin.ID}");
+						//¶ 2026/12/23 CC 会費調整は、調整の行を作らず、同じ会費の行の、その月の金額に上書きする（引落データ作成と同じ規則。利用者の指示）。
+						//¶ 2026/12/23 CC 会員の調整を、会費コード → 年月の順に読み、会費・月ごとの金額（キーは 会費ID_月。同じ会費・月に 2 件以上あれば合計）にまとめる
+						dvKaiinChosei.RowFilterQuery($"{t_kaiin_chosei.FID_Kaiin} = {kin.ID}"); // 条件の会員でフィルタ
+						List<t_kaiin_chosei> choseis = new List<t_kaiin_chosei>();
 						for (int j = 0; j < dvKaiinChosei.Count; j++)
 						{
-							t_kaiin_chosei crow = new t_kaiin_chosei(dvKaiinChosei[j]);
-							choseiMonths.Add($"{crow.ID_Kaihi}_{crow.KCS_DateYM.Month}");
+							choseis.Add(new t_kaiin_chosei(dvKaiinChosei[j]));
 						}
+						choseis = choseis.OrderBy(x => { Kaihi c = AppGlobal.Kaihis.Get(x.ID_Kaihi); return c == null ? int.MaxValue : c.CD; }).ThenBy(x => x.KCS_DateYM).ToList();
+
+						Dictionary<string, decimal> choseiCosts = new Dictionary<string, decimal>();
+						for (int j = 0; j < choseis.Count; j++)
+						{
+							string ckey = $"{choseis[j].ID_Kaihi}_{choseis[j].KCS_DateYM.Month}";
+							if (choseiCosts.ContainsKey(ckey) == false)
+							{
+								choseiCosts.Add(ckey, 0m);
+							}
+							choseiCosts[ckey] += choseis[j].KCS_Cost;
+						}
+
+						//¶ 2026/12/23 CC 行を作った会費（会員の会費設定にある会費）。調整を上書きするのは、その会費の最初の行だけ
+						HashSet<int> settingKaihiIDs = new HashSet<int>();
 
 						// 参加医会データ
 						KaihiData kd;
@@ -263,12 +278,27 @@ namespace App
 							kd.Kaiin = kin;
 							kd.KaihiName = sortedKaihis[j].XRow.Kaihi_Name_Null;
 
+							bool firstRow = (settingKaihiIDs.Contains(sortedKaihis[j].ID) == false);
+							settingKaihiIDs.Add(sortedKaihis[j].ID);
+
 							kd.CostTotalKaihi = 0;
 							for (int k = 1; k <= 12; k++)
 							{
 								kd.dics_cost[k] = 0m; // 月額の初期化
-								if (k >= selectedMonth && k >= monthNyukai && k <= monthTaikai
-									&& choseiMonths.Contains($"{sortedKaihis[j].ID}_{k}") == false) //¶ 2026/12/23 CC 調整額がある月は、月額を出さない
+
+								string ckey = $"{sortedKaihis[j].ID}_{k}";
+								if (choseiCosts.ContainsKey(ckey) == true)
+								{
+									//¶ 2026/12/23 CC 調整がある月は、月額の代わりに調整の金額を出す（基準月以降。入会・退会の月には左右されない。以前の調整の行と同じ扱い）
+									if (k >= selectedMonth && firstRow == true)
+									{
+										kd.dics_cost[k] = choseiCosts[ckey];
+										kd.CostTotalKaihi += choseiCosts[ckey];
+										AddFee(dics_costTotalMonth, kin.CD, k, choseiCosts[ckey]);
+									}
+								}
+								else
+								if (k >= selectedMonth && k >= monthNyukai && k <= monthTaikai)
 								{
 									// 基準月から印字あり
 									// 当年で入会/退会の場合、入会月以前や退会月以降は印字なし
@@ -293,55 +323,60 @@ namespace App
 						}
 
 						// 調整額データ
-						KaihiData kd2;
-
-						dvKaiinChosei.RowFilterQuery($"{t_kaiin_chosei.FID_Kaiin} = {kin.ID}"); // 条件の会員でフィルタ
-						//¶ 2026/12/22 CC 調整の行は、会費コード → 年月の順に出す（以前は会費 ID の順）
-						List<t_kaiin_chosei> choseis = new List<t_kaiin_chosei>();
-						for (int j = 0; j < dvKaiinChosei.Count; j++)
-						{
-							choseis.Add(new t_kaiin_chosei(dvKaiinChosei[j]));
-						}
-						choseis = choseis.OrderBy(x => { Kaihi c = AppGlobal.Kaihis.Get(x.ID_Kaihi); return c == null ? int.MaxValue : c.CD; }).ThenBy(x => x.KCS_DateYM).ToList();
+						//¶ 2026/12/23 CC 会費設定にない会費の調整だけ、行を足す（会費ごとに 1 行。扱銀行は、その会費の最初の調整の支払方法）
+						Dictionary<int, KaihiData> extraRows = new Dictionary<int, KaihiData>();
 						for (int j = 0; j < choseis.Count; j++)
 						{
 							t_kaiin_chosei tmprow = choseis[j];
 
-							string selected_ym2 = AppSDate.GetYearMonthSeirekiSlash(tmprow.KCS_DateYM);
-							int selectedMonth2 = Cast.Int(selected_ym2.Substring(selected_ym.Length - 2)); // 調整額の月
-
-							// 調整データの会費情報
-							Kaihi kh = AppGlobal.Kaihis.Get(tmprow.ID_Kaihi);
-
-							// 会費情報の格納
-							kd2 = new KaihiData();
-							kd2.Kaiin = kin;
-							kd2.KaihiName = kh.XRow.Kaihi_Name_Null; ;
-							kd2.CostTotalKaihi = 0;
-							for (int k = 1; k <= 12; k++)
+							if (settingKaihiIDs.Contains(tmprow.ID_Kaihi) == true)
 							{
-								kd2.dics_cost[k] = 0m; // 月額の初期化
-								if (k >= selectedMonth && k == selectedMonth2)
+								continue;
+							}
+
+							KaihiData kd2;
+							if (extraRows.ContainsKey(tmprow.ID_Kaihi) == true)
+							{
+								kd2 = extraRows[tmprow.ID_Kaihi];
+							}
+							else
+							{
+								// 調整データの会費情報
+								Kaihi kh = AppGlobal.Kaihis.Get(tmprow.ID_Kaihi);
+
+								// 会費情報の格納
+								kd2 = new KaihiData();
+								kd2.Kaiin = kin;
+								kd2.KaihiName = kh == null ? "" : kh.XRow.Kaihi_Name_Null;
+								kd2.CostTotalKaihi = 0;
+								for (int k = 1; k <= 12; k++)
 								{
-									// 調整月が基準月以降
-									kd2.dics_cost[k] = tmprow.KCS_Cost; // 月額
-									kd2.CostTotalKaihi += tmprow.KCS_Cost; // 該当月を行合計に含める
-									AddFee(dics_costTotalMonth, kin.CD, k, tmprow.KCS_Cost); // 該当月の列合計に含める
+									kd2.dics_cost[k] = 0m; // 月額の初期化
+								}
+								kd2.BankIdx = (int)tmprow.KCS_Shiharai;
+								extraRows.Add(tmprow.ID_Kaihi, kd2);
+
+								// 会員ごと会費リストへ追加
+								dics[kin.CD].Add(kd2);
+
+								// 支払方法リストの処理
+								if (dics_shiharaiKoza[kin.CD].Contains(tmprow.KCS_Shiharai) == false)
+								{
+									dics_shiharaiKoza[kin.CD].Add(tmprow.KCS_Shiharai);
 								}
 							}
-							kd2.BankIdx = (int)tmprow.KCS_Shiharai; // 支払 空ある？
 
-							// 会員ごと会費リストへ追加
-							dics[kin.CD].Add(kd2);
-
-							// 支払方法リストの処理
-							if (dics_shiharaiKoza[kin.CD].Contains(tmprow.KCS_Shiharai) == false)
+							int choseiMonth = tmprow.KCS_DateYM.Month; // 調整額の月
+							if (choseiMonth >= selectedMonth)
 							{
-								dics_shiharaiKoza[kin.CD].Add(tmprow.KCS_Shiharai);
-							}
+								// 調整月が基準月以降
+								kd2.dics_cost[choseiMonth] += tmprow.KCS_Cost; // 月額
+								kd2.CostTotalKaihi += tmprow.KCS_Cost; // 該当月を行合計に含める
+								AddFee(dics_costTotalMonth, kin.CD, choseiMonth, tmprow.KCS_Cost); // 該当月の列合計に含める
 
-							//  会費合計(全行)の処理
-							dics_costTotal[kin.CD] += kd2.CostTotalKaihi;
+								//  会費合計(全行)の処理
+								dics_costTotal[kin.CD] += tmprow.KCS_Cost;
+							}
 						}
 					}
 				}
