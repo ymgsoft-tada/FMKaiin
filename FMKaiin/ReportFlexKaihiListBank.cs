@@ -53,9 +53,6 @@ namespace App
 		const string F_BankKozaName = "F_BankKozaName";
 		const string F_BankIfax = "F_BankIfax";
 
-		/// <summary>会員ごと最大ページ数</summary>
-		Dictionary<int, int> maxpages;
-
 		DBView dvKaihi;
 
 		/// <summary>
@@ -190,8 +187,6 @@ namespace App
 			{
 				// 会費区分別に集計しておく
 				SortedDictionary<int, List<KaihiData>> dics  = new SortedDictionary<int, List<KaihiData>>();
-
-				maxpages = new Dictionary<int, int>();
 
 				// 会費区分コードのループ
 				foreach (var kvp in enumKbn.DTypeKaihi)
@@ -340,19 +335,6 @@ namespace App
 
 			// 登録順のまま出力ビューへ反映
 			OutView = new DBView(dt);
-
-			// 会費区分コード別の最大ページ数を取得
-			for (int i = 0; i < OutView.Count; i++)
-			{
-				int id	 = Cast.Int(OutView[i][F_KaihiType]);
-				int page = Cast.Int(OutView[i][F_Page]);
-
-				if (maxpages.ContainsKey(id) == false)
-				{
-					maxpages.Add(id, 0);
-				}
-				maxpages[id] = page;
-			}
 		}
 
 		/// <summary>
@@ -435,12 +417,7 @@ namespace App
 			int kaihiKbn = Cast.Int(row[F_KaihiType]);
 			string kaihiKbnName = enumKbn.DTypeKaihi[kaihiKbn];
 			string title = $"会費種別一覧表（銀行有）";
-			string pageno = "";
-			if (maxpages.ContainsKey(kaihiKbn) == true && maxpages[kaihiKbn] > 1)
-			{
-				pageno = $"{row[F_Page]}/{maxpages[kaihiKbn]}";
-				//pageno = $"-{e.Page}-"; // 現行帳票踏襲の場合
-			}
+			string pageno = ReportFlexCommon.GetPageNoText(e.Page, e.View.Count, LINE_MAX_PAGE); //¶ 2026/12/23 CC 会費区分ごとの番号から、全体の通し番号（ページ/総ページ数）に変更
 
 			// タイトル
 			setFieldValue(rep, CRep07_KaihiListBank.FFldTitle, title);
