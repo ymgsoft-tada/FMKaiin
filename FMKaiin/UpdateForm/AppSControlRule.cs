@@ -227,6 +227,7 @@ namespace App
             rule.Add(code3, t_bank_code.FBCD_CodeShiten);
             rule.Add(SControlDBControlRule.Ruby(20, 40), t_bank_code.FBCD_Name);
             rule.Add(SControlDBControlRule.Ruby(20, 40), t_bank_code.FBCD_NameShiten);
+            rule.Add(SControlDBControlRule.Text(255), t_bank_code.FBCD_FullName); //¶ 2026/12/23 CC 正式名称は IME をひらがなにする（ルールが無いと、銀行名カナの半角カタカナを引き継ぐ）
 
             // ---- t_kaihi ----
             rule.Add(SControlDBControlRule.Number(5, 0), t_kaihi.FCD_Kaihi);
