@@ -77,7 +77,11 @@ expect-value dvHiki.Count 5
 key F11
 wait FormHikiotoshi2_DlgEntry
 expect-value dvHiki.Count 5
-set iKaihi index:0
+# 参加医会は全会費から選ぶ（2026/12/23。以前は会員に登録してある会費だけ）。候補は、名称が入っている会費（名称が空の会費は、コンボの部品が候補から除く）
+# 日医A①（ID 1。会費コード 12000）は、候補の中で会費コード順の 60 番目
+expect-value-sql iKaihi.RowCount SELECT COUNT(*) FROM t_kaihi WHERE Kaihi_Name IS NOT NULL AND Kaihi_Name <> ''
+set iKaihi index:59
+expect-value iKaihi.SelectedValue 1
 set iCost 3000
 expect-value dvHiki.Count 5
 expect-value iTotalCost.Value 29150
@@ -112,6 +116,43 @@ expect-sql 0 SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaiin = 1 AND Hiki_Cost 
 expect-sql 21 SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaiin <> 1
 expect-sql 147900 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE ID_Kaiin <> 1
 show-table dvGrid
+
+# ---- 2026/12/23: 会員の設定にない会費（日医調整金。ID 548。会費コード 10611。候補の中でコード順の 55 番目）を足す。支払方法の列 ----
+select-row grid 0
+key F8
+wait FormHikiotoshi2_DlgEntry
+expect-value dvHiki.Count 4
+key F2
+expect-value dvHiki.Count 5
+set iKaihi index:54
+expect-value iKaihi.SelectedValue 548
+set iCost 2500
+# 設定にない会費の支払方法は、口座①（選択肢の 1 番目）が入る
+expect-value iShiharai.SelectedIndex 0
+# 支払方法は、列で変えられる（現金。選択肢の 4 番目）。備考へ移って、行へ書き戻す
+set iShiharai index:3
+set iMemo 調整
+expect-value iTotalCost.Value 23000
+key F11
+wait FormHikiotoshi2
+expect-sql 1 SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaiin = 1 AND ID_Kaihi = 548 AND Hiki_Cost = 2500 AND Hiki_Shiharai = 9
+expect-sql 5 SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaiin = 1
+# ほかの行の支払方法は変わらない（口座①）
+expect-sql 4 SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaiin = 1 AND Hiki_Shiharai = 1
+# 開き直すと、設定にない会費の行でも、参加医会と支払方法の入力欄に値が出る（以前は、参加医会が空だった）
+select-row grid 0
+key F8
+wait FormHikiotoshi2_DlgEntry
+select-row grid 4
+call sgrid.SelectInput
+expect-value iKaihi.SelectedValue 548
+expect-value iShiharai.SelectedIndex 3
+expect-value iCost.Value 2500
+capture shiharai
+# 参加医会を変えずに登録しても、選び直した支払方法（現金）は元に戻らない
+key F11
+wait FormHikiotoshi2
+expect-sql 1 SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaiin = 1 AND ID_Kaihi = 548 AND Hiki_Cost = 2500 AND Hiki_Shiharai = 9
 
 key F12
 wait FormMain2

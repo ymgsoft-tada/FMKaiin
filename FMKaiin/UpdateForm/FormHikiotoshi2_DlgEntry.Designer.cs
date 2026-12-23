@@ -41,6 +41,7 @@ namespace App
             this.lblNote = new ComponentSUI.SLabel();
             this.iKaihi = new ComponentSUI.STableComboBox();
             this.iCost = new ComponentSUI.SNumberBox();
+            this.iShiharai = new ComponentSUI.SComboBox();
             this.iMemo = new ComponentSUI.STextBox();
             this.grid = new ComponentSUI.SDataGrid();
             this.lblTotalCost = new ComponentSUI.SLabel();
@@ -52,7 +53,7 @@ namespace App
             // 
             this.funckey.Location = new System.Drawing.Point(0, 428);
             this.funckey.Name = "funckey";
-            this.funckey.Size = new System.Drawing.Size(688, 66);
+            this.funckey.Size = new System.Drawing.Size(798, 66);
             this.funckey.TabIndex = 1;
             // 
             // icoHeading
@@ -91,6 +92,7 @@ namespace App
             this.secBody.Controls.Add(this.lblNote);
             this.secBody.Controls.Add(this.iKaihi);
             this.secBody.Controls.Add(this.iCost);
+            this.secBody.Controls.Add(this.iShiharai);
             this.secBody.Controls.Add(this.iMemo);
             this.secBody.Controls.Add(this.grid);
             this.secBody.Controls.Add(this.lblTotalCost);
@@ -102,7 +104,7 @@ namespace App
             this.secBody.Name = "secBody";
             this.secBody.ShadowColor = System.Drawing.Color.FromArgb(((int)(((byte)(60)))), ((int)(((byte)(84)))), ((int)(((byte)(120)))));
             this.secBody.ShadowSize = 6;
-            this.secBody.Size = new System.Drawing.Size(668, 362);
+            this.secBody.Size = new System.Drawing.Size(778, 362);
             this.secBody.TabIndex = 0;
             // 
             // lblDateYM
@@ -150,7 +152,7 @@ namespace App
             this.lblNote.BackColor = System.Drawing.Color.Transparent;
             this.lblNote.Font = new System.Drawing.Font("BIZ UDPゴシック", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
             this.lblNote.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(38)))), ((int)(((byte)(62)))));
-            this.lblNote.Location = new System.Drawing.Point(426, 55);
+            this.lblNote.Location = new System.Drawing.Point(536, 55);
             this.lblNote.Name = "lblNote";
             this.lblNote.Size = new System.Drawing.Size(226, 24);
             this.lblNote.TabIndex = 107;
@@ -174,19 +176,28 @@ namespace App
             this.iCost.Size = new System.Drawing.Size(150, 24);
             this.iCost.TabIndex = 21;
             // 
+            // iShiharai
+            // 
+            this.iShiharai.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.iShiharai.ItemHeight = 18;
+            this.iShiharai.Location = new System.Drawing.Point(390, 130);
+            this.iShiharai.Name = "iShiharai";
+            this.iShiharai.Size = new System.Drawing.Size(100, 24);
+            this.iShiharai.TabIndex = 22;
+            // 
             // iMemo
             // 
             this.iMemo.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.iMemo.Location = new System.Drawing.Point(390, 130);
+            this.iMemo.Location = new System.Drawing.Point(500, 130);
             this.iMemo.Name = "iMemo";
             this.iMemo.Size = new System.Drawing.Size(200, 24);
-            this.iMemo.TabIndex = 22;
+            this.iMemo.TabIndex = 23;
             // 
             // grid
             // 
             this.grid.Location = new System.Drawing.Point(16, 92);
             this.grid.Name = "grid";
-            this.grid.Size = new System.Drawing.Size(636, 214);
+            this.grid.Size = new System.Drawing.Size(746, 214);
             this.grid.TabIndex = 0;
             // 
             // lblTotalCost
@@ -194,7 +205,7 @@ namespace App
             this.lblTotalCost.BackColor = System.Drawing.Color.Transparent;
             this.lblTotalCost.Font = new System.Drawing.Font("BIZ UDPゴシック", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
             this.lblTotalCost.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(86)))), ((int)(((byte)(134)))));
-            this.lblTotalCost.Location = new System.Drawing.Point(442, 316);
+            this.lblTotalCost.Location = new System.Drawing.Point(552, 316);
             this.lblTotalCost.Name = "lblTotalCost";
             this.lblTotalCost.Size = new System.Drawing.Size(74, 24);
             this.lblTotalCost.TabIndex = 108;
@@ -204,7 +215,7 @@ namespace App
             // iTotalCost
             // 
             this.iTotalCost.Enabled = false;
-            this.iTotalCost.Location = new System.Drawing.Point(522, 316);
+            this.iTotalCost.Location = new System.Drawing.Point(632, 316);
             this.iTotalCost.Name = "iTotalCost";
             this.iTotalCost.Size = new System.Drawing.Size(130, 24);
             this.iTotalCost.TabIndex = 12;
@@ -215,7 +226,7 @@ namespace App
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackgroundImage = global::App.Properties.Resources.BackgroundWave;
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.ClientSize = new System.Drawing.Size(688, 494);
+            this.ClientSize = new System.Drawing.Size(798, 494);
             this.Controls.Add(this.secBody);
             this.Controls.Add(this.lblHeading);
             this.Controls.Add(this.icoHeading);
@@ -249,6 +260,7 @@ namespace App
         private ComponentSUI.SLabel lblNote;
         private ComponentSUI.STableComboBox iKaihi;
         private ComponentSUI.SNumberBox iCost;
+        private ComponentSUI.SComboBox iShiharai;
         private ComponentSUI.STextBox iMemo;
         private ComponentSUI.SDataGrid grid;
         private ComponentSUI.SLabel lblTotalCost;

@@ -12,7 +12,7 @@ namespace App
     /// </summary>
     /// <remarks>
     /// Gc 系・Yc 系のコントロール・コードは使っていない。一覧は <see cref="SGridDB"/> で、セルに入力欄を重ねて、その場で編集する
-    /// （参加医会は <see cref="STableComboBox"/>、金額は <see cref="SNumberBox"/>、備考は <see cref="STextBox"/>）。
+    /// （参加医会は <see cref="STableComboBox"/>、金額は <see cref="SNumberBox"/>、支払方法は <see cref="SComboBox"/>、備考は <see cref="STextBox"/>）。
     /// 入力欄と行の値の受け渡しは <see cref="SControlDB"/>、入力ルールは <see cref="AppSControlRule"/> を使う。
     /// </remarks>
     public partial class FormHikiotoshi2_DlgEntry : FormFrame2
@@ -105,18 +105,16 @@ namespace App
             iDateYM.Text = AppSDate.GetYearMonth(SelectYM);
             iKaiin.Text = $"{SelectKaiin.CD} {SelectKaiin.XRow.Kaiin_Name}";
 
-            // 選択された会員の会費だけで抽出する
+            //¶ 2026/12/23 CC 参加医会は、全会費から選ぶ（会員データの会費額調整の画面と同じ範囲）。
+            //¶ 2026/12/23 CC 以前は、会員に登録してある会費だけに絞っていたので、日医調整金などの、会員の設定にない会費を足せなかった。
+            //¶ 2026/12/23 CC 調整額から作られた、設定にない会費の行も、入力欄が空になっていた
             DBView dvKaihi = new DBView(AppGlobal.DB.GetFillTable(TableProp.t_kaihi));
             dvKaihi.SortQuery($"{t_kaihi.FCD_Kaihi}");
-            string filter = "";
-            foreach (Kaihi ka in SelectKaiin.Kaihis)
-            {
-                if (filter != "") filter += " OR ";
-                filter += $"{t_kaihi.FID_Kaihi} = {ka.ID}";
-            }
-            dvKaihi.RowFilterQuery(filter);
 
             AppSTableCombo.SetComboBox_Kaihi(iKaihi, dvKaihi); // iSearch 参加医会
+
+            //¶ 2026/12/23 CC 支払方法（会費額調整の画面と同じ選択肢）
+            AppSCombo.SetComboBox(iShiharai, enumKbn.DShiharai, (int)eShiharai.None);
 
             sgrid = new SGridDB(grid, this);
             AppSGrid.SetInputMarquee(sgrid); // 入力できる一覧なので、指しているセルを枠で囲む
@@ -133,11 +131,18 @@ namespace App
                 ClearByDeleteKey = false, // グリッドの上の Delete・BackSpace で、項目を空にしない（C1 版と同じ動き）
                 InputTabIndex = 1,
             });
+            sgrid.Add(new SGridDBText(t_hikiotoshi.FHiki_Shiharai, "支払方法", 100, SGridDBCellDisp.Center)
+            {
+                UnboundFetch = ubShiharai,
+                InputControl = iShiharai,
+                ClearByDeleteKey = false, //¶ 2026/12/23 CC グリッドの上の Delete・BackSpace で、項目を空にしない（ほかの列と同じ）
+                InputTabIndex = 2,
+            });
             sgrid.Add(new SGridDBText(t_hikiotoshi.FHiki_Memo, "備考", 0.0f)
             {
                 InputControl = iMemo,
                 ClearByDeleteKey = false, // グリッドの上の Delete・BackSpace で、項目を空にしない（C1 版と同じ動き）
-                InputTabIndex = 2,
+                InputTabIndex = 3,
             });
             sgrid.EndAdd(dvHiki);
 
@@ -146,6 +151,7 @@ namespace App
             cmb.UpdateRunEx = cmbUpdateRunEx;
             sctl.Add(cmb);
             sctl.Add(new SControlDBNumber(t_hikiotoshi.FHiki_Cost, iCost));
+            sctl.Add(new SControlDBCombo(t_hikiotoshi.FHiki_Shiharai, iShiharai));
             sctl.Add(new SControlDBText(t_hikiotoshi.FHiki_Memo, iMemo));
             sctl.EndAdd(AppSControlRule.Rule);
 
@@ -162,7 +168,9 @@ namespace App
         }
 
         /// <summary>
-        /// 参加医会を行へ書き戻すとき: その会費の支払方法を、会員の設定から入れる
+        /// 参加医会を行へ書き戻すとき: 参加医会が変わっていれば、その会費の支払方法を入れる。
+        /// 会員の設定にある会費は、その設定の支払方法。設定にない会費（日医調整金など）は、口座①（会費額調整の画面の初期値と同じ）。
+        /// 入れた後も、支払方法の列で変えられる。
         /// </summary>
         object cmbUpdateRunEx(ISRow row, object data)
         {
@@ -170,12 +178,30 @@ namespace App
             if (current != null)
             {
                 t_hikiotoshi xrow = new t_hikiotoshi(current);
+
+                //¶ 2026/12/23 CC 参加医会が変わっていないときは、支払方法を入れ直さない。
+                //¶ 2026/12/23 CC 入れ直すと、支払方法の列で選び直した内容が、参加医会の欄を通るたびに元へ戻る
+                if (Cast.Int(xrow.ID_Kaihi_Null) == Cast.Int(data))
+                {
+                    return data;
+                }
+
                 xrow.Hiki_Shiharai = eShiharai.None;
                 Kaihi kaihi = AppGlobal.Kaihis.Get(Cast.Int(data));
                 if (kaihi != null)
                 {
                     xrow.Hiki_Shiharai = SelectKaiin.GetShiharai(kaihi);
+
+                    //¶ 2026/12/23 CC 会員の設定にない会費（支払方法が決まらない）は、口座①にする。
+                    //¶ 2026/12/23 CC 支払方法が無いままだと、銀行へ出す引落ファイルなどから漏れる
+                    if (xrow.Hiki_Shiharai == eShiharai.None)
+                    {
+                        xrow.Hiki_Shiharai = eShiharai.Koza1;
+                    }
                 }
+
+                //¶ 2026/12/23 CC 支払方法の入力欄を、行に入れた値に合わせる
+                sctl.FetchByControl(iShiharai);
             }
 
             return data;
@@ -284,6 +310,22 @@ namespace App
         }
 
         /// <summary>
+        /// 支払方法（支払方法が入っていない行は、空欄）
+        /// </summary>
+        string ubShiharai(SGridDBColumn col, int row)
+        {
+            t_hikiotoshi xrow = new t_hikiotoshi(dvHiki[row]);
+            int val = (int)xrow.Hiki_Shiharai;
+
+            if (xrow.Hiki_Shiharai != eShiharai.None && enumKbn.DShiharai.ContainsKey(val) == true)
+            {
+                return enumKbn.DShiharai[val];
+            }
+
+            return null;
+        }
+
+        /// <summary>
         /// ファンクションの設定
         /// </summary>
         protected override void SetFunction()
@@ -359,6 +401,17 @@ namespace App
                     grid.Col = 0;
                     sgrid.SelectInput();
                     appToolTip.Show(iKaihi, AppToolTipIndex.CannotUseBlank);
+                    return false;
+                }
+
+                //¶ 2026/12/23 CC 支払方法が空の行は、登録させない（銀行へ出す引落ファイルなどから漏れるため）
+                if (xrow.Hiki_Shiharai == eShiharai.None)
+                {
+                    sgrid.SetRow(i);
+                    sgrid.Select();
+                    grid.Col = 2;
+                    sgrid.SelectInput();
+                    appToolTip.Show(iShiharai, AppToolTipIndex.CannotUseBlank);
                     return false;
                 }
 

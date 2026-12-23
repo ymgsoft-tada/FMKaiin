@@ -75,11 +75,13 @@ select-row grid 2 1
 expect-value iCost.Value 4500
 select-row grid 3 1
 expect-value iCost.Value 2000
-# 何も変えずに、2 行目の金額で入力を始めて、Tab で 備考 → 次の行 へ移る
+# 何も変えずに、2 行目の金額で入力を始めて、Tab で 支払方法 → 備考 → 次の行 へ移る（2026/12/23 に、支払方法の列を足した）
 select-row grid 1 1
 call sgrid.SelectInput
 expect-focus iCost
 expect-value iCost.Value 8650
+press Tab
+expect-focus iShiharai
 press Tab
 expect-focus iMemo
 press Tab
