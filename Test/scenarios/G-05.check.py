@@ -27,11 +27,11 @@ for key, lay in gcommon_abc.LAYOUTS.items():
 
     # 62 の行は、テンプレートに残っている（行を消していない）
     ck.check(key + ": B%d（または A%d）に「日本臨床内科医会費」の行が残っている" % (r62, r62), True,
-             "日本臨床内科医会費" in str(sh.value("B%d" % r62)))
-    ck.check(key + ": 日本臨床内科医会費の行（D%d）に○が付かない" % r62, True, gcommon_abc.blank(sh.value("D%d" % r62)))
+             "日本臨床内科医会費" in str(sh.value("C%d" % r62)))
+    ck.check(key + ": 日本臨床内科医会費の行（E%d）に○が付かない" % r62, True, gcommon_abc.blank(sh.value("E%d" % r62)))
 
     # 内科医会の行（3 番目）の○は付く
-    naika = "D%d" % (lay["ikai"] + 2)
+    naika = "E%d" % (lay["ikai"] + 2)
     ck.check(key + ": 内科医会の行（%s）に○が付く" % naika, "○", sh.value(naika))
 
     # ○が付いたセルは、期待どおりで、それ以外には付かない（70400 の分が、ほかの行に付いていない）

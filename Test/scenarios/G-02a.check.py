@@ -31,11 +31,14 @@ for key, lay in gcommon_abc.LAYOUTS.items():
     ck.check(label + ": シートの構成", ["010001"], book.names())
     sh = book.sheets[0]
 
-    # 宛名（A1）
+    # 医療機関名（A1）。通称に全角空白を 1 つ付けて出る
+    ck.check(label + ": A1 の医療機関名", "　みほん内科クリニック", sh.value("A1"))
+
+    # 宛名（B2）
     if lay["atena"]:
-        ck.check(label + ": A1 の宛名", "見本　太郎　先生", sh.value("A1"))
+        ck.check(label + ": B2 の宛名", "見本　太郎　先生", sh.value("B2"))
     else:
-        ck.check(label + ": A1 は題名のまま（宛名の行が無い書式）", "各種医会等（入会）申請書", sh.value("A1"))
+        ck.check(label + ": B2 は題名のまま（宛名の行が無い書式）", "各種医会等（入会）申請書", sh.value("B2"))
 
     # 基本会費の金額・印刷範囲
     gcommon_abc.check_shinsei_basic(ck, sh, lay, label)
@@ -46,14 +49,14 @@ for key, lay in gcommon_abc.LAYOUTS.items():
              sorted(gcommon_abc.marus_in_sheet(sh), key=lambda a: int(a[1:])))
 
     # 日本臨床内科医会費（62）の行に○が付かない（G-05 の基本形。会員 1 はその会費を持たない）
-    ck.check(label + ": 日本臨床内科医会費の行（D%d）は空" % gcommon_abc.row62(lay), True, gcommon_abc.blank(sh.value("D%d" % gcommon_abc.row62(lay))))
+    ck.check(label + ": 日本臨床内科医会費の行（E%d）は空" % gcommon_abc.row62(lay), True, gcommon_abc.blank(sh.value("E%d" % gcommon_abc.row62(lay))))
 
     # 組グループ会費の名称と月額（変更の 3 種類だけ）
     if lay["group"]:
         if lay["write_group"]:
-            ck.check(label + ": B%d 組グループ会費の名称" % lay["group"], "第3グループ会", sh.value("B%d" % lay["group"]))
-            ck.check(label + ": C%d 組グループ会費の月額（1 月）" % lay["group"], 4000, gcommon_abc.num(sh.value("C%d" % lay["group"])))
+            ck.check(label + ": C%d 組グループ会費の名称" % lay["group"], "第3グループ会", sh.value("C%d" % lay["group"]))
+            ck.check(label + ": D%d 組グループ会費の月額（1 月）" % lay["group"], 4000, gcommon_abc.num(sh.value("D%d" % lay["group"])))
         else:
-            ck.check(label + ": B%d 組グループ会費の名称は、テンプレートのまま" % lay["group"], "組グループ会費", sh.value("B%d" % lay["group"]))
+            ck.check(label + ": C%d 組グループ会費の名称は、テンプレートのまま" % lay["group"], "組グループ会費", sh.value("C%d" % lay["group"]))
 
 sys.exit(ck.finish())

@@ -135,16 +135,16 @@ GROUP = [21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 41]
 
 # 書類タイプごとのテンプレート上の位置（行は 1 始まり）
 LAYOUTS = {
-    "nyukai": dict(title="新入会", print_area="$A$1:$E$52", atena=True, kihon=10, codes=CODES_STANDARD, monthly=[],
-                   ikai=25, haiku=None, shogi=None, group=45, write_group=False),
-    "kenshui": dict(title="新入会（研修医）", print_area="$A$1:$E$55", atena=False, kihon=9, codes=CODES_KENSHUI, monthly=[],
-                    ikai=29, haiku=None, shogi=None, group=None, write_group=False),
-    "henko": dict(title="変更", print_area="$A$1:$H$54", atena=True, kihon=9, codes=CODES_STANDARD, monthly=[],
-                  ikai=24, haiku=44, shogi=45, group=46, write_group=True),
-    "korei": dict(title="変更（高齢用）", print_area="$A$1:$H$51", atena=True, kihon=9, codes=CODES_KOREI,
-                  monthly=CODES_KOREI_MONTHLY, ikai=22, haiku=42, shogi=43, group=44, write_group=True),
-    "henko4joc": dict(title="変更（4条C）", print_area="$A$1:$H$55", atena=True, kihon=9, codes=CODES_4JOC, monthly=[],
-                      ikai=25, haiku=45, shogi=46, group=47, write_group=True),
+    "nyukai": dict(title="新入会", print_area="$A$1:$F$53", atena=True, kihon=11, codes=CODES_STANDARD, monthly=[],
+                   ikai=26, haiku=None, shogi=None, group=46, write_group=False),
+    "kenshui": dict(title="新入会（研修医）", print_area="$A$1:$F$56", atena=False, kihon=10, codes=CODES_KENSHUI, monthly=[],
+                    ikai=30, haiku=None, shogi=None, group=None, write_group=False),
+    "henko": dict(title="変更", print_area="$A$1:$I$55", atena=True, kihon=10, codes=CODES_STANDARD, monthly=[],
+                  ikai=25, haiku=45, shogi=46, group=47, write_group=True),
+    "korei": dict(title="変更（高齢用）", print_area="$A$1:$I$52", atena=True, kihon=10, codes=CODES_KOREI,
+                  monthly=CODES_KOREI_MONTHLY, ikai=23, haiku=43, shogi=44, group=45, write_group=True),
+    "henko4joc": dict(title="変更（4条C）", print_area="$A$1:$I$56", atena=True, kihon=10, codes=CODES_4JOC, monthly=[],
+                      ikai=26, haiku=46, shogi=47, group=48, write_group=True),
 }
 
 
@@ -161,16 +161,16 @@ def expected_marus(lay, kaihis):
     for (code, zokusei, ktype) in kaihis:
         if ktype == 1:
             if code in lay["codes"]:
-                cells.add("D%d" % (lay["kihon"] + lay["codes"].index(code)))
+                cells.add("E%d" % (lay["kihon"] + lay["codes"].index(code)))
         elif ktype == 2:
             if zokusei in IKAI_INDEX:
-                cells.add("D%d" % (lay["ikai"] + IKAI_INDEX[zokusei]))
+                cells.add("E%d" % (lay["ikai"] + IKAI_INDEX[zokusei]))
             elif lay["haiku"] and zokusei in HAIKU:
-                cells.add("D%d" % lay["haiku"])
+                cells.add("E%d" % lay["haiku"])
             elif lay["shogi"] and zokusei in SHOGI:
-                cells.add("D%d" % lay["shogi"])
+                cells.add("E%d" % lay["shogi"])
             elif lay["group"] and zokusei in GROUP:
-                cells.add("D%d" % lay["group"])
+                cells.add("E%d" % lay["group"])
                 group_zokusei = zokusei
     return cells, group_zokusei
 
@@ -182,16 +182,16 @@ def kihon_cost(lay, code):
 
 
 def check_shinsei_basic(ck, sh, lay, label):
-    """基本会費の金額（C 列）と印刷範囲を確かめる。"""
+    """基本会費の金額（D 列）と印刷範囲を確かめる。"""
     for i, code in enumerate(lay["codes"]):
-        ck.check("%s: C%d の基本会費 %d" % (label, lay["kihon"] + i, code), kihon_cost(lay, code),
-                 num(sh.value("C%d" % (lay["kihon"] + i))), show=False)
+        ck.check("%s: D%d の基本会費 %d" % (label, lay["kihon"] + i, code), kihon_cost(lay, code),
+                 num(sh.value("D%d" % (lay["kihon"] + i))), show=False)
     ck.check(label + ": 印刷範囲", lay["print_area"], sh.print_area)
 
 
 def marus_in_sheet(sh):
-    """D 列の「○」があるセルの集合"""
-    return set(a for a, c in sh.cells.items() if re.fullmatch(r"D\d+", a) and c.get("v") == "○")
+    """E 列の「○」があるセルの集合"""
+    return set(a for a, c in sh.cells.items() if re.fullmatch(r"E\d+", a) and c.get("v") == "○")
 
 
 # ---------------------------------------------------------------------------------------------

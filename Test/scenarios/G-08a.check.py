@@ -34,7 +34,7 @@ for i in INDEXES:
         sh = book.sheets[0]
         ck.check(label + ": シートは 1 つ", 1, len(book.sheets))
         if lay["atena"]:
-            ck.check(label + ": A1 の宛名が入っている", True, not g.blank(sh.value("A1")))
+            ck.check(label + ": B2 の宛名が入っている", True, not g.blank(sh.value("B2")))
         maru = g.marus_in_sheet(sh)
         # 基本会費の行（kihon 行～）にある○の数と、各医会等の行にある○の数に分けて数える
         kihon_rows = range(lay["kihon"], lay["kihon"] + len(lay["codes"]))
@@ -42,7 +42,7 @@ for i in INDEXES:
         m_other = len(maru) - m_kihon
         ck.check(label + ": 基本会費の○の数（SQL の集計）", exp_kihon, m_kihon)
         ck.check(label + ": 各医会等の○の数（SQL の集計）", exp_ikai, m_other)
-        ck.check(label + ": 日本臨床内科医会費の行に○が付かない", True, g.blank(sh.value("D%d" % g.row62(lay))))
+        ck.check(label + ": 日本臨床内科医会費の行に○が付かない", True, g.blank(sh.value("E%d" % g.row62(lay))))
         # 基本会費の金額は、実データのマスターの値なので、決め打ちでは比べない（金額の計算は G-02a が見る）。印刷範囲だけ見る
         ck.check(label + ": 印刷範囲", lay["print_area"], sh.print_area)
 

@@ -18,8 +18,8 @@ for name, cost in [("before", 4000), ("after", 4444)]:
     if book is None:
         continue
     sh = book.sheets[0]
-    ck.check(name + ": 組グループ会費の行（B%d）の名称" % row, "第3グループ会", gcommon_abc.norm(sh.value("B%d" % row)))
-    ck.check(name + ": 組グループ会費の行（C%d）の月額" % row, cost, gcommon_abc.num(sh.value("C%d" % row)))
-    ck.check(name + ": 組グループ会費の行（D%d）の○" % row, "○", sh.value("D%d" % row))
+    ck.check(name + ": 組グループ会費の行（C%d）の名称" % row, "第3グループ会", gcommon_abc.norm(sh.value("C%d" % row)))
+    ck.check(name + ": 組グループ会費の行（D%d）の月額" % row, cost, gcommon_abc.num(sh.value("D%d" % row)))
+    ck.check(name + ": 組グループ会費の行（E%d）の○" % row, "○", sh.value("E%d" % row))
 
 sys.exit(ck.finish())
