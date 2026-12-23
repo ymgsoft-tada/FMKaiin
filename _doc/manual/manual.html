@@ -2002,6 +2002,7 @@
 		<ul class="ops">
 		<li>会員登録 ＞ Excel出力の<span class="scr">各種医会等申請書</span>をクリック</li>
 		<li>「会員」<span class="req">＊</span>で、会員を 1 人選びます</li>
+		<li>退会した会員は、「退会者を含める」にチェックを入れると選べます</li>
 		<li>「書類タイプ」で、書類の種類を選びます</li>
 		<li><span class="fk"><kbd>F11</kbd>Excel出力</span>を押して、保存します</li>
 	</ul>
@@ -2083,11 +2084,12 @@
 	<div class="title"><h1>Excel出力：年間会費予定通知・徴収明細書</h1>
 		<p class="lead">会員 1 人の、1 年分の会費の予定（予定通知書）か、実績（徴収明細書）を出力します。</p></div>
 	<div class="cols">
-		<figure class="shot" style="width: 72mm; flex: none; margin: 0;"><img src="img/xls-nenkan.png" alt="年間会費徴収書類の条件の画面"></figure>
+		<figure class="shot" style="width: 66mm; flex: none; margin: 0;"><img src="img/xls-nenkan.png" alt="年間会費徴収書類の条件の画面"></figure>
 		<div class="grow">
 		<ul class="ops">
 		<li>会員登録 ＞ Excel出力の<span class="scr">年間会費予定通知・徴収明細書</span>をクリック</li>
 		<li>「年」<span class="req">＊</span>と「会員」<span class="req">＊</span>を指定します</li>
+		<li>退会した会員は、「退会者を含める」にチェックを入れると選べます</li>
 		<li>「書類タイプ」で、書類を選びます</li>
 		<li><span class="fk"><kbd>F11</kbd>Excel出力</span>を押して、保存します</li>
 	</ul>
@@ -2103,7 +2105,7 @@
 	<h2 class="band">予定通知書</h2>
 	<ul class="ops">
 		<li>会費ごとに、月ごとの予定額が出ます。入会する前の月と、退会した後の月は、空になります</li>
-		<li>会費額調整を登録している月は、月額の代わりに、調整した金額になります</li>
+		<li>会費額調整を登録している月は、月額の代わりに、調整した金額になります（入会する前の月と、退会した後の月でも出ます）</li>
 		<li>下に、使っている口座の銀行情報が出ます</li>
 	</ul>
 	<h2 class="band">徴収明細書（実績）</h2>
@@ -2199,9 +2201,9 @@
 	<table class="grid">
 		<thead><tr><th style="white-space: nowrap;">項目</th><th>内容</th></tr></thead>
 		<tbody>
-			<tr><td class="key" style="white-space: nowrap;">対象の会員</td><td>在籍区分が「退会」ではない会員（在籍・異動）</td></tr>
+			<tr><td class="key" style="white-space: nowrap;">対象の会員</td><td>在籍・異動の会員。退会した会員は、退会月の月度まで（退会日が空の会員は対象外）</td></tr>
 			<tr><td class="key" style="white-space: nowrap;">会費</td><td>会員データに登録している医師会会費と参加医会の会費。金額は、医会会費マスターの、その月の月額です</td></tr>
-			<tr><td class="key" style="white-space: nowrap;">会費額調整</td><td>その月に会費額調整を登録している会費は、月額の代わりに、調整した金額と支払方法になります。会員データに登録していない会費の調整は、行が加わります</td></tr>
+			<tr><td class="key" style="white-space: nowrap;">会費額調整</td><td>その月に会費額調整を登録している会費は、月額の代わりに、調整した金額と支払方法になります。会員データに登録していない会費の調整は、行が加わります。退会した後の月の調整も作られます</td></tr>
 			<tr><td class="key" style="white-space: nowrap;">支払方法</td><td>会員データで会費ごとに選んだ支払方法（口座①～③、現金）が写されます。現金の会費も引落データに入りますが、FBデータ（口座振替のデータ）には入りません</td></tr>
 		</tbody>
 	</table>
@@ -2226,7 +2228,7 @@
 	<h2 class="band">個別再作成（会員 1 人分）</h2>
 	<ul class="ops">
 		<li>一覧で会員を選んで<span class="fk"><kbd>F6</kbd>個別再作成</span>。確認のメッセージで<span class="scr">はい</span>を選ぶと、その会員の、その月のデータだけを作り直します</li>
-		<li>退会した会員は、個別再作成できません。引き落としから外すときは、編集の画面で行を削除します</li>
+		<li>作る行がないとき（退会月より後の月度など）は、「対象となるデータがありません。」と表示されます。引き落としから外すときは、編集の画面で行を削除します</li>
 	</ul>
 </section>
 
@@ -2238,12 +2240,13 @@
 	<ul class="ops">
 		<li>引落データ作成の一覧で会員を選んで<span class="fk"><kbd>F8</kbd>編集</span>（行をダブルクリックしても開きます）</li>
 	</ul>
-	<figure class="shot" style="width: 112mm; margin-top: 2mm;"><img src="img/hiki-entry.png" alt="引落データ編集の画面"></figure>
+	<figure class="shot" style="width: 130mm; margin-top: 2mm;"><img src="img/hiki-entry.png" alt="引落データ編集の画面"></figure>
 	<table class="grid" style="margin-top: 4mm;">
 		<thead><tr><th style="white-space: nowrap;">列</th><th>内容</th></tr></thead>
 		<tbody>
-			<tr><td class="key" style="white-space: nowrap;">参加医会</td><td>会費を選びます。選ぶと、その会費の支払方法が、会員データの設定から入ります</td></tr>
+			<tr><td class="key" style="white-space: nowrap;">参加医会</td><td>会費を選びます。会員データに登録していない会費（日医調整金など）も選べます</td></tr>
 			<tr><td class="key" style="white-space: nowrap;">金額</td><td>その月に徴収する金額。入力するたびに、下の「引落金額」（合計）が変わります</td></tr>
+			<tr><td class="key" style="white-space: nowrap;">支払方法</td><td>会員データに登録している会費は、その支払方法が入ります。登録していない会費は口座①が入るので、必要なら選び直します</td></tr>
 			<tr><td class="key" style="white-space: nowrap;">備考</td><td>直した理由などを入力できます</td></tr>
 		</tbody>
 	</table>
@@ -2251,7 +2254,7 @@
 	<ul class="ops">
 		<li><span class="fk"><kbd>F2</kbd>追加</span>で、行が増えます。参加医会を選んで、金額を入力します</li>
 		<li>消すときは、行を選んで<span class="fk"><kbd>F4</kbd>削除</span>。確認のメッセージで<span class="scr">はい</span></li>
-		<li><span class="fk"><kbd>F11</kbd>登録</span>で保存して、一覧に戻ります。参加医会が空の行があると、登録できません</li>
+		<li><span class="fk"><kbd>F11</kbd>登録</span>で保存して、一覧に戻ります。参加医会か支払方法が空の行があると、登録できません</li>
 		<li><span class="fk"><kbd>F12</kbd>キャンセル</span>で、保存せずに閉じます。変更があるときは、確認のメッセージが表示されます</li>
 	</ul>
 	<div class="note">
@@ -2850,7 +2853,8 @@
 		<li>対象は、その月の引落データのうち、選んだ医師会の会費です。支払方法が現金の会費も入ります</li>
 		<li>会員区分（医師会会費）ごとに、会費の月額、会員数、金額の合計が 1 行で出ます。会員がいない区分は出ません</li>
 		<li>「前月比」には、前の月の引落データと比べた、会員数の増減が入ります。前の月の引落データがないときは、空欄です</li>
-		<li>会員区分ではない会費（調整金など）は、会員区分の下に「調整金①」「調整金②」の行として出ます。欄外に、金額・人数・氏名の内訳が出ます</li>
+		<li>選んだ医師会の会費のうち、会員区分ではない会費（調整金など）は、会員区分の下に「調整金①」「調整金②」の行として出ます。欄外に、金額・人数・氏名の内訳が出ます</li>
+		<li>会費属性が日医・県医・市医でない会費の調整額は、どの納付書にも出ません。出すときは、医会会費マスターで会費属性を変えます</li>
 		<li>備考は空欄です。出力した後に、Excel で入力します</li>
 	</ul>
 	<div class="note">
