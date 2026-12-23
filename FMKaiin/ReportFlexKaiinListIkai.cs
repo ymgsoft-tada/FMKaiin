@@ -180,7 +180,7 @@ namespace App
 			C1FlexReport rep = (C1FlexReport)sender;
 
 			setFieldValue(rep, CRepKaiinListIkai.FFldDate, $"{DateTime.Now:yyyy/MM/dd HH:mm} 作成");
-			setFieldValue(rep, CRepKaiinListIkai.FFldPage, $"-{e.Page}-");
+			setFieldValue(rep, CRepKaiinListIkai.FFldPage, ReportFlexCommon.GetPageNoText(e.Page, e.View.Count, MAX_LINE)); //¶ 2026/12/23 CC 「-ページ-」から「ページ/総ページ数」に変更
 			setFieldValue(rep, CRepKaiinListIkai.FFldTitle2, AppGlobal.Basic.BAS_Name);
 		}
 

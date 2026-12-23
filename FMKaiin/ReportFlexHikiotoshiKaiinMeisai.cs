@@ -466,7 +466,7 @@ namespace App
 			setFieldValue(rep, CRep11_HikiotoshiKaiinMeisai.FFldDate, $"{DateTime.Now:yyyy/MM/dd HH:mm} 作成");
 
 			// ページ番号
-			setFieldValue(rep, CRep11_HikiotoshiKaiinMeisai.FFldPage, $"- {e.Page} -");
+			setFieldValue(rep, CRep11_HikiotoshiKaiinMeisai.FFldPage, ReportFlexCommon.GetPageNoText(e.Page, e.View.Count, LINE_MAX_PAGE)); //¶ 2026/12/23 CC 「- ページ -」から「ページ/総ページ数」に変更
 
 			//会社名
 			setFieldValue(rep, CRep11_HikiotoshiKaiinMeisai.FFldCompanyName, AppGlobal.Basic.BAS_Name);

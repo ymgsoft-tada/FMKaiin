@@ -418,6 +418,29 @@ namespace App
 		}
 
 		/// <summary>
+		/// ページ番号の文字列（ページ/総ページ数）を返します。全体が 1 ページのときは空文字。
+		/// </summary>
+		/// <param name="page">現在のページ(1～)</param>
+		/// <param name="rowCount">帳票に出す行の総数</param>
+		/// <param name="maxLine">1 ページの行数</param>
+		public static string GetPageNoText(int page, int rowCount, int maxLine)
+		{
+			//¶ 2026/12/23 CC 所属医会別引落明細表などと同じ書式（1 ページだけのときは出さない）にそろえる
+			if (maxLine <= 0)
+			{
+				return "";
+			}
+
+			int maxPage = (rowCount / maxLine) + ((rowCount % maxLine) != 0 ? 1 : 0);
+			if (maxPage <= 1)
+			{
+				return "";
+			}
+
+			return $"{page}/{maxPage}";
+		}
+
+		/// <summary>
 		/// マイナス記号を△に置換します。
 		/// </summary>
 		public static string ReplaceMinus(object val)
