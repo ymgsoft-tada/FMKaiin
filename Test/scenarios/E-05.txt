@@ -6,19 +6,21 @@
 #   会員 3: 日医 +300 円（支払方法 9 = 現金）。日医の行が、調整の行（現金）に置き換わる
 #   会員 4: 2027/01/01 の月度に 日医 -500 円（12 月度には入らない。1 月度で確かめる）
 #   会員 5: 日医 6,000 円と 4,000 円の 2 行（口座①）。日医の行が、調整の 2 行に置き換わる
-#   会員 8（退会）: 12 月度に +700 円（退会は対象外なので入らない）
+#   会員 8（退会。退会日 2025/03/31）: 12 月度に +700 円（現金）。退会月より後なので会費設定の行はできないが、調整の行は在籍区分に関係なくできる
+#     現金にしてあるのは、会員 8 に口座の登録が無いため（口座①で入れると、FB の作成が「銀行コードが登録されていません」などの不整合で止まる。2026/12/23 に確かめた）
+#     （2026/12/23 に仕様変更。以前は、退会した会員を丸ごと対象外にしていて、調整も入らなかった）
 # 期待値の根拠（2026/12/23 に仕様変更。以前は、会費の行に加えて調整の行を「別の行として」足していた）
 #   FormHikiotoshi2.prog_create: 先に会費設定の行をすべて作る。同じ会費・年月の調整（Choseis[月度]）があれば、行を足さずに、その会費の行の金額・支払方法を調整のものに書き換える
 #   （行の位置は会費設定のまま。引落データの編集画面で、その会費が一番下に並ばないようにするため。2026/12/23 の利用者の指示）。
 #   会費設定にない会費の調整は、行を足す。同じ会費・年月の調整が複数あれば、すべて行にする
-#   12 月度: 行数 25 + 1（会員 2）+ 1（会員 5）= 27、合計 151,850 円
+#   12 月度: 行数 25 + 1（会員 2）+ 1（会員 5）+ 1（会員 8）= 28、合計 151,850 + 700 = 152,550 円。一覧は 8 人
 #     会員 1 = -1,000 + 8,650 + 4,500 + 2,000 = 14,150（4 行）、会員 2 = 23,650 + 500 = 24,150（4 行）、
 #     会員 3 = 300 + 8,650 + 4,500 = 13,450（3 行）、会員 5 = 6,000 + 4,000 + 8,650 + 4,500 = 23,150（4 行）、
 #     会員 4・6・7 = 25,650 ずつ → 14,150 + 24,150 + 13,450 + 25,650 + 23,150 + 25,650 + 25,650 = 151,850
-#     支払方法 9: 5 行（会員 7 の 4 行と、会員 3 の調整の 1 行）、支払方法 1: 27 - 5 = 22 行
+#     支払方法 9: 6 行（会員 7 の 4 行と、会員 3・会員 8 の調整の 1 行ずつ）、支払方法 1: 28 - 6 = 22 行
 #   1 月度: 行数 25（会員 4 の日医が置き換わるだけ）、合計 173,550 - 10,500 - 500 = 162,550 円。会員 4 = -500 + 8,650 + 4,500 + 2,000 = 14,650（4 行）
 #   FB（12 月度）: 口座引落（支払方法 1）の会員 1～6 の 6 件。会員 1 = 14,150、会員 2 = 24,150、会員 3 = 13,150（現金の調整 300 は含まない）、
-#     会員 4 = 25,650、会員 5 = 23,150、会員 6 = 25,650 → 合計 125,900 円。対象外の明細は、会員 7 の 4 行 + 会員 3 の調整 1 行 = 5 件
+#     会員 4 = 25,650、会員 5 = 23,150、会員 6 = 25,650 → 合計 125,900 円。対象外の明細は、会員 7 の 4 行 + 会員 3・会員 8 の調整 1 行ずつ = 6 件
 # 自信がない点: ID_Auto が自動採番か（INSERT で指定していない）。LastUpdate が必須か（入れてある）
 #db demo
 sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Shiharai, LastUpdate) VALUES (1, 1, #2026/12/01#, -1000, 1, #2026/12/04#)
@@ -27,7 +29,7 @@ sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Sh
 sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Shiharai, LastUpdate) VALUES (4, 1, #2027/01/01#, -500, 1, #2026/12/04#)
 sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Shiharai, LastUpdate) VALUES (5, 1, #2026/12/01#, 6000, 1, #2026/12/04#)
 sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Shiharai, LastUpdate) VALUES (5, 1, #2026/12/01#, 4000, 1, #2026/12/04#)
-sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Shiharai, LastUpdate) VALUES (8, 1, #2026/12/01#, 700, 1, #2026/12/04#)
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Shiharai, LastUpdate) VALUES (8, 1, #2026/12/01#, 700, 9, #2026/12/04#)
 login 1 mihon
 wait FormMain2
 click navHikiotoshi
@@ -41,11 +43,11 @@ msgbox OK 引落データを作成しました
 wait FormHikiotoshi2
 
 # 12 月度
-expect-value dvGrid.Count 7
-expect-value iTotalCount.Value 7
-expect-value iTotalCost.Value 151850
-expect-sql 27 SELECT COUNT(*) FROM t_hikiotoshi
-expect-sql 151850 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01#
+expect-value dvGrid.Count 8
+expect-value iTotalCount.Value 8
+expect-value iTotalCost.Value 152550
+expect-sql 28 SELECT COUNT(*) FROM t_hikiotoshi
+expect-sql 152550 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01#
 expect-sql 14150 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE ID_Kaiin = 1
 expect-sql 4 SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaiin = 1
 expect-sql 24150 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE ID_Kaiin = 2
@@ -76,9 +78,10 @@ expect-sql 1 SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaiin = 1 AND Hiki_Cost 
 expect-sql 1 SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaiin = 2 AND Hiki_Cost = 500 AND Hiki_Shiharai = 1 AND ID_Kaihi = 41
 expect-sql 1 SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaiin = 3 AND Hiki_Cost = 300 AND Hiki_Shiharai = 9 AND ID_Kaihi = 1
 expect-sql 22 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_Shiharai = 1
-expect-sql 5 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_Shiharai = 9
-# 退会の会員の調整は入らない
-expect-sql 0 SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaiin = 8
+expect-sql 6 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_Shiharai = 9
+# 退会した会員（会員 8）は、調整の行だけができる（会費設定の行は、退会月より後なのでできない）
+expect-sql 1 SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaiin = 8
+expect-sql 1 SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaiin = 8 AND Hiki_Cost = 700 AND Hiki_Shiharai = 9 AND ID_Kaihi = 1
 # 別の月度（1 月度）の調整は、12 月度に入らない
 expect-sql 0 SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaiin = 4 AND Hiki_Cost = -500
 show-table dvGrid
@@ -102,7 +105,7 @@ expect-sql 4 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/01# 
 expect-sql 25650 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/01# AND ID_Kaiin = 1
 expect-sql 0 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/01# AND ID_Kaiin = 8
 # 12 月度の行は、そのまま
-expect-sql 27 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01#
+expect-sql 28 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01#
 capture jan
 
 key F12
@@ -117,7 +120,7 @@ key F11
 filedialog out\ZENGIN.TXT
 wait FormLogView2
 show-table Table
-expect-table-contains Table 口座引落以外の明細5件は対象外としました。
+expect-table-contains Table 口座引落以外の明細6件は対象外としました。
 expect-table-contains Table 6件の引落データレコードを作成しました。合計金額：125,900円
 expect-table-contains Table FBデータの作成が完了しました。
 click btnClose

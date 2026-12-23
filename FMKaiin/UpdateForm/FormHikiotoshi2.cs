@@ -237,13 +237,13 @@ namespace App
                 t_kaiin xrow = new t_kaiin(dvGrid.CurrentRow);
                 string name = $"{xrow.CD_Kaiin}：{xrow.Kaiin_Name}";
 
-                //¶ 2026/12/05 CC 退会した会員は、再作成しない（行も消さない）。
-                //¶ 2026/12/05 CC 作成の対象は退会以外なので、退会した会員を再作成すると、行が消えるだけで「再作成しました」と表示されていた。
-                //¶ 2026/12/05 CC 引落から外したいときは、編集の画面で行を消す
+                //¶ 2026/12/23 CC 作り直しても行が 1 つもできない会員は、再作成しない（行も消さない）。
+                //¶ 2026/12/23 CC 退会した会員でも、退会月までの月度と、調整金額のある月度は作るようになったので、「退会しているため再作成できません」で止めるのをやめた。
+                //¶ 2026/12/23 CC 行ができないのに作り直すと、行が消えるだけで「再作成しました」と表示される。引落から外したいときは、編集の画面で行を消す
                 Kaiin target = AppGlobal.Kaiins.Get(xrow.ID_Kaiin);
-                if (target == null || target.XRow.Kaiin_TypeZaiseki == eTypeZaiseki.Taikai)
+                if (target == null || iDateYM.Value == null || hasCreateTarget(target, iDateYM.Value.Value) == false)
                 {
-                    AppMsgBox.Show(this, AppMsgBoxIndex.AnythingMessage, $"{name}は退会しているため、引落データを再作成できません。");
+                    AppMsgBox.Show(this, AppMsgBoxIndex.NotFoundDataExport);
                     return;
                 }
 
@@ -415,6 +415,46 @@ namespace App
             return ret;
         }
 
+        //¶ 2026/12/23 CC ここから 作成の対象の決め方
+        /// <summary>
+        /// 指定した月度に、会員の会費設定から引落データの行を作るかを返す。
+        /// 在籍区分が退会以外の会員は、作る。退会した会員は、退会年月日の月までは作り（退会月を含む）、その後の月度は作らない。
+        /// 在籍区分が退会で、退会年月日が空の会員は、作らない。
+        /// </summary>
+        /// <remarks>
+        /// 予定の帳票（年間会費徴収予定表・年会費内訳書・年間会費徴収書類の予定通知書）の「退会月まで出す」と同じ規則。
+        /// 調整金額の行は、この判定に関係なく作る（<see cref="hasCreateTarget"/>、<see cref="prog_create"/>）。
+        /// </remarks>
+        bool isKaihiTarget(Kaiin ka, DateTime ym)
+        {
+            if (ka.XRow.Kaiin_TypeZaiseki != eTypeZaiseki.Taikai)
+            {
+                return true;
+            }
+
+            DateTime? taikai = ka.XRow.Kaiin_DateTaikai_Null;
+            if (taikai == null)
+            {
+                return false;
+            }
+
+            return AppSDate.ParseDateFirstDay(ym) <= AppSDate.ParseDateFirstDay(taikai.Value);
+        }
+
+        /// <summary>
+        /// 指定した月度に、会員の引落データの行が 1 つでもできるかを返す（会費設定の行か、調整金額の行）。
+        /// </summary>
+        bool hasCreateTarget(Kaiin ka, DateTime ym)
+        {
+            if (isKaihiTarget(ka, ym) == true && ka.Kaihis.Count > 0)
+            {
+                return true;
+            }
+
+            return ka.Choseis.ContainsKey(ym) && ka.Choseis[ym].Count > 0;
+        }
+        //¶ 2026/12/23 CC ここまで
+
         /// <summary>
         /// 引落データの生成
         /// </summary>
@@ -425,8 +465,9 @@ namespace App
             //¶ 2026/12/04 CC 進み具合は、会員ごとの作成が終わったら 5％、DB への保存で 5 ～ 100％ にする。
             //¶ 2026/12/04 CC 時間のほとんどは保存（実測: 作成 0.03 秒、保存 2 ～ 3 秒）。
             //¶ 2026/12/04 CC 以前は、最初に 20％ → 100％ と進めていたので、バーがすぐ右端まで届き、保存の間は止まって見えた
+            //¶ 2026/12/23 CC 退会した会員も、ここでは外さない（以前は、在籍区分が退会の会員を丸ごと外していた）。
+            //¶ 2026/12/23 CC 会費設定の行を作るかは、会員ごとに退会年月日と月度で決める（isKaihiTarget）。調整金額の行は、在籍区分に関係なく作る
             DBView dv_kai = new DBView(AppGlobal.DB.GetFillTable(TableProp.t_kaiin));
-            dv_kai.RowFilterQuery($"{t_kaiin.FKaiin_TypeZaiseki} <> {(int)eTypeZaiseki.Taikai}");
             dv_kai.SortQuery($"{t_kaiin.FCD_Kaiin}");
 
             int lastPerc = 0;
@@ -455,8 +496,16 @@ namespace App
                     //¶ 2026/12/23 CC 会費設定から作った行（キーは会費ID）。下の「調整金額」で、同じ会費の行を上書きするために覚えておく
                     Dictionary<int, t_hikiotoshi> kaihiRows = new Dictionary<int, t_hikiotoshi>();
 
+                    //¶ 2026/12/23 CC 退会した会員は、退会月より後の月度では、会費設定の行を作らない（調整金額の行だけになる）
+                    bool kaihiTarget = isKaihiTarget(ka, ym);
+
                     foreach (Kaihi k in ka.Kaihis)
                     {
+                        if (kaihiTarget == false)
+                        {
+                            break;
+                        }
+
                         t_hikiotoshi nrow = new t_hikiotoshi(dvHiki.NewRow());
                         nrow.ID_Hikiotoshi = id++;
                         nrow.ID_Kaihi = k.ID;
