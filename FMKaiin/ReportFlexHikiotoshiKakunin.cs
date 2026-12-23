@@ -25,6 +25,9 @@ namespace App
 		/// <summary>選択中の月度</summary>
 		public DateTime SelectedDateYM { get; set; } // 呼出し時にセットしておく
 
+		/// <summary>対象年月の終了（複数月のときだけセットする。null のときは、SelectedDateYM の単月）</summary>
+		public DateTime? SelectedDateYMTo { get; set; } //¶ 2026/12/23 CC 追加
+
 		/// <summary>出力するビュー</summary>
 		public DBView OutView { get; private set;}
 
@@ -43,12 +46,21 @@ namespace App
 		const string F_Kaiin_BankKozaNo = "F_Kaiin_BankKozaNo";
 		const string F_costHiki = "F_costHiki";
 
+		//¶ 2026/12/23 CC 引落データを会員 × 支払方法ごとに合計した列の名前（Hiki_Cost と同じ名前にすると、Jet が循環参照のエラーにする）
+		const string F_SumCost = "SumCost";
+
+		//¶ 2026/12/23 CC 見出しの対象年月の欄（レイアウト Hikiotoshi.flxr の 14_HikiotoshiKakunin に足した欄）。
+		//¶ 2026/12/23 CC XRep_Hikiotoshi.cs（自動生成）を作り直すと CRep14_HikiotoshiKakunin.FFldDateYear ができるので、そのときは置き換えられる
+		const string FldDateYear = "FldDateYear";
+
+		/// <summary>見出しに出す対象年月（CreateView で作る）</summary>
+		string taishoYMText = "";
+
 		/// <summary>会員ごと最大ページ数</summary>
 		//Dictionary<int, int> maxpages;
 		int maxPage = 0;
 
 		DBView dvHikiotoshi;
-		DBView dvKaiin;
 
 		/// <summary>
 		/// 引落管理クラス(明細1行)
@@ -120,7 +132,30 @@ namespace App
 			//DateTime taishoDateFrom = new DateTime(SelectedDateYM.Year, 1, 1);
 			//DateTime taishoDateTo = taishoDateFrom.AddYears(1); // 次年の1月1日 ※Whereでは含まないよう設定
 
-			string where_hikiotoshi = $"{TableProp.t_hikiotoshi}.{t_hikiotoshi.FHiki_DateYM} = #{SelectedDateYM}#"; // 対象年月
+			//¶ 2026/12/23 CC 対象年月。終了の月が無いとき・開始と同じときは単月（以前と同じ条件）。複数月のときは範囲
+			DateTime ymFrom = SelectedDateYM;
+			DateTime ymTo = SelectedDateYMTo == null ? SelectedDateYM : SelectedDateYMTo.Value;
+			if (ymFrom > ymTo)
+			{
+				// 開始と終了が逆の場合の対応
+				DateTime ym = ymFrom;
+				ymFrom = ymTo;
+				ymTo = ym;
+			}
+			bool fukusu = (ymFrom != ymTo); //¶ 2026/12/23 CC 複数月か
+
+			//¶ 2026/12/23 CC 見出しに出す対象年月（単月は「2026年12月」、複数月は「2026年10月 ～ 2026年12月」）
+			taishoYMText = $"対象年月：{AppSDate.GetYearMonthSeireki(ymFrom)}";
+			if (fukusu == true)
+			{
+				taishoYMText += $" ～ {AppSDate.GetYearMonthSeireki(ymTo)}";
+			}
+
+			string where_hikiotoshi = $"{TableProp.t_hikiotoshi}.{t_hikiotoshi.FHiki_DateYM} = #{ymFrom}#"; // 対象年月
+			if (fukusu == true)
+			{
+				where_hikiotoshi = $"{TableProp.t_hikiotoshi}.{t_hikiotoshi.FHiki_DateYM} >= #{ymFrom}# AND {TableProp.t_hikiotoshi}.{t_hikiotoshi.FHiki_DateYM} <= #{ymTo}#";
+			}
 
 			// 抽出条件:支払方法
 			int fromSh = Cast.Int(fromShiharai);
@@ -137,14 +172,16 @@ namespace App
 			if (fromSh != 0) where_hikiotoshi += $" AND {TableProp.t_hikiotoshi}.{t_hikiotoshi.FHiki_Shiharai} >= {fromSh}";
 			if (toSh != 0) where_hikiotoshi += $" AND {TableProp.t_hikiotoshi}.{t_hikiotoshi.FHiki_Shiharai} <= {toSh}";
 
-			dvHikiotoshi = new DBView(AppGlobal.DB.FillQuery($"SELECT * FROM {TableProp.t_hikiotoshi} WHERE {where_hikiotoshi}"));
-			dvHikiotoshi.SortQuery($"{t_hikiotoshi.FID_Kaiin}, {t_hikiotoshi.FID_Kaihi}");
+			//¶ 2026/12/23 CC SQL の側で、会員 × 支払方法ごとに金額を合計して読む（複数月のときは、期間の合計になる）。
+			//¶ 2026/12/23 CC 以前は、引落の全行を読み、会員マスタの件数ぶん絞り込み直して足していた（会員マスタの件数 × 引落の行数）
+			dvHikiotoshi = new DBView(AppGlobal.DB.FillQuery(
+				$"SELECT {t_hikiotoshi.FID_Kaiin}, {t_hikiotoshi.FHiki_Shiharai}, SUM({t_hikiotoshi.FHiki_Cost}) AS {F_SumCost}" +
+				$" FROM {TableProp.t_hikiotoshi} WHERE {where_hikiotoshi}" +
+				$" GROUP BY {t_hikiotoshi.FID_Kaiin}, {t_hikiotoshi.FHiki_Shiharai}"));
 
 			// 対象年月に引落データあり
 			if (dvHikiotoshi.Count > 0)
 			{
-				string where_kaiin = $"1 = 1";
-
 				Kaiin fromKaiin = AppGlobal.Kaiins.Get(Cast.Int(fromId));
 				Kaiin toKaiin	= AppGlobal.Kaiins.Get(Cast.Int(toId));
 
@@ -156,122 +193,110 @@ namespace App
 					toKaiin		= kai;
 				}
 			
-				if (fromKaiin != null) where_kaiin += $" AND {TableProp.t_kaiin}.{t_kaiin.FCD_Kaiin} >= {fromKaiin.CD}"; 
-				if (toKaiin != null)   where_kaiin += $" AND {TableProp.t_kaiin}.{t_kaiin.FCD_Kaiin} <= {toKaiin.CD}";
-
-				// 会員情報
-				dvKaiin = new DBView(AppGlobal.DB.FillQuery($"SELECT {TableProp.t_kaiin}.{t_kaiin.FCD_Kaiin} FROM {TableProp.t_kaiin} WHERE {where_kaiin}"));
-
 				// 会員別に集計の準備
 				// Dictionary<会員CD, <支払方法, 金額>>
 				SortedDictionary<int, Dictionary<eShiharai, HikiotoshiData>> dics = new SortedDictionary<int, Dictionary<eShiharai, HikiotoshiData>>();
 
 				//maxpages = new Dictionary<int, int>();
 
-				// --会員のループ--
-				for (int i = 0; i < dvKaiin.Count; i++)
+				//¶ 2026/12/23 CC 合計済みの行（会員 × 支払方法）を 1 回たどる。会員マスタに無い会員の行は、以前と同じく出さない
+				for (int i = 0; i < dvHikiotoshi.Count; i++)
 				{
-					// 会員情報取得
-					t_kaiin xrow = new t_kaiin(dvKaiin[i]);
-					//Kaiin kin = AppGlobal.Kaiins.Get(xrow.ID_Kaiin);
-					Kaiin kin = AppGlobal.Kaiins.GetCode(xrow.CD_Kaiin);
+					DataRow srow = dvHikiotoshi[i].Row;
+					Kaiin kin = AppGlobal.Kaiins.Get(Cast.Int(srow[t_hikiotoshi.FID_Kaiin]));
+
+					//¶ 2026/12/23 CC 会員コードの範囲（以前は、会員マスタを読む SQL の条件だった）
+					if (kin != null && fromKaiin != null && kin.CD < fromKaiin.CD) kin = null;
+					if (kin != null && toKaiin != null && kin.CD > toKaiin.CD) kin = null;
 
 					if (kin != null)
 					{
-						dvHikiotoshi.RowFilterQuery($"{t_hikiotoshi.FID_Kaiin} = {kin.ID}"); // 条件の会員でフィルタ
-
-						// 支払方法別引落金額Dictionary
-						Dictionary<eShiharai, HikiotoshiData> dics_hiki = new Dictionary<eShiharai, HikiotoshiData>();
+						eShiharai shiharai = (eShiharai)Cast.Int(srow[t_hikiotoshi.FHiki_Shiharai]);
+						decimal sumCost = Cast.Decimal(srow[F_SumCost]);
 
 						if (dics.ContainsKey(kin.CD) == false)
 						{
 							dics.Add(kin.CD, new Dictionary<eShiharai, HikiotoshiData>());
 						}
 
-						// 引落データ
-						for (int j = 0; j < dvHikiotoshi.Count; j++)
+						// 支払方法別引落金額Dictionary
+						Dictionary<eShiharai, HikiotoshiData> dics_hiki = dics[kin.CD];
+
+						// 会員ごとに該当支払方法のDictionaryがない場合、作成
+						if (dics_hiki.ContainsKey(shiharai) == false)
 						{
-							t_hikiotoshi tmprow = new t_hikiotoshi(dvHikiotoshi[j]);
+							dics_hiki.Add(shiharai, new HikiotoshiData());
+							dics_hiki[shiharai].costHiki = 0; // 行合計の初期化
 
-							// 会員ごとに該当支払方法のDictionaryがない場合、作成
-							if (dics_hiki.ContainsKey(tmprow.Hiki_Shiharai) == false)
+							// 会員情報
+							dics_hiki[shiharai].Kaiin = kin;
+							dics_hiki[shiharai].CD_Kaiin = kin.CodeString; // 0埋め？
+							dics_hiki[shiharai].Kaiin_Name = kin.XRow.Kaiin_Name; // 氏名
+
+							// 銀行情報
+							t_bank_code bank;
+							switch (shiharai)
 							{
-								dics_hiki.Add(tmprow.Hiki_Shiharai, new HikiotoshiData());
-								dics_hiki[tmprow.Hiki_Shiharai].costHiki = 0; // 行合計の初期化
+								case eShiharai.Koza1:
+									bank = AppGlobal.BankCodeMg.GetBankCodeRow(kin.XRow.Kaiin_BankCode1_Null, kin.XRow.Kaiin_BankShitenCode1_Null);
+									if (bank != null)
+									{
+										dics_hiki[shiharai].Kaiin_BankKozaNameKana = kin.XRow.Kaiin_BankKozaName1; // 口座名義
+										dics_hiki[shiharai].Kaiin_BankCode = Cast.String(kin.XRow.Kaiin_BankCode1).PadLeft(4, '0'); // 銀行コード
+										dics_hiki[shiharai].Kaiin_BankName = bank.BCD_FullName; // 銀行名
+										dics_hiki[shiharai].Kaiin_BankShitenCode = Cast.String(kin.XRow.Kaiin_BankShitenCode1).PadLeft(3, '0'); // 支店コード
+										dics_hiki[shiharai].Kaiin_BankShitenName = bank.BCD_NameShiten; // 支店名
+										dics_hiki[shiharai].Kaiin_BankKozaType = enumKbn.DTypeKoza[(int)kin.XRow.Kaiin_BankKozaType1]; // 口座区分 (名称か数値か)
+										dics_hiki[shiharai].Kaiin_BankKozaNo = kin.XRow.Kaiin_BankKozaNo1.PadLeft(7, '0'); // 口座番号
+									}
+									break;
 
-								// 会員情報
-								dics_hiki[tmprow.Hiki_Shiharai].Kaiin = kin;
-								dics_hiki[tmprow.Hiki_Shiharai].CD_Kaiin = kin.CodeString; // 0埋め？
-								dics_hiki[tmprow.Hiki_Shiharai].Kaiin_Name = kin.XRow.Kaiin_Name; // 氏名
+								case eShiharai.Koza2:
+									bank = AppGlobal.BankCodeMg.GetBankCodeRow(kin.XRow.Kaiin_BankCode2_Null, kin.XRow.Kaiin_BankShitenCode2_Null);
+									if (bank != null)
+									{
+										dics_hiki[shiharai].Kaiin_BankKozaNameKana = kin.XRow.Kaiin_BankKozaName2; // 口座名義
+										dics_hiki[shiharai].Kaiin_BankCode = Cast.String(kin.XRow.Kaiin_BankCode2).PadLeft(4, '0'); // 銀行コード
+										dics_hiki[shiharai].Kaiin_BankName = bank.BCD_FullName; // 銀行名
+										dics_hiki[shiharai].Kaiin_BankShitenCode = Cast.String(kin.XRow.Kaiin_BankShitenCode2).PadLeft(3, '0'); // 支店コード
+										dics_hiki[shiharai].Kaiin_BankShitenName = bank.BCD_NameShiten; // 支店名
+										dics_hiki[shiharai].Kaiin_BankKozaType = enumKbn.DTypeKoza[(int)kin.XRow.Kaiin_BankKozaType2]; // 口座区分 (名称か数値か)
+										dics_hiki[shiharai].Kaiin_BankKozaNo = kin.XRow.Kaiin_BankKozaNo2.PadLeft(7, '0'); // 口座番号
+									}
+									break;
 
-								// 銀行情報
-								t_bank_code bank;
-								switch (tmprow.Hiki_Shiharai)
-								{
-									case eShiharai.Koza1:
-										bank = AppGlobal.BankCodeMg.GetBankCodeRow(kin.XRow.Kaiin_BankCode1_Null, kin.XRow.Kaiin_BankShitenCode1_Null);
-										if (bank != null)
-										{
-											dics_hiki[tmprow.Hiki_Shiharai].Kaiin_BankKozaNameKana = kin.XRow.Kaiin_BankKozaName1; // 口座名義
-											dics_hiki[tmprow.Hiki_Shiharai].Kaiin_BankCode = Cast.String(kin.XRow.Kaiin_BankCode1).PadLeft(4, '0'); // 銀行コード
-											dics_hiki[tmprow.Hiki_Shiharai].Kaiin_BankName = bank.BCD_FullName; // 銀行名
-											dics_hiki[tmprow.Hiki_Shiharai].Kaiin_BankShitenCode = Cast.String(kin.XRow.Kaiin_BankShitenCode1).PadLeft(3, '0'); // 支店コード
-											dics_hiki[tmprow.Hiki_Shiharai].Kaiin_BankShitenName = bank.BCD_NameShiten; // 支店名
-											dics_hiki[tmprow.Hiki_Shiharai].Kaiin_BankKozaType = enumKbn.DTypeKoza[(int)kin.XRow.Kaiin_BankKozaType1]; // 口座区分 (名称か数値か)
-											dics_hiki[tmprow.Hiki_Shiharai].Kaiin_BankKozaNo = kin.XRow.Kaiin_BankKozaNo1.PadLeft(7, '0'); // 口座番号
-										}
-										break;
+								case eShiharai.Koza3:
+									bank = AppGlobal.BankCodeMg.GetBankCodeRow(kin.XRow.Kaiin_BankCode3_Null, kin.XRow.Kaiin_BankShitenCode3_Null);
+									if (bank != null)
+									{
+										dics_hiki[shiharai].Kaiin_BankKozaNameKana = kin.XRow.Kaiin_BankKozaName3; // 口座名義
+										dics_hiki[shiharai].Kaiin_BankCode = Cast.String(kin.XRow.Kaiin_BankCode3).PadLeft(4, '0'); // 銀行コード
+										dics_hiki[shiharai].Kaiin_BankName = bank.BCD_FullName; // 銀行名
+										dics_hiki[shiharai].Kaiin_BankShitenCode = Cast.String(kin.XRow.Kaiin_BankShitenCode3).PadLeft(3, '0'); // 支店コード
+										dics_hiki[shiharai].Kaiin_BankShitenName = bank.BCD_NameShiten; // 支店名
+										dics_hiki[shiharai].Kaiin_BankKozaType = enumKbn.DTypeKoza[(int)kin.XRow.Kaiin_BankKozaType3]; // 口座区分 (名称か数値か)
+										dics_hiki[shiharai].Kaiin_BankKozaNo = kin.XRow.Kaiin_BankKozaNo3.PadLeft(7, '0'); // 口座番号
+									}
+									break;
 
-									case eShiharai.Koza2:
-										bank = AppGlobal.BankCodeMg.GetBankCodeRow(kin.XRow.Kaiin_BankCode2_Null, kin.XRow.Kaiin_BankShitenCode2_Null);
-										if (bank != null)
-										{
-											dics_hiki[tmprow.Hiki_Shiharai].Kaiin_BankKozaNameKana = kin.XRow.Kaiin_BankKozaName2; // 口座名義
-											dics_hiki[tmprow.Hiki_Shiharai].Kaiin_BankCode = Cast.String(kin.XRow.Kaiin_BankCode2).PadLeft(4, '0'); // 銀行コード
-											dics_hiki[tmprow.Hiki_Shiharai].Kaiin_BankName = bank.BCD_FullName; // 銀行名
-											dics_hiki[tmprow.Hiki_Shiharai].Kaiin_BankShitenCode = Cast.String(kin.XRow.Kaiin_BankShitenCode2).PadLeft(3, '0'); // 支店コード
-											dics_hiki[tmprow.Hiki_Shiharai].Kaiin_BankShitenName = bank.BCD_NameShiten; // 支店名
-											dics_hiki[tmprow.Hiki_Shiharai].Kaiin_BankKozaType = enumKbn.DTypeKoza[(int)kin.XRow.Kaiin_BankKozaType2]; // 口座区分 (名称か数値か)
-											dics_hiki[tmprow.Hiki_Shiharai].Kaiin_BankKozaNo = kin.XRow.Kaiin_BankKozaNo2.PadLeft(7, '0'); // 口座番号
-										}
-										break;
-
-									case eShiharai.Koza3:
-										bank = AppGlobal.BankCodeMg.GetBankCodeRow(kin.XRow.Kaiin_BankCode3_Null, kin.XRow.Kaiin_BankShitenCode3_Null);
-										if (bank != null)
-										{
-											dics_hiki[tmprow.Hiki_Shiharai].Kaiin_BankKozaNameKana = kin.XRow.Kaiin_BankKozaName3; // 口座名義
-											dics_hiki[tmprow.Hiki_Shiharai].Kaiin_BankCode = Cast.String(kin.XRow.Kaiin_BankCode3).PadLeft(4, '0'); // 銀行コード
-											dics_hiki[tmprow.Hiki_Shiharai].Kaiin_BankName = bank.BCD_FullName; // 銀行名
-											dics_hiki[tmprow.Hiki_Shiharai].Kaiin_BankShitenCode = Cast.String(kin.XRow.Kaiin_BankShitenCode3).PadLeft(3, '0'); // 支店コード
-											dics_hiki[tmprow.Hiki_Shiharai].Kaiin_BankShitenName = bank.BCD_NameShiten; // 支店名
-											dics_hiki[tmprow.Hiki_Shiharai].Kaiin_BankKozaType = enumKbn.DTypeKoza[(int)kin.XRow.Kaiin_BankKozaType3]; // 口座区分 (名称か数値か)
-											dics_hiki[tmprow.Hiki_Shiharai].Kaiin_BankKozaNo = kin.XRow.Kaiin_BankKozaNo3.PadLeft(7, '0'); // 口座番号
-										}
-										break;
-
-									case eShiharai.Genkin:
-										dics_hiki[tmprow.Hiki_Shiharai].Kaiin_BankKozaNameKana = ""; // 口座名義
-										dics_hiki[tmprow.Hiki_Shiharai].Kaiin_BankCode = "9999"; // 銀行コード
-										dics_hiki[tmprow.Hiki_Shiharai].Kaiin_BankName = ""; // 銀行名
-										dics_hiki[tmprow.Hiki_Shiharai].Kaiin_BankShitenCode = "999"; // 支店コード
-										dics_hiki[tmprow.Hiki_Shiharai].Kaiin_BankShitenName = ""; // 支店名
-										dics_hiki[tmprow.Hiki_Shiharai].Kaiin_BankKozaType = ""; // 口座区分 (名称か数値か)
-										dics_hiki[tmprow.Hiki_Shiharai].Kaiin_BankKozaNo = "0000000"; // 口座番号
-										break;
-								}
-
-								// 総合計の処理
-								rowCount++;
+								case eShiharai.Genkin:
+									dics_hiki[shiharai].Kaiin_BankKozaNameKana = ""; // 口座名義
+									dics_hiki[shiharai].Kaiin_BankCode = "9999"; // 銀行コード
+									dics_hiki[shiharai].Kaiin_BankName = ""; // 銀行名
+									dics_hiki[shiharai].Kaiin_BankShitenCode = "999"; // 支店コード
+									dics_hiki[shiharai].Kaiin_BankShitenName = ""; // 支店名
+									dics_hiki[shiharai].Kaiin_BankKozaType = ""; // 口座区分 (名称か数値か)
+									dics_hiki[shiharai].Kaiin_BankKozaNo = "0000000"; // 口座番号
+									break;
 							}
 
-							//¶ 2026/12/07 CC 金額の加算が、会員 × 支払方法の最初の 1 件の中にあり、2 件目以降が足されていなかったので、if の外へ出した
-							dics_hiki[tmprow.Hiki_Shiharai].costHiki += tmprow.Hiki_Cost; // 引落金額の加算
-							costTotal += tmprow.Hiki_Cost;
+							// 総合計の処理
+							rowCount++;
 						}
 
-						// 会員ごとに引落Dicを追加
-						dics[kin.CD] = dics_hiki;
+
+						dics_hiki[shiharai].costHiki += sumCost; // 引落金額の加算
+						costTotal += sumCost;
 					}
 				}
 
@@ -506,6 +531,9 @@ namespace App
 
 			// 会社名
 			setFieldValue(rep, CRep14_HikiotoshiKakunin.FFldCompanyName, AppGlobal.Basic.BAS_Name);
+
+			//¶ 2026/12/23 CC 対象年月（見出しの右側）
+			setFieldValue(rep, FldDateYear, taishoYMText);
 
 			// 作成日時
 			setFieldValue(rep, CRep14_HikiotoshiKakunin.FFldDate, $"{DateTime.Now:yyyy/MM/dd HH:mm} 作成");
