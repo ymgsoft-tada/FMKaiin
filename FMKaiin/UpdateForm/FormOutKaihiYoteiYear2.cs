@@ -47,8 +47,11 @@ namespace App
             AppSCombo.SetComboBoxWithCode(iZaisekiFrom, enumKbn.DTypeZaiseki);
             AppSCombo.SetComboBoxWithCode(iZaisekiTo, enumKbn.DTypeZaiseki);
 
-            // 医療機関コード
-            DBView dv_iryo = new DBView(AppGlobal.DB.GetFillTable(TableProp.t_iryokikan));
+			iZaisekiFrom.SelectedIndex = 1; // #6304 初期値セット
+			iZaisekiTo.SelectedIndex = 2;
+
+			// 医療機関コード
+			DBView dv_iryo = new DBView(AppGlobal.DB.GetFillTable(TableProp.t_iryokikan));
             AppSTableCombo.SetComboBox_IryoKikan(iIryoFrom, dv_iryo);
             AppSTableCombo.SetComboBox_IryoKikan(iIryoTo, dv_iryo);
 

@@ -53,8 +53,11 @@ namespace App
             AppSCombo.SetComboBoxWithCode(iZaisekiFrom, enumKbn.DTypeZaiseki);
             AppSCombo.SetComboBoxWithCode(iZaisekiTo, enumKbn.DTypeZaiseki);
 
-            // 月別会費内訳
-            iUchiwakeFrom.BeginUpdate();
+			iZaisekiFrom.SelectedIndex = 1; // #6303類似 初期値セット
+			iZaisekiTo.SelectedIndex = 2;
+
+			// 月別会費内訳
+			iUchiwakeFrom.BeginUpdate();
             iUchiwakeFrom.AddItem("", null);
             iUchiwakeFrom.AddItem("不要", true);
             iUchiwakeFrom.AddItem("必要", false);
