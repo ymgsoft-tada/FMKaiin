@@ -1735,6 +1735,7 @@
 		<tbody>
 			<tr><td class="key">会員コード</td><td>出す会員の範囲。空のままなら、全員。</td></tr>
 			<tr><td class="key">在籍区分</td><td>チェックを入れた在籍区分の会員が出ます。はじめは「在籍」と「異動」にチェックが入っています。退会した会員も出すときは、「退会」にもチェックを入れます。</td></tr>
+			<tr><td class="key">サイン</td><td>「OP前」か「OP後」を選ぶと、帳票の右上に、赤い丸で囲んだ「OP前」「OP後」の印が出ます。はじめは「なし」で、画面を開くたびに「なし」に戻ります。</td></tr>
 		</tbody>
 	</table>
 	<div class="note">
@@ -1755,6 +1756,7 @@
 		<li>会員登録 ＞ 帳票の<span class="scr">会員一覧表</span>をクリック</li>
 		<li>「帳票」で、出す帳票を選びます</li>
 		<li>会員コードと在籍区分の指定は、「会員情報」と同じです</li>
+		<li>「サイン」（OP前・OP後の印）は、会員一覧表（銀行名）だけに出せます</li>
 		<li>条件を指定して<span class="fk"><kbd>F9</kbd>印刷プレビュー</span></li>
 	</ul>
 		</div>
@@ -1806,6 +1808,7 @@
 			<tr><td class="key">会員</td><td>出す会員の範囲。</td></tr>
 			<tr><td class="key">在籍区分</td><td>出す在籍区分の範囲（在籍 ～ 異動 など）。</td></tr>
 			<tr><td class="key">月別会費内訳</td><td>会員データの情報3 の「月別会費内訳」が、「必要」か「不要」の会員だけを出します。空のままなら、どちらも出ます。</td></tr>
+			<tr><td class="key">サイン</td><td>帳票の右上に出す、OP前・OP後の印。「会員情報」と同じです。</td></tr>
 		</tbody>
 	</table>
 	<div class="note warn">
@@ -1838,7 +1841,7 @@
 		<thead><tr><th>条件</th><th>内容</th></tr></thead>
 		<tbody>
 			<tr><td class="key">対象年<span class="req">＊</span></td><td>内訳を出す年（1 月 ～ 12 月）。</td></tr>
-			<tr><td class="key">会員・在籍区分・月別会費内訳</td><td>「会費月別内訳」と同じです。</td></tr>
+			<tr><td class="key">会員・在籍区分・月別会費内訳・サイン</td><td>「会費月別内訳」と同じです。</td></tr>
 		</tbody>
 	</table>
 	<h2 class="band">金額の決まり</h2>
@@ -1931,6 +1934,7 @@
 		<li>会員登録 ＞ 帳票の<span class="scr">医療機関情報</span>をクリック</li>
 		<li>「医療機関」<span class="req">＊</span>で、出す医療機関を 1 つ選んで<span class="fk"><kbd>F9</kbd>印刷プレビュー</span></li>
 		<li>選んだ医療機関の登録内容が、1 ページで出ます</li>
+		<li>「サイン」で、OP前・OP後の印を右上に出せます（→「会員情報」）</li>
 	</ul>
 		</div>
 	</div>
