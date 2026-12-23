@@ -625,9 +625,10 @@ namespace App
 
 				setCellFormula(sheet, row, ColTotal, $"SUM({getCellName(row, ColMonth)}:{getCellName(row, ColMonth + MonthCount - 1)})");
 
-				if (type == eType.Yotei && isKoza(d.Shiharai) == true)
+				//¶ 2026/12/23 CC 現金（9）も出す（帳票の年間会費徴収予定表と同じ。以前は口座だけで、現金は空欄だった）
+				if (type == eType.Yotei && (isKoza(d.Shiharai) == true || d.Shiharai == eShiharai.Genkin))
 				{
-					//¶ 2026/11/16 CC 扱銀行は口座の番号。現金などは空欄
+					//¶ 2026/11/16 CC 扱銀行は口座の番号。支払方法が未設定の行は空欄
 					setCellValue(sheet, row, ColBankIdx, (int)d.Shiharai);
 				}
 			}
@@ -666,6 +667,12 @@ namespace App
 					setCellValue(sheet, RowBankInfo + extra + line, 0,
 						$"扱銀行　{(int)shiharai}. {koza.BankName} 　　 　{koza.ShitenName}　　{koza.KozaType}　{koza.KozaNo}");
 					line++;
+				}
+
+				//¶ 2026/12/23 CC 現金の行があるときは、口座のあとに「扱銀行 9. 現金」を出す（帳票の年間会費徴収予定表と同じ）
+				if (sd.Details.Exists(x => x.Shiharai == eShiharai.Genkin) == true)
+				{
+					setCellValue(sheet, RowBankInfo + extra + line, 0, $"扱銀行　{(int)eShiharai.Genkin}. 現金");
 				}
 			}
 			else

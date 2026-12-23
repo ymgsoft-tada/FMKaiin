@@ -122,13 +122,15 @@ if book is not None:
     sh = book.sheets[0]
     check_header(label, sh, "010007", 2026, "251-0000", "藤沢市例示台7-8-9", "", "湘南みほん小児科医院", "鵠沼　誠")
     expected = {
-        NICHII: (full_year(10500), 126000, None),
-        KENI: (full_year(8650), 103800, None),
-        SHII_B: (full_year(4500), 54000, None),
-        NAIKA: (full_year(2000), 24000, None),
+        NICHII: (full_year(10500), 126000, 9),
+        KENI: (full_year(8650), 103800, 9),
+        SHII_B: (full_year(4500), 54000, 9),
+        NAIKA: (full_year(2000), 24000, 9),
     }
     rows_with_totals(label, sh, expected, full_year(25650), 307800)
-    ck.check(label + ": A37 は空（現金だけなので銀行情報の行が出ない）", True, g.blank(sh.value("A37")))
+    # 2026/12/23 から、現金の行の扱銀行は 9、銀行情報に「扱銀行 9. 現金」が出る（帳票と同じ）
+    ck.check(label + ": A37 の扱銀行（現金）", "扱銀行 9. 現金", re.sub(r"\s+", " ", str(sh.value("A37") or "")).strip())
+    ck.check(label + ": A38 は空（銀行情報は現金の 1 行だけ）", True, g.blank(sh.value("A38")))
 
 # ---- 会員 8（退会。2026 年に入会期間が無い。4 月に調整額 777。2026/12/23 に追加）----
 label = "会員 8"
@@ -141,9 +143,11 @@ if book is not None:
     chosei = [None] * 12
     chosei[3] = 777
     expected = {
-        NICHII: (chosei, 777, None),
+        NICHII: (chosei, 777, 9),
     }
     rows_with_totals(label, sh, expected, chosei, 777)
-    ck.check(label + ": A37 は空（現金だけなので銀行情報の行が出ない）", True, g.blank(sh.value("A37")))
+    # 2026/12/23 から、現金の行の扱銀行は 9、銀行情報に「扱銀行 9. 現金」が出る（帳票と同じ）
+    ck.check(label + ": A37 の扱銀行（現金）", "扱銀行 9. 現金", re.sub(r"\s+", " ", str(sh.value("A37") or "")).strip())
+    ck.check(label + ": A38 は空（銀行情報は現金の 1 行だけ）", True, g.blank(sh.value("A38")))
 
 sys.exit(ck.finish())

@@ -65,11 +65,12 @@ if book is not None:
     lay = g.YOTEI
     ck.check(label + ": A10 の対象年", "2025年分", sh.value("A10"))
     rows = g.read_details(sh, lay)
+    # 会員 8 の会費は現金。2026/12/23 から、現金の行の扱銀行は 9（以前は空）
     three = [0, 0, 0] + [None] * 9
     g.check_nenkan_rows(ck, label, rows, {
-        "日医未入会": (three, 0, None),
-        "県医未入会": (three, 0, None),
-        "市医A": ([4500] * 3 + [None] * 9, 13500, None),
+        "日医未入会": (three, 0, 9),
+        "県医未入会": (three, 0, 9),
+        "市医A": ([4500] * 3 + [None] * 9, 13500, 9),
     })
     g.check_nenkan_total_row(ck, label, sh, lay, len(rows), [4500] * 3 + [None] * 9, 13500)
 
