@@ -190,21 +190,33 @@ namespace App
 
 						KaihiData kd;
 
+						int selectYm = Cast.Int(AppSDate.GetYearMonthSeirekiSlash(SelectedDateYear).Replace("/", ""));
 						// 入会月の算出 #6246
 						int monthNyukai = 0;
-						if (AppSDate.GetYear(SelectedDateYear) == AppSDate.GetYear(kin.XRow.Kaiin_DateNyukai))
+						int nyukaiYm = Cast.Int(AppSDate.GetYearMonthSeirekiSlash(kin.XRow.Kaiin_DateNyukai).Replace("/", ""));
+						if (AppSDate.GetYearSeireki(SelectedDateYear) == AppSDate.GetYearSeireki(kin.XRow.Kaiin_DateNyukai))
 						{
 							string nyukai_ym = AppSDate.GetYearMonthSeirekiSlash(kin.XRow.Kaiin_DateNyukai);
 							monthNyukai = Cast.Int(nyukai_ym.Substring(nyukai_ym.Length - 2));
 						}
+						else if (selectYm < nyukaiYm) // #6270
+						{
+							monthNyukai = 13; // 入会年月以前の対象年月の場合、1～12より大きい値をセット
+						}
+
 						// 退会月の算出 #6246考慮漏れ
 						// ※在籍区分:退会 かつ 退会年月日:値あり 以外は考慮しない
 						int monthTaikai = 13;
+						int taikaiYm = Cast.Int(AppSDate.GetYearMonthSeirekiSlash(kin.XRow.Kaiin_DateTaikai).Replace("/", ""));
 						if (kin.XRow.Kaiin_TypeZaiseki == eTypeZaiseki.Taikai && kin.XRow.Kaiin_DateTaikai_Null != null &&
-							AppSDate.GetYear(SelectedDateYear) == AppSDate.GetYear(kin.XRow.Kaiin_DateTaikai))
+							AppSDate.GetYearSeireki(SelectedDateYear) == AppSDate.GetYearSeireki(kin.XRow.Kaiin_DateTaikai))
 						{
 							string taikai_ym = AppSDate.GetYearMonthSeirekiSlash(kin.XRow.Kaiin_DateTaikai);
 							monthTaikai = Cast.Int(taikai_ym.Substring(taikai_ym.Length - 2));
+						}
+						else if (selectYm > taikaiYm) // #6270
+						{
+							monthTaikai = 0; // 退会年月以降の対象年月の場合、1～12より小さい値をセット
 						}
 
 						//¶ 2026/12/23 CC 会費調整は、調整の行を作らず、同じ会費の行の金額に入れる（調整がある月は、月額の代わりに調整の金額。引落データ作成と同じ規則。利用者の指示）。
