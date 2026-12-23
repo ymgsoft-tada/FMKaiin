@@ -562,22 +562,22 @@ namespace App
 			setCost_zero(rep, CRep05_KaihiUchiwakeYear.FFldCostTotal, dics_costTotal[kin.CD]);
 
 			// 扱銀行
-			string lblbank1 = "";
+			string lblbank1 = "扱銀行 １．"; // #6268 ラベルは常時表示
 			string bankname1 = "";
 			string bankshitenname1 = "";
 			string bankkozatype1 = "";
 			string bankkozano1 = "";
-			string lblbank2 = "";
+			string lblbank2 = "扱銀行 ２．";
 			string bankname2 = "";
 			string bankshitenname2 = "";
 			string bankkozatype2 = "";
 			string bankkozano2 = "";
-			string lblbank3 = "";
+			string lblbank3 = "扱銀行 ３．";
 			string bankname3 = "";
 			string bankshitenname3 = "";
 			string bankkozatype3 = "";
 			string bankkozano3 = "";
-			string lblbank9 = "";
+			string lblbank9 = "扱銀行 ９．";
 			string bankname9 = "";
 			//string bankgenkintxt = ""; // 使用しないかも
 
@@ -591,7 +591,7 @@ namespace App
 						bank = AppGlobal.BankCodeMg.GetBankCodeRow(kin.XRow.Kaiin_BankCode1_Null, kin.XRow.Kaiin_BankShitenCode1_Null);
 						if (bank != null)
 						{
-							lblbank1 = "扱銀行 １．";
+							//lblbank1 = "扱銀行 １．";
 							bankname1 = bank.BCD_FullName;
 							bankshitenname1 = bank.BCD_NameShiten;
 							bankkozatype1 = enumKbn.DTypeKoza[(int)kin.XRow.Kaiin_BankKozaType1];
@@ -604,7 +604,7 @@ namespace App
 						bank = AppGlobal.BankCodeMg.GetBankCodeRow(kin.XRow.Kaiin_BankCode2_Null, kin.XRow.Kaiin_BankShitenCode2_Null);
 						if (bank != null)
 						{
-							lblbank2 = "扱銀行 ２．";
+							//lblbank2 = "扱銀行 ２．";
 							bankname2 = bank.BCD_FullName;
 							bankshitenname2 = bank.BCD_NameShiten;
 							bankkozatype2 = enumKbn.DTypeKoza[(int)kin.XRow.Kaiin_BankKozaType2];
@@ -616,7 +616,7 @@ namespace App
 						bank = AppGlobal.BankCodeMg.GetBankCodeRow(kin.XRow.Kaiin_BankCode3_Null, kin.XRow.Kaiin_BankShitenCode3_Null);
 						if (bank != null)
 						{
-							lblbank3 = "扱銀行 ３．";
+							//lblbank3 = "扱銀行 ３．";
 							bankname3 = bank.BCD_FullName;
 							bankshitenname3 = bank.BCD_NameShiten;
 							bankkozatype3 = enumKbn.DTypeKoza[(int)kin.XRow.Kaiin_BankKozaType3];
@@ -625,7 +625,7 @@ namespace App
 						break;
 
 					case eShiharai.Genkin: // #6268
-						lblbank9 = "扱銀行 ９．";
+						//lblbank9 = "扱銀行 ９．";
 						bankname9 = "現金";
 						//bankgenkintxt = "※扱銀行 ９．は現金支払を示す"; // 注釈文言でも対応できるように準備
 						break;
