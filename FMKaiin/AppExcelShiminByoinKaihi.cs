@@ -33,6 +33,11 @@ namespace App
 		const int ColMonth = 1;
 		/// <summary>期計の列</summary>
 		const int ColTotal = 5;
+		/// <summary>備考の列（表の右端）</summary>
+		const int ColBiko = 6;
+
+		/// <summary>明細を、何人ごとに二重線で区切るか</summary>
+		const int DoubleLineInterval = 5;
 
 		/// <summary>1期あたりの月数</summary>
 		const int MonthCount = 4;
@@ -319,12 +324,50 @@ namespace App
 				setCellFormula(sheet, row, ColTotal, $"SUM({getCellName(row, ColMonth)}:{getCellName(row, ColMonth + MonthCount - 1)})");
 			}
 
+			//¶ 2026/12/23 CC 明細の罫線と氏名の配置（テンプレートの明細は 1 行で、下が二重線・氏名が均等割り付け。複製すると全部の行が同じになる）
+			setDetailStyle(sheet, list.Count);
+
 			// 合計
 			int rowTotal = RowDetail + list.Count;
 			for (int col = ColMonth; col <= ColTotal; col++)
 			{
 				//¶ 2026/12/07 CC 会員が1人のときは「B5:B5」ではなく「B5」と書く（Excel で「=SUM(@B5:B5)」と表示されるため）
 				setCellFormula(sheet, rowTotal, col, $"SUM({getRangeName(RowDetail, col, rowTotal - 1, col)})");
+			}
+		}
+
+		/// <summary>
+		/// 明細の行の、下の罫線と、氏名の横位置を設定します。
+		/// </summary>
+		/// <remarks>
+		/// 下の罫線は、5 人ごと（5 人目・10 人目…）と、最後の行（合計行のすぐ上）が二重線。ほかは細線。
+		/// 預かり資料の二重線は、データの内容と関係のない目印（Excel の 5・10・15…行目の下）なので、先頭から 5 人ずつで区切る。
+		/// 氏名は、中央揃え（均等割り付けだと、姓と名の間の空白も 1 文字として割り付けられ、セルの幅いっぱいに広がる）。
+		/// </remarks>
+		/// <param name="sheet">シートオブジェクト</param>
+		/// <param name="count">明細の行数</param>
+		void setDetailStyle(XLSheet sheet, int count)
+		{
+			for (int i = 0; i < count; i++)
+			{
+				int row = RowDetail + i;
+				bool isDouble = ((i + 1) % DoubleLineInterval == 0) || (i == count - 1);
+
+				for (int col = ColName; col <= ColBiko; col++)
+				{
+					XLCell cell = sheet[row, col];
+
+					//¶ 2026/12/23 CC 複製した行のセルは、同じ書式を指していることがあるので、セルごとに書式を複製してから変える
+					XLStyle style = (cell.Style != null) ? cell.Style.Clone() : new XLStyle(book);
+					style.BorderBottom = (isDouble == true) ? XLLineStyleEnum.Double : XLLineStyleEnum.Thin;
+
+					if (col == ColName)
+					{
+						style.AlignHorz = XLAlignHorzEnum.Center;
+					}
+
+					cell.Style = style;
+				}
 			}
 		}
 	}
