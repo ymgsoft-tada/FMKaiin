@@ -18,15 +18,15 @@ namespace App
 		/// <summary>
 		/// メジャーバージョン
 		/// </summary>
-		public const string AppMajor = "0";
+		public const string AppMajor = "1";
 		/// <summary>
 		/// マイナーバージョン
 		/// </summary>
-		public const string AppMinor = ".9";
+		public const string AppMinor = ".0";
 		/// <summary>
 		/// リビジョン
 		/// </summary>
-		public const string AppRevision = ".8";
+		public const string AppRevision = ".0";
 		/// <summary>
 		/// アプリケーションバージョン
 		/// </summary>

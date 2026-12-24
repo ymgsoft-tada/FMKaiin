@@ -796,12 +796,6 @@
         "Entry"
         {
         "MsmKey" = "8:_A8A02FABAD29EB0767ADBB48CBEB2448"
-        "OwnerKey" = "8:_FB35C25B4536B8929188D485541BEC6F"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_A8A02FABAD29EB0767ADBB48CBEB2448"
         "OwnerKey" = "8:_A5F308B27C324C21A79638CA848AB56A"
         "MsmSig" = "8:_UNDEFINED"
         }
@@ -988,12 +982,6 @@
         "Entry"
         {
         "MsmKey" = "8:_CA5380F8972710D3B6129D31104ABAAA"
-        "OwnerKey" = "8:_FB35C25B4536B8929188D485541BEC6F"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_CA5380F8972710D3B6129D31104ABAAA"
         "OwnerKey" = "8:_A5F308B27C324C21A79638CA848AB56A"
         "MsmSig" = "8:_UNDEFINED"
         }
@@ -1007,12 +995,6 @@
         {
         "MsmKey" = "8:_CB9A2368F163AAD4B4968726EA26B267"
         "OwnerKey" = "8:_UNDEFINED"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_CB9A2368F163AAD4B4968726EA26B267"
-        "OwnerKey" = "8:_FB35C25B4536B8929188D485541BEC6F"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -1101,12 +1083,6 @@
         }
         "Entry"
         {
-        "MsmKey" = "8:_D9C8A027BEBCF90C6B27C39B12CE5EDC"
-        "OwnerKey" = "8:_UNDEFINED"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
         "MsmKey" = "8:_DB4E13BC499D488390BF224B1E29D9D0"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
@@ -1167,12 +1143,6 @@
         }
         "Entry"
         {
-        "MsmKey" = "8:_E79DDFC1D0D52712FCEF8A0E18440E2B"
-        "OwnerKey" = "8:_UNDEFINED"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
         "MsmKey" = "8:_EE52FA8284FC470A8D7347278BA5C5BB"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
@@ -1211,12 +1181,6 @@
         {
         "MsmKey" = "8:_F287E90A7BB9BBA5895A62409CB9A0AA"
         "OwnerKey" = "8:_477D176DFCE0FF524621F279D813BB51"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_FB35C25B4536B8929188D485541BEC6F"
-        "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -1343,24 +1307,6 @@
         {
         "MsmKey" = "8:_UNDEFINED"
         "OwnerKey" = "8:_324EBD1720E1D2D291EACA3D910928A6"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_UNDEFINED"
-        "OwnerKey" = "8:_E79DDFC1D0D52712FCEF8A0E18440E2B"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_UNDEFINED"
-        "OwnerKey" = "8:_FB35C25B4536B8929188D485541BEC6F"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_UNDEFINED"
-        "OwnerKey" = "8:_D9C8A027BEBCF90C6B27C39B12CE5EDC"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -3056,7 +3002,7 @@
             "SharedLegacy" = "11:FALSE"
             "PackageAs" = "3:1"
             "Register" = "3:1"
-            "Exclude" = "11:TRUE"
+            "Exclude" = "11:FALSE"
             "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
@@ -3251,7 +3197,7 @@
             "SharedLegacy" = "11:FALSE"
             "PackageAs" = "3:1"
             "Register" = "3:1"
-            "Exclude" = "11:TRUE"
+            "Exclude" = "11:FALSE"
             "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
@@ -3353,7 +3299,7 @@
             "SharedLegacy" = "11:FALSE"
             "PackageAs" = "3:1"
             "Register" = "3:1"
-            "Exclude" = "11:TRUE"
+            "Exclude" = "11:FALSE"
             "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
@@ -3541,37 +3487,6 @@
             "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
-            "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_D9C8A027BEBCF90C6B27C39B12CE5EDC"
-            {
-            "AssemblyRegister" = "3:1"
-            "AssemblyIsInGAC" = "11:FALSE"
-            "AssemblyAsmDisplayName" = "8:System.Buffers, Version=4.0.5.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL"
-                "ScatterAssemblies"
-                {
-                    "_D9C8A027BEBCF90C6B27C39B12CE5EDC"
-                    {
-                    "Name" = "8:System.Buffers.dll"
-                    "Attributes" = "3:512"
-                    }
-                }
-            "SourcePath" = "8:System.Buffers.dll"
-            "TargetName" = "8:"
-            "Tag" = "8:"
-            "Folder" = "8:_948A6DE1F26D485AAB9E20B206AA69BA"
-            "Condition" = "8:"
-            "Transitive" = "11:FALSE"
-            "Vital" = "11:TRUE"
-            "ReadOnly" = "11:FALSE"
-            "Hidden" = "11:FALSE"
-            "System" = "11:FALSE"
-            "Permanent" = "11:FALSE"
-            "SharedLegacy" = "11:FALSE"
-            "PackageAs" = "3:1"
-            "Register" = "3:1"
-            "Exclude" = "11:FALSE"
-            "IsDependency" = "11:TRUE"
-            "IsolateTo" = "8:"
-            }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_DB4E13BC499D488390BF224B1E29D9D0"
             {
             "SourcePath" = "8:..\\FMKaiin\\Resources\\icon.ico"
@@ -3705,37 +3620,6 @@
             "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
-            "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_E79DDFC1D0D52712FCEF8A0E18440E2B"
-            {
-            "AssemblyRegister" = "3:1"
-            "AssemblyIsInGAC" = "11:FALSE"
-            "AssemblyAsmDisplayName" = "8:System.Runtime.CompilerServices.Unsafe, Version=6.0.3.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL"
-                "ScatterAssemblies"
-                {
-                    "_E79DDFC1D0D52712FCEF8A0E18440E2B"
-                    {
-                    "Name" = "8:System.Runtime.CompilerServices.Unsafe.dll"
-                    "Attributes" = "3:512"
-                    }
-                }
-            "SourcePath" = "8:System.Runtime.CompilerServices.Unsafe.dll"
-            "TargetName" = "8:"
-            "Tag" = "8:"
-            "Folder" = "8:_948A6DE1F26D485AAB9E20B206AA69BA"
-            "Condition" = "8:"
-            "Transitive" = "11:FALSE"
-            "Vital" = "11:TRUE"
-            "ReadOnly" = "11:FALSE"
-            "Hidden" = "11:FALSE"
-            "System" = "11:FALSE"
-            "Permanent" = "11:FALSE"
-            "SharedLegacy" = "11:FALSE"
-            "PackageAs" = "3:1"
-            "Register" = "3:1"
-            "Exclude" = "11:FALSE"
-            "IsDependency" = "11:TRUE"
-            "IsolateTo" = "8:"
-            }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_EE52FA8284FC470A8D7347278BA5C5BB"
             {
             "SourcePath" = "8:..\\FMKaiin\\bin\\Debug\\system\\report\\AtenaLabel20A.flxr"
@@ -3801,37 +3685,6 @@
                     }
                 }
             "SourcePath" = "8:BouncyCastle.Cryptography.dll"
-            "TargetName" = "8:"
-            "Tag" = "8:"
-            "Folder" = "8:_948A6DE1F26D485AAB9E20B206AA69BA"
-            "Condition" = "8:"
-            "Transitive" = "11:FALSE"
-            "Vital" = "11:TRUE"
-            "ReadOnly" = "11:FALSE"
-            "Hidden" = "11:FALSE"
-            "System" = "11:FALSE"
-            "Permanent" = "11:FALSE"
-            "SharedLegacy" = "11:FALSE"
-            "PackageAs" = "3:1"
-            "Register" = "3:1"
-            "Exclude" = "11:FALSE"
-            "IsDependency" = "11:TRUE"
-            "IsolateTo" = "8:"
-            }
-            "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_FB35C25B4536B8929188D485541BEC6F"
-            {
-            "AssemblyRegister" = "3:1"
-            "AssemblyIsInGAC" = "11:FALSE"
-            "AssemblyAsmDisplayName" = "8:System.Memory, Version=4.0.5.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL"
-                "ScatterAssemblies"
-                {
-                    "_FB35C25B4536B8929188D485541BEC6F"
-                    {
-                    "Name" = "8:System.Memory.dll"
-                    "Attributes" = "3:512"
-                    }
-                }
-            "SourcePath" = "8:System.Memory.dll"
             "TargetName" = "8:"
             "Tag" = "8:"
             "Folder" = "8:_948A6DE1F26D485AAB9E20B206AA69BA"
@@ -3991,15 +3844,15 @@
         {
         "Name" = "8:Microsoft Visual Studio"
         "ProductName" = "8:会員管理システム"
-        "ProductCode" = "8:{E8E4307B-18DA-446E-AFF5-F09EB8FE08E4}"
-        "PackageCode" = "8:{4A88BDCE-844E-4910-A13A-57B69041E54B}"
+        "ProductCode" = "8:{63BE2782-705E-41F6-A4A0-D4B6B1AB0D1D}"
+        "PackageCode" = "8:{55F3FC12-CBEE-40A2-9E36-12ED18B24056}"
         "UpgradeCode" = "8:{8A1C6F88-C2FB-4B98-92EB-8CB45B434E02}"
         "AspNetVersion" = "8:2.0.50727.0"
         "RestartWWWService" = "11:FALSE"
         "RemovePreviousVersions" = "11:TRUE"
         "DetectNewerInstalledVersion" = "11:TRUE"
         "InstallAllUsers" = "11:TRUE"
-        "ProductVersion" = "8:0.9.8"
+        "ProductVersion" = "8:1.0.0"
         "Manufacturer" = "8:YMG soft"
         "ARPHELPTELEPHONE" = "8:"
         "ARPHELPLINK" = "8:"
@@ -4150,6 +4003,20 @@
             "Transitive" = "11:FALSE"
             "Target" = "8:_6CE61E1D35D94C72B9A2AD63E0738366"
             "Folder" = "8:_4E53277139954A7AB898FBC122132B26"
+            "WorkingFolder" = "8:_10BD1700BCF04419A3DCB643490DAB34"
+            "Icon" = "8:_C2190DC139DC48CE979927AEAF3809A2"
+            "Feature" = "8:"
+            }
+            "{970C0BB2-C7D0-45D7-ABFA-7EC378858BC0}:_1F99306893E4474DB9754014B9C3DE70"
+            {
+            "Name" = "8:会員管理システム 操作マニュアル"
+            "Arguments" = "8:"
+            "Description" = "8:"
+            "ShowCmd" = "3:1"
+            "IconIndex" = "3:0"
+            "Transitive" = "11:FALSE"
+            "Target" = "8:_6CE61E1D35D94C72B9A2AD63E0738366"
+            "Folder" = "8:_4F335CE62D5A4EF49949759B6BDC724A"
             "WorkingFolder" = "8:_10BD1700BCF04419A3DCB643490DAB34"
             "Icon" = "8:_C2190DC139DC48CE979927AEAF3809A2"
             "Feature" = "8:"
