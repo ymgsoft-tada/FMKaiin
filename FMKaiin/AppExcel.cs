@@ -48,6 +48,32 @@ namespace App
 		public string FilePath { get; private set; }
 
 		/// <summary>
+		/// 出力したファイルを、拡張子に関連付けられたアプリ（Excel）で開きます。
+		/// </summary>
+		/// <param name="path">ファイルパス</param>
+		/// <returns>開けなかった場合はfalse</returns>
+		public static bool OpenFile(string path)
+		{
+			try
+			{
+				if (Cast.String(path) == "" || File.Exists(path) == false)
+				{
+					return false;
+				}
+
+				System.Diagnostics.Process.Start(path);
+
+				return true;
+			}
+			catch (Exception ex)
+			{
+				//¶ 2026/12/25 CC Excelが入っていない、拡張子に関連付けがない場合など。出力は済んでいるので、呼び出し側で完了メッセージを出す
+				ErrLog.WriteException(ex);
+				return false;
+			}
+		}
+
+		/// <summary>
 		/// テンプレートファイル名（Excelフォルダ内のファイル名）
 		/// </summary>
 		protected abstract string TemplateFile { get; }

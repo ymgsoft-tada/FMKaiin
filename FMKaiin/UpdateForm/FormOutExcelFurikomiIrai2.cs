@@ -89,7 +89,11 @@ namespace App
             switch (xls.Execute())
             {
                 case AppExcel.eResult.Success:
-                    AppMsgBox.Show(this, AppMsgBoxIndex.CreateExcelFile);
+                    //¶ 2026/12/25 CC 出力したファイルを開く。完了メッセージは、開けなかったときだけ出す
+                    if (AppExcel.OpenFile(xls.FilePath) == false)
+                    {
+                        AppMsgBox.Show(this, AppMsgBoxIndex.CreateExcelFile);
+                    }
                     break;
                 case AppExcel.eResult.Cancel:
                     break;
