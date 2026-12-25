@@ -214,7 +214,7 @@ namespace App
 							string taikai_ym = AppSDate.GetYearMonthSeirekiSlash(kin.XRow.Kaiin_DateTaikai);
 							monthTaikai = Cast.Int(taikai_ym.Substring(taikai_ym.Length - 2));
 						}
-						else if (selectYm > taikaiYm) // #6270
+						else if (kin.XRow.Kaiin_TypeZaiseki == eTypeZaiseki.Taikai && kin.XRow.Kaiin_DateTaikai_Null != null && selectYm > taikaiYm) // #6270 //¶ 2026/12/25 CC 退会年月日が空の会員は対象外にする（空だと taikaiYm が 101 になり、全員が退会後の扱いで金額が 0 になっていた）
 						{
 							monthTaikai = 0; // 退会年月以降の対象年月の場合、1～12より小さい値をセット
 						}
