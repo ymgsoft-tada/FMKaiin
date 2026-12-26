@@ -30,7 +30,6 @@ namespace App
             grid.MarqueeStyle = SDataGridMarquee.RowAndCell;
             grid.CurrentCellFrameColor = CurrentCellFrameColor;
             grid.CurrentCellBackColor = CurrentCellBackColor;
-            sgrid.FillCurrentCellOnlyIfInputAllowed = true;
         }
     }
 }

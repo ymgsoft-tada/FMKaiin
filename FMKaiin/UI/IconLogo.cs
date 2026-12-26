@@ -14,6 +14,15 @@ namespace App.Controls
     /// </remarks>
     public class IconLogo : IconBoxBase
     {
+        /// <summary>
+        /// 色相の設定を当てない形で作る。
+        /// </summary>
+        public IconLogo()
+        {
+            //¶ 2026/12/26 CC ロゴは団体の決まった色で描くので、製品の色相の設定（SColor.Hue）を当てない
+            FollowsColorHue = false;
+        }
+
         protected override void DrawIcon(Graphics g, RectangleF bounds)
         {
             // 線画ではなく塗りつぶしで描く。形は元の画像の輪郭を写し取ったもの
