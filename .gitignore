@@ -12,3 +12,6 @@ AppSetup/Release/
 
 # 動作検証の M-07 で使う 5 万行の CSV（37 MB）。Test/data/mamis/make_csv.py で作る
 Test/data/mamis/m07-huge.csv
+
+# 帳票を移す前の比べの土台として出した C1 の版の PDF。git に入れない
+Test/baseline/
