@@ -128,7 +128,7 @@ namespace App
             this.iTaishoYear.DateFormat = ComponentSUI.SDateFormat.Year;
             this.iTaishoYear.Location = new System.Drawing.Point(150, 24);
             this.iTaishoYear.Name = "iTaishoYear";
-            this.iTaishoYear.PlaceholderText = "入力必須";
+            //¶ 2026/12/27 CC Q794 空のときは SDateBox の入力の例を出す。必須はラベルの Required の印で示すため、PlaceholderText="入力必須" は入れない
             this.iTaishoYear.Size = new System.Drawing.Size(116, 24);
             this.iTaishoYear.TabIndex = 0;
             // 

@@ -463,7 +463,7 @@ namespace App
 			this.iNyukaiDate.ContentAlignment = System.Drawing.ContentAlignment.MiddleCenter;
 			this.iNyukaiDate.Location = new System.Drawing.Point(158, 16);
 			this.iNyukaiDate.Name = "iNyukaiDate";
-			this.iNyukaiDate.PlaceholderText = "入力必須";
+			//¶ 2026/12/27 CC Q794 空のときは SDateBox の入力の例を出す。必須はラベルの Required の印で示すため、PlaceholderText="入力必須" は入れない
 			this.iNyukaiDate.Size = new System.Drawing.Size(186, 24);
 			this.iNyukaiDate.TabIndex = 0;
 			this.iNyukaiDate.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
@@ -2629,7 +2629,7 @@ namespace App
 			this.iTorokuDate.ContentAlignment = System.Drawing.ContentAlignment.MiddleCenter;
 			this.iTorokuDate.Location = new System.Drawing.Point(1140, 800);
 			this.iTorokuDate.Name = "iTorokuDate";
-			this.iTorokuDate.PlaceholderText = "入力必須";
+			//¶ 2026/12/27 CC Q794 空のときは SDateBox の入力の例を出す。必須はラベルの Required の印で示すため、PlaceholderText="入力必須" は入れない
 			this.iTorokuDate.Size = new System.Drawing.Size(186, 24);
 			this.iTorokuDate.TabIndex = 40;
 			this.iTorokuDate.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
