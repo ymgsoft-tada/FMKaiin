@@ -19,7 +19,7 @@ KAIHIS = [
 ]
 
 for key, lay in gcommon_abc.LAYOUTS.items():
-    book = gcommon_abc.load(ck, os.path.join(work, "out", key + ".xls"), key)
+    book = gcommon_abc.load(ck, os.path.join(work, "out", key + ".xlsx"), key)
     if book is None:
         continue
     sh = book.sheets[0]

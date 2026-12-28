@@ -88,19 +88,19 @@ namespace App
 
             switch (xls.Execute())
             {
-                case AppExcel.eResult.Success:
+                case AppExcel2.eResult.Success:
                     //¶ 2026/12/25 CC 出力したファイルを開く。完了メッセージは、開けなかったときだけ出す
-                    if (AppExcel.OpenFile(xls.FilePath) == false)
+                    if (AppExcel2.OpenFile(xls.FilePath) == false)
                     {
                         AppMsgBox.Show(this, AppMsgBoxIndex.CreateExcelFile);
                     }
                     break;
-                case AppExcel.eResult.Cancel:
+                case AppExcel2.eResult.Cancel:
                     break;
-                case AppExcel.eResult.NotExistTemplate:
+                case AppExcel2.eResult.NotExistTemplate:
                     AppMsgBox.Show(this, AppMsgBoxIndex.NotExistFile);
                     break;
-                case AppExcel.eResult.NotFoundData:
+                case AppExcel2.eResult.NotFoundData:
                     AppMsgBox.Show(this, AppMsgBoxIndex.NotFoundDataExport);
                     break;
                 default:

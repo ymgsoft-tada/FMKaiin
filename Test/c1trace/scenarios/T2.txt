@@ -1,0 +1,22 @@
+# T2 ページ番号の修正の確認: 会費種別一覧表で、最初のまとまり（会費区分 1）を、ちょうど 3 ページ分（42 行）にする
+#db dummy
+#timeout 600
+sql UPDATE t_kaihi SET Kaihi_KaihiType = 2 WHERE Kaihi_KaihiType = 1 AND CD_Kaihi < 14000
+login 0 adm
+wait FormMain2
+click navKaiin
+click btnRepKaihiList
+wait FormOutKaihiList2
+set iFlgBankList checked:false
+key F9
+wait FormReportPreview2
+show-value repInfo.Reportname
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\t2.pdf
+wait-long FormReportPreview2 600
+expect-file out\t2.pdf exists
+close
+wait FormOutKaihiList2
+key F12
+wait FormMain2

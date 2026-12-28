@@ -1,4 +1,4 @@
-# G-02b の出力（市民病院会費請求。xls、県医と市医）を確かめる。期待値の根拠は G-02b.txt の先頭。
+# G-02b の出力（市民病院会費請求。xlsx、県医と市医）を確かめる。期待値の根拠は G-02b.txt の先頭。
 # 使い方: python G-02b.check.py <作業フォルダー>
 import os
 import sys
@@ -24,7 +24,7 @@ CASES = {
 }
 
 for key, (sheet_name, label, rows) in CASES.items():
-    book = gcommon_abc.load(ck, os.path.join(work, "out", key + ".xls"), label)
+    book = gcommon_abc.load(ck, os.path.join(work, "out", key + ".xlsx"), label)
     if book is None:
         continue
 

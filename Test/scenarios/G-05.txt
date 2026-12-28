@@ -3,7 +3,7 @@
 # 会員 1（10001 見本　太郎）に、日本臨床内科医会（ID_Kaihi 1114、70400、会費属性 35 = NaikaRinsho、会費種別 2 = 医会等）を足して、書類タイプ 5 種類を出力する。
 # ファイルの中身は G-05.check.py が確かめる。
 #
-# コミット 6df383b: AppExcelKaihiShinsei.IkaiZokuseis の「62 日本臨床内科医会費」の行を空にした（藤沢市医師会では徴収しないという先方回答）。
+# コミット 6df383b: AppExcelKaihiShinsei.IkaiZokuseis（いまは UpdateExcel/AppExcelKaihiShinsei2.cs の同じ配列）の「62 日本臨床内科医会費」の行を空にした（藤沢市医師会では徴収しないという先方回答）。
 #   行はテンプレートに残す。ほかの行の○は変わらない。
 # 期待値の根拠
 #   会員 1 の会費は、日医A①（12000）、県医A①A（21000）、市医A（31001）、内科医会（40400）、日本臨床内科医会（70400）
@@ -28,46 +28,46 @@ expect-value iKaiinFrom.SelectedValue 1
 
 # nyukai
 key F11
-filedialog out\nyukai.xls
+filedialog out\nyukai.xlsx
 msgbox OK Excelの出力が完了しました
 wait FormOutExcelKaihiShinsei2
-expect-file out\nyukai.xls exists
+expect-file out\nyukai.xlsx exists
 
 # kenshui
 set rdoNyukaiKenshui checked:true
 expect-value rdoNyukaiKenshui.Checked true
 key F11
-filedialog out\kenshui.xls
+filedialog out\kenshui.xlsx
 msgbox OK Excelの出力が完了しました
 wait FormOutExcelKaihiShinsei2
-expect-file out\kenshui.xls exists
+expect-file out\kenshui.xlsx exists
 
 # henko
 set rdoHenko checked:true
 expect-value rdoHenko.Checked true
 key F11
-filedialog out\henko.xls
+filedialog out\henko.xlsx
 msgbox OK Excelの出力が完了しました
 wait FormOutExcelKaihiShinsei2
-expect-file out\henko.xls exists
+expect-file out\henko.xlsx exists
 
 # korei
 set rdoHenkoKorei checked:true
 expect-value rdoHenkoKorei.Checked true
 key F11
-filedialog out\korei.xls
+filedialog out\korei.xlsx
 msgbox OK Excelの出力が完了しました
 wait FormOutExcelKaihiShinsei2
-expect-file out\korei.xls exists
+expect-file out\korei.xlsx exists
 
 # henko4joc
 set rdoHenko4joC checked:true
 expect-value rdoHenko4joC.Checked true
 key F11
-filedialog out\henko4joc.xls
+filedialog out\henko4joc.xlsx
 msgbox OK Excelの出力が完了しました
 wait FormOutExcelKaihiShinsei2
-expect-file out\henko4joc.xls exists
+expect-file out\henko4joc.xlsx exists
 
 key F12
 wait FormMain2

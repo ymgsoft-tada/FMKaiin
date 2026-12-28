@@ -9,7 +9,7 @@ namespace App
     /// </summary>
     /// <remarks>
     /// Gc 系・Yc 系のコントロール・コードは使っていない。対象年月は <see cref="SDateBox"/>、会員は <see cref="STableComboBox"/>、在籍区分と月別会費内訳は <see cref="SComboBox"/> を使う。
-    /// 帳票は、元の画面と同じもの（<see cref="ReportFlexKaihiUchiwakeMonth"/>）を使う。
+    /// 帳票は、新しい帳票エンジンの版（<see cref="ReportKaihiUchiwakeMonth"/>。元の画面が使う C1 の版は <see cref="ReportFlexKaihiUchiwakeMonth"/>）を使う。
     /// </remarks>
     public partial class FormOutKaihiUchiwakeMonth2 : FormFrame2
     {
@@ -101,7 +101,7 @@ namespace App
         {
             if (validateRow() == true)
             {
-                ReportFlexKaihiUchiwakeMonth rep = new ReportFlexKaihiUchiwakeMonth();
+                ReportKaihiUchiwakeMonth rep = new ReportKaihiUchiwakeMonth();
                 rep.SelectedDateYM = iTaishoYM.Value.Value;
                 rep.OpSign = opSign.Kind; //¶ 2026/12/22 CC OP前・OP後サイン
                 rep.CreateView(

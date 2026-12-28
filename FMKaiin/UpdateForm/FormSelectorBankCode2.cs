@@ -128,6 +128,7 @@ namespace App
             execClose();
         }
 
+        /// <summary>ファンクション キーに、クリア・決定・キャンセルの処理を割り当てる。</summary>
         protected override void SetFunction()
         {
             funcKeys = new FunctionKeyBinder(funckey, FuncSelectorBankCode.Functions);

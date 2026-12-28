@@ -9,7 +9,7 @@ namespace App
     /// </summary>
     /// <remarks>
     /// Gc 系・Yc 系のコントロール・コードは使っていない。対象年月は <see cref="SDateBox"/>、会員は <see cref="STableComboBox"/>、支払方法は <see cref="SComboBox"/> を使う。
-    /// 帳票は、元の画面と同じもの（<see cref="ReportFlexHikiotoshiKakunin"/>）を使う。
+    /// 帳票は、新しい帳票エンジンの版（<see cref="ReportHikiotoshiKakunin"/>。元の画面が使う C1 の版は <see cref="ReportFlexHikiotoshiKakunin"/>）を使う。
     /// </remarks>
     public partial class FormOutHikiotoshiKakunin2 : FormFrame2
     {
@@ -120,7 +120,7 @@ namespace App
         {
             if (validateRow() == true)
             {
-                ReportFlexHikiotoshiKakunin rep = new ReportFlexHikiotoshiKakunin();
+                ReportHikiotoshiKakunin rep = new ReportHikiotoshiKakunin();
                 rep.SelectedDateYM = iTaishoYM.Value.Value;
                 //¶ 2026/12/23 CC 複数月のときだけ、終了の月を渡す（単月のときは、終了の欄に値が残っていても渡さない）
                 if (rdoFukusu.Checked == true)

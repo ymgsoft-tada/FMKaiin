@@ -29,6 +29,7 @@ namespace App
         /// </summary>
         private RowSnapshot shownrow = null;
 
+        /// <summary>画面を作る。</summary>
         public FormMasterBasic2()
         {
             InitializeComponent();

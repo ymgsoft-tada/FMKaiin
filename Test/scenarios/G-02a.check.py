@@ -1,4 +1,4 @@
-# G-02a の出力（各種医会等申請書。xls、5 種類）を確かめる。期待値の根拠は G-02a.txt の先頭。
+# G-02a の出力（各種医会等申請書。xlsx、5 種類）を確かめる。期待値の根拠は G-02a.txt の先頭。
 # 使い方: python G-02a.check.py <作業フォルダー>
 import os
 import sys
@@ -23,7 +23,7 @@ KAIHIS = [
 
 for key, lay in gcommon_abc.LAYOUTS.items():
     label = key
-    book = gcommon_abc.load(ck, os.path.join(work, "out", key + ".xls"), label)
+    book = gcommon_abc.load(ck, os.path.join(work, "out", key + ".xlsx"), label)
     if book is None:
         continue
 

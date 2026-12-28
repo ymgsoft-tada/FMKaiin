@@ -1,10 +1,8 @@
 ﻿using System;
 using System.Windows.Forms;
-using C1.Win.FlexReport;
-using C1.Win.FlexViewer;
 using ComponentForm;
 using ComponentIO;
-using ComponentRegistry;
+using ComponentPrint;
 using ComponentSUI;
 
 namespace App
@@ -13,9 +11,9 @@ namespace App
     /// 印刷プレビュー。<see cref="FormReportPreview"/> と同じ内容で、上のツール バーだけを、S 系の画面の見た目に作り替えたもの。
     /// </summary>
     /// <remarks>
-    /// 帳票を表示する部分（C1 のビューア）は、元の画面と同じものを使っている。
+    /// 帳票を表示する部分は、自前の帳票エンジンの表示部品（<see cref="RepPreviewControl"/>）で、1 ページずつ表示する。
     /// ツール バーは、標準の ToolStrip をやめて、半透明のパネルの上に、アイコン付きのボタン（<see cref="ToolbarButton"/>）と、
-    /// S 系の入力欄・コンボ ボックスを並べた。帳票のクラス（ReportFlex○○）が、<see cref="SetReport"/> で帳票を渡してから開く。
+    /// S 系の入力欄・コンボ ボックスを並べた。帳票のクラス（Report○○）が、<see cref="SetReport"/> で帳票を渡してから開く。
     /// 元の画面と違う点:
     /// 倍率の欄は、数字だけを表示する（「%」は、欄の右の文字）。倍率の選択肢は、ボタンから開くメニューではなく、コンボ ボックスにした。
     /// 倍率・ページの欄は、Enter のほか、フォーカスが外れたときにも反映する（倍率は、内容を変えたときだけ）。
@@ -36,23 +34,11 @@ namespace App
         /// <summary>
         /// レポート
         /// </summary>
-        ReportFlex.ReportInfo repInfo;
+        RepReportInfo repInfo;
         /// <summary>
         /// カレントページ
         /// </summary>
         int currentPage;
-        /// <summary>
-        /// 余白設定に使用されるレジストリヘッダ
-        /// </summary>
-        string marginName;
-        /// <summary>
-        /// 横のマージン
-        /// </summary>
-        int marginLeft;
-        /// <summary>
-        /// 縦のマージン
-        /// </summary>
-        int marginTop;
         /// <summary>
         /// 倍率の欄に、最後に表示した文字列。欄の内容がこれと違うときだけ、倍率として反映する
         /// （「ページ全体」で表示している間に、欄を通り過ぎただけで、倍率の指定に変わってしまわないようにするため）。
@@ -72,7 +58,6 @@ namespace App
             FontFallback.ReplaceMissingFamilies(this, FallbackFontFamily);
 
             currentPage = 1;
-            marginName = "blank";
             KeyPreview = true;
 
             //¶ 2026/12/14 CC 画面の大きさに合わせる設定と最大化は、ロードのとき（OnLoad）に移した
@@ -95,11 +80,12 @@ namespace App
         {
             base.OnLoad(e);
 
-            //¶ 2026/12/15 CC 開く側が画面の幅を変えている（frm.Width = 1220）ので、基準を取る前に、幅を画面に合わせる。
-            //¶ 2026/12/15 CC 合わせないと、広げた分が右の余白として基準に入り、画面の大きさを変えても余白が残る。右の余白は、左の余白と同じにする
-            int sideMargin = ppc.Left;
-            secTool.Width = this.ClientSize.Width - secTool.Left - sideMargin;
-            ppc.Width = this.ClientSize.Width - ppc.Left - sideMargin;
+            //¶ 2026/12/15 CC 開く側（帳票クラス）が、開く前に画面の幅を変えている（frm.Width = 1220）。コントロールは元の大きさのままなので、
+            // 先に、いまの画面の大きさに合わせておく。合わせないと、FormLayout が、広がった分を「右の空き」として覚えてしまい、
+            // 最大化しても、右に同じ幅の空きが残る。右と下の空きは、Designer の配置と同じく、左の空きと同じにする
+            int margin = secTool.Left;
+            secTool.Width = ClientSize.Width - margin * 2;
+            ppc.Size = new System.Drawing.Size(ClientSize.Width - margin * 2, ClientSize.Height - ppc.Top - margin);
 
             // 画面の大きさを変えたとき: ツール バーは幅だけ、帳票の表示は幅と高さを、画面に合わせる
             layout = new FormLayout(this);
@@ -117,12 +103,8 @@ namespace App
         /// </summary>
         protected override void FormFrame_Shown(object sender, EventArgs e)
         {
-            // マージンの初期化
-            int hval = Cast.Int(RegCommon.Read(marginName + "_H"), 50);
-            int vval = Cast.Int(RegCommon.Read(marginName + "_V"), 50);
-
-            marginLeft = Math.Max(0, Math.Min(100, hval));
-            marginTop = Math.Max(0, Math.Min(100, vval));
+            //¶ 2026/12/16 CC 保存してある余白設定は、ここでは読まない。下の LoadReport の中で、帳票エンジンが当てる
+            //¶ （ComponentPrint.RepReportInfo.MarginProvider に設定した AppReportMargin.Load。Program.Main）
 
             // 倍率の一覧
             iZoomList.BeginUpdate();
@@ -167,7 +149,7 @@ namespace App
         void FormReportPreview_SizeChanged(object sender, EventArgs e)
         {
             // ページ全体の場合にフォームサイズに合わせて倍率表示を変更
-            if (ppc.ZoomMode == FlexViewerZoomMode.WholePage)
+            if (ppc.ZoomMode == RepZoomMode.WholePage)
             {
                 updateZoom(0);
             }
@@ -177,7 +159,7 @@ namespace App
         /// レポートをセットする
         /// </summary>
         /// <param name="_repinfo">レポート情報クラス</param>
-        public void SetReport(ReportFlex.ReportInfo _repinfo)
+        public void SetReport(RepReportInfo _repinfo)
         {
             repInfo = _repinfo;
         }
@@ -187,7 +169,7 @@ namespace App
         /// </summary>
         /// <param name="reportName">レポート名</param>
         /// <returns>レポート情報</returns>
-        public ReportFlex.ReportInfo GetReport(string reportName)
+        public RepReportInfo GetReport(string reportName)
         {
             return repInfo;
         }
@@ -363,18 +345,29 @@ namespace App
         void btnSetting_Click(object sender, EventArgs e)
         {
             //■ 余白設定画面の表示
-            FormOutBlankSetting2 form = new FormOutBlankSetting2("blank", marginLeft, marginTop);
+            //¶ 2026/12/16 CC 最初の表示は、開いている帳票が、いま実際に動いている量にする
+            //¶ （値は帳票ごとに覚えている。以前のレジストリの値で動いている間は、動く量が帳票の余白で決まる。AppReportMargin）
+            FormOutBlankSetting2 form = new FormOutBlankSetting2(
+                "blank",
+                FormOutBlankSetting2.ToScrollValue(repInfo.OffsetXMm),
+                FormOutBlankSetting2.ToScrollValue(repInfo.OffsetYMm));
             form.ShowDialog();
 
             if (form.Cancel == false)
             {
-                RegCommon.Write(marginName + "_H", form.MarginH);
-                RegCommon.Write(marginName + "_V", form.MarginV);
-                marginLeft = form.MarginH;
-                marginTop = form.MarginV;
+                //¶ 2026/12/16 CC 画面に出ているミリの値を、この帳票の値として保存して、その量だけ、ページ全体を動かす。ほかの帳票の値は変えない
+                double xMm = FormOutBlankSetting2.ToMillimeters(form.MarginH);
+                double yMm = FormOutBlankSetting2.ToMillimeters(form.MarginV);
+                bool saved = AppReportMargin.Save(repInfo, xMm, yMm);
 
-                repInfo.SetMargin(marginLeft, marginTop);
+                repInfo.SetOffset(xMm, yMm);
                 refreshPane();
+
+                if (saved == false)
+                {
+                    //¶ 2026/12/16 CC 保存できなかったことを伝える。黙っていると、次に開いたときに元へ戻った理由が分からない（理由はエラーログにある）
+                    SMsgBox.Show(this, "余白設定を保存できませんでした。\nいま開いているプレビューと印刷には反映されますが、次に開いたときは元に戻ります。", this.Text, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                }
             }
 
             form.Dispose();
@@ -396,7 +389,97 @@ namespace App
         void btnSave_Click(object sender, EventArgs e)
         {
             // PDF作成
-            repInfo.SavePDF();
+            savePdf();
+        }
+
+        /// <summary>
+        /// [作成者 CC]
+        /// PDF の保存先を聞くときに、最初に入れておくファイル名（拡張子なし）。「帳票の名前_今日の日付（年月日の 8 桁）」。
+        /// 帳票の名前は、印刷ジョブの名前（DocumentName）。それが空の帳票は、定義ファイルの中の帳票の名前（Reportname）を使う。
+        /// </summary>
+        string defaultPdfName()
+        {
+            string name = repInfo.DocumentName;
+            if (string.IsNullOrEmpty(name) == true)
+            {
+                name = repInfo.Reportname;
+            }
+            // ファイル名に使えない文字は、下線に替える
+            foreach (char c in System.IO.Path.GetInvalidFileNameChars())
+            {
+                name = name.Replace(c, '_');
+            }
+            // 日付は、Windows の暦の設定（和暦など）に関係なく、西暦の 8 桁にする
+            return name + "_" + DateTime.Today.ToString("yyyyMMdd", System.Globalization.CultureInfo.InvariantCulture);
+        }
+
+        /// <summary>
+        /// [作成者 CC]
+        /// 保存先を聞いて、PDF に保存する。書いている間は、進み具合の画面（FormBg_Progress）を出す。
+        /// 保存できなかったときは、理由を画面に出す。
+        /// </summary>
+        /// <returns>保存したら true。取り消したとき・保存できなかったときは false。</returns>
+        bool savePdf()
+        {
+            string path;
+            using (SaveFileDialog sfd = new SaveFileDialog())
+            {
+                sfd.Filter = "Adobe PDF|*.pdf";
+                sfd.DefaultExt = "pdf";
+                sfd.RestoreDirectory = true;
+                //¶ 2026/12/15 CC 最初のファイル名を、「帳票の名前_今日の日付」にしておく（例: 会員別引落明細表_20261215）
+                sfd.FileName = defaultPdfName();
+                if (sfd.ShowDialog(this) != DialogResult.OK)
+                {
+                    return false;
+                }
+                path = sfd.FileName;
+            }
+
+            //¶ 2026/12/15 CC PDF は、進み具合の画面が持つ別のスレッドで書く（帳票エンジンは、画面を出さない）。
+            //¶ 進み具合（%）は、帳票エンジンのイベントで受け取って、画面のバーに出す。
+            //¶ 書いている途中の例外は、別のスレッドの中で消えてしまうので、ここで受けておき、画面を閉じてから扱う
+            Exception error = null;
+            EventHandler<RepProgressEventArgs> onProgress = null;
+            FormBg_Progress prog = new FormBg_Progress();
+            try
+            {
+                prog.TitleText = "しばらくお待ちください。";
+                prog.LabelText = "PDF を保存しています。";
+                onProgress = (s, ev) => prog.SetProgress(ev.Percent);
+                repInfo.SaveProgress += onProgress;
+                prog.DoWorkEvent += (s, ev) =>
+                {
+                    try
+                    {
+                        repInfo.SavePDF(path);
+                    }
+                    catch (Exception ex)
+                    {
+                        error = ex;
+                    }
+                };
+                prog.ShowDialog(this);
+            }
+            finally
+            {
+                repInfo.SaveProgress -= onProgress;
+                prog.Dispose();
+            }
+
+            RepPrintException failure = error as RepPrintException;
+            if (failure != null)
+            {
+                // 保存先に書けない、など。理由の文は、利用者にそのまま見せられる
+                SMsgBox.Show(this, failure.Message, this.Text, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return false;
+            }
+            if (error != null)
+            {
+                // 想定していない例外は、握りつぶさずに、元の例外のまま投げ直す
+                System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(error).Throw();
+            }
+            return true;
         }
 
         /// <summary>
@@ -449,19 +532,19 @@ namespace App
 
             if (zoom == 100)
             {
-                ppc.ZoomMode = FlexViewerZoomMode.ActualSize;
+                ppc.ZoomMode = RepZoomMode.ActualSize;
                 // 「実際のサイズ」を選んだときは、そのままにする（100% と同じ意味）
                 choice = Cast.Int(iZoomList.SelectedValue, -1) == ZoomChoiceActualSize ? ZoomChoiceActualSize : 100;
             }
             else if (zoom == 0)
             {
-                ppc.ZoomMode = FlexViewerZoomMode.WholePage;
+                ppc.ZoomMode = RepZoomMode.WholePage;
                 choice = ZoomChoiceWholePage;
                 zoom = (int)(ppc.ZoomFactor * 100);
             }
             else
             {
-                ppc.ZoomMode = FlexViewerZoomMode.Custom;
+                ppc.ZoomMode = RepZoomMode.Custom;
                 ppc.ZoomFactor = (float)zoom / 100;
                 if (Array.IndexOf(ZoomChoices, zoom) >= 0)
                 {
@@ -491,12 +574,10 @@ namespace App
 
             secTool.Enabled = false;
 
-            C1FlexReport rep = repInfo.Report;
-
-            // 現在のページを表示
+            // 現在のページを表示（ページの並びは、最初に使うときに、全ページ分をまとめて作る）
             repInfo.SetCurrentPage(currentPage);
 
-            ppc.DocumentSource = rep;
+            ppc.Page = repInfo.Pages[currentPage - 1];
             ppc.Select();
 
             iPage.Text = currentPage.ToString();

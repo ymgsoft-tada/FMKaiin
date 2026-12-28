@@ -10,7 +10,7 @@ namespace App
     /// </summary>
     /// <remarks>
     /// Gc 系・Yc 系のコントロール・コードは使っていない。対象年月は <see cref="SDateBox"/>、会員は <see cref="STableComboBox"/>、金額は <see cref="SNumberBox"/>。
-    /// 帳票は、元の画面と同じもの（<see cref="ReportFlexHikiotoshiKaiinMeisai"/>）を使い、帳票へは元の画面と同じ値を渡す。
+    /// 帳票は、新しい帳票エンジンの版（<see cref="ReportHikiotoshiKaiinMeisai"/>。元の画面が使う C1 の版は <see cref="ReportFlexHikiotoshiKaiinMeisai"/>）を使い、帳票へは元の画面と同じ値を渡す。
     /// </remarks>
     public partial class FormOutHikiotoshiKaiinMeisai2 : FormFrame2
     {
@@ -120,7 +120,7 @@ namespace App
         {
             if (validateRow() == true)
             {
-                ReportFlexHikiotoshiKaiinMeisai rep = new ReportFlexHikiotoshiKaiinMeisai();
+                ReportHikiotoshiKaiinMeisai rep = new ReportHikiotoshiKaiinMeisai();
                 rep.SelectedDateYMFrom = iTaishoYM.Value.Value;
                 //¶ 2026/12/23 CC 単月のときは、終了に開始と同じ月を渡す（終了の欄に値が残っていても使わない）
                 rep.SelectedDateYMTo = iTaishoYM.Value.Value;

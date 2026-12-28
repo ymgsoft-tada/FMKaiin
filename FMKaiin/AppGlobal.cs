@@ -104,8 +104,8 @@ namespace App
 			Banks.Init();
 			BasicBank = Banks.Get(Basic.ID_Bank);
 
-			// 日付西暦和暦表示
-			AppDate.SetDispSeireki(Basic.BAS_DispSeireki);
+			//¶　2026/12/15 fj Obsolateクラスなのでコメント
+//			AppDate.SetDispSeireki(Basic.BAS_DispSeireki);
 			//¶ 2026/12/15 CC S 系の画面用の AppSDate は、設定を別に持つので、同じ値を設定する
 			AppSDate.SetDispSeireki(Basic.BAS_DispSeireki);
 		}

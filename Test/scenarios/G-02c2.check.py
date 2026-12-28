@@ -1,4 +1,4 @@
-# G-02c2 の出力（年間会費徴収明細書。xls、会員 1 と会員 7）を確かめる。期待値の根拠は G-02c2.txt の先頭。
+# G-02c2 の出力（年間会費徴収明細書。xlsx、会員 1 と会員 7）を確かめる。期待値の根拠は G-02c2.txt の先頭。
 # 使い方: python G-02c2.check.py <作業フォルダー>
 import datetime
 import os
@@ -37,7 +37,7 @@ def check_sheet(label, sh, expected, month_totals, total):
 
 # ---- 会員 1 ----
 label = "会員 1"
-book = g.load(ck, os.path.join(work, "out", "meisai-m1.xls"), label)
+book = g.load(ck, os.path.join(work, "out", "meisai-m1.xlsx"), label)
 if book is not None:
     ck.check(label + ": シートの構成（口座①→現金）", ["010001_1", "010001_現金"], book.names())
     if book.names() == ["010001_1", "010001_現金"]:
@@ -63,7 +63,7 @@ if book is not None:
 
 # ---- 会員 7（現金）----
 label = "会員 7"
-book = g.load(ck, os.path.join(work, "out", "meisai-m7.xls"), label)
+book = g.load(ck, os.path.join(work, "out", "meisai-m7.xlsx"), label)
 if book is not None:
     ck.check(label + ": シートの構成（現金だけ）", ["010007_現金"], book.names())
     if book.names() == ["010007_現金"]:

@@ -118,6 +118,7 @@ namespace App
 		/// <summary>コード</summary>
 		public int CD { get; private set; }
 
+		/// <summary>この銀行の、テーブル t_bank の行</summary>
 		public t_bank XRow { get; private set; }
 
 		/// <summary>

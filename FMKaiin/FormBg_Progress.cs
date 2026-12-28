@@ -220,6 +220,7 @@ namespace App
 		public object Result { get; private set; }
 
 		//¶ 2026/11/26 ClaudeCode ここから タイトルバーの色を、メイン画面と同じにする
+		/// <summary>ウィンドウが作られたときに、タイトルバーの色を、メイン画面と同じにする</summary>
 		protected override void OnHandleCreated(EventArgs e)
 		{
 			base.OnHandleCreated(e);

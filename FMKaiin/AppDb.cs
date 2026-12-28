@@ -674,7 +674,7 @@ namespace App
 		/// <summary>
 		/// Selectクエリの内容をDataTableにfillします。
 		/// </summary>
-		/// <param name="dq"></param>
+		/// <param name="sql">実行する Select 文</param>
 		/// <returns></returns>
 		public DataTable FillQuery(string sql)
 		{

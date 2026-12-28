@@ -8,10 +8,10 @@ namespace App
 {
     /// <summary>
     /// 帳票の余白設定の画面。<see cref="FormOutBlankSetting"/> と同じ内容を、S 系の部品（comset の UI）で作ったもの。
-    /// 印刷プレビュー（<see cref="FormReportPreview"/>）の「余白設定」から開く。
+    /// 印刷プレビュー（<see cref="FormReportPreview2"/>）の「余白設定」から開く。
     /// </summary>
     /// <remarks>
-    /// 印字する位置を、横・縦にどれだけずらすかを、スクロール バーで決める。値は 1/100 インチ単位で、50 が「ずらさない」。
+    /// 印字する位置を、横・縦にどれだけずらすかを、スクロール バーで決める。値は 0 ～ 100 で、50 が「ずらさない」。値 1 つ分は 0.254 mm（1/100 インチ）で、画面に出ているミリの値だけ、ページ全体が動く（<see cref="ToMillimeters"/>。端まで動かして ±12.7 mm）。動く量は帳票の余白の大きさによらず、余白が 0 の帳票も動く。値を帳票ごとに覚えるのは、呼ぶ側（AppReportMargin）。
     /// スクロール バーと、用紙の絵を描く部分は、標準のコントロールをそのまま使っている（S 系に、当たる部品が無いため）。
     /// ファンクション キーのバーは無い（操作は、3 つのボタン）。
     /// 元の画面と違う点: 渡された値がスクロール バーの範囲の外でも、例外にせず、範囲の中に収める。
@@ -27,6 +27,22 @@ namespace App
 
         /// <summary>スクロール バーの値 1 つ分（1/100 インチ）の長さ。mm。</summary>
         private const double MillimetersPerUnit = 0.254;
+
+        /// <summary>
+        /// スクロール バーの値（0 ～ 100。50 が「ずらさない」）を、印字の位置を動かす量（mm）に直す。右・下へ動かすときが正の値。
+        /// </summary>
+        public static double ToMillimeters(int scrollValue)
+        {
+            return (scrollValue - CenterValue) * MillimetersPerUnit;
+        }
+
+        /// <summary>
+        /// 印字の位置を動かす量（mm）を、いちばん近いスクロール バーの値に直す。範囲の外の値は、コンストラクターが範囲の中に収める。
+        /// </summary>
+        public static int ToScrollValue(double millimeters)
+        {
+            return CenterValue + (int)Math.Round(millimeters / MillimetersPerUnit, MidpointRounding.AwayFromZero);
+        }
 
         /// <summary>スクロール バーを端まで動かしたときに、絵の中の文字が動く量（96 DPI 基準のピクセル）。値 100 につき、この量だけ動く。</summary>
         private const float PreviewShiftPerHundred = 8f;
@@ -97,6 +113,10 @@ namespace App
         public FormOutBlankSetting2(string _blankGroupName, int _marginH, int _marginV)
         {
             InitializeComponent();
+
+            //¶ 2026/12/15 CC 用紙の絵の枠は標準の PictureBox で、背景色（青系）がそのまま描かれるので、画面の配色の色相の設定（SColor）を当てた色にする。
+            //¶ 2026/12/15 CC 2 回当てると 2 回分回るので、画面を作った直後のここで 1 回だけ行う
+            picPaper.BackColor = SColor.Rotate(picPaper.BackColor);
 
             // 背景の画像と、その上に重ねる透明なコントロールをまとめて描いて、ちらつきを抑える
             DoubleBuffered = true;
@@ -190,8 +210,8 @@ namespace App
         void showValues()
         {
             // 1/100inch → mm に
-            lblH.Text = "横　" + string.Format("{0:0.0}", (hScroll.Value - CenterValue) * MillimetersPerUnit) + "mm";
-            lblV.Text = "縦　" + string.Format("{0:0.0}", (vScroll.Value - CenterValue) * MillimetersPerUnit) + "mm";
+            lblH.Text = "横　" + string.Format("{0:0.0}", ToMillimeters(hScroll.Value)) + "mm";
+            lblV.Text = "縦　" + string.Format("{0:0.0}", ToMillimeters(vScroll.Value)) + "mm";
             picPaper.Invalidate();
         }
 

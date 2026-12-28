@@ -105,9 +105,9 @@ def check_file(tag, fname, zokusei):
     print("   情報: 会員数の合計 %s、明細の会員数の合計 %s、印刷範囲 %s" % (total_count, sum(counts), sh.print_area))
 
 
-check_file("日医", "nichii.xls", 1)
-check_file("県医", "keni.xls", 2)
-check_file("市医", "shii.xls", 3)
+check_file("日医", "nichii.xlsx", 1)
+check_file("県医", "keni.xlsx", 2)
+check_file("市医", "shii.xlsx", 3)
 
 if ng == 0:
     print("ALL PASSED")

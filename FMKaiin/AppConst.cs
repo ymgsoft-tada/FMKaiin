@@ -96,6 +96,22 @@ namespace App
 		/// <summary>フォームの背景色</summary>
 		public static readonly Color FormBackColor = Color.WhiteSmoke;
 
+		//¶ 2026/12/15 CC S 系コントロールの配色を、アプリ全体でまとめて変えるための値
+		/// <summary>
+		/// 画面の配色（S 系コントロールの青系の色）の色。Blue なら、いままでどおりの青系。
+		/// 12 色から選ぶ（ComponentSUI.eHueColor.Blue・Violet・Rose など）。
+		/// 起動時に 1 回、ComponentSUI.SColor.Hue へ設定する（Program.Main）。
+		/// </summary>
+		public const ComponentSUI.eHueColor ColorHue = ComponentSUI.eHueColor.Blue;
+
+		//¶ 2026/12/15 CC 帳票のフォントを、アプリ全体でまとめて切り替えるための値
+		/// <summary>
+		/// 帳票のフォントを、BIZ UD のフォントに置き換えるか。true なら置き換える（ＭＳ ゴシック・MS UI Gothic → BIZ UDゴシック、ＭＳ 明朝 → BIZ UD明朝）。
+		/// false なら、帳票の定義に書いてあるフォントのまま出す。帳票の定義は、どちらでも書き換えない。
+		/// 起動時に 1 回、ComponentPrint.RepFontSubstitution へ設定する（Program.Main）。
+		/// </summary>
+		public static readonly bool ReportFontBizUd = true;
+
 		/// <summary>読み取り専用</summary>
 		public static readonly Color ReadonlyFieldColor = Color.FromArgb(235, 240, 255);
 		/// <summary>通常グリッドヘッダー</summary>

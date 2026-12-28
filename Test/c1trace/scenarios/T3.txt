@@ -1,0 +1,21 @@
+# T3 ページ番号の修正の確認: 所属医会別引落集計表で、最後のページをちょうど埋める（62 行 = 31 行 × 2 ページ）
+#db dummy
+#timeout 600
+sql DELETE FROM t_hikiotoshi WHERE ID_Kaihi >= 1053
+login 0 adm
+wait FormMain2
+click navHikiotoshi
+click btnRepHikiIkaiShukei
+wait FormOutHikiotoshiIkaiShukei2
+set iTaishoYM 2026/12/01
+key F9
+wait FormReportPreview2
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\t3.pdf
+wait-long FormReportPreview2 300
+expect-file out\t3.pdf exists
+close
+wait FormOutHikiotoshiIkaiShukei2
+key F12
+wait FormMain2

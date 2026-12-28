@@ -133,6 +133,7 @@ namespace App
 			get; private set;
 		}
 
+		/// <summary>この会費の、テーブル t_kaihi の行</summary>
 		public t_kaihi XRow
 		{
 			get; private set;

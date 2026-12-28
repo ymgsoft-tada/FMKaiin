@@ -12,7 +12,7 @@ namespace App
     /// </summary>
     /// <remarks>
     /// Gc 系・Yc 系のコントロール・コードは使っていない。年は <see cref="SDateBox"/>、会員は <see cref="STableComboBox"/>、
-    /// 書類タイプの選択は <see cref="SRadioButton"/> を使う。出力の処理は、元の画面と同じもの（<see cref="AppExcelNenkanChoshu"/>）を使う。
+    /// 書類タイプの選択は <see cref="SRadioButton"/> を使う。出力の処理は <see cref="AppExcelNenkanChoshu2"/>（ComponentExcel を使う版）を使う。
     /// </remarks>
     public partial class FormOutExcelNenkanChoshu2 : FormFrame2
     {
@@ -106,29 +106,29 @@ namespace App
             }
 
             int year = iYear.Value.Value.Year;
-            AppExcelNenkanChoshu.eType type = (rdoYotei.Checked == true) ? AppExcelNenkanChoshu.eType.Yotei : AppExcelNenkanChoshu.eType.Meisai;
+            AppExcelNenkanChoshu2.eType type = (rdoYotei.Checked == true) ? AppExcelNenkanChoshu2.eType.Yotei : AppExcelNenkanChoshu2.eType.Meisai;
 
             // 出力は1人ずつ。複数人に広げる場合は、このリストに会員を足す
             List<Kaiin> kaiins = new List<Kaiin>();
             kaiins.Add(ka);
 
-            AppExcelNenkanChoshu xls = new AppExcelNenkanChoshu(year, type, kaiins);
+            AppExcelNenkanChoshu2 xls = new AppExcelNenkanChoshu2(year, type, kaiins);
 
             switch (xls.Execute())
             {
-                case AppExcel.eResult.Success:
+                case AppExcel2.eResult.Success:
                     //¶ 2026/12/25 CC 出力したファイルを開く。完了メッセージは、開けなかったときだけ出す
-                    if (AppExcel.OpenFile(xls.FilePath) == false)
+                    if (AppExcel2.OpenFile(xls.FilePath) == false)
                     {
                         AppMsgBox.Show(this, AppMsgBoxIndex.CreateExcelFile);
                     }
                     break;
-                case AppExcel.eResult.Cancel:
+                case AppExcel2.eResult.Cancel:
                     break;
-                case AppExcel.eResult.NotExistTemplate:
+                case AppExcel2.eResult.NotExistTemplate:
                     AppMsgBox.Show(this, AppMsgBoxIndex.NotExistFile);
                     break;
-                case AppExcel.eResult.NotFoundData:
+                case AppExcel2.eResult.NotFoundData:
                     AppMsgBox.Show(this, AppMsgBoxIndex.NotFoundDataExport);
                     break;
                 default:

@@ -1,7 +1,7 @@
-# G-02c2 年間会費徴収書類（徴収明細書。xls）: 引落データ（2026 年 10・11・12 月度）から、2026 年分を会員 1 と会員 7 で出力する
+# G-02c2 年間会費徴収書類（徴収明細書。xlsx）: 引落データ（2026 年 10・11・12 月度）から、2026 年分を会員 1 と会員 7 で出力する
 #
 # ファイルの中身（シートの構成、会費ごとの月額、期間中で引落データのない月が 0、月の合計、年間金額、引落銀行名・支店名、数式、印刷範囲）は G-02c2.check.py が確かめる。
-# 仕様は CC/調査/Excel出力.md の「年間会費徴収書類」（2026/11/24 の変更で現金のシートを追加）。コードは FMKaiin/AppExcelNenkanChoshu.cs の createMeisai。
+# 仕様は CC/調査/Excel出力.md の「年間会費徴収書類」（2026/11/24 の変更で現金のシートを追加）。コードは FMKaiin/UpdateExcel/AppExcelNenkanChoshu2.cs の createMeisai。
 #
 # 架空データの手当て（sql）: 会員 1 の内科医会（ID_Kaihi 1025）を現金にする。会員 1 の引落データは、口座① 3 行 + 現金 1 行になる
 # 期待値の根拠
@@ -62,19 +62,19 @@ capture g02c2-form
 set iKaiinFrom index:0
 expect-value iKaiinFrom.SelectedValue 1
 key F11
-filedialog out\meisai-m1.xls
+filedialog out\meisai-m1.xlsx
 msgbox OK Excelの出力が完了しました
 wait FormOutExcelNenkanChoshu2
-expect-file out\meisai-m1.xls exists
+expect-file out\meisai-m1.xlsx exists
 
 # 会員 7
 set iKaiinFrom index:6
 expect-value iKaiinFrom.SelectedValue 7
 key F11
-filedialog out\meisai-m7.xls
+filedialog out\meisai-m7.xlsx
 msgbox OK Excelの出力が完了しました
 wait FormOutExcelNenkanChoshu2
-expect-file out\meisai-m7.xls exists
+expect-file out\meisai-m7.xlsx exists
 
 key F12
 wait FormMain2

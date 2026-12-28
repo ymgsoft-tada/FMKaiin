@@ -9,7 +9,7 @@ namespace App
     /// </summary>
     /// <remarks>
     /// Gc 系・Yc 系のコントロール・コードは使っていない。日付は <see cref="SDateBox"/> を使う。
-    /// 出力の処理は、元の画面と同じもの（<see cref="AppExcelFurikomi"/>）を使う。
+    /// 出力の処理は <see cref="AppExcelFurikomi2"/>（ComponentExcel を使う版）を使う。
     /// </remarks>
     public partial class FormOutExcelFurikomi2 : FormFrame2
     {
@@ -100,23 +100,23 @@ namespace App
 
             DateTime ym = AppSDate.ParseDateFirstDay(iDateYM.Value.Value);
 
-            AppExcelFurikomi xls = new AppExcelFurikomi(ym, iDate.Value.Value);
+            AppExcelFurikomi2 xls = new AppExcelFurikomi2(ym, iDate.Value.Value);
 
             switch (xls.Execute())
             {
-                case AppExcel.eResult.Success:
+                case AppExcel2.eResult.Success:
                     //¶ 2026/12/25 CC 出力したファイルを開く。完了メッセージは、開けなかったときだけ出す
-                    if (AppExcel.OpenFile(xls.FilePath) == false)
+                    if (AppExcel2.OpenFile(xls.FilePath) == false)
                     {
                         AppMsgBox.Show(this, AppMsgBoxIndex.CreateExcelFile);
                     }
                     break;
-                case AppExcel.eResult.Cancel:
+                case AppExcel2.eResult.Cancel:
                     break;
-                case AppExcel.eResult.NotExistTemplate:
+                case AppExcel2.eResult.NotExistTemplate:
                     AppMsgBox.Show(this, AppMsgBoxIndex.NotExistFile);
                     break;
-                case AppExcel.eResult.NotFoundData:
+                case AppExcel2.eResult.NotFoundData:
                     AppMsgBox.Show(this, AppMsgBoxIndex.NotFoundDataExport);
                     break;
                 default:

@@ -35,7 +35,7 @@ namespace App
 			this.lblHeading = new ComponentSUI.SLabel();
 			this.lblLastUpdate = new ComponentSUI.SLabel();
 			this.oLastUpdate = new ComponentSUI.SLabel();
-			this.lblMode = new System.Windows.Forms.Label();
+			this.lblMode = new ComponentSUI.SLabel();
 			this.lblModeInfo = new System.Windows.Forms.Label();
 			this.oLastUpdateUser = new ComponentSUI.SLabel();
 			this.secBody = new ComponentSUI.SectionPanel();
@@ -318,7 +318,7 @@ namespace App
 			// 
 			// lblMode
 			// 
-			this.lblMode.AutoSize = true;
+			this.lblMode.AutoWidth = true;
 			this.lblMode.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(225)))), ((int)(((byte)(235)))), ((int)(((byte)(246)))));
 			this.lblMode.Font = new System.Drawing.Font("BIZ UDPゴシック", 10.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
 			this.lblMode.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(100)))), ((int)(((byte)(161)))));
@@ -2686,7 +2686,7 @@ namespace App
         private ComponentSUI.SLabel lblLastUpdate;
         private ComponentSUI.SLabel oLastUpdate;
         private ComponentSUI.SLabel oLastUpdateUser;
-        private System.Windows.Forms.Label lblMode;
+        private ComponentSUI.SLabel lblMode;
         private System.Windows.Forms.Label lblModeInfo;
         private ComponentSUI.SectionPanel secBody;
         private ComponentSUI.SLabel lblNyukaiDate;

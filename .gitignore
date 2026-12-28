@@ -15,3 +15,7 @@ Test/data/mamis/m07-huge.csv
 
 # 帳票を移す前の比べの土台として出した C1 の版の PDF。git に入れない
 Test/baseline/
+
+# C1 での出力（PDF）は、開いて見るためのローカルの写し。Git には、同じ PDF と値の記録をまとめた zip を入れる
+# （作り方と、zip から PDF を戻す方法は、Test/baseline/C1/README.md）
+Test/baseline/C1/*.pdf

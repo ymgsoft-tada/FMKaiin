@@ -20,6 +20,7 @@ namespace App
         /// <summary>BIZ UDPゴシックが PC に無いときに、見出しや項目名に使うフォント。</summary>
         private const string FallbackFontFamily = "Meiryo UI";
 
+        /// <summary>この画面で扱う会員。</summary>
         public Kaiin SelectKaiin { get; set; }
 
         DBView dvGrid;
@@ -228,6 +229,7 @@ namespace App
             }
         }
 
+        /// <summary>画面を破棄するときに、一覧のビューを解放する。</summary>
         protected override void FormFrame_Disposed(object sender, EventArgs e)
         {
             if (dvGrid != null)

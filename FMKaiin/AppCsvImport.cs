@@ -33,6 +33,7 @@ namespace App
 			NoData,
 		}
 
+		/// <summary>CSV ファイルから読み込んだ内容（列は 1 行目の見出し、値はすべて文字）。読み込みに失敗したときは null</summary>
 		protected DataTable dtSrc;
 
 		/// <summary>インポート実行結果</summary>
@@ -40,6 +41,7 @@ namespace App
 
 		/// <summary>ログ内容</summary>
 		public LogTable Log { get; private set; }
+		/// <summary>使っていない（値を入れる所が無く、いつも null）</summary>
 		public object FieldType { get; private set; }
 
 		/// <summary>

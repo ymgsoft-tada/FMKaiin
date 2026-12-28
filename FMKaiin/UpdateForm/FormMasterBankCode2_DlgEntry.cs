@@ -92,6 +92,7 @@ namespace App
             Mode = eMode.Add;
         }
 
+        /// <summary>画面を開くときに、タイトルに、モード（追加・訂正・コピー追加）を足す。</summary>
         protected override void FormFrame_Load(object sender, EventArgs e)
         {
             // タイトルは「メイン名：サブ名」

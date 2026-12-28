@@ -29,7 +29,7 @@ def row_text(sh, r):
 
 # ---- 予定通知書 ----
 label = "予定通知書"
-book = g.load(ck, os.path.join(work, "out", "yotei-m2.xls"), label)
+book = g.load(ck, os.path.join(work, "out", "yotei-m2.xlsx"), label)
 if book is not None:
     ck.check(label + ": シートの構成", ["010002"], book.names())
     sh = book.sheets[0]
@@ -48,7 +48,7 @@ if book is not None:
 
 # ---- 徴収明細書 ----
 label = "徴収明細書"
-book = g.load(ck, os.path.join(work, "out", "meisai-m2.xls"), label)
+book = g.load(ck, os.path.join(work, "out", "meisai-m2.xlsx"), label)
 if book is not None:
     ck.check(label + ": シートの構成", ["010002_1"], book.names())
     sh = book.sheets[0]

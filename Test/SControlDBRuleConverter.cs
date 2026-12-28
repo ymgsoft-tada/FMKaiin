@@ -8,15 +8,13 @@ using ComponentGControlDB;
 namespace App
 {
     /// <summary>
-    /// 既存の入力ルールの定義（comset の GControlDBRule。AppDbRule が作っているもの）を、
+    /// 既存の入力ルールの定義（comset の GControlDBRule）を、
     /// S 系のコントロール用のルール（<see cref="SControlDBControlRule"/>）に読み替える。
     /// </summary>
     /// <remarks>
     /// テスト専用。FMKaiin のプロジェクトには含めない（Gc 系に依存するので、アプリの S 系の側からは使わない）。
-    /// S 系の画面のルールは、S 系だけで書いた定義（AppSControlRule）を使う。Gc 系の画面用の定義（AppDbRule）とは、
-    /// 同じ内容を 2 か所に書く。このクラスは、その 2 つが同じ内容になっているかを確かめるために使う
-    /// （AppDbRule の定義を読み替えたものと、AppSControlRule の定義を、項目ごとに比べる）。
-    /// すべての画面が S 系に移り、AppDbRule をやめたら、このファイルも不要になる。
+    /// S 系の画面のルールは、S 系だけで書いた定義（AppSControlRule）を使う。
+    /// このクラスは、DbHarness が読み替えの動きを確かめるときに使う。
     /// </remarks>
     public static class SControlDBRuleConverter
     {

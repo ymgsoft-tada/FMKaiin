@@ -315,6 +315,13 @@ internal static class UiDriver
 				_current = WaitTop(arg, WaitFormTimeout);
 				return "タイトル: " + TextOf(_current);
 
+			//¶ 2026/12/15 CC 時間のかかる処理（全ページの PDF 保存など）の後に、画面が戻るのを待つ
+			case "wait-long":
+				// wait-long <画面のクラス名> <待つ秒数>
+				Split(arg, out a, out b);
+				_current = WaitTop(a, int.Parse(b) * 1000);
+				return "タイトル: " + TextOf(_current);
+
 			case "click":
 				// click <コントロールのフィールド名>
 				Click(arg);
@@ -842,6 +849,12 @@ internal static class UiDriver
 			{
 				FindProperty(ctl.GetType(), "Checked").SetValue(ctl, value.Substring(8).ToLowerInvariant() == "true", null);
 			}
+			//¶ 2026/12/16 CC スクロール バーのように、Text ではなく整数の Value を持つコントロール（余白設定の画面の横・縦）。「set hScroll value:70」
+			else if (value.StartsWith("value:") == true)
+			{
+				FindProperty(ctl.GetType(), "Value").SetValue(ctl, int.Parse(value.Substring(6)), null);
+			}
+			//¶ 2026/12/16 CC ここまで
 			else
 			{
 				FindProperty(ctl.GetType(), "Text").SetValue(ctl, value, null);

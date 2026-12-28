@@ -36,7 +36,7 @@ for m, tag in enumerate(["A", "B"]):
     mt = months[m * 12:(m + 1) * 12]
     extra = max(0, n - g.DETAIL_COUNT)
     ck.info("%s: 行数 %d（会費 %d + 調整額だけの会費 %d）、追加する行 %d、年間 %d" % (label, n, kcount[m], chosei_only[m], extra, sum(mt)))
-    book = g.load(ck, os.path.join(work, "out", "c-yotei-%s.xls" % tag), label)
+    book = g.load(ck, os.path.join(work, "out", "c-yotei-%s.xlsx" % tag), label)
     if book is not None:
         ck.check(label + ": シートは 1 つ", 1, len(book.sheets))
         sh = book.sheets[0]
@@ -69,7 +69,7 @@ for m, tag in enumerate(["A", "B"]):
     sums = msum[m * 4:(m + 1) * 4]
     expected = [(acc, suffix, cnts[i], sums[i]) for i, (acc, suffix) in enumerate(ACCOUNTS) if cnts[i] > 0]
     ck.info("%s: 口座ごとの会費の種類 %s、金額 %s" % (label, cnts, sums))
-    book = g.load(ck, os.path.join(work, "out", "c-meisai-%s.xls" % tag), label)
+    book = g.load(ck, os.path.join(work, "out", "c-meisai-%s.xlsx" % tag), label)
     if book is None:
         continue
     suffixes = [name.split("_")[-1] for name in book.names()]

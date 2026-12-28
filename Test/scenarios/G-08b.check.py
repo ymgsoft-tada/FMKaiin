@@ -17,8 +17,8 @@ ck.info("組コード 11 のマスターの行数 %s、医療機関の数 %s" % 
 ck.check("SQL の件数（行数 2、月ごとの金額 8）", (2, 8), (len(rows_sql), len(month_sql)))
 
 CASES = [
-    ("b-keni.xls", "県医", "2026年度", ["4月", "5月", "6月", "7月"], "Ⅰ期計"),
-    ("b-shii.xls", "市医", "2026年度", ["12月", "1月", "2月", "3月"], "Ⅲ期計"),
+    ("b-keni.xlsx", "県医", "2026年度", ["4月", "5月", "6月", "7月"], "Ⅰ期計"),
+    ("b-shii.xlsx", "市医", "2026年度", ["12月", "1月", "2月", "3月"], "Ⅲ期計"),
 ]
 
 for c, (fname, sheet_name, nendo, heads, period_total) in enumerate(CASES):

@@ -20,6 +20,7 @@ namespace App
         /// <summary>
         /// 区分の辞書（値と表示名）から、コンボ ボックスの項目を作る。
         /// </summary>
+        /// <param name="cmb">項目を作るコンボ ボックス。</param>
         /// <param name="dics">区分の辞書。キーが値、値が表示名。</param>
         /// <param name="ignores">項目にしない値。</param>
         public static void SetComboBox(SComboBox cmb, Dictionary<int, string> dics, params int[] ignores)
@@ -30,6 +31,7 @@ namespace App
         /// <summary>
         /// 区分の辞書（値と表示名）から、コンボ ボックスの項目を作る。
         /// </summary>
+        /// <param name="cmb">項目を作るコンボ ボックス。</param>
         /// <param name="dics">区分の辞書。キーが値、値が表示名。</param>
         /// <param name="select_all">true にすると、先頭に「すべて」（値は <see cref="SelectAllValue"/>）を足す。</param>
         /// <param name="ignores">項目にしない値。</param>
@@ -64,6 +66,7 @@ namespace App
         /// 区分を、値の範囲（○○ ～ ○○）で指定する欄に使う。値の並びが見えるので、範囲に何が含まれるかが分かる。
         /// 表示名が空の項目（未指定を表す項目）は、空のまま表示する。
         /// </summary>
+        /// <param name="cmb">項目を作るコンボ ボックス。</param>
         /// <param name="dics">区分の辞書。キーが値、値が表示名。</param>
         /// <param name="ignores">項目にしない値。</param>
         public static void SetComboBoxWithCode(SComboBox cmb, Dictionary<int, string> dics, params int[] ignores)

@@ -6,7 +6,7 @@
 #   vals = gcommon_abc.sql_values(work)                  # driver.log の show-sql の (SQL, 値) を、書いた順に返す
 #   sys.exit(ck.finish())
 #
-# 会費申請書類（AppExcelKaihiShinsei.cs）の書式の定義と、基本会費の年額（マスターの値）もここに置く。
+# 会費申請書類（コードは FMKaiin/UpdateExcel/AppExcelKaihiShinsei2.cs）の書式の定義と、基本会費の年額（マスターの値）もここに置く。
 import datetime
 import os
 import re
@@ -105,7 +105,7 @@ def print_end_row(print_area):
 
 
 # ---------------------------------------------------------------------------------------------
-# 会費申請書類（AppExcelKaihiShinsei.cs）
+# 会費申請書類（コードは FMKaiin/UpdateExcel/AppExcelKaihiShinsei2.cs）
 # ---------------------------------------------------------------------------------------------
 
 CODES_STANDARD = [12000, 13000, 13001, 15000, 21000, 22000, 23000, 23001, 25000, 25001, 31001, 32001, 35001]
@@ -195,7 +195,7 @@ def marus_in_sheet(sh):
 
 
 # ---------------------------------------------------------------------------------------------
-# 年間会費徴収書類（AppExcelNenkanChoshu.cs）。予定通知書（Yotei）・徴収明細書（Meisai）
+# 年間会費徴収書類（コードは FMKaiin/UpdateExcel/AppExcelNenkanChoshu2.cs）。予定通知書（Yotei）・徴収明細書（Meisai）
 # 行は 1 始まり。列は B～M が 1～12 月、N が合計、予定通知書の O が扱銀行
 # ---------------------------------------------------------------------------------------------
 

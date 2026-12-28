@@ -258,9 +258,9 @@ namespace App
 				foreach (KaihiTarget target in targets)
 				{
 					AppExcelImportKaihi pre = createKaihiImport(target, true);
-					AppExcelImport.eResult res = pre.Execute(target.Path);
+					AppExcelImport2.eResult res = pre.Execute(target.Path);
 
-					if (res != AppExcelImport.eResult.Success)
+					if (res != AppExcelImport2.eResult.Success)
 					{
 						appendLog(prelog, target, pre.Log);
 						ok = false;
@@ -278,11 +278,11 @@ namespace App
 			foreach (KaihiTarget target in targets)
 			{
 				AppExcelImportKaihi imp = createKaihiImport(target, checkonly);
-				AppExcelImport.eResult res = imp.Execute(target.Path);
+				AppExcelImport2.eResult res = imp.Execute(target.Path);
 
 				appendLog(log, target, imp.Log);
 
-				if (checkonly == false && res != AppExcelImport.eResult.Success)
+				if (checkonly == false && res != AppExcelImport2.eResult.Success)
 				{
 					log.Apend(LogTable.eStatus.Error, $"{target.Title}でエラーが発生したため、以降の処理を中止しました。");
 					break;

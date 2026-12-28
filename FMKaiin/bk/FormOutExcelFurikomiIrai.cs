@@ -83,15 +83,15 @@ namespace App
 
 			switch (xls.Execute())
 			{
-				case AppExcel.eResult.Success:
+				case AppExcel2.eResult.Success:
 					AppMsgBox.Show(this, AppMsgBoxIndex.CreateExcelFile);
 					break;
-				case AppExcel.eResult.Cancel:
+				case AppExcel2.eResult.Cancel:
 					break;
-				case AppExcel.eResult.NotExistTemplate:
+				case AppExcel2.eResult.NotExistTemplate:
 					AppMsgBox.Show(this, AppMsgBoxIndex.NotExistFile);
 					break;
-				case AppExcel.eResult.NotFoundData:
+				case AppExcel2.eResult.NotFoundData:
 					AppMsgBox.Show(this, AppMsgBoxIndex.NotFoundDataExport);
 					break;
 				default:

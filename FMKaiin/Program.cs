@@ -20,6 +20,22 @@ namespace App
 		{
 			Application.EnableVisualStyles();
 			Application.SetCompatibleTextRenderingDefault(false);
+
+			//¶ 2026/12/15 CC S 系コントロールの配色の色相は、最初の画面を作る前に設定する（あとから変えても、開いている画面には反映されない）
+			ComponentSUI.SColor.Hue = AppConst.ColorHue;
+
+			//¶ 2026/12/15 CC 帳票のフォントを、BIZ UD のフォントに置き換える（ＭＳ ゴシック・MS UI Gothic → BIZ UDゴシック、ＭＳ 明朝 → BIZ UD明朝）。
+			//¶ 置き換えるかどうかは、AppConst.ReportFontBizUd で切り替える。帳票の定義は書き換えない。最初の帳票を作る前に設定する。
+			//¶ BIZ UDゴシック と BIZ UD明朝 のどちらかが無い PC では、全部を置き換えない（定義のフォントのまま出る）
+			if (AppConst.ReportFontBizUd == true)
+			{
+				ComponentPrint.RepFontSubstitution.UseBizUd();
+			}
+
+			//¶ 2026/12/16 CC 保存してある帳票の余白設定（印字の位置の調整）を、帳票を開くたびに当てる。プレビューにも、直接の印刷にも効く
+			//¶ 値は帳票ごとで、読むのは、帳票エンジンが定義を読んだとき（AppReportMargin.Load）。保存先は user.config で、その帳票の値が無ければ以前のレジストリの値を読む
+			ComponentPrint.RepReportInfo.MarginProvider = AppReportMargin.Load;
+
 			//■ 二重起動をチェックする。
 			_mutex = new System.Threading.Mutex(false, AppConst.AppName);
 			
