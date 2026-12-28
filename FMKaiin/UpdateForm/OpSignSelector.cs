@@ -13,7 +13,7 @@ namespace App
     /// <remarks>
     /// 行は、条件の枠（secBody）のいちばん下に足し、その 1 行分だけ、枠・ファンクションキー・画面を下へ広げる。
     /// 各画面のデザイナーには置かず、コンストラクタで <c>InitializeComponent()</c> の後に作る。
-    /// 帳票の側は <see cref="ReportFlexCommon.AddOpSign"/>。
+    /// 帳票の側は <see cref="ReportCommon.SetOpSign"/>。
     /// </remarks>
     public class OpSignSelector
     {
@@ -82,23 +82,23 @@ namespace App
         /// <summary>
         /// 選んでいる区分。行を隠しているときは「出さない」
         /// </summary>
-        public ReportFlexCommon.eOpSign Kind
+        public ReportCommon.eOpSign Kind
         {
             get
             {
                 if (Visible == false)
                 {
-                    return ReportFlexCommon.eOpSign.None;
+                    return ReportCommon.eOpSign.None;
                 }
                 if (rdoMae.Checked == true)
                 {
-                    return ReportFlexCommon.eOpSign.Mae;
+                    return ReportCommon.eOpSign.Mae;
                 }
                 if (rdoAto.Checked == true)
                 {
-                    return ReportFlexCommon.eOpSign.Ato;
+                    return ReportCommon.eOpSign.Ato;
                 }
-                return ReportFlexCommon.eOpSign.None;
+                return ReportCommon.eOpSign.None;
             }
         }
 

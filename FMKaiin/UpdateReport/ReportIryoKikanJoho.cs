@@ -27,7 +27,9 @@ namespace App
 		private DBView dvKaisetsuShutai;
 		private DBView dvTantosha;
 
-		private int nendo;
+		/// <summary>OP前・OP後サイン（右上の赤い丸囲みの文字）。初期値は「出さない」</summary>
+		public ReportCommon.eOpSign OpSign { get; set; }
+
 		private int MAX_LINE = 1;
 		private string FldKamoku = "F_Kamoku";
 
@@ -79,6 +81,9 @@ namespace App
 			repinfo.StartPage += Repinfo_StartPage;
 			repinfo.PrintSection += Repinfo_PrintSection;
 
+			//¶ 2026/12/22 CC OP前・OP後サイン。題名の右端。直径 850（約 15mm）。ページヘッダーの高さ（876）に収める
+			ReportCommon.SetOpSign(repinfo, new ReportCommon.OpSignInfo(OpSign, RepSectionType.PageHeader, 9700, 0, 850));
+
 			if (repinfo.View.Count == 0)
 			{
 				//出力するデータがない
@@ -124,8 +129,14 @@ namespace App
 			setFieldValue(rep, CRepIryoKikan.FF_Date, ( lastUpdate == null || lastUpdate == DBNull.Value ) ? "" : AppSDate.GetDate(Cast.DateTime(lastUpdate)));
 			
 			//担当者
-			dvTantosha.FindRow(xrow[t_iryokikan.FLastUpdateUser]);
-			setFieldValue(rep, CRepIryoKikan.FF_LastUpdate, $"{dvTantosha.CurrentRow[t_tantosha.FTNT_Name]}");
+			//¶ 2026/12/22 CC 最終更新者が空、または担当者マスターに無いときは空欄にする
+			//¶ 2026/12/22 CC （FindRow は見つからないと先頭の行へ移るので、戻り値を見ないと先頭の担当者（SU）の名前が出ていた）
+			string lastUser = "";
+			if (dvTantosha.FindRow(xrow[t_iryokikan.FLastUpdateUser]) == true)
+			{
+				lastUser = $"{dvTantosha.CurrentRow[t_tantosha.FTNT_Name]}";
+			}
+			setFieldValue(rep, CRepIryoKikan.FF_LastUpdate, lastUser);
 		}
 
 		private void Repinfo_PrintSection(object sender, RepReportEventArgs e)
@@ -197,7 +208,9 @@ namespace App
 			//診療科目
 			if (Cast.String(xrow[t_iryokikan.FID_Iryokikan]) != "")
 			{
-				DataRowView[] rows = dvIryokikan_shinryoka.DataView.FindRows(Cast.String(xrow[t_iryokikan.FID_Iryokikan]));
+				//¶ 2026/12/22 CC 診療科コードの順に出す（以前は登録順）
+				DataRowView[] rows = dvIryokikan_shinryoka.DataView.FindRows(Cast.String(xrow[t_iryokikan.FID_Iryokikan]))
+					.OrderBy(x => shinryokaCode(x[t_shinryoka.FID_Shinryoka])).ToArray();
 
 				for (int i = 0 ; i <= 9 ; i++)
 				{
@@ -206,7 +219,12 @@ namespace App
 					{
 						dvKamoku.FindRow(rows[i][t_shinryoka.FID_Shinryoka]);
 
-						setFieldValue(rep, FldKamoku + i, $"{Cast.String(rows[i][t_shinryoka.FID_Shinryoka]).PadLeft(2, '0')}　{dvKamoku.CurrentRow[t_shinryoka.FSRK_Name]}");
+						string kamoku = $"{Cast.String(dvKamoku.CurrentRow[t_shinryoka.FSRK_Code]).PadLeft(2, '0')}　{dvKamoku.CurrentRow[t_shinryoka.FSRK_Name]}";
+
+						if(Cast.Bool(rows[i][t_iryokikan_shinryoka.FChk_Shinryoka]) == true)
+						kamoku += " *";
+
+						setFieldValue(rep, FldKamoku + i, kamoku);
 					}
 					else
 					{
@@ -221,6 +239,16 @@ namespace App
 					setFieldValue(rep, FldKamoku + i, "");
 				}
 			}
+		}
+
+		//¶ 2026/12/22 CC 並べ替え用。診療科のコード（診療科マスタに無ければ最後）
+		int shinryokaCode(object id)
+		{
+			if (dvKamoku.FindRow(id) == false)
+			{
+				return int.MaxValue;
+			}
+			return Cast.Int(dvKamoku.CurrentRow[t_shinryoka.FSRK_Code]);
 		}
 
 		/// <summary>

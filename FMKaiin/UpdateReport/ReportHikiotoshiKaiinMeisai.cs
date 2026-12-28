@@ -23,7 +23,13 @@ namespace App
 		private int LINE_MAX_PAGE = 73;
 
 		/// <summary>選択中の月度</summary>
-		public DateTime SelectedDateYM
+		public DateTime SelectedDateYMFrom
+		{
+			get; set;
+		} // 呼出し時にセットしておく
+
+		/// <summary>選択中の月度</summary>
+		public DateTime SelectedDateYMTo
 		{
 			get; set;
 		} // 呼出し時にセットしておく
@@ -39,6 +45,7 @@ namespace App
 		const string F_CD_Kaiin = "F_CD_Kaiin";
 		const string F_Kaiin_Name = "F_Kaiin_Name";
 		const string F_DateYMHiki = "F_DateYMHiki";
+		const string F_Date = "F_Date";
 		const string F_costHiki = "F_costHiki";
 		const string F_CD_Ikai = "F_CD_Ikai";
 		const string F_Ikai_Name = "F_Ikai_Name";
@@ -49,19 +56,13 @@ namespace App
 		private string cd;
 		private string yd;
 
+		/// <summary>見出しに出す対象年月（CreateView で作る）</summary>
+		string taishoYMText = "";
 
-		/// <summary>総件数</summary>
-		int rowCount = 0;
 
-		/// <summary>金額総合計</summary>
-		Decimal costTotal = 0m;
-
-		/// <summary>会員ごと最大ページ数</summary>
-		//Dictionary<int, int> maxpages;
-		int maxPage = 0;
+		//¶ 2026/12/15 CC 使われていないフィールド（総件数 rowCount、金額総合計 costTotal、会員ごと最大ページ数 maxPage、dvKaihi）を削除した（ビルドの警告 CS0414・CS0169）
 
 		DBView dvHikiotoshi;
-		DBView dvKaihi;
 
 		/// <summary>
 		/// コンストラクタ
@@ -86,6 +87,7 @@ namespace App
 
 			dt.Columns.Add(F_Kaiin_Name, typeof(string));
 			dt.Columns.Add(F_DateYMHiki, typeof(string));
+			dt.Columns.Add(F_Date, typeof(string));
 			dt.Columns.Add(F_costHiki, typeof(string));
 
 			dt.Columns.Add(F_CD_Ikai, typeof(int));
@@ -97,14 +99,34 @@ namespace App
 			DBView dv = new DBView(dt);
 			dv.SortQuery($"{F_ID_Kaiin},{F_RowType},{F_CD_Ikai}");
 
-			string where_hikiotoshi = $"{TableProp.t_hikiotoshi}.{t_hikiotoshi.FHiki_DateYM} = #{SelectedDateYM}#"; // 対象年月
+			if(SelectedDateYMFrom > SelectedDateYMTo)
+			{
+				DateTime f = AppSDate.ParseDateFirstDay(SelectedDateYMTo);
+				DateTime t = AppSDate.ParseDateLastDay(SelectedDateYMFrom);
+				SelectedDateYMFrom = f;
+				SelectedDateYMTo = t;
+			}
+
+			//¶ 2026/12/23 CC 見出しに出す対象年月（単月は「2026年12月」、複数月は「2026年10月 ～ 2026年12月」。ほかの引落の帳票と同じ書式）
+			taishoYMText = $"対象年月：{AppSDate.GetYearMonthSeireki(SelectedDateYMFrom)}";
+			if (SelectedDateYMFrom.Year != SelectedDateYMTo.Year || SelectedDateYMFrom.Month != SelectedDateYMTo.Month)
+			{
+				taishoYMText += $" ～ {AppSDate.GetYearMonthSeireki(SelectedDateYMTo)}";
+			}
+
+			string where_hikiotoshi = $"{TableProp.t_hikiotoshi}.{t_hikiotoshi.FHiki_DateYM} >= #{SelectedDateYMFrom}#";
+
+			if (SelectedDateYMTo != null)
+			{
+				where_hikiotoshi +=	$" AND {TableProp.t_hikiotoshi}.{t_hikiotoshi.FHiki_DateYM} <= #{SelectedDateYMTo}#"; // 対象年月
+			}
 
 			// 抽出条件:金額
 			decimal fromCt = Cast.Decimal(fromCost);
 			decimal toCt = Cast.Decimal(toCost);
 
 			// コードの指定が降順の場合の対応
-			if (fromCt != 0 && toCt != 0 && fromCt > toCt)
+			if (fromCost != null && toCost != null && fromCt > toCt)
 			{
 				decimal ct = fromCt;
 				fromCt = toCt;
@@ -119,21 +141,18 @@ namespace App
 			// 条件:会費マスタ
 			Kaiin fromKkaiin = AppGlobal.Kaiins.Get(Cast.Int(fromId));
 			Kaiin toKaiin = AppGlobal.Kaiins.Get(Cast.Int(toId));
+
 			// コードの指定が降順の場合の対応
-			if (fromKkaiin != null && toKaiin != null && fromKkaiin.ID > toKaiin.ID)
+			//¶ 2026/12/22 CC 会員の範囲は、ID ではなく会員コードで比べる（画面に出ているのはコード）。引落テーブルには ID しか無いので、読み込んだ後に絞る
+			if (fromKkaiin != null && toKaiin != null && fromKkaiin.CD > toKaiin.CD)
 			{
 				Kaiin kh = fromKkaiin;
 				fromKkaiin = toKaiin;
 				toKaiin = kh;
 			}
 
-			if (fromKkaiin != null)
-				where_hikiotoshi += $" AND {TableProp.t_hikiotoshi}.{t_hikiotoshi.FID_Kaiin} >= {fromKkaiin.ID}";
-			if (toKaiin != null)
-				where_hikiotoshi += $" AND {TableProp.t_hikiotoshi}.{t_hikiotoshi.FID_Kaiin} <= {toKaiin.ID}";
-
 			dvHikiotoshi = new DBView(AppGlobal.DB.FillQuery($"SELECT * FROM {TableProp.t_hikiotoshi} WHERE {where_hikiotoshi}"));
-			dvHikiotoshi.SortQuery($"{t_hikiotoshi.FID_Kaiin},{t_hikiotoshi.FID_Kaihi} ");
+			dvHikiotoshi.SortQuery($"{t_hikiotoshi.FID_Kaiin},{t_hikiotoshi.FHiki_DateYM},{t_hikiotoshi.FID_Kaihi} ");
 
 			DBView dvKaiin = new DBView(AppGlobal.DB.GetFillTable(TableProp.t_kaiin));
 			dvKaiin.SortQuery(t_kaiin.FID_Kaiin);
@@ -141,47 +160,98 @@ namespace App
 			dvIkai.SortQuery(t_ishikai.FID_Ishikai);
 
 			int id_kaiin = 0;
+			DateTime ymPrev = DateTime.MinValue; //¶ 2026/12/23 CC 直前の行の引落年月（月だけでなく、年も比べる）
+			decimal monthcost = 0;
 			decimal totalCost = 0;
 			int line = 0;
-			// 対象年月に引落データあり
-			if (dvHikiotoshi.Count > 0)
+			decimal allTotal = 0;
+
+			//¶ 2026/12/22 CC 会員の範囲（コード）で絞り、会員コード → 会費コードの順に並べる（以前は会員 ID → 会費 ID の順）
+			//¶ 2026/12/23 CC 複数月のときは、会員の中を 年月 → 会費コードの順にする（月が変わるたびに【月計】を足すため）
+			List<DataRow> hikiRows = new List<DataRow>();
+			for (int i = 0; i < dvHikiotoshi.Count; i++)
 			{
-				for(int i = 0; i < dvHikiotoshi.Count;i++)
+				DataRow hrow = dvHikiotoshi[i].Row;
+				Kaiin hkn = AppGlobal.Kaiins.Get(Cast.Int(hrow[t_hikiotoshi.FID_Kaiin]));
+
+				if (hkn != null)
 				{
-					DataRow xrow = dvHikiotoshi[i].Row;
+					if (fromKkaiin != null && hkn.CD < fromKkaiin.CD)
+					{
+						continue;
+					}
+					if (toKaiin != null && hkn.CD > toKaiin.CD)
+					{
+						continue;
+					}
+				}
+
+				hikiRows.Add(hrow);
+			}
+			hikiRows = hikiRows
+				.OrderBy(x => sortKaiinCode(x))
+				.ThenBy(x => Cast.Int(x[t_hikiotoshi.FID_Kaiin]))
+				.ThenBy(x => Cast.DateTime(x[t_hikiotoshi.FHiki_DateYM]))
+				.ThenBy(x => sortKaihiCode(x))
+				.ToList();
+
+			// 対象年月に引落データあり
+			if (hikiRows.Count > 0)
+			{
+				for(int i = 0; i < hikiRows.Count;i++)
+				{
+					DataRow xrow = hikiRows[i];
 					DataRow nrow = dv.NewRow();
 					Kaiin kn = AppGlobal.Kaiins.Get(Cast.Int(xrow[t_hikiotoshi.FID_Kaiin]));
 					Kaihi kih = AppGlobal.Kaihis.Get(Cast.Int(xrow[t_hikiotoshi.FID_Kaihi]));
 
 
-					if(id_kaiin != 0 && id_kaiin != kn.ID)
+					//¶ 2026/12/23 CC 【月計】は、会員が変わったときと、同じ会員で年月が変わったときに足す
+					//¶ 2026/12/23 CC （以前は、複数月で会員が変わっても月が同じだと【月計】が出ず、金額が次の会員へ持ち越されていた。月だけを比べていたので、年も比べる）
+					DateTime ym = Cast.DateTime(xrow[t_hikiotoshi.FHiki_DateYM]);
+					bool kaiinChanged = id_kaiin != 0 && id_kaiin != kn.ID;
+					bool monthChanged = id_kaiin != 0 && (ym.Year != ymPrev.Year || ym.Month != ymPrev.Month);
+
+					if(kaiinChanged == true || monthChanged == true)
 					{
 						DataRow trow = dv.NewRow();
-						DataRow trow2 = dv.NewRow();
 
 						trow[F_ID_Kaiin] = id_kaiin;
 						trow[F_CD_Kaiin] = kn.CD;
-						trow2[F_ID_Kaiin] = id_kaiin;
-						trow2[F_CD_Kaiin] = kn.CD;
 
 						trow[F_Ikai_Name] = "【月計】";
-						trow2[F_Ikai_Name] = "【会員計】";
 
-						trow[F_costHiki] = totalCost;
-						trow2[F_costHiki] = totalCost;
+						trow[F_costHiki] = monthcost;
 
 						trow[F_RowType] = 1;
-						trow2[F_RowType] = 2;
 
 						line++;
 						trow[F_Line] = line;
+
+						monthcost = 0;
+
+						dv.Add(trow);
+					}
+
+					if(kaiinChanged == true)
+					{
+						DataRow trow2 = dv.NewRow();
+
+						trow2[F_ID_Kaiin] = id_kaiin;
+						trow2[F_CD_Kaiin] = kn.CD;
+
+						trow2[F_Ikai_Name] = "【会員計】";
+
+						trow2[F_costHiki] = totalCost;
+
+						trow2[F_RowType] = 2;
+
 						line++;
 						trow2[F_Line] = line;
 
 						//id_kaiin = kn.ID;
 						totalCost = 0;
 
-						dv.Add(trow);
 						dv.Add(trow2);
 					}
 
@@ -190,8 +260,11 @@ namespace App
 					nrow[F_Kaiin_Name] = kn.XRow.Kaiin_Name;
 
 					nrow[F_DateYMHiki] = xrow[t_hikiotoshi.FHiki_DateYM];
+					nrow[F_Date] = xrow[t_hikiotoshi.FHiki_DateYM];
 					nrow[F_costHiki] = xrow[t_hikiotoshi.FHiki_Cost];
+					monthcost += Cast.Decimal(xrow[t_hikiotoshi.FHiki_Cost]);
 					totalCost += Cast.Decimal(xrow[t_hikiotoshi.FHiki_Cost]);
+					allTotal += Cast.Decimal(xrow[t_hikiotoshi.FHiki_Cost]);
 
 					nrow[F_CD_Ikai] = kih.CD;
 					nrow[F_Ikai_Name] = kih.XRow.Kaihi_Name_Null;
@@ -204,11 +277,21 @@ namespace App
 						nrow[F_CD_Kaiin] = 0;
 						nrow[F_Kaiin_Name] = "";
 						nrow[F_DateYMHiki] = "";
+						nrow[F_Date] = xrow[t_hikiotoshi.FHiki_DateYM];
+
+						//次頁の先頭は名前を表示する。(計行は表示しない)
+						if ((line-1) % (LINE_MAX_PAGE) == 0)
+						{
+							nrow[F_Kaiin_Name] = kn.XRow.Kaiin_Name;
+							nrow[F_CD_Kaiin] = kn.CD;
+							nrow[F_DateYMHiki] = xrow[t_hikiotoshi.FHiki_DateYM];
+						}
 					}
 
 					dv.Add(nrow);
 
 					id_kaiin = kn.ID;
+					ymPrev = ym;
 				}
 			}
 			else
@@ -227,7 +310,7 @@ namespace App
 			trow3[F_Ikai_Name] = "【月計】";
 			trow4[F_Ikai_Name] = "【会員計】";
 
-			trow3[F_costHiki] = totalCost;
+			trow3[F_costHiki] = monthcost;
 			trow4[F_costHiki] = totalCost;
 
 			trow3[F_RowType] = 1;
@@ -241,12 +324,40 @@ namespace App
 			dv.Add(trow3);
 			dv.Add(trow4);
 
-			while(dv.Count%LINE_MAX_PAGE != 0)
+			DataRow allTotalrow = dv.NewRow();
+			allTotalrow[F_Ikai_Name] = "【総合計】";
+			allTotalrow[F_costHiki] = allTotal;
+			allTotalrow[F_RowType] = 3;
+			line++;
+			allTotalrow[F_Line] = line;
+			dv.Add(allTotalrow);
+			dv.SortQuery(F_Line);
+
+			//月替わりの行に年月日を入れる
+			bool monthflag = false;
+			for(int i = 0; i < dv.Count; i++)
+			{
+				DataRow xrow = dv[i].Row;
+
+				if(Cast.Int(xrow[F_RowType]) == 1)
+				{
+					monthflag =true;
+				}
+
+				if(monthflag == true && Cast.Int(xrow[F_RowType]) == 0)
+				{					
+					xrow[F_DateYMHiki] = xrow[F_Date];
+
+					monthflag = false;
+				}
+			}
+
+			while (dv.Count%LINE_MAX_PAGE != 0)
 			{
 				DataRow nrow = dv.NewRow();
 
 				nrow[F_ID_Kaiin] = 9999999;
-				nrow[F_RowType] = 3;
+				nrow[F_RowType] = 4;
 
 				nrow[F_Line] = line++;
 
@@ -254,6 +365,21 @@ namespace App
 			}
 
 			OutView = dv;
+			OutView.SortQuery(F_Line);
+		}
+
+		//¶ 2026/12/22 CC 並べ替え用。引落の行の会員コード（会員マスタに無ければ最後）
+		int sortKaiinCode(DataRow hrow)
+		{
+			Kaiin kn = AppGlobal.Kaiins.Get(Cast.Int(hrow[t_hikiotoshi.FID_Kaiin]));
+			return kn == null ? int.MaxValue : kn.CD;
+		}
+
+		//¶ 2026/12/22 CC 並べ替え用。引落の行の会費コード（会費マスタに無ければ最後）
+		int sortKaihiCode(DataRow hrow)
+		{
+			Kaihi kih = AppGlobal.Kaihis.Get(Cast.Int(hrow[t_hikiotoshi.FID_Kaihi]));
+			return kih == null ? int.MaxValue : kih.CD;
 		}
 
 		/// <summary>
@@ -336,10 +462,13 @@ namespace App
 			setFieldValue(rep, CRep11_HikiotoshiKaiinMeisai.FFldDate, $"{DateTime.Now:yyyy/MM/dd HH:mm} 作成");
 
 			// ページ番号
-			setFieldValue(rep, CRep11_HikiotoshiKaiinMeisai.FFldPage, $"- {e.Page} -");
+			setFieldValue(rep, CRep11_HikiotoshiKaiinMeisai.FFldPage, ReportCommon.GetPageNoText(e.Page, e.View.Count, LINE_MAX_PAGE)); //¶ 2026/12/23 CC 「- ページ -」から「ページ/総ページ数」に変更
 
 			//会社名
 			setFieldValue(rep, CRep11_HikiotoshiKaiinMeisai.FFldCompanyName, AppGlobal.Basic.BAS_Name);
+
+			//¶ 2026/12/23 CC 対象年月（単月・複数月の範囲）を、見出しの右側に出す
+			setFieldValue(rep, CRep11_HikiotoshiKaiinMeisai.FFldDateYear, taishoYMText);
 		}
 
 		/// <summary>
@@ -422,21 +551,13 @@ namespace App
 
 
 			//金額
-			if (Cast.Int(row[F_RowType]) != 3)
+			if (Cast.Int(row[F_RowType]) != 4)
 			{
 				setCost_zero(rep, CRep11_HikiotoshiKaiinMeisai.FFldCost, row[F_costHiki]);
 			}
 			else
 			{
 				setFieldValue(rep, CRep11_HikiotoshiKaiinMeisai.FFldCost, "");
-			}
-
-			//次頁かつ、次頁始まりの会員データでない場合、会員ｺｰﾄﾞと名前と日付を再度出力
-			if(Cast.Int(row[F_Line])%(LINE_MAX_PAGE +1) == 0 && Cast.String(row[F_Kaiin_Name]) == "")
-			{
-				setFieldValue(rep, CRep11_HikiotoshiKaiinMeisai.FFldCodeKaiin, cd);
-				setFieldValue(rep, CRep11_HikiotoshiKaiinMeisai.FFldNameKaiin, name);
-				setFieldValue(rep, CRep11_HikiotoshiKaiinMeisai.FFldHikiotoshiDate, yd);
 			}
 		}
 

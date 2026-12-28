@@ -22,11 +22,11 @@ namespace App
 		/// <summary>
 		/// マイナーバージョン
 		/// </summary>
-		public const string AppMinor = ".0";
+		public const string AppMinor = ".1";
 		/// <summary>
 		/// リビジョン
 		/// </summary>
-		public const string AppRevision = ".1";
+		public const string AppRevision = ".0";
 		/// <summary>
 		/// アプリケーションバージョン
 		/// </summary>

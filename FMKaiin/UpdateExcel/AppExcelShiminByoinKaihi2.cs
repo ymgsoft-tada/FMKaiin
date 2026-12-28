@@ -3,6 +3,7 @@ using ComponentDB;
 using ComponentIO;
 using System;
 using System.Collections.Generic;
+using System.Drawing;
 
 namespace App
 {
@@ -34,6 +35,19 @@ namespace App
 		const int ColMonth = 1;
 		/// <summary>期計の列</summary>
 		const int ColTotal = 5;
+		/// <summary>備考の列（表の右端）</summary>
+		const int ColBiko = 6;
+
+		/// <summary>明細を、何人ごとに二重線で区切るか</summary>
+		const int DoubleLineInterval = 5;
+
+		//¶ 2026/12/28 CC 明細の行の書式。テンプレートの明細の行と同じ値（理由は createDetailStyle のコメント）
+		/// <summary>明細のフォント</summary>
+		static readonly Font DetailFont = new Font("ＭＳ Ｐ明朝", 13);
+		/// <summary>明細の備考のフォント</summary>
+		static readonly Font DetailBikoFont = new Font("ＭＳ Ｐ明朝", 12);
+		/// <summary>明細の金額の表示形式</summary>
+		const string DetailCostFormat = "#,##0_ ";
 
 		/// <summary>1期あたりの月数</summary>
 		const int MonthCount = 4;
@@ -251,6 +265,12 @@ namespace App
 
 				ids.Add(k.ID);
 
+				//¶ 2026/12/23 CC 同じ会費・年月の調整金額がある会費は、月額を足さない（調整金額を優先。引落データ作成と同じ規則）
+				if (ka.HasChosei(k.ID, ym) == true)
+				{
+					continue;
+				}
+
 				if (k.LinkRow.KaihiShiharai == eShiharai.Genkin)
 				{
 					cost += k.GetCost(ym) ?? 0;
@@ -314,6 +334,9 @@ namespace App
 				setCellFormula(sheet, row, ColTotal, $"SUM({getCellName(row, ColMonth)}:{getCellName(row, ColMonth + MonthCount - 1)})");
 			}
 
+			//¶ 2026/12/23 CC 明細の罫線と氏名の配置（テンプレートの明細は 1 行で、下が二重線・氏名が均等割り付け。複製すると全部の行が同じになる）
+			setDetailStyle(sheet, list.Count);
+
 			// 合計
 			int rowTotal = RowDetail + list.Count;
 			for (int col = ColMonth; col <= ColTotal; col++)
@@ -321,6 +344,71 @@ namespace App
 				//¶ 2026/12/07 CC 会員が1人のときは「B5:B5」ではなく「B5」と書く（Excel で「=SUM(@B5:B5)」と表示されるため）
 				setCellFormula(sheet, rowTotal, col, $"SUM({getRangeName(RowDetail, col, rowTotal - 1, col)})");
 			}
+		}
+
+		/// <summary>
+		/// 明細の行の、下の罫線と、氏名の横位置を設定します。
+		/// </summary>
+		/// <remarks>
+		/// 下の罫線は、5 人ごと（5 人目・10 人目…）と、最後の行（合計行のすぐ上）が二重線。ほかは細線。
+		/// 預かり資料の二重線は、データの内容と関係のない目印（Excel の 5・10・15…行目の下）なので、先頭から 5 人ずつで区切る。
+		/// 氏名は、中央揃え（均等割り付けだと、姓と名の間の空白も 1 文字として割り付けられ、セルの幅いっぱいに広がる）。
+		/// </remarks>
+		/// <param name="sheet">シートオブジェクト</param>
+		/// <param name="count">明細の行数</param>
+		void setDetailStyle(XlsSheet sheet, int count)
+		{
+			for (int i = 0; i < count; i++)
+			{
+				int row = RowDetail + i;
+				bool isDouble = ((i + 1) % DoubleLineInterval == 0) || (i == count - 1);
+
+				for (int col = ColName; col <= ColBiko; col++)
+				{
+					XlsStyle style = createDetailStyle(col);
+					style.BorderBottom = (isDouble == true) ? XlsLineStyleEnum.Double : XlsLineStyleEnum.Thin;
+
+					sheet[row, col].Style = style;
+				}
+			}
+		}
+
+		/// <summary>
+		/// 明細の行の書式を作ります。下の罫線は、呼び出し側で決めます。
+		/// </summary>
+		/// <remarks>
+		/// ComponentExcel は、テンプレートのセルに元からある書式を読めず、書式を入れると、セルの書式がまるごと入れ替わる。
+		/// そのため、テンプレートの明細の行と同じ書式（氏名の横位置のほか）を、ここで作る。
+		/// テンプレートの明細の行のフォント・罫線・表示形式・配置を変えるときは、ここも合わせて変えること。
+		/// </remarks>
+		/// <param name="col">列（0始まり）</param>
+		/// <returns>書式</returns>
+		XlsStyle createDetailStyle(int col)
+		{
+			XlsStyle style = new XlsStyle(book);
+			style.Font = (col == ColBiko) ? DetailBikoFont : DetailFont;
+			style.BorderTop = XlsLineStyleEnum.Thin;
+			style.BorderLeft = (col == ColTotal) ? XlsLineStyleEnum.Double : XlsLineStyleEnum.Thin;
+			style.BorderRight = (col == ColTotal - 1) ? XlsLineStyleEnum.Double : XlsLineStyleEnum.Thin;
+
+			if (col == ColName)
+			{
+				style.AlignHorz = XlsAlignHorzEnum.Center;
+				style.AlignVert = XlsAlignVertEnum.Center;
+			}
+			else
+			if (col >= ColMonth && col < ColTotal)
+			{
+				style.AlignHorz = XlsAlignHorzEnum.Right;
+				style.Format = DetailCostFormat;
+			}
+			else
+			if (col == ColTotal)
+			{
+				style.Format = DetailCostFormat;
+			}
+
+			return style;
 		}
 	}
 }

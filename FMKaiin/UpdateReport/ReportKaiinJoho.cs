@@ -19,6 +19,9 @@ namespace App
 		/// <summary>レポートファイル名</summary>
 		private string ReportFile = $"{AppConst.ReportFolder}{ReportProp.CRepKaiinJohoFilename}";
 
+		/// <summary>OP前・OP後サイン（右上の赤い丸囲みの文字）。初期値は「出さない」</summary>
+		public ReportCommon.eOpSign OpSign { get; set; }
+
 		//¶ 2026/12/03 CC 1 ページに 1 会員
 		private int MAX_LINE = 1;
 
@@ -86,6 +89,9 @@ namespace App
 												);
 
 			repinfo.PrintSection += Repinfo_PrintSection;
+
+			//¶ 2026/12/22 CC OP前・OP後サイン。題名の行の右端。直径 700（約 12mm）。すぐ下（760）に所属医師会の行があるので、これより大きくできない
+			ReportCommon.SetOpSign(repinfo, new ReportCommon.OpSignInfo(OpSign, RepSectionType.Detail, 9850, 0, 700));
 
 			if (repinfo.View.Count == 0)
 			{
@@ -189,7 +195,13 @@ namespace App
 				setFieldValue(rep, CRepKaiinJoho.FFldShisetsuTel, telText(irk[t_iryokikan.FIRK_Tel1], null, irk[t_iryokikan.FIRK_Fax1]));
 				setFieldValue(rep, CRepKaiinJoho.FFldShisetsuPost, irk[t_iryokikan.FIRK_Post]);
 				setFieldValue(rep, CRepKaiinJoho.FFldShisetsuAddr, $"{irk[t_iryokikan.FIRK_Addr1]}　{irk[t_iryokikan.FIRK_Addr2]}".Trim());
-				setFieldValue(rep, CRepKaiinJoho.FFldKaisetsu, lookup(dtKaisetsuShutai, t_kaisetsushutai.FID_Kaisetsushutai, irk[t_iryokikan.FIRK_KaisetsuShutai], t_kaisetsushutai.FKST_Name));
+				
+				DataRow krow = find(dtKaisetsuShutai,t_kaisetsushutai.FID_Kaisetsushutai, irk[t_iryokikan.FIRK_KaisetsuShutai]);
+				string kId = "";
+				if(krow != null)
+				kId = Cast.String(krow[t_kaisetsushutai.FKST_Code]);
+
+				setFieldValue(rep, CRepKaiinJoho.FFldKaisetsu, $"{kId}　{lookup(dtKaisetsuShutai, t_kaisetsushutai.FID_Kaisetsushutai, irk[t_iryokikan.FIRK_KaisetsuShutai], t_kaisetsushutai.FKST_Name)}");
 
 				string byosho = Cast.Bool(irk[t_iryokikan.FIRK_ByoshoUmu]) ? "有" : "無";
 				if (Cast.Int(irk[t_iryokikan.FIRK_Kyoka]) > 0)
@@ -259,7 +271,9 @@ namespace App
 			setFieldValue(rep, CRepKaiinJoho.FFldShusshinIn, xrow[t_kaiin.FKaiin_ShusshinIn]);
 			setFieldValue(rep, CRepKaiinJoho.FFldShuryo, yearMonthText(xrow[t_kaiin.FKaiin_DateShuryo]));
 			setFieldValue(rep, CRepKaiinJoho.FFldGakui, yearMonthText(xrow[t_kaiin.FKaiin_DateShutokuGakui]));
+
 			setFieldValue(rep, CRepKaiinJoho.FFldGakkai, gakkaiText(id_kaiin));
+
 			setFieldValue(rep, CRepKaiinJoho.FFldShiteii, shiteiiText(Cast.Int(xrow[t_kaiin.FKaiin_Shiteii]), Cast.String(xrow[t_kaiin.FKaiin_ShiteiiEtc])));
 
 			//¶ 2026/12/03 CC --- 銀行（指定口座①〜③）---
@@ -297,7 +311,7 @@ namespace App
 				shiten = $"{Cast.String(shitenCode).PadLeft(3, '0')}　{( si == null ? "" : si.BCD_NameShiten )}".Trim();
 
 				kbn = kbnName(enumKbn.DTypeKoza, kozaType);
-				no = Cast.String(kozaNo);
+				no = Cast.String(kozaNo).PadLeft(7, '0');
 				name = Cast.String(kozaName);
 			}
 
@@ -315,7 +329,9 @@ namespace App
 		{
 			List<string> names = new List<string>();
 
-			foreach (DataRow row in dtKaiinKaihi.Select($"{t_kaiin_kaihi.FID_Kaiin} = {id_kaiin} AND {t_kaiin_kaihi.FKaihiTypeIkai} = {(int)type}"))
+			//¶ 2026/12/22 CC 会費コードの順に出す（以前は登録順）
+			foreach (DataRow row in dtKaiinKaihi.Select($"{t_kaiin_kaihi.FID_Kaiin} = {id_kaiin} AND {t_kaiin_kaihi.FKaihiTypeIkai} = {(int)type}")
+				.OrderBy(x => masterCode(dtKaihi, t_kaihi.FID_Kaihi, x[t_kaiin_kaihi.FID_Kaihi], t_kaihi.FCD_Kaihi)))
 			{
 				DataRow kaihi = find(dtKaihi, t_kaihi.FID_Kaihi, row[t_kaiin_kaihi.FID_Kaihi]);
 				if (kaihi != null)
@@ -391,7 +407,9 @@ namespace App
 		string shinryoTantoText(int id_kaiin)
 		{
 			List<string> tanto = new List<string>();
-			foreach (DataRow row in dtKaiinShinryoka.Select($"{t_kaiin_shinryoka.FID_Kaiin} = {id_kaiin}"))
+			//¶ 2026/12/22 CC 診療科コードの順に出す（以前は登録順）
+			foreach (DataRow row in dtKaiinShinryoka.Select($"{t_kaiin_shinryoka.FID_Kaiin} = {id_kaiin}")
+				.OrderBy(x => masterCode(dtShinryoka, t_shinryoka.FID_Shinryoka, x[t_kaiin_shinryoka.FID_Shinryoka], t_shinryoka.FSRK_Code)))
 			{
 				string name = shinryokaName(row[t_kaiin_shinryoka.FID_Shinryoka]);
 				if (name != "")
@@ -416,6 +434,13 @@ namespace App
 			return $"{Cast.String(row[t_shinryoka.FSRK_Code]).PadLeft(2, '0')} {row[t_shinryoka.FSRK_Name]}".Trim();
 		}
 
+		//¶ 2026/12/22 CC 並べ替え用。マスターのコード（マスターに無ければ最後）
+		int masterCode(DataTable table, string idField, object id, string codeField)
+		{
+			DataRow row = find(table, idField, id);
+			return row == null ? int.MaxValue : Cast.Int(row[codeField]);
+		}
+
 		/// <summary>
 		/// 所属学会の名称
 		/// </summary>
@@ -423,12 +448,16 @@ namespace App
 		{
 			List<string> names = new List<string>();
 
-			foreach (DataRow row in dtKaiinGakkai.Select($"{t_kaiin_gakkai.FID_Kaiin} = {id_kaiin}"))
+			//¶ 2026/12/22 CC 学会コードの順に出す（以前は登録順）
+			foreach (DataRow row in dtKaiinGakkai.Select($"{t_kaiin_gakkai.FID_Kaiin} = {id_kaiin}")
+				.OrderBy(x => masterCode(dtGakkai, t_gakkai.FID_Gakkai, x[t_kaiin_gakkai.FID_Gakkai], t_gakkai.FGKAI_Code)))
 			{
 				string name = lookup(dtGakkai, t_gakkai.FID_Gakkai, row[t_kaiin_gakkai.FID_Gakkai], t_gakkai.FGKAI_Name);
 				if (name != "")
 				{
-					names.Add(name);
+					DataRow grow = find(dtGakkai, t_gakkai.FID_Gakkai, row[t_kaiin_gakkai.FID_Gakkai]);
+
+					names.Add($"{grow[t_gakkai.FGKAI_Code]} {name}");
 				}
 			}
 

@@ -360,11 +360,9 @@ namespace App
 		{
 			bool[] period = getPeriod(ka.XRow);
 
-			if (Array.IndexOf(period, true) < 0)
-			{
-				// 対象年に入会期間がない
-				return null;
-			}
+			//¶ 2026/12/23 CC 対象年に入会期間がない会員でも、ここでは「対象なし」にしない。
+			//¶ 2026/12/23 CC 対象年の調整額があれば、その行だけを出す（以前は、調整額を見る前に対象なしにしていた）
+			bool hasPeriod = (Array.IndexOf(period, true) >= 0);
 
 			SheetData sd = new SheetData();
 			sd.Kaiin = ka;
@@ -373,11 +371,18 @@ namespace App
 			// 会費設定
 			foreach (Kaihi k in ka.Kaihis)
 			{
+				//¶ 2026/12/23 CC 対象年に入会期間がないときは、会費設定の行を作らない（全部の月が空欄の行になるため）
+				if (hasPeriod == false)
+				{
+					break;
+				}
+
 				Detail d = newDetail(k.ID, Cast.String(k.XRow.Kaihi_Name_Null), ka.GetShiharai(k), period);
 
 				for (int m = 0; m < MonthCount; m++)
 				{
-					if (period[m] == true)
+					//¶ 2026/12/23 CC 同じ会費・年月の調整額がある月は、月額を入れない（調整額を優先。引落データ作成と同じ規則）
+					if (period[m] == true && ka.HasChosei(k.ID, new DateTime(year, m + 1, 1)) == false)
 					{
 						d.Costs[m] = k.GetCost(m + 1) ?? 0;
 					}
@@ -387,11 +392,13 @@ namespace App
 			}
 
 			//¶ 2026/11/16 CC 調整額は、支払方法に関係なく同じ会費の行へ合算する
+			//¶ 2026/12/23 CC 調整額がある月は、上で月額を入れていないので、その月の金額は調整額だけになる
+			//¶ 2026/12/23 CC 調整額は、入会月より前・退会月より後の月でも出す（帳票の年間会費徴収予定表と同じ。以前は、期間外の月の調整額を読み飛ばしていた）
 			foreach (KeyValuePair<DateTime, List<t_kaiin_chosei>> kvp in ka.Choseis)
 			{
 				int m = kvp.Key.Month - 1;
 
-				if (kvp.Key.Year != year || period[m] == false)
+				if (kvp.Key.Year != year)
 				{
 					continue;
 				}
@@ -411,6 +418,7 @@ namespace App
 				}
 			}
 
+			//¶ 2026/12/23 CC 対象年に入会期間がなく、調整額もない会員は、ここで対象なしになる
 			if (sd.Details.Count == 0)
 			{
 				return null;
@@ -612,9 +620,10 @@ namespace App
 
 				setCellFormula(sheet, row, ColTotal, $"SUM({getCellName(row, ColMonth)}:{getCellName(row, ColMonth + MonthCount - 1)})");
 
-				if (type == eType.Yotei && isKoza(d.Shiharai) == true)
+				//¶ 2026/12/23 CC 現金（9）も出す（帳票の年間会費徴収予定表と同じ。以前は口座だけで、現金は空欄だった）
+				if (type == eType.Yotei && (isKoza(d.Shiharai) == true || d.Shiharai == eShiharai.Genkin))
 				{
-					//¶ 2026/11/16 CC 扱銀行は口座の番号。現金などは空欄
+					//¶ 2026/11/16 CC 扱銀行は口座の番号。支払方法が未設定の行は空欄
 					setCellValue(sheet, row, ColBankIdx, (int)d.Shiharai);
 				}
 			}
@@ -653,6 +662,12 @@ namespace App
 					setCellValue(sheet, RowBankInfo + extra + line, 0,
 						$"扱銀行　{(int)shiharai}. {koza.BankName} 　　 　{koza.ShitenName}　　{koza.KozaType}　{koza.KozaNo}");
 					line++;
+				}
+
+				//¶ 2026/12/23 CC 現金の行があるときは、口座のあとに「扱銀行 9. 現金」を出す（帳票の年間会費徴収予定表と同じ）
+				if (sd.Details.Exists(x => x.Shiharai == eShiharai.Genkin) == true)
+				{
+					setCellValue(sheet, RowBankInfo + extra + line, 0, $"扱銀行　{(int)eShiharai.Genkin}. 現金");
 				}
 			}
 			else

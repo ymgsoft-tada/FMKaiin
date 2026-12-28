@@ -48,9 +48,6 @@ namespace App
 		const string F_CostTotal = "F_CostTotal";
 		const string F_BankIfax = "F_BankIfax";
 
-		/// <summary>会員ごと最大ページ数</summary>
-		Dictionary<int, int> maxpages;
-
 		DBView dvKaihi;
 
 		/// <summary>
@@ -97,8 +94,9 @@ namespace App
 		/// <param name="toKbnCd">出力対象会費区分To</param>
 		/// <param name="fromId">出力対象会費From（会費の ID）</param>
 		/// <param name="toId">出力対象会費To（会費の ID）</param>
+		/// <param name="includeHidden">検索時表示区分が「表示しない」の会費も出すか</param>
 		/// </summary>
-		public void CreateView(object fromKbnCd = null, object toKbnCd = null, object fromId = null, object toId = null)
+		public void CreateView(object fromKbnCd = null, object toKbnCd = null, object fromId = null, object toId = null, bool includeHidden = false)
 		{
 			// 出力用テーブルの作成
 			DataTable dt = new DataTable();
@@ -160,16 +158,18 @@ namespace App
 			if (fromKaihi != null) where_kaihi += $" AND {TableProp.t_kaihi}.{t_kaihi.FCD_Kaihi} >= {fromKaihi.CD}";
 			if (toKaihi != null) where_kaihi += $" AND {TableProp.t_kaihi}.{t_kaihi.FCD_Kaihi} <= {toKaihi.CD}";
 
+			//¶ 2026/12/19 CC 検索時表示区分が「表示しない」の会費（コンバートで入った名称なしの行など）は、指定があったときだけ出す
+			if (includeHidden == false) where_kaihi += $" AND {TableProp.t_kaihi}.{t_kaihi.FKaihi_SearchUsed} = TRUE";
+
 			// 会費情報
-			dvKaihi = new DBView(AppGlobal.DB.FillQuery($"SELECT * FROM {TableProp.t_kaihi} WHERE {where_kaihi}"));
+			//¶ 2026/12/22 CC 会費コードの順に読む（以前は並びの指定が無かった）
+			dvKaihi = new DBView(AppGlobal.DB.FillQuery($"SELECT * FROM {TableProp.t_kaihi} WHERE {where_kaihi} ORDER BY {TableProp.t_kaihi}.{t_kaihi.FCD_Kaihi}"));
 
 			// 会費マスタが0件でなければ処理
 			if (dvKaihi.Count > 0)
 			{
 				// 会費区分別に集計しておく
 				SortedDictionary<int, List<KaihiData>> dics = new SortedDictionary<int, List<KaihiData>>();
-
-				maxpages = new Dictionary<int, int>();
 
 				// 会費区分コードのループ
 				foreach (var kvp in enumKbn.DTypeKaihi)
@@ -298,19 +298,6 @@ namespace App
 
 			// 登録順のまま出力ビューへ反映
 			OutView = new DBView(dt);
-
-			// 会費区分コード別の最大ページ数を取得
-			for (int i = 0; i < OutView.Count; i++)
-			{
-				int id = Cast.Int(OutView[i][F_KaihiType]);
-				int page = Cast.Int(OutView[i][F_Page]);
-
-				if (maxpages.ContainsKey(id) == false)
-				{
-					maxpages.Add(id, 0);
-				}
-				maxpages[id] = page;
-			}
 		}
 
 		/// <summary>
@@ -393,11 +380,7 @@ namespace App
 			int kaihiKbn = Cast.Int(row[F_KaihiType]);
 			string kaihiKbnName = enumKbn.DTypeKaihi[kaihiKbn];
 			string title = $"会費種別一覧表";
-			string pageno = "";
-			if (maxpages.ContainsKey(kaihiKbn) == true && maxpages[kaihiKbn] > 1)
-			{
-				pageno = $"{row[F_Page]}/{maxpages[kaihiKbn]}";
-			}
+			string pageno = ReportCommon.GetPageNoText(e.Page, e.View.Count, LINE_MAX_PAGE); //¶ 2026/12/23 CC 会費区分ごとの番号から、全体の通し番号（ページ/総ページ数）に変更
 
 			// タイトル
 			setFieldValue(rep, CRep06_KaihiList.FFldTitle, title);

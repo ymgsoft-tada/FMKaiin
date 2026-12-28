@@ -36,14 +36,19 @@ namespace App
 		const string Maru = "○";
 
 		//¶ 2026/11/16 CC テンプレート上の位置（0始まり）。全書類タイプで共通のもの
+		//¶ 2026/12/23 CC テンプレートの最上段に医療機関名の行、左端に 1 列を足したので、行・列の位置を 1 つずつずらした
+		/// <summary>医療機関名の行</summary>
+		const int RowIryo = 0;
+		/// <summary>医療機関名の列</summary>
+		const int ColIryo = 0;
 		/// <summary>宛名の列</summary>
-		const int ColAtena = 0;
+		const int ColAtena = 1;
 		/// <summary>組グループ会費の名称の列</summary>
-		const int ColGroupName = 1;
+		const int ColGroupName = 2;
 		/// <summary>金額の列（基本会費は年額、医会等は月額）</summary>
-		const int ColCost = 2;
+		const int ColCost = 3;
 		/// <summary>○の列（新入会は「入会希望」、変更は「現在」）</summary>
-		const int ColMaru = 3;
+		const int ColMaru = 4;
 
 		//¶ 2026/11/16 CC 基本会費の行に対応する会費コード。属性は日医・県医・市医の3つしかなく、行は会費コードで決める
 		/// <summary>標準（日医4・県医6・市医3）</summary>
@@ -154,11 +159,11 @@ namespace App
 				{
 					TemplateFile = "KaihiShinseiNyukai.xlsx",
 					Title = "各種医会等申請書（新入会）",
-					RowAtena = 0,
-					RowKihon = 9,
+					RowAtena = 1,
+					RowKihon = 10,
 					KihonCodes = CodesStandard,
-					RowIkai = 24,
-					RowGroup = 44,
+					RowIkai = 25,
+					RowGroup = 45,
 				}
 			},
 			{
@@ -167,9 +172,9 @@ namespace App
 				{
 					TemplateFile = "KaihiShinseiNyukaiKenshui.xlsx",
 					Title = "各種医会等申請書（新入会・研修医）",
-					RowKihon = 8,
+					RowKihon = 9,
 					KihonCodes = CodesKenshui,
-					RowIkai = 28,
+					RowIkai = 29,
 				}
 			},
 			{
@@ -177,13 +182,13 @@ namespace App
 				{
 					TemplateFile = "KaihiShinseiHenko.xlsx",
 					Title = "各種医会等申請書（変更）",
-					RowAtena = 0,
-					RowKihon = 8,
+					RowAtena = 1,
+					RowKihon = 9,
 					KihonCodes = CodesStandard,
-					RowIkai = 23,
-					RowHaiku = 43,
-					RowShogi = 44,
-					RowGroup = 45,
+					RowIkai = 24,
+					RowHaiku = 44,
+					RowShogi = 45,
+					RowGroup = 46,
 					WriteGroup = true,
 				}
 			},
@@ -192,14 +197,14 @@ namespace App
 				{
 					TemplateFile = "KaihiShinseiHenkoKorei.xlsx",
 					Title = "各種医会等申請書（変更・高齢用）",
-					RowAtena = 0,
-					RowKihon = 8,
+					RowAtena = 1,
+					RowKihon = 9,
 					KihonCodes = CodesKorei,
 					MonthlyCodes = CodesKoreiMonthly,
-					RowIkai = 21,
-					RowHaiku = 41,
-					RowShogi = 42,
-					RowGroup = 43,
+					RowIkai = 22,
+					RowHaiku = 42,
+					RowShogi = 43,
+					RowGroup = 44,
 					WriteGroup = true,
 				}
 			},
@@ -208,13 +213,13 @@ namespace App
 				{
 					TemplateFile = "KaihiShinseiHenko4joC.xlsx",
 					Title = "各種医会等申請書（変更・4条C）",
-					RowAtena = 0,
-					RowKihon = 8,
+					RowAtena = 1,
+					RowKihon = 9,
 					KihonCodes = Codes4joC,
-					RowIkai = 24,
-					RowHaiku = 44,
-					RowShogi = 45,
-					RowGroup = 46,
+					RowIkai = 25,
+					RowHaiku = 45,
+					RowShogi = 46,
+					RowGroup = 47,
 					WriteGroup = true,
 				}
 			},
@@ -291,6 +296,11 @@ namespace App
 			{
 				sheet.Name = kaiin.CodeString;
 			}
+
+			//¶ 2026/12/23 CC 医療機関名（通称）。最上段に、全角空白を 1 つ付けて出す。医療機関が未登録の会員は空欄
+			IryoKikan irk = AppGlobal.IryoKikans.Get(kaiin.XRow.ID_Iryokikan);
+			string iryoName = (irk == null) ? "" : Cast.String(irk.XRow.IRK_Tsusho).Trim();
+			setCellValue(sheet, RowIryo, ColIryo, (iryoName == "") ? "" : $"　{iryoName}");
 
 			// 宛名
 			if (layout.RowAtena >= 0)

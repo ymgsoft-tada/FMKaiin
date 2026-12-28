@@ -20,7 +20,10 @@ namespace App
 		/// <summary>レポートファイル名</summary>
 		private string ReportFile = $"{AppConst.ReportFolder}{ReportProp.CRepKaihiFilename}";
 
-		private int LINE_MAX_PAGE = 17;
+		/// <summary>OP前・OP後サイン（右上の赤い丸囲みの文字）。初期値は「出さない」</summary>
+		public ReportCommon.eOpSign OpSign { get; set; }
+
+		private int LINE_MAX_PAGE = 17; //¶ 2026/12/22 CC 14 → 17。レイアウト（Kaihi.rep）のヘッダーとフッターを詰めたので、17 行で 1 ページに収まる
 
 		/// <summary>選択中の年</summary>
 		public DateTime SelectedDateYear { get; set; }
@@ -166,6 +169,8 @@ namespace App
 
 				maxpages = new Dictionary<int, int>();
 
+				AppSDate.GetYearMonth(SelectedDateYear);
+
 				// --会員のループ--
 				for (int i = 0; i < dvKaiin.Count; i++)
 				{
@@ -185,56 +190,141 @@ namespace App
 
 						KaihiData kd;
 
+						int selectYm = Cast.Int(AppSDate.GetYearMonthSeirekiSlash(SelectedDateYear).Replace("/", ""));
+						// 入会月の算出 #6246
+						int monthNyukai = 0;
+						int nyukaiYm = Cast.Int(AppSDate.GetYearMonthSeirekiSlash(kin.XRow.Kaiin_DateNyukai).Replace("/", ""));
+						if (AppSDate.GetYearSeireki(SelectedDateYear) == AppSDate.GetYearSeireki(kin.XRow.Kaiin_DateNyukai))
+						{
+							string nyukai_ym = AppSDate.GetYearMonthSeirekiSlash(kin.XRow.Kaiin_DateNyukai);
+							monthNyukai = Cast.Int(nyukai_ym.Substring(nyukai_ym.Length - 2));
+						}
+						else if (selectYm < nyukaiYm) // #6270
+						{
+							monthNyukai = 13; // 入会年月以前の対象年月の場合、1～12より大きい値をセット
+						}
+
+						// 退会月の算出 #6246考慮漏れ
+						// ※在籍区分:退会 かつ 退会年月日:値あり 以外は考慮しない
+						int monthTaikai = 13;
+						int taikaiYm = Cast.Int(AppSDate.GetYearMonthSeirekiSlash(kin.XRow.Kaiin_DateTaikai).Replace("/", ""));
+						if (kin.XRow.Kaiin_TypeZaiseki == eTypeZaiseki.Taikai && kin.XRow.Kaiin_DateTaikai_Null != null &&
+							AppSDate.GetYearSeireki(SelectedDateYear) == AppSDate.GetYearSeireki(kin.XRow.Kaiin_DateTaikai))
+						{
+							string taikai_ym = AppSDate.GetYearMonthSeirekiSlash(kin.XRow.Kaiin_DateTaikai);
+							monthTaikai = Cast.Int(taikai_ym.Substring(taikai_ym.Length - 2));
+						}
+						else if (kin.XRow.Kaiin_TypeZaiseki == eTypeZaiseki.Taikai && kin.XRow.Kaiin_DateTaikai_Null != null && selectYm > taikaiYm) // #6270 //¶ 2026/12/25 CC 退会年月日が空の会員は対象外にする（空だと taikaiYm が 101 になり、全員が退会後の扱いで金額が 0 になっていた）
+						{
+							monthTaikai = 0; // 退会年月以降の対象年月の場合、1～12より小さい値をセット
+						}
+
+						//¶ 2026/12/23 CC 会費調整は、調整の行を作らず、同じ会費の行の金額に入れる（調整がある月は、月額の代わりに調整の金額。引落データ作成と同じ規則。利用者の指示）。
+						//¶ 2026/12/23 CC 対象年の会員の調整を、会費コード → 年月の順に読み、会費・月ごとの金額（キーは 会費ID_月。同じ会費・月に 2 件以上あれば合計）にまとめる
+						dvKaiinChosei.RowFilterQuery($"{t_kaiin_chosei.FID_Kaiin} = {kin.ID}");
+						List<t_kaiin_chosei> choseis = new List<t_kaiin_chosei>();
+						for (int k = 0; k < dvKaiinChosei.Count; k++)
+						{
+							choseis.Add(new t_kaiin_chosei(dvKaiinChosei[k]));
+						}
+						choseis = choseis.OrderBy(x => { Kaihi c = AppGlobal.Kaihis.Get(x.ID_Kaihi); return c == null ? int.MaxValue : c.CD; }).ThenBy(x => x.KCS_DateYM).ToList();
+
+						Dictionary<string, decimal> choseiCosts = new Dictionary<string, decimal>();
+						for (int k = 0; k < choseis.Count; k++)
+						{
+							string ckey = $"{choseis[k].ID_Kaihi}_{choseis[k].KCS_DateYM.Month}";
+							if (choseiCosts.ContainsKey(ckey) == false)
+							{
+								choseiCosts.Add(ckey, 0m);
+							}
+							choseiCosts[ckey] += choseis[k].KCS_Cost;
+						}
+
+						//¶ 2026/12/23 CC 行を作った会費（会員の会費設定にある会費）。調整を入れるのは、その会費の最初の行だけ
+						HashSet<int> settingKaihiIDs = new HashSet<int>();
+
 						// 参加医会データ
-						for (int k = 0; k < kin.Kaihis.Count; k++)
+						//¶ 2026/12/22 CC 会費コードの順に出す（以前は会員への登録順）
+						List<Kaihi> sortedKaihis = kin.Kaihis.OrderBy(x => x.CD).ToList();
+						for (int k = 0; k < sortedKaihis.Count; k++)
 						{
 							// 会費情報の格納
 							kd = new KaihiData();
 							kd.Kaiin = kin;
-							kd.KaihiName = kin.Kaihis[k].XRow.Kaihi_Name_Null;
+							kd.KaihiName = sortedKaihis[k].XRow.Kaihi_Name_Null;
+
+							bool firstRow = (settingKaihiIDs.Contains(sortedKaihis[k].ID) == false);
+							settingKaihiIDs.Add(sortedKaihis[k].ID);
+
 							kd.Cost = 0;
 							for (int j = 1; j <= 12; j++)
 							{
-								kd.Cost += kin.Kaihis[k].GetCost(j); // 年合計
+								string ckey = $"{sortedKaihis[k].ID}_{j}";
+								if (choseiCosts.ContainsKey(ckey) == true)
+								{
+									//¶ 2026/12/23 CC 調整がある月は、月額の代わりに調整の金額を足す（入会・退会の月には左右されない。以前の調整の行と同じ扱い）
+									if (firstRow == true)
+									{
+										kd.Cost += choseiCosts[ckey];
+									}
+								}
+								else
+								// #6246 指定年の入会者の場合、入会月以前は加算しない
+								//       指定年の退会者の場合、退会月以降は加算しない
+								if (j >= monthNyukai && j <= monthTaikai)
+								{
+									kd.Cost += sortedKaihis[k].GetCost(j); // 年合計
+								}
 							}
-							kd.BankIdx = (int)kin.GetShiharai(kin.Kaihis[k].ID);
-							kd.Biko = kin.Kaihis[k].XRow.Kaihi_Biko;
+							kd.BankIdx = (int)kin.GetShiharai(sortedKaihis[k].ID);
+							kd.Biko = sortedKaihis[k].XRow.Kaihi_Biko;
 
 							// 会員ごと会費リスト追加
 							dics[kin.CD].Add(kd);
 
 							// 支払方法リストの処理
-							if (dics_shiharaiKoza[kin.CD].Contains(kin.GetShiharai(kin.Kaihis[k].ID)) == false)
+							if (dics_shiharaiKoza[kin.CD].Contains(kin.GetShiharai(sortedKaihis[k].ID)) == false)
 							{
-								dics_shiharaiKoza[kin.CD].Add(kin.GetShiharai(kin.Kaihis[k].ID));
+								dics_shiharaiKoza[kin.CD].Add(kin.GetShiharai(sortedKaihis[k].ID));
 							}
 
 							// 会費合計の処理
 							dics_costTotal[kin.CD] += kd.Cost;
 						}
 
-						//¶ 2026/12/07 CC 対象年の会費調整を、会費ごとの行として足し、年間合計に含める
-						dvKaiinChosei.RowFilterQuery($"{t_kaiin_chosei.FID_Kaiin} = {kin.ID}");
-						for (int k = 0; k < dvKaiinChosei.Count; k++)
+						//¶ 2026/12/23 CC 会費設定にない会費の調整だけ、行を足す（会費ごとに 1 行で、対象年の合計。扱銀行は、その会費の最初の調整の支払方法）
+						Dictionary<int, KaihiData> extraRows = new Dictionary<int, KaihiData>();
+						for (int k = 0; k < choseis.Count; k++)
 						{
-							t_kaiin_chosei crow = new t_kaiin_chosei(dvKaiinChosei[k]);
-							Kaihi kh = AppGlobal.Kaihis.Get(crow.ID_Kaihi);
+							t_kaiin_chosei crow = choseis[k];
 
-							kd = new KaihiData();
-							kd.Kaiin = kin;
-							kd.KaihiName = kh == null ? "" : kh.XRow.Kaihi_Name_Null;
-							kd.Cost = crow.KCS_Cost;
-							kd.BankIdx = (int)crow.KCS_Shiharai;
-							kd.Biko = "";
-
-							dics[kin.CD].Add(kd);
-
-							if (dics_shiharaiKoza[kin.CD].Contains(crow.KCS_Shiharai) == false)
+							if (settingKaihiIDs.Contains(crow.ID_Kaihi) == true)
 							{
-								dics_shiharaiKoza[kin.CD].Add(crow.KCS_Shiharai);
+								continue;
 							}
 
-							dics_costTotal[kin.CD] += kd.Cost;
+							if (extraRows.ContainsKey(crow.ID_Kaihi) == false)
+							{
+								Kaihi kh = AppGlobal.Kaihis.Get(crow.ID_Kaihi);
+
+								kd = new KaihiData();
+								kd.Kaiin = kin;
+								kd.KaihiName = kh == null ? "" : kh.XRow.Kaihi_Name_Null;
+								kd.Cost = 0;
+								kd.BankIdx = (int)crow.KCS_Shiharai;
+								kd.Biko = "";
+								extraRows.Add(crow.ID_Kaihi, kd);
+
+								dics[kin.CD].Add(kd);
+
+								if (dics_shiharaiKoza[kin.CD].Contains(crow.KCS_Shiharai) == false)
+								{
+									dics_shiharaiKoza[kin.CD].Add(crow.KCS_Shiharai);
+								}
+							}
+
+							extraRows[crow.ID_Kaihi].Cost += crow.KCS_Cost;
+							dics_costTotal[kin.CD] += crow.KCS_Cost;
 						}
 					}
 				}
@@ -350,6 +440,9 @@ namespace App
 			repinfo.PrintSection	+= Repinfo_PrintSection;
 			repinfo.EndPage			+= Repinfo_EndPage;
 
+			//¶ 2026/12/22 CC OP前・OP後サイン。右上の「コード:」（下線が 542）の下。直径 850（約 15mm）
+			ReportCommon.SetOpSign(repinfo, new ReportCommon.OpSignInfo(OpSign, RepSectionType.PageHeader, 8810, 620, 850));
+
 			if(repinfo.View.Count == 0)
 			{
 				//出力するデータがない
@@ -411,6 +504,8 @@ namespace App
 			string title = "";
 			string pageno = "";
 
+			RepTextField f;
+
 			if (kin != null)
 			{
 				post = $"〒{kin.XRow.Kaiin_Post}";
@@ -440,6 +535,7 @@ namespace App
 				if (maxpages.ContainsKey(kin.ID) == true && maxpages[kin.ID] > 1)
 				{
 					pageno = $"{row[F_Page]}/{maxpages[kin.ID]}";
+					//pageno = $"-{e.Page}-"; // 現行帳票踏襲の場合
 				}
 			}
 
@@ -467,21 +563,24 @@ namespace App
 			setCost_zero(rep, CRep05_KaihiUchiwakeYear.FFldCostTotal, dics_costTotal[kin.CD]);
 
 			// 扱銀行
-			string lblbank1 = "";
+			string lblbank1 = "扱銀行 １．"; // #6268 ラベルは常時表示
 			string bankname1 = "";
 			string bankshitenname1 = "";
 			string bankkozatype1 = "";
 			string bankkozano1 = "";
-			string lblbank2 = "";
+			string lblbank2 = "扱銀行 ２．";
 			string bankname2 = "";
 			string bankshitenname2 = "";
 			string bankkozatype2 = "";
 			string bankkozano2 = "";
-			string lblbank3 = "";
+			string lblbank3 = "扱銀行 ３．";
 			string bankname3 = "";
 			string bankshitenname3 = "";
 			string bankkozatype3 = "";
 			string bankkozano3 = "";
+			string lblbank9 = "扱銀行 ９．";
+			string bankname9 = "";
+			//string bankgenkintxt = ""; // 使用しないかも
 
 			for (int i = 0; i < dics_shiharaiKoza[kin.CD].Count; i++)
 			{
@@ -493,7 +592,7 @@ namespace App
 						bank = AppGlobal.BankCodeMg.GetBankCodeRow(kin.XRow.Kaiin_BankCode1_Null, kin.XRow.Kaiin_BankShitenCode1_Null);
 						if (bank != null)
 						{
-							lblbank1 = "扱銀行 １．";
+							//lblbank1 = "扱銀行 １．";
 							bankname1 = bank.BCD_FullName;
 							bankshitenname1 = bank.BCD_NameShiten;
 							bankkozatype1 = enumKbn.DTypeKoza[(int)kin.XRow.Kaiin_BankKozaType1];
@@ -506,7 +605,7 @@ namespace App
 						bank = AppGlobal.BankCodeMg.GetBankCodeRow(kin.XRow.Kaiin_BankCode2_Null, kin.XRow.Kaiin_BankShitenCode2_Null);
 						if (bank != null)
 						{
-							lblbank2 = "扱銀行 ２．";
+							//lblbank2 = "扱銀行 ２．";
 							bankname2 = bank.BCD_FullName;
 							bankshitenname2 = bank.BCD_NameShiten;
 							bankkozatype2 = enumKbn.DTypeKoza[(int)kin.XRow.Kaiin_BankKozaType2];
@@ -518,33 +617,116 @@ namespace App
 						bank = AppGlobal.BankCodeMg.GetBankCodeRow(kin.XRow.Kaiin_BankCode3_Null, kin.XRow.Kaiin_BankShitenCode3_Null);
 						if (bank != null)
 						{
-							lblbank3 = "扱銀行 ３．";
+							//lblbank3 = "扱銀行 ３．";
 							bankname3 = bank.BCD_FullName;
 							bankshitenname3 = bank.BCD_NameShiten;
 							bankkozatype3 = enumKbn.DTypeKoza[(int)kin.XRow.Kaiin_BankKozaType3];
 							bankkozano3 = kin.XRow.Kaiin_BankKozaNo3.PadLeft(7, '0');
 						}
 						break;
+
+					case eShiharai.Genkin: // #6268
+						//lblbank9 = "扱銀行 ９．";
+						bankname9 = "現金";
+						//bankgenkintxt = "※扱銀行 ９．は現金支払を示す"; // 注釈文言でも対応できるように準備
+						break;
 				}
 			}
 
+			// --扱銀行1--
 			setFieldValue(rep, CRep05_KaihiUchiwakeYear.FFldBanklbl1, lblbank1);
+
+			// 銀行名(フォントサイズ調整)
+			f = (RepTextField)rep.Fields[CRep05_KaihiUchiwakeYear.FFldBankName1];
+			if (bankname1.Length > 10)
+			{
+				f.Font.Size = 6;
+			}
+			else
+			{
+				f.Font.Size = (float)9.75;
+			}
 			setFieldValue(rep, CRep05_KaihiUchiwakeYear.FFldBankName1, bankname1);
+
+			// 銀行支店名(フォントサイズ調整)
+			f = (RepTextField)rep.Fields[CRep05_KaihiUchiwakeYear.FFldBankShitenName1];
+			if (bankshitenname1.Length > 10)
+			{
+				f.Font.Size = 6;
+			}
+			else
+			{
+				f.Font.Size = (float)9.75;
+			}
 			setFieldValue(rep, CRep05_KaihiUchiwakeYear.FFldBankShitenName1, bankshitenname1);
+
 			setFieldValue(rep, CRep05_KaihiUchiwakeYear.FFldBankType1, bankkozatype1);
 			setFieldValue(rep, CRep05_KaihiUchiwakeYear.FFldBankNo1, bankkozano1);
 
+			// --扱銀行2--
 			setFieldValue(rep, CRep05_KaihiUchiwakeYear.FFldBanklbl2, lblbank2);
+
+			// 銀行名(フォントサイズ調整)
+			f = (RepTextField)rep.Fields[CRep05_KaihiUchiwakeYear.FFldBankName2];
+			if (bankname2.Length > 10)
+			{
+				f.Font.Size = 6;
+			}
+			else
+			{
+				f.Font.Size = (float)9.75;
+			}
 			setFieldValue(rep, CRep05_KaihiUchiwakeYear.FFldBankName2, bankname2);
+
+			// 銀行支店名(フォントサイズ調整)
+			f = (RepTextField)rep.Fields[CRep05_KaihiUchiwakeYear.FFldBankShitenName2];
+			if (bankshitenname2.Length > 10)
+			{
+				f.Font.Size = 6;
+			}
+			else
+			{
+				f.Font.Size = (float)9.75;
+			}
 			setFieldValue(rep, CRep05_KaihiUchiwakeYear.FFldBankShitenName2, bankshitenname2);
+
 			setFieldValue(rep, CRep05_KaihiUchiwakeYear.FFldBankType2, bankkozatype2);
 			setFieldValue(rep, CRep05_KaihiUchiwakeYear.FFldBankNo2, bankkozano2);
 
+			// --扱銀行3--
 			setFieldValue(rep, CRep05_KaihiUchiwakeYear.FFldBanklbl3, lblbank3);
+
+			// 銀行名(フォントサイズ調整)
+			f = (RepTextField)rep.Fields[CRep05_KaihiUchiwakeYear.FFldBankName3];
+			if (bankname3.Length > 10)
+			{
+				f.Font.Size = 6;
+			}
+			else
+			{
+				f.Font.Size = (float)9.75;
+			}
 			setFieldValue(rep, CRep05_KaihiUchiwakeYear.FFldBankName3, bankname3);
+
+			// 銀行支店名(フォントサイズ調整)
+			f = (RepTextField)rep.Fields[CRep05_KaihiUchiwakeYear.FFldBankShitenName3];
+			if (bankshitenname3.Length > 10)
+			{
+				f.Font.Size = 6;
+			}
+			else
+			{
+				f.Font.Size = (float)9.75;
+			}
 			setFieldValue(rep, CRep05_KaihiUchiwakeYear.FFldBankShitenName3, bankshitenname3);
+
 			setFieldValue(rep, CRep05_KaihiUchiwakeYear.FFldBankType3, bankkozatype3);
 			setFieldValue(rep, CRep05_KaihiUchiwakeYear.FFldBankNo3, bankkozano3);
+
+			// --扱銀行9--
+			setFieldValue(rep, CRep05_KaihiUchiwakeYear.FFldBanklbl4, lblbank9);
+			setFieldValue(rep, CRep05_KaihiUchiwakeYear.FFldBankName4, bankname9);
+			//setFieldValue(rep, CRep05_KaihiUchiwakeYear.FFldBanklblTxt, bankgenkintxt);
 
 			// 発行日
 			setFieldValue(rep, CRep05_KaihiUchiwakeYear.FFldDateOut, $"{DateTime.Now:yyyy年MM月dd日}");

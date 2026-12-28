@@ -5,7 +5,7 @@ VisualStudioVersion = 16.0.31313.79
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FMKaiin", "FMKaiin\FMKaiin.csproj", "{3349168E-D5B6-4D37-81A1-0005ABC11A13}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "comset", "..\..\_Library\_All\comset\comset\comset.csproj", "{D17AEB80-16EA-461E-8707-22A309D4E71C}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "scomset", "..\..\_Library\_All\scomset\scomset\scomset.csproj", "{C9E300CD-6D47-46CB-B2A1-493F939B2191}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "_AppPostInstall", "AppPostInstall\_AppPostInstall.csproj", "{4E04568F-A957-4837-ABED-A98F86FE1EB7}"
 EndProject
@@ -21,10 +21,10 @@ Global
 		{3349168E-D5B6-4D37-81A1-0005ABC11A13}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{3349168E-D5B6-4D37-81A1-0005ABC11A13}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{3349168E-D5B6-4D37-81A1-0005ABC11A13}.Release|Any CPU.Build.0 = Release|Any CPU
-		{D17AEB80-16EA-461E-8707-22A309D4E71C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{D17AEB80-16EA-461E-8707-22A309D4E71C}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{D17AEB80-16EA-461E-8707-22A309D4E71C}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{D17AEB80-16EA-461E-8707-22A309D4E71C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C9E300CD-6D47-46CB-B2A1-493F939B2191}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C9E300CD-6D47-46CB-B2A1-493F939B2191}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C9E300CD-6D47-46CB-B2A1-493F939B2191}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C9E300CD-6D47-46CB-B2A1-493F939B2191}.Release|Any CPU.Build.0 = Release|Any CPU
 		{4E04568F-A957-4837-ABED-A98F86FE1EB7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{4E04568F-A957-4837-ABED-A98F86FE1EB7}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{4E04568F-A957-4837-ABED-A98F86FE1EB7}.Release|Any CPU.ActiveCfg = Release|Any CPU

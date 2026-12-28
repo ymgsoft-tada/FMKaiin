@@ -21,11 +21,10 @@ namespace App
 		private string ReportFile = $"{AppConst.ReportFolder}{ReportProp.CRepIryoKikanFilename}";
 
 		private DBView outView;
+		private DBView dvKamoku;
 		private DBView dvIryokikan_shinryoka;
 
-		private int nendo;
 		private int MAX_LINE = 15;
-		private string FldKamoku = "FldKamoku";
 
 		/// <summary>
 		/// 
@@ -34,8 +33,10 @@ namespace App
 		{
 			outView = _outview;
 			dvIryokikan_shinryoka = new DBView(AppGlobal.DB.GetFillTable(TableProp.t_iryokikan_shinryoka));
-
 			dvIryokikan_shinryoka.SortQuery(t_iryokikan_shinryoka.FID_Iryokikan);
+
+			dvKamoku = new DBView(AppGlobal.DB.GetFillTable(TableProp.t_shinryoka));
+			dvKamoku.SortQuery(t_shinryoka.FID_Shinryoka);
 		}
 
 		/// <summary>
@@ -109,7 +110,7 @@ namespace App
 			
 			//¶ 2026/12/07 CC ほかの帳票と同じく、月・日・時・分を 2 桁にする
 			setFieldValue(rep, CRepIryoKikanList.FFldDate, $"{DateTime.Now.ToString("yyyy/MM/dd HH:mm")} 作成");
-			setFieldValue(rep, CRepIryoKikanList.FFldPage, $"-{e.Page}-");
+			setFieldValue(rep, CRepIryoKikanList.FFldPage, ReportCommon.GetPageNoText(e.Page, e.View.Count, MAX_LINE)); //¶ 2026/12/23 CC 「-ページ-」から「ページ/総ページ数」に変更
 
 			setFieldValue(rep, CRepIryoKikanList.FFldCompanyName, AppGlobal.Basic.BAS_Name);
 		}
@@ -175,30 +176,50 @@ namespace App
 			}
 
 			//診療科目
+			string kamoku = "";
 			if(Cast.String(xrow[t_iryokikan.FID_Iryokikan]) != "")
 			{
-				DataRowView[] rows = dvIryokikan_shinryoka.DataView.FindRows(Cast.String(xrow[t_iryokikan.FID_Iryokikan]));
+				//¶ 2026/12/22 CC チェックの付いた診療科を、診療科コードの順に出す（以前は、登録順の先頭 10 行のうちチェックの付いたもの）
+				DataRowView[] rows = dvIryokikan_shinryoka.DataView.FindRows(Cast.String(xrow[t_iryokikan.FID_Iryokikan]))
+					.Where(x => Cast.Bool(x[t_iryokikan_shinryoka.FChk_Shinryoka]) == true)
+					.OrderBy(x => shinryokaCode(x[t_shinryoka.FID_Shinryoka])).ToArray();
 
-				for (int i = 0 ; i <= 4 ; i++)
+				for (int i = 0 ; i <= 9 ; i++)
 				{
 
-					if(i<=rows.Length-1)
+					if (i <= rows.Length - 1)
 					{
-						 setFieldValue(rep, FldKamoku + i, Cast.String(rows[i][t_shinryoka.FID_Shinryoka]).PadLeft(2, '0'));
-					 }
-					else
+						if(Cast.Bool(rows[i][t_iryokikan_shinryoka.FChk_Shinryoka]) == true)
+						{
+							dvKamoku.FindRow(rows[i][t_shinryoka.FID_Shinryoka]);
+							kamoku += $"{Cast.String(dvKamoku.CurrentRow[t_shinryoka.FSRK_Code]).PadLeft(2, '0')}　";
+						}
+					}
+
+					if (kamoku != "" && i == 4)
 					{
-						setFieldValue(rep, FldKamoku + i, "");
+						kamoku += Environment.NewLine;
 					}
 				}
 			}
+			if (kamoku != "")
+			{
+				setFieldValue(rep, CRepIryoKikanList.FFldKamoku0, kamoku);
+			}
 			else
 			{
-				for (int i = 0 ; i <= 4 ; i++)
-				{
-					setFieldValue(rep, FldKamoku + i, "");
-				}
+				setFieldValue(rep, CRepIryoKikanList.FFldKamoku0, "");
 			}
+		}
+
+		//¶ 2026/12/22 CC 並べ替え用。診療科のコード（診療科マスタに無ければ最後）
+		int shinryokaCode(object id)
+		{
+			if (dvKamoku.FindRow(id) == false)
+			{
+				return int.MaxValue;
+			}
+			return Cast.Int(dvKamoku.CurrentRow[t_shinryoka.FSRK_Code]);
 		}
 
 		/// <summary>

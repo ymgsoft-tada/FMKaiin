@@ -22,10 +22,11 @@ namespace App
 		private DBView outView;
 		private DBView dvBank;
 
-		private int nendo;
+		/// <summary>OP前・OP後サイン（右上の赤い丸囲みの文字）。初期値は「出さない」</summary>
+		public ReportCommon.eOpSign OpSign { get; set; }
+
 		private int MAX_LINE = 15;
 		private int dataCount = 0; //¶ 2026/12/07 CC 空行を足す前の件数（これより後ろの行は空行）
-		private string FldKamoku = "FldKamoku";
 
 		/// <summary>
 		/// 
@@ -70,6 +71,9 @@ namespace App
 			repinfo.StartPage += Repinfo_StartPage;
 			repinfo.PrintSection += Repinfo_PrintSection;
 
+			//¶ 2026/12/22 CC OP前・OP後サイン。題名の右端。直径 850（約 15mm）
+			ReportCommon.SetOpSign(repinfo, new ReportCommon.OpSignInfo(OpSign, RepSectionType.PageHeader, 14579, 90, 850));
+
 			if (repinfo.View.Count == 0)
 			{
 				//出力するデータがない
@@ -110,7 +114,7 @@ namespace App
 
 			//¶ 2026/12/07 CC ほかの帳票と同じく、月・日・時・分を 2 桁にする
 			setFieldValue(rep, CRepKaiinList.FFldDate, $"{DateTime.Now.ToString("yyyy/MM/dd HH:mm")} 作成");
-			setFieldValue(rep, CRepKaiinList.FFldPage, $"-{e.Page}-");
+			setFieldValue(rep, CRepKaiinList.FFldPage, ReportCommon.GetPageNoText(e.Page, e.View.Count, MAX_LINE)); //¶ 2026/12/23 CC 「-ページ-」から「ページ/総ページ数」に変更
 			setFieldValue(rep, CRepKaiinList.FFldCompanyName, AppGlobal.Basic.BAS_Name);
 		}
 
@@ -172,7 +176,7 @@ namespace App
 
 				int type = Cast.Int(kozaType);
 				kbn = enumKbn.DTypeKoza.ContainsKey(type) ? enumKbn.DTypeKoza[type] : "";
-				no = Cast.String(kozaNo);
+				no = Cast.String(kozaNo).PadLeft(7, '0');
 				name = Cast.String(kozaName);
 			}
 

@@ -187,6 +187,9 @@ namespace App
 							// 引落合計の処理
 							dics_costTotal[kin.CD] += hd.Cost;
 						}
+
+						//¶ 2026/12/22 CC 会員の中の行を、会費コードの順に並べる（以前は会費 ID の順）
+						dics[kin.CD] = dics[kin.CD].OrderBy(x => x.CodeKaihi).ToList();
 					}
 				}
 
@@ -384,7 +387,6 @@ namespace App
 					addr2 = $"{kin.XRow.Kaiin_Addr2}";
 				}
 
-
 				title = $"{AppSDate.GetYearMonth(SelectedDateYM)}分"; // 日付部のみ
 
 				string datetmp = AppSDate.GetYearMonthSlash(SelectedDateYM);
@@ -394,6 +396,7 @@ namespace App
 				if (maxpages.ContainsKey(kin.ID) == true && maxpages[kin.ID] > 1)
 				{
 					pageno = $"{row[F_Page]}/{maxpages[kin.ID]}";
+					//pageno = $"-{e.Page}-"; // 現行帳票踏襲の場合
 				}
 			}
 
@@ -432,8 +435,32 @@ namespace App
 				bankkozatype_No = $"{enumKbn.DTypeKoza[(int)AppGlobal.BasicBank.XRow.BNK_KozaType]}　{AppGlobal.BasicBank.XRow.BNK_KozaNo.PadLeft(7, '0')}";
 				bankkozaName = AppGlobal.Basic.BAS_Name;
 			}
+
+			RepTextField f;
+			// 銀行名+支店名(フォントサイズ調整)
+			f = (RepTextField)rep.Fields[CRep15_SeikyuMinyukin.FFldBankName];
+			if (bankname_shitenname.Length > 15)
+			{
+				f.Font.Size = 6;
+			}
+			else
+			{
+				f.Font.Size = (float)9.75;
+			}
 			setFieldValue(rep, CRep15_SeikyuMinyukin.FFldBankName, bankname_shitenname);
+
 			setFieldValue(rep, CRep15_SeikyuMinyukin.FFldBankTypeAndNo, bankkozatype_No);
+
+			// 口座名義(フォントサイズ調整)
+			f = (RepTextField)rep.Fields[CRep15_SeikyuMinyukin.FFldBankKozaName];
+			if (bankkozaName.Length > 15)
+			{
+				f.Font.Size = 6;
+			}
+			else
+			{
+				f.Font.Size = (float)9.75;
+			}
 			setFieldValue(rep, CRep15_SeikyuMinyukin.FFldBankKozaName, bankkozaName);
 
 			// ページ番号
