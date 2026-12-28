@@ -10,7 +10,7 @@
 #     会員情報・会員一覧表の既定は、在籍と異動 → 会員 1～7 の 7 人
 #       会員情報: 1 会員 1 ページ → MaxPage 7、View.Count 7
 #       会員一覧表（銀行名）: 7 行 → MaxPage 1、View.Count 15（空行 8）
-#       会員一覧表（参加医会）: 1 行 = 会員の会費 1 つ。会員 1・4・6・7 は 4 行（日医・県医・市医・内科医会）、会員 2・3・5 は 3 行 → 25 行 → 68 に埋めて MaxPage 1、View.Count 68
+#       会員一覧表（参加医会）: 1 行 = 会員の会費 1 つ。会員 1・4・6・7 は 4 行（日医・県医・市医・内科医会）、会員 2・3・5 は 3 行 → 25 行 → 70 に埋めて MaxPage 1、View.Count 70
 #     医療機関 3 件（コード 20001～20003）。情報は 1 件選ぶ → MaxPage 1、View.Count 1。一覧表は 15 に埋めて MaxPage 1、View.Count 15
 #       一覧表の「退会した医療機関を除く」は、既定でチェック。ただし FormOutIryoKikan2.cs の 178 行は IRK_TaikaiKbn = False で絞っている
 #       （マスターの画面では True が「会員」、False が「退会」）。架空データの 3 件は True なので、既定のままだと 0 件になる疑い
@@ -20,11 +20,10 @@
 #       （2026/12/19 から、検索時表示区分が「表示しない」の 443 件は既定で出ない → 区分 2 は 651 件）
 #       ceil(51/14) + ceil(651/14) = 4 + 47 = 51 ページ、View.Count 51 × 14 = 714
 #       「銀行情報 出力する」の有無で、帳票の定義名（Reportname）が 06_KaihiList / 07_KaihiListBank に変わる（ページ数は同じ）
-#     年会費内訳書: 会員ごとに会費の行（t_kaiin_kaihi）を出し、会員ごとに 17 行へ埋める。在籍区分の絞り込みは無いので、退会の会員 8（3 行）も出る → 8 会員 8 ページ、View.Count 136
-#     年間会費徴収予定通知書: 会員ごとに 15 行へ埋める。同じく退会の会員 8 も出る → 8 ページ、View.Count 120
+#     年会費内訳書: 会員ごとに会費の行（t_kaiin_kaihi）を出し、会員ごとに 17 行へ埋める。在籍区分の既定は在籍～異動（2026/12/23 の #6303）なので、退会の会員 8 は出ない → 7 会員 7 ページ、View.Count 119
+#     年間会費徴収予定通知書: 会員ごとに 15 行へ埋める。同じく退会の会員 8 は出ない（#6304）→ 7 ページ、View.Count 105
 #   2 ページ目は、btnPageNext（ToolbarButton）を押して iPage（STextBox）が 2 になることで確かめる。ページが 1 つだけのときは btnPageNext が無効なので、押さない
 # 自信がない点
-#   年会費内訳書・年間会費徴収予定通知書で、退会の会員 8 を含めて 8 ページになること（在籍区分で絞らないコードのため。会員 8 を除くなら 7）
 #   capture の前の sleep 2000: ビューアの描画が終わるまでの待ち。足りなければ、白い画像になる
 #db demo
 #timeout 300
@@ -71,7 +70,7 @@ key F9
 wait FormReportPreview2
 expect-value repInfo.Reportname KaiinListIkai
 expect-value repInfo.MaxPage 1
-expect-value repInfo.View.Count 68
+expect-value repInfo.View.Count 70
 sleep 2000
 capture f01-03-p1
 close
@@ -116,8 +115,8 @@ click btnRepKaihiUchiwakeYear
 wait FormOutKaihiUchiwakeYear2
 key F9
 wait FormReportPreview2
-expect-value repInfo.MaxPage 8
-expect-value repInfo.View.Count 136
+expect-value repInfo.MaxPage 7
+expect-value repInfo.View.Count 119
 sleep 2000
 capture f01-07-p1
 click btnPageNext
@@ -163,8 +162,8 @@ click btnRepKaihiYoteiYear
 wait FormOutKaihiYoteiYear2
 key F9
 wait FormReportPreview2
-expect-value repInfo.MaxPage 8
-expect-value repInfo.View.Count 120
+expect-value repInfo.MaxPage 7
+expect-value repInfo.View.Count 105
 sleep 2000
 capture f01-09-p1
 click btnPageNext

@@ -6,7 +6,7 @@
 #   2026/12/23 に仕様変更: 調整は、調整の行を作らず、同じ会費の行の年額に入れる。調整がある月は、月額の代わりに調整の金額になる（引落データ作成と同じ規則。予定の帳票なので、行は足さない。利用者の指示）
 #   会費設定にない会費の調整だけ、会費ごとに 1 行を足す（会員 2 の市医A = ID 41。会員 2 の市医は B なので、会費設定にない。2026/05 に 511 円、2026/06 に 722 円 → 市医A の行が 1 行でき、合計 1,233）
 #   タイトルは「令和08年分　会費内訳」（会費月別内訳と同じ年月の書式から、年までを使う）。タイトルと年間合計は View に無いので capture で見る
-#   架空データは 8 会員 → 8 ページ、View.Count 136（17 × 8）。調整を 1 行足しても 17 行に収まるので、件数は変わらない
+#   架空データは 8 会員のうち、在籍区分の既定（在籍～異動。2026/12/23 の #6303）で退会の会員 8 を除いた 7 会員 → 7 ページ、View.Count 119（17 × 7）。調整を 1 行足しても 17 行に収まるので、件数は変わらない
 #   会員 1（ID 1）の年額: 日医 126,000 + 県医 103,800 + 市医 A 54,000 + 内科医会 24,000 = 307,800（F-01a の画像で確認済み）
 #   調整は、会員 1・会費 ID 1・2026/10・1,234 円を足す（ほかの金額と紛れない値）→ 2026 年分は、1234 の行は無く、日医の年額が 126,000 - 10,500 + 1,234 = 116,734、年間合計は 307,800 - 10,500 + 1,234 = 298,534
 #   2025 年分には調整の行が無く、日医の年額は 126,000、年間合計は 307,800（今までと同じ）
@@ -26,8 +26,8 @@ capture f09-form
 # 2026 年分（既定は今年）: 調整は日医の行の年額に入り、調整の行は足されない
 key F9
 wait FormReportPreview2
-expect-value repInfo.MaxPage 8
-expect-value repInfo.View.Count 136
+expect-value repInfo.MaxPage 7
+expect-value repInfo.View.Count 119
 expect-table-contains repInfo.View 116734
 # 会費設定にない会費の調整（会員 2 の市医A）は、1 行にまとまって足される
 expect-table-contains repInfo.View 1233
@@ -41,8 +41,8 @@ wait FormOutKaihiUchiwakeYear2
 set iTaishoYear 2025/01/01
 key F9
 wait FormReportPreview2
-expect-value repInfo.MaxPage 8
-expect-value repInfo.View.Count 136
+expect-value repInfo.MaxPage 7
+expect-value repInfo.View.Count 119
 expect-table-lacks repInfo.View 1234
 expect-table-lacks repInfo.View 116734
 sleep 2000

@@ -1,7 +1,7 @@
 # F-17b 会費種別一覧表: 「表示しない」の会費しか該当しないとき、チェックなしでは 0 件のメッセージ、チェックありでは出る
 #
 # 期待値の根拠
-#   ReportFlexKaihiList.CreateView: includeHidden == false なら Kaihi_SearchUsed = TRUE の会費だけを読む。0 件ならビューが空で、
+#   ReportKaihiList.CreateView: includeHidden == false なら Kaihi_SearchUsed = TRUE の会費だけを読む。0 件ならビューが空で、
 #   ReportExec がメッセージ（出力するデータがありません）を出してプレビューへ進まない（0 件のときの動きは、これまでと同じ）
 #   区分 1（51 件）をすべて「表示しない」にしてから、区分 1 だけを指定する
 #     チェックなし: 出すものが無い → メッセージ

@@ -134,7 +134,7 @@ if book is not None:
 
 # ---- 会員 8（退会。2026 年に入会期間が無い。4 月に調整額 777。2026/12/23 に追加）----
 label = "会員 8"
-book = g.load(ck, os.path.join(work, "out", "yotei-m8.xls"), label)
+book = g.load(ck, os.path.join(work, "out", "yotei-m8.xlsx"), label)
 if book is not None:
     ck.check(label + ": シートの構成", ["010008"], book.names())
     sh = book.sheets[0]

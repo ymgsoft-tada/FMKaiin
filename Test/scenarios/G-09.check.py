@@ -14,7 +14,7 @@ row = lay["group"]
 
 # (ファイル, 1 月の月額)
 for name, cost in [("before", 4000), ("after", 4444)]:
-    book = gcommon_abc.load(ck, os.path.join(work, "out", name + ".xls"), name)
+    book = gcommon_abc.load(ck, os.path.join(work, "out", name + ".xlsx"), name)
     if book is None:
         continue
     sh = book.sheets[0]

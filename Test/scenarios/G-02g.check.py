@@ -96,9 +96,9 @@ def check_file(tag, fname, title, print_area, rows, zokusei):
     check(tag + " 明細（6～%d）と合計（47）の行は表示" % (5 + n), [], [r for r in list(range(6, 6 + n)) + [47] if r in hidden])
 
 
-check_file("日医", "nichii.xls", "日医会費納付書", "$A$1:$E$61", [("A①", 10500, 7, 66000)], 1)
-check_file("県医", "keni.xls", "県医会費納付書", "$A$1:$E$61", [("A①A", 8650, 7, 60550)], 2)
-check_file("市医", "shii.xls", "藤沢市医師会会費納付書", "$A$1:$E$63", [("A", 4500, 3, 14000), ("B", 4500, 4, 18000)], 3)
+check_file("日医", "nichii.xlsx", "日医会費納付書", "$A$1:$E$61", [("A①", 10500, 7, 66000)], 1)
+check_file("県医", "keni.xlsx", "県医会費納付書", "$A$1:$E$61", [("A①A", 8650, 7, 60550)], 2)
+check_file("市医", "shii.xlsx", "藤沢市医師会会費納付書", "$A$1:$E$63", [("A", 4500, 3, 14000), ("B", 4500, 4, 18000)], 3)
 
 if ng == 0:
     print("ALL PASSED")

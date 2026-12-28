@@ -5,13 +5,13 @@
 #
 # 期待値の根拠（F-01b の先頭と同じ。1 ページの行数は Report○○.cs の LINE_MAX_PAGE）
 #   会費月別内訳 17 行: 会員ごとに 17 行へ埋める → 会員ごとの ceil(引落の行数 / 17) の合計
-#   会員別引落明細表 73 行: 明細（N 行）+ 会員が変わるたびの 2 行（【月計】【会員計】）+ 最後の 2 行 = N + 2 × 会員数 → ceil(それ / 73)
-#   引落金額確認表 31 行: 会員 × 支払方法ごとに 1 行 → ceil(その数 / 31)
+#   会員別引落明細表 73 行: 明細（N 行）+ 会員が変わるたびの 2 行（【月計】【会員計】）+ 最後の 2 行 + 【総合計】1 行 = N + 2 × 会員数 + 1 → ceil(それ / 73)
+#   引落金額確認表 32 行: 会員 × 支払方法ごとに 1 行 + 【総合計】1 行 → ceil((その数 + 1) / 32)
 #   未入金者用請求書 10 行: 会員ごとに 10 行へ埋める → 会員ごとの ceil(引落の行数 / 10) の合計
-#   年間会費徴収明細書 15 行: 会員ごとに 15 行へ埋める。行 = 年内の会員ごとの会費の種類 → 会員ごとの ceil(会費の種類数 / 15) の合計（対象は 2026 年）
-#   所属医会別引落明細表 31 行: 明細（N 行）+ 会費ごとの【合計】1 行 = N + 引落のある会費の数 → ceil(それ / 31)
-#   所属医会別引落集計表 31 行: 会費ごとに 1 行 → ceil(引落のある会費の数 / 31)
-#   引落口座別集計表 31 行: 構成がコードから決まらないので、MaxPage は show-value で出すだけ
+#   年間会費徴収明細書 15 行: 会員と支払方法ごとに 15 行へ埋める。行 = 年内の、会員と支払方法ごとの会費の種類 → 会員と支払方法ごとの ceil(会費の種類数 / 15) の合計（対象は 2026 年）
+#   所属医会別引落明細表 50 行: 明細（N 行）+ 会費ごとの【合計】1 行 + 【総合計】1 行 = N + 引落のある会費の数 + 1 → ceil(それ / 50)
+#   所属医会別引落集計表 32 行: 会費ごとに 1 行 + 【総合計】1 行 → ceil((引落のある会費の数 + 1) / 32)
+#   引落口座別集計表 32 行: 構成がコードから決まらないので、MaxPage は show-value で出すだけ
 # 自信がない点
 #   Jet SQL の FROM 句の中の副問い合わせ 2 つの結合（会員別引落明細表・所属医会別引落明細表）
 #   引落データが、会員・会費のマスターに存在しない ID の行を持たないこと（持てば、帳票は読み飛ばし、SQL とずれる）
@@ -47,7 +47,7 @@ click btnRepHikiMeisai
 wait FormOutHikiotoshiKaiinMeisai2
 key F9
 wait FormReportPreview2
-expect-value-sql repInfo.MaxPage SELECT INT((a.c + 2 * b.c + 72) / 73) FROM (SELECT COUNT(*) AS c FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01#) AS a, (SELECT COUNT(*) AS c FROM (SELECT DISTINCT ID_Kaiin FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01#)) AS b
+expect-value-sql repInfo.MaxPage SELECT INT((a.c + 2 * b.c + 1 + 72) / 73) FROM (SELECT COUNT(*) AS c FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01#) AS a, (SELECT COUNT(*) AS c FROM (SELECT DISTINCT ID_Kaiin FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01#)) AS b
 sleep 2000
 capture f12-10-p1
 click btnPageLast
@@ -69,7 +69,7 @@ click btnRepHikiotoshiKakunin
 wait FormOutHikiotoshiKakunin2
 key F9
 wait FormReportPreview2
-expect-value-sql repInfo.MaxPage SELECT INT((COUNT(*) + 30) / 31) FROM (SELECT DISTINCT ID_Kaiin, Hiki_Shiharai FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01#)
+expect-value-sql repInfo.MaxPage SELECT INT((COUNT(*) + 1 + 31) / 32) FROM (SELECT DISTINCT ID_Kaiin, Hiki_Shiharai FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01#)
 sleep 2000
 capture f12-11-p1
 click btnPageLast
@@ -112,7 +112,7 @@ click btnRepChosyuMeisaiYear
 wait FormOutChosyuMeisaiYear2
 key F9
 wait FormReportPreview2
-expect-value-sql repInfo.MaxPage SELECT SUM(INT((c + 14) / 15)) FROM (SELECT COUNT(*) AS c FROM (SELECT DISTINCT ID_Kaiin, ID_Kaihi FROM t_hikiotoshi WHERE Hiki_DateYM >= #2026/01/01# AND Hiki_DateYM < #2027/01/01#) GROUP BY ID_Kaiin)
+expect-value-sql repInfo.MaxPage SELECT SUM(INT((c + 14) / 15)) FROM (SELECT COUNT(*) AS c FROM (SELECT DISTINCT ID_Kaiin, Hiki_Shiharai, ID_Kaihi FROM t_hikiotoshi WHERE Hiki_DateYM >= #2026/01/01# AND Hiki_DateYM < #2027/01/01#) GROUP BY ID_Kaiin, Hiki_Shiharai)
 sleep 2000
 capture f12-13-p1
 click btnPageLast
@@ -128,7 +128,7 @@ click btnRepHikiIkaiMeisai
 wait FormOutHikiotoshiIkaiMeisai2
 key F9
 wait FormReportPreview2
-expect-value-sql repInfo.MaxPage SELECT INT((a.c + b.c + 30) / 31) FROM (SELECT COUNT(*) AS c FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01#) AS a, (SELECT COUNT(*) AS c FROM (SELECT DISTINCT ID_Kaihi FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01#)) AS b
+expect-value-sql repInfo.MaxPage SELECT INT((a.c + b.c + 1 + 49) / 50) FROM (SELECT COUNT(*) AS c FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01#) AS a, (SELECT COUNT(*) AS c FROM (SELECT DISTINCT ID_Kaihi FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01#)) AS b
 sleep 2000
 capture f12-14-p1
 click btnPageLast
@@ -144,7 +144,7 @@ click btnRepHikiIkaiShukei
 wait FormOutHikiotoshiIkaiShukei2
 key F9
 wait FormReportPreview2
-expect-value-sql repInfo.MaxPage SELECT INT((COUNT(*) + 30) / 31) FROM (SELECT DISTINCT ID_Kaihi FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01#)
+expect-value-sql repInfo.MaxPage SELECT INT((COUNT(*) + 1 + 31) / 32) FROM (SELECT DISTINCT ID_Kaihi FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01#)
 sleep 2000
 capture f12-15-p1
 close

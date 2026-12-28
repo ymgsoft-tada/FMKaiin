@@ -5,9 +5,9 @@
 #   修正: AppGlobal.InitKaihi() の最後で、会員情報も作り直す（InitKaiin）
 # 手順
 #   会員 1（10001 見本　太郎）に、第3グループ会（ID_Kaihi 1048、50300、会費属性 23、1 月の月額 4,000）を足す（login の前）
-#   申請書「変更」を出力（before.xls）→ 組グループ会費の行は 4,000
+#   申請書「変更」を出力（before.xlsx）→ 組グループ会費の行は 4,000
 #   医会会費マスタで 50300 を訂正して、1 月の月額を 4,444 にして登録。会員データの画面は開かない
-#   申請書「変更」を出力（after.xls）→ 組グループ会費の行は 4,444
+#   申請書「変更」を出力（after.xlsx）→ 組グループ会費の行は 4,444
 # ファイルの中身は G-09.check.py が確かめる（「変更」の組グループ会費の行は 46。B = 名称、C = 1 月の月額、D = ○）
 # 期待値の根拠
 #   ID_Kaihi 1048 = 50300 第3グループ会（会費区分 2、属性 23、月額 4,000）は、system\Data.mdb を読んで確かめた
@@ -30,10 +30,10 @@ expect-value iKaiinFrom.SelectedValue 1
 set rdoHenko checked:true
 expect-value rdoHenko.Checked true
 key F11
-filedialog out\before.xls
+filedialog out\before.xlsx
 msgbox OK Excelの出力が完了しました
 wait FormOutExcelKaihiShinsei2
-expect-file out\before.xls exists
+expect-file out\before.xlsx exists
 key F12
 wait FormMain2
 
@@ -64,9 +64,9 @@ expect-value iKaiinFrom.SelectedValue 1
 set rdoHenko checked:true
 expect-value rdoHenko.Checked true
 key F11
-filedialog out\after.xls
+filedialog out\after.xlsx
 msgbox OK Excelの出力が完了しました
 wait FormOutExcelKaihiShinsei2
-expect-file out\after.xls exists
+expect-file out\after.xlsx exists
 key F12
 wait FormMain2

@@ -1,7 +1,7 @@
 # F-17 会費種別一覧表は、検索時表示区分が「表示しない」の会費を、「非表示の会費 出力する」にチェックがあるときだけ出す
 #
 # 期待値の根拠
-#   ReportFlexKaihiList / ReportFlexKaihiListBank の CreateView: includeHidden == false なら Kaihi_SearchUsed = TRUE の会費だけを読む
+#   ReportKaihiList / ReportKaihiListBank の CreateView: includeHidden == false なら Kaihi_SearchUsed = TRUE の会費だけを読む
 #   FormOutKaihiList2.preview: iFlgHidden.Checked を includeHidden に渡す。チェックの初期値は、なし
 #   架空データの会費マスター: 区分 1 が 51 件（すべて表示）、区分 2 が 1,094 件（表示 651 件、表示しない 443 件）
 #   区分ごとに 14 行で改ページ
@@ -10,10 +10,10 @@
 #     区分 2 だけ : チェックなし 47 ページ / チェックあり 79 ページ（範囲指定と併せて効く）
 #   0 件のときは F-17b
 #db demo
-expect-sql 443 SELECT COUNT(*) FROM t_kaihi WHERE Kaihi_SearchUsed = FALSE
-expect-sql 0 SELECT COUNT(*) FROM t_kaihi WHERE Kaihi_SearchUsed = FALSE AND Kaihi_KaihiType <> 2
 login 1 mihon
 wait FormMain2
+expect-sql 443 SELECT COUNT(*) FROM t_kaihi WHERE Kaihi_SearchUsed = FALSE
+expect-sql 0 SELECT COUNT(*) FROM t_kaihi WHERE Kaihi_SearchUsed = FALSE AND Kaihi_KaihiType <> 2
 click navKaiin
 click btnRepKaihiList
 wait FormOutKaihiList2

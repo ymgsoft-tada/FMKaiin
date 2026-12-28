@@ -5,10 +5,10 @@
 # 期待値の根拠（F-01a の先頭と同じ。1 ページの行数は Report○○.cs の定数）
 #   会員情報: 1 会員 1 ページ。MaxPage = 在籍・異動（既定）の会員数
 #   会員一覧表（銀行名）: 15 行 = ceil(会員数 / 15)
-#   会員一覧表（参加医会）: 1 会費 1 行（会費の登録が無い会員は 1 行）、68 行。行数 = 会員の会費の行（会費マスターに存在するもの）+ 会費の行が無い会員の数 → ceil(行数 / 68)
+#   会員一覧表（参加医会）: 1 会費 1 行（会費の登録が無い会員は 1 行）、70 行。行数 = 会員の会費の行（会費マスターに存在するもの）+ 会費の行が無い会員の数 → ceil(行数 / 68)
 #   医療機関一覧表: 15 行。「退会した医療機関を除く」を外して全件 → ceil(医療機関数 / 15)
 #   会費種別一覧表: 会費区分ごとに 14 行 → 区分ごとの ceil(件数 / 14) の合計（2026/12/19 から、検索時表示区分が「表示しない」の会費は既定で出ないので、数えない）
-#   年会費内訳書: 会員ごとに 17 行 → 会員ごとの ceil(会費の行数 / 17) の合計（在籍区分は絞らない）
+#   年会費内訳書: 会員ごとに 17 行 → 会員ごとの ceil(会費の行数 / 17) の合計（在籍区分の既定は在籍～異動。2026/12/23 の #6303）
 #   年間会費徴収予定通知書: 会員ごとに 15 行。会費の行のほかに、調整データ（t_kaiin_chosei）の行も入るので、MaxPage は show-value で出すだけ（計算が合うかの見比べ用に SQL も出す）
 # 自信がない点
 #   Jet SQL の、FROM 句の中の副問い合わせ 2 つの結合（参加医会の行数）と、NOT EXISTS の相関副問い合わせ。書き方で NG になりうる
@@ -70,7 +70,7 @@ wait FormOutKaiinList2
 set rdoIkai checked:true
 key F9
 wait FormReportPreview2
-expect-value-sql repInfo.MaxPage SELECT INT((a.c + b.c + 67) / 68) FROM (SELECT COUNT(*) AS c FROM (t_kaiin_kaihi AS kk INNER JOIN t_kaiin AS k ON kk.ID_Kaiin = k.ID_Kaiin) INNER JOIN t_kaihi AS h ON kk.ID_Kaihi = h.ID_Kaihi WHERE k.Kaiin_TypeZaiseki IN (1, 2)) AS a, (SELECT COUNT(*) AS c FROM t_kaiin AS k2 WHERE k2.Kaiin_TypeZaiseki IN (1, 2) AND NOT EXISTS (SELECT 1 FROM t_kaiin_kaihi AS kk2 INNER JOIN t_kaihi AS h2 ON kk2.ID_Kaihi = h2.ID_Kaihi WHERE kk2.ID_Kaiin = k2.ID_Kaiin)) AS b
+expect-value-sql repInfo.MaxPage SELECT INT((a.c + b.c + 69) / 70) FROM (SELECT COUNT(*) AS c FROM (t_kaiin_kaihi AS kk INNER JOIN t_kaiin AS k ON kk.ID_Kaiin = k.ID_Kaiin) INNER JOIN t_kaihi AS h ON kk.ID_Kaihi = h.ID_Kaihi WHERE k.Kaiin_TypeZaiseki IN (1, 2)) AS a, (SELECT COUNT(*) AS c FROM t_kaiin AS k2 WHERE k2.Kaiin_TypeZaiseki IN (1, 2) AND NOT EXISTS (SELECT 1 FROM t_kaiin_kaihi AS kk2 INNER JOIN t_kaihi AS h2 ON kk2.ID_Kaihi = h2.ID_Kaihi WHERE kk2.ID_Kaiin = k2.ID_Kaiin)) AS b
 show-value repInfo.View.Count
 sleep 2000
 capture f12-03-p1
@@ -110,7 +110,7 @@ click btnRepKaihiUchiwakeYear
 wait FormOutKaihiUchiwakeYear2
 key F9
 wait FormReportPreview2
-expect-value-sql repInfo.MaxPage SELECT SUM(INT((c + 16) / 17)) FROM (SELECT COUNT(*) AS c FROM t_kaiin_kaihi AS kk INNER JOIN t_kaihi AS h ON kk.ID_Kaihi = h.ID_Kaihi GROUP BY kk.ID_Kaiin)
+expect-value-sql repInfo.MaxPage SELECT SUM(INT((c + 16) / 17)) FROM (SELECT COUNT(*) AS c FROM (t_kaiin_kaihi AS kk INNER JOIN t_kaiin AS k ON kk.ID_Kaiin = k.ID_Kaiin) INNER JOIN t_kaihi AS h ON kk.ID_Kaihi = h.ID_Kaihi WHERE k.Kaiin_TypeZaiseki IN (1, 2) GROUP BY kk.ID_Kaiin)
 sleep 2000
 capture f12-07-p1
 click btnPageLast

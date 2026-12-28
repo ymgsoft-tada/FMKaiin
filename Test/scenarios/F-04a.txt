@@ -8,15 +8,14 @@
 #     View は t_kaiin の行。会員コード 10001 が含まれ、10008 は含まれない（退会は既定で除く）。退会にチェックを入れると 10008 が含まれる
 #   会員一覧表（銀行名）: 1 会員 1 行（15 行で改ページ）。7 人 → View.Count 15（空行で埋める）、MaxPage 1
 #   会員一覧表（参加医会）: 1 会費 1 行。内科医会の行は、主たる診療科が内科（1）の在籍会員 1・4・6・7 の 4 行
-#   年会費内訳書: 会員ごとに会費の行（t_kaiin_kaihi）を 17 行へ埋める。会費の行がある会員 8 人 → MaxPage 8（SQL: 会費の行がある会員の数）
+#   年会費内訳書: 会員ごとに会費の行（t_kaiin_kaihi）を 17 行へ埋める。在籍区分の既定は在籍～異動（2026/12/23 の #6303）→ 会費の行がある会員 7 人 → MaxPage 7（SQL: 会費の行がある在籍・異動の会員の数）
 #   会費種別一覧表: 会費区分ごとに 14 行で改ページ。区分 1 が 51 件、区分 2 が 1,094 件 → ceil(51/14) + ceil(1094/14) = 4 + 79 = 83
 #     （2026/12/19 から、検索時表示区分が「表示しない」の 443 件は既定で出ない → 区分 2 は 651 件）
 #     ceil(51/14) + ceil(651/14) = 4 + 47 = 51、View.Count 714。区分 2 だけなら 47 ページ・658
 #     会費区分を 1 だけにすると 4 ページ（View.Count 56）、2 だけにすると 79 ページ（View.Count 1,106）
-#   年間会費徴収予定通知書: 会員ごとに会費の行と調整データ（架空データには無い）を 15 行へ埋める。会費の行がある会員 8 人 → MaxPage 8
+#   年間会費徴収予定通知書: 会員ごとに会費の行と調整データ（架空データには無い）を 15 行へ埋める。在籍区分の既定は同じく在籍～異動（#6304）→ 会費の行がある会員 7 人 → MaxPage 7
 # 自信がない点
 #   Jet SQL の INT((c + 13) / 14)（切り上げ）が、expect-value-sql の比べ方（実数 83 と整数 83）で一致すること
-#   年会費内訳書・年間会費徴収予定通知書に、退会の会員 8 が含まれること
 #db demo
 #timeout 300
 login 1 mihon
@@ -60,7 +59,7 @@ wait FormOutKaiinList2
 set rdoIkai checked:true
 key F9
 wait FormReportPreview2
-expect-value repInfo.View.Count 68
+expect-value repInfo.View.Count 70
 expect-value repInfo.MaxPage 1
 expect-table-contains repInfo.View 内科医会
 count-table repInfo.View 内科医会
@@ -74,8 +73,8 @@ click btnRepKaihiUchiwakeYear
 wait FormOutKaihiUchiwakeYear2
 key F9
 wait FormReportPreview2
-expect-value-sql repInfo.MaxPage SELECT COUNT(*) FROM (SELECT DISTINCT ID_Kaiin FROM t_kaiin_kaihi)
-expect-value repInfo.MaxPage 8
+expect-value-sql repInfo.MaxPage SELECT COUNT(*) FROM (SELECT DISTINCT kk.ID_Kaiin FROM t_kaiin_kaihi AS kk INNER JOIN t_kaiin AS k ON kk.ID_Kaiin = k.ID_Kaiin WHERE k.Kaiin_TypeZaiseki IN (1, 2))
+expect-value repInfo.MaxPage 7
 close
 wait FormOutKaihiUchiwakeYear2
 key F12
@@ -115,8 +114,8 @@ click btnRepKaihiYoteiYear
 wait FormOutKaihiYoteiYear2
 key F9
 wait FormReportPreview2
-expect-value-sql repInfo.MaxPage SELECT COUNT(*) FROM (SELECT DISTINCT ID_Kaiin FROM t_kaiin_kaihi)
-expect-value repInfo.MaxPage 8
+expect-value-sql repInfo.MaxPage SELECT COUNT(*) FROM (SELECT DISTINCT kk.ID_Kaiin FROM t_kaiin_kaihi AS kk INNER JOIN t_kaiin AS k ON kk.ID_Kaiin = k.ID_Kaiin WHERE k.Kaiin_TypeZaiseki IN (1, 2))
+expect-value repInfo.MaxPage 7
 close
 wait FormOutKaihiYoteiYear2
 key F12
