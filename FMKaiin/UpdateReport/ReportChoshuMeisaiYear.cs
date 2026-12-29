@@ -766,7 +766,8 @@ namespace App
 				dics_monthNyukai.Add(kin.CD, 0); // 初期値0
 			}
 			// 指定年が入会年月日の年である場合、入会月以前を空欄表示 の準備
-			if (AppSDate.GetYear(SelectedDateYM) == AppSDate.GetYear(kin.XRow.Kaiin_DateNyukai))
+			//¶ 2026/12/29 CC 年は西暦で比べる（会費年別内訳・年間会費予定表と同じ）。元号つきの文字で比べると、改元のあった年に、同じ年でも元号が違って一致しない
+			if (AppSDate.GetYearSeireki(SelectedDateYM) == AppSDate.GetYearSeireki(kin.XRow.Kaiin_DateNyukai))
 			{
 				string nyukai_ym = AppSDate.GetYearMonthSeirekiSlash(kin.XRow.Kaiin_DateNyukai);
 				dics_monthNyukai[kin.CD] = Cast.Int(nyukai_ym.Substring(nyukai_ym.Length - 2));
@@ -779,7 +780,7 @@ namespace App
 			// 指定年が退会年月日の年である場合、退会月以降を空欄表示 の準備
 			// ※在籍区分:退会 かつ 退会年月日:値あり 以外は考慮しない
 			if (kin.XRow.Kaiin_TypeZaiseki == eTypeZaiseki.Taikai && kin.XRow.Kaiin_DateTaikai_Null != null &&
-				AppSDate.GetYear(SelectedDateYM) == AppSDate.GetYear(kin.XRow.Kaiin_DateTaikai))
+				AppSDate.GetYearSeireki(SelectedDateYM) == AppSDate.GetYearSeireki(kin.XRow.Kaiin_DateTaikai)) //¶ 2026/12/29 CC 年は西暦で比べる（入会と同じ理由）
 			{
 				string taikai_ym = AppSDate.GetYearMonthSeirekiSlash(kin.XRow.Kaiin_DateTaikai);
 				dics_monthTaikai[kin.CD] = Cast.Int(taikai_ym.Substring(taikai_ym.Length - 2));
