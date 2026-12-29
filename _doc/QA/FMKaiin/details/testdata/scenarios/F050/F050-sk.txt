@@ -1,0 +1,141 @@
+# F050 参加医会・支払方法: 境目の支払方法・会員の重複・登録の無い会員・文字コードを突合で確かめ、支払方法 0 を移行して、引落データと FB を作る（QA-148 の確かめ）
+# SU のパスワードは書かない。流す前に testdata/tools/fill-su-password.ps1 で埋めた写しを作る（testdata/README.md）
+#   CSV のパスは、gen.py（F007/F007-gen.py）で作った W/scen/G12/data を指す。別の場所に作ったら書き換える
+#db qa-demo
+#timeout 1500
+login 0 <SUのパスワード>
+wait-long FormMain2 120
+click navMaster
+click btnMasterKyuDataIko
+wait FormKyuDataIko2
+show-focus
+capture kyu0
+set tabMain index:3
+click btnSankaIkaiCheck
+expect-tooltip 空欄
+set iFileSankaIkai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sk.csv
+click btnSankaIkaiCheck
+expect-tooltip 空欄
+set iFileShiharai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\nothing.csv
+click btnSankaIkaiCheck
+msgbox OK ファイルが見つかりません
+wait FormKyuDataIko2
+set iFileSankaIkai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sk.csv
+set iFileShiharai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sh-4.csv
+click btnSankaIkaiCheck
+wait-long FormLogView2 60
+show-table Table
+click btnClose
+wait FormKyuDataIko2
+set iFileSankaIkai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sk.csv
+set iFileShiharai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sh-m1.csv
+click btnSankaIkaiCheck
+wait-long FormLogView2 60
+show-table Table
+click btnClose
+wait FormKyuDataIko2
+set iFileSankaIkai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sk.csv
+set iFileShiharai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sh-zen.csv
+click btnSankaIkaiCheck
+wait-long FormLogView2 60
+show-table Table
+click btnClose
+wait FormKyuDataIko2
+set iFileSankaIkai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sk.csv
+set iFileShiharai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sh-empty.csv
+click btnSankaIkaiCheck
+wait-long FormLogView2 60
+show-table Table
+click btnClose
+wait FormKyuDataIko2
+set iFileSankaIkai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sk.csv
+set iFileShiharai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sh-sp.csv
+click btnSankaIkaiCheck
+wait-long FormLogView2 60
+show-table Table
+click btnClose
+wait FormKyuDataIko2
+set iFileSankaIkai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sk-dup.csv
+set iFileShiharai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sh0.csv
+click btnSankaIkaiCheck
+wait-long FormLogView2 60
+show-table Table
+click btnClose
+wait FormKyuDataIko2
+set iFileSankaIkai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sk-nokaiin.csv
+set iFileShiharai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sh0.csv
+click btnSankaIkaiCheck
+wait-long FormLogView2 60
+show-table Table
+click btnClose
+wait FormKyuDataIko2
+set iFileSankaIkai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sk-sjis.csv
+set iFileShiharai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sh0.csv
+click btnSankaIkaiCheck
+wait-long FormLogView2 60
+show-table Table
+click btnClose
+wait FormKyuDataIko2
+set iFileSankaIkai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sk-u8nobom.csv
+set iFileShiharai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sh0.csv
+click btnSankaIkaiCheck
+wait-long FormLogView2 60
+show-table Table
+click btnClose
+wait FormKyuDataIko2
+set iFileSankaIkai "D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sk.csv"
+set iFileShiharai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sh0.csv
+click btnSankaIkaiCheck
+wait-long FormLogView2 60
+show-table Table
+click btnClose
+wait FormKyuDataIko2
+expect-sql 0 SELECT COUNT(*) FROM t_kaiin_kaihi WHERE KaihiShiharai = 0
+click btnSankaIkaiExec
+msgbox No
+wait FormKyuDataIko2
+expect-sql 0 SELECT COUNT(*) FROM t_kaiin_kaihi WHERE KaihiShiharai = 0
+click btnSankaIkaiExec
+msgbox Yes
+wait-long FormLogView2 60
+show-table Table
+capture sk-exec
+click btnClose
+wait FormKyuDataIko2
+show-sql SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = 2
+expect-sql 2 SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = 2 AND KaihiShiharai = 0
+click btnSankaIkaiExec
+msgbox Yes
+wait-long FormLogView2 60
+show-table Table
+click btnClose
+wait FormKyuDataIko2
+click btnClose
+wait FormMain2
+click navHikiotoshi
+click btnHikiotoshi
+wait-long FormHikiotoshi2 60
+type iDateYM 2027/01
+press Tab
+key F5
+msgbox Yes
+msgbox OK
+wait FormHikiotoshi2
+show-sql SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaiin = 2 AND Hiki_DateYM = #2027/01/01#
+show-sql SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaiin = 2 AND Hiki_DateYM = #2027/01/01# AND Hiki_Shiharai = 0
+show-sql SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE ID_Kaiin = 2 AND Hiki_DateYM = #2027/01/01# AND Hiki_Shiharai = 0
+show-sql SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE ID_Kaiin = 2 AND Hiki_DateYM = #2027/01/01# AND Hiki_Shiharai = 1
+key F12
+wait FormMain2
+click btnCreateBankFile
+wait FormCreateBankFile2
+set iDateYM 2027/01/01
+set iDate 2027/01/25
+key F11
+filedialog out\FB.TXT
+wait FormLogView2
+show-table Table
+click btnClose
+wait FormCreateBankFile2
+key F12
+wait FormMain2

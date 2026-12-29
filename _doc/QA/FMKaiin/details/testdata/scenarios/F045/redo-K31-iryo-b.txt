@@ -1,0 +1,73 @@
+# K-31 医療機関マスタ（F045・F046）の追加と削除の、保存の途中の失敗。医療機関の表（t_iryokikan）だけを断らせる
+# NG になる: QA-083（保存に失敗しても知らせが出ない。最初に失敗する保存の後の msgbox OK で止まる）。追加で処理されない例外の画面が出るものは QA-083
+#   期待値: 保存に失敗したら知らせる。表をまたぐ保存は全部か無しか。失敗した変更は、後のほかの保存で書き込まれず、その後のふつうの保存は成功する（最後の expect-sql）
+#   いまの動きを最後まで見る版は obs-K31-iryo-b（同じフォルダー）。流し方は scenarios/X05/README.md の srun。鍵の SQL: UPDATE t_iryokikan SET LastUpdate = LastUpdate
+# 追加: CHECK 制約で、コード 20007 の医療機関の行を断る。削除: 医療機関の表に鍵（UPDATE t_iryokikan SET LastUpdate = LastUpdate）
+#db qa-demo
+#timeout 900
+sql ALTER TABLE t_iryokikan ADD CONSTRAINT RD_fail CHECK (IRK_Code <> 20007)
+login 1 mihon
+wait-long FormMain2 120
+click navMaster
+click btnMasterIryoKikan
+wait FormMasterIryoKikan2
+show-value dvKikan.Count
+vkey F2
+wait FormMasterIryoKikan2_DlgEntry
+show-text iCode
+type-read iShisetsuName しっぱい|失敗の医院
+type iShisetsuKana ｼｯﾊﾟｲﾉｲｲﾝ
+click btnKamokuAdd
+set iHyoboKamoku index:3
+show-value dvIryokikanShinryo.Count
+vkey F11
+msgbox OK
+show-top
+show-sql SELECT COUNT(*) FROM t_iryokikan WHERE ID_Iryokikan = 7
+show-sql SELECT COUNT(*) FROM t_iryokikan_shinryoka WHERE ID_Iryokikan = 7
+wait-long FormMasterIryoKikan2 60
+show-top
+show-value dvKikan.Count
+put result\lockon.png on
+sleep 3000
+type iCodeIryo 20005
+select-row grid 0
+key F4
+msgbox Yes
+wait-long FormMasterIryoKikan2 90
+show-top
+capture del-after
+show-value dvKikan.Count
+show-sql SELECT COUNT(*) FROM t_iryokikan WHERE ID_Iryokikan = 5
+show-sql SELECT COUNT(*) FROM t_iryokikan_shinryoka WHERE ID_Iryokikan = 5
+put result\lockoff.png off
+sleep 3000
+click btnClear
+show-value dvKikan.Count
+type iCodeIryo 20005
+select-row grid 0
+key F3
+wait FormMasterIryoKikan2_DlgEntry
+show-text iShisetsuName
+show-value dvIryokikanShinryo.Count
+key F12
+wait FormMasterIryoKikan2
+click btnClear
+type iCodeIryo 20003
+select-row grid 0
+key F3
+wait FormMasterIryoKikan2_DlgEntry
+type iShisetsuName 後の医院
+key F11
+wait-long FormMasterIryoKikan2 90
+show-top
+show-sql SELECT IRK_Name FROM t_iryokikan WHERE ID_Iryokikan = 3
+show-sql SELECT COUNT(*) FROM t_iryokikan WHERE ID_Iryokikan = 5
+show-sql SELECT COUNT(*) FROM t_iryokikan WHERE ID_Iryokikan = 7
+show-sql SELECT COUNT(*) FROM t_iryokikan_shinryoka WHERE ID_Iryokikan = 5
+show-sql SELECT COUNT(*) FROM t_iryokikan_shinryoka WHERE ID_Iryokikan = 7
+expect-sql 0 SELECT COUNT(*) FROM t_iryokikan_shinryoka WHERE ID_Iryokikan = 7
+expect-sql 1 SELECT COUNT(*) FROM t_iryokikan WHERE ID_Iryokikan = 5
+expect-sql 1 SELECT COUNT(*) FROM t_iryokikan_shinryoka WHERE ID_Iryokikan = 5
+key F12
+wait FormMain2

@@ -1,4 +1,4 @@
-# F004-1-blankname 【NG になる: T-F004-1-05】氏名とフリガナが空白だけで F11。登録せずに画面に留まるのが正しい
+# F004-1-blankname 【NG になる: QA-008】氏名とフリガナが空白だけで F11。登録せずに画面に留まるのが正しい
 # 足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
 #db qa-demo
 #timeout 300

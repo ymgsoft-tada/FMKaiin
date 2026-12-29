@@ -1,0 +1,37 @@
+# FH-bankf5 銀行情報の入力（F037）の F5 から銀行コード選択（F049）を開き、選んだ値を受け取るか。あわせて、IME の確定を道具で起こせるかを試す
+#db qa-demo
+#timeout 900
+login 1 mihon
+wait FormMain2
+click navMaster
+click btnMasterBasic
+wait FormMasterBasic2
+key F5
+wait FormMasterBasic2_Bank
+key F2
+wait FormMasterBasic2_Bank_DlgEntry
+focus iBankCode
+vkey F5
+wait FormSelectorBankCode2
+expect-title 銀行コード選択
+kbd
+show-value iBank.ImeMode
+ime-commit iBank よこはま
+show-text iBank
+show-value dvBC.Count
+type iBank 2304
+type iShiten 1
+show-value dvBC.Count
+focus grid
+vkey Enter
+wait FormMasterBasic2_Bank_DlgEntry
+expect-text iBankCode 2304
+expect-text iShitenCode 1
+show-text iNameBank
+show-text iNameShiten
+show-focus
+vkey F5
+wait FormSelectorBankCode2
+key F12
+wait FormMasterBasic2_Bank_DlgEntry
+expect-text iBankCode 2304

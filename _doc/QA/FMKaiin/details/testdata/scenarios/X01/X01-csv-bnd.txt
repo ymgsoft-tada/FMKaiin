@@ -1,0 +1,38 @@
+#db qa-boundary
+#timeout 900
+# 会員の CSV と宛名ラベルの CSV の、前の版との比べ
+login 1 mihon
+wait FormMain2
+click btnKaiin
+wait FormKaiin2
+key F10
+filedialog out\kaiin.csv
+wait-long FormLogView2 600
+dump-table Table out\kaiin.csv.log.tsv
+click btnClose
+wait FormKaiin2
+key F12
+wait FormMain2
+click navHikiotoshi
+click btnRepAtenaLabel
+wait FormOutAtenaLabel2
+set rdoKaiin checked:true
+key F7
+filedialog out\atena-rdoKaiin.csv
+wait-long FormLogView2 600
+click btnClose
+wait FormOutAtenaLabel2
+set rdoIkai checked:true
+key F7
+filedialog out\atena-rdoIkai.csv
+wait-long FormLogView2 600
+click btnClose
+wait FormOutAtenaLabel2
+set rdoIryo checked:true
+key F7
+filedialog out\atena-rdoIryo.csv
+wait-long FormLogView2 600
+click btnClose
+wait FormOutAtenaLabel2
+key F12
+wait FormMain2

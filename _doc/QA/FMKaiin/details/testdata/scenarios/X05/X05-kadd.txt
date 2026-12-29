@@ -1,0 +1,36 @@
+# 会員データの追加: 参加医会の表（t_kaiin_kaihi）に鍵をかけて登録する。鍵: UPDATE t_kaiin_kaihi SET LastUpdate = LastUpdate（全行）
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait-long FormMain2 120
+click navKaiin
+click btnKaiin
+wait-long FormKaiin2 60
+key F2
+wait-long FormKaiin2_DlgEntry 60
+show-text iCode
+type iName 鍵中　追加
+type iNameFurigana ｶｷﾞﾁｭｳ ﾂｲｶ
+type iNyukaiDate 2026/04/01
+press Tab
+show-table dvKaiinKaihiIshikai
+put result\lockon.png on
+sleep 3000
+key F11
+wait-long FormKaiin2 90
+show-top
+capture after-f11
+show-value dvKaiin.Count
+show-sql SELECT COUNT(*) FROM t_kaiin
+show-sql SELECT COUNT(*) FROM t_kaiin_kaihi
+show-sql SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = 20
+put result\lockoff.png off
+sleep 3000
+# 鍵を外した後、追加した会員を開き直す（メモリーの参加医会）
+show-value dvKaiin.CurrentRow.Row.RowState
+key F3
+wait FormKaiin2_DlgEntry
+show-text iCode
+show-table dvKaiinKaihiIshikai
+close
+wait FormKaiin2

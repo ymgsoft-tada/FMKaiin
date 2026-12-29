@@ -1,0 +1,57 @@
+ok 4 login 1 mihon
+ok 5 wait FormMain2  [タイトル: 会員管理システム]
+ok 6 click navKaiin
+ok 7 click btnRepKaiinJoho
+ok 8 wait FormOutKaiinJoho2  [タイトル: 会員情報]
+ok 9 set iKaiinFrom index:0
+ok 10 set iKaiinTo index:0
+ok 11 show-text iKaiinFrom  [「10001」（5 字）]
+ok 12 show-text iKaiinTo  [「10001」（5 字）]
+ok 13 show-focus  [フォーカス: iKaiinTo]
+ok 14 key F9
+ok 15 wait-long FormReportPreview2 120  [タイトル: 印刷プレビュー]
+ok 16 show-value repInfo.MaxPage  [値: 1]
+ok 17 close
+ok 18 wait FormOutKaiinJoho2  [タイトル: 会員情報]
+ok 19 show-focus  [フォーカス: iKaiinTo]
+ok 20 show-value iKaiinFrom.SelectedValue  [値: ]
+ok 21 show-value iKaiinTo.SelectedValue  [値: ]
+ok 22 show-text iKaiinTo  [「10001」（5 字）]
+ok 23 focus chkTaikai  [フォーカス: chkTaikai]
+ok 24 show-value iKaiinFrom.SelectedValue  [値: ]
+ok 25 show-value iKaiinTo.SelectedValue  [値: ]
+ok 26 show-text iKaiinTo  [「」（0 字）]
+ok 27 key F9
+ok 28 wait-long FormReportPreview2 120  [タイトル: 印刷プレビュー]
+ok 29 show-value repInfo.MaxPage  [値: 14]
+ok 30 close
+ok 31 wait FormOutKaiinJoho2  [タイトル: 会員情報]
+ok 33 type iKaiinFrom 10002  [→ 「10002」（5 字）]
+ok 34 vkey Tab  [フォーカス: iKaiinTo]
+ok 35 type iKaiinTo 10002  [→ 「10002」（5 字）]
+ok 36 vkey Tab  [フォーカス: chkZaiseki]
+ok 37 show-focus  [フォーカス: chkZaiseki]
+ok 38 key F9
+ok 39 wait-long FormReportPreview2 120  [タイトル: 印刷プレビュー]
+ok 40 show-value repInfo.MaxPage  [値: 1]
+ok 41 close
+ok 42 wait FormOutKaiinJoho2  [タイトル: 会員情報]
+ok 43 show-value iKaiinTo.SelectedValue  [値: ]
+ok 44 focus chkTaikai  [フォーカス: chkTaikai]
+ok 45 key F9
+ok 46 wait-long FormReportPreview2 120  [タイトル: 印刷プレビュー]
+ok 47 show-value repInfo.MaxPage  [値: 14]
+ok 48 close
+ok 49 wait FormOutKaiinJoho2  [タイトル: 会員情報]
+ok 51 set iKaiinFrom index:2
+ok 52 set iKaiinTo index:2
+ok 53 show-text iKaiinTo  [「10003」（5 字）]
+ok 54 vkey Tab  [フォーカス: chkZaiseki]
+ok 55 show-value iKaiinTo.SelectedValue  [値: 3]
+ok 56 show-text iKaiinTo  [「10003」（5 字）]
+ok 57 key F9
+ok 58 wait-long FormReportPreview2 120  [タイトル: 印刷プレビュー]
+ok 59 show-value repInfo.MaxPage  [値: 1]
+ok 60 close
+ok 61 wait FormOutKaiinJoho2  [タイトル: 会員情報]
+ALL PASSED

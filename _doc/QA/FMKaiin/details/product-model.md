@@ -356,7 +356,7 @@ iFAX のファイル（`AppIfaxFile`）、宛名ラベル（`ReportAtenaLabel`�
 
 - 検査する版は、リポジトリの外に取り出してビルドする。開発用の `Data.db` と `backup` には実データがあるので、開かない
 - 検査用のビルドは [make-qa-build.sh](testdata/tools/make-qa-build.sh) で作る。製品との違いは、Excel を出した後にファイルを開く処理を、作業フォルダーの `qa-open.log` への記録に替えた点だけ
-- 実行の道具は [make-qa-runner.js](testdata/tools/make-qa-runner.js) で作る。`Test/run-ui.sh` と `UiDriver.cs` の写しから、`Test/qa-run-ui.sh` ができる
+- 実行の道具は [make-qa-runner.js](testdata/tools/make-qa-runner.js) で作り、続けて [add-qa-commands.js](testdata/tools/add-qa-commands.js) を流す。`Test/run-ui.sh` と `UiDriver.cs` の写しから、`Test/qa-run-ui.sh` ができる。打鍵や貼り付けなど、足した命令は [qa-commands.md](testdata/tools/qa-commands.md) にある
 
 ```sh
 UITEST_WORK=<リポジトリの外の、担当ごとに別のフォルダー> sh Test/qa-run-ui.sh <ID>
@@ -378,7 +378,7 @@ UITEST_WORK=<リポジトリの外の、担当ごとに別のフォルダー> sh
 
 ### この道具でできないこと
 
-- 実際のキー入力、マウスの操作、IME の変換、ドラッグ。命令は、画面のメソッドや値の設定で操作をまねている
+- 実際のキーボード、マウスの操作、IME の変換、ドラッグ。キーは、アプリの受け取る列へ入れる形（`vkey`・`type`）までできる。ほかの命令は、画面のメソッドや値の設定で操作をまねている
 - 画面の倍率（DPI）の切り替え、複数の画面
 - プリンターへの実際の印刷と、紙の上の位置
 - Excel を開く処理。検査用のビルドでは記録に替えているので、置き換えないビルドで別に確かめる

@@ -1,0 +1,80 @@
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+click btnHikiotoshi
+wait FormHikiotoshi2
+type iDateYM 2207/01
+vkey Tab
+show-value iDateYM.Value
+type iDateYM 2027/01
+vkey Tab
+show-value iDateYM.Value
+key F12
+wait FormMain2
+click btnRepHikiotoshiKakunin
+wait FormOutHikiotoshiKakunin2
+type iTaishoYM 2026/11
+vkey Tab
+show-value iTaishoYM.Value
+type iTaishoYM 2026/13
+vkey Tab
+show-value iTaishoYM.Value
+show-text iTaishoYM
+try show-tooltip
+type iKaiinFrom 999777
+vkey Tab
+show-value iKaiinFrom.SelectedValue
+show-text iKaiinFrom
+try show-tooltip
+key F12
+wait FormMain2
+click navMaster
+click btnMasterIkaiKaihi
+wait FormMasterKaihi2
+key F2
+wait FormMasterKaihi2_DlgEntry
+type iCode 77777
+vkey Ctrl+Shift+D6
+show-text iCode
+close
+try msgbox Yes
+wait FormMasterKaihi2
+key F12
+wait FormMain2
+click navKaiin
+click btnKaiin
+wait FormKaiin2
+key F2
+wait FormKaiin2_DlgEntry
+type iName \u3000\u3000
+type iNameFurigana \s\s
+set iNyukaiDate 2026/04/01
+vkey F11
+sleep 1500
+show-top
+try close
+try msgbox Yes
+wait FormKaiin2
+select-row grid 0
+key F3
+wait FormKaiin2_DlgEntry
+set iName 𠮷田　髙﨑
+key F11
+wait FormKaiin2
+key F12
+wait FormMain2
+click navHikiotoshi
+click btnRepHikiotoshiKakunin
+wait FormOutHikiotoshiKakunin2
+set iTaishoYM 2026/12/01
+key F9
+wait-long FormReportPreview2 900
+click btnSave
+filedialog out\R-kisyu.pdf
+wait-long FormReportPreview2 1800
+close
+wait FormOutHikiotoshiKakunin2
+key F12
+wait FormMain2

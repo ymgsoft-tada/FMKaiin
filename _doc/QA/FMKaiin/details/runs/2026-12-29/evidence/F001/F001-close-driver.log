@@ -1,0 +1,10 @@
+ok 4 sql UPDATE t_tantosha SET TNT_Auth = TNT_Auth WHERE CD_Tanto = 1  [行数: 1]
+ok 5 wait FormLogin2  [タイトル: 藤沢市医師会 会員管理システム ＜ログイン＞]
+ok 6 call iCode.Focus
+ok 7 vkey Escape  [フォーカス: iCode]
+ok 8 show-top  [FormLogin2 藤沢市医師会 会員管理システム ＜ログイン＞]
+ok 9 vkey Alt+F4  [フォーカス: iCode]
+ok 10 show-top  [FormLogin2 藤沢市医師会 会員管理システム ＜ログイン＞]
+（G15）アプリの終了の後、5 秒待つ
+ok 11 close
+NG 0 (起動) : シナリオが終わる前に FMKaiin.exe が終了しました（アプリを実行中のときは、終了してからやり直してください）。

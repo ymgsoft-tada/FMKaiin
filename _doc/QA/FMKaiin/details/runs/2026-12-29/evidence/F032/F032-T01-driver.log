@@ -1,0 +1,62 @@
+ok 3 sql UPDATE t_kaihi SET Kaihi_BankCode = NULL, Kaihi_BankCodeShiten = NULL, Kaihi_BankKozaType = NULL, Kaihi_BankKozaNo = NULL WHERE CD_Kaihi = 40100  [行数: 1]
+ok 4 sql UPDATE t_kaihi SET Kaihi_BankCode = 7777, Kaihi_BankCodeShiten = 777 WHERE CD_Kaihi = 40200  [行数: 1]
+ok 5 sql UPDATE t_kaihi SET Kaihi_BankCodeShiten = NULL WHERE CD_Kaihi = 40300  [行数: 1]
+ok 6 sql UPDATE t_kaihi SET Kaihi_BankKozaType = 0 WHERE CD_Kaihi = 40400  [行数: 1]
+ok 7 sql UPDATE t_kaihi SET Kaihi_BankKozaName = NULL, Kaihi_BankKozaNameKana = NULL WHERE CD_Kaihi = 40500  [行数: 1]
+ok 8 sql UPDATE t_kaihi SET Kaihi_BankKozaNo = NULL WHERE CD_Kaihi = 40600  [行数: 1]
+ok 9 sql UPDATE t_kaihi SET Kaihi_BankCode = NULL WHERE CD_Kaihi = 40700  [行数: 1]
+ok 10 sql UPDATE t_kaihi SET Kaihi_BankKozaNo = '0000000' WHERE CD_Kaihi = 40800  [行数: 1]
+ok 11 sql UPDATE t_kaihi SET Kaihi_BankKozaNo = '0000123' WHERE CD_Kaihi = 40900  [行数: 1]
+ok 12 sql UPDATE t_kaihi SET Kaihi_BankCode = 7777, Kaihi_BankCodeShiten = 777, Kaihi_BankKozaNameKana = '1' WHERE CD_Kaihi = 41000  [行数: 1]
+ok 13 sql UPDATE t_hikiotoshi SET ID_Kaihi = 88888 WHERE Hiki_DateYM = #2026/12/01# AND ID_Kaihi IN (SELECT ID_Kaihi FROM t_kaihi WHERE CD_Kaihi = 41200)  [行数: 1]
+ok 14 login 1 mihon
+ok 15 wait-long FormMain2 90  [タイトル: 会員管理システム]
+ok 16 click navHikiotoshi
+ok 17 dump-sql out\kaihi.tsv SELECT * FROM t_kaihi
+ok 18 dump-sql out\kaiin.tsv SELECT CD_Kaiin, ID_Kaiin, Kaiin_Name, Kaiin_TypeZaiseki, ID_Iryokikan, Kaiin_Fax, Kaiin_FaxSofusaki FROM t_kaiin
+ok 19 dump-sql out\hiki.tsv SELECT * FROM t_hikiotoshi
+ok 20 dump-sql out\ifax.tsv SELECT * FROM t_ifax
+ok 21 dump-sql out\kk.tsv SELECT * FROM t_kaiin_kaihi
+ok 22 dump-sql out\irk.tsv SELECT ID_Iryokikan, IRK_Name, IRK_Fax1 FROM t_iryokikan
+ok 23 click btnXlsFurikomi
+ok 24 wait FormOutExcelFurikomi2  [タイトル: Excel出力：医師信用組合振込データ一覧]
+ok 25 type iDateYM 2026/12  [→ 「2026/12」（7 字）]
+ok 26 press Tab
+ok 27 show-text iDate  [「R09/01/15」（9 字）]
+ok 28 tick  [57368ms]
+ok 29 key F11
+ok 30 filedialog out\kake.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 31 sleep 1500
+ok 32 wait-long FormOutExcelFurikomi2 120  [タイトル: Excel出力：医師信用組合振込データ一覧]
+ok 33 tick  [5430ms]
+ok 34 file-info out\kake.xlsx  [28432 バイト]
+ok 35 put out\lk.xlsx mae
+ok 36 lock out\lk.xlsx
+ok 37 key F11
+ok 38 filedialog-ow out\lk.xlsx Yes  [名前を付けて保存の確認: [Button はい(&Y)][Button いいえ(&N)]]
+ok 39 sleep 1500
+ok 40 show-top  [SMsgBox [エラー] 何らかの理由で、Excelの作成に失敗しました。]
+ok 41 capture lock-msg
+ok 42 chk msgbox OK  [SAME メッセージ: [エラー] 何らかの理由で、Excelの作成に失敗しました。]
+ok 43 unlock
+NG 0 (err.log) : 実行中に、エラー ログへの書き込みがありました。
+▼ [Error Log System] is starting... time = 2026/12/29 9:17:52
+▼---------- [2026/12/29 9:18:46][ : 0] Execute
+■■■ Exception
+   Source     = mscorlib
+   Type       = System.IO.IOException
+   Message    = 別のプロセスで使用されているため、プロセスはファイル 'D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\G4\b\fuR\out\lk.xlsx' にアクセスできません。
+   StackTrace = 
+   場所 System.IO.__Error.WinIOError(Int32 errorCode, String maybeFullPath)
+   場所 System.IO.FileStream.Init(String path, FileMode mode, FileAccess access, Int32 rights, Boolean useRights, FileShare share, Int32 bufferSize, FileOptions options, SECURITY_ATTRIBUTES secAttrs, String msgPath, Boolean bFromProxy, Boolean useLongPath, Boolean checkHost)
+   場所 System.IO.FileStream..ctor(String path, FileMode mode, FileAccess access, FileShare share, Int32 bufferSize, FileOptions options, String msgPath, Boolean bFromProxy, Boolean useLongPath, Boolean checkHost)
+   場所 System.IO.File.InternalWriteAllBytes(String path, Byte[] bytes, Boolean checkHost)
+   場所 System.IO.File.WriteAllBytes(String path, Byte[] bytes)
+   場所 ComponentExcel.XlsBook.save(String fileName)
+   場所 ComponentExcel.XlsBook.Save(String fileName)
+   場所 ComponentExcel.XlsBook.Save(String fileName, XlsFileFormat format)
+   場所 App.AppExcel2.Execute()
+■■■ Exception
+
+
+FAILED 1

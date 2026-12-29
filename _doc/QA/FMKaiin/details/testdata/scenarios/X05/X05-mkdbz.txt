@@ -1,0 +1,20 @@
+# 復旧の検査に使うバックアップを作る: デモ用の会員 10001 のメモに印を付けてデータ保存（mark.dbz）
+#db qa-demo
+#timeout 300
+login 1 mihon
+wait-long FormMain2 120
+click btnKaiin
+wait-long FormKaiin2 60
+select-row grid 0
+key F3
+wait FormKaiin2_DlgEntry
+set iMemo X05復旧の印
+key F11
+wait FormKaiin2
+key F12
+wait FormMain2
+click btnDataSave
+filedialog out\mark.dbz
+msgbox OK データを指定パスに保存しました。
+wait FormMain2
+expect-file out\mark.dbz exists

@@ -1,0 +1,28 @@
+# R018 宛名ラベルの PDF を、別のプロセスが開いたままのファイルへ上書き保存する（demo）。知らせと、元のファイルが無事かを見る
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait-long FormMain2 300
+click navHikiotoshi
+click btnRepAtenaLabel
+wait-long FormOutAtenaLabel2 300
+key F9
+wait-long FormReportPreview2 900
+click btnSave
+filedialog out\lock.pdf
+wait-long FormReportPreview2 300
+file-info out\lock.pdf
+lock out\lock.pdf
+click btnSave
+filedialog-ow out\lock.pdf Yes
+sleep 1500
+show-top
+msgbox OK
+show-top
+unlock
+file-info out\lock.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutAtenaLabel2
+key F12
+wait FormMain2

@@ -1,0 +1,1456 @@
+# QA-124 照らすと、この不具合で NG になる。期待は正しい動き
+# R006-demo R006～R010 を、デモ用のデータで出す。照らすのは R006-demo.check.py（部品は r006_check.py）
+# 作り方は gen_r006.py
+# R006-demo
+#db qa-demo
+#timeout 2400
+login 1 mihon
+wait FormMain2
+
+click navKaiin
+click btnRepKaihiUchiwakeMonth
+wait FormOutKaihiUchiwakeMonth2
+
+# r006-d1212
+set iTaishoYM 2026/12/01
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+set iZaisekiFrom index:1
+set iZaisekiTo index:2
+set iUchiwakeFrom index:0
+show-value iTaishoYM.Value
+show-value iKaiinFrom.SelectedValue
+show-value iKaiinTo.SelectedValue
+show-value iZaisekiFrom.SelectedIndex
+show-value iZaisekiTo.SelectedIndex
+show-value iUchiwakeFrom.SelectedIndex
+key F9
+wait-long FormReportPreview2 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r006-d1212.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiUchiwakeMonth2
+
+# r006-d1212-again
+set iTaishoYM 2026/12/01
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+set iZaisekiFrom index:1
+set iZaisekiTo index:2
+set iUchiwakeFrom index:0
+show-value iTaishoYM.Value
+show-value iKaiinFrom.SelectedValue
+show-value iKaiinTo.SelectedValue
+show-value iZaisekiFrom.SelectedIndex
+show-value iZaisekiTo.SelectedIndex
+show-value iUchiwakeFrom.SelectedIndex
+key F9
+wait-long FormReportPreview2 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r006-d1212-again.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiUchiwakeMonth2
+
+# r006-d1010
+set iTaishoYM 2026/10/01
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+set iZaisekiFrom index:1
+set iZaisekiTo index:2
+set iUchiwakeFrom index:0
+show-value iTaishoYM.Value
+show-value iKaiinFrom.SelectedValue
+show-value iKaiinTo.SelectedValue
+show-value iZaisekiFrom.SelectedIndex
+show-value iZaisekiTo.SelectedIndex
+show-value iUchiwakeFrom.SelectedIndex
+key F9
+wait-long FormReportPreview2 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r006-d1010.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiUchiwakeMonth2
+
+# r006-d0909
+set iTaishoYM 2026/09/01
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+set iZaisekiFrom index:1
+set iZaisekiTo index:2
+set iUchiwakeFrom index:0
+show-value iTaishoYM.Value
+show-value iKaiinFrom.SelectedValue
+show-value iKaiinTo.SelectedValue
+show-value iZaisekiFrom.SelectedIndex
+show-value iZaisekiTo.SelectedIndex
+show-value iUchiwakeFrom.SelectedIndex
+key F9
+wait-long FormReportPreview2 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r006-d0909.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiUchiwakeMonth2
+
+# r006-d2504
+set iTaishoYM 2025/04/01
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+set iZaisekiFrom index:1
+set iZaisekiTo index:2
+set iUchiwakeFrom index:0
+show-value iTaishoYM.Value
+show-value iKaiinFrom.SelectedValue
+show-value iKaiinTo.SelectedValue
+show-value iZaisekiFrom.SelectedIndex
+show-value iZaisekiTo.SelectedIndex
+show-value iUchiwakeFrom.SelectedIndex
+key F9
+wait-long FormReportPreview2 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r006-d2504.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiUchiwakeMonth2
+
+# r006-d-zall
+set iTaishoYM 2026/02/01
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+set iZaisekiFrom index:0
+set iZaisekiTo index:0
+set iUchiwakeFrom index:0
+show-value iTaishoYM.Value
+show-value iKaiinFrom.SelectedValue
+show-value iKaiinTo.SelectedValue
+show-value iZaisekiFrom.SelectedIndex
+show-value iZaisekiTo.SelectedIndex
+show-value iUchiwakeFrom.SelectedIndex
+key F9
+wait-long FormReportPreview2 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r006-d-zall.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiUchiwakeMonth2
+
+# r006-d-z33
+set iTaishoYM 2026/02/01
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+set iZaisekiFrom index:3
+set iZaisekiTo index:3
+set iUchiwakeFrom index:0
+show-value iTaishoYM.Value
+show-value iKaiinFrom.SelectedValue
+show-value iKaiinTo.SelectedValue
+show-value iZaisekiFrom.SelectedIndex
+show-value iZaisekiTo.SelectedIndex
+show-value iUchiwakeFrom.SelectedIndex
+key F9
+wait-long FormReportPreview2 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r006-d-z33.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiUchiwakeMonth2
+
+# r006-d-z12
+set iTaishoYM 2026/02/01
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+set iZaisekiFrom index:1
+set iZaisekiTo index:2
+set iUchiwakeFrom index:0
+show-value iTaishoYM.Value
+show-value iKaiinFrom.SelectedValue
+show-value iKaiinTo.SelectedValue
+show-value iZaisekiFrom.SelectedIndex
+show-value iZaisekiTo.SelectedIndex
+show-value iUchiwakeFrom.SelectedIndex
+key F9
+wait-long FormReportPreview2 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r006-d-z12.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiUchiwakeMonth2
+
+# r006-d-zrev
+set iTaishoYM 2026/02/01
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+set iZaisekiFrom index:3
+set iZaisekiTo index:1
+set iUchiwakeFrom index:0
+show-value iTaishoYM.Value
+show-value iKaiinFrom.SelectedValue
+show-value iKaiinTo.SelectedValue
+show-value iZaisekiFrom.SelectedIndex
+show-value iZaisekiTo.SelectedIndex
+show-value iUchiwakeFrom.SelectedIndex
+key F9
+wait-long FormReportPreview2 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r006-d-zrev.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiUchiwakeMonth2
+
+# r006-d-range
+set iTaishoYM 2026/12/01
+type iKaiinFrom 10003
+vkey Tab
+type iKaiinTo 10012
+vkey Tab
+set iZaisekiFrom index:1
+set iZaisekiTo index:2
+set iUchiwakeFrom index:0
+show-value iTaishoYM.Value
+show-value iKaiinFrom.SelectedValue
+show-value iKaiinTo.SelectedValue
+show-value iZaisekiFrom.SelectedIndex
+show-value iZaisekiTo.SelectedIndex
+show-value iUchiwakeFrom.SelectedIndex
+expect-value-sql iKaiinFrom.SelectedValue SELECT ID_Kaiin FROM t_kaiin WHERE CD_Kaiin = 10003
+expect-value-sql iKaiinTo.SelectedValue SELECT ID_Kaiin FROM t_kaiin WHERE CD_Kaiin = 10012
+key F9
+wait-long FormReportPreview2 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r006-d-range.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiUchiwakeMonth2
+
+# r006-d-range-rev
+set iTaishoYM 2026/12/01
+type iKaiinFrom 10012
+vkey Tab
+type iKaiinTo 10003
+vkey Tab
+set iZaisekiFrom index:1
+set iZaisekiTo index:2
+set iUchiwakeFrom index:0
+show-value iTaishoYM.Value
+show-value iKaiinFrom.SelectedValue
+show-value iKaiinTo.SelectedValue
+show-value iZaisekiFrom.SelectedIndex
+show-value iZaisekiTo.SelectedIndex
+show-value iUchiwakeFrom.SelectedIndex
+expect-value-sql iKaiinFrom.SelectedValue SELECT ID_Kaiin FROM t_kaiin WHERE CD_Kaiin = 10012
+expect-value-sql iKaiinTo.SelectedValue SELECT ID_Kaiin FROM t_kaiin WHERE CD_Kaiin = 10003
+key F9
+wait-long FormReportPreview2 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r006-d-range-rev.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiUchiwakeMonth2
+
+# r006-d-lo
+set iTaishoYM 2026/12/01
+set iKaiinFrom index:-1
+type iKaiinTo 10006
+vkey Tab
+set iZaisekiFrom index:1
+set iZaisekiTo index:2
+set iUchiwakeFrom index:0
+show-value iTaishoYM.Value
+show-value iKaiinFrom.SelectedValue
+show-value iKaiinTo.SelectedValue
+show-value iZaisekiFrom.SelectedIndex
+show-value iZaisekiTo.SelectedIndex
+show-value iUchiwakeFrom.SelectedIndex
+expect-value-sql iKaiinTo.SelectedValue SELECT ID_Kaiin FROM t_kaiin WHERE CD_Kaiin = 10006
+key F9
+wait-long FormReportPreview2 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r006-d-lo.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiUchiwakeMonth2
+
+# r006-d-hi
+set iTaishoYM 2026/12/01
+type iKaiinFrom 10007
+vkey Tab
+set iKaiinTo index:-1
+set iZaisekiFrom index:1
+set iZaisekiTo index:2
+set iUchiwakeFrom index:0
+show-value iTaishoYM.Value
+show-value iKaiinFrom.SelectedValue
+show-value iKaiinTo.SelectedValue
+show-value iZaisekiFrom.SelectedIndex
+show-value iZaisekiTo.SelectedIndex
+show-value iUchiwakeFrom.SelectedIndex
+expect-value-sql iKaiinFrom.SelectedValue SELECT ID_Kaiin FROM t_kaiin WHERE CD_Kaiin = 10007
+key F9
+wait-long FormReportPreview2 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r006-d-hi.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiUchiwakeMonth2
+
+# r006-d-one
+set iTaishoYM 2026/12/01
+type iKaiinFrom 10005
+vkey Tab
+type iKaiinTo 10005
+vkey Tab
+set iZaisekiFrom index:1
+set iZaisekiTo index:2
+set iUchiwakeFrom index:0
+show-value iTaishoYM.Value
+show-value iKaiinFrom.SelectedValue
+show-value iKaiinTo.SelectedValue
+show-value iZaisekiFrom.SelectedIndex
+show-value iZaisekiTo.SelectedIndex
+show-value iUchiwakeFrom.SelectedIndex
+expect-value-sql iKaiinFrom.SelectedValue SELECT ID_Kaiin FROM t_kaiin WHERE CD_Kaiin = 10005
+expect-value-sql iKaiinTo.SelectedValue SELECT ID_Kaiin FROM t_kaiin WHERE CD_Kaiin = 10005
+key F9
+wait-long FormReportPreview2 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r006-d-one.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiUchiwakeMonth2
+
+# r006-d-u1
+set iTaishoYM 2026/12/01
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+set iZaisekiFrom index:1
+set iZaisekiTo index:2
+set iUchiwakeFrom index:1
+show-value iTaishoYM.Value
+show-value iKaiinFrom.SelectedValue
+show-value iKaiinTo.SelectedValue
+show-value iZaisekiFrom.SelectedIndex
+show-value iZaisekiTo.SelectedIndex
+show-value iUchiwakeFrom.SelectedIndex
+key F9
+wait-long FormReportPreview2 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r006-d-u1.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiUchiwakeMonth2
+
+# r006-d-u2
+set iTaishoYM 2026/12/01
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+set iZaisekiFrom index:1
+set iZaisekiTo index:2
+set iUchiwakeFrom index:2
+show-value iTaishoYM.Value
+show-value iKaiinFrom.SelectedValue
+show-value iKaiinTo.SelectedValue
+show-value iZaisekiFrom.SelectedIndex
+show-value iZaisekiTo.SelectedIndex
+show-value iUchiwakeFrom.SelectedIndex
+key F9
+wait-long FormReportPreview2 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r006-d-u2.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiUchiwakeMonth2
+
+# r006-d-z-nodata
+set iTaishoYM 2030/01/01
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+set iZaisekiFrom index:1
+set iZaisekiTo index:2
+set iUchiwakeFrom index:0
+show-value iTaishoYM.Value
+show-value iKaiinFrom.SelectedValue
+show-value iKaiinTo.SelectedValue
+show-value iZaisekiFrom.SelectedIndex
+show-value iZaisekiTo.SelectedIndex
+show-value iUchiwakeFrom.SelectedIndex
+key F9
+msgbox OK 出力するデータがありません
+wait FormOutKaihiUchiwakeMonth2
+
+# r006-d-z-taikai
+set iTaishoYM 2026/12/01
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+set iZaisekiFrom index:3
+set iZaisekiTo index:3
+set iUchiwakeFrom index:0
+show-value iTaishoYM.Value
+show-value iKaiinFrom.SelectedValue
+show-value iKaiinTo.SelectedValue
+show-value iZaisekiFrom.SelectedIndex
+show-value iZaisekiTo.SelectedIndex
+show-value iUchiwakeFrom.SelectedIndex
+key F9
+msgbox OK 出力するデータがありません
+wait FormOutKaihiUchiwakeMonth2
+
+# r006-d-z-kaiin
+set iTaishoYM 2026/12/01
+type iKaiinFrom 10009
+vkey Tab
+type iKaiinTo 10009
+vkey Tab
+set iZaisekiFrom index:0
+set iZaisekiTo index:0
+set iUchiwakeFrom index:0
+show-value iTaishoYM.Value
+show-value iKaiinFrom.SelectedValue
+show-value iKaiinTo.SelectedValue
+show-value iZaisekiFrom.SelectedIndex
+show-value iZaisekiTo.SelectedIndex
+show-value iUchiwakeFrom.SelectedIndex
+expect-value-sql iKaiinFrom.SelectedValue SELECT ID_Kaiin FROM t_kaiin WHERE CD_Kaiin = 10009
+expect-value-sql iKaiinTo.SelectedValue SELECT ID_Kaiin FROM t_kaiin WHERE CD_Kaiin = 10009
+key F9
+msgbox OK 出力するデータがありません
+wait FormOutKaihiUchiwakeMonth2
+key F12
+wait FormMain2
+
+click navKaiin
+click btnRepKaihiUchiwakeYear
+wait FormOutKaihiUchiwakeYear2
+
+# r007-d2026
+set iTaishoYear 2026/01/01
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+set iZaisekiFrom index:1
+set iZaisekiTo index:2
+set iUchiwakeFrom index:0
+show-value iTaishoYear.Value
+show-value iKaiinFrom.SelectedValue
+show-value iKaiinTo.SelectedValue
+show-value iZaisekiFrom.SelectedIndex
+show-value iZaisekiTo.SelectedIndex
+show-value iUchiwakeFrom.SelectedIndex
+key F9
+wait-long FormReportPreview2 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r007-d2026.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiUchiwakeYear2
+
+# r007-d2026-again
+set iTaishoYear 2026/06/15
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+set iZaisekiFrom index:1
+set iZaisekiTo index:2
+set iUchiwakeFrom index:0
+show-value iTaishoYear.Value
+show-value iKaiinFrom.SelectedValue
+show-value iKaiinTo.SelectedValue
+show-value iZaisekiFrom.SelectedIndex
+show-value iZaisekiTo.SelectedIndex
+show-value iUchiwakeFrom.SelectedIndex
+key F9
+wait-long FormReportPreview2 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r007-d2026-again.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiUchiwakeYear2
+
+# r007-d2025
+set iTaishoYear 2025/01/01
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+set iZaisekiFrom index:1
+set iZaisekiTo index:2
+set iUchiwakeFrom index:0
+show-value iTaishoYear.Value
+show-value iKaiinFrom.SelectedValue
+show-value iKaiinTo.SelectedValue
+show-value iZaisekiFrom.SelectedIndex
+show-value iZaisekiTo.SelectedIndex
+show-value iUchiwakeFrom.SelectedIndex
+key F9
+wait-long FormReportPreview2 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r007-d2025.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiUchiwakeYear2
+
+# r007-d2027
+set iTaishoYear 2027/01/01
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+set iZaisekiFrom index:1
+set iZaisekiTo index:2
+set iUchiwakeFrom index:0
+show-value iTaishoYear.Value
+show-value iKaiinFrom.SelectedValue
+show-value iKaiinTo.SelectedValue
+show-value iZaisekiFrom.SelectedIndex
+show-value iZaisekiTo.SelectedIndex
+show-value iUchiwakeFrom.SelectedIndex
+key F9
+wait-long FormReportPreview2 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r007-d2027.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiUchiwakeYear2
+
+# r007-d-zall
+set iTaishoYear 2026/01/01
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+set iZaisekiFrom index:0
+set iZaisekiTo index:0
+set iUchiwakeFrom index:0
+show-value iTaishoYear.Value
+show-value iKaiinFrom.SelectedValue
+show-value iKaiinTo.SelectedValue
+show-value iZaisekiFrom.SelectedIndex
+show-value iZaisekiTo.SelectedIndex
+show-value iUchiwakeFrom.SelectedIndex
+key F9
+wait-long FormReportPreview2 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r007-d-zall.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiUchiwakeYear2
+
+# r007-d-zrev
+set iTaishoYear 2026/01/01
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+set iZaisekiFrom index:2
+set iZaisekiTo index:1
+set iUchiwakeFrom index:0
+show-value iTaishoYear.Value
+show-value iKaiinFrom.SelectedValue
+show-value iKaiinTo.SelectedValue
+show-value iZaisekiFrom.SelectedIndex
+show-value iZaisekiTo.SelectedIndex
+show-value iUchiwakeFrom.SelectedIndex
+key F9
+wait-long FormReportPreview2 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r007-d-zrev.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiUchiwakeYear2
+
+# r007-d-range
+set iTaishoYear 2026/01/01
+type iKaiinFrom 10003
+vkey Tab
+type iKaiinTo 10012
+vkey Tab
+set iZaisekiFrom index:1
+set iZaisekiTo index:2
+set iUchiwakeFrom index:0
+show-value iTaishoYear.Value
+show-value iKaiinFrom.SelectedValue
+show-value iKaiinTo.SelectedValue
+show-value iZaisekiFrom.SelectedIndex
+show-value iZaisekiTo.SelectedIndex
+show-value iUchiwakeFrom.SelectedIndex
+expect-value-sql iKaiinFrom.SelectedValue SELECT ID_Kaiin FROM t_kaiin WHERE CD_Kaiin = 10003
+expect-value-sql iKaiinTo.SelectedValue SELECT ID_Kaiin FROM t_kaiin WHERE CD_Kaiin = 10012
+key F9
+wait-long FormReportPreview2 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r007-d-range.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiUchiwakeYear2
+
+# r007-d-range-rev
+set iTaishoYear 2026/01/01
+type iKaiinFrom 10012
+vkey Tab
+type iKaiinTo 10003
+vkey Tab
+set iZaisekiFrom index:1
+set iZaisekiTo index:2
+set iUchiwakeFrom index:0
+show-value iTaishoYear.Value
+show-value iKaiinFrom.SelectedValue
+show-value iKaiinTo.SelectedValue
+show-value iZaisekiFrom.SelectedIndex
+show-value iZaisekiTo.SelectedIndex
+show-value iUchiwakeFrom.SelectedIndex
+expect-value-sql iKaiinFrom.SelectedValue SELECT ID_Kaiin FROM t_kaiin WHERE CD_Kaiin = 10012
+expect-value-sql iKaiinTo.SelectedValue SELECT ID_Kaiin FROM t_kaiin WHERE CD_Kaiin = 10003
+key F9
+wait-long FormReportPreview2 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r007-d-range-rev.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiUchiwakeYear2
+
+# r007-d-lo
+set iTaishoYear 2026/01/01
+set iKaiinFrom index:-1
+type iKaiinTo 10006
+vkey Tab
+set iZaisekiFrom index:1
+set iZaisekiTo index:2
+set iUchiwakeFrom index:0
+show-value iTaishoYear.Value
+show-value iKaiinFrom.SelectedValue
+show-value iKaiinTo.SelectedValue
+show-value iZaisekiFrom.SelectedIndex
+show-value iZaisekiTo.SelectedIndex
+show-value iUchiwakeFrom.SelectedIndex
+expect-value-sql iKaiinTo.SelectedValue SELECT ID_Kaiin FROM t_kaiin WHERE CD_Kaiin = 10006
+key F9
+wait-long FormReportPreview2 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r007-d-lo.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiUchiwakeYear2
+
+# r007-d-hi
+set iTaishoYear 2026/01/01
+type iKaiinFrom 10007
+vkey Tab
+set iKaiinTo index:-1
+set iZaisekiFrom index:1
+set iZaisekiTo index:2
+set iUchiwakeFrom index:0
+show-value iTaishoYear.Value
+show-value iKaiinFrom.SelectedValue
+show-value iKaiinTo.SelectedValue
+show-value iZaisekiFrom.SelectedIndex
+show-value iZaisekiTo.SelectedIndex
+show-value iUchiwakeFrom.SelectedIndex
+expect-value-sql iKaiinFrom.SelectedValue SELECT ID_Kaiin FROM t_kaiin WHERE CD_Kaiin = 10007
+key F9
+wait-long FormReportPreview2 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r007-d-hi.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiUchiwakeYear2
+
+# r007-d-u1
+set iTaishoYear 2026/01/01
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+set iZaisekiFrom index:1
+set iZaisekiTo index:2
+set iUchiwakeFrom index:1
+show-value iTaishoYear.Value
+show-value iKaiinFrom.SelectedValue
+show-value iKaiinTo.SelectedValue
+show-value iZaisekiFrom.SelectedIndex
+show-value iZaisekiTo.SelectedIndex
+show-value iUchiwakeFrom.SelectedIndex
+key F9
+wait-long FormReportPreview2 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r007-d-u1.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiUchiwakeYear2
+
+# r007-d-u2
+set iTaishoYear 2026/01/01
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+set iZaisekiFrom index:1
+set iZaisekiTo index:2
+set iUchiwakeFrom index:2
+show-value iTaishoYear.Value
+show-value iKaiinFrom.SelectedValue
+show-value iKaiinTo.SelectedValue
+show-value iZaisekiFrom.SelectedIndex
+show-value iZaisekiTo.SelectedIndex
+show-value iUchiwakeFrom.SelectedIndex
+key F9
+wait-long FormReportPreview2 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r007-d-u2.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiUchiwakeYear2
+
+# r007-d1990
+set iTaishoYear 1990/01/01
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+set iZaisekiFrom index:0
+set iZaisekiTo index:0
+set iUchiwakeFrom index:0
+show-value iTaishoYear.Value
+show-value iKaiinFrom.SelectedValue
+show-value iKaiinTo.SelectedValue
+show-value iZaisekiFrom.SelectedIndex
+show-value iZaisekiTo.SelectedIndex
+show-value iUchiwakeFrom.SelectedIndex
+key F9
+wait-long FormReportPreview2 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r007-d1990.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiUchiwakeYear2
+
+# r007-d-taikai-past
+set iTaishoYear 2026/01/01
+type iKaiinFrom 10009
+vkey Tab
+type iKaiinTo 10009
+vkey Tab
+set iZaisekiFrom index:3
+set iZaisekiTo index:3
+set iUchiwakeFrom index:0
+show-value iTaishoYear.Value
+show-value iKaiinFrom.SelectedValue
+show-value iKaiinTo.SelectedValue
+show-value iZaisekiFrom.SelectedIndex
+show-value iZaisekiTo.SelectedIndex
+show-value iUchiwakeFrom.SelectedIndex
+expect-value-sql iKaiinFrom.SelectedValue SELECT ID_Kaiin FROM t_kaiin WHERE CD_Kaiin = 10009
+expect-value-sql iKaiinTo.SelectedValue SELECT ID_Kaiin FROM t_kaiin WHERE CD_Kaiin = 10009
+key F9
+wait-long FormReportPreview2 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r007-d-taikai-past.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiUchiwakeYear2
+key F12
+wait FormMain2
+
+click navKaiin
+click btnRepKaihiList
+wait FormOutKaihiList2
+
+# r008-d-all
+set iTypeKaihiFrom index:0
+set iTypeKaihiTo index:0
+set iKaihiFrom index:-1
+set iKaihiTo index:-1
+set iFlgBankList checked:false
+set iFlgHidden checked:false
+show-value iTypeKaihiFrom.SelectedIndex
+show-value iTypeKaihiTo.SelectedIndex
+show-value iKaihiFrom.SelectedValue
+show-value iKaihiTo.SelectedValue
+show-value iFlgBankList.Checked
+show-value iFlgHidden.Checked
+key F9
+wait-long FormReportPreview2 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r008-d-all.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiList2
+
+# r008-d-all-again
+set iTypeKaihiFrom index:0
+set iTypeKaihiTo index:0
+set iKaihiFrom index:-1
+set iKaihiTo index:-1
+set iFlgBankList checked:false
+set iFlgHidden checked:false
+show-value iTypeKaihiFrom.SelectedIndex
+show-value iTypeKaihiTo.SelectedIndex
+show-value iKaihiFrom.SelectedValue
+show-value iKaihiTo.SelectedValue
+show-value iFlgBankList.Checked
+show-value iFlgHidden.Checked
+key F9
+wait-long FormReportPreview2 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r008-d-all-again.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiList2
+
+# r008-d-hidden
+set iTypeKaihiFrom index:0
+set iTypeKaihiTo index:0
+set iKaihiFrom index:-1
+set iKaihiTo index:-1
+set iFlgBankList checked:false
+set iFlgHidden checked:true
+show-value iTypeKaihiFrom.SelectedIndex
+show-value iTypeKaihiTo.SelectedIndex
+show-value iKaihiFrom.SelectedValue
+show-value iKaihiTo.SelectedValue
+show-value iFlgBankList.Checked
+show-value iFlgHidden.Checked
+key F9
+wait-long FormReportPreview2 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r008-d-hidden.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiList2
+
+# r008-d-t1
+set iTypeKaihiFrom index:1
+set iTypeKaihiTo index:1
+set iKaihiFrom index:-1
+set iKaihiTo index:-1
+set iFlgBankList checked:false
+set iFlgHidden checked:false
+show-value iTypeKaihiFrom.SelectedIndex
+show-value iTypeKaihiTo.SelectedIndex
+show-value iKaihiFrom.SelectedValue
+show-value iKaihiTo.SelectedValue
+show-value iFlgBankList.Checked
+show-value iFlgHidden.Checked
+key F9
+wait-long FormReportPreview2 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r008-d-t1.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiList2
+
+# r008-d-t2
+set iTypeKaihiFrom index:2
+set iTypeKaihiTo index:2
+set iKaihiFrom index:-1
+set iKaihiTo index:-1
+set iFlgBankList checked:false
+set iFlgHidden checked:false
+show-value iTypeKaihiFrom.SelectedIndex
+show-value iTypeKaihiTo.SelectedIndex
+show-value iKaihiFrom.SelectedValue
+show-value iKaihiTo.SelectedValue
+show-value iFlgBankList.Checked
+show-value iFlgHidden.Checked
+key F9
+wait-long FormReportPreview2 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r008-d-t2.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiList2
+
+# r008-d-t3
+set iTypeKaihiFrom index:3
+set iTypeKaihiTo index:3
+set iKaihiFrom index:-1
+set iKaihiTo index:-1
+set iFlgBankList checked:false
+set iFlgHidden checked:false
+show-value iTypeKaihiFrom.SelectedIndex
+show-value iTypeKaihiTo.SelectedIndex
+show-value iKaihiFrom.SelectedValue
+show-value iKaihiTo.SelectedValue
+show-value iFlgBankList.Checked
+show-value iFlgHidden.Checked
+key F9
+wait-long FormReportPreview2 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r008-d-t3.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiList2
+
+# r008-d-trev
+set iTypeKaihiFrom index:3
+set iTypeKaihiTo index:1
+set iKaihiFrom index:-1
+set iKaihiTo index:-1
+set iFlgBankList checked:false
+set iFlgHidden checked:false
+show-value iTypeKaihiFrom.SelectedIndex
+show-value iTypeKaihiTo.SelectedIndex
+show-value iKaihiFrom.SelectedValue
+show-value iKaihiTo.SelectedValue
+show-value iFlgBankList.Checked
+show-value iFlgHidden.Checked
+key F9
+wait-long FormReportPreview2 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r008-d-trev.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiList2
+
+# r008-d-code
+set iTypeKaihiFrom index:0
+set iTypeKaihiTo index:0
+type iKaihiFrom 12000
+vkey Tab
+type iKaihiTo 15000
+vkey Tab
+set iFlgBankList checked:false
+set iFlgHidden checked:false
+show-value iTypeKaihiFrom.SelectedIndex
+show-value iTypeKaihiTo.SelectedIndex
+show-value iKaihiFrom.SelectedValue
+show-value iKaihiTo.SelectedValue
+show-value iFlgBankList.Checked
+show-value iFlgHidden.Checked
+expect-value-sql iKaihiFrom.SelectedValue SELECT ID_Kaihi FROM t_kaihi WHERE CD_Kaihi = 12000
+expect-value-sql iKaihiTo.SelectedValue SELECT ID_Kaihi FROM t_kaihi WHERE CD_Kaihi = 15000
+key F9
+wait-long FormReportPreview2 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r008-d-code.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiList2
+
+# r008-d-code-rev
+set iTypeKaihiFrom index:0
+set iTypeKaihiTo index:0
+type iKaihiFrom 15000
+vkey Tab
+type iKaihiTo 12000
+vkey Tab
+set iFlgBankList checked:false
+set iFlgHidden checked:false
+show-value iTypeKaihiFrom.SelectedIndex
+show-value iTypeKaihiTo.SelectedIndex
+show-value iKaihiFrom.SelectedValue
+show-value iKaihiTo.SelectedValue
+show-value iFlgBankList.Checked
+show-value iFlgHidden.Checked
+expect-value-sql iKaihiFrom.SelectedValue SELECT ID_Kaihi FROM t_kaihi WHERE CD_Kaihi = 15000
+expect-value-sql iKaihiTo.SelectedValue SELECT ID_Kaihi FROM t_kaihi WHERE CD_Kaihi = 12000
+key F9
+wait-long FormReportPreview2 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r008-d-code-rev.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiList2
+
+# r008-d-code-lo
+set iTypeKaihiFrom index:0
+set iTypeKaihiTo index:0
+set iKaihiFrom index:-1
+type iKaihiTo 12020
+vkey Tab
+set iFlgBankList checked:false
+set iFlgHidden checked:false
+show-value iTypeKaihiFrom.SelectedIndex
+show-value iTypeKaihiTo.SelectedIndex
+show-value iKaihiFrom.SelectedValue
+show-value iKaihiTo.SelectedValue
+show-value iFlgBankList.Checked
+show-value iFlgHidden.Checked
+expect-value-sql iKaihiTo.SelectedValue SELECT ID_Kaihi FROM t_kaihi WHERE CD_Kaihi = 12020
+key F9
+wait-long FormReportPreview2 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r008-d-code-lo.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiList2
+
+# r009-d-all
+set iTypeKaihiFrom index:0
+set iTypeKaihiTo index:0
+set iKaihiFrom index:-1
+set iKaihiTo index:-1
+set iFlgBankList checked:true
+set iFlgHidden checked:false
+show-value iTypeKaihiFrom.SelectedIndex
+show-value iTypeKaihiTo.SelectedIndex
+show-value iKaihiFrom.SelectedValue
+show-value iKaihiTo.SelectedValue
+show-value iFlgBankList.Checked
+show-value iFlgHidden.Checked
+key F9
+wait-long FormReportPreview2 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r009-d-all.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiList2
+
+# r009-d-hidden
+set iTypeKaihiFrom index:0
+set iTypeKaihiTo index:0
+set iKaihiFrom index:-1
+set iKaihiTo index:-1
+set iFlgBankList checked:true
+set iFlgHidden checked:true
+show-value iTypeKaihiFrom.SelectedIndex
+show-value iTypeKaihiTo.SelectedIndex
+show-value iKaihiFrom.SelectedValue
+show-value iKaihiTo.SelectedValue
+show-value iFlgBankList.Checked
+show-value iFlgHidden.Checked
+key F9
+wait-long FormReportPreview2 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r009-d-hidden.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiList2
+
+# r009-d-t1
+set iTypeKaihiFrom index:1
+set iTypeKaihiTo index:1
+set iKaihiFrom index:-1
+set iKaihiTo index:-1
+set iFlgBankList checked:true
+set iFlgHidden checked:false
+show-value iTypeKaihiFrom.SelectedIndex
+show-value iTypeKaihiTo.SelectedIndex
+show-value iKaihiFrom.SelectedValue
+show-value iKaihiTo.SelectedValue
+show-value iFlgBankList.Checked
+show-value iFlgHidden.Checked
+key F9
+wait-long FormReportPreview2 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r009-d-t1.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiList2
+
+# r009-d-code
+set iTypeKaihiFrom index:0
+set iTypeKaihiTo index:0
+type iKaihiFrom 12000
+vkey Tab
+type iKaihiTo 15000
+vkey Tab
+set iFlgBankList checked:true
+set iFlgHidden checked:false
+show-value iTypeKaihiFrom.SelectedIndex
+show-value iTypeKaihiTo.SelectedIndex
+show-value iKaihiFrom.SelectedValue
+show-value iKaihiTo.SelectedValue
+show-value iFlgBankList.Checked
+show-value iFlgHidden.Checked
+expect-value-sql iKaihiFrom.SelectedValue SELECT ID_Kaihi FROM t_kaihi WHERE CD_Kaihi = 12000
+expect-value-sql iKaihiTo.SelectedValue SELECT ID_Kaihi FROM t_kaihi WHERE CD_Kaihi = 15000
+key F9
+wait-long FormReportPreview2 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r009-d-code.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiList2
+
+# r008-d-z-type3hidden
+set iTypeKaihiFrom index:3
+set iTypeKaihiTo index:3
+type iKaihiFrom 12000
+vkey Tab
+type iKaihiTo 12010
+vkey Tab
+set iFlgBankList checked:false
+set iFlgHidden checked:false
+show-value iTypeKaihiFrom.SelectedIndex
+show-value iTypeKaihiTo.SelectedIndex
+show-value iKaihiFrom.SelectedValue
+show-value iKaihiTo.SelectedValue
+show-value iFlgBankList.Checked
+show-value iFlgHidden.Checked
+expect-value-sql iKaihiFrom.SelectedValue SELECT ID_Kaihi FROM t_kaihi WHERE CD_Kaihi = 12000
+expect-value-sql iKaihiTo.SelectedValue SELECT ID_Kaihi FROM t_kaihi WHERE CD_Kaihi = 12010
+key F9
+msgbox OK 出力するデータがありません
+wait FormOutKaihiList2
+key F12
+wait FormMain2
+
+click navKaiin
+click btnRepKaihiYoteiYear
+wait FormOutKaihiYoteiYear2
+
+# r010-d2601
+set iTaishoYM 2026/01/01
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+set iZaisekiFrom index:1
+set iZaisekiTo index:2
+set iIryoFrom index:-1
+set iIryoTo index:-1
+show-value iTaishoYM.Value
+show-value iKaiinFrom.SelectedValue
+show-value iKaiinTo.SelectedValue
+show-value iZaisekiFrom.SelectedIndex
+show-value iZaisekiTo.SelectedIndex
+show-value iIryoFrom.SelectedValue
+show-value iIryoTo.SelectedValue
+key F9
+wait-long FormReportPreview2 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r010-d2601.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiYoteiYear2
+
+# r010-d2612
+set iTaishoYM 2026/12/01
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+set iZaisekiFrom index:1
+set iZaisekiTo index:2
+set iIryoFrom index:-1
+set iIryoTo index:-1
+show-value iTaishoYM.Value
+show-value iKaiinFrom.SelectedValue
+show-value iKaiinTo.SelectedValue
+show-value iZaisekiFrom.SelectedIndex
+show-value iZaisekiTo.SelectedIndex
+show-value iIryoFrom.SelectedValue
+show-value iIryoTo.SelectedValue
+key F9
+wait-long FormReportPreview2 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r010-d2612.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiYoteiYear2
+
+# r010-d2612-again
+set iTaishoYM 2026/12/01
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+set iZaisekiFrom index:1
+set iZaisekiTo index:2
+set iIryoFrom index:-1
+set iIryoTo index:-1
+show-value iTaishoYM.Value
+show-value iKaiinFrom.SelectedValue
+show-value iKaiinTo.SelectedValue
+show-value iZaisekiFrom.SelectedIndex
+show-value iZaisekiTo.SelectedIndex
+show-value iIryoFrom.SelectedValue
+show-value iIryoTo.SelectedValue
+key F9
+wait-long FormReportPreview2 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r010-d2612-again.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiYoteiYear2
+
+# r010-d2607
+set iTaishoYM 2026/07/01
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+set iZaisekiFrom index:1
+set iZaisekiTo index:2
+set iIryoFrom index:-1
+set iIryoTo index:-1
+show-value iTaishoYM.Value
+show-value iKaiinFrom.SelectedValue
+show-value iKaiinTo.SelectedValue
+show-value iZaisekiFrom.SelectedIndex
+show-value iZaisekiTo.SelectedIndex
+show-value iIryoFrom.SelectedValue
+show-value iIryoTo.SelectedValue
+key F9
+wait-long FormReportPreview2 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r010-d2607.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiYoteiYear2
+
+# r010-d2504
+set iTaishoYM 2025/04/01
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+set iZaisekiFrom index:1
+set iZaisekiTo index:2
+set iIryoFrom index:-1
+set iIryoTo index:-1
+show-value iTaishoYM.Value
+show-value iKaiinFrom.SelectedValue
+show-value iKaiinTo.SelectedValue
+show-value iZaisekiFrom.SelectedIndex
+show-value iZaisekiTo.SelectedIndex
+show-value iIryoFrom.SelectedValue
+show-value iIryoTo.SelectedValue
+key F9
+wait-long FormReportPreview2 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r010-d2504.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiYoteiYear2
+
+# r010-d2701
+set iTaishoYM 2027/01/01
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+set iZaisekiFrom index:1
+set iZaisekiTo index:2
+set iIryoFrom index:-1
+set iIryoTo index:-1
+show-value iTaishoYM.Value
+show-value iKaiinFrom.SelectedValue
+show-value iKaiinTo.SelectedValue
+show-value iZaisekiFrom.SelectedIndex
+show-value iZaisekiTo.SelectedIndex
+show-value iIryoFrom.SelectedValue
+show-value iIryoTo.SelectedValue
+key F9
+wait-long FormReportPreview2 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r010-d2701.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiYoteiYear2
+
+# r010-d-zall
+set iTaishoYM 2026/01/01
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+set iZaisekiFrom index:0
+set iZaisekiTo index:0
+set iIryoFrom index:-1
+set iIryoTo index:-1
+show-value iTaishoYM.Value
+show-value iKaiinFrom.SelectedValue
+show-value iKaiinTo.SelectedValue
+show-value iZaisekiFrom.SelectedIndex
+show-value iZaisekiTo.SelectedIndex
+show-value iIryoFrom.SelectedValue
+show-value iIryoTo.SelectedValue
+key F9
+wait-long FormReportPreview2 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r010-d-zall.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiYoteiYear2
+
+# r010-d-range
+set iTaishoYM 2026/01/01
+type iKaiinFrom 10003
+vkey Tab
+type iKaiinTo 10012
+vkey Tab
+set iZaisekiFrom index:1
+set iZaisekiTo index:2
+set iIryoFrom index:-1
+set iIryoTo index:-1
+show-value iTaishoYM.Value
+show-value iKaiinFrom.SelectedValue
+show-value iKaiinTo.SelectedValue
+show-value iZaisekiFrom.SelectedIndex
+show-value iZaisekiTo.SelectedIndex
+show-value iIryoFrom.SelectedValue
+show-value iIryoTo.SelectedValue
+expect-value-sql iKaiinFrom.SelectedValue SELECT ID_Kaiin FROM t_kaiin WHERE CD_Kaiin = 10003
+expect-value-sql iKaiinTo.SelectedValue SELECT ID_Kaiin FROM t_kaiin WHERE CD_Kaiin = 10012
+key F9
+wait-long FormReportPreview2 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r010-d-range.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiYoteiYear2
+
+# r010-d-range-rev
+set iTaishoYM 2026/01/01
+type iKaiinFrom 10012
+vkey Tab
+type iKaiinTo 10003
+vkey Tab
+set iZaisekiFrom index:1
+set iZaisekiTo index:2
+set iIryoFrom index:-1
+set iIryoTo index:-1
+show-value iTaishoYM.Value
+show-value iKaiinFrom.SelectedValue
+show-value iKaiinTo.SelectedValue
+show-value iZaisekiFrom.SelectedIndex
+show-value iZaisekiTo.SelectedIndex
+show-value iIryoFrom.SelectedValue
+show-value iIryoTo.SelectedValue
+expect-value-sql iKaiinFrom.SelectedValue SELECT ID_Kaiin FROM t_kaiin WHERE CD_Kaiin = 10012
+expect-value-sql iKaiinTo.SelectedValue SELECT ID_Kaiin FROM t_kaiin WHERE CD_Kaiin = 10003
+key F9
+wait-long FormReportPreview2 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r010-d-range-rev.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiYoteiYear2
+
+# r010-d-iryo
+set iTaishoYM 2026/01/01
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+set iZaisekiFrom index:1
+set iZaisekiTo index:2
+type iIryoFrom 20002
+vkey Tab
+type iIryoTo 20003
+vkey Tab
+show-value iTaishoYM.Value
+show-value iKaiinFrom.SelectedValue
+show-value iKaiinTo.SelectedValue
+show-value iZaisekiFrom.SelectedIndex
+show-value iZaisekiTo.SelectedIndex
+show-value iIryoFrom.SelectedValue
+show-value iIryoTo.SelectedValue
+expect-value-sql iIryoFrom.SelectedValue SELECT ID_Iryokikan FROM t_iryokikan WHERE IRK_Code = 20002
+expect-value-sql iIryoTo.SelectedValue SELECT ID_Iryokikan FROM t_iryokikan WHERE IRK_Code = 20003
+key F9
+wait-long FormReportPreview2 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r010-d-iryo.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiYoteiYear2
+
+# r010-d-iryo-rev
+set iTaishoYM 2026/01/01
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+set iZaisekiFrom index:1
+set iZaisekiTo index:2
+type iIryoFrom 20003
+vkey Tab
+type iIryoTo 20002
+vkey Tab
+show-value iTaishoYM.Value
+show-value iKaiinFrom.SelectedValue
+show-value iKaiinTo.SelectedValue
+show-value iZaisekiFrom.SelectedIndex
+show-value iZaisekiTo.SelectedIndex
+show-value iIryoFrom.SelectedValue
+show-value iIryoTo.SelectedValue
+expect-value-sql iIryoFrom.SelectedValue SELECT ID_Iryokikan FROM t_iryokikan WHERE IRK_Code = 20003
+expect-value-sql iIryoTo.SelectedValue SELECT ID_Iryokikan FROM t_iryokikan WHERE IRK_Code = 20002
+key F9
+wait-long FormReportPreview2 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r010-d-iryo-rev.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiYoteiYear2
+
+# r010-d-iryo-lo
+set iTaishoYM 2026/01/01
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+set iZaisekiFrom index:1
+set iZaisekiTo index:2
+set iIryoFrom index:-1
+type iIryoTo 20001
+vkey Tab
+show-value iTaishoYM.Value
+show-value iKaiinFrom.SelectedValue
+show-value iKaiinTo.SelectedValue
+show-value iZaisekiFrom.SelectedIndex
+show-value iZaisekiTo.SelectedIndex
+show-value iIryoFrom.SelectedValue
+show-value iIryoTo.SelectedValue
+expect-value-sql iIryoTo.SelectedValue SELECT ID_Iryokikan FROM t_iryokikan WHERE IRK_Code = 20001
+key F9
+wait-long FormReportPreview2 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r010-d-iryo-lo.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiYoteiYear2
+key F12
+wait FormMain2
+
+click navKaiin
+click btnRepKaihiUchiwakeYear
+wait FormOutKaihiUchiwakeYear2
+
+# r007-d2026-zall
+set iTaishoYear 2026/01/01
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+set iZaisekiFrom index:0
+set iZaisekiTo index:0
+set iUchiwakeFrom index:0
+show-value iTaishoYear.Value
+show-value iKaiinFrom.SelectedValue
+show-value iKaiinTo.SelectedValue
+show-value iZaisekiFrom.SelectedIndex
+show-value iZaisekiTo.SelectedIndex
+show-value iUchiwakeFrom.SelectedIndex
+key F9
+wait-long FormReportPreview2 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r007-d2026-zall.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiUchiwakeYear2
+key F12
+wait FormMain2

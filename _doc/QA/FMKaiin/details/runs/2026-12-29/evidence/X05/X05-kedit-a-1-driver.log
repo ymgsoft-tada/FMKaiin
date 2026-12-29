@@ -1,0 +1,69 @@
+ok 4 login 1 mihon
+ok 5 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 6 click navKaiin
+ok 7 click btnKaiin
+ok 8 wait-long FormKaiin2 60  [タイトル: 会員データ]
+ok 9 select-row grid 0
+ok 10 key F3
+ok 11 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 12 expect-text iCode 10001
+ok 13 type iName 見本　改名  [→ 「見本　改名」（5 字）]
+ok 14 press Tab
+ok 15 key F6
+ok 16 select-row grid_Kaihi 0
+ok 17 call sgrid_kaihi.SelectInput
+ok 18 press Tab
+ok 19 show-text iShiharai  [「口座①」（3 字）]
+ok 20 set iShiharai index:3
+ok 21 show-text iShiharai  [「現金」（2 字）]
+    ID_Auto	ID_Kaiin	ID_Kaihi	KaihiShiharai	KaihiTypeIkai	KaihiAtenaPrtNo	LastUpdate
+    14	1	1025	1	4	0	2026/12/01 10:00:00
+    39	1	1022	1	4	0	2026/12/01 10:00:00
+    40	1	1023	2	4	0	2026/12/01 10:00:00
+    41	1	1043	1	4	0	2026/12/01 10:00:00
+    （4 行）
+ok 22 show-table dvKaiinKaihi
+ok 23 capture lockon
+ok 24 sleep 3000
+ok 25 key F11
+ok 26 wait-long FormKaiin2 90  [タイトル: 会員データ]
+ok 27 show-top  [FormKaiin2 会員データ]
+ok 28 capture after-f11
+ok 29 show-value dvKaiin.CurrentRow.Row.RowState  [値: Unchanged]
+ok 30 chk expect-table-contains dvKaiin 見本　改名  [DIFF 表に「見本　改名」がありません（14 行）。]
+ok 31 show-sql SELECT Kaiin_Name FROM t_kaiin WHERE CD_Kaiin = 10001  [値: 見本　太郎]
+ok 32 show-sql SELECT KaihiShiharai FROM t_kaiin_kaihi WHERE ID_Auto = 11  [値: 1]
+ok 33 capture lockoff
+ok 34 sleep 3000
+ok 36 select-row grid 3
+ok 37 key F3
+ok 38 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 39 expect-text iCode 10004
+ok 40 type iName 別人　改名  [→ 「別人　改名」（5 字）]
+ok 41 press Tab
+ok 42 key F11
+ok 43 wait-long FormKaiin2 60  [タイトル: 会員データ]
+ok 44 show-top  [FormKaiin2 会員データ]
+ok 45 show-sql SELECT Kaiin_Name FROM t_kaiin WHERE CD_Kaiin = 10001  [値: 見本　太郎]
+ok 46 show-sql SELECT Kaiin_Name FROM t_kaiin WHERE CD_Kaiin = 10004  [値: 別人　改名]
+NG 0 (err.log) : 実行中に、エラー ログへの書き込みがありました。
+▼ [Error Log System] is starting... time = 2026/12/29 12:51:39
+▼---------- [2026/12/29 12:52:57][ : 0] Update
+の書き出しに失敗。
+
+▼---------- [2026/12/29 12:52:57][ : 0] Update
+■■■ Exception
+   Source     = Microsoft JET Database Engine
+   Type       = System.Data.OleDb.OleDbException
+   Message    = Could not update; currently locked.
+   StackTrace = 
+   場所 System.Data.Common.DbDataAdapter.UpdatedRowStatusErrors(RowUpdatedEventArgs rowUpdatedEvent, BatchCommandInfo[] batchCommands, Int32 commandCount)
+   場所 System.Data.Common.DbDataAdapter.UpdatedRowStatus(RowUpdatedEventArgs rowUpdatedEvent, BatchCommandInfo[] batchCommands, Int32 commandCount)
+   場所 System.Data.Common.DbDataAdapter.Update(DataRow[] dataRows, DataTableMapping tableMapping)
+   場所 System.Data.Common.DbDataAdapter.UpdateFromDataTable(DataTable dataTable, DataTableMapping tableMapping)
+   場所 System.Data.Common.DbDataAdapter.Update(DataTable dataTable)
+   場所 ComponentDB.DBAdapter.Update(DataTable dtbl)
+■■■ Exception
+
+
+FAILED 1

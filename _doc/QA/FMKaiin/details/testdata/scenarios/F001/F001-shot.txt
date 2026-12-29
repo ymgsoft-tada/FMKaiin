@@ -1,0 +1,11 @@
+# F001-shot ログイン画面の見た目（C2）
+#db qa-demo
+wait FormLogin2
+capture F001-login
+show-value Size
+show-value FormBorderStyle
+show-value ControlBox
+show-value MaximizeBox
+show-value KeyPreview
+show-value CancelButton
+show-value AcceptButton

@@ -1,25 +1,93 @@
-# T-F042-01（NG になる）: 支店コードの欄で Ctrl+Shift+6 を押すと、見えない制御文字が入り、登録すると支店コードが空で保存される（T-F048-01 と同じ原因）
-#   期待値: 支店コードは 51 で保存されるか、登録を止めて知らせる
+# QA-100（NG になる）: 会員が使っている銀行コード 0138-611 を、訂正で 0138-999 に変えられる。変えると R006 の扱銀行 1 が空になる
+#   期待値: 使われている銀行・支店のコードは変えられない（F11 で止まり、0138-611 が残る）
 #   足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
-#db qa-boundary
+#   0138-611 は会員 17 人の口座①、2304-001 は会費と基本情報の銀行。0009-001 はどこにも使われていない
+#db qa-demo
+#timeout 600
 login 1 mihon
 wait FormMain2
 click navMaster
 click btnMasterBankCode
 wait FormMasterBankCode2
-key F2
-wait FormMasterBankCode2_DlgEntry
-type iBankCode 9998
-type iShitenCode 51
-vkey Ctrl+Shift+D6
-show-text iShitenCode
-type iNameBank 検証
-type iNameShiten 検証支店
-type iNameKanaBank ｹﾝｼｮｳ
-type iNameKanaShiten ｹﾝｼｮｳ
-type iFullNameBank 検証銀行
-capture F042-T01-before
-key F11
+expect-title 銀行コードマスタ
+expect-value dvBankCode.Count 29782
+show-focus
+type iBank 0138
+type iShiten 611
+expect-value dvBankCode.Count 1
+select-row grid 0
+key F4
+msgbox OK 使用されている
+expect-sql 1 SELECT COUNT(*) FROM t_bank_code WHERE BCD_Code = 138 AND BCD_CodeShiten = 611
+type iBank 2304
+type iShiten 1
+expect-value dvBankCode.Count 1
+select-row grid 0
+key F4
+msgbox OK 使用されている
+type iBank 9
+type iShiten 1
+expect-value dvBankCode.Count 1
+select-row grid 0
+key F4
+msgbox No
+key F4
+msgbox Yes
+msgbox No
+expect-sql 1 SELECT COUNT(*) FROM t_bank_code WHERE BCD_Code = 9 AND BCD_CodeShiten = 1
+key F4
+msgbox Yes
+msgbox Yes
 wait FormMasterBankCode2
-show-sql SELECT COUNT(*) FROM t_bank_code WHERE BCD_Code = 9998 AND BCD_CodeShiten IS NULL
-expect-sql 1 SELECT COUNT(*) FROM t_bank_code WHERE BCD_Code = 9998 AND BCD_CodeShiten = 51
+expect-sql 0 SELECT COUNT(*) FROM t_bank_code WHERE BCD_Code = 9 AND BCD_CodeShiten = 1
+# 使われている 0138-611 の支店コードを、訂正で変える
+type iBank 0138
+type iShiten 611
+select-row grid 0
+key F3
+wait FormMasterBankCode2_DlgEntry
+expect-title 銀行コードマスタ：訂正
+show-text iBankCode
+show-text iShitenCode
+show-text iNameBank
+show-text iNameKanaBank
+show-text iNameShiten
+show-text iNameKanaShiten
+show-text iFullNameBank
+show-focus
+type iShitenCode 612
+key F11
+expect-tooltip 既に使用されています
+wait FormMasterBankCode2_DlgEntry
+type iShitenCode 999
+capture F042-T01-edit
+key F11
+wait FormMasterBankCode2_DlgEntry
+expect-sql 1 SELECT COUNT(*) FROM t_bank_code WHERE BCD_Code = 138 AND BCD_CodeShiten = 611
+expect-sql 0 SELECT COUNT(*) FROM t_bank_code WHERE BCD_Code = 138 AND BCD_CodeShiten = 999
+key F12
+msgbox Yes
+wait FormMasterBankCode2
+expect-sql 17 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_BankCode1 = 138 AND Kaiin_BankShitenCode1 = 611
+key F12
+wait FormMain2
+# 変えた後の帳票（R006。2026/11、全員）
+click navKaiin
+click btnRepKaihiUchiwakeMonth
+wait FormOutKaihiUchiwakeMonth2
+set iTaishoYM 2026/11/01
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+set iZaisekiFrom index:1
+set iZaisekiTo index:2
+set iUchiwakeFrom index:0
+key F9
+wait-long FormReportPreview2 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\f042-t01-r006.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiUchiwakeMonth2
+key F12
+wait FormMain2

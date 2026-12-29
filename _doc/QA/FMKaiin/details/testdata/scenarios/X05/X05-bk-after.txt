@@ -1,0 +1,15 @@
+# データ保存を止めた後の作業フォルダーで、もう一度起動して保存する（QA_REUSE で使う）
+#timeout 600
+login 1 mihon
+wait-long FormMain2 300
+file-info out\k.dbz
+click btnDataSave
+filedialog out\k2.dbz
+msgbox OK データを指定パスに保存しました。
+wait FormMain2
+file-info out\k2.dbz
+click btnDataRestore
+filedialog out\k.dbz
+show-top
+capture restore-k
+msgbox OK

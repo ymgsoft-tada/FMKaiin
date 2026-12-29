@@ -1,0 +1,222 @@
+ok 3 login 1 mihon
+ok 4 wait-long FormMain2 90  [タイトル: 会員管理システム]
+ok 5 dump-sql out\kaihi.tsv SELECT * FROM t_kaihi
+ok 6 dump-sql out\kaiin.tsv SELECT CD_Kaiin, ID_Kaiin, Kaiin_Name, Kaiin_TypeZaiseki, ID_Iryokikan, Kaiin_Fax, Kaiin_FaxSofusaki FROM t_kaiin
+ok 7 dump-sql out\hiki.tsv SELECT * FROM t_hikiotoshi
+ok 8 dump-sql out\ifax.tsv SELECT * FROM t_ifax
+ok 9 dump-sql out\kk.tsv SELECT * FROM t_kaiin_kaihi
+ok 10 dump-sql out\irk.tsv SELECT ID_Iryokikan, IRK_Name, IRK_Fax1 FROM t_iryokikan
+ok 11 click navHikiotoshi
+ok 12 click btnCreateIfaxFile
+ok 13 wait FormCreateIfaxFile2  [タイトル: iFAXデータ作成]
+ok 14 capture f023
+ok 15 show-focus  [フォーカス: iIfax]
+ok 16 tab-order Tab 3  [iIfax → iIfax → iIfax → iIfax]
+ok 17 show-text iIfax  [「」（0 字）]
+ok 18 show-value iIfax.SelectedValue  [値: ]
+ok 19 tick  [14464ms]
+ok 20 key F11
+ok 21 filedialog out\all.txt  [ダイアログ: 保存先を指定してください。]
+ok 22 wait-long FormLogView2 120  [タイトル: 実行結果]
+ok 23 tick  [2421ms]
+ok 24 dump-table Table out\all.log.tsv  [行数: 15]
+    F_No	F_Type	F_Message
+    1	0	iFAXデータの作成処理を開始します。
+    2	2	グループ:99 会員番号:000001 一 のFAX番号（施設）が未登録のため、9999999999で出力しました。
+    3	2	グループ:99 会員番号:000102 O'Brien, "J" %*[ のFAX番号（施設）が未登録のため、9999999999で出力しました。
+    4	2	グループ:99 会員番号:004002 施設宛てで施設なし のFAX番号（施設）が未登録のため、9999999999で出力しました。
+    5	2	グループ:99 会員番号:004004 名称が空の施設の会員 のFAX番号（施設）が未登録のため、9999999999で出力しました。
+    6	2	グループ:99 会員番号:004005 市民病院の会員 のFAX番号（施設）が未登録のため、9999999999で出力しました。
+    7	2	グループ:99 会員番号:004007 市民病院の調整会員 のFAX番号（施設）が未登録のため、9999999999で出力しました。
+    8	2	グループ:99 会員番号:005003 施設宛てで郵便番号違い のFAX番号（施設）が未登録のため、9999999999で出力しました。
+    9	2	グループ:99 会員番号:005004 自宅宛てで郵便番号違い のFAX番号（自宅）が未登録のため、9999999999で出力しました。
+    10	0	同一グループ内で同じ会員の行が重複しています（2行目以降：94行）。会費ごとに1行出力しています。
+    11	0	FAX番号が未登録の宛先は24行です。
+    12	0	16グループ、161件の宛先を作成しました。
+    13	0	iFAXデータファイルを作成します。
+    14	0	ファイルパス：D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\G4\b\ixB\out\all.txt
+    15	3	iFAXデータの作成が完了しました。
+    （15 行）
+ok 25 chk show-table Table  [SAME]
+ok 26 click btnClose
+ok 27 wait FormCreateIfaxFile2  [タイトル: iFAXデータ作成]
+ok 28 chk set iIfax index:0  [SAME]
+ok 29 show-text iIfax  [「学校医・保育園医部会」（10 字）]
+ok 30 tick  [1073ms]
+ok 31 key F11
+ok 32 filedialog out\g0.txt  [ダイアログ: 保存先を指定してください。]
+ok 33 wait-long FormLogView2 120  [タイトル: 実行結果]
+ok 34 tick  [2410ms]
+ok 35 dump-table Table out\g0.log.tsv  [行数: 5]
+    F_No	F_Type	F_Message
+    1	0	iFAXデータの作成処理を開始します。
+    2	0	1グループ、1件の宛先を作成しました。
+    3	0	iFAXデータファイルを作成します。
+    4	0	ファイルパス：D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\G4\b\ixB\out\g0.txt
+    5	3	iFAXデータの作成が完了しました。
+    （5 行）
+ok 36 chk show-table Table  [SAME]
+ok 37 click btnClose
+ok 38 wait FormCreateIfaxFile2  [タイトル: iFAXデータ作成]
+ok 39 chk set iIfax index:5  [SAME]
+ok 40 show-text iIfax  [「内科医会」（4 字）]
+ok 41 tick  [1064ms]
+ok 42 key F11
+ok 43 filedialog out\g5.txt  [ダイアログ: 保存先を指定してください。]
+ok 44 wait-long FormLogView2 120  [タイトル: 実行結果]
+ok 45 tick  [2315ms]
+ok 46 dump-table Table out\g5.log.tsv  [行数: 6]
+    F_No	F_Type	F_Message
+    1	0	iFAXデータの作成処理を開始します。
+    2	0	同一グループ内で同じ会員の行が重複しています（2行目以降：2行）。会費ごとに1行出力しています。
+    3	0	1グループ、7件の宛先を作成しました。
+    4	0	iFAXデータファイルを作成します。
+    5	0	ファイルパス：D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\G4\b\ixB\out\g5.txt
+    6	3	iFAXデータの作成が完了しました。
+    （6 行）
+ok 47 chk show-table Table  [SAME]
+ok 48 click btnClose
+ok 49 wait FormCreateIfaxFile2  [タイトル: iFAXデータ作成]
+ok 50 chk set iIfax index:41  [SAME]
+ok 51 show-text iIfax  [「」（0 字）]
+ok 52 tick  [1072ms]
+ok 53 key F11
+ok 54 filedialog out\g41.txt  [ダイアログ: 保存先を指定してください。]
+ok 55 wait-long FormLogView2 120  [タイトル: 実行結果]
+ok 56 tick  [2807ms]
+ok 57 dump-table Table out\g41.log.tsv  [行数: 15]
+    F_No	F_Type	F_Message
+    1	0	iFAXデータの作成処理を開始します。
+    2	2	グループ:99 会員番号:000001 一 のFAX番号（施設）が未登録のため、9999999999で出力しました。
+    3	2	グループ:99 会員番号:000102 O'Brien, "J" %*[ のFAX番号（施設）が未登録のため、9999999999で出力しました。
+    4	2	グループ:99 会員番号:004002 施設宛てで施設なし のFAX番号（施設）が未登録のため、9999999999で出力しました。
+    5	2	グループ:99 会員番号:004004 名称が空の施設の会員 のFAX番号（施設）が未登録のため、9999999999で出力しました。
+    6	2	グループ:99 会員番号:004005 市民病院の会員 のFAX番号（施設）が未登録のため、9999999999で出力しました。
+    7	2	グループ:99 会員番号:004007 市民病院の調整会員 のFAX番号（施設）が未登録のため、9999999999で出力しました。
+    8	2	グループ:99 会員番号:005003 施設宛てで郵便番号違い のFAX番号（施設）が未登録のため、9999999999で出力しました。
+    9	2	グループ:99 会員番号:005004 自宅宛てで郵便番号違い のFAX番号（自宅）が未登録のため、9999999999で出力しました。
+    10	0	同一グループ内で同じ会員の行が重複しています（2行目以降：94行）。会費ごとに1行出力しています。
+    11	0	FAX番号が未登録の宛先は24行です。
+    12	0	16グループ、161件の宛先を作成しました。
+    13	0	iFAXデータファイルを作成します。
+    14	0	ファイルパス：D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\G4\b\ixB\out\g41.txt
+    15	3	iFAXデータの作成が完了しました。
+    （15 行）
+ok 58 chk show-table Table  [SAME]
+ok 59 click btnClose
+ok 60 wait FormCreateIfaxFile2  [タイトル: iFAXデータ作成]
+ok 61 type iIfax xyz  [→ 「xyz」（3 字）]
+ok 62 show-text iIfax  [「xyz」（3 字）]
+ok 63 vkey F11  [フォーカス: （フォーカスなし）]
+ok 64 dialog-show  [題「保存先を指定してください。」 名前「202612iFAXデータBizFAX.txt」 保存先を指定してください。: [ComboBox 202612iFAXデータBizFAX.txt][Edit 202612iFAXデータBizFAX.txt][NamespaceTreeControl Namespace Tree Control][SysTreeView32 ナビゲーション ウィンドウ][SHELLDLL_DefView ShellView][ComboBox TXTファイル (*.txt)][Button 保存(&S)][Button キャンセル][ToolbarWindow32 ナビゲーション ボタン][ToolbarWindow32 アップ バンド][ToolbarWindow32 アドレス: D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\G4\b\ixB\out][ToolbarWindow32 アドレス バンド]]
+ok 65 filedialog out\typo.txt  [ダイアログ: 保存先を指定してください。]
+ok 66 wait FormLogView2  [タイトル: 実行結果]
+    F_No	F_Type	F_Message
+    1	0	iFAXデータの作成処理を開始します。
+    2	2	グループ:99 会員番号:000001 一 のFAX番号（施設）が未登録のため、9999999999で出力しました。
+    3	2	グループ:99 会員番号:000102 O'Brien, "J" %*[ のFAX番号（施設）が未登録のため、9999999999で出力しました。
+    4	2	グループ:99 会員番号:004002 施設宛てで施設なし のFAX番号（施設）が未登録のため、9999999999で出力しました。
+    5	2	グループ:99 会員番号:004004 名称が空の施設の会員 のFAX番号（施設）が未登録のため、9999999999で出力しました。
+    6	2	グループ:99 会員番号:004005 市民病院の会員 のFAX番号（施設）が未登録のため、9999999999で出力しました。
+    7	2	グループ:99 会員番号:004007 市民病院の調整会員 のFAX番号（施設）が未登録のため、9999999999で出力しました。
+    8	2	グループ:99 会員番号:005003 施設宛てで郵便番号違い のFAX番号（施設）が未登録のため、9999999999で出力しました。
+    9	2	グループ:99 会員番号:005004 自宅宛てで郵便番号違い のFAX番号（自宅）が未登録のため、9999999999で出力しました。
+    10	0	同一グループ内で同じ会員の行が重複しています（2行目以降：94行）。会費ごとに1行出力しています。
+    11	0	FAX番号が未登録の宛先は24行です。
+    12	0	16グループ、161件の宛先を作成しました。
+    13	0	iFAXデータファイルを作成します。
+    14	0	ファイルパス：D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\G4\b\ixB\out\typo.txt
+    15	3	iFAXデータの作成が完了しました。
+    （15 行）
+ok 67 chk show-table Table  [SAME]
+ok 68 click btnClose
+ok 69 wait FormCreateIfaxFile2  [タイトル: iFAXデータ作成]
+ok 70 show-text iIfax  [「」（0 字）]
+ok 71 type iIfax 内科  [→ 「内科」（2 字）]
+ok 72 show-text iIfax  [「内科」（2 字）]
+ok 73 vkey F11  [フォーカス: （フォーカスなし）]
+ok 74 filedialog out\naika.txt  [ダイアログ: 保存先を指定してください。]
+ok 75 wait FormLogView2  [タイトル: 実行結果]
+    F_No	F_Type	F_Message
+    1	0	iFAXデータの作成処理を開始します。
+    2	0	同一グループ内で同じ会員の行が重複しています（2行目以降：2行）。会費ごとに1行出力しています。
+    3	0	1グループ、7件の宛先を作成しました。
+    4	0	iFAXデータファイルを作成します。
+    5	0	ファイルパス：D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\G4\b\ixB\out\naika.txt
+    6	3	iFAXデータの作成が完了しました。
+    （6 行）
+ok 76 chk show-table Table  [SAME]
+ok 77 click btnClose
+ok 78 wait FormCreateIfaxFile2  [タイトル: iFAXデータ作成]
+ok 79 show-text iIfax  [「内科医会」（4 字）]
+ok 80 type iIfax 45  [→ 「45」（2 字）]
+ok 81 press Tab
+ok 82 show-text iIfax  [「45」（2 字）]
+ok 83 type iIfax 内科医会  [→ 「内科医会」（4 字）]
+ok 84 press Tab
+ok 85 show-text iIfax  [「内科医会」（4 字）]
+ok 86 type iIfax  [→ 「」（0 字）]
+ok 87 press Tab
+ok 88 show-text iIfax  [「」（0 字）]
+ok 89 key F11
+ok 90 dialog-show  [題「保存先を指定してください。」 名前「202612iFAXデータBizFAX.txt」 保存先を指定してください。: [ComboBox 202612iFAXデータBizFAX.txt][Edit 202612iFAXデータBizFAX.txt][NamespaceTreeControl Namespace Tree Control][SysTreeView32 ナビゲーション ウィンドウ][SHELLDLL_DefView ShellView][ComboBox TXTファイル (*.txt)][Button 保存(&S)][Button キャンセル][ToolbarWindow32 ナビゲーション ボタン][ToolbarWindow32 アップ バンド][ToolbarWindow32 アドレス: D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\G4\b\ixB\out][ToolbarWindow32 アドレス バンド]]
+ok 91 filedialog cancel  [ダイアログ: 保存先を指定してください。]
+ok 92 wait FormCreateIfaxFile2  [タイトル: iFAXデータ作成]
+ok 93 key F11
+ok 94 filedialog-ow out\typo.txt No  [名前を付けて保存の確認: [Button はい(&Y)][Button いいえ(&N)] → 保存の画面は残る]
+ok 95 wait FormCreateIfaxFile2  [タイトル: iFAXデータ作成]
+ok 96 key F11
+ok 97 filedialog-ow out\typo.txt Yes  [名前を付けて保存の確認: [Button はい(&Y)][Button いいえ(&N)]]
+ok 98 wait FormLogView2  [タイトル: 実行結果]
+ok 99 click btnClose
+ok 100 wait FormCreateIfaxFile2  [タイトル: iFAXデータ作成]
+ok 101 lock out\typo.txt
+ok 102 key F11
+ok 103 filedialog-ow out\typo.txt Yes  [名前を付けて保存の確認: [Button はい(&Y)][Button いいえ(&N)]]
+ok 104 wait FormLogView2  [タイトル: 実行結果]
+    F_No	F_Type	F_Message
+    1	0	iFAXデータの作成処理を開始します。
+    2	2	グループ:99 会員番号:000001 一 のFAX番号（施設）が未登録のため、9999999999で出力しました。
+    3	2	グループ:99 会員番号:000102 O'Brien, "J" %*[ のFAX番号（施設）が未登録のため、9999999999で出力しました。
+    4	2	グループ:99 会員番号:004002 施設宛てで施設なし のFAX番号（施設）が未登録のため、9999999999で出力しました。
+    5	2	グループ:99 会員番号:004004 名称が空の施設の会員 のFAX番号（施設）が未登録のため、9999999999で出力しました。
+    6	2	グループ:99 会員番号:004005 市民病院の会員 のFAX番号（施設）が未登録のため、9999999999で出力しました。
+    7	2	グループ:99 会員番号:004007 市民病院の調整会員 のFAX番号（施設）が未登録のため、9999999999で出力しました。
+    8	2	グループ:99 会員番号:005003 施設宛てで郵便番号違い のFAX番号（施設）が未登録のため、9999999999で出力しました。
+    9	2	グループ:99 会員番号:005004 自宅宛てで郵便番号違い のFAX番号（自宅）が未登録のため、9999999999で出力しました。
+    10	0	同一グループ内で同じ会員の行が重複しています（2行目以降：94行）。会費ごとに1行出力しています。
+    11	0	FAX番号が未登録の宛先は24行です。
+    12	0	16グループ、161件の宛先を作成しました。
+    13	0	iFAXデータファイルを作成します。
+    14	0	ファイルパス：D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\G4\b\ixB\out\typo.txt
+    15	1	ファイルの書き込みに失敗しました。typo.txtは、他で使用されている可能性があります。
+    16	1	iFAXデータの作成に失敗したため、処理を中断しました。
+    （16 行）
+ok 105 chk show-table Table  [SAME]
+ok 106 click btnClose
+ok 107 wait FormCreateIfaxFile2  [タイトル: iFAXデータ作成]
+ok 108 unlock
+ok 109 key F12
+ok 110 wait FormMain2  [タイトル: 会員管理システム]
+ok 111 res  [USER 195, GDI 216, ハンドル 1606, Private 112596 KB, 最大 Working 184304 KB, 管理 18357 KB]
+ok 112 repeat 25 click btnCreateIfaxFile | wait FormCreateIfaxFile2 | key F12 | wait FormMain2  [25 回 52849ms]
+ok 113 res  [USER 190, GDI 215, ハンドル 1560, Private 111608 KB, 最大 Working 184304 KB, 管理 18358 KB]
+NG 0 (err.log) : 実行中に、エラー ログへの書き込みがありました。
+▼ [Error Log System] is starting... time = 2026/12/29 9:00:24
+▼---------- [2026/12/29 9:01:14][ : 0] Write
+■■■ Exception
+   Source     = mscorlib
+   Type       = System.IO.IOException
+   Message    = 別のプロセスで使用されているため、プロセスはファイル 'D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\G4\b\ixB\out\typo.txt' にアクセスできません。
+   StackTrace = 
+   場所 System.IO.__Error.WinIOError(Int32 errorCode, String maybeFullPath)
+   場所 System.IO.FileStream.Init(String path, FileMode mode, FileAccess access, Int32 rights, Boolean useRights, FileShare share, Int32 bufferSize, FileOptions options, SECURITY_ATTRIBUTES secAttrs, String msgPath, Boolean bFromProxy, Boolean useLongPath, Boolean checkHost)
+   場所 System.IO.FileStream..ctor(String path, FileMode mode, FileAccess access, FileShare share, Int32 bufferSize, FileOptions options, String msgPath, Boolean bFromProxy, Boolean useLongPath, Boolean checkHost)
+   場所 System.IO.StreamWriter.CreateFile(String path, Boolean append, Boolean checkHost)
+   場所 System.IO.StreamWriter..ctor(String path, Boolean append, Encoding encoding, Int32 bufferSize, Boolean checkHost)
+   場所 System.IO.StreamWriter..ctor(String path, Boolean append, Encoding encoding)
+   場所 ComponentFile.FileText.Write(String filename, String buff, Encoding enc)
+■■■ Exception
+
+
+FAILED 1

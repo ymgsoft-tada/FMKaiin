@@ -1,0 +1,13 @@
+▼ [Error Log System] is starting... time = 2026/12/29 13:19:28
+▼---------- [2026/12/29 13:19:45][ : 0] Copy
+■■■ Exception
+   Source     = mscorlib
+   Type       = System.UnauthorizedAccessException
+   Message    = パス 'Data.db' へのアクセスが拒否されました。
+   StackTrace = 
+   場所 System.IO.__Error.WinIOError(Int32 errorCode, String maybeFullPath)
+   場所 System.IO.File.InternalCopy(String sourceFileName, String destFileName, Boolean overwrite, Boolean checkHost)
+   場所 System.IO.File.Copy(String sourceFileName, String destFileName, Boolean overwrite)
+   場所 ComponentFile.FileIO.Copy(String src, String dst)
+■■■ Exception
+

@@ -1,0 +1,48 @@
+# R011-zero-r011 R011 で、該当の無い条件。知らせで止まるのが正しい（Test/cases の F-03 の決定）
+#db qa-demo
+login 1 mihon
+wait FormMain2
+
+click navHikiotoshi
+click btnRepHikiMeisai
+wait FormOutHikiotoshiKaiinMeisai2
+
+# r011-z-kaiin
+set rdoTangetsu checked:true
+set iTaishoYM 2026/12/01
+type iKaiinFrom 10009
+vkey Tab
+type iKaiinTo 10009
+vkey Tab
+set iCostFrom
+set iCostTo
+show-value rdoFukusu.Checked
+show-value iTaishoYM.Value
+show-value iTaishoYMTo.Value
+show-value iKaiinFrom.SelectedValue
+show-value iKaiinTo.SelectedValue
+show-value iCostFrom.Value
+show-value iCostTo.Value
+key F9
+msgbox OK 出力するデータがありません
+wait FormOutHikiotoshiKaiinMeisai2
+
+# r011-z-cost
+set rdoTangetsu checked:true
+set iTaishoYM 2026/12/01
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+set iCostFrom 9000000
+set iCostTo 9999999
+show-value rdoFukusu.Checked
+show-value iTaishoYM.Value
+show-value iTaishoYMTo.Value
+show-value iKaiinFrom.SelectedValue
+show-value iKaiinTo.SelectedValue
+show-value iCostFrom.Value
+show-value iCostTo.Value
+key F9
+msgbox OK 出力するデータがありません
+wait FormOutHikiotoshiKaiinMeisai2
+key F12
+wait FormMain2

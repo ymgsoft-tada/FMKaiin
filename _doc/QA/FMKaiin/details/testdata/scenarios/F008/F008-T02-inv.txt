@@ -1,0 +1,55 @@
+# F008（いまは NG。QA-072）: 取込確認で、入会年月日が前の会員データの在籍期間と重なる行と、退会年月日が入会年月日より前の行が、そのまま「取込可」になる
+#   正しくは: 会員の画面と同じく、取り込まないか、注意を出す（会員の画面では、どちらも登録できない）
+#   続けて ⑬（Q-08。要確認）: 取込の前は削除の確かめまで進む会員が、取り込んだ後は「使用中」で消せない
+#   CSV のパスは、gen.py（F007/F007-gen.py）で作った W/scen/G12/data を指す。別の場所に作ったら書き換える
+#db qa-demo
+#timeout 900
+sql DELETE FROM t_hikiotoshi WHERE ID_Kaiin = 10
+sql DELETE FROM t_kaiin_chosei WHERE ID_Kaiin = 10
+login 1 mihon
+wait-long FormMain2 120
+click navKaiin
+# 取り込む前は、削除の確かめまで進む（いいえで止める）
+click btnKaiin
+wait-long FormKaiin2 60
+show-table dvKaiin
+select-row grid 7
+show-value grid.Row
+key F4
+msgbox No
+wait FormKaiin2
+key F12
+wait FormMain2
+click btnMamisImport
+wait FormMamisImport2
+set iFile D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-inv.csv
+key F11
+wait-long FormMamisImport2_DlgConfirm 60
+show-text lblSummary
+show-table dvHead
+select-row gridHead 0
+show-table dvDetail
+select-row gridHead 1
+show-table dvDetail
+capture inv-confirm
+key F11
+msgbox Yes
+wait-long FormMamisImport2_DlgLog 120
+show-table dvDetail
+key F12
+wait FormMamisImport2
+show-sql SELECT Kaiin_DateNyukai FROM t_kaiin WHERE ID_Kaiin = 10
+show-sql SELECT Kaiin_DateTaikai FROM t_kaiin WHERE ID_Kaiin = 9
+show-sql SELECT Kaiin_TypeZaiseki FROM t_kaiin WHERE ID_Kaiin = 16
+show-sql SELECT Kaiin_DateTaikai FROM t_kaiin WHERE ID_Kaiin = 16
+show-sql SELECT Kaiin_DateNyukai FROM t_kaiin WHERE ID_Kaiin = 16
+key F12
+wait FormMain2
+click btnKaiin
+wait-long FormKaiin2 60
+select-row grid 7
+key F4
+msgbox OK
+wait FormKaiin2
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 10
+expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 10 AND Kaiin_DateNyukai = #2010/04/01#

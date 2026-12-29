@@ -1,0 +1,203 @@
+# RC-k21-master K-21: マスター設定の入力画面（F035・F039・F042・F044・F046・F048）で、IME の確定（ime-commit）が桁と文字の種類の制限を通るかを、打鍵（type）と比べ、登録して DB を見る
+#db qa-demo
+#timeout 1500
+login 1 mihon
+wait-long FormMain2 120
+click navMaster
+# ===== F035 基本情報 =====
+click btnMasterBasic
+wait FormMasterBasic2
+type iName
+ime-commit iName {医*41}
+expect-text iName 医医医医医医医医医医医医医医医医医医医医医医医医医医医医医医医医医医医医医医医医
+type iName 見本!医師会
+expect-text iName 見本！医師会
+type iName
+ime-commit iName 見本!医師会
+expect-text iName 見本！医師会
+type iNameFurigana
+ime-commit iNameFurigana みほんいしかい漢字ＡＢ
+expect-text iNameFurigana ﾐﾎﾝｲｼｶｲAB
+type iNameFurigana みほんいしかい漢字ＡＢ
+expect-text iNameFurigana ﾐﾎﾝｲｼｶｲAB
+type iNameDaihyo
+ime-commit iNameDaihyo {代*31}
+expect-text iNameDaihyo 代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代
+type iAddr1
+ime-commit iAddr1 見本市1-2
+expect-text iAddr1 見本市1－2
+type iAddr2
+ime-commit iAddr2 {番*31}
+expect-text iAddr2 番番番番番番番番番番番番番番番番番番番番番番番番番番番番番番
+ime-commit iHojinNo あいう
+expect-text iHojinNo 
+show-text iHojinNo
+ime-commit iTel1_1 ０９９
+show-text iTel1_1
+key F11
+wait FormMain2
+expect-sql 1 SELECT COUNT(*) FROM t_basic WHERE BAS_Name = '見本！医師会' AND BAS_NameFurigana = 'ﾐﾎﾝｲｼｶｲAB' AND LEN(BAS_NameDaihyo) = 30 AND BAS_Addr1 = '見本市1－2' AND LEN(BAS_Addr2) = 30
+# ===== F039 担当者マスタ：追加 =====
+click btnMasterTantosha
+wait FormMasterTantosha2
+key F2
+wait FormMasterTantosha2_DlgEntry
+type iCode 5
+type iName
+ime-commit iName {担*21}
+expect-text iName 担担担担担担担担担担担担担担担担担担担担
+type iName {担*21}
+expect-text iName 担担担担担担担担担担担担担担担担担担担担
+ime-commit iPwd あいう
+show-text iPwd
+type iPwd ab12
+key F11
+wait FormMasterTantosha2
+expect-sql 20 SELECT LEN(TNT_Name) FROM t_tantosha WHERE CD_Tanto = 5
+# F040 パスワード変更: 今のパスワードの欄だけ IME が使える（Off）
+select-row grid 0
+key F3
+wait FormMasterTantosha2_DlgEntry
+key F5
+wait FormMasterTantosha2_DlgPwd
+show-value iPwd_Old.PasswordChar
+show-value iPwd_Old.UseSystemPasswordChar
+ime-commit iPwd_Old みほん
+show-text iPwd_Old
+ime-commit iPwd_New みほん
+show-text iPwd_New
+key F12
+wait FormMasterTantosha2_DlgEntry
+key F12
+chk msgbox No
+wait FormMasterTantosha2
+key F12
+wait FormMain2
+# ===== F042 銀行コードマスタ：追加 =====
+click btnMasterBankCode
+wait FormMasterBankCode2
+key F2
+wait FormMasterBankCode2_DlgEntry
+type iBankCode 9998
+type iShitenCode 997
+type iNameBank
+ime-commit iNameBank 見本#銀行{行*20}
+expect-text iNameBank 見本＃銀行行行行行行行行行行行行行行行行
+type iNameBank 見本#銀行{行*20}
+expect-text iNameBank 見本＃銀行行行行行行行行行行行行行行行行
+type iNameKanaBank
+ime-commit iNameKanaBank みほんぎんこう漢字
+expect-text iNameKanaBank ﾐﾎﾝｷﾞﾝｺｳ
+type iNameShiten
+ime-commit iNameShiten {支*21}
+expect-text iNameShiten 支支支支支支支支支支支支支支支支支支支支
+type iNameKanaShiten
+ime-commit iNameKanaShiten {シ*41}
+expect-text iNameKanaShiten ｼｼｼｼｼｼｼｼｼｼｼｼｼｼｼｼｼｼｼｼｼｼｼｼｼｼｼｼｼｼｼｼｼｼｼｼｼｼｼｼ
+type iFullNameBank
+ime-commit iFullNameBank {正*256}
+show-value iFullNameBank.TextLength
+type iFullNameBank {正*256}
+show-value iFullNameBank.TextLength
+ime-commit iBankCode ９９９９
+show-text iBankCode
+key F11
+wait FormMasterBankCode2
+expect-sql 1 SELECT COUNT(*) FROM t_bank_code WHERE BCD_Code = 9998 AND BCD_CodeShiten = 997 AND LEFT(BCD_Name, 5) = '見本＃銀行' AND LEN(BCD_Name) = 20 AND BCD_NameFurigana = 'ﾐﾎﾝｷﾞﾝｺｳ' AND LEN(BCD_NameShiten) = 20 AND LEN(BCD_NameShitenFurigana) = 40
+show-sql SELECT LEN(BCD_FullName) FROM t_bank_code WHERE BCD_Code = 9998 AND BCD_CodeShiten = 997
+key F12
+wait FormMain2
+# ===== F044 診療科マスタ：追加 =====
+click btnMasterShinryoka
+wait FormMasterShinryoka2
+key F2
+wait FormMasterShinryoka2_DlgEntry
+type iCode 997
+type iName
+ime-commit iName {科*31}
+expect-text iName 科科科科科科科科科科科科科科科科科科科科科科科科科科科科科科
+ime-commit iCode ９９８
+expect-text iCode 997
+key F11
+wait FormMasterShinryoka2
+expect-sql 30 SELECT LEN(SRK_Name) FROM t_shinryoka WHERE SRK_Code = 997
+key F12
+wait FormMain2
+# ===== F046 医療機関マスタ：追加 =====
+click btnMasterIryoKikan
+wait FormMasterIryoKikan2
+key F2
+wait FormMasterIryoKikan2_DlgEntry
+type iCode 99999
+type iShisetsuName
+ime-commit iShisetsuName {医*31}
+expect-text iShisetsuName 医医医医医医医医医医医医医医医医医医医医医医医医医医医医医医
+type iShisetsuKana
+ime-commit iShisetsuKana かな漢字ｶﾅ
+expect-text iShisetsuKana かな漢字ｶﾅ
+type iShisetsuTsusho
+ime-commit iShisetsuTsusho {通*31}
+expect-text iShisetsuTsusho 通通通通通通通通通通通通通通通通通通通通通通通通通通通通通通
+type iShisetsuTsushoKana
+ime-commit iShisetsuTsushoKana {ツ*31}
+expect-text iShisetsuTsushoKana ツツツツツツツツツツツツツツツツツツツツツツツツツツツツツツ
+type iAddr1
+ime-commit iAddr1 見本町1-2-3
+expect-text iAddr1 見本町1－2－3
+type iAddr2
+ime-commit iAddr2 {番*31}
+expect-text iAddr2 番番番番番番番番番番番番番番番番番番番番番番番番番番番番番番
+ime-commit iKyokabyosho １２３
+expect-text iKyokabyosho
+set chkEtc checked:true
+type iHeisetsu
+ime-commit iHeisetsu {併*41}
+show-value iHeisetsu.TextLength
+show-value iHeisetsu.MaxLength
+type iHeisetsu {併*41}
+show-value iHeisetsu.TextLength
+key F11
+wait FormMasterIryoKikan2
+show-sql SELECT LEN(IRK_Name) & '/' & IRK_Kana & '/' & LEN(IRK_Tsusho) & '/' & LEN(IRK_TsushoKana) & '/' & IRK_Addr1 & '/' & LEN(IRK_Addr2) & '/' & LEN(IRK_Memo) FROM t_iryokikan WHERE IRK_Code = 99999
+expect-sql 1 SELECT COUNT(*) FROM t_iryokikan WHERE IRK_Code = 99999 AND LEN(IRK_Name) = 30 AND IRK_Kana = 'かな漢字ｶﾅ' AND LEN(IRK_Tsusho) = 30 AND LEN(IRK_TsushoKana) = 30 AND IRK_Addr1 = '見本町1－2－3' AND LEN(IRK_Addr2) = 30
+key F12
+wait FormMain2
+# ===== F048 医会会費マスタ：追加 =====
+click btnMasterIkaiKaihi
+wait FormMasterKaihi2
+key F2
+wait FormMasterKaihi2_DlgEntry
+set iKbnKaihi index:2
+type iCode 99990
+type iName
+ime-commit iName {会*31}
+expect-text iName 会会会会会会会会会会会会会会会会会会会会会会会会会会会会会会
+type iShortName
+ime-commit iShortName {略*31}
+expect-text iShortName 略略略略略略略略略略略略略略略略略略略略略略略略略略略略略略
+type iBiko
+ime-commit iBiko {備*21}
+expect-text iBiko 備備備備備備備備備備備備備備備備備備備備
+ime-commit iCost1 １２３
+expect-text iCost1 
+ime-commit iKaihiGunCode １２
+show-text iKaihiGunCode
+type iKaihiGunCode 9999
+type iBankCD 0138
+type iShitenCD 611
+set iKozaType index:1
+type iKozaNo 0000001
+type iKozaName
+ime-commit iKozaName 見本,名義{名*15}
+expect-text iKozaName 見本，名義名名名名名名名名名名
+type iKozaName 見本,名義{名*15}
+expect-text iKozaName 見本，名義名名名名名名名名名名
+type iKozaNameKana
+ime-commit iKozaNameKana めいぎ漢字{カ*30}
+expect-text iKozaNameKana ﾒｲｷﾞｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶ
+type iKozaNameKana めいぎ漢字{カ*30}
+expect-text iKozaNameKana ﾒｲｷﾞｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶ
+set iKaihiZokusei index:1
+key F11
+wait FormMasterKaihi2
+expect-sql 1 SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi = 99990 AND LEN(Kaihi_Name) = 30 AND LEN(Kaihi_ShortName) = 30 AND LEN(Kaihi_Biko) = 20 AND Kaihi_BankKozaName LIKE '見本，名義名%' AND LEN(Kaihi_BankKozaName) = 15 AND Kaihi_BankKozaNameKana LIKE 'ﾒｲｷﾞｶ%' AND LEN(Kaihi_BankKozaNameKana) = 30

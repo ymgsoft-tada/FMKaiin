@@ -1,0 +1,47 @@
+# 失敗する（QA-009・QA-012・QA-119）。期待は正しい動き
+# R011-bank R013 の口座の欄。会費マスターの口座を書き換えたデモ用のデータ（40300 はマスターに無い銀行、40400 は口座番号なし、40500 は口座なし、40600・40700 は長い銀行名・支店名、40700 は名義 30 字、40800 は名義 32 字、40900 はマスターに無い支店）
+#db qa-demo
+sql UPDATE t_kaihi SET Kaihi_BankCode = 9998 WHERE CD_Kaihi = 40300
+sql UPDATE t_kaihi SET Kaihi_BankKozaNo = NULL WHERE CD_Kaihi = 40400
+sql UPDATE t_kaihi SET Kaihi_BankCode = NULL, Kaihi_BankCodeShiten = NULL, Kaihi_BankKozaType = NULL, Kaihi_BankKozaNo = NULL, Kaihi_BankKozaName = NULL, Kaihi_BankKozaNameKana = NULL WHERE CD_Kaihi = 40500
+sql UPDATE t_kaihi SET Kaihi_BankCode = 304, Kaihi_BankCodeShiten = 571 WHERE CD_Kaihi = 40600
+sql UPDATE t_kaihi SET Kaihi_BankCode = 484, Kaihi_BankCodeShiten = 1, Kaihi_BankKozaNameKana = 'ｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱ' WHERE CD_Kaihi = 40700
+sql UPDATE t_kaihi SET Kaihi_BankKozaNameKana = 'ｲｲｲｲｲｲｲｲｲｲｲｲｲｲｲｲｲｲｲｲｲｲｲｲｲｲｲｲｲｲｲｲ' WHERE CD_Kaihi = 40800
+sql UPDATE t_kaihi SET Kaihi_BankCodeShiten = 998 WHERE CD_Kaihi = 40900
+login 1 mihon
+wait FormMain2
+
+click navHikiotoshi
+click btnRepHikiIkaiShukei
+wait FormOutHikiotoshiIkaiShukei2
+
+# r013-k1212
+set rdoTangetsu checked:true
+set iTaishoYM 2026/12/01
+set iIkaiFrom index:-1
+set iIkaiTo index:-1
+show-value rdoFukusu.Checked
+show-value iTaishoYM.Value
+show-value iTaishoYMTo.Value
+show-value iIkaiFrom.SelectedValue
+show-value iIkaiTo.SelectedValue
+key F9
+wait-long FormReportPreview2 180
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r013-k1212.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiIkaiShukei2
+
+# r013-k1212 の絵
+set rdoTangetsu checked:true
+set iTaishoYM 2026/12/01
+key F9
+wait-long FormReportPreview2 180
+sleep 1500
+capture r013-k1212-preview
+close
+wait FormOutHikiotoshiIkaiShukei2
+key F12
+wait FormMain2

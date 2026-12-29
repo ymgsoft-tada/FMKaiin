@@ -1,0 +1,124 @@
+# F045-F046 医療機関マスタ: 使われている医療機関の削除、追加・標榜科目・往復・削除（施設カナの文字と、標榜科目の空・重複の行は show で見るだけ。QA-101・QA-102）
+#   足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
+#   20001 は在籍の会員、20005（退会）は退会した会員 10008 だけ（DB で移した）。追加した行は消せて、標榜科目の行も消える
+#db qa-demo
+#timeout 600
+sql UPDATE t_kaiin SET ID_Iryokikan = 5 WHERE CD_Kaiin = 10008
+login 1 mihon
+wait FormMain2
+click navMaster
+click btnMasterIryoKikan
+wait FormMasterIryoKikan2
+expect-title 医療機関マスタ
+expect-value dvKikan.Count 6
+show-focus
+type iCodeIryo 20001
+expect-value dvKikan.Count 1
+select-row grid 0
+key F4
+msgbox OK 使用されている
+type iCodeIryo 20005
+select-row grid 0
+key F4
+msgbox OK 使用されている
+type iCodeIryo
+type iNameIryo '
+show-value dvKikan.Count
+type iNameIryo ﾐﾎﾝ
+show-value dvKikan.Count
+type iNameIryo みほん
+show-value dvKikan.Count
+click btnClear
+set iKbnTaikai index:2
+show-value dvKikan.Count
+click btnClear
+# 追加
+key F2
+wait FormMasterIryoKikan2_DlgEntry
+expect-title 医療機関マスタ：追加
+show-focus
+show-text iCode
+show-value iByoshoUmu.SelectedIndex
+show-value iTaikaiKbn.SelectedIndex
+show-value chkKaigo.Checked
+type iCode 99999
+type-read iShisetsuName かくにん|𠮷{あ*28}𠮷X
+show-text iShisetsuName
+show-text iShisetsuKana
+type iShisetsuKana かんじ漢字ｶﾅ
+show-text iShisetsuKana
+type iShisetsuTsusho {通*31}
+show-text iShisetsuTsusho
+type iShisetsuTsushoKana {ﾂ*31}
+show-text iShisetsuTsushoKana
+type iPost1 2510000
+show-text iPost1
+type iPost2 0000
+type iAddr1 {住*31}
+show-text iAddr1
+type iAddr2 {番*31}
+show-text iAddr2
+type iTel1_1 0466999
+show-text iTel1_1
+type iTel1_2 12345
+type iTel1_3 67890
+type iTel2_1 0466
+set iByoshoUmu index:0
+type iKyokabyosho 99999
+show-text iKyokabyosho
+set chkEtc checked:true
+expect-enabled iHeisetsu true
+type iHeisetsu {併*41}
+show-text iHeisetsu
+set iTaikaiKbn index:1
+click btnKamokuAdd
+show-value dvIryokikanShinryo.Count
+set iHyoboKamoku index:3
+set iShinryoKamokuChk checked:true
+click btnKamokuAdd
+set iHyoboKamoku index:3
+click btnKamokuAdd
+show-value dvIryokikanShinryo.Count
+capture G14-iryo-add
+key F11
+wait FormMasterIryoKikan2
+show-value dvKikan.Count
+show-sql SELECT COUNT(*) FROM t_iryokikan WHERE IRK_Code = 99999
+show-sql SELECT LEN(IRK_Name) & '/' & IRK_Kana & '/' & LEN(IRK_Tsusho) & '/' & LEN(IRK_TsushoKana) & '/' & IRK_Post & '/' & LEN(IRK_Addr1) & '/' & LEN(IRK_Addr2) & '/' & IRK_Tel1 & '/' & IRK_Fax1 & '/' & IRK_Kyoka & '/' & LEN(IRK_Memo) & '/' & IRK_TaikaiKbn FROM t_iryokikan WHERE IRK_Code = 99999
+show-sql SELECT COUNT(*) FROM t_iryokikan_shinryoka WHERE ID_Iryokikan = 7
+show-sql SELECT COUNT(*) FROM t_iryokikan_shinryoka WHERE ID_Iryokikan = 7 AND ID_Shinryoka IS NULL
+# 次のコード（99999 の次）
+key F2
+wait FormMasterIryoKikan2_DlgEntry
+show-text iCode
+close
+wait FormMasterIryoKikan2
+# 開き直し
+type iCodeIryo 99999
+select-row grid 0
+key F3
+wait FormMasterIryoKikan2_DlgEntry
+expect-title 医療機関マスタ：訂正
+show-text iShisetsuName
+show-text iShisetsuKana
+show-text iTel1_1
+show-text iTel1_2
+show-text iTel1_3
+show-text iTel2_1
+show-value dvIryokikanShinryo.Count
+capture G14-iryo-reopen
+# 病床「無」で許可病床が消える
+set iByoshoUmu index:1
+expect-enabled iKyokabyosho false
+key F12
+msgbox Yes
+wait FormMasterIryoKikan2
+expect-sql 1 SELECT COUNT(*) FROM t_iryokikan WHERE IRK_Code = 99999 AND IRK_Kyoka IS NOT NULL
+# 消す（使われていない）。標榜科目の行も消える
+key F4
+msgbox Yes
+wait FormMasterIryoKikan2
+expect-sql 0 SELECT COUNT(*) FROM t_iryokikan WHERE IRK_Code = 99999
+expect-sql 0 SELECT COUNT(*) FROM t_iryokikan_shinryoka WHERE ID_Iryokikan = 7
+key F12
+wait FormMain2

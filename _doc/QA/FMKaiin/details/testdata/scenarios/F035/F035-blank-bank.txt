@@ -1,0 +1,19 @@
+# NG になる: QA-091
+# F035-blank-bank 振込元銀行に一覧に無い文字を打って空にすると、F11 で止まる（期待は正しい動き）。止まらずに登録すると、請求書（R015）で処理されない例外が出る
+#db qa-demo
+#timeout 900
+login 1 mihon
+wait FormMain2
+click navMaster
+click btnMasterBasic
+wait FormMasterBasic2
+type iBank zzz
+vkey Tab
+expect-text iBank
+key F11
+expect-tooltip 空欄にする事はできません。
+wait FormMasterBasic2
+key F12
+msgbox Yes
+wait FormMain2
+expect-sql 1 SELECT ID_Bank FROM t_basic

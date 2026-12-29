@@ -1,0 +1,25 @@
+# RB-kyu 倍率の確かめ（C2）: 旧データ移行 F050 の 4 つの札
+# SU のパスワードは書かない。流す前に testdata/tools/fill-su-password.ps1 で埋めた写しを作る（testdata/README.md）
+#db qa-demo
+#timeout 900
+login 0 <SUのパスワード>
+wait-long FormMain2 120
+click navMaster
+click btnMasterKyuDataIko
+wait FormKyuDataIko2
+set tabMain index:0
+sleep 500
+layout-check F050-tab0
+capture F050-tab0
+set tabMain index:1
+sleep 500
+layout-check F050-tab1
+capture F050-tab1
+set tabMain index:2
+sleep 500
+layout-check F050-tab2
+capture F050-tab2
+set tabMain index:3
+sleep 500
+layout-check F050-tab3
+capture F050-tab3

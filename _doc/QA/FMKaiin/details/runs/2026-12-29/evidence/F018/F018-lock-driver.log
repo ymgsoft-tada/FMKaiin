@@ -1,0 +1,66 @@
+# 開いているファイルへの保存（lock1。lock2 も同じ）。前半が F018、後半が F017
+ok 5 login 1 mihon
+ok 6 wait FormMain2  [タイトル: 会員管理システム]
+ok 7 click navKaiin
+ok 8 click btnXlsShiminByoin
+ok 9 wait FormOutExcelShimingyoinKaihi2  [タイトル: Excel出力：市民病院会費請求]
+ok 10 type iYear 2026  [→ 「2026」（4 字）]
+ok 11 press Tab
+ok 12 key F11
+ok 13 filedialog-over D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\G10\lock1\Shimin-locked.xlsx Yes  [確認: 名前を付けて保存の確認 <Button:はい(&Y)><Button:いいえ(&N)>]
+ok 14 show-top  [SMsgBox [エラー] 何らかの理由で、Excelの作成に失敗しました。]
+ok 15 msgbox OK  [メッセージ: [エラー] 何らかの理由で、Excelの作成に失敗しました。]
+ok 16 wait FormOutExcelShimingyoinKaihi2  [タイトル: Excel出力：市民病院会費請求]
+ok 17 capture lock-Shimin
+ok 18 key F12
+ok 19 wait FormMain2  [タイトル: 会員管理システム]
+ok 20 click btnXlsKaihiShinsei
+ok 21 wait FormOutExcelKaihiShinsei2  [タイトル: Excel出力：各種医会等申請書]
+ok 22 type iKaiinFrom 10001  [→ 「10001」（5 字）]
+ok 23 press Tab
+ok 24 key F11
+ok 25 filedialog-over D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\G10\lock1\Shinsei-locked.xlsx Yes  [確認: 名前を付けて保存の確認 <Button:はい(&Y)><Button:いいえ(&N)>]
+ok 26 show-top  [SMsgBox [エラー] 何らかの理由で、Excelの作成に失敗しました。]
+ok 27 msgbox OK  [メッセージ: [エラー] 何らかの理由で、Excelの作成に失敗しました。]
+ok 28 wait FormOutExcelKaihiShinsei2  [タイトル: Excel出力：各種医会等申請書]
+ok 29 capture lock-Shinsei
+ok 30 key F12
+ok 31 wait FormMain2  [タイトル: 会員管理システム]
+NG 0 (err.log) : 実行中に、エラー ログへの書き込みがありました。
+▼ [Error Log System] is starting... time = 2026/12/29 11:23:33
+▼---------- [2026/12/29 11:23:46][ : 0] Execute
+■■■ Exception
+   Source     = mscorlib
+   Type       = System.IO.IOException
+   Message    = 別のプロセスで使用されているため、プロセスはファイル 'D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\G10\lock1\Shimin-locked.xlsx' にアクセスできません。
+   StackTrace = 
+   場所 System.IO.__Error.WinIOError(Int32 errorCode, String maybeFullPath)
+   場所 System.IO.FileStream.Init(String path, FileMode mode, FileAccess access, Int32 rights, Boolean useRights, FileShare share, Int32 bufferSize, FileOptions options, SECURITY_ATTRIBUTES secAttrs, String msgPath, Boolean bFromProxy, Boolean useLongPath, Boolean checkHost)
+   場所 System.IO.FileStream..ctor(String path, FileMode mode, FileAccess access, FileShare share, Int32 bufferSize, FileOptions options, String msgPath, Boolean bFromProxy, Boolean useLongPath, Boolean checkHost)
+   場所 System.IO.File.InternalWriteAllBytes(String path, Byte[] bytes, Boolean checkHost)
+   場所 System.IO.File.WriteAllBytes(String path, Byte[] bytes)
+   場所 ComponentExcel.XlsBook.save(String fileName)
+   場所 ComponentExcel.XlsBook.Save(String fileName)
+   場所 ComponentExcel.XlsBook.Save(String fileName, XlsFileFormat format)
+   場所 App.AppExcel2.Execute()
+■■■ Exception
+
+▼---------- [2026/12/29 11:23:54][ : 0] Execute
+■■■ Exception
+   Source     = mscorlib
+   Type       = System.IO.IOException
+   Message    = 別のプロセスで使用されているため、プロセスはファイル 'D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\G10\lock1\Shinsei-locked.xlsx' にアクセスできません。
+   StackTrace = 
+   場所 System.IO.__Error.WinIOError(Int32 errorCode, String maybeFullPath)
+   場所 System.IO.FileStream.Init(String path, FileMode mode, FileAccess access, Int32 rights, Boolean useRights, FileShare share, Int32 bufferSize, FileOptions options, SECURITY_ATTRIBUTES secAttrs, String msgPath, Boolean bFromProxy, Boolean useLongPath, Boolean checkHost)
+   場所 System.IO.FileStream..ctor(String path, FileMode mode, FileAccess access, FileShare share, Int32 bufferSize, FileOptions options, String msgPath, Boolean bFromProxy, Boolean useLongPath, Boolean checkHost)
+   場所 System.IO.File.InternalWriteAllBytes(String path, Byte[] bytes, Boolean checkHost)
+   場所 System.IO.File.WriteAllBytes(String path, Byte[] bytes)
+   場所 ComponentExcel.XlsBook.save(String fileName)
+   場所 ComponentExcel.XlsBook.Save(String fileName)
+   場所 ComponentExcel.XlsBook.Save(String fileName, XlsFileFormat format)
+   場所 App.AppExcel2.Execute()
+■■■ Exception
+
+
+FAILED 1

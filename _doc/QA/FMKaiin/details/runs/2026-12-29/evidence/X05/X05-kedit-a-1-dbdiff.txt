@@ -1,0 +1,2 @@
+変更 t_kaiin 1432 ID_Ishikai_Idosaki: '0' -> NULL | Kaiin_Name: '湘南　美咲' -> '別人　改名' | LastUpdate: 2026/12/01 10:00:00 -> 2026/12/29 12:56:40 | LastUpdateUser: '1' -> '2'
+変更 t_kaiin_kaihi 14 KaihiShiharai: '1' -> '9' | LastUpdate: 2026/12/01 10:00:00 -> 2026/12/29 12:52:57

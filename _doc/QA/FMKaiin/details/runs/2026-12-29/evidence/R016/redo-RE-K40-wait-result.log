@@ -1,0 +1,27 @@
+ok 4 login 1 mihon
+ok 5 wait-long FormMain2 300  [タイトル: 会員管理システム]
+ok 6 click navHikiotoshi
+ok 7 click btnRepChosyuMeisaiYear
+ok 8 wait FormOutChosyuMeisaiYear2  [タイトル: 年間会費徴収明細書]
+ok 9 set iTaishoYear 2026/01/01
+ok 10 set iKaiinFrom index:-1
+ok 11 set iKaiinTo index:-1
+ok 12 set iZaisekiFrom index:-1
+ok 13 set iZaisekiTo index:-1
+ok 14 set iIryoFrom index:-1
+ok 15 set iIryoTo index:-1
+ok 17 hang-watch start  [対象: FormOutChosyuMeisaiYear2]
+ok 18 sleep 3000
+ok 19 hang-watch stop  [記録 3179ms・15 回。応答なし 0 回（-、続いた最長 0ms）。IsHungAppWindow 0 回。砂時計 0 回。見えた窓: 「年間会費徴収明細書」15、「会員管理システム」15]
+ok 20 tick  [91316ms]
+ok 21 hang-watch start  [対象: FormOutChosyuMeisaiYear2]
+ok 22 vkey F9  [処理中]
+ok 23 wait-long FormReportPreview2 900  [タイトル: 印刷プレビュー]
+ok 24 tick  [86110ms]
+ok 25 hang-watch stop  [記録 86324ms・395 回。応答なし 391 回（213～85445ms、続いた最長 84724ms）。IsHungAppWindow 377 回。砂時計 0 回。見えた窓: 「年間会費徴収明細書」395、「会員管理システム」395、「印刷プレビュー」3]
+ok 26 show-value repInfo.MaxPage  [値: 839]
+ok 27 close
+ok 28 wait FormOutChosyuMeisaiYear2  [タイトル: 年間会費徴収明細書]
+ok 29 key F12
+ok 30 wait FormMain2  [タイトル: 会員管理システム]
+ALL PASSED

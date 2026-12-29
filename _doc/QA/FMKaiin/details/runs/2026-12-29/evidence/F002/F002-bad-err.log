@@ -1,0 +1,84 @@
+▼ [Error Log System] is starting... time = 2026/12/29 12:51:28
+▼---------- [2026/12/29 12:51:41][ : 0] Uncompress
+■■■ Exception
+   Source     = ICSharpCode.SharpZipLib
+   Type       = ICSharpCode.SharpZipLib.Zip.ZipException
+   Message    = Cannot find central directory
+   StackTrace = 
+   場所 ICSharpCode.SharpZipLib.Zip.ZipFile.ReadEntries()
+   場所 ICSharpCode.SharpZipLib.Zip.ZipFile..ctor(Stream stream, Boolean leaveOpen, StringCodec stringCodec)
+   場所 ICSharpCode.SharpZipLib.Zip.FastZip.ExtractZip(Stream inputStream, String targetDirectory, Overwrite overwrite, ConfirmOverwriteDelegate confirmDelegate, String fileFilter, String directoryFilter, Boolean restoreDateTime, Boolean isStreamOwner, Boolean allowParentTraversal)
+   場所 ICSharpCode.SharpZipLib.Zip.FastZip.ExtractZip(String zipFileName, String targetDirectory, String fileFilter)
+   場所 ComponentFile.SharpZip.Uncompress(String zipfile, String extractdir)
+■■■ Exception
+
+▼---------- [2026/12/29 12:51:44][ : 0] RestoreFromZip
+復元するData.dbが見つかりません。
+
+▼---------- [2026/12/29 12:51:48][ : 0] Uncompress
+■■■ Exception
+   Source     = ICSharpCode.SharpZipLib
+   Type       = ICSharpCode.SharpZipLib.Zip.ZipException
+   Message    = Cannot find central directory
+   StackTrace = 
+   場所 ICSharpCode.SharpZipLib.Zip.ZipFile.ReadEntries()
+   場所 ICSharpCode.SharpZipLib.Zip.ZipFile..ctor(Stream stream, Boolean leaveOpen, StringCodec stringCodec)
+   場所 ICSharpCode.SharpZipLib.Zip.FastZip.ExtractZip(Stream inputStream, String targetDirectory, Overwrite overwrite, ConfirmOverwriteDelegate confirmDelegate, String fileFilter, String directoryFilter, Boolean restoreDateTime, Boolean isStreamOwner, Boolean allowParentTraversal)
+   場所 ICSharpCode.SharpZipLib.Zip.FastZip.ExtractZip(String zipFileName, String targetDirectory, String fileFilter)
+   場所 ComponentFile.SharpZip.Uncompress(String zipfile, String extractdir)
+■■■ Exception
+
+▼---------- [2026/12/29 12:51:51][ : 0] set_ConnectString
+■■■ Exception
+   Source     = Microsoft JET Database Engine
+   Type       = System.Data.OleDb.OleDbException
+   Message    = Unrecognized database format 'D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\G15\b\F002-bad\temp_re\Data.db'.
+   StackTrace = 
+   場所 System.Data.OleDb.OleDbConnectionInternal..ctor(OleDbConnectionString constr, OleDbConnection connection)
+   場所 System.Data.OleDb.OleDbConnectionFactory.CreateConnection(DbConnectionOptions options, DbConnectionPoolKey poolKey, Object poolGroupProviderInfo, DbConnectionPool pool, DbConnection owningObject)
+   場所 System.Data.ProviderBase.DbConnectionFactory.CreateConnection(DbConnectionOptions options, DbConnectionPoolKey poolKey, Object poolGroupProviderInfo, DbConnectionPool pool, DbConnection owningConnection, DbConnectionOptions userOptions)
+   場所 System.Data.ProviderBase.DbConnectionFactory.CreateNonPooledConnection(DbConnection owningConnection, DbConnectionPoolGroup poolGroup, DbConnectionOptions userOptions)
+   場所 System.Data.ProviderBase.DbConnectionFactory.TryGetConnection(DbConnection owningConnection, TaskCompletionSource`1 retry, DbConnectionOptions userOptions, DbConnectionInternal oldConnection, DbConnectionInternal& connection)
+   場所 System.Data.ProviderBase.DbConnectionInternal.TryOpenConnectionInternal(DbConnection outerConnection, DbConnectionFactory connectionFactory, TaskCompletionSource`1 retry, DbConnectionOptions userOptions)
+   場所 System.Data.ProviderBase.DbConnectionClosed.TryOpenConnection(DbConnection outerConnection, DbConnectionFactory connectionFactory, TaskCompletionSource`1 retry, DbConnectionOptions userOptions)
+   場所 System.Data.ProviderBase.DbConnectionInternal.OpenConnection(DbConnection outerConnection, DbConnectionFactory connectionFactory)
+   場所 System.Data.OleDb.OleDbConnection.Open()
+   場所 ComponentDB.DB.set_ConnectString(String value)
+■■■ Exception
+
+▼---------- [2026/12/29 12:51:51][ : 0] checkRestoreFile
+復元するData.dbを開けません。
+
+▼---------- [2026/12/29 12:51:55][ : 0] set_ConnectString
+■■■ Exception
+   Source     = Microsoft JET Database Engine
+   Type       = System.Data.OleDb.OleDbException
+   Message    = Unrecognized database format 'D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\G15\b\F002-bad\temp_re\Data.db'.
+   StackTrace = 
+   場所 System.Data.OleDb.OleDbConnectionInternal..ctor(OleDbConnectionString constr, OleDbConnection connection)
+   場所 System.Data.OleDb.OleDbConnectionFactory.CreateConnection(DbConnectionOptions options, DbConnectionPoolKey poolKey, Object poolGroupProviderInfo, DbConnectionPool pool, DbConnection owningObject)
+   場所 System.Data.ProviderBase.DbConnectionFactory.CreateConnection(DbConnectionOptions options, DbConnectionPoolKey poolKey, Object poolGroupProviderInfo, DbConnectionPool pool, DbConnection owningConnection, DbConnectionOptions userOptions)
+   場所 System.Data.ProviderBase.DbConnectionFactory.CreateNonPooledConnection(DbConnection owningConnection, DbConnectionPoolGroup poolGroup, DbConnectionOptions userOptions)
+   場所 System.Data.ProviderBase.DbConnectionFactory.TryGetConnection(DbConnection owningConnection, TaskCompletionSource`1 retry, DbConnectionOptions userOptions, DbConnectionInternal oldConnection, DbConnectionInternal& connection)
+   場所 System.Data.ProviderBase.DbConnectionInternal.TryOpenConnectionInternal(DbConnection outerConnection, DbConnectionFactory connectionFactory, TaskCompletionSource`1 retry, DbConnectionOptions userOptions)
+   場所 System.Data.ProviderBase.DbConnectionClosed.TryOpenConnection(DbConnection outerConnection, DbConnectionFactory connectionFactory, TaskCompletionSource`1 retry, DbConnectionOptions userOptions)
+   場所 System.Data.ProviderBase.DbConnectionInternal.OpenConnection(DbConnection outerConnection, DbConnectionFactory connectionFactory)
+   場所 System.Data.OleDb.OleDbConnection.Open()
+   場所 ComponentDB.DB.set_ConnectString(String value)
+■■■ Exception
+
+▼---------- [2026/12/29 12:51:55][ : 0] checkRestoreFile
+復元するData.dbを開けません。
+
+▼---------- [2026/12/29 12:51:58][ : 0] RestoreFromZip
+復元するData.dbが見つかりません。
+
+▼---------- [2026/12/29 12:52:02][ : 0] RestoreFromZip
+復元するData.dbが見つかりません。
+
+▼---------- [2026/12/29 12:52:05][ : 0] checkRestoreFile
+復元するData.dbは会員管理システムのデータではありません。
+
+▼---------- [2026/12/29 12:52:09][ : 0] checkRestoreFile
+復元するData.dbのバージョンがシステムより新しいため、復元できません。
+

@@ -1,0 +1,36 @@
+# F003-history 在籍期間の画面（F054）。再入会の会員 3202 は前の会員 3201 の期間と 2 行で出て、合計が合う（INV-69）。先の退会日がある 3105 は QA-052（要確認）
+# 足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
+#   日数は動かす日で変わるので、期間と合計は見るだけにしている（3201 は退会済みなので「16年7ヶ月」のまま。先頭に空白が付くので expect-text では比べられない）
+#db qa-boundary
+#timeout 600
+login 1 mihon
+wait-long FormMain2 60
+click navKaiin
+click btnKaiin
+wait-long FormKaiin2 60
+set chkUnUsed checked:true
+type iSearch 3201
+expect-value dvKaiin.Count 1
+key F6
+wait FormKaiin2_DlgHistory
+expect-value dvGrid.Count 1
+show-value iTotal.Text
+key F12
+wait FormKaiin2
+type iSearch 3202
+expect-value dvKaiin.Count 1
+key F6
+wait FormKaiin2_DlgHistory
+expect-value dvGrid.Count 2
+show-table dvGrid
+show-value iTotal.Text
+key F12
+wait FormKaiin2
+type iSearch 3105
+expect-value dvKaiin.Count 1
+key F6
+wait FormKaiin2_DlgHistory
+show-table dvGrid
+show-value iTotal.Text
+key F12
+wait FormKaiin2

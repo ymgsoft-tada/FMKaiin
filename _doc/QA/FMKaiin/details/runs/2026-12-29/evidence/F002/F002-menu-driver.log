@@ -1,0 +1,143 @@
+ok 4 login 1 ＊＊＊
+ok 5 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 6 res  [USER 117, GDI 97, ハンドル 708, Private 92216 KB, 最大 Working 125748 KB, 管理 18081 KB]
+ok 7 focus btnKaiin  [フォーカス: btnKaiin]
+ok 8 tab-order Tab 30  [btnKaiin → btnMamisImport → btnRepKaiinJoho → btnRepKaiinList → btnRepKaihiUchiwakeMonth → btnRepKaihiUchiwakeYear → btnRepKaihiList → btnRepIryoKikanJoho → btnRepIryoKikanList → btnRepKaihiYoteiYear → btnXlsKaihiShinsei → btnXlsShiminByoin → btnXlsNenkanChoshu → btnDataSave → btnDataRestore → btnRemoteSupport → btnLogout → navKaiin → navHikiotoshi → navMaster → btnKaiin → btnMamisImport → btnRepKaiinJoho → btnRepKaiinList → btnRepKaihiUchiwakeMonth → btnRepKaihiUchiwakeYear → btnRepKaihiList → btnRepIryoKikanJoho → btnRepIryoKikanList → btnRepKaihiYoteiYear → btnXlsKaihiShinsei]
+ok 9 focus btnKaiin  [フォーカス: btnKaiin]
+ok 10 tab-order Shift+Tab 6  [btnKaiin → navMaster → navHikiotoshi → navKaiin → btnLogout → btnRemoteSupport → btnDataRestore]
+ok 11 open-time click:btnKaiin FormKaiin2  [451ms]
+ok 12 close
+ok 13 show-top  [FormMain2 会員管理システム]
+ok 14 wait FormMain2  [タイトル: 会員管理システム]
+ok 15 open-time click:btnMamisImport FormMamisImport2  [382ms]
+ok 16 close
+ok 17 show-top  [FormMain2 会員管理システム]
+ok 18 wait FormMain2  [タイトル: 会員管理システム]
+ok 19 open-time click:btnRepKaiinJoho FormOutKaiinJoho2  [350ms]
+ok 20 close
+ok 21 show-top  [FormMain2 会員管理システム]
+ok 22 wait FormMain2  [タイトル: 会員管理システム]
+ok 23 open-time click:btnRepKaiinList FormOutKaiinList2  [345ms]
+ok 24 close
+ok 25 show-top  [FormMain2 会員管理システム]
+ok 26 wait FormMain2  [タイトル: 会員管理システム]
+ok 27 open-time click:btnRepIryoKikanJoho FormOutIryoKikan2  [330ms]
+ok 28 close
+ok 29 show-top  [FormMain2 会員管理システム]
+ok 30 wait FormMain2  [タイトル: 会員管理システム]
+ok 31 open-time click:btnRepIryoKikanList FormOutIryoKikan2  [337ms]
+ok 32 close
+ok 33 show-top  [FormMain2 会員管理システム]
+ok 34 wait FormMain2  [タイトル: 会員管理システム]
+ok 35 open-time click:btnRepKaihiUchiwakeMonth FormOutKaihiUchiwakeMonth2  [387ms]
+ok 36 close
+ok 37 show-top  [FormMain2 会員管理システム]
+ok 38 wait FormMain2  [タイトル: 会員管理システム]
+ok 39 open-time click:btnRepKaihiUchiwakeYear FormOutKaihiUchiwakeYear2  [378ms]
+ok 40 close
+ok 41 show-top  [FormMain2 会員管理システム]
+ok 42 wait FormMain2  [タイトル: 会員管理システム]
+ok 43 open-time click:btnRepKaihiList FormOutKaihiList2  [353ms]
+ok 44 close
+ok 45 show-top  [FormMain2 会員管理システム]
+ok 46 wait FormMain2  [タイトル: 会員管理システム]
+ok 47 open-time click:btnRepKaihiYoteiYear FormOutKaihiYoteiYear2  [595ms]
+ok 48 close
+ok 49 show-top  [FormMain2 会員管理システム]
+ok 50 wait FormMain2  [タイトル: 会員管理システム]
+ok 51 open-time click:btnXlsKaihiShinsei FormOutExcelKaihiShinsei2  [336ms]
+ok 52 close
+ok 53 show-top  [FormMain2 会員管理システム]
+ok 54 wait FormMain2  [タイトル: 会員管理システム]
+ok 55 open-time click:btnXlsShiminByoin FormOutExcelShimingyoinKaihi2  [342ms]
+ok 56 close
+ok 57 show-top  [FormMain2 会員管理システム]
+ok 58 wait FormMain2  [タイトル: 会員管理システム]
+ok 59 open-time click:btnXlsNenkanChoshu FormOutExcelNenkanChoshu2  [334ms]
+ok 60 close
+ok 61 show-top  [FormMain2 会員管理システム]
+ok 62 wait FormMain2  [タイトル: 会員管理システム]
+ok 63 click navHikiotoshi
+ok 64 open-time click:btnHikiotoshi FormHikiotoshi2  [420ms]
+ok 65 close
+ok 66 show-top  [FormMain2 会員管理システム]
+ok 67 wait FormMain2  [タイトル: 会員管理システム]
+ok 68 open-time click:btnCreateBankFile FormCreateBankFile2  [337ms]
+ok 69 close
+ok 70 show-top  [FormMain2 会員管理システム]
+ok 71 wait FormMain2  [タイトル: 会員管理システム]
+ok 72 open-time click:btnCreateIfaxFile FormCreateIfaxFile2  [325ms]
+ok 73 close
+ok 74 show-top  [FormMain2 会員管理システム]
+ok 75 wait FormMain2  [タイトル: 会員管理システム]
+ok 76 open-time click:btnRepHikiMeisai FormOutHikiotoshiKaiinMeisai2  [355ms]
+ok 77 close
+ok 78 show-top  [FormMain2 会員管理システム]
+ok 79 wait FormMain2  [タイトル: 会員管理システム]
+ok 80 open-time click:btnRepHikiotoshiKakunin FormOutHikiotoshiKakunin2  [405ms]
+ok 81 close
+ok 82 show-top  [FormMain2 会員管理システム]
+ok 83 wait FormMain2  [タイトル: 会員管理システム]
+ok 84 open-time click:btnRepSeikyuMinyukin FormOutSeikyuMinyukin2  [369ms]
+ok 85 close
+ok 86 show-top  [FormMain2 会員管理システム]
+ok 87 wait FormMain2  [タイトル: 会員管理システム]
+ok 88 open-time click:btnRepChosyuMeisaiYear FormOutChosyuMeisaiYear2  [371ms]
+ok 89 close
+ok 90 show-top  [FormMain2 会員管理システム]
+ok 91 wait FormMain2  [タイトル: 会員管理システム]
+ok 92 open-time click:btnRepHikiIkaiMeisai FormOutHikiotoshiIkaiMeisai2  [355ms]
+ok 93 close
+ok 94 show-top  [FormMain2 会員管理システム]
+ok 95 wait FormMain2  [タイトル: 会員管理システム]
+ok 96 open-time click:btnRepHikiIkaiShukei FormOutHikiotoshiIkaiShukei2  [331ms]
+ok 97 close
+ok 98 show-top  [FormMain2 会員管理システム]
+ok 99 wait FormMain2  [タイトル: 会員管理システム]
+ok 100 open-time click:btnRepHikiKozaShukei FormOutHikiotoshiKozaShukei2  [329ms]
+ok 101 close
+ok 102 show-top  [FormMain2 会員管理システム]
+ok 103 wait FormMain2  [タイトル: 会員管理システム]
+ok 104 open-time click:btnRepAtenaLabel FormOutAtenaLabel2  [602ms]
+ok 105 close
+ok 106 show-top  [FormMain2 会員管理システム]
+ok 107 wait FormMain2  [タイトル: 会員管理システム]
+ok 108 open-time click:btnXlsFurikomi FormOutExcelFurikomi2  [334ms]
+ok 109 close
+ok 110 show-top  [FormMain2 会員管理システム]
+ok 111 wait FormMain2  [タイトル: 会員管理システム]
+ok 112 open-time click:btnXlsFurikomiIrai FormOutExcelFurikomiIrai2  [372ms]
+ok 113 close
+ok 114 show-top  [FormMain2 会員管理システム]
+ok 115 wait FormMain2  [タイトル: 会員管理システム]
+ok 116 open-time click:btnXlsNofusho FormOutExcelNofusho2  [383ms]
+ok 117 close
+ok 118 show-top  [FormMain2 会員管理システム]
+ok 119 wait FormMain2  [タイトル: 会員管理システム]
+ok 120 click navMaster
+ok 121 open-time click:btnMasterBasic FormMasterBasic2  [411ms]
+ok 122 close
+ok 123 show-top  [FormMain2 会員管理システム]
+ok 124 wait FormMain2  [タイトル: 会員管理システム]
+ok 125 open-time click:btnMasterTantosha FormMasterTantosha2  [371ms]
+ok 126 close
+ok 127 show-top  [FormMain2 会員管理システム]
+ok 128 wait FormMain2  [タイトル: 会員管理システム]
+ok 129 open-time click:btnMasterBankCode FormMasterBankCode2  [697ms]
+ok 130 close
+ok 131 show-top  [FormMain2 会員管理システム]
+ok 132 wait FormMain2  [タイトル: 会員管理システム]
+ok 133 open-time click:btnMasterShinryoka FormMasterShinryoka2  [388ms]
+ok 134 close
+ok 135 show-top  [FormMain2 会員管理システム]
+ok 136 wait FormMain2  [タイトル: 会員管理システム]
+ok 137 open-time click:btnMasterIryoKikan FormMasterIryoKikan2  [408ms]
+ok 138 close
+ok 139 show-top  [FormMain2 会員管理システム]
+ok 140 wait FormMain2  [タイトル: 会員管理システム]
+ok 141 open-time click:btnMasterIkaiKaihi FormMasterKaihi2  [440ms]
+ok 142 close
+ok 143 show-top  [FormMain2 会員管理システム]
+ok 144 wait FormMain2  [タイトル: 会員管理システム]
+ok 145 res  [USER 145, GDI 109, ハンドル 703, Private 109740 KB, 最大 Working 162552 KB, 管理 21352 KB]
+ALL PASSED

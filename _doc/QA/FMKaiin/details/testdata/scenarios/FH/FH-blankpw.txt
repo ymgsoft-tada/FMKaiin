@@ -1,0 +1,24 @@
+# FH-blankpw 空白 2 字のパスワードの担当者でログインできるか（F038 B5 の確かめ。ログイン画面は call iCode.Focus の後なら type が動く）
+#db qa-demo
+#timeout 400
+sql UPDATE t_tantosha SET TNT_Password = '  ' WHERE CD_Tanto = 2
+wait FormLogin2
+call iCode.Focus
+type iCode 2
+type iPwd \s
+show-text iPwd
+click btnLogin
+show-tooltip
+wait FormLogin2
+call iCode.Focus
+type iPwd \s\s\s
+show-text iPwd
+click btnLogin
+show-tooltip
+wait FormLogin2
+call iCode.Focus
+type iPwd \s\s
+show-text iPwd
+click btnLogin
+wait-long FormMain2 60
+show-text lblLoginUser

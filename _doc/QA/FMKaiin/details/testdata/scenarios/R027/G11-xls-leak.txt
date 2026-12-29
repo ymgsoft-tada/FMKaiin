@@ -1,0 +1,29 @@
+# R027・R028 同じ会員・同じ年の Excel をくり返し出し、USER・GDI・ハンドル・メモリが増え続けないかを res で見る（demo）
+#db qa-demo
+#timeout 1500
+login 1 mihon
+wait FormMain2
+click navKaiin
+click btnXlsNenkanChoshu
+wait FormOutExcelNenkanChoshu2
+set iKaiinFrom index:0
+type iYear 2026
+press Tab
+set rdoYotei checked:true
+key F11
+filedialog out\leak.xlsx
+sleep 1500
+wait FormOutExcelNenkanChoshu2
+res
+repeat 20 key F11 | filedialog-ow out\leak.xlsx Yes | sleep 1000 | wait FormOutExcelNenkanChoshu2
+res
+repeat 20 key F11 | filedialog-ow out\leak.xlsx Yes | sleep 1000 | wait FormOutExcelNenkanChoshu2
+res
+set rdoJisseki checked:true
+repeat 20 key F11 | filedialog-ow out\leak.xlsx Yes | sleep 1000 | wait FormOutExcelNenkanChoshu2
+res
+repeat 20 key F11 | filedialog-ow out\leak.xlsx Yes | sleep 1000 | wait FormOutExcelNenkanChoshu2
+res
+key F12
+wait FormMain2
+res

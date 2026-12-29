@@ -1,0 +1,37 @@
+# 負荷用の 2 か月
+#   足した命令は R036/R036-commands.cs。使い方はそのファイルの先頭
+#db qa-load
+#timeout 900
+login 1 mihon
+wait-long FormMain2 90
+click navHikiotoshi
+dump-sql out\kaihi.tsv SELECT * FROM t_kaihi
+dump-sql out\kaiin.tsv SELECT CD_Kaiin, ID_Kaiin, Kaiin_Name, Kaiin_TypeZaiseki, ID_Iryokikan, Kaiin_Fax, Kaiin_FaxSofusaki FROM t_kaiin
+dump-sql out\hiki.tsv SELECT * FROM t_hikiotoshi
+dump-sql out\ifax.tsv SELECT * FROM t_ifax
+dump-sql out\kk.tsv SELECT * FROM t_kaiin_kaihi
+dump-sql out\irk.tsv SELECT ID_Iryokikan, IRK_Name, IRK_Fax1 FROM t_iryokikan
+click btnXlsFurikomi
+wait FormOutExcelFurikomi2
+type iDateYM 2026/11
+press Tab
+show-text iDate
+tick
+key F11
+filedialog out\l202611.xlsx
+sleep 1500
+wait-long FormOutExcelFurikomi2 120
+tick
+file-info out\l202611.xlsx
+res
+type iDateYM 2026/10
+press Tab
+show-text iDate
+tick
+key F11
+filedialog out\l202610.xlsx
+sleep 1500
+wait-long FormOutExcelFurikomi2 120
+tick
+file-info out\l202610.xlsx
+res

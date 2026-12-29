@@ -1,0 +1,16 @@
+# X05-kdel の後の作業フォルダーで、もう一度起動して、引落データ（2027/01）を作る。残った参加医会の行（会員 ID 20）が混ざらないか（QA_REUSE で使う）
+#timeout 600
+login 1 mihon
+wait-long FormMain2 300
+click navHikiotoshi
+click btnHikiotoshi
+wait-long FormHikiotoshi2 120
+set iDateYM 2027/01/01
+wait FormHikiotoshi2
+key F5
+msgbox Yes
+msgbox OK 作成しました
+wait-long FormHikiotoshi2 120
+expect-value iTotalCost.Value 276466
+show-sql SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaiin = 20
+show-sql SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = 20

@@ -1,0 +1,85 @@
+ok 3 login 1 mihon
+ok 4 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 5 click navHikiotoshi
+ok 6 click btnHikiotoshi
+ok 7 wait-long FormHikiotoshi2 60  [タイトル: 引落データ作成]
+ok 8 set iDateYM 2026/09/01
+ok 9 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+    ID_Kaiin	Hiki_DateYM	F_Hiki_CostTotal	CD_Kaiin	Kaiin_Name
+    1	2026/09/01	29150	10001	見本　太郎
+    2	2026/09/01	25650	10002	見本　花子
+    3	2026/09/01	27450	10003	藤沢　一郎
+    4	2026/09/01	26650	10004	湘南　美咲
+    5	2026/09/01	26650	10005	江島　健
+    6	2026/09/01	30050	10006	片瀬　陽子
+    7	2026/09/01	26650	10007	鵠沼　誠
+    10	2026/09/01	26650	10010	善行　清
+    11	2026/09/01	0	10011	長後　若葉
+    12	2026/09/01	10600	10012	六会　隠居
+    13	2026/09/01	16183	10013	石川　移
+    15	2026/09/01	10950	10015	市民　一子
+    16	2026/09/01	6050	10016	市民　二郎
+    19	2026/09/01	11283	10019	大庭　他
+    （14 行）
+ok 10 show-table dvGrid
+ok 11 show-sql SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/09/01# AND Hiki_Memo IS NOT NULL  [値: 2]
+ok 12 key F5
+ok 13 msgbox No 既に存在します  [メッセージ: [確認] 令和08年09月度の引落データは既に存在します。 / 作成済みのデータは全てクリアされますが、再作成しますか？]
+ok 14 sleep 300
+ok 15 msgbox-none
+ok 16 key F5
+ok 17 msgbox Yes 既に存在します  [メッセージ: [確認] 令和08年09月度の引落データは既に存在します。 / 作成済みのデータは全てクリアされますが、再作成しますか？]
+ok 18 msgbox No 元には戻せません  [メッセージ: [確認] 再作成すると元には戻せません。本当によろしいですか？]
+ok 19 sleep 300
+ok 20 msgbox-none
+ok 21 capture F020-remake-no
+ok 23 select-row grid 0
+ok 24 key F6
+ok 25 msgbox No 再作成します  [メッセージ: [確認] 10001：見本　太郎の引落データを再作成します。 / 作成済みのデータは全てクリアされますが、よろしいですか？]
+ok 26 sleep 300
+ok 27 key F6
+ok 28 msgbox Yes 再作成します  [メッセージ: [確認] 10001：見本　太郎の引落データを再作成します。 / 作成済みのデータは全てクリアされますが、よろしいですか？]
+ok 29 msgbox OK 再作成しました  [メッセージ: [成功] 10001：見本　太郎の引落データを再作成しました。]
+ok 30 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 32 select-row grid 3
+ok 33 key F8
+ok 34 wait FormHikiotoshi2_DlgEntry  [タイトル: 引落データ作成：引落データ編集]
+ok 35 show-value iKaiin.Text  [値: 10004 湘南　美咲]
+ok 36 select-row grid 0
+ok 37 call sgrid.SelectInput
+ok 38 type iCost 1  [→ 「1」（1 字）]
+ok 39 key F11
+ok 40 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 41 select-row grid 3
+ok 42 key F6
+ok 43 msgbox Yes 再作成します  [メッセージ: [確認] 10004：湘南　美咲の引落データを再作成します。 / 作成済みのデータは全てクリアされますが、よろしいですか？]
+ok 44 msgbox OK 再作成しました  [メッセージ: [成功] 10004：湘南　美咲の引落データを再作成しました。]
+ok 45 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 46 show-value grid.Row  [値: 3]
+ok 47 set iDateYM 2026/08/01
+ok 48 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+    ID_Kaiin	Hiki_DateYM	F_Hiki_CostTotal	CD_Kaiin	Kaiin_Name
+    1	2026/08/01	29150	10001	見本　太郎
+    2	2026/08/01	25650	10002	見本　花子
+    3	2026/08/01	38950	10003	藤沢　一郎
+    4	2026/08/01	26650	10004	湘南　美咲
+    5	2026/08/01	26650	10005	江島　健
+    6	2026/08/01	28250	10006	片瀬　陽子
+    7	2026/08/01	23650	10007	鵠沼　誠
+    10	2026/08/01	26650	10010	善行　清
+    11	2026/08/01	0	10011	長後　若葉
+    12	2026/08/01	10600	10012	六会　隠居
+    13	2026/08/01	16183	10013	石川　移
+    14	2026/08/01	2000	10014	遠藤　転
+    15	2026/08/01	10950	10015	市民　一子
+    16	2026/08/01	6050	10016	市民　二郎
+    19	2026/08/01	11283	10019	大庭　他
+    （15 行）
+ok 49 show-table dvGrid
+NG 0 (err.log) : 実行中に、エラー ログへの書き込みがありました。
+▼ [Error Log System] is starting... time = 2026/12/29 8:57:45
+▼---------- [2026/12/29 8:58:12][ : 0] CanUpdate
+書き戻す先の行がありません。
+
+
+FAILED 1

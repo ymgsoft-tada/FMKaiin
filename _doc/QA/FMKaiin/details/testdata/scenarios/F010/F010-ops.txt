@@ -1,0 +1,189 @@
+# F010-ops（QA-004 が出る。見るだけ） 会員情報（F010）と会員一覧表（F011）の条件の画面の入力の試し（見るだけ）
+#db qa-demo
+#timeout 1500
+login 1 mihon
+wait FormMain2
+click navKaiin
+res
+open-time click:btnRepKaiinJoho FormOutKaiinJoho2
+show-focus
+show-value chkZaiseki.Checked
+show-value chkIdo.Checked
+show-value chkTaikai.Checked
+show-value opSign.Kind
+tab-order Tab 8
+tab-order Shift+Tab 8
+tab-order Enter 8
+capture fk-f010-open
+# 会員コードの打鍵
+type iKaiinFrom 10003
+vkey Tab
+show-value iKaiinFrom.SelectedValue
+show-text iKaiinFrom
+type iKaiinFrom 010003
+vkey Tab
+show-value iKaiinFrom.SelectedValue
+show-text iKaiinFrom
+type iKaiinFrom 3
+vkey Tab
+show-value iKaiinFrom.SelectedValue
+show-text iKaiinFrom
+type iKaiinFrom 見本
+vkey Tab
+show-value iKaiinFrom.SelectedValue
+show-text iKaiinFrom
+type iKaiinFrom ﾐﾎﾝ
+vkey Tab
+show-value iKaiinFrom.SelectedValue
+show-text iKaiinFrom
+type iKaiinFrom abc
+vkey Tab
+show-value iKaiinFrom.SelectedValue
+show-text iKaiinFrom
+type iKaiinFrom １０００３
+vkey Tab
+show-value iKaiinFrom.SelectedValue
+show-text iKaiinFrom
+paste iKaiinFrom \s10003\s
+vkey Tab
+show-value iKaiinFrom.SelectedValue
+show-text iKaiinFrom
+paste iKaiinFrom 10003\r\n
+vkey Tab
+show-value iKaiinFrom.SelectedValue
+show-text iKaiinFrom
+type iKaiinFrom 10003
+vkey Ctrl+Shift+D6
+show-text iKaiinFrom
+vkey Tab
+show-value iKaiinFrom.SelectedValue
+show-text iKaiinFrom
+# 一覧に無いコードを打って、すぐ F9（QA-004）
+type iKaiinFrom 10003
+vkey Tab
+type iKaiinTo 999998
+vkey F9
+show-top
+wait-long FormReportPreview2 120
+show-value repInfo.MaxPage
+close
+wait FormOutKaiinJoho2
+show-value iKaiinTo.SelectedValue
+show-text iKaiinTo
+type iKaiinTo 10006
+vkey F9
+show-top
+wait-long FormReportPreview2 120
+show-value repInfo.MaxPage
+close
+wait FormOutKaiinJoho2
+# チェックのキー操作
+focus chkTaikai
+vkey Space
+show-value chkTaikai.Checked
+vkey Space
+show-value chkTaikai.Checked
+# サイン
+focus chkTaikai
+vkey Tab
+show-focus
+vkey Right
+show-focus
+show-value opSign.Kind
+set iKaiinFrom index:0
+set iKaiinTo index:0
+key F9
+wait-long FormReportPreview2 120
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\fk-sign-mae.pdf
+wait-long FormReportPreview2 120
+close
+wait FormOutKaiinJoho2
+focus chkTaikai
+vkey Tab
+vkey Right
+show-focus
+show-value opSign.Kind
+key F9
+wait-long FormReportPreview2 120
+click btnSave
+filedialog out\fk-sign-ato.pdf
+wait-long FormReportPreview2 120
+close
+wait FormOutKaiinJoho2
+show-value opSign.Kind
+# 連打
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+vkey F9 2 50
+show-top
+wait-long FormReportPreview2 120
+close
+sleep 1500
+show-top
+wait FormOutKaiinJoho2
+msgbox-none
+vkey Escape
+sleep 500
+show-top
+wait FormOutKaiinJoho2
+key F12
+wait FormMain2
+res
+repeat 20 click btnRepKaiinJoho | wait FormOutKaiinJoho2 | key F12 | wait FormMain2
+res
+repeat 20 click btnRepKaiinJoho | wait FormOutKaiinJoho2 | key F12 | wait FormMain2
+res
+# F011
+open-time click:btnRepKaiinList FormOutKaiinList2
+show-focus
+show-value rdoBank.Checked
+show-value rdoIkai.Checked
+show-value opSign.Kind
+show-value opSign.Visible
+tab-order Tab 10
+tab-order Shift+Tab 10
+capture fk-f011-open
+focus chkTaikai
+vkey Tab
+vkey Right
+vkey Right
+show-focus
+show-value opSign.Kind
+show-value opSign.Visible
+show-value rdoBank.Checked
+set rdoIkai checked:true
+show-value opSign.Kind
+show-value opSign.Visible
+capture fk-f011-ikai
+set rdoBank checked:true
+show-value opSign.Kind
+show-value opSign.Visible
+type iKaiinFrom 10003
+vkey Tab
+type iKaiinTo 999998
+vkey F9
+show-top
+wait-long FormReportPreview2 120
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\fk-r002-sign.pdf
+wait-long FormReportPreview2 120
+close
+wait FormOutKaiinList2
+set chkZaiseki checked:false
+set chkIdo checked:false
+set chkTaikai checked:false
+key F9
+msgbox OK
+wait FormOutKaiinList2
+show-focus
+show-focus
+key F12
+wait FormMain2
+res
+repeat 20 click btnRepKaiinList | wait FormOutKaiinList2 | key F12 | wait FormMain2
+res
+repeat 20 click btnRepKaiinList | wait FormOutKaiinList2 | key F12 | wait FormMain2
+res

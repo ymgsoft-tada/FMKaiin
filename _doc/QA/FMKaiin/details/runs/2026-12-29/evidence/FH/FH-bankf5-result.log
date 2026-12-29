@@ -1,0 +1,35 @@
+ok 4 login 1 mihon
+ok 5 wait FormMain2  [タイトル: 会員管理システム]
+ok 6 click navMaster
+ok 7 click btnMasterBasic
+ok 8 wait FormMasterBasic2  [タイトル: 基本情報]
+ok 9 key F5
+ok 10 wait FormMasterBasic2_Bank  [タイトル: 銀行情報]
+ok 11 key F2
+ok 12 wait FormMasterBasic2_Bank_DlgEntry  [タイトル: 銀行情報：追加]
+ok 13 focus iBankCode  [フォーカス: iBankCode]
+ok 14 vkey F5  [フォーカス: grid]
+ok 15 wait FormSelectorBankCode2  [タイトル: 銀行コード選択]
+ok 16 expect-title 銀行コード選択
+ok 17 kbd  [キー配列 00000411]
+ok 18 show-value iBank.ImeMode  [値: Hiragana]
+ok 19 ime-commit iBank よこはま  [配列=4110411 IME の窓=True 性質=1D000A 設定できる文字列=7 文脈=True 開いていた=True 開く=True 入れる=True 確定=True → 「よこはま」（4 字） ImeMode=Hiragana]
+ok 20 show-text iBank  [「よこはま」（4 字）]
+ok 21 show-value dvBC.Count  [値: 345]
+ok 22 type iBank 2304  [→ 「2304」（4 字）]
+ok 23 type iShiten 1  [→ 「1」（1 字）]
+ok 24 show-value dvBC.Count  [値: 1]
+ok 25 focus grid  [フォーカス: grid]
+ok 26 vkey Enter  [フォーカス: iBankCode]
+ok 27 wait FormMasterBasic2_Bank_DlgEntry  [タイトル: 銀行情報：追加]
+ok 28 expect-text iBankCode 2304
+ok 29 expect-text iShitenCode 1
+ok 30 show-text iNameBank  [「神奈川県医師信用組合」（10 字）]
+ok 31 show-text iNameShiten  [「本店」（2 字）]
+ok 32 show-focus  [フォーカス: iBankCode]
+ok 33 vkey F5  [フォーカス: grid]
+ok 34 wait FormSelectorBankCode2  [タイトル: 銀行コード選択]
+ok 35 key F12
+ok 36 wait FormMasterBasic2_Bank_DlgEntry  [タイトル: 銀行情報：追加]
+ok 37 expect-text iBankCode 2304
+ALL PASSED

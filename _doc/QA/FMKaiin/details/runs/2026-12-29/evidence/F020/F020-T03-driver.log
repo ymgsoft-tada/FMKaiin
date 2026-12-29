@@ -1,0 +1,18 @@
+ok 3 sql UPDATE t_kaiin SET Kaiin_TypeZaiseki = 3, Kaiin_DateTaikai = #2020/01/31#  [行数: 19]
+ok 4 sql DELETE FROM t_kaiin_chosei  [行数: 8]
+ok 5 login 1 mihon
+ok 6 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 7 click navHikiotoshi
+ok 8 click btnHikiotoshi
+ok 9 wait-long FormHikiotoshi2 60  [タイトル: 引落データ作成]
+ok 10 set iDateYM 2026/12/01
+ok 11 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 12 show-value iTotalCost.Value  [値: 271466]
+ok 13 key F5
+ok 14 msgbox Yes  [メッセージ: [確認] 令和08年12月度の引落データは既に存在します。 / 作成済みのデータは全てクリアされますが、再作成しますか？]
+ok 15 msgbox Yes  [メッセージ: [確認] 再作成すると元には戻せません。本当によろしいですか？]
+ok 16 msgbox OK  [メッセージ: [警告] 対象となるデータがありません。]
+ok 17 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 18 show-value dvGrid.Count  [値: 0]
+ok 19 show-sql SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01#  [値: 0]
+ALL PASSED

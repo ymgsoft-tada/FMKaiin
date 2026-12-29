@@ -1,0 +1,30 @@
+# QA-150: 引落の無い会費（コードが最小の日医の調整金）の銀行だけを変えたときの手数料
+#   期待値: 依頼書の手数料と総合振込の手数料が同じ。いまは依頼書の日医の行にだけ付く
+#db qa-demo
+#timeout 1200
+sql UPDATE t_kaihi SET Kaihi_BankCode = 1, Kaihi_BankCodeShiten = 281, Kaihi_BankKozaNo = '1111111' WHERE ID_Kaihi = 548
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+click btnXlsFurikomiIrai
+wait FormOutExcelFurikomiIrai2
+set iDateYM 2026/11/01
+wait FormOutExcelFurikomiIrai2
+show-value iDate.Value
+key F11
+filedialog out\irai-202611.xlsx
+sleep 1500
+wait FormOutExcelFurikomiIrai2
+expect-file out\irai-202611.xlsx exists
+key F12
+wait FormMain2
+click btnXlsFurikomi
+wait FormOutExcelFurikomi2
+set iDateYM 2026/11/01
+wait FormOutExcelFurikomi2
+key F11
+filedialog out\furi-202611.xlsx
+sleep 1200
+wait FormOutExcelFurikomi2
+key F12
+wait FormMain2

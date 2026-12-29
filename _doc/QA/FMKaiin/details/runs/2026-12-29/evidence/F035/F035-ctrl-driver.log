@@ -1,0 +1,89 @@
+ok 4 login 1 mihon
+ok 5 wait FormMain2  [タイトル: 会員管理システム]
+ok 6 click navMaster
+ok 7 click btnMasterBasic
+ok 8 wait FormMasterBasic2  [タイトル: 基本情報]
+ok 9 type iTel1_2 11\x1e  [→ 「11\x1E」（3 字）]
+ok 10 vkey Tab  [フォーカス: iTel1_3]
+ok 11 type iPost2 12\x1e34  [→ 「12\x1E3」（4 字）]
+ok 12 vkey Tab  [フォーカス: iAddr1]
+ok 13 show-text iTel1_2  [「11\x1E」（3 字）]
+ok 14 show-text iPost2  [「12\x1E3」（4 字）]
+ok 15 key F5
+ok 16 wait FormMasterBasic2_Bank  [タイトル: 銀行情報]
+ok 17 key F2
+ok 18 wait FormMasterBasic2_Bank_DlgEntry  [タイトル: 銀行情報：追加]
+ok 19 type iBankCode 138  [→ 「138」（3 字）]
+ok 20 vkey Tab  [フォーカス: iShitenCode]
+ok 21 type iShitenCode 611  [→ 「611」（3 字）]
+ok 22 vkey Tab  [フォーカス: iKozaType]
+ok 23 type iKozaNo 12\x1e345  [→ 「12\x1E345」（6 字）]
+ok 24 vkey Tab  [フォーカス: iCodeCompany]
+ok 25 type iCodeCompany 98\x1e765  [→ 「98\x1E765」（6 字）]
+ok 26 vkey Tab  [フォーカス: iBankCode]
+ok 27 show-text iKozaNo  [「12\x1E345」（6 字）]
+ok 28 show-text iCodeCompany  [「98\x1E765」（6 字）]
+ok 29 key F11
+ok 30 show-top  [FormMasterBasic2_Bank 銀行情報]
+ok 31 wait FormMasterBasic2_Bank  [タイトル: 銀行情報]
+ok 32 show-sql SELECT '[' & BNK_KozaNo & '][' & BNK_CodeCompany & ']' FROM t_bank WHERE ID_Bank = 3  [値: [12345][98765]]
+ok 33 show-sql SELECT LEN(BNK_KozaNo) FROM t_bank WHERE ID_Bank = 3  [値: 6]
+ok 34 key F12
+ok 35 wait FormMasterBasic2  [タイトル: 基本情報]
+ok 36 key F12
+ok 37 msgbox Yes  [メッセージ: [確認] 入力内容をキャンセルします。編集した内容は破棄されますがよろしいですか？]
+ok 38 wait FormMain2  [タイトル: 会員管理システム]
+ok 39 click btnMasterBasic
+ok 40 wait FormMasterBasic2  [タイトル: 基本情報]
+ok 41 type iTel1_2 11\x1e  [→ 「11\x1E」（3 字）]
+ok 42 vkey Tab  [フォーカス: iTel1_3]
+ok 43 key F11
+ok 44 wait FormMain2  [タイトル: 会員管理システム]
+ok 45 show-sql SELECT '[' & BAS_Tel1 & ']' FROM t_basic  [値: [0466-11-0000]]
+ok 46 show-sql SELECT LEN(BAS_Tel1) FROM t_basic  [値: 13]
+ok 47 click btnMasterTantosha
+ok 48 wait FormMasterTantosha2  [タイトル: 担当者マスタ]
+ok 49 key F2
+ok 50 wait FormMasterTantosha2_DlgEntry  [タイトル: 担当者マスタ：追加]
+ok 51 type iCode 9\x1e  [→ 「9\x1E」（2 字）]
+ok 52 vkey Tab  [フォーカス: iName]
+ok 53 type iName 制御　九郎  [→ 「制御　九郎」（5 字）]
+ok 54 vkey Tab  [フォーカス: iPwd]
+ok 55 type iPwd ab\x1ecd  [→ 「ab\x1Ecd」（5 字）]
+ok 56 vkey Tab  [フォーカス: iAuth]
+ok 57 key F11
+ok 58 show-top  [FormMasterTantosha2_DlgEntry 担当者マスタ：追加]
+ok 59 show-tooltip  [[重複しています。] 入力されたコードは既に使用されています。他のコードを指定してください。]
+ok 60 sleep 500
+ok 61 show-top  [FormMasterTantosha2_DlgEntry 担当者マスタ：追加]
+NG 0 (err.log) : 実行中に、エラー ログへの書き込みがありました。
+▼ [Error Log System] is starting... time = 2026/12/29 12:09:12
+▼---------- [2026/12/29 12:09:41][ : 0] UpdateRowValue
+■■■ Exception
+   Source     = System.Data
+   Type       = System.ArgumentException
+   Message    = 入力文字列の形式が正しくありません。列 CD_Tanto に <9> を格納できませんでした。 必要な型は Int32 です。
+   StackTrace = 
+   場所 System.Data.DataColumn.set_Item(Int32 record, Object value)
+   場所 System.Data.DataRow.set_Item(DataColumn column, Object value)
+   場所 System.Data.DataRow.set_Item(String columnName, Object value)
+   場所 ComponentSUI.SDataRow.set_Item(String field, Object value)
+   場所 ComponentSUI.SControlDBItem.UpdateRowValue(ISRow row, Int32 index, Object value)
+■■■ Exception
+
+
+FAILED 1
+�� [Error Log System] is starting... time = 2026/12/29 12:09:12
+��---------- [2026/12/29 12:09:41][ : 0] UpdateRowValue
+������ Exception
+   Source     = System.Data
+   Type       = System.ArgumentException
+   Message    = ���͕�����̌`��������������܂���B�� CD_Tanto �� <9> ���i�[�ł��܂���ł����B �K�v�Ȍ^�� Int32 �ł��B
+   StackTrace = 
+   �ꏊ System.Data.DataColumn.set_Item(Int32 record, Object value)
+   �ꏊ System.Data.DataRow.set_Item(DataColumn column, Object value)
+   �ꏊ System.Data.DataRow.set_Item(String columnName, Object value)
+   �ꏊ ComponentSUI.SDataRow.set_Item(String field, Object value)
+   �ꏊ ComponentSUI.SControlDBItem.UpdateRowValue(ISRow row, Int32 index, Object value)
+������ Exception
+

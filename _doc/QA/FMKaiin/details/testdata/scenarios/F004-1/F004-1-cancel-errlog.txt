@@ -1,4 +1,4 @@
-# F004-1-cancel-errlog 【NG になる: T-F004-1-06】追加した行に入力の位置を置いたまま F12 で捨てる。err.log に書かれないのが正しい(命令はすべて通り、最後の err.log の検査で NG)
+# F004-1-cancel-errlog 【NG になる: QA-010】追加した行に入力の位置を置いたまま F12 で捨てる。err.log に書かれないのが正しい(命令はすべて通り、最後の err.log の検査で NG)
 # 足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
 #db qa-demo
 #timeout 300

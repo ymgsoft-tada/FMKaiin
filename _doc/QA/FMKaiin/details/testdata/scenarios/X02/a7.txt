@@ -1,0 +1,17 @@
+login 1 mihon
+wait FormMain2
+click btnKaiin
+wait FormKaiin2
+select-row grid 4
+key F3
+wait FormKaiin2_DlgEntry
+set iMemo 旧の版で直した２
+set iAddr2 旧の版で直した２
+key F11
+wait FormKaiin2
+key F12
+wait FormMain2
+click btnDataRestore
+filedialog out\v110c.dbz
+msgbox OK
+sleep 4000

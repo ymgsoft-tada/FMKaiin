@@ -1,0 +1,3 @@
+info 帳票の表の列 ['ID_Auto', 'ID_Iryokikan', 'IRK_Code', 'IRK_Name', 'IRK_Kana', 'IRK_Tsusho', 'IRK_TsushoKana', 'IRK_Post', 'IRK_Addr1', 'IRK_Addr2', 'IRK_Tel1', 'IRK_Fax1', 'IRK_KaisetsuShutai', 'IRK_ByoshoUmu', 'IRK_Kyoka', 'IRK_Kaigo', 'IRK_Etc', 'IRK_Memo', 'IRK_KumiCode', 'IRK_TaikaiKbn', 'LastUpdateUser', 'LastUpdate']
+ok 照らした医療機関 400 ／DB 400
+ok すべて合う

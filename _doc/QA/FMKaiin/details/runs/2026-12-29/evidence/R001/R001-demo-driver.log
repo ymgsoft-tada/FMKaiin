@@ -1,0 +1,698 @@
+ok 4 login 1 mihon
+ok 5 wait FormMain2  [タイトル: 会員管理システム]
+ok 6 click navKaiin
+ok 7 res  [USER 115, GDI 97, ハンドル 702, Private 90360 KB, 最大 Working 124672 KB, 管理 18079 KB]
+ok 8 click btnRepKaiinJoho
+ok 9 wait FormOutKaiinJoho2  [タイトル: 会員情報]
+ok 11 set chkZaiseki checked:true
+ok 12 set chkIdo checked:true
+ok 13 set chkTaikai checked:false
+ok 14 set iKaiinFrom index:-1
+ok 15 show-value iKaiinFrom.Text  [値: ]
+ok 16 set iKaiinTo index:-1
+ok 17 show-value iKaiinTo.Text  [値: ]
+ok 18 key F9
+ok 19 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 20 show-value repInfo.MaxPage  [値: 14]
+ok 21 sleep 1000
+ok 22 capture r001-def
+ok 23 click btnSave
+ok 24 filedialog out\r001-def.pdf  [ダイアログ: 名前を付けて保存]
+ok 25 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 26 close
+ok 27 wait FormOutKaiinJoho2  [タイトル: 会員情報]
+ok 29 set chkZaiseki checked:true
+ok 30 set chkIdo checked:true
+ok 31 set chkTaikai checked:true
+ok 32 set iKaiinFrom index:-1
+ok 33 show-value iKaiinFrom.Text  [値: ]
+ok 34 set iKaiinTo index:-1
+ok 35 show-value iKaiinTo.Text  [値: ]
+ok 36 key F9
+ok 37 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 38 show-value repInfo.MaxPage  [値: 19]
+ok 39 sleep 1000
+ok 40 capture r001-all
+ok 41 click btnSave
+ok 42 filedialog out\r001-all.pdf  [ダイアログ: 名前を付けて保存]
+ok 43 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 44 close
+ok 45 wait FormOutKaiinJoho2  [タイトル: 会員情報]
+ok 47 set chkZaiseki checked:false
+ok 48 set chkIdo checked:false
+ok 49 set chkTaikai checked:true
+ok 50 set iKaiinFrom index:-1
+ok 51 show-value iKaiinFrom.Text  [値: ]
+ok 52 set iKaiinTo index:-1
+ok 53 show-value iKaiinTo.Text  [値: ]
+ok 54 key F9
+ok 55 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 56 show-value repInfo.MaxPage  [値: 5]
+ok 57 click btnSave
+ok 58 filedialog out\r001-tai.pdf  [ダイアログ: 名前を付けて保存]
+ok 59 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 60 close
+ok 61 wait FormOutKaiinJoho2  [タイトル: 会員情報]
+ok 63 set chkZaiseki checked:true
+ok 64 set chkIdo checked:true
+ok 65 set chkTaikai checked:true
+ok 66 set iKaiinFrom index:2
+ok 67 show-value iKaiinFrom.Text  [値: 10003]
+ok 68 set iKaiinTo index:-1
+ok 69 show-value iKaiinTo.Text  [値: ]
+ok 70 key F9
+ok 71 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 72 show-value repInfo.MaxPage  [値: 17]
+ok 73 click btnSave
+ok 74 filedialog out\r001-from.pdf  [ダイアログ: 名前を付けて保存]
+ok 75 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 76 close
+ok 77 wait FormOutKaiinJoho2  [タイトル: 会員情報]
+ok 79 set chkZaiseki checked:true
+ok 80 set chkIdo checked:true
+ok 81 set chkTaikai checked:true
+ok 82 set iKaiinFrom index:-1
+ok 83 show-value iKaiinFrom.Text  [値: ]
+ok 84 set iKaiinTo index:5
+ok 85 show-value iKaiinTo.Text  [値: 10006]
+ok 86 key F9
+ok 87 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 88 show-value repInfo.MaxPage  [値: 6]
+ok 89 click btnSave
+ok 90 filedialog out\r001-to.pdf  [ダイアログ: 名前を付けて保存]
+ok 91 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 92 close
+ok 93 wait FormOutKaiinJoho2  [タイトル: 会員情報]
+ok 95 set chkZaiseki checked:true
+ok 96 set chkIdo checked:true
+ok 97 set chkTaikai checked:true
+ok 98 set iKaiinFrom index:5
+ok 99 show-value iKaiinFrom.Text  [値: 10006]
+ok 100 set iKaiinTo index:2
+ok 101 show-value iKaiinTo.Text  [値: 10003]
+ok 102 key F9
+ok 103 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 104 show-value repInfo.MaxPage  [値: 4]
+ok 105 click btnSave
+ok 106 filedialog out\r001-rev.pdf  [ダイアログ: 名前を付けて保存]
+ok 107 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 108 close
+ok 109 wait FormOutKaiinJoho2  [タイトル: 会員情報]
+ok 111 set chkZaiseki checked:true
+ok 112 set chkIdo checked:true
+ok 113 set chkTaikai checked:true
+ok 114 set iKaiinFrom index:2
+ok 115 show-value iKaiinFrom.Text  [値: 10003]
+ok 116 set iKaiinTo index:5
+ok 117 show-value iKaiinTo.Text  [値: 10006]
+ok 118 key F9
+ok 119 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 120 show-value repInfo.MaxPage  [値: 4]
+ok 121 click btnSave
+ok 122 filedialog out\r001-fwd.pdf  [ダイアログ: 名前を付けて保存]
+ok 123 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 124 close
+ok 125 wait FormOutKaiinJoho2  [タイトル: 会員情報]
+ok 127 set chkZaiseki checked:true
+ok 128 set chkIdo checked:true
+ok 129 set chkTaikai checked:true
+ok 130 set iKaiinFrom index:3
+ok 131 show-value iKaiinFrom.Text  [値: 10004]
+ok 132 set iKaiinTo index:3
+ok 133 show-value iKaiinTo.Text  [値: 10004]
+ok 134 key F9
+ok 135 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 136 show-value repInfo.MaxPage  [値: 1]
+ok 137 click btnSave
+ok 138 filedialog out\r001-one.pdf  [ダイアログ: 名前を付けて保存]
+ok 139 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 140 close
+ok 141 wait FormOutKaiinJoho2  [タイトル: 会員情報]
+ok 143 set chkZaiseki checked:true
+ok 144 set chkIdo checked:true
+ok 145 set chkTaikai checked:false
+ok 146 set iKaiinFrom index:-1
+ok 147 show-value iKaiinFrom.Text  [値: ]
+ok 148 set iKaiinTo index:-1
+ok 149 show-value iKaiinTo.Text  [値: ]
+ok 150 key F9
+ok 151 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 152 show-value repInfo.MaxPage  [値: 14]
+ok 153 click btnSave
+ok 154 filedialog out\r001-again.pdf  [ダイアログ: 名前を付けて保存]
+ok 155 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 156 close
+ok 157 wait FormOutKaiinJoho2  [タイトル: 会員情報]
+ok 159 set chkZaiseki checked:false
+ok 160 set chkIdo checked:false
+ok 161 set chkTaikai checked:false
+ok 162 set iKaiinFrom index:-1
+ok 163 show-value iKaiinFrom.Text  [値: ]
+ok 164 set iKaiinTo index:-1
+ok 165 show-value iKaiinTo.Text  [値: ]
+ok 166 key F9
+ok 167 msgbox OK 条件に合う  [メッセージ: [] 条件に合う会員がいません。]
+ok 169 wait FormOutKaiinJoho2  [タイトル: 会員情報]
+ok 170 res  [USER 197, GDI 220, ハンドル 1531, Private 154544 KB, 最大 Working 270352 KB, 管理 18860 KB]
+ok 171 key F12
+ok 172 wait FormMain2  [タイトル: 会員管理システム]
+ok 173 click btnRepKaiinList
+ok 174 wait FormOutKaiinList2  [タイトル: 会員一覧表]
+ok 175 set rdoBank checked:true
+ok 177 set chkZaiseki checked:true
+ok 178 set chkIdo checked:true
+ok 179 set chkTaikai checked:false
+ok 180 set iKaiinFrom index:-1
+ok 181 show-value iKaiinFrom.Text  [値: ]
+ok 182 set iKaiinTo index:-1
+ok 183 show-value iKaiinTo.Text  [値: ]
+ok 184 key F9
+ok 185 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 186 show-value repInfo.MaxPage  [値: 1]
+ok 187 sleep 1000
+ok 188 capture r002-def
+ok 189 click btnSave
+ok 190 filedialog out\r002-def.pdf  [ダイアログ: 名前を付けて保存]
+ok 191 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 192 close
+ok 193 wait FormOutKaiinList2  [タイトル: 会員一覧表]
+ok 195 set chkZaiseki checked:true
+ok 196 set chkIdo checked:true
+ok 197 set chkTaikai checked:true
+ok 198 set iKaiinFrom index:-1
+ok 199 show-value iKaiinFrom.Text  [値: ]
+ok 200 set iKaiinTo index:-1
+ok 201 show-value iKaiinTo.Text  [値: ]
+ok 202 key F9
+ok 203 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 204 show-value repInfo.MaxPage  [値: 2]
+ok 205 sleep 1000
+ok 206 capture r002-all
+ok 207 click btnSave
+ok 208 filedialog out\r002-all.pdf  [ダイアログ: 名前を付けて保存]
+ok 209 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 210 close
+ok 211 wait FormOutKaiinList2  [タイトル: 会員一覧表]
+ok 213 set chkZaiseki checked:false
+ok 214 set chkIdo checked:false
+ok 215 set chkTaikai checked:true
+ok 216 set iKaiinFrom index:-1
+ok 217 show-value iKaiinFrom.Text  [値: ]
+ok 218 set iKaiinTo index:-1
+ok 219 show-value iKaiinTo.Text  [値: ]
+ok 220 key F9
+ok 221 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 222 show-value repInfo.MaxPage  [値: 1]
+ok 223 click btnSave
+ok 224 filedialog out\r002-tai.pdf  [ダイアログ: 名前を付けて保存]
+ok 225 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 226 close
+ok 227 wait FormOutKaiinList2  [タイトル: 会員一覧表]
+ok 229 set chkZaiseki checked:true
+ok 230 set chkIdo checked:true
+ok 231 set chkTaikai checked:true
+ok 232 set iKaiinFrom index:2
+ok 233 show-value iKaiinFrom.Text  [値: 10003]
+ok 234 set iKaiinTo index:-1
+ok 235 show-value iKaiinTo.Text  [値: ]
+ok 236 key F9
+ok 237 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 238 show-value repInfo.MaxPage  [値: 2]
+ok 239 click btnSave
+ok 240 filedialog out\r002-from.pdf  [ダイアログ: 名前を付けて保存]
+ok 241 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 242 close
+ok 243 wait FormOutKaiinList2  [タイトル: 会員一覧表]
+ok 245 set chkZaiseki checked:true
+ok 246 set chkIdo checked:true
+ok 247 set chkTaikai checked:true
+ok 248 set iKaiinFrom index:-1
+ok 249 show-value iKaiinFrom.Text  [値: ]
+ok 250 set iKaiinTo index:5
+ok 251 show-value iKaiinTo.Text  [値: 10006]
+ok 252 key F9
+ok 253 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 254 show-value repInfo.MaxPage  [値: 1]
+ok 255 click btnSave
+ok 256 filedialog out\r002-to.pdf  [ダイアログ: 名前を付けて保存]
+ok 257 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 258 close
+ok 259 wait FormOutKaiinList2  [タイトル: 会員一覧表]
+ok 261 set chkZaiseki checked:true
+ok 262 set chkIdo checked:true
+ok 263 set chkTaikai checked:true
+ok 264 set iKaiinFrom index:5
+ok 265 show-value iKaiinFrom.Text  [値: 10006]
+ok 266 set iKaiinTo index:2
+ok 267 show-value iKaiinTo.Text  [値: 10003]
+ok 268 key F9
+ok 269 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 270 show-value repInfo.MaxPage  [値: 1]
+ok 271 click btnSave
+ok 272 filedialog out\r002-rev.pdf  [ダイアログ: 名前を付けて保存]
+ok 273 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 274 close
+ok 275 wait FormOutKaiinList2  [タイトル: 会員一覧表]
+ok 277 set chkZaiseki checked:true
+ok 278 set chkIdo checked:true
+ok 279 set chkTaikai checked:true
+ok 280 set iKaiinFrom index:2
+ok 281 show-value iKaiinFrom.Text  [値: 10003]
+ok 282 set iKaiinTo index:5
+ok 283 show-value iKaiinTo.Text  [値: 10006]
+ok 284 key F9
+ok 285 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 286 show-value repInfo.MaxPage  [値: 1]
+ok 287 click btnSave
+ok 288 filedialog out\r002-fwd.pdf  [ダイアログ: 名前を付けて保存]
+ok 289 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 290 close
+ok 291 wait FormOutKaiinList2  [タイトル: 会員一覧表]
+ok 293 set chkZaiseki checked:true
+ok 294 set chkIdo checked:true
+ok 295 set chkTaikai checked:true
+ok 296 set iKaiinFrom index:3
+ok 297 show-value iKaiinFrom.Text  [値: 10004]
+ok 298 set iKaiinTo index:3
+ok 299 show-value iKaiinTo.Text  [値: 10004]
+ok 300 key F9
+ok 301 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 302 show-value repInfo.MaxPage  [値: 1]
+ok 303 click btnSave
+ok 304 filedialog out\r002-one.pdf  [ダイアログ: 名前を付けて保存]
+ok 305 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 306 close
+ok 307 wait FormOutKaiinList2  [タイトル: 会員一覧表]
+ok 309 set chkZaiseki checked:true
+ok 310 set chkIdo checked:true
+ok 311 set chkTaikai checked:false
+ok 312 set iKaiinFrom index:-1
+ok 313 show-value iKaiinFrom.Text  [値: ]
+ok 314 set iKaiinTo index:-1
+ok 315 show-value iKaiinTo.Text  [値: ]
+ok 316 key F9
+ok 317 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 318 show-value repInfo.MaxPage  [値: 1]
+ok 319 click btnSave
+ok 320 filedialog out\r002-again.pdf  [ダイアログ: 名前を付けて保存]
+ok 321 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 322 close
+ok 323 wait FormOutKaiinList2  [タイトル: 会員一覧表]
+ok 325 set chkZaiseki checked:false
+ok 326 set chkIdo checked:false
+ok 327 set chkTaikai checked:false
+ok 328 set iKaiinFrom index:-1
+ok 329 show-value iKaiinFrom.Text  [値: ]
+ok 330 set iKaiinTo index:-1
+ok 331 show-value iKaiinTo.Text  [値: ]
+ok 332 key F9
+ok 333 msgbox OK 条件に合う  [メッセージ: [] 条件に合う会員がいません。]
+ok 335 wait FormOutKaiinList2  [タイトル: 会員一覧表]
+ok 336 set rdoIkai checked:true
+ok 338 set chkZaiseki checked:true
+ok 339 set chkIdo checked:true
+ok 340 set chkTaikai checked:false
+ok 341 set iKaiinFrom index:-1
+ok 342 show-value iKaiinFrom.Text  [値: ]
+ok 343 set iKaiinTo index:-1
+ok 344 show-value iKaiinTo.Text  [値: ]
+ok 345 key F9
+ok 346 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 347 show-value repInfo.MaxPage  [値: 2]
+ok 348 sleep 1000
+ok 349 capture r003-def
+ok 350 click btnSave
+ok 351 filedialog out\r003-def.pdf  [ダイアログ: 名前を付けて保存]
+ok 352 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 353 close
+ok 354 wait FormOutKaiinList2  [タイトル: 会員一覧表]
+ok 356 set chkZaiseki checked:true
+ok 357 set chkIdo checked:true
+ok 358 set chkTaikai checked:true
+ok 359 set iKaiinFrom index:-1
+ok 360 show-value iKaiinFrom.Text  [値: ]
+ok 361 set iKaiinTo index:-1
+ok 362 show-value iKaiinTo.Text  [値: ]
+ok 363 key F9
+ok 364 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 365 show-value repInfo.MaxPage  [値: 2]
+ok 366 sleep 1000
+ok 367 capture r003-all
+ok 368 click btnSave
+ok 369 filedialog out\r003-all.pdf  [ダイアログ: 名前を付けて保存]
+ok 370 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 371 close
+ok 372 wait FormOutKaiinList2  [タイトル: 会員一覧表]
+ok 374 set chkZaiseki checked:false
+ok 375 set chkIdo checked:false
+ok 376 set chkTaikai checked:true
+ok 377 set iKaiinFrom index:-1
+ok 378 show-value iKaiinFrom.Text  [値: ]
+ok 379 set iKaiinTo index:-1
+ok 380 show-value iKaiinTo.Text  [値: ]
+ok 381 key F9
+ok 382 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 383 show-value repInfo.MaxPage  [値: 1]
+ok 384 click btnSave
+ok 385 filedialog out\r003-tai.pdf  [ダイアログ: 名前を付けて保存]
+ok 386 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 387 close
+ok 388 wait FormOutKaiinList2  [タイトル: 会員一覧表]
+ok 390 set chkZaiseki checked:true
+ok 391 set chkIdo checked:true
+ok 392 set chkTaikai checked:true
+ok 393 set iKaiinFrom index:2
+ok 394 show-value iKaiinFrom.Text  [値: 10003]
+ok 395 set iKaiinTo index:-1
+ok 396 show-value iKaiinTo.Text  [値: ]
+ok 397 key F9
+ok 398 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 399 show-value repInfo.MaxPage  [値: 2]
+ok 400 click btnSave
+ok 401 filedialog out\r003-from.pdf  [ダイアログ: 名前を付けて保存]
+ok 402 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 403 close
+ok 404 wait FormOutKaiinList2  [タイトル: 会員一覧表]
+ok 406 set chkZaiseki checked:true
+ok 407 set chkIdo checked:true
+ok 408 set chkTaikai checked:true
+ok 409 set iKaiinFrom index:-1
+ok 410 show-value iKaiinFrom.Text  [値: ]
+ok 411 set iKaiinTo index:5
+ok 412 show-value iKaiinTo.Text  [値: 10006]
+ok 413 key F9
+ok 414 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 415 show-value repInfo.MaxPage  [値: 1]
+ok 416 click btnSave
+ok 417 filedialog out\r003-to.pdf  [ダイアログ: 名前を付けて保存]
+ok 418 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 419 close
+ok 420 wait FormOutKaiinList2  [タイトル: 会員一覧表]
+ok 422 set chkZaiseki checked:true
+ok 423 set chkIdo checked:true
+ok 424 set chkTaikai checked:true
+ok 425 set iKaiinFrom index:5
+ok 426 show-value iKaiinFrom.Text  [値: 10006]
+ok 427 set iKaiinTo index:2
+ok 428 show-value iKaiinTo.Text  [値: 10003]
+ok 429 key F9
+ok 430 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 431 show-value repInfo.MaxPage  [値: 1]
+ok 432 click btnSave
+ok 433 filedialog out\r003-rev.pdf  [ダイアログ: 名前を付けて保存]
+ok 434 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 435 close
+ok 436 wait FormOutKaiinList2  [タイトル: 会員一覧表]
+ok 438 set chkZaiseki checked:true
+ok 439 set chkIdo checked:true
+ok 440 set chkTaikai checked:true
+ok 441 set iKaiinFrom index:2
+ok 442 show-value iKaiinFrom.Text  [値: 10003]
+ok 443 set iKaiinTo index:5
+ok 444 show-value iKaiinTo.Text  [値: 10006]
+ok 445 key F9
+ok 446 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 447 show-value repInfo.MaxPage  [値: 1]
+ok 448 click btnSave
+ok 449 filedialog out\r003-fwd.pdf  [ダイアログ: 名前を付けて保存]
+ok 450 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 451 close
+ok 452 wait FormOutKaiinList2  [タイトル: 会員一覧表]
+ok 454 set chkZaiseki checked:true
+ok 455 set chkIdo checked:true
+ok 456 set chkTaikai checked:true
+ok 457 set iKaiinFrom index:3
+ok 458 show-value iKaiinFrom.Text  [値: 10004]
+ok 459 set iKaiinTo index:3
+ok 460 show-value iKaiinTo.Text  [値: 10004]
+ok 461 key F9
+ok 462 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 463 show-value repInfo.MaxPage  [値: 1]
+ok 464 click btnSave
+ok 465 filedialog out\r003-one.pdf  [ダイアログ: 名前を付けて保存]
+ok 466 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 467 close
+ok 468 wait FormOutKaiinList2  [タイトル: 会員一覧表]
+ok 470 set chkZaiseki checked:true
+ok 471 set chkIdo checked:true
+ok 472 set chkTaikai checked:false
+ok 473 set iKaiinFrom index:-1
+ok 474 show-value iKaiinFrom.Text  [値: ]
+ok 475 set iKaiinTo index:-1
+ok 476 show-value iKaiinTo.Text  [値: ]
+ok 477 key F9
+ok 478 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 479 show-value repInfo.MaxPage  [値: 2]
+ok 480 click btnSave
+ok 481 filedialog out\r003-again.pdf  [ダイアログ: 名前を付けて保存]
+ok 482 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 483 close
+ok 484 wait FormOutKaiinList2  [タイトル: 会員一覧表]
+ok 486 set chkZaiseki checked:false
+ok 487 set chkIdo checked:false
+ok 488 set chkTaikai checked:false
+ok 489 set iKaiinFrom index:-1
+ok 490 show-value iKaiinFrom.Text  [値: ]
+ok 491 set iKaiinTo index:-1
+ok 492 show-value iKaiinTo.Text  [値: ]
+ok 493 key F9
+ok 494 msgbox OK 条件に合う  [メッセージ: [] 条件に合う会員がいません。]
+ok 496 wait FormOutKaiinList2  [タイトル: 会員一覧表]
+ok 497 res  [USER 202, GDI 224, ハンドル 1909, Private 188396 KB, 最大 Working 334928 KB, 管理 21003 KB]
+ok 498 key F12
+ok 499 wait FormMain2  [タイトル: 会員管理システム]
+ok 500 click btnRepIryoKikanJoho
+ok 501 wait FormOutIryoKikan2  [タイトル: 医療機関情報]
+ok 503 set iIryo index:0
+ok 504 show-value iIryo.Text  [値: 20001]
+ok 505 key F9
+ok 506 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 507 show-value repInfo.MaxPage  [値: 1]
+ok 508 sleep 1000
+ok 509 capture r004-0
+ok 510 click btnSave
+ok 511 filedialog out\r004-0.pdf  [ダイアログ: 名前を付けて保存]
+ok 512 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 513 close
+ok 514 wait FormOutIryoKikan2  [タイトル: 医療機関情報]
+ok 516 set iIryo index:1
+ok 517 show-value iIryo.Text  [値: 20002]
+ok 518 key F9
+ok 519 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 520 show-value repInfo.MaxPage  [値: 1]
+ok 521 sleep 1000
+ok 522 capture r004-1
+ok 523 click btnSave
+ok 524 filedialog out\r004-1.pdf  [ダイアログ: 名前を付けて保存]
+ok 525 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 526 close
+ok 527 wait FormOutIryoKikan2  [タイトル: 医療機関情報]
+ok 529 set iIryo index:2
+ok 530 show-value iIryo.Text  [値: 20003]
+ok 531 key F9
+ok 532 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 533 show-value repInfo.MaxPage  [値: 1]
+ok 534 click btnSave
+ok 535 filedialog out\r004-2.pdf  [ダイアログ: 名前を付けて保存]
+ok 536 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 537 close
+ok 538 wait FormOutIryoKikan2  [タイトル: 医療機関情報]
+ok 540 set iIryo index:3
+ok 541 show-value iIryo.Text  [値: 20004]
+ok 542 key F9
+ok 543 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 544 show-value repInfo.MaxPage  [値: 1]
+ok 545 click btnSave
+ok 546 filedialog out\r004-3.pdf  [ダイアログ: 名前を付けて保存]
+ok 547 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 548 close
+ok 549 wait FormOutIryoKikan2  [タイトル: 医療機関情報]
+ok 551 set iIryo index:4
+ok 552 show-value iIryo.Text  [値: 20005]
+ok 553 key F9
+ok 554 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 555 show-value repInfo.MaxPage  [値: 1]
+ok 556 click btnSave
+ok 557 filedialog out\r004-4.pdf  [ダイアログ: 名前を付けて保存]
+ok 558 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 559 close
+ok 560 wait FormOutIryoKikan2  [タイトル: 医療機関情報]
+ok 562 set iIryo index:5
+ok 563 show-value iIryo.Text  [値: 20006]
+ok 564 key F9
+ok 565 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 566 show-value repInfo.MaxPage  [値: 1]
+ok 567 click btnSave
+ok 568 filedialog out\r004-5.pdf  [ダイアログ: 名前を付けて保存]
+ok 569 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 570 close
+ok 571 wait FormOutIryoKikan2  [タイトル: 医療機関情報]
+ok 573 set iIryo index:-1
+ok 574 key F9
+ok 575 expect-tooltip 空欄  [表示: [入力必須項目] 空欄にする事はできません。]
+ok 576 sleep 500
+ok 577 msgbox-none
+ok 578 res  [USER 197, GDI 221, ハンドル 2037, Private 186160 KB, 最大 Working 334928 KB, 管理 21051 KB]
+ok 579 key F12
+ok 580 wait FormMain2  [タイトル: 会員管理システム]
+ok 581 click btnRepIryoKikanList
+ok 582 wait FormOutIryoKikan2  [タイトル: 医療機関一覧表]
+ok 584 set chkTaikaiNozoku checked:true
+ok 585 set iIryoFrom index:-1
+ok 586 show-value iIryoFrom.Text  [値: ]
+ok 587 set iIryoTo index:-1
+ok 588 show-value iIryoTo.Text  [値: ]
+ok 589 set iKumiCode index:-1
+ok 590 show-value iKumiCode.Text  [値: ]
+ok 591 key F9
+ok 592 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 593 show-value repInfo.MaxPage  [値: 1]
+ok 594 sleep 1000
+ok 595 capture r005-def
+ok 596 click btnSave
+ok 597 filedialog out\r005-def.pdf  [ダイアログ: 名前を付けて保存]
+ok 598 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 599 close
+ok 600 wait FormOutIryoKikan2  [タイトル: 医療機関一覧表]
+ok 602 set chkTaikaiNozoku checked:false
+ok 603 set iIryoFrom index:-1
+ok 604 show-value iIryoFrom.Text  [値: ]
+ok 605 set iIryoTo index:-1
+ok 606 show-value iIryoTo.Text  [値: ]
+ok 607 set iKumiCode index:-1
+ok 608 show-value iKumiCode.Text  [値: ]
+ok 609 key F9
+ok 610 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 611 show-value repInfo.MaxPage  [値: 1]
+ok 612 sleep 1000
+ok 613 capture r005-all
+ok 614 click btnSave
+ok 615 filedialog out\r005-all.pdf  [ダイアログ: 名前を付けて保存]
+ok 616 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 617 close
+ok 618 wait FormOutIryoKikan2  [タイトル: 医療機関一覧表]
+ok 620 set chkTaikaiNozoku checked:false
+ok 621 set iIryoFrom index:2
+ok 622 show-value iIryoFrom.Text  [値: 20003]
+ok 623 set iIryoTo index:-1
+ok 624 show-value iIryoTo.Text  [値: ]
+ok 625 set iKumiCode index:-1
+ok 626 show-value iKumiCode.Text  [値: ]
+ok 627 key F9
+ok 628 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 629 show-value repInfo.MaxPage  [値: 1]
+ok 630 click btnSave
+ok 631 filedialog out\r005-from.pdf  [ダイアログ: 名前を付けて保存]
+ok 632 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 633 close
+ok 634 wait FormOutIryoKikan2  [タイトル: 医療機関一覧表]
+ok 636 set chkTaikaiNozoku checked:false
+ok 637 set iIryoFrom index:-1
+ok 638 show-value iIryoFrom.Text  [値: ]
+ok 639 set iIryoTo index:4
+ok 640 show-value iIryoTo.Text  [値: 20005]
+ok 641 set iKumiCode index:-1
+ok 642 show-value iKumiCode.Text  [値: ]
+ok 643 key F9
+ok 644 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 645 show-value repInfo.MaxPage  [値: 1]
+ok 646 click btnSave
+ok 647 filedialog out\r005-to.pdf  [ダイアログ: 名前を付けて保存]
+ok 648 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 649 close
+ok 650 wait FormOutIryoKikan2  [タイトル: 医療機関一覧表]
+ok 652 set chkTaikaiNozoku checked:false
+ok 653 set iIryoFrom index:4
+ok 654 show-value iIryoFrom.Text  [値: 20005]
+ok 655 set iIryoTo index:2
+ok 656 show-value iIryoTo.Text  [値: 20003]
+ok 657 set iKumiCode index:-1
+ok 658 show-value iKumiCode.Text  [値: ]
+ok 659 key F9
+ok 660 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 661 show-value repInfo.MaxPage  [値: 1]
+ok 662 click btnSave
+ok 663 filedialog out\r005-rev.pdf  [ダイアログ: 名前を付けて保存]
+ok 664 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 665 close
+ok 666 wait FormOutIryoKikan2  [タイトル: 医療機関一覧表]
+ok 668 set chkTaikaiNozoku checked:false
+ok 669 set iIryoFrom index:2
+ok 670 show-value iIryoFrom.Text  [値: 20003]
+ok 671 set iIryoTo index:4
+ok 672 show-value iIryoTo.Text  [値: 20005]
+ok 673 set iKumiCode index:-1
+ok 674 show-value iKumiCode.Text  [値: ]
+ok 675 key F9
+ok 676 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 677 show-value repInfo.MaxPage  [値: 1]
+ok 678 click btnSave
+ok 679 filedialog out\r005-fwd.pdf  [ダイアログ: 名前を付けて保存]
+ok 680 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 681 close
+ok 682 wait FormOutIryoKikan2  [タイトル: 医療機関一覧表]
+ok 684 set chkTaikaiNozoku checked:false
+ok 685 set iIryoFrom index:-1
+ok 686 show-value iIryoFrom.Text  [値: ]
+ok 687 set iIryoTo index:-1
+ok 688 show-value iIryoTo.Text  [値: ]
+ok 689 set iKumiCode index:0
+ok 690 show-value iKumiCode.Text  [値: １グループ]
+ok 691 key F9
+ok 692 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 693 show-value repInfo.MaxPage  [値: 1]
+ok 694 click btnSave
+ok 695 filedialog out\r005-kumi0.pdf  [ダイアログ: 名前を付けて保存]
+ok 696 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 697 close
+ok 698 wait FormOutIryoKikan2  [タイトル: 医療機関一覧表]
+ok 700 set chkTaikaiNozoku checked:false
+ok 701 set iIryoFrom index:-1
+ok 702 show-value iIryoFrom.Text  [値: ]
+ok 703 set iIryoTo index:-1
+ok 704 show-value iIryoTo.Text  [値: ]
+ok 705 set iKumiCode index:10
+ok 706 show-value iKumiCode.Text  [値: 市民病院]
+ok 707 key F9
+ok 708 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 709 show-value repInfo.MaxPage  [値: 1]
+ok 710 click btnSave
+ok 711 filedialog out\r005-kumi10.pdf  [ダイアログ: 名前を付けて保存]
+ok 712 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 713 close
+ok 714 wait FormOutIryoKikan2  [タイトル: 医療機関一覧表]
+ok 716 set chkTaikaiNozoku checked:true
+ok 717 set iIryoFrom index:-1
+ok 718 show-value iIryoFrom.Text  [値: ]
+ok 719 set iIryoTo index:-1
+ok 720 show-value iIryoTo.Text  [値: ]
+ok 721 set iKumiCode index:1
+ok 722 show-value iKumiCode.Text  [値: ２グループ]
+ok 723 key F9
+ok 724 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 725 show-value repInfo.MaxPage  [値: 1]
+ok 726 click btnSave
+ok 727 filedialog out\r005-kumi1tai.pdf  [ダイアログ: 名前を付けて保存]
+ok 728 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 729 close
+ok 730 wait FormOutIryoKikan2  [タイトル: 医療機関一覧表]
+ok 732 set chkTaikaiNozoku checked:true
+ok 733 set iIryoFrom index:-1
+ok 734 show-value iIryoFrom.Text  [値: ]
+ok 735 set iIryoTo index:-1
+ok 736 show-value iIryoTo.Text  [値: ]
+ok 737 set iKumiCode index:-1
+ok 738 show-value iKumiCode.Text  [値: ]
+ok 739 key F9
+ok 740 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 741 show-value repInfo.MaxPage  [値: 1]
+ok 742 click btnSave
+ok 743 filedialog out\r005-again.pdf  [ダイアログ: 名前を付けて保存]
+ok 744 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 745 close
+ok 746 wait FormOutIryoKikan2  [タイトル: 医療機関一覧表]
+ok 747 res  [USER 196, GDI 225, ハンドル 2251, Private 205732 KB, 最大 Working 334928 KB, 管理 21050 KB]
+ok 748 key F12
+ok 749 wait FormMain2  [タイトル: 会員管理システム]
+ok 750 res  [USER 173, GDI 210, ハンドル 2251, Private 204464 KB, 最大 Working 334928 KB, 管理 20698 KB]
+ALL PASSED

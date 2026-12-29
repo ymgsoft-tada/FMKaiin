@@ -1,0 +1,50 @@
+ok 6 login 1 mihon
+ok 7 wait FormMain2  [タイトル: 会員管理システム]
+ok 8 click navMaster
+ok 9 click btnMasterBasic
+ok 10 wait FormMasterBasic2  [タイトル: 基本情報]
+ok 11 key F5
+ok 12 wait FormMasterBasic2_Bank  [タイトル: 銀行情報]
+ok 13 key F2
+ok 14 wait FormMasterBasic2_Bank_DlgEntry  [タイトル: 銀行情報：追加]
+ok 15 key F11
+ok 16 expect-tooltip [入力必須項目] 空欄にする事はできません。  [表示: [入力必須項目] 空欄にする事はできません。]
+ok 17 expect-focus iBankCode
+ok 18 type iBankCode 138  [→ 「138」（3 字）]
+ok 19 vkey Tab  [フォーカス: iShitenCode]
+ok 20 key F11
+ok 21 expect-tooltip [入力必須項目] 空欄にする事はできません。  [表示: [入力必須項目] 空欄にする事はできません。]
+ok 22 expect-focus iShitenCode
+ok 24 type iShitenCode 999  [→ 「999」（3 字）]
+ok 25 vkey Tab  [フォーカス: iKozaType]
+ok 26 key F11
+ok 27 show-tooltip  [[入力必須項目] 空欄にする事はできません。]
+ok 28 show-focus  [フォーカス: iKozaType]
+ok 29 type iShitenCode 611  [→ 「611」（3 字）]
+ok 30 vkey Tab  [フォーカス: iKozaType]
+ok 31 key F11
+ok 32 expect-tooltip [入力必須項目] 空欄にする事はできません。  [表示: [入力必須項目] 空欄にする事はできません。]
+ok 33 expect-focus iKozaNo
+ok 34 type iKozaNo 1  [→ 「1」（1 字）]
+ok 35 vkey Tab  [フォーカス: iCodeCompany]
+ok 36 key F11
+ok 37 expect-tooltip [入力必須項目] 空欄にする事はできません。  [表示: [入力必須項目] 空欄にする事はできません。]
+ok 38 expect-focus iCodeCompany
+ok 39 key F12
+ok 40 msgbox No 入力内容をキャンセルします  [メッセージ: [確認] 入力内容をキャンセルします。編集した内容は破棄されますがよろしいですか？]
+ok 41 wait FormMasterBasic2_Bank_DlgEntry  [タイトル: 銀行情報：追加]
+ok 42 expect-text iKozaNo 1
+ok 43 key F12
+ok 44 msgbox Yes 入力内容をキャンセルします  [メッセージ: [確認] 入力内容をキャンセルします。編集した内容は破棄されますがよろしいですか？]
+ok 45 wait FormMasterBasic2_Bank  [タイトル: 銀行情報]
+ok 46 expect-sql 2 SELECT COUNT(*) FROM t_bank
+ok 47 key F3
+ok 48 wait FormMasterBasic2_Bank_DlgEntry  [タイトル: 銀行情報：訂正]
+ok 49 key F12
+ok 50 show-top  [FormMasterBasic2_Bank 銀行情報]
+ok 51 wait FormMasterBasic2_Bank  [タイトル: 銀行情報]
+ok 52 key F12
+ok 53 wait FormMasterBasic2  [タイトル: 基本情報]
+ok 54 key F12
+ok 55 wait FormMain2  [タイトル: 会員管理システム]
+ALL PASSED

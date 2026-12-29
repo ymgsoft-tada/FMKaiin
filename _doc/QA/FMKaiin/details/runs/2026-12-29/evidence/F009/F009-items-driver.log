@@ -1,0 +1,148 @@
+ok 5 sql UPDATE t_kaiin SET Kaiin_IsekiTorokuNo = NULL WHERE ID_Kaiin = 19  [行数: 1]
+ok 6 login 1 mihon
+ok 7 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 8 click navKaiin
+ok 9 click btnMamisImport
+ok 10 wait FormMamisImport2  [タイトル: MAMISデータ取込]
+ok 11 key F8
+ok 12 wait FormMamisImport2_DlgItems  [タイトル: MAMISデータ取込：取込設定]
+ok 13 show-focus  [フォーカス: secBody]
+ok 14 capture items0
+ok 16 chk check-text 医籍登録番号（常に取込） false  [DIFF チェックボックスが無効: 医籍登録番号（常に取込）]
+ok 18 check-text メールアドレス false
+ok 19 key F12
+ok 20 sleep 2000
+ok 21 show-top  [FormMamisImport2 MAMISデータ取込]
+ok 22 wait FormMamisImport2  [タイトル: MAMISデータ取込]
+ok 23 expect-text lblSetting 23項目すべてを取り込みます
+ok 24 expect-sql 1 SELECT COUNT(*) FROM t_basic WHERE BAS_MamisOffItems IS NULL
+ok 26 key F8
+ok 27 wait FormMamisImport2_DlgItems  [タイトル: MAMISデータ取込：取込設定]
+ok 28 check-text メールアドレス false
+ok 29 check-text 退会（年月日・事由・異動先医師会） false
+ok 30 check-text 郵便番号・住所 false
+ok 31 check-text 氏名・フリガナ false
+ok 32 key F11
+ok 33 wait FormMamisImport2  [タイトル: MAMISデータ取込]
+ok 34 show-text lblSetting  [「23項目中 19項目を取り込みます」（17 字）]
+ok 35 show-text lblSettingOff  [「（取り込まない：氏名・フリガナ、郵便番号・住所、メールアドレス ほか1項目）」（38 字）]
+ok 36 show-sql SELECT BAS_MamisOffItems FROM t_basic  [値: Name,Addr,Mail,Taikai]
+ok 37 capture items1
+ok 38 set iFile D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-main.csv
+ok 39 key F11
+ok 40 wait-long FormMamisImport2_DlgConfirm 60  [タイトル: MAMISデータ取込：取込確認]
+ok 41 show-text lblSetting  [「取込項目：23項目中 19項目を取り込みます（取り込まない：氏名・フリガナ、郵便番号・住所、メールアドレス ほか1項目）」（60 字）]
+ok 42 show-text lblSummary  [「CSVの会員数：16名　／　取込できる：12名　／　変更なし：1名　／　取込できない：3名」（45 字）]
+    F_No	F_Status	F_StatusType	F_Code	F_Name	F_Iseki	F_Shinsei	F_UpdateDate	F_Count	F_Content
+    1	取込可	1	010001	見本　太郎	300001	異動	2026/12/01 09:00	3	電話番号、出身校、申請年月日
+    2	取込可	1	010002	見本　花子	0300002	異動	2026/12/01 10:00	1	申請年月日
+    3	取込可	1	010002	見本　花子	300002	異動	2026/12/01 09:00	1	申請年月日
+    4	取込可	1	010003	藤沢　一郎	300003	異動	2026/12/02 09:00	1	申請年月日
+    5	取込可	1	010004	湘南　美咲	300004	異動	2026/12/01 09:00	2	携帯電話番号、申請年月日
+    6	会員なし	4		　					医籍登録番号、または氏名・性別・生年月日が一致する会員が登録されていません
+    7	変更なし	3	010005	江島　健	300005	異動		0
+    8	取込可	1	010006	片瀬　陽子	300006	異動	2026/12/01 09:00	1	申請年月日
+    9	会員なし	4		架空　無人	399999	異動	2026/12/01 09:00		医籍登録番号、または氏名・性別・生年月日が一致する会員が登録されていません
+    10	対象外（退会）	6		辻堂　修	300008	異動	2026/12/01 09:00		退会した会員（会員コード 010008）のため取り込みません。再入会の場合は、会員データで再入会を登録してから取り込んでください
+    11	取込可	1	010010	善行　清	300009	異動	2026/12/01 09:00	1	申請年月日
+    12	取込可	1	010007	鵠沼　誠	300007	退会	2026/12/01 09:00	1	申請年月日
+    13	取込可	1	010011	長後　若葉	310011	異動	2026/12/01 09:00	2	卒業年月、申請年月日
+    14	取込可	1	010012	六会　隠居	310012	異動	2026/12/01 09:00	1	氏名が違います（登録 六会　隠居 ／ MAMIS 六会　隠居ながいなまえながいなまえながいなまえ）。取込設定で「氏名・フリガナ」を外しているため、氏名は変えません
+    15	取込可	1	010013	石川　移	310013	異動	2026/12/01 09:00	1	申請年月日
+    16	取込可（氏名等で照合）	2	010019	大庭　他	123456789	異動	2026/12/01 09:00	2	医籍登録番号、申請年月日
+    （16 行）
+ok 43 show-table dvHead
+ok 44 key F11
+ok 45 msgbox Yes  [メッセージ: [確認] 12名の会員情報をMAMISのデータで更新します。よろしいですか？]
+ok 46 wait-long FormMamisImport2_DlgLog 120  [タイトル: MAMISデータ取込：取込結果]
+    F_No	F_Code	F_Name	F_Item	F_Type	F_Before	F_After
+    1	010001	見本　太郎	電話番号	置換	0466-00-0101	０４６６－００－０９０１
+    2	010001	見本　太郎	出身校	置換	見本医科大学	𠮷野医科大学
+    3	010001	見本　太郎	申請年月日	追加		2026/11/20
+    4	010002	見本　花子	申請年月日	追加		2026/11/20
+    5	010002	見本　花子	申請年月日	追加		2026/11/20
+    6	010003	藤沢　一郎	申請年月日	追加		2026/11/20
+    7	010004	湘南　美咲	携帯電話番号	追加		090-1111-2222
+    8	010004	湘南　美咲	申請年月日	追加		2026/11/20
+    9	010006	片瀬　陽子	申請年月日	追加		2026/11/20
+    10	010010	善行　清	申請年月日	追加		2026/11/20
+    11	010007	鵠沼　誠	申請年月日	追加		2026/11/20
+    12	010011	長後　若葉	卒業年月	追加		2025/03
+    13	010011	長後　若葉	申請年月日	置換	2026/03/20	2026/11/20
+    14	010012	六会　隠居	申請年月日	追加		2026/11/20
+    15	010013	石川　移	申請年月日	追加		2026/11/20
+    16	010019	大庭　他	医籍登録番号	追加		123456789
+    17	010019	大庭　他	申請年月日	追加		2026/11/20
+    （17 行）
+ok 47 show-table dvDetail
+ok 48 key F12
+ok 49 wait FormMamisImport2  [タイトル: MAMISデータ取込]
+ok 50 expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_Mail1 LIKE 'g12.%'
+ok 51 expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_TypeZaiseki = 3 AND ID_Kaiin = 7
+ok 52 expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 1 AND Kaiin_Addr1 = '藤沢市見本町1-1-1'
+ok 53 expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 12 AND Kaiin_Name = '六会　隠居'
+ok 54 expect-sql 0 SELECT COUNT(*) FROM t_mamis_log_detail WHERE ID_MamisLog = 3 AND MLD_ItemName IN ('メールアドレス','住所','氏名','在籍区分','退会年月日')
+ok 56 key F8
+ok 57 wait FormMamisImport2_DlgItems  [タイトル: MAMISデータ取込：取込設定]
+ok 58 key F2
+ok 59 key F11
+ok 60 wait FormMamisImport2  [タイトル: MAMISデータ取込]
+ok 61 expect-text lblSetting 23項目すべてを取り込みます
+ok 62 expect-sql 1 SELECT COUNT(*) FROM t_basic WHERE BAS_MamisOffItems IS NULL
+ok 64 key F8
+ok 65 wait FormMamisImport2_DlgItems  [タイトル: MAMISデータ取込：取込設定]
+ok 66 check-text 氏名・フリガナ false
+ok 67 check-text 旧氏名・フリガナ false
+ok 68 check-text 性別 false
+ok 69 check-text 郵便番号・住所 false
+ok 70 check-text 電話番号 false
+ok 71 check-text 携帯電話番号 false
+ok 72 check-text FAX false
+ok 73 check-text メールアドレス false
+ok 74 check-text 医籍登録年月日 false
+ok 75 check-text 出身校・卒業年月 false
+ok 76 check-text 出身校（大学院）・修了年月 false
+ok 77 check-text 学位取得年月 false
+ok 78 check-text 入会年月日 false
+ok 79 check-text 申請年月日 false
+ok 80 check-text 診療科目（主） false
+ok 81 check-text 診療科目（担当） false
+ok 82 check-text 医療機関 false
+ok 83 check-text 施設・業務 false
+ok 84 check-text 指定医 false
+ok 85 check-text 所属学会 false
+ok 86 check-text 退会（年月日・事由・異動先医師会） false
+ok 87 capture items-alloff
+ok 88 key F11
+ok 89 wait FormMamisImport2  [タイトル: MAMISデータ取込]
+ok 90 show-text lblSetting  [「23項目中 2項目を取り込みます」（16 字）]
+ok 91 show-text lblSettingOff  [「（取り込まない：氏名・フリガナ、旧氏名・フリガナ、性別 ほか18項目）」（35 字）]
+ok 92 show-sql SELECT BAS_MamisOffItems FROM t_basic  [値: Name,NameOld,Sex,Addr,Tel,Mobile,Fax,Mail,IsekiDate,School,GradSchool,Gakui,Nyukai,Shinsei,ShinryoMain,Shinryo,Kikan,Gyomu,Shiteii,Gakkai,Taikai]
+ok 93 key F11
+ok 94 wait-long FormMamisImport2_DlgConfirm 60  [タイトル: MAMISデータ取込：取込確認]
+ok 95 show-text lblSummary  [「CSVの会員数：16名　／　取込できる：0名　／　変更なし：13名　／　取込できない：3名」（45 字）]
+    F_No	F_Status	F_StatusType	F_Code	F_Name	F_Iseki	F_Shinsei	F_UpdateDate	F_Count	F_Content
+    1	変更なし	3	010001	見本　太郎	300001	異動	2026/12/01 09:00	0
+    2	変更なし	3	010002	見本　花子	0300002	異動	2026/12/01 10:00	0
+    3	変更なし	3	010002	見本　花子	300002	異動	2026/12/01 09:00	0
+    4	変更なし	3	010003	藤沢　一郎	300003	異動	2026/12/02 09:00	0
+    5	変更なし	3	010004	湘南　美咲	300004	異動	2026/12/01 09:00	0
+    6	会員なし	4		　					医籍登録番号、または氏名・性別・生年月日が一致する会員が登録されていません
+    7	変更なし	3	010005	江島　健	300005	異動		0
+    8	変更なし	3	010006	片瀬　陽子	300006	異動	2026/12/01 09:00	0
+    9	会員なし	4		架空　無人	399999	異動	2026/12/01 09:00		医籍登録番号、または氏名・性別・生年月日が一致する会員が登録されていません
+    10	対象外（退会）	6		辻堂　修	300008	異動	2026/12/01 09:00		退会した会員（会員コード 010008）のため取り込みません。再入会の場合は、会員データで再入会を登録してから取り込んでください
+    11	変更なし	3	010010	善行　清	300009	異動	2026/12/01 09:00	0
+    12	変更なし	3	010007	鵠沼　誠	300007	退会	2026/12/01 09:00	0
+    13	変更なし	3	010011	長後　若葉	310011	異動	2026/12/01 09:00	0
+    14	変更なし	3	010012	六会　隠居	310012	異動	2026/12/01 09:00	0	氏名が違います（登録 六会　隠居 ／ MAMIS 六会　隠居ながいなまえながいなまえながいなまえ）。取込設定で「氏名・フリガナ」を外しているため、氏名は変えません
+    15	変更なし	3	010013	石川　移	310013	異動	2026/12/01 09:00	0
+    16	変更なし	3	010019	大庭　他	123456789	異動	2026/12/01 09:00	0
+    （16 行）
+ok 96 show-table dvHead
+ok 97 vkey F11  [フォーカス: gridHead]
+ok 98 sleep 1500
+ok 99 msgbox-none
+ok 100 key F12
+ok 101 wait FormMamisImport2  [タイトル: MAMISデータ取込]
+ALL PASSED

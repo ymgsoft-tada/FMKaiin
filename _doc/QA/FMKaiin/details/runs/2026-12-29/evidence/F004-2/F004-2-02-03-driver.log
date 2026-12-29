@@ -1,0 +1,56 @@
+ok 4 sql UPDATE t_kaiin SET Kaiin_Shiteii = 1026, Kaiin_ShiteiiEtc = 'もとのメモ' WHERE CD_Kaiin = 10001  [行数: 1]
+ok 5 sql UPDATE t_kaiin SET Kaiin_Shiteii = 2 WHERE CD_Kaiin = 10003  [行数: 1]
+ok 6 login 1 mihon
+ok 7 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 8 click btnKaiin
+ok 9 wait-long FormKaiin2 60  [タイトル: 会員データ]
+ok 10 select-row grid 0
+ok 11 key F3
+ok 12 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 13 expect-text iCode 10001
+ok 14 key F5
+ok 15 show-value iIryoShiteii1.Checked  [値: true]
+ok 16 show-value iIryoShiteii10.Checked  [値: true]
+ok 17 show-text iIryoShiteiiEtc  [「もとのメモ」（5 字）]
+ok 18 click iIryoShiteii1
+ok 19 click iIryoShiteii2
+ok 20 show-value iIryoShiteii1.Checked  [値: false]
+ok 21 capture G1-shitei-before-f12
+ok 22 key F12
+ok 23 sleep 1000
+ok 24 show-top  [FormKaiin2 会員データ]
+ok 25 wait FormKaiin2  [タイトル: 会員データ]
+ok 26 show-sql SELECT Kaiin_Shiteii FROM t_kaiin WHERE CD_Kaiin = 10001  [値: 1026]
+ok 28 select-row grid 0
+ok 29 key F3
+ok 30 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 31 key F5
+ok 32 click iIryoShiteii1
+ok 33 click iIryoShiteii10
+ok 34 chk expect-value iIryoShiteii1.Checked false  [SAME]
+ok 35 show-text iIryoShiteiiEtc  [「」（0 字）]
+ok 36 key F6
+ok 37 focus iBankCD1  [フォーカス: iBankCD1]
+ok 38 vkey F9  [フォーカス: grid]
+ok 39 wait FormSelectorBankCode2  [タイトル: 銀行コード選択]
+ok 40 key F11
+ok 41 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 42 key F5
+ok 43 chk expect-value iIryoShiteii1.Checked false  [DIFF 期待: false / 実際: true]
+ok 44 chk expect-value iIryoShiteii10.Checked false  [DIFF 期待: false / 実際: true]
+ok 45 show-text iIryoShiteiiEtc  [「もとのメモ」（5 字）]
+ok 46 capture G1-shitei-after-f9
+ok 47 key F11
+ok 48 wait FormKaiin2  [タイトル: 会員データ]
+ok 49 show-sql SELECT Kaiin_Shiteii FROM t_kaiin WHERE CD_Kaiin = 10001  [値: 1026]
+ok 50 show-sql SELECT Kaiin_ShiteiiEtc FROM t_kaiin WHERE CD_Kaiin = 10001  [値: もとのメモ]
+ok 52 select-row grid 2
+ok 53 key F3
+ok 54 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 55 expect-text iCode 10003
+ok 56 key F5
+ok 57 click iIryoShiteii1
+ok 58 key F11
+ok 59 wait FormKaiin2  [タイトル: 会員データ]
+ok 60 show-sql SELECT Kaiin_Shiteii FROM t_kaiin WHERE CD_Kaiin = 10003  [値: 0]
+ALL PASSED

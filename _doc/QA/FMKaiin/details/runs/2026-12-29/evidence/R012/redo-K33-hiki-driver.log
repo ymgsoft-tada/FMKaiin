@@ -1,0 +1,155 @@
+ok 6 login 1 mihon
+ok 7 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 9 click navHikiotoshi
+ok 10 click btnRepHikiIkaiMeisai
+ok 11 wait FormOutHikiotoshiIkaiMeisai2  [タイトル: 所属医会別引落明細表]
+ok 12 set rdoTangetsu checked:true
+ok 13 set iTaishoYM 2026/12/01
+ok 14 set iIkaiFrom index:-1
+ok 15 set iIkaiTo index:-1
+ok 16 key F9
+ok 17 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 18 show-value repInfo.MaxPage  [値: 3]
+ok 19 click btnSave
+ok 20 filedialog out\r012.pdf  [ダイアログ: 名前を付けて保存]
+ok 21 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 22 copy out\r012.pdf out\r012-first.pdf
+ok 23 click btnSave
+ok 24 filedialog-over out\r012.pdf No  [確認: 名前を付けて保存の確認: [Button はい(&Y)][Button いいえ(&N)] → 保存の画面は残った（取り消した）]
+ok 25 wait FormReportPreview2  [タイトル: 印刷プレビュー]
+ok 26 msgbox-none
+ok 27 click btnSave
+ok 28 filedialog-over out\r012.pdf Yes  [確認: 名前を付けて保存の確認: [Button はい(&Y)][Button いいえ(&N)]]
+ok 29 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 30 msgbox-none
+ok 31 copy out\r012.pdf out\r012-yes.pdf
+ok 32 lock-read out\r012.pdf  [つかんだ（Read、ほかに許すのは Read）: D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\RD\L4\redo-K33-hiki\out\r012.pdf]
+ok 33 click btnSave
+ok 34 filedialog-over out\r012.pdf Yes  [確認: 名前を付けて保存の確認: [Button はい(&Y)][Button いいえ(&N)]]
+ok 35 msgbox OK PDF を保存できませんでした  [メッセージ: [印刷プレビュー] PDF を保存できませんでした。保存先のファイルを開いていないか、保存先に書き込めるかを確かめてください。 / D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\RD\L4\redo-K33-hiki\out\r012.pdf]
+ok 36 wait FormReportPreview2  [タイトル: 印刷プレビュー]
+ok 37 unlock  [放した: D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\RD\L4\redo-K33-hiki\out\r012.pdf]
+ok 38 copy out\r012.pdf out\r012-afterlock.pdf
+ok 39 click btnSave
+ok 40 filedialog-over out\r012.pdf Yes  [確認: 名前を付けて保存の確認: [Button はい(&Y)][Button いいえ(&N)]]
+ok 41 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 42 msgbox-none
+ok 43 file-info out\r012.pdf  [231356 バイト、SHA-256 8f862122c6f6]
+ok 44 close
+ok 45 wait FormOutHikiotoshiIkaiMeisai2  [タイトル: 所属医会別引落明細表]
+ok 46 key F12
+ok 47 wait FormMain2  [タイトル: 会員管理システム]
+ok 49 click navHikiotoshi
+ok 50 click btnRepHikiIkaiShukei
+ok 51 wait FormOutHikiotoshiIkaiShukei2  [タイトル: 所属医会別引落集計表]
+ok 52 set rdoTangetsu checked:true
+ok 53 set iTaishoYM 2026/12/01
+ok 54 set iIkaiFrom index:-1
+ok 55 set iIkaiTo index:-1
+ok 56 key F9
+ok 57 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 58 show-value repInfo.MaxPage  [値: 2]
+ok 59 click btnSave
+ok 60 filedialog out\r013.pdf  [ダイアログ: 名前を付けて保存]
+ok 61 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 62 copy out\r013.pdf out\r013-first.pdf
+ok 63 click btnSave
+ok 64 filedialog-over out\r013.pdf No  [確認: 名前を付けて保存の確認: [Button はい(&Y)][Button いいえ(&N)] → 保存の画面は残った（取り消した）]
+ok 65 wait FormReportPreview2  [タイトル: 印刷プレビュー]
+ok 66 msgbox-none
+ok 67 click btnSave
+ok 68 filedialog-over out\r013.pdf Yes  [確認: 名前を付けて保存の確認: [Button はい(&Y)][Button いいえ(&N)]]
+ok 69 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 70 msgbox-none
+ok 71 copy out\r013.pdf out\r013-yes.pdf
+ok 72 lock-read out\r013.pdf  [つかんだ（Read、ほかに許すのは Read）: D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\RD\L4\redo-K33-hiki\out\r013.pdf]
+ok 73 click btnSave
+ok 74 filedialog-over out\r013.pdf Yes  [確認: 名前を付けて保存の確認: [Button はい(&Y)][Button いいえ(&N)]]
+ok 75 msgbox OK PDF を保存できませんでした  [メッセージ: [印刷プレビュー] PDF を保存できませんでした。保存先のファイルを開いていないか、保存先に書き込めるかを確かめてください。 / D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\RD\L4\redo-K33-hiki\out\r013.pdf]
+ok 76 wait FormReportPreview2  [タイトル: 印刷プレビュー]
+ok 77 unlock  [放した: D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\RD\L4\redo-K33-hiki\out\r013.pdf]
+ok 78 copy out\r013.pdf out\r013-afterlock.pdf
+ok 79 click btnSave
+ok 80 filedialog-over out\r013.pdf Yes  [確認: 名前を付けて保存の確認: [Button はい(&Y)][Button いいえ(&N)]]
+ok 81 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 82 msgbox-none
+ok 83 file-info out\r013.pdf  [228993 バイト、SHA-256 ed42674d35bd]
+ok 84 close
+ok 85 wait FormOutHikiotoshiIkaiShukei2  [タイトル: 所属医会別引落集計表]
+ok 86 key F12
+ok 87 wait FormMain2  [タイトル: 会員管理システム]
+ok 89 click navHikiotoshi
+ok 90 click btnRepChosyuMeisaiYear
+ok 91 wait FormOutChosyuMeisaiYear2  [タイトル: 年間会費徴収明細書]
+ok 92 type iTaishoYear 2026  [→ 「2026」（4 字）]
+ok 93 vkey Tab  [フォーカス: iKaiinFrom]
+ok 94 key F9
+ok 95 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 96 show-value repInfo.MaxPage  [値: 21]
+ok 97 click btnSave
+ok 98 filedialog out\r016.pdf  [ダイアログ: 名前を付けて保存]
+ok 99 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 100 copy out\r016.pdf out\r016-first.pdf
+ok 101 click btnSave
+ok 102 filedialog-over out\r016.pdf No  [確認: 名前を付けて保存の確認: [Button はい(&Y)][Button いいえ(&N)] → 保存の画面は残った（取り消した）]
+ok 103 wait FormReportPreview2  [タイトル: 印刷プレビュー]
+ok 104 msgbox-none
+ok 105 click btnSave
+ok 106 filedialog-over out\r016.pdf Yes  [確認: 名前を付けて保存の確認: [Button はい(&Y)][Button いいえ(&N)]]
+ok 107 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 108 msgbox-none
+ok 109 copy out\r016.pdf out\r016-yes.pdf
+ok 110 lock-read out\r016.pdf  [つかんだ（Read、ほかに許すのは Read）: D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\RD\L4\redo-K33-hiki\out\r016.pdf]
+ok 111 click btnSave
+ok 112 filedialog-over out\r016.pdf Yes  [確認: 名前を付けて保存の確認: [Button はい(&Y)][Button いいえ(&N)]]
+ok 113 msgbox OK PDF を保存できませんでした  [メッセージ: [印刷プレビュー] PDF を保存できませんでした。保存先のファイルを開いていないか、保存先に書き込めるかを確かめてください。 / D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\RD\L4\redo-K33-hiki\out\r016.pdf]
+ok 114 wait FormReportPreview2  [タイトル: 印刷プレビュー]
+ok 115 unlock  [放した: D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\RD\L4\redo-K33-hiki\out\r016.pdf]
+ok 116 copy out\r016.pdf out\r016-afterlock.pdf
+ok 117 click btnSave
+ok 118 filedialog-over out\r016.pdf Yes  [確認: 名前を付けて保存の確認: [Button はい(&Y)][Button いいえ(&N)]]
+ok 119 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 120 msgbox-none
+ok 121 file-info out\r016.pdf  [791683 バイト、SHA-256 bb4e778995b6]
+ok 122 close
+ok 123 wait FormOutChosyuMeisaiYear2  [タイトル: 年間会費徴収明細書]
+ok 124 key F12
+ok 125 wait FormMain2  [タイトル: 会員管理システム]
+ok 127 click navHikiotoshi
+ok 128 click btnRepHikiKozaShukei
+ok 129 wait FormOutHikiotoshiKozaShukei2  [タイトル: 引落口座別集計表]
+ok 130 set rdoTangetsu checked:true
+ok 131 set iTaishoYM 2026/12/01
+ok 132 key F9
+ok 133 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 134 show-value repInfo.MaxPage  [値: 3]
+ok 135 click btnSave
+ok 136 filedialog out\r017.pdf  [ダイアログ: 名前を付けて保存]
+ok 137 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 138 copy out\r017.pdf out\r017-first.pdf
+ok 139 click btnSave
+ok 140 filedialog-over out\r017.pdf No  [確認: 名前を付けて保存の確認: [Button はい(&Y)][Button いいえ(&N)] → 保存の画面は残った（取り消した）]
+ok 141 wait FormReportPreview2  [タイトル: 印刷プレビュー]
+ok 142 msgbox-none
+ok 143 click btnSave
+ok 144 filedialog-over out\r017.pdf Yes  [確認: 名前を付けて保存の確認: [Button はい(&Y)][Button いいえ(&N)]]
+ok 145 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 146 msgbox-none
+ok 147 copy out\r017.pdf out\r017-yes.pdf
+ok 148 lock-read out\r017.pdf  [つかんだ（Read、ほかに許すのは Read）: D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\RD\L4\redo-K33-hiki\out\r017.pdf]
+ok 149 click btnSave
+ok 150 filedialog-over out\r017.pdf Yes  [確認: 名前を付けて保存の確認: [Button はい(&Y)][Button いいえ(&N)]]
+ok 151 msgbox OK PDF を保存できませんでした  [メッセージ: [印刷プレビュー] PDF を保存できませんでした。保存先のファイルを開いていないか、保存先に書き込めるかを確かめてください。 / D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\RD\L4\redo-K33-hiki\out\r017.pdf]
+ok 152 wait FormReportPreview2  [タイトル: 印刷プレビュー]
+ok 153 unlock  [放した: D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\RD\L4\redo-K33-hiki\out\r017.pdf]
+ok 154 copy out\r017.pdf out\r017-afterlock.pdf
+ok 155 click btnSave
+ok 156 filedialog-over out\r017.pdf Yes  [確認: 名前を付けて保存の確認: [Button はい(&Y)][Button いいえ(&N)]]
+ok 157 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 158 msgbox-none
+ok 159 file-info out\r017.pdf  [232355 バイト、SHA-256 621e062c664d]
+ok 160 close
+ok 161 wait FormOutHikiotoshiKozaShukei2  [タイトル: 引落口座別集計表]
+ok 162 key F12
+ok 163 wait FormMain2  [タイトル: 会員管理システム]
+ALL PASSED

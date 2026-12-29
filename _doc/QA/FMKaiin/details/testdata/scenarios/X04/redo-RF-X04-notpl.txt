@@ -1,0 +1,61 @@
+# redo-RF-X04-notpl K-42（X04 の残り）: Excel のテンプレートが無いとき・壊れているときに、Excel を出そうとした扱い（デモ用）
+# 正しい動き: 落ちずに、テンプレートが無い（読めない）ことが分かるメッセージを出す。出力先に、中途半端なファイルを残さない。テンプレートを戻せば、また出せる
+# 道具: 担当 RF の写しのドライバー（rename）。go.sh で流す。壊れたテンプレートの失敗をアプリが err.log に書くので、最後に「NG 0 (err.log)」で止まるのは期待どおり
+#db qa-demo
+#timeout 900
+login 1 mihon
+wait-long FormMain2 60
+click navHikiotoshi
+rename system\excel\Furikomi.xlsx system\excel\Furikomi.xlsx.off
+click btnXlsFurikomi
+wait FormOutExcelFurikomi2
+set iDateYM 2026/12/01
+set iDate 2026/12/25
+key F11
+sleep 2000
+show-top
+chk filedialog out\furikomi-notpl.xlsx
+sleep 3000
+show-top
+chk msgbox OK
+sleep 1000
+show-top
+file-info out\furikomi-notpl.xlsx
+rename system\excel\Furikomi.xlsx.off system\excel\Furikomi.xlsx
+wait FormOutExcelFurikomi2
+key F11
+filedialog out\furikomi-back.xlsx
+sleep 3000
+wait-long FormOutExcelFurikomi2 600
+expect-file out\furikomi-back.xlsx exists
+# 壊れたテンプレート
+rename system\excel\Furikomi.xlsx system\excel\Furikomi.xlsx.off
+put system\excel\Furikomi.xlsx これはExcelのファイルではない
+key F11
+sleep 2000
+show-top
+chk filedialog out\furikomi-bad.xlsx
+sleep 3000
+show-top
+chk msgbox OK
+sleep 1000
+show-top
+file-info out\furikomi-bad.xlsx
+key F12
+wait FormMain2
+click navKaiin
+rename system\excel\KaihiShinseiNyukai.xlsx system\excel\KaihiShinseiNyukai.xlsx.off
+click btnXlsKaihiShinsei
+wait FormOutExcelKaihiShinsei2
+set iKaiinFrom index:0
+set rdoNyukai checked:true
+key F11
+sleep 2000
+show-top
+chk filedialog out\sin-notpl.xlsx
+sleep 3000
+show-top
+chk msgbox OK
+sleep 1000
+show-top
+file-info out\sin-notpl.xlsx

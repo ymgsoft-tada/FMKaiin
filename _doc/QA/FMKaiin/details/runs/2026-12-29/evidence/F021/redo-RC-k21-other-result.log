@@ -1,0 +1,170 @@
+ok 4 login 1 mihon
+ok 5 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 7 click navHikiotoshi
+ok 8 click btnHikiotoshi
+ok 9 wait-long FormHikiotoshi2 60  [タイトル: 引落データ作成]
+ok 10 set iDateYM 2026/12/01
+ok 11 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 12 select-row grid 1
+ok 13 key F8
+ok 14 wait FormHikiotoshi2_DlgEntry  [タイトル: 引落データ作成：引落データ編集]
+ok 15 select-row grid 0
+ok 16 call sgrid.SelectInput
+ok 17 focus iMemo  [フォーカス: iMemo]
+ok 18 type iMemo  [→ 「」（0 字）]
+ok 19 ime-commit iMemo {引*21}  [配列=4110411 IME の窓=True 性質=1D000A 設定できる文字列=7 文脈=True 開いていた=True 開く=True 入れる=True 確定=True → 「引引引引引引引引引引引引引引引引引引引引」（20 字） ImeMode=Hiragana]
+ok 20 expect-text iMemo 引引引引引引引引引引引引引引引引引引引引
+ok 21 type iMemo {引*21}  [→ 「引引引引引引引引引引引引引引引引引引引引」（20 字）]
+ok 22 expect-text iMemo 引引引引引引引引引引引引引引引引引引引引
+ok 23 type iMemo  [→ 「」（0 字）]
+ok 24 ime-commit iMemo 引落{引*30}  [配列=4110411 IME の窓=True 性質=1D000A 設定できる文字列=7 文脈=True 開いていた=True 開く=True 入れる=True 確定=True → 「引落引引引引引引引引引引引引引引引引引引」（20 字） ImeMode=Hiragana]
+ok 25 press Tab
+ok 26 ime-commit iCost １２３  [配列=4110411 IME の窓=True 性質=1D000A 設定できる文字列=7 文脈=False → 「8650」（4 字） ImeMode=Disable]
+ok 27 show-value iCost.Value  [値: 8650]
+ok 28 vkey F11  [フォーカス: grid]
+ok 29 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 30 expect-sql 1 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_Memo LIKE '引落引%' AND LEN(Hiki_Memo) = 20
+ok 31 key F12
+ok 32 wait FormMain2  [タイトル: 会員管理システム]
+ok 34 click btnRepAtenaLabel
+ok 35 wait-long FormOutAtenaLabel2 120  [タイトル: 宛名ラベル]
+ok 36 ime-commit iSearch 見本  [配列=4110411 IME の窓=True 性質=1D000A 設定できる文字列=7 文脈=True 開いていた=True 開く=True 入れる=True 確定=True → 「見本」（2 字） ImeMode=Hiragana]
+ok 37 show-text iSearch  [「見本」（2 字）]
+ok 38 show-value grid.RowCount  [値: 9]
+ok 39 type iSearch 見本  [→ 「見本」（2 字）]
+ok 40 show-value grid.RowCount  [値: 9]
+ok 41 ime-commit numCopy ２  [配列=4110411 IME の窓=True 性質=1D000A 設定できる文字列=7 文脈=False → 「1」（1 字） ImeMode=Disable]
+ok 42 show-text numCopy  [「1」（1 字）]
+ok 43 key F12
+ok 44 wait FormMain2  [タイトル: 会員管理システム]
+ok 46 click navKaiin
+ok 47 click btnRepKaiinJoho
+ok 48 wait FormOutKaiinJoho2  [タイトル: 会員情報]
+ok 49 ime-commit iKaiinFrom 存在しない  [配列=4110411 IME の窓=True 性質=1D000A 設定できる文字列=7 文脈=True 開いていた=True 開く=True 入れる=True 確定=True → 「存在しない」（5 字） ImeMode=Hiragana]
+ok 50 show-text iKaiinFrom  [「存在しない」（5 字）]
+ok 51 show-value iKaiinFrom.SelectedValue  [値: ]
+ok 52 type iKaiinFrom 存在しない  [→ 「存在しない」（5 字）]
+ok 53 show-text iKaiinFrom  [「存在しない」（5 字）]
+ok 54 show-value iKaiinFrom.SelectedValue  [値: ]
+ok 55 key F12
+ok 56 wait FormMain2  [タイトル: 会員管理システム]
+ok 57 click btnRepKaihiUchiwakeMonth
+ok 58 wait FormOutKaihiUchiwakeMonth2  [タイトル: 会費月別内訳]
+ok 59 ime-commit iTaishoYM ２０２６／１２  [配列=4110411 IME の窓=True 性質=1D000A 設定できる文字列=7 文脈=False → 「R08/12」（6 字） ImeMode=Disable]
+ok 60 show-text iTaishoYM  [「R08/12」（6 字）]
+ok 61 show-value iZaisekiFrom.DropDownStyle  [値: DropDownList]
+ok 62 ime-commit iZaisekiFrom あ  [配列=4110411 IME の窓=True 性質=1D000A 設定できる文字列=7 文脈=True 開いていた=False 開く=True 入れる=True 確定=True → 「1：在籍」（4 字） ImeMode=NoControl]
+ok 63 show-text iZaisekiFrom  [「1：在籍」（4 字）]
+ok 64 key F12
+ok 65 wait FormMain2  [タイトル: 会員管理システム]
+ok 67 click navMaster
+ok 68 click btnMasterBankCode
+ok 69 wait FormMasterBankCode2  [タイトル: 銀行コードマスタ]
+ok 70 ime-commit iBank みずほ  [配列=4110411 IME の窓=True 性質=1D000A 設定できる文字列=7 文脈=True 開いていた=True 開く=True 入れる=True 確定=True → 「みずほ」（3 字） ImeMode=Hiragana]
+ok 71 show-text iBank  [「みずほ」（3 字）]
+ok 72 show-value dvBankCode.Count  [値: 539]
+ok 73 type iBank みずほ  [→ 「みずほ」（3 字）]
+ok 74 show-value dvBankCode.Count  [値: 539]
+ok 75 type iBank  [→ 「」（0 字）]
+ok 76 ime-commit iBank 見本!  [配列=4110411 IME の窓=True 性質=1D000A 設定できる文字列=7 文脈=True 開いていた=True 開く=True 入れる=True 確定=True → 「見本！」（3 字） ImeMode=Hiragana]
+ok 77 show-text iBank  [「見本！」（3 字）]
+ok 78 type iBank 見本!  [→ 「見本！」（3 字）]
+ok 79 show-text iBank  [「見本！」（3 字）]
+ok 80 type iBank  [→ 「」（0 字）]
+ok 81 ime-commit iBank {あ*21}  [配列=4110411 IME の窓=True 性質=1D000A 設定できる文字列=7 文脈=True 開いていた=True 開く=True 入れる=True 確定=True → 「ああああああああああああああああああああ」（20 字） ImeMode=Hiragana]
+ok 82 show-value iBank.TextLength  [値: 20]
+ok 83 key F12
+ok 84 wait FormMain2  [タイトル: 会員管理システム]
+ok 85 click btnMasterShinryoka
+ok 86 wait FormMasterShinryoka2  [タイトル: 診療科マスタ]
+ok 87 ime-commit iNameShinryoka 内科  [配列=4110411 IME の窓=True 性質=1D000A 設定できる文字列=7 文脈=True 開いていた=True 開く=True 入れる=True 確定=True → 「内科」（2 字） ImeMode=Hiragana]
+ok 88 show-value dvShinryoka.Count  [値: 40]
+ok 89 type iNameShinryoka 内科  [→ 「内科」（2 字）]
+ok 90 show-value dvShinryoka.Count  [値: 40]
+ok 91 key F12
+ok 92 wait FormMain2  [タイトル: 会員管理システム]
+ok 93 click btnMasterIryoKikan
+ok 94 wait FormMasterIryoKikan2  [タイトル: 医療機関マスタ]
+ok 95 ime-commit iNameIryo みほん  [配列=4110411 IME の窓=True 性質=1D000A 設定できる文字列=7 文脈=True 開いていた=True 開く=True 入れる=True 確定=True → 「みほん」（3 字） ImeMode=Hiragana]
+ok 96 show-value dvKikan.Count  [値: 4]
+ok 97 type iNameIryo みほん  [→ 「みほん」（3 字）]
+ok 98 show-value dvKikan.Count  [値: 4]
+ok 99 type iNameIryo  [→ 「」（0 字）]
+ok 101 key F2
+ok 102 wait FormMasterIryoKikan2_DlgEntry  [タイトル: 医療機関マスタ：追加]
+ok 103 type iCode 99998  [→ 「99998」（5 字）]
+ok 104 type iShisetsuName 選ぶ欄の確かめ  [→ 「選ぶ欄の確かめ」（7 字）]
+ok 105 ime-commit iKaisetsushutai 存在しない主体  [配列=4110411 IME の窓=True 性質=1D000A 設定できる文字列=7 文脈=True 開いていた=True 開く=True 入れる=True 確定=True → 「存在しない主体」（7 字） ImeMode=Hiragana]
+ok 106 show-text iKaisetsushutai  [「存在しない主体」（7 字）]
+ok 107 show-value iKaisetsushutai.SelectedValue  [値: ]
+ok 108 show-value iByoshoUmu.DropDownStyle  [値: DropDownList]
+ok 109 ime-commit iByoshoUmu あ  [配列=4110411 IME の窓=True 性質=1D000A 設定できる文字列=7 文脈=True 開いていた=True 開く=True 入れる=True 確定=True → 「有」（1 字） ImeMode=NoControl]
+ok 110 show-text iByoshoUmu  [「有」（1 字）]
+ok 111 key F11
+ok 112 sleep 800
+ok 113 show-top  [FormMasterIryoKikan2 医療機関マスタ]
+ok 114 show-sql SELECT IIF(IRK_KaisetsuShutai IS NULL, 'null', IRK_KaisetsuShutai) & '/' & IRK_ByoshoUmu FROM t_iryokikan WHERE IRK_Code = 99998  [値: null/-1]
+ok 115 chk key F12  [DIFF 操作の対象の画面がありません（先に wait で画面を指定してください）。]
+ok 116 chk msgbox Yes  [DIFF 画面が開きませんでした: SMsgBox（いちばん手前の画面: FormMasterIryoKikan2）]
+ok 117 wait FormMasterIryoKikan2  [タイトル: 医療機関マスタ]
+ok 118 key F12
+ok 119 wait FormMain2  [タイトル: 会員管理システム]
+ok 120 click btnMasterIkaiKaihi
+ok 121 wait FormMasterKaihi2  [タイトル: 医会会費マスタ]
+ok 122 ime-commit iNameKaihi 会費  [配列=4110411 IME の窓=True 性質=1D000A 設定できる文字列=7 文脈=True 開いていた=True 開く=True 入れる=True 確定=True → 「会費」（2 字） ImeMode=Hiragana]
+ok 123 show-value dvKaihi.Count  [値: 26]
+ok 124 type iNameKaihi 会費  [→ 「会費」（2 字）]
+ok 125 show-value dvKaihi.Count  [値: 26]
+ok 126 key F12
+ok 127 wait FormMain2  [タイトル: 会員管理システム]
+ok 129 click btnMasterBasic
+ok 130 wait FormMasterBasic2  [タイトル: 基本情報]
+ok 131 key F5
+ok 132 wait FormMasterBasic2_Bank  [タイトル: 銀行情報]
+ok 133 key F2
+ok 134 wait FormMasterBasic2_Bank_DlgEntry  [タイトル: 銀行情報：追加]
+ok 135 ime-commit iBankCode ０１３８  [配列=4110411 IME の窓=True 性質=1D000A 設定できる文字列=7 文脈=False → 「」（0 字） ImeMode=Disable]
+ok 136 show-text iBankCode  [「」（0 字）]
+ok 137 key F5
+ok 138 wait FormSelectorBankCode2  [タイトル: 銀行コード選択]
+ok 139 ime-commit iBank 横浜  [配列=4110411 IME の窓=True 性質=1D000A 設定できる文字列=7 文脈=True 開いていた=True 開く=True 入れる=True 確定=True → 「横浜」（2 字） ImeMode=Hiragana]
+ok 140 show-text iBank  [「横浜」（2 字）]
+ok 141 show-value dvBC.Count  [値: 345]
+ok 142 type iBank 横浜  [→ 「横浜」（2 字）]
+ok 143 show-value dvBC.Count  [値: 345]
+ok 144 type iBank  [→ 「」（0 字）]
+ok 145 ime-commit iShiten 藤沢!  [配列=4110411 IME の窓=True 性質=1D000A 設定できる文字列=7 文脈=True 開いていた=True 開く=True 入れる=True 確定=True → 「藤沢！」（3 字） ImeMode=Hiragana]
+ok 146 show-text iShiten  [「藤沢！」（3 字）]
+ok 147 key F12
+ok 148 wait FormMasterBasic2_Bank_DlgEntry  [タイトル: 銀行情報：追加]
+ok 149 key F12
+ok 150 chk msgbox Yes  [DIFF 画面が開きませんでした: SMsgBox（いちばん手前の画面: FormMasterBasic2_Bank）]
+ok 151 wait FormMasterBasic2_Bank  [タイトル: 銀行情報]
+ok 152 key F12
+ok 153 wait FormMasterBasic2  [タイトル: 基本情報]
+ok 154 key F12
+ok 155 chk msgbox Yes  [DIFF 画面が開きませんでした: SMsgBox（いちばん手前の画面: FormMain2）]
+ok 156 wait FormMain2  [タイトル: 会員管理システム]
+ok 158 click navKaiin
+ok 159 click btnRepKaiinList
+ok 160 wait FormOutKaiinList2  [タイトル: 会員一覧表]
+ok 161 key F9
+ok 162 wait-long FormReportPreview2 120  [タイトル: 印刷プレビュー]
+ok 163 show-text iPage  [「1」（1 字）]
+ok 164 type iPage  [→ 「」（0 字）]
+ok 165 ime-commit iPage ２  [配列=4110411 IME の窓=True 性質=1D000A 設定できる文字列=7 文脈=True 開いていた=True 開く=True 入れる=True 確定=True → 「2」（1 字） ImeMode=NoControl]
+ok 166 show-text iPage  [「2」（1 字）]
+ok 167 type iPage ２  [→ 「2」（1 字）]
+ok 168 show-text iPage  [「2」（1 字）]
+ok 169 type iPage  [→ 「」（0 字）]
+ok 170 ime-commit iPage あ１２３４５  [配列=4110411 IME の窓=True 性質=1D000A 設定できる文字列=7 文脈=True 開いていた=True 開く=True 入れる=True 確定=True → 「1234」（4 字） ImeMode=NoControl]
+ok 171 show-text iPage  [「1234」（4 字）]
+ok 172 type iPage あ１２３４５  [→ 「1234」（4 字）]
+ok 173 show-text iPage  [「1234」（4 字）]
+ok 174 type iZoom  [→ 「」（0 字）]
+ok 175 ime-commit iZoom １５０％  [配列=4110411 IME の窓=True 性質=1D000A 設定できる文字列=7 文脈=True 開いていた=True 開く=True 入れる=True 確定=True → 「150」（3 字） ImeMode=NoControl]
+ok 176 show-text iZoom  [「150」（3 字）]
+ok 177 type iZoom １５０％  [→ 「150」（3 字）]
+ok 178 show-text iZoom  [「150」（3 字）]
+ok 179 close
+ALL PASSED

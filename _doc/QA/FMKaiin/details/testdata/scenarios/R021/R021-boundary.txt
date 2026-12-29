@@ -1,0 +1,129 @@
+# 各種医会等申請書（R021〜R025）: 境界用の会員（記号・サロゲートペアの字・15 字の氏名・30 字の医療機関名・医療機関なし）で出す
+#   中身は R021-boundary.check.py が、テンプレートと DB から照らす。保存の画面の初めの名前は結果の記録に出る
+#db qa-boundary
+#timeout 1200
+login 1 mihon
+wait FormMain2
+click navKaiin
+click btnXlsKaihiShinsei
+wait FormOutExcelKaihiShinsei2
+type iKaiinFrom 102
+press Tab
+show-text iKaiinFrom
+set rdoHenko checked:true
+key F11
+filedialog-name
+filedialog out\bnd-102-Henko.xlsx
+sleep 1500
+wait FormOutExcelKaihiShinsei2
+msgbox-none
+type iKaiinFrom 102
+press Tab
+show-text iKaiinFrom
+set rdoNyukaiKenshui checked:true
+key F11
+filedialog-name
+filedialog out\bnd-102-NyukaiKenshui.xlsx
+sleep 1500
+wait FormOutExcelKaihiShinsei2
+msgbox-none
+type iKaiinFrom 103
+press Tab
+show-text iKaiinFrom
+set rdoHenko checked:true
+key F11
+filedialog-name
+filedialog out\bnd-103-Henko.xlsx
+sleep 1500
+wait FormOutExcelKaihiShinsei2
+msgbox-none
+type iKaiinFrom 103
+press Tab
+show-text iKaiinFrom
+set rdoNyukaiKenshui checked:true
+key F11
+filedialog-name
+filedialog out\bnd-103-NyukaiKenshui.xlsx
+sleep 1500
+wait FormOutExcelKaihiShinsei2
+msgbox-none
+type iKaiinFrom 999999
+press Tab
+show-text iKaiinFrom
+set rdoHenko checked:true
+key F11
+filedialog-name
+filedialog out\bnd-999999-Henko.xlsx
+sleep 1500
+wait FormOutExcelKaihiShinsei2
+msgbox-none
+type iKaiinFrom 999999
+press Tab
+show-text iKaiinFrom
+set rdoNyukaiKenshui checked:true
+key F11
+filedialog-name
+filedialog out\bnd-999999-NyukaiKenshui.xlsx
+sleep 1500
+wait FormOutExcelKaihiShinsei2
+msgbox-none
+type iKaiinFrom 4002
+press Tab
+show-text iKaiinFrom
+set rdoHenko checked:true
+key F11
+filedialog-name
+filedialog out\bnd-4002-Henko.xlsx
+sleep 1500
+wait FormOutExcelKaihiShinsei2
+msgbox-none
+type iKaiinFrom 4002
+press Tab
+show-text iKaiinFrom
+set rdoNyukaiKenshui checked:true
+key F11
+filedialog-name
+filedialog out\bnd-4002-NyukaiKenshui.xlsx
+sleep 1500
+wait FormOutExcelKaihiShinsei2
+msgbox-none
+type iKaiinFrom 4004
+press Tab
+show-text iKaiinFrom
+set rdoHenko checked:true
+key F11
+filedialog-name
+filedialog out\bnd-4004-Henko.xlsx
+sleep 1500
+wait FormOutExcelKaihiShinsei2
+msgbox-none
+type iKaiinFrom 4004
+press Tab
+show-text iKaiinFrom
+set rdoNyukaiKenshui checked:true
+key F11
+filedialog-name
+filedialog out\bnd-4004-NyukaiKenshui.xlsx
+sleep 1500
+wait FormOutExcelKaihiShinsei2
+msgbox-none
+type iKaiinFrom 1
+press Tab
+show-text iKaiinFrom
+set rdoHenko checked:true
+key F11
+filedialog-name
+filedialog out\bnd-1-Henko.xlsx
+sleep 1500
+wait FormOutExcelKaihiShinsei2
+msgbox-none
+type iKaiinFrom 1
+press Tab
+show-text iKaiinFrom
+set rdoNyukaiKenshui checked:true
+key F11
+filedialog-name
+filedialog out\bnd-1-NyukaiKenshui.xlsx
+sleep 1500
+wait FormOutExcelKaihiShinsei2
+msgbox-none

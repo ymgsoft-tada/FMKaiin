@@ -1,0 +1,155 @@
+# G11-xls-2019 改元の年（2019）の年間の Excel。対象年を「2019」「H31」「R1」と打って、R016 の QA-134 と同じことが起きるかを見る
+#   3301 は 2019/04/30、3302 は 2019/05/01 に入会。2019 年の 12 か月に 5,500 円の行を直接入れる（R016-2019 と同じ）
+#   正しくは、どの打ち方でも同じ中身。Excel は入会期間の外の月も引落の額を出す（AppExcelNenkanChoshu2 の注記）。照らすのは G11-xls-2019.check.py
+#db qa-boundary
+#timeout 900
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9001, 9001, 37, 4, #2019/01/01#, 5500, '', 1, #2019/01/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9002, 9002, 37, 4, #2019/02/01#, 5500, '', 1, #2019/02/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9003, 9003, 37, 4, #2019/03/01#, 5500, '', 1, #2019/03/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9004, 9004, 37, 4, #2019/04/01#, 5500, '', 1, #2019/04/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9005, 9005, 37, 4, #2019/05/01#, 5500, '', 1, #2019/05/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9006, 9006, 37, 4, #2019/06/01#, 5500, '', 1, #2019/06/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9007, 9007, 37, 4, #2019/07/01#, 5500, '', 1, #2019/07/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9008, 9008, 37, 4, #2019/08/01#, 5500, '', 1, #2019/08/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9009, 9009, 37, 4, #2019/09/01#, 5500, '', 1, #2019/09/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9010, 9010, 37, 4, #2019/10/01#, 5500, '', 1, #2019/10/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9011, 9011, 37, 4, #2019/11/01#, 5500, '', 1, #2019/11/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9012, 9012, 37, 4, #2019/12/01#, 5500, '', 1, #2019/12/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9013, 9013, 38, 4, #2019/01/01#, 5500, '', 1, #2019/01/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9014, 9014, 38, 4, #2019/02/01#, 5500, '', 1, #2019/02/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9015, 9015, 38, 4, #2019/03/01#, 5500, '', 1, #2019/03/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9016, 9016, 38, 4, #2019/04/01#, 5500, '', 1, #2019/04/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9017, 9017, 38, 4, #2019/05/01#, 5500, '', 1, #2019/05/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9018, 9018, 38, 4, #2019/06/01#, 5500, '', 1, #2019/06/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9019, 9019, 38, 4, #2019/07/01#, 5500, '', 1, #2019/07/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9020, 9020, 38, 4, #2019/08/01#, 5500, '', 1, #2019/08/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9021, 9021, 38, 4, #2019/09/01#, 5500, '', 1, #2019/09/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9022, 9022, 38, 4, #2019/10/01#, 5500, '', 1, #2019/10/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9023, 9023, 38, 4, #2019/11/01#, 5500, '', 1, #2019/11/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9024, 9024, 38, 4, #2019/12/01#, 5500, '', 1, #2019/12/10#, 1)
+wait-long FormLogin2 300
+dump-sql out\t_kaiin.tsv SELECT ID_Kaiin, CD_Kaiin, ID_KaiinGroup, Kaiin_Name, Kaiin_TypeZaiseki, Kaiin_TypeKaiin, Kaiin_DateNyukai, Kaiin_DateTaikai, Kaiin_BunshoSofusaki, ID_Iryokikan, Kaiin_Post, Kaiin_Addr1, Kaiin_Addr2, Kaiin_BankCode1, Kaiin_BankShitenCode1, Kaiin_BankKozaType1, Kaiin_BankKozaNo1, Kaiin_BankCode2, Kaiin_BankShitenCode2, Kaiin_BankKozaType2, Kaiin_BankKozaNo2, Kaiin_BankCode3, Kaiin_BankShitenCode3, Kaiin_BankKozaType3, Kaiin_BankKozaNo3 FROM t_kaiin ORDER BY ID_Auto
+dump-sql out\t_kaiin_kaihi.tsv SELECT ID_Auto, ID_Kaiin, ID_Kaihi, KaihiShiharai, KaihiTypeIkai FROM t_kaiin_kaihi ORDER BY ID_Auto
+dump-sql out\t_kaihi.tsv SELECT ID_Kaihi, CD_Kaihi, Kaihi_Name, Kaihi_Zokusei, Kaihi_GetsugakuCost1, Kaihi_GetsugakuCost2, Kaihi_GetsugakuCost3, Kaihi_GetsugakuCost4, Kaihi_GetsugakuCost5, Kaihi_GetsugakuCost6, Kaihi_GetsugakuCost7, Kaihi_GetsugakuCost8, Kaihi_GetsugakuCost9, Kaihi_GetsugakuCost10, Kaihi_GetsugakuCost11, Kaihi_GetsugakuCost12 FROM t_kaihi ORDER BY ID_Auto
+dump-sql out\t_kaiin_chosei.tsv SELECT ID_Auto, ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Shiharai FROM t_kaiin_chosei ORDER BY ID_Auto
+dump-sql out\t_iryokikan.tsv SELECT ID_Iryokikan, IRK_Code, IRK_Name, IRK_Tsusho, IRK_Post, IRK_Addr1, IRK_Addr2, IRK_TaikaiKbn FROM t_iryokikan ORDER BY ID_Auto
+dump-sql out\t_bank_code.tsv SELECT BCD_Code, BCD_CodeShiten, BCD_FullName, BCD_NameShiten FROM t_bank_code ORDER BY ID_Auto
+dump-sql out\t_hikiotoshi.tsv SELECT ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai FROM t_hikiotoshi WHERE Hiki_DateYM >= #2019/01/01# AND Hiki_DateYM < #2020/01/01# ORDER BY ID_Hikiotoshi
+login 1 mihon
+wait FormMain2
+click navKaiin
+click btnXlsNenkanChoshu
+wait FormOutExcelNenkanChoshu2
+set chkTaikai checked:true
+set rdoJisseki checked:true
+type iYear 2019
+press Tab
+show-value iYear.Value
+expect-value iYear.Value.Year 2019
+set iKaiinFrom index:35
+expect-value iKaiinFrom.SelectedValue 37
+key F11
+filedialog out\meisai-2019-003301-2019.xlsx
+sleep 1200
+wait FormOutExcelNenkanChoshu2
+expect-file out\meisai-2019-003301-2019.xlsx exists
+set iKaiinFrom index:36
+expect-value iKaiinFrom.SelectedValue 38
+key F11
+filedialog out\meisai-2019-003302-2019.xlsx
+sleep 1200
+wait FormOutExcelNenkanChoshu2
+expect-file out\meisai-2019-003302-2019.xlsx exists
+type iYear H31
+press Tab
+show-value iYear.Value
+expect-value iYear.Value.Year 2019
+set iKaiinFrom index:35
+expect-value iKaiinFrom.SelectedValue 37
+key F11
+filedialog out\meisai-2019-003301-H31.xlsx
+sleep 1200
+wait FormOutExcelNenkanChoshu2
+expect-file out\meisai-2019-003301-H31.xlsx exists
+set iKaiinFrom index:36
+expect-value iKaiinFrom.SelectedValue 38
+key F11
+filedialog out\meisai-2019-003302-H31.xlsx
+sleep 1200
+wait FormOutExcelNenkanChoshu2
+expect-file out\meisai-2019-003302-H31.xlsx exists
+type iYear R1
+press Tab
+show-value iYear.Value
+expect-value iYear.Value.Year 2019
+set iKaiinFrom index:35
+expect-value iKaiinFrom.SelectedValue 37
+key F11
+filedialog out\meisai-2019-003301-R1.xlsx
+sleep 1200
+wait FormOutExcelNenkanChoshu2
+expect-file out\meisai-2019-003301-R1.xlsx exists
+set iKaiinFrom index:36
+expect-value iKaiinFrom.SelectedValue 38
+key F11
+filedialog out\meisai-2019-003302-R1.xlsx
+sleep 1200
+wait FormOutExcelNenkanChoshu2
+expect-file out\meisai-2019-003302-R1.xlsx exists
+set rdoYotei checked:true
+type iYear 2019
+press Tab
+show-value iYear.Value
+expect-value iYear.Value.Year 2019
+set iKaiinFrom index:35
+expect-value iKaiinFrom.SelectedValue 37
+key F11
+filedialog out\yotei-2019-003301-2019.xlsx
+sleep 1200
+wait FormOutExcelNenkanChoshu2
+expect-file out\yotei-2019-003301-2019.xlsx exists
+set iKaiinFrom index:36
+expect-value iKaiinFrom.SelectedValue 38
+key F11
+filedialog out\yotei-2019-003302-2019.xlsx
+sleep 1200
+wait FormOutExcelNenkanChoshu2
+expect-file out\yotei-2019-003302-2019.xlsx exists
+type iYear H31
+press Tab
+show-value iYear.Value
+expect-value iYear.Value.Year 2019
+set iKaiinFrom index:35
+expect-value iKaiinFrom.SelectedValue 37
+key F11
+filedialog out\yotei-2019-003301-H31.xlsx
+sleep 1200
+wait FormOutExcelNenkanChoshu2
+expect-file out\yotei-2019-003301-H31.xlsx exists
+set iKaiinFrom index:36
+expect-value iKaiinFrom.SelectedValue 38
+key F11
+filedialog out\yotei-2019-003302-H31.xlsx
+sleep 1200
+wait FormOutExcelNenkanChoshu2
+expect-file out\yotei-2019-003302-H31.xlsx exists
+type iYear R1
+press Tab
+show-value iYear.Value
+expect-value iYear.Value.Year 2019
+set iKaiinFrom index:35
+expect-value iKaiinFrom.SelectedValue 37
+key F11
+filedialog out\yotei-2019-003301-R1.xlsx
+sleep 1200
+wait FormOutExcelNenkanChoshu2
+expect-file out\yotei-2019-003301-R1.xlsx exists
+set iKaiinFrom index:36
+expect-value iKaiinFrom.SelectedValue 38
+key F11
+filedialog out\yotei-2019-003302-R1.xlsx
+sleep 1200
+wait FormOutExcelNenkanChoshu2
+expect-file out\yotei-2019-003302-R1.xlsx exists
+key F12
+wait FormMain2

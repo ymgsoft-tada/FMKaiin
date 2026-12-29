@@ -1,0 +1,12 @@
+# QA-004: 一覧に無いグループを打って F11 を押したら、その欄で知らせて、出力に進まない（probe の結果を見る。保存の画面が出たら NG）
+#   足した命令は R036/R036-commands.cs。使い方はそのファイルの先頭
+#db qa-boundary
+#timeout 900
+login 1 mihon
+wait-long FormMain2 90
+click navHikiotoshi
+click btnCreateIfaxFile
+wait FormCreateIfaxFile2
+type iIfax xyz
+probe F11
+show-text iIfax

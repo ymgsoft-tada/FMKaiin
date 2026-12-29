@@ -1,0 +1,50 @@
+# F003-load 負荷用（会員 1,800 人）で、会員データを開く・探す・在籍期間で絞る・CSV を出す・調整を開くまでの時間
+# 足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
+#db qa-load
+#timeout 1500
+# 調整がいちばん多い会員（ID 937、12 件）の会員コードは決まっていないので、先に 999937 にしておく
+sql UPDATE t_kaiin SET CD_Kaiin = 999937 WHERE ID_Kaiin = 937
+login 1 mihon
+wait-long FormMain2 120
+click navKaiin
+open-time click:btnKaiin FormKaiin2
+show-value dvKaiin.Count
+type iSearch 山
+show-value dvKaiin.Count
+type iSearch
+type iSearchZaisekiFrom 10
+press Tab
+show-value dvKaiin.Count
+type iSearchZaisekiTo 20
+press Tab
+show-value dvKaiin.Count
+click btnClear
+set chkUnUsed checked:true
+show-value dvKaiin.Count
+dump-table dvKaiin out\kaiin-list.tsv
+key F10
+filedialog out\kaiin.csv
+wait-long FormLogView2 300
+show-table dv
+click btnLog
+filedialog out\log.csv
+msgbox OK
+wait FormLogView2
+click btnClose
+wait FormKaiin2
+type iSearch 999937
+expect-value dvKaiin.Count 1
+show-sql SELECT COUNT(*) FROM t_kaiin_chosei WHERE ID_Kaiin = 937
+open-time fkey:F9 FormKaiin2_DlgChosei
+show-value dvGrid.Count
+key F12
+wait FormKaiin2
+type iSearch
+res
+repeat 20 key F9 | wait FormKaiin2_DlgChosei | key F12 | wait FormKaiin2
+res
+key F12
+wait FormMain2
+res
+repeat 10 click btnKaiin | wait-long FormKaiin2 120 | key F12 | wait FormMain2
+res

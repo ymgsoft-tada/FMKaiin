@@ -1,0 +1,34 @@
+# 市民病院会費請求（R026）: 負荷用。2026 年度Ⅰ期の県医・市医と、Ⅲ期の市医を出し、データを読んでから保存の画面が出るまでの時間を測る
+#   中身は R026-load.check.py が expected/load/shimin.csv と照らす
+#db qa-load
+#timeout 1500
+login 1 mihon
+wait FormMain2
+click navKaiin
+click btnXlsShiminByoin
+wait FormOutExcelShimingyoinKaihi2
+type iYear 2026
+press Tab
+repeat 3 key F11 | filedialog cancel | wait FormOutExcelShimingyoinKaihi2
+set iPeriod index:0
+set rdoKen checked:true
+key F11
+filedialog out\load-2026-1-Ken.xlsx
+sleep 3000
+wait FormOutExcelShimingyoinKaihi2
+msgbox-none
+set iPeriod index:0
+set rdoShi checked:true
+key F11
+filedialog out\load-2026-1-Shi.xlsx
+sleep 3000
+wait FormOutExcelShimingyoinKaihi2
+msgbox-none
+set iPeriod index:2
+set rdoShi checked:true
+key F11
+filedialog out\load-2026-3-Shi.xlsx
+sleep 3000
+wait FormOutExcelShimingyoinKaihi2
+msgbox-none
+res

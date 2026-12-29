@@ -1,0 +1,115 @@
+ok 5 sql UPDATE t_kaiin SET ID_Iryokikan = 5 WHERE CD_Kaiin = 10008  [行数: 1]
+ok 6 login 1 mihon
+ok 7 wait FormMain2  [タイトル: 会員管理システム]
+ok 8 click navMaster
+ok 9 click btnMasterIryoKikan
+ok 10 wait FormMasterIryoKikan2  [タイトル: 医療機関マスタ]
+ok 11 expect-title 医療機関マスタ
+ok 12 expect-value dvKikan.Count 6
+ok 13 show-focus  [フォーカス: grid]
+ok 14 type iCodeIryo 20001  [→ 「20001」（5 字）]
+ok 15 expect-value dvKikan.Count 1
+ok 16 select-row grid 0
+ok 17 key F4
+ok 18 msgbox OK 使用されている  [メッセージ: [警告] 既に他のデータで使用されているため、削除する事ができません。]
+ok 19 type iCodeIryo 20005  [→ 「20005」（5 字）]
+ok 20 select-row grid 0
+ok 21 key F4
+ok 22 msgbox OK 使用されている  [メッセージ: [警告] 既に他のデータで使用されているため、削除する事ができません。]
+ok 23 type iCodeIryo  [→ 「」（0 字）]
+ok 24 type iNameIryo '  [→ 「'」（1 字）]
+ok 25 show-value dvKikan.Count  [値: 0]
+ok 26 type iNameIryo ﾐﾎﾝ  [→ 「ﾐﾎﾝ」（3 字）]
+ok 27 show-value dvKikan.Count  [値: 4]
+ok 28 type iNameIryo みほん  [→ 「みほん」（3 字）]
+ok 29 show-value dvKikan.Count  [値: 4]
+ok 30 click btnClear
+ok 31 set iKbnTaikai index:2
+ok 32 show-value dvKikan.Count  [値: 1]
+ok 33 click btnClear
+ok 35 key F2
+ok 36 wait FormMasterIryoKikan2_DlgEntry  [タイトル: 医療機関マスタ：追加]
+ok 37 expect-title 医療機関マスタ：追加
+ok 38 show-focus  [フォーカス: iCode]
+ok 39 show-text iCode  [「20007」（5 字）]
+ok 40 show-value iByoshoUmu.SelectedIndex  [値: 0]
+ok 41 show-value iTaikaiKbn.SelectedIndex  [値: 0]
+ok 42 show-value chkKaigo.Checked  [値: true]
+ok 43 type iCode 99999  [→ 「99999」（5 字）]
+ok 44 type-read iShisetsuName かくにん|𠮷{あ*28}𠮷X  [→ 「𠮷ああああああああああああああああああああああああああああ𠮷」（32 字）]
+ok 45 show-text iShisetsuName  [「𠮷ああああああああああああああああああああああああああああ𠮷」（32 字）]
+ok 46 show-text iShisetsuKana  [「かくにん」（4 字）]
+ok 47 type iShisetsuKana かんじ漢字ｶﾅ  [→ 「かんじ漢字ｶﾅ」（7 字）]
+ok 48 show-text iShisetsuKana  [「かんじ漢字ｶﾅ」（7 字）]
+ok 49 type iShisetsuTsusho {通*31}  [→ 「通通通通通通通通通通通通通通通通通通通通通通通通通通通通通通」（30 字）]
+ok 50 show-text iShisetsuTsusho  [「通通通通通通通通通通通通通通通通通通通通通通通通通通通通通通」（30 字）]
+ok 51 type iShisetsuTsushoKana {ﾂ*31}  [→ 「ﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂ」（30 字）]
+ok 52 show-text iShisetsuTsushoKana  [「ﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂ」（30 字）]
+ok 53 type iPost1 2510000  [→ 「251」（3 字）]
+ok 54 show-text iPost1  [「251」（3 字）]
+ok 55 type iPost2 0000  [→ 「0000」（4 字）]
+ok 56 type iAddr1 {住*31}  [→ 「住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住」（30 字）]
+ok 57 show-text iAddr1  [「住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住」（30 字）]
+ok 58 type iAddr2 {番*31}  [→ 「番番番番番番番番番番番番番番番番番番番番番番番番番番番番番番」（30 字）]
+ok 59 show-text iAddr2  [「番番番番番番番番番番番番番番番番番番番番番番番番番番番番番番」（30 字）]
+ok 60 type iTel1_1 0466999  [→ 「04669」（5 字）]
+ok 61 show-text iTel1_1  [「04669」（5 字）]
+ok 62 type iTel1_2 12345  [→ 「1234」（4 字）]
+ok 63 type iTel1_3 67890  [→ 「67890」（5 字）]
+ok 64 type iTel2_1 0466  [→ 「0466」（4 字）]
+ok 65 set iByoshoUmu index:0
+ok 66 type iKyokabyosho 99999  [→ 「9999」（4 字）]
+ok 67 show-text iKyokabyosho  [「9999」（4 字）]
+ok 68 set chkEtc checked:true
+ok 69 expect-enabled iHeisetsu true
+ok 70 type iHeisetsu {併*41}  [→ 「併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併」（41 字）]
+ok 71 show-text iHeisetsu  [「併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併」（41 字）]
+ok 72 set iTaikaiKbn index:1
+ok 73 click btnKamokuAdd
+ok 74 show-value dvIryokikanShinryo.Count  [値: 1]
+ok 75 set iHyoboKamoku index:3
+ok 76 set iShinryoKamokuChk checked:true
+ok 77 click btnKamokuAdd
+ok 78 set iHyoboKamoku index:3
+ok 79 click btnKamokuAdd
+ok 80 show-value dvIryokikanShinryo.Count  [値: 3]
+ok 81 capture G14-iryo-add
+ok 82 key F11
+ok 83 wait FormMasterIryoKikan2  [タイトル: 医療機関マスタ]
+ok 84 show-value dvKikan.Count  [値: 7]
+ok 85 show-sql SELECT COUNT(*) FROM t_iryokikan WHERE IRK_Code = 99999  [値: 1]
+ok 86 show-sql SELECT LEN(IRK_Name) & '/' & IRK_Kana & '/' & LEN(IRK_Tsusho) & '/' & LEN(IRK_TsushoKana) & '/' & IRK_Post & '/' & LEN(IRK_Addr1) & '/' & LEN(IRK_Addr2) & '/' & IRK_Tel1 & '/' & IRK_Fax1 & '/' & IRK_Kyoka & '/' & LEN(IRK_Memo) & '/' & IRK_TaikaiKbn FROM t_iryokikan WHERE IRK_Code = 99999  [値: 32/かんじ漢字ｶﾅ/30/30/251-0000/30/30/04669-1234-67890/0466--/9999/41/0]
+ok 87 show-sql SELECT COUNT(*) FROM t_iryokikan_shinryoka WHERE ID_Iryokikan = 7  [値: 3]
+ok 88 show-sql SELECT COUNT(*) FROM t_iryokikan_shinryoka WHERE ID_Iryokikan = 7 AND ID_Shinryoka IS NULL  [値: 1]
+ok 90 key F2
+ok 91 wait FormMasterIryoKikan2_DlgEntry  [タイトル: 医療機関マスタ：追加]
+ok 92 show-text iCode  [「」（0 字）]
+ok 93 close
+ok 94 wait FormMasterIryoKikan2  [タイトル: 医療機関マスタ]
+ok 96 type iCodeIryo 99999  [→ 「99999」（5 字）]
+ok 97 select-row grid 0
+ok 98 key F3
+ok 99 wait FormMasterIryoKikan2_DlgEntry  [タイトル: 医療機関マスタ：訂正]
+ok 100 expect-title 医療機関マスタ：訂正
+ok 101 show-text iShisetsuName  [「𠮷ああああああああああああああああああああああああああああ𠮷」（32 字）]
+ok 102 show-text iShisetsuKana  [「かんじ漢字ｶﾅ」（7 字）]
+ok 103 show-text iTel1_1  [「04669」（5 字）]
+ok 104 show-text iTel1_2  [「1234」（4 字）]
+ok 105 show-text iTel1_3  [「67890」（5 字）]
+ok 106 show-text iTel2_1  [「0466」（4 字）]
+ok 107 show-value dvIryokikanShinryo.Count  [値: 3]
+ok 108 capture G14-iryo-reopen
+ok 110 set iByoshoUmu index:1
+ok 111 expect-enabled iKyokabyosho false
+ok 112 key F12
+ok 113 msgbox Yes  [メッセージ: [確認] 入力内容をキャンセルします。編集した内容は破棄されますがよろしいですか？]
+ok 114 wait FormMasterIryoKikan2  [タイトル: 医療機関マスタ]
+ok 115 expect-sql 1 SELECT COUNT(*) FROM t_iryokikan WHERE IRK_Code = 99999 AND IRK_Kyoka IS NOT NULL
+ok 117 key F4
+ok 118 msgbox Yes  [メッセージ: [確認] 99999 : 𠮷ああああああああああああああああああああああああああああ𠮷を削除しますか？]
+ok 119 wait FormMasterIryoKikan2  [タイトル: 医療機関マスタ]
+ok 120 expect-sql 0 SELECT COUNT(*) FROM t_iryokikan WHERE IRK_Code = 99999
+ok 121 expect-sql 0 SELECT COUNT(*) FROM t_iryokikan_shinryoka WHERE ID_Iryokikan = 7
+ok 122 key F12
+ok 123 wait FormMain2  [タイトル: 会員管理システム]
+ALL PASSED

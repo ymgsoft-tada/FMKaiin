@@ -1,0 +1,232 @@
+# NG になる: QA-003・QA-004（記録を読んで判断する）
+# F028-F030-forms F028・F029・F030 の入力の検査（打鍵・貼り付け・読めない値・一覧に無い値・空・キー）。見るだけの命令が多いので、記録を読んで判断する
+#db qa-demo
+#timeout 900
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+
+# ===== F028
+open-time click:btnRepSeikyuMinyukin FormOutSeikyuMinyukin2
+show-focus
+show-text iTaishoYM
+# 空のまま F9
+type iTaishoYM
+vkey F9
+show-tooltip
+show-focus
+# 全角・和暦・6 桁
+type iTaishoYM ２０２６／１１
+vkey Tab
+show-value iTaishoYM.Value
+type iTaishoYM R8.10
+vkey Tab
+show-value iTaishoYM.Value
+type iTaishoYM 202612
+vkey Tab
+show-value iTaishoYM.Value
+paste iTaishoYM \s2026/11\r\n
+vkey Tab
+show-value iTaishoYM.Value
+type iTaishoYM abc
+vkey Tab
+show-value iTaishoYM.Value
+show-text iTaishoYM
+# 無い月（QA-003）
+type iTaishoYM 2026/12
+vkey Tab
+type iTaishoYM 2026/13
+vkey F9
+show-top
+sleep 1500
+show-top
+chk wait FormReportPreview2
+show-value repInfo.MaxPage
+chk close
+wait FormOutSeikyuMinyukin2
+show-value iTaishoYM.Value
+# 年の打ち間違い（QA-001）
+type iTaishoYM 3026/12
+vkey Tab
+show-value iTaishoYM.Value
+show-text iTaishoYM
+type iTaishoYM 2026/12
+vkey Tab
+show-value iTaishoYM.Value
+show-text iTaishoYM
+vkey F9
+sleep 1500
+show-top
+chk msgbox OK
+wait FormOutSeikyuMinyukin2
+key F12
+wait FormMain2
+click btnRepSeikyuMinyukin
+wait FormOutSeikyuMinyukin2
+# 一覧に無い会員（QA-004）
+type iTaishoYM 2026/12
+vkey Tab
+type iKaiinFrom 999999
+vkey Tab
+show-value iKaiinFrom.SelectedValue
+show-text iKaiinFrom
+type iKaiinFrom 010003
+vkey Tab
+show-value iKaiinFrom.SelectedValue
+show-text iKaiinFrom
+type iKaiinFrom 10003
+vkey Tab
+show-value iKaiinFrom.SelectedValue
+show-text iKaiinFrom
+type iKaiinTo ありえない名前
+vkey F9
+sleep 1500
+show-top
+chk wait FormReportPreview2
+show-value repInfo.MaxPage
+chk close
+wait FormOutSeikyuMinyukin2
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+# 支払方法の欄に打つ
+focus iShiharaiFrom
+vkey D5
+show-value iShiharaiFrom.Text
+vkey Delete
+show-value iShiharaiFrom.Text
+set iShiharaiFrom index:-1
+# 見えない字（QA-005）
+type iTaishoYM 2026/12
+vkey Ctrl+Shift+D6
+show-text iTaishoYM
+vkey Tab
+show-value iTaishoYM.Value
+# Esc・Enter
+focus iTaishoYM
+vkey Enter
+show-focus
+vkey Escape
+show-top
+res
+repeat 15 key F12 | wait FormMain2 | click btnRepSeikyuMinyukin | wait FormOutSeikyuMinyukin2
+res
+key F12
+wait FormMain2
+
+# ===== F029
+open-time click:btnRepChosyuMeisaiYear FormOutChosyuMeisaiYear2
+show-focus
+show-text iTaishoYear
+type iTaishoYear
+vkey F9
+show-tooltip
+show-focus
+type iTaishoYear ２０２６
+vkey Tab
+show-value iTaishoYear.Value
+type iTaishoYear R7
+vkey Tab
+show-value iTaishoYear.Value
+type iTaishoYear 26
+vkey Tab
+show-value iTaishoYear.Value
+show-text iTaishoYear
+type iTaishoYear abc
+vkey Tab
+show-value iTaishoYear.Value
+type iTaishoYear 3026
+vkey Tab
+show-value iTaishoYear.Value
+show-text iTaishoYear
+type iTaishoYear 2026
+vkey Tab
+show-value iTaishoYear.Value
+key F12
+wait FormMain2
+click btnRepChosyuMeisaiYear
+wait FormOutChosyuMeisaiYear2
+type iTaishoYear 2025
+vkey Tab
+type iTaishoYear 20261
+vkey Tab
+show-value iTaishoYear.Value
+show-text iTaishoYear
+type iTaishoYear 20261
+vkey F9
+sleep 1500
+show-top
+chk wait FormReportPreview2
+show-value repInfo.MaxPage
+chk close
+wait FormOutChosyuMeisaiYear2
+type iTaishoYear 2026
+vkey Tab
+type iIryoFrom 99999
+vkey Tab
+show-value iIryoFrom.SelectedValue
+show-text iIryoFrom
+type iIryoFrom 20002
+vkey Tab
+show-value iIryoFrom.SelectedValue
+show-text iIryoFrom
+set iIryoFrom index:-1
+focus iZaisekiFrom
+vkey D3
+show-value iZaisekiFrom.Text
+set iZaisekiFrom index:-1
+type iTaishoYear 2026
+vkey Ctrl+Shift+D6
+show-text iTaishoYear
+vkey Tab
+show-value iTaishoYear.Value
+res
+repeat 15 key F12 | wait FormMain2 | click btnRepChosyuMeisaiYear | wait FormOutChosyuMeisaiYear2
+res
+key F12
+wait FormMain2
+
+# ===== F030
+open-time click:btnRepHikiKozaShukei FormOutHikiotoshiKozaShukei2
+show-focus
+expect-enabled iTaishoYMTo false
+set rdoFukusu checked:true
+show-value iTaishoYMTo.Value
+expect-enabled iTaishoYMTo true
+tab-order Tab 6
+type iTaishoYMTo
+vkey F9
+show-tooltip
+show-focus
+type iTaishoYM
+vkey F9
+show-tooltip
+show-focus
+set rdoTangetsu checked:true
+type iTaishoYM 2026/13
+vkey F9
+show-tooltip
+show-value iTaishoYM.Value
+type iTaishoYM 2026/12
+vkey Tab
+type iTaishoYM 2026/13
+vkey F9
+sleep 1500
+show-top
+chk wait FormReportPreview2
+chk show-value repInfo.MaxPage
+chk close
+wait FormOutHikiotoshiKozaShukei2
+type iTaishoYM ２０２６／１２
+vkey Tab
+show-value iTaishoYM.Value
+type iTaishoYM abc
+vkey Tab
+show-value iTaishoYM.Value
+type iTaishoYM 2026/12
+vkey Ctrl+Shift+D6
+show-text iTaishoYM
+vkey Tab
+show-value iTaishoYM.Value
+res
+repeat 15 key F12 | wait FormMain2 | click btnRepHikiKozaShukei | wait FormOutHikiotoshiKozaShukei2
+res

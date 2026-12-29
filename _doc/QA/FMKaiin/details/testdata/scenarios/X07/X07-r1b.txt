@@ -1,0 +1,25 @@
+# 直るまでは NG（err.log に「書き戻す先の行がありません。」）: QA-010 の続き（X07.md）
+# X07-r1b X07-r1 の起こし直し。作り直す前と後の 10001 の 2026/06 の行数と金額も見る
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait-long FormMain2 60
+click navHikiotoshi
+click btnHikiotoshi
+wait FormHikiotoshi2
+set iDateYM 2026/06/01
+wait FormHikiotoshi2
+select-row grid 0
+show-sql SELECT COUNT(*) & '件 ' & SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/06/01# AND ID_Kaiin IN (SELECT ID_Kaiin FROM t_kaiin WHERE CD_Kaiin = 10001)
+key F8
+wait FormHikiotoshi2_DlgEntry
+select-row grid 0
+type iCost 5
+key F12
+msgbox Yes キャンセル
+wait FormHikiotoshi2
+key F6
+msgbox Yes 再作成します
+msgbox OK 再作成しました
+wait FormHikiotoshi2
+show-sql SELECT COUNT(*) & '件 ' & SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/06/01# AND ID_Kaiin IN (SELECT ID_Kaiin FROM t_kaiin WHERE CD_Kaiin = 10001)

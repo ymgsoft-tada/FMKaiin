@@ -1,0 +1,36 @@
+# QA-145: 銀行・支店がマスターに無い振込先は、知らせるか、コードを出す。金額は落ちない
+#   足した命令は R036/R036-commands.cs。使い方はそのファイルの先頭
+#db qa-demo
+#timeout 900
+sql UPDATE t_kaihi SET Kaihi_BankCode = NULL, Kaihi_BankCodeShiten = NULL, Kaihi_BankKozaType = NULL, Kaihi_BankKozaNo = NULL WHERE CD_Kaihi = 40100
+sql UPDATE t_kaihi SET Kaihi_BankCode = 7777, Kaihi_BankCodeShiten = 777 WHERE CD_Kaihi = 40200
+sql UPDATE t_kaihi SET Kaihi_BankCodeShiten = NULL WHERE CD_Kaihi = 40300
+sql UPDATE t_kaihi SET Kaihi_BankKozaType = 0 WHERE CD_Kaihi = 40400
+sql UPDATE t_kaihi SET Kaihi_BankKozaName = NULL, Kaihi_BankKozaNameKana = NULL WHERE CD_Kaihi = 40500
+sql UPDATE t_kaihi SET Kaihi_BankKozaNo = NULL WHERE CD_Kaihi = 40600
+sql UPDATE t_kaihi SET Kaihi_BankCode = NULL WHERE CD_Kaihi = 40700
+sql UPDATE t_kaihi SET Kaihi_BankKozaNo = '0000000' WHERE CD_Kaihi = 40800
+sql UPDATE t_kaihi SET Kaihi_BankKozaNo = '0000123' WHERE CD_Kaihi = 40900
+sql UPDATE t_kaihi SET Kaihi_BankCode = 7777, Kaihi_BankCodeShiten = 777, Kaihi_BankKozaNameKana = '1' WHERE CD_Kaihi = 41000
+sql UPDATE t_hikiotoshi SET ID_Kaihi = 88888 WHERE Hiki_DateYM = #2026/12/01# AND ID_Kaihi IN (SELECT ID_Kaihi FROM t_kaihi WHERE CD_Kaihi = 41200)
+login 1 mihon
+wait-long FormMain2 90
+click navHikiotoshi
+dump-sql out\kaihi.tsv SELECT * FROM t_kaihi
+dump-sql out\kaiin.tsv SELECT CD_Kaiin, ID_Kaiin, Kaiin_Name, Kaiin_TypeZaiseki, ID_Iryokikan, Kaiin_Fax, Kaiin_FaxSofusaki FROM t_kaiin
+dump-sql out\hiki.tsv SELECT * FROM t_hikiotoshi
+dump-sql out\ifax.tsv SELECT * FROM t_ifax
+dump-sql out\kk.tsv SELECT * FROM t_kaiin_kaihi
+dump-sql out\irk.tsv SELECT ID_Iryokikan, IRK_Name, IRK_Fax1 FROM t_iryokikan
+click btnXlsFurikomi
+wait FormOutExcelFurikomi2
+type iDateYM 2026/12
+press Tab
+show-text iDate
+tick
+key F11
+filedialog out\kake.xlsx
+sleep 1500
+wait-long FormOutExcelFurikomi2 120
+tick
+file-info out\kake.xlsx

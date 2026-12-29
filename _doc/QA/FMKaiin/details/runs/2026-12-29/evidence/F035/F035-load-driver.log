@@ -1,0 +1,39 @@
+ok 4 login 1 mihon
+ok 5 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 6 click navMaster
+ok 7 open-time click:btnMasterBasic FormMasterBasic2  [511ms]
+ok 8 res  [USER 172, GDI 143, ハンドル 699, Private 201892 KB, 最大 Working 235208 KB, 管理 115355 KB]
+ok 9 open-time fkey:F5 FormMasterBasic2_Bank  [85ms]
+ok 10 open-time fkey:F3 FormMasterBasic2_Bank_DlgEntry  [107ms]
+ok 11 key F12
+ok 12 wait FormMasterBasic2_Bank  [タイトル: 銀行情報]
+ok 13 res  [USER 186, GDI 152, ハンドル 699, Private 205060 KB, 最大 Working 239188 KB, 管理 115829 KB]
+ok 14 repeat 20 key F3 | wait FormMasterBasic2_Bank_DlgEntry | key F12 | wait FormMasterBasic2_Bank  [20 回 42389ms]
+ok 15 res  [USER 182, GDI 150, ハンドル 678, Private 205080 KB, 最大 Working 241688 KB, 管理 115832 KB]
+ok 16 key F12
+ok 17 wait FormMasterBasic2  [タイトル: 基本情報]
+ok 18 repeat 20 key F5 | wait FormMasterBasic2_Bank | key F12 | wait FormMasterBasic2  [20 回 42347ms]
+ok 19 res  [USER 168, GDI 142, ハンドル 673, Private 202852 KB, 最大 Working 241688 KB, 管理 115547 KB]
+ok 20 key F12
+ok 21 wait FormMain2  [タイトル: 会員管理システム]
+ok 22 repeat 20 click btnMasterBasic | wait FormMasterBasic2 | key F12 | wait FormMain2  [20 回 42268ms]
+ok 23 res  [USER 117, GDI 103, ハンドル 664, Private 199688 KB, 最大 Working 241688 KB, 管理 115177 KB]
+ok 24 open-time click:btnMasterTantosha FormMasterTantosha2  [404ms]
+ok 25 open-time fkey:F3 FormMasterTantosha2_DlgEntry  [74ms]
+ok 26 open-time fkey:F5 FormMasterTantosha2_DlgPwd  [52ms]
+ok 27 key F12
+ok 28 wait FormMasterTantosha2_DlgEntry  [タイトル: 担当者マスタ：訂正]
+ok 29 repeat 20 key F5 | wait FormMasterTantosha2_DlgPwd | key F12 | wait FormMasterTantosha2_DlgEntry  [20 回 42399ms]
+ok 30 res  [USER 158, GDI 128, ハンドル 664, Private 205332 KB, 最大 Working 241688 KB, 管理 115844 KB]
+ok 31 key F12
+ok 32 wait FormMasterTantosha2  [タイトル: 担当者マスタ]
+ok 33 open-time fkey:F2 FormMasterTantosha2_DlgEntry  [168ms]
+ok 34 key F12
+ok 35 wait FormMasterTantosha2  [タイトル: 担当者マスタ]
+ok 36 repeat 20 key F2 | wait FormMasterTantosha2_DlgEntry | key F12 | wait FormMasterTantosha2  [20 回 42329ms]
+ok 37 res  [USER 133, GDI 113, ハンドル 664, Private 203080 KB, 最大 Working 241688 KB, 管理 115575 KB]
+ok 38 key F12
+ok 39 wait FormMain2  [タイトル: 会員管理システム]
+ok 40 repeat 20 click btnMasterTantosha | wait FormMasterTantosha2 | key F12 | wait FormMain2  [20 回 42234ms]
+ok 41 res  [USER 117, GDI 103, ハンドル 670, Private 200584 KB, 最大 Working 241688 KB, 管理 115236 KB]
+ALL PASSED

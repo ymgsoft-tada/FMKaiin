@@ -1,0 +1,35 @@
+# F006-delete-fetch 【NG になる: QA-063】足した行の金額を打ってすぐ F4 でその行を消しても、残った行（会員 10002 の 2026/05、-5,250 円）は変わらないのが正しい
+# 足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
+#   会員 10002 の調整（2026/05、ID_Auto 2、-5,250 円）は、変わらないのが正しい
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait-long FormMain2 60
+click navKaiin
+click btnKaiin
+wait-long FormKaiin2 60
+select-row grid 1
+key F9
+wait FormKaiin2_DlgChosei
+expect-text iKaiin 10002*
+expect-value dvGrid.Count 1
+vkey F2
+show-focus
+type iDateYM 2027/04
+press Tab
+type iKaihi 12000
+press Tab
+type iCost 4444
+show-focus
+capture F006-T01-before-f4
+vkey F4
+msgbox Yes 削除
+wait FormKaiin2_DlgChosei
+expect-value dvGrid.Count 1
+show-table dvGrid
+capture F006-T01-after-f4
+vkey F11
+wait FormKaiin2
+show-sql SELECT KCS_Cost FROM t_kaiin_chosei WHERE ID_Auto = 2
+show-sql SELECT COUNT(*) FROM t_kaiin_chosei WHERE ID_Kaiin = 2
+expect-sql -5250 SELECT KCS_Cost FROM t_kaiin_chosei WHERE ID_Auto = 2

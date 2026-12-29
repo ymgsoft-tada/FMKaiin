@@ -1,0 +1,18 @@
+ok 5 login 1 mihon
+ok 6 wait FormMain2  [タイトル: 会員管理システム]
+ok 7 click navMaster
+ok 8 click btnMasterBasic
+ok 9 wait FormMasterBasic2  [タイトル: 基本情報]
+ok 10 type iName 検証Ｆ５医師会  [→ 「検証Ｆ５医師会」（7 字）]
+ok 11 vkey Tab  [フォーカス: iNameFurigana]
+ok 12 type iTel1_2 77  [→ 「77」（2 字）]
+ok 13 vkey Tab  [フォーカス: iTel1_3]
+ok 14 key F5
+ok 15 wait FormMasterBasic2_Bank  [タイトル: 銀行情報]
+ok 16 key F12
+ok 17 wait FormMasterBasic2  [タイトル: 基本情報]
+ok 18 expect-text iName 検証Ｆ５医師会
+ok 19 key F11
+ok 20 wait FormMain2  [タイトル: 会員管理システム]
+NG 21 expect-sql 1 SELECT COUNT(*) FROM t_basic WHERE BAS_Name = '検証Ｆ５医師会' : ScenarioException: 期待: 1 / 実際: 0
+FAILED 1

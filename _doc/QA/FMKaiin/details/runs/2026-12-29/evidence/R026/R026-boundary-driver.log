@@ -1,0 +1,68 @@
+ok 5 sql UPDATE t_kaiin SET Kaiin_Name='会員氏名十五文字例例例例例例例' WHERE CD_Kaiin=4006  [行数: 1]
+ok 6 sql UPDATE t_kaiin SET Kaiin_Name='𠮷野　𩸽髙﨑' WHERE CD_Kaiin=4007  [行数: 1]
+ok 7 login 1 mihon
+ok 8 wait FormMain2  [タイトル: 会員管理システム]
+ok 9 click navKaiin
+ok 10 click btnXlsShiminByoin
+ok 11 wait FormOutExcelShimingyoinKaihi2  [タイトル: Excel出力：市民病院会費請求]
+ok 12 type iYear 2026  [→ 「2026」（4 字）]
+ok 13 press Tab
+ok 14 set iPeriod index:0
+ok 15 set rdoKen checked:true
+ok 16 key F11
+ok 17 sleep 500
+ok 18 filedialog out\bnd-2026-1-Ken.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 19 sleep 1500
+ok 20 wait FormOutExcelShimingyoinKaihi2  [タイトル: Excel出力：市民病院会費請求]
+ok 21 msgbox-none
+ok 22 type iYear 2026  [→ 「2026」（4 字）]
+ok 23 press Tab
+ok 24 set iPeriod index:0
+ok 25 set rdoShi checked:true
+ok 26 key F11
+ok 27 sleep 500
+ok 28 filedialog out\bnd-2026-1-Shi.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 29 sleep 1500
+ok 30 wait FormOutExcelShimingyoinKaihi2  [タイトル: Excel出力：市民病院会費請求]
+ok 31 msgbox-none
+ok 32 type iYear 2026  [→ 「2026」（4 字）]
+ok 33 press Tab
+ok 34 set iPeriod index:1
+ok 35 set rdoKen checked:true
+ok 36 key F11
+ok 37 sleep 500
+ok 38 filedialog out\bnd-2026-2-Ken.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 39 sleep 1500
+ok 40 wait FormOutExcelShimingyoinKaihi2  [タイトル: Excel出力：市民病院会費請求]
+ok 41 msgbox-none
+ok 42 type iYear 2026  [→ 「2026」（4 字）]
+ok 43 press Tab
+ok 44 set iPeriod index:1
+ok 45 set rdoShi checked:true
+ok 46 key F11
+ok 47 sleep 500
+ok 48 filedialog out\bnd-2026-2-Shi.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 49 sleep 1500
+ok 50 wait FormOutExcelShimingyoinKaihi2  [タイトル: Excel出力：市民病院会費請求]
+ok 51 msgbox-none
+ok 52 type iYear 2026  [→ 「2026」（4 字）]
+ok 53 press Tab
+ok 54 set iPeriod index:2
+ok 55 set rdoKen checked:true
+ok 56 key F11
+ok 57 sleep 500
+ok 58 filedialog out\bnd-2026-3-Ken.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 59 sleep 1500
+ok 60 wait FormOutExcelShimingyoinKaihi2  [タイトル: Excel出力：市民病院会費請求]
+ok 61 msgbox-none
+ok 62 type iYear 2026  [→ 「2026」（4 字）]
+ok 63 press Tab
+ok 64 set iPeriod index:2
+ok 65 set rdoShi checked:true
+ok 66 key F11
+ok 67 sleep 500
+ok 68 filedialog out\bnd-2026-3-Shi.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 69 sleep 1500
+ok 70 wait FormOutExcelShimingyoinKaihi2  [タイトル: Excel出力：市民病院会費請求]
+ok 71 msgbox-none
+ALL PASSED

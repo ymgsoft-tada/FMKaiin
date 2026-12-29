@@ -1,0 +1,309 @@
+# 各種医会等申請書（F017・R021〜R025）: デモ用の会員で 5 種類を出し、会員の欄・書類タイプ・保存の画面の扱い・開閉のくり返しを見る
+#   QA-139（グループ会費が 2 つある会員 10005 の変更の申請書）で、検査（R021-demo.check.py）が NG になる
+#   中身は R021-demo.check.py が、テンプレートと DB から照らす
+#   命令 filedialog-name・filedialog-over は、担当 G5 が足したもの（testdata/scenarios/F033/filedialog-commands.cs）
+#db qa-demo
+#timeout 1800
+login 1 mihon
+wait FormMain2
+click navKaiin
+click btnXlsKaihiShinsei
+wait FormOutExcelKaihiShinsei2
+expect-focus iKaiinFrom
+show-text iKaiinFrom
+expect-value rdoNyukai.Checked true
+expect-value chkTaikai.Checked false
+expect-value iKaiinFrom.RowCount 14
+tab-order Tab 8
+tab-order Shift+Tab 8
+# 会員を選ばずに F11（A4）
+key F11
+expect-tooltip 空欄
+msgbox-none
+# 一覧に無いコード（A8・QA-004）
+type iKaiinFrom 99999
+press Tab
+show-text iKaiinFrom
+show-value iKaiinFrom.SelectedValue
+type iKaiinFrom 99999
+vkey F11
+show-tooltip
+msgbox-none
+# 退会者は、チェックを付けないと選べない
+type iKaiinFrom 10008
+press Tab
+show-text iKaiinFrom
+show-value iKaiinFrom.SelectedValue
+set chkTaikai checked:true
+expect-value iKaiinFrom.RowCount 19
+type iKaiinFrom 10008
+press Tab
+show-text iKaiinFrom
+set chkTaikai checked:false
+show-text iKaiinFrom
+show-value iKaiinFrom.SelectedValue
+key F11
+show-tooltip
+msgbox-none
+# 選んだ後に別の会員を打って、欄を離れずに F11（確定の前に読むか）
+type iKaiinFrom 10001
+press Tab
+show-text iKaiinFrom
+type iKaiinFrom 10002
+vkey F11
+filedialog-name
+filedialog cancel
+wait FormOutExcelKaihiShinsei2
+show-text iKaiinFrom
+# 名前の一部・前後の空白つきの貼り付け
+type iKaiinFrom 市民
+press Tab
+show-text iKaiinFrom
+paste iKaiinFrom \s10003\s
+press Tab
+show-text iKaiinFrom
+type iKaiinFrom 10001
+press Tab
+show-text iKaiinFrom
+set rdoNyukai checked:true
+key F11
+filedialog-name
+filedialog out\demo-10001-Nyukai.xlsx
+sleep 1500
+wait FormOutExcelKaihiShinsei2
+msgbox-none
+type iKaiinFrom 10001
+press Tab
+show-text iKaiinFrom
+set rdoNyukaiKenshui checked:true
+key F11
+filedialog-name
+filedialog out\demo-10001-NyukaiKenshui.xlsx
+sleep 1500
+wait FormOutExcelKaihiShinsei2
+msgbox-none
+type iKaiinFrom 10001
+press Tab
+show-text iKaiinFrom
+set rdoHenko checked:true
+key F11
+filedialog-name
+filedialog out\demo-10001-Henko.xlsx
+sleep 1500
+wait FormOutExcelKaihiShinsei2
+msgbox-none
+type iKaiinFrom 10001
+press Tab
+show-text iKaiinFrom
+set rdoHenkoKorei checked:true
+key F11
+filedialog-name
+filedialog out\demo-10001-HenkoKorei.xlsx
+sleep 1500
+wait FormOutExcelKaihiShinsei2
+msgbox-none
+type iKaiinFrom 10001
+press Tab
+show-text iKaiinFrom
+set rdoHenko4joC checked:true
+key F11
+filedialog-name
+filedialog out\demo-10001-Henko4joC.xlsx
+sleep 1500
+wait FormOutExcelKaihiShinsei2
+msgbox-none
+type iKaiinFrom 10005
+press Tab
+show-text iKaiinFrom
+set rdoHenko checked:true
+key F11
+filedialog-name
+filedialog out\demo-10005-Henko.xlsx
+sleep 1500
+wait FormOutExcelKaihiShinsei2
+msgbox-none
+type iKaiinFrom 10006
+press Tab
+show-text iKaiinFrom
+set rdoNyukai checked:true
+key F11
+filedialog-name
+filedialog out\demo-10006-Nyukai.xlsx
+sleep 1500
+wait FormOutExcelKaihiShinsei2
+msgbox-none
+type iKaiinFrom 10012
+press Tab
+show-text iKaiinFrom
+set rdoHenkoKorei checked:true
+key F11
+filedialog-name
+filedialog out\demo-10012-HenkoKorei.xlsx
+sleep 1500
+wait FormOutExcelKaihiShinsei2
+msgbox-none
+type iKaiinFrom 10011
+press Tab
+show-text iKaiinFrom
+set rdoNyukaiKenshui checked:true
+key F11
+filedialog-name
+filedialog out\demo-10011-NyukaiKenshui.xlsx
+sleep 1500
+wait FormOutExcelKaihiShinsei2
+msgbox-none
+type iKaiinFrom 10016
+press Tab
+show-text iKaiinFrom
+set rdoNyukaiKenshui checked:true
+key F11
+filedialog-name
+filedialog out\demo-10016-NyukaiKenshui.xlsx
+sleep 1500
+wait FormOutExcelKaihiShinsei2
+msgbox-none
+type iKaiinFrom 10019
+press Tab
+show-text iKaiinFrom
+set rdoHenko4joC checked:true
+key F11
+filedialog-name
+filedialog out\demo-10019-Henko4joC.xlsx
+sleep 1500
+wait FormOutExcelKaihiShinsei2
+msgbox-none
+type iKaiinFrom 10002
+press Tab
+show-text iKaiinFrom
+set rdoHenko checked:true
+key F11
+filedialog-name
+filedialog out\demo-10002-Henko.xlsx
+sleep 1500
+wait FormOutExcelKaihiShinsei2
+msgbox-none
+type iKaiinFrom 10015
+press Tab
+show-text iKaiinFrom
+set rdoHenko checked:true
+key F11
+filedialog-name
+filedialog out\demo-10015-Henko.xlsx
+sleep 1500
+wait FormOutExcelKaihiShinsei2
+msgbox-none
+type iKaiinFrom 10005
+press Tab
+show-text iKaiinFrom
+set rdoNyukai checked:true
+key F11
+filedialog-name
+filedialog out\demo-10005-Nyukai.xlsx
+sleep 1500
+wait FormOutExcelKaihiShinsei2
+msgbox-none
+type iKaiinFrom 10012
+press Tab
+show-text iKaiinFrom
+set rdoHenko checked:true
+key F11
+filedialog-name
+filedialog out\demo-10012-Henko.xlsx
+sleep 1500
+wait FormOutExcelKaihiShinsei2
+msgbox-none
+type iKaiinFrom 10005
+press Tab
+show-text iKaiinFrom
+set rdoHenkoKorei checked:true
+key F11
+filedialog-name
+filedialog out\demo-10005-HenkoKorei.xlsx
+sleep 1500
+wait FormOutExcelKaihiShinsei2
+msgbox-none
+type iKaiinFrom 10005
+press Tab
+show-text iKaiinFrom
+set rdoHenko4joC checked:true
+key F11
+filedialog-name
+filedialog out\demo-10005-Henko4joC.xlsx
+sleep 1500
+wait FormOutExcelKaihiShinsei2
+msgbox-none
+set chkTaikai checked:true
+type iKaiinFrom 10008
+press Tab
+show-text iKaiinFrom
+set rdoNyukai checked:true
+key F11
+filedialog-name
+filedialog out\demo-10008-Nyukai.xlsx
+sleep 1500
+wait FormOutExcelKaihiShinsei2
+msgbox-none
+set chkTaikai checked:false
+# 同じ条件をもう一度（D4）
+type iKaiinFrom 10001
+press Tab
+set rdoHenko checked:true
+key F11
+filedialog out\again-10001-Henko.xlsx
+sleep 1500
+wait FormOutExcelKaihiShinsei2
+# 時間（データの読み出しから保存の画面が出るまで）
+repeat 1 key F11 | filedialog cancel | wait FormOutExcelKaihiShinsei2
+# 保存の画面: 取り消し・.xls・拡張子なし・上書き・2 度押し・Esc（B2・B6・D5）
+key F11
+filedialog cancel
+wait FormOutExcelKaihiShinsei2
+msgbox-none
+key F11
+filedialog out\ext.xls
+sleep 1500
+wait FormOutExcelKaihiShinsei2
+expect-file out\ext.xlsx exists
+expect-file out\ext.xls missing
+key F11
+filedialog out\noext
+sleep 1500
+wait FormOutExcelKaihiShinsei2
+expect-file out\noext.xlsx exists
+set rdoNyukai checked:true
+key F11
+filedialog out\over.xlsx
+sleep 1500
+wait FormOutExcelKaihiShinsei2
+set rdoHenko checked:true
+key F11
+filedialog-over out\over.xlsx No
+sleep 800
+wait FormOutExcelKaihiShinsei2
+msgbox-none
+key F11
+filedialog-over out\over.xlsx Yes
+sleep 1500
+wait FormOutExcelKaihiShinsei2
+msgbox-none
+vkey F11 2 200
+filedialog cancel
+sleep 1500
+show-top
+wait FormOutExcelKaihiShinsei2
+msgbox-none
+vkey Escape
+sleep 500
+show-top
+wait FormOutExcelKaihiShinsei2
+capture R021-form
+key F12
+wait FormMain2
+res
+repeat 3 click btnXlsKaihiShinsei | wait FormOutExcelKaihiShinsei2 | key F12 | wait FormMain2
+res
+repeat 20 click btnXlsKaihiShinsei | wait FormOutExcelKaihiShinsei2 | key F12 | wait FormMain2
+res
+open-time click:btnXlsKaihiShinsei FormOutExcelKaihiShinsei2
+key F12
+wait FormMain2

@@ -1,0 +1,30 @@
+# F007・F008・F009 の速さと、開け閉めをくり返したときの量（qa-load が無いので、2007 行の CSV で測る）
+#   CSV のパスは、gen.py（F007/F007-gen.py）で作った W/scen/G12/data を指す。別の場所に作ったら書き換える
+#db qa-demo
+#timeout 1500
+login 1 mihon
+wait-long FormMain2 120
+click navKaiin
+open-time click:btnMamisImport FormMamisImport2
+set iFile D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-big.csv
+open-time fkey:F11 FormMamisImport2_DlgConfirm
+show-text lblSummary
+key F12
+wait FormMamisImport2
+open-time fkey:F8 FormMamisImport2_DlgItems
+key F12
+wait FormMamisImport2
+open-time fkey:F9 FormMamisImport2_DlgLog
+key F12
+wait FormMamisImport2
+res
+repeat 15 key F11 | wait-long FormMamisImport2_DlgConfirm 60 | key F12 | wait-long FormMamisImport2 30
+res
+repeat 15 key F11 | wait-long FormMamisImport2_DlgConfirm 60 | key F12 | wait-long FormMamisImport2 30
+res
+repeat 15 key F8 | wait FormMamisImport2_DlgItems | key F12 | wait FormMamisImport2 | key F9 | wait-long FormMamisImport2_DlgLog 30 | key F12 | wait FormMamisImport2
+res
+key F12
+wait FormMain2
+repeat 15 click btnMamisImport | wait FormMamisImport2 | key F12 | wait FormMain2
+res

@@ -1,0 +1,190 @@
+# K-41 の後半: QA-100（使われている銀行コードを訂正で変える）の後の、FB データと帳票への影響
+#   0138-611（会員 17 人の口座①）を 0138-999 に、2304-001（会費の振込先と基本情報の振込元）を 2304-998 に変える。前と後で同じ出力を取り、redo-K41-t42.check.py で比べる
+#   出力: FB データ（と結果のログ）、未入金者用請求書（R015。振込先は基本情報の銀行）、所属医会別引落集計表（R013）、引落口座別集計表（R017）、総合振込（R029）
+#db qa-demo
+#timeout 2400
+login 1 mihon
+wait-long FormMain2 120
+# ---- 出力（pre）----
+click navHikiotoshi
+click btnCreateBankFile
+wait FormCreateBankFile2
+show-value iBank.SelectedValue
+type iDateYM 2026/12
+press Tab
+type iDate 2026/12/25
+press Tab
+key F11
+filedialog out\pre-fb.TXT
+wait-long FormLogView2 120
+dump-table Table out\pre-fblog.tsv
+click btnClose
+wait FormCreateBankFile2
+key F12
+wait FormMain2
+click navHikiotoshi
+click btnRepSeikyuMinyukin
+wait FormOutSeikyuMinyukin2
+set iTaishoYM 2026/12/01
+set iKaiinFrom index:0
+set iKaiinTo index:0
+key F9
+wait-long FormReportPreview2 180
+click btnSave
+filedialog out\pre-r015.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutSeikyuMinyukin2
+key F12
+wait FormMain2
+click navHikiotoshi
+click btnRepHikiIkaiShukei
+wait FormOutHikiotoshiIkaiShukei2
+set rdoTangetsu checked:true
+set iTaishoYM 2026/12/01
+set iIkaiFrom index:-1
+set iIkaiTo index:-1
+key F9
+wait-long FormReportPreview2 300
+dump-table repInfo.View out\pre-r013.tsv
+click btnSave
+filedialog out\pre-r013.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiIkaiShukei2
+key F12
+wait FormMain2
+click navHikiotoshi
+click btnRepHikiKozaShukei
+wait FormOutHikiotoshiKozaShukei2
+set rdoTangetsu checked:true
+set iTaishoYM 2026/12/01
+key F9
+wait-long FormReportPreview2 300
+dump-table repInfo.View out\pre-r017.tsv
+click btnSave
+filedialog out\pre-r017.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiKozaShukei2
+key F12
+wait FormMain2
+click navHikiotoshi
+click btnXlsFurikomi
+wait FormOutExcelFurikomi2
+type iDateYM 2026/12
+press Tab
+key F11
+filedialog out\pre-r029.xlsx
+sleep 1500
+wait-long FormOutExcelFurikomi2 120
+key F12
+wait FormMain2
+# ---- 銀行コードの訂正（QA-100 の操作）----
+click navMaster
+click btnMasterBankCode
+wait FormMasterBankCode2
+type iBank 0138
+type iShiten 611
+select-row grid 0
+key F3
+wait FormMasterBankCode2_DlgEntry
+type iShitenCode 999
+key F11
+wait FormMasterBankCode2
+type iBank 2304
+type iShiten 1
+select-row grid 0
+key F3
+wait FormMasterBankCode2_DlgEntry
+show-text iShitenCode
+type iShitenCode 998
+key F11
+wait FormMasterBankCode2
+key F12
+wait FormMain2
+show-sql SELECT COUNT(*) FROM t_bank_code WHERE (BCD_Code = 138 AND BCD_CodeShiten = 999) OR (BCD_Code = 2304 AND BCD_CodeShiten = 998)
+show-sql SELECT COUNT(*) FROM t_kaihi WHERE Kaihi_BankCode = 2304 AND Kaihi_BankCodeShiten = 1
+show-sql SELECT COUNT(*) FROM t_bank WHERE BNK_Code = 2304 AND BNK_CodeShiten = 1
+# ---- 出力（post）----
+click navHikiotoshi
+click btnCreateBankFile
+wait FormCreateBankFile2
+show-value iBank.SelectedValue
+type iDateYM 2026/12
+press Tab
+type iDate 2026/12/25
+press Tab
+key F11
+filedialog out\post-fb.TXT
+wait-long FormLogView2 120
+dump-table Table out\post-fblog.tsv
+click btnClose
+wait FormCreateBankFile2
+key F12
+wait FormMain2
+click navHikiotoshi
+click btnRepSeikyuMinyukin
+wait FormOutSeikyuMinyukin2
+set iTaishoYM 2026/12/01
+set iKaiinFrom index:0
+set iKaiinTo index:0
+key F9
+wait-long FormReportPreview2 180
+click btnSave
+filedialog out\post-r015.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutSeikyuMinyukin2
+key F12
+wait FormMain2
+click navHikiotoshi
+click btnRepHikiIkaiShukei
+wait FormOutHikiotoshiIkaiShukei2
+set rdoTangetsu checked:true
+set iTaishoYM 2026/12/01
+set iIkaiFrom index:-1
+set iIkaiTo index:-1
+key F9
+wait-long FormReportPreview2 300
+dump-table repInfo.View out\post-r013.tsv
+click btnSave
+filedialog out\post-r013.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiIkaiShukei2
+key F12
+wait FormMain2
+click navHikiotoshi
+click btnRepHikiKozaShukei
+wait FormOutHikiotoshiKozaShukei2
+set rdoTangetsu checked:true
+set iTaishoYM 2026/12/01
+key F9
+wait-long FormReportPreview2 300
+dump-table repInfo.View out\post-r017.tsv
+click btnSave
+filedialog out\post-r017.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiKozaShukei2
+key F12
+wait FormMain2
+click navHikiotoshi
+click btnXlsFurikomi
+wait FormOutExcelFurikomi2
+type iDateYM 2026/12
+press Tab
+key F11
+filedialog out\post-r029.xlsx
+sleep 1500
+wait-long FormOutExcelFurikomi2 120
+key F12
+wait FormMain2
+click navMaster
+click btnMasterBasic
+wait FormMasterBasic2
+show-text iBank
+capture post-basic
+key F12
+wait FormMain2

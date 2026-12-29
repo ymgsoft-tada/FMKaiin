@@ -1,0 +1,239 @@
+ok 4 login 0 ＊＊＊
+ok 5 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 6 click navMaster
+ok 7 click btnMasterKyuDataIko
+ok 8 wait FormKyuDataIko2  [タイトル: 旧データ移行]
+ok 9 show-focus  [フォーカス: iFileKaihi1]
+ok 10 capture kyu0
+ok 11 set tabMain index:3
+ok 12 click btnSankaIkaiCheck
+ok 13 expect-tooltip 空欄  [表示: [入力必須項目] 空欄にする事はできません。]
+ok 14 set iFileSankaIkai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sk.csv
+ok 15 click btnSankaIkaiCheck
+ok 16 expect-tooltip 空欄  [表示: [入力必須項目] 空欄にする事はできません。]
+ok 17 set iFileShiharai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\nothing.csv
+ok 18 click btnSankaIkaiCheck
+ok 19 msgbox OK ファイルが見つかりません  [メッセージ: [旧データ移行] ファイルが見つかりません。 / D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\nothing.csv]
+ok 20 wait FormKyuDataIko2  [タイトル: 旧データ移行]
+ok 21 set iFileSankaIkai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sk.csv
+ok 22 set iFileShiharai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sh-4.csv
+ok 23 click btnSankaIkaiCheck
+ok 24 wait-long FormLogView2 60  [タイトル: 実行結果]
+    F_No	F_Type	F_Message
+    1	0	■ 参加医会・支払方法
+    2	0	D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sk.csvを読み込みました。データ行：1件
+    3	1	支払方法のCSV 3行目：支払方法「4」が正しくありません。
+    4	1	エラーがあるため、取込を中止しました。データベースは更新していません。
+    （4 行）
+ok 25 show-table Table
+ok 26 click btnClose
+ok 27 wait FormKyuDataIko2  [タイトル: 旧データ移行]
+ok 28 set iFileSankaIkai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sk.csv
+ok 29 set iFileShiharai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sh-m1.csv
+ok 30 click btnSankaIkaiCheck
+ok 31 wait-long FormLogView2 60  [タイトル: 実行結果]
+    F_No	F_Type	F_Message
+    1	0	■ 参加医会・支払方法
+    2	0	D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sk.csvを読み込みました。データ行：1件
+    3	1	支払方法のCSV 3行目：支払方法「-1」が正しくありません。
+    4	1	エラーがあるため、取込を中止しました。データベースは更新していません。
+    （4 行）
+ok 32 show-table Table
+ok 33 click btnClose
+ok 34 wait FormKyuDataIko2  [タイトル: 旧データ移行]
+ok 35 set iFileSankaIkai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sk.csv
+ok 36 set iFileShiharai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sh-zen.csv
+ok 37 click btnSankaIkaiCheck
+ok 38 wait-long FormLogView2 60  [タイトル: 実行結果]
+    F_No	F_Type	F_Message
+    1	0	■ 参加医会・支払方法
+    2	0	D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sk.csvを読み込みました。データ行：1件
+    3	1	支払方法のCSV 3行目：支払方法「１」が正しくありません。
+    4	1	エラーがあるため、取込を中止しました。データベースは更新していません。
+    （4 行）
+ok 39 show-table Table
+ok 40 click btnClose
+ok 41 wait FormKyuDataIko2  [タイトル: 旧データ移行]
+ok 42 set iFileSankaIkai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sk.csv
+ok 43 set iFileShiharai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sh-empty.csv
+ok 44 click btnSankaIkaiCheck
+ok 45 wait-long FormLogView2 60  [タイトル: 実行結果]
+    F_No	F_Type	F_Message
+    1	0	■ 参加医会・支払方法
+    2	0	D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sk.csvを読み込みました。データ行：1件
+    3	1	支払方法のCSV 3行目：支払方法「」が正しくありません。
+    4	1	エラーがあるため、取込を中止しました。データベースは更新していません。
+    （4 行）
+ok 46 show-table Table
+ok 47 click btnClose
+ok 48 wait FormKyuDataIko2  [タイトル: 旧データ移行]
+ok 49 set iFileSankaIkai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sk.csv
+ok 50 set iFileShiharai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sh-sp.csv
+ok 51 click btnSankaIkaiCheck
+ok 52 wait-long FormLogView2 60  [タイトル: 実行結果]
+    F_No	F_Type	F_Message
+    1	0	■ 参加医会・支払方法
+    2	0	D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sk.csvを読み込みました。データ行：1件
+    3	0	D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sh-sp.csvを読み込みました。データ行：4件
+    4	0	突合のみ実行します。データベースは更新しません。
+    5	0	会員 10002：会費が変わります。6件 → 4件（追加1・削除3）
+    6	0	参加医会のExcelにない会員18人の会費は変更しません。
+    7	0	会員の会費：4件（口座① 4件）
+    8	3	参加医会・支払方法を突合しました。会費が変わる会員：1人／変更なし：0人
+    （8 行）
+ok 53 show-table Table
+ok 54 click btnClose
+ok 55 wait FormKyuDataIko2  [タイトル: 旧データ移行]
+ok 56 set iFileSankaIkai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sk-dup.csv
+ok 57 set iFileShiharai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sh0.csv
+ok 58 click btnSankaIkaiCheck
+ok 59 wait-long FormLogView2 60  [タイトル: 実行結果]
+    F_No	F_Type	F_Message
+    1	0	■ 参加医会・支払方法
+    2	0	D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sk-dup.csvを読み込みました。データ行：2件
+    3	0	D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sh0.csvを読み込みました。データ行：4件
+    4	1	3行目（10002）：会員コードが2行目と重複しています。
+    5	1	エラーがあるため、取込を中止しました。データベースは更新していません。
+    （5 行）
+ok 60 show-table Table
+ok 61 click btnClose
+ok 62 wait FormKyuDataIko2  [タイトル: 旧データ移行]
+ok 63 set iFileSankaIkai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sk-nokaiin.csv
+ok 64 set iFileShiharai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sh0.csv
+ok 65 click btnSankaIkaiCheck
+ok 66 wait-long FormLogView2 60  [タイトル: 実行結果]
+    F_No	F_Type	F_Message
+    1	0	■ 参加医会・支払方法
+    2	0	D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sk-nokaiin.csvを読み込みました。データ行：2件
+    3	0	D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sh0.csvを読み込みました。データ行：4件
+    4	1	3行目（99999）：会員が登録されていません。
+    5	1	登録されていない会員が1人います。先に「会員」タブで会員を移行してください。
+    6	1	エラーがあるため、取込を中止しました。データベースは更新していません。
+    （6 行）
+ok 67 show-table Table
+ok 68 click btnClose
+ok 69 wait FormKyuDataIko2  [タイトル: 旧データ移行]
+ok 70 set iFileSankaIkai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sk-sjis.csv
+ok 71 set iFileShiharai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sh0.csv
+ok 72 click btnSankaIkaiCheck
+ok 73 wait-long FormLogView2 60  [タイトル: 実行結果]
+    F_No	F_Type	F_Message
+    1	0	■ 参加医会・支払方法
+    2	0	D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sk-sjis.csvを読み込みました。データ行：1件
+    3	0	D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sh0.csvを読み込みました。データ行：4件
+    4	0	突合のみ実行します。データベースは更新しません。
+    5	0	会員 10002：会費が変わります。6件 → 4件（追加1・削除3・支払方法の変更1）
+    6	0	参加医会のExcelにない会員18人の会費は変更しません。
+    7	0	会員の会費：4件（空 2件／口座① 2件）
+    8	3	参加医会・支払方法を突合しました。会費が変わる会員：1人／変更なし：0人
+    （8 行）
+ok 74 show-table Table
+ok 75 click btnClose
+ok 76 wait FormKyuDataIko2  [タイトル: 旧データ移行]
+ok 77 set iFileSankaIkai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sk-u8nobom.csv
+ok 78 set iFileShiharai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sh0.csv
+ok 79 click btnSankaIkaiCheck
+ok 80 wait-long FormLogView2 60  [タイトル: 実行結果]
+    F_No	F_Type	F_Message
+    1	0	■ 参加医会・支払方法
+    2	1	指定されたファイルは、取込対象のファイルではありません。（見出し「会員ｺｰﾄﾞ」がありません）
+    （2 行）
+ok 81 show-table Table
+ok 82 click btnClose
+ok 83 wait FormKyuDataIko2  [タイトル: 旧データ移行]
+ok 84 set iFileSankaIkai "D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sk.csv"
+ok 85 set iFileShiharai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sh0.csv
+ok 86 click btnSankaIkaiCheck
+ok 87 wait-long FormLogView2 60  [タイトル: 実行結果]
+    F_No	F_Type	F_Message
+    1	0	■ 参加医会・支払方法
+    2	0	D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sk.csvを読み込みました。データ行：1件
+    3	0	D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sh0.csvを読み込みました。データ行：4件
+    4	0	突合のみ実行します。データベースは更新しません。
+    5	0	会員 10002：会費が変わります。6件 → 4件（追加1・削除3・支払方法の変更1）
+    6	0	参加医会のExcelにない会員18人の会費は変更しません。
+    7	0	会員の会費：4件（空 2件／口座① 2件）
+    8	3	参加医会・支払方法を突合しました。会費が変わる会員：1人／変更なし：0人
+    （8 行）
+ok 88 show-table Table
+ok 89 click btnClose
+ok 90 wait FormKyuDataIko2  [タイトル: 旧データ移行]
+ok 91 expect-sql 0 SELECT COUNT(*) FROM t_kaiin_kaihi WHERE KaihiShiharai = 0
+ok 92 click btnSankaIkaiExec
+ok 93 msgbox No  [メッセージ: [旧データ移行] 参加医会・支払方法の移行を実行します。 / 参加医会のExcelにある会員の会費（医師会会費・医会会費）を、Excelの内容に入れ替えます。よろしいですか？]
+ok 94 wait FormKyuDataIko2  [タイトル: 旧データ移行]
+ok 95 expect-sql 0 SELECT COUNT(*) FROM t_kaiin_kaihi WHERE KaihiShiharai = 0
+ok 96 click btnSankaIkaiExec
+ok 97 msgbox Yes  [メッセージ: [旧データ移行] 参加医会・支払方法の移行を実行します。 / 参加医会のExcelにある会員の会費（医師会会費・医会会費）を、Excelの内容に入れ替えます。よろしいですか？]
+ok 98 wait-long FormLogView2 60  [タイトル: 実行結果]
+    F_No	F_Type	F_Message
+    1	0	■ 参加医会・支払方法
+    2	0	D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sk.csvを読み込みました。データ行：1件
+    3	0	D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sh0.csvを読み込みました。データ行：4件
+    4	0	会員 10002：会費が変わります。6件 → 4件（追加1・削除3・支払方法の変更1）
+    5	0	参加医会のExcelにない会員18人の会費は変更しません。
+    6	0	会員の会費：4件（空 2件／口座① 2件）
+    7	3	参加医会・支払方法を取り込みました。会費が変わる会員：1人／変更なし：0人
+    （7 行）
+ok 99 show-table Table
+ok 100 capture sk-exec
+ok 101 click btnClose
+ok 102 wait FormKyuDataIko2  [タイトル: 旧データ移行]
+ok 103 show-sql SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = 2  [値: 4]
+ok 104 expect-sql 2 SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = 2 AND KaihiShiharai = 0
+ok 105 click btnSankaIkaiExec
+ok 106 msgbox Yes  [メッセージ: [旧データ移行] 参加医会・支払方法の移行を実行します。 / 参加医会のExcelにある会員の会費（医師会会費・医会会費）を、Excelの内容に入れ替えます。よろしいですか？]
+ok 107 wait-long FormLogView2 60  [タイトル: 実行結果]
+    F_No	F_Type	F_Message
+    1	0	■ 参加医会・支払方法
+    2	0	D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sk.csvを読み込みました。データ行：1件
+    3	0	D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sh0.csvを読み込みました。データ行：4件
+    4	0	参加医会のExcelにない会員18人の会費は変更しません。
+    5	0	会員の会費：4件（空 2件／口座① 2件）
+    6	3	参加医会・支払方法を取り込みました。会費が変わる会員：0人／変更なし：1人
+    （6 行）
+ok 108 show-table Table
+ok 109 click btnClose
+ok 110 wait FormKyuDataIko2  [タイトル: 旧データ移行]
+ok 111 click btnClose
+ok 112 wait FormMain2  [タイトル: 会員管理システム]
+ok 113 click navHikiotoshi
+ok 114 click btnHikiotoshi
+ok 115 wait-long FormHikiotoshi2 60  [タイトル: 引落データ作成]
+ok 116 type iDateYM 2027/01  [→ 「2027/01」（7 字）]
+ok 117 press Tab
+ok 118 key F5
+ok 119 msgbox Yes  [メッセージ: [確認] 令和09年01月度の引落データを作成します。よろしいですか？]
+ok 120 msgbox OK  [メッセージ: [成功] 令和09年01月度の引落データを作成しました。]
+ok 121 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 122 show-sql SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaiin = 2 AND Hiki_DateYM = #2027/01/01#  [値: 4]
+ok 123 show-sql SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaiin = 2 AND Hiki_DateYM = #2027/01/01# AND Hiki_Shiharai = 0  [値: 2]
+ok 124 show-sql SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE ID_Kaiin = 2 AND Hiki_DateYM = #2027/01/01# AND Hiki_Shiharai = 0  [値: 10650]
+ok 125 show-sql SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE ID_Kaiin = 2 AND Hiki_DateYM = #2027/01/01# AND Hiki_Shiharai = 1  [値: 15000]
+ok 126 key F12
+ok 127 wait FormMain2  [タイトル: 会員管理システム]
+ok 128 click btnCreateBankFile
+ok 129 wait FormCreateBankFile2  [タイトル: FBデータ作成]
+ok 130 set iDateYM 2027/01/01
+ok 131 set iDate 2027/01/25
+ok 132 key F11
+ok 133 filedialog out\FB.TXT  [ダイアログ: 保存先を指定してください。]
+ok 134 wait FormLogView2  [タイトル: 実行結果]
+    F_No	F_Type	F_Message
+    1	0	FBデータの作成処理を開始します。
+    2	0	ヘッダーレコードを作成しました。
+    3	0	口座引落以外の明細13件は対象外としました。
+    4	2	10011:長後　若葉（口座①）の引落金額が0円以下のため対象外としました。
+    5	0	引落金額が0円以下の1件は対象外としました。
+    6	0	15件の引落データレコードを作成しました。合計金額：223,416円
+    7	0	トレーラー・エンドレコードを作成しました。
+    8	0	FBデータファイルを作成します。
+    9	0	ファイルパス：D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\G12b\G12-kyu-sk\out\FB.TXT
+    10	3	FBデータの作成が完了しました。
+    （10 行）
+ok 135 show-table Table
+ok 136 click btnClose
+ok 137 wait FormCreateBankFile2  [タイトル: FBデータ作成]
+ok 138 key F12
+ok 139 wait FormMain2  [タイトル: 会員管理システム]
+ALL PASSED

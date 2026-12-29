@@ -1,0 +1,22 @@
+ok 5 login 1 mihon
+ok 6 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 7 check-db data\monkey\db-check.sql  [検査 29 件、問題なし（「増えない」の検査で、最初からある行: 443）]
+ok 8 check-db D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\X06\X07-inv.sql  [検査 19 件、問題なし]
+ok 9 show-sql SELECT COUNT(*) FROM t_kaiin  [値: 19]
+ok 10 show-sql SELECT COUNT(*) FROM t_hikiotoshi  [値: 1756]
+ok 11 show-sql SELECT SUM(Hiki_Cost) FROM t_hikiotoshi  [値: 6222407]
+ok 12 res  [USER 114, GDI 97, ハンドル 694, Private 90736 KB, 最大 Working 124756 KB, 管理 18071 KB]
+ok 13 monkey 102 500 keys  [種 102、500 手（メニュー 32、OS ダイアログ 5、キー入力 317、入力 48、選択 19、キー 31、× 25、メッセージ 22、待つ 1）。記録: monkey-keys-102.log]
+ok 14 res  [USER 183, GDI 219, ハンドル 1397, Private 143204 KB, 最大 Working 238220 KB, 管理 19151 KB]
+ok 15 show-sql SELECT COUNT(*) FROM t_kaiin  [値: 19]
+ok 16 show-sql SELECT COUNT(*) FROM t_hikiotoshi  [値: 1756]
+ok 17 show-sql SELECT SUM(Hiki_Cost) FROM t_hikiotoshi  [値: 6222407]
+ok 18 check-db data\monkey\db-check.sql  [検査 29 件、問題なし（「増えない」の検査で、最初からある行: 443）]
+ok 19 check-db D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\X06\X07-inv.sql  [検査 19 件、問題なし]
+NG 0 (err.log) : 実行中に、エラー ログへの書き込みがありました。
+▼ [Error Log System] is starting... time = 2026/12/29 13:41:14
+▼---------- [2026/12/29 13:42:39][ : 0] CanUpdate
+書き戻す先の行がありません。
+
+
+FAILED 1

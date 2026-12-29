@@ -1,0 +1,38 @@
+   [kaiin-12] 抽出 700 行 / 出力 700 行
+ok [kaiin-12] 件数の表示（抽出・出力・ページ）
+ok [kaiin-12] ページ数
+ok [kaiin-12] 位置のずれ ＝ T-X02-01 の量（差し引いて判定する）
+ok [kaiin-12] 面ごとの 6 欄（並び・空き・繰返し・ページの境目）
+ok [kaiin-12] 欄の外の字・はみ出し
+ok [kaiin-12] CSV の BOM
+ok [kaiin-12] CSV の改行は CRLF だけ
+ok [kaiin-12] CSV の行（見出し・並び・値・引用符）
+ok [kaiin-12] CSV の最後は改行で終わる
+   [ikai-12] 抽出 1904 行 / 出力 1904 行
+ok [ikai-12] 件数の表示（抽出・出力・ページ）
+ok [ikai-12] ページ数
+ok [ikai-12] 位置のずれ ＝ T-X02-01 の量（差し引いて判定する）
+ok [ikai-12] 面ごとの 6 欄（並び・空き・繰返し・ページの境目）
+ok [ikai-12] 欄の外の字・はみ出し
+ok [ikai-12] CSV の BOM
+ok [ikai-12] CSV の改行は CRLF だけ
+ok [ikai-12] CSV の行（見出し・並び・値・引用符）
+ok [ikai-12] CSV の最後は改行で終わる
+   [iryo-20b] 抽出 380 行 / 出力 380 行
+ok [iryo-20b] 件数の表示（抽出・出力・ページ）
+ok [iryo-20b] ページ数
+ok [iryo-20b] 位置のずれ ＝ T-X02-01 の量（差し引いて判定する）
+ok [iryo-20b] 面ごとの 6 欄（並び・空き・繰返し・ページの境目）
+ok [iryo-20b] 欄の外の字・はみ出し
+   [iryo-20b] 7pt より小さい字: [('Shisetsu', 5.7)]
+ok [iryo-20b] CSV の BOM
+ok [iryo-20b] CSV の改行は CRLF だけ
+ok [iryo-20b] CSV の行（見出し・並び・値・引用符）
+ok [iryo-20b] CSV の最後は改行で終わる
+   [kaiin-12-again] 抽出 700 行 / 出力 700 行
+ok [kaiin-12-again] 件数の表示（抽出・出力・ページ）
+ok [kaiin-12-again] ページ数
+ok [kaiin-12-again] 位置のずれ ＝ T-X02-01 の量（差し引いて判定する）
+ok [kaiin-12-again] 面ごとの 6 欄（並び・空き・繰返し・ページの境目）
+ok [kaiin-12-again] 欄の外の字・はみ出し
+照合 ok 32 件、NG 0 件

@@ -1,0 +1,41 @@
+# RA-b 倍率の確かめ（K-22）: MAMIS データ取込と、取込確認・取込設定・取込結果・取込履歴の画面
+#   125% で流すには、ドライバーをコンパイルする行に -win32manifest:<検査する版のツリー>/FMKaiin/app.manifest を足す（notes/cannot-check.md の「足した道具」）。足さなければ 100%
+#   layout は担当 RA が足した命令の案（testdata/tools/proposed/RaCommands.cs）。結果は notes/redo-RA.md
+#   CSV は G12 が作った W/scen/G12/data のもの（F007/F007-gen.py）
+#db qa-demo
+#timeout 900
+login 1 mihon
+wait-long FormMain2 120
+click navKaiin
+click btnMamisImport
+wait FormMamisImport2
+layout F007
+capture F007
+key F8
+wait FormMamisImport2_DlgItems
+layout F009
+capture F009
+key F12
+sleep 500
+show-top
+wait FormMamisImport2
+set iFile <作業フォルダー>\scen\G12\data\g12-main.csv
+key F11
+wait-long FormMamisImport2_DlgConfirm 60
+layout F008
+capture F008
+key F11
+msgbox Yes
+wait-long FormMamisImport2_DlgLog 120
+layout F007-result
+capture F007-result
+key F12
+wait FormMamisImport2
+key F9
+wait FormMamisImport2_DlgLog
+layout F007-history
+capture F007-history
+key F12
+wait FormMamisImport2
+key F12
+wait FormMain2

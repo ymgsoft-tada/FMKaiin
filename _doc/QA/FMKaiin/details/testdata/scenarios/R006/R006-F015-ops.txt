@@ -1,0 +1,107 @@
+# R006-F015-ops F015・F016 の条件の画面の入力（F013・F014 は R006-F013-ops）。見るだけの命令が多いので、結果は result.log を読む
+#db qa-demo
+#timeout 1500
+login 1 mihon
+wait FormMain2
+# ===== F015 会費種別一覧表
+click navKaiin
+open-time click:btnRepKaihiList FormOutKaihiList2
+tab-order Shift+Tab 8
+type iKaihiFrom 12000
+vkey Tab
+show-value iKaihiFrom.SelectedValue
+show-text iKaihiFrom
+type iKaihiFrom 日医B
+vkey Tab
+show-value iKaihiFrom.SelectedValue
+show-text iKaihiFrom
+type iKaihiFrom 99998
+vkey Tab
+show-value iKaihiFrom.SelectedValue
+show-text iKaihiFrom
+type iKaihiFrom 3
+vkey Tab
+show-value iKaihiFrom.SelectedValue
+show-text iKaihiFrom
+set iKaihiFrom index:-1
+type iTypeKaihiFrom 2
+vkey Tab
+show-value iTypeKaihiFrom.SelectedIndex
+type iTypeKaihiFrom 7
+vkey Tab
+show-value iTypeKaihiFrom.SelectedIndex
+show-text iTypeKaihiFrom
+set iTypeKaihiFrom index:0
+type iKaihiTo 99998
+vkey F9
+wait-long FormReportPreview2 180
+show-value repInfo.MaxPage
+close
+wait FormOutKaihiList2
+show-value iKaihiTo.SelectedValue
+set iKaihiTo index:-1
+focus iTypeKaihiFrom
+vkey F9 3 50
+wait-long FormReportPreview2 180
+close
+wait FormOutKaihiList2
+msgbox-none
+key F12
+wait FormMain2
+res
+repeat 20 click navKaiin | click btnRepKaihiList | wait FormOutKaihiList2 | key F12 | wait FormMain2
+res
+
+# ===== F016 年間会費徴収予定通知書
+click navKaiin
+open-time click:btnRepKaihiYoteiYear FormOutKaihiYoteiYear2
+tab-order Shift+Tab 8
+set iTaishoYM
+key F9
+show-tooltip
+show-focus
+msgbox-none
+type iTaishoYM 2026/13
+vkey Tab
+show-value iTaishoYM.Value
+type iTaishoYM 3026/11
+vkey Tab
+type iTaishoYM 2026/11
+vkey Tab
+show-value iTaishoYM.Value
+key F9
+wait-long FormReportPreview2 180
+show-value repInfo.MaxPage
+close
+wait FormOutKaihiYoteiYear2
+type iIryoFrom 20002
+vkey Tab
+show-value iIryoFrom.SelectedValue
+show-text iIryoFrom
+type iIryoFrom みほん
+vkey Tab
+show-value iIryoFrom.SelectedValue
+show-text iIryoFrom
+type iIryoFrom 99998
+vkey Tab
+show-value iIryoFrom.SelectedValue
+show-text iIryoFrom
+type iIryoFrom 020002
+vkey Tab
+show-value iIryoFrom.SelectedValue
+set iIryoFrom index:-1
+type iKaiinFrom 99998
+vkey Tab
+show-value iKaiinFrom.SelectedValue
+set iKaiinFrom index:-1
+focus iTaishoYM
+vkey F9 3 50
+wait-long FormReportPreview2 180
+close
+wait FormOutKaihiYoteiYear2
+msgbox-none
+key F12
+wait FormMain2
+res
+repeat 20 click navKaiin | click btnRepKaihiYoteiYear | wait FormOutKaihiYoteiYear2 | key F12 | wait FormMain2
+res

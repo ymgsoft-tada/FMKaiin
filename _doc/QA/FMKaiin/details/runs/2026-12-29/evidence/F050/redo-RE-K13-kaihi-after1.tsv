@@ -1,0 +1,10 @@
+ID_Kaihi	CD_Kaihi	Kaihi_KaihiType	Kaihi_Name	Kaihi_ShortName	Kaihi_GetsugakuCost1	Kaihi_GetsugakuCost6	Kaihi_GetsugakuCost7	Kaihi_GetsugakuCost12	Kaihi_Zokusei	Kaihi_SearchUsed	Kaihi_BankIfax
+1147	99001	1	検査の会費甲	検査の会費甲	1000	1000	1000	1000	99	True	0
+1148	99002	1	検査の会費乙	検査の会費乙	500	500			99	True	0
+1149	99003	1	改行の
+会費𠮷	改行の
+会費𠮷	300	300	300	300	99	True	0
+1150	99101	2	検査の会費甲	検査の会費甲	1000	1000	1000	1000	99	True	0
+1151	99102	2	検査の会費乙	検査の会費乙	500	500			99	True	0
+1144	99900	2	日医医師連盟	日医医師連盟					39	True	36
+1145	99910	2	県医医師連盟	県医医師連盟					40	True	36

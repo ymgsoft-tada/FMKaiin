@@ -1,0 +1,56 @@
+ok 3 login 1 mihon
+ok 4 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 5 click navHikiotoshi
+ok 6 click btnHikiotoshi
+ok 7 wait-long FormHikiotoshi2 60  [タイトル: 引落データ作成]
+ok 8 set iDateYM 2026/12/01
+ok 9 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 10 show-value iTotalCost.Value  [値: 271466]
+ok 11 capture lockon
+ok 12 sleep 3000
+ok 13 key F5
+ok 14 msgbox Yes  [メッセージ: [確認] 令和08年12月度の引落データは既に存在します。 / 作成済みのデータは全てクリアされますが、再作成しますか？]
+ok 15 msgbox Yes  [メッセージ: [確認] 再作成すると元には戻せません。本当によろしいですか？]
+ok 16 msgbox OK  [メッセージ: [エラー] 何らかの理由で、引落データの作成に失敗しました。]
+ok 17 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 18 show-value iTotalCost.Value  [値: 271466]
+ok 19 show-value dvGrid.Count  [値: 14]
+ok 20 show-value dvHiki.Count  [値: 1756]
+ok 21 capture F020-lock-failed
+ok 22 select-row grid 14
+ok 23 key F6
+ok 24 msgbox Yes  [メッセージ: [確認] 10001：見本　太郎の引落データを再作成します。 / 作成済みのデータは全てクリアされますが、よろしいですか？]
+ok 25 msgbox OK  [メッセージ: [成功] 10001：見本　太郎の引落データを再作成しました。]
+ok 26 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 27 show-value iTotalCost.Value  [値: 271466]
+ok 28 capture lockoff
+ok 29 sleep 3000
+ok 30 show-sql SELECT COUNT(*) FROM t_hikiotoshi  [値: 1756]
+ok 31 show-sql SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01#  [値: 271466]
+ok 32 key F5
+ok 33 msgbox Yes  [メッセージ: [確認] 令和08年12月度の引落データは既に存在します。 / 作成済みのデータは全てクリアされますが、再作成しますか？]
+ok 34 msgbox Yes  [メッセージ: [確認] 再作成すると元には戻せません。本当によろしいですか？]
+ok 35 msgbox OK 作成しました  [メッセージ: [成功] 令和08年12月度の引落データを作成しました。]
+ok 36 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 37 show-value iTotalCost.Value  [値: 271466]
+NG 0 (err.log) : 実行中に、エラー ログへの書き込みがありました。
+▼ [Error Log System] is starting... time = 2026/12/29 8:58:58
+▼---------- [2026/12/29 8:59:15][ : 0] Update
+の書き出しに失敗。
+
+▼---------- [2026/12/29 8:59:15][ : 0] Update
+■■■ Exception
+   Source     = Microsoft JET Database Engine
+   Type       = System.Data.OleDb.OleDbException
+   Message    = Could not update; currently locked.
+   StackTrace = 
+   場所 System.Data.Common.DbDataAdapter.UpdatedRowStatusErrors(RowUpdatedEventArgs rowUpdatedEvent, BatchCommandInfo[] batchCommands, Int32 commandCount)
+   場所 System.Data.Common.DbDataAdapter.UpdatedRowStatus(RowUpdatedEventArgs rowUpdatedEvent, BatchCommandInfo[] batchCommands, Int32 commandCount)
+   場所 System.Data.Common.DbDataAdapter.Update(DataRow[] dataRows, DataTableMapping tableMapping)
+   場所 System.Data.Common.DbDataAdapter.UpdateFromDataTable(DataTable dataTable, DataTableMapping tableMapping)
+   場所 System.Data.Common.DbDataAdapter.Update(DataTable dataTable)
+   場所 ComponentDB.DBAdapter.Update(DataTable dtbl)
+■■■ Exception
+
+
+FAILED 1

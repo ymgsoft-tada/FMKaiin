@@ -1,0 +1,44 @@
+# K-31 基本情報（F035）の保存の途中の失敗。基本情報の表に鍵（UPDATE t_basic SET LastUpdate = LastUpdate）
+# NG になる: QA-083（保存に失敗しても知らせが出ない。最初に失敗する保存の後の msgbox OK で止まる）。追加で処理されない例外の画面が出るものは QA-083
+#   期待値: 保存に失敗したら知らせる。表をまたぐ保存は全部か無しか。失敗した変更は、後のほかの保存で書き込まれず、その後のふつうの保存は成功する（最後の expect-sql）
+#   いまの動きを最後まで見る版は obs-K31-basic（同じフォルダー）。流し方は scenarios/X05/README.md の srun。鍵の SQL: UPDATE t_basic SET LastUpdate = LastUpdate
+# 名称と電話番号を直して F11。その後、鍵を外して、基本情報を開き直す・請求書の画面で使われる値（AppGlobal.Basic）を見る
+#db qa-demo
+#timeout 900
+login 1 mihon
+wait-long FormMain2 120
+click navMaster
+click btnMasterBasic
+wait FormMasterBasic2
+show-text iName
+type iName 鍵の医師会
+vkey Tab
+type iTel1_1 099
+type iTel1_2 111
+type iTel1_3 2222
+vkey Tab
+put result\lockon.png on
+sleep 3000
+key F11
+msgbox OK
+wait-long FormMain2 90
+show-top
+capture after-f11
+show-sql SELECT BAS_Name FROM t_basic
+show-sql SELECT BAS_Tel1 FROM t_basic
+put result\lockoff.png off
+sleep 3000
+click navMaster
+click btnMasterBasic
+wait FormMasterBasic2
+show-text iName
+show-text iTel1_1
+capture reopen
+type iNameDaihyo 後の代表
+vkey Tab
+key F11
+wait-long FormMain2 90
+show-sql SELECT BAS_Name FROM t_basic
+show-sql SELECT BAS_NameDaihyo FROM t_basic
+show-sql SELECT BAS_Tel1 FROM t_basic
+expect-sql 1 SELECT COUNT(*) FROM t_basic WHERE BAS_Name = '公益社団法人　見本市医師会'

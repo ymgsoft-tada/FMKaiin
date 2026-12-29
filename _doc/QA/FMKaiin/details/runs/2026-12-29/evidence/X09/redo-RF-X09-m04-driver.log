@@ -1,0 +1,60 @@
+ok 6 login 1 mihon
+ok 7 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 8 click navHikiotoshi
+ok 9 click btnRepHikiotoshiKakunin
+ok 10 wait FormOutHikiotoshiKakunin2  [タイトル: 引落金額確認表]
+ok 11 set rdoTangetsu checked:true
+ok 12 set iTaishoYM 2026/10/01
+ok 13 set iKaiinFrom index:-1
+ok 14 set iKaiinTo index:-1
+ok 15 set iShiharaiFrom index:-1
+ok 16 set iShiharaiTo index:-1
+ok 17 key F9
+ok 18 wait-long FormReportPreview2 120  [タイトル: 印刷プレビュー]
+ok 19 preview-ready 300  [ページ 25、画面に描いた 0 ms、前もって作る PDF（全ページ）を書き終えた 730 ms]
+ok 20 show-value repInfo.MaxPage  [値: 25]
+ok 21 click btnSave
+ok 22 filedialog out\ref.pdf  [ダイアログ: 名前を付けて保存]
+ok 23 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 25 printdlg-fake cancel  [次の印刷の画面は、取り消しで閉じる]
+ok 26 click btnPrint
+ok 27 wait FormReportPreview2  [タイトル: 印刷プレビュー]
+ok 28 msgbox-none
+ok 29 printdlg-seen  [渡された値: Flags=0x880010 最小=1 最大=25 部数=1 範囲の数=1/1 範囲=1-25 選択した部分=選べる ページ指定=選べる → 仕掛けが無いので取り消した]
+ok 31 printdlg-fake some:2-3 1 collate out\p-2-3.pdf  [次の印刷の画面で: some 2-3、1 部、部単位 → <作業フォルダー>\run\RF\a\redo-RF-X09-m04\out\p-2-3.pdf]
+ok 32 click btnPrint
+ok 33 wait-file out\p-2-3.pdf 180  [<作業フォルダー>\run\RF\a\redo-RF-X09-m04\out\p-2-3.pdf 1131569 バイト]
+ok 34 printdlg-seen  [渡された値: Flags=0x880010 最小=1 最大=25 部数=1 範囲の数=1/1 範囲=1-25 選択した部分=選べる ページ指定=選べる → 返した値: Flags=0x880032（部数は nCopies）]
+ok 35 wait FormReportPreview2  [タイトル: 印刷プレビュー]
+ok 36 printdlg-fake some:25-25 1 collate out\p-25-25.pdf  [次の印刷の画面で: some 25-25、1 部、部単位 → <作業フォルダー>\run\RF\a\redo-RF-X09-m04\out\p-25-25.pdf]
+ok 37 click btnPrint
+ok 38 wait-file out\p-25-25.pdf 180  [<作業フォルダー>\run\RF\a\redo-RF-X09-m04\out\p-25-25.pdf 303879 バイト]
+ok 39 printdlg-seen  [渡された値: Flags=0x880010 最小=1 最大=25 部数=1 範囲の数=1/1 範囲=1-25 選択した部分=選べる ページ指定=選べる → 返した値: Flags=0x880032（部数は nCopies）]
+ok 40 printdlg-fake all 1 collate out\p-all.pdf  [次の印刷の画面で: all、1 部、部単位 → <作業フォルダー>\run\RF\a\redo-RF-X09-m04\out\p-all.pdf]
+ok 41 click btnPrint
+ok 42 wait-file out\p-all.pdf 300  [<作業フォルダー>\run\RF\a\redo-RF-X09-m04\out\p-all.pdf 14675252 バイト]
+ok 43 printdlg-seen  [渡された値: Flags=0x880010 最小=1 最大=25 部数=1 範囲の数=1/1 範囲=1-25 選択した部分=選べる ページ指定=選べる → 返した値: Flags=0x880030（部数は nCopies）]
+ok 45 printdlg-fake sel 1 collate out\p-sel-1.pdf  [次の印刷の画面で: sel、1 部、部単位 → <作業フォルダー>\run\RF\a\redo-RF-X09-m04\out\p-sel-1.pdf]
+ok 46 click btnPrint
+ok 47 wait-file out\p-sel-1.pdf 180  [<作業フォルダー>\run\RF\a\redo-RF-X09-m04\out\p-sel-1.pdf 590072 バイト]
+ok 48 printdlg-seen  [渡された値: Flags=0x880010 最小=1 最大=25 部数=1 範囲の数=1/1 範囲=1-25 選択した部分=選べる ページ指定=選べる → 返した値: Flags=0x880031（部数は nCopies）]
+ok 50 preview-walk  [全 25 ページ。2 ページ目から 24 ページを順に描いた。計 1514 ms、1 ページで最も長い 94 ms]
+ok 51 printdlg-fake sel 1 collate out\p-sel-25.pdf  [次の印刷の画面で: sel、1 部、部単位 → <作業フォルダー>\run\RF\a\redo-RF-X09-m04\out\p-sel-25.pdf]
+ok 52 click btnPrint
+ok 53 wait-file out\p-sel-25.pdf 180  [<作業フォルダー>\run\RF\a\redo-RF-X09-m04\out\p-sel-25.pdf 303879 バイト]
+ok 54 printdlg-seen  [渡された値: Flags=0x880010 最小=1 最大=25 部数=1 範囲の数=1/1 範囲=1-25 選択した部分=選べる ページ指定=選べる → 返した値: Flags=0x880031（部数は nCopies）]
+ok 56 printdlg-fake some:1-2 2 collate out\p-c2.pdf  [次の印刷の画面で: some 1-2、2 部、部単位 → <作業フォルダー>\run\RF\a\redo-RF-X09-m04\out\p-c2.pdf]
+ok 57 click btnPrint
+ok 58 wait-file out\p-c2.pdf 180  [<作業フォルダー>\run\RF\a\redo-RF-X09-m04\out\p-c2.pdf 2356395 バイト]
+ok 59 printdlg-seen  [渡された値: Flags=0x880010 最小=1 最大=25 部数=1 範囲の数=1/1 範囲=1-25 選択した部分=選べる ページ指定=選べる → 返した値: Flags=0x880032（部数は nCopies）]
+ok 60 printdlg-fake some:1-2 2 nocollate out\p-c2n.pdf  [次の印刷の画面で: some 1-2、2 部、ページ単位 → <作業フォルダー>\run\RF\a\redo-RF-X09-m04\out\p-c2n.pdf]
+ok 61 click btnPrint
+ok 62 wait-file out\p-c2n.pdf 180  [<作業フォルダー>\run\RF\a\redo-RF-X09-m04\out\p-c2n.pdf 2356395 バイト]
+ok 63 printdlg-seen  [渡された値: Flags=0x880010 最小=1 最大=25 部数=1 範囲の数=1/1 範囲=1-25 選択した部分=選べる ページ指定=選べる → 返した値: Flags=0x880022（部数は nCopies）]
+ok 64 wait FormReportPreview2  [タイトル: 印刷プレビュー]
+ok 65 msgbox-none
+ok 66 close
+ok 67 wait FormOutHikiotoshiKakunin2  [タイトル: 引落金額確認表]
+ok 68 key F12
+ok 69 wait FormMain2  [タイトル: 会員管理システム]
+ALL PASSED

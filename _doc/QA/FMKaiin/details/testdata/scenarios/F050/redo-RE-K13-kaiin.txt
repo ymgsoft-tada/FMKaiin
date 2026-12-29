@@ -1,0 +1,51 @@
+# redo-RE-K13-kaiin 旧データ移行（F050）: 「移行前に会員データをクリアする」。会員に紐づく表が残らないか、MAMIS の記録の会員 ID が新しい会員と重ならないか。K-13・K-34（ログ出力）
+# SU のパスワードは書かない。流す前に testdata/tools/fill-su-password.ps1 で埋めた写しを作る（testdata/README.md）
+#db qa-demo
+#timeout 900
+login 0 <SUのパスワード>
+wait-long FormMain2 120
+show-sql SELECT COUNT(*) FROM t_kaiin
+show-sql SELECT MAX(ID_Kaiin) FROM t_kaiin
+show-sql SELECT COUNT(*) FROM t_kaiin_kaihi
+show-sql SELECT COUNT(*) FROM t_kaiin_chosei
+show-sql SELECT COUNT(*) FROM t_hikiotoshi
+show-sql SELECT COUNT(*) FROM t_mamis_log_detail
+show-sql SELECT COUNT(*) FROM t_mamis_log_detail WHERE ID_Kaiin > 0
+click navMaster
+click btnMasterKyuDataIko
+wait FormKyuDataIko2
+set tabMain index:2
+set iFileKaiinExcel <作業フォルダー>\data\g12-kaiin.csv
+set iFileKaiinText <作業フォルダー>\data\g12-kaiin-text.csv
+set iFileKaiinYomikae <作業フォルダー>\data\g12-yomikae.csv
+set chkClearKaiin checked:true
+click btnKaiinCheck
+wait-long FormLogView2 120
+show-table Table
+click btnClose
+wait FormKyuDataIko2
+show-sql SELECT COUNT(*) FROM t_kaiin
+click btnKaiinExec
+msgbox Yes 全て削除してから
+wait-long FormLogView2 120
+show-table Table
+click btnLog
+filedialog re-log-kaiin.csv
+msgbox OK
+wait FormLogView2
+click btnClose
+wait FormKyuDataIko2
+expect-file re-log-kaiin.csv exists
+expect-sql 3 SELECT COUNT(*) FROM t_kaiin
+dump-sql after-kaiin.tsv SELECT ID_Kaiin, ID_KaiinGroup, CD_Kaiin, Kaiin_TypeZaiseki, ID_Iryokikan FROM t_kaiin ORDER BY ID_Kaiin
+expect-sql 0 SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin NOT IN (SELECT ID_Kaiin FROM t_kaiin)
+expect-sql 0 SELECT COUNT(*) FROM t_kaiin_shinryoka WHERE ID_Kaiin NOT IN (SELECT ID_Kaiin FROM t_kaiin)
+expect-sql 0 SELECT COUNT(*) FROM t_kaiin_gakkai WHERE ID_Kaiin NOT IN (SELECT ID_Kaiin FROM t_kaiin)
+expect-sql 0 SELECT COUNT(*) FROM t_kaiin_ido WHERE ID_Kaiin NOT IN (SELECT ID_Kaiin FROM t_kaiin)
+expect-sql 0 SELECT COUNT(*) FROM t_kaiin_chosei
+expect-sql 0 SELECT COUNT(*) FROM t_hikiotoshi
+show-sql SELECT COUNT(*) FROM t_kaiin_kaihi
+show-sql SELECT COUNT(*) FROM t_mamis_log_detail
+show-sql SELECT COUNT(*) FROM t_mamis_log_detail WHERE ID_Kaiin IN (SELECT ID_Kaiin FROM t_kaiin)
+click btnClose
+wait FormMain2

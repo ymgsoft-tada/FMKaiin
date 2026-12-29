@@ -1,0 +1,4 @@
+G12-overflow: 失敗（終了コード 1。D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\G12\G12-overflow\result）
+NG 35 expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 5 AND LEN(Kaiin_Addr1) = 255 : ScenarioException: 期待: 0 / 実際: 1
+FAILED 1
+失敗があります

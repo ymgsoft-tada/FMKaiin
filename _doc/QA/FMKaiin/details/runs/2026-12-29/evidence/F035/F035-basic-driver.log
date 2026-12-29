@@ -1,0 +1,271 @@
+ok 4 login 1 mihon
+ok 5 wait FormMain2  [タイトル: 会員管理システム]
+ok 6 show-sql SELECT COUNT(*) FROM t_bank  [値: 2]
+ok 7 show-sql SELECT BAS_Tel1 FROM t_basic  [値: 0466-00-0000]
+ok 8 show-sql SELECT BAS_Fax FROM t_basic  [値: 0466-00-0009]
+ok 9 show-sql SELECT BAS_DispSeireki FROM t_basic  [値: false]
+ok 12 click navMaster
+ok 13 click btnMasterBasic
+ok 14 wait FormMasterBasic2  [タイトル: 基本情報]
+ok 15 show-focus  [フォーカス: iName]
+ok 16 tab-order Tab 16  [iName → iNameFurigana → iNameDaihyo → iPost1 → iPost2 → iAddr1 → iAddr2 → iTel1_1 → iTel1_2 → iTel1_3 → iFax_1 → iFax_2 → iFax_3 → iHojinNo → iDispSeireki → iBank → iName]
+ok 17 type iName {あ*41}  [→ 「ああああああああああああああああああああああああああああああああああああああああ」（40 字）]
+ok 18 show-text iName  [「ああああああああああああああああああああああああああああああああああああああああ」（40 字）]
+ok 19 show-text iNameFurigana  [「ｺｳｴｷｼｬﾀﾞﾝﾎｳｼﾞﾝ ﾐﾎﾝｼｲｼｶｲ」（23 字）]
+ok 20 type iNameFurigana {ｱ*81}  [→ 「ｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱ…（80 文字）」（80 字）]
+ok 21 show-text iNameFurigana  [「ｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱ…（80 文字）」（80 字）]
+ok 22 type iNameFurigana あいう  [→ 「ｱｲｳ」（3 字）]
+ok 23 show-text iNameFurigana  [「ｱｲｳ」（3 字）]
+ok 24 type iNameDaihyo {い*31}  [→ 「いいいいいいいいいいいいいいいいいいいいいいいいいいいいいい」（30 字）]
+ok 25 show-text iNameDaihyo  [「いいいいいいいいいいいいいいいいいいいいいいいいいいいいいい」（30 字）]
+ok 26 type iPost1 a1b2345  [→ 「123」（3 字）]
+ok 27 show-text iPost1  [「123」（3 字）]
+ok 28 type iPost2 12345  [→ 「1234」（4 字）]
+ok 29 show-text iPost2  [「1234」（4 字）]
+ok 30 type iAddr1 {う*31}  [→ 「うううううううううううううううううううううううううううううう」（30 字）]
+ok 31 show-text iAddr1  [「うううううううううううううううううううううううううううううう」（30 字）]
+ok 32 type iAddr2 {え*31}  [→ 「ええええええええええええええええええええええええええええええ」（30 字）]
+ok 33 show-text iAddr2  [「ええええええええええええええええええええええええええええええ」（30 字）]
+ok 34 type iTel1_1 1a2-34567  [→ 「12345」（5 字）]
+ok 35 show-text iTel1_1  [「12345」（5 字）]
+ok 36 type iTel1_2 1234567  [→ 「1234」（4 字）]
+ok 37 show-text iTel1_2  [「1234」（4 字）]
+ok 38 type iTel1_3 123456  [→ 「12345」（5 字）]
+ok 39 show-text iTel1_3  [「12345」（5 字）]
+ok 40 type iFax_1 ０４６６  [→ 「0466」（4 字）]
+ok 41 show-text iFax_1  [「0466」（4 字）]
+ok 42 type iHojinNo ABC1234567890123  [→ 「ABC1234567890」（13 字）]
+ok 43 show-text iHojinNo  [「ABC1234567890」（13 字）]
+ok 44 type iHojinNo １２３  [→ 「１２３」（3 字）]
+ok 45 show-text iHojinNo  [「１２３」（3 字）]
+ok 46 paste iHojinNo 12345678901234  [→ 「1234567890123」（13 字）]
+ok 47 show-text iHojinNo  [「1234567890123」（13 字）]
+ok 48 paste iName {か*45}  [→ 「かかかかかかかかかかかかかかかかかかかかかかかかかかかかかかかかかかかかかかかか」（40 字）]
+ok 49 show-text iName  [「かかかかかかかかかかかかかかかかかかかかかかかかかかかかかかかかかかかかかかかか」（40 字）]
+ok 50 paste iAddr1 {き*35}  [→ 「きききききききききききききききききききききききききききききき」（30 字）]
+ok 51 show-text iAddr1  [「きききききききききききききききききききききききききききききき」（30 字）]
+ok 52 type iName 𠮷野\t医師会\s  [→ 「𠮷野医師会 」（7 字）]
+ok 53 show-text iName  [「𠮷野医師会 」（7 字）]
+ok 54 key F12
+ok 55 msgbox Yes  [メッセージ: [確認] 入力内容をキャンセルします。編集した内容は破棄されますがよろしいですか？]
+ok 56 wait FormMain2  [タイトル: 会員管理システム]
+ok 59 click btnMasterBasic
+ok 60 wait FormMasterBasic2  [タイトル: 基本情報]
+ok 61 type iName  [→ 「」（0 字）]
+ok 62 vkey Tab  [フォーカス: iNameFurigana]
+ok 63 key F11
+ok 64 show-tooltip  [[入力必須項目] 空欄にする事はできません。]
+ok 65 show-focus  [フォーカス: iName]
+ok 66 key F12
+ok 67 msgbox Yes  [メッセージ: [確認] 入力内容をキャンセルします。編集した内容は破棄されますがよろしいですか？]
+ok 68 wait FormMain2  [タイトル: 会員管理システム]
+ok 71 click btnMasterBasic
+ok 72 wait FormMasterBasic2  [タイトル: 基本情報]
+ok 73 type iName 検証Ｆ５医師会  [→ 「検証Ｆ５医師会」（7 字）]
+ok 74 vkey Tab  [フォーカス: iNameFurigana]
+ok 75 type iNameDaihyo 代表　Ｆ５  [→ 「代表　Ｆ５」（5 字）]
+ok 76 vkey Tab  [フォーカス: iPost1]
+ok 77 key F5
+ok 78 wait FormMasterBasic2_Bank  [タイトル: 銀行情報]
+ok 79 key F12
+ok 80 wait FormMasterBasic2  [タイトル: 基本情報]
+ok 81 show-text iName  [「検証Ｆ５医師会」（7 字）]
+ok 82 show-text iNameDaihyo  [「代表　Ｆ５」（5 字）]
+ok 83 capture G13-f5-after
+ok 84 key F11
+ok 85 wait FormMain2  [タイトル: 会員管理システム]
+ok 86 chk expect-sql 1 SELECT COUNT(*) FROM t_basic WHERE BAS_Name = '検証Ｆ５医師会'  [DIFF 期待: 1 / 実際: 0]
+ok 87 show-sql SELECT BAS_Name FROM t_basic  [値: 公益社団法人　見本市医師会]
+ok 88 show-sql SELECT BAS_NameDaihyo FROM t_basic  [値: 見本　会長]
+ok 91 click btnMasterBasic
+ok 92 wait FormMasterBasic2  [タイトル: 基本情報]
+ok 93 show-text iName  [「公益社団法人　見本市医師会」（13 字）]
+ok 94 type iName 取消した名称  [→ 「取消した名称」（6 字）]
+ok 95 vkey Tab  [フォーカス: iNameFurigana]
+ok 96 type iTel1_3 0000  [→ 「0000」（4 字）]
+ok 97 vkey Tab  [フォーカス: iFax_1]
+ok 98 key F12
+ok 99 msgbox Yes  [メッセージ: [確認] 入力内容をキャンセルします。編集した内容は破棄されますがよろしいですか？]
+ok 100 wait FormMain2  [タイトル: 会員管理システム]
+ok 101 show-sql SELECT BAS_Name FROM t_basic  [値: 公益社団法人　見本市医師会]
+ok 102 click navHikiotoshi
+ok 103 click btnRepSeikyuMinyukin
+ok 104 wait FormOutSeikyuMinyukin2  [タイトル: 未入金者用請求書]
+ok 105 set iTaishoYM 2026/12/01
+ok 106 set iKaiinFrom index:0
+ok 107 set iKaiinTo index:0
+ok 108 key F9
+ok 109 wait-long FormReportPreview2 180  [タイトル: 印刷プレビュー]
+ok 110 click btnSave
+ok 111 filedialog out\leak-r015.pdf  [ダイアログ: 名前を付けて保存]
+ok 112 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 113 close
+ok 114 wait FormOutSeikyuMinyukin2  [タイトル: 未入金者用請求書]
+ok 115 key F12
+ok 116 wait FormMain2  [タイトル: 会員管理システム]
+ok 119 click navMaster
+ok 120 click btnMasterBasic
+ok 121 wait FormMasterBasic2  [タイトル: 基本情報]
+ok 122 key F5
+ok 123 wait FormMasterBasic2_Bank  [タイトル: 銀行情報]
+    ID_Auto	ID_Bank	BNK_Code	BNK_Name	BNK_CodeShiten	BNK_NameShiten	BNK_NameFurigana	BNK_NameFuriganaShiten	BNK_CodeCompany	BNK_KozaType	BNK_KozaNo	BNK_FDFile	LastUpdate
+    3	2	138	横浜	611	藤沢	ﾖｺﾊﾏ	ﾌｼﾞｻﾜ	0000000002	1	9100002		2026/12/01 10:00:00
+    2	1	2304	神奈川県医師信組	1	本店	ｶﾅｶﾞﾜｹﾝｲｼｼﾝｸﾐ	ﾎﾝﾃﾝ	0000000001	1	9100001		2026/12/01 10:00:00
+    （2 行）
+ok 124 show-table dvBank
+ok 125 key F2
+ok 126 wait FormMasterBasic2_Bank_DlgEntry  [タイトル: 銀行情報：追加]
+ok 127 show-focus  [フォーカス: iBankCode]
+ok 128 tab-order Tab 8  [iBankCode → iShitenCode → iKozaType → iKozaNo → iCodeCompany → iBankCode → iShitenCode → iKozaType → iKozaNo]
+ok 129 chk show-combo iKozaType  [SAME 2 件 [普通][当座]]
+ok 130 type iBankCode 12345  [→ 「1234」（4 字）]
+ok 131 show-text iBankCode  [「1234」（4 字）]
+ok 132 type iBankCode a1  [→ 「1」（1 字）]
+ok 133 show-text iBankCode  [「1」（1 字）]
+ok 134 type iBankCode ０１３８  [→ 「0138」（4 字）]
+ok 135 show-text iBankCode  [「0138」（4 字）]
+ok 136 type iBankCode 138  [→ 「138」（3 字）]
+ok 137 vkey Tab  [フォーカス: iShitenCode]
+ok 138 show-text iNameBank  [「横浜銀行」（4 字）]
+ok 139 type iShitenCode 6111  [→ 「611」（3 字）]
+ok 140 show-text iShitenCode  [「611」（3 字）]
+ok 141 type iShitenCode 611  [→ 「611」（3 字）]
+ok 142 vkey Tab  [フォーカス: iKozaType]
+ok 143 show-text iNameShiten  [「藤沢」（2 字）]
+ok 144 type iKozaNo 123456789  [→ 「1234567」（7 字）]
+ok 145 show-text iKozaNo  [「1234567」（7 字）]
+ok 146 paste iKozaNo 12-34567  [→ 「1234567」（7 字）]
+ok 147 show-text iKozaNo  [「1234567」（7 字）]
+ok 148 type iKozaNo 7654321  [→ 「7654321」（7 字）]
+ok 149 type iCodeCompany 12345678901  [→ 「1234567890」（10 字）]
+ok 150 show-text iCodeCompany  [「1234567890」（10 字）]
+ok 151 paste iCodeCompany 98765432109  [→ 「9876543210」（10 字）]
+ok 152 show-text iCodeCompany  [「9876543210」（10 字）]
+ok 153 type iCodeCompany 1234567890  [→ 「1234567890」（10 字）]
+ok 154 set iKozaType index:0
+ok 155 show-value iKozaType.SelectedValue  [値: 1]
+ok 156 key F11
+ok 157 wait FormMasterBasic2_Bank  [タイトル: 銀行情報]
+    ID_Auto	ID_Bank	BNK_Code	BNK_Name	BNK_CodeShiten	BNK_NameShiten	BNK_NameFurigana	BNK_NameFuriganaShiten	BNK_CodeCompany	BNK_KozaType	BNK_KozaNo	BNK_FDFile	LastUpdate
+    3	2	138	横浜	611	藤沢	ﾖｺﾊﾏ	ﾌｼﾞｻﾜ	0000000002	1	9100002		2026/12/01 10:00:00
+    2	1	2304	神奈川県医師信組	1	本店	ｶﾅｶﾞﾜｹﾝｲｼｼﾝｸﾐ	ﾎﾝﾃﾝ	0000000001	1	9100001		2026/12/01 10:00:00
+    4	3	138		611				1234567890	1	7654321		2026/12/29 11:53:31
+    （3 行）
+ok 158 show-table dvBank
+ok 159 show-sql SELECT COUNT(*) FROM t_bank  [値: 3]
+ok 162 key F3
+ok 163 wait FormMasterBasic2_Bank_DlgEntry  [タイトル: 銀行情報：訂正]
+ok 164 show-text iBankCode  [「138」（3 字）]
+ok 165 set iKozaType index:1
+ok 166 type iKozaNo 12  [→ 「12」（2 字）]
+ok 167 vkey Tab  [フォーカス: iCodeCompany]
+ok 168 key F11
+ok 169 wait FormMasterBasic2_Bank  [タイトル: 銀行情報]
+ok 170 show-sql SELECT BNK_KozaNo FROM t_bank WHERE ID_Bank = 2  [値: 9100002]
+ok 171 show-sql SELECT BNK_KozaType FROM t_bank WHERE ID_Bank = 2  [値: 1]
+ok 172 key F12
+ok 173 wait FormMasterBasic2  [タイトル: 基本情報]
+ok 176 type iName 検証用の医師会  [→ 「検証用の医師会」（7 字）]
+ok 177 vkey Tab  [フォーカス: iNameFurigana]
+ok 178 type iNameFurigana ｹﾝｼｮｳﾖｳﾉｲｼｶｲ  [→ 「ｹﾝｼｮｳﾖｳﾉｲｼｶｲ」（12 字）]
+ok 179 vkey Tab  [フォーカス: iNameDaihyo]
+ok 180 type iNameDaihyo 検証　代表  [→ 「検証　代表」（5 字）]
+ok 181 vkey Tab  [フォーカス: iPost1]
+ok 182 type iPost1 999  [→ 「999」（3 字）]
+ok 183 type iPost2 8888  [→ 「8888」（4 字）]
+ok 184 vkey Tab  [フォーカス: iAddr1]
+ok 185 type iAddr1 検証市検証町9-9  [→ 「検証市検証町9－9」（9 字）]
+ok 186 vkey Tab  [フォーカス: iAddr2]
+ok 187 type iAddr2 検証ビル  [→ 「検証ビル」（4 字）]
+ok 188 vkey Tab  [フォーカス: iTel1_1]
+ok 189 type iTel1_1 099  [→ 「099」（3 字）]
+ok 190 type iTel1_2 111  [→ 「111」（3 字）]
+ok 191 type iTel1_3 2222  [→ 「2222」（4 字）]
+ok 192 vkey Tab  [フォーカス: iFax_1]
+ok 193 type iFax_1 099  [→ 「099」（3 字）]
+ok 194 type iFax_2 333  [→ 「333」（3 字）]
+ok 195 type iFax_3 4444  [→ 「4444」（4 字）]
+ok 196 vkey Tab  [フォーカス: iHojinNo]
+ok 197 type iHojinNo 1234567890123  [→ 「1234567890123」（13 字）]
+ok 198 vkey Tab  [フォーカス: iDispSeireki]
+ok 199 set iDispSeireki index:0
+ok 200 set iBank index:1
+ok 201 show-value iBank.SelectedValue  [値: 3]
+ok 202 capture G13-basic-all
+ok 203 key F11
+ok 204 wait FormMain2  [タイトル: 会員管理システム]
+ok 205 show-sql SELECT ID_Bank FROM t_basic  [値: 3]
+ok 206 show-sql SELECT BAS_Name FROM t_basic  [値: 検証用の医師会]
+ok 207 show-sql SELECT BAS_Post FROM t_basic  [値: 999-8888]
+ok 208 show-sql SELECT BAS_Tel1 FROM t_basic  [値: 099-111-2222]
+ok 209 show-sql SELECT BAS_Fax FROM t_basic  [値: 099-333-4444]
+ok 210 show-sql SELECT BAS_DispSeireki FROM t_basic  [値: true]
+ok 213 click navHikiotoshi
+ok 214 click btnRepSeikyuMinyukin
+ok 215 wait FormOutSeikyuMinyukin2  [タイトル: 未入金者用請求書]
+ok 216 show-text iTaishoYM  [「2026/12」（7 字）]
+ok 217 set iTaishoYM 2026/12/01
+ok 218 set iKaiinFrom index:0
+ok 219 set iKaiinTo index:0
+ok 220 key F9
+ok 221 wait-long FormReportPreview2 180  [タイトル: 印刷プレビュー]
+ok 222 click btnSave
+ok 223 filedialog out\all-r015.pdf  [ダイアログ: 名前を付けて保存]
+ok 224 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 225 close
+ok 226 wait FormOutSeikyuMinyukin2  [タイトル: 未入金者用請求書]
+ok 227 key F12
+ok 228 wait FormMain2  [タイトル: 会員管理システム]
+ok 229 click btnCreateBankFile
+ok 230 wait FormCreateBankFile2  [タイトル: FBデータ作成]
+ok 231 show-value iBank.SelectedValue  [値: 3]
+ok 232 show-text iDate  [「2026/12/25」（10 字）]
+ok 233 show-text iDateYM  [「2026年12月」（8 字）]
+ok 234 type iDateYM 2026/12  [→ 「2026/12」（7 字）]
+ok 235 press Tab
+ok 236 type iDate 2026/12/25  [→ 「2026/12/25」（10 字）]
+ok 237 press Tab
+ok 238 key F11
+ok 239 filedialog out\all-fb.TXT  [ダイアログ: 保存先を指定してください。]
+ok 240 wait-long FormLogView2 120  [タイトル: 実行結果]
+ok 241 click btnClose
+ok 242 wait FormCreateBankFile2  [タイトル: FBデータ作成]
+ok 243 key F12
+ok 244 wait FormMain2  [タイトル: 会員管理システム]
+ok 245 click btnXlsFurikomi
+ok 246 wait FormOutExcelFurikomi2  [タイトル: Excel出力：医師信用組合振込データ一覧]
+ok 247 type iDateYM 2026/12  [→ 「2026/12」（7 字）]
+ok 248 press Tab
+ok 249 key F11
+ok 250 filedialog out\all-furikomi.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 251 sleep 1500
+ok 252 wait-long FormOutExcelFurikomi2 120  [タイトル: Excel出力：医師信用組合振込データ一覧]
+ok 253 key F12
+ok 254 wait FormMain2  [タイトル: 会員管理システム]
+ok 255 click navKaiin
+ok 256 click btnRepIryoKikanList
+ok 257 wait FormOutIryoKikan2  [タイトル: 医療機関一覧表]
+ok 258 key F9
+ok 259 wait-long FormReportPreview2 120  [タイトル: 印刷プレビュー]
+ok 260 click btnSave
+ok 261 filedialog out\all-iryo.pdf  [ダイアログ: 名前を付けて保存]
+ok 262 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 263 close
+ok 264 wait FormOutIryoKikan2  [タイトル: 医療機関一覧表]
+ok 265 key F12
+ok 266 wait FormMain2  [タイトル: 会員管理システム]
+ok 269 click navMaster
+ok 270 click btnMasterBasic
+ok 271 wait FormMasterBasic2  [タイトル: 基本情報]
+ok 272 show-text iName  [「検証用の医師会」（7 字）]
+ok 273 show-text iNameFurigana  [「ｹﾝｼｮｳﾖｳﾉｲｼｶｲ」（12 字）]
+ok 274 show-text iPost1  [「999」（3 字）]
+ok 275 show-text iPost2  [「8888」（4 字）]
+ok 276 show-text iTel1_2  [「111」（3 字）]
+ok 277 show-text iFax_3  [「4444」（4 字）]
+ok 278 show-text iHojinNo  [「1234567890123」（13 字）]
+ok 279 show-value iDispSeireki.SelectedIndex  [値: 0]
+ok 280 show-value iBank.SelectedValue  [値: 3]
+ok 281 key F12
+ok 282 wait FormMain2  [タイトル: 会員管理システム]
+ALL PASSED

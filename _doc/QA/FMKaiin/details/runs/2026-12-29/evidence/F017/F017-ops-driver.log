@@ -1,0 +1,296 @@
+ok 7 login 1 mihon
+ok 8 wait FormMain2  [タイトル: 会員管理システム]
+ok 9 click navKaiin
+ok 10 click btnXlsKaihiShinsei
+ok 11 wait FormOutExcelKaihiShinsei2  [タイトル: Excel出力：各種医会等申請書]
+ok 12 expect-focus iKaiinFrom
+ok 13 show-text iKaiinFrom  [「」（0 字）]
+ok 14 expect-value rdoNyukai.Checked true
+ok 15 expect-value chkTaikai.Checked false
+ok 16 expect-value iKaiinFrom.RowCount 14
+ok 17 tab-order Tab 8  [iKaiinFrom → chkTaikai → rdoNyukai → iKaiinFrom → chkTaikai → rdoNyukai → iKaiinFrom → chkTaikai → rdoNyukai]
+ok 18 tab-order Shift+Tab 8  [rdoNyukai → chkTaikai → iKaiinFrom → rdoNyukai → chkTaikai → iKaiinFrom → rdoNyukai → chkTaikai → iKaiinFrom]
+ok 20 key F11
+ok 21 expect-tooltip 空欄  [表示: [入力必須項目] 空欄にする事はできません。]
+ok 22 msgbox-none
+ok 24 type iKaiinFrom 99999  [→ 「99999」（5 字）]
+ok 25 press Tab
+ok 26 show-text iKaiinFrom  [「」（0 字）]
+ok 27 show-value iKaiinFrom.SelectedValue  [値: ]
+ok 28 type iKaiinFrom 99999  [→ 「99999」（5 字）]
+ok 29 vkey F11  [フォーカス: iKaiinFrom]
+ok 30 show-tooltip  [[入力必須項目] 空欄にする事はできません。]
+ok 31 msgbox-none
+ok 33 type iKaiinFrom 10008  [→ 「10008」（5 字）]
+ok 34 press Tab
+ok 35 show-text iKaiinFrom  [「」（0 字）]
+ok 36 show-value iKaiinFrom.SelectedValue  [値: ]
+ok 37 set chkTaikai checked:true
+ok 38 expect-value iKaiinFrom.RowCount 19
+ok 39 type iKaiinFrom 10008  [→ 「10008」（5 字）]
+ok 40 press Tab
+ok 41 show-text iKaiinFrom  [「辻堂　修」（4 字）]
+ok 42 set chkTaikai checked:false
+ok 43 show-text iKaiinFrom  [「辻堂　修」（4 字）]
+ok 44 show-value iKaiinFrom.SelectedValue  [値: ]
+ok 45 key F11
+ok 46 show-tooltip  [[入力必須項目] 空欄にする事はできません。]
+ok 47 msgbox-none
+ok 49 type iKaiinFrom 10001  [→ 「10001」（5 字）]
+ok 50 press Tab
+ok 51 show-text iKaiinFrom  [「見本　太郎」（5 字）]
+ok 52 type iKaiinFrom 10002  [→ 「10002」（5 字）]
+ok 53 vkey F11  [処理中]
+ok 54 filedialog-name  [保存先を指定してください。 [各種医会等申請書（新入会）_010002見本　花子.xlsx]]
+ok 55 filedialog cancel  [ダイアログ: 保存先を指定してください。]
+ok 56 wait FormOutExcelKaihiShinsei2  [タイトル: Excel出力：各種医会等申請書]
+ok 57 show-text iKaiinFrom  [「見本　花子」（5 字）]
+ok 59 type iKaiinFrom 市民  [→ 「市民」（2 字）]
+ok 60 press Tab
+ok 61 show-text iKaiinFrom  [「市民　一子」（5 字）]
+ok 62 paste iKaiinFrom \s10003\s  [→ 「 10003 」（7 字）]
+ok 63 press Tab
+ok 64 show-text iKaiinFrom  [「」（0 字）]
+ok 65 type iKaiinFrom 10001  [→ 「10001」（5 字）]
+ok 66 press Tab
+ok 67 show-text iKaiinFrom  [「見本　太郎」（5 字）]
+ok 68 set rdoNyukai checked:true
+ok 69 key F11
+ok 70 filedialog-name  [保存先を指定してください。 [各種医会等申請書（新入会）_010001見本　太郎.xlsx]]
+ok 71 filedialog out\demo-10001-Nyukai.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 72 sleep 1500
+ok 73 wait FormOutExcelKaihiShinsei2  [タイトル: Excel出力：各種医会等申請書]
+ok 74 msgbox-none
+ok 75 type iKaiinFrom 10001  [→ 「10001」（5 字）]
+ok 76 press Tab
+ok 77 show-text iKaiinFrom  [「見本　太郎」（5 字）]
+ok 78 set rdoNyukaiKenshui checked:true
+ok 79 key F11
+ok 80 filedialog-name  [保存先を指定してください。 [各種医会等申請書（新入会・研修医）_010001見本　太郎.xlsx]]
+ok 81 filedialog out\demo-10001-NyukaiKenshui.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 82 sleep 1500
+ok 83 wait FormOutExcelKaihiShinsei2  [タイトル: Excel出力：各種医会等申請書]
+ok 84 msgbox-none
+ok 85 type iKaiinFrom 10001  [→ 「10001」（5 字）]
+ok 86 press Tab
+ok 87 show-text iKaiinFrom  [「見本　太郎」（5 字）]
+ok 88 set rdoHenko checked:true
+ok 89 key F11
+ok 90 filedialog-name  [保存先を指定してください。 [各種医会等申請書（変更）_010001見本　太郎.xlsx]]
+ok 91 filedialog out\demo-10001-Henko.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 92 sleep 1500
+ok 93 wait FormOutExcelKaihiShinsei2  [タイトル: Excel出力：各種医会等申請書]
+ok 94 msgbox-none
+ok 95 type iKaiinFrom 10001  [→ 「10001」（5 字）]
+ok 96 press Tab
+ok 97 show-text iKaiinFrom  [「見本　太郎」（5 字）]
+ok 98 set rdoHenkoKorei checked:true
+ok 99 key F11
+ok 100 filedialog-name  [保存先を指定してください。 [各種医会等申請書（変更・高齢用）_010001見本　太郎.xlsx]]
+ok 101 filedialog out\demo-10001-HenkoKorei.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 102 sleep 1500
+ok 103 wait FormOutExcelKaihiShinsei2  [タイトル: Excel出力：各種医会等申請書]
+ok 104 msgbox-none
+ok 105 type iKaiinFrom 10001  [→ 「10001」（5 字）]
+ok 106 press Tab
+ok 107 show-text iKaiinFrom  [「見本　太郎」（5 字）]
+ok 108 set rdoHenko4joC checked:true
+ok 109 key F11
+ok 110 filedialog-name  [保存先を指定してください。 [各種医会等申請書（変更・4条C）_010001見本　太郎.xlsx]]
+ok 111 filedialog out\demo-10001-Henko4joC.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 112 sleep 1500
+ok 113 wait FormOutExcelKaihiShinsei2  [タイトル: Excel出力：各種医会等申請書]
+ok 114 msgbox-none
+ok 115 type iKaiinFrom 10005  [→ 「10005」（5 字）]
+ok 116 press Tab
+ok 117 show-text iKaiinFrom  [「江島　健」（4 字）]
+ok 118 set rdoHenko checked:true
+ok 119 key F11
+ok 120 filedialog-name  [保存先を指定してください。 [各種医会等申請書（変更）_010005江島　健.xlsx]]
+ok 121 filedialog out\demo-10005-Henko.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 122 sleep 1500
+ok 123 wait FormOutExcelKaihiShinsei2  [タイトル: Excel出力：各種医会等申請書]
+ok 124 msgbox-none
+ok 125 type iKaiinFrom 10006  [→ 「10006」（5 字）]
+ok 126 press Tab
+ok 127 show-text iKaiinFrom  [「片瀬　陽子」（5 字）]
+ok 128 set rdoNyukai checked:true
+ok 129 key F11
+ok 130 filedialog-name  [保存先を指定してください。 [各種医会等申請書（新入会）_010006片瀬　陽子.xlsx]]
+ok 131 filedialog out\demo-10006-Nyukai.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 132 sleep 1500
+ok 133 wait FormOutExcelKaihiShinsei2  [タイトル: Excel出力：各種医会等申請書]
+ok 134 msgbox-none
+ok 135 type iKaiinFrom 10012  [→ 「10012」（5 字）]
+ok 136 press Tab
+ok 137 show-text iKaiinFrom  [「六会　隠居」（5 字）]
+ok 138 set rdoHenkoKorei checked:true
+ok 139 key F11
+ok 140 filedialog-name  [保存先を指定してください。 [各種医会等申請書（変更・高齢用）_010012六会　隠居.xlsx]]
+ok 141 filedialog out\demo-10012-HenkoKorei.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 142 sleep 1500
+ok 143 wait FormOutExcelKaihiShinsei2  [タイトル: Excel出力：各種医会等申請書]
+ok 144 msgbox-none
+ok 145 type iKaiinFrom 10011  [→ 「10011」（5 字）]
+ok 146 press Tab
+ok 147 show-text iKaiinFrom  [「長後　若葉」（5 字）]
+ok 148 set rdoNyukaiKenshui checked:true
+ok 149 key F11
+ok 150 filedialog-name  [保存先を指定してください。 [各種医会等申請書（新入会・研修医）_010011長後　若葉.xlsx]]
+ok 151 filedialog out\demo-10011-NyukaiKenshui.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 152 sleep 1500
+ok 153 wait FormOutExcelKaihiShinsei2  [タイトル: Excel出力：各種医会等申請書]
+ok 154 msgbox-none
+ok 155 type iKaiinFrom 10016  [→ 「10016」（5 字）]
+ok 156 press Tab
+ok 157 show-text iKaiinFrom  [「市民　二郎」（5 字）]
+ok 158 set rdoNyukaiKenshui checked:true
+ok 159 key F11
+ok 160 filedialog-name  [保存先を指定してください。 [各種医会等申請書（新入会・研修医）_010016市民　二郎.xlsx]]
+ok 161 filedialog out\demo-10016-NyukaiKenshui.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 162 sleep 1500
+ok 163 wait FormOutExcelKaihiShinsei2  [タイトル: Excel出力：各種医会等申請書]
+ok 164 msgbox-none
+ok 165 type iKaiinFrom 10019  [→ 「10019」（5 字）]
+ok 166 press Tab
+ok 167 show-text iKaiinFrom  [「大庭　他」（4 字）]
+ok 168 set rdoHenko4joC checked:true
+ok 169 key F11
+ok 170 filedialog-name  [保存先を指定してください。 [各種医会等申請書（変更・4条C）_010019大庭　他.xlsx]]
+ok 171 filedialog out\demo-10019-Henko4joC.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 172 sleep 1500
+ok 173 wait FormOutExcelKaihiShinsei2  [タイトル: Excel出力：各種医会等申請書]
+ok 174 msgbox-none
+ok 175 type iKaiinFrom 10002  [→ 「10002」（5 字）]
+ok 176 press Tab
+ok 177 show-text iKaiinFrom  [「見本　花子」（5 字）]
+ok 178 set rdoHenko checked:true
+ok 179 key F11
+ok 180 filedialog-name  [保存先を指定してください。 [各種医会等申請書（変更）_010002見本　花子.xlsx]]
+ok 181 filedialog out\demo-10002-Henko.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 182 sleep 1500
+ok 183 wait FormOutExcelKaihiShinsei2  [タイトル: Excel出力：各種医会等申請書]
+ok 184 msgbox-none
+ok 185 type iKaiinFrom 10015  [→ 「10015」（5 字）]
+ok 186 press Tab
+ok 187 show-text iKaiinFrom  [「市民　一子」（5 字）]
+ok 188 set rdoHenko checked:true
+ok 189 key F11
+ok 190 filedialog-name  [保存先を指定してください。 [各種医会等申請書（変更）_010015市民　一子.xlsx]]
+ok 191 filedialog out\demo-10015-Henko.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 192 sleep 1500
+ok 193 wait FormOutExcelKaihiShinsei2  [タイトル: Excel出力：各種医会等申請書]
+ok 194 msgbox-none
+ok 195 type iKaiinFrom 10005  [→ 「10005」（5 字）]
+ok 196 press Tab
+ok 197 show-text iKaiinFrom  [「江島　健」（4 字）]
+ok 198 set rdoNyukai checked:true
+ok 199 key F11
+ok 200 filedialog-name  [保存先を指定してください。 [各種医会等申請書（新入会）_010005江島　健.xlsx]]
+ok 201 filedialog out\demo-10005-Nyukai.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 202 sleep 1500
+ok 203 wait FormOutExcelKaihiShinsei2  [タイトル: Excel出力：各種医会等申請書]
+ok 204 msgbox-none
+ok 205 type iKaiinFrom 10012  [→ 「10012」（5 字）]
+ok 206 press Tab
+ok 207 show-text iKaiinFrom  [「六会　隠居」（5 字）]
+ok 208 set rdoHenko checked:true
+ok 209 key F11
+ok 210 filedialog-name  [保存先を指定してください。 [各種医会等申請書（変更）_010012六会　隠居.xlsx]]
+ok 211 filedialog out\demo-10012-Henko.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 212 sleep 1500
+ok 213 wait FormOutExcelKaihiShinsei2  [タイトル: Excel出力：各種医会等申請書]
+ok 214 msgbox-none
+ok 215 type iKaiinFrom 10005  [→ 「10005」（5 字）]
+ok 216 press Tab
+ok 217 show-text iKaiinFrom  [「江島　健」（4 字）]
+ok 218 set rdoHenkoKorei checked:true
+ok 219 key F11
+ok 220 filedialog-name  [保存先を指定してください。 [各種医会等申請書（変更・高齢用）_010005江島　健.xlsx]]
+ok 221 filedialog out\demo-10005-HenkoKorei.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 222 sleep 1500
+ok 223 wait FormOutExcelKaihiShinsei2  [タイトル: Excel出力：各種医会等申請書]
+ok 224 msgbox-none
+ok 225 type iKaiinFrom 10005  [→ 「10005」（5 字）]
+ok 226 press Tab
+ok 227 show-text iKaiinFrom  [「江島　健」（4 字）]
+ok 228 set rdoHenko4joC checked:true
+ok 229 key F11
+ok 230 filedialog-name  [保存先を指定してください。 [各種医会等申請書（変更・4条C）_010005江島　健.xlsx]]
+ok 231 filedialog out\demo-10005-Henko4joC.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 232 sleep 1500
+ok 233 wait FormOutExcelKaihiShinsei2  [タイトル: Excel出力：各種医会等申請書]
+ok 234 msgbox-none
+ok 235 set chkTaikai checked:true
+ok 236 type iKaiinFrom 10008  [→ 「10008」（5 字）]
+ok 237 press Tab
+ok 238 show-text iKaiinFrom  [「辻堂　修」（4 字）]
+ok 239 set rdoNyukai checked:true
+ok 240 key F11
+ok 241 filedialog-name  [保存先を指定してください。 [各種医会等申請書（新入会）_010008辻堂　修.xlsx]]
+ok 242 filedialog out\demo-10008-Nyukai.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 243 sleep 1500
+ok 244 wait FormOutExcelKaihiShinsei2  [タイトル: Excel出力：各種医会等申請書]
+ok 245 msgbox-none
+ok 246 set chkTaikai checked:false
+ok 248 type iKaiinFrom 10001  [→ 「10001」（5 字）]
+ok 249 press Tab
+ok 250 set rdoHenko checked:true
+ok 251 key F11
+ok 252 filedialog out\again-10001-Henko.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 253 sleep 1500
+ok 254 wait FormOutExcelKaihiShinsei2  [タイトル: Excel出力：各種医会等申請書]
+ok 256 repeat 1 key F11 | filedialog cancel | wait FormOutExcelKaihiShinsei2  [1 回 1970ms]
+ok 258 key F11
+ok 259 filedialog cancel  [ダイアログ: 保存先を指定してください。]
+ok 260 wait FormOutExcelKaihiShinsei2  [タイトル: Excel出力：各種医会等申請書]
+ok 261 msgbox-none
+ok 262 key F11
+ok 263 filedialog out\ext.xls  [ダイアログ: 保存先を指定してください。]
+ok 264 sleep 1500
+ok 265 wait FormOutExcelKaihiShinsei2  [タイトル: Excel出力：各種医会等申請書]
+ok 266 expect-file out\ext.xlsx exists
+ok 267 expect-file out\ext.xls missing
+ok 268 key F11
+ok 269 filedialog out\noext  [ダイアログ: 保存先を指定してください。]
+ok 270 sleep 1500
+ok 271 wait FormOutExcelKaihiShinsei2  [タイトル: Excel出力：各種医会等申請書]
+ok 272 expect-file out\noext.xlsx exists
+ok 273 set rdoNyukai checked:true
+ok 274 key F11
+ok 275 filedialog out\over.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 276 sleep 1500
+ok 277 wait FormOutExcelKaihiShinsei2  [タイトル: Excel出力：各種医会等申請書]
+ok 278 set rdoHenko checked:true
+ok 279 key F11
+ok 280 filedialog-over out\over.xlsx No  [確認: 名前を付けて保存の確認 <Button:はい(&Y)><Button:いいえ(&N)>]
+ok 281 sleep 800
+ok 282 wait FormOutExcelKaihiShinsei2  [タイトル: Excel出力：各種医会等申請書]
+ok 283 msgbox-none
+ok 284 key F11
+ok 285 filedialog-over out\over.xlsx Yes  [確認: 名前を付けて保存の確認 <Button:はい(&Y)><Button:いいえ(&N)>]
+ok 286 sleep 1500
+ok 287 wait FormOutExcelKaihiShinsei2  [タイトル: Excel出力：各種医会等申請書]
+ok 288 msgbox-none
+ok 289 vkey F11 2 200  [フォーカス: （フォーカスなし）]
+ok 290 filedialog cancel  [ダイアログ: 保存先を指定してください。]
+ok 291 sleep 1500
+ok 292 show-top  [FormOutExcelKaihiShinsei2 Excel出力：各種医会等申請書]
+ok 293 wait FormOutExcelKaihiShinsei2  [タイトル: Excel出力：各種医会等申請書]
+ok 294 msgbox-none
+ok 295 vkey Escape  [フォーカス: rdoHenko]
+ok 296 sleep 500
+ok 297 show-top  [FormOutExcelKaihiShinsei2 Excel出力：各種医会等申請書]
+ok 298 wait FormOutExcelKaihiShinsei2  [タイトル: Excel出力：各種医会等申請書]
+ok 299 capture R021-form
+ok 300 key F12
+ok 301 wait FormMain2  [タイトル: 会員管理システム]
+ok 302 res  [USER 170, GDI 212, ハンドル 1940, Private 112560 KB, 最大 Working 178316 KB, 管理 19020 KB]
+ok 303 repeat 3 click btnXlsKaihiShinsei | wait FormOutExcelKaihiShinsei2 | key F12 | wait FormMain2  [3 回 6344ms]
+ok 304 res  [USER 170, GDI 212, ハンドル 1940, Private 114916 KB, 最大 Working 178316 KB, 管理 19048 KB]
+ok 305 repeat 20 click btnXlsKaihiShinsei | wait FormOutExcelKaihiShinsei2 | key F12 | wait FormMain2  [20 回 42339ms]
+ok 306 res  [USER 167, GDI 212, ハンドル 1922, Private 115860 KB, 最大 Working 178316 KB, 管理 19065 KB]
+ok 307 open-time click:btnXlsKaihiShinsei FormOutExcelKaihiShinsei2  [399ms]
+ok 308 key F12
+ok 309 wait FormMain2  [タイトル: 会員管理システム]
+ALL PASSED

@@ -1,0 +1,119 @@
+ok 6 login 1 mihon
+ok 7 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 8 click navKaiin
+ok 9 click btnKaiin
+ok 10 wait-long FormKaiin2 60  [タイトル: 会員データ]
+ok 11 select-row grid 0
+ok 12 key F9
+ok 13 wait FormKaiin2_DlgChosei  [タイトル: 会員情報：会費予定額調整]
+ok 14 key F2
+ok 15 type iDateYM 2027/01  [→ 「2027/01」（7 字）]
+ok 16 press Tab
+ok 17 type iKaihi 12000  [→ 「12000」（5 字）]
+ok 18 press Tab
+ok 19 type iCost 5000  [→ 「5000」（4 字）]
+ok 20 press Tab
+ok 21 set iShiharai index:3
+ok 22 press Tab
+ok 23 type iMemo 現金で  [→ 「現金で」（3 字）]
+ok 24 press Tab
+ok 25 key F2
+ok 26 type iDateYM 2027/01  [→ 「2027/01」（7 字）]
+ok 27 press Tab
+ok 28 type iKaihi 12000  [→ 「12000」（5 字）]
+ok 29 press Tab
+ok 30 type iCost 1000  [→ 「1000」（4 字）]
+ok 31 press Tab
+ok 32 set iShiharai index:1
+ok 33 press Tab
+ok 34 key F2
+ok 35 type iDateYM 2027/01  [→ 「2027/01」（7 字）]
+ok 36 press Tab
+ok 37 type iKaihi 39999  [→ 「39999」（5 字）]
+ok 38 press Tab
+ok 39 type iCost 777  [→ 「777」（3 字）]
+ok 40 press Tab
+    ID_Auto	ID_Kaiin	ID_Kaihi	KCS_DateYM	KCS_Cost	KCS_Memo	KCS_Shiharai	LastUpdate
+    1	1	1025	2026/02/01	3000	臨時会費	1	2026/12/01 10:00:00
+    	1	1	2027/01/01	5000	現金で	9
+    	1	1	2027/01/01	1000		2
+    	1	51	2027/01/01	777		1
+    （4 行）
+ok 41 show-table dvGrid
+ok 42 key F11
+ok 43 wait FormKaiin2  [タイトル: 会員データ]
+ok 44 show-sql SELECT COUNT(*) FROM t_kaiin_chosei WHERE ID_Kaiin = 1 AND KCS_DateYM = #2027/01/01#  [値: 3]
+ok 45 expect-sql 3 SELECT COUNT(*) FROM t_kaiin_chosei WHERE ID_Kaiin = 1 AND KCS_DateYM = #2027/01/01#
+ok 46 expect-sql 0 SELECT COUNT(*) FROM t_kaiin_chosei WHERE KCS_Shiharai NOT IN (1, 2, 3, 9)
+ok 47 expect-sql 0 SELECT COUNT(*) FROM t_kaiin_chosei WHERE DAY(KCS_DateYM) <> 1
+ok 48 key F12
+ok 49 wait FormMain2  [タイトル: 会員管理システム]
+ok 50 click navHikiotoshi
+ok 51 click btnHikiotoshi
+ok 52 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 53 type iDateYM 2027/01  [→ 「2027/01」（7 字）]
+ok 54 press Tab
+ok 55 key F5
+ok 56 msgbox Yes  [メッセージ: [確認] 令和09年01月度の引落データを作成します。よろしいですか？]
+ok 57 msgbox OK  [メッセージ: [成功] 令和09年01月度の引落データを作成しました。]
+ok 58 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 59 show-sql SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE ID_Kaiin = 1 AND Hiki_DateYM = #2027/01/01#  [値: 25427]
+    ID_Auto	ID_Hikiotoshi	ID_Kaiin	ID_Kaihi	Hiki_DateYM	Hiki_Cost	Hiki_Memo	Hiki_Shiharai	LastUpdate	LastUpdateUser
+    1	1	1	1	2025/04/01	10500		1	2025/04/10 10:00:00	2
+    2	2	1	18	2025/04/01	8650		1	2025/04/10 10:00:00	2
+    3	3	1	41	2025/04/01	4500		1	2025/04/10 10:00:00	2
+    4	4	1	1025	2025/04/01	2000		1	2025/04/10 10:00:00	2
+    5	5	1	1022	2025/04/01	1000		1	2025/04/10 10:00:00	2
+    6	6	1	1023	2025/04/01	500		2	2025/04/10 10:00:00	2
+    7	7	1	1043	2025/04/01	2000		1	2025/04/10 10:00:00	2
+    8	8	2	1	2025/04/01	10500		1	2025/04/10 10:00:00	2
+    9	9	2	18	2025/04/01	8650		1	2025/04/10 10:00:00	2
+    10	10	2	43	2025/04/01	4500		1	2025/04/10 10:00:00	2
+    11	11	2	1037	2025/04/01	1000		1	2025/04/10 10:00:00	2
+    12	12	2	1046	2025/04/01	1000		1	2025/04/10 10:00:00	2
+    13	13	2	1115	2025/04/01	1000		1	2025/04/10 10:00:00	2
+    14	14	3	1	2025/04/01	10500		1	2025/04/10 10:00:00	2
+    15	15	3	18	2025/04/01	8650		1	2025/04/10 10:00:00	2
+    16	16	3	41	2025/04/01	4500		1	2025/04/10 10:00:00	2
+    17	17	3	1039	2025/04/01	300		1	2025/04/10 10:00:00	2
+    18	18	3	1106	2025/04/01	0		1	2025/04/10 10:00:00	2
+    19	19	3	1048	2025/04/01	4000		1	2025/04/10 10:00:00	2
+    20	20	4	1	2025/04/01	10500		1	2025/04/10 10:00:00	2
+    21	21	4	18	2025/04/01	8650		1	2025/04/10 10:00:00	2
+    22	22	4	43	2025/04/01	4500		1	2025/04/10 10:00:00	2
+    23	23	4	1025	2025/04/01	2000		1	2025/04/10 10:00:00	2
+    24	24	4	1033	2025/04/01	500		1	2025/04/10 10:00:00	2
+    25	25	4	1049	2025/04/01	500		1	2025/04/10 10:00:00	2
+    26	26	5	1	2025/04/01	10500		1	2025/04/10 10:00:00	2
+    27	27	5	18	2025/04/01	8650		1	2025/04/10 10:00:00	2
+    28	28	5	43	2025/04/01	4500		1	2025/04/10 10:00:00	2
+    29	29	5	1030	2025/04/01	1000		1	2025/04/10 10:00:00	2
+    30	30	5	1050	2025/04/01	1000		1	2025/04/10 10:00:00	2
+    31	31	5	1051	2025/04/01	1000		1	2025/04/10 10:00:00	2
+    32	32	6	1	2025/04/01	10500		1	2025/04/10 10:00:00	2
+    33	33	6	18	2025/04/01	8650		1	2025/04/10 10:00:00	2
+    34	34	6	41	2025/04/01	4500		1	2025/04/10 10:00:00	2
+    35	35	6	1025	2025/04/01	2000		1	2025/04/10 10:00:00	2
+    36	36	6	1020	2025/04/01	400		1	2025/04/10 10:00:00	2
+    37	37	6	1027	2025/04/01	1000		1	2025/04/10 10:00:00	2
+    38	38	6	1111	2025/04/01	0		1	2025/04/10 10:00:00	2
+    39	39	6	1113	2025/04/01	0		1	2025/04/10 10:00:00	2
+    40	40	7	1	2025/04/01	10500		9	2025/04/10 10:00:00	2
+    41	41	7	18	2025/04/01	8650		9	2025/04/10 10:00:00	2
+    42	42	7	43	2025/04/01	4500		9	2025/04/10 10:00:00	2
+    43	43	7	1025	2025/04/01	2000		9	2025/04/10 10:00:00	2
+    44	44	7	1052	2025/04/01	1000		9	2025/04/10 10:00:00	2
+    45	45	10	1	2025/04/01	10500		1	2025/04/10 10:00:00	2
+    46	46	10	18	2025/04/01	8650		1	2025/04/10 10:00:00	2
+    47	47	10	41	2025/04/01	4500		1	2025/04/10 10:00:00	2
+    48	48	10	1029	2025/04/01	1000		1	2025/04/10 10:00:00	2
+    49	49	10	1053	2025/04/01	2000		1	2025/04/10 10:00:00	2
+    50	50	12	2	2025/04/01	6500		1	2025/04/10 10:00:00	2
+    （1841 行）
+ok 60 show-table dvHiki
+ok 61 expect-sql 25427 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE ID_Kaiin = 1 AND Hiki_DateYM = #2027/01/01#
+ok 62 expect-sql 1 SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaiin = 1 AND Hiki_DateYM = #2027/01/01# AND Hiki_Cost = 5000 AND Hiki_Shiharai = 9
+ok 63 expect-sql 1 SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaiin = 1 AND Hiki_DateYM = #2027/01/01# AND Hiki_Cost = 1000 AND Hiki_Shiharai = 2
+ok 64 expect-sql 1 SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaiin = 1 AND Hiki_DateYM = #2027/01/01# AND Hiki_Cost = 777 AND Hiki_Shiharai = 1
+ok 65 expect-sql 0 SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaiin = 1 AND Hiki_DateYM = #2027/01/01# AND Hiki_Cost = 10500
+ALL PASSED

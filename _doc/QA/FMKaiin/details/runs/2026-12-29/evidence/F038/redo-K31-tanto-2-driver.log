@@ -1,0 +1,120 @@
+ok 5 sql INSERT INTO t_tantosha (CD_Tanto, ID_Tanto, TNT_Name, TNT_Password, TNT_TypeShinryojo, TNT_Auth, TNT_Used, TNT_AvailableMyNo, LastUpdate) VALUES (5, 50, '削除　五郎', 'del5', 0, 3, True, False, #2026/12/01#)  [行数: 1]
+ok 6 sql ALTER TABLE t_tantosha ADD CONSTRAINT RD_fail CHECK (CD_Tanto <> 9)  [行数: 0]
+ok 7 login 1 mihon
+ok 8 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 9 click navMaster
+ok 10 click btnMasterTantosha
+ok 11 wait FormMasterTantosha2  [タイトル: 担当者マスタ]
+ok 12 show-value dvTanto.Count  [値: 3]
+ok 13 vkey F2  [フォーカス: iCode]
+ok 14 wait FormMasterTantosha2_DlgEntry  [タイトル: 担当者マスタ：追加]
+ok 15 type iCode 9  [→ 「9」（1 字）]
+ok 16 vkey Tab  [フォーカス: iName]
+ok 17 type iName 失敗　九郎  [→ 「失敗　九郎」（5 字）]
+ok 18 vkey Tab  [フォーカス: iPwd]
+ok 19 type iPwd fail9  [→ 「fail9」（5 字）]
+ok 20 vkey Tab  [フォーカス: iAuth]
+ok 21 vkey F11  [フォーカス: Button]
+ok 22 sleep 1500
+ok 23 show-top  [ThreadExceptionDialog Microsoft .NET Framework]
+ok 24 wait ThreadExceptionDialog  [タイトル: Microsoft .NET Framework]
+ok 25 capture add-crash
+ok 26 close
+ok 27 wait-long FormMasterTantosha2 60  [タイトル: 担当者マスタ]
+ok 28 show-top  [FormMasterTantosha2 担当者マスタ]
+ok 29 show-value dvTanto.Count  [値: 3]
+ok 30 show-sql SELECT COUNT(*) FROM t_tantosha WHERE CD_Tanto = 9  [値: 0]
+ok 31 put result\lockon.png on
+ok 32 sleep 3000
+ok 33 select-row grid 1
+ok 34 show-value dvTanto.CurrentRow.Row.ItemArray  [値: System.Object[]]
+ok 35 key F3
+ok 36 wait FormMasterTantosha2_DlgEntry  [タイトル: 担当者マスタ：訂正]
+ok 37 type iName 鍵　訂正  [→ 「鍵　訂正」（4 字）]
+ok 38 vkey Tab  [フォーカス: iAuth]
+ok 39 key F11
+ok 40 wait-long FormMasterTantosha2 90  [タイトル: 担当者マスタ]
+ok 41 show-top  [FormMasterTantosha2 担当者マスタ]
+ok 42 capture edit-after
+ok 43 show-value dvTanto.CurrentRow.Row.ItemArray  [値: System.Object[]]
+ok 44 show-sql SELECT TNT_Name FROM t_tantosha WHERE CD_Tanto = 2  [値: 見本　次郎]
+ok 45 select-row grid 2
+ok 46 show-value dvTanto.CurrentRow.Row.ItemArray  [値: System.Object[]]
+ok 47 key F4
+ok 48 msgbox Yes  [メッセージ: [確認] 5 : 削除　五郎を削除しますか？]
+ok 49 wait-long FormMasterTantosha2 90  [タイトル: 担当者マスタ]
+ok 50 show-top  [FormMasterTantosha2 担当者マスタ]
+ok 51 show-value dvTanto.Count  [値: 3]
+ok 52 show-sql SELECT COUNT(*) FROM t_tantosha WHERE CD_Tanto = 5  [値: 1]
+ok 53 put result\lockoff.png off
+ok 54 sleep 3000
+ok 55 select-row grid 0
+ok 56 show-value dvTanto.CurrentRow.Row.ItemArray  [値: System.Object[]]
+ok 57 key F3
+ok 58 wait FormMasterTantosha2_DlgEntry  [タイトル: 担当者マスタ：訂正]
+ok 59 type iName 見本　花子改  [→ 「見本　花子改」（6 字）]
+ok 60 vkey Tab  [フォーカス: iAuth]
+ok 61 key F11
+ok 62 wait-long FormMasterTantosha2 90  [タイトル: 担当者マスタ]
+ok 63 show-top  [FormMasterTantosha2 担当者マスタ]
+ok 64 show-sql SELECT TNT_Name FROM t_tantosha WHERE CD_Tanto = 1  [値: 見本　花子改]
+ok 65 show-sql SELECT TNT_Name FROM t_tantosha WHERE CD_Tanto = 2  [値: 見本　次郎]
+ok 66 show-sql SELECT COUNT(*) FROM t_tantosha WHERE CD_Tanto = 5  [値: 1]
+ok 67 show-sql SELECT COUNT(*) FROM t_tantosha WHERE CD_Tanto = 9  [値: 0]
+ok 68 key F12
+ok 69 wait FormMain2  [タイトル: 会員管理システム]
+NG 0 (err.log) : 実行中に、エラー ログへの書き込みがありました。
+▼ [Error Log System] is starting... time = 2026/12/29 15:41:41
+▼---------- [2026/12/29 15:42:50][ : 0] Update
+の書き出しに失敗。
+
+▼---------- [2026/12/29 15:42:50][ : 0] Update
+■■■ Exception
+   Source     = Microsoft JET Database Engine
+   Type       = System.Data.OleDb.OleDbException
+   Message    = One or more values are prohibited by the validation rule 'RD_fail' set for 't_tantosha'.  Enter a value that the expression for this field can accept.
+   StackTrace = 
+   場所 System.Data.Common.DbDataAdapter.UpdatedRowStatusErrors(RowUpdatedEventArgs rowUpdatedEvent, BatchCommandInfo[] batchCommands, Int32 commandCount)
+   場所 System.Data.Common.DbDataAdapter.UpdatedRowStatus(RowUpdatedEventArgs rowUpdatedEvent, BatchCommandInfo[] batchCommands, Int32 commandCount)
+   場所 System.Data.Common.DbDataAdapter.Update(DataRow[] dataRows, DataTableMapping tableMapping)
+   場所 System.Data.Common.DbDataAdapter.UpdateFromDataTable(DataTable dataTable, DataTableMapping tableMapping)
+   場所 System.Data.Common.DbDataAdapter.Update(DataTable dataTable)
+   場所 ComponentDB.DBAdapter.Update(DataTable dtbl)
+■■■ Exception
+
+▼---------- [2026/12/29 15:43:50][ : 0] Update
+の書き出しに失敗。
+
+▼---------- [2026/12/29 15:43:50][ : 0] Update
+■■■ Exception
+   Source     = Microsoft JET Database Engine
+   Type       = System.Data.OleDb.OleDbException
+   Message    = Could not update; currently locked.
+   StackTrace = 
+   場所 System.Data.Common.DbDataAdapter.UpdatedRowStatusErrors(RowUpdatedEventArgs rowUpdatedEvent, BatchCommandInfo[] batchCommands, Int32 commandCount)
+   場所 System.Data.Common.DbDataAdapter.UpdatedRowStatus(RowUpdatedEventArgs rowUpdatedEvent, BatchCommandInfo[] batchCommands, Int32 commandCount)
+   場所 System.Data.Common.DbDataAdapter.Update(DataRow[] dataRows, DataTableMapping tableMapping)
+   場所 System.Data.Common.DbDataAdapter.UpdateFromDataTable(DataTable dataTable, DataTableMapping tableMapping)
+   場所 System.Data.Common.DbDataAdapter.Update(DataTable dataTable)
+   場所 ComponentDB.DBAdapter.Update(DataTable dtbl)
+■■■ Exception
+
+▼---------- [2026/12/29 15:44:54][ : 0] Update
+の書き出しに失敗。
+
+▼---------- [2026/12/29 15:44:54][ : 0] Update
+■■■ Exception
+   Source     = Microsoft JET Database Engine
+   Type       = System.Data.OleDb.OleDbException
+   Message    = Could not update; currently locked.
+   StackTrace = 
+   場所 System.Data.Common.DbDataAdapter.UpdatedRowStatusErrors(RowUpdatedEventArgs rowUpdatedEvent, BatchCommandInfo[] batchCommands, Int32 commandCount)
+   場所 System.Data.Common.DbDataAdapter.UpdatedRowStatus(RowUpdatedEventArgs rowUpdatedEvent, BatchCommandInfo[] batchCommands, Int32 commandCount)
+   場所 System.Data.Common.DbDataAdapter.Update(DataRow[] dataRows, DataTableMapping tableMapping)
+   場所 System.Data.Common.DbDataAdapter.UpdateFromDataTable(DataTable dataTable, DataTableMapping tableMapping)
+   場所 System.Data.Common.DbDataAdapter.Update(DataTable dataTable)
+   場所 ComponentDB.DBAdapter.Update(DataTable dtbl)
+■■■ Exception
+
+
+FAILED 1

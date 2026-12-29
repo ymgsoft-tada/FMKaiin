@@ -1,0 +1,52 @@
+#db qa-demo
+#timeout 600
+# QA-008 の前の版との比べ: 空白だけの氏名・フリガナ
+login 1 mihon
+wait FormMain2
+click btnKaiin
+wait FormKaiin2
+key F2
+wait FormKaiin2_DlgEntry
+type iName \u3000\u3000
+type iNameFurigana ﾍﾝｺｳ
+type iNyukaiDate 2026/04/01
+vkey Tab
+try capture k008-a0
+key F11
+sleep 1500
+show-top
+try show-focus
+try show-tooltip
+try capture k008-a
+try close
+try msgbox Yes
+wait FormKaiin2
+key F2
+wait FormKaiin2_DlgEntry
+type iName 新規　次郎
+type iNameFurigana \s\s
+type iNyukaiDate 2026/04/01
+vkey Tab
+key F11
+sleep 1500
+show-top
+try show-tooltip
+try close
+try msgbox Yes
+wait FormKaiin2
+key F2
+wait FormKaiin2_DlgEntry
+type iName \u3000\u3000
+type iNameFurigana \s\s
+set iNyukaiDate 2026/04/01
+key F11
+sleep 1500
+show-top
+try show-tooltip
+try capture k008-c
+try close
+try msgbox Yes
+wait FormKaiin2
+show-sql SELECT COUNT(*) FROM t_kaiin
+key F12
+wait FormMain2

@@ -1,0 +1,45 @@
+# redo-RE-K38-r026ctl redo-RE-K38-r026 の対照。年を打ち間違えずに「2027/03」と打ち、会員 10015 の市医B を 7,000 円（現金）にする。続けて市民病院会費請求（R026）の 2026 年度Ⅲ期の市医を出す。K-38
+#   照らすのは redo-RE-K38-r026ctl.check.py（QA の R026 の期待値に、3 月の 7,000 円を足したもの）
+#db qa-demo
+#timeout 900
+login 1 mihon
+wait-long FormMain2 120
+click navKaiin
+click btnKaiin
+wait-long FormKaiin2 60
+type iSearch 10015
+expect-value dvKaiin.Count 1
+select-row grid 0
+vkey F9
+wait FormKaiin2_DlgChosei
+vkey F2
+sleep 500
+type iDateYM 2027/03
+vkey Tab
+show-text iDateYM
+type iKaihi 32001
+vkey Tab
+type iCost 7000
+vkey Tab
+set iShiharai index:3
+show-text iShiharai
+capture re-k38-chosei
+vkey F11
+wait FormKaiin2
+show-sql SELECT KCS_DateYM & ' / ' & KCS_Cost & ' / ' & KCS_Shiharai FROM t_kaiin_chosei WHERE KCS_Cost = 7000
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin_chosei WHERE KCS_Cost = 7000 AND KCS_Shiharai = 9
+vkey F12
+wait FormMain2
+click navKaiin
+click btnXlsShiminByoin
+wait FormOutExcelShimingyoinKaihi2
+type iYear 2026
+press Tab
+set iPeriod index:2
+set rdoShi checked:true
+key F11
+filedialog out\re-k38-2026-3-Shi.xlsx
+sleep 1500
+wait FormOutExcelShimingyoinKaihi2
+msgbox-none
+expect-file out\re-k38-2026-3-Shi.xlsx exists

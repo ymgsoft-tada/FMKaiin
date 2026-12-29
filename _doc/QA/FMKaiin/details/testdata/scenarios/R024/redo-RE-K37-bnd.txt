@@ -1,0 +1,113 @@
+# redo-RE-K37-bnd データが無くて出せなかった組み合わせ（境界用）。K-37。照らすのは redo-RE-K37-bnd.check.py
+#   R024・R025: 境界用の会員 102（記号の氏名）に日医高齢減免（13010）、103 に市医4条C（35101）を持たせて、変更・高齢用と変更・4条C を出す（999999・4002 も）
+#   R027・R028: 会費 99993 の月額を 6 桁（123456）にし、会員 102 の 2026 年の引落の額も 6 桁にして、予定通知書と徴収明細書を出す
+#db qa-boundary
+#timeout 2400
+sql UPDATE t_kaiin_kaihi SET ID_Kaihi = 8 WHERE ID_Kaihi = 4 AND ID_Kaiin IN (SELECT ID_Kaiin FROM t_kaiin WHERE CD_Kaiin = 102)
+sql UPDATE t_kaiin_kaihi SET ID_Kaihi = 48 WHERE ID_Kaihi = 43 AND ID_Kaiin IN (SELECT ID_Kaiin FROM t_kaiin WHERE CD_Kaiin = 103)
+sql UPDATE t_kaihi SET Kaihi_GetsugakuCost1 = 123456, Kaihi_GetsugakuCost2 = 123456, Kaihi_GetsugakuCost3 = 123456, Kaihi_GetsugakuCost4 = 123456, Kaihi_GetsugakuCost5 = 123456, Kaihi_GetsugakuCost6 = 123456, Kaihi_GetsugakuCost7 = 123456, Kaihi_GetsugakuCost8 = 123456, Kaihi_GetsugakuCost9 = 123456, Kaihi_GetsugakuCost10 = 123456, Kaihi_GetsugakuCost11 = 123456, Kaihi_GetsugakuCost12 = 123456 WHERE CD_Kaihi = 99993
+sql UPDATE t_hikiotoshi SET Hiki_Cost = 123456 WHERE ID_Kaihi = 1200 AND Hiki_DateYM >= #2026/01/01# AND Hiki_DateYM < #2027/01/01# AND ID_Kaiin IN (SELECT ID_Kaiin FROM t_kaiin WHERE CD_Kaiin = 102)
+login 1 mihon
+wait-long FormMain2 300
+show-sql SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_Cost = 123456
+click navKaiin
+click btnXlsKaihiShinsei
+wait FormOutExcelKaihiShinsei2
+type iKaiinFrom 102
+press Tab
+show-text iKaiinFrom
+set rdoHenkoKorei checked:true
+key F11
+filedialog out\bnd-102-HenkoKorei.xlsx
+sleep 1500
+wait FormOutExcelKaihiShinsei2
+msgbox-none
+type iKaiinFrom 102
+press Tab
+show-text iKaiinFrom
+set rdoHenko4joC checked:true
+key F11
+filedialog out\bnd-102-Henko4joC.xlsx
+sleep 1500
+wait FormOutExcelKaihiShinsei2
+msgbox-none
+type iKaiinFrom 103
+press Tab
+show-text iKaiinFrom
+set rdoHenkoKorei checked:true
+key F11
+filedialog out\bnd-103-HenkoKorei.xlsx
+sleep 1500
+wait FormOutExcelKaihiShinsei2
+msgbox-none
+type iKaiinFrom 103
+press Tab
+show-text iKaiinFrom
+set rdoHenko4joC checked:true
+key F11
+filedialog out\bnd-103-Henko4joC.xlsx
+sleep 1500
+wait FormOutExcelKaihiShinsei2
+msgbox-none
+type iKaiinFrom 999999
+press Tab
+show-text iKaiinFrom
+set rdoHenkoKorei checked:true
+key F11
+filedialog out\bnd-999999-HenkoKorei.xlsx
+sleep 1500
+wait FormOutExcelKaihiShinsei2
+msgbox-none
+type iKaiinFrom 999999
+press Tab
+show-text iKaiinFrom
+set rdoHenko4joC checked:true
+key F11
+filedialog out\bnd-999999-Henko4joC.xlsx
+sleep 1500
+wait FormOutExcelKaihiShinsei2
+msgbox-none
+type iKaiinFrom 4002
+press Tab
+show-text iKaiinFrom
+set rdoHenkoKorei checked:true
+key F11
+filedialog out\bnd-4002-HenkoKorei.xlsx
+sleep 1500
+wait FormOutExcelKaihiShinsei2
+msgbox-none
+type iKaiinFrom 4002
+press Tab
+show-text iKaiinFrom
+set rdoHenko4joC checked:true
+key F11
+filedialog out\bnd-4002-Henko4joC.xlsx
+sleep 1500
+wait FormOutExcelKaihiShinsei2
+msgbox-none
+key F12
+wait FormMain2
+click btnXlsNenkanChoshu
+wait FormOutExcelNenkanChoshu2
+set chkTaikai checked:true
+set rdoYotei checked:true
+type iYear 2026
+press Tab
+type iKaiinFrom 102
+press Tab
+show-text iKaiinFrom
+key F11
+filedialog out\re-yotei-2026-000102.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+expect-file out\re-yotei-2026-000102.xlsx exists
+set rdoJisseki checked:true
+type iKaiinFrom 102
+press Tab
+key F11
+filedialog out\re-meisai-2026-000102.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+expect-file out\re-meisai-2026-000102.xlsx exists
+key F12
+wait FormMain2

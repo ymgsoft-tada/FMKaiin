@@ -1,0 +1,29 @@
+ok 4 login 1 mihon
+ok 5 wait-long FormMain2 300  [タイトル: 会員管理システム]
+ok 6 res  [USER 114, GDI 97, ハンドル 697, Private 196620 KB, 最大 Working 229092 KB, 管理 114960 KB]
+ok 7 click btnRepKaihiYoteiYear
+ok 8 wait FormOutKaihiYoteiYear2  [タイトル: 年間会費徴収予定通知書]
+ok 9 set iTaishoYM 2026/01/01
+ok 10 res  [USER 146, GDI 120, ハンドル 697, Private 199272 KB, 最大 Working 231836 KB, 管理 115788 KB]
+ok 11 key F9
+ok 12 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 13 res  [USER 171, GDI 139, ハンドル 710, Private 261280 KB, 最大 Working 300140 KB, 管理 165130 KB]
+ok 14 close
+ok 15 wait FormOutKaihiYoteiYear2  [タイトル: 年間会費徴収予定通知書]
+ok 16 res  [USER 147, GDI 126, ハンドル 719, Private 257380 KB, 最大 Working 316228 KB, 管理 158600 KB]
+ok 17 key F9
+ok 18 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 19 close
+ok 20 wait FormOutKaihiYoteiYear2  [タイトル: 年間会費徴収予定通知書]
+ok 21 res  [USER 147, GDI 126, ハンドル 721, Private 305828 KB, 最大 Working 393084 KB, 管理 158731 KB]
+ok 22 key F9
+ok 23 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 24 close
+ok 25 wait FormOutKaihiYoteiYear2  [タイトル: 年間会費徴収予定通知書]
+ok 26 res  [USER 146, GDI 126, ハンドル 721, Private 299608 KB, 最大 Working 400288 KB, 管理 158763 KB]
+ok 27 key F12
+ok 28 wait FormMain2  [タイトル: 会員管理システム]
+ok 29 res  [USER 113, GDI 107, ハンドル 714, Private 223000 KB, 最大 Working 400288 KB, 管理 115563 KB]
+ok 30 sleep 5000
+ok 31 res  [USER 113, GDI 107, ハンドル 714, Private 223000 KB, 最大 Working 400288 KB, 管理 115563 KB]
+ALL PASSED

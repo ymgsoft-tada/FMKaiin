@@ -1,0 +1,20 @@
+ok 3 login 1 mihon
+ok 4 wait-long FormMain2 300  [タイトル: 会員管理システム]
+ok 5 file-info out\k.dbz  [0 バイト、SHA-256 e3b0c44298fc]
+ok 6 click btnDataSave
+ok 7 filedialog out\k2.dbz  [ダイアログ: 保存先を指定してください。]
+ok 8 msgbox OK データを指定パスに保存しました。  [メッセージ: [成功] データを指定パスに保存しました。]
+ok 9 wait FormMain2  [タイトル: 会員管理システム]
+ok 10 file-info out\k2.dbz  [15396050 バイト、SHA-256 09e8288c2bc7]
+ok 11 click btnDataRestore
+ok 12 filedialog out\k.dbz  [ダイアログ: 復元するファイルを指定してください。]
+ok 13 show-top  [SMsgBox [エラー] 何らかの理由によりデータのデータ復元に失敗しました。]
+ok 14 capture restore-k
+ok 15 msgbox OK  [メッセージ: [エラー] 何らかの理由によりデータのデータ復元に失敗しました。]
+NG 0 (err.log) : 実行中に、エラー ログへの書き込みがありました。
+▼ [Error Log System] is starting... time = 2026/12/29 13:26:07
+▼---------- [2026/12/29 13:26:26][ : 0] RestoreFromZip
+復元するData.dbが見つかりません。
+
+
+FAILED 1

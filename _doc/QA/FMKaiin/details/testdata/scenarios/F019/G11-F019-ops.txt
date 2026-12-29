@@ -1,0 +1,186 @@
+# F019 年間会費徴収書類の画面: 初めの状態・年の打ち方・会員の選び方・退会者の扱い・保存の画面（取り消し・拡張子・上書き・開かれたファイル・読み取り専用）・2 度押し・開閉のくり返し
+#   足した命令（dialog-show・filedialog-ow・lock・attr・file-info・tick）は R036/R036-commands.cs
+#db qa-demo
+#timeout 1500
+login 1 mihon
+wait FormMain2
+click navKaiin
+open-time click:btnXlsNenkanChoshu FormOutExcelNenkanChoshu2
+show-focus
+show-text iYear
+expect-value iYear.Value 2026/12/01
+expect-value rdoYotei.Checked true
+expect-value rdoJisseki.Checked false
+expect-value chkTaikai.Checked false
+expect-value iKaiinFrom.SelectedValue 
+tab-order Tab 5
+tab-order Shift+Tab 5
+capture F019-initial
+# ---- 会員を選ばずに F11
+vkey F11
+show-tooltip
+msgbox-none
+# ---- 年の打ち方
+type iYear H31
+press Tab
+expect-value iYear.Value.Year 2019
+show-text iYear
+type iYear R1
+press Tab
+expect-value iYear.Value.Year 2019
+type iYear 2019
+press Tab
+expect-value iYear.Value.Year 2019
+type iYear １９９９
+press Tab
+show-value iYear.Value
+type iYear abc
+press Tab
+show-value iYear.Value
+show-text iYear
+type iYear 26
+press Tab
+show-value iYear.Value
+type iYear 3026
+press Tab
+show-value iYear.Value
+type iYear 2026
+press Tab
+expect-value iYear.Value.Year 2026
+show-value iYear.Value
+type iYear 1867
+press Tab
+show-value iYear.Value
+type iYear 2026
+press Tab
+paste iYear 2025\r\n
+press Tab
+show-value iYear.Value
+type iYear 2026
+vkey Ctrl+Shift+D6
+show-text iYear
+press Tab
+show-value iYear.Value
+show-text iYear
+# 空のまま F11
+type iYear
+vkey F11
+show-tooltip
+show-focus
+type iYear 2026
+press Tab
+# ---- 会員の欄
+type iKaiinFrom ありえない名前
+press Tab
+show-value iKaiinFrom.SelectedValue
+show-text iKaiinFrom
+vkey F11
+show-tooltip
+msgbox-none
+type iKaiinFrom 見本　太郎
+press Tab
+show-value iKaiinFrom.SelectedValue
+type iKaiinFrom 10001
+press Tab
+show-value iKaiinFrom.SelectedValue
+# 退会者（010008）は、チェックを付けたときだけ選べる
+set iKaiinFrom index:7
+show-value iKaiinFrom.SelectedValue
+set chkTaikai checked:true
+set iKaiinFrom index:7
+expect-value iKaiinFrom.SelectedValue 8
+set chkTaikai checked:false
+show-value iKaiinFrom.SelectedValue
+show-text iKaiinFrom
+# 2026 年に入会期間も調整も無い退会者（010009 は 2015 年に退会）
+set chkTaikai checked:true
+set iKaiinFrom index:8
+expect-value iKaiinFrom.SelectedValue 9
+vkey F11
+msgbox OK 対象となるデータがありません
+wait FormOutExcelNenkanChoshu2
+set rdoJisseki checked:true
+vkey F11
+msgbox OK 対象となるデータがありません
+wait FormOutExcelNenkanChoshu2
+# 引落データの無い年（2030）の明細書
+set iKaiinFrom index:0
+type iYear 2030
+press Tab
+vkey F11
+msgbox OK 対象となるデータがありません
+wait FormOutExcelNenkanChoshu2
+# 予定通知書は、2030 年でも会費設定から作れる
+set rdoYotei checked:true
+vkey F11
+dialog-show
+filedialog out\y2030.xlsx
+sleep 1500
+wait FormOutExcelNenkanChoshu2
+file-info out\y2030.xlsx
+type iYear 2026
+press Tab
+# ---- 保存の画面
+vkey F11
+filedialog cancel
+sleep 800
+msgbox-none
+wait FormOutExcelNenkanChoshu2
+expect-file out\cancel.xlsx missing
+# 2 度押し
+vkey F11 2 200
+filedialog cancel
+sleep 1500
+show-top
+msgbox-none
+wait FormOutExcelNenkanChoshu2
+# .xls と拡張子なし
+key F11
+filedialog out\ext.xls
+sleep 1500
+wait FormOutExcelNenkanChoshu2
+expect-file out\ext.xlsx exists
+expect-file out\ext.xls missing
+key F11
+filedialog out\noext
+sleep 1500
+wait FormOutExcelNenkanChoshu2
+expect-file out\noext.xlsx exists
+# 同じ名前: いいえ → 変わらない、はい → 上書き
+key F11
+filedialog out\ow.xlsx
+sleep 1500
+wait FormOutExcelNenkanChoshu2
+file-info out\ow.xlsx
+set rdoJisseki checked:true
+key F11
+filedialog-ow out\ow.xlsx No
+wait FormOutExcelNenkanChoshu2
+file-info out\ow.xlsx
+key F11
+filedialog-ow out\ow.xlsx Yes
+sleep 1500
+wait FormOutExcelNenkanChoshu2
+file-info out\ow.xlsx
+# 開かれているファイルへ
+copy out\ow.xlsx out\ow-before.xlsx
+lock out\ow.xlsx
+set rdoYotei checked:true
+key F11
+filedialog-ow out\ow.xlsx Yes
+show-top
+msgbox OK
+wait FormOutExcelNenkanChoshu2
+unlock
+file-info out\ow.xlsx
+# 読み取り専用のファイルは、Windows の保存の画面が先に断るので、製品の保存まで届かない（前の回で確かめた）。保存の途中の失敗は X05 で確かめる
+# Esc
+vkey Escape
+sleep 500
+show-top
+wait FormOutExcelNenkanChoshu2
+res
+repeat 25 key F12 | wait FormMain2 | click btnXlsNenkanChoshu | wait FormOutExcelNenkanChoshu2
+res
+key F12
+wait FormMain2

@@ -1,0 +1,114 @@
+ok 4 login 1 mihon
+ok 5 wait-long FormMain2 300  [タイトル: 会員管理システム]
+ok 6 click navHikiotoshi
+ok 7 open-time click:btnRepAtenaLabel FormOutAtenaLabel2  [775ms]
+ok 8 show-focus  [フォーカス: rdoIkai]
+ok 9 show-value lblCount.Text  [値: 抽出 38行　／　出力 38枚　／　4ページ　出力のうち同じ会員の2行目以降: 24行]
+ok 10 tab-order Tab 12  [rdoIkai → iKaiinFrom → iKaiinTo → pnlKbn → pnlKbn → pnlKbn → pnlKbn → pnlKbn → pnlKbn → pnlKbn → chkZaiseki → chkIdo → chkAllShisetsu]
+ok 11 capture F031-initial
+ok 13 type numRow 7  [→ 「6」（1 字）]
+ok 14 press Tab
+ok 15 show-value numRow.Value  [値: 6]
+ok 16 show-text numRow  [「6」（1 字）]
+ok 17 type numRow 0  [→ 「0」（1 字）]
+ok 18 press Tab
+ok 19 show-value numRow.Value  [値: 1]
+ok 20 type numRow -1  [→ 「1」（1 字）]
+ok 21 press Tab
+ok 22 show-value numRow.Value  [値: 1]
+ok 23 type numRow ６  [→ 「6」（1 字）]
+ok 24 press Tab
+ok 25 expect-value numRow.Value 6
+ok 26 type numCol 3  [→ 「2」（1 字）]
+ok 27 press Tab
+ok 28 show-value numCol.Value  [値: 2]
+ok 29 type numCopy 100  [→ 「10」（2 字）]
+ok 30 press Tab
+ok 31 show-value numCopy.Value  [値: 10]
+ok 32 type numCopy 99  [→ 「99」（2 字）]
+ok 33 press Tab
+ok 34 expect-value numCopy.Value 99
+ok 35 type numCopy 1  [→ 「1」（1 字）]
+ok 36 press Tab
+ok 37 type numRow abc  [→ 「6」（1 字）]
+ok 38 press Tab
+ok 39 show-value numRow.Value  [値: 6]
+ok 40 paste numRow 2\r\n  [→ 「2」（1 字）]
+ok 41 press Tab
+ok 42 show-value numRow.Value  [値: 2]
+ok 44 type numRow  [→ 「」（0 字）]
+ok 45 vkey F9  [フォーカス: numRow]
+ok 46 show-tooltip  [[入力必須項目] 空欄にする事はできません。]
+ok 47 show-focus  [フォーカス: numRow]
+ok 48 msgbox-none
+ok 49 type numRow 6  [→ 「6」（1 字）]
+ok 50 press Tab
+ok 51 type numCol 2  [→ 「2」（1 字）]
+ok 52 press Tab
+ok 54 set cmbPaper index:1
+ok 55 expect-value numRow.Value 1
+ok 56 expect-value numCol.Value 1
+ok 57 type numRow 6  [→ 「5」（1 字）]
+ok 58 press Tab
+ok 59 show-value numRow.Value  [値: 5]
+ok 60 type numCol 5  [→ 「4」（1 字）]
+ok 61 press Tab
+ok 62 show-value numCol.Value  [値: 4]
+ok 63 type numCol 4  [→ 「4」（1 字）]
+ok 64 press Tab
+ok 65 expect-value numCol.Value 4
+ok 66 set cmbPaper index:0
+ok 67 expect-value numRow.Value 1
+ok 68 expect-value numCol.Value 1
+ok 70 type numCopy  [→ 「」（0 字）]
+ok 71 vkey F9  [フォーカス: numCopy]
+ok 72 show-tooltip  [[入力必須項目] 空欄にする事はできません。]
+ok 73 type numCopy 1  [→ 「1」（1 字）]
+ok 74 press Tab
+ok 76 key F9
+ok 77 wait-long FormReportPreview2 900  [タイトル: 印刷プレビュー]
+ok 78 click btnSave
+ok 79 dialog-show  [題「名前を付けて保存」 名前「宛名ラベル_20261229.pdf」 名前を付けて保存: [ComboBox 宛名ラベル_20261229.pdf][Edit 宛名ラベル_20261229.pdf][NamespaceTreeControl Namespace Tree Control][SysTreeView32 ナビゲーション ウィンドウ][SHELLDLL_DefView ShellView][ComboBox Adobe PDF (*.pdf)][Button 保存(&S)][Button キャンセル][ToolbarWindow32 ナビゲーション ボタン][ToolbarWindow32 アップ バンド][ToolbarWindow32 アドレス: ドキュメント][ToolbarWindow32 アドレス バンド]]
+ok 80 filedialog out\ow.pdf  [ダイアログ: 名前を付けて保存]
+ok 81 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 82 file-info out\ow.pdf  [200109 バイト]
+ok 83 click btnSave
+ok 84 filedialog-ow out\ow.pdf No  [名前を付けて保存の確認: [Button はい(&Y)][Button いいえ(&N)] → 保存の画面は残る]
+ok 85 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 86 click btnSave
+ok 87 filedialog-ow out\ow.pdf Yes  [名前を付けて保存の確認: [Button はい(&Y)][Button いいえ(&N)]]
+ok 88 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 89 file-info out\ow.pdf  [200109 バイト]
+ok 90 close
+ok 91 wait FormOutAtenaLabel2  [タイトル: 宛名ラベル]
+ok 93 key F7
+ok 94 dialog-show  [題「保存先を指定してください。」 名前「宛名ラベル_261229.csv」 保存先を指定してください。: [ComboBox 宛名ラベル_261229.csv][Edit 宛名ラベル_261229.csv][NamespaceTreeControl Namespace Tree Control][SysTreeView32 ナビゲーション ウィンドウ][SHELLDLL_DefView ShellView][ComboBox CSVファイル (*.csv)][Button 保存(&S)][Button キャンセル][ToolbarWindow32 ナビゲーション ボタン][ToolbarWindow32 アップ バンド][ToolbarWindow32 アドレス: D:\win_redirect\desktop][ToolbarWindow32 アドレス バンド]]
+ok 95 filedialog out\ow.csv  [ダイアログ: 保存先を指定してください。]
+ok 96 wait-long FormLogView2 300  [タイトル: 実行結果]
+ok 97 click btnClose
+ok 98 wait FormOutAtenaLabel2  [タイトル: 宛名ラベル]
+ok 99 key F7
+ok 100 filedialog-ow out\ow.csv Yes  [名前を付けて保存の確認: [Button はい(&Y)][Button いいえ(&N)]]
+ok 101 wait-long FormLogView2 300  [タイトル: 実行結果]
+ok 102 dump-table Table out\ow.csv.log.tsv  [行数: 5]
+ok 103 click btnClose
+ok 104 wait FormOutAtenaLabel2  [タイトル: 宛名ラベル]
+ok 106 vkey F9 2 200  [フォーカス: ppc]
+ok 107 wait-long FormReportPreview2 900  [タイトル: 印刷プレビュー]
+ok 108 sleep 1000
+ok 109 show-top  [FormReportPreview2 印刷プレビュー]
+ok 110 close
+ok 111 wait FormOutAtenaLabel2  [タイトル: 宛名ラベル]
+ok 112 show-top  [FormOutAtenaLabel2 宛名ラベル]
+ok 114 vkey Escape  [フォーカス: iSearch]
+ok 115 sleep 500
+ok 116 show-top  [FormOutAtenaLabel2 宛名ラベル]
+ok 117 wait FormOutAtenaLabel2  [タイトル: 宛名ラベル]
+ok 118 res  [USER 353, GDI 244, ハンドル 1460, Private 126880 KB, 最大 Working 225608 KB, 管理 18909 KB]
+ok 119 repeat 25 key F12 | wait FormMain2 | click btnRepAtenaLabel | wait-long FormOutAtenaLabel2 300  [25 回 52953ms]
+ok 120 res  [USER 350, GDI 246, ハンドル 1425, Private 126832 KB, 最大 Working 225608 KB, 管理 18712 KB]
+ok 121 repeat 15 key F9 | wait-long FormReportPreview2 900 | close | wait FormOutAtenaLabel2  [15 回 31749ms]
+ok 122 res  [USER 342, GDI 246, ハンドル 1374, Private 156516 KB, 最大 Working 253268 KB, 管理 18922 KB]
+ok 123 key F12
+ok 124 wait FormMain2  [タイトル: 会員管理システム]
+ALL PASSED

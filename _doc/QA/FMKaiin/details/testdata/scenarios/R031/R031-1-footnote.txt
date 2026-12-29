@@ -1,0 +1,85 @@
+# QA-154・QA-155: 調整金が 13 種類、1 種類に 19 人・7 人のときの、欄外の内訳
+#   期待値: 13 番目の内訳も、全員の氏名も印刷される。いまは欠ける
+#db qa-demo
+#timeout 1200
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi,ID_Kaiin,ID_Kaihi,Hiki_DateYM,Hiki_Cost,Hiki_Shiharai,LastUpdate,LastUpdateUser) VALUES (90001,1,756,#2026/11/01#,-3000,1,#2026/12/01#,1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi,ID_Kaiin,ID_Kaihi,Hiki_DateYM,Hiki_Cost,Hiki_Shiharai,LastUpdate,LastUpdateUser) VALUES (90002,2,756,#2026/11/01#,-3000,1,#2026/12/01#,1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi,ID_Kaiin,ID_Kaihi,Hiki_DateYM,Hiki_Cost,Hiki_Shiharai,LastUpdate,LastUpdateUser) VALUES (90003,3,756,#2026/11/01#,-3000,1,#2026/12/01#,1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi,ID_Kaiin,ID_Kaihi,Hiki_DateYM,Hiki_Cost,Hiki_Shiharai,LastUpdate,LastUpdateUser) VALUES (90004,4,756,#2026/11/01#,-3000,1,#2026/12/01#,1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi,ID_Kaiin,ID_Kaihi,Hiki_DateYM,Hiki_Cost,Hiki_Shiharai,LastUpdate,LastUpdateUser) VALUES (90005,5,756,#2026/11/01#,-3000,1,#2026/12/01#,1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi,ID_Kaiin,ID_Kaihi,Hiki_DateYM,Hiki_Cost,Hiki_Shiharai,LastUpdate,LastUpdateUser) VALUES (90006,6,756,#2026/11/01#,-3000,1,#2026/12/01#,1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi,ID_Kaiin,ID_Kaihi,Hiki_DateYM,Hiki_Cost,Hiki_Shiharai,LastUpdate,LastUpdateUser) VALUES (90007,7,756,#2026/11/01#,-3000,1,#2026/12/01#,1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi,ID_Kaiin,ID_Kaihi,Hiki_DateYM,Hiki_Cost,Hiki_Shiharai,LastUpdate,LastUpdateUser) VALUES (90008,1,560,#2026/11/01#,2500,1,#2026/12/01#,1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi,ID_Kaiin,ID_Kaihi,Hiki_DateYM,Hiki_Cost,Hiki_Shiharai,LastUpdate,LastUpdateUser) VALUES (90009,2,560,#2026/11/01#,2500,1,#2026/12/01#,1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi,ID_Kaiin,ID_Kaihi,Hiki_DateYM,Hiki_Cost,Hiki_Shiharai,LastUpdate,LastUpdateUser) VALUES (90010,3,560,#2026/11/01#,2500,1,#2026/12/01#,1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi,ID_Kaiin,ID_Kaihi,Hiki_DateYM,Hiki_Cost,Hiki_Shiharai,LastUpdate,LastUpdateUser) VALUES (90011,4,560,#2026/11/01#,2500,1,#2026/12/01#,1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi,ID_Kaiin,ID_Kaihi,Hiki_DateYM,Hiki_Cost,Hiki_Shiharai,LastUpdate,LastUpdateUser) VALUES (90012,5,560,#2026/11/01#,2500,1,#2026/12/01#,1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi,ID_Kaiin,ID_Kaihi,Hiki_DateYM,Hiki_Cost,Hiki_Shiharai,LastUpdate,LastUpdateUser) VALUES (90013,6,560,#2026/11/01#,2500,1,#2026/12/01#,1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi,ID_Kaiin,ID_Kaihi,Hiki_DateYM,Hiki_Cost,Hiki_Shiharai,LastUpdate,LastUpdateUser) VALUES (90014,7,560,#2026/11/01#,2500,1,#2026/12/01#,1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi,ID_Kaiin,ID_Kaihi,Hiki_DateYM,Hiki_Cost,Hiki_Shiharai,LastUpdate,LastUpdateUser) VALUES (90015,1,561,#2026/11/01#,3500,1,#2026/12/01#,1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi,ID_Kaiin,ID_Kaihi,Hiki_DateYM,Hiki_Cost,Hiki_Shiharai,LastUpdate,LastUpdateUser) VALUES (90016,2,561,#2026/11/01#,3500,1,#2026/12/01#,1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi,ID_Kaiin,ID_Kaihi,Hiki_DateYM,Hiki_Cost,Hiki_Shiharai,LastUpdate,LastUpdateUser) VALUES (90017,3,561,#2026/11/01#,3500,1,#2026/12/01#,1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi,ID_Kaiin,ID_Kaihi,Hiki_DateYM,Hiki_Cost,Hiki_Shiharai,LastUpdate,LastUpdateUser) VALUES (90018,4,561,#2026/11/01#,3500,1,#2026/12/01#,1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi,ID_Kaiin,ID_Kaihi,Hiki_DateYM,Hiki_Cost,Hiki_Shiharai,LastUpdate,LastUpdateUser) VALUES (90019,5,561,#2026/11/01#,3500,1,#2026/12/01#,1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi,ID_Kaiin,ID_Kaihi,Hiki_DateYM,Hiki_Cost,Hiki_Shiharai,LastUpdate,LastUpdateUser) VALUES (90020,6,561,#2026/11/01#,3500,1,#2026/12/01#,1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi,ID_Kaiin,ID_Kaihi,Hiki_DateYM,Hiki_Cost,Hiki_Shiharai,LastUpdate,LastUpdateUser) VALUES (90021,7,561,#2026/11/01#,3500,1,#2026/12/01#,1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi,ID_Kaiin,ID_Kaihi,Hiki_DateYM,Hiki_Cost,Hiki_Shiharai,LastUpdate,LastUpdateUser) VALUES (90022,8,561,#2026/11/01#,3500,1,#2026/12/01#,1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi,ID_Kaiin,ID_Kaihi,Hiki_DateYM,Hiki_Cost,Hiki_Shiharai,LastUpdate,LastUpdateUser) VALUES (90023,9,561,#2026/11/01#,3500,1,#2026/12/01#,1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi,ID_Kaiin,ID_Kaihi,Hiki_DateYM,Hiki_Cost,Hiki_Shiharai,LastUpdate,LastUpdateUser) VALUES (90024,10,561,#2026/11/01#,3500,1,#2026/12/01#,1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi,ID_Kaiin,ID_Kaihi,Hiki_DateYM,Hiki_Cost,Hiki_Shiharai,LastUpdate,LastUpdateUser) VALUES (90025,11,561,#2026/11/01#,3500,1,#2026/12/01#,1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi,ID_Kaiin,ID_Kaihi,Hiki_DateYM,Hiki_Cost,Hiki_Shiharai,LastUpdate,LastUpdateUser) VALUES (90026,12,561,#2026/11/01#,3500,1,#2026/12/01#,1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi,ID_Kaiin,ID_Kaihi,Hiki_DateYM,Hiki_Cost,Hiki_Shiharai,LastUpdate,LastUpdateUser) VALUES (90027,13,561,#2026/11/01#,3500,1,#2026/12/01#,1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi,ID_Kaiin,ID_Kaihi,Hiki_DateYM,Hiki_Cost,Hiki_Shiharai,LastUpdate,LastUpdateUser) VALUES (90028,14,561,#2026/11/01#,3500,1,#2026/12/01#,1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi,ID_Kaiin,ID_Kaihi,Hiki_DateYM,Hiki_Cost,Hiki_Shiharai,LastUpdate,LastUpdateUser) VALUES (90029,15,561,#2026/11/01#,3500,1,#2026/12/01#,1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi,ID_Kaiin,ID_Kaihi,Hiki_DateYM,Hiki_Cost,Hiki_Shiharai,LastUpdate,LastUpdateUser) VALUES (90030,16,561,#2026/11/01#,3500,1,#2026/12/01#,1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi,ID_Kaiin,ID_Kaihi,Hiki_DateYM,Hiki_Cost,Hiki_Shiharai,LastUpdate,LastUpdateUser) VALUES (90031,17,561,#2026/11/01#,3500,1,#2026/12/01#,1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi,ID_Kaiin,ID_Kaihi,Hiki_DateYM,Hiki_Cost,Hiki_Shiharai,LastUpdate,LastUpdateUser) VALUES (90032,18,561,#2026/11/01#,3500,1,#2026/12/01#,1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi,ID_Kaiin,ID_Kaihi,Hiki_DateYM,Hiki_Cost,Hiki_Shiharai,LastUpdate,LastUpdateUser) VALUES (90033,19,561,#2026/11/01#,3500,1,#2026/12/01#,1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi,ID_Kaiin,ID_Kaihi,Hiki_DateYM,Hiki_Cost,Hiki_Shiharai,LastUpdate,LastUpdateUser) VALUES (90034,1,570,#2026/12/01#,1000,1,#2026/12/01#,1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi,ID_Kaiin,ID_Kaihi,Hiki_DateYM,Hiki_Cost,Hiki_Shiharai,LastUpdate,LastUpdateUser) VALUES (90035,2,571,#2026/12/01#,1100,1,#2026/12/01#,1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi,ID_Kaiin,ID_Kaihi,Hiki_DateYM,Hiki_Cost,Hiki_Shiharai,LastUpdate,LastUpdateUser) VALUES (90036,3,572,#2026/12/01#,1200,1,#2026/12/01#,1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi,ID_Kaiin,ID_Kaihi,Hiki_DateYM,Hiki_Cost,Hiki_Shiharai,LastUpdate,LastUpdateUser) VALUES (90037,4,573,#2026/12/01#,1300,1,#2026/12/01#,1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi,ID_Kaiin,ID_Kaihi,Hiki_DateYM,Hiki_Cost,Hiki_Shiharai,LastUpdate,LastUpdateUser) VALUES (90038,5,574,#2026/12/01#,1400,1,#2026/12/01#,1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi,ID_Kaiin,ID_Kaihi,Hiki_DateYM,Hiki_Cost,Hiki_Shiharai,LastUpdate,LastUpdateUser) VALUES (90039,6,575,#2026/12/01#,1500,1,#2026/12/01#,1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi,ID_Kaiin,ID_Kaihi,Hiki_DateYM,Hiki_Cost,Hiki_Shiharai,LastUpdate,LastUpdateUser) VALUES (90040,7,576,#2026/12/01#,1600,1,#2026/12/01#,1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi,ID_Kaiin,ID_Kaihi,Hiki_DateYM,Hiki_Cost,Hiki_Shiharai,LastUpdate,LastUpdateUser) VALUES (90041,8,577,#2026/12/01#,1700,1,#2026/12/01#,1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi,ID_Kaiin,ID_Kaihi,Hiki_DateYM,Hiki_Cost,Hiki_Shiharai,LastUpdate,LastUpdateUser) VALUES (90042,9,578,#2026/12/01#,1800,1,#2026/12/01#,1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi,ID_Kaiin,ID_Kaihi,Hiki_DateYM,Hiki_Cost,Hiki_Shiharai,LastUpdate,LastUpdateUser) VALUES (90043,10,579,#2026/12/01#,1900,1,#2026/12/01#,1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi,ID_Kaiin,ID_Kaihi,Hiki_DateYM,Hiki_Cost,Hiki_Shiharai,LastUpdate,LastUpdateUser) VALUES (90044,11,580,#2026/12/01#,2000,1,#2026/12/01#,1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi,ID_Kaiin,ID_Kaihi,Hiki_DateYM,Hiki_Cost,Hiki_Shiharai,LastUpdate,LastUpdateUser) VALUES (90045,12,581,#2026/12/01#,2100,1,#2026/12/01#,1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi,ID_Kaiin,ID_Kaihi,Hiki_DateYM,Hiki_Cost,Hiki_Shiharai,LastUpdate,LastUpdateUser) VALUES (90046,13,582,#2026/12/01#,2200,1,#2026/12/01#,1)
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+click btnXlsNofusho
+wait FormOutExcelNofusho2
+set iDateYM 2026/11/01
+wait FormOutExcelNofusho2
+set rdoNichii checked:true
+key F11
+filedialog out\nof-202611-1.xlsx
+sleep 1200
+wait FormOutExcelNofusho2
+expect-file out\nof-202611-1.xlsx exists
+set rdoKeni checked:true
+key F11
+filedialog out\nof-202611-2.xlsx
+sleep 1200
+wait FormOutExcelNofusho2
+expect-file out\nof-202611-2.xlsx exists
+set iDateYM 2026/12/01
+wait FormOutExcelNofusho2
+set rdoNichii checked:true
+key F11
+filedialog out\nof-202612-1.xlsx
+sleep 1200
+wait FormOutExcelNofusho2
+expect-file out\nof-202612-1.xlsx exists
+set rdoKeni checked:true
+key F11
+filedialog out\nof-202612-2.xlsx
+sleep 1200
+wait FormOutExcelNofusho2
+expect-file out\nof-202612-2.xlsx exists
+key F12
+wait FormMain2

@@ -1,0 +1,23 @@
+# F003-search-symbol 【NG になる: QA-051】検索の欄に、会員 102（氏名 O'Brien, "J" %*[）にある記号を 1 字ずつ打つと、どれも会員 102 の 1 件だけが出るのが正しい
+# 足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
+#db qa-boundary
+#timeout 600
+login 1 mihon
+wait-long FormMain2 60
+click navKaiin
+click btnKaiin
+wait-long FormKaiin2 60
+set chkUnUsed checked:true
+expect-value dvKaiin.Count 52
+type iSearch O'B
+expect-value dvKaiin.Count 1
+type iSearch "J"
+expect-value dvKaiin.Count 1
+type iSearch _
+expect-value dvKaiin.Count 0
+type iSearch %
+expect-value dvKaiin.Count 1
+type iSearch *
+expect-value dvKaiin.Count 1
+type iSearch [
+expect-value dvKaiin.Count 1

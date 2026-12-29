@@ -1,0 +1,19 @@
+# FH-dpi ドライバーに製品と同じ DPI の宣言を付けたとき（FH-dpi125）と付けないとき（FH-dpi100）で、画面の大きさを比べる（C2 要倍率の確かめ）
+#db qa-demo
+#timeout 900
+wait FormLogin2
+show-value Size
+show-value Font.Size
+capture login
+login 1 mihon
+wait-long FormMain2 120
+show-value Size
+capture main
+click navKaiin
+click btnKaiin
+wait-long FormKaiin2 60
+key F2
+wait-long FormKaiin2_DlgEntry 60
+show-value Size
+show-value ClientSize
+capture kaiin-entry

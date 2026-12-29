@@ -1,0 +1,48 @@
+# F012-2-keep 医療機関一覧表（F012-2）で、一度出したあとも医療機関コードの範囲が残る。医療機関情報（F012-1）も、同じ医療機関で続けて出せて、OP前のサインが付く
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait FormMain2
+click navKaiin
+click btnRepIryoKikanList
+wait FormOutIryoKikan2
+type iIryoFrom 20002
+vkey Tab
+type iIryoTo 20002
+vkey Tab
+key F9
+wait-long FormReportPreview2 120
+expect-value repInfo.MaxPage 1
+dump-table repInfo.View out\keep-1.tsv
+close
+wait FormOutIryoKikan2
+expect-value iIryoFrom.SelectedValue 2
+expect-value iIryoTo.SelectedValue 2
+key F9
+wait-long FormReportPreview2 120
+dump-table repInfo.View out\keep-2.tsv
+close
+wait FormOutIryoKikan2
+key F12
+wait FormMain2
+click btnRepIryoKikanJoho
+wait FormOutIryoKikan2
+type iIryo 20002
+vkey Tab
+show-focus
+vkey Right
+expect-value opSign.Kind Mae
+key F9
+wait-long FormReportPreview2 120
+click btnSave
+filedialog out\keep-r004-sign.pdf
+wait-long FormReportPreview2 120
+close
+wait FormOutIryoKikan2
+expect-value iIryo.SelectedValue 2
+key F9
+wait-long FormReportPreview2 120
+close
+wait FormOutIryoKikan2
+key F12
+wait FormMain2

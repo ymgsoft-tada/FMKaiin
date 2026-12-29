@@ -1,0 +1,23 @@
+ok 5 login 1 mihon
+ok 6 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 7 check-db data\monkey\db-check.sql  [検査 29 件、問題なし（「増えない」の検査で、最初からある行: 443）]
+ok 8 check-db D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\X06\X07-inv.sql  [検査 19 件、問題なし]
+ok 9 show-sql SELECT COUNT(*) FROM t_kaiin  [値: 19]
+ok 10 show-sql SELECT COUNT(*) FROM t_hikiotoshi  [値: 1756]
+ok 11 show-sql SELECT SUM(Hiki_Cost) FROM t_hikiotoshi  [値: 6222407]
+ok 12 res  [USER 115, GDI 97, ハンドル 697, Private 90672 KB, 最大 Working 124724 KB, 管理 18041 KB]
+  monkey 149 手目で err.log が増えた: メッセージ: Yes [確認] 10001：見本　太郎の引落データを再作成します。 / 作成済みのデータは全てクリアされますが、よろしいですか？
+ok 13 monkey 102 500 keys  [種 102、500 手（メニュー 32、待つ 2、OS ダイアログ 5、キー入力 316、入力 48、選択 19、キー 31、× 25、メッセージ 22）。記録: monkey-keys-102.log]
+ok 14 res  [USER 185, GDI 219, ハンドル 1386, Private 143072 KB, 最大 Working 235520 KB, 管理 19107 KB]
+ok 15 show-sql SELECT COUNT(*) FROM t_kaiin  [値: 19]
+ok 16 show-sql SELECT COUNT(*) FROM t_hikiotoshi  [値: 1756]
+ok 17 show-sql SELECT SUM(Hiki_Cost) FROM t_hikiotoshi  [値: 6222407]
+ok 18 check-db data\monkey\db-check.sql  [検査 29 件、問題なし（「増えない」の検査で、最初からある行: 443）]
+ok 19 check-db D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\X06\X07-inv.sql  [検査 19 件、問題なし]
+NG 0 (err.log) : 実行中に、エラー ログへの書き込みがありました。
+▼ [Error Log System] is starting... time = 2026/12/29 14:19:04
+▼---------- [2026/12/29 14:20:29][ : 0] CanUpdate
+書き戻す先の行がありません。
+
+
+FAILED 1

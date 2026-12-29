@@ -1,0 +1,94 @@
+ok 4 login 1 mihon
+ok 5 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 6 click navKaiin
+ok 7 click btnMamisImport
+ok 8 wait FormMamisImport2  [タイトル: MAMISデータ取込]
+ok 9 show-focus  [フォーカス: iFile]
+ok 10 show-text lblSetting  [「23項目すべてを取り込みます」（14 字）]
+ok 11 show-text lblSettingOff  [「」（0 字）]
+ok 12 set iFile D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sjis.csv
+ok 13 vkey F11  [フォーカス: SMsgBoxButton]
+ok 14 msgbox OK  [メッセージ: [警告] 指定されたファイルは、MAMISの申請情報CSVではありません。]
+ok 15 wait FormMamisImport2  [タイトル: MAMISデータ取込]
+ok 16 set iFile D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-headonly.csv
+ok 17 vkey F11  [フォーカス: SMsgBoxButton]
+ok 18 msgbox OK  [メッセージ: [確認] 取込できる会員データがありません。]
+ok 19 wait FormMamisImport2  [タイトル: MAMISデータ取込]
+ok 20 set iFile D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-badquote.csv
+ok 21 vkey F11  [フォーカス: SMsgBoxButton]
+ok 22 msgbox OK  [メッセージ: [] 対象外のファイルか、他で使用中の為ファイルをオープンできません。]
+ok 23 wait FormMamisImport2  [タイトル: MAMISデータ取込]
+ok 24 set iFile D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-nocol.csv
+ok 25 vkey F11  [フォーカス: SMsgBoxButton]
+ok 26 msgbox OK  [メッセージ: [警告] 指定されたファイルは、MAMISの申請情報CSVではありません。]
+ok 27 wait FormMamisImport2  [タイトル: MAMISデータ取込]
+ok 28 set iFile D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-binary.csv
+ok 29 vkey F11  [フォーカス: SMsgBoxButton]
+ok 30 msgbox OK  [メッセージ: [警告] 指定されたファイルは、MAMISの申請情報CSVではありません。]
+ok 31 wait FormMamisImport2  [タイトル: MAMISデータ取込]
+ok 32 set iFile D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-utf8nobom.csv
+ok 33 vkey F11  [フォーカス: gridHead]
+ok 34 wait-long FormMamisImport2_DlgConfirm 60  [タイトル: MAMISデータ取込：取込確認]
+ok 35 show-text lblSummary  [「CSVの会員数：1名　／　取込できる：1名　／　変更なし：0名　／　取込できない：0名」（43 字）]
+    F_No	F_Status	F_StatusType	F_Code	F_Name	F_Iseki	F_Shinsei	F_UpdateDate	F_Count	F_Content
+    1	取込可	1	010013	石川　移	310013	異動	2026/12/01 09:00	2	メールアドレス、申請年月日
+    （1 行）
+ok 36 show-table dvHead
+ok 37 key F12
+ok 38 wait FormMamisImport2  [タイトル: MAMISデータ取込]
+ok 39 set iFile D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-utf16.csv
+ok 40 vkey F11  [フォーカス: gridHead]
+ok 41 wait-long FormMamisImport2_DlgConfirm 60  [タイトル: MAMISデータ取込：取込確認]
+ok 42 show-text lblSummary  [「CSVの会員数：1名　／　取込できる：1名　／　変更なし：0名　／　取込できない：0名」（43 字）]
+    F_No	F_Status	F_StatusType	F_Code	F_Name	F_Iseki	F_Shinsei	F_UpdateDate	F_Count	F_Content
+    1	取込可	1	010013	石川　移	310013	異動	2026/12/01 09:00	2	メールアドレス、申請年月日
+    （1 行）
+ok 43 show-table dvHead
+ok 44 key F12
+ok 45 wait FormMamisImport2  [タイトル: MAMISデータ取込]
+ok 46 set iFile D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-lf.csv
+ok 47 vkey F11  [フォーカス: gridHead]
+ok 48 wait-long FormMamisImport2_DlgConfirm 60  [タイトル: MAMISデータ取込：取込確認]
+ok 49 show-text lblSummary  [「CSVの会員数：1名　／　取込できる：1名　／　変更なし：0名　／　取込できない：0名」（43 字）]
+    F_No	F_Status	F_StatusType	F_Code	F_Name	F_Iseki	F_Shinsei	F_UpdateDate	F_Count	F_Content
+    1	取込可	1	010013	石川　移	310013	異動	2026/12/01 09:00	2	メールアドレス、申請年月日
+    （1 行）
+ok 50 show-table dvHead
+ok 51 key F12
+ok 52 wait FormMamisImport2  [タイトル: MAMISデータ取込]
+ok 53 set iFile D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-noquote.csv
+ok 54 vkey F11  [フォーカス: gridHead]
+ok 55 wait-long FormMamisImport2_DlgConfirm 60  [タイトル: MAMISデータ取込：取込確認]
+ok 56 show-text lblSummary  [「CSVの会員数：1名　／　取込できる：1名　／　変更なし：0名　／　取込できない：0名」（43 字）]
+    F_No	F_Status	F_StatusType	F_Code	F_Name	F_Iseki	F_Shinsei	F_UpdateDate	F_Count	F_Content
+    1	取込可	1	010013	石川　移	310013	異動	2026/12/01 09:00	2	メールアドレス、申請年月日
+    （1 行）
+ok 57 show-table dvHead
+ok 58 key F12
+ok 59 wait FormMamisImport2  [タイトル: MAMISデータ取込]
+ok 60 set iFile D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-blankline.csv
+ok 61 vkey F11  [フォーカス: gridHead]
+ok 62 wait-long FormMamisImport2_DlgConfirm 60  [タイトル: MAMISデータ取込：取込確認]
+ok 63 show-text lblSummary  [「CSVの会員数：1名　／　取込できる：1名　／　変更なし：0名　／　取込できない：0名」（43 字）]
+    F_No	F_Status	F_StatusType	F_Code	F_Name	F_Iseki	F_Shinsei	F_UpdateDate	F_Count	F_Content
+    1	取込可	1	010013	石川　移	310013	異動	2026/12/01 09:00	2	メールアドレス、申請年月日
+    （1 行）
+ok 64 show-table dvHead
+ok 65 key F12
+ok 66 wait FormMamisImport2  [タイトル: MAMISデータ取込]
+ok 67 expect-sql 2 SELECT COUNT(*) FROM t_mamis_log
+NG 0 (err.log) : 実行中に、エラー ログへの書き込みがありました。
+▼ [Error Log System] is starting... time = 2026/12/29 10:59:39
+▼---------- [2026/12/29 10:59:54][ : 0] loadFileToTable
+■■■ Exception
+   Source     = Microsoft.VisualBasic
+   Type       = Microsoft.VisualBasic.FileIO.MalformedLineException
+   Message    = 現在の区切り記号を使用して、行 2 を解析できません。
+   StackTrace = 
+   場所 Microsoft.VisualBasic.FileIO.TextFieldParser.ParseDelimitedLine()
+   場所 Microsoft.VisualBasic.FileIO.TextFieldParser.ReadFields()
+   場所 App.AppMamisImport.loadFileToTable(String path)
+■■■ Exception
+
+
+FAILED 1

@@ -1,0 +1,49 @@
+# F002-br1 データ保存とデータ復旧の往復。保存の前と後に会員を変え、保存したファイルで復旧する
+# 最後の行の後、アプリは再起動のために終わる（ドライバーは「シナリオが終わる前に FMKaiin.exe が終了しました」で止まる。これは期待どおり）
+# DB の比べは、シナリオの外で行う（復旧した Data.db・保存した .dbz の中身・復旧の前の自動の控えを、全表・全列で比べる）
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait-long FormMain2 60
+click btnKaiin
+wait FormKaiin2
+select-row grid 0
+key F3
+wait FormKaiin2_DlgEntry
+set iMemo G15保存前の変更
+key F11
+wait FormKaiin2
+key F12
+wait FormMain2
+click btnDataSave
+filedialog-show
+filedialog out\s1.dbz
+msgbox OK データを指定パスに保存しました。
+wait FormMain2
+expect-file out\s1.dbz exists
+click btnKaiin
+wait FormKaiin2
+select-row grid 1
+key F3
+wait FormKaiin2_DlgEntry
+set iAddr2 G15保存後の変更
+key F11
+wait FormKaiin2
+key F2
+wait FormKaiin2_DlgEntry
+set iName 保存後　追加
+set iNameFurigana ﾎｿﾞﾝｺﾞ ﾂｲｶ
+set iNyukaiDate 2026/04/01
+key F11
+wait FormKaiin2
+key F12
+wait FormMain2
+click btnDataSave
+filedialog-show
+filedialog out\s2.dbz
+msgbox OK データを指定パスに保存しました。
+wait FormMain2
+copy Data.db out\before-restore.db
+click btnDataRestore
+filedialog out\s1.dbz
+msgbox OK データの復元に成功しました。

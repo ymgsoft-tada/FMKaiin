@@ -1,0 +1,38 @@
+# F020: 作成の途中で保存に失敗したとき、知らせが出て、DB も画面も元のまま残る。鍵は別の sh で QaJet lock を待たせておく（使い方は QaJet.cs の先頭。鍵の SQL は、12 月の最後の行を更新するもの。合図は lockon.png・lockoff.png）
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait-long FormMain2 120
+click navHikiotoshi
+click btnHikiotoshi
+wait-long FormHikiotoshi2 60
+set iDateYM 2026/12/01
+wait FormHikiotoshi2
+show-value iTotalCost.Value
+capture lockon
+sleep 3000
+key F5
+msgbox Yes
+msgbox Yes
+msgbox OK
+wait FormHikiotoshi2
+show-value iTotalCost.Value
+show-value dvGrid.Count
+show-value dvHiki.Count
+capture F020-lock-failed
+select-row grid 14
+key F6
+msgbox Yes
+msgbox OK
+wait FormHikiotoshi2
+show-value iTotalCost.Value
+capture lockoff
+sleep 3000
+show-sql SELECT COUNT(*) FROM t_hikiotoshi
+show-sql SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01#
+key F5
+msgbox Yes
+msgbox Yes
+msgbox OK 作成しました
+wait FormHikiotoshi2
+show-value iTotalCost.Value

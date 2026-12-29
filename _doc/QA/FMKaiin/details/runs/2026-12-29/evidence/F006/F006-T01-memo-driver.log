@@ -1,0 +1,39 @@
+ok 4 sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Memo, KCS_Shiharai) VALUES (2, 1, #2027/06/01#, 1111, 'B', 1)  [行数: 1]
+ok 5 login 1 mihon
+ok 6 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 7 click navKaiin
+ok 8 click btnKaiin
+ok 9 wait-long FormKaiin2 60  [タイトル: 会員データ]
+ok 10 select-row grid 1
+ok 11 key F9
+ok 12 wait FormKaiin2_DlgChosei  [タイトル: 会員情報：会費予定額調整]
+    ID_Auto	ID_Kaiin	ID_Kaihi	KCS_DateYM	KCS_Cost	KCS_Memo	KCS_Shiharai	LastUpdate
+    2	2	553	2026/05/01	-5250	前月の払い過ぎ	1	2026/12/01 10:00:00
+    9	2	1	2027/06/01	1111	B	1
+    （2 行）
+ok 13 show-table dvGrid
+ok 14 select-row grid 0 4
+ok 15 call sgrid.SelectInput
+ok 16 type iMemo 消す行の備考  [→ 「消す行の備考」（6 字）]
+ok 17 show-focus  [フォーカス: iMemo]
+ok 18 vkey F4  [フォーカス: SMsgBoxButton]
+ok 19 msgbox Yes 削除  [メッセージ: [確認] 選択中の行を削除しますか？]
+ok 20 wait FormKaiin2_DlgChosei  [タイトル: 会員情報：会費予定額調整]
+    ID_Auto	ID_Kaiin	ID_Kaihi	KCS_DateYM	KCS_Cost	KCS_Memo	KCS_Shiharai	LastUpdate
+    9	2	1	2027/06/01	1111	B	1
+    （1 行）
+ok 21 show-table dvGrid
+ok 22 select-row grid 0 0
+ok 23 call sgrid.SelectInput
+ok 24 type iDateYM 2027/08  [→ 「2027/08」（7 字）]
+ok 25 vkey F4  [フォーカス: SMsgBoxButton]
+ok 26 msgbox No 削除  [メッセージ: [確認] 選択中の行を削除しますか？]
+ok 27 wait FormKaiin2_DlgChosei  [タイトル: 会員情報：会費予定額調整]
+    ID_Auto	ID_Kaiin	ID_Kaihi	KCS_DateYM	KCS_Cost	KCS_Memo	KCS_Shiharai	LastUpdate
+    9	2	1	2027/06/01	1111	B	1
+    （1 行）
+ok 28 show-table dvGrid
+ok 29 vkey F12  [フォーカス: SMsgBoxButton]
+ok 30 msgbox Yes  [メッセージ: [確認] 入力内容をキャンセルします。編集した内容は破棄されますがよろしいですか？]
+ok 31 wait FormKaiin2  [タイトル: 会員データ]
+ALL PASSED

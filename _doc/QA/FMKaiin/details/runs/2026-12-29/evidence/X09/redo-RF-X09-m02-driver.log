@@ -1,0 +1,51 @@
+ok 6 login 1 mihon
+ok 7 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 8 clip-mark  [番号 7983]
+ok 9 click btnKaiin
+ok 10 wait-long FormKaiin2 60  [タイトル: 会員データ]
+ok 11 key F2
+ok 12 wait-long FormKaiin2_DlgEntry 60  [タイトル: 会員データ：追加]
+ok 13 type iName 山田太郎  [→ 「山田太郎」（4 字）]
+ok 14 paste-at iName 2 あいうえおかきくけこさしすせそたちつてと  [→ 「山田あいうえおかきくけこさ太郎」（15 字） カーソル 13]
+ok 15 expect-text iName 山田あいうえおかきくけこさ太郎
+ok 16 type iName 山田太郎  [→ 「山田太郎」（4 字）]
+ok 17 paste-at iName 0 {あ*20}  [→ 「あああああああああああ山田太郎」（15 字） カーソル 11]
+ok 18 expect-text iName あああああああああああ山田太郎
+ok 19 type iName 山田太郎  [→ 「山田太郎」（4 字）]
+ok 20 paste-at iName 1:2 一二  [→ 「山一二郎」（4 字） カーソル 3]
+ok 21 expect-text iName 山一二郎
+ok 22 type iCode 1234  [→ 「1234」（4 字）]
+ok 23 paste-at iCode 2 a9b8c7  [→ 「129834」（6 字） カーソル 4]
+ok 24 expect-text iCode 129834
+ok 25 paste-at iCode 2:2 77  [→ 「127734」（6 字） カーソル 4]
+ok 26 expect-text iCode 127734
+ok 27 paste-at iCode 3 5  [→ 「127734」（6 字） カーソル 3]
+ok 28 expect-text iCode 127734
+ok 29 paste-at iCode 1:4 abc  [→ 「127734」（6 字） カーソル 1]
+ok 30 show-text iCode  [「127734」（6 字）]
+ok 31 type iNameFurigana ﾔﾏﾀﾞ  [→ 「ﾔﾏﾀﾞ」（4 字）]
+ok 32 paste-at iNameFurigana 2 タロウ  [→ 「ﾔﾏﾀﾛｳﾀﾞ」（7 字） カーソル 5]
+ok 33 show-text iNameFurigana  [「ﾔﾏﾀﾛｳﾀﾞ」（7 字）]
+ok 34 paste-at iNameFurigana 0 山田  [→ 「ﾔﾏﾀﾛｳﾀﾞ」（7 字） カーソル 0]
+ok 35 show-text iNameFurigana  [「ﾔﾏﾀﾛｳﾀﾞ」（7 字）]
+ok 36 key F12
+ok 37 msgbox Yes  [メッセージ: [確認] 入力内容をキャンセルします。編集した内容は破棄されますがよろしいですか？]
+ok 38 wait FormKaiin2  [タイトル: 会員データ]
+ok 39 key F12
+ok 40 wait FormMain2  [タイトル: 会員管理システム]
+ok 41 click navMaster
+ok 42 click btnMasterIkaiKaihi
+ok 43 wait FormMasterKaihi2  [タイトル: 医会会費マスタ]
+ok 44 key F2
+ok 45 wait FormMasterKaihi2_DlgEntry  [タイトル: 医会会費マスタ：追加]
+ok 46 type iCode 1234  [→ 「1234」（4 字）]
+ok 47 paste-at iCode 1 x99  [→ 「19234」（5 字） カーソル 2]
+ok 48 expect-text iCode 19234
+ok 49 type iName {い*28}  [→ 「いいいいいいいいいいいいいいいいいいいいいいいいいいいい」（28 字）]
+ok 50 paste-at iName 10 あいうえ  [→ 「いいいいいいいいいいあいいいいいいいいいいいいいいいいいいい」（30 字） カーソル 12]
+ok 51 expect-text iName いいいいいいいいいいあいいいいいいいいいいいいいいいいいいい
+ok 52 key F12
+ok 53 msgbox Yes  [メッセージ: [確認] 入力内容をキャンセルします。編集した内容は破棄されますがよろしいですか？]
+ok 54 wait FormMasterKaihi2  [タイトル: 医会会費マスタ]
+ok 55 chk expect-clip-unchanged  [SAME]
+ALL PASSED

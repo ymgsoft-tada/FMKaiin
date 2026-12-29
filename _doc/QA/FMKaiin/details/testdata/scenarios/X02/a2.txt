@@ -1,0 +1,56 @@
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+click btnRepHikiotoshiKakunin
+wait FormOutHikiotoshiKakunin2
+set iTaishoYM 2026/12/01
+key F9
+wait-long FormReportPreview2 900
+show-value repInfo.OffsetXMm
+show-value repInfo.OffsetYMm
+click btnSave
+filedialog out\m110-first.pdf
+wait-long FormReportPreview2 1800
+close
+wait FormOutHikiotoshiKakunin2
+key F12
+wait FormMain2
+click btnRepHikiotoshiKakunin
+wait FormOutHikiotoshiKakunin2
+set iTaishoYM 2026/12/01
+reg-on ..\hive.dat
+key F9
+wait-long FormReportPreview2 900
+show-value repInfo.OffsetXMm
+show-value repInfo.OffsetYMm
+reg-off
+click btnSave
+filedialog out\m110-reopen.pdf
+wait-long FormReportPreview2 1800
+close
+wait FormOutHikiotoshiKakunin2
+key F12
+wait FormMain2
+click btnCreateBankFile
+wait FormCreateBankFile2
+set iDateYM 2027/01/01
+set iDate 2027/01/27
+key F11
+filedialog out\fb110.txt
+wait-long FormLogView2 600
+dump-table Table out\fb110.txt.log.tsv
+click btnClose
+wait FormCreateBankFile2
+key F12
+wait FormMain2
+click btnXlsFurikomi
+wait FormOutExcelFurikomi2
+set iDateYM 2027/01/01
+set iDate 2027/01/27
+key F11
+filedialog out\furikomi110.xlsx
+sleep 3000
+wait-long FormOutExcelFurikomi2 600
+expect-file out\furikomi110.xlsx exists
+key F12
+wait FormMain2

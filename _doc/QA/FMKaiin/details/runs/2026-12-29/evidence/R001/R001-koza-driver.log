@@ -1,0 +1,38 @@
+ok 5 sql UPDATE t_kaiin SET Kaiin_BankKozaNo1 = NULL WHERE CD_Kaiin = 10002  [行数: 1]
+ok 6 sql UPDATE t_kaiin SET Kaiin_BankShitenCode1 = 998 WHERE CD_Kaiin = 10003  [行数: 1]
+ok 7 sql UPDATE t_kaiin SET Kaiin_BankCode1 = 9998 WHERE CD_Kaiin = 10004  [行数: 1]
+ok 8 sql UPDATE t_kaiin SET Kaiin_BankKozaType1 = 0 WHERE CD_Kaiin = 10005  [行数: 1]
+ok 9 sql UPDATE t_kaiin SET Kaiin_BankShitenCode1 = 0 WHERE CD_Kaiin = 10006  [行数: 1]
+ok 10 login 1 mihon
+ok 11 wait FormMain2  [タイトル: 会員管理システム]
+ok 12 click navKaiin
+ok 13 click btnRepKaiinList
+ok 14 wait FormOutKaiinList2  [タイトル: 会員一覧表]
+ok 15 set rdoBank checked:true
+ok 16 set iKaiinFrom index:1
+ok 17 set iKaiinTo index:5
+ok 18 key F9
+ok 19 wait-long FormReportPreview2 120  [タイトル: 印刷プレビュー]
+ok 20 sleep 1000
+ok 21 capture koza-r002
+ok 22 click btnSave
+ok 23 filedialog out\koza-r002.pdf  [ダイアログ: 名前を付けて保存]
+ok 24 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 25 close
+ok 26 wait FormOutKaiinList2  [タイトル: 会員一覧表]
+ok 27 key F12
+ok 28 wait FormMain2  [タイトル: 会員管理システム]
+ok 29 click btnRepKaiinJoho
+ok 30 wait FormOutKaiinJoho2  [タイトル: 会員情報]
+ok 31 set iKaiinFrom index:1
+ok 32 set iKaiinTo index:5
+ok 33 key F9
+ok 34 wait-long FormReportPreview2 120  [タイトル: 印刷プレビュー]
+ok 35 sleep 1000
+ok 36 capture koza-r001
+ok 37 click btnSave
+ok 38 filedialog out\koza-r001.pdf  [ダイアログ: 名前を付けて保存]
+ok 39 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 40 close
+ok 41 wait FormOutKaiinJoho2  [タイトル: 会員情報]
+ALL PASSED

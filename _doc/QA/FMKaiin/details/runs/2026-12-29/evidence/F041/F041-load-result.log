@@ -1,0 +1,48 @@
+ok 4 login 1 mihon
+ok 5 wait FormMain2  [タイトル: 会員管理システム]
+ok 6 click navMaster
+ok 7 show-sql SELECT COUNT(*) FROM t_kaihi  [値: 1176]
+ok 8 show-sql SELECT COUNT(*) FROM t_iryokikan  [値: 400]
+ok 9 show-sql SELECT COUNT(*) FROM t_shinryoka  [値: 108]
+ok 10 open-time click:btnMasterBankCode FormMasterBankCode2  [911ms]
+ok 11 open-time fkey:F3 FormMasterBankCode2_DlgEntry  [110ms]
+ok 12 key F12
+ok 13 wait FormMasterBankCode2  [タイトル: 銀行コードマスタ]
+ok 14 key F12
+ok 15 wait FormMain2  [タイトル: 会員管理システム]
+ok 16 open-time click:btnMasterShinryoka FormMasterShinryoka2  [407ms]
+ok 17 open-time fkey:F3 FormMasterShinryoka2_DlgEntry  [44ms]
+ok 18 key F12
+ok 19 wait FormMasterShinryoka2  [タイトル: 診療科マスタ]
+ok 20 key F12
+ok 21 wait FormMain2  [タイトル: 会員管理システム]
+ok 22 open-time click:btnMasterIryoKikan FormMasterIryoKikan2  [420ms]
+ok 23 show-value dvKikan.Count  [値: 400]
+ok 24 type iNameIryo 病院  [→ 「病院」（2 字）]
+ok 25 show-value dvKikan.Count  [値: 2]
+ok 26 type iNameIryo  [→ 「」（0 字）]
+ok 27 open-time fkey:F3 FormMasterIryoKikan2_DlgEntry  [178ms]
+ok 28 key F11
+ok 29 wait FormMasterIryoKikan2  [タイトル: 医療機関マスタ]
+ok 30 key F12
+ok 31 wait FormMain2  [タイトル: 会員管理システム]
+ok 32 open-time click:btnMasterIkaiKaihi FormMasterKaihi2  [463ms]
+ok 33 show-value dvKaihi.Count  [値: 1176]
+ok 34 key F2
+ok 35 wait FormMasterKaihi2_DlgEntry  [タイトル: 医会会費マスタ：追加]
+ok 36 focus iBankCD  [フォーカス: iBankCD]
+ok 37 open-time fkey:F9 FormSelectorBankCode2  [108ms]
+ok 38 key F12
+ok 39 wait FormMasterKaihi2_DlgEntry  [タイトル: 医会会費マスタ：追加]
+ok 40 key F12
+ok 41 wait FormMasterKaihi2  [タイトル: 医会会費マスタ]
+ok 42 key F12
+ok 43 wait FormMain2  [タイトル: 会員管理システム]
+ok 45 res  [USER 120, GDI 101, ハンドル 695, Private 205348 KB, 最大 Working 256072 KB, 管理 116294 KB]
+ok 46 repeat 30 click btnMasterBankCode | wait FormMasterBankCode2 | key F3 | wait FormMasterBankCode2_DlgEntry | key F12 | wait FormMasterBankCode2 | key F12 | wait FormMain2  [30 回 133502ms]
+ok 47 res  [USER 120, GDI 103, ハンドル 687, Private 204784 KB, 最大 Working 263320 KB, 管理 116293 KB]
+ok 48 repeat 30 click btnMasterIryoKikan | wait FormMasterIryoKikan2 | key F3 | wait FormMasterIryoKikan2_DlgEntry | key F12 | wait FormMasterIryoKikan2 | key F12 | wait FormMain2  [30 回 127090ms]
+ok 49 res  [USER 117, GDI 101, ハンドル 675, Private 206164 KB, 最大 Working 263320 KB, 管理 116446 KB]
+ok 50 repeat 30 click btnMasterShinryoka | wait FormMasterShinryoka2 | key F3 | wait FormMasterShinryoka2_DlgEntry | key F12 | wait FormMasterShinryoka2 | key F12 | wait FormMain2  [30 回 126967ms]
+ok 51 res  [USER 117, GDI 101, ハンドル 672, Private 205844 KB, 最大 Working 263320 KB, 管理 116465 KB]
+NG 0 (全体) : 制限時間（900 秒）を過ぎたので終了します。

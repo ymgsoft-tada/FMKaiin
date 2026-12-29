@@ -1,0 +1,6 @@
+ok 4 login 1 mihon
+ok 5 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 6 copy Data.db out\before.db
+ok 7 kill-on-size Data.db 20000000
+ok 8 click btnDataRestore
+ok 9 filedialog D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\X05\files\load.dbz  [ダイアログ: 復元するファイルを指定してください。]

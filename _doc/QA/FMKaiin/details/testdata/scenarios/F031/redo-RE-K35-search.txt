@@ -1,0 +1,42 @@
+# redo-RE-K35-search 宛名ラベル（F031）の検索に、記号とサロゲートの字を入れる。会員 10002 の氏名を、検査用の写しで「𠮷野％_[試]'」に変えてから流す。K-35
+#db qa-demo
+#timeout 900
+sql UPDATE t_kaiin SET Kaiin_Name = '𠮷野％_[試]''' WHERE CD_Kaiin = 10002
+login 1 mihon
+wait-long FormMain2 120
+show-sql SELECT Kaiin_Name FROM t_kaiin WHERE CD_Kaiin = 10002
+click navHikiotoshi
+click btnRepAtenaLabel
+wait-long FormOutAtenaLabel2 120
+show-value grid.RowCount
+type iSearch 10002
+show-value grid.RowCount
+type iSearch 𠮷
+show-text iSearch
+show-value grid.RowCount
+expect-table-contains dvGrid 𠮷野
+type iSearch \uD842\uDFB7野
+show-value grid.RowCount
+type iSearch ％
+show-value grid.RowCount
+type iSearch _
+show-value grid.RowCount
+type iSearch [試]
+show-value grid.RowCount
+type iSearch '
+show-value grid.RowCount
+type iSearch %
+show-value grid.RowCount
+type iSearch *
+show-value grid.RowCount
+paste iSearch 𠮷
+show-text iSearch
+show-value grid.RowCount
+# 検索で絞った後に、絞った行の出力を外し、出力の数が変わるか
+type iSearch 𠮷
+show-value lblCount.Text
+click btnOutOff
+show-value lblCount.Text
+click btnSearchClear
+show-value grid.RowCount
+show-value lblCount.Text

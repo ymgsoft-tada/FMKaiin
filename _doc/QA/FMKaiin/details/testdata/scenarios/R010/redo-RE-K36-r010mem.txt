@@ -1,0 +1,31 @@
+# redo-RE-K36-r010mem 負荷用で年間会費徴収予定通知書（R010）のプレビューを 3 回開いて閉じ、閉じるたびに量を測る（ごみ集めの後）。K-36
+#db qa-load
+#timeout 2400
+login 1 mihon
+wait-long FormMain2 300
+res
+click btnRepKaihiYoteiYear
+wait FormOutKaihiYoteiYear2
+set iTaishoYM 2026/01/01
+res
+key F9
+wait-long FormReportPreview2 600
+res
+close
+wait FormOutKaihiYoteiYear2
+res
+key F9
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiYoteiYear2
+res
+key F9
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiYoteiYear2
+res
+key F12
+wait FormMain2
+res
+sleep 5000
+res

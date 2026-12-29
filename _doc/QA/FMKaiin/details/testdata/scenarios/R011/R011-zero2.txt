@@ -1,0 +1,67 @@
+# 失敗する（QA-013・QA-013）。期待は正しい動き
+# R011-zero2 R012・R013 で、該当の無い医会の範囲を選んで出す（QA-013・QA-013 の証拠。知らせで止まるのが正しい）
+#db qa-demo
+login 1 mihon
+wait FormMain2
+
+click navHikiotoshi
+click btnRepHikiIkaiMeisai
+wait FormOutHikiotoshiIkaiMeisai2
+
+# r012-z2-kaihi
+set rdoTangetsu checked:true
+set iTaishoYM 2026/12/01
+type iIkaiFrom 40410
+vkey Tab
+type iIkaiTo 40410
+vkey Tab
+set iCostFrom
+set iCostTo
+show-value rdoFukusu.Checked
+show-value iTaishoYM.Value
+show-value iTaishoYMTo.Value
+show-value iIkaiFrom.SelectedValue
+show-value iIkaiTo.SelectedValue
+show-value iCostFrom.Value
+show-value iCostTo.Value
+key F9
+wait-long FormReportPreview2 180
+show-value repInfo.MaxPage
+sleep 1500
+capture r012-z2-kaihi
+click btnSave
+filedialog out\r012-z2-kaihi.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiIkaiMeisai2
+key F12
+wait FormMain2
+
+click navHikiotoshi
+click btnRepHikiIkaiShukei
+wait FormOutHikiotoshiIkaiShukei2
+
+# r013-z2-kaihi
+set rdoTangetsu checked:true
+set iTaishoYM 2026/12/01
+type iIkaiFrom 40410
+vkey Tab
+type iIkaiTo 40410
+vkey Tab
+show-value rdoFukusu.Checked
+show-value iTaishoYM.Value
+show-value iTaishoYMTo.Value
+show-value iIkaiFrom.SelectedValue
+show-value iIkaiTo.SelectedValue
+key F9
+wait-long FormReportPreview2 180
+show-value repInfo.MaxPage
+sleep 1500
+capture r013-z2-kaihi
+click btnSave
+filedialog out\r013-z2-kaihi.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiIkaiShukei2
+key F12
+wait FormMain2

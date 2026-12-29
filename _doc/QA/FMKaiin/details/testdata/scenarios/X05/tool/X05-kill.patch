@@ -1,0 +1,82 @@
+--- a/testdata/tools/proposed/QaCommands.cs
++++ b/QaCommands.cs
+@@ -641,10 +641,79 @@
+ 				// dump-sql <ファイル> <SQL>   SQL の結果を、タブ区切りの UTF-8 で書き出す
+ 				QaDumpSql(a, b);
+ 				return true;
++
++			// ---- X05: 自分のプロセス（ドライバーとアプリ）を途中で止める ----
++			// 止めると、結果の記録はそこで切れる。止めた時刻と、見ていたファイルの様子を作業フォルダーの X05-kill.txt に書く
++			case "kill-after":
++				{
++					// kill-after <ミリ秒>   その時間の後に止める（次の命令は続けて流れる）
++					int ms = int.Parse(arg);
++					QaKillWatch("kill-after " + ms, delegate () { Thread.Sleep(ms); return true; }, null);
++					return true;
++				}
++			case "kill-on-change":
++				{
++					// kill-on-change <パス>   ファイルの大きさか更新の時刻が変わったら、すぐ止める
++					string full = Path.GetFullPath(arg);
++					string first = QaFileState(full);
++					QaKillWatch("kill-on-change " + arg + " 前 " + first, delegate () { return QaFileState(full) != first; }, full);
++					note = "見張る: " + first;
++					return true;
++				}
++			case "kill-on-exists":
++				{
++					// kill-on-exists <パス>   ファイルかフォルダーができたら、すぐ止める
++					string full = Path.GetFullPath(arg);
++					QaKillWatch("kill-on-exists " + arg, delegate () { return File.Exists(full) || Directory.Exists(full); }, full);
++					return true;
++				}
++			case "kill-on-size":
++				{
++					// kill-on-size <パス> <バイト>   ファイルの大きさがその値以上になったら、すぐ止める
++					string full = Path.GetFullPath(a);
++					long size = long.Parse(b);
++					QaKillWatch("kill-on-size " + arg, delegate () { try { return File.Exists(full) && new FileInfo(full).Length >= size; } catch (IOException) { return false; } }, full);
++					return true;
++				}
+ 		}
+ 		return false;
+ 	}
+ 
++	private static string QaFileState(string full)
++	{
++		try
++		{
++			FileInfo fi = new FileInfo(full);
++			if (fi.Exists == false) { return "無い"; }
++			return fi.Length + " " + fi.LastWriteTimeUtc.Ticks;
++		}
++		catch (IOException e) { return "読めない " + e.Message; }
++	}
++
++	/// <summary>条件が成り立つまで 1 ミリ秒ごとに見て、成り立ったら記録を書いて、このプロセスを止める（TerminateProcess）。</summary>
++	private static void QaKillWatch(string what, Func<bool> cond, string watched)
++	{
++		string log = Path.GetFullPath("X05-kill.txt");
++		Thread t = new Thread(delegate ()
++		{
++			DateTime limit = DateTime.Now.AddMinutes(10);
++			while (DateTime.Now < limit)
++			{
++				if (cond())
++				{
++					string state = watched == null ? "" : " / 止めたときの " + watched + ": " + QaFileState(watched);
++					File.AppendAllText(log, DateTime.Now.ToString("HH:mm:ss.fff") + " " + what + state + "\n", new UTF8Encoding(false));
++					System.Diagnostics.Process.GetCurrentProcess().Kill();
++				}
++				Thread.Sleep(1);
++			}
++			File.AppendAllText(log, DateTime.Now.ToString("HH:mm:ss.fff") + " " + what + " 10 分たっても条件にならず、止めなかった\n", new UTF8Encoding(false));
++		});
++		t.IsBackground = true;
++		t.Priority = ThreadPriority.Highest;
++		t.Start();
++	}
++
+ 	private static string QaWindowText(IntPtr hWnd)
+ 	{
+ 		if (hWnd == IntPtr.Zero) { return ""; }

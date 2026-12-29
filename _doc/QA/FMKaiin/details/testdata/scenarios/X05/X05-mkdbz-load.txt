@@ -1,0 +1,10 @@
+# 復旧の途中で止める検査に使う、大きなバックアップ（負荷用の DB。load.dbz）
+#db qa-load
+#timeout 600
+login 1 mihon
+wait-long FormMain2 300
+click btnDataSave
+filedialog out\load.dbz
+msgbox OK データを指定パスに保存しました。
+wait FormMain2
+expect-file out\load.dbz exists

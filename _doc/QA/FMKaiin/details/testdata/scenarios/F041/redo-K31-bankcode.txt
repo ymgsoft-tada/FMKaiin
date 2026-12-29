@@ -1,0 +1,72 @@
+# K-31 銀行コードマスタ（F041・F042）の保存の途中の失敗
+# NG になる: QA-083（保存に失敗しても知らせが出ない。最初に失敗する保存の後の msgbox OK で止まる）。追加で処理されない例外の画面が出るものは QA-083
+#   期待値: 保存に失敗したら知らせる。表をまたぐ保存は全部か無しか。失敗した変更は、後のほかの保存で書き込まれず、その後のふつうの保存は成功する（最後の expect-sql）
+#   いまの動きを最後まで見る版は obs-K31-bankcode（同じフォルダー）。流し方は scenarios/X05/README.md の srun。鍵の SQL: UPDATE t_bank_code SET LastUpdate = LastUpdate WHERE BCD_Code = 9
+# 追加は CHECK 制約（支店コード 998 を断る）、訂正と削除は 0009 の行の鍵で断らせる。鍵: UPDATE t_bank_code SET LastUpdate = LastUpdate WHERE BCD_Code = 9
+#db qa-demo
+#timeout 900
+sql ALTER TABLE t_bank_code ADD CONSTRAINT RD_fail CHECK (BCD_CodeShiten <> 998)
+login 1 mihon
+wait-long FormMain2 120
+click navMaster
+click btnMasterBankCode
+wait FormMasterBankCode2
+show-value dvBankCode.Count
+vkey F2
+wait FormMasterBankCode2_DlgEntry
+type iBankCode 9
+type iShitenCode 998
+type iNameBank 失敗
+type iNameKanaBank ｼｯﾊﾟｲ
+type iNameShiten 失敗
+type iNameKanaShiten ｼｯﾊﾟｲ
+type iFullNameBank 失敗
+vkey F11
+msgbox OK
+show-top
+wait-long FormMasterBankCode2 60
+capture add-after
+show-value dvBankCode.Count
+show-sql SELECT COUNT(*) FROM t_bank_code WHERE BCD_Code = 9 AND BCD_CodeShiten = 998
+put result\lockon.png on
+sleep 3000
+type iBank 9
+type iShiten 5
+select-row grid 0
+key F3
+wait FormMasterBankCode2_DlgEntry
+show-text iNameShiten
+type iNameShiten 鍵の支店
+key F11
+wait-long FormMasterBankCode2 90
+show-top
+capture edit-after
+show-sql SELECT BCD_NameShiten FROM t_bank_code WHERE BCD_Code = 9 AND BCD_CodeShiten = 5
+type iShiten 7
+select-row grid 0
+key F4
+msgbox Yes
+msgbox Yes
+wait-long FormMasterBankCode2 90
+show-top
+show-value dvBankCode.Count
+show-sql SELECT COUNT(*) FROM t_bank_code WHERE BCD_Code = 9 AND BCD_CodeShiten = 7
+put result\lockoff.png off
+sleep 3000
+type iShiten 8
+select-row grid 0
+key F3
+wait FormMasterBankCode2_DlgEntry
+type iNameShiten 後の支店
+key F11
+wait-long FormMasterBankCode2 90
+show-top
+show-sql SELECT BCD_NameShiten FROM t_bank_code WHERE BCD_Code = 9 AND BCD_CodeShiten = 8
+show-sql SELECT BCD_NameShiten FROM t_bank_code WHERE BCD_Code = 9 AND BCD_CodeShiten = 5
+show-sql SELECT COUNT(*) FROM t_bank_code WHERE BCD_Code = 9 AND BCD_CodeShiten = 7
+show-sql SELECT COUNT(*) FROM t_bank_code WHERE BCD_Code = 9 AND BCD_CodeShiten = 998
+expect-sql 1 SELECT COUNT(*) FROM t_bank_code WHERE BCD_Code = 9 AND BCD_CodeShiten = 5 AND BCD_NameShiten = '春日部'
+expect-sql 1 SELECT COUNT(*) FROM t_bank_code WHERE BCD_Code = 9 AND BCD_CodeShiten = 7
+expect-sql 0 SELECT COUNT(*) FROM t_bank_code WHERE BCD_Code = 9 AND BCD_CodeShiten = 998
+key F12
+wait FormMain2

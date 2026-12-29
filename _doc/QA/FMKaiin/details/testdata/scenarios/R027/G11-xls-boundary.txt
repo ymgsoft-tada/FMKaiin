@@ -1,0 +1,955 @@
+# NG になる: QA-002（005001 の予定通知書。2 行めの内科医会の支払方法と、扱銀行の「9. 現金」）、QA-143（7 桁の月額と 8 桁以上の合計が ####）
+# R027・R028 年間の Excel を、会員ごと・年ごとに出す（boundary）。照らすのは G11-xls-boundary.check.py
+#   期待値は、シナリオの先頭で書き出した表から g11lib.py が計算する（同じ会費が 2 行の会員は、行ごとの支払方法が正しいとする。QA-002）
+#db qa-boundary
+#timeout 3200
+wait-long FormLogin2 300
+dump-sql out\t_kaiin.tsv SELECT ID_Kaiin, CD_Kaiin, ID_KaiinGroup, Kaiin_Name, Kaiin_TypeZaiseki, Kaiin_TypeKaiin, Kaiin_DateNyukai, Kaiin_DateTaikai, Kaiin_BunshoSofusaki, ID_Iryokikan, Kaiin_Post, Kaiin_Addr1, Kaiin_Addr2, Kaiin_BankCode1, Kaiin_BankShitenCode1, Kaiin_BankKozaType1, Kaiin_BankKozaNo1, Kaiin_BankCode2, Kaiin_BankShitenCode2, Kaiin_BankKozaType2, Kaiin_BankKozaNo2, Kaiin_BankCode3, Kaiin_BankShitenCode3, Kaiin_BankKozaType3, Kaiin_BankKozaNo3 FROM t_kaiin ORDER BY ID_Auto
+dump-sql out\t_kaiin_kaihi.tsv SELECT ID_Auto, ID_Kaiin, ID_Kaihi, KaihiShiharai, KaihiTypeIkai FROM t_kaiin_kaihi ORDER BY ID_Auto
+dump-sql out\t_kaihi.tsv SELECT ID_Kaihi, CD_Kaihi, Kaihi_Name, Kaihi_Zokusei, Kaihi_GetsugakuCost1, Kaihi_GetsugakuCost2, Kaihi_GetsugakuCost3, Kaihi_GetsugakuCost4, Kaihi_GetsugakuCost5, Kaihi_GetsugakuCost6, Kaihi_GetsugakuCost7, Kaihi_GetsugakuCost8, Kaihi_GetsugakuCost9, Kaihi_GetsugakuCost10, Kaihi_GetsugakuCost11, Kaihi_GetsugakuCost12 FROM t_kaihi ORDER BY ID_Auto
+dump-sql out\t_kaiin_chosei.tsv SELECT ID_Auto, ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Shiharai FROM t_kaiin_chosei ORDER BY ID_Auto
+dump-sql out\t_iryokikan.tsv SELECT ID_Iryokikan, IRK_Code, IRK_Name, IRK_Tsusho, IRK_Post, IRK_Addr1, IRK_Addr2, IRK_TaikaiKbn FROM t_iryokikan ORDER BY ID_Auto
+dump-sql out\t_bank_code.tsv SELECT BCD_Code, BCD_CodeShiten, BCD_FullName, BCD_NameShiten FROM t_bank_code ORDER BY ID_Auto
+dump-sql out\t_hikiotoshi.tsv SELECT ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai FROM t_hikiotoshi WHERE Hiki_DateYM >= #2026/01/01# AND Hiki_DateYM < #2027/01/01# ORDER BY ID_Hikiotoshi
+login 1 mihon
+wait-long FormMain2 300
+click navKaiin
+click btnXlsNenkanChoshu
+wait FormOutExcelNenkanChoshu2
+set chkTaikai checked:true
+res
+set rdoYotei checked:true
+type iYear 2026
+press Tab
+expect-value iYear.Value.Year 2026
+set iKaiinFrom index:0
+expect-value iKaiinFrom.SelectedValue 1
+tick
+key F11
+filedialog out\yotei-2026-000001.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\yotei-2026-000001.xlsx exists
+set iKaiinFrom index:1
+expect-value iKaiinFrom.SelectedValue 3
+tick
+key F11
+filedialog out\yotei-2026-000102.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\yotei-2026-000102.xlsx exists
+set iKaiinFrom index:2
+expect-value iKaiinFrom.SelectedValue 4
+tick
+key F11
+filedialog out\yotei-2026-000103.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\yotei-2026-000103.xlsx exists
+set iKaiinFrom index:3
+expect-value iKaiinFrom.SelectedValue 5
+tick
+key F11
+filedialog out\yotei-2026-000104.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\yotei-2026-000104.xlsx exists
+set iKaiinFrom index:4
+expect-value iKaiinFrom.SelectedValue 6
+tick
+key F11
+filedialog out\yotei-2026-001001.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\yotei-2026-001001.xlsx exists
+set iKaiinFrom index:5
+expect-value iKaiinFrom.SelectedValue 7
+tick
+key F11
+filedialog out\yotei-2026-001002.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\yotei-2026-001002.xlsx exists
+set iKaiinFrom index:6
+expect-value iKaiinFrom.SelectedValue 8
+tick
+key F11
+filedialog out\yotei-2026-001003.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\yotei-2026-001003.xlsx exists
+set iKaiinFrom index:7
+expect-value iKaiinFrom.SelectedValue 9
+tick
+key F11
+filedialog out\yotei-2026-001004.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\yotei-2026-001004.xlsx exists
+set iKaiinFrom index:8
+expect-value iKaiinFrom.SelectedValue 10
+tick
+key F11
+filedialog out\yotei-2026-001005.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\yotei-2026-001005.xlsx exists
+set iKaiinFrom index:9
+expect-value iKaiinFrom.SelectedValue 11
+tick
+key F11
+filedialog out\yotei-2026-001006.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\yotei-2026-001006.xlsx exists
+set iKaiinFrom index:10
+expect-value iKaiinFrom.SelectedValue 12
+tick
+key F11
+filedialog out\yotei-2026-001007.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\yotei-2026-001007.xlsx exists
+set iKaiinFrom index:11
+expect-value iKaiinFrom.SelectedValue 13
+tick
+key F11
+filedialog out\yotei-2026-001008.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\yotei-2026-001008.xlsx exists
+set iKaiinFrom index:12
+expect-value iKaiinFrom.SelectedValue 14
+tick
+key F11
+filedialog out\yotei-2026-001009.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\yotei-2026-001009.xlsx exists
+set iKaiinFrom index:13
+expect-value iKaiinFrom.SelectedValue 15
+tick
+key F11
+filedialog out\yotei-2026-001010.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\yotei-2026-001010.xlsx exists
+set iKaiinFrom index:14
+expect-value iKaiinFrom.SelectedValue 16
+tick
+key F11
+filedialog out\yotei-2026-001011.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\yotei-2026-001011.xlsx exists
+set iKaiinFrom index:15
+expect-value iKaiinFrom.SelectedValue 17
+tick
+key F11
+filedialog out\yotei-2026-001012.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\yotei-2026-001012.xlsx exists
+set iKaiinFrom index:16
+expect-value iKaiinFrom.SelectedValue 18
+tick
+key F11
+filedialog out\yotei-2026-002001.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\yotei-2026-002001.xlsx exists
+set iKaiinFrom index:17
+expect-value iKaiinFrom.SelectedValue 19
+tick
+key F11
+filedialog out\yotei-2026-002002.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\yotei-2026-002002.xlsx exists
+set iKaiinFrom index:18
+expect-value iKaiinFrom.SelectedValue 20
+tick
+key F11
+filedialog out\yotei-2026-002003.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\yotei-2026-002003.xlsx exists
+set iKaiinFrom index:19
+expect-value iKaiinFrom.SelectedValue 21
+tick
+key F11
+filedialog out\yotei-2026-002004.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\yotei-2026-002004.xlsx exists
+set iKaiinFrom index:20
+expect-value iKaiinFrom.SelectedValue 22
+tick
+key F11
+filedialog out\yotei-2026-002005.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\yotei-2026-002005.xlsx exists
+set iKaiinFrom index:21
+expect-value iKaiinFrom.SelectedValue 23
+tick
+key F11
+filedialog out\yotei-2026-002006.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\yotei-2026-002006.xlsx exists
+set iKaiinFrom index:22
+expect-value iKaiinFrom.SelectedValue 24
+tick
+key F11
+filedialog out\yotei-2026-003001.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\yotei-2026-003001.xlsx exists
+set iKaiinFrom index:23
+expect-value iKaiinFrom.SelectedValue 25
+tick
+key F11
+filedialog out\yotei-2026-003002.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\yotei-2026-003002.xlsx exists
+set iKaiinFrom index:24
+expect-value iKaiinFrom.SelectedValue 26
+tick
+key F11
+filedialog out\yotei-2026-003003.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\yotei-2026-003003.xlsx exists
+set iKaiinFrom index:25
+expect-value iKaiinFrom.SelectedValue 27
+tick
+key F11
+filedialog out\yotei-2026-003004.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\yotei-2026-003004.xlsx exists
+set iKaiinFrom index:26
+expect-value iKaiinFrom.SelectedValue 28
+tick
+key F11
+msgbox OK 対象となるデータがありません
+wait FormOutExcelNenkanChoshu2
+set iKaiinFrom index:27
+expect-value iKaiinFrom.SelectedValue 29
+tick
+key F11
+filedialog out\yotei-2026-003101.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\yotei-2026-003101.xlsx exists
+set iKaiinFrom index:28
+expect-value iKaiinFrom.SelectedValue 30
+tick
+key F11
+filedialog out\yotei-2026-003102.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\yotei-2026-003102.xlsx exists
+set iKaiinFrom index:29
+expect-value iKaiinFrom.SelectedValue 31
+tick
+key F11
+filedialog out\yotei-2026-003103.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\yotei-2026-003103.xlsx exists
+set iKaiinFrom index:30
+expect-value iKaiinFrom.SelectedValue 32
+tick
+key F11
+filedialog out\yotei-2026-003104.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\yotei-2026-003104.xlsx exists
+set iKaiinFrom index:31
+expect-value iKaiinFrom.SelectedValue 33
+tick
+key F11
+filedialog out\yotei-2026-003105.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\yotei-2026-003105.xlsx exists
+set iKaiinFrom index:32
+expect-value iKaiinFrom.SelectedValue 34
+tick
+key F11
+filedialog out\yotei-2026-003106.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\yotei-2026-003106.xlsx exists
+set iKaiinFrom index:33
+expect-value iKaiinFrom.SelectedValue 35
+tick
+key F11
+filedialog out\yotei-2026-003201.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\yotei-2026-003201.xlsx exists
+set iKaiinFrom index:34
+expect-value iKaiinFrom.SelectedValue 36
+tick
+key F11
+filedialog out\yotei-2026-003202.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\yotei-2026-003202.xlsx exists
+set iKaiinFrom index:35
+expect-value iKaiinFrom.SelectedValue 37
+tick
+key F11
+filedialog out\yotei-2026-003301.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\yotei-2026-003301.xlsx exists
+set iKaiinFrom index:36
+expect-value iKaiinFrom.SelectedValue 38
+tick
+key F11
+filedialog out\yotei-2026-003302.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\yotei-2026-003302.xlsx exists
+set iKaiinFrom index:37
+expect-value iKaiinFrom.SelectedValue 39
+tick
+key F11
+filedialog out\yotei-2026-003303.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\yotei-2026-003303.xlsx exists
+set iKaiinFrom index:38
+expect-value iKaiinFrom.SelectedValue 40
+tick
+key F11
+filedialog out\yotei-2026-003304.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\yotei-2026-003304.xlsx exists
+set iKaiinFrom index:39
+expect-value iKaiinFrom.SelectedValue 41
+tick
+key F11
+filedialog out\yotei-2026-003305.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\yotei-2026-003305.xlsx exists
+set iKaiinFrom index:40
+expect-value iKaiinFrom.SelectedValue 42
+tick
+key F11
+filedialog out\yotei-2026-004001.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\yotei-2026-004001.xlsx exists
+set iKaiinFrom index:41
+expect-value iKaiinFrom.SelectedValue 43
+tick
+key F11
+filedialog out\yotei-2026-004002.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\yotei-2026-004002.xlsx exists
+set iKaiinFrom index:42
+expect-value iKaiinFrom.SelectedValue 44
+tick
+key F11
+filedialog out\yotei-2026-004003.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\yotei-2026-004003.xlsx exists
+set iKaiinFrom index:43
+expect-value iKaiinFrom.SelectedValue 45
+tick
+key F11
+filedialog out\yotei-2026-004004.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\yotei-2026-004004.xlsx exists
+set iKaiinFrom index:44
+expect-value iKaiinFrom.SelectedValue 46
+tick
+key F11
+filedialog out\yotei-2026-004005.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\yotei-2026-004005.xlsx exists
+set iKaiinFrom index:45
+expect-value iKaiinFrom.SelectedValue 47
+tick
+key F11
+filedialog out\yotei-2026-004006.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\yotei-2026-004006.xlsx exists
+set iKaiinFrom index:46
+expect-value iKaiinFrom.SelectedValue 48
+tick
+key F11
+filedialog out\yotei-2026-004007.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\yotei-2026-004007.xlsx exists
+set iKaiinFrom index:47
+expect-value iKaiinFrom.SelectedValue 49
+tick
+key F11
+filedialog out\yotei-2026-005001.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\yotei-2026-005001.xlsx exists
+set iKaiinFrom index:48
+expect-value iKaiinFrom.SelectedValue 50
+tick
+key F11
+filedialog out\yotei-2026-005002.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\yotei-2026-005002.xlsx exists
+set iKaiinFrom index:49
+expect-value iKaiinFrom.SelectedValue 51
+tick
+key F11
+filedialog out\yotei-2026-005003.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\yotei-2026-005003.xlsx exists
+set iKaiinFrom index:50
+expect-value iKaiinFrom.SelectedValue 52
+tick
+key F11
+filedialog out\yotei-2026-005004.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\yotei-2026-005004.xlsx exists
+set iKaiinFrom index:51
+expect-value iKaiinFrom.SelectedValue 2
+tick
+key F11
+filedialog out\yotei-2026-999999.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\yotei-2026-999999.xlsx exists
+set rdoJisseki checked:true
+type iYear 2026
+press Tab
+expect-value iYear.Value.Year 2026
+set iKaiinFrom index:0
+expect-value iKaiinFrom.SelectedValue 1
+tick
+key F11
+filedialog out\meisai-2026-000001.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\meisai-2026-000001.xlsx exists
+set iKaiinFrom index:1
+expect-value iKaiinFrom.SelectedValue 3
+tick
+key F11
+filedialog out\meisai-2026-000102.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\meisai-2026-000102.xlsx exists
+set iKaiinFrom index:2
+expect-value iKaiinFrom.SelectedValue 4
+tick
+key F11
+filedialog out\meisai-2026-000103.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\meisai-2026-000103.xlsx exists
+set iKaiinFrom index:3
+expect-value iKaiinFrom.SelectedValue 5
+tick
+key F11
+filedialog out\meisai-2026-000104.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\meisai-2026-000104.xlsx exists
+set iKaiinFrom index:4
+expect-value iKaiinFrom.SelectedValue 6
+tick
+key F11
+filedialog out\meisai-2026-001001.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\meisai-2026-001001.xlsx exists
+set iKaiinFrom index:5
+expect-value iKaiinFrom.SelectedValue 7
+tick
+key F11
+filedialog out\meisai-2026-001002.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\meisai-2026-001002.xlsx exists
+set iKaiinFrom index:6
+expect-value iKaiinFrom.SelectedValue 8
+tick
+key F11
+filedialog out\meisai-2026-001003.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\meisai-2026-001003.xlsx exists
+set iKaiinFrom index:7
+expect-value iKaiinFrom.SelectedValue 9
+tick
+key F11
+filedialog out\meisai-2026-001004.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\meisai-2026-001004.xlsx exists
+set iKaiinFrom index:8
+expect-value iKaiinFrom.SelectedValue 10
+tick
+key F11
+filedialog out\meisai-2026-001005.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\meisai-2026-001005.xlsx exists
+set iKaiinFrom index:9
+expect-value iKaiinFrom.SelectedValue 11
+tick
+key F11
+filedialog out\meisai-2026-001006.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\meisai-2026-001006.xlsx exists
+set iKaiinFrom index:10
+expect-value iKaiinFrom.SelectedValue 12
+tick
+key F11
+filedialog out\meisai-2026-001007.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\meisai-2026-001007.xlsx exists
+set iKaiinFrom index:11
+expect-value iKaiinFrom.SelectedValue 13
+tick
+key F11
+filedialog out\meisai-2026-001008.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\meisai-2026-001008.xlsx exists
+set iKaiinFrom index:12
+expect-value iKaiinFrom.SelectedValue 14
+tick
+key F11
+filedialog out\meisai-2026-001009.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\meisai-2026-001009.xlsx exists
+set iKaiinFrom index:13
+expect-value iKaiinFrom.SelectedValue 15
+tick
+key F11
+filedialog out\meisai-2026-001010.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\meisai-2026-001010.xlsx exists
+set iKaiinFrom index:14
+expect-value iKaiinFrom.SelectedValue 16
+tick
+key F11
+filedialog out\meisai-2026-001011.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\meisai-2026-001011.xlsx exists
+set iKaiinFrom index:15
+expect-value iKaiinFrom.SelectedValue 17
+tick
+key F11
+filedialog out\meisai-2026-001012.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\meisai-2026-001012.xlsx exists
+set iKaiinFrom index:16
+expect-value iKaiinFrom.SelectedValue 18
+tick
+key F11
+filedialog out\meisai-2026-002001.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\meisai-2026-002001.xlsx exists
+set iKaiinFrom index:17
+expect-value iKaiinFrom.SelectedValue 19
+tick
+key F11
+filedialog out\meisai-2026-002002.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\meisai-2026-002002.xlsx exists
+set iKaiinFrom index:18
+expect-value iKaiinFrom.SelectedValue 20
+tick
+key F11
+filedialog out\meisai-2026-002003.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\meisai-2026-002003.xlsx exists
+set iKaiinFrom index:19
+expect-value iKaiinFrom.SelectedValue 21
+tick
+key F11
+filedialog out\meisai-2026-002004.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\meisai-2026-002004.xlsx exists
+set iKaiinFrom index:20
+expect-value iKaiinFrom.SelectedValue 22
+tick
+key F11
+filedialog out\meisai-2026-002005.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\meisai-2026-002005.xlsx exists
+set iKaiinFrom index:21
+expect-value iKaiinFrom.SelectedValue 23
+tick
+key F11
+filedialog out\meisai-2026-002006.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\meisai-2026-002006.xlsx exists
+set iKaiinFrom index:22
+expect-value iKaiinFrom.SelectedValue 24
+tick
+key F11
+filedialog out\meisai-2026-003001.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\meisai-2026-003001.xlsx exists
+set iKaiinFrom index:23
+expect-value iKaiinFrom.SelectedValue 25
+tick
+key F11
+filedialog out\meisai-2026-003002.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\meisai-2026-003002.xlsx exists
+set iKaiinFrom index:24
+expect-value iKaiinFrom.SelectedValue 26
+tick
+key F11
+filedialog out\meisai-2026-003003.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\meisai-2026-003003.xlsx exists
+set iKaiinFrom index:25
+expect-value iKaiinFrom.SelectedValue 27
+tick
+key F11
+msgbox OK 対象となるデータがありません
+wait FormOutExcelNenkanChoshu2
+set iKaiinFrom index:26
+expect-value iKaiinFrom.SelectedValue 28
+tick
+key F11
+msgbox OK 対象となるデータがありません
+wait FormOutExcelNenkanChoshu2
+set iKaiinFrom index:27
+expect-value iKaiinFrom.SelectedValue 29
+tick
+key F11
+filedialog out\meisai-2026-003101.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\meisai-2026-003101.xlsx exists
+set iKaiinFrom index:28
+expect-value iKaiinFrom.SelectedValue 30
+tick
+key F11
+filedialog out\meisai-2026-003102.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\meisai-2026-003102.xlsx exists
+set iKaiinFrom index:29
+expect-value iKaiinFrom.SelectedValue 31
+tick
+key F11
+filedialog out\meisai-2026-003103.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\meisai-2026-003103.xlsx exists
+set iKaiinFrom index:30
+expect-value iKaiinFrom.SelectedValue 32
+tick
+key F11
+filedialog out\meisai-2026-003104.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\meisai-2026-003104.xlsx exists
+set iKaiinFrom index:31
+expect-value iKaiinFrom.SelectedValue 33
+tick
+key F11
+filedialog out\meisai-2026-003105.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\meisai-2026-003105.xlsx exists
+set iKaiinFrom index:32
+expect-value iKaiinFrom.SelectedValue 34
+tick
+key F11
+filedialog out\meisai-2026-003106.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\meisai-2026-003106.xlsx exists
+set iKaiinFrom index:33
+expect-value iKaiinFrom.SelectedValue 35
+tick
+key F11
+filedialog out\meisai-2026-003201.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\meisai-2026-003201.xlsx exists
+set iKaiinFrom index:34
+expect-value iKaiinFrom.SelectedValue 36
+tick
+key F11
+filedialog out\meisai-2026-003202.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\meisai-2026-003202.xlsx exists
+set iKaiinFrom index:35
+expect-value iKaiinFrom.SelectedValue 37
+tick
+key F11
+filedialog out\meisai-2026-003301.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\meisai-2026-003301.xlsx exists
+set iKaiinFrom index:36
+expect-value iKaiinFrom.SelectedValue 38
+tick
+key F11
+filedialog out\meisai-2026-003302.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\meisai-2026-003302.xlsx exists
+set iKaiinFrom index:37
+expect-value iKaiinFrom.SelectedValue 39
+tick
+key F11
+filedialog out\meisai-2026-003303.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\meisai-2026-003303.xlsx exists
+set iKaiinFrom index:38
+expect-value iKaiinFrom.SelectedValue 40
+tick
+key F11
+filedialog out\meisai-2026-003304.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\meisai-2026-003304.xlsx exists
+set iKaiinFrom index:39
+expect-value iKaiinFrom.SelectedValue 41
+tick
+key F11
+filedialog out\meisai-2026-003305.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\meisai-2026-003305.xlsx exists
+set iKaiinFrom index:40
+expect-value iKaiinFrom.SelectedValue 42
+tick
+key F11
+filedialog out\meisai-2026-004001.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\meisai-2026-004001.xlsx exists
+set iKaiinFrom index:41
+expect-value iKaiinFrom.SelectedValue 43
+tick
+key F11
+filedialog out\meisai-2026-004002.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\meisai-2026-004002.xlsx exists
+set iKaiinFrom index:42
+expect-value iKaiinFrom.SelectedValue 44
+tick
+key F11
+filedialog out\meisai-2026-004003.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\meisai-2026-004003.xlsx exists
+set iKaiinFrom index:43
+expect-value iKaiinFrom.SelectedValue 45
+tick
+key F11
+filedialog out\meisai-2026-004004.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\meisai-2026-004004.xlsx exists
+set iKaiinFrom index:44
+expect-value iKaiinFrom.SelectedValue 46
+tick
+key F11
+filedialog out\meisai-2026-004005.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\meisai-2026-004005.xlsx exists
+set iKaiinFrom index:45
+expect-value iKaiinFrom.SelectedValue 47
+tick
+key F11
+msgbox OK 対象となるデータがありません
+wait FormOutExcelNenkanChoshu2
+set iKaiinFrom index:46
+expect-value iKaiinFrom.SelectedValue 48
+tick
+key F11
+filedialog out\meisai-2026-004007.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\meisai-2026-004007.xlsx exists
+set iKaiinFrom index:47
+expect-value iKaiinFrom.SelectedValue 49
+tick
+key F11
+filedialog out\meisai-2026-005001.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\meisai-2026-005001.xlsx exists
+set iKaiinFrom index:48
+expect-value iKaiinFrom.SelectedValue 50
+tick
+key F11
+filedialog out\meisai-2026-005002.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\meisai-2026-005002.xlsx exists
+set iKaiinFrom index:49
+expect-value iKaiinFrom.SelectedValue 51
+tick
+key F11
+filedialog out\meisai-2026-005003.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\meisai-2026-005003.xlsx exists
+set iKaiinFrom index:50
+expect-value iKaiinFrom.SelectedValue 52
+tick
+key F11
+filedialog out\meisai-2026-005004.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\meisai-2026-005004.xlsx exists
+set iKaiinFrom index:51
+expect-value iKaiinFrom.SelectedValue 2
+tick
+key F11
+filedialog out\meisai-2026-999999.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+tick
+expect-file out\meisai-2026-999999.xlsx exists
+res
+key F12
+wait FormMain2

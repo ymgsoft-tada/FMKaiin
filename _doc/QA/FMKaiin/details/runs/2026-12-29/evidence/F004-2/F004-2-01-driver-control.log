@@ -1,0 +1,28 @@
+ok 5 sql UPDATE t_kaihi SET Kaihi_SearchUsed = FALSE WHERE CD_Kaihi = 23000  [行数: 1]
+ok 6 login 1 mihon
+ok 7 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 8 click btnKaiin
+ok 9 wait-long FormKaiin2 60  [タイトル: 会員データ]
+ok 10 set iSearch 石川　移
+ok 11 select-row grid 0
+ok 12 key F3
+ok 13 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 14 expect-text iCode 10013
+ok 15 type iMail1 henkou@example.jp  [→ 「henkou@example.jp」（17 字）]
+ok 16 key F11
+ok 17 wait FormKaiin2  [タイトル: 会員データ]
+ok 18 key F12
+ok 19 wait FormMain2  [タイトル: 会員管理システム]
+ok 20 click navHikiotoshi
+ok 21 click btnHikiotoshi
+ok 22 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 23 type iDateYM 2027/01  [→ 「2027/01」（7 字）]
+ok 24 press Tab
+ok 25 key F5
+ok 26 msgbox Yes  [メッセージ: [確認] 令和09年01月度の引落データを作成します。よろしいですか？]
+ok 27 msgbox OK  [メッセージ: [成功] 令和09年01月度の引落データを作成しました。]
+ok 28 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 29 chk expect-sql 15933 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE ID_Kaiin = 13 AND Hiki_DateYM = #2027/01/01#  [SAME]
+ok 30 expect-sql 3 SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = 13 AND KaihiTypeIkai IN (1,2,3) AND ID_Kaihi > 0
+ok 31 expect-sql 15933 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE ID_Kaiin = 13 AND Hiki_DateYM = #2027/01/01#
+ALL PASSED

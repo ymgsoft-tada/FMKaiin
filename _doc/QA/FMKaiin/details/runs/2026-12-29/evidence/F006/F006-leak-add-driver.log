@@ -1,0 +1,56 @@
+ok 4 login 1 mihon
+ok 5 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 6 click navKaiin
+ok 7 click btnKaiin
+ok 8 wait-long FormKaiin2 60  [タイトル: 会員データ]
+ok 9 select-row grid 0
+ok 10 key F9
+ok 11 wait FormKaiin2_DlgChosei  [タイトル: 会員情報：会費予定額調整]
+ok 12 expect-text iKaiin 10001*
+ok 13 key F2
+ok 14 type iDateYM 2027/02  [→ 「2027/02」（7 字）]
+ok 15 press Tab
+ok 16 type iKaihi 12000  [→ 「12000」（5 字）]
+ok 17 press Tab
+ok 18 type iCost 5000  [→ 「5000」（4 字）]
+ok 19 press Tab
+    ID_Auto	ID_Kaiin	ID_Kaihi	KCS_DateYM	KCS_Cost	KCS_Memo	KCS_Shiharai	LastUpdate
+    1	1	1025	2026/02/01	3000	臨時会費	1	2026/12/01 10:00:00
+    	1	1	2027/02/01	5000		1
+    （2 行）
+ok 20 show-table dvGrid
+ok 21 key F12
+ok 22 msgbox Yes  [メッセージ: [確認] 入力内容をキャンセルします。編集した内容は破棄されますがよろしいですか？]
+ok 23 wait FormKaiin2  [タイトル: 会員データ]
+ok 24 show-sql SELECT COUNT(*) FROM t_kaiin_chosei WHERE ID_Kaiin = 1  [値: 1]
+ok 26 key F9
+ok 27 wait FormKaiin2_DlgChosei  [タイトル: 会員情報：会費予定額調整]
+    ID_Auto	ID_Kaiin	ID_Kaihi	KCS_DateYM	KCS_Cost	KCS_Memo	KCS_Shiharai	LastUpdate
+    1	1	1025	2026/02/01	3000	臨時会費	1	2026/12/01 10:00:00
+    （1 行）
+ok 28 show-table dvGrid
+ok 29 capture G2-leak-add-reopen
+ok 30 key F12
+ok 31 wait FormKaiin2  [タイトル: 会員データ]
+ok 33 select-row grid 1
+ok 34 key F9
+ok 35 wait FormKaiin2_DlgChosei  [タイトル: 会員情報：会費予定額調整]
+ok 36 expect-text iKaiin 10002*
+    ID_Auto	ID_Kaiin	ID_Kaihi	KCS_DateYM	KCS_Cost	KCS_Memo	KCS_Shiharai	LastUpdate
+    2	2	553	2026/05/01	-5250	前月の払い過ぎ	1	2026/12/01 10:00:00
+    （1 行）
+ok 37 show-table dvGrid
+ok 38 key F2
+ok 39 type iDateYM 2027/02  [→ 「2027/02」（7 字）]
+ok 40 press Tab
+ok 41 type iKaihi 12000  [→ 「12000」（5 字）]
+ok 42 press Tab
+ok 43 type iCost 4000  [→ 「4000」（4 字）]
+ok 44 press Tab
+ok 45 key F11
+ok 46 wait FormKaiin2  [タイトル: 会員データ]
+ok 47 show-sql SELECT COUNT(*) FROM t_kaiin_chosei WHERE ID_Kaiin = 2 AND KCS_DateYM = #2027/02/01#  [値: 1]
+ok 48 show-sql SELECT COUNT(*) FROM t_kaiin_chosei WHERE ID_Kaiin = 1 AND KCS_DateYM = #2027/02/01#  [値: 0]
+ok 49 expect-sql 1 SELECT COUNT(*) FROM t_kaiin_chosei WHERE ID_Kaiin = 2 AND KCS_DateYM = #2027/02/01#
+ok 50 expect-sql 0 SELECT COUNT(*) FROM t_kaiin_chosei WHERE ID_Kaiin = 1 AND KCS_DateYM = #2027/02/01#
+ALL PASSED

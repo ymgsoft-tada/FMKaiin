@@ -1,0 +1,90 @@
+# X04 ビルドと出力のフォルダー（2026-12-29）
+
+## 元のリポジトリの bin・obj・AssemblyInfo.cs（ビルドの前と後。更新時刻とファイル数）
+前:
+1798212534 1700 /d/client/ymg_net4.6/Ishikai/FMKaiin/FMKaiin/Properties/AssemblyInfo.cs
+1797390110 1653 /d/client/ymg_net4.6/_Library/_All/scomset/scomset/Properties/AssemblyInfo.cs
+/d/client/ymg_net4.6/Ishikai/FMKaiin/FMKaiin/bin 104 1798465300.8020697000
+/d/client/ymg_net4.6/Ishikai/FMKaiin/FMKaiin/obj 214 1798464611.1251218000
+/d/client/ymg_net4.6/_Library/_All/scomset/scomset/bin 79 1798465301.5432815000
+/d/client/ymg_net4.6/_Library/_All/scomset/scomset/obj 16 1798463512.8152109000
+後:
+1798212534 1700 /d/client/ymg_net4.6/Ishikai/FMKaiin/FMKaiin/Properties/AssemblyInfo.cs
+1797390110 1653 /d/client/ymg_net4.6/_Library/_All/scomset/scomset/Properties/AssemblyInfo.cs
+/d/client/ymg_net4.6/Ishikai/FMKaiin/FMKaiin/bin 104 1798465300.8020697000
+/d/client/ymg_net4.6/Ishikai/FMKaiin/FMKaiin/obj 214 1798464611.1251218000
+/d/client/ymg_net4.6/_Library/_All/scomset/scomset/bin 79 1798465301.5432815000
+/d/client/ymg_net4.6/_Library/_All/scomset/scomset/obj 16 1798463512.8152109000
+
+## ビルド（W/run/X04/src の写し。Release|AnyCPU）
+  scomset -> W\run\X04\src\_Library\_All\scomset\scomset\bin\Release\scomset.dll
+  FMKaiin -> W\run\X04\src\Ishikai\FMKaiin\FMKaiin\bin\Release\FMKaiin.exe
+写しの AssemblyInfo.cs の差（ビルドの前の処理 updateAppVersion が書き換えた）:
+36c36
+< [assembly: AssemblyFileVersion("2026.12.28.2258")]
+---
+> [assembly: AssemblyFileVersion("2026.12.29.1205")]
+
+## CorFlags
+Release: PE : PE32 32BITREQ : 0 32BITPREF : 1 
+Debug: PE : PE32 32BITREQ : 1 32BITPREF : 0 
+
+## Release の出力（bin/Release）
+./BouncyCastle.Cryptography.dll
+./Enums.NET.dll
+./ExtendedNumerics.BigDecimal.dll
+./FMKaiin.exe
+./FMKaiin.exe.config
+./FMKaiin.pdb
+./ICSharpCode.SharpZipLib.dll
+./MathNet.Numerics.dll
+./Microsoft.IO.RecyclableMemoryStream.dll
+./NPOI.Core.dll
+./NPOI.OOXML.dll
+./NPOI.OpenXml4Net.dll
+./NPOI.OpenXmlFormats.dll
+./SkiaSharp.dll
+./System.Buffers.dll
+./System.Memory.dll
+./System.Numerics.Vectors.dll
+./System.Runtime.CompilerServices.Unsafe.dll
+./ZString.dll
+./arm64/libSkiaSharp.dll
+./licenses/NPOI/BouncyCastle-LICENSE.txt
+./licenses/NPOI/MIT-packages-LICENSE.txt
+./licenses/NPOI/NPOI-LICENSE.txt
+./licenses/NPOI/dotnet-LICENSE.txt
+./licenses/NPOI/dotnet-THIRD-PARTY-NOTICES.txt
+./licenses/SkiaSharp/SkiaSharp-LICENSE.txt
+./licenses/SkiaSharp/SkiaSharp-THIRD-PARTY-NOTICES.txt
+./licenses/SkiaSharp/dotnet-LICENSE.txt
+./scomset.dll
+./scomset.pdb
+./x64/libSkiaSharp.dll
+./x86/libSkiaSharp.dll
+
+## Debug の出力にあって Release に無いもの（system を除く）
+< ./scomset.xml
+
+## 起動に使ったフォルダー app = Release の出力（pdb を除く）+ git の FMKaiin/bin/Debug/system
+./Data.mdb
+./Post.db
+./TeamViewerQS_ja.exe
+./excel/Furikomi.xlsx
+./excel/FurikomiIrai.xlsx
+./excel/KaihiShinseiHenko.xlsx
+./excel/KaihiShinseiHenko4joC.xlsx
+./excel/KaihiShinseiHenkoKorei.xlsx
+./excel/KaihiShinseiNyukai.xlsx
+./excel/KaihiShinseiNyukaiKenshui.xlsx
+./excel/NenkanChoshuMeisai.xlsx
+./excel/NenkanChoshuYotei.xlsx
+./excel/Nofusho.xlsx
+./excel/ShiminByoinKaihi.xlsx
+./report/AtenaLabel.rep
+./report/AtenaLabel20A.rep
+./report/AtenaLabel20B.rep
+./report/Hikiotoshi.rep
+./report/IryoKikan.rep
+./report/Kaihi.rep
+./report/KaiinJoho.rep

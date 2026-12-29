@@ -1,0 +1,213 @@
+ok 4 login 0 ＊＊＊
+ok 5 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 6 click navMaster
+ok 7 click btnMasterKyuDataIko
+ok 8 wait FormKyuDataIko2  [タイトル: 旧データ移行]
+ok 10 click btnKaihiCheck
+ok 11 expect-tooltip 空欄  [表示: [入力必須項目] 空欄にする事はできません。]
+ok 12 set iFileKaihi1 D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sk.csv
+ok 13 set iFileGunKoza D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sk.csv
+ok 14 click btnKaihiCheck
+ok 15 msgbox OK 両方を指定してください  [メッセージ: [旧データ移行] 引落口座別集計表と所属医会別引落集計表は、両方を指定してください。 / （会費群を規則だけで設定する場合は、両方を空欄にします）]
+ok 16 wait FormKyuDataIko2  [タイトル: 旧データ移行]
+ok 17 set iFileGunKoza
+ok 18 click btnKaihiCheck
+ok 19 wait-long FormLogView2 60  [タイトル: 実行結果]
+    F_No	F_Type	F_Message
+    1	0	■ 会費（区分1）
+    2	1	指定されたファイルは、取込対象のファイルではありません。（見出し「会費ｺｰﾄﾞ」がありません）
+    （2 行）
+ok 20 show-table Table
+ok 21 click btnClose
+ok 22 wait FormKyuDataIko2  [タイトル: 旧データ移行]
+ok 23 click btnKaihiExec
+ok 24 msgbox Yes  [メッセージ: [旧データ移行] 会費・医会会費の移行を実行します。よろしいですか？]
+ok 25 wait-long FormLogView2 60  [タイトル: 実行結果]
+    F_No	F_Type	F_Message
+    1	0	■ 会費（区分1）
+    2	1	指定されたファイルは、取込対象のファイルではありません。（見出し「会費ｺｰﾄﾞ」がありません）
+    3	1	エラーがあるため、移行を中止しました。データベースは更新していません。
+    （3 行）
+ok 26 show-table Table
+ok 27 click btnClose
+ok 28 wait FormKyuDataIko2  [タイトル: 旧データ移行]
+ok 29 set iFileKaihi1
+ok 31 set tabMain index:1
+ok 32 click btnIryoKikanCheck
+ok 33 expect-tooltip 空欄  [表示: [入力必須項目] 空欄にする事はできません。]
+ok 34 set iFileIryoKikan D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-kikan-bad.csv
+ok 35 set iFileYomikae D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-yomikae.csv
+ok 36 click btnIryoKikanCheck
+ok 37 wait-long FormLogView2 60  [タイトル: 実行結果]
+    F_No	F_Type	F_Message
+    1	0	■ 医療機関
+    2	0	D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-kikan-bad.csvを読み込みました。データ行：1件
+    3	0	診療科目読み替え表を読み込みました。コード：1件／名称：0件
+    4	1	2行目（20001）：退会区分「休会」が正しくありません。（会員／退会）
+    5	1	1件の行にエラーがあります。
+    6	1	エラーがあるため、取込を中止しました。データベースは更新していません。
+    （6 行）
+ok 38 show-table Table
+ok 39 click btnClose
+ok 40 wait FormKyuDataIko2  [タイトル: 旧データ移行]
+ok 41 set iFileIryoKikan D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-kikan.csv
+ok 42 click btnIryoKikanCheck
+ok 43 wait-long FormLogView2 60  [タイトル: 実行結果]
+    F_No	F_Type	F_Message
+    1	0	■ 医療機関
+    2	0	D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-kikan.csvを読み込みました。データ行：3件
+    3	0	診療科目読み替え表を読み込みました。コード：1件／名称：0件
+    4	0	突合のみ実行します。データベースは更新しません。
+    5	0	医療機関 20001：住所１「藤沢市見本町1-2-3」→「藤沢市見本町20-99」
+    6	0	医療機関 20001：電話番号「0466-00-0001」→「0466-00-9999」
+    7	0	医療機関 20001：FAX「0466-00-0002」→「」
+    8	0	医療機関 20001：組コード(ID)「1」→「」
+    9	0	医療機関 20001：診療科「○内科、○消化器内科」→「○内科」
+    10	3	医療機関マスターを突合しました。追加：2件／更新：1件／変更なし：0件
+    （10 行）
+ok 44 show-table Table
+ok 45 click btnClose
+ok 46 wait FormKyuDataIko2  [タイトル: 旧データ移行]
+ok 47 expect-sql 6 SELECT COUNT(*) FROM t_iryokikan
+ok 48 click btnIryoKikanExec
+ok 49 msgbox Yes  [メッセージ: [旧データ移行] 医療機関の移行を実行します。よろしいですか？]
+ok 50 wait-long FormLogView2 60  [タイトル: 実行結果]
+    F_No	F_Type	F_Message
+    1	0	■ 医療機関
+    2	0	D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-kikan.csvを読み込みました。データ行：3件
+    3	0	診療科目読み替え表を読み込みました。コード：1件／名称：0件
+    4	0	医療機関 20001：住所１「藤沢市見本町1-2-3」→「藤沢市見本町20-99」
+    5	0	医療機関 20001：電話番号「0466-00-0001」→「0466-00-9999」
+    6	0	医療機関 20001：FAX「0466-00-0002」→「」
+    7	0	医療機関 20001：組コード(ID)「1」→「」
+    8	0	医療機関 20001：診療科「○内科、○消化器内科」→「○内科」
+    9	3	医療機関マスターを取り込みました。追加：2件／更新：1件／変更なし：0件
+    （9 行）
+ok 51 show-table Table
+ok 52 click btnClose
+ok 53 wait FormKyuDataIko2  [タイトル: 旧データ移行]
+ok 54 show-sql SELECT COUNT(*) FROM t_iryokikan  [値: 8]
+ok 56 set tabMain index:2
+ok 57 click btnKaiinCheck
+ok 58 expect-tooltip 空欄  [表示: [入力必須項目] 空欄にする事はできません。]
+ok 59 set iFileKaiinExcel D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-kaiin.csv
+ok 60 set iFileKaiinText D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-kaiin-text-blank.csv
+ok 61 set iFileKaiinYomikae D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-yomikae.csv
+ok 62 click btnKaiinCheck
+ok 63 wait-long FormLogView2 60  [タイトル: 実行結果]
+    F_No	F_Type	F_Message
+    1	0	■ 会員
+    2	0	D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-kaiin.csvを読み込みました。データ行：3件
+    3	1	会員のテキスト 3行目（20001）：医療機関コード「」が医療機関マスターに登録されていません。
+    4	1	エラーがあるため、取込を中止しました。データベースは更新していません。
+    （4 行）
+ok 64 show-table Table
+ok 65 click btnClose
+ok 66 wait FormKyuDataIko2  [タイトル: 旧データ移行]
+ok 67 set iFileKaiinExcel D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-kaiin-bad.csv
+ok 68 set iFileKaiinText D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-kaiin-text-bad.csv
+ok 69 click btnKaiinCheck
+ok 70 wait-long FormLogView2 60  [タイトル: 実行結果]
+    F_No	F_Type	F_Message
+    1	0	■ 会員
+    2	0	D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-kaiin-bad.csvを読み込みました。データ行：2件
+    3	0	会員のテキストを読み込みました。2件
+    4	0	診療科目読み替え表を読み込みました。コード：1件／名称：0件
+    5	1	3行目：会員コード「1000000」が正しくありません。
+    6	1	1件の行にエラーがあります。
+    7	1	エラーがあるため、取込を中止しました。データベースは更新していません。
+    （7 行）
+ok 71 show-table Table
+ok 72 click btnClose
+ok 73 wait FormKyuDataIko2  [タイトル: 旧データ移行]
+ok 74 set iFileKaiinExcel D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-kaiin.csv
+ok 75 set iFileKaiinText D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-kaiin-text.csv
+ok 76 click btnKaiinCheck
+ok 77 wait-long FormLogView2 60  [タイトル: 実行結果]
+    F_No	F_Type	F_Message
+    1	0	■ 会員
+    2	0	D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-kaiin.csvを読み込みました。データ行：3件
+    3	0	会員のテキストを読み込みました。3件
+    4	0	診療科目読み替え表を読み込みました。コード：1件／名称：0件
+    5	0	突合のみ実行します。データベースは更新しません。
+    6	0	会員 10002：住所１「藤沢市見本町2-2-2」→「藤沢市見本町2-2-99」
+    7	0	会員 10002：メール「member02@example.jp」→「」
+    8	0	会員 10002：医籍登録年月日「1998/09/03 0:00:00」→「」
+    9	0	会員 10002：異動前医師会(ID)「0」→「」
+    10	0	会員 10002：施設・業務(ID)「4」→「」
+    11	0	会員 10002：口座②銀行コード「0」→「」
+    12	0	会員 10002：口座②支店コード「0」→「」
+    13	0	会員 10002：口座②口座区分「0」→「」
+    14	0	会員 10002：異動先医師会(ID)「0」→「」
+    15	0	会員 10002：文書送付先「True」→「False」
+    16	0	会員 10002：異動情報が変わります。
+    17	3	会員情報を突合しました。追加：2件／更新：1件／変更なし：0件
+    （17 行）
+ok 78 show-table Table
+ok 79 click btnClose
+ok 80 wait FormKyuDataIko2  [タイトル: 旧データ移行]
+ok 81 expect-sql 19 SELECT COUNT(*) FROM t_kaiin
+ok 82 click btnKaiinExec
+ok 83 msgbox Yes  [メッセージ: [旧データ移行] 会員の移行を実行します。よろしいですか？]
+ok 84 wait-long FormLogView2 60  [タイトル: 実行結果]
+    F_No	F_Type	F_Message
+    1	0	■ 会員
+    2	0	D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-kaiin.csvを読み込みました。データ行：3件
+    3	0	会員のテキストを読み込みました。3件
+    4	0	診療科目読み替え表を読み込みました。コード：1件／名称：0件
+    5	0	会員 10002：住所１「藤沢市見本町2-2-2」→「藤沢市見本町2-2-99」
+    6	0	会員 10002：メール「member02@example.jp」→「」
+    7	0	会員 10002：医籍登録年月日「1998/09/03 0:00:00」→「」
+    8	0	会員 10002：異動前医師会(ID)「0」→「」
+    9	0	会員 10002：施設・業務(ID)「4」→「」
+    10	0	会員 10002：口座②銀行コード「0」→「」
+    11	0	会員 10002：口座②支店コード「0」→「」
+    12	0	会員 10002：口座②口座区分「0」→「」
+    13	0	会員 10002：異動先医師会(ID)「0」→「」
+    14	0	会員 10002：文書送付先「True」→「False」
+    15	0	会員 10002：異動情報が変わります。
+    16	3	会員情報を取り込みました。追加：2件／更新：1件／変更なし：0件
+    （16 行）
+ok 85 show-table Table
+ok 86 capture kaiin-exec
+ok 87 click btnClose
+ok 88 wait FormKyuDataIko2  [タイトル: 旧データ移行]
+ok 89 show-sql SELECT COUNT(*) FROM t_kaiin  [値: 21]
+ok 90 click btnKaiinExec
+ok 91 msgbox Yes  [メッセージ: [旧データ移行] 会員の移行を実行します。よろしいですか？]
+ok 92 wait-long FormLogView2 60  [タイトル: 実行結果]
+    F_No	F_Type	F_Message
+    1	0	■ 会員
+    2	0	D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-kaiin.csvを読み込みました。データ行：3件
+    3	0	会員のテキストを読み込みました。3件
+    4	0	診療科目読み替え表を読み込みました。コード：1件／名称：0件
+    5	3	会員情報を取り込みました。追加：0件／更新：0件／変更なし：3件
+    （5 行）
+ok 93 show-table Table
+ok 94 click btnClose
+ok 95 wait FormKyuDataIko2  [タイトル: 旧データ移行]
+ok 96 click btnClose
+ok 97 wait FormMain2  [タイトル: 会員管理システム]
+ok 99 click navKaiin
+ok 100 click btnKaiin
+ok 101 wait-long FormKaiin2 60  [タイトル: 会員データ]
+    ID_Auto	ID_Kaiin	ID_KaiinGroup	CD_Kaiin	Kaiin_Name	Kaiin_NameKana	Kaiin_Sex	Kaiin_DateBirth	Kaiin_Post	Kaiin_Addr1	Kaiin_Addr2	Kaiin_Tel1	Kaiin_Tel2	Kaiin_Fax	Kaiin_Mail1	Kaiin_Mail2	Kaiin_IsekiTorokuNo	Kaiin_DateIsekiToroku	Kaiin_ShusshinKo	Kaiin_DateSotsugyo	Kaiin_ShusshinIn	Kaiin_DateShuryo	Kaiin_DateShutokuGakui	Kaiin_TypeZaiseki	Kaiin_DateShonin	Kaiin_DateToroku	Kaiin_DateNyukai	Kaiin_TypeKaiin	ID_Ishikai_Idomae	ID_Shinryoka_Main	ID_Iryokikan	ID_ShisetsuGyomu	Kaiin_Shiteii	Kaiin_ShiteiiEtc	Kaiin_BankCode1	Kaiin_BankShitenCode1	Kaiin_BankKozaType1	Kaiin_BankKozaNo1	Kaiin_BankKozaName1	Kaiin_BankCode2	Kaiin_BankShitenCode2	Kaiin_BankKozaType2	Kaiin_BankKozaNo2	Kaiin_BankKozaName2	Kaiin_BankCode3	Kaiin_BankShitenCode3	Kaiin_BankKozaType3	Kaiin_BankKozaNo3	Kaiin_BankKozaName3	Kaiin_DateTaikai	Kaiin_TypeTaikaiJiyu	Kaiin_TaikaiEtcmemo	Kaiin_BunshoSofusaki	Kaiin_FaxSofusaki	Kaiin_KaihiUchiwake	Kaiin_DateShinsei	Kaiin_TypeGenmen	Kaiin_NameOld	Kaiin_NameKanaOld	ID_Ishikai_Idosaki	Kaiin_JushoKeisai	Kaiin_Memo	LastUpdateUser	LastUpdate
+    1429	1	1	10001	見本　太郎	ﾐﾎﾝ ﾀﾛｳ	1	1965/04/12	251-0000	藤沢市見本町1-1-1		0466-00-0101	090-0000-0101	0466-00-0201	member01@example.jp		300001	1991/04/12	見本医科大学	1991/03/01	見本医科大学大学院	1995/03/01	1995/03/01	1		1998/04/01	1998/04/01	2	0	1	1	1	1058	学校医	138	611	1	1000001	ﾐﾎﾝ ﾀﾛｳ	2304	1	2	1100001	ﾐﾎﾝ ﾀﾛｳ	0	0	0				0		true	true	true		0			0	false	架空の会員	1	2026/12/01 10:00:00
+    1430	2	2	10002	見本　花子	ﾐﾎﾝ ﾊﾅｺ	2	1972/09/03	251-0000	藤沢市見本町2-2-99		0466-00-0102					300002							1		2006/10/01	2006/10/01	3		4	1		0		138	611	1	1000002	ﾐﾎﾝ ﾊﾅｺ						0	0	0				0		false	true	true		3	例示　花子	ﾚｲｼﾞ ﾊﾅｺ		false			2026/12/29 11:38:36
+    1431	3	3	10003	藤沢　一郎	ﾌｼﾞｻﾜ ｲﾁﾛｳ	1	1958/01/25	251-0000	藤沢市見本町3-3-3		0466-00-0103			member03@example.jp		300003	1984/01/25						1		1990/06/01	1990/06/01	1	0	3	2	5	0		138	611	1	1000003	ﾌｼﾞｻﾜ ｲﾁﾛｳ	0	0	0			0	0	0				0		true	true	true		0			0	false		1	2026/12/01 10:00:00
+    1432	4	4	10004	湘南　美咲	ｼｮｳﾅﾝ ﾐｻｷ	2	1980/11/30	251-0000	藤沢市見本町4-4-4		0466-00-0104			member04@example.jp		300004	2006/11/30						1		2012/04/01	2012/04/01	3	0	1	2	8	0		138	611	1	1000004	ｼｮｳﾅﾝ ﾐｻｷ	0	0	0			0	0	0				0		true	true	true		0			0	false		1	2026/12/01 10:00:00
+    1433	5	5	10005	江島　健	ｴﾉｼﾏ ｹﾝ	1	1976/07/07	251-0000	藤沢市見本町5-5-5		0466-00-0105			member05@example.jp		300005	2002/07/07						1		2010/04/01	2010/04/01	3	0	4	2	8	0		138	611	1	1000005	ｴﾉｼﾏ ｹﾝ	0	0	0			0	0	0				0		true	true	true		0			0	false		1	2026/12/01 10:00:00
+    1434	6	6	10006	片瀬　陽子	ｶﾀｾ ﾖｳｺ	2	1969/02/14	251-0000	藤沢市見本町6-6-6		0466-00-0106			member06@example.jp		300006	1995/02/14						1		2001/08/01	2001/08/01	2	0	1	3	1	0		138	611	1	1000006	ｶﾀｾ ﾖｳｺ	0	0	0			0	0	0				0		true	true	true		0			0	false		1	2026/12/01 10:00:00
+    1435	7	7	10007	鵠沼　誠	ｸｹﾞﾇﾏ ﾏｺﾄ	1	1985/05/20	251-0000	藤沢市見本町7-7-7		0466-00-0107			member07@example.jp		300007	2011/05/20						1		2018/04/01	2018/04/01	3	0	1	3	4	0		0	0	0			0	0	0			0	0	0				0		true	true	true		0			0	false		1	2026/12/01 10:00:00
+    1438	10	9	10010	善行　清	ｾﾞﾝｷﾞｮｳ ｷﾖｼ	1	1960/03/15	251-0000	藤沢市見本町10-1		0466-01-0010					300009	1986/05/20						1		2019/04/01	2019/04/01	3	0	15	2	8	0		138	611	1	2000010	ｾﾞﾝｷﾞｮｳ ｷﾖｼ	0	0	0			0	0	0				0		true	true	true		0			0	false		2	2026/12/01 10:00:00
+    1439	11	11	10011	長後　若葉	ﾁｮｳｺﾞ ﾜｶﾊﾞ	2	2000/02/29	251-0000	藤沢市見本町11-1		0466-01-0011					310011	2026/03/25						1	2026/04/01	2026/04/01	2026/04/01	6	0	39	2	8	0		138	611	1	2000011	ﾁｮｳｺﾞ ﾜｶﾊﾞ	0	0	0			0	0	0				0		true	true	true	2026/03/20	7			0	false		2	2026/12/01 10:00:00
+    1440	12	12	10012	六会　隠居	ﾑﾂｱｲ ｲﾝｷｮ	1	1942/08/15	251-0000	藤沢市見本町12-1		0466-01-0012		0466-00-0212			310012	1968/05/01						1		1975/04/01	1975/04/01	4	0	24	0	26	0		138	611	1	2000012	ﾑﾂｱｲ ｲﾝｷｮ	2304	1	1	1100012	ﾑﾂｱｲ ｲﾝｷｮ	1	100	1	1200012	ﾑﾂｱｲ ﾀｶｼ		0		false	false	false		1			0	false		2	2026/12/01 10:00:00
+    1441	13	13	10013	石川　移	ｲｼｶﾜ ｳﾂﾙ	1	1970/05/05	251-0000	藤沢市見本町13-1		0466-01-0013					310013	1996/05/20						2		2015/07/01	2015/07/01	5	365	30	2	8	0		138	611	1	2000013	ｲｼｶﾜ ｳﾂﾙ	0	0	0			0	0	0				0		true	true	true		5			0	false		2	2026/12/01 10:00:00
+    1443	15	15	10015	市民　一子	ｼﾐﾝ ｲﾁｺ	2	1970/05/05	251-0000	藤沢市見本町15-1		0466-01-0015					310015	1996/05/20						1		2016/04/01	2016/04/01	3	0	28	4	8	0		138	611	1	2000015	ｼﾐﾝ ｲﾁｺ	0	0	0			0	0	0				0		true	true	true		0			0	false		2	2026/12/01 10:00:00
+    1444	16	16	10016	市民　二郎	ｼﾐﾝ ｼﾞﾛｳ	1	1997/10/10	251-0000	藤沢市見本町16-1		0466-01-0016					310016	2022/05/01						1		2026/08/01	2026/08/01	3	0	21	4	8	0		138	611	1	2000016	ｼﾐﾝ ｼﾞﾛｳ	0	0	0			0	0	0				0		true	true	true		4			0	false		2	2026/12/01 10:00:00
+    1447	19	19	10019	大庭　他	ｵｵﾊﾞ ﾎｶ	1	1997/04/02	251-0000	藤沢市見本町19-1		0466-01-0019					310019	2020/03/25						1		2020/04/01	2020/04/01	9	0	27	6	25	0		138	611	1	2000019	ｵｵﾊﾞ ﾎｶ	0	0	0			0	0	0				0		true	true	true		6			0	false		2	2026/12/01 10:00:00
+    1448	20	20	20001	移行　一郎	ｲｺｳ ｲﾁﾛｳ	1	1980/01/02		藤沢市見本町うううううううううううううううううううううううううううううううううううううううう			090-1234-5678				320001							1		2026/04/01	2026/04/01	3		1	2		0																		0		false	true	true						false			2026/12/29 11:38:36
+    1449	21	21	20002	長長長長長長長長長長　名名名名名名名名名名	ﾅｶﾞｲ ﾅﾏｴ	2	1990/02/28									320002							1		2026/04/01	2026/04/01	3		1	3		0																	2026/06/30	0		false	true	true						false			2026/12/29 11:38:36
+    （16 行）
+ok 102 show-table dvKaiin
+ALL PASSED

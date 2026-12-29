@@ -1,0 +1,81 @@
+ok 4 login 1 mihon
+ok 5 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 6 click navKaiin
+ok 7 click btnKaiin
+ok 8 wait-long FormKaiin2 60  [タイトル: 会員データ]
+ok 10 show-value dvKaiin.Count  [値: 14]
+ok 11 ime-commit iSearch 見本  [配列=4110411 IME の窓=True 性質=1D000A 設定できる文字列=7 文脈=True 開いていた=True 開く=True 入れる=True 確定=True → 「見本」（2 字） ImeMode=Hiragana]
+ok 12 show-text iSearch  [「見本」（2 字）]
+ok 13 show-value dvKaiin.Count  [値: 2]
+ok 14 type iSearch 見本  [→ 「見本」（2 字）]
+ok 15 show-value dvKaiin.Count  [値: 2]
+ok 16 type iSearch  [→ 「」（0 字）]
+ok 17 ime-commit iSearchIsekiTorokuNo １２３  [配列=4110411 IME の窓=True 性質=1D000A 設定できる文字列=7 文脈=False → 「」（0 字） ImeMode=Disable]
+ok 18 expect-text iSearchIsekiTorokuNo
+ok 19 ime-commit grid あ  [配列=4110411 IME の窓=True 性質=1D000A 設定できる文字列=7 文脈=True 開いていた=False 開く=True 入れる=True 確定=True → 「」（0 字） ImeMode=NoControl]
+ok 20 show-focus  [フォーカス: grid]
+ok 21 show-value dvKaiin.Count  [値: 14]
+ok 23 select-row grid 0
+ok 24 key F9
+ok 25 wait FormKaiin2_DlgChosei  [タイトル: 会員情報：会費予定額調整]
+ok 26 key F2
+ok 27 focus iDateYM  [フォーカス: iDateYM]
+ok 28 type iDateYM 2027/03  [→ 「2027/03」（7 字）]
+ok 29 press Tab
+ok 30 type iKaihi 12000  [→ 「12000」（5 字）]
+ok 31 press Tab
+ok 32 show-value iKaihi.Text  [値: 日医A①]
+ok 33 focus iCost  [フォーカス: iCost]
+ok 34 type iCost 1234  [→ 「1234」（4 字）]
+ok 35 press Tab
+ok 36 ime-commit iCost １２３  [配列=4110411 IME の窓=True 性質=1D000A 設定できる文字列=7 文脈=False → 「1234」（4 字） ImeMode=Disable]
+ok 37 show-value iCost.Value  [値: 1234]
+ok 38 type iMemo  [→ 「」（0 字）]
+ok 39 ime-commit iMemo {調*21}  [配列=4110411 IME の窓=True 性質=1D000A 設定できる文字列=7 文脈=True 開いていた=True 開く=True 入れる=True 確定=True → 「調調調調調調調調調調調調調調調調調調調調」（20 字） ImeMode=Hiragana]
+ok 40 expect-text iMemo 調調調調調調調調調調調調調調調調調調調調
+ok 41 type iMemo {調*21}  [→ 「調調調調調調調調調調調調調調調調調調調調」（20 字）]
+ok 42 expect-text iMemo 調調調調調調調調調調調調調調調調調調調調
+ok 43 type iMemo  [→ 「」（0 字）]
+ok 44 ime-commit iMemo 備考{調*30}  [配列=4110411 IME の窓=True 性質=1D000A 設定できる文字列=7 文脈=True 開いていた=True 開く=True 入れる=True 確定=True → 「備考調調調調調調調調調調調調調調調調調調」（20 字） ImeMode=Hiragana]
+ok 45 expect-text iMemo 備考調調調調調調調調調調調調調調調調調調
+ok 46 press Tab
+ok 47 key F11
+ok 48 sleep 800
+ok 49 show-top  [FormKaiin2 会員データ]
+ok 50 show-sql SELECT COUNT(*) & '/' & MAX(LEN(KCS_Memo)) FROM t_kaiin_chosei WHERE KCS_Memo LIKE '備考%'  [値: 1/20]
+ok 51 expect-sql 20 SELECT MAX(LEN(KCS_Memo)) FROM t_kaiin_chosei WHERE KCS_Memo LIKE '備考調%'
+ok 52 wait FormKaiin2  [タイトル: 会員データ]
+ok 54 select-row grid 0
+ok 55 key F3
+ok 56 wait-long FormKaiin2_DlgEntry 60  [タイトル: 会員データ：訂正]
+ok 57 key F7
+ok 58 click btnIdoAdd
+ok 59 wait FormKaiin2_DlgEntry_Idoinfo  [タイトル: 会員情報：異動情報：追加]
+ok 60 set iIdoDate 2026/12/01
+ok 61 set iIdoKbn index:1
+ok 62 set iIdoIdo index:1
+ok 63 show-value iIdoIdoMemo.Visible  [値: true]
+ok 64 type iIdoIdoMemo  [→ 「」（0 字）]
+ok 65 ime-commit iIdoIdoMemo {異*21}  [配列=4110411 IME の窓=True 性質=1D000A 設定できる文字列=7 文脈=True 開いていた=True 開く=True 入れる=True 確定=True → 「異異異異異異異異異異異異異異異異異異異異」（20 字） ImeMode=Hiragana]
+ok 66 expect-text iIdoIdoMemo 異異異異異異異異異異異異異異異異異異異異
+ok 67 type iIdoIdoMemo {異*21}  [→ 「異異異異異異異異異異異異異異異異異異異異」（20 字）]
+ok 68 expect-text iIdoIdoMemo 異異異異異異異異異異異異異異異異異異異異
+ok 69 type iIdoIdoMemo  [→ 「」（0 字）]
+ok 70 ime-commit iIdoIdoMemo 異動{異*30}  [配列=4110411 IME の窓=True 性質=1D000A 設定できる文字列=7 文脈=True 開いていた=True 開く=True 入れる=True 確定=True → 「異動異異異異異異異異異異異異異異異異異異」（20 字） ImeMode=Hiragana]
+ok 71 key F11
+ok 72 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 73 key F11
+ok 74 wait-long FormKaiin2 60  [タイトル: 会員データ]
+ok 75 expect-sql 20 SELECT MAX(LEN(IdoJiyuDetail_IdoMemo)) FROM t_kaiin_ido WHERE IdoJiyuDetail_IdoMemo LIKE '異動異%'
+ok 76 key F12
+ok 77 wait FormMain2  [タイトル: 会員管理システム]
+ok 79 click btnMamisImport
+ok 80 wait FormMamisImport2  [タイトル: MAMISデータ取込]
+ok 81 show-value iFile.ImeMode  [値: NoControl]
+ok 82 ime-commit iFile Ｃ：￥見本.csv  [配列=4110411 IME の窓=True 性質=1D000A 設定できる文字列=7 文脈=True 開いていた=True 開く=True 入れる=True 確定=True → 「Ｃ：￥見本.csv」（9 字） ImeMode=NoControl]
+ok 83 show-text iFile  [「Ｃ：￥見本.csv」（9 字）]
+ok 84 type iFile Ｃ：￥見本.csv  [→ 「Ｃ：￥見本.csv」（9 字）]
+ok 85 show-text iFile  [「Ｃ：￥見本.csv」（9 字）]
+ok 86 key F12
+ok 87 wait FormMain2  [タイトル: 会員管理システム]
+ALL PASSED

@@ -1,0 +1,32 @@
+ok 4 sql UPDATE t_kaiin SET Kaiin_DateBirth = NULL WHERE CD_Kaiin IN (102, 103)  [行数: 2]
+ok 5 login 1 mihon
+ok 6 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 7 click navKaiin
+ok 8 click btnKaiin
+ok 9 wait-long FormKaiin2 60  [タイトル: 会員データ]
+ok 10 set chkUnUsed checked:true
+ok 11 expect-value dvKaiin.Count 52
+ok 12 key F10
+ok 13 filedialog out\a,b.csv  [ダイアログ: 保存先を指定してください。]
+ok 14 wait FormLogView2  [タイトル: 実行結果]
+    F_No	F_Type	F_Message
+    1	0	会員データCSVの作成処理を開始します。
+    2	2	会員CD:1 一 は生年月日が未登録です。給与管理では取り込めません。
+    3	2	会員CD:102 O'Brien, "J" %*[ は生年月日が未登録です。給与管理では取り込めません。
+    4	2	会員CD:103 𠮷野　𩸽髙﨑 は生年月日が未登録です。給与管理では取り込めません。
+    5	0	生年月日が未登録の会員は3件です。
+    6	0	一覧に表示されている52件の会員データを作成しました。
+    7	0	CSVファイルを作成します。
+    8	0	ファイルパス：D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\G2\a\G2-r038-names\out\a,b.csv
+    9	3	会員データCSVの作成が完了しました。
+    （9 行）
+ok 15 show-table dv
+ok 16 capture R038-names-screen
+ok 17 click btnLog
+ok 18 filedialog out\log.csv  [ダイアログ: ログファイルの保存先を指定してください。]
+ok 19 msgbox OK  [メッセージ: [確認] ログファイルの出力が完了しました。]
+ok 20 wait FormLogView2  [タイトル: 実行結果]
+ok 21 click btnClose
+ok 22 wait FormKaiin2  [タイトル: 会員データ]
+ok 23 expect-file out\log.csv exists
+ALL PASSED

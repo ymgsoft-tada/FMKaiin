@@ -1,0 +1,43 @@
+ok 4 login 1 mihon
+ok 5 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 6 click navKaiin
+ok 7 click btnKaiin
+ok 8 wait-long FormKaiin2 60  [タイトル: 会員データ]
+ok 9 key F2
+ok 10 wait-long FormKaiin2_DlgEntry 60  [タイトル: 会員データ：追加]
+ok 11 show-text iCode  [「10020」（5 字）]
+ok 12 type iName 鍵中　追加  [→ 「鍵中　追加」（5 字）]
+ok 13 type iNameFurigana ｶｷﾞﾁｭｳ ﾂｲｶ  [→ 「ｶｷﾞﾁｭｳ ﾂｲｶ」（10 字）]
+ok 14 type iNyukaiDate 2026/04/01  [→ 「2026/04/01」（10 字）]
+ok 15 press Tab
+    ID_Auto	ID_Kaiin	ID_Kaihi	KaihiShiharai	KaihiTypeIkai	KaihiAtenaPrtNo	LastUpdate
+    	20	17	1	1
+    	20	40	1	2
+    	20	51	1	3
+    （3 行）
+ok 16 show-table dvKaiinKaihiIshikai
+ok 17 put result\lockon.png on
+ok 18 sleep 3000
+ok 19 key F11
+ok 20 wait-long FormKaiin2 90  [タイトル: 会員データ]
+ok 21 show-top  [FormKaiin2 会員データ]
+ok 22 capture after-f11
+ok 23 show-value dvKaiin.Count  [値: 15]
+ok 24 show-sql SELECT COUNT(*) FROM t_kaiin  [値: 20]
+ok 25 show-sql SELECT COUNT(*) FROM t_kaiin_kaihi  [値: 104]
+ok 26 show-sql SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = 20  [値: 3]
+ok 27 put result\lockoff.png off
+ok 28 sleep 3000
+ok 30 show-value dvKaiin.CurrentRow.Row.RowState  [値: Unchanged]
+ok 31 key F3
+ok 32 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 33 show-text iCode  [「10020」（5 字）]
+    ID_Auto	ID_Kaiin	ID_Kaihi	KaihiShiharai	KaihiTypeIkai	KaihiAtenaPrtNo	LastUpdate
+    112	20	17	1	1		2026/12/29 13:13:52
+    113	20	40	1	2		2026/12/29 13:13:52
+    114	20	51	1	3		2026/12/29 13:13:52
+    （3 行）
+ok 34 show-table dvKaiinKaihiIshikai
+ok 35 close
+ok 36 wait FormKaiin2  [タイトル: 会員データ]
+ALL PASSED

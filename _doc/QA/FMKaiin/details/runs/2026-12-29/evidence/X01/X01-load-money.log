@@ -1,0 +1,76 @@
+### load-money : ALL PASSED / ALL PASSED
+fb.txt バイトまで同じ (81374)
+fb.txt.log.tsv 違う
+18c18
+< 17	0	ファイルパス：run\X01\v101\load-money\out\fb.txt
+---
+furikomi.a : Print_Area@0=1 Print_Titles@0=1 _xlnm.Print_Area@0=1 _xlnm.Print_Titles@0=1 _xlnm._FilterDatabase@0=1 center=1 colw=251 print=1 rowh=199 shape=1 読めない書体=4884
+    NAME Print_Area@0 | '総振（組合）'!$B$1:$J$74 → (なし)
+    NAME Print_Titles@0 | '総振（組合）'!$A$3:$IV$3 → (なし)
+    NAME _xlnm.Print_Area@0 | (なし) → '総振（組合）'!$B$1:$J$74
+    NAME _xlnm.Print_Titles@0 | (なし) → '総振（組合）'!$3:$3
+    NAME _xlnm._FilterDatabase@0 | (なし) → '総振（組合）'!$A$3:$V$63
+    S0 center | (読めない NullReferenceException) → True False
+    S0 colw 1 | 1344 → 1336
+    S0 colw 10 | 6816 → 6826
+    S0 colw 100 | 2304 → (なし)
+    S0 print | paper=9 land=False scale=58 fitW=1 fitH=1 fit=True autobreak=True → paper=9 land=False scale=33 fitW=1 fitH=1 fit=True autobreak=False
+    S0 rowh 10 | 33.95 → 33.9
+    S0 rowh 100 | 17.25 → 16.2
+    S0 rowh 101 | 17.25 → 16.2
+    S0 shape 0 | 7,65-9,69 → 7,67-9,73
+    S0 fcolor AA33 | ? → auto
+    S0 fcolor AB33 | ? → auto
+    S0 fcolor AC33 | ? → auto
+hiki-grid.tsv バイトまで同じ (37348)
+ifax.txt バイトまで同じ (304892)
+ifax.txt.log.tsv 違う
+6c6
+< 5	0	ファイルパス：run\X01\v101\load-money\out\ifax.txt
+---
+irai.a : 同じ
+nofu-keni.a : Print_Area@0=1 _xlnm.Print_Area@0=1 cache=1 center=1 colw=6 font=95 読めない書体=86
+    NAME Print_Area@0 | '2026年12月'!$A$1:$E$61 → (なし)
+    NAME _xlnm.Print_Area@0 | (なし) → '2026年12月'!$A$1:$E$61
+    S0 cache C47 | (なし) → n:0
+    S0 center | (読めない NullReferenceException) → False False
+    S0 colw 0 | 7456 → 7452
+    S0 colw 2 | 2112 → 2104
+    S0 colw 3 | 3264 → 3271
+    S0 font A49 | ＭＳＰゴシック16 → ＭＳＰゴシック11
+    S0 font A52 | ＭＳＰゴシック16 → ＭＳＰゴシック11
+    S0 font A53 | ＭＳＰゴシック16 → ＭＳＰゴシック11
+    S0 fcolor B46 | ? → auto
+    S0 fcolor C10 | ? → auto
+    S0 fcolor C11 | ? → auto
+nofu-nichii.a : Print_Area@0=1 _xlnm.Print_Area@0=1 _xlnm._FilterDatabase@0=1 cache=1 center=1 colw=6 font=84 print=1 rowh=1 読めない書体=80
+    NAME Print_Area@0 | '2026年12月'!$A$1:$E$61 → (なし)
+    NAME _xlnm.Print_Area@0 | (なし) → '2026年12月'!$A$1:$E$61
+    NAME _xlnm._FilterDatabase@0 | (なし) → '2026年12月'!$F$6:$F$7
+    S0 cache C47 | (なし) → n:0
+    S0 center | (読めない NullReferenceException) → True False
+    S0 colw 3 | 3200 → 3185
+    S0 colw 4 | 11040 → 11036
+    S0 colw 5 | 2048 → 2158.08
+    S0 font B10 | ＭＳＰゴシック16 → ＭＳＰゴシック11
+    S0 font B11 | ＭＳＰゴシック16 → ＭＳＰゴシック11
+    S0 font B12 | ＭＳＰゴシック16 → ＭＳＰゴシック11
+    S0 print | paper=9 land=False scale=44 fitW=1 fitH=1 fit=True autobreak=True → paper=9 land=False scale=44 fitW=1 fitH=1 fit=True autobreak=False
+    S0 rowh 65 | 13.5 → (なし)
+    S0 fcolor C10 | ? → auto
+    S0 fcolor C11 | ? → auto
+    S0 fcolor C12 | ? → auto
+nofu-shii.a : Print_Area@0=1 _xlnm.Print_Area@0=1 cache=1 center=1 colw=11 font=126 print=1 rowh=1
+    NAME Print_Area@0 | '2026年12月'!$A$1:$E$63 → (なし)
+    NAME _xlnm.Print_Area@0 | (なし) → '2026年12月'!$A$1:$E$63
+    S0 cache C47 | (なし) → n:0
+    S0 center | (読めない NullReferenceException) → True False
+    S0 colw 0 | 5440 → 5432
+    S0 colw 1 | 2720 → 2730
+    S0 colw 10 | 2048 → 2158.08
+    S0 font B10 | ＭＳＰゴシック16 → ＭＳＰゴシック11
+    S0 font B11 | ＭＳＰゴシック16 → ＭＳＰゴシック11
+    S0 font B12 | ＭＳＰゴシック16 → ＭＳＰゴシック11
+    S0 print | paper=9 land=False scale=46 fitW=1 fitH=1 fit=True autobreak=True → paper=9 land=False scale=46 fitW=1 fitH=1 fit=True autobreak=False
+    S0 rowh 65 | 13.5 → (なし)
+違いのある表・定義: 0

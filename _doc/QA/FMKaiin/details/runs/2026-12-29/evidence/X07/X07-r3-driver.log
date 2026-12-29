@@ -1,0 +1,13 @@
+ok 4 login 1 mihon
+ok 5 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 6 click navHikiotoshi
+ok 7 click btnHikiotoshi
+ok 8 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 9 set iDateYM 2026/06/01
+ok 10 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 11 select-row grid 0
+ok 12 key F6
+ok 13 msgbox Yes 再作成します  [メッセージ: [確認] 10001：見本　太郎の引落データを再作成します。 / 作成済みのデータは全てクリアされますが、よろしいですか？]
+ok 14 msgbox OK 再作成しました  [メッセージ: [成功] 10001：見本　太郎の引落データを再作成しました。]
+ok 15 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ALL PASSED

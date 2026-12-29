@@ -1,0 +1,211 @@
+ok 3 login 1 mihon
+ok 4 wait FormMain2  [タイトル: 会員管理システム]
+ok 5 click navHikiotoshi
+ok 6 click btnXlsNofusho
+ok 7 wait FormOutExcelNofusho2  [タイトル: Excel出力：会費納付書]
+ok 8 show-value iDateYM.Value  [値: 2026/12/01]
+ok 9 show-value iDate.Value  [値: 2027/01/15]
+ok 10 show-focus  [フォーカス: iDateYM]
+ok 11 capture init
+ok 12 focus iDateYM  [フォーカス: iDateYM]
+ok 13 tab-order Tab 7  [iDateYM → iDate → rdoNichii → iDateYM → iDate → rdoNichii → iDateYM → iDate]
+ok 14 focus iDateYM  [フォーカス: iDateYM]
+ok 15 tab-order Enter 7  [iDateYM → iDate → rdoNichii → iDateYM → iDate → rdoNichii → iDateYM → iDate]
+ok 16 focus iDateYM  [フォーカス: iDateYM]
+ok 17 tab-order Shift+Tab 7  [iDateYM → rdoNichii → iDate → iDateYM → rdoNichii → iDate → iDateYM → rdoNichii]
+ok 18 type iDateYM 2026/10  [→ 「2026/10」（7 字）]
+ok 19 press Tab
+ok 20 type iDateYM  [→ 「」（0 字）]
+ok 21 press Tab
+ok 22 show-text iDateYM  [「」（0 字）]
+ok 23 show-value iDateYM.Value  [値: ]
+ok 24 show-value iDate.Value  [値: 2026/11/16]
+ok 25 type iDateYM 2026/10  [→ 「2026/10」（7 字）]
+ok 26 press Tab
+ok 27 type iDateYM {2*1}  [→ 「2」（1 字）]
+ok 28 press Tab
+ok 29 show-text iDateYM  [「令和 08年02月」（9 字）]
+ok 30 show-value iDateYM.Value  [値: 2026/02/01]
+ok 31 show-value iDate.Value  [値: 2026/03/16]
+ok 32 type iDateYM 2026/10  [→ 「2026/10」（7 字）]
+ok 33 press Tab
+ok 34 type iDateYM 2026/13  [→ 「2026/13」（7 字）]
+ok 35 press Tab
+ok 36 show-text iDateYM  [「令和 08年10月」（9 字）]
+ok 37 show-value iDateYM.Value  [値: 2026/10/01]
+ok 38 show-value iDate.Value  [値: 2026/11/16]
+ok 39 type iDateYM 2026/10  [→ 「2026/10」（7 字）]
+ok 40 press Tab
+ok 41 type iDateYM abc  [→ 「R08/10」（6 字）]
+ok 42 press Tab
+ok 43 show-text iDateYM  [「令和 08年10月」（9 字）]
+ok 44 show-value iDateYM.Value  [値: 2026/10/01]
+ok 45 show-value iDate.Value  [値: 2026/11/16]
+ok 46 type iDateYM 2026/10  [→ 「2026/10」（7 字）]
+ok 47 press Tab
+ok 48 type iDateYM -1  [→ 「-1」（2 字）]
+ok 49 press Tab
+ok 50 show-text iDateYM  [「令和 08年01月」（9 字）]
+ok 51 show-value iDateYM.Value  [値: 2026/01/01]
+ok 52 show-value iDate.Value  [値: 2026/02/16]
+ok 53 type iDateYM 2026/10  [→ 「2026/10」（7 字）]
+ok 54 press Tab
+ok 55 type iDateYM \uFF12\uFF10\uFF12\uFF16\uFF0F\uFF11\uFF11  [→ 「2026/11」（7 字）]
+ok 56 press Tab
+ok 57 show-text iDateYM  [「令和 08年11月」（9 字）]
+ok 58 show-value iDateYM.Value  [値: 2026/11/01]
+ok 59 show-value iDate.Value  [値: 2026/12/15]
+ok 60 type iDateYM 2026/10  [→ 「2026/10」（7 字）]
+ok 61 press Tab
+ok 62 type iDateYM 26/11  [→ 「26/11」（5 字）]
+ok 63 press Tab
+ok 64 show-text iDateYM  [「令和 26年11月」（9 字）]
+ok 65 show-value iDateYM.Value  [値: 2044/11/01]
+ok 66 show-value iDate.Value  [値: 2044/12/15]
+ok 67 type iDateYM 2026/10  [→ 「2026/10」（7 字）]
+ok 68 press Tab
+ok 69 type iDateYM 8/11  [→ 「8/11」（4 字）]
+ok 70 press Tab
+ok 71 show-text iDateYM  [「令和 08年11月」（9 字）]
+ok 72 show-value iDateYM.Value  [値: 2026/11/01]
+ok 73 show-value iDate.Value  [値: 2026/12/15]
+ok 74 type iDateYM 2026/10  [→ 「2026/10」（7 字）]
+ok 75 press Tab
+ok 76 type iDateYM R8.11  [→ 「R8.11」（5 字）]
+ok 77 press Tab
+ok 78 show-text iDateYM  [「令和 08年11月」（9 字）]
+ok 79 show-value iDateYM.Value  [値: 2026/11/01]
+ok 80 show-value iDate.Value  [値: 2026/12/15]
+ok 81 type iDateYM 2026/10  [→ 「2026/10」（7 字）]
+ok 82 press Tab
+ok 83 type iDateYM 202611  [→ 「202611」（6 字）]
+ok 84 press Tab
+ok 85 show-text iDateYM  [「令和 08年11月」（9 字）]
+ok 86 show-value iDateYM.Value  [値: 2026/11/01]
+ok 87 show-value iDate.Value  [値: 2026/12/15]
+ok 88 type iDateYM 2026/10  [→ 「2026/10」（7 字）]
+ok 89 press Tab
+ok 90 type iDateYM 1868/01  [→ 「1868/01」（7 字）]
+ok 91 press Tab
+ok 92 show-text iDateYM  [「1868年01月」（8 字）]
+ok 93 show-value iDateYM.Value  [値: 1868/01/01]
+ok 94 show-value iDate.Value  [値: 1868/02/17]
+ok 95 type iDateYM 2026/10  [→ 「2026/10」（7 字）]
+ok 96 press Tab
+ok 97 type iDateYM 1867/12  [→ 「1867/12」（7 字）]
+ok 98 press Tab
+ok 99 show-text iDateYM  [「1868年01月」（8 字）]
+ok 100 show-value iDateYM.Value  [値: 1868/01/01]
+ok 101 show-value iDate.Value  [値: 1868/02/17]
+ok 102 type iDateYM 2026/10  [→ 「2026/10」（7 字）]
+ok 103 press Tab
+ok 104 type iDateYM 2100/12  [→ 「2100/12」（7 字）]
+ok 105 press Tab
+ok 106 show-text iDateYM  [「令和 82年12月」（9 字）]
+ok 107 show-value iDateYM.Value  [値: 2100/12/01]
+ok 108 show-value iDate.Value  [値: 2100/12/31]
+ok 109 type iDateYM 2026/10  [→ 「2026/10」（7 字）]
+ok 110 press Tab
+ok 111 type iDateYM 2101/01  [→ 「2101/01」（7 字）]
+ok 112 press Tab
+ok 113 show-text iDateYM  [「令和 82年12月」（9 字）]
+ok 114 show-value iDateYM.Value  [値: 2100/12/31]
+ok 115 show-value iDate.Value  [値: 2100/12/31]
+ok 116 type iDateYM 2026/10  [→ 「2026/10」（7 字）]
+ok 117 press Tab
+ok 118 type iDateYM 2026/11\t  [→ 「2026/11」（7 字）]
+ok 119 press Tab
+ok 120 show-text iDateYM  [「令和 08年11月」（9 字）]
+ok 121 show-value iDateYM.Value  [値: 2026/11/30]
+ok 122 show-value iDate.Value  [値: 2026/12/15]
+ok 123 type iDateYM 2026/11  [→ 「2026/11」（7 字）]
+ok 124 press Tab
+ok 125 type iDate 2026/12/15  [→ 「2026/12/15」（10 字）]
+ok 126 press Tab
+ok 127 type iDate 2027/2/29  [→ 「2027/2/29」（9 字）]
+ok 128 press Tab
+ok 129 show-text iDate  [「令和 08年12月15日」（12 字）]
+ok 130 show-value iDate.Value  [値: 2026/12/15]
+ok 131 type iDate 2026/12/15  [→ 「2026/12/15」（10 字）]
+ok 132 press Tab
+ok 133 type iDate 2028/2/29  [→ 「2028/2/29」（9 字）]
+ok 134 press Tab
+ok 135 show-text iDate  [「令和 10年02月29日」（12 字）]
+ok 136 show-value iDate.Value  [値: 2028/02/29]
+ok 137 type iDate 2026/12/15  [→ 「2026/12/15」（10 字）]
+ok 138 press Tab
+ok 139 type iDate 2026/2/30  [→ 「2026/2/30」（9 字）]
+ok 140 press Tab
+ok 141 show-text iDate  [「令和 08年12月15日」（12 字）]
+ok 142 show-value iDate.Value  [値: 2026/12/15]
+ok 143 type iDate 2026/12/15  [→ 「2026/12/15」（10 字）]
+ok 144 press Tab
+ok 145 type iDate 12/20  [→ 「12/20」（5 字）]
+ok 146 press Tab
+ok 147 show-text iDate  [「令和 08年12月20日」（12 字）]
+ok 148 show-value iDate.Value  [値: 2026/12/20]
+ok 149 type iDate 2026/12/15  [→ 「2026/12/15」（10 字）]
+ok 150 press Tab
+ok 151 type iDate 20  [→ 「20」（2 字）]
+ok 152 press Tab
+ok 153 show-text iDate  [「令和 08年12月20日」（12 字）]
+ok 154 show-value iDate.Value  [値: 2026/12/20]
+ok 155 type iDate 2026/12/15  [→ 「2026/12/15」（10 字）]
+ok 156 press Tab
+ok 157 type iDate 2019/4/30  [→ 「2019/4/30」（9 字）]
+ok 158 press Tab
+ok 159 show-text iDate  [「平成 31年04月30日」（12 字）]
+ok 160 show-value iDate.Value  [値: 2019/04/30]
+ok 161 type iDate 2026/12/15  [→ 「2026/12/15」（10 字）]
+ok 162 press Tab
+ok 163 type iDate 2019/5/1  [→ 「2019/5/1」（8 字）]
+ok 164 press Tab
+ok 165 show-text iDate  [「令和 01年05月01日」（12 字）]
+ok 166 show-value iDate.Value  [値: 2019/05/01]
+ok 167 type iDate 2026/12/15  [→ 「2026/12/15」（10 字）]
+ok 168 press Tab
+ok 169 type iDate 2101/1/1  [→ 「2101/1/1」（8 字）]
+ok 170 press Tab
+ok 171 show-text iDate  [「令和 82年12月31日」（12 字）]
+ok 172 show-value iDate.Value  [値: 2100/12/31]
+ok 173 type iDate 2026/12/15  [→ 「2026/12/15」（10 字）]
+ok 174 press Tab
+ok 175 type iDate abc  [→ 「R08/12/15」（9 字）]
+ok 176 press Tab
+ok 177 show-text iDate  [「令和 08年12月15日」（12 字）]
+ok 178 show-value iDate.Value  [値: 2026/12/15]
+ok 179 type iDate 2026/12/15  [→ 「2026/12/15」（10 字）]
+ok 180 press Tab
+ok 181 type iDate 2026/12/20\t  [→ 「2026/12/20」（10 字）]
+ok 182 press Tab
+ok 183 show-text iDate  [「令和 08年12月20日」（12 字）]
+ok 184 show-value iDate.Value  [値: 2026/12/20]
+ok 185 paste iDate \s2026/12/18\r\n  [→ 「2026/12/18」（10 字）]
+ok 186 press Tab
+ok 187 show-text iDate  [「令和 08年12月18日」（12 字）]
+ok 188 paste iDateYM 2026/12\n2027/01  [→ 「2026/12」（7 字）]
+ok 189 press Tab
+ok 190 show-text iDateYM  [「令和 08年12月」（9 字）]
+ok 191 show-value iDate.Value  [値: 2027/01/15]
+ok 192 focus iDateYM  [フォーカス: iDateYM]
+ok 193 vkey Ctrl+Shift+D6  [フォーカス: iDateYM]
+ok 194 show-text iDateYM  [「R08/12\x1E」（7 字）]
+ok 195 press Tab
+ok 196 show-value iDateYM.Value  [値: 2026/12/30]
+ok 197 type iDateYM  [→ 「」（0 字）]
+ok 198 vkey F11  [フォーカス: iDateYM]
+ok 199 expect-tooltip 空欄にする事はできません  [表示: [入力必須項目] 空欄にする事はできません。]
+ok 200 expect-focus iDateYM
+ok 201 capture blank-ym
+ok 202 type iDateYM 2026/11  [→ 「2026/11」（7 字）]
+ok 203 press Tab
+ok 204 sleep 4000
+ok 205 type iDate  [→ 「」（0 字）]
+ok 206 vkey F11  [フォーカス: iDate]
+ok 207 expect-tooltip 空欄にする事はできません  [表示: [入力必須項目] 空欄にする事はできません。]
+ok 208 expect-focus iDate
+ok 209 type iDate 2026/12/15  [→ 「2026/12/15」（10 字）]
+ok 210 press Tab
+ok 211 key F12
+ok 212 wait FormMain2  [タイトル: 会員管理システム]
+ALL PASSED

@@ -1,0 +1,12 @@
+ok 5 login 1 mihon
+ok 6 wait FormMain2  [タイトル: 会員管理システム]
+ok 7 click navMaster
+ok 8 click btnMasterBasic
+ok 9 wait FormMasterBasic2  [タイトル: 基本情報]
+ok 10 type iBank zzz  [→ 「zzz」（3 字）]
+ok 11 vkey Tab  [フォーカス: iName]
+ok 12 expect-text iBank
+ok 13 key F11
+NG 14 expect-tooltip 空欄にする事はできません。 : ScenarioException: 操作の対象の画面がありません（先に wait で画面を指定してください）。
+NG 0 (全体) : 制限時間（900 秒）を過ぎたので終了します。
+FAILED 1

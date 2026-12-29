@@ -1,0 +1,19 @@
+ok 5 sql UPDATE t_mamis_log SET ID_Tanto = 1  [行数: 2]
+ok 6 login 1 mihon
+ok 7 wait FormMain2  [タイトル: 会員管理システム]
+ok 8 click navMaster
+ok 9 click btnMasterTantosha
+ok 10 wait FormMasterTantosha2  [タイトル: 担当者マスタ]
+ok 11 select-row grid 0
+ok 12 key F4
+ok 13 msgbox OK 現在ログイン中のため  [メッセージ: [警告] 1 : 見本　花子は現在ログイン中のため、削除することができません。]
+ok 14 wait FormMasterTantosha2  [タイトル: 担当者マスタ]
+ok 15 key F3
+ok 16 wait FormMasterTantosha2_DlgEntry  [タイトル: 担当者マスタ：訂正]
+ok 17 type iName 改名　花子  [→ 「改名　花子」（5 字）]
+ok 18 vkey Tab  [フォーカス: iAuth]
+ok 19 key F11
+ok 20 wait FormMasterTantosha2  [タイトル: 担当者マスタ]
+ok 21 key F12
+ok 22 wait FormMain2  [タイトル: 会員管理システム]
+NG 23 expect-value lblLoginUser.Text ログイン：改名　花子 : ScenarioException: 期待: ログイン：改名　花子 / 実際: ログイン：見本　花子

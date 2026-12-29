@@ -1,0 +1,42 @@
+# 行	命令の時間(ms)	開始からの時間(ms)	命令
+4	1066	1066	login 1 mihon
+5	5933	6999	wait-long FormMain2 120
+6	305	7304	click navHikiotoshi
+7	308	7613	click btnHikiotoshi
+8	1877	9490	wait-long FormHikiotoshi2 60
+9	16334	25824	capture t0
+10	2	25826	set iDateYM 2026/12/01
+11	747	26573	wait-long FormHikiotoshi2 60
+12	13793	40366	capture t1-month
+13	313	40679	key F5
+14	1063	41742	msgbox Yes
+15	4655	46397	msgbox OK
+16	11992	58390	capture t2-create
+17	748	59138	wait-long FormHikiotoshi2 60
+18	16238	75376	capture t3
+19	302	75679	key F5
+20	1051	76730	msgbox Yes
+21	1067	77797	msgbox Yes
+22	7486	85283	msgbox OK
+23	14018	99301	capture t4-remake
+24	763	100064	wait-long FormHikiotoshi2 60
+25	7	100071	select-row grid 300
+26	12830	112902	capture t5
+27	314	113216	key F6
+28	1048	114264	msgbox Yes
+29	3773	118037	msgbox OK
+30	14390	132427	capture t6-single
+31	756	133183	wait-long FormHikiotoshi2 60
+32	308	133491	key F8
+33	1079	134570	wait-long FormHikiotoshi2_DlgEntry 60
+34	11303	145873	capture t7
+35	307	146180	key F2
+36	6114	152294	capture t8-add
+37	27	152321	type iKaihi 12000
+38	26	152347	press Tab
+39	6	152353	type iCost 100
+40	10	152363	press Tab
+41	2397	154760	capture t9
+42	306	155066	key F11
+43	1280	156346	wait-long FormHikiotoshi2 60
+44	4019	160365	capture t10-save

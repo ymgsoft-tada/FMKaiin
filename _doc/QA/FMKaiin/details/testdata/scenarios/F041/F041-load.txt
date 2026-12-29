@@ -1,0 +1,54 @@
+# F041-load F041～F047・F049 負荷用のデータで開く時間と、30 回の開け閉め（C4・C6）
+#   足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
+#db qa-load
+#timeout 900
+login 1 mihon
+wait FormMain2
+click navMaster
+show-sql SELECT COUNT(*) FROM t_kaihi
+show-sql SELECT COUNT(*) FROM t_iryokikan
+show-sql SELECT COUNT(*) FROM t_shinryoka
+open-time click:btnMasterBankCode FormMasterBankCode2
+open-time fkey:F3 FormMasterBankCode2_DlgEntry
+key F12
+wait FormMasterBankCode2
+key F12
+wait FormMain2
+open-time click:btnMasterShinryoka FormMasterShinryoka2
+open-time fkey:F3 FormMasterShinryoka2_DlgEntry
+key F12
+wait FormMasterShinryoka2
+key F12
+wait FormMain2
+open-time click:btnMasterIryoKikan FormMasterIryoKikan2
+show-value dvKikan.Count
+type iNameIryo 病院
+show-value dvKikan.Count
+type iNameIryo
+open-time fkey:F3 FormMasterIryoKikan2_DlgEntry
+key F11
+wait FormMasterIryoKikan2
+key F12
+wait FormMain2
+open-time click:btnMasterIkaiKaihi FormMasterKaihi2
+show-value dvKaihi.Count
+key F2
+wait FormMasterKaihi2_DlgEntry
+focus iBankCD
+open-time fkey:F9 FormSelectorBankCode2
+key F12
+wait FormMasterKaihi2_DlgEntry
+key F12
+wait FormMasterKaihi2
+key F12
+wait FormMain2
+# 開け閉めの繰り返し
+res
+repeat 30 click btnMasterBankCode | wait FormMasterBankCode2 | key F3 | wait FormMasterBankCode2_DlgEntry | key F12 | wait FormMasterBankCode2 | key F12 | wait FormMain2
+res
+repeat 30 click btnMasterIryoKikan | wait FormMasterIryoKikan2 | key F3 | wait FormMasterIryoKikan2_DlgEntry | key F12 | wait FormMasterIryoKikan2 | key F12 | wait FormMain2
+res
+repeat 30 click btnMasterShinryoka | wait FormMasterShinryoka2 | key F3 | wait FormMasterShinryoka2_DlgEntry | key F12 | wait FormMasterShinryoka2 | key F12 | wait FormMain2
+res
+repeat 30 click btnMasterIkaiKaihi | wait FormMasterKaihi2 | key F2 | wait FormMasterKaihi2_DlgEntry | focus iBankCD | vkey F9 | wait FormSelectorBankCode2 | key F12 | wait FormMasterKaihi2_DlgEntry | key F12 | wait FormMasterKaihi2 | key F12 | wait FormMain2
+res

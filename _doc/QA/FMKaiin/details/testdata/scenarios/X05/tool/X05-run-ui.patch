@@ -1,0 +1,51 @@
+--- a/Test/qa-run-ui.sh
++++ b/Test/qa-run-ui-x05.sh
+@@ -96,7 +96,7 @@
+ rm -f "$WORKROOT/_driver/UiDriver.exe"
+ "$CSC" -nologo -langversion:7.3 -nowarn:8012 -platform:x86 -target:exe "-out:$(cygpath -w "$WORKROOT/_driver/UiDriver.exe")" \
+   -r:System.dll -r:System.Core.dll -r:System.Data.dll -r:System.Drawing.dll -r:System.Windows.Forms.dll \
+-  "$(cygpath -w "$HERE/UiDriver/QaUiDriver.cs")" "$(cygpath -w "$HERE/UiDriver/QaCommands.cs")" 2>&1 | iconv -f CP932 -t UTF-8
++  "$(cygpath -w "$HERE/UiDriver/QaUiDriver.cs")" "$(cygpath -w "${QA_COMMANDS:-$HERE/UiDriver/QaCommands.cs}")" 2>&1 | iconv -f CP932 -t UTF-8
+ if [ ! -f "$WORKROOT/_driver/UiDriver.exe" ]; then
+   echo "UiDriver.cs のコンパイルに失敗しました。" >&2
+   exit 1
+@@ -117,6 +117,12 @@
+     continue
+   fi
+ 
++  RES=result; DLOG=driver.log
++  # X05: QA_REUSE=<作業フォルダーの名前> のときは、複製も DB の用意もせず、そのフォルダーのまま（止めた後の再起動を見るため）
++  if [ -n "$QA_REUSE" ]; then
++    WORK="$WORKROOT/$QA_REUSE"; RES="result-$id"; DLOG="driver-$id.log"
++    if [ ! -d "$WORK" ]; then echo "$id: QA_REUSE の作業フォルダーが無い: $WORK"; FAILED=1; continue; fi
++  else
+   WORK="$WORKROOT/$id"
+   rm -rf "$WORK"
+   mkdir -p "$WORK"
+@@ -175,11 +181,12 @@
+   if [ -d "$HERE/data" ]; then
+     cp -r "$HERE/data" "$WORK/data"
+   fi
++  fi
+ 
+   # 3. 実行
+   cp "$WORKROOT/_driver/UiDriver.exe" "$WORK/"
+   LIMIT="$(grep -m 1 '^#timeout ' "$SCENARIOS/$id.txt" | tr -d '\r' | awk '{print $2}')"
+-  (cd "$WORK" && "$WORKROOT/_driver/QaHidden.exe" "$(cygpath -w "$WORK/UiDriver.exe")" "$(cygpath -w "$SCENARIOS/$id.txt")" result "${LIMIT:-180}" > driver.log 2>&1)
++  (cd "$WORK" && "$WORKROOT/_driver/QaHidden.exe" "$(cygpath -w "$WORK/UiDriver.exe")" "$(cygpath -w "$SCENARIOS/$id.txt")" "$RES" "${LIMIT:-180}" > "$DLOG" 2>&1)
+   RESULT=$?
+ 
+   # 4. 出力ファイルの検査（Test/scenarios/<ID>.check.py があれば、画面の操作が通った後に実行する。引数は作業フォルダー）
+@@ -194,10 +201,10 @@
+   fi
+ 
+   if [ $RESULT -eq 0 ]; then
+-    echo "$id: 合格（$(grep -c '^ok ' "$WORK/driver.log") 行$([ -f "$WORK/check.log" ] && echo "、検査 $(grep -c '^ok ' "$WORK/check.log") 件")）"
++    echo "$id: 合格（$(grep -c '^ok ' "$WORK/$DLOG") 行$([ -f "$WORK/check.log" ] && echo "、検査 $(grep -c '^ok ' "$WORK/check.log") 件")）"
+   else
+     echo "$id: 失敗（終了コード $RESULT。$(cygpath -w "$WORK/result")）"
+-    grep -A 30 '^NG ' "$WORK/driver.log"
++    grep -A 30 '^NG ' "$WORK/$DLOG"
+     FAILED=1
+   fi
+ done

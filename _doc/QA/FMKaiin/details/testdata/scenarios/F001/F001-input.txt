@@ -1,0 +1,127 @@
+# F001-input ログイン画面の入力（空・誤り・桁・文字の種類・大文字小文字・繰り返しの誤り）
+# 期待値の根拠: FormLogin2.btnLogin_Click。担当者コードの欄は AppSControlRule の code（数字 6 桁）。パスワードの欄は規則なし
+#db qa-demo
+#timeout 400
+sql UPDATE t_tantosha SET TNT_Auth = TNT_Auth WHERE CD_Tanto = 1
+wait FormLogin2
+show-value iCode.MaxLength
+show-value iPwd.MaxLength
+show-value iPwd.PasswordChar
+show-value iPwd.ImeMode
+show-value iCode.ImeMode
+show-value ActiveControl.Name
+call iCode.Focus
+show-focus
+tab-order Tab 4
+call iCode.Focus
+type iPwd
+call iCode.Focus
+tab-order Enter 3
+show-tooltip
+wait FormLogin2
+call iCode.Focus
+
+# 空のまま
+type iCode
+type iPwd
+click btnLogin
+expect-tooltip 空欄にする事はできません。
+expect-value ActiveControl.Name iCode
+wait FormLogin2
+
+# 空白だけのコード
+type iCode \s\s
+show-text iCode
+type iPwd x
+click btnLogin
+show-tooltip
+show-value ActiveControl.Name
+wait FormLogin2
+
+# コードの文字の種類と桁
+type iCode abc
+show-text iCode
+type iCode １２
+show-text iCode
+type iCode 1234567
+show-text iCode
+paste iCode 12a345678
+show-text iCode
+paste iCode \s1\s
+show-text iCode
+type iCode -1
+show-text iCode
+type iCode 1.5
+show-text iCode
+
+# 担当者が無い
+type iCode 999999
+paste iPwd mihon\r\n
+click btnLogin
+expect-tooltip 該当する担当者が見つかりません。
+expect-value ActiveControl.Name iCode
+wait FormLogin2
+
+# パスワードが空
+type iCode 1
+type iPwd
+click btnLogin
+expect-tooltip 空欄にする事はできません。
+expect-value ActiveControl.Name iPwd
+wait FormLogin2
+
+# 大文字小文字・前後の空白・全角
+type iPwd MIHON
+click btnLogin
+expect-tooltip パスワードが異なります。
+expect-value ActiveControl.Name iPwd
+wait FormLogin2
+type iPwd Mihon
+click btnLogin
+expect-tooltip パスワードが異なります。
+wait FormLogin2
+type iPwd mihon\s
+click btnLogin
+expect-tooltip パスワードが異なります。
+wait FormLogin2
+type iPwd \smihon
+click btnLogin
+expect-tooltip パスワードが異なります。
+wait FormLogin2
+type iPwd ｍｉｈｏｎ
+show-text iPwd
+click btnLogin
+expect-tooltip パスワードが異なります。
+wait FormLogin2
+
+# 長すぎる値（保存先は 20 字）
+type iPwd {a*100}
+show-text iPwd
+click btnLogin
+expect-tooltip パスワードが異なります。
+wait FormLogin2
+paste iPwd {b*300}
+show-text iPwd
+click btnLogin
+expect-tooltip パスワードが異なります。
+wait FormLogin2
+paste iPwd x\r\nmihon
+show-text iPwd
+click btnLogin
+expect-tooltip パスワードが異なります。
+wait FormLogin2
+
+# 何度も誤る（20 回）。その後も正しい値で入れるか
+repeat 20 type iPwd wrong | click btnLogin | expect-tooltip パスワードが異なります。
+wait FormLogin2
+show-text iPwd
+show-text iCode
+
+# 正しいコードに前の 0 を付ける
+type iCode 0001
+show-text iCode
+paste iPwd mihon\r\n
+click btnLogin
+wait-long FormMain2 60
+expect-text lblLoginUser ログイン：見本　花子
+capture F001-admin-main

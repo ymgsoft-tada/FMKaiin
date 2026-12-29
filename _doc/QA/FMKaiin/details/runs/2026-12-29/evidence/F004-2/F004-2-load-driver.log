@@ -1,0 +1,42 @@
+ok 4 login 1 mihon
+ok 5 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 6 click btnKaiin
+ok 7 wait-long FormKaiin2 120  [タイトル: 会員データ]
+ok 8 show-sql SELECT TOP 1 ID_Kaiin FROM t_kaiin_ido GROUP BY ID_Kaiin ORDER BY COUNT(*) DESC, ID_Kaiin  [値: 31]
+ok 9 show-sql SELECT TOP 1 CD_Kaiin FROM t_kaiin WHERE ID_Kaiin IN (SELECT TOP 1 ID_Kaiin FROM t_kaiin_ido GROUP BY ID_Kaiin ORDER BY COUNT(*) DESC, ID_Kaiin)  [値: 10031]
+ok 10 select-row grid 0
+ok 11 open-time fkey:F3 FormKaiin2_DlgEntry  [431ms]
+ok 12 key F12
+ok 13 wait FormKaiin2  [タイトル: 会員データ]
+ok 14 open-time fkey:F3 FormKaiin2_DlgEntry  [404ms]
+ok 15 key F12
+ok 16 wait FormKaiin2  [タイトル: 会員データ]
+ok 17 open-time fkey:F5 FormKaiin2_DlgEntry  [430ms]
+ok 18 key F12
+ok 19 wait FormKaiin2  [タイトル: 会員データ]
+ok 20 res  [USER 149, GDI 125, ハンドル 699, Private 209512 KB, 最大 Working 261520 KB, 管理 117419 KB]
+ok 21 repeat 15 key F3 | wait-long FormKaiin2_DlgEntry 60 | key F6 | key F7 | key F12 | wait-long FormKaiin2 60  [15 回 41489ms]
+ok 22 res  [USER 146, GDI 125, ハンドル 675, Private 211428 KB, 最大 Working 269488 KB, 管理 117421 KB]
+ok 23 repeat 15 key F3 | wait-long FormKaiin2_DlgEntry 60 | key F6 | key F7 | key F12 | wait-long FormKaiin2 60  [15 回 41080ms]
+ok 24 res  [USER 145, GDI 123, ハンドル 673, Private 210472 KB, 最大 Working 269488 KB, 管理 117423 KB]
+ok 25 repeat 10 key F5 | wait-long FormKaiin2_DlgEntry 60 | key F12 | wait-long FormKaiin2 60  [10 回 21153ms]
+ok 26 res  [USER 146, GDI 125, ハンドル 672, Private 213300 KB, 最大 Working 269488 KB, 管理 117433 KB]
+ok 27 key F3
+ok 28 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 29 key F7
+ok 30 open-time click:btnIdoAdd FormKaiin2_DlgEntry_Idoinfo  [449ms]
+ok 31 key F12
+ok 32 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 33 res  [USER 351, GDI 258, ハンドル 672, Private 220260 KB, 最大 Working 269488 KB, 管理 118645 KB]
+ok 34 repeat 15 click btnIdoAdd | wait-long FormKaiin2_DlgEntry_Idoinfo 60 | key F12 | wait-long FormKaiin2_DlgEntry 60  [15 回 31855ms]
+ok 35 res  [USER 348, GDI 258, ハンドル 664, Private 219824 KB, 最大 Working 269488 KB, 管理 118646 KB]
+ok 36 repeat 15 click btnIdoAdd | wait-long FormKaiin2_DlgEntry_Idoinfo 60 | key F12 | wait-long FormKaiin2_DlgEntry 60  [15 回 31936ms]
+ok 37 res  [USER 348, GDI 258, ハンドル 664, Private 220340 KB, 最大 Working 269488 KB, 管理 118647 KB]
+ok 38 type iMemo 負荷  [→ 「負荷」（2 字）]
+ok 39 key F11
+ok 40 wait-long FormKaiin2 120  [タイトル: 会員データ]
+ok 41 set chkUnUsed checked:true
+ok 42 sleep 1500
+ok 43 show-value dvKaiin.Count  [値: 1800]
+ok 44 dump-table dvKaiin list-load.tsv  [行数: 1800]
+ALL PASSED

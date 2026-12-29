@@ -1,0 +1,184 @@
+# NG になる: QA-001
+# R015-R017-qa001 QA-001（年を打ち間違えて直すと、日が月末日になる）が、F028・F029・F030 と R015・R016・R017 でどう出るか
+#   前半: 帳票の画面で年を打ち間違えて直す。後半: 引落データの作成で打ち間違えて 2027/01 が二重に残った後に、3 つの帳票を出す
+#   期待値（正しい動き）: demo の 2026/10〜12 はどれも 271,466 円（3 か月で 814,398 円）。2027/01 は 276,466 円で、二重に数えない
+#   照らすのは R015-R017-qa001.check.py。いまの版では、そこで NG になる（QA-001）
+#db qa-demo
+#timeout 900
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+
+# ---- F030 複数月の開始で打ち間違え
+click btnRepHikiKozaShukei
+wait FormOutHikiotoshiKozaShukei2
+set rdoFukusu checked:true
+type iTaishoYM 3026/10
+press Tab
+type iTaishoYM 2026/10
+press Tab
+show-value iTaishoYM.Value
+type iTaishoYMTo 2026/12
+press Tab
+vkey F9
+wait-long FormReportPreview2 180
+show-value repInfo.MaxPage
+capture q-k-from-typo
+click btnSave
+filedialog out\q-k-from-typo.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiKozaShukei2
+# 単月に戻して出す（開始は月末日のまま）
+set rdoTangetsu checked:true
+vkey F9
+sleep 1500
+show-top
+chk msgbox OK
+wait FormOutHikiotoshiKozaShukei2
+key F12
+wait FormMain2
+
+# ---- F030 複数月の終了で打ち間違え
+click btnRepHikiKozaShukei
+wait FormOutHikiotoshiKozaShukei2
+set rdoFukusu checked:true
+type iTaishoYM 2026/10
+press Tab
+type iTaishoYMTo 3026/12
+press Tab
+type iTaishoYMTo 2026/12
+press Tab
+show-value iTaishoYMTo.Value
+vkey F9
+wait-long FormReportPreview2 180
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\q-k-to-typo.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiKozaShukei2
+key F12
+wait FormMain2
+
+# ---- F028 単月で打ち間違え
+click btnRepSeikyuMinyukin
+wait FormOutSeikyuMinyukin2
+type iTaishoYM 3026/12
+press Tab
+type iTaishoYM 2026/12
+press Tab
+show-value iTaishoYM.Value
+vkey F9
+sleep 1500
+show-top
+chk msgbox OK
+wait FormOutSeikyuMinyukin2
+key F12
+wait FormMain2
+
+# ---- F029 年の打ち間違え（年だけを使うので害は無いはず）
+click btnRepChosyuMeisaiYear
+wait FormOutChosyuMeisaiYear2
+type iTaishoYear 3026
+press Tab
+type iTaishoYear 2026
+press Tab
+show-value iTaishoYear.Value
+vkey F9
+wait-long FormReportPreview2 180
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\q-y-typo.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutChosyuMeisaiYear2
+key F12
+wait FormMain2
+
+# ---- 引落データの作成で 2027/01 を打ち間違えて作り、開き直して正しく作る（QA-001 の二重）
+click btnHikiotoshi
+wait FormHikiotoshi2
+type iDateYM 3027/01
+press Tab
+wait FormHikiotoshi2
+type iDateYM 2027/01
+press Tab
+wait FormHikiotoshi2
+key F5
+msgbox Yes
+msgbox OK
+wait FormHikiotoshi2
+key F12
+wait FormMain2
+click btnHikiotoshi
+wait FormHikiotoshi2
+set iDateYM 2027/01/01
+wait FormHikiotoshi2
+key F5
+msgbox Yes
+msgbox OK
+wait FormHikiotoshi2
+show-sql SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/31#
+show-sql SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/01#
+key F12
+wait FormMain2
+
+click btnRepSeikyuMinyukin
+wait FormOutSeikyuMinyukin2
+set iTaishoYM 2027/01/01
+key F9
+wait-long FormReportPreview2 180
+click btnSave
+filedialog out\q-s-0101-double.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutSeikyuMinyukin2
+key F12
+wait FormMain2
+
+click btnRepChosyuMeisaiYear
+wait FormOutChosyuMeisaiYear2
+set iTaishoYear 2027/01/01
+key F9
+wait-long FormReportPreview2 180
+show-value repInfo.MaxPage
+capture q-y-2027-double
+click btnSave
+filedialog out\q-y-2027-double.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutChosyuMeisaiYear2
+key F12
+wait FormMain2
+
+click btnRepHikiKozaShukei
+wait FormOutHikiotoshiKozaShukei2
+set rdoTangetsu checked:true
+set iTaishoYM 2027/01/01
+key F9
+wait-long FormReportPreview2 180
+click btnSave
+filedialog out\q-k-0101-double.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiKozaShukei2
+set rdoFukusu checked:true
+set iTaishoYM 2027/01/01
+set iTaishoYMTo 2027/02/01
+key F9
+wait-long FormReportPreview2 180
+click btnSave
+filedialog out\q-k-0102-double.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiKozaShukei2
+set iTaishoYM 2026/12/01
+set iTaishoYMTo 2027/01/01
+key F9
+wait-long FormReportPreview2 180
+click btnSave
+filedialog out\q-k-1201-double.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiKozaShukei2

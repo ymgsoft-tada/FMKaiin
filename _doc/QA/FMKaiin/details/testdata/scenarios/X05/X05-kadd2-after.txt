@@ -1,0 +1,17 @@
+# X05-kadd2 の後の作業フォルダーで、もう一度起動して、追加した会員を開く（QA_REUSE で使う）
+#timeout 600
+login 1 mihon
+wait-long FormMain2 300
+click navKaiin
+click btnKaiin
+wait-long FormKaiin2 120
+show-value dvKaiin.Count
+show-sql SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = 20
+select-row grid 14
+key F3
+wait FormKaiin2_DlgEntry
+show-text iCode
+show-table dvKaiinKaihiIshikai
+capture reopen
+close
+wait FormKaiin2

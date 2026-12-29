@@ -1,0 +1,24 @@
+G12-lock: 失敗（終了コード 1。D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\G12\G12-lock\result）
+NG 24 capture lockoff : ScenarioException: 操作の対象の画面がありません（先に wait で画面を指定してください）。
+NG 0 (err.log) : 実行中に、エラー ログへの書き込みがありました。
+▼ [Error Log System] is starting... time = 2026/12/29 11:30:58
+▼---------- [2026/12/29 11:31:15][ : 0] Update
+の書き出しに失敗。
+
+▼---------- [2026/12/29 11:31:15][ : 0] Update
+■■■ Exception
+   Source     = Microsoft JET Database Engine
+   Type       = System.Data.OleDb.OleDbException
+   Message    = Could not update; currently locked.
+   StackTrace = 
+   場所 System.Data.Common.DbDataAdapter.UpdatedRowStatusErrors(RowUpdatedEventArgs rowUpdatedEvent, BatchCommandInfo[] batchCommands, Int32 commandCount)
+   場所 System.Data.Common.DbDataAdapter.UpdatedRowStatus(RowUpdatedEventArgs rowUpdatedEvent, BatchCommandInfo[] batchCommands, Int32 commandCount)
+   場所 System.Data.Common.DbDataAdapter.Update(DataRow[] dataRows, DataTableMapping tableMapping)
+   場所 System.Data.Common.DbDataAdapter.UpdateFromDataTable(DataTable dataTable, DataTableMapping tableMapping)
+   場所 System.Data.Common.DbDataAdapter.Update(DataTable dataTable)
+   場所 ComponentDB.DBAdapter.Update(DataTable dtbl)
+■■■ Exception
+
+
+FAILED 2
+失敗があります

@@ -1,0 +1,115 @@
+# 境界用。グループごとの件数、上書き、鍵。鍵のときの err.log への書き込みは想定どおり
+#   足した命令は R036/R036-commands.cs。使い方はそのファイルの先頭
+#db qa-boundary
+#timeout 1500
+login 1 mihon
+wait-long FormMain2 90
+dump-sql out\kaihi.tsv SELECT * FROM t_kaihi
+dump-sql out\kaiin.tsv SELECT CD_Kaiin, ID_Kaiin, Kaiin_Name, Kaiin_TypeZaiseki, ID_Iryokikan, Kaiin_Fax, Kaiin_FaxSofusaki FROM t_kaiin
+dump-sql out\hiki.tsv SELECT * FROM t_hikiotoshi
+dump-sql out\ifax.tsv SELECT * FROM t_ifax
+dump-sql out\kk.tsv SELECT * FROM t_kaiin_kaihi
+dump-sql out\irk.tsv SELECT ID_Iryokikan, IRK_Name, IRK_Fax1 FROM t_iryokikan
+click navHikiotoshi
+click btnCreateIfaxFile
+wait FormCreateIfaxFile2
+capture f023
+show-focus
+tab-order Tab 3
+show-text iIfax
+show-value iIfax.SelectedValue
+tick
+key F11
+filedialog out\all.txt
+wait-long FormLogView2 120
+tick
+dump-table Table out\all.log.tsv
+chk show-table Table
+click btnClose
+wait FormCreateIfaxFile2
+chk set iIfax index:0
+show-text iIfax
+tick
+key F11
+filedialog out\g0.txt
+wait-long FormLogView2 120
+tick
+dump-table Table out\g0.log.tsv
+chk show-table Table
+click btnClose
+wait FormCreateIfaxFile2
+chk set iIfax index:5
+show-text iIfax
+tick
+key F11
+filedialog out\g5.txt
+wait-long FormLogView2 120
+tick
+dump-table Table out\g5.log.tsv
+chk show-table Table
+click btnClose
+wait FormCreateIfaxFile2
+chk set iIfax index:41
+show-text iIfax
+tick
+key F11
+filedialog out\g41.txt
+wait-long FormLogView2 120
+tick
+dump-table Table out\g41.log.tsv
+chk show-table Table
+click btnClose
+wait FormCreateIfaxFile2
+type iIfax xyz
+show-text iIfax
+vkey F11
+dialog-show
+filedialog out\typo.txt
+wait FormLogView2
+chk show-table Table
+click btnClose
+wait FormCreateIfaxFile2
+show-text iIfax
+type iIfax 内科
+show-text iIfax
+vkey F11
+filedialog out\naika.txt
+wait FormLogView2
+chk show-table Table
+click btnClose
+wait FormCreateIfaxFile2
+show-text iIfax
+type iIfax 45
+press Tab
+show-text iIfax
+type iIfax 内科医会
+press Tab
+show-text iIfax
+type iIfax
+press Tab
+show-text iIfax
+key F11
+dialog-show
+filedialog cancel
+wait FormCreateIfaxFile2
+key F11
+filedialog-ow out\typo.txt No
+wait FormCreateIfaxFile2
+key F11
+filedialog-ow out\typo.txt Yes
+wait FormLogView2
+click btnClose
+wait FormCreateIfaxFile2
+lock out\typo.txt
+key F11
+filedialog-ow out\typo.txt Yes
+wait FormLogView2
+chk show-table Table
+click btnClose
+wait FormCreateIfaxFile2
+unlock
+key F12
+wait FormMain2
+res
+repeat 25 click btnCreateIfaxFile | wait FormCreateIfaxFile2 | key F12 | wait FormMain2
+res

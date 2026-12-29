@@ -1,0 +1,21 @@
+ok 4 login 1 mihon
+ok 5 wait FormMain2  [タイトル: 会員管理システム]
+ok 6 click navHikiotoshi
+ok 7 click btnRepSeikyuMinyukin
+ok 8 wait FormOutSeikyuMinyukin2  [タイトル: 未入金者用請求書]
+ok 9 set iTaishoYM 2026/12
+ok 12 key F9
+ok 13 wait-long FormReportPreview2 180  [タイトル: 印刷プレビュー]
+ok 14 click btnSave
+ok 15 filedialog cancel  [ダイアログ: 名前を付けて保存]
+ok 16 show-top  [FormReportPreview2 印刷プレビュー]
+ok 17 expect-file out\d5.pdf missing
+ok 20 click btnSave
+ok 21 filedialog out\d5.pdf  [ダイアログ: 名前を付けて保存]
+ok 22 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 23 click btnSave
+ok 24 chk filedialog out\d5.pdf  [DIFF ダイアログ「名前を付けて保存」が閉じませんでした（上書きの確認などが出ている可能性があります）。]
+ok 25 show-top  [FormReportPreview2 印刷プレビュー]
+ok 26 close
+NG 27 wait FormOutSeikyuMinyukin2 : ScenarioException: 画面が開きませんでした: FormOutSeikyuMinyukin2（いちばん手前の画面: FormReportPreview2）
+FAILED 1

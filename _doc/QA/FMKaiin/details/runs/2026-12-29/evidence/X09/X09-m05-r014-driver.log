@@ -1,0 +1,88 @@
+ok 5 login 1 mihon
+ok 6 wait FormMain2  [タイトル: 会員管理システム]
+ok 7 click navHikiotoshi
+ok 8 click btnRepHikiotoshiKakunin
+ok 9 wait FormOutHikiotoshiKakunin2  [タイトル: 引落金額確認表]
+ok 10 set rdoTangetsu checked:true
+ok 11 set iTaishoYM 2026/12/01
+ok 12 set iKaiinFrom index:-1
+ok 13 set iKaiinTo index:-1
+ok 14 set iShiharaiFrom index:-1
+ok 15 set iShiharaiTo index:-1
+ok 16 key F9
+ok 17 wait-long FormReportPreview2 120  [タイトル: 印刷プレビュー]
+ok 18 show-value repInfo.MaxPage  [値: 1]
+ok 19 show-value repInfo.OffsetXMm  [値: -4.953]
+ok 20 show-value repInfo.OffsetYMm  [値: -4.953]
+ok 22 click btnSave
+ok 23 filedialog-show  [題「名前を付けて保存」 名前「引落金額確認表_20261229.pdf」 [ComboBox 引落金額確認表_20261229.pdf][Edit 引落金額確認表_20261229.pdf][NamespaceTreeControl Namespace Tree Control][SysTreeView32 ナビゲーション ウィンドウ][SHELLDLL_DefView ShellView][ComboBox Adobe PDF (*.pdf)][Button 保存(&S)][Button キャンセル][ToolbarWindow32 ナビゲーション ボタン][ToolbarWindow32 アップ バンド][ToolbarWindow32 アドレス: ドキュメント][ToolbarWindow32 アドレス バンド]]
+ok 24 filedialog out\r014.pdf  [ダイアログ: 名前を付けて保存]
+ok 25 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 26 file-info out\r014.pdf  [208978 バイト、SHA-256 93b54cad7a31]
+ok 27 copy out\r014.pdf out\ref-1212.pdf
+ok 29 click btnPrint
+ok 30 printdialog-show  [題「印刷」 プリンター 2 件 [*Microsoft Print to PDF][OneNote (Desktop)]]
+ok 31 printdialog-select Microsoft Print to PDF  [プリンター 2 件 [*Microsoft Print to PDF][OneNote (Desktop)]]
+ok 32 printdialog cancel  [取り消した]
+ok 33 wait FormReportPreview2  [タイトル: 印刷プレビュー]
+ok 34 msgbox-none
+ok 35 print-pdf repInfo out\print-1212.pdf  [ページ数: 1、Run の戻り値: True、PDF 307293 バイト]
+ok 36 msgbox-none
+ok 38 click btnSave
+ok 39 filedialog-over out\r014.pdf No  [確認: 名前を付けて保存の確認: [Button はい(&Y)][Button いいえ(&N)] → 保存の画面は残った（取り消した）]
+ok 40 wait FormReportPreview2  [タイトル: 印刷プレビュー]
+ok 41 msgbox-none
+ok 42 file-info out\r014.pdf  [208978 バイト、SHA-256 93b54cad7a31]
+ok 43 copy out\r014.pdf out\after-no.pdf
+ok 44 close
+ok 45 wait FormOutHikiotoshiKakunin2  [タイトル: 引落金額確認表]
+ok 47 set iTaishoYM 2026/10/01
+ok 48 key F9
+ok 49 wait-long FormReportPreview2 120  [タイトル: 印刷プレビュー]
+ok 50 show-value repInfo.MaxPage  [値: 1]
+ok 51 click btnSave
+ok 52 filedialog out\ref-1010.pdf  [ダイアログ: 名前を付けて保存]
+ok 53 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 54 click btnSave
+ok 55 filedialog-over out\r014.pdf Yes  [確認: 名前を付けて保存の確認: [Button はい(&Y)][Button いいえ(&N)]]
+ok 56 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 57 msgbox-none
+ok 58 file-info out\r014.pdf  [208972 バイト、SHA-256 7465a2732cb7]
+ok 59 copy out\r014.pdf out\after-yes.pdf
+ok 61 lock-read out\r014.pdf  [つかんだ（Read、ほかに許すのは Read）: D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\X09\b\X09-m05-r014\out\r014.pdf]
+ok 62 click btnSave
+ok 63 filedialog-over out\r014.pdf Yes  [確認: 名前を付けて保存の確認: [Button はい(&Y)][Button いいえ(&N)]]
+ok 64 msgbox OK PDF を保存できませんでした  [メッセージ: [印刷プレビュー] PDF を保存できませんでした。保存先のファイルを開いていないか、保存先に書き込めるかを確かめてください。 / D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\X09\b\X09-m05-r014\out\r014.pdf]
+ok 65 wait FormReportPreview2  [タイトル: 印刷プレビュー]
+ok 66 file-info out\r014.pdf  [208972 バイト、SHA-256 7465a2732cb7]
+ok 67 unlock  [放した: D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\X09\b\X09-m05-r014\out\r014.pdf]
+ok 68 copy out\r014.pdf out\after-lockread.pdf
+ok 70 lock out\r014.pdf  [つかんだ（ReadWrite、ほかに許すのは None）: D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\X09\b\X09-m05-r014\out\r014.pdf]
+ok 71 click btnSave
+ok 72 filedialog-over out\r014.pdf Yes  [確認: 名前を付けて保存の確認: [Button はい(&Y)][Button いいえ(&N)]]
+ok 73 msgbox OK PDF を保存できませんでした  [メッセージ: [印刷プレビュー] PDF を保存できませんでした。保存先のファイルを開いていないか、保存先に書き込めるかを確かめてください。 / D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\X09\b\X09-m05-r014\out\r014.pdf]
+ok 74 wait FormReportPreview2  [タイトル: 印刷プレビュー]
+ok 75 unlock  [放した: D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\X09\b\X09-m05-r014\out\r014.pdf]
+ok 76 copy out\r014.pdf out\after-lock.pdf
+ok 78 close
+ok 79 wait FormOutHikiotoshiKakunin2  [タイトル: 引落金額確認表]
+ok 80 set iTaishoYM 2026/12/01
+ok 81 key F9
+ok 82 wait-long FormReportPreview2 120  [タイトル: 印刷プレビュー]
+ok 83 click btnSave
+ok 84 filedialog-over out\r014.pdf Yes  [確認: 名前を付けて保存の確認: [Button はい(&Y)][Button いいえ(&N)]]
+ok 85 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 86 msgbox-none
+ok 87 file-info out\r014.pdf  [208978 バイト、SHA-256 e626c676ec37]
+ok 88 copy out\r014.pdf out\after-unlock.pdf
+ok 90 close
+ok 91 wait FormOutHikiotoshiKakunin2  [タイトル: 引落金額確認表]
+ok 92 set iTaishoYM 2026/10/01
+ok 93 key F9
+ok 94 wait-long FormReportPreview2 120  [タイトル: 印刷プレビュー]
+ok 95 print-pdf repInfo out\print-1010.pdf  [ページ数: 1、Run の戻り値: True、PDF 306899 バイト]
+ok 96 close
+ok 97 wait FormOutHikiotoshiKakunin2  [タイトル: 引落金額確認表]
+ok 98 key F12
+ok 99 wait FormMain2  [タイトル: 会員管理システム]
+ALL PASSED

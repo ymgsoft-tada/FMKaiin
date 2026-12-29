@@ -1,0 +1,33 @@
+# NG になる: QA-136（ラベルの住所上段に「二行目」が出ない。CSV は正しい）
+# R035 宛名ラベルの CSV に、改行・タブ・前後の空白・カンマと引用符の入った値を入れて出す（boundary）。R018 の PDF も出す
+#   施設の無い施設宛て会員 004002（ID_Kaiin 43。宛先は自宅の住所になる）の住所上段に CR LF を、下段にタブを入れる。000102（ID_Kaiin 3）の氏名の前後に空白を入れる。正しくは、CSV の 1 件は 1 行のまま（改行は取り除く）、
+#   カンマか " を含む値だけ "…" で囲み、" は "" にする（AppAtenaLabelCsvFile の注記）。照らすのは手で（G11 の報告 R035 を見る）
+#db qa-boundary
+#timeout 600
+sql UPDATE t_kaiin SET Kaiin_Addr1 = '藤沢市改行' & Chr(13) & Chr(10) & '二行目', Kaiin_Addr2 = 'タブ' & Chr(9) & '入り' WHERE ID_Kaiin = 43
+sql UPDATE t_kaiin SET Kaiin_Name = '  前後に空白  ' WHERE ID_Kaiin = 3
+wait-long FormLogin2 300
+dump-sql out\k3.tsv SELECT ID_Kaiin, CD_Kaiin, Kaiin_Name, Kaiin_BunshoSofusaki, Kaiin_Addr1, Kaiin_Addr2 FROM t_kaiin WHERE ID_Kaiin IN (3, 43)
+login 1 mihon
+wait-long FormMain2 300
+click navHikiotoshi
+click btnRepAtenaLabel
+wait-long FormOutAtenaLabel2 300
+set rdoKaiin checked:true
+set cmbPaper index:0
+show-value lblCount.Text
+key F7
+filedialog out\nl.csv
+wait-long FormLogView2 300
+dump-table Table out\nl.csv.log.tsv
+click btnClose
+wait FormOutAtenaLabel2
+key F9
+wait-long FormReportPreview2 900
+click btnSave
+filedialog out\nl.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutAtenaLabel2
+key F12
+wait FormMain2

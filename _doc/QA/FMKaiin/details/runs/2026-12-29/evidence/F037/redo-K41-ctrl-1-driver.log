@@ -1,0 +1,60 @@
+ok 5 login 1 mihon
+ok 6 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 7 click navMaster
+ok 8 click btnMasterBasic
+ok 9 wait FormMasterBasic2  [タイトル: 基本情報]
+ok 10 key F5
+ok 11 wait FormMasterBasic2_Bank  [タイトル: 銀行情報]
+ok 12 select-row grid 1
+ok 13 key F3
+ok 14 wait FormMasterBasic2_Bank_DlgEntry  [タイトル: 銀行情報：訂正]
+ok 15 expect-text iKozaNo 9100001
+ok 16 type iKozaNo 123456  [→ 「123456」（6 字）]
+ok 17 vkey Ctrl+Shift+D6  [フォーカス: iKozaNo]
+ok 18 show-text iKozaNo  [「123456\x1E」（7 字）]
+ok 19 vkey Tab  [フォーカス: iCodeCompany]
+ok 20 type iCodeCompany 123456789  [→ 「123456789」（9 字）]
+ok 21 vkey Ctrl+Shift+D6  [フォーカス: iCodeCompany]
+ok 22 show-text iCodeCompany  [「123456789\x1E」（10 字）]
+ok 23 vkey Tab  [フォーカス: iBankCode]
+ok 24 key F11
+ok 25 wait FormMasterBasic2_Bank  [タイトル: 銀行情報]
+ok 26 show-sql SELECT LEN(BNK_KozaNo) FROM t_bank WHERE ID_Bank = 1  [値: 7]
+ok 27 show-sql SELECT LEN(BNK_CodeCompany) FROM t_bank WHERE ID_Bank = 1  [値: 10]
+ok 28 dump-sql out\k41-bank.tsv SELECT ID_Bank, BNK_KozaNo, BNK_CodeCompany FROM t_bank
+ok 29 key F12
+ok 30 wait FormMasterBasic2  [タイトル: 基本情報]
+ok 31 key F12
+ok 32 wait FormMain2  [タイトル: 会員管理システム]
+ok 33 click navHikiotoshi
+ok 34 click btnCreateBankFile
+ok 35 wait FormCreateBankFile2  [タイトル: FBデータ作成]
+ok 36 show-value iBank.SelectedValue  [値: 1]
+ok 37 type iDateYM 2026/12  [→ 「2026/12」（7 字）]
+ok 38 press Tab
+ok 39 type iDate 2026/12/25  [→ 「2026/12/25」（10 字）]
+ok 40 press Tab
+ok 41 key F11
+ok 42 filedialog out\k41-fb.TXT  [ダイアログ: 保存先を指定してください。]
+ok 43 wait-long FormLogView2 120  [タイトル: 実行結果]
+ok 44 dump-table Table out\k41-fblog.tsv  [行数: 10]
+ok 45 click btnClose
+ok 46 wait FormCreateBankFile2  [タイトル: FBデータ作成]
+ok 47 key F12
+ok 48 wait FormMain2  [タイトル: 会員管理システム]
+ok 49 click navHikiotoshi
+ok 50 click btnRepSeikyuMinyukin
+ok 51 wait FormOutSeikyuMinyukin2  [タイトル: 未入金者用請求書]
+ok 52 set iTaishoYM 2026/12/01
+ok 53 set iKaiinFrom index:0
+ok 54 set iKaiinTo index:0
+ok 55 key F9
+ok 56 wait-long FormReportPreview2 180  [タイトル: 印刷プレビュー]
+ok 57 click btnSave
+ok 58 filedialog out\k41-r015.pdf  [ダイアログ: 名前を付けて保存]
+ok 59 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 60 close
+ok 61 wait FormOutSeikyuMinyukin2  [タイトル: 未入金者用請求書]
+ok 62 key F12
+ok 63 wait FormMain2  [タイトル: 会員管理システム]
+ALL PASSED

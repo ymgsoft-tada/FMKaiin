@@ -1,0 +1,284 @@
+ok 3 login 1 mihon
+ok 4 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 5 click navHikiotoshi
+ok 6 click btnHikiotoshi
+ok 7 wait-long FormHikiotoshi2 60  [タイトル: 引落データ作成]
+ok 8 show-focus  [フォーカス: iDateYM]
+ok 9 tab-order Tab 6  [iDateYM → grid → iDateYM → grid → iDateYM → grid → iDateYM]
+ok 10 tab-order Shift+Tab 6  [iDateYM → grid → iDateYM → grid → iDateYM → grid → iDateYM]
+ok 11 set iDateYM 2026/12/01
+ok 12 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+    ID_Kaiin	Hiki_DateYM	F_Hiki_CostTotal	CD_Kaiin	Kaiin_Name
+    1	2026/12/01	29150	10001	見本　太郎
+    2	2026/12/01	25650	10002	見本　花子
+    3	2026/12/01	27950	10003	藤沢　一郎
+    4	2026/12/01	26650	10004	湘南　美咲
+    5	2026/12/01	26650	10005	江島　健
+    6	2026/12/01	27550	10006	片瀬　陽子
+    7	2026/12/01	26650	10007	鵠沼　誠
+    10	2026/12/01	26650	10010	善行　清
+    11	2026/12/01	0	10011	長後　若葉
+    12	2026/12/01	10600	10012	六会　隠居
+    13	2026/12/01	15933	10013	石川　移
+    15	2026/12/01	10700	10015	市民　一子
+    16	2026/12/01	6050	10016	市民　二郎
+    19	2026/12/01	11283	10019	大庭　他
+    （14 行）
+ok 13 show-table dvGrid
+ok 14 capture F020-list
+ok 15 window-state Maximized
+ok 16 capture F020-max
+ok 17 window-state Normal
+ok 18 select-row grid 0
+ok 19 key F8
+ok 20 wait FormHikiotoshi2_DlgEntry  [タイトル: 引落データ作成：引落データ編集]
+ok 21 show-focus  [フォーカス: grid]
+    ID_Auto	ID_Hikiotoshi	ID_Kaiin	ID_Kaihi	Hiki_DateYM	Hiki_Cost	Hiki_Memo	Hiki_Shiharai	LastUpdate	LastUpdateUser
+    1675	1674	1	1	2026/12/01	10500		1	2026/12/10 10:00:00	2
+    1676	1675	1	18	2026/12/01	8650		1	2026/12/10 10:00:00	2
+    1677	1676	1	41	2026/12/01	4500		1	2026/12/10 10:00:00	2
+    1678	1677	1	1025	2026/12/01	2000		1	2026/12/10 10:00:00	2
+    1679	1678	1	1022	2026/12/01	1000		1	2026/12/10 10:00:00	2
+    1680	1679	1	1023	2026/12/01	500		2	2026/12/10 10:00:00	2
+    1681	1680	1	1043	2026/12/01	2000		1	2026/12/10 10:00:00	2
+    （7 行）
+ok 22 show-table dvHiki
+ok 23 capture F021-open
+ok 24 tab-order Tab 6  [grid → grid → grid → grid → grid → grid → grid]
+ok 25 key F12
+ok 26 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 27 select-row grid 0
+ok 28 key F8
+ok 29 wait FormHikiotoshi2_DlgEntry  [タイトル: 引落データ作成：引落データ編集]
+ok 30 select-row grid 0
+ok 31 call sgrid.SelectInput
+ok 32 show-focus  [フォーカス: iKaihi]
+ok 33 tab-order Enter 9  [iKaihi → iCost → iShiharai → iMemo → iKaihi → iCost → iShiharai → iMemo → iKaihi → iCost]
+ok 34 tab-order Tab 9  [iCost → iShiharai → iMemo → iKaihi → iCost → iShiharai → iMemo → iKaihi → iCost → iShiharai]
+ok 35 select-row grid 0
+ok 36 call sgrid.SelectInput
+ok 37 type iCost 1234567  [→ 「1234567」（7 字）]
+ok 38 show-text iCost  [「1234567」（7 字）]
+ok 39 press Tab
+ok 40 show-value iCost.Value  [値: 1234567]
+ok 41 show-value iTotalCost.Value  [値: 1253217]
+ok 42 type iCost 12345678  [→ 「1234567」（7 字）]
+ok 43 show-text iCost  [「1234567」（7 字）]
+ok 44 press Tab
+ok 45 show-value iCost.Value  [値: 1234567]
+ok 46 show-value iTotalCost.Value  [値: 1253217]
+ok 47 type iCost -1234567  [→ 「-1234567」（8 字）]
+ok 48 show-text iCost  [「-1234567」（8 字）]
+ok 49 press Tab
+ok 50 show-value iCost.Value  [値: -1234567]
+ok 51 show-value iTotalCost.Value  [値: -1215917]
+ok 52 type iCost -12345678  [→ 「-1234567」（8 字）]
+ok 53 show-text iCost  [「-1234567」（8 字）]
+ok 54 press Tab
+ok 55 show-value iCost.Value  [値: -1234567]
+ok 56 show-value iTotalCost.Value  [値: -1215917]
+ok 57 type iCost ０１２３  [→ 「123」（3 字）]
+ok 58 show-text iCost  [「123」（3 字）]
+ok 59 press Tab
+ok 60 show-value iCost.Value  [値: 123]
+ok 61 show-value iTotalCost.Value  [値: 18773]
+ok 62 type iCost abc  [→ 「123」（3 字）]
+ok 63 show-text iCost  [「123」（3 字）]
+ok 64 press Tab
+ok 65 show-value iCost.Value  [値: 123]
+ok 66 show-value iTotalCost.Value  [値: 18773]
+ok 67 type iCost 1.5  [→ 「10005」（5 字）]
+ok 68 show-text iCost  [「10005」（5 字）]
+ok 69 press Tab
+ok 70 show-value iCost.Value  [値: 10005]
+ok 71 show-value iTotalCost.Value  [値: 28655]
+ok 72 type iCost 1\s2  [→ 「12」（2 字）]
+ok 73 show-text iCost  [「12」（2 字）]
+ok 74 press Tab
+ok 75 show-value iCost.Value  [値: 12]
+ok 76 show-value iTotalCost.Value  [値: 18662]
+ok 77 type iCost -  [→ 「-」（1 字）]
+ok 78 show-text iCost  [「-」（1 字）]
+ok 79 press Tab
+ok 80 show-value iCost.Value  [値: ]
+ok 81 show-value iTotalCost.Value  [値: 18650]
+ok 82 type iCost  [→ 「」（0 字）]
+ok 83 show-text iCost  [「」（0 字）]
+ok 84 press Tab
+ok 85 show-value iCost.Value  [値: ]
+ok 86 show-value iTotalCost.Value  [値: 18650]
+ok 87 type iCost 0  [→ 「0」（1 字）]
+ok 88 show-text iCost  [「0」（1 字）]
+ok 89 press Tab
+ok 90 show-value iCost.Value  [値: 0]
+ok 91 show-value iTotalCost.Value  [値: 18650]
+ok 92 type iCost -0  [→ 「-0」（2 字）]
+ok 93 show-text iCost  [「-0」（2 字）]
+ok 94 press Tab
+ok 95 show-value iCost.Value  [値: 0]
+ok 96 show-value iTotalCost.Value  [値: 18650]
+ok 97 type iCost 1,234  [→ 「1234」（4 字）]
+ok 98 show-text iCost  [「1234」（4 字）]
+ok 99 press Tab
+ok 100 show-value iCost.Value  [値: 1234]
+ok 101 show-value iTotalCost.Value  [値: 19884]
+ok 102 type iCost +5  [→ 「5」（1 字）]
+ok 103 show-text iCost  [「5」（1 字）]
+ok 104 press Tab
+ok 105 show-value iCost.Value  [値: 5]
+ok 106 show-value iTotalCost.Value  [値: 18655]
+ok 107 paste iCost ¥1,234  [→ 「1234」（4 字）]
+ok 108 show-text iCost  [「1234」（4 字）]
+ok 109 press Tab
+ok 110 show-value iCost.Value  [値: 1234]
+ok 111 paste iCost 123456789  [→ 「1234」（4 字）]
+ok 112 show-text iCost  [「1234」（4 字）]
+ok 113 press Tab
+ok 114 show-value iCost.Value  [値: 1234]
+ok 115 paste iCost abc  [→ 「1234」（4 字）]
+ok 116 show-text iCost  [「1234」（4 字）]
+ok 117 press Tab
+ok 118 show-value iCost.Value  [値: 1234]
+ok 119 paste iCost -500  [→ 「-500」（4 字）]
+ok 120 show-text iCost  [「-500」（4 字）]
+ok 121 press Tab
+ok 122 show-value iCost.Value  [値: -500]
+ok 123 paste iCost １２３４  [→ 「1234」（4 字）]
+ok 124 show-text iCost  [「1234」（4 字）]
+ok 125 press Tab
+ok 126 show-value iCost.Value  [値: 1234]
+ok 127 paste iCost 1\n2  [→ 「1」（1 字）]
+ok 128 show-text iCost  [「1」（1 字）]
+ok 129 press Tab
+ok 130 show-value iCost.Value  [値: 1]
+ok 131 paste iCost 1e3  [→ 「13」（2 字）]
+ok 132 show-text iCost  [「13」（2 字）]
+ok 133 press Tab
+ok 134 show-value iCost.Value  [値: 13]
+ok 135 paste iCost (500)  [→ 「500」（3 字）]
+ok 136 show-text iCost  [「500」（3 字）]
+ok 137 press Tab
+ok 138 show-value iCost.Value  [値: 500]
+ok 139 paste iCost \s77\s  [→ 「77」（2 字）]
+ok 140 show-text iCost  [「77」（2 字）]
+ok 141 press Tab
+ok 142 show-value iCost.Value  [値: 77]
+ok 143 set iCost 10500
+ok 144 type iMemo {あ*20}  [→ 「ああああああああああああああああああああ」（20 字）]
+ok 145 show-text iMemo  [「ああああああああああああああああああああ」（20 字）]
+ok 146 press Tab
+ok 147 type iMemo {あ*21}  [→ 「ああああああああああああああああああああ」（20 字）]
+ok 148 show-text iMemo  [「ああああああああああああああああああああ」（20 字）]
+ok 149 press Tab
+ok 150 type iMemo {a*21}  [→ 「aaaaaaaaaaaaaaaaaaaa」（20 字）]
+ok 151 show-text iMemo  [「aaaaaaaaaaaaaaaaaaaa」（20 字）]
+ok 152 press Tab
+ok 153 type iMemo a\tb  [→ 「ab」（2 字）]
+ok 154 show-text iMemo  [「ab」（2 字）]
+ok 155 press Tab
+ok 156 type iMemo a\r\nb  [→ 「ab」（2 字）]
+ok 157 show-text iMemo  [「ab」（2 字）]
+ok 158 press Tab
+ok 159 type iMemo \s\s  [→ 「  」（2 字）]
+ok 160 show-text iMemo  [「  」（2 字）]
+ok 161 press Tab
+ok 162 type iMemo O'B"r,;%  [→ 「O'B"r,;%」（8 字）]
+ok 163 show-text iMemo  [「O'B"r,;%」（8 字）]
+ok 164 press Tab
+ok 165 type iMemo 😀{あ*19}  [→ 「😀あああああああああああああああああああ」（21 字）]
+ok 166 show-text iMemo  [「😀あああああああああああああああああああ」（21 字）]
+ok 167 press Tab
+ok 168 type iMemo 𠮷髙㈱①  [→ 「𠮷髙㈱①」（5 字）]
+ok 169 show-text iMemo  [「𠮷髙㈱①」（5 字）]
+ok 170 press Tab
+ok 171 paste iMemo {あ*20}  [→ 「ああああああああああああああああああああ」（20 字）]
+ok 172 show-text iMemo  [「ああああああああああああああああああああ」（20 字）]
+ok 173 press Tab
+ok 174 paste iMemo {あ*21}  [→ 「ああああああああああああああああああああ」（20 字）]
+ok 175 show-text iMemo  [「ああああああああああああああああああああ」（20 字）]
+ok 176 press Tab
+ok 177 paste iMemo {a*21}  [→ 「aaaaaaaaaaaaaaaaaaaa」（20 字）]
+ok 178 show-text iMemo  [「aaaaaaaaaaaaaaaaaaaa」（20 字）]
+ok 179 press Tab
+ok 180 paste iMemo a\tb  [→ 「ab」（2 字）]
+ok 181 show-text iMemo  [「ab」（2 字）]
+ok 182 press Tab
+ok 183 paste iMemo a\r\nb  [→ 「ab」（2 字）]
+ok 184 show-text iMemo  [「ab」（2 字）]
+ok 185 press Tab
+ok 186 paste iMemo \s\s  [→ 「  」（2 字）]
+ok 187 show-text iMemo  [「  」（2 字）]
+ok 188 press Tab
+ok 189 paste iMemo O'B"r,;%  [→ 「O'B"r,;%」（8 字）]
+ok 190 show-text iMemo  [「O'B"r,;%」（8 字）]
+ok 191 press Tab
+ok 192 paste iMemo 😀{あ*19}  [→ 「😀あああああああああああああああああああ」（21 字）]
+ok 193 show-text iMemo  [「😀あああああああああああああああああああ」（21 字）]
+ok 194 press Tab
+ok 195 paste iMemo 𠮷髙㈱①  [→ 「𠮷髙㈱①」（5 字）]
+ok 196 show-text iMemo  [「𠮷髙㈱①」（5 字）]
+ok 197 press Tab
+ok 198 type iKaihi 99999999  [→ 「99999999」（8 字）]
+ok 199 show-text iKaihi  [「99999999」（8 字）]
+ok 200 press Tab
+ok 201 show-text iKaihi  [「」（0 字）]
+ok 202 show-value iKaihi.SelectedValue  [値: ]
+ok 203 show-value iShiharai.Text  [値: ]
+ok 204 type iKaihi 12000  [→ 「12000」（5 字）]
+ok 205 show-text iKaihi  [「12000」（5 字）]
+ok 206 press Tab
+ok 207 show-text iKaihi  [「日医A①」（4 字）]
+ok 208 show-value iKaihi.SelectedValue  [値: 1]
+ok 209 show-value iShiharai.Text  [値: 口座①]
+ok 210 type iKaihi 日医A①  [→ 「日医A①」（4 字）]
+ok 211 show-text iKaihi  [「日医A①」（4 字）]
+ok 212 press Tab
+ok 213 show-text iKaihi  [「日医A①」（4 字）]
+ok 214 show-value iKaihi.SelectedValue  [値: 1]
+ok 215 show-value iShiharai.Text  [値: 口座①]
+ok 216 type iKaihi 日  [→ 「日」（1 字）]
+ok 217 show-text iKaihi  [「日」（1 字）]
+ok 218 press Tab
+ok 219 show-text iKaihi  [「日医調整金」（5 字）]
+ok 220 show-value iKaihi.SelectedValue  [値: 548]
+ok 221 show-value iShiharai.Text  [値: 口座①]
+ok 222 type iKaihi  [→ 「」（0 字）]
+ok 223 show-text iKaihi  [「」（0 字）]
+ok 224 press Tab
+ok 225 show-text iKaihi  [「」（0 字）]
+ok 226 show-value iKaihi.SelectedValue  [値: ]
+ok 227 show-value iShiharai.Text  [値: ]
+ok 228 type iKaihi あああ  [→ 「あああ」（3 字）]
+ok 229 show-text iKaihi  [「あああ」（3 字）]
+ok 230 press Tab
+ok 231 show-text iKaihi  [「」（0 字）]
+ok 232 show-value iKaihi.SelectedValue  [値: ]
+ok 233 show-value iShiharai.Text  [値: ]
+ok 234 type iShiharai 9  [→ 「」（0 字）]
+ok 235 press Tab
+ok 236 show-value iShiharai.Text  [値: ]
+ok 237 type iShiharai 現金  [→ 「現金」（2 字）]
+ok 238 press Tab
+ok 239 show-value iShiharai.Text  [値: 現金]
+ok 240 type iShiharai 5  [→ 「現金」（2 字）]
+ok 241 press Tab
+ok 242 show-value iShiharai.Text  [値: 現金]
+ok 243 type iShiharai  [→ 「現金」（2 字）]
+ok 244 press Tab
+ok 245 show-value iShiharai.Text  [値: 現金]
+    ID_Auto	ID_Hikiotoshi	ID_Kaiin	ID_Kaihi	Hiki_DateYM	Hiki_Cost	Hiki_Memo	Hiki_Shiharai	LastUpdate	LastUpdateUser
+    1675	1674	1	1	2026/12/01	10500	ああああああああああああああああああああ	1	2026/12/10 10:00:00	2
+    1676	1675	1	18	2026/12/01	8650	ああああああああああああああああああああ	1	2026/12/10 10:00:00	2
+    1677	1676	1	41	2026/12/01	4500	aaaaaaaaaaaaaaaaaaaa	1	2026/12/10 10:00:00	2
+    1678	1677	1	1025	2026/12/01	2000	ab	1	2026/12/10 10:00:00	2
+    1679	1678	1	1022	2026/12/01	1000	ab	1	2026/12/10 10:00:00	2
+    1680	1679	1	1023	2026/12/01	500	  	2	2026/12/10 10:00:00	2
+    1681	1680	1		2026/12/01	2000	𠮷髙㈱①	9	2026/12/10 10:00:00	2
+    （7 行）
+ok 246 show-table dvHiki
+ok 247 show-combo iShiharai  [4 件 [口座①][口座②][口座③][現金]]
+ok 248 capture F021-typed
+ok 249 key F12
+ok 250 msgbox Yes 破棄  [メッセージ: [確認] 入力内容をキャンセルします。編集した内容は破棄されますがよろしいですか？]
+ok 251 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ALL PASSED

@@ -1,0 +1,70 @@
+# 行	命令の時間(ms)	開始からの時間(ms)	命令
+3	1055	1055	login 1 mihon
+4	5323	6378	wait FormMain2
+5	309	6687	click navHikiotoshi
+6	312	6999	click btnXlsFurikomiIrai
+7	756	7755	wait FormOutExcelFurikomiIrai2
+8	2	7757	set iDateYM 2026/11/01
+9	739	8497	wait FormOutExcelFurikomiIrai2
+10	1	8498	show-value iDate.Value
+11	307	8805	key F11
+12	1684	10490	filedialog out\irai-202611.xlsx
+13	1501	11991	sleep 1500
+14	754	12745	wait FormOutExcelFurikomiIrai2
+15	1	12746	expect-file out\irai-202611.xlsx exists
+16	312	13058	key F12
+17	755	13813	wait FormMain2
+18	306	14121	click btnXlsNofusho
+19	756	14877	wait FormOutExcelNofusho2
+20	2	14879	set iDateYM 2026/11/01
+21	753	15632	wait FormOutExcelNofusho2
+22	8	15640	set rdoNichii checked:true
+23	318	15958	key F11
+24	2891	18849	filedialog out\nof-202611-1.xlsx
+25	1203	20052	sleep 1200
+26	760	20812	wait FormOutExcelNofusho2
+27	0	20812	expect-file out\nof-202611-1.xlsx exists
+28	13	20825	set rdoKeni checked:true
+29	309	21135	key F11
+30	1597	22732	filedialog out\nof-202611-2.xlsx
+31	1209	23941	sleep 1200
+32	742	24683	wait FormOutExcelNofusho2
+33	0	24683	expect-file out\nof-202611-2.xlsx exists
+34	3	24686	set rdoShii checked:true
+35	305	24991	key F11
+36	1604	26595	filedialog out\nof-202611-3.xlsx
+37	1211	27806	sleep 1200
+38	743	28549	wait FormOutExcelNofusho2
+39	0	28550	expect-file out\nof-202611-3.xlsx exists
+40	4	28554	set iDateYM 2026/10/01
+41	734	29288	wait FormOutExcelNofusho2
+42	3	29291	set rdoNichii checked:true
+43	307	29598	key F11
+44	1454	31052	filedialog out\nof-202610-1.xlsx
+45	1205	32257	sleep 1200
+46	747	33004	wait FormOutExcelNofusho2
+47	0	33004	expect-file out\nof-202610-1.xlsx exists
+48	4	33008	set rdoKeni checked:true
+49	304	33312	key F11
+50	1678	34990	filedialog out\nof-202610-2.xlsx
+51	1201	36191	sleep 1200
+52	744	36935	wait FormOutExcelNofusho2
+53	0	36935	expect-file out\nof-202610-2.xlsx exists
+54	4	36939	set rdoShii checked:true
+55	316	37255	key F11
+56	1680	38935	filedialog out\nof-202610-3.xlsx
+57	1207	40142	sleep 1200
+58	744	40886	wait FormOutExcelNofusho2
+59	0	40886	expect-file out\nof-202610-3.xlsx exists
+60	308	41194	key F12
+61	744	41938	wait FormMain2
+62	307	42245	click btnXlsFurikomi
+63	754	42999	wait FormOutExcelFurikomi2
+64	4	43003	set iDateYM 2026/11/01
+65	735	43738	wait FormOutExcelFurikomi2
+66	310	44048	key F11
+67	1362	45410	filedialog out\furi-202611.xlsx
+68	1204	46614	sleep 1200
+69	740	47354	wait FormOutExcelFurikomi2
+70	309	47663	key F12
+71	741	48404	wait FormMain2

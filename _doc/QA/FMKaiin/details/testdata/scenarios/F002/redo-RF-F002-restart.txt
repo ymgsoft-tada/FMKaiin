@@ -1,0 +1,14 @@
+# redo-RF-F002-restart K-46（QA-048）: データ復旧の後の再起動。RfK46.exe が、このシナリオを RF_REAL_MUTEX=1 のドライバーで流し、再起動した FMKaiin.exe を外から見る
+# 最後の sleep の途中で、アプリが再起動のために終わる。ドライバーは「シナリオが終わる前に FMKaiin.exe が終了しました」で終わる（期待どおり）
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait-long FormMain2 60
+click btnDataSave
+filedialog out\g.dbz
+msgbox OK データを指定パスに保存しました。
+wait FormMain2
+click btnDataRestore
+filedialog out\g.dbz
+msgbox OK データの復元に成功しました。
+sleep 30000

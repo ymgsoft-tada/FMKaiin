@@ -1,0 +1,23 @@
+# RC-h11k H-11: IME を開いて、キーのメッセージ（vkey）で「みほん」を打って変換・確定できるかを見る
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait-long FormMain2 120
+click navKaiin
+click btnKaiin
+wait-long FormKaiin2 60
+key F2
+wait-long FormKaiin2_DlgEntry 60
+ime-open iName
+ime-spy iName
+vkey M
+vkey I
+vkey H
+vkey O
+vkey N
+vkey N
+vkey Space
+vkey Enter
+ime-spy end
+show-text iName
+show-text iNameFurigana

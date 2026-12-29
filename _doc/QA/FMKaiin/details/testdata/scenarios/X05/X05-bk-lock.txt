@@ -1,0 +1,20 @@
+# データ保存: 同じ名前の保存先を、ほかのプロセスがつかんでいる（読み書きとも許さない）ときに上書きする。放してから、もう一度保存する
+#db qa-demo
+#timeout 300
+login 1 mihon
+wait-long FormMain2 120
+put out\b.dbz X05の前のファイル
+file-info out\b.dbz
+lock out\b.dbz
+click btnDataSave
+filedialog-over out\b.dbz Yes
+show-top
+msgbox OK
+wait FormMain2
+unlock
+file-info out\b.dbz
+click btnDataSave
+filedialog-over out\b.dbz Yes
+msgbox OK データを指定パスに保存しました。
+wait FormMain2
+file-info out\b.dbz

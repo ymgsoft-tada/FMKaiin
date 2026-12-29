@@ -1,0 +1,21 @@
+# F005-double-f11 【要確認: QA-061】異動情報の画面で F11 を 2 度続けて押すと、2 度めが会員データの画面に効いて、会員まで登録される
+# 足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
+#db qa-demo
+#timeout 300
+login 1 mihon
+wait-long FormMain2 60
+click btnKaiin
+wait-long FormKaiin2 60
+select-row grid 0
+key F3
+wait FormKaiin2_DlgEntry
+type iMail1 mada@example.jp
+key F7
+click btnIdoAdd
+wait FormKaiin2_DlgEntry_Idoinfo
+type iIdoDate 2026/3/3
+vkey F11 2 200
+sleep 1500
+show-top
+show-sql SELECT Kaiin_Mail1 FROM t_kaiin WHERE CD_Kaiin = 10001
+wait FormKaiin2_DlgEntry

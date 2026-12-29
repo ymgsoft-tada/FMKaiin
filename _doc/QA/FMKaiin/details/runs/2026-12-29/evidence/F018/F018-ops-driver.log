@@ -1,0 +1,281 @@
+ok 6 login 1 mihon
+ok 7 wait FormMain2  [タイトル: 会員管理システム]
+ok 8 click navKaiin
+ok 9 click btnXlsShiminByoin
+ok 10 wait FormOutExcelShimingyoinKaihi2  [タイトル: Excel出力：市民病院会費請求]
+ok 11 expect-focus iYear
+ok 12 show-value iYear.Value  [値: 2026/12/01]
+ok 13 show-text iYear  [「R08」（3 字）]
+ok 14 expect-text iPeriod Ⅰ期
+ok 15 expect-value rdoKen.Checked true
+ok 16 expect-value rdoShi.Checked false
+ok 17 show-value iPeriod.DropDownStyle  [値: DropDownList]
+ok 18 show-combo iPeriod  [3 件 [Ⅰ期][Ⅱ期][Ⅲ期]]
+ok 19 tab-order Tab 6  [iYear → iPeriod → rdoKen → iYear → iPeriod → rdoKen → iYear]
+ok 20 tab-order Shift+Tab 6  [iYear → rdoKen → iPeriod → iYear → rdoKen → iPeriod → iYear]
+ok 21 tab-order Enter 6  [iYear → iPeriod → rdoKen → iYear → iPeriod → rdoKen → iYear]
+ok 22 type iYear 2025  [→ 「2025」（4 字）]
+ok 23 press Tab
+ok 24 set iPeriod index:0
+ok 25 set rdoKen checked:true
+ok 26 key F11
+ok 27 filedialog-name  [保存先を指定してください。 [2025年度Ⅰ期_市民病院会費請求（県医）.xlsx]]
+ok 28 filedialog out\demo-2025-1-Ken.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 29 sleep 1500
+ok 30 wait FormOutExcelShimingyoinKaihi2  [タイトル: Excel出力：市民病院会費請求]
+ok 31 msgbox-none
+ok 32 type iYear 2025  [→ 「2025」（4 字）]
+ok 33 press Tab
+ok 34 set iPeriod index:0
+ok 35 set rdoShi checked:true
+ok 36 key F11
+ok 37 filedialog-name  [保存先を指定してください。 [2025年度Ⅰ期_市民病院会費請求（市医）.xlsx]]
+ok 38 filedialog out\demo-2025-1-Shi.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 39 sleep 1500
+ok 40 wait FormOutExcelShimingyoinKaihi2  [タイトル: Excel出力：市民病院会費請求]
+ok 41 msgbox-none
+ok 42 type iYear 2025  [→ 「2025」（4 字）]
+ok 43 press Tab
+ok 44 set iPeriod index:1
+ok 45 set rdoKen checked:true
+ok 46 key F11
+ok 47 filedialog-name  [保存先を指定してください。 [2025年度Ⅱ期_市民病院会費請求（県医）.xlsx]]
+ok 48 filedialog out\demo-2025-2-Ken.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 49 sleep 1500
+ok 50 wait FormOutExcelShimingyoinKaihi2  [タイトル: Excel出力：市民病院会費請求]
+ok 51 msgbox-none
+ok 52 type iYear 2025  [→ 「2025」（4 字）]
+ok 53 press Tab
+ok 54 set iPeriod index:1
+ok 55 set rdoShi checked:true
+ok 56 key F11
+ok 57 filedialog-name  [保存先を指定してください。 [2025年度Ⅱ期_市民病院会費請求（市医）.xlsx]]
+ok 58 filedialog out\demo-2025-2-Shi.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 59 sleep 1500
+ok 60 wait FormOutExcelShimingyoinKaihi2  [タイトル: Excel出力：市民病院会費請求]
+ok 61 msgbox-none
+ok 62 type iYear 2025  [→ 「2025」（4 字）]
+ok 63 press Tab
+ok 64 set iPeriod index:2
+ok 65 set rdoKen checked:true
+ok 66 key F11
+ok 67 filedialog-name  [保存先を指定してください。 [2025年度Ⅲ期_市民病院会費請求（県医）.xlsx]]
+ok 68 filedialog out\demo-2025-3-Ken.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 69 sleep 1500
+ok 70 wait FormOutExcelShimingyoinKaihi2  [タイトル: Excel出力：市民病院会費請求]
+ok 71 msgbox-none
+ok 72 type iYear 2025  [→ 「2025」（4 字）]
+ok 73 press Tab
+ok 74 set iPeriod index:2
+ok 75 set rdoShi checked:true
+ok 76 key F11
+ok 77 filedialog-name  [保存先を指定してください。 [2025年度Ⅲ期_市民病院会費請求（市医）.xlsx]]
+ok 78 filedialog out\demo-2025-3-Shi.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 79 sleep 1500
+ok 80 wait FormOutExcelShimingyoinKaihi2  [タイトル: Excel出力：市民病院会費請求]
+ok 81 msgbox-none
+ok 82 type iYear 2026  [→ 「2026」（4 字）]
+ok 83 press Tab
+ok 84 set iPeriod index:0
+ok 85 set rdoKen checked:true
+ok 86 key F11
+ok 87 filedialog-name  [保存先を指定してください。 [2026年度Ⅰ期_市民病院会費請求（県医）.xlsx]]
+ok 88 filedialog out\demo-2026-1-Ken.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 89 sleep 1500
+ok 90 wait FormOutExcelShimingyoinKaihi2  [タイトル: Excel出力：市民病院会費請求]
+ok 91 msgbox-none
+ok 92 type iYear 2026  [→ 「2026」（4 字）]
+ok 93 press Tab
+ok 94 set iPeriod index:0
+ok 95 set rdoShi checked:true
+ok 96 key F11
+ok 97 filedialog-name  [保存先を指定してください。 [2026年度Ⅰ期_市民病院会費請求（市医）.xlsx]]
+ok 98 filedialog out\demo-2026-1-Shi.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 99 sleep 1500
+ok 100 wait FormOutExcelShimingyoinKaihi2  [タイトル: Excel出力：市民病院会費請求]
+ok 101 msgbox-none
+ok 102 type iYear 2026  [→ 「2026」（4 字）]
+ok 103 press Tab
+ok 104 set iPeriod index:1
+ok 105 set rdoKen checked:true
+ok 106 key F11
+ok 107 filedialog-name  [保存先を指定してください。 [2026年度Ⅱ期_市民病院会費請求（県医）.xlsx]]
+ok 108 filedialog out\demo-2026-2-Ken.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 109 sleep 1500
+ok 110 wait FormOutExcelShimingyoinKaihi2  [タイトル: Excel出力：市民病院会費請求]
+ok 111 msgbox-none
+ok 112 type iYear 2026  [→ 「2026」（4 字）]
+ok 113 press Tab
+ok 114 set iPeriod index:1
+ok 115 set rdoShi checked:true
+ok 116 key F11
+ok 117 filedialog-name  [保存先を指定してください。 [2026年度Ⅱ期_市民病院会費請求（市医）.xlsx]]
+ok 118 filedialog out\demo-2026-2-Shi.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 119 sleep 1500
+ok 120 wait FormOutExcelShimingyoinKaihi2  [タイトル: Excel出力：市民病院会費請求]
+ok 121 msgbox-none
+ok 122 type iYear 2026  [→ 「2026」（4 字）]
+ok 123 press Tab
+ok 124 set iPeriod index:2
+ok 125 set rdoKen checked:true
+ok 126 key F11
+ok 127 filedialog-name  [保存先を指定してください。 [2026年度Ⅲ期_市民病院会費請求（県医）.xlsx]]
+ok 128 filedialog out\demo-2026-3-Ken.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 129 sleep 1500
+ok 130 wait FormOutExcelShimingyoinKaihi2  [タイトル: Excel出力：市民病院会費請求]
+ok 131 msgbox-none
+ok 132 type iYear 2026  [→ 「2026」（4 字）]
+ok 133 press Tab
+ok 134 set iPeriod index:2
+ok 135 set rdoShi checked:true
+ok 136 key F11
+ok 137 filedialog-name  [保存先を指定してください。 [2026年度Ⅲ期_市民病院会費請求（市医）.xlsx]]
+ok 138 filedialog out\demo-2026-3-Shi.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 139 sleep 1500
+ok 140 wait FormOutExcelShimingyoinKaihi2  [タイトル: Excel出力：市民病院会費請求]
+ok 141 msgbox-none
+ok 143 set iPeriod index:2
+ok 144 set rdoShi checked:true
+ok 145 key F11
+ok 146 filedialog out\again-2026-3-Shi.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 147 sleep 1500
+ok 148 wait FormOutExcelShimingyoinKaihi2  [タイトル: Excel出力：市民病院会費請求]
+ok 150 type iYear 2010  [→ 「2010」（4 字）]
+ok 151 press Tab
+ok 152 key F11
+ok 153 msgbox OK 対象となるデータがありません  [メッセージ: [警告] 対象となるデータがありません。]
+ok 154 wait FormOutExcelShimingyoinKaihi2  [タイトル: Excel出力：市民病院会費請求]
+ok 156 type iYear 2100  [→ 「2100」（4 字）]
+ok 157 press Tab
+ok 158 set iPeriod index:2
+ok 159 key F11
+ok 160 show-top  [FormOutExcelShimingyoinKaihi2 Excel出力：市民病院会費請求]
+ok 161 filedialog-name  [保存先を指定してください。 [2100年度Ⅲ期_市民病院会費請求（市医）.xlsx]]
+ok 162 filedialog out\y2100-3.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 163 sleep 1500
+ok 164 wait FormOutExcelShimingyoinKaihi2  [タイトル: Excel出力：市民病院会費請求]
+ok 165 msgbox-none
+ok 166 type iYear 1868  [→ 「1868」（4 字）]
+ok 167 press Tab
+ok 168 show-value iYear.Value  [値: 1868/12/01]
+ok 169 key F11
+ok 170 msgbox OK 対象となるデータがありません  [メッセージ: [警告] 対象となるデータがありません。]
+ok 171 wait FormOutExcelShimingyoinKaihi2  [タイトル: Excel出力：市民病院会費請求]
+ok 173 type iYear 2026  [→ 「2026」（4 字）]
+ok 174 press Tab
+ok 175 type iYear abc  [→ 「R08」（3 字）]
+ok 176 show-text iYear  [「R08」（3 字）]
+ok 177 press Tab
+ok 178 show-text iYear  [「令和 08年」（6 字）]
+ok 179 show-value iYear.Value  [値: 2026/12/01]
+ok 180 type iYear ２０２５  [→ 「2025」（4 字）]
+ok 181 press Tab
+ok 182 show-value iYear.Value  [値: 2025/12/01]
+ok 183 type iYear 26  [→ 「26」（2 字）]
+ok 184 press Tab
+ok 185 show-value iYear.Value  [値: 2044/12/01]
+ok 186 type iYear R7  [→ 「R7」（2 字）]
+ok 187 press Tab
+ok 188 show-value iYear.Value  [値: 2025/12/01]
+ok 189 type iYear H31  [→ 「H31」（3 字）]
+ok 190 press Tab
+ok 191 show-value iYear.Value  [値: 2019/04/01]
+ok 192 type iYear 2101  [→ 「2101」（4 字）]
+ok 193 press Tab
+ok 194 show-value iYear.Value  [値: 2100/12/31]
+ok 195 type iYear 3026  [→ 「3026」（4 字）]
+ok 196 press Tab
+ok 197 type iYear 2026  [→ 「2026」（4 字）]
+ok 198 press Tab
+ok 199 show-value iYear.Value  [値: 2026/12/31]
+ok 200 set iPeriod index:2
+ok 201 set rdoShi checked:true
+ok 202 key F11
+ok 203 filedialog out\typo-2026-3-Shi.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 204 sleep 1500
+ok 205 wait FormOutExcelShimingyoinKaihi2  [タイトル: Excel出力：市民病院会費請求]
+ok 206 type iYear 2026/13  [→ 「2026/13」（7 字）]
+ok 207 press Tab
+ok 208 show-text iYear  [「令和 08年」（6 字）]
+ok 209 show-value iYear.Value  [値: 2026/12/31]
+ok 210 type iYear 2025  [→ 「2025」（4 字）]
+ok 211 press Tab
+ok 212 type iYear 2026/13  [→ 「2026/13」（7 字）]
+ok 213 vkey F11  [フォーカス: （フォーカスなし）]
+ok 214 show-top  [FormOutExcelShimingyoinKaihi2 Excel出力：市民病院会費請求]
+ok 215 filedialog-name  [保存先を指定してください。 [2026年度Ⅲ期_市民病院会費請求（市医）.xlsx]]
+ok 216 filedialog cancel  [ダイアログ: 保存先を指定してください。]
+ok 217 wait FormOutExcelShimingyoinKaihi2  [タイトル: Excel出力：市民病院会費請求]
+ok 218 type iYear 2026  [→ 「2026」（4 字）]
+ok 219 press Tab
+ok 220 paste iYear \s2024\s  [→ 「2024」（4 字）]
+ok 221 press Tab
+ok 222 show-value iYear.Value  [値: 2024/12/31]
+ok 224 type iYear  [→ 「」（0 字）]
+ok 225 press Tab
+ok 226 show-value iYear.Value  [値: ]
+ok 227 key F11
+ok 228 expect-tooltip 空欄  [表示: [入力必須項目] 空欄にする事はできません。]
+ok 229 msgbox-none
+ok 230 type iYear 2026  [→ 「2026」（4 字）]
+ok 231 press Tab
+ok 233 focus iPeriod  [フォーカス: iPeriod]
+ok 234 type iPeriod Ⅳ期  [→ 「Ⅲ期」（2 字）]
+ok 235 press Tab
+ok 236 show-text iPeriod  [「Ⅲ期」（2 字）]
+ok 237 show-value iPeriod.SelectedValue  [値: 3]
+ok 238 set iPeriod index:0
+ok 240 key F11
+ok 241 filedialog cancel  [ダイアログ: 保存先を指定してください。]
+ok 242 wait FormOutExcelShimingyoinKaihi2  [タイトル: Excel出力：市民病院会費請求]
+ok 243 msgbox-none
+ok 244 key F11
+ok 245 filedialog out\ext.xls  [ダイアログ: 保存先を指定してください。]
+ok 246 sleep 1500
+ok 247 wait FormOutExcelShimingyoinKaihi2  [タイトル: Excel出力：市民病院会費請求]
+ok 248 expect-file out\ext.xlsx exists
+ok 249 expect-file out\ext.xls missing
+ok 250 key F11
+ok 251 filedialog out\noext  [ダイアログ: 保存先を指定してください。]
+ok 252 sleep 1500
+ok 253 wait FormOutExcelShimingyoinKaihi2  [タイトル: Excel出力：市民病院会費請求]
+ok 254 expect-file out\noext.xlsx exists
+ok 255 set rdoShi checked:true
+ok 256 key F11
+ok 257 filedialog-over out\demo-2026-1-Ken.xlsx No  [確認: 名前を付けて保存の確認 <Button:はい(&Y)><Button:いいえ(&N)>]
+ok 258 sleep 800
+ok 259 wait FormOutExcelShimingyoinKaihi2  [タイトル: Excel出力：市民病院会費請求]
+ok 260 msgbox-none
+ok 261 set rdoKen checked:true
+ok 262 key F11
+ok 263 filedialog out\over.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 264 sleep 1500
+ok 265 wait FormOutExcelShimingyoinKaihi2  [タイトル: Excel出力：市民病院会費請求]
+ok 266 set rdoShi checked:true
+ok 267 key F11
+ok 268 filedialog-over out\over.xlsx Yes  [確認: 名前を付けて保存の確認 <Button:はい(&Y)><Button:いいえ(&N)>]
+ok 269 sleep 1500
+ok 270 wait FormOutExcelShimingyoinKaihi2  [タイトル: Excel出力：市民病院会費請求]
+ok 271 msgbox-none
+ok 272 vkey F11 2 200  [フォーカス: （フォーカスなし）]
+ok 273 filedialog cancel  [ダイアログ: 保存先を指定してください。]
+ok 274 sleep 1500
+ok 275 show-top  [FormOutExcelShimingyoinKaihi2 Excel出力：市民病院会費請求]
+ok 276 wait FormOutExcelShimingyoinKaihi2  [タイトル: Excel出力：市民病院会費請求]
+ok 277 msgbox-none
+ok 278 vkey Escape  [フォーカス: rdoShi]
+ok 279 sleep 500
+ok 280 show-top  [FormOutExcelShimingyoinKaihi2 Excel出力：市民病院会費請求]
+ok 281 wait FormOutExcelShimingyoinKaihi2  [タイトル: Excel出力：市民病院会費請求]
+ok 282 capture R026-form
+ok 283 key F12
+ok 284 wait FormMain2  [タイトル: 会員管理システム]
+ok 285 res  [USER 173, GDI 212, ハンドル 1857, Private 114020 KB, 最大 Working 181384 KB, 管理 19148 KB]
+ok 286 repeat 3 click btnXlsShiminByoin | wait FormOutExcelShimingyoinKaihi2 | key F12 | wait FormMain2  [3 回 6329ms]
+ok 287 res  [USER 173, GDI 212, ハンドル 1850, Private 114676 KB, 最大 Working 181384 KB, 管理 19149 KB]
+ok 288 repeat 20 click btnXlsShiminByoin | wait FormOutExcelShimingyoinKaihi2 | key F12 | wait FormMain2  [20 回 42338ms]
+ok 289 res  [USER 170, GDI 212, ハンドル 1831, Private 113916 KB, 最大 Working 181384 KB, 管理 19149 KB]
+ok 290 open-time click:btnXlsShiminByoin FormOutExcelShimingyoinKaihi2  [382ms]
+ok 291 key F12
+ok 292 wait FormMain2  [タイトル: 会員管理システム]
+ALL PASSED

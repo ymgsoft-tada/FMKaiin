@@ -1,0 +1,17 @@
+ok 4 wait FormLogin2  [タイトル: 藤沢市医師会 会員管理システム ＜ログイン＞]
+ok 5 show-value Size  [値: {Width=581, Height=385}]
+ok 6 show-value Font.Size  [値: 9.75]
+ok 7 capture login
+ok 8 login 1 mihon
+ok 9 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 10 show-value Size  [値: {Width=1368, Height=928}]
+ok 11 capture main
+ok 12 click navKaiin
+ok 13 click btnKaiin
+ok 14 wait-long FormKaiin2 60  [タイトル: 会員データ]
+ok 15 key F2
+ok 16 wait-long FormKaiin2_DlgEntry 60  [タイトル: 会員データ：追加]
+ok 17 show-value Size  [値: {Width=1708, Height=1247}]
+ok 18 show-value ClientSize  [値: {Width=1702, Height=1212}]
+ok 19 capture kaiin-entry
+ALL PASSED

@@ -1,0 +1,59 @@
+ok 4 sql UPDATE t_kaihi SET Kaihi_SearchUsed = FALSE WHERE CD_Kaihi IN (23000, 40900)  [行数: 2]
+ok 5 login 1 mihon
+ok 6 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 7 click btnKaiin
+ok 8 wait-long FormKaiin2 60  [タイトル: 会員データ]
+ok 9 show-sql SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaihi IS NULL OR ID_Kaihi = 0  [値: 0]
+ok 10 set iSearch 石川　移
+ok 11 select-row grid 0
+ok 12 key F3
+ok 13 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 14 expect-text iCode 10013
+ok 15 capture G1-hidden-open
+ok 17 focus iGenmen  [フォーカス: iGenmen]
+ok 18 vkey Tab 7  [フォーカス: iTantoMainKamoku]
+ok 19 show-focus  [フォーカス: iTantoMainKamoku]
+    ID_Auto	ID_Kaiin	ID_Kaihi	KaihiShiharai	KaihiTypeIkai	KaihiAtenaPrtNo	LastUpdate
+    77	13	4	1	1	0	2026/12/01 10:00:00
+    78	13		1	2	0	2026/12/01 10:00:00
+    79	13	43	1	3	0	2026/12/01 10:00:00
+    （3 行）
+ok 20 show-table dvKaiinKaihiIshikai
+ok 21 capture G1-hidden-tabbed
+ok 22 type iMail1 henkou@example.jp  [→ 「henkou@example.jp」（17 字）]
+ok 23 key F11
+ok 24 wait FormKaiin2  [タイトル: 会員データ]
+ok 25 show-sql SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = 13  [値: 5]
+ok 26 chk expect-sql 0 SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = 13 AND (ID_Kaihi IS NULL OR ID_Kaihi = 0)  [DIFF 期待: 0 / 実際: 1]
+ok 28 key F3
+ok 29 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 30 key F6
+ok 31 select-row grid_Kaihi 0
+ok 32 call sgrid_kaihi.SelectInput
+ok 33 press Tab
+ok 34 press Tab
+    ID_Auto	ID_Kaiin	ID_Kaihi	KaihiShiharai	KaihiTypeIkai	KaihiAtenaPrtNo	LastUpdate
+    80	13		1	4	0	2026/12/01 10:00:00
+    81	13	1054	1	4	0	2026/12/01 10:00:00
+    （2 行）
+ok 35 show-table dvKaiinKaihi
+ok 36 capture G1-hidden-ikai
+ok 37 key F11
+ok 38 show-tooltip  [[入力必須項目] 空欄にする事はできません。]
+ok 39 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 40 key F12
+ok 41 msgbox Yes  [メッセージ: [確認] 入力内容をキャンセルします。編集した内容は破棄されますがよろしいですか？]
+ok 42 wait FormKaiin2  [タイトル: 会員データ]
+ok 43 key F12
+ok 44 wait FormMain2  [タイトル: 会員管理システム]
+ok 45 click navHikiotoshi
+ok 46 click btnHikiotoshi
+ok 47 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 48 type iDateYM 2027/01  [→ 「2027/01」（7 字）]
+ok 49 press Tab
+ok 50 key F5
+ok 51 msgbox Yes  [メッセージ: [確認] 令和09年01月度の引落データを作成します。よろしいですか？]
+ok 52 msgbox OK  [メッセージ: [成功] 令和09年01月度の引落データを作成しました。]
+ok 53 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 54 show-sql SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE ID_Kaiin = 13 AND Hiki_DateYM = #2027/01/01#  [値: 12750]
+ALL PASSED

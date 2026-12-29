@@ -1,0 +1,31 @@
+ok 4 login 0 ＊＊＊
+ok 5 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 6 click navMaster
+ok 7 click btnMasterKyuDataIko
+ok 8 wait FormKyuDataIko2  [タイトル: 旧データ移行]
+ok 9 set iFileKaihi1 D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\FH\data\fh-kaihi1.xlsx
+ok 10 set iFileKaihi2
+ok 11 set iFileGunKoza
+ok 12 set iFileGunIkai
+ok 13 set iFileZokusei
+ok 14 show-value chkClearKaihi.Checked  [値: false]
+ok 15 click btnKaihiCheck
+ok 16 wait-long FormLogView2 60  [タイトル: 実行結果]
+    F_No	F_Type	F_Message
+    1	0	■ 会費（区分1）
+    2	0	D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\FH\data\fh-kaihi1.xlsxを読み込みました。データ行：2件
+    3	0	会費区分：医師会会費
+    4	2	口座の列がないファイルのため、口座情報は取り込みません。
+    5	2	5行目（99002）：合計「9999」が月額の合計「3000」と一致しません。月額をそのまま登録します。
+    6	2	会費属性のファイルが指定されていません。追加する会費の会費属性は既定値にします。
+    7	2	会費群の実績ファイルが指定されていません。会費群は規則だけで設定します。
+    8	0	突合のみ実行します。データベースは更新しません。
+    9	0	会費群の設定　実績：0件／上4桁が実績と同じ：0件／医師会会費の先頭桁：0件／日医調整金：0件／設定なし：2件
+    10	3	会費マスターの突合結果（医師会会費）　追加：2件／更新：0件／変更なし：0件
+    （10 行）
+ok 17 show-table Table
+ok 18 click btnClose
+ok 19 wait FormKyuDataIko2  [タイトル: 旧データ移行]
+ok 20 tab-order Tab 12  [btnKaihiCheck → btnKaihiExec → btnClose → tabMain → iFileKaihi1 → iFileKaihi2 → iFileGunKoza → iFileGunIkai → iFileZokusei → chkClearKaihi → btnKaihiCheck → btnKaihiExec → btnClose]
+ok 21 show-sql SELECT COUNT(*) FROM t_kaihi  [値: 1146]
+ALL PASSED

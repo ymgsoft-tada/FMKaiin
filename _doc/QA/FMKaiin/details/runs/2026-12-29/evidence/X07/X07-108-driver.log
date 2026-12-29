@@ -1,0 +1,37 @@
+ok 5 login 1 mihon
+ok 6 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 7 check-db data\monkey\db-check.sql  [検査 29 件、問題なし（「増えない」の検査で、最初からある行: 443）]
+ok 8 check-db D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\X06\X07-inv.sql  [検査 19 件、問題なし]
+ok 9 show-sql SELECT COUNT(*) FROM t_kaiin  [値: 19]
+ok 10 show-sql SELECT COUNT(*) FROM t_hikiotoshi  [値: 1756]
+ok 11 show-sql SELECT SUM(Hiki_Cost) FROM t_hikiotoshi  [値: 6222407]
+ok 12 res  [USER 115, GDI 97, ハンドル 697, Private 90796 KB, 最大 Working 124824 KB, 管理 18046 KB]
+  monkey 270 手目で err.log が増えた: 入力: iShitenCode ← 「--」 → 「」
+  monkey 333 手目で err.log が増えた: キー: F11（FormMasterIryoKikan2_DlgEntry）
+ok 13 monkey 108 400 input  [種 108、400 手（メニュー 64、入力 155、選択 18、× 30、OS ダイアログ 15、キー 102、メッセージ 15、待つ 1）。記録: monkey-input-108.log]
+ok 14 res  [USER 188, GDI 234, ハンドル 1721, Private 151724 KB, 最大 Working 255560 KB, 管理 20133 KB]
+ok 15 show-sql SELECT COUNT(*) FROM t_kaiin  [値: 19]
+ok 16 show-sql SELECT COUNT(*) FROM t_hikiotoshi  [値: 1756]
+ok 17 show-sql SELECT SUM(Hiki_Cost) FROM t_hikiotoshi  [値: 6222407]
+ok 18 check-db data\monkey\db-check.sql  [検査 29 件、問題なし（「増えない」の検査で、最初からある行: 443）]
+ok 19 check-db D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\X06\X07-inv.sql  [検査 19 件、問題なし]
+NG 0 (err.log) : 実行中に、エラー ログへの書き込みがありました。
+▼ [Error Log System] is starting... time = 2026/12/29 14:31:24
+▼---------- [2026/12/29 14:33:18][ : 0] UpdateRowValue
+■■■ Exception
+   Source     = System.Data
+   Type       = System.ArgumentException
+   Message    = 入力文字列の形式が正しくありません。列 BCD_Code に <> を格納できませんでした。 必要な型は Int32 です。
+   StackTrace = 
+   場所 System.Data.DataColumn.set_Item(Int32 record, Object value)
+   場所 System.Data.DataRow.set_Item(DataColumn column, Object value)
+   場所 System.Data.DataRow.set_Item(String columnName, Object value)
+   場所 ComponentSUI.SDataRow.set_Item(String field, Object value)
+   場所 ComponentSUI.SControlDBItem.UpdateRowValue(ISRow row, Int32 index, Object value)
+■■■ Exception
+
+▼---------- [2026/12/29 14:33:39][ : 0] CanUpdate
+書き戻す先の行がありません。
+
+
+FAILED 1

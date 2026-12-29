@@ -1,0 +1,26 @@
+# R015-d5 デモ用のデータで、未入金者用請求書の PDF の保存を途中で止める・同じ名前へ保存し直す（D5）。R016・R017 も同じプレビューの画面。chk の DIFF「閉じませんでした」は、上書きの確認が出たしるし
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+click btnRepSeikyuMinyukin
+wait FormOutSeikyuMinyukin2
+set iTaishoYM 2026/12
+
+# 保存の画面を取り消す
+key F9
+wait-long FormReportPreview2 180
+click btnSave
+filedialog cancel
+show-top
+expect-file out\d5.pdf missing
+
+# 保存してから、同じ名前へもう一度保存する（上書きの確認が出るか）
+click btnSave
+filedialog out\d5.pdf
+wait-long FormReportPreview2 300
+click btnSave
+chk filedialog out\d5.pdf
+show-top
+# 上書きの確認に答える命令が無いので、ここで終わる（道具が確認を取り消した後、close が効かないことがあった）

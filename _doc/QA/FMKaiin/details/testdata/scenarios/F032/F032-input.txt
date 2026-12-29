@@ -1,0 +1,105 @@
+# F032 の入力欄と処理日の決め直し
+#   足した命令は R036/R036-commands.cs。使い方はそのファイルの先頭
+#db qa-demo
+#timeout 1200
+login 1 mihon
+wait-long FormMain2 90
+click navHikiotoshi
+dump-sql out\kaihi.tsv SELECT * FROM t_kaihi
+dump-sql out\kaiin.tsv SELECT CD_Kaiin, ID_Kaiin, Kaiin_Name, Kaiin_TypeZaiseki, ID_Iryokikan, Kaiin_Fax, Kaiin_FaxSofusaki FROM t_kaiin
+dump-sql out\hiki.tsv SELECT * FROM t_hikiotoshi
+dump-sql out\ifax.tsv SELECT * FROM t_ifax
+dump-sql out\kk.tsv SELECT * FROM t_kaiin_kaihi
+dump-sql out\irk.tsv SELECT ID_Iryokikan, IRK_Name, IRK_Fax1 FROM t_iryokikan
+click btnXlsFurikomi
+wait FormOutExcelFurikomi2
+capture f032
+show-focus
+tab-order Tab 4
+tab-order Shift+Tab 4
+tab-order Enter 4
+show-text iDateYM
+show-text iDate
+type iDateYM 2026/12
+press Tab
+show-text iDate
+tick
+key F11
+filedialog out\d202612.xlsx
+sleep 1500
+wait-long FormOutExcelFurikomi2 120
+tick
+file-info out\d202612.xlsx
+type iDateYM 2026/11
+press Tab
+show-text iDate
+tick
+key F11
+filedialog out\d202611.xlsx
+sleep 1500
+wait-long FormOutExcelFurikomi2 120
+tick
+file-info out\d202611.xlsx
+type iDateYM 2026/04
+press Tab
+show-text iDate
+type iDateYM 2026/07
+press Tab
+show-text iDate
+type iDateYM 2027/03
+press Tab
+show-text iDate
+type iDateYM 2027/04
+press Tab
+show-text iDate
+type iDateYM 2028/01
+press Tab
+show-text iDate
+type iDateYM 2100/11
+press Tab
+show-text iDate
+type iDateYM 2100/12
+press Tab
+show-text iDate
+type iDateYM 2026/12
+press Tab
+type iDate 2027/01/20
+press Tab
+type iDateYM 2026/12
+press Tab
+show-text iDate
+type iDateYM 2026/11
+press Tab
+show-text iDate
+type iDate
+probe F11
+type iDate 2026/2/30
+probe F11
+show-text iDate
+type iDate 2020/1/1
+probe F11
+type iDate 2027/1/17
+probe F11
+type iDateYM
+probe F11
+type iDateYM 2026/13
+probe F11
+show-text iDateYM
+type iDateYM 2026/11
+type iDate 2026/12/20
+probe F11
+show-text iDateYM
+type iDateYM 2026/10
+vkey F11
+dialog-show
+filedialog cancel
+show-text iDate
+type iDateYM 2025/01
+probe F11
+type iDateYM 1800/1
+press Tab
+show-text iDateYM
+show-text iDate
+vkey Escape
+sleep 700
+show-top

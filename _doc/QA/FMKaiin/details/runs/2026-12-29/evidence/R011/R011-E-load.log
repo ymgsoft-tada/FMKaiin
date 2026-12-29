@@ -1,0 +1,33 @@
+# 行	命令の時間(ms)	開始からの時間(ms)	命令
+27	318	10890	key F9	28	953	11843	wait-long FormReportPreview2 180
+51	304	16015	key F9	52	971	16986	wait-long FormReportPreview2 180
+63	310	20760	key F9	64	958	21718	wait-long FormReportPreview2 180
+78	308	27612	key F9	79	2881	30493	wait-long FormReportPreview2 900
+107	314	35298	key F9	108	756	36054	wait-long FormReportPreview2 180
+131	302	39769	key F9	132	973	40742	wait-long FormReportPreview2 180
+143	319	44451	key F9	144	751	45202	wait-long FormReportPreview2 180
+158	319	51056	key F9	159	2156	53212	wait-long FormReportPreview2 900
+183	314	57896	key F9	184	757	58653	wait-long FormReportPreview2 180
+203	304	62501	key F9	204	849	63350	wait-long FormReportPreview2 180
+215	305	67064	key F9	216	755	67819	wait-long FormReportPreview2 180
+230	305	73713	key F9	231	1942	75655	wait-long FormReportPreview2 900
+ok 7 res  [USER 115, GDI 97, ハンドル 706, Private 213036 KB, 最大 Working 246364 KB, 管理 114966 KB]
+ok 29 show-value repInfo.MaxPage  [値: 75]
+ok 53 show-value repInfo.MaxPage  [値: 140]
+ok 70 res  [USER 246, GDI 249, ハンドル 1397, Private 253760 KB, 最大 Working 417736 KB, 管理 126564 KB]
+ok 80 show-value repInfo.MaxPage  [値: 787]
+ok 82 res  [USER 247, GDI 249, ハンドル 1399, Private 362200 KB, 最大 Working 436016 KB, 管理 220002 KB]
+ok 85 res  [USER 222, GDI 236, ハンドル 1399, Private 359260 KB, 最大 Working 436016 KB, 管理 192100 KB]
+ok 109 show-value repInfo.MaxPage  [値: 83]
+ok 133 show-value repInfo.MaxPage  [値: 164]
+ok 150 res  [USER 246, GDI 249, ハンドル 1453, Private 266488 KB, 最大 Working 436016 KB, 管理 125184 KB]
+ok 160 show-value repInfo.MaxPage  [値: 967]
+ok 162 res  [USER 247, GDI 249, ハンドル 1448, Private 387932 KB, 最大 Working 442244 KB, 管理 203831 KB]
+ok 165 res  [USER 222, GDI 236, ハンドル 1448, Private 364836 KB, 最大 Working 442244 KB, 管理 179356 KB]
+ok 185 show-value repInfo.MaxPage  [値: 3]
+ok 205 show-value repInfo.MaxPage  [値: 8]
+ok 222 res  [USER 242, GDI 245, ハンドル 1486, Private 276300 KB, 最大 Working 467616 KB, 管理 117106 KB]
+ok 232 show-value repInfo.MaxPage  [値: 310]
+ok 234 res  [USER 243, GDI 245, ハンドル 1483, Private 324192 KB, 最大 Working 467616 KB, 管理 141514 KB]
+ok 237 res  [USER 217, GDI 232, ハンドル 1476, Private 277776 KB, 最大 Working 467616 KB, 管理 116546 KB]
+ok 241 res  [USER 192, GDI 213, ハンドル 1476, Private 276888 KB, 最大 Working 467616 KB, 管理 115959 KB]

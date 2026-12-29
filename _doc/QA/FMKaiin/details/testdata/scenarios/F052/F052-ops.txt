@@ -1,0 +1,155 @@
+# F052-ops 余白設定: キーでの操作、端の値、取り消しの道、OK を押すと何が変わるか、帳票ごとに分かれるか
+# 期待値の根拠: FormOutBlankSetting2（clampToScroll・ToMillimeters・ToScrollValue・btnClear）、FormReportPreview2.btnSetting_Click、AppReportMargin
+# OK で書くのは、この作業フォルダーの FMKaiin.exe の user.config（ReportOffsets）だけ。レジストリには書かない（AppReportMargin.Save）
+# 最初の量は、この PC のレジストリに残る古い値で決まる（QA-164）。同じ作業フォルダーで前に流すと user.config に値が残るので、作業の枝番を毎回変える
+#db qa-demo
+#timeout 900
+login 1 mihon
+wait-long FormMain2 60
+click btnRepKaiinList
+wait FormOutKaiinList2
+key F9
+wait FormReportPreview2
+show-value repInfo.OffsetXMm
+show-value repInfo.OffsetYMm
+show-value repInfo.Filename
+show-value repInfo.Reportname
+
+# 開いたときの値（いま動いている量に近い目盛り）
+click btnSetting
+wait FormOutBlankSetting2
+show-value hScroll.Value
+show-value vScroll.Value
+show-text lblH
+show-text lblV
+show-value hScroll.LargeChange
+show-value hScroll.SmallChange
+show-value ActiveControl.Name
+show-focus
+tab-order Tab 6
+capture F052-open
+
+# キー: 右・左・PageUp・End・Home。端は 0 と 100（±12.7mm）
+focus hScroll
+vkey Right
+show-value hScroll.Value
+vkey End
+show-value hScroll.Value
+show-text lblH
+vkey Right 3 100
+show-value hScroll.Value
+vkey Home
+show-value hScroll.Value
+show-text lblH
+vkey Left
+show-value hScroll.Value
+vkey PageDown
+show-value hScroll.Value
+focus vScroll
+vkey End
+show-value vScroll.Value
+show-text lblV
+vkey Home
+show-value vScroll.Value
+show-text lblV
+capture F052-edge
+
+# 初期値に戻す
+click btnClear
+expect-value hScroll.Value 50
+expect-value vScroll.Value 50
+expect-text lblH 横　0.0mm
+expect-text lblV 縦　0.0mm
+
+# Esc・Enter
+focus hScroll
+vkey Escape
+show-top
+vkey Enter
+show-top
+
+# 取り消し（キャンセル）: 動いている量は変わらない
+set hScroll value:80
+click btnCancel
+wait FormReportPreview2
+show-value repInfo.OffsetXMm
+show-value repInfo.OffsetYMm
+
+# × で閉じる: 取り消しと同じ
+click btnSetting
+wait FormOutBlankSetting2
+show-value hScroll.Value
+set hScroll value:80
+close
+wait FormReportPreview2
+show-value repInfo.OffsetXMm
+
+# 何も変えずに OK
+click btnSetting
+wait FormOutBlankSetting2
+show-value hScroll.Value
+show-value vScroll.Value
+click btnOK
+wait FormReportPreview2
+show-value repInfo.OffsetXMm
+show-value repInfo.OffsetYMm
+
+# 端の値で OK（右 12.7mm・上 12.7mm）
+click btnSetting
+wait FormOutBlankSetting2
+focus hScroll
+vkey End
+focus vScroll
+vkey Home
+show-text lblH
+show-text lblV
+click btnOK
+wait FormReportPreview2
+expect-value repInfo.OffsetXMm 12.7
+expect-value repInfo.OffsetYMm -12.7
+capture F052-max-preview
+close
+wait FormOutKaiinList2
+
+# 開き直すと同じ量
+key F9
+wait FormReportPreview2
+expect-value repInfo.OffsetXMm 12.7
+expect-value repInfo.OffsetYMm -12.7
+click btnSetting
+wait FormOutBlankSetting2
+expect-value hScroll.Value 100
+expect-value vScroll.Value 0
+click btnCancel
+wait FormReportPreview2
+close
+wait FormOutKaiinList2
+close
+wait FormMain2
+
+# 別の帳票には当たらない
+click btnRepKaiinJoho
+wait FormOutKaiinJoho2
+key F9
+wait FormReportPreview2
+show-value repInfo.Filename
+show-value repInfo.Reportname
+show-value repInfo.OffsetXMm
+show-value repInfo.OffsetYMm
+close
+wait FormOutKaiinJoho2
+close
+wait FormMain2
+
+# 同じ定義の帳票で、もう一方の形（銀行名・参加医会）
+click btnRepKaiinList
+wait FormOutKaiinList2
+set rdoIkai checked:true
+key F9
+wait FormReportPreview2
+show-value repInfo.Filename
+show-value repInfo.Reportname
+show-value repInfo.OffsetXMm
+show-value repInfo.OffsetYMm
+close
+wait FormOutKaiinList2

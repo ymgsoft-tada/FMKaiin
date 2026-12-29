@@ -1,0 +1,46 @@
+ok 4 login 1 mihon
+ok 5 wait FormMain2  [タイトル: 会員管理システム]
+ok 6 click navKaiin
+ok 7 click btnRepIryoKikanList
+ok 8 wait FormOutIryoKikan2  [タイトル: 医療機関一覧表]
+ok 9 type iIryoFrom 20002  [→ 「20002」（5 字）]
+ok 10 vkey Tab  [フォーカス: iIryoTo]
+ok 11 type iIryoTo 20002  [→ 「20002」（5 字）]
+ok 12 vkey Tab  [フォーカス: iKumiCode]
+ok 13 key F9
+ok 14 wait-long FormReportPreview2 120  [タイトル: 印刷プレビュー]
+ok 15 expect-value repInfo.MaxPage 1
+ok 16 dump-table repInfo.View out\keep-1.tsv  [行数: 15]
+ok 17 close
+ok 18 wait FormOutIryoKikan2  [タイトル: 医療機関一覧表]
+ok 19 expect-value iIryoFrom.SelectedValue 2
+ok 20 expect-value iIryoTo.SelectedValue 2
+ok 21 key F9
+ok 22 wait-long FormReportPreview2 120  [タイトル: 印刷プレビュー]
+ok 23 dump-table repInfo.View out\keep-2.tsv  [行数: 15]
+ok 24 close
+ok 25 wait FormOutIryoKikan2  [タイトル: 医療機関一覧表]
+ok 26 key F12
+ok 27 wait FormMain2  [タイトル: 会員管理システム]
+ok 28 click btnRepIryoKikanJoho
+ok 29 wait FormOutIryoKikan2  [タイトル: 医療機関情報]
+ok 30 type iIryo 20002  [→ 「20002」（5 字）]
+ok 31 vkey Tab  [フォーカス: rdoOpSignNone]
+ok 32 show-focus  [フォーカス: rdoOpSignNone]
+ok 33 vkey Right  [フォーカス: rdoOpSignMae]
+ok 34 expect-value opSign.Kind Mae
+ok 35 key F9
+ok 36 wait-long FormReportPreview2 120  [タイトル: 印刷プレビュー]
+ok 37 click btnSave
+ok 38 filedialog out\keep-r004-sign.pdf  [ダイアログ: 名前を付けて保存]
+ok 39 wait-long FormReportPreview2 120  [タイトル: 印刷プレビュー]
+ok 40 close
+ok 41 wait FormOutIryoKikan2  [タイトル: 医療機関情報]
+ok 42 expect-value iIryo.SelectedValue 2
+ok 43 key F9
+ok 44 wait-long FormReportPreview2 120  [タイトル: 印刷プレビュー]
+ok 45 close
+ok 46 wait FormOutIryoKikan2  [タイトル: 医療機関情報]
+ok 47 key F12
+ok 48 wait FormMain2  [タイトル: 会員管理システム]
+ALL PASSED

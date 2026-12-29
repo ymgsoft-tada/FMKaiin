@@ -1,0 +1,9 @@
+ok 5 login 1 ＊＊＊
+ok 6 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 7 copy D:/temp/cc/claude/f9695674968b5f73/82bab010-d321-4caa-aafe-a52c3bfbb51b/scratchpad/qa/scen/G15/files/nodb.dbz out\nodb.dbz
+ok 8 copy D:/temp/cc/claude/f9695674968b5f73/82bab010-d321-4caa-aafe-a52c3bfbb51b/scratchpad/qa/scen/G15/files/stale-s2.db temp_re\Data.db
+ok 9 file-info Data.db  [5369856 バイト、SHA-256 124c875f2358]
+ok 10 click btnDataRestore
+ok 11 filedialog out\nodb.dbz  [ダイアログ: 復元するファイルを指定してください。]
+NG 12 msgbox OK 何らかの理由により : ScenarioException: メッセージが違います。期待: 「何らかの理由により」を含む / 実際: [成功] データの復元に成功しました。アプリケーションを再起動します。
+FAILED 1

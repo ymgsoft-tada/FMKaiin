@@ -1,0 +1,82 @@
+# NG になる: QA-143（7 桁の月額が ####。6 桁でも ####）、QA-002（005001 の内科医会の 2 行めの支払方法と、扱銀行の「9. 現金」）
+# redo-RE-K38-r027 境界用の会員 002005・005001 と、月額を 6 桁にした 102 の、2026 年の予定通知書（R027）と徴収明細書（R028）を出す。QA-143・QA-002 の起こし直し。K-38・K-37
+#   照らすのは redo-RE-K38-r027.check.py（裏の Excel で開いた表示の文字に「#」が無いか、005001 の扱銀行の欄）
+#db qa-boundary
+#timeout 1800
+sql UPDATE t_kaihi SET Kaihi_GetsugakuCost1 = 123456, Kaihi_GetsugakuCost2 = 123456, Kaihi_GetsugakuCost3 = 123456, Kaihi_GetsugakuCost4 = 123456, Kaihi_GetsugakuCost5 = 123456, Kaihi_GetsugakuCost6 = 123456, Kaihi_GetsugakuCost7 = 123456, Kaihi_GetsugakuCost8 = 123456, Kaihi_GetsugakuCost9 = 123456, Kaihi_GetsugakuCost10 = 123456, Kaihi_GetsugakuCost11 = 123456, Kaihi_GetsugakuCost12 = 123456 WHERE CD_Kaihi = 99993
+sql UPDATE t_hikiotoshi SET Hiki_Cost = 123456 WHERE ID_Kaihi = 1200 AND Hiki_DateYM >= #2026/01/01# AND Hiki_DateYM < #2027/01/01# AND ID_Kaiin IN (SELECT ID_Kaiin FROM t_kaiin WHERE CD_Kaiin = 102)
+login 1 mihon
+wait-long FormMain2 300
+dump-sql out\kk-5001.tsv SELECT h.CD_Kaihi, h.Kaihi_Name, k.KaihiShiharai FROM (t_kaiin_kaihi AS k INNER JOIN t_kaiin AS c ON k.ID_Kaiin = c.ID_Kaiin) INNER JOIN t_kaihi AS h ON k.ID_Kaihi = h.ID_Kaihi WHERE c.CD_Kaiin = 5001 ORDER BY h.CD_Kaihi
+click navKaiin
+click btnXlsNenkanChoshu
+wait FormOutExcelNenkanChoshu2
+set chkTaikai checked:true
+set rdoYotei checked:true
+type iYear 2026
+press Tab
+type iKaiinFrom 2005
+press Tab
+show-text iKaiinFrom
+key F11
+filedialog out\re-Yotei-2005.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+expect-file out\re-Yotei-2005.xlsx exists
+set rdoYotei checked:true
+type iYear 2026
+press Tab
+type iKaiinFrom 5001
+press Tab
+show-text iKaiinFrom
+key F11
+filedialog out\re-Yotei-5001.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+expect-file out\re-Yotei-5001.xlsx exists
+set rdoYotei checked:true
+type iYear 2026
+press Tab
+type iKaiinFrom 102
+press Tab
+show-text iKaiinFrom
+key F11
+filedialog out\re-Yotei-102.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+expect-file out\re-Yotei-102.xlsx exists
+set rdoJisseki checked:true
+type iYear 2026
+press Tab
+type iKaiinFrom 2005
+press Tab
+show-text iKaiinFrom
+key F11
+filedialog out\re-Jisseki-2005.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+expect-file out\re-Jisseki-2005.xlsx exists
+set rdoJisseki checked:true
+type iYear 2026
+press Tab
+type iKaiinFrom 5001
+press Tab
+show-text iKaiinFrom
+key F11
+filedialog out\re-Jisseki-5001.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+expect-file out\re-Jisseki-5001.xlsx exists
+set rdoJisseki checked:true
+type iYear 2026
+press Tab
+type iKaiinFrom 102
+press Tab
+show-text iKaiinFrom
+key F11
+filedialog out\re-Jisseki-102.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+expect-file out\re-Jisseki-102.xlsx exists
+key F12
+wait FormMain2

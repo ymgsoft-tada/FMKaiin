@@ -1,0 +1,145 @@
+# F002-menu メインメニューの全部のボタンで画面を開いて閉じる。最後に資源の量を見る
+#db qa-demo
+#timeout 900
+login 1 mihon
+wait-long FormMain2 60
+res
+focus btnKaiin
+tab-order Tab 30
+focus btnKaiin
+tab-order Shift+Tab 6
+open-time click:btnKaiin FormKaiin2
+close
+show-top
+wait FormMain2
+open-time click:btnMamisImport FormMamisImport2
+close
+show-top
+wait FormMain2
+open-time click:btnRepKaiinJoho FormOutKaiinJoho2
+close
+show-top
+wait FormMain2
+open-time click:btnRepKaiinList FormOutKaiinList2
+close
+show-top
+wait FormMain2
+open-time click:btnRepIryoKikanJoho FormOutIryoKikan2
+close
+show-top
+wait FormMain2
+open-time click:btnRepIryoKikanList FormOutIryoKikan2
+close
+show-top
+wait FormMain2
+open-time click:btnRepKaihiUchiwakeMonth FormOutKaihiUchiwakeMonth2
+close
+show-top
+wait FormMain2
+open-time click:btnRepKaihiUchiwakeYear FormOutKaihiUchiwakeYear2
+close
+show-top
+wait FormMain2
+open-time click:btnRepKaihiList FormOutKaihiList2
+close
+show-top
+wait FormMain2
+open-time click:btnRepKaihiYoteiYear FormOutKaihiYoteiYear2
+close
+show-top
+wait FormMain2
+open-time click:btnXlsKaihiShinsei FormOutExcelKaihiShinsei2
+close
+show-top
+wait FormMain2
+open-time click:btnXlsShiminByoin FormOutExcelShimingyoinKaihi2
+close
+show-top
+wait FormMain2
+open-time click:btnXlsNenkanChoshu FormOutExcelNenkanChoshu2
+close
+show-top
+wait FormMain2
+click navHikiotoshi
+open-time click:btnHikiotoshi FormHikiotoshi2
+close
+show-top
+wait FormMain2
+open-time click:btnCreateBankFile FormCreateBankFile2
+close
+show-top
+wait FormMain2
+open-time click:btnCreateIfaxFile FormCreateIfaxFile2
+close
+show-top
+wait FormMain2
+open-time click:btnRepHikiMeisai FormOutHikiotoshiKaiinMeisai2
+close
+show-top
+wait FormMain2
+open-time click:btnRepHikiotoshiKakunin FormOutHikiotoshiKakunin2
+close
+show-top
+wait FormMain2
+open-time click:btnRepSeikyuMinyukin FormOutSeikyuMinyukin2
+close
+show-top
+wait FormMain2
+open-time click:btnRepChosyuMeisaiYear FormOutChosyuMeisaiYear2
+close
+show-top
+wait FormMain2
+open-time click:btnRepHikiIkaiMeisai FormOutHikiotoshiIkaiMeisai2
+close
+show-top
+wait FormMain2
+open-time click:btnRepHikiIkaiShukei FormOutHikiotoshiIkaiShukei2
+close
+show-top
+wait FormMain2
+open-time click:btnRepHikiKozaShukei FormOutHikiotoshiKozaShukei2
+close
+show-top
+wait FormMain2
+open-time click:btnRepAtenaLabel FormOutAtenaLabel2
+close
+show-top
+wait FormMain2
+open-time click:btnXlsFurikomi FormOutExcelFurikomi2
+close
+show-top
+wait FormMain2
+open-time click:btnXlsFurikomiIrai FormOutExcelFurikomiIrai2
+close
+show-top
+wait FormMain2
+open-time click:btnXlsNofusho FormOutExcelNofusho2
+close
+show-top
+wait FormMain2
+click navMaster
+open-time click:btnMasterBasic FormMasterBasic2
+close
+show-top
+wait FormMain2
+open-time click:btnMasterTantosha FormMasterTantosha2
+close
+show-top
+wait FormMain2
+open-time click:btnMasterBankCode FormMasterBankCode2
+close
+show-top
+wait FormMain2
+open-time click:btnMasterShinryoka FormMasterShinryoka2
+close
+show-top
+wait FormMain2
+open-time click:btnMasterIryoKikan FormMasterIryoKikan2
+close
+show-top
+wait FormMain2
+open-time click:btnMasterIkaiKaihi FormMasterKaihi2
+close
+show-top
+wait FormMain2
+res

@@ -1,0 +1,111 @@
+ok 5 login 1 mihon
+ok 6 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 7 click navKaiin
+ok 8 click btnKaiin
+ok 9 wait-long FormKaiin2 60  [タイトル: 会員データ]
+ok 10 key F2
+ok 11 wait-long FormKaiin2_DlgEntry 60  [タイトル: 会員データ：追加]
+ok 13 type iName  [→ 「」（0 字）]
+ok 14 ime-commit iName 一二三四五六七八九十一二三四五六  [配列=4110411 IME の窓=True 性質=1D000A 設定できる文字列=7 文脈=True 開いていた=True 開く=True 入れる=True 確定=True → 「一二三四五六七八九十一二三四五」（15 字） ImeMode=Hiragana]
+ok 15 expect-text iName 一二三四五六七八九十一二三四五
+ok 16 type iName 一二三四五六七八九十一二三四五六  [→ 「一二三四五六七八九十一二三四五」（15 字）]
+ok 17 expect-text iName 一二三四五六七八九十一二三四五
+ok 19 type iName  [→ 「」（0 字）]
+ok 20 ime-commit iName 山田,'"%太郎  [配列=4110411 IME の窓=True 性質=1D000A 設定できる文字列=7 文脈=True 開いていた=True 開く=True 入れる=True 確定=True → 「山田，＇＂％太郎」（8 字） ImeMode=Hiragana]
+ok 21 expect-text iName 山田，＇＂％太郎
+ok 22 type iName 山田,'"%太郎  [→ 「山田，＇＂％太郎」（8 字）]
+ok 23 expect-text iName 山田，＇＂％太郎
+ok 25 type iName  [→ 「」（0 字）]
+ok 26 ime-commit iName {𠮷*16}  [配列=4110411 IME の窓=True 性質=1D000A 設定できる文字列=7 文脈=True 開いていた=True 開く=True 入れる=True 確定=True → 「𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷」（30 字） ImeMode=Hiragana]
+ok 27 expect-text iName 𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷
+ok 28 paste iName {𠮷*16}  [→ 「𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷」（30 字）]
+ok 29 expect-text iName 𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷
+ok 31 type iName  [→ 「」（0 字）]
+ok 32 ime-commit iName タブ\tあり  [配列=4110411 IME の窓=True 性質=1D000A 設定できる文字列=7 文脈=True 開いていた=True 開く=True 入れる=True 確定=True → 「タブあり」（4 字） ImeMode=Hiragana]
+ok 33 show-text iName  [「タブあり」（4 字）]
+ok 34 type iName タブ\tあり  [→ 「タブあり」（4 字）]
+ok 35 show-text iName  [「タブあり」（4 字）]
+ok 37 type iNameFurigana  [→ 「」（0 字）]
+ok 38 ime-commit iNameFurigana ひらがな漢字abcＡＢ１  [配列=4110411 IME の窓=True 性質=1D000A 設定できる文字列=7 文脈=True 開いていた=True 開く=True 入れる=True 確定=True → 「ﾋﾗｶﾞﾅabcAB1」（11 字） ImeMode=KatakanaHalf]
+ok 39 expect-text iNameFurigana ﾋﾗｶﾞﾅabcAB1
+ok 40 type iNameFurigana ひらがな漢字abcＡＢ１  [→ 「ﾋﾗｶﾞﾅabcAB1」（11 字）]
+ok 41 expect-text iNameFurigana ﾋﾗｶﾞﾅabcAB1
+ok 43 type iNameFurigana  [→ 「」（0 字）]
+ok 44 ime-commit iNameFurigana {ガ*16}  [配列=4110411 IME の窓=True 性質=1D000A 設定できる文字列=7 文脈=True 開いていた=True 開く=True 入れる=True 確定=True → 「ｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞ」（30 字） ImeMode=KatakanaHalf]
+ok 45 expect-text iNameFurigana ｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞ
+ok 46 type iNameFurigana {ガ*16}  [→ 「ｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞ」（30 字）]
+ok 47 expect-text iNameFurigana ｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞ
+ok 49 type iAddr1  [→ 「」（0 字）]
+ok 50 ime-commit iAddr1 藤沢市1-2-3  [配列=4110411 IME の窓=True 性質=1D000A 設定できる文字列=7 文脈=True 開いていた=True 開く=True 入れる=True 確定=True → 「藤沢市1－2－3」（8 字） ImeMode=Hiragana]
+ok 51 expect-text iAddr1 藤沢市1－2－3
+ok 52 type iAddr1 藤沢市1-2-3  [→ 「藤沢市1－2－3」（8 字）]
+ok 53 expect-text iAddr1 藤沢市1－2－3
+ok 54 type iAddr1  [→ 「」（0 字）]
+ok 55 ime-commit iAddr1 {住*31}  [配列=4110411 IME の窓=True 性質=1D000A 設定できる文字列=7 文脈=True 開いていた=True 開く=True 入れる=True 確定=True → 「住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住」（30 字） ImeMode=Hiragana]
+ok 56 expect-text iAddr1 住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住
+ok 58 type iAddr2  [→ 「」（0 字）]
+ok 59 ime-commit iAddr2 {ビ*31}  [配列=4110411 IME の窓=True 性質=1D000A 設定できる文字列=7 文脈=True 開いていた=True 開く=True 入れる=True 確定=True → 「ビビビビビビビビビビビビビビビビビビビビビビビビビビビビビビ」（30 字） ImeMode=Hiragana]
+ok 60 expect-text iAddr2 ビビビビビビビビビビビビビビビビビビビビビビビビビビビビビビ
+ok 61 type iAddr2 {ビ*31}  [→ 「ビビビビビビビビビビビビビビビビビビビビビビビビビビビビビビ」（30 字）]
+ok 62 expect-text iAddr2 ビビビビビビビビビビビビビビビビビビビビビビビビビビビビビビ
+ok 64 type iShusshinKou  [→ 「」（0 字）]
+ok 65 ime-commit iShusshinKou {校*41}  [配列=4110411 IME の窓=True 性質=1D000A 設定できる文字列=7 文脈=True 開いていた=True 開く=True 入れる=True 確定=True → 「校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校」（40 字） ImeMode=Hiragana]
+ok 66 expect-text iShusshinKou 校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校
+ok 67 type iShusshinDaigakuin  [→ 「」（0 字）]
+ok 68 ime-commit iShusshinDaigakuin {院*41}  [配列=4110411 IME の窓=True 性質=1D000A 設定できる文字列=7 文脈=True 開いていた=True 開く=True 入れる=True 確定=True → 「院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院」（40 字） ImeMode=Hiragana]
+ok 69 expect-text iShusshinDaigakuin 院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院
+ok 71 ime-commit iIsekiTourokuNo １２３４５６７８  [配列=4110411 IME の窓=True 性質=1D000A 設定できる文字列=7 文脈=False → 「」（0 字） ImeMode=Disable]
+ok 72 expect-text iIsekiTourokuNo
+ok 73 ime-commit iTel1_1 ０４６６  [配列=4110411 IME の窓=True 性質=1D000A 設定できる文字列=7 文脈=False → 「」（0 字） ImeMode=Disable]
+ok 74 expect-text iTel1_1
+ok 75 ime-commit iMail1 あいう  [配列=4110411 IME の窓=True 性質=1D000A 設定できる文字列=7 文脈=False → 「」（0 字） ImeMode=Disable]
+ok 76 expect-text iMail1
+ok 78 key F5
+ok 79 click iIryoShiteii10
+ok 80 type iIryoShiteiiEtc  [→ 「」（0 字）]
+ok 81 ime-commit iIryoShiteiiEtc {他*21}  [配列=4110411 IME の窓=True 性質=1D000A 設定できる文字列=7 文脈=True 開いていた=True 開く=True 入れる=True 確定=True → 「他他他他他他他他他他他他他他他他他他他他」（20 字） ImeMode=Hiragana]
+ok 82 expect-text iIryoShiteiiEtc 他他他他他他他他他他他他他他他他他他他他
+ok 84 key F6
+ok 85 type iBankCD1 0001  [→ 「0001」（4 字）]
+ok 86 type iShitenCD1 001  [→ 「001」（3 字）]
+ok 87 type iKozaNo1 1234567  [→ 「1234567」（7 字）]
+ok 88 type iKozaName1  [→ 「」（0 字）]
+ok 89 ime-commit iKozaName1 山田ﾔﾏﾀﾞ  [配列=4110411 IME の窓=True 性質=1D000A 設定できる文字列=7 文脈=True 開いていた=True 開く=True 入れる=True 確定=True → 「ﾔﾏﾀﾞ」（4 字） ImeMode=KatakanaHalf]
+ok 90 expect-text iKozaName1 ﾔﾏﾀﾞ
+ok 91 type iKozaName1 山田ﾔﾏﾀﾞ  [→ 「ﾔﾏﾀﾞ」（4 字）]
+ok 92 expect-text iKozaName1 ﾔﾏﾀﾞ
+ok 93 type iKozaName1  [→ 「」（0 字）]
+ok 94 ime-commit iKozaName1 ヤマダ　タロウ{ア*30}  [配列=4110411 IME の窓=True 性質=1D000A 設定できる文字列=7 文脈=True 開いていた=True 開く=True 入れる=True 確定=True → 「ﾔﾏﾀﾞ ﾀﾛｳｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱ」（30 字） ImeMode=KatakanaHalf]
+ok 95 expect-text iKozaName1 ﾔﾏﾀﾞ ﾀﾛｳｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱ
+ok 96 ime-commit iKozaNo2 １２３  [配列=4110411 IME の窓=True 性質=1D000A 設定できる文字列=7 文脈=False → 「」（0 字） ImeMode=Disable]
+ok 97 expect-text iKozaNo2
+ok 99 key F7
+ok 100 type iMemo  [→ 「」（0 字）]
+ok 101 ime-commit iMemo {備*1001}  [配列=4110411 IME の窓=True 性質=1D000A 設定できる文字列=7 文脈=True 開いていた=True 開く=True 入れる=True 確定=True → 「備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備」（1000 字） ImeMode=Hiragana]
+ok 102 show-value iMemo.TextLength  [値: 1000]
+ok 104 key F5
+ok 105 type iName  [→ 「」（0 字）]
+ok 106 type iNameFurigana  [→ 「」（0 字）]
+ok 107 ime-commit iName {漢*16}  [配列=4110411 IME の窓=True 性質=1D000A 設定できる文字列=7 文脈=True 開いていた=True 開く=True 入れる=True 確定=True → 「漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢」（15 字） ImeMode=Hiragana]
+ok 108 ime-commit iNameFurigana ミホン　タロウかな漢字  [配列=4110411 IME の窓=True 性質=1D000A 設定できる文字列=7 文脈=True 開いていた=True 開く=True 入れる=True 確定=True → 「ﾐﾎﾝ ﾀﾛｳｶﾅ」（9 字） ImeMode=KatakanaHalf]
+ok 109 expect-text iNameFurigana ﾐﾎﾝ ﾀﾛｳｶﾅ
+ok 110 type iAddr1  [→ 「」（0 字）]
+ok 111 ime-commit iAddr1 藤沢市1-2-3{住*30}  [配列=4110411 IME の窓=True 性質=1D000A 設定できる文字列=7 文脈=True 開いていた=True 開く=True 入れる=True 確定=True → 「藤沢市1－2－3住住住住住住住住住住住住住住住住住住住住住住」（30 字） ImeMode=Hiragana]
+ok 112 type iAddr2  [→ 「」（0 字）]
+ok 113 ime-commit iAddr2 {ビ*31}  [配列=4110411 IME の窓=True 性質=1D000A 設定できる文字列=7 文脈=True 開いていた=True 開く=True 入れる=True 確定=True → 「ビビビビビビビビビビビビビビビビビビビビビビビビビビビビビビ」（30 字） ImeMode=Hiragana]
+ok 114 type iShusshinKou  [→ 「」（0 字）]
+ok 115 ime-commit iShusshinKou {校*41}  [配列=4110411 IME の窓=True 性質=1D000A 設定できる文字列=7 文脈=True 開いていた=True 開く=True 入れる=True 確定=True → 「校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校」（40 字） ImeMode=Hiragana]
+ok 116 type iNyukaiDate 2026/04/01  [→ 「2026/04/01」（10 字）]
+ok 117 show-text iCode  [「10020」（5 字）]
+ok 118 key F11
+ok 119 wait-long FormKaiin2 60  [タイトル: 会員データ]
+ok 120 expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE CD_Kaiin = 10020 AND Kaiin_Name = '漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢'
+ok 121 expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE CD_Kaiin = 10020 AND Kaiin_NameKana = 'ﾐﾎﾝ ﾀﾛｳｶﾅ'
+ok 122 expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE CD_Kaiin = 10020 AND Kaiin_Addr1 = '藤沢市1－2－3住住住住住住住住住住住住住住住住住住住住住住'
+ok 123 expect-sql 30 SELECT LEN(Kaiin_Addr2) FROM t_kaiin WHERE CD_Kaiin = 10020
+ok 124 expect-sql 40 SELECT LEN(Kaiin_ShusshinKo) FROM t_kaiin WHERE CD_Kaiin = 10020
+ok 125 expect-sql 20 SELECT LEN(Kaiin_ShiteiiEtc) FROM t_kaiin WHERE CD_Kaiin = 10020
+ok 126 expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE CD_Kaiin = 10020 AND Kaiin_BankKozaName1 = 'ﾔﾏﾀﾞ ﾀﾛｳｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱ'
+ok 127 show-sql SELECT LEN(Kaiin_Memo) FROM t_kaiin WHERE CD_Kaiin = 10020  [値: 1000]
+ok 128 show-sql SELECT Kaiin_Mail1 & '|' & Kaiin_IsekiTorokuNo & '|' & Kaiin_Tel1 FROM t_kaiin WHERE CD_Kaiin = 10020  [値: ||]
+ALL PASSED

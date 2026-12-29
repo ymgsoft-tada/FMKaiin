@@ -1,0 +1,63 @@
+# K-41 の前半: 基本情報の振込元口座（銀行情報の訂正）の口座番号・会社コードに、見えない字（Ctrl+Shift+6）を打って登録し、FB データのヘッダーと請求書（R015）に出るかを見る
+#   口座の並びは銀行コードの順（0138 の口座が 0 行め、基本情報の振込元 2304 が 1 行め）。中身は redo-K41-ctrl.check.py で読む
+#db qa-demo
+#timeout 1200
+login 1 mihon
+wait-long FormMain2 120
+click navMaster
+click btnMasterBasic
+wait FormMasterBasic2
+key F5
+wait FormMasterBasic2_Bank
+select-row grid 1
+key F3
+wait FormMasterBasic2_Bank_DlgEntry
+expect-text iKozaNo 9100001
+type iKozaNo 123456
+vkey Ctrl+Shift+D6
+show-text iKozaNo
+vkey Tab
+type iCodeCompany 123456789
+vkey Ctrl+Shift+D6
+show-text iCodeCompany
+vkey Tab
+key F11
+wait FormMasterBasic2_Bank
+show-sql SELECT LEN(BNK_KozaNo) FROM t_bank WHERE ID_Bank = 1
+show-sql SELECT LEN(BNK_CodeCompany) FROM t_bank WHERE ID_Bank = 1
+dump-sql out\k41-bank.tsv SELECT ID_Bank, BNK_KozaNo, BNK_CodeCompany FROM t_bank
+key F12
+wait FormMasterBasic2
+key F12
+wait FormMain2
+click navHikiotoshi
+click btnCreateBankFile
+wait FormCreateBankFile2
+show-value iBank.SelectedValue
+type iDateYM 2026/12
+press Tab
+type iDate 2026/12/25
+press Tab
+key F11
+filedialog out\k41-fb.TXT
+wait-long FormLogView2 120
+dump-table Table out\k41-fblog.tsv
+click btnClose
+wait FormCreateBankFile2
+key F12
+wait FormMain2
+click navHikiotoshi
+click btnRepSeikyuMinyukin
+wait FormOutSeikyuMinyukin2
+set iTaishoYM 2026/12/01
+set iKaiinFrom index:0
+set iKaiinTo index:0
+key F9
+wait-long FormReportPreview2 180
+click btnSave
+filedialog out\k41-r015.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutSeikyuMinyukin2
+key F12
+wait FormMain2

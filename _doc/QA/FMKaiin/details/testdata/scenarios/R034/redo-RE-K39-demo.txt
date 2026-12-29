@@ -1,0 +1,28 @@
+# redo-RE-K39-demo 会員データの CSV（R034）の、マスターの名称を引く列とつなげた列を、DB から別に組み立てた値と照らす（demo）。照らすのは redo-RE-K39-demo.check.py（共通は r034names.py）。K-39
+#db qa-demo
+#timeout 900
+login 1 mihon
+wait-long FormMain2 120
+dump-sql out\k.tsv SELECT ID_Kaiin, CD_Kaiin, ID_Iryokikan, ID_Shinryoka_Main, ID_Ishikai_Idomae, ID_Ishikai_Idosaki, ID_ShisetsuGyomu, Kaiin_Sex, Kaiin_TypeZaiseki, Kaiin_TypeKaiin, Kaiin_TypeTaikaiJiyu, Kaiin_TypeGenmen, Kaiin_BankCode1, Kaiin_BankShitenCode1, Kaiin_BankKozaType1, Kaiin_BankCode2, Kaiin_BankShitenCode2, Kaiin_BankKozaType2, Kaiin_BankCode3, Kaiin_BankShitenCode3, Kaiin_BankKozaType3, Kaiin_Shiteii, Kaiin_BunshoSofusaki, Kaiin_FaxSofusaki, Kaiin_KaihiUchiwake, Kaiin_JushoKeisai FROM t_kaiin ORDER BY CD_Kaiin
+dump-sql out\irk.tsv SELECT ID_Iryokikan, IRK_Code, IRK_Name, IRK_Tsusho, IRK_TsushoKana, IRK_Post, IRK_Addr1, IRK_Addr2, IRK_Tel1, IRK_Fax1, IRK_KaisetsuShutai, IRK_ByoshoUmu, IRK_Kyoka, IRK_Kaigo, IRK_Etc, IRK_Memo, IRK_KumiCode FROM t_iryokikan
+dump-sql out\srk.tsv SELECT ID_Shinryoka, SRK_Code, SRK_Name FROM t_shinryoka
+dump-sql out\isk.tsv SELECT ID_Ishikai, ISK_Name FROM t_ishikai
+dump-sql out\kst.tsv SELECT ID_Kaisetsushutai, KST_Name FROM t_kaisetsushutai
+dump-sql out\kmc.tsv SELECT ID_KumiCode, KMC_Name FROM t_kumicd
+dump-sql out\sgy.tsv SELECT ID_ShisetsuGyomu, SGY_Name FROM t_shisetsugyomu
+dump-sql out\bank.tsv SELECT BCD_Code, BCD_CodeShiten, BCD_FullName, BCD_NameShiten FROM t_bank_code
+dump-sql out\tanto.tsv SELECT k.ID_Kaiin, s.SRK_Code, s.SRK_Name FROM t_kaiin_shinryoka AS k INNER JOIN t_shinryoka AS s ON k.ID_Shinryoka = s.ID_Shinryoka
+dump-sql out\gakkai.tsv SELECT k.ID_Kaiin, g.GKAI_Code, g.GKAI_Name FROM t_kaiin_gakkai AS k INNER JOIN t_gakkai AS g ON k.ID_Gakkai = g.ID_Gakkai
+dump-sql out\kaihi.tsv SELECT k.ID_Kaiin, h.CD_Kaihi, h.Kaihi_Name, k.KaihiShiharai FROM t_kaiin_kaihi AS k INNER JOIN t_kaihi AS h ON k.ID_Kaihi = h.ID_Kaihi
+click navKaiin
+click btnKaiin
+wait-long FormKaiin2 60
+set chkUnUsed checked:true
+dump-table dvKaiin out\kaiin-all-list.tsv
+key F10
+filedialog out\kaiin-all.csv
+wait-long FormLogView2 120
+click btnClose
+wait FormKaiin2
+key F12
+wait FormMain2

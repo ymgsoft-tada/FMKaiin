@@ -1,0 +1,124 @@
+# F031 宛名ラベルの画面の入力（印字開始位置・枚数の範囲の外、空欄、用紙の切り替え、PDF の上書き、くり返しの開閉）（demo）
+#db qa-demo
+#timeout 900
+login 1 mihon
+wait-long FormMain2 300
+click navHikiotoshi
+open-time click:btnRepAtenaLabel FormOutAtenaLabel2
+show-focus
+show-value lblCount.Text
+tab-order Tab 12
+capture F031-initial
+# 12 面: 段は 1〜6、列は 1〜2、枚数は 1〜99。範囲の外は入力欄が受け付けない
+type numRow 7
+press Tab
+show-value numRow.Value
+show-text numRow
+type numRow 0
+press Tab
+show-value numRow.Value
+type numRow -1
+press Tab
+show-value numRow.Value
+type numRow ６
+press Tab
+expect-value numRow.Value 6
+type numCol 3
+press Tab
+show-value numCol.Value
+type numCopy 100
+press Tab
+show-value numCopy.Value
+type numCopy 99
+press Tab
+expect-value numCopy.Value 99
+type numCopy 1
+press Tab
+type numRow abc
+press Tab
+show-value numRow.Value
+paste numRow 2\r\n
+press Tab
+show-value numRow.Value
+# 空欄のまま F9
+type numRow
+vkey F9
+show-tooltip
+show-focus
+msgbox-none
+type numRow 6
+press Tab
+type numCol 2
+press Tab
+# 用紙を変えると、開始位置は 1 行 1 列に戻り、範囲が変わる
+set cmbPaper index:1
+expect-value numRow.Value 1
+expect-value numCol.Value 1
+type numRow 6
+press Tab
+show-value numRow.Value
+type numCol 5
+press Tab
+show-value numCol.Value
+type numCol 4
+press Tab
+expect-value numCol.Value 4
+set cmbPaper index:0
+expect-value numRow.Value 1
+expect-value numCol.Value 1
+# 枚数が空欄
+type numCopy
+vkey F9
+show-tooltip
+type numCopy 1
+press Tab
+# PDF の初めの名前と上書き
+key F9
+wait-long FormReportPreview2 900
+click btnSave
+dialog-show
+filedialog out\ow.pdf
+wait-long FormReportPreview2 300
+file-info out\ow.pdf
+click btnSave
+filedialog-ow out\ow.pdf No
+wait-long FormReportPreview2 300
+click btnSave
+filedialog-ow out\ow.pdf Yes
+wait-long FormReportPreview2 300
+file-info out\ow.pdf
+close
+wait FormOutAtenaLabel2
+# CSV の初めの名前と上書き
+key F7
+dialog-show
+filedialog out\ow.csv
+wait-long FormLogView2 300
+click btnClose
+wait FormOutAtenaLabel2
+key F7
+filedialog-ow out\ow.csv Yes
+wait-long FormLogView2 300
+dump-table Table out\ow.csv.log.tsv
+click btnClose
+wait FormOutAtenaLabel2
+# F9 の 2 度押し
+vkey F9 2 200
+wait-long FormReportPreview2 900
+sleep 1000
+show-top
+close
+wait FormOutAtenaLabel2
+show-top
+# Esc
+vkey Escape
+sleep 500
+show-top
+wait FormOutAtenaLabel2
+res
+repeat 25 key F12 | wait FormMain2 | click btnRepAtenaLabel | wait-long FormOutAtenaLabel2 300
+res
+repeat 15 key F9 | wait-long FormReportPreview2 900 | close | wait FormOutAtenaLabel2
+res
+key F12
+wait FormMain2

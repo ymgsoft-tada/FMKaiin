@@ -1,0 +1,73 @@
+# 負荷用: 依頼書・納付書 3 種・総合振込を出す
+#   期待値: すべて一致。中身の突き合わせは R030-check.py（引数は、データの名前と out フォルダー）
+#db qa-load
+#timeout 2400
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+click btnXlsFurikomiIrai
+wait FormOutExcelFurikomiIrai2
+set iDateYM 2026/11/01
+wait FormOutExcelFurikomiIrai2
+show-value iDate.Value
+key F11
+filedialog out\irai-202611.xlsx
+sleep 1500
+wait FormOutExcelFurikomiIrai2
+expect-file out\irai-202611.xlsx exists
+key F12
+wait FormMain2
+click btnXlsNofusho
+wait FormOutExcelNofusho2
+set iDateYM 2026/11/01
+wait FormOutExcelNofusho2
+set rdoNichii checked:true
+key F11
+filedialog out\nof-202611-1.xlsx
+sleep 1200
+wait FormOutExcelNofusho2
+expect-file out\nof-202611-1.xlsx exists
+set rdoKeni checked:true
+key F11
+filedialog out\nof-202611-2.xlsx
+sleep 1200
+wait FormOutExcelNofusho2
+expect-file out\nof-202611-2.xlsx exists
+set rdoShii checked:true
+key F11
+filedialog out\nof-202611-3.xlsx
+sleep 1200
+wait FormOutExcelNofusho2
+expect-file out\nof-202611-3.xlsx exists
+set iDateYM 2026/10/01
+wait FormOutExcelNofusho2
+set rdoNichii checked:true
+key F11
+filedialog out\nof-202610-1.xlsx
+sleep 1200
+wait FormOutExcelNofusho2
+expect-file out\nof-202610-1.xlsx exists
+set rdoKeni checked:true
+key F11
+filedialog out\nof-202610-2.xlsx
+sleep 1200
+wait FormOutExcelNofusho2
+expect-file out\nof-202610-2.xlsx exists
+set rdoShii checked:true
+key F11
+filedialog out\nof-202610-3.xlsx
+sleep 1200
+wait FormOutExcelNofusho2
+expect-file out\nof-202610-3.xlsx exists
+key F12
+wait FormMain2
+click btnXlsFurikomi
+wait FormOutExcelFurikomi2
+set iDateYM 2026/11/01
+wait FormOutExcelFurikomi2
+key F11
+filedialog out\furi-202611.xlsx
+sleep 1200
+wait FormOutExcelFurikomi2
+key F12
+wait FormMain2

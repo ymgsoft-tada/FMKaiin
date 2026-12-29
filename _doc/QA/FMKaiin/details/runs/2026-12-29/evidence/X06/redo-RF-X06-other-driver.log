@@ -1,0 +1,68 @@
+ok 6 login 1 mihon
+ok 7 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 8 res  [USER 115, GDI 97, ハンドル 702, Private 196432 KB, 最大 Working 228944 KB, 管理 114917 KB]
+ok 9 click navHikiotoshi
+ok 10 click btnCreateBankFile
+ok 11 wait FormCreateBankFile2  [タイトル: FBデータ作成]
+ok 12 set iDateYM 2026/11/01
+ok 13 set iDate 2026/11/25
+ok 14 key F11
+ok 15 filedialog out\fb.txt  [ダイアログ: 保存先を指定してください。]
+ok 16 wait-long FormLogView2 300  [タイトル: 実行結果]
+ok 17 click btnClose
+ok 18 wait FormCreateBankFile2  [タイトル: FBデータ作成]
+ok 19 res  [USER 199, GDI 226, ハンドル 1244, Private 214568 KB, 最大 Working 274600 KB, 管理 115531 KB]
+ok 20 repeat 25 key F11 | filedialog-over out\fb.txt Yes | wait-long FormLogView2 300 | click btnClose | wait FormCreateBankFile2  [25 回 120125ms]
+ok 21 res  [USER 212, GDI 231, ハンドル 1671, Private 220224 KB, 最大 Working 288424 KB, 管理 115551 KB]
+ok 22 repeat 25 key F11 | filedialog-over out\fb.txt Yes | wait-long FormLogView2 300 | click btnClose | wait FormCreateBankFile2  [25 回 120865ms]
+ok 23 res  [USER 213, GDI 231, ハンドル 2046, Private 227480 KB, 最大 Working 288920 KB, 管理 115580 KB]
+ok 24 file-info out\fb.txt  [81374 バイト、SHA-256 3177e6c0f475]
+ok 25 key F12
+ok 26 wait FormMain2  [タイトル: 会員管理システム]
+ok 27 click btnCreateIfaxFile
+ok 28 wait FormCreateIfaxFile2  [タイトル: iFAXデータ作成]
+ok 29 key F11
+ok 30 filedialog out\ifax.txt  [ダイアログ: 保存先を指定してください。]
+ok 31 wait-long FormLogView2 300  [タイトル: 実行結果]
+ok 32 click btnClose
+ok 33 wait FormCreateIfaxFile2  [タイトル: iFAXデータ作成]
+ok 34 res  [USER 211, GDI 227, ハンドル 2086, Private 226816 KB, 最大 Working 290904 KB, 管理 115589 KB]
+ok 35 repeat 25 key F11 | filedialog-over out\ifax.txt Yes | wait-long FormLogView2 300 | click btnClose | wait FormCreateIfaxFile2  [25 回 119609ms]
+ok 36 res  [USER 213, GDI 227, ハンドル 2479, Private 227312 KB, 最大 Working 296904 KB, 管理 115591 KB]
+ok 37 repeat 25 key F11 | filedialog-over out\ifax.txt Yes | wait-long FormLogView2 300 | click btnClose | wait FormCreateIfaxFile2  [25 回 119578ms]
+ok 38 res  [USER 210, GDI 227, ハンドル 2832, Private 227384 KB, 最大 Working 296904 KB, 管理 115591 KB]
+ok 39 key F12
+ok 40 wait FormMain2  [タイトル: 会員管理システム]
+ok 41 click btnRepAtenaLabel
+ok 42 wait-long FormOutAtenaLabel2 300  [タイトル: 宛名ラベル]
+ok 43 set rdoKaiin checked:true
+ok 44 key F9
+ok 45 wait-long FormReportPreview2 900  [タイトル: 印刷プレビュー]
+ok 46 preview-ready 600  [ページ 59、画面に描いた 0 ms、前もって作る PDF（全ページ）を書き終えた 305 ms]
+ok 47 close
+ok 48 wait FormOutAtenaLabel2  [タイトル: 宛名ラベル]
+ok 49 res  [USER 351, GDI 244, ハンドル 2846, Private 239220 KB, 最大 Working 318880 KB, 管理 116896 KB]
+ok 50 repeat 25 key F9 | wait-long FormReportPreview2 900 | preview-ready 600 | close | wait FormOutAtenaLabel2  [25 回 52950ms]
+ok 51 res  [USER 345, GDI 244, ハンドル 2805, Private 287460 KB, 最大 Working 382828 KB, 管理 116893 KB]
+ok 52 repeat 25 key F9 | wait-long FormReportPreview2 900 | preview-ready 600 | close | wait FormOutAtenaLabel2  [25 回 52979ms]
+ok 53 res  [USER 344, GDI 244, ハンドル 2807, Private 315456 KB, 最大 Working 416816 KB, 管理 116893 KB]
+ok 54 key F12
+ok 55 wait FormMain2  [タイトル: 会員管理システム]
+ok 56 click navKaiin
+ok 57 click btnMamisImport
+ok 58 wait FormMamisImport2  [タイトル: MAMISデータ取込]
+ok 59 set iFile <作業フォルダー>\scen\RF\data\fh-load-mamis.csv
+ok 60 key F11
+ok 61 wait-long FormMamisImport2_DlgConfirm 300  [タイトル: MAMISデータ取込：取込確認]
+ok 62 key F12
+ok 63 wait FormMamisImport2  [タイトル: MAMISデータ取込]
+ok 64 res  [USER 208, GDI 229, ハンドル 2818, Private 308448 KB, 最大 Working 416816 KB, 管理 116053 KB]
+ok 65 repeat 25 key F11 | wait-long FormMamisImport2_DlgConfirm 300 | key F12 | wait FormMamisImport2  [25 回 55061ms]
+ok 66 res  [USER 204, GDI 229, ハンドル 2787, Private 304404 KB, 最大 Working 416816 KB, 管理 116055 KB]
+ok 67 repeat 25 key F11 | wait-long FormMamisImport2_DlgConfirm 300 | key F12 | wait FormMamisImport2  [25 回 54369ms]
+ok 68 res  [USER 203, GDI 227, ハンドル 2787, Private 304492 KB, 最大 Working 416816 KB, 管理 116055 KB]
+ok 69 repeat 25 key F12 | wait FormMain2 | click btnMamisImport | wait FormMamisImport2  [25 回 52931ms]
+ok 70 res  [USER 200, GDI 229, ハンドル 2761, Private 301264 KB, 最大 Working 416816 KB, 管理 115842 KB]
+ok 71 key F12
+ok 72 wait FormMain2  [タイトル: 会員管理システム]
+ALL PASSED

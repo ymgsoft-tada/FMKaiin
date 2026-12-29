@@ -1,0 +1,20 @@
+ok 3 login 1 mihon
+ok 4 wait-long FormMain2 300  [タイトル: 会員管理システム]
+ok 5 click navHikiotoshi
+ok 6 click btnHikiotoshi
+ok 7 wait-long FormHikiotoshi2 120  [タイトル: 引落データ作成]
+ok 8 set iDateYM 2026/11/01
+ok 9 wait-long FormHikiotoshi2 120  [タイトル: 引落データ作成]
+ok 10 show-value iTotalCost.Value  [値: 35405048]
+ok 11 show-value dvGrid.Count  [値: 703]
+ok 12 show-sql SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/11/01#  [値: 4066]
+ok 13 show-sql SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/11/01#  [値: 35405048]
+ok 14 key F5
+ok 15 msgbox Yes  [メッセージ: [確認] 令和08年11月度の引落データは既に存在します。 / 作成済みのデータは全てクリアされますが、再作成しますか？]
+ok 16 msgbox Yes  [メッセージ: [確認] 再作成すると元には戻せません。本当によろしいですか？]
+ok 17 msgbox OK 作成しました  [メッセージ: [成功] 令和08年11月度の引落データを作成しました。]
+ok 18 wait-long FormHikiotoshi2 120  [タイトル: 引落データ作成]
+ok 19 show-value iTotalCost.Value  [値: 35405048]
+ok 20 show-sql SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/11/01#  [値: 4066]
+ok 21 show-sql SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/11/01#  [値: 35405048]
+ALL PASSED

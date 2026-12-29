@@ -1,0 +1,91 @@
+ok 5 login 1 mihon
+ok 6 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 7 click navHikiotoshi
+ok 8 click btnRepHikiotoshiKakunin
+ok 9 wait FormOutHikiotoshiKakunin2  [タイトル: 引落金額確認表]
+ok 10 set rdoTangetsu checked:true
+ok 11 set iTaishoYM 2026/11/01
+ok 12 res  [USER 170, GDI 124, ハンドル 704, Private 202492 KB, 最大 Working 235260 KB, 管理 115644 KB]
+ok 14 key F9
+ok 15 wait-long FormReportPreview2 120  [タイトル: 印刷プレビュー]
+ok 16 preview-ready 300  [ページ 25、画面に描いた 0 ms、前もって作る PDF（全ページ）を書き終えた 676 ms]
+ok 17 preview-walk  [全 25 ページ。2 ページ目から 24 ページを順に描いた。計 1910 ms、1 ページで最も長い 95 ms]
+ok 18 close
+ok 19 wait FormOutHikiotoshiKakunin2  [タイトル: 引落金額確認表]
+ok 20 res  [USER 168, GDI 124, ハンドル 718, Private 213156 KB, 最大 Working 280616 KB, 管理 116034 KB]
+ok 21 repeat 25 key F9 | wait-long FormReportPreview2 120 | preview-ready 300 | close | wait FormOutHikiotoshiKakunin2  [25 回 52975ms]
+ok 22 res  [USER 166, GDI 126, ハンドル 692, Private 282424 KB, 最大 Working 357472 KB, 管理 116052 KB]
+ok 23 repeat 25 key F9 | wait-long FormReportPreview2 120 | preview-ready 300 | close | wait FormOutHikiotoshiKakunin2  [25 回 53661ms]
+ok 24 res  [USER 166, GDI 126, ハンドル 690, Private 273212 KB, 最大 Working 366756 KB, 管理 116067 KB]
+ok 25 repeat 25 key F9 | wait-long FormReportPreview2 120 | preview-ready 300 | close | wait FormOutHikiotoshiKakunin2  [25 回 53011ms]
+ok 26 res  [USER 162, GDI 126, ハンドル 681, Private 277248 KB, 最大 Working 366756 KB, 管理 116066 KB]
+ok 27 repeat 25 key F9 | wait-long FormReportPreview2 120 | preview-ready 300 | close | wait FormOutHikiotoshiKakunin2  [25 回 54691ms]
+ok 28 res  [USER 162, GDI 126, ハンドル 682, Private 280644 KB, 最大 Working 367552 KB, 管理 116066 KB]
+ok 30 repeat 10 key F9 | wait-long FormReportPreview2 120 | preview-ready 300 | preview-walk | close | wait FormOutHikiotoshiKakunin2  [10 回 46329ms]
+ok 31 res  [USER 162, GDI 126, ハンドル 687, Private 271772 KB, 最大 Working 367552 KB, 管理 116093 KB]
+ok 32 key F12
+ok 33 wait FormMain2  [タイトル: 会員管理システム]
+ok 34 click btnRepHikiMeisai
+ok 35 wait FormOutHikiotoshiKaiinMeisai2  [タイトル: 会員別引落明細表]
+ok 36 set rdoTangetsu checked:true
+ok 37 set iTaishoYM 2026/11/01
+ok 38 key F9
+ok 39 wait-long FormReportPreview2 120  [タイトル: 印刷プレビュー]
+ok 40 preview-ready 300  [ページ 75、画面に描いた 0 ms、前もって作る PDF（全ページ）を書き終えた 921 ms]
+ok 41 preview-walk  [全 75 ページ。2 ページ目から 74 ページを順に描いた。計 7278 ms、1 ページで最も長い 189 ms]
+ok 42 close
+ok 43 wait FormOutHikiotoshiKaiinMeisai2  [タイトル: 会員別引落明細表]
+ok 44 repeat 25 key F9 | wait-long FormReportPreview2 120 | preview-ready 300 | close | wait FormOutHikiotoshiKaiinMeisai2  [25 回 65675ms]
+ok 45 res  [USER 159, GDI 130, ハンドル 682, Private 288656 KB, 最大 Working 390376 KB, 管理 116178 KB]
+ok 46 repeat 25 key F9 | wait-long FormReportPreview2 120 | preview-ready 300 | close | wait FormOutHikiotoshiKaiinMeisai2  [25 回 61765ms]
+ok 47 res  [USER 158, GDI 130, ハンドル 688, Private 292432 KB, 最大 Working 390376 KB, 管理 116170 KB]
+ok 48 key F12
+ok 49 wait FormMain2  [タイトル: 会員管理システム]
+ok 50 click btnRepHikiIkaiShukei
+ok 51 wait FormOutHikiotoshiIkaiShukei2  [タイトル: 所属医会別引落集計表]
+ok 52 set rdoTangetsu checked:true
+ok 53 set iTaishoYM 2026/11/01
+ok 54 key F9
+ok 55 wait-long FormReportPreview2 120  [タイトル: 印刷プレビュー]
+ok 56 preview-ready 300  [ページ 3、画面に描いた 0 ms、前もって作る PDF（全ページ）を書き終えた 61 ms]
+ok 57 preview-walk  [全 3 ページ。2 ページ目から 2 ページを順に描いた。計 282 ms、1 ページで最も長い 172 ms]
+ok 58 close
+ok 59 wait FormOutHikiotoshiIkaiShukei2  [タイトル: 所属医会別引落集計表]
+ok 60 repeat 25 key F9 | wait-long FormReportPreview2 120 | preview-ready 300 | close | wait FormOutHikiotoshiIkaiShukei2  [25 回 53303ms]
+ok 61 res  [USER 154, GDI 126, ハンドル 680, Private 272012 KB, 最大 Working 390376 KB, 管理 116133 KB]
+ok 62 repeat 25 key F9 | wait-long FormReportPreview2 120 | preview-ready 300 | close | wait FormOutHikiotoshiIkaiShukei2  [25 回 55876ms]
+ok 63 res  [USER 155, GDI 126, ハンドル 682, Private 281136 KB, 最大 Working 390376 KB, 管理 116133 KB]
+ok 64 key F12
+ok 65 wait FormMain2  [タイトル: 会員管理システム]
+ok 66 click btnRepHikiKozaShukei
+ok 67 wait FormOutHikiotoshiKozaShukei2  [タイトル: 引落口座別集計表]
+ok 68 set rdoTangetsu checked:true
+ok 69 set iTaishoYM 2026/11/01
+ok 70 key F9
+ok 71 wait-long FormReportPreview2 120  [タイトル: 印刷プレビュー]
+ok 72 preview-ready 300  [ページ 4、画面に描いた 0 ms、前もって作る PDF（全ページ）を書き終えた 0 ms]
+ok 73 preview-walk  [全 4 ページ。2 ページ目から 3 ページを順に描いた。計 241 ms、1 ページで最も長い 95 ms]
+ok 74 close
+ok 75 wait FormOutHikiotoshiKozaShukei2  [タイトル: 引落口座別集計表]
+ok 76 repeat 25 key F9 | wait-long FormReportPreview2 120 | preview-ready 300 | close | wait FormOutHikiotoshiKozaShukei2  [25 回 54762ms]
+ok 77 res  [USER 151, GDI 122, ハンドル 682, Private 275568 KB, 最大 Working 390376 KB, 管理 115947 KB]
+ok 78 repeat 25 key F9 | wait-long FormReportPreview2 120 | preview-ready 300 | close | wait FormOutHikiotoshiKozaShukei2  [25 回 55938ms]
+ok 79 res  [USER 151, GDI 122, ハンドル 682, Private 267148 KB, 最大 Working 390376 KB, 管理 115947 KB]
+ok 80 key F12
+ok 81 wait FormMain2  [タイトル: 会員管理システム]
+ok 82 click navKaiin
+ok 83 click btnRepKaiinList
+ok 84 wait FormOutKaiinList2  [タイトル: 会員一覧表]
+ok 85 key F9
+ok 86 wait-long FormReportPreview2 120  [タイトル: 印刷プレビュー]
+ok 87 preview-ready 300  [ページ 47、画面に描いた 0 ms、前もって作る PDF（全ページ）を書き終えた 0 ms]
+ok 88 preview-walk  [全 47 ページ。2 ページ目から 46 ページを順に描いた。計 5268 ms、1 ページで最も長い 207 ms]
+ok 89 close
+ok 90 wait FormOutKaiinList2  [タイトル: 会員一覧表]
+ok 91 repeat 25 key F9 | wait-long FormReportPreview2 120 | preview-ready 300 | close | wait FormOutKaiinList2  [25 回 55448ms]
+ok 92 res  [USER 158, GDI 124, ハンドル 680, Private 285340 KB, 最大 Working 390376 KB, 管理 118871 KB]
+ok 93 repeat 25 key F9 | wait-long FormReportPreview2 120 | preview-ready 300 | close | wait FormOutKaiinList2  [25 回 58730ms]
+ok 94 res  [USER 157, GDI 122, ハンドル 680, Private 292536 KB, 最大 Working 390376 KB, 管理 118872 KB]
+ok 95 key F12
+ok 96 wait FormMain2  [タイトル: 会員管理システム]
+ALL PASSED

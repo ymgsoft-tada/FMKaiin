@@ -1,0 +1,23 @@
+ok 6 login 1 mihon
+ok 7 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 8 click navHikiotoshi
+ok 9 click btnRepAtenaLabel
+ok 10 wait-long FormOutAtenaLabel2 300  [タイトル: 宛名ラベル]
+ok 11 set rdoKaiin checked:true
+ok 12 res  [USER 294, GDI 137, ハンドル 699, Private 214840 KB, 最大 Working 252984 KB, 管理 116482 KB]
+ok 13 repeat 25 key F9 | wait-long FormReportPreview2 900 | preview-ready 600 | close | wait FormOutAtenaLabel2  [25 回 52962ms]
+ok 14 res  [USER 290, GDI 134, ハンドル 689, Private 265352 KB, 最大 Working 339068 KB, 管理 116780 KB]
+ok 15 repeat 25 key F9 | wait-long FormReportPreview2 900 | preview-ready 600 | close | wait FormOutAtenaLabel2  [25 回 52799ms]
+ok 16 res  [USER 290, GDI 134, ハンドル 689, Private 295164 KB, 最大 Working 375648 KB, 管理 116796 KB]
+ok 17 repeat 25 key F9 | wait-long FormReportPreview2 900 | preview-ready 600 | close | wait FormOutAtenaLabel2  [25 回 53133ms]
+ok 18 res  [USER 286, GDI 134, ハンドル 678, Private 298380 KB, 最大 Working 375648 KB, 管理 116796 KB]
+ok 19 repeat 25 key F9 | wait-long FormReportPreview2 900 | preview-ready 600 | close | wait FormOutAtenaLabel2  [25 回 53030ms]
+ok 20 res  [USER 286, GDI 134, ハンドル 678, Private 303004 KB, 最大 Working 377284 KB, 管理 116796 KB]
+ok 21 repeat 25 key F9 | wait-long FormReportPreview2 900 | preview-ready 600 | close | wait FormOutAtenaLabel2  [25 回 53224ms]
+ok 22 res  [USER 286, GDI 134, ハンドル 685, Private 285132 KB, 最大 Working 377284 KB, 管理 116797 KB]
+ok 23 repeat 25 key F9 | wait-long FormReportPreview2 900 | preview-ready 600 | close | wait FormOutAtenaLabel2  [25 回 53458ms]
+ok 24 res  [USER 286, GDI 134, ハンドル 685, Private 289892 KB, 最大 Working 377732 KB, 管理 116797 KB]
+ok 25 key F12
+ok 26 wait FormMain2  [タイトル: 会員管理システム]
+ok 27 res  [USER 129, GDI 106, ハンドル 685, Private 280304 KB, 最大 Working 377732 KB, 管理 115610 KB]
+ALL PASSED

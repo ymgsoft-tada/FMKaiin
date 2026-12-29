@@ -1,0 +1,21 @@
+ok 4 sql UPDATE t_mamis_log SET ID_Tanto = 1  [行数: 2]
+ok 5 login 0 ＊＊＊
+ok 6 wait FormMain2  [タイトル: 会員管理システム]
+ok 7 click navMaster
+ok 8 expect-visible btnMasterKyuDataIko true
+ok 9 click btnMasterTantosha
+ok 10 wait FormMasterTantosha2  [タイトル: 担当者マスタ]
+ok 11 expect-value dvTanto.Count 2
+ok 12 select-row grid 1
+ok 13 key F4
+ok 14 msgbox Yes 2  [メッセージ: [確認] 2 : 見本　次郎を削除しますか？]
+ok 15 wait FormMasterTantosha2  [タイトル: 担当者マスタ]
+ok 16 expect-value dvTanto.Count 1
+ok 17 select-row grid 0
+ok 18 key F4
+ok 19 msgbox OK  [メッセージ: [確認] 担当者が1人だけのため、1 : 見本　花子を削除することはできません。]
+ok 20 wait FormMasterTantosha2  [タイトル: 担当者マスタ]
+ok 21 expect-sql 1 SELECT COUNT(*) FROM t_tantosha WHERE CD_Tanto = 1
+ok 22 key F12
+ok 23 wait FormMain2  [タイトル: 会員管理システム]
+ALL PASSED

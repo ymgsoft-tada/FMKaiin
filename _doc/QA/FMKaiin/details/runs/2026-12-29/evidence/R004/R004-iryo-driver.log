@@ -1,0 +1,94 @@
+ok 8 sql INSERT INTO t_iryokikan_shinryoka (ID_Iryokikan, ID_Shinryoka, Chk_Shinryoka) VALUES (1, 2, False)  [行数: 1]
+ok 9 sql UPDATE t_iryokikan SET IRK_Kaigo = False, IRK_Etc = True, IRK_Memo = '訪問看護' WHERE IRK_Code = 20002  [行数: 1]
+ok 10 sql UPDATE t_iryokikan SET IRK_Kaigo = False, IRK_Etc = False, IRK_Memo = '名称だけ' WHERE IRK_Code = 20003  [行数: 1]
+ok 11 sql UPDATE t_iryokikan SET IRK_Kaigo = False, IRK_Etc = True, IRK_Memo = NULL WHERE IRK_Code = 20004  [行数: 1]
+ok 12 sql UPDATE t_iryokikan SET IRK_KumiCode = 0, IRK_KaisetsuShutai = NULL WHERE IRK_Code = 20005  [行数: 1]
+ok 13 sql UPDATE t_iryokikan SET IRK_Addr1 = '神奈川県藤沢市見本町一丁目二番三号見本ビル四階', IRK_Addr2 = '見本の住所の下の段の二十五文字の例の例の例例' WHERE IRK_Code = 20001  [行数: 1]
+ok 14 login 1 mihon
+ok 15 wait FormMain2  [タイトル: 会員管理システム]
+ok 16 click navKaiin
+ok 17 click btnRepIryoKikanJoho
+ok 18 wait FormOutIryoKikan2  [タイトル: 医療機関情報]
+ok 19 set iIryo index:0
+ok 20 show-text iIryo  [「20001」（5 字）]
+ok 21 key F9
+ok 22 wait-long FormReportPreview2 120  [タイトル: 印刷プレビュー]
+ok 23 click btnSave
+ok 24 filedialog out\iryo-r004-0.pdf  [ダイアログ: 名前を付けて保存]
+ok 25 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 26 close
+ok 27 wait FormOutIryoKikan2  [タイトル: 医療機関情報]
+ok 28 set iIryo index:1
+ok 29 show-text iIryo  [「20002」（5 字）]
+ok 30 key F9
+ok 31 wait-long FormReportPreview2 120  [タイトル: 印刷プレビュー]
+ok 32 sleep 1000
+ok 33 capture iryo-r004-1
+ok 34 click btnSave
+ok 35 filedialog out\iryo-r004-1.pdf  [ダイアログ: 名前を付けて保存]
+ok 36 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 37 close
+ok 38 wait FormOutIryoKikan2  [タイトル: 医療機関情報]
+ok 39 set iIryo index:2
+ok 40 show-text iIryo  [「20003」（5 字）]
+ok 41 key F9
+ok 42 wait-long FormReportPreview2 120  [タイトル: 印刷プレビュー]
+ok 43 sleep 1000
+ok 44 capture iryo-r004-2
+ok 45 click btnSave
+ok 46 filedialog out\iryo-r004-2.pdf  [ダイアログ: 名前を付けて保存]
+ok 47 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 48 close
+ok 49 wait FormOutIryoKikan2  [タイトル: 医療機関情報]
+ok 50 set iIryo index:3
+ok 51 show-text iIryo  [「20004」（5 字）]
+ok 52 key F9
+ok 53 wait-long FormReportPreview2 120  [タイトル: 印刷プレビュー]
+ok 54 click btnSave
+ok 55 filedialog out\iryo-r004-3.pdf  [ダイアログ: 名前を付けて保存]
+ok 56 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 57 close
+ok 58 wait FormOutIryoKikan2  [タイトル: 医療機関情報]
+ok 59 set iIryo index:4
+ok 60 show-text iIryo  [「20005」（5 字）]
+ok 61 key F9
+ok 62 wait-long FormReportPreview2 120  [タイトル: 印刷プレビュー]
+ok 63 click btnSave
+ok 64 filedialog out\iryo-r004-4.pdf  [ダイアログ: 名前を付けて保存]
+ok 65 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 66 close
+ok 67 wait FormOutIryoKikan2  [タイトル: 医療機関情報]
+ok 68 set iIryo index:5
+ok 69 show-text iIryo  [「20006」（5 字）]
+ok 70 key F9
+ok 71 wait-long FormReportPreview2 120  [タイトル: 印刷プレビュー]
+ok 72 click btnSave
+ok 73 filedialog out\iryo-r004-5.pdf  [ダイアログ: 名前を付けて保存]
+ok 74 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 75 close
+ok 76 wait FormOutIryoKikan2  [タイトル: 医療機関情報]
+ok 77 key F12
+ok 78 wait FormMain2  [タイトル: 会員管理システム]
+ok 79 click btnRepIryoKikanList
+ok 80 wait FormOutIryoKikan2  [タイトル: 医療機関一覧表]
+ok 81 set chkTaikaiNozoku checked:false
+ok 82 key F9
+ok 83 wait-long FormReportPreview2 120  [タイトル: 印刷プレビュー]
+ok 84 click btnSave
+ok 85 filedialog out\iryo-r005.pdf  [ダイアログ: 名前を付けて保存]
+ok 86 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 87 close
+ok 88 wait FormOutIryoKikan2  [タイトル: 医療機関一覧表]
+ok 89 key F12
+ok 90 wait FormMain2  [タイトル: 会員管理システム]
+ok 91 click btnRepKaiinJoho
+ok 92 wait FormOutKaiinJoho2  [タイトル: 会員情報]
+ok 93 set chkTaikai checked:true
+ok 94 key F9
+ok 95 wait-long FormReportPreview2 120  [タイトル: 印刷プレビュー]
+ok 96 click btnSave
+ok 97 filedialog out\iryo-r001.pdf  [ダイアログ: 名前を付けて保存]
+ok 98 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 99 close
+ok 100 wait FormOutKaiinJoho2  [タイトル: 会員情報]
+ALL PASSED

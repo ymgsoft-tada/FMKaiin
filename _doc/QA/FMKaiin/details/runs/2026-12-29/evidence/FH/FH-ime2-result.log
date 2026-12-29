@@ -1,0 +1,32 @@
+ok 4 login 1 mihon
+ok 5 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 6 click navKaiin
+ok 7 click btnKaiin
+ok 8 wait-long FormKaiin2 60  [タイトル: 会員データ]
+ok 9 key F2
+ok 10 wait-long FormKaiin2_DlgEntry 60  [タイトル: 会員データ：追加]
+ok 11 show-value iNameFurigana.ImeMode  [値: KatakanaHalf]
+ok 12 show-value iNameFurigana.MaxLength  [値: 30]
+ok 13 show-value iName.MaxLength  [値: 15]
+ok 14 show-value iMail1.ImeMode  [値: Disable]
+ok 16 ime-commit iNameFurigana ミホン　タロウかな漢字  [配列=4110411 IME の窓=True 性質=1D000A 設定できる文字列=7 文脈=True 開いていた=True 開く=True 入れる=True 確定=True → 「ﾐﾎﾝ ﾀﾛｳｶﾅ」（9 字） ImeMode=KatakanaHalf]
+ok 17 show-text iNameFurigana  [「ﾐﾎﾝ ﾀﾛｳｶﾅ」（9 字）]
+ok 18 type iNameFurigana ミホン　タロウかな漢字  [→ 「ﾐﾎﾝ ﾀﾛｳｶﾅ」（9 字）]
+ok 19 show-text iNameFurigana  [「ﾐﾎﾝ ﾀﾛｳｶﾅ」（9 字）]
+ok 21 type iNameFurigana  [→ 「」（0 字）]
+ok 22 ime-commit iNameFurigana {ア*100}  [配列=4110411 IME の窓=True 性質=1D000A 設定できる文字列=7 文脈=True 開いていた=True 開く=True 入れる=True 確定=True → 「ｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱ」（30 字） ImeMode=KatakanaHalf]
+ok 23 show-text iNameFurigana  [「ｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱ」（30 字）]
+ok 25 type iNameFurigana  [→ 「」（0 字）]
+ok 26 ime-commit iName 見本　太郎|みほん　たろう  [配列=4110411 IME の窓=True 性質=1D000A 設定できる文字列=7 文脈=True 開いていた=True 開く=True 入れる=True 確定=True → 「見本　太郎」（5 字） ImeMode=Hiragana]
+ok 27 show-text iName  [「見本　太郎」（5 字）]
+ok 28 show-text iNameFurigana  [「」（0 字）]
+ok 29 type iName  [→ 「」（0 字）]
+ok 30 type iNameFurigana  [→ 「」（0 字）]
+ok 31 type-read iName みほん　たろう|見本　太郎  [→ 「見本　太郎」（5 字）]
+ok 32 show-text iName  [「見本　太郎」（5 字）]
+ok 33 show-text iNameFurigana  [「ﾐﾎﾝ ﾀﾛｳ」（7 字）]
+ok 34 ime-commit iName {漢*100}  [配列=4110411 IME の窓=True 性質=1D000A 設定できる文字列=7 文脈=True 開いていた=True 開く=True 入れる=True 確定=True → 「見本　太郎漢漢漢漢漢漢漢漢漢漢」（15 字） ImeMode=Hiragana]
+ok 35 show-text iName  [「見本　太郎漢漢漢漢漢漢漢漢漢漢」（15 字）]
+ok 37 ime-commit iMail1 あいう  [配列=4110411 IME の窓=True 性質=1D000A 設定できる文字列=7 文脈=False → 「」（0 字） ImeMode=Disable]
+ok 38 show-text iMail1  [「」（0 字）]
+ALL PASSED

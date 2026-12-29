@@ -1,0 +1,54 @@
+# F021: 追加・削除・登録・取り消しの順番を変えても、隣の行を壊さない
+#db qa-demo
+#timeout 400
+login 1 mihon
+wait-long FormMain2 120
+click navHikiotoshi
+click btnHikiotoshi
+wait-long FormHikiotoshi2 60
+set iDateYM 2026/12/01
+wait FormHikiotoshi2
+select-row grid 1
+key F8
+wait FormHikiotoshi2_DlgEntry
+show-table dvHiki
+select-row grid 1
+call sgrid.SelectInput
+focus iCost
+type iCost 7777
+vkey F2
+sleep 500
+show-focus
+show-table dvHiki
+type iKaihi 10611
+press Tab
+show-value iKaihi.Text
+show-value iShiharai.Text
+show-value iCost.Value
+focus iCost
+type iCost -300
+vkey F11
+wait FormHikiotoshi2
+show-table dvGrid
+show-value iTotalCost.Value
+select-row grid 1
+vkey Enter
+wait FormHikiotoshi2_DlgEntry
+show-table dvHiki
+select-row grid 2
+call sgrid.SelectInput
+focus iCost
+type iCost 5555
+vkey F4
+msgbox Yes
+sleep 300
+show-table dvHiki
+show-value iTotalCost.Value
+vkey F12
+msgbox No
+sleep 300
+show-value dvHiki.Count
+vkey F11
+wait FormHikiotoshi2
+show-value iTotalCost.Value
+capture F020-after

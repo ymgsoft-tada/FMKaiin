@@ -1,0 +1,50 @@
+# F020: 作り直しの確認（いいえ・はい）と、個別再作成がほかの会員に触れないこと。編集の後の個別再作成でエラーログに書かれる（QA-010）ので、直るまで NG になる
+#db qa-demo
+#timeout 400
+login 1 mihon
+wait-long FormMain2 120
+click navHikiotoshi
+click btnHikiotoshi
+wait-long FormHikiotoshi2 60
+set iDateYM 2026/09/01
+wait FormHikiotoshi2
+show-table dvGrid
+show-sql SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/09/01# AND Hiki_Memo IS NOT NULL
+key F5
+msgbox No 既に存在します
+sleep 300
+msgbox-none
+key F5
+msgbox Yes 既に存在します
+msgbox No 元には戻せません
+sleep 300
+msgbox-none
+capture F020-remake-no
+# 会員 10001 を個別再作成（いいえ → はい）
+select-row grid 0
+key F6
+msgbox No 再作成します
+sleep 300
+key F6
+msgbox Yes 再作成します
+msgbox OK 再作成しました
+wait FormHikiotoshi2
+# 直した後に、もう一度
+select-row grid 3
+key F8
+wait FormHikiotoshi2_DlgEntry
+show-value iKaiin.Text
+select-row grid 0
+call sgrid.SelectInput
+type iCost 1
+key F11
+wait FormHikiotoshi2
+select-row grid 3
+key F6
+msgbox Yes 再作成します
+msgbox OK 再作成しました
+wait FormHikiotoshi2
+show-value grid.Row
+set iDateYM 2026/08/01
+wait FormHikiotoshi2
+show-table dvGrid

@@ -1,0 +1,16 @@
+ok 5 login 1 mihon
+ok 6 wait-long FormMain2 90  [タイトル: 会員管理システム]
+ok 7 click navHikiotoshi
+ok 8 click btnCreateBankFile
+ok 9 wait FormCreateBankFile2  [タイトル: FBデータ作成]
+ok 10 type iDateYM 2026/11  [→ 「2026/11」（7 字）]
+ok 11 press Tab
+ok 12 type iDateYM 2026/13  [→ 「2026/13」（7 字）]
+ok 13 probe F11  [保存の画面が出た（名前「ZENGIN.TXT」）]
+ok 14 show-text iDateYM  [「R08/11」（6 字）]
+ok 15 type iDate 2026/12/18  [→ 「2026/12/18」（10 字）]
+ok 16 press Tab
+ok 17 type iDate 2026/11/31  [→ 「2026/11/31」（10 字）]
+ok 18 probe F11  [保存の画面が出た（名前「ZENGIN.TXT」）]
+ok 19 show-text iDate  [「R08/12/18」（9 字）]
+ALL PASSED

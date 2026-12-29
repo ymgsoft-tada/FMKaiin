@@ -1,0 +1,10 @@
+# データ復旧の途中で止める: デモ用の DB に、負荷用のバックアップ（load.dbz、約 65 MB）を戻している途中で、Data.db が 20 MB を超えたら止める
+#db qa-demo
+#timeout 300
+login 1 mihon
+wait-long FormMain2 120
+copy Data.db out\before.db
+kill-on-size Data.db 20000000
+click btnDataRestore
+filedialog D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\X05\files\load.dbz
+sleep 60000

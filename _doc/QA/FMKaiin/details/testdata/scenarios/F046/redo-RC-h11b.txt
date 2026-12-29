@@ -1,0 +1,42 @@
+# RC-h11b H-11: 会員の訂正（F004-2）・医療機関（F046）・医会会費（F048）の、読みを移す組の欄で、IME の確定を起こしたときに読みが届くか
+#db qa-demo
+#timeout 900
+login 1 mihon
+wait-long FormMain2 120
+click navKaiin
+click btnKaiin
+wait-long FormKaiin2 60
+select-row grid 0
+key F3
+wait-long FormKaiin2_DlgEntry 60
+type iName
+type iNameFurigana
+ime-probe iName both 見本　次郎|みほん　じろう
+show-text iNameFurigana
+key F12
+chk msgbox Yes
+wait FormKaiin2
+key F12
+wait FormMain2
+click navMaster
+click btnMasterIryoKikan
+wait FormMasterIryoKikan2
+key F2
+wait FormMasterIryoKikan2_DlgEntry
+ime-probe iShisetsuName both 見本医院|みほんいいん
+show-text iShisetsuKana
+ime-probe iShisetsuTsusho comp 見本|
+show-text iShisetsuTsushoKana
+key F12
+chk msgbox Yes
+wait FormMasterIryoKikan2
+key F12
+wait FormMain2
+click btnMasterIkaiKaihi
+wait FormMasterKaihi2
+key F2
+wait FormMasterKaihi2_DlgEntry
+ime-probe iName both 見本会費|みほんかいひ
+show-text iShortName
+ime-probe iKozaName kana 見本名義|みほんめいぎ
+show-text iKozaNameKana

@@ -1,0 +1,33 @@
+ok 4 login 1 mihon
+ok 5 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 6 click navKaiin
+ok 7 click btnKaiin
+ok 8 wait-long FormKaiin2 60  [タイトル: 会員データ]
+ok 9 set chkUnUsed checked:true
+ok 10 expect-value dvKaiin.Count 52
+ok 11 dump-table dvKaiin out\kaiin-list.tsv  [行数: 52]
+ok 12 key F10
+ok 13 filedialog out\kaiin.csv  [ダイアログ: 保存先を指定してください。]
+ok 14 wait FormLogView2  [タイトル: 実行結果]
+    F_No	F_Type	F_Message
+    1	0	会員データCSVの作成処理を開始します。
+    2	2	会員CD:1 一 は生年月日が未登録です。給与管理では取り込めません。
+    3	0	生年月日が未登録の会員は1件です。
+    4	0	一覧に表示されている52件の会員データを作成しました。
+    5	0	CSVファイルを作成します。
+    6	0	ファイルパス：D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\G2\a\G2-csv-b\out\kaiin.csv
+    7	3	会員データCSVの作成が完了しました。
+    （7 行）
+ok 15 show-table dv
+ok 16 expect-text lblHeading CSV出力結果
+ok 17 show-value InitialLogFileName  [値: CSV出力結果]
+ok 18 capture R034-b-log
+ok 19 click btnLog
+ok 20 filedialog out\log.csv  [ダイアログ: ログファイルの保存先を指定してください。]
+ok 21 msgbox OK  [メッセージ: [確認] ログファイルの出力が完了しました。]
+ok 22 wait FormLogView2  [タイトル: 実行結果]
+ok 23 click btnClose
+ok 24 wait FormKaiin2  [タイトル: 会員データ]
+ok 25 expect-file out\kaiin.csv exists
+ok 26 expect-file out\log.csv exists
+ALL PASSED

@@ -1,0 +1,25 @@
+# F020: 0 件の月と、対象のいない会員の個別再作成
+#db qa-demo
+#timeout 300
+sql DELETE FROM t_kaiin_chosei
+sql UPDATE t_kaiin SET Kaiin_TypeZaiseki = 3, Kaiin_DateTaikai = #2020/01/31#
+login 1 mihon
+wait-long FormMain2 120
+click navHikiotoshi
+click btnHikiotoshi
+wait-long FormHikiotoshi2 60
+set iDateYM 2027/01/01
+wait FormHikiotoshi2
+key F5
+msgbox Yes
+msgbox OK 対象となるデータがありません
+wait FormHikiotoshi2
+expect-enabled grid true
+show-value dvGrid.Count
+set iDateYM 2026/12/01
+wait FormHikiotoshi2
+select-row grid 0
+key F6
+msgbox OK 対象となるデータがありません
+wait FormHikiotoshi2
+show-sql SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01#

@@ -1,0 +1,20 @@
+# 直るまでは NG: 種 102 の 149 手目で QA-010 の続き（X07-r1 と同じ）
+# X07-102 でたらめな入力（種 102、500 手、qa-demo）。monkey の keys モードは X06 のドライバーの写しで足した
+# 合否: 落ちない・固まらない・err.log に書かれない・DB の不変条件（db-check.sql と X07-inv.sql）が崩れない
+#db qa-demo
+#timeout 5400
+login 1 mihon
+wait-long FormMain2 60
+check-db data\monkey\db-check.sql
+check-db D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\X06\X07-inv.sql
+show-sql SELECT COUNT(*) FROM t_kaiin
+show-sql SELECT COUNT(*) FROM t_hikiotoshi
+show-sql SELECT SUM(Hiki_Cost) FROM t_hikiotoshi
+res
+monkey 102 500 keys
+res
+show-sql SELECT COUNT(*) FROM t_kaiin
+show-sql SELECT COUNT(*) FROM t_hikiotoshi
+show-sql SELECT SUM(Hiki_Cost) FROM t_hikiotoshi
+check-db data\monkey\db-check.sql
+check-db D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\X06\X07-inv.sql

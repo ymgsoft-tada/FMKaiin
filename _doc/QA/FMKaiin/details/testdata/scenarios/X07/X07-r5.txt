@@ -1,0 +1,21 @@
+# 直るまでは NG（err.log に「書き戻す先の行がありません。」）: QA-010 の疑い（X07.md）
+# X07-r5 医療機関の追加で、標榜科目の行が無いまま、標榜科目の欄に打って F11
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait-long FormMain2 60
+click navMaster
+click btnMasterIryoKikan
+wait FormMasterIryoKikan2
+key F2
+wait FormMasterIryoKikan2_DlgEntry
+show-value iHyoboKamoku.Visible
+show-value grid_Sinryo.Visible
+show-value dvIryokikanShinryo.Count
+show-focus
+tab-order Tab 40
+type iHyoboKamoku あ
+key F11
+sleep 1500
+show-top
+show-tooltip

@@ -1,0 +1,97 @@
+[
+ {
+  "id": "kaiin-12",
+  "dest": "kaiin",
+  "paper": 0,
+  "row": 1,
+  "col": 1,
+  "copies": 1,
+  "pdf": true,
+  "csv": true,
+  "extra": [],
+  "cond": {},
+  "empty": false
+ },
+ {
+  "id": "kaiin-20a",
+  "dest": "kaiin",
+  "paper": 1,
+  "row": 1,
+  "col": 1,
+  "copies": 1,
+  "pdf": true,
+  "csv": false,
+  "extra": [],
+  "cond": {},
+  "empty": false
+ },
+ {
+  "id": "kaiin-20b",
+  "dest": "kaiin",
+  "paper": 2,
+  "row": 1,
+  "col": 1,
+  "copies": 1,
+  "pdf": true,
+  "csv": false,
+  "extra": [],
+  "cond": {},
+  "empty": false
+ },
+ {
+  "id": "ikai-12",
+  "dest": "ikai",
+  "paper": 0,
+  "row": 1,
+  "col": 1,
+  "copies": 1,
+  "pdf": true,
+  "csv": true,
+  "extra": [],
+  "cond": {},
+  "empty": false
+ },
+ {
+  "id": "iryo-12",
+  "dest": "iryo",
+  "paper": 0,
+  "row": 1,
+  "col": 1,
+  "copies": 1,
+  "pdf": true,
+  "csv": true,
+  "extra": [],
+  "cond": {},
+  "empty": false
+ },
+ {
+  "id": "iryo-20b",
+  "dest": "iryo",
+  "paper": 2,
+  "row": 1,
+  "col": 1,
+  "copies": 1,
+  "pdf": true,
+  "csv": false,
+  "extra": [],
+  "cond": {},
+  "empty": false
+ },
+ {
+  "id": "kaiin-shisetsu",
+  "dest": "kaiin",
+  "paper": 2,
+  "row": 1,
+  "col": 1,
+  "copies": 1,
+  "pdf": true,
+  "csv": true,
+  "extra": [
+   "set chkAllShisetsu checked:true"
+  ],
+  "cond": {
+   "all_shisetsu": true
+  },
+  "empty": false
+ }
+]

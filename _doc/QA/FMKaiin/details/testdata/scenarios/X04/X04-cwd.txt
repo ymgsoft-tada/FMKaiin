@@ -1,0 +1,20 @@
+# X04-cwd 作業フォルダー（カレント フォルダー）が実行ファイルの横でないときの起動（ショートカットの「作業フォルダー」が空、別の場所から起動、など）
+# 流し方: X04_CWD=cwd と QA_DRIVER_DIR=<W/scen/X04/driver> を付けて qa-run-ui-x04.sh で流す（README.md）
+# 見るだけのシナリオ。出るメッセージを順に読み、OK で閉じる。アプリが終われば、ドライバーは「NG 0 (起動)」で終わる（それが終了の印）
+#db qa-demo
+#timeout 600
+sleep 8000
+show-top
+wait SMsgBox
+capture X04-cwd-1
+chk msgbox OK
+sleep 3000
+show-top
+chk wait SMsgBox
+chk capture X04-cwd-2
+chk msgbox OK
+sleep 3000
+show-top
+chk msgbox OK
+sleep 3000
+show-top

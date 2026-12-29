@@ -1,0 +1,80 @@
+# RB-etc 倍率の確かめ（C2）: 印刷プレビュー（ページと倍率の一覧）・余白設定・実行結果・在籍期間・取込履歴 F051〜F055
+#db qa-demo
+#timeout 1200
+login 1 mihon
+wait-long FormMain2 120
+click btnRepKaiinJoho
+wait FormOutKaiinJoho2
+key F9
+wait-long FormReportPreview2 120
+sleep 1500
+show-value WindowState
+show-value repInfo.MaxPage
+show-text lblMaxPage
+show-text iPage
+show-text iZoom
+show-combo iZoomList
+layout-check F051-open
+capture F051-open
+click btnPageNext
+expect-text iPage 2
+click btnPageLast
+show-text iPage
+click btnPageFirst
+expect-text iPage 1
+type iPage 3
+vkey Enter
+expect-text iPage 3
+set iZoomList index:0
+sleep 800
+show-text iZoom
+capture F051-zoom0
+set iZoomList index:2
+sleep 800
+show-text iZoom
+capture F051-zoom2
+click btnZoomIn
+sleep 800
+show-text iZoom
+click btnZoomOut
+sleep 800
+show-text iZoom
+layout-check F051-after
+capture F051-after
+click btnSetting
+wait FormOutBlankSetting2
+layout-check F052
+capture F052
+click btnCancel
+wait FormReportPreview2
+close
+wait FormOutKaiinJoho2
+key F12
+wait FormMain2
+click navKaiin
+click btnKaiin
+wait-long FormKaiin2 60
+key F6
+wait FormKaiin2_DlgHistory
+layout-check F054
+capture F054
+key F12
+wait FormKaiin2
+key F10
+filedialog out\k.csv
+wait-long FormLogView2 60
+layout-check F053
+capture F053
+click btnClose
+wait FormKaiin2
+key F12
+wait FormMain2
+click navKaiin
+click btnMamisImport
+wait FormMamisImport2
+key F9
+wait-long FormMamisImport2_DlgLog 60
+layout-check F055
+capture F055
+key F12
+wait FormMamisImport2

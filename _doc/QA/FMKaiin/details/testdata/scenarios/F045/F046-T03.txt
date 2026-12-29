@@ -1,0 +1,49 @@
+# QA-103（NG になる）: 併設施設その他に 300 字を貼り付けて登録すると、知らせなしに 255 字で保存される。ほかに空白だけの施設名（QA-008）、標榜科目の削除の取り消し
+#   期待値: 255 字を超える値は入らないか、登録を止めて知らせる
+#   足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait FormMain2
+click navMaster
+click btnMasterIryoKikan
+wait FormMasterIryoKikan2
+key F2
+wait FormMasterIryoKikan2_DlgEntry
+type iShisetsuName \s　
+key F11
+wait FormMasterIryoKikan2
+show-sql SELECT COUNT(*) FROM t_iryokikan WHERE IRK_Code = 20007
+show-value dvKikan.Count
+key F2
+wait FormMasterIryoKikan2_DlgEntry
+show-text iCode
+type iShisetsuName 長い併設
+set chkEtc checked:true
+paste iHeisetsu {併*300}
+show-text iHeisetsu
+key F11
+wait FormMasterIryoKikan2
+show-value dvKikan.Count
+show-sql SELECT COUNT(*) FROM t_iryokikan WHERE IRK_Name = '長い併設'
+expect-sql 0 SELECT COUNT(*) FROM t_iryokikan WHERE IRK_Name = '長い併設' AND LEN(IRK_Memo) < 300
+# 訂正: 標榜科目を消して取り消す
+type iCodeIryo 20002
+select-row grid 0
+key F3
+wait FormMasterIryoKikan2_DlgEntry
+show-value dvIryokikanShinryo.Count
+click btnKamokuDel
+msgbox Yes
+show-value dvIryokikanShinryo.Count
+key F12
+msgbox Yes 入力内容をキャンセルします
+wait FormMasterIryoKikan2
+expect-sql 3 SELECT COUNT(*) FROM t_iryokikan_shinryoka WHERE ID_Iryokikan = 2
+key F3
+wait FormMasterIryoKikan2_DlgEntry
+expect-value dvIryokikanShinryo.Count 3
+key F12
+wait FormMasterIryoKikan2
+key F12
+wait FormMain2

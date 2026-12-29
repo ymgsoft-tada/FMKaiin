@@ -1,0 +1,19 @@
+# F006-qa003 【NG になる: QA-003】会費予定額調整の月分に無い月（2026/13）を打って F11 を押すと、知らせが出て止まるのが正しい。いまは知らせなしに閉じ、前の 2026/05 のまま残る
+# 足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait-long FormMain2 60
+click navKaiin
+click btnKaiin
+wait-long FormKaiin2 60
+select-row grid 1
+key F9
+wait FormKaiin2_DlgChosei
+expect-text iKaiin 10002*
+select-row grid 0 0
+call sgrid.SelectInput
+type iDateYM 2026/13
+vkey F11
+msgbox OK
+wait FormKaiin2_DlgChosei

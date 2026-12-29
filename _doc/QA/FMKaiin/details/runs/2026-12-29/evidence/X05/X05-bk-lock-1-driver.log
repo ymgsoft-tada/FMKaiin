@@ -1,0 +1,34 @@
+ok 4 login 1 mihon
+ok 5 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 6 put out\b.dbz X05の前のファイル
+ok 7 file-info out\b.dbz  [24 バイト、SHA-256 914b3603c706]
+ok 8 lock out\b.dbz  [つかんだ（ReadWrite、ほかに許すのは None）: D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\X05\L1\X05-bk-lock\out\b.dbz]
+ok 9 click btnDataSave
+ok 10 filedialog-over out\b.dbz Yes  [確認: 名前を付けて保存の確認: [Button はい(&Y)][Button いいえ(&N)]]
+ok 11 show-top  [SMsgBox [エラー] 何らかの理由によりデータのバックアップに失敗しました。]
+ok 12 msgbox OK  [メッセージ: [エラー] 何らかの理由によりデータのバックアップに失敗しました。]
+ok 13 wait FormMain2  [タイトル: 会員管理システム]
+ok 14 unlock  [放した: D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\X05\L1\X05-bk-lock\out\b.dbz]
+ok 15 file-info out\b.dbz  [24 バイト、SHA-256 914b3603c706]
+ok 16 click btnDataSave
+ok 17 filedialog-over out\b.dbz Yes  [確認: 名前を付けて保存の確認: [Button はい(&Y)][Button いいえ(&N)]]
+ok 18 msgbox OK データを指定パスに保存しました。  [メッセージ: [成功] データを指定パスに保存しました。]
+ok 19 wait FormMain2  [タイトル: 会員管理システム]
+ok 20 file-info out\b.dbz  [1040312 バイト、SHA-256 a1418c3d6642]
+NG 0 (err.log) : 実行中に、エラー ログへの書き込みがありました。
+▼ [Error Log System] is starting... time = 2026/12/29 13:31:15
+▼---------- [2026/12/29 13:31:24][ : 0] Compress
+■■■ Exception
+   Source     = mscorlib
+   Type       = System.IO.IOException
+   Message    = 別のプロセスで使用されているため、プロセスはファイル 'D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\X05\L1\X05-bk-lock\out\b.dbz' にアクセスできません。
+   StackTrace = 
+   場所 System.IO.__Error.WinIOError(Int32 errorCode, String maybeFullPath)
+   場所 System.IO.FileStream.Init(String path, FileMode mode, FileAccess access, Int32 rights, Boolean useRights, FileShare share, Int32 bufferSize, FileOptions options, SECURITY_ATTRIBUTES secAttrs, String msgPath, Boolean bFromProxy, Boolean useLongPath, Boolean checkHost)
+   場所 System.IO.FileStream..ctor(String path, FileMode mode, FileAccess access, FileShare share, Int32 bufferSize)
+   場所 ICSharpCode.SharpZipLib.Zip.FastZip.CreateZip(String zipFileName, String sourceDirectory, Boolean recurse, String fileFilter, String directoryFilter)
+   場所 ComponentFile.SharpZip.Compress(String zipfile, String compressdir)
+■■■ Exception
+
+
+FAILED 1

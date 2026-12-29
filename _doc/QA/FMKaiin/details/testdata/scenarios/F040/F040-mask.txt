@@ -1,0 +1,20 @@
+# NG になる: QA-099
+# F040-mask パスワード変更の 3 つの欄は、どれも伏せ字で出る（期待は正しい動き）
+# expect-value は末尾の「*」を「ここから先は何でもよい」と読むので、「*」1 字を期待にすると何でも合格になる。
+# 「**」と書いて「* で始まる」を確かめる（PasswordChar が * のときだけ合う）
+#db qa-demo
+#timeout 900
+login 1 mihon
+wait FormMain2
+click navMaster
+click btnMasterTantosha
+wait FormMasterTantosha2
+key F3
+wait FormMasterTantosha2_DlgEntry
+key F5
+wait FormMasterTantosha2_DlgPwd
+type iPwd_Old abc
+capture F040-old-typed
+expect-value iPwd_New.PasswordChar **
+expect-value iPwd_New2.PasswordChar **
+expect-value iPwd_Old.PasswordChar **

@@ -1,0 +1,20 @@
+# 市民病院会費請求（R026）: 会費額調整の年月が月末の日になっている（QA-001 で起きる形）とき、その月の請求がどうなるか
+#   QA-001 の害が及ぶので NG になる。正しくは、調整の 6,000 円が 2027 年 2 月の欄に出る（R026-qa001.check.py）
+#db qa-demo
+#timeout 600
+sql UPDATE t_kaiin_chosei SET KCS_DateYM=#2027/02/28# WHERE KCS_Cost=6000 AND ID_Kaiin IN (SELECT ID_Kaiin FROM t_kaiin WHERE CD_Kaiin=10015)
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin_chosei WHERE KCS_DateYM=#2027/02/28#
+login 1 mihon
+wait FormMain2
+click navKaiin
+click btnXlsShiminByoin
+wait FormOutExcelShimingyoinKaihi2
+type iYear 2026
+press Tab
+set iPeriod index:2
+set rdoShi checked:true
+key F11
+filedialog out\qa001-2026-3-Shi.xlsx
+sleep 1500
+wait FormOutExcelShimingyoinKaihi2
+msgbox-none

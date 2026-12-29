@@ -1,0 +1,27 @@
+▼ [Error Log System] is starting... time = 2026/12/29 13:08:44
+▼---------- [2026/12/29 13:12:17][ : 0] Compress
+■■■ Exception
+   Source     = mscorlib
+   Type       = System.IO.IOException
+   Message    = 別のプロセスで使用されているため、プロセスはファイル 'D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\G15\b\F002-bkerr\out\lk.dbz' にアクセスできません。
+   StackTrace = 
+   場所 System.IO.__Error.WinIOError(Int32 errorCode, String maybeFullPath)
+   場所 System.IO.FileStream.Init(String path, FileMode mode, FileAccess access, Int32 rights, Boolean useRights, FileShare share, Int32 bufferSize, FileOptions options, SECURITY_ATTRIBUTES secAttrs, String msgPath, Boolean bFromProxy, Boolean useLongPath, Boolean checkHost)
+   場所 System.IO.FileStream..ctor(String path, FileMode mode, FileAccess access, FileShare share, Int32 bufferSize)
+   場所 ICSharpCode.SharpZipLib.Zip.FastZip.CreateZip(String zipFileName, String sourceDirectory, Boolean recurse, String fileFilter, String directoryFilter)
+   場所 ComponentFile.SharpZip.Compress(String zipfile, String compressdir)
+■■■ Exception
+
+▼---------- [2026/12/29 13:12:22][ : 0] Compress
+■■■ Exception
+   Source     = mscorlib
+   Type       = System.IO.IOException
+   Message    = 別のプロセスで使用されているため、プロセスはファイル 'D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\G15\b\F002-bkerr\out\lk.dbz' にアクセスできません。
+   StackTrace = 
+   場所 System.IO.__Error.WinIOError(Int32 errorCode, String maybeFullPath)
+   場所 System.IO.FileStream.Init(String path, FileMode mode, FileAccess access, Int32 rights, Boolean useRights, FileShare share, Int32 bufferSize, FileOptions options, SECURITY_ATTRIBUTES secAttrs, String msgPath, Boolean bFromProxy, Boolean useLongPath, Boolean checkHost)
+   場所 System.IO.FileStream..ctor(String path, FileMode mode, FileAccess access, FileShare share, Int32 bufferSize)
+   場所 ICSharpCode.SharpZipLib.Zip.FastZip.CreateZip(String zipFileName, String sourceDirectory, Boolean recurse, String fileFilter, String directoryFilter)
+   場所 ComponentFile.SharpZip.Compress(String zipfile, String compressdir)
+■■■ Exception
+

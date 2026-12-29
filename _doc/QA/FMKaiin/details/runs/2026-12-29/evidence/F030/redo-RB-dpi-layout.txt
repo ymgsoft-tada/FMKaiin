@@ -1,0 +1,142 @@
+# RB の layout-check の比べ（2026-12-29）。100% = 宣言なし、125% = app.manifest 付き。'+' は 125% だけに出た行、'=' は両方に出た行。重なりの幅か高さが 3 画素以下のものは除いた
+## F030-fukusu 125のみ=0 両方=0
+## F030-tangetsu 125のみ=0 両方=0
+## F031-ikai 125のみ=0 両方=0
+## F031-iryo 125のみ=1 両方=0
+  +TEXT	FormOutAtenaLabel2/secBody/pnlIryo/lblIryoCd	SLabel	label	Size={Width=125, Height=30}	One={Width=128, Height=18}	Wrapped={Width=113, Height=36}	Font=BIZ UDPゴシック 10.5	Shrink=True	「医療機関コード」
+## F031-kaiin 125のみ=0 両方=0
+## F032 125のみ=0 両方=0
+## F033 125のみ=0 両方=0
+## F034-keni 125のみ=0 両方=0
+## F034-nichii 125のみ=0 両方=0
+## F034-shii 125のみ=0 両方=0
+## F035 125のみ=2 両方=0
+  +COL	FormMasterBasic2/secBody/iBank	銀行ｺｰﾄﾞ	Width=80	CaptionWidth=80	Font=BIZ UDPゴシック 10.5
+  +COL	FormMasterBasic2/secBody/iBank	支店ｺｰﾄﾞ	Width=80	CaptionWidth=80	Font=BIZ UDPゴシック 10.5
+## F036 125のみ=0 両方=0
+## F037-add 125のみ=0 両方=0
+## F037-edit 125のみ=0 両方=0
+## F038 125のみ=0 両方=0
+## F039-1 125のみ=0 両方=0
+## F039-2 125のみ=0 両方=0
+## F040 125のみ=0 両方=0
+## F041 125のみ=0 両方=0
+## F042-add 125のみ=0 両方=0
+## F042-edit 125のみ=0 両方=0
+## F043 125のみ=0 両方=0
+## F044-add 125のみ=0 両方=0
+## F044-edit 125のみ=0 両方=0
+## F045 125のみ=0 両方=0
+## F046-add 125のみ=0 両方=3
+  =CLIP	FormMasterIryoKikan2_DlgEntry/secBody/iHyoboKamoku	STableComboBox	Bounds={X=-257,Y=-62,Width=225,Height=30}	ParentClient={X=0,Y=0,Width=1130,Height=672}	VisiblePart={Width=0, Height=0}
+  =OVER	FormMasterIryoKikan2_DlgEntry/secBody/iHyoboKamoku	iShinryoKamokuChk	{X=-257,Y=-62,Width=225,Height=30}	{X=-62,Y=-62,Width=30,Height=30}	Inter={X=-62,Y=-62,Width=30,Height=30}
+  =CLIP	FormMasterIryoKikan2_DlgEntry/secBody/iShinryoKamokuChk	SCheckBox	Bounds={X=-62,Y=-62,Width=30,Height=30}	ParentClient={X=0,Y=0,Width=1130,Height=672}	VisiblePart={Width=0, Height=0}
+## F046-edit 125のみ=0 両方=3
+  =CLIP	FormMasterIryoKikan2_DlgEntry/secBody/iHyoboKamoku	STableComboBox	Bounds={X=-257,Y=-62,Width=225,Height=30}	ParentClient={X=0,Y=0,Width=1130,Height=672}	VisiblePart={Width=0, Height=0}
+  =OVER	FormMasterIryoKikan2_DlgEntry/secBody/iHyoboKamoku	iShinryoKamokuChk	{X=-257,Y=-62,Width=225,Height=30}	{X=-62,Y=-62,Width=30,Height=30}	Inter={X=-62,Y=-62,Width=30,Height=30}
+  =CLIP	FormMasterIryoKikan2_DlgEntry/secBody/iShinryoKamokuChk	SCheckBox	Bounds={X=-62,Y=-62,Width=30,Height=30}	ParentClient={X=0,Y=0,Width=1130,Height=672}	VisiblePart={Width=0, Height=0}
+## F047 125のみ=0 両方=0
+## F048-add 125のみ=0 両方=0
+## F048-copy 125のみ=0 両方=0
+## F048-edit 125のみ=0 両方=0
+## F049 125のみ=0 両方=0
+## F050-tab0 125のみ=0 両方=0
+## F050-tab1 125のみ=0 両方=0
+## F050-tab2 125のみ=0 両方=0
+## F050-tab3 125のみ=0 両方=0
+## F051-after 125のみ=0 両方=1
+  =TEXT	FormReportPreview2/secTool/lblPercent	SLabel	label	Size={Width=20, Height=30}	One={Width=26, Height=18}	Wrapped={Width=26, Height=18}	Font=BIZ UDPゴシック 10.5	Shrink=True	「%」
+## F051-open 125のみ=0 両方=1
+  =TEXT	FormReportPreview2/secTool/lblPercent	SLabel	label	Size={Width=20, Height=30}	One={Width=26, Height=18}	Wrapped={Width=26, Height=18}	Font=BIZ UDPゴシック 10.5	Shrink=True	「%」
+## F052 125のみ=0 両方=0
+## F053 125のみ=0 両方=0
+## F054 125のみ=0 両方=0
+## F055 125のみ=0 両方=0
+
+# 画面の大きさ（Bounds。100% は Windows の引き伸ばしの前の値）
+RB100	F030-fukusu	DPI=96	Bounds={X=1243,Y=704,Width=586,Height=272}	State=Normal
+RB125	F030-fukusu	DPI=120	Bounds={X=1554,Y=880,Width=731,Height=339}	State=Normal
+RB100	F030-tangetsu	DPI=96	Bounds={X=1243,Y=704,Width=586,Height=272}	State=Normal
+RB125	F030-tangetsu	DPI=120	Bounds={X=1554,Y=880,Width=731,Height=339}	State=Normal
+RB100	F031-ikai	DPI=96	Bounds={X=852,Y=340,Width=1368,Height=999}	State=Normal
+RB125	F031-ikai	DPI=120	Bounds={X=1066,Y=426,Width=1708,Height=1247}	State=Normal
+RB100	F031-iryo	DPI=96	Bounds={X=852,Y=340,Width=1368,Height=999}	State=Normal
+RB125	F031-iryo	DPI=120	Bounds={X=1066,Y=426,Width=1708,Height=1247}	State=Normal
+RB100	F031-kaiin	DPI=96	Bounds={X=852,Y=340,Width=1368,Height=999}	State=Normal
+RB125	F031-kaiin	DPI=120	Bounds={X=1066,Y=426,Width=1708,Height=1247}	State=Normal
+RB100	F032	DPI=96	Bounds={X=1320,Y=704,Width=432,Height=272}	State=Normal
+RB125	F032	DPI=120	Bounds={X=1651,Y=880,Width=538,Height=339}	State=Normal
+RB100	F033	DPI=96	Bounds={X=1320,Y=704,Width=432,Height=272}	State=Normal
+RB125	F033	DPI=120	Bounds={X=1651,Y=880,Width=538,Height=339}	State=Normal
+RB100	F034-keni	DPI=96	Bounds={X=1283,Y=686,Width=506,Height=308}	State=Normal
+RB125	F034-keni	DPI=120	Bounds={X=1604,Y=858,Width=631,Height=384}	State=Normal
+RB100	F034-nichii	DPI=96	Bounds={X=1283,Y=686,Width=506,Height=308}	State=Normal
+RB125	F034-nichii	DPI=120	Bounds={X=1604,Y=858,Width=631,Height=384}	State=Normal
+RB100	F034-shii	DPI=96	Bounds={X=1283,Y=686,Width=506,Height=308}	State=Normal
+RB125	F034-shii	DPI=120	Bounds={X=1604,Y=858,Width=631,Height=384}	State=Normal
+RB100	F035	DPI=96	Bounds={X=1238,Y=566,Width=596,Height=548}	State=Normal
+RB125	F035	DPI=120	Bounds={X=1548,Y=708,Width=744,Height=684}	State=Normal
+RB125	F035	DPI=120	Bounds={X=1548,Y=708,Width=744,Height=684}	State=Normal
+RB100	F036	DPI=96	Bounds={X=1243,Y=668,Width=586,Height=343}	State=Normal
+RB125	F036	DPI=120	Bounds={X=1554,Y=836,Width=731,Height=427}	State=Normal
+RB100	F037-add	DPI=96	Bounds={X=1161,Y=642,Width=750,Height=394}	State=Normal
+RB125	F037-add	DPI=120	Bounds={X=1451,Y=804,Width=936,Height=491}	State=Normal
+RB100	F037-edit	DPI=96	Bounds={X=1161,Y=642,Width=750,Height=394}	State=Normal
+RB125	F037-edit	DPI=120	Bounds={X=1451,Y=804,Width=936,Height=491}	State=Normal
+RB100	F038	DPI=96	Bounds={X=1303,Y=634,Width=466,Height=411}	State=Normal
+RB125	F038	DPI=120	Bounds={X=1629,Y=793,Width=581,Height=513}	State=Normal
+RB100	F039-1	DPI=96	Bounds={X=1313,Y=672,Width=446,Height=334}	State=Normal
+RB125	F039-1	DPI=120	Bounds={X=1641,Y=841,Width=556,Height=416}	State=Normal
+RB100	F039-2	DPI=96	Bounds={X=1313,Y=672,Width=446,Height=334}	State=Normal
+RB125	F039-2	DPI=120	Bounds={X=1641,Y=841,Width=556,Height=416}	State=Normal
+RB100	F040	DPI=96	Bounds={X=1290,Y=687,Width=492,Height=303}	State=Normal
+RB125	F040	DPI=120	Bounds={X=1612,Y=860,Width=614,Height=377}	State=Normal
+RB100	F041	DPI=96	Bounds={X=1175,Y=517,Width=722,Height=646}	State=Normal
+RB125	F041	DPI=120	Bounds={X=1469,Y=647,Width=901,Height=806}	State=Normal
+RB100	F042-add	DPI=96	Bounds={X=1161,Y=674,Width=750,Height=332}	State=Normal
+RB125	F042-add	DPI=120	Bounds={X=1451,Y=843,Width=936,Height=414}	State=Normal
+RB100	F042-edit	DPI=96	Bounds={X=1161,Y=674,Width=750,Height=332}	State=Normal
+RB125	F042-edit	DPI=120	Bounds={X=1451,Y=843,Width=936,Height=414}	State=Normal
+RB100	F043	DPI=96	Bounds={X=1250,Y=529,Width=572,Height=621}	State=Normal
+RB125	F043	DPI=120	Bounds={X=1563,Y=662,Width=714,Height=775}	State=Normal
+RB100	F044-add	DPI=96	Bounds={X=1293,Y=703,Width=486,Height=272}	State=Normal
+RB125	F044-add	DPI=120	Bounds={X=1617,Y=880,Width=606,Height=339}	State=Normal
+RB100	F044-edit	DPI=96	Bounds={X=1293,Y=703,Width=486,Height=272}	State=Normal
+RB125	F044-edit	DPI=120	Bounds={X=1617,Y=880,Width=606,Height=339}	State=Normal
+RB100	F045	DPI=96	Bounds={X=1025,Y=548,Width=1022,Height=584}	State=Normal
+RB125	F045	DPI=120	Bounds={X=1282,Y=685,Width=1276,Height=729}	State=Normal
+RB100	F046-add	DPI=96	Bounds={X=1071,Y=490,Width=930,Height=699}	State=Normal
+RB125	F046-add	DPI=120	Bounds={X=1339,Y=613,Width=1161,Height=873}	State=Normal
+RB100	F046-edit	DPI=96	Bounds={X=1071,Y=490,Width=930,Height=699}	State=Normal
+RB125	F046-edit	DPI=120	Bounds={X=1339,Y=613,Width=1161,Height=873}	State=Normal
+RB100	F047	DPI=96	Bounds={X=1040,Y=529,Width=992,Height=621}	State=Normal
+RB125	F047	DPI=120	Bounds={X=1301,Y=662,Width=1238,Height=775}	State=Normal
+RB100	F048-add	DPI=96	Bounds={X=1122,Y=498,Width=828,Height=683}	State=Normal
+RB125	F048-add	DPI=120	Bounds={X=1403,Y=623,Width=1034,Height=853}	State=Normal
+RB100	F048-copy	DPI=96	Bounds={X=1122,Y=498,Width=828,Height=683}	State=Normal
+RB125	F048-copy	DPI=120	Bounds={X=1403,Y=623,Width=1034,Height=853}	State=Normal
+RB100	F048-edit	DPI=96	Bounds={X=1122,Y=498,Width=828,Height=683}	State=Normal
+RB125	F048-edit	DPI=120	Bounds={X=1403,Y=623,Width=1034,Height=853}	State=Normal
+RB100	F049	DPI=96	Bounds={X=1259,Y=543,Width=554,Height=593}	State=Normal
+RB125	F049	DPI=120	Bounds={X=1574,Y=679,Width=691,Height=740}	State=Normal
+RB100	F050-tab0	DPI=96	Bounds={X=1103,Y=536,Width=866,Height=607}	State=Normal
+RB125	F050-tab0	DPI=120	Bounds={X=1379,Y=671,Width=1081,Height=757}	State=Normal
+RB100	F050-tab1	DPI=96	Bounds={X=1103,Y=536,Width=866,Height=607}	State=Normal
+RB125	F050-tab1	DPI=120	Bounds={X=1379,Y=671,Width=1081,Height=757}	State=Normal
+RB100	F050-tab2	DPI=96	Bounds={X=1103,Y=536,Width=866,Height=607}	State=Normal
+RB125	F050-tab2	DPI=120	Bounds={X=1379,Y=671,Width=1081,Height=757}	State=Normal
+RB100	F050-tab3	DPI=96	Bounds={X=1103,Y=536,Width=866,Height=607}	State=Normal
+RB125	F050-tab3	DPI=120	Bounds={X=1379,Y=671,Width=1081,Height=757}	State=Normal
+RB100	F051-after	DPI=96	Bounds={X=-8,Y=-8,Width=3088,Height=1696}	State=Maximized
+RB125	F051-after	DPI=120	Bounds={X=-9,Y=-9,Width=3858,Height=2118}	State=Maximized
+RB100	F051-open	DPI=96	Bounds={X=-8,Y=-8,Width=3088,Height=1696}	State=Maximized
+RB125	F051-open	DPI=120	Bounds={X=-9,Y=-9,Width=3858,Height=2118}	State=Maximized
+RB125	F051-zoom	DPI=120	Bounds={X=-9,Y=-9,Width=3858,Height=2118}	State=Maximized
+RB100	F052	DPI=96	Bounds={X=1323,Y=652,Width=426,Height=375}	State=Normal
+RB125	F052	DPI=120	Bounds={X=1654,Y=816,Width=531,Height=467}	State=Normal
+RB100	F053	DPI=96	Bounds={X=1082,Y=544,Width=907,Height=591}	State=Normal
+RB125	F053	DPI=120	Bounds={X=1354,Y=681,Width=1132,Height=737}	State=Normal
+RB100	F054	DPI=96	Bounds={X=1194,Y=618,Width=683,Height=443}	State=Normal
+RB125	F054	DPI=120	Bounds={X=1494,Y=773,Width=852,Height=553}	State=Normal
+RB100	F055	DPI=96	Bounds={X=983,Y=461,Width=1106,Height=757}	State=Normal
+RB125	F055	DPI=120	Bounds={X=1229,Y=577,Width=1381,Height=945}	State=Normal

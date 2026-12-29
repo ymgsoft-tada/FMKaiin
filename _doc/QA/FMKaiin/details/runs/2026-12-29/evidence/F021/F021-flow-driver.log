@@ -1,0 +1,102 @@
+ok 3 login 1 mihon
+ok 4 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 5 click navHikiotoshi
+ok 6 click btnHikiotoshi
+ok 7 wait-long FormHikiotoshi2 60  [タイトル: 引落データ作成]
+ok 8 set iDateYM 2026/12/01
+ok 9 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 10 select-row grid 1
+ok 11 key F8
+ok 12 wait FormHikiotoshi2_DlgEntry  [タイトル: 引落データ作成：引落データ編集]
+    ID_Auto	ID_Hikiotoshi	ID_Kaiin	ID_Kaihi	Hiki_DateYM	Hiki_Cost	Hiki_Memo	Hiki_Shiharai	LastUpdate	LastUpdateUser
+    1682	1681	2	1	2026/12/01	10500		1	2026/12/10 10:00:00	2
+    1683	1682	2	18	2026/12/01	8650		1	2026/12/10 10:00:00	2
+    1684	1683	2	43	2026/12/01	4500		1	2026/12/10 10:00:00	2
+    1685	1684	2	1037	2026/12/01	1000		1	2026/12/10 10:00:00	2
+    1686	1685	2	1046	2026/12/01	1000		1	2026/12/10 10:00:00	2
+    1687	1686	2	1115	2026/12/01	0		1	2026/12/10 10:00:00	2
+    （6 行）
+ok 13 show-table dvHiki
+ok 14 select-row grid 1
+ok 15 call sgrid.SelectInput
+ok 16 focus iCost  [フォーカス: iCost]
+ok 17 type iCost 7777  [→ 「7777」（4 字）]
+ok 18 vkey F2  [フォーカス: iKaihi]
+ok 19 sleep 500
+ok 20 show-focus  [フォーカス: iKaihi]
+    ID_Auto	ID_Hikiotoshi	ID_Kaiin	ID_Kaihi	Hiki_DateYM	Hiki_Cost	Hiki_Memo	Hiki_Shiharai	LastUpdate	LastUpdateUser
+    1682	1681	2	1	2026/12/01	10500		1	2026/12/10 10:00:00	2
+    1683	1682	2	18	2026/12/01	7777		1	2026/12/10 10:00:00	2
+    1684	1683	2	43	2026/12/01	4500		1	2026/12/10 10:00:00	2
+    1685	1684	2	1037	2026/12/01	1000		1	2026/12/10 10:00:00	2
+    1686	1685	2	1046	2026/12/01	1000		1	2026/12/10 10:00:00	2
+    1687	1686	2	1115	2026/12/01	0		1	2026/12/10 10:00:00	2
+    	1757	2		2026/12/01					2
+    （7 行）
+ok 21 show-table dvHiki
+ok 22 type iKaihi 10611  [→ 「10611」（5 字）]
+ok 23 press Tab
+ok 24 show-value iKaihi.Text  [値: 日医調整金]
+ok 25 show-value iShiharai.Text  [値: 口座①]
+ok 26 show-value iCost.Value  [値: ]
+ok 27 focus iCost  [フォーカス: iCost]
+ok 28 type iCost -300  [→ 「-300」（4 字）]
+ok 29 vkey F11  [フォーカス: grid]
+ok 30 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+    ID_Kaiin	Hiki_DateYM	F_Hiki_CostTotal	CD_Kaiin	Kaiin_Name
+    1	2026/12/01	29150	10001	見本　太郎
+    2	2026/12/01	24477	10002	見本　花子
+    3	2026/12/01	27950	10003	藤沢　一郎
+    4	2026/12/01	26650	10004	湘南　美咲
+    5	2026/12/01	26650	10005	江島　健
+    6	2026/12/01	27550	10006	片瀬　陽子
+    7	2026/12/01	26650	10007	鵠沼　誠
+    10	2026/12/01	26650	10010	善行　清
+    11	2026/12/01	0	10011	長後　若葉
+    12	2026/12/01	10600	10012	六会　隠居
+    13	2026/12/01	15933	10013	石川　移
+    15	2026/12/01	10700	10015	市民　一子
+    16	2026/12/01	6050	10016	市民　二郎
+    19	2026/12/01	11283	10019	大庭　他
+    （14 行）
+ok 31 show-table dvGrid
+ok 32 show-value iTotalCost.Value  [値: 270293]
+ok 33 select-row grid 1
+ok 34 vkey Enter  [フォーカス: grid]
+ok 35 wait FormHikiotoshi2_DlgEntry  [タイトル: 引落データ作成：引落データ編集]
+    ID_Auto	ID_Hikiotoshi	ID_Kaiin	ID_Kaihi	Hiki_DateYM	Hiki_Cost	Hiki_Memo	Hiki_Shiharai	LastUpdate	LastUpdateUser
+    1682	1681	2	1	2026/12/01	10500		1	2026/12/10 10:00:00	2
+    1683	1682	2	18	2026/12/01	7777		1	2026/12/29 08:56:35	2
+    1684	1683	2	43	2026/12/01	4500		1	2026/12/10 10:00:00	2
+    1685	1684	2	1037	2026/12/01	1000		1	2026/12/10 10:00:00	2
+    1686	1685	2	1046	2026/12/01	1000		1	2026/12/10 10:00:00	2
+    1687	1686	2	1115	2026/12/01	0		1	2026/12/10 10:00:00	2
+    1757	1757	2	548	2026/12/01	-300		1	2026/12/29 08:56:35	2
+    （7 行）
+ok 36 show-table dvHiki
+ok 37 select-row grid 2
+ok 38 call sgrid.SelectInput
+ok 39 focus iCost  [フォーカス: iCost]
+ok 40 type iCost 5555  [→ 「5555」（4 字）]
+ok 41 vkey F4  [フォーカス: SMsgBoxButton]
+ok 42 msgbox Yes  [メッセージ: [確認] 選択中の行を削除しますか？]
+ok 43 sleep 300
+    ID_Auto	ID_Hikiotoshi	ID_Kaiin	ID_Kaihi	Hiki_DateYM	Hiki_Cost	Hiki_Memo	Hiki_Shiharai	LastUpdate	LastUpdateUser
+    1682	1681	2	1	2026/12/01	10500		1	2026/12/10 10:00:00	2
+    1683	1682	2	18	2026/12/01	7777		1	2026/12/29 08:56:35	2
+    1685	1684	2	1037	2026/12/01	1000		1	2026/12/10 10:00:00	2
+    1686	1685	2	1046	2026/12/01	1000		1	2026/12/10 10:00:00	2
+    1687	1686	2	1115	2026/12/01	0		1	2026/12/10 10:00:00	2
+    1757	1757	2	548	2026/12/01	-300		1	2026/12/29 08:56:35	2
+    （6 行）
+ok 44 show-table dvHiki
+ok 45 show-value iTotalCost.Value  [値: 19977]
+ok 46 vkey F12  [フォーカス: SMsgBoxButton]
+ok 47 msgbox No  [メッセージ: [確認] 入力内容をキャンセルします。編集した内容は破棄されますがよろしいですか？]
+ok 48 sleep 300
+ok 49 show-value dvHiki.Count  [値: 6]
+ok 50 vkey F11  [フォーカス: grid]
+ok 51 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 52 show-value iTotalCost.Value  [値: 265793]
+ok 53 capture F020-after
+ALL PASSED

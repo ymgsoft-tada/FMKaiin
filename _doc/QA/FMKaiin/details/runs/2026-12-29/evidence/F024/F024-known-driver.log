@@ -1,0 +1,165 @@
+ok 4 login 1 mihon
+ok 5 wait FormMain2  [タイトル: 会員管理システム]
+ok 7 click navHikiotoshi
+ok 8 click btnRepHikiMeisai
+ok 9 wait FormOutHikiotoshiKaiinMeisai2  [タイトル: 会員別引落明細表]
+ok 12 set rdoFukusu checked:true
+ok 13 type iTaishoYM 3026/11  [→ 「3026/11」（7 字）]
+ok 14 vkey Tab  [フォーカス: iTaishoYMTo]
+ok 15 type iTaishoYM 2026/11  [→ 「2026/11」（7 字）]
+ok 16 vkey Tab  [フォーカス: iTaishoYMTo]
+ok 17 set iTaishoYMTo 2026/12/01
+ok 18 show-value rdoFukusu.Checked  [値: true]
+ok 19 show-value iTaishoYM.Value  [値: 2026/11/30]
+ok 20 show-value iTaishoYMTo.Value  [値: 2026/12/01]
+ok 21 show-value iKaiinFrom.SelectedValue  [値: ]
+ok 22 show-value iKaiinTo.SelectedValue  [値: ]
+ok 23 show-text iTaishoYM  [「令和 08年11月」（9 字）]
+ok 24 key F9
+ok 25 wait-long FormReportPreview2 180  [タイトル: 印刷プレビュー]
+ok 26 show-value repInfo.MaxPage  [値: 2]
+ok 27 capture r011-k-qa001
+ok 28 click btnSave
+ok 29 filedialog out\r011-k-qa001.pdf  [ダイアログ: 名前を付けて保存]
+ok 30 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 31 close
+ok 32 wait FormOutHikiotoshiKaiinMeisai2  [タイトル: 会員別引落明細表]
+ok 33 set rdoTangetsu checked:true  [注意: フォーカスが移らなかった（行へ書き戻されない可能性がある。一覧の入力欄なら、先に call sgrid.SelectInput で入力状態にする）]
+ok 34 key F9
+ok 35 show-top  [SMsgBox [警告] 出力するデータがありません。]
+ok 36 msgbox OK  [メッセージ: [警告] 出力するデータがありません。]
+ok 37 wait FormOutHikiotoshiKaiinMeisai2  [タイトル: 会員別引落明細表]
+ok 38 key F12
+ok 39 wait FormMain2  [タイトル: 会員管理システム]
+ok 41 click navHikiotoshi
+ok 42 click btnRepHikiMeisai
+ok 43 wait FormOutHikiotoshiKaiinMeisai2  [タイトル: 会員別引落明細表]
+ok 46 set rdoTangetsu checked:true
+ok 47 type iTaishoYM 2026/11  [→ 「2026/11」（7 字）]
+ok 48 vkey Tab  [フォーカス: iKaiinFrom]
+ok 49 type iTaishoYM 2026/13  [→ 「2026/13」（7 字）]
+ok 50 vkey F9  [フォーカス: ppc]
+ok 51 wait-long FormReportPreview2 180  [タイトル: 印刷プレビュー]
+ok 52 show-value repInfo.MaxPage  [値: 2]
+ok 53 close
+ok 54 wait FormOutHikiotoshiKaiinMeisai2  [タイトル: 会員別引落明細表]
+ok 55 show-value iTaishoYM.Value  [値: 2026/11/01]
+ok 58 set iTaishoYM 2026/12/01
+ok 59 type iKaiinFrom 99998  [→ 「99998」（5 字）]
+ok 60 vkey F9  [フォーカス: ppc]
+ok 61 wait-long FormReportPreview2 180  [タイトル: 印刷プレビュー]
+ok 62 show-value repInfo.MaxPage  [値: 2]
+ok 63 close
+ok 64 wait FormOutHikiotoshiKaiinMeisai2  [タイトル: 会員別引落明細表]
+ok 65 show-value iKaiinFrom.SelectedValue  [値: ]
+ok 66 key F12
+ok 67 wait FormMain2  [タイトル: 会員管理システム]
+ok 69 click navHikiotoshi
+ok 70 click btnRepHikiIkaiMeisai
+ok 71 wait FormOutHikiotoshiIkaiMeisai2  [タイトル: 所属医会別引落明細表]
+ok 74 set rdoFukusu checked:true
+ok 75 type iTaishoYM 3026/11  [→ 「3026/11」（7 字）]
+ok 76 vkey Tab  [フォーカス: iTaishoYMTo]
+ok 77 type iTaishoYM 2026/11  [→ 「2026/11」（7 字）]
+ok 78 vkey Tab  [フォーカス: iTaishoYMTo]
+ok 79 set iTaishoYMTo 2026/12/01
+ok 80 show-value rdoFukusu.Checked  [値: true]
+ok 81 show-value iTaishoYM.Value  [値: 2026/11/30]
+ok 82 show-value iTaishoYMTo.Value  [値: 2026/12/01]
+ok 83 show-value iIkaiFrom.SelectedValue  [値: ]
+ok 84 show-value iIkaiTo.SelectedValue  [値: ]
+ok 85 show-text iTaishoYM  [「令和 08年11月」（9 字）]
+ok 86 key F9
+ok 87 wait-long FormReportPreview2 180  [タイトル: 印刷プレビュー]
+ok 88 show-value repInfo.MaxPage  [値: 3]
+ok 89 capture r012-k-qa001
+ok 90 click btnSave
+ok 91 filedialog out\r012-k-qa001.pdf  [ダイアログ: 名前を付けて保存]
+ok 92 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 93 close
+ok 94 wait FormOutHikiotoshiIkaiMeisai2  [タイトル: 所属医会別引落明細表]
+ok 95 set rdoTangetsu checked:true  [注意: フォーカスが移らなかった（行へ書き戻されない可能性がある。一覧の入力欄なら、先に call sgrid.SelectInput で入力状態にする）]
+ok 96 key F9
+ok 97 show-top  [SMsgBox [警告] 出力するデータがありません。]
+ok 98 msgbox OK  [メッセージ: [警告] 出力するデータがありません。]
+ok 99 wait FormOutHikiotoshiIkaiMeisai2  [タイトル: 所属医会別引落明細表]
+ok 100 key F12
+ok 101 wait FormMain2  [タイトル: 会員管理システム]
+ok 103 click navHikiotoshi
+ok 104 click btnRepHikiIkaiMeisai
+ok 105 wait FormOutHikiotoshiIkaiMeisai2  [タイトル: 所属医会別引落明細表]
+ok 108 set rdoTangetsu checked:true
+ok 109 type iTaishoYM 2026/11  [→ 「2026/11」（7 字）]
+ok 110 vkey Tab  [フォーカス: iIkaiFrom]
+ok 111 type iTaishoYM 2026/13  [→ 「2026/13」（7 字）]
+ok 112 vkey F9  [フォーカス: ppc]
+ok 113 wait-long FormReportPreview2 180  [タイトル: 印刷プレビュー]
+ok 114 show-value repInfo.MaxPage  [値: 3]
+ok 115 close
+ok 116 wait FormOutHikiotoshiIkaiMeisai2  [タイトル: 所属医会別引落明細表]
+ok 117 show-value iTaishoYM.Value  [値: 2026/11/01]
+ok 120 set iTaishoYM 2026/12/01
+ok 121 type iIkaiFrom 99998  [→ 「99998」（5 字）]
+ok 122 vkey F9  [フォーカス: ppc]
+ok 123 wait-long FormReportPreview2 180  [タイトル: 印刷プレビュー]
+ok 124 show-value repInfo.MaxPage  [値: 3]
+ok 125 close
+ok 126 wait FormOutHikiotoshiIkaiMeisai2  [タイトル: 所属医会別引落明細表]
+ok 127 show-value iIkaiFrom.SelectedValue  [値: ]
+ok 128 key F12
+ok 129 wait FormMain2  [タイトル: 会員管理システム]
+ok 131 click navHikiotoshi
+ok 132 click btnRepHikiIkaiShukei
+ok 133 wait FormOutHikiotoshiIkaiShukei2  [タイトル: 所属医会別引落集計表]
+ok 136 set rdoFukusu checked:true
+ok 137 type iTaishoYM 3026/11  [→ 「3026/11」（7 字）]
+ok 138 vkey Tab  [フォーカス: iTaishoYMTo]
+ok 139 type iTaishoYM 2026/11  [→ 「2026/11」（7 字）]
+ok 140 vkey Tab  [フォーカス: iTaishoYMTo]
+ok 141 set iTaishoYMTo 2026/12/01
+ok 142 show-value rdoFukusu.Checked  [値: true]
+ok 143 show-value iTaishoYM.Value  [値: 2026/11/30]
+ok 144 show-value iTaishoYMTo.Value  [値: 2026/12/01]
+ok 145 show-value iIkaiFrom.SelectedValue  [値: ]
+ok 146 show-value iIkaiTo.SelectedValue  [値: ]
+ok 147 show-text iTaishoYM  [「令和 08年11月」（9 字）]
+ok 148 key F9
+ok 149 wait-long FormReportPreview2 180  [タイトル: 印刷プレビュー]
+ok 150 show-value repInfo.MaxPage  [値: 4]
+ok 151 capture r013-k-qa001
+ok 152 click btnSave
+ok 153 filedialog out\r013-k-qa001.pdf  [ダイアログ: 名前を付けて保存]
+ok 154 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 155 close
+ok 156 wait FormOutHikiotoshiIkaiShukei2  [タイトル: 所属医会別引落集計表]
+ok 157 set rdoTangetsu checked:true  [注意: フォーカスが移らなかった（行へ書き戻されない可能性がある。一覧の入力欄なら、先に call sgrid.SelectInput で入力状態にする）]
+ok 158 key F9
+ok 159 show-top  [SMsgBox [警告] 出力するデータがありません。]
+ok 160 msgbox OK  [メッセージ: [警告] 出力するデータがありません。]
+ok 161 wait FormOutHikiotoshiIkaiShukei2  [タイトル: 所属医会別引落集計表]
+ok 162 key F12
+ok 163 wait FormMain2  [タイトル: 会員管理システム]
+ok 165 click navHikiotoshi
+ok 166 click btnRepHikiIkaiShukei
+ok 167 wait FormOutHikiotoshiIkaiShukei2  [タイトル: 所属医会別引落集計表]
+ok 170 set rdoTangetsu checked:true
+ok 171 type iTaishoYM 2026/11  [→ 「2026/11」（7 字）]
+ok 172 vkey Tab  [フォーカス: iIkaiFrom]
+ok 173 type iTaishoYM 2026/13  [→ 「2026/13」（7 字）]
+ok 174 vkey F9  [フォーカス: ppc]
+ok 175 wait-long FormReportPreview2 180  [タイトル: 印刷プレビュー]
+ok 176 show-value repInfo.MaxPage  [値: 2]
+ok 177 close
+ok 178 wait FormOutHikiotoshiIkaiShukei2  [タイトル: 所属医会別引落集計表]
+ok 179 show-value iTaishoYM.Value  [値: 2026/11/01]
+ok 182 set iTaishoYM 2026/12/01
+ok 183 type iIkaiFrom 99998  [→ 「99998」（5 字）]
+ok 184 vkey F9  [フォーカス: ppc]
+ok 185 wait-long FormReportPreview2 180  [タイトル: 印刷プレビュー]
+ok 186 show-value repInfo.MaxPage  [値: 2]
+ok 187 close
+ok 188 wait FormOutHikiotoshiIkaiShukei2  [タイトル: 所属医会別引落集計表]
+ok 189 show-value iIkaiFrom.SelectedValue  [値: ]
+ok 190 key F12
+ok 191 wait FormMain2  [タイトル: 会員管理システム]
+ALL PASSED

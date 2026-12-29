@@ -1,0 +1,106 @@
+ok 5 sql UPDATE t_tantosha SET TNT_Auth = TNT_Auth WHERE CD_Tanto = 1  [行数: 1]
+ok 6 wait FormLogin2  [タイトル: 藤沢市医師会 会員管理システム ＜ログイン＞]
+ok 7 show-value iCode.MaxLength  [値: 6]
+ok 8 show-value iPwd.MaxLength  [値: 32767]
+ok 9 show-value iPwd.PasswordChar  [値: ●]
+ok 10 show-value iPwd.ImeMode  [値: Disable]
+ok 11 show-value iCode.ImeMode  [値: Disable]
+ok 12 show-value ActiveControl.Name  [値: iPwd]
+ok 13 call iCode.Focus
+ok 14 show-focus  [フォーカス: iCode]
+ok 15 tab-order Tab 4  [iCode → iPwd → btnLogin → iCode → iPwd]
+ok 16 call iCode.Focus
+ok 17 type iPwd  [→ 「」（0 字）]
+ok 18 call iCode.Focus
+ok 19 tab-order Enter 3  [iCode → iPwd → btnLogin → iPwd]
+ok 20 show-tooltip  [[入力必須項目] 空欄にする事はできません。]
+ok 21 wait FormLogin2  [タイトル: 藤沢市医師会 会員管理システム ＜ログイン＞]
+ok 22 call iCode.Focus
+ok 25 type iCode  [→ 「」（0 字）]
+ok 26 type iPwd  [→ 「」（0 字）]
+ok 27 click btnLogin
+ok 28 expect-tooltip 空欄にする事はできません。  [表示: [入力必須項目] 空欄にする事はできません。]
+ok 29 expect-value ActiveControl.Name iCode
+ok 30 wait FormLogin2  [タイトル: 藤沢市医師会 会員管理システム ＜ログイン＞]
+ok 33 type iCode \s\s  [→ 「」（0 字）]
+ok 34 show-text iCode  [「」（0 字）]
+ok 35 type iPwd x  [→ 「x」（1 字）]
+ok 36 click btnLogin
+ok 37 show-tooltip  [[入力必須項目] 空欄にする事はできません。]
+ok 38 show-value ActiveControl.Name  [値: iCode]
+ok 39 wait FormLogin2  [タイトル: 藤沢市医師会 会員管理システム ＜ログイン＞]
+ok 42 type iCode abc  [→ 「」（0 字）]
+ok 43 show-text iCode  [「」（0 字）]
+ok 44 type iCode １２  [→ 「12」（2 字）]
+ok 45 show-text iCode  [「12」（2 字）]
+ok 46 type iCode 1234567  [→ 「123456」（6 字）]
+ok 47 show-text iCode  [「123456」（6 字）]
+ok 48 paste iCode 12a345678  [→ 「123456」（6 字）]
+ok 49 show-text iCode  [「123456」（6 字）]
+ok 50 paste iCode \s1\s  [→ 「1」（1 字）]
+ok 51 show-text iCode  [「1」（1 字）]
+ok 52 type iCode -1  [→ 「1」（1 字）]
+ok 53 show-text iCode  [「1」（1 字）]
+ok 54 type iCode 1.5  [→ 「15」（2 字）]
+ok 55 show-text iCode  [「15」（2 字）]
+ok 58 type iCode 999999  [→ 「999999」（6 字）]
+ok 59 paste iPwd ＊＊＊\r\n  [→ 「＊＊＊」（5 字）]
+ok 60 click btnLogin
+ok 61 expect-tooltip 該当する担当者が見つかりません。  [表示: [担当者コードが存在しません] 該当する担当者が見つかりません。]
+ok 62 expect-value ActiveControl.Name iCode
+ok 63 wait FormLogin2  [タイトル: 藤沢市医師会 会員管理システム ＜ログイン＞]
+ok 66 type iCode 1  [→ 「1」（1 字）]
+ok 67 type iPwd  [→ 「」（0 字）]
+ok 68 click btnLogin
+ok 69 expect-tooltip 空欄にする事はできません。  [表示: [入力必須項目] 空欄にする事はできません。]
+ok 70 expect-value ActiveControl.Name iPwd
+ok 71 wait FormLogin2  [タイトル: 藤沢市医師会 会員管理システム ＜ログイン＞]
+ok 74 type iPwd ＊＊＊  [→ 「＊＊＊」（5 字）]
+ok 75 click btnLogin
+ok 76 expect-tooltip パスワードが異なります。  [表示: [認証エラー] パスワードが異なります。]
+ok 77 expect-value ActiveControl.Name iPwd
+ok 78 wait FormLogin2  [タイトル: 藤沢市医師会 会員管理システム ＜ログイン＞]
+ok 79 type iPwd ＊＊＊  [→ 「＊＊＊」（5 字）]
+ok 80 click btnLogin
+ok 81 expect-tooltip パスワードが異なります。  [表示: [認証エラー] パスワードが異なります。]
+ok 82 wait FormLogin2  [タイトル: 藤沢市医師会 会員管理システム ＜ログイン＞]
+ok 83 type iPwd ＊＊＊\s  [→ 「＊＊＊ 」（6 字）]
+ok 84 click btnLogin
+ok 85 expect-tooltip パスワードが異なります。  [表示: [認証エラー] パスワードが異なります。]
+ok 86 wait FormLogin2  [タイトル: 藤沢市医師会 会員管理システム ＜ログイン＞]
+ok 87 type iPwd \s＊＊＊  [→ 「 ＊＊＊」（6 字）]
+ok 88 click btnLogin
+ok 89 expect-tooltip パスワードが異なります。  [表示: [認証エラー] パスワードが異なります。]
+ok 90 wait FormLogin2  [タイトル: 藤沢市医師会 会員管理システム ＜ログイン＞]
+ok 91 type iPwd ＊＊＊  [→ 「＊＊＊」（5 字）]
+ok 92 show-text iPwd  [「＊＊＊」（5 字）]
+ok 93 click btnLogin
+ok 94 expect-tooltip パスワードが異なります。  [表示: [認証エラー] パスワードが異なります。]
+ok 95 wait FormLogin2  [タイトル: 藤沢市医師会 会員管理システム ＜ログイン＞]
+ok 98 type iPwd {a*100}  [→ 「aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa…（100 文字）」（100 字）]
+ok 99 show-text iPwd  [「aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa…（100 文字）」（100 字）]
+ok 100 click btnLogin
+ok 101 expect-tooltip パスワードが異なります。  [表示: [認証エラー] パスワードが異なります。]
+ok 102 wait FormLogin2  [タイトル: 藤沢市医師会 会員管理システム ＜ログイン＞]
+ok 103 paste iPwd {b*300}  [→ 「bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb…（300 文字）」（300 字）]
+ok 104 show-text iPwd  [「bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb…（300 文字）」（300 字）]
+ok 105 click btnLogin
+ok 106 expect-tooltip パスワードが異なります。  [表示: [認証エラー] パスワードが異なります。]
+ok 107 wait FormLogin2  [タイトル: 藤沢市医師会 会員管理システム ＜ログイン＞]
+ok 108 paste iPwd x\r\n＊＊＊  [→ 「x」（1 字）]
+ok 109 show-text iPwd  [「x」（1 字）]
+ok 110 click btnLogin
+ok 111 expect-tooltip パスワードが異なります。  [表示: [認証エラー] パスワードが異なります。]
+ok 112 wait FormLogin2  [タイトル: 藤沢市医師会 会員管理システム ＜ログイン＞]
+ok 115 repeat 20 type iPwd wrong | click btnLogin | expect-tooltip パスワードが異なります。  [20 回 6237ms]
+ok 116 wait FormLogin2  [タイトル: 藤沢市医師会 会員管理システム ＜ログイン＞]
+ok 117 show-text iPwd  [「wrong」（5 字）]
+ok 118 show-text iCode  [「1」（1 字）]
+ok 121 type iCode 0001  [→ 「0001」（4 字）]
+ok 122 show-text iCode  [「0001」（4 字）]
+ok 123 paste iPwd ＊＊＊\r\n  [→ 「＊＊＊」（5 字）]
+ok 124 click btnLogin
+ok 125 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 126 expect-text lblLoginUser ログイン：見本　花子
+ok 127 capture F001-admin-main
+ALL PASSED

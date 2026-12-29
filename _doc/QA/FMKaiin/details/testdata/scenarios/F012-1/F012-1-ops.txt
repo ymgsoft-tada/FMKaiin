@@ -1,0 +1,118 @@
+# F012-1-ops（QA-004 が出る。見るだけ） 医療機関情報（F012-1）と医療機関一覧表（F012-2）の条件の画面の入力の試し（見るだけ）
+#db qa-demo
+#timeout 1500
+login 1 mihon
+wait FormMain2
+click navKaiin
+res
+open-time click:btnRepIryoKikanJoho FormOutIryoKikan2
+expect-title 医療機関情報
+show-value lblHeading.Text
+show-focus
+show-text iIryo
+show-value opSign.Kind
+tab-order Tab 6
+tab-order Shift+Tab 6
+capture fi-f0121-open
+key F9
+show-tooltip
+show-focus
+type iIryo 20003
+vkey Tab
+show-value iIryo.SelectedValue
+show-text iIryo
+type iIryo 99999
+vkey Tab
+show-value iIryo.SelectedValue
+show-text iIryo
+type iIryo みほん
+vkey Tab
+show-value iIryo.SelectedValue
+show-text iIryo
+type iIryo 20003
+vkey Ctrl+Shift+D6
+vkey Tab
+show-value iIryo.SelectedValue
+show-text iIryo
+paste iIryo \s20003\s
+vkey Tab
+show-value iIryo.SelectedValue
+type iIryo 20003
+vkey Tab
+type iIryo 99999
+vkey F9
+show-top
+sleep 1000
+show-tooltip
+show-top
+wait FormOutIryoKikan2
+set iIryo index:1
+vkey F9 2 50
+show-top
+wait-long FormReportPreview2 120
+close
+sleep 1500
+show-top
+wait FormOutIryoKikan2
+msgbox-none
+key F12
+wait FormMain2
+res
+repeat 20 click btnRepIryoKikanJoho | wait FormOutIryoKikan2 | key F12 | wait FormMain2
+res
+repeat 20 click btnRepIryoKikanJoho | wait FormOutIryoKikan2 | key F12 | wait FormMain2
+res
+open-time click:btnRepIryoKikanList FormOutIryoKikan2
+expect-title 医療機関一覧表
+show-focus
+show-value chkTaikaiNozoku.Checked
+show-value opSign
+tab-order Tab 8
+tab-order Shift+Tab 8
+capture fi-f0122-open
+type iIryoFrom 20002
+vkey Tab
+show-value iIryoFrom.SelectedValue
+type iIryoTo 99999
+vkey F9
+show-top
+wait-long FormReportPreview2 120
+show-value repInfo.MaxPage
+dump-table repInfo.View out\fi-to99999.tsv
+close
+wait FormOutIryoKikan2
+set iIryoFrom index:-1
+set iIryoTo index:-1
+type iKumiCode 11
+vkey Tab
+show-value iKumiCode.SelectedValue
+show-text iKumiCode
+type iKumiCode 市民病院
+vkey Tab
+show-value iKumiCode.SelectedValue
+show-text iKumiCode
+type iKumiCode 99
+vkey F9
+show-top
+wait-long FormReportPreview2 120
+show-value repInfo.MaxPage
+close
+wait FormOutIryoKikan2
+set iKumiCode index:-1
+type iIryoFrom 20005
+vkey Tab
+type iIryoTo 20005
+vkey Tab
+set chkTaikaiNozoku checked:true
+key F9
+show-top
+msgbox OK
+wait FormOutIryoKikan2
+show-focus
+key F12
+wait FormMain2
+res
+repeat 20 click btnRepIryoKikanList | wait FormOutIryoKikan2 | key F12 | wait FormMain2
+res
+repeat 20 click btnRepIryoKikanList | wait FormOutIryoKikan2 | key F12 | wait FormMain2
+res

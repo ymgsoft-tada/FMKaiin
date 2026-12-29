@@ -1,0 +1,20 @@
+# X04-nosys Release の出力だけ（system フォルダーが無い）で、ログインと帳票・Excel を出そうとしたときの扱いを見る
+# 正しい動き: 落ちずに、部品が無いことが分かるメッセージを出す。見るだけのシナリオ（show と chk）なので、止まらずに最後まで進む
+#db qa-demo
+#timeout 900
+login 1 mihon
+wait-long FormMain2 120
+capture X04-nosys-main
+click navKaiin
+click btnRepIryoKikanList
+wait FormOutIryoKikan2
+key F9
+sleep 3000
+show-top
+capture X04-nosys-rep
+chk msgbox OK
+sleep 1000
+show-top
+chk close
+sleep 1000
+show-top

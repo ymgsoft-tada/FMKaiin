@@ -1,0 +1,33 @@
+# F053-lock 保存先の CSV が、ほかのプロセスに開かれているとき（会員データの CSV と、ログの CSV）
+# 足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
+#   命令 filedialog-over は scenarios/F033/filedialog-commands.cs のもの。ドライバーに足してから動かす
+#   先に、同じフォルダーの hold.ps1 を「powershell -NoProfile -ExecutionPolicy Bypass -File hold.ps1 <フォルダー>」で裏で動かし、<フォルダー> の kaiin-locked.csv と log-locked.csv（中身は何でもよい）を開いたままにする。終わったら <フォルダー>\stop を作って放す
+#   下の 2 つのパスは、試した人の場所。動かす人の <フォルダー> に直す
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait-long FormMain2 60
+click navKaiin
+click btnKaiin
+wait-long FormKaiin2 60
+key F10
+filedialog-over D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\G2\lock\kaiin-locked.csv Yes
+wait FormLogView2
+show-table dv
+expect-table-contains dv 他で使用されている可能性があります
+capture R034-lock-log
+click btnLog
+filedialog-over D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\G2\lock\log-locked.csv Yes
+show-top
+msgbox OK
+wait FormLogView2
+capture R038-lock-after
+# ログ出力の保存の画面を取り消す
+click btnLog
+filedialog cancel
+wait FormLogView2
+msgbox-none
+# Esc
+vkey Escape
+sleep 800
+show-top

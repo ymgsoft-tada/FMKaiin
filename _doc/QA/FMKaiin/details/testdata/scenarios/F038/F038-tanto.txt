@@ -1,0 +1,114 @@
+# F038-tanto 担当者マスタ（F038）・追加（F039-1）・訂正（F039-2）・パスワード変更（F040）の動き。いまの動きで通る
+# MAMIS を取り込んだことのある担当者は消せない（QA-038。仕様かは未定）。空白だけのパスワードも登録できる（QA-098。仕様かは未定）
+#db qa-demo
+#timeout 1500
+sql INSERT INTO t_tantosha (CD_Tanto, ID_Tanto, TNT_Name, TNT_Password, TNT_TypeShinryojo, TNT_Auth, TNT_Used, TNT_AvailableMyNo, LastUpdate) VALUES (7, 90, '取込　七郎', 'mamis7', 0, 3, True, False, #2026/12/01#)
+sql INSERT INTO t_mamis_log (ID_MamisLog, MLG_Date, ID_Tanto, MLG_TantoName, MLG_FileName, MLG_CntKaiin, MLG_CntItem, LastUpdate) VALUES (9001, #2026/12/01#, 90, '取込　七郎', 'g13.csv', 0, 0, #2026/12/01#)
+login 1 mihon
+wait FormMain2
+click navMaster
+expect-visible btnMasterKyuDataIko false
+click btnMasterTantosha
+wait FormMasterTantosha2
+expect-value dvTanto.Count 3
+key F2
+wait FormMasterTantosha2_DlgEntry
+expect-text iCode 8
+expect-value iAuth.SelectedValue 3
+type iCode 1234567
+expect-text iCode 123456
+type iName {あ*21}
+expect-value iName.TextLength 20
+type iPwd {a*21}
+expect-value iPwd.TextLength 20
+type iCode 000001
+vkey Tab
+type iName 検証　五郎
+vkey Tab
+type iPwd Ab3\sx
+vkey Tab
+key F11
+expect-tooltip 入力されたコードは既に使用されています。
+wait FormMasterTantosha2_DlgEntry
+type iCode 5
+vkey Tab
+key F11
+wait FormMasterTantosha2
+expect-sql 1 SELECT COUNT(*) FROM t_tantosha WHERE CD_Tanto = 5 AND TNT_Password = 'Ab3 x' AND TNT_Auth = 3
+key F2
+wait FormMasterTantosha2_DlgEntry
+type iCode 6
+vkey Tab
+type iName 空白　六郎
+vkey Tab
+type iPwd \s\s
+vkey Tab
+key F11
+wait FormMasterTantosha2
+expect-sql 1 SELECT COUNT(*) FROM t_tantosha WHERE CD_Tanto = 6 AND TNT_Password = '  '
+key F2
+wait FormMasterTantosha2_DlgEntry
+type iCode 8
+vkey Tab
+type iName 連打　八郎
+vkey Tab
+type iPwd ren8
+vkey Tab
+vkey F11 3 300
+sleep 1500
+wait FormMasterTantosha2
+expect-sql 1 SELECT COUNT(*) FROM t_tantosha WHERE CD_Tanto = 8
+select-row grid 1
+key F3
+wait FormMasterTantosha2_DlgEntry
+expect-text iCode 2
+expect-enabled iPwd false
+key F5
+wait FormMasterTantosha2_DlgPwd
+type iPwd_Old MIHON2
+type iPwd_New Kensa22
+type iPwd_New2 Kensa22
+key F11
+expect-tooltip 現在のパスワードが異なります。
+wait FormMasterTantosha2_DlgPwd
+type iPwd_Old mihon2
+type iPwd_New2 kensa22
+key F11
+expect-tooltip 新しいパスワードと確認用パスワードが異なっています。
+wait FormMasterTantosha2_DlgPwd
+type iPwd_New2 Kensa22
+key F11
+msgbox Yes パスワードを変更します
+wait FormMasterTantosha2_DlgEntry
+expect-sql 1 SELECT COUNT(*) FROM t_tantosha WHERE CD_Tanto = 2 AND TNT_Password = 'mihon2'
+key F11
+wait FormMasterTantosha2
+expect-sql 1 SELECT COUNT(*) FROM t_tantosha WHERE CD_Tanto = 2 AND TNT_Password = 'Kensa22'
+select-row grid 3
+key F3
+wait FormMasterTantosha2_DlgEntry
+expect-text iCode 5
+key F5
+wait FormMasterTantosha2_DlgPwd
+type iPwd_Old Ab3\sx
+type iPwd_New zzz9
+type iPwd_New2 zzz9
+key F11
+msgbox Yes
+wait FormMasterTantosha2_DlgEntry
+key F12
+msgbox Yes 入力内容をキャンセルします
+wait FormMasterTantosha2
+expect-sql 1 SELECT COUNT(*) FROM t_tantosha WHERE CD_Tanto = 5 AND TNT_Password = 'Ab3 x'
+select-row grid 2
+key F4
+msgbox OK 既に他のデータで使用されているため、削除する事ができません。
+wait FormMasterTantosha2
+expect-sql 1 SELECT COUNT(*) FROM t_tantosha WHERE CD_Tanto = 7
+select-row grid 3
+key F4
+msgbox Yes 5 : 検証　五郎
+wait FormMasterTantosha2
+expect-sql 0 SELECT COUNT(*) FROM t_tantosha WHERE CD_Tanto = 5
+key F12
+wait FormMain2

@@ -1,0 +1,15 @@
+ok 3 login 1 mihon
+ok 4 wait-long FormMain2 300  [タイトル: 会員管理システム]
+ok 5 click navHikiotoshi
+ok 6 click btnHikiotoshi
+ok 7 wait-long FormHikiotoshi2 120  [タイトル: 引落データ作成]
+ok 8 set iDateYM 2027/01/01
+ok 9 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 10 key F5
+ok 11 msgbox Yes  [メッセージ: [確認] 令和09年01月度の引落データを作成します。よろしいですか？]
+ok 12 msgbox OK 作成しました  [メッセージ: [成功] 令和09年01月度の引落データを作成しました。]
+ok 13 wait-long FormHikiotoshi2 120  [タイトル: 引落データ作成]
+ok 14 expect-value iTotalCost.Value 276466
+ok 15 show-sql SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaiin = 20  [値: 0]
+ok 16 show-sql SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = 20  [値: 3]
+ALL PASSED

@@ -1,0 +1,93 @@
+# K-31 銀行情報（F036・F037）の保存の途中の失敗
+# NG になる: QA-083（保存に失敗しても知らせが出ない。最初に失敗する保存の後の msgbox OK で止まる）。追加で処理されない例外の画面が出るものは QA-083
+#   期待値: 保存に失敗したら知らせる。表をまたぐ保存は全部か無しか。失敗した変更は、後のほかの保存で書き込まれず、その後のふつうの保存は成功する（最後の expect-sql）
+#   いまの動きを最後まで見る版は obs-K31-bank（同じフォルダー）。流し方は scenarios/X05/README.md の srun。鍵の SQL: UPDATE t_bank SET LastUpdate = LastUpdate
+# 追加は CHECK 制約（口座番号 9999999 を断る）、訂正と削除は口座の表の鍵（UPDATE t_bank SET LastUpdate = LastUpdate）
+#   ID_Bank 1 は基本情報の振込元。2 と、足した 3 はどこにも使われていない
+#db qa-demo
+#timeout 900
+sql INSERT INTO t_bank (ID_Bank, BNK_Code, BNK_Name, BNK_CodeShiten, BNK_NameShiten, BNK_NameFurigana, BNK_NameFuriganaShiten, BNK_CodeCompany, BNK_KozaType, BNK_KozaNo, LastUpdate) VALUES (3, 9, '三井住友', 8, '長野', 'ﾐﾂｲｽﾐﾄﾓ', 'ﾅｶﾞﾉ', '0000000003', 1, '9100003', #2026/12/01#)
+sql ALTER TABLE t_bank ADD CONSTRAINT RD_fail CHECK (BNK_KozaNo <> '9999999')
+login 1 mihon
+wait-long FormMain2 120
+click navMaster
+click btnMasterBasic
+wait FormMasterBasic2
+key F5
+wait FormMasterBasic2_Bank
+show-value dvBank.Count
+vkey F2
+wait FormMasterBasic2_Bank_DlgEntry
+type iBankCode 138
+vkey Tab
+type iShitenCode 611
+vkey Tab
+type iKozaNo 9999999
+vkey Tab
+type iCodeCompany 9999999999
+vkey Tab
+vkey F11
+msgbox OK
+show-top
+wait-long FormMasterBasic2_Bank 60
+capture add-after
+show-value dvBank.Count
+show-sql SELECT COUNT(*) FROM t_bank WHERE BNK_KozaNo = '9999999'
+put result\lockon.png on
+sleep 3000
+select-row grid 1
+key F3
+wait FormMasterBasic2_Bank_DlgEntry
+show-text iKozaNo
+type iKozaNo 1111111
+vkey Tab
+key F11
+wait-long FormMasterBasic2_Bank 90
+show-top
+capture edit-after
+show-sql SELECT BNK_KozaNo FROM t_bank WHERE ID_Bank = 2
+select-row grid 0
+key F3
+wait FormMasterBasic2_Bank_DlgEntry
+show-text iKozaNo
+key F12
+wait FormMasterBasic2_Bank
+key F4
+msgbox Yes
+wait-long FormMasterBasic2_Bank 90
+show-top
+show-value dvBank.Count
+show-sql SELECT COUNT(*) FROM t_bank WHERE ID_Bank = 3
+put result\lockoff.png off
+sleep 3000
+capture del-after
+vkey F2
+wait FormMasterBasic2_Bank_DlgEntry
+type iBankCode 138
+vkey Tab
+type iShitenCode 611
+vkey Tab
+type iKozaNo 1234567
+vkey Tab
+type iCodeCompany 1234567890
+vkey Tab
+vkey F11
+sleep 1500
+show-top
+wait-long FormMasterBasic2_Bank 60
+capture after-add2
+show-value dvBank.Count
+show-sql SELECT COUNT(*) FROM t_bank WHERE BNK_KozaNo = '1234567'
+show-sql SELECT BNK_KozaNo FROM t_bank WHERE ID_Bank = 2
+show-sql SELECT COUNT(*) FROM t_bank WHERE ID_Bank = 3
+show-sql SELECT COUNT(*) FROM t_bank WHERE BNK_KozaNo = '9999999'
+key F12
+wait FormMasterBasic2
+key F12
+wait FormMain2
+show-sql SELECT COUNT(*) FROM t_bank WHERE BNK_KozaNo = '1234567'
+show-sql SELECT BNK_KozaNo FROM t_bank WHERE ID_Bank = 2
+show-sql SELECT COUNT(*) FROM t_bank WHERE ID_Bank = 3
+expect-sql 1 SELECT COUNT(*) FROM t_bank WHERE ID_Bank = 2 AND BNK_KozaNo = '9100002'
+expect-sql 1 SELECT COUNT(*) FROM t_bank WHERE ID_Bank = 3
+expect-sql 1 SELECT COUNT(*) FROM t_bank WHERE BNK_KozaNo = '1234567'

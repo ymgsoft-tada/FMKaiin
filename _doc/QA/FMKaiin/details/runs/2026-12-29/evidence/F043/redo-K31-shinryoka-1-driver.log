@@ -1,0 +1,113 @@
+ok 6 sql ALTER TABLE t_shinryoka ADD CONSTRAINT RD_fail CHECK (SRK_Code <> 998)  [行数: 0]
+ok 7 login 1 mihon
+ok 8 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 9 click navMaster
+ok 10 click btnMasterShinryoka
+ok 11 wait FormMasterShinryoka2  [タイトル: 診療科マスタ]
+ok 12 show-value dvShinryoka.Count  [値: 108]
+ok 13 vkey F2  [フォーカス: iCode]
+ok 14 wait FormMasterShinryoka2_DlgEntry  [タイトル: 診療科マスタ：追加]
+ok 15 type iCode 998  [→ 「998」（3 字）]
+ok 16 type iName 失敗の科  [→ 「失敗の科」（4 字）]
+ok 17 vkey F11  [フォーカス: Button]
+ok 18 sleep 1500
+ok 19 show-top  [ThreadExceptionDialog Microsoft .NET Framework]
+ok 20 wait ThreadExceptionDialog  [タイトル: Microsoft .NET Framework]
+ok 21 capture add-crash
+ok 22 close
+ok 23 wait-long FormMasterShinryoka2 60  [タイトル: 診療科マスタ]
+ok 24 show-top  [FormMasterShinryoka2 診療科マスタ]
+ok 25 show-value dvShinryoka.Count  [値: 108]
+ok 26 show-sql SELECT COUNT(*) FROM t_shinryoka WHERE SRK_Code = 998  [値: 0]
+ok 27 put result\lockon.png on
+ok 28 sleep 3000
+ok 29 type iCodeShinryoka 201  [→ 「201」（3 字）]
+ok 30 select-row grid 0
+ok 31 key F3
+ok 32 wait FormMasterShinryoka2_DlgEntry  [タイトル: 診療科マスタ：訂正]
+ok 33 show-text iName  [「内科（循環器）」（7 字）]
+ok 34 type iName 鍵の科  [→ 「鍵の科」（3 字）]
+ok 35 key F11
+ok 36 wait-long FormMasterShinryoka2 90  [タイトル: 診療科マスタ]
+ok 37 show-top  [FormMasterShinryoka2 診療科マスタ]
+ok 38 capture edit-after
+ok 39 show-sql SELECT SRK_Name FROM t_shinryoka WHERE SRK_Code = 201  [値: 内科（循環器）]
+ok 40 type iCodeShinryoka 202  [→ 「202」（3 字）]
+ok 41 select-row grid 0
+ok 42 key F4
+ok 43 msgbox Yes  [メッセージ: [確認] 選択中の行を削除しますか？]
+ok 44 wait-long FormMasterShinryoka2 90  [タイトル: 診療科マスタ]
+ok 45 show-top  [FormMasterShinryoka2 診療科マスタ]
+ok 46 show-value dvShinryoka.Count  [値: 1]
+ok 47 show-sql SELECT COUNT(*) FROM t_shinryoka WHERE SRK_Code = 202  [値: 1]
+ok 48 put result\lockoff.png off
+ok 49 sleep 3000
+ok 50 type iCodeShinryoka 200  [→ 「200」（3 字）]
+ok 51 select-row grid 0
+ok 52 key F3
+ok 53 wait FormMasterShinryoka2_DlgEntry  [タイトル: 診療科マスタ：訂正]
+ok 54 type iName 後の科  [→ 「後の科」（3 字）]
+ok 55 key F11
+ok 56 wait-long FormMasterShinryoka2 90  [タイトル: 診療科マスタ]
+ok 57 show-top  [FormMasterShinryoka2 診療科マスタ]
+ok 58 show-sql SELECT SRK_Name FROM t_shinryoka WHERE SRK_Code = 200  [値: 後の科]
+ok 59 show-sql SELECT SRK_Name FROM t_shinryoka WHERE SRK_Code = 201  [値: 内科（循環器）]
+ok 60 show-sql SELECT COUNT(*) FROM t_shinryoka WHERE SRK_Code = 202  [値: 1]
+ok 61 show-sql SELECT COUNT(*) FROM t_shinryoka WHERE SRK_Code = 998  [値: 0]
+ok 62 key F12
+ok 63 wait FormMain2  [タイトル: 会員管理システム]
+NG 0 (err.log) : 実行中に、エラー ログへの書き込みがありました。
+▼ [Error Log System] is starting... time = 2026/12/29 15:31:43
+▼---------- [2026/12/29 15:31:52][ : 0] Update
+の書き出しに失敗。
+
+▼---------- [2026/12/29 15:31:52][ : 0] Update
+■■■ Exception
+   Source     = Microsoft JET Database Engine
+   Type       = System.Data.OleDb.OleDbException
+   Message    = One or more values are prohibited by the validation rule 'RD_fail' set for 't_shinryoka'.  Enter a value that the expression for this field can accept.
+   StackTrace = 
+   場所 System.Data.Common.DbDataAdapter.UpdatedRowStatusErrors(RowUpdatedEventArgs rowUpdatedEvent, BatchCommandInfo[] batchCommands, Int32 commandCount)
+   場所 System.Data.Common.DbDataAdapter.UpdatedRowStatus(RowUpdatedEventArgs rowUpdatedEvent, BatchCommandInfo[] batchCommands, Int32 commandCount)
+   場所 System.Data.Common.DbDataAdapter.Update(DataRow[] dataRows, DataTableMapping tableMapping)
+   場所 System.Data.Common.DbDataAdapter.UpdateFromDataTable(DataTable dataTable, DataTableMapping tableMapping)
+   場所 System.Data.Common.DbDataAdapter.Update(DataTable dataTable)
+   場所 ComponentDB.DBAdapter.Update(DataTable dtbl)
+■■■ Exception
+
+▼---------- [2026/12/29 15:32:06][ : 0] Update
+の書き出しに失敗。
+
+▼---------- [2026/12/29 15:32:06][ : 0] Update
+■■■ Exception
+   Source     = Microsoft JET Database Engine
+   Type       = System.Data.OleDb.OleDbException
+   Message    = Could not update; currently locked.
+   StackTrace = 
+   場所 System.Data.Common.DbDataAdapter.UpdatedRowStatusErrors(RowUpdatedEventArgs rowUpdatedEvent, BatchCommandInfo[] batchCommands, Int32 commandCount)
+   場所 System.Data.Common.DbDataAdapter.UpdatedRowStatus(RowUpdatedEventArgs rowUpdatedEvent, BatchCommandInfo[] batchCommands, Int32 commandCount)
+   場所 System.Data.Common.DbDataAdapter.Update(DataRow[] dataRows, DataTableMapping tableMapping)
+   場所 System.Data.Common.DbDataAdapter.UpdateFromDataTable(DataTable dataTable, DataTableMapping tableMapping)
+   場所 System.Data.Common.DbDataAdapter.Update(DataTable dataTable)
+   場所 ComponentDB.DBAdapter.Update(DataTable dtbl)
+■■■ Exception
+
+▼---------- [2026/12/29 15:32:11][ : 0] Update
+の書き出しに失敗。
+
+▼---------- [2026/12/29 15:32:11][ : 0] Update
+■■■ Exception
+   Source     = Microsoft JET Database Engine
+   Type       = System.Data.OleDb.OleDbException
+   Message    = Could not update; currently locked.
+   StackTrace = 
+   場所 System.Data.Common.DbDataAdapter.UpdatedRowStatusErrors(RowUpdatedEventArgs rowUpdatedEvent, BatchCommandInfo[] batchCommands, Int32 commandCount)
+   場所 System.Data.Common.DbDataAdapter.UpdatedRowStatus(RowUpdatedEventArgs rowUpdatedEvent, BatchCommandInfo[] batchCommands, Int32 commandCount)
+   場所 System.Data.Common.DbDataAdapter.Update(DataRow[] dataRows, DataTableMapping tableMapping)
+   場所 System.Data.Common.DbDataAdapter.UpdateFromDataTable(DataTable dataTable, DataTableMapping tableMapping)
+   場所 System.Data.Common.DbDataAdapter.Update(DataTable dataTable)
+   場所 ComponentDB.DBAdapter.Update(DataTable dtbl)
+■■■ Exception
+
+
+FAILED 1

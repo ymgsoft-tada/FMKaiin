@@ -1,0 +1,37 @@
+#db qa-demo
+#timeout 900
+# QA-001 の前の版との比べ: 年を打ち間違えて(2207/01)直して(2027/01)から、引落データを作成する
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+click btnHikiotoshi
+wait FormHikiotoshi2
+type iDateYM 2207/01
+vkey Tab
+show-value iDateYM.Value
+type iDateYM 2027/01
+vkey Tab
+show-value iDateYM.Value
+show-text iDateYM
+capture k001-ym
+key F5
+msgbox Yes
+msgbox OK
+wait-long FormHikiotoshi2 900
+capture k001-made
+show-sql SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/01#
+show-sql SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/01#
+show-sql SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/31#
+show-sql SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/31#
+key F12
+wait FormMain2
+# 年月日の欄は対象外。年月だけの欄: 引落金額確認表でも同じ打ち直しをする
+click btnRepHikiotoshiKakunin
+wait FormOutHikiotoshiKakunin2
+type iTaishoYM 2207/01
+vkey Tab
+type iTaishoYM 2026/12
+vkey Tab
+show-value iTaishoYM.Value
+key F12
+wait FormMain2

@@ -1,0 +1,41 @@
+[
+ {
+  "id": "kaiin-20a",
+  "dest": "kaiin",
+  "paper": 1,
+  "row": 1,
+  "col": 1,
+  "copies": 1,
+  "pdf": true,
+  "csv": true,
+  "extra": [],
+  "cond": {},
+  "empty": false
+ },
+ {
+  "id": "ikai-20a",
+  "dest": "ikai",
+  "paper": 1,
+  "row": 1,
+  "col": 1,
+  "copies": 1,
+  "pdf": true,
+  "csv": false,
+  "extra": [],
+  "cond": {},
+  "empty": false
+ },
+ {
+  "id": "iryo-20a",
+  "dest": "iryo",
+  "paper": 1,
+  "row": 1,
+  "col": 1,
+  "copies": 1,
+  "pdf": true,
+  "csv": false,
+  "extra": [],
+  "cond": {},
+  "empty": false
+ }
+]

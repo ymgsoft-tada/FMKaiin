@@ -1,0 +1,42 @@
+# X06-hiki 引落データの一覧の開閉、編集画面の開閉、作り直し（負荷用）
+# 道具: X06 のドライバーの写し（filedialog-over を足した）。go.sh で流す
+#db qa-load
+#timeout 3600
+login 1 mihon
+wait-long FormMain2 60
+res
+click navHikiotoshi
+repeat 25 click btnHikiotoshi | wait-long FormHikiotoshi2 60 | key F12 | wait-long FormMain2 60
+res
+repeat 25 click btnHikiotoshi | wait-long FormHikiotoshi2 60 | key F12 | wait-long FormMain2 60
+res
+repeat 25 click btnHikiotoshi | wait-long FormHikiotoshi2 60 | key F12 | wait-long FormMain2 60
+res
+repeat 25 click btnHikiotoshi | wait-long FormHikiotoshi2 60 | key F12 | wait-long FormMain2 60
+res
+click btnHikiotoshi
+wait-long FormHikiotoshi2 60
+set iDateYM 2026/11/01
+wait-long FormHikiotoshi2 60
+select-row grid 5
+res
+repeat 25 select-row grid 5 | key F8 | wait-long FormHikiotoshi2_DlgEntry 60 | key F12 | wait-long FormHikiotoshi2 60
+res
+repeat 25 select-row grid 5 | key F8 | wait-long FormHikiotoshi2_DlgEntry 60 | key F12 | wait-long FormHikiotoshi2 60
+res
+repeat 25 select-row grid 5 | key F8 | wait-long FormHikiotoshi2_DlgEntry 60 | key F12 | wait-long FormHikiotoshi2 60
+res
+repeat 25 select-row grid 5 | key F8 | wait-long FormHikiotoshi2_DlgEntry 60 | key F12 | wait-long FormHikiotoshi2 60
+res
+repeat 25 select-row grid 5 | key F8 | wait-long FormHikiotoshi2_DlgEntry 60 | key F12 | wait-long FormHikiotoshi2 60
+res
+repeat 25 select-row grid 5 | key F8 | wait-long FormHikiotoshi2_DlgEntry 60 | key F12 | wait-long FormHikiotoshi2 60
+res
+repeat 10 key F6 | msgbox Yes | msgbox OK | wait-long FormHikiotoshi2 120
+res
+repeat 10 key F6 | msgbox Yes | msgbox OK | wait-long FormHikiotoshi2 120
+res
+repeat 10 key F6 | msgbox Yes | msgbox OK | wait-long FormHikiotoshi2 120
+res
+repeat 10 key F6 | msgbox Yes | msgbox OK | wait-long FormHikiotoshi2 120
+res

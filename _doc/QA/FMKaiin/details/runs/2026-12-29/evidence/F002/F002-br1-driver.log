@@ -1,0 +1,45 @@
+ok 6 login 1 ＊＊＊
+ok 7 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 8 click btnKaiin
+ok 9 wait FormKaiin2  [タイトル: 会員データ]
+ok 10 select-row grid 0
+ok 11 key F3
+ok 12 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 13 set iMemo G15保存前の変更
+ok 14 key F11
+ok 15 wait FormKaiin2  [タイトル: 会員データ]
+ok 16 key F12
+ok 17 wait FormMain2  [タイトル: 会員管理システム]
+ok 18 click btnDataSave
+ok 19 filedialog-show  [題「保存先を指定してください。」 名前「会員管理データ_261229_1246.dbz」 [ComboBox 会員管理データ_261229_1246.dbz][Edit 会員管理データ_261229_1246.dbz][NamespaceTreeControl Namespace Tree Control][SysTreeView32 ナビゲーション ウィンドウ][SHELLDLL_DefView ShellView][ComboBox dbzファイル (*.dbz)][Button 保存(&S)][Button キャンセル][ToolbarWindow32 ナビゲーション ボタン][ToolbarWindow32 アップ バンド][ToolbarWindow32 アドレス: D:\win_redirect\desktop][ToolbarWindow32 アドレス バンド]]
+ok 20 filedialog out\s1.dbz  [ダイアログ: 保存先を指定してください。]
+ok 21 msgbox OK データを指定パスに保存しました。  [メッセージ: [成功] データを指定パスに保存しました。]
+ok 22 wait FormMain2  [タイトル: 会員管理システム]
+ok 23 expect-file out\s1.dbz exists
+ok 24 click btnKaiin
+ok 25 wait FormKaiin2  [タイトル: 会員データ]
+ok 26 select-row grid 1
+ok 27 key F3
+ok 28 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 29 set iAddr2 G15保存後の変更
+ok 30 key F11
+ok 31 wait FormKaiin2  [タイトル: 会員データ]
+ok 32 key F2
+ok 33 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：追加]
+ok 34 set iName 保存後　追加
+ok 35 set iNameFurigana ﾎｿﾞﾝｺﾞ ﾂｲｶ
+ok 36 set iNyukaiDate 2026/04/01
+ok 37 key F11
+ok 38 wait FormKaiin2  [タイトル: 会員データ]
+ok 39 key F12
+ok 40 wait FormMain2  [タイトル: 会員管理システム]
+ok 41 click btnDataSave
+ok 42 filedialog-show  [題「保存先を指定してください。」 名前「会員管理データ_261229_1246.dbz」 [ComboBox 会員管理データ_261229_1246.dbz][Edit 会員管理データ_261229_1246.dbz][NamespaceTreeControl Namespace Tree Control][SysTreeView32 ナビゲーション ウィンドウ][SHELLDLL_DefView ShellView][ComboBox dbzファイル (*.dbz)][Button 保存(&S)][Button キャンセル][ToolbarWindow32 ナビゲーション ボタン][ToolbarWindow32 アップ バンド][ToolbarWindow32 アドレス: D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\G15\br2\F002-br1\out][ToolbarWindow32 アドレス バンド]]
+ok 43 filedialog out\s2.dbz  [ダイアログ: 保存先を指定してください。]
+ok 44 msgbox OK データを指定パスに保存しました。  [メッセージ: [成功] データを指定パスに保存しました。]
+ok 45 wait FormMain2  [タイトル: 会員管理システム]
+ok 46 copy Data.db out\before-restore.db
+ok 47 click btnDataRestore
+ok 48 filedialog out\s1.dbz  [ダイアログ: 復元するファイルを指定してください。]
+ok 49 msgbox OK データの復元に成功しました。  [メッセージ: [成功] データの復元に成功しました。アプリケーションを再起動します。]
+ALL PASSED

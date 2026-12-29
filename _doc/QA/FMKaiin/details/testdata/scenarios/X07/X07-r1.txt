@@ -1,0 +1,23 @@
+# 直るまでは NG（err.log に「書き戻す先の行がありません。」）: QA-010 の続き（X07.md）
+# X07-r1 編集画面で金額を打ち、取り消して閉じてから、同じ画面で個別再作成（F6）
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait-long FormMain2 60
+click navHikiotoshi
+click btnHikiotoshi
+wait FormHikiotoshi2
+set iDateYM 2026/06/01
+wait FormHikiotoshi2
+select-row grid 0
+key F8
+wait FormHikiotoshi2_DlgEntry
+select-row grid 0
+type iCost 5
+key F12
+msgbox Yes キャンセル
+wait FormHikiotoshi2
+key F6
+msgbox Yes 再作成します
+msgbox OK 再作成しました
+wait FormHikiotoshi2

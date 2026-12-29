@@ -1,0 +1,74 @@
+# F007: 境目の値を入れた CSV（g12-main.csv）を取り込み、確認画面・取込結果・DB を見る。同じ CSV を 2 回目に読む
+#   QA-065（先頭の 0 だけが違う医籍登録番号の 2 行が、2 行とも取り込まれる）・QA-066（引用符で囲んだパス）・QA-067（空の行）は、show の結果で見る（expect で止めない）
+#   CSV のパスは、gen.py（F007/F007-gen.py）で作った W/scen/G12/data を指す。別の場所に作ったら書き換える
+#db qa-demo
+#timeout 900
+sql UPDATE t_kaiin SET Kaiin_IsekiTorokuNo = NULL WHERE ID_Kaiin = 19
+login 1 mihon
+wait-long FormMain2 120
+click navKaiin
+click btnMamisImport
+wait FormMamisImport2
+key F11
+expect-tooltip 空欄
+set iFile "D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-main.csv"
+key F11
+msgbox OK ファイルが存在しません。
+wait FormMamisImport2
+set iFile D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-main.csv
+key F11
+wait-long FormMamisImport2_DlgConfirm 60
+show-text lblSummary
+show-text lblSetting
+dump-table dvHead head1.tsv
+show-table dvHead
+capture confirm1
+select-row gridHead 0
+show-table dvDetail
+select-row gridHead 1
+show-table dvDetail
+select-row gridHead 2
+show-table dvDetail
+select-row gridHead 3
+show-table dvDetail
+select-row gridHead 12
+show-table dvDetail
+select-row gridHead 13
+show-table dvDetail
+select-row gridHead 14
+show-table dvDetail
+select-row gridHead 15
+show-table dvDetail
+expect-sql 2 SELECT COUNT(*) FROM t_mamis_log
+key F11
+msgbox Yes
+wait-long FormMamisImport2_DlgLog 120
+dump-table dvHead log1.tsv
+show-table dvHead
+show-table dvDetail
+capture result1
+key F12
+wait FormMamisImport2
+show-sql SELECT COUNT(*) FROM t_mamis_log_detail
+show-sql SELECT Kaiin_Mail1 FROM t_kaiin WHERE ID_Kaiin = 2
+show-sql SELECT Kaiin_Mail1 FROM t_kaiin WHERE ID_Kaiin = 3
+show-sql SELECT Kaiin_IsekiTorokuNo FROM t_kaiin WHERE ID_Kaiin = 19
+show-sql SELECT LEN(Kaiin_Addr2) FROM t_kaiin WHERE ID_Kaiin = 1
+# 2 回目
+key F11
+wait-long FormMamisImport2_DlgConfirm 60
+show-text lblSummary
+dump-table dvHead head2.tsv
+show-table dvHead
+select-row gridHead 1
+show-table dvDetail
+select-row gridHead 2
+show-table dvDetail
+key F12
+wait FormMamisImport2
+key F12
+wait FormMain2
+# 画面の桁を超えた値を、会員の画面で見る
+click btnKaiin
+wait-long FormKaiin2 60
+show-table dvKaiin

@@ -1,0 +1,32 @@
+# RC-k21-f042 K-21: 銀行コードマスタの追加（F042）で、IME の確定で入れた名前が DB にどう入るか
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait-long FormMain2 120
+click navMaster
+click btnMasterBankCode
+wait FormMasterBankCode2
+key F2
+wait FormMasterBankCode2_DlgEntry
+type iBankCode 9998
+type iShitenCode 997
+type iNameBank
+ime-commit iNameBank 見本#銀行{行*20}
+type iNameKanaBank
+ime-commit iNameKanaBank みほんぎんこう漢字
+type iNameShiten
+ime-commit iNameShiten {支*21}
+type iNameKanaShiten
+ime-commit iNameKanaShiten {シ*41}
+type iFullNameBank
+ime-commit iFullNameBank {正*256}
+key F11
+wait FormMasterBankCode2
+show-sql SELECT COUNT(*) FROM t_bank_code WHERE BCD_Code = 9998
+show-sql SELECT BCD_CodeShiten & '/' & BCD_Name & '/' & BCD_NameFurigana & '/' & LEN(BCD_NameShiten) & '/' & LEN(BCD_NameShitenFurigana) & '/' & LEN(BCD_FullName) FROM t_bank_code WHERE BCD_Code = 9998
+type iBank 9998
+show-value dvBankCode.Count
+key F12
+wait FormMain2
+show-sql SELECT COUNT(*) FROM t_bank_code WHERE BCD_Code = 9998
+show-sql SELECT BCD_CodeShiten & '/' & BCD_Name & '/' & BCD_NameFurigana & '/' & LEN(BCD_NameShiten) & '/' & LEN(BCD_NameShitenFurigana) & '/' & LEN(BCD_FullName) FROM t_bank_code WHERE BCD_Code = 9998

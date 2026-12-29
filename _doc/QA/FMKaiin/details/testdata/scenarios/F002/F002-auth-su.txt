@@ -1,0 +1,22 @@
+# F002-auth-su 権限によるメインメニューの違い（FormMain2.ApplyAuth・RegisterMenuActions）
+#db qa-demo
+#timeout 600
+sql UPDATE t_tantosha SET TNT_Auth = 1 WHERE CD_Tanto = 1
+login 1 mihon
+wait-long FormMain2 60
+show-value lblLoginUser.Text
+show-value navMaster.Visible
+show-value btnDataSave.Visible
+show-value btnDataRestore.Visible
+show-value btnRemoteSupport.Visible
+show-value btnLogout.Visible
+show-value btnDataSave.Left
+show-value btnDataRestore.Left
+show-value btnRemoteSupport.Left
+show-value btnLogout.Left
+capture main
+expect-visible navMaster true
+expect-visible btnDataRestore true
+click navMaster
+expect-visible btnMasterKyuDataIko true
+capture master

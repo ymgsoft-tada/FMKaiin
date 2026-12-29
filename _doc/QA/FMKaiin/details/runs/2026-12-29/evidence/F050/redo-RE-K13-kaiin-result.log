@@ -1,0 +1,66 @@
+ok 4 login 0 ＊＊＊
+ok 5 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 6 show-sql SELECT COUNT(*) FROM t_kaiin  [値: 19]
+ok 7 show-sql SELECT MAX(ID_Kaiin) FROM t_kaiin  [値: 19]
+ok 8 show-sql SELECT COUNT(*) FROM t_kaiin_kaihi  [値: 101]
+ok 9 show-sql SELECT COUNT(*) FROM t_kaiin_chosei  [値: 8]
+ok 10 show-sql SELECT COUNT(*) FROM t_hikiotoshi  [値: 1756]
+ok 11 show-sql SELECT COUNT(*) FROM t_mamis_log_detail  [値: 4]
+ok 12 show-sql SELECT COUNT(*) FROM t_mamis_log_detail WHERE ID_Kaiin > 0  [値: 4]
+ok 13 click navMaster
+ok 14 click btnMasterKyuDataIko
+ok 15 wait FormKyuDataIko2  [タイトル: 旧データ移行]
+ok 16 set tabMain index:2
+ok 17 set iFileKaiinExcel D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\RE\data\g12-kaiin.csv
+ok 18 set iFileKaiinText D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\RE\data\g12-kaiin-text.csv
+ok 19 set iFileKaiinYomikae D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\RE\data\g12-yomikae.csv
+ok 20 set chkClearKaiin checked:true
+ok 21 click btnKaiinCheck
+ok 22 wait-long FormLogView2 120  [タイトル: 実行結果]
+    F_No	F_Type	F_Message
+    1	0	■ 会員
+    2	0	D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\RE\data\g12-kaiin.csvを読み込みました。データ行：3件
+    3	0	会員のテキストを読み込みました。3件
+    4	0	診療科目読み替え表を読み込みました。コード：1件／名称：0件
+    5	0	突合のみ実行します。データベースは更新しません。
+    6	0	移行では、登録済みの会員19件と、会員に紐づく会費・診療科・学会・異動情報、会費調整8件、引落データ1756件を削除してから取り込みます。
+    7	3	会員情報を突合しました。追加：3件／更新：0件／変更なし：0件
+    （7 行）
+ok 23 show-table Table
+ok 24 click btnClose
+ok 25 wait FormKyuDataIko2  [タイトル: 旧データ移行]
+ok 26 show-sql SELECT COUNT(*) FROM t_kaiin  [値: 19]
+ok 27 click btnKaiinExec
+ok 28 msgbox Yes 全て削除してから  [メッセージ: [旧データ移行] 登録済みの会員と、会員に紐づくデータ（会費・診療科・学会・異動情報・会費調整・引落データ）を全て削除してから、移行を実行します。 / 元には戻せません。よろしいですか？]
+ok 29 wait-long FormLogView2 120  [タイトル: 実行結果]
+    F_No	F_Type	F_Message
+    1	0	■ 会員
+    2	0	D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\RE\data\g12-kaiin.csvを読み込みました。データ行：3件
+    3	0	会員のテキストを読み込みました。3件
+    4	0	診療科目読み替え表を読み込みました。コード：1件／名称：0件
+    5	0	登録済みの会員19件と、会員に紐づく会費・診療科・学会・異動情報を削除しました。
+    6	2	会費調整8件、引落データ1756件も削除しました。参加医会（医会等会費）は取込に含まれないため、再登録が必要です。
+    7	3	会員情報を取り込みました。追加：3件／更新：0件／変更なし：0件
+    （7 行）
+ok 30 show-table Table
+ok 31 click btnLog
+ok 32 filedialog re-log-kaiin.csv  [ダイアログ: ログファイルの保存先を指定してください。]
+ok 33 msgbox OK  [メッセージ: [確認] ログファイルの出力が完了しました。]
+ok 34 wait FormLogView2  [タイトル: 実行結果]
+ok 35 click btnClose
+ok 36 wait FormKyuDataIko2  [タイトル: 旧データ移行]
+ok 37 expect-file re-log-kaiin.csv exists
+ok 38 expect-sql 3 SELECT COUNT(*) FROM t_kaiin
+ok 39 dump-sql after-kaiin.tsv SELECT ID_Kaiin, ID_KaiinGroup, CD_Kaiin, Kaiin_TypeZaiseki, ID_Iryokikan FROM t_kaiin ORDER BY ID_Kaiin
+ok 40 expect-sql 0 SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin NOT IN (SELECT ID_Kaiin FROM t_kaiin)
+ok 41 expect-sql 0 SELECT COUNT(*) FROM t_kaiin_shinryoka WHERE ID_Kaiin NOT IN (SELECT ID_Kaiin FROM t_kaiin)
+ok 42 expect-sql 0 SELECT COUNT(*) FROM t_kaiin_gakkai WHERE ID_Kaiin NOT IN (SELECT ID_Kaiin FROM t_kaiin)
+ok 43 expect-sql 0 SELECT COUNT(*) FROM t_kaiin_ido WHERE ID_Kaiin NOT IN (SELECT ID_Kaiin FROM t_kaiin)
+ok 44 expect-sql 0 SELECT COUNT(*) FROM t_kaiin_chosei
+ok 45 expect-sql 0 SELECT COUNT(*) FROM t_hikiotoshi
+ok 46 show-sql SELECT COUNT(*) FROM t_kaiin_kaihi  [値: 9]
+ok 47 show-sql SELECT COUNT(*) FROM t_mamis_log_detail  [値: 4]
+ok 48 show-sql SELECT COUNT(*) FROM t_mamis_log_detail WHERE ID_Kaiin IN (SELECT ID_Kaiin FROM t_kaiin)  [値: 3]
+ok 49 click btnClose
+ok 50 wait FormMain2  [タイトル: 会員管理システム]
+ALL PASSED

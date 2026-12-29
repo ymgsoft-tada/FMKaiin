@@ -1,0 +1,56 @@
+# RB-master1 倍率の確かめ（C2）: 基本情報・銀行情報・担当者マスタ F035〜F040
+#db qa-demo
+#timeout 900
+login 1 mihon
+wait-long FormMain2 120
+click navMaster
+click btnMasterBasic
+wait FormMasterBasic2
+layout-check F035
+capture F035
+key F5
+wait FormMasterBasic2_Bank
+layout-check F036
+capture F036
+key F2
+wait FormMasterBasic2_Bank_DlgEntry
+layout-check F037-add
+capture F037-add
+key F12
+wait FormMasterBasic2_Bank
+select-row grid 0
+key F3
+wait FormMasterBasic2_Bank_DlgEntry
+layout-check F037-edit
+capture F037-edit
+key F12
+wait FormMasterBasic2_Bank
+key F12
+wait FormMasterBasic2
+key F12
+wait FormMain2
+click btnMasterTantosha
+wait FormMasterTantosha2
+layout-check F038
+capture F038
+key F2
+wait FormMasterTantosha2_DlgEntry
+layout-check F039-1
+capture F039-1
+key F12
+wait FormMasterTantosha2
+select-row grid 0
+key F3
+wait FormMasterTantosha2_DlgEntry
+layout-check F039-2
+capture F039-2
+key F5
+wait FormMasterTantosha2_DlgPwd
+layout-check F040
+capture F040
+key F12
+wait FormMasterTantosha2_DlgEntry
+key F12
+wait FormMasterTantosha2
+key F12
+wait FormMain2

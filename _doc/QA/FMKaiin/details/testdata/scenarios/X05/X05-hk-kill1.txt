@@ -1,0 +1,17 @@
+# 引落データの再作成（負荷用、2026/11）の途中で止める。2 回めの「はい」から 8 秒で止める
+#db qa-load
+#timeout 600
+login 1 mihon
+wait-long FormMain2 300
+click navHikiotoshi
+click btnHikiotoshi
+wait-long FormHikiotoshi2 120
+set iDateYM 2026/11/01
+wait-long FormHikiotoshi2 120
+show-value iTotalCost.Value
+show-value dvGrid.Count
+key F5
+msgbox Yes
+kill-after 8000
+msgbox Yes
+sleep 120000

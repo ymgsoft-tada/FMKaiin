@@ -1,0 +1,872 @@
+# QA-028・QA-113・QA-114・QA-116 で NG になる（画面の操作は通り、check.py が NG を出す）
+# R001-boundary 会員情報・会員一覧表・医療機関情報・医療機関一覧表を、boundary のデータで出す。照らすのは R001-boundary.check.py
+#db qa-boundary
+#timeout 3000
+login 1 mihon
+wait FormMain2
+click navKaiin
+res
+click btnRepKaiinJoho
+wait FormOutKaiinJoho2
+# r001-def
+set chkZaiseki checked:true
+set chkIdo checked:true
+set chkTaikai checked:false
+set iKaiinFrom index:-1
+show-value iKaiinFrom.Text
+set iKaiinTo index:-1
+show-value iKaiinTo.Text
+key F9
+wait-long FormReportPreview2 600
+show-value repInfo.MaxPage
+sleep 1000
+capture r001-def
+click btnSave
+filedialog out\r001-def.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaiinJoho2
+# r001-all
+set chkZaiseki checked:true
+set chkIdo checked:true
+set chkTaikai checked:true
+set iKaiinFrom index:-1
+show-value iKaiinFrom.Text
+set iKaiinTo index:-1
+show-value iKaiinTo.Text
+key F9
+wait-long FormReportPreview2 600
+show-value repInfo.MaxPage
+sleep 1000
+capture r001-all
+click btnSave
+filedialog out\r001-all.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaiinJoho2
+# r001-tai
+set chkZaiseki checked:false
+set chkIdo checked:false
+set chkTaikai checked:true
+set iKaiinFrom index:-1
+show-value iKaiinFrom.Text
+set iKaiinTo index:-1
+show-value iKaiinTo.Text
+key F9
+wait-long FormReportPreview2 600
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r001-tai.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaiinJoho2
+# r001-from
+set chkZaiseki checked:true
+set chkIdo checked:true
+set chkTaikai checked:true
+set iKaiinFrom index:2
+show-value iKaiinFrom.Text
+set iKaiinTo index:-1
+show-value iKaiinTo.Text
+key F9
+wait-long FormReportPreview2 600
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r001-from.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaiinJoho2
+# r001-to
+set chkZaiseki checked:true
+set chkIdo checked:true
+set chkTaikai checked:true
+set iKaiinFrom index:-1
+show-value iKaiinFrom.Text
+set iKaiinTo index:5
+show-value iKaiinTo.Text
+key F9
+wait-long FormReportPreview2 600
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r001-to.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaiinJoho2
+# r001-rev
+set chkZaiseki checked:true
+set chkIdo checked:true
+set chkTaikai checked:true
+set iKaiinFrom index:5
+show-value iKaiinFrom.Text
+set iKaiinTo index:2
+show-value iKaiinTo.Text
+key F9
+wait-long FormReportPreview2 600
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r001-rev.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaiinJoho2
+# r001-fwd
+set chkZaiseki checked:true
+set chkIdo checked:true
+set chkTaikai checked:true
+set iKaiinFrom index:2
+show-value iKaiinFrom.Text
+set iKaiinTo index:5
+show-value iKaiinTo.Text
+key F9
+wait-long FormReportPreview2 600
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r001-fwd.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaiinJoho2
+# r001-one
+set chkZaiseki checked:true
+set chkIdo checked:true
+set chkTaikai checked:true
+set iKaiinFrom index:3
+show-value iKaiinFrom.Text
+set iKaiinTo index:3
+show-value iKaiinTo.Text
+key F9
+wait-long FormReportPreview2 600
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r001-one.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaiinJoho2
+# r001-again
+set chkZaiseki checked:true
+set chkIdo checked:true
+set chkTaikai checked:false
+set iKaiinFrom index:-1
+show-value iKaiinFrom.Text
+set iKaiinTo index:-1
+show-value iKaiinTo.Text
+key F9
+wait-long FormReportPreview2 600
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r001-again.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaiinJoho2
+# r001-none 在籍区分を 1 つも選ばない
+set chkZaiseki checked:false
+set chkIdo checked:false
+set chkTaikai checked:false
+set iKaiinFrom index:-1
+show-value iKaiinFrom.Text
+set iKaiinTo index:-1
+show-value iKaiinTo.Text
+key F9
+msgbox OK 条件に合う
+
+wait FormOutKaiinJoho2
+res
+key F12
+wait FormMain2
+click btnRepKaiinList
+wait FormOutKaiinList2
+set rdoBank checked:true
+# r002-def
+set chkZaiseki checked:true
+set chkIdo checked:true
+set chkTaikai checked:false
+set iKaiinFrom index:-1
+show-value iKaiinFrom.Text
+set iKaiinTo index:-1
+show-value iKaiinTo.Text
+key F9
+wait-long FormReportPreview2 600
+show-value repInfo.MaxPage
+sleep 1000
+capture r002-def
+click btnSave
+filedialog out\r002-def.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaiinList2
+# r002-all
+set chkZaiseki checked:true
+set chkIdo checked:true
+set chkTaikai checked:true
+set iKaiinFrom index:-1
+show-value iKaiinFrom.Text
+set iKaiinTo index:-1
+show-value iKaiinTo.Text
+key F9
+wait-long FormReportPreview2 600
+show-value repInfo.MaxPage
+sleep 1000
+capture r002-all
+click btnSave
+filedialog out\r002-all.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaiinList2
+# r002-tai
+set chkZaiseki checked:false
+set chkIdo checked:false
+set chkTaikai checked:true
+set iKaiinFrom index:-1
+show-value iKaiinFrom.Text
+set iKaiinTo index:-1
+show-value iKaiinTo.Text
+key F9
+wait-long FormReportPreview2 600
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r002-tai.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaiinList2
+# r002-from
+set chkZaiseki checked:true
+set chkIdo checked:true
+set chkTaikai checked:true
+set iKaiinFrom index:2
+show-value iKaiinFrom.Text
+set iKaiinTo index:-1
+show-value iKaiinTo.Text
+key F9
+wait-long FormReportPreview2 600
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r002-from.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaiinList2
+# r002-to
+set chkZaiseki checked:true
+set chkIdo checked:true
+set chkTaikai checked:true
+set iKaiinFrom index:-1
+show-value iKaiinFrom.Text
+set iKaiinTo index:5
+show-value iKaiinTo.Text
+key F9
+wait-long FormReportPreview2 600
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r002-to.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaiinList2
+# r002-rev
+set chkZaiseki checked:true
+set chkIdo checked:true
+set chkTaikai checked:true
+set iKaiinFrom index:5
+show-value iKaiinFrom.Text
+set iKaiinTo index:2
+show-value iKaiinTo.Text
+key F9
+wait-long FormReportPreview2 600
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r002-rev.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaiinList2
+# r002-fwd
+set chkZaiseki checked:true
+set chkIdo checked:true
+set chkTaikai checked:true
+set iKaiinFrom index:2
+show-value iKaiinFrom.Text
+set iKaiinTo index:5
+show-value iKaiinTo.Text
+key F9
+wait-long FormReportPreview2 600
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r002-fwd.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaiinList2
+# r002-one
+set chkZaiseki checked:true
+set chkIdo checked:true
+set chkTaikai checked:true
+set iKaiinFrom index:3
+show-value iKaiinFrom.Text
+set iKaiinTo index:3
+show-value iKaiinTo.Text
+key F9
+wait-long FormReportPreview2 600
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r002-one.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaiinList2
+# r002-again
+set chkZaiseki checked:true
+set chkIdo checked:true
+set chkTaikai checked:false
+set iKaiinFrom index:-1
+show-value iKaiinFrom.Text
+set iKaiinTo index:-1
+show-value iKaiinTo.Text
+key F9
+wait-long FormReportPreview2 600
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r002-again.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaiinList2
+# r002-none 在籍区分を 1 つも選ばない
+set chkZaiseki checked:false
+set chkIdo checked:false
+set chkTaikai checked:false
+set iKaiinFrom index:-1
+show-value iKaiinFrom.Text
+set iKaiinTo index:-1
+show-value iKaiinTo.Text
+key F9
+msgbox OK 条件に合う
+
+wait FormOutKaiinList2
+set rdoIkai checked:true
+# r003-def
+set chkZaiseki checked:true
+set chkIdo checked:true
+set chkTaikai checked:false
+set iKaiinFrom index:-1
+show-value iKaiinFrom.Text
+set iKaiinTo index:-1
+show-value iKaiinTo.Text
+key F9
+wait-long FormReportPreview2 600
+show-value repInfo.MaxPage
+sleep 1000
+capture r003-def
+click btnSave
+filedialog out\r003-def.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaiinList2
+# r003-all
+set chkZaiseki checked:true
+set chkIdo checked:true
+set chkTaikai checked:true
+set iKaiinFrom index:-1
+show-value iKaiinFrom.Text
+set iKaiinTo index:-1
+show-value iKaiinTo.Text
+key F9
+wait-long FormReportPreview2 600
+show-value repInfo.MaxPage
+sleep 1000
+capture r003-all
+click btnSave
+filedialog out\r003-all.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaiinList2
+# r003-tai
+set chkZaiseki checked:false
+set chkIdo checked:false
+set chkTaikai checked:true
+set iKaiinFrom index:-1
+show-value iKaiinFrom.Text
+set iKaiinTo index:-1
+show-value iKaiinTo.Text
+key F9
+wait-long FormReportPreview2 600
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r003-tai.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaiinList2
+# r003-from
+set chkZaiseki checked:true
+set chkIdo checked:true
+set chkTaikai checked:true
+set iKaiinFrom index:2
+show-value iKaiinFrom.Text
+set iKaiinTo index:-1
+show-value iKaiinTo.Text
+key F9
+wait-long FormReportPreview2 600
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r003-from.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaiinList2
+# r003-to
+set chkZaiseki checked:true
+set chkIdo checked:true
+set chkTaikai checked:true
+set iKaiinFrom index:-1
+show-value iKaiinFrom.Text
+set iKaiinTo index:5
+show-value iKaiinTo.Text
+key F9
+wait-long FormReportPreview2 600
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r003-to.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaiinList2
+# r003-rev
+set chkZaiseki checked:true
+set chkIdo checked:true
+set chkTaikai checked:true
+set iKaiinFrom index:5
+show-value iKaiinFrom.Text
+set iKaiinTo index:2
+show-value iKaiinTo.Text
+key F9
+wait-long FormReportPreview2 600
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r003-rev.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaiinList2
+# r003-fwd
+set chkZaiseki checked:true
+set chkIdo checked:true
+set chkTaikai checked:true
+set iKaiinFrom index:2
+show-value iKaiinFrom.Text
+set iKaiinTo index:5
+show-value iKaiinTo.Text
+key F9
+wait-long FormReportPreview2 600
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r003-fwd.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaiinList2
+# r003-one
+set chkZaiseki checked:true
+set chkIdo checked:true
+set chkTaikai checked:true
+set iKaiinFrom index:3
+show-value iKaiinFrom.Text
+set iKaiinTo index:3
+show-value iKaiinTo.Text
+key F9
+wait-long FormReportPreview2 600
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r003-one.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaiinList2
+# r003-again
+set chkZaiseki checked:true
+set chkIdo checked:true
+set chkTaikai checked:false
+set iKaiinFrom index:-1
+show-value iKaiinFrom.Text
+set iKaiinTo index:-1
+show-value iKaiinTo.Text
+key F9
+wait-long FormReportPreview2 600
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r003-again.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaiinList2
+# r003-none 在籍区分を 1 つも選ばない
+set chkZaiseki checked:false
+set chkIdo checked:false
+set chkTaikai checked:false
+set iKaiinFrom index:-1
+show-value iKaiinFrom.Text
+set iKaiinTo index:-1
+show-value iKaiinTo.Text
+key F9
+msgbox OK 条件に合う
+
+wait FormOutKaiinList2
+res
+key F12
+wait FormMain2
+click btnRepIryoKikanJoho
+wait FormOutIryoKikan2
+# r004-0
+set iIryo index:0
+show-value iIryo.Text
+key F9
+wait-long FormReportPreview2 600
+show-value repInfo.MaxPage
+sleep 1000
+capture r004-0
+click btnSave
+filedialog out\r004-0.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutIryoKikan2
+# r004-1
+set iIryo index:1
+show-value iIryo.Text
+key F9
+wait-long FormReportPreview2 600
+show-value repInfo.MaxPage
+sleep 1000
+capture r004-1
+click btnSave
+filedialog out\r004-1.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutIryoKikan2
+# r004-2
+set iIryo index:2
+show-value iIryo.Text
+key F9
+wait-long FormReportPreview2 600
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r004-2.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutIryoKikan2
+# r004-3
+set iIryo index:3
+show-value iIryo.Text
+key F9
+wait-long FormReportPreview2 600
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r004-3.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutIryoKikan2
+# r004-4
+set iIryo index:4
+show-value iIryo.Text
+key F9
+wait-long FormReportPreview2 600
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r004-4.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutIryoKikan2
+# r004-5
+set iIryo index:5
+show-value iIryo.Text
+key F9
+wait-long FormReportPreview2 600
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r004-5.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutIryoKikan2
+# r004-6
+set iIryo index:6
+show-value iIryo.Text
+key F9
+wait-long FormReportPreview2 600
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r004-6.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutIryoKikan2
+# r004-7
+set iIryo index:7
+show-value iIryo.Text
+key F9
+wait-long FormReportPreview2 600
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r004-7.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutIryoKikan2
+# r004-8
+set iIryo index:8
+show-value iIryo.Text
+key F9
+wait-long FormReportPreview2 600
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r004-8.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutIryoKikan2
+# r004-9
+set iIryo index:9
+show-value iIryo.Text
+key F9
+wait-long FormReportPreview2 600
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r004-9.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutIryoKikan2
+# r004-10
+set iIryo index:10
+show-value iIryo.Text
+key F9
+wait-long FormReportPreview2 600
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r004-10.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutIryoKikan2
+# r004-11
+set iIryo index:11
+show-value iIryo.Text
+key F9
+wait-long FormReportPreview2 600
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r004-11.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutIryoKikan2
+# r004-12
+set iIryo index:12
+show-value iIryo.Text
+key F9
+wait-long FormReportPreview2 600
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r004-12.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutIryoKikan2
+# r004-13
+set iIryo index:13
+show-value iIryo.Text
+key F9
+wait-long FormReportPreview2 600
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r004-13.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutIryoKikan2
+# r004-14
+set iIryo index:14
+show-value iIryo.Text
+key F9
+wait-long FormReportPreview2 600
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r004-14.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutIryoKikan2
+# r004-15
+set iIryo index:15
+show-value iIryo.Text
+key F9
+wait-long FormReportPreview2 600
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r004-15.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutIryoKikan2
+# r004-16
+set iIryo index:16
+show-value iIryo.Text
+key F9
+wait-long FormReportPreview2 600
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r004-16.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutIryoKikan2
+# r004-empty 医療機関を選ばずに F9
+set iIryo index:-1
+key F9
+expect-tooltip 空欄
+sleep 500
+msgbox-none
+res
+key F12
+wait FormMain2
+click btnRepIryoKikanList
+wait FormOutIryoKikan2
+# r005-def
+set chkTaikaiNozoku checked:true
+set iIryoFrom index:-1
+show-value iIryoFrom.Text
+set iIryoTo index:-1
+show-value iIryoTo.Text
+set iKumiCode index:-1
+show-value iKumiCode.Text
+key F9
+wait-long FormReportPreview2 600
+show-value repInfo.MaxPage
+sleep 1000
+capture r005-def
+click btnSave
+filedialog out\r005-def.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutIryoKikan2
+# r005-all
+set chkTaikaiNozoku checked:false
+set iIryoFrom index:-1
+show-value iIryoFrom.Text
+set iIryoTo index:-1
+show-value iIryoTo.Text
+set iKumiCode index:-1
+show-value iKumiCode.Text
+key F9
+wait-long FormReportPreview2 600
+show-value repInfo.MaxPage
+sleep 1000
+capture r005-all
+click btnSave
+filedialog out\r005-all.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutIryoKikan2
+# r005-from
+set chkTaikaiNozoku checked:false
+set iIryoFrom index:2
+show-value iIryoFrom.Text
+set iIryoTo index:-1
+show-value iIryoTo.Text
+set iKumiCode index:-1
+show-value iKumiCode.Text
+key F9
+wait-long FormReportPreview2 600
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r005-from.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutIryoKikan2
+# r005-to
+set chkTaikaiNozoku checked:false
+set iIryoFrom index:-1
+show-value iIryoFrom.Text
+set iIryoTo index:4
+show-value iIryoTo.Text
+set iKumiCode index:-1
+show-value iKumiCode.Text
+key F9
+wait-long FormReportPreview2 600
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r005-to.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutIryoKikan2
+# r005-rev
+set chkTaikaiNozoku checked:false
+set iIryoFrom index:4
+show-value iIryoFrom.Text
+set iIryoTo index:2
+show-value iIryoTo.Text
+set iKumiCode index:-1
+show-value iKumiCode.Text
+key F9
+wait-long FormReportPreview2 600
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r005-rev.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutIryoKikan2
+# r005-fwd
+set chkTaikaiNozoku checked:false
+set iIryoFrom index:2
+show-value iIryoFrom.Text
+set iIryoTo index:4
+show-value iIryoTo.Text
+set iKumiCode index:-1
+show-value iKumiCode.Text
+key F9
+wait-long FormReportPreview2 600
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r005-fwd.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutIryoKikan2
+# r005-kumi0
+set chkTaikaiNozoku checked:false
+set iIryoFrom index:-1
+show-value iIryoFrom.Text
+set iIryoTo index:-1
+show-value iIryoTo.Text
+set iKumiCode index:0
+show-value iKumiCode.Text
+key F9
+wait-long FormReportPreview2 600
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r005-kumi0.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutIryoKikan2
+# r005-kumi10
+set chkTaikaiNozoku checked:false
+set iIryoFrom index:-1
+show-value iIryoFrom.Text
+set iIryoTo index:-1
+show-value iIryoTo.Text
+set iKumiCode index:10
+show-value iKumiCode.Text
+key F9
+wait-long FormReportPreview2 600
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r005-kumi10.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutIryoKikan2
+# r005-kumi1tai
+set chkTaikaiNozoku checked:true
+set iIryoFrom index:-1
+show-value iIryoFrom.Text
+set iIryoTo index:-1
+show-value iIryoTo.Text
+set iKumiCode index:1
+show-value iKumiCode.Text
+key F9
+wait-long FormReportPreview2 600
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r005-kumi1tai.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutIryoKikan2
+# r005-again
+set chkTaikaiNozoku checked:true
+set iIryoFrom index:-1
+show-value iIryoFrom.Text
+set iIryoTo index:-1
+show-value iIryoTo.Text
+set iKumiCode index:-1
+show-value iKumiCode.Text
+key F9
+wait-long FormReportPreview2 600
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r005-again.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutIryoKikan2
+res
+key F12
+wait FormMain2
+res

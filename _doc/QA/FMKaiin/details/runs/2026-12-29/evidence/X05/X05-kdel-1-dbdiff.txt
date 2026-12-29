@@ -1,0 +1,4 @@
+行数 t_kaiin_kaihi 101 -> 104
+追加 t_kaiin_kaihi 112 ID_Auto='112' ID_Kaiin='20' ID_Kaihi='17' KaihiShiharai='1' KaihiTypeIkai='1' LastUpdate=2026/12/29 13:13:51
+追加 t_kaiin_kaihi 113 ID_Auto='113' ID_Kaiin='20' ID_Kaihi='40' KaihiShiharai='1' KaihiTypeIkai='2' LastUpdate=2026/12/29 13:13:51
+追加 t_kaiin_kaihi 114 ID_Auto='114' ID_Kaiin='20' ID_Kaihi='51' KaihiShiharai='1' KaihiTypeIkai='3' LastUpdate=2026/12/29 13:13:51

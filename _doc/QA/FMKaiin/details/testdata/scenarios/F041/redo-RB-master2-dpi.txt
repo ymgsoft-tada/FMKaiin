@@ -1,0 +1,95 @@
+# RB-master2 倍率の確かめ（C2）: 銀行コード・診療科・医療機関・医会会費のマスタと銀行コード選択 F041〜F049
+#db qa-demo
+#timeout 1200
+login 1 mihon
+wait-long FormMain2 120
+click navMaster
+click btnMasterBankCode
+wait FormMasterBankCode2
+layout-check F041
+capture F041
+key F2
+wait FormMasterBankCode2_DlgEntry
+layout-check F042-add
+capture F042-add
+key F12
+wait FormMasterBankCode2
+select-row grid 0
+key F3
+wait FormMasterBankCode2_DlgEntry
+layout-check F042-edit
+capture F042-edit
+key F12
+wait FormMasterBankCode2
+key F12
+wait FormMain2
+click btnMasterShinryoka
+wait FormMasterShinryoka2
+layout-check F043
+capture F043
+key F2
+wait FormMasterShinryoka2_DlgEntry
+layout-check F044-add
+capture F044-add
+key F12
+wait FormMasterShinryoka2
+select-row grid 0
+key F3
+wait FormMasterShinryoka2_DlgEntry
+layout-check F044-edit
+capture F044-edit
+key F12
+wait FormMasterShinryoka2
+key F12
+wait FormMain2
+click btnMasterIryoKikan
+wait FormMasterIryoKikan2
+layout-check F045
+capture F045
+key F2
+wait FormMasterIryoKikan2_DlgEntry
+layout-check F046-add
+capture F046-add
+key F12
+wait FormMasterIryoKikan2
+select-row grid 0
+key F3
+wait FormMasterIryoKikan2_DlgEntry
+layout-check F046-edit
+capture F046-edit
+key F12
+wait FormMasterIryoKikan2
+key F12
+wait FormMain2
+click btnMasterIkaiKaihi
+wait FormMasterKaihi2
+layout-check F047
+capture F047
+key F2
+wait FormMasterKaihi2_DlgEntry
+layout-check F048-add
+capture F048-add
+type iBankCD 138
+type iShitenCD 611
+vkey F9
+wait FormSelectorBankCode2
+layout-check F049
+capture F049
+key F12
+wait FormMasterKaihi2_DlgEntry
+key F12
+msgbox Yes
+wait FormMasterKaihi2
+select-row grid 0
+key F3
+wait FormMasterKaihi2_DlgEntry
+layout-check F048-edit
+capture F048-edit
+key F12
+wait FormMasterKaihi2
+select-row grid 0
+key F5
+wait FormMasterKaihi2_DlgEntry
+layout-check F048-copy
+capture F048-copy
+key F12

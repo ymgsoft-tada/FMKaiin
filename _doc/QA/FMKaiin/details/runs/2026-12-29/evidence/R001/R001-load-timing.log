@@ -1,0 +1,373 @@
+# 行	命令の時間(ms)	開始からの時間(ms)	命令
+4	1078	1078	login 1 mihon
+5	7940	9019	wait FormMain2
+6	308	9327	click navKaiin
+7	197	9524	res
+8	311	9836	click btnRepKaiinJoho
+9	754	10591	wait FormOutKaiinJoho2
+11	10	10601	set chkZaiseki checked:true
+12	4	10605	set chkIdo checked:true
+13	2	10607	set chkTaikai checked:false
+14	4	10611	set iKaiinFrom index:-1
+15	3	10614	show-value iKaiinFrom.Text
+16	6	10620	set iKaiinTo index:-1
+17	1	10621	show-value iKaiinTo.Text
+18	310	10931	key F9
+19	3087	14018	wait-long FormReportPreview2 600
+20	0	14019	show-value repInfo.MaxPage
+21	1015	15034	sleep 1000
+22	786	15821	capture r001-def
+23	305	16127	click btnSave
+24	1480	17608	filedialog out\r001-def.pdf
+25	1827	19435	wait-long FormReportPreview2 600
+26	381	19819	close
+27	756	20575	wait FormOutKaiinJoho2
+29	4	20579	set chkZaiseki checked:true
+30	4	20584	set chkIdo checked:true
+31	2	20586	set chkTaikai checked:true
+32	4	20590	set iKaiinFrom index:-1
+33	2	20592	show-value iKaiinFrom.Text
+34	2	20594	set iKaiinTo index:-1
+35	1	20595	show-value iKaiinTo.Text
+36	317	20912	key F9
+37	7765	28677	wait-long FormReportPreview2 600
+38	0	28677	show-value repInfo.MaxPage
+39	1014	29691	sleep 1000
+40	739	30430	capture r001-all
+41	309	30739	click btnSave
+42	1249	31988	filedialog out\r001-all.pdf
+43	2046	34034	wait-long FormReportPreview2 600
+44	305	34339	close
+45	738	35077	wait FormOutKaiinJoho2
+47	4	35081	set chkZaiseki checked:true
+48	3	35084	set chkIdo checked:true
+49	2	35086	set chkTaikai checked:true
+50	5	35091	set iKaiinFrom index:-1
+51	13	35104	show-value iKaiinFrom.Text
+52	9	35113	set iKaiinTo index:899
+53	3	35116	show-value iKaiinTo.Text
+54	314	35430	key F9
+55	3851	39281	wait-long FormReportPreview2 600
+56	0	39281	show-value repInfo.MaxPage
+57	313	39594	click btnSave
+58	1270	40864	filedialog out\r001-lo.pdf
+59	2598	43462	wait-long FormReportPreview2 600
+60	430	43892	close
+61	756	44648	wait FormOutKaiinJoho2
+63	5	44653	set chkZaiseki checked:true
+64	3	44656	set chkIdo checked:true
+65	2	44658	set chkTaikai checked:true
+66	3	44661	set iKaiinFrom index:900
+67	4	44665	show-value iKaiinFrom.Text
+68	3	44668	set iKaiinTo index:-1
+69	2	44670	show-value iKaiinTo.Text
+70	316	44986	key F9
+71	3775	48761	wait-long FormReportPreview2 600
+72	0	48762	show-value repInfo.MaxPage
+73	305	49067	click btnSave
+74	1266	50333	filedialog out\r001-hi.pdf
+75	2806	53139	wait-long FormReportPreview2 600
+76	415	53554	close
+77	753	54307	wait FormOutKaiinJoho2
+79	5	54312	set chkZaiseki checked:false
+80	3	54315	set chkIdo checked:false
+81	1	54316	set chkTaikai checked:false
+82	3	54319	set iKaiinFrom index:-1
+83	11	54330	show-value iKaiinFrom.Text
+84	2	54332	set iKaiinTo index:-1
+85	1	54333	show-value iKaiinTo.Text
+86	309	54642	key F9
+87	1062	55704	msgbox OK 条件に合う
+89	756	56460	wait FormOutKaiinJoho2
+90	318	56778	res
+91	310	57088	key F12
+92	755	57843	wait FormMain2
+93	305	58148	click btnRepKaiinList
+94	751	58899	wait FormOutKaiinList2
+95	2	58901	set rdoBank checked:true
+97	2	58903	set chkZaiseki checked:true
+98	2	58905	set chkIdo checked:true
+99	1	58907	set chkTaikai checked:false
+100	3	58910	set iKaiinFrom index:-1
+101	2	58912	show-value iKaiinFrom.Text
+102	3	58915	set iKaiinTo index:-1
+103	3	58918	show-value iKaiinTo.Text
+104	305	59224	key F9
+105	752	59976	wait-long FormReportPreview2 600
+106	1	59977	show-value repInfo.MaxPage
+107	1005	60982	sleep 1000
+108	807	61789	capture r002-def
+109	304	62093	click btnSave
+110	1248	63341	filedialog out\r002-def.pdf
+111	745	64086	wait-long FormReportPreview2 600
+112	305	64391	close
+113	773	65164	wait FormOutKaiinList2
+115	4	65168	set chkZaiseki checked:true
+116	7	65176	set chkIdo checked:true
+117	1	65178	set chkTaikai checked:true
+118	3	65182	set iKaiinFrom index:-1
+119	1	65183	show-value iKaiinFrom.Text
+120	3	65186	set iKaiinTo index:-1
+121	1	65187	show-value iKaiinTo.Text
+122	315	65502	key F9
+123	744	66246	wait-long FormReportPreview2 600
+124	1	66247	show-value repInfo.MaxPage
+125	1013	67260	sleep 1000
+126	732	67992	capture r002-all
+127	303	68295	click btnSave
+128	1253	69548	filedialog out\r002-all.pdf
+129	755	70303	wait-long FormReportPreview2 600
+130	367	70670	close
+131	738	71408	wait FormOutKaiinList2
+133	4	71412	set chkZaiseki checked:true
+134	3	71415	set chkIdo checked:true
+135	2	71417	set chkTaikai checked:true
+136	3	71420	set iKaiinFrom index:-1
+137	4	71424	show-value iKaiinFrom.Text
+138	3	71427	set iKaiinTo index:899
+139	1	71428	show-value iKaiinTo.Text
+140	317	71745	key F9
+141	756	72501	wait-long FormReportPreview2 600
+142	0	72501	show-value repInfo.MaxPage
+143	309	72811	click btnSave
+144	1246	74057	filedialog out\r002-lo.pdf
+145	753	74811	wait-long FormReportPreview2 600
+146	400	75211	close
+147	753	75964	wait FormOutKaiinList2
+149	3	75967	set chkZaiseki checked:true
+150	4	75971	set chkIdo checked:true
+151	2	75973	set chkTaikai checked:true
+152	3	75976	set iKaiinFrom index:900
+153	2	75978	show-value iKaiinFrom.Text
+154	2	75980	set iKaiinTo index:-1
+155	2	75982	show-value iKaiinTo.Text
+156	320	76302	key F9
+157	756	77058	wait-long FormReportPreview2 600
+158	0	77058	show-value repInfo.MaxPage
+159	306	77364	click btnSave
+160	1264	78628	filedialog out\r002-hi.pdf
+161	751	79379	wait-long FormReportPreview2 600
+162	419	79799	close
+163	739	80538	wait FormOutKaiinList2
+165	4	80542	set chkZaiseki checked:false
+166	4	80546	set chkIdo checked:false
+167	2	80548	set chkTaikai checked:false
+168	2	80550	set iKaiinFrom index:-1
+169	3	80553	show-value iKaiinFrom.Text
+170	2	80555	set iKaiinTo index:-1
+171	3	80558	show-value iKaiinTo.Text
+172	320	80878	key F9
+173	1059	81937	msgbox OK 条件に合う
+175	754	82691	wait FormOutKaiinList2
+176	20	82711	set rdoIkai checked:true
+178	3	82714	set chkZaiseki checked:true
+179	4	82718	set chkIdo checked:true
+180	1	82719	set chkTaikai checked:false
+181	3	82722	set iKaiinFrom index:-1
+182	3	82725	show-value iKaiinFrom.Text
+183	2	82727	set iKaiinTo index:-1
+184	1	82728	show-value iKaiinTo.Text
+185	316	83044	key F9
+186	1061	84106	wait-long FormReportPreview2 600
+187	0	84107	show-value repInfo.MaxPage
+188	1001	85108	sleep 1000
+189	774	85882	capture r003-def
+190	301	86183	click btnSave
+191	1352	87535	filedialog out\r003-def.pdf
+192	757	88292	wait-long FormReportPreview2 600
+193	306	88598	close
+194	739	89337	wait FormOutKaiinList2
+196	3	89340	set chkZaiseki checked:true
+197	3	89343	set chkIdo checked:true
+198	2	89345	set chkTaikai checked:true
+199	4	89349	set iKaiinFrom index:-1
+200	1	89350	show-value iKaiinFrom.Text
+201	2	89352	set iKaiinTo index:-1
+202	0	89353	show-value iKaiinTo.Text
+203	305	89659	key F9
+204	2509	92168	wait-long FormReportPreview2 600
+205	1	92169	show-value repInfo.MaxPage
+206	1014	93183	sleep 1000
+207	786	93969	capture r003-all
+208	312	94281	click btnSave
+209	1258	95539	filedialog out\r003-all.pdf
+210	753	96292	wait-long FormReportPreview2 600
+211	307	96599	close
+212	742	97341	wait FormOutKaiinList2
+214	3	97344	set chkZaiseki checked:true
+215	3	97347	set chkIdo checked:true
+216	2	97349	set chkTaikai checked:true
+217	2	97351	set iKaiinFrom index:-1
+218	3	97354	show-value iKaiinFrom.Text
+219	3	97357	set iKaiinTo index:899
+220	2	97359	show-value iKaiinTo.Text
+221	305	97664	key F9
+222	1257	98921	wait-long FormReportPreview2 600
+223	0	98921	show-value repInfo.MaxPage
+224	306	99227	click btnSave
+225	1368	100595	filedialog out\r003-lo.pdf
+226	753	101348	wait-long FormReportPreview2 600
+227	307	101655	close
+228	753	102408	wait FormOutKaiinList2
+230	3	102411	set chkZaiseki checked:true
+231	7	102418	set chkIdo checked:true
+232	2	102420	set chkTaikai checked:true
+233	3	102423	set iKaiinFrom index:900
+234	3	102426	show-value iKaiinFrom.Text
+235	2	102428	set iKaiinTo index:-1
+236	2	102430	show-value iKaiinTo.Text
+237	314	102744	key F9
+238	1228	103972	wait-long FormReportPreview2 600
+239	0	103972	show-value repInfo.MaxPage
+240	307	104279	click btnSave
+241	1275	105554	filedialog out\r003-hi.pdf
+242	752	106306	wait-long FormReportPreview2 600
+243	384	106690	close
+244	756	107446	wait FormOutKaiinList2
+246	5	107451	set chkZaiseki checked:false
+247	5	107456	set chkIdo checked:false
+248	3	107459	set chkTaikai checked:false
+249	2	107461	set iKaiinFrom index:-1
+250	3	107464	show-value iKaiinFrom.Text
+251	2	107466	set iKaiinTo index:-1
+252	2	107468	show-value iKaiinTo.Text
+253	303	107771	key F9
+254	1049	108820	msgbox OK 条件に合う
+256	745	109565	wait FormOutKaiinList2
+257	297	109862	res
+258	302	110164	key F12
+259	756	110920	wait FormMain2
+260	306	111226	click btnRepIryoKikanJoho
+261	754	111981	wait FormOutIryoKikan2
+263	9	111990	set iIryo index:0
+264	2	111992	show-value iIryo.Text
+265	314	112306	key F9
+266	753	113059	wait-long FormReportPreview2 600
+267	0	113059	show-value repInfo.MaxPage
+268	1014	114073	sleep 1000
+269	716	114789	capture r004-0
+270	314	115103	click btnSave
+271	1259	116362	filedialog out\r004-0.pdf
+272	741	117104	wait-long FormReportPreview2 600
+273	308	117412	close
+274	760	118172	wait FormOutIryoKikan2
+276	2	118174	set iIryo index:1
+277	1	118175	show-value iIryo.Text
+278	304	118479	key F9
+279	741	119220	wait-long FormReportPreview2 600
+280	0	119220	show-value repInfo.MaxPage
+281	1003	120223	sleep 1000
+282	698	120921	capture r004-1
+283	306	121227	click btnSave
+284	1277	122505	filedialog out\r004-1.pdf
+285	736	123241	wait-long FormReportPreview2 600
+286	400	123642	close
+287	753	124395	wait FormOutIryoKikan2
+289	2	124397	set iIryo index:2
+290	1	124398	show-value iIryo.Text
+291	302	124700	key F9
+292	752	125452	wait-long FormReportPreview2 600
+293	0	125452	show-value repInfo.MaxPage
+294	310	125762	click btnSave
+295	1245	127007	filedialog out\r004-2.pdf
+296	743	127750	wait-long FormReportPreview2 600
+297	305	128055	close
+298	748	128804	wait FormOutIryoKikan2
+300	2	128807	set iIryo index:199
+301	1	128808	show-value iIryo.Text
+302	304	129112	key F9
+303	755	129867	wait-long FormReportPreview2 600
+304	0	129867	show-value repInfo.MaxPage
+305	307	130174	click btnSave
+306	1279	131454	filedialog out\r004-199.pdf
+307	752	132206	wait-long FormReportPreview2 600
+308	307	132513	close
+309	750	133263	wait FormOutIryoKikan2
+311	3	133266	set iIryo index:399
+312	0	133266	show-value iIryo.Text
+313	315	133581	key F9
+314	754	134335	wait-long FormReportPreview2 600
+315	1	134336	show-value repInfo.MaxPage
+316	306	134642	click btnSave
+317	1248	135891	filedialog out\r004-399.pdf
+318	742	136633	wait-long FormReportPreview2 600
+319	305	136938	close
+320	737	137675	wait FormOutIryoKikan2
+322	1	137676	set iIryo index:-1
+323	304	137981	key F9
+324	1	137982	expect-tooltip 空欄
+325	505	138488	sleep 500
+326	509	138997	msgbox-none
+327	223	139220	res
+328	313	139533	key F12
+329	752	140285	wait FormMain2
+330	309	140594	click btnRepIryoKikanList
+331	741	141335	wait FormOutIryoKikan2
+333	4	141339	set chkTaikaiNozoku checked:true
+334	7	141346	set iIryoFrom index:-1
+335	2	141348	show-value iIryoFrom.Text
+336	3	141351	set iIryoTo index:-1
+337	1	141352	show-value iIryoTo.Text
+338	4	141356	set iKumiCode index:-1
+339	1	141357	show-value iKumiCode.Text
+340	314	141671	key F9
+341	754	142426	wait-long FormReportPreview2 600
+342	0	142426	show-value repInfo.MaxPage
+343	1013	143439	sleep 1000
+344	721	144160	capture r005-def
+345	310	144470	click btnSave
+346	1245	145715	filedialog out\r005-def.pdf
+347	752	146467	wait-long FormReportPreview2 600
+348	355	146822	close
+349	744	147566	wait FormOutIryoKikan2
+351	4	147571	set chkTaikaiNozoku checked:false
+352	9	147580	set iIryoFrom index:-1
+353	2	147582	show-value iIryoFrom.Text
+354	3	147586	set iIryoTo index:-1
+355	6	147592	show-value iIryoTo.Text
+356	4	147596	set iKumiCode index:-1
+357	2	147598	show-value iKumiCode.Text
+358	306	147904	key F9
+359	755	148659	wait-long FormReportPreview2 600
+360	0	148659	show-value repInfo.MaxPage
+361	1014	149673	sleep 1000
+362	703	150376	capture r005-all
+363	304	150680	click btnSave
+364	1274	151954	filedialog out\r005-all.pdf
+365	757	152712	wait-long FormReportPreview2 600
+366	307	153019	close
+367	752	153771	wait FormOutIryoKikan2
+369	4	153775	set chkTaikaiNozoku checked:false
+370	15	153790	set iIryoFrom index:-1
+371	2	153792	show-value iIryoFrom.Text
+372	2	153794	set iIryoTo index:-1
+373	2	153796	show-value iIryoTo.Text
+374	3	153799	set iKumiCode index:0
+375	3	153802	show-value iKumiCode.Text
+376	322	154124	key F9
+377	752	154876	wait-long FormReportPreview2 600
+378	0	154876	show-value repInfo.MaxPage
+379	306	155182	click btnSave
+380	1247	156429	filedialog out\r005-kumi0.pdf
+381	738	157168	wait-long FormReportPreview2 600
+382	307	157475	close
+383	753	158228	wait FormOutIryoKikan2
+385	4	158232	set chkTaikaiNozoku checked:true
+386	6	158238	set iIryoFrom index:-1
+387	1	158239	show-value iIryoFrom.Text
+388	6	158246	set iIryoTo index:-1
+389	3	158249	show-value iIryoTo.Text
+390	4	158254	set iKumiCode index:10
+391	1	158255	show-value iKumiCode.Text
+392	310	158565	key F9
+393	744	159309	wait-long FormReportPreview2 600
+394	0	159309	show-value repInfo.MaxPage
+395	304	159613	click btnSave
+396	1261	160874	filedialog out\r005-kumi10.pdf
+397	753	161627	wait-long FormReportPreview2 600
+398	369	161996	close
+399	754	162750	wait FormOutIryoKikan2
+400	168	162918	res
+401	308	163226	key F12
+402	754	163980	wait FormMain2
+403	169	164149	res

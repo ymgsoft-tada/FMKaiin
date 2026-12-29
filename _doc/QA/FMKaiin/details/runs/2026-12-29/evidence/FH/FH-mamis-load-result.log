@@ -1,0 +1,27 @@
+ok 5 login 1 mihon
+ok 6 wait-long FormMain2 300  [タイトル: 会員管理システム]
+ok 7 click navKaiin
+ok 8 open-time click:btnMamisImport FormMamisImport2  [399ms]
+ok 9 set iFile D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\FH\data\fh-load-mamis.csv
+ok 10 res  [USER 137, GDI 113, ハンドル 711, Private 199208 KB, 最大 Working 233112 KB, 管理 115247 KB]
+ok 11 open-time fkey:F11 FormMamisImport2_DlgConfirm  [365ms]
+ok 12 show-text lblSummary  [「CSVの会員数：1769名　／　取込できる：700名　／　変更なし：0名　／　取込できない：1069名」（51 字）]
+ok 13 res  [USER 156, GDI 123, ハンドル 716, Private 211616 KB, 最大 Working 249800 KB, 管理 119952 KB]
+ok 14 key F11
+ok 15 msgbox Yes  [メッセージ: [確認] 700名の会員情報をMAMISのデータで更新します。よろしいですか？]
+ok 16 wait-long FormMamisImport2_DlgLog 1200  [タイトル: MAMISデータ取込：取込結果]
+ok 17 res  [USER 152, GDI 126, ハンドル 716, Private 218540 KB, 最大 Working 258156 KB, 管理 121358 KB]
+ok 18 show-sql SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_Mail1 LIKE 'fh.load%'  [値: 700]
+ok 19 show-sql SELECT COUNT(*) FROM t_mamis_log  [値: 121]
+ok 20 show-sql SELECT COUNT(*) FROM t_mamis_log_detail  [値: 13400]
+ok 21 key F12
+ok 22 wait FormMamisImport2  [タイトル: MAMISデータ取込]
+ok 23 open-time fkey:F11 FormMamisImport2_DlgConfirm  [268ms]
+ok 24 show-text lblSummary  [「CSVの会員数：1769名　／　取込できる：0名　／　変更なし：700名　／　取込できない：1069名」（51 字）]
+ok 25 key F12
+ok 26 wait FormMamisImport2  [タイトル: MAMISデータ取込]
+ok 27 open-time fkey:F9 FormMamisImport2_DlgLog  [23ms]
+ok 28 key F12
+ok 29 wait FormMamisImport2  [タイトル: MAMISデータ取込]
+ok 30 res  [USER 136, GDI 111, ハンドル 715, Private 206604 KB, 最大 Working 261468 KB, 管理 116280 KB]
+ALL PASSED

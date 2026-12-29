@@ -1,0 +1,48 @@
+ok 6 sql UPDATE t_kaihi SET Kaihi_BankKozaNo = NULL WHERE CD_Kaihi = 12000  [行数: 1]
+ok 7 sql UPDATE t_kaihi SET Kaihi_BankKozaNo = '' WHERE CD_Kaihi = 12010  [行数: 1]
+ok 8 sql UPDATE t_kaihi SET Kaihi_SearchUsed = False WHERE CD_Kaihi = 35111  [行数: 1]
+ok 9 login 1 mihon
+ok 10 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 11 show-sql SELECT COUNT(*) FROM t_hikiotoshi AS h INNER JOIN t_kaihi AS k ON h.ID_Kaihi = k.ID_Kaihi WHERE k.CD_Kaihi IN (12000, 12010) AND h.Hiki_DateYM = #2026/12/01#  [値: 9]
+ok 12 show-sql SELECT COUNT(*) FROM t_hikiotoshi AS h INNER JOIN t_kaihi AS k ON h.ID_Kaihi = k.ID_Kaihi WHERE k.CD_Kaihi = 12000 AND h.Hiki_DateYM = #2026/12/01#  [値: 8]
+ok 13 show-sql SELECT COUNT(*) FROM t_hikiotoshi AS h INNER JOIN t_kaihi AS k ON h.ID_Kaihi = k.ID_Kaihi WHERE k.CD_Kaihi = 12010  [値: 21]
+ok 14 click navHikiotoshi
+ok 15 click btnRepHikiKozaShukei
+ok 16 wait FormOutHikiotoshiKozaShukei2  [タイトル: 引落口座別集計表]
+ok 17 set rdoTangetsu checked:true
+ok 18 set iTaishoYM 2026/12/01
+ok 19 key F9
+ok 20 wait-long FormReportPreview2 180  [タイトル: 印刷プレビュー]
+ok 21 show-value repInfo.MaxPage  [値: 3]
+ok 22 dump-table repInfo.View out\re-r017-1212.tsv  [行数: 96]
+ok 23 click btnSave
+ok 24 filedialog out\re-r017-1212.pdf  [ダイアログ: 名前を付けて保存]
+ok 25 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 26 close
+ok 27 wait FormOutHikiotoshiKozaShukei2  [タイトル: 引落口座別集計表]
+ok 28 close
+ok 29 wait FormMain2  [タイトル: 会員管理システム]
+ok 30 click navKaiin
+ok 31 click btnRepKaihiList
+ok 32 wait FormOutKaihiList2  [タイトル: 会費種別一覧表]
+ok 33 set iFlgBankList checked:true
+ok 34 set iFlgHidden checked:false
+ok 35 type iKaihiFrom 35111  [→ 「35111」（5 字）]
+ok 36 vkey Tab  [フォーカス: iKaihiTo]
+ok 37 type iKaihiTo 35111  [→ 「35111」（5 字）]
+ok 38 vkey Tab  [フォーカス: iFlgBankList]
+ok 39 show-value iKaihiFrom.SelectedValue  [値: 49]
+ok 40 show-value iKaihiTo.SelectedValue  [値: 49]
+ok 41 key F9
+ok 42 msgbox OK 出力するデータがありません  [メッセージ: [警告] 出力するデータがありません。]
+ok 43 wait FormOutKaihiList2  [タイトル: 会費種別一覧表]
+ok 44 set iFlgHidden checked:true
+ok 45 key F9
+ok 46 wait-long FormReportPreview2 180  [タイトル: 印刷プレビュー]
+ok 47 expect-value repInfo.MaxPage 1
+ok 48 dump-table repInfo.View out\re-r009-35111.tsv  [行数: 14]
+ok 49 close
+ok 50 wait FormOutKaihiList2  [タイトル: 会費種別一覧表]
+ok 51 key F12
+ok 52 wait FormMain2  [タイトル: 会員管理システム]
+ALL PASSED

@@ -1,0 +1,116 @@
+# F021: 金額が空のまま登録した行があっても、明細表・集計表・確認表・FB・総合振込が落ちず、合計が変わらない
+#db qa-demo
+#timeout 900
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+click btnHikiotoshi
+wait FormHikiotoshi2
+set iDateYM 2026/12/01
+wait FormHikiotoshi2
+select-row grid 0
+key F8
+wait FormHikiotoshi2_DlgEntry
+expect-text iKaiin 10001*
+key F2
+type iKaihi 10611
+press Tab
+key F11
+wait FormHikiotoshi2
+show-sql SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_Cost IS NULL
+select-row grid 3
+key F8
+wait FormHikiotoshi2_DlgEntry
+select-row grid 0
+call sgrid.SelectInput
+type iCost
+press Tab
+show-value iCost.Value
+show-value iTotalCost.Value
+key F11
+wait FormHikiotoshi2
+show-sql SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_Cost IS NULL
+dump-table dvGrid out\grid.tsv
+show-value iTotalCost.Value
+key F12
+wait FormMain2
+click btnRepHikiMeisai
+wait FormOutHikiotoshiKaiinMeisai2
+set rdoTangetsu checked:true
+set iTaishoYM 2026/12/01
+key F9
+wait-long FormReportPreview2 180
+dump-table repInfo.View out\kaiinmeisai.tsv
+capture kaiinmeisai
+close
+wait FormOutHikiotoshiKaiinMeisai2
+key F12
+wait FormMain2
+click btnRepHikiIkaiMeisai
+wait FormOutHikiotoshiIkaiMeisai2
+set rdoTangetsu checked:true
+set iTaishoYM 2026/12/01
+key F9
+wait-long FormReportPreview2 180
+dump-table repInfo.View out\ikaimeisai.tsv
+capture ikaimeisai
+close
+wait FormOutHikiotoshiIkaiMeisai2
+key F12
+wait FormMain2
+click btnRepHikiIkaiShukei
+wait FormOutHikiotoshiIkaiShukei2
+set rdoTangetsu checked:true
+set iTaishoYM 2026/12/01
+key F9
+wait-long FormReportPreview2 180
+dump-table repInfo.View out\ikaishukei.tsv
+capture ikaishukei
+close
+wait FormOutHikiotoshiIkaiShukei2
+key F12
+wait FormMain2
+click btnRepHikiKozaShukei
+wait FormOutHikiotoshiKozaShukei2
+set rdoTangetsu checked:true
+set iTaishoYM 2026/12/01
+key F9
+wait-long FormReportPreview2 180
+dump-table repInfo.View out\kozashukei.tsv
+capture kozashukei
+close
+wait FormOutHikiotoshiKozaShukei2
+key F12
+wait FormMain2
+click btnRepHikiotoshiKakunin
+wait FormOutHikiotoshiKakunin2
+set rdoTangetsu checked:true
+set iTaishoYM 2026/12/01
+key F9
+wait-long FormReportPreview2 180
+dump-table repInfo.View out\kakunin.tsv
+capture kakunin
+close
+wait FormOutHikiotoshiKakunin2
+key F12
+wait FormMain2
+click btnCreateBankFile
+wait FormCreateBankFile2
+set iDateYM 2026/12/01
+set iDate 2026/12/25
+key F11
+filedialog out\fb.txt
+wait-long FormLogView2 120
+show-table Table
+click btnClose
+wait FormCreateBankFile2
+key F12
+wait FormMain2
+click btnXlsFurikomi
+wait FormOutExcelFurikomi2
+set iDateYM 2026/12/01
+wait FormOutExcelFurikomi2
+key F11
+filedialog out\furikomi.xlsx
+sleep 3000
+expect-file out\furikomi.xlsx exists

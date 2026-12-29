@@ -1,0 +1,18 @@
+ok 5 login 1 mihon
+ok 6 wait FormMain2  [タイトル: 会員管理システム]
+ok 7 click navKaiin
+ok 8 click btnRepKaiinJoho
+ok 9 wait FormOutKaiinJoho2  [タイトル: 会員情報]
+ok 10 type iKaiinFrom 10002  [→ 「10002」（5 字）]
+ok 11 vkey Tab  [フォーカス: iKaiinTo]
+ok 12 type iKaiinTo 10002  [→ 「10002」（5 字）]
+ok 13 vkey Tab  [フォーカス: chkZaiseki]
+ok 14 expect-value iKaiinTo.SelectedValue 2
+ok 15 key F9
+ok 16 wait-long FormReportPreview2 120  [タイトル: 印刷プレビュー]
+ok 17 expect-value repInfo.MaxPage 1
+ok 18 close
+ok 19 wait FormOutKaiinJoho2  [タイトル: 会員情報]
+ok 20 expect-text iKaiinTo 10002
+NG 21 expect-value iKaiinTo.SelectedValue 2 : ScenarioException: 期待: 2 / 実際: 
+FAILED 1

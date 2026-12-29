@@ -1,0 +1,23 @@
+# NG になる: QA-097
+# F038-self ログイン中の自分は消せない。自分の氏名を直すと、メイン画面のログイン名も変わる（期待は正しい動き）
+#db qa-demo
+#timeout 900
+sql UPDATE t_mamis_log SET ID_Tanto = 1
+login 1 mihon
+wait FormMain2
+click navMaster
+click btnMasterTantosha
+wait FormMasterTantosha2
+select-row grid 0
+key F4
+msgbox OK 現在ログイン中のため
+wait FormMasterTantosha2
+key F3
+wait FormMasterTantosha2_DlgEntry
+type iName 改名　花子
+vkey Tab
+key F11
+wait FormMasterTantosha2
+key F12
+wait FormMain2
+expect-value lblLoginUser.Text ログイン：改名　花子

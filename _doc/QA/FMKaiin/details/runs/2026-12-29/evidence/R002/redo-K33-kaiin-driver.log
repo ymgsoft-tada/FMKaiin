@@ -1,0 +1,156 @@
+ok 6 login 1 mihon
+ok 7 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 9 click navKaiin
+ok 10 click btnRepKaiinList
+ok 11 wait FormOutKaiinList2  [タイトル: 会員一覧表]
+ok 12 set rdoBank checked:true
+ok 13 set chkZaiseki checked:true
+ok 14 set chkIdo checked:true
+ok 15 set chkTaikai checked:false
+ok 16 set iKaiinFrom index:-1
+ok 17 set iKaiinTo index:-1
+ok 18 key F9
+ok 19 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 20 show-value repInfo.MaxPage  [値: 1]
+ok 21 click btnSave
+ok 22 filedialog out\r002.pdf  [ダイアログ: 名前を付けて保存]
+ok 23 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 24 copy out\r002.pdf out\r002-first.pdf
+ok 25 click btnSave
+ok 26 filedialog-over out\r002.pdf No  [確認: 名前を付けて保存の確認: [Button はい(&Y)][Button いいえ(&N)] → 保存の画面は残った（取り消した）]
+ok 27 wait FormReportPreview2  [タイトル: 印刷プレビュー]
+ok 28 msgbox-none
+ok 29 click btnSave
+ok 30 filedialog-over out\r002.pdf Yes  [確認: 名前を付けて保存の確認: [Button はい(&Y)][Button いいえ(&N)]]
+ok 31 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 32 msgbox-none
+ok 33 copy out\r002.pdf out\r002-yes.pdf
+ok 34 lock-read out\r002.pdf  [つかんだ（Read、ほかに許すのは Read）: D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\RD\L4\redo-K33-kaiin\out\r002.pdf]
+ok 35 click btnSave
+ok 36 filedialog-over out\r002.pdf Yes  [確認: 名前を付けて保存の確認: [Button はい(&Y)][Button いいえ(&N)]]
+ok 37 msgbox OK PDF を保存できませんでした  [メッセージ: [印刷プレビュー] PDF を保存できませんでした。保存先のファイルを開いていないか、保存先に書き込めるかを確かめてください。 / D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\RD\L4\redo-K33-kaiin\out\r002.pdf]
+ok 38 wait FormReportPreview2  [タイトル: 印刷プレビュー]
+ok 39 unlock  [放した: D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\RD\L4\redo-K33-kaiin\out\r002.pdf]
+ok 40 copy out\r002.pdf out\r002-afterlock.pdf
+ok 41 click btnSave
+ok 42 filedialog-over out\r002.pdf Yes  [確認: 名前を付けて保存の確認: [Button はい(&Y)][Button いいえ(&N)]]
+ok 43 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 44 msgbox-none
+ok 45 file-info out\r002.pdf  [206596 バイト、SHA-256 ecb201b19663]
+ok 46 close
+ok 47 wait FormOutKaiinList2  [タイトル: 会員一覧表]
+ok 48 key F12
+ok 49 wait FormMain2  [タイトル: 会員管理システム]
+ok 51 click navKaiin
+ok 52 click btnRepKaiinList
+ok 53 wait FormOutKaiinList2  [タイトル: 会員一覧表]
+ok 54 set rdoIkai checked:true
+ok 55 set chkZaiseki checked:true
+ok 56 set chkIdo checked:true
+ok 57 set chkTaikai checked:false
+ok 58 set iKaiinFrom index:-1
+ok 59 set iKaiinTo index:-1
+ok 60 key F9
+ok 61 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 62 show-value repInfo.MaxPage  [値: 2]
+ok 63 click btnSave
+ok 64 filedialog out\r003.pdf  [ダイアログ: 名前を付けて保存]
+ok 65 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 66 copy out\r003.pdf out\r003-first.pdf
+ok 67 click btnSave
+ok 68 filedialog-over out\r003.pdf No  [確認: 名前を付けて保存の確認: [Button はい(&Y)][Button いいえ(&N)] → 保存の画面は残った（取り消した）]
+ok 69 wait FormReportPreview2  [タイトル: 印刷プレビュー]
+ok 70 msgbox-none
+ok 71 click btnSave
+ok 72 filedialog-over out\r003.pdf Yes  [確認: 名前を付けて保存の確認: [Button はい(&Y)][Button いいえ(&N)]]
+ok 73 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 74 msgbox-none
+ok 75 copy out\r003.pdf out\r003-yes.pdf
+ok 76 lock-read out\r003.pdf  [つかんだ（Read、ほかに許すのは Read）: D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\RD\L4\redo-K33-kaiin\out\r003.pdf]
+ok 77 click btnSave
+ok 78 filedialog-over out\r003.pdf Yes  [確認: 名前を付けて保存の確認: [Button はい(&Y)][Button いいえ(&N)]]
+ok 79 msgbox OK PDF を保存できませんでした  [メッセージ: [印刷プレビュー] PDF を保存できませんでした。保存先のファイルを開いていないか、保存先に書き込めるかを確かめてください。 / D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\RD\L4\redo-K33-kaiin\out\r003.pdf]
+ok 80 wait FormReportPreview2  [タイトル: 印刷プレビュー]
+ok 81 unlock  [放した: D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\RD\L4\redo-K33-kaiin\out\r003.pdf]
+ok 82 copy out\r003.pdf out\r003-afterlock.pdf
+ok 83 click btnSave
+ok 84 filedialog-over out\r003.pdf Yes  [確認: 名前を付けて保存の確認: [Button はい(&Y)][Button いいえ(&N)]]
+ok 85 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 86 msgbox-none
+ok 87 file-info out\r003.pdf  [224957 バイト、SHA-256 0674d5e2ffb4]
+ok 88 close
+ok 89 wait FormOutKaiinList2  [タイトル: 会員一覧表]
+ok 90 key F12
+ok 91 wait FormMain2  [タイトル: 会員管理システム]
+ok 93 click navKaiin
+ok 94 click btnRepIryoKikanJoho
+ok 95 wait FormOutIryoKikan2  [タイトル: 医療機関情報]
+ok 96 set iIryo index:1
+ok 97 key F9
+ok 98 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 99 show-value repInfo.MaxPage  [値: 1]
+ok 100 click btnSave
+ok 101 filedialog out\r004.pdf  [ダイアログ: 名前を付けて保存]
+ok 102 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 103 copy out\r004.pdf out\r004-first.pdf
+ok 104 click btnSave
+ok 105 filedialog-over out\r004.pdf No  [確認: 名前を付けて保存の確認: [Button はい(&Y)][Button いいえ(&N)] → 保存の画面は残った（取り消した）]
+ok 106 wait FormReportPreview2  [タイトル: 印刷プレビュー]
+ok 107 msgbox-none
+ok 108 click btnSave
+ok 109 filedialog-over out\r004.pdf Yes  [確認: 名前を付けて保存の確認: [Button はい(&Y)][Button いいえ(&N)]]
+ok 110 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 111 msgbox-none
+ok 112 copy out\r004.pdf out\r004-yes.pdf
+ok 113 lock-read out\r004.pdf  [つかんだ（Read、ほかに許すのは Read）: D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\RD\L4\redo-K33-kaiin\out\r004.pdf]
+ok 114 click btnSave
+ok 115 filedialog-over out\r004.pdf Yes  [確認: 名前を付けて保存の確認: [Button はい(&Y)][Button いいえ(&N)]]
+ok 116 msgbox OK PDF を保存できませんでした  [メッセージ: [印刷プレビュー] PDF を保存できませんでした。保存先のファイルを開いていないか、保存先に書き込めるかを確かめてください。 / D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\RD\L4\redo-K33-kaiin\out\r004.pdf]
+ok 117 wait FormReportPreview2  [タイトル: 印刷プレビュー]
+ok 118 unlock  [放した: D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\RD\L4\redo-K33-kaiin\out\r004.pdf]
+ok 119 copy out\r004.pdf out\r004-afterlock.pdf
+ok 120 click btnSave
+ok 121 filedialog-over out\r004.pdf Yes  [確認: 名前を付けて保存の確認: [Button はい(&Y)][Button いいえ(&N)]]
+ok 122 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 123 msgbox-none
+ok 124 file-info out\r004.pdf  [202499 バイト、SHA-256 ac7cbc07d78a]
+ok 125 close
+ok 126 wait FormOutIryoKikan2  [タイトル: 医療機関情報]
+ok 127 key F12
+ok 128 wait FormMain2  [タイトル: 会員管理システム]
+ok 130 click navKaiin
+ok 131 click btnRepIryoKikanList
+ok 132 wait FormOutIryoKikan2  [タイトル: 医療機関一覧表]
+ok 133 key F9
+ok 134 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 135 show-value repInfo.MaxPage  [値: 1]
+ok 136 click btnSave
+ok 137 filedialog out\r005.pdf  [ダイアログ: 名前を付けて保存]
+ok 138 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 139 copy out\r005.pdf out\r005-first.pdf
+ok 140 click btnSave
+ok 141 filedialog-over out\r005.pdf No  [確認: 名前を付けて保存の確認: [Button はい(&Y)][Button いいえ(&N)] → 保存の画面は残った（取り消した）]
+ok 142 wait FormReportPreview2  [タイトル: 印刷プレビュー]
+ok 143 msgbox-none
+ok 144 click btnSave
+ok 145 filedialog-over out\r005.pdf Yes  [確認: 名前を付けて保存の確認: [Button はい(&Y)][Button いいえ(&N)]]
+ok 146 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 147 msgbox-none
+ok 148 copy out\r005.pdf out\r005-yes.pdf
+ok 149 lock-read out\r005.pdf  [つかんだ（Read、ほかに許すのは Read）: D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\RD\L4\redo-K33-kaiin\out\r005.pdf]
+ok 150 click btnSave
+ok 151 filedialog-over out\r005.pdf Yes  [確認: 名前を付けて保存の確認: [Button はい(&Y)][Button いいえ(&N)]]
+ok 152 msgbox OK PDF を保存できませんでした  [メッセージ: [印刷プレビュー] PDF を保存できませんでした。保存先のファイルを開いていないか、保存先に書き込めるかを確かめてください。 / D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\RD\L4\redo-K33-kaiin\out\r005.pdf]
+ok 153 wait FormReportPreview2  [タイトル: 印刷プレビュー]
+ok 154 unlock  [放した: D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\RD\L4\redo-K33-kaiin\out\r005.pdf]
+ok 155 copy out\r005.pdf out\r005-afterlock.pdf
+ok 156 click btnSave
+ok 157 filedialog-over out\r005.pdf Yes  [確認: 名前を付けて保存の確認: [Button はい(&Y)][Button いいえ(&N)]]
+ok 158 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 159 msgbox-none
+ok 160 file-info out\r005.pdf  [205904 バイト、SHA-256 2b5879da36d3]
+ok 161 close
+ok 162 wait FormOutIryoKikan2  [タイトル: 医療機関一覧表]
+ok 163 key F12
+ok 164 wait FormMain2  [タイトル: 会員管理システム]
+ALL PASSED

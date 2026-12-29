@@ -1,0 +1,16 @@
+# QA-047 データ保存で「.zip」と打つと、データ復旧の画面で選べない .zip ができる。正しくは .dbz にそろえる（または止める）
+# 期待値の根拠: データ復旧の画面（AppDb.ShowOpenFilePath）は *.dbz だけを選べる。拡張子を打たなければ .dbz になる
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait-long FormMain2 60
+click btnDataSave
+filedialog out\noext
+msgbox OK データを指定パスに保存しました。
+wait FormMain2
+expect-file out\noext.dbz exists
+click btnDataSave
+filedialog out\other.zip
+msgbox OK データを指定パスに保存しました。
+wait FormMain2
+expect-file out\other.zip missing

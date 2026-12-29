@@ -1,0 +1,21 @@
+ok 4 wait FormLogin2  [タイトル: 藤沢市医師会 会員管理システム ＜ログイン＞]
+ok 5 culture  [ja-JP / 2026/12/29 15:03:20]
+ok 6 fake-now 2027/02/15 10:00:00  [kernelbase.dll!GetSystemTimeAsFileTime kernel32.dll!GetSystemTimeAsFileTime kernelbase.dll!GetSystemTimePreciseAsFileTime kernel32.dll!GetSystemTimePreciseAsFileTime 2026/12/29 15:03:20 → 2027/02/15 10:00:00 / Today 2027/02/15]
+ok 7 culture  [ja-JP / 2027/02/15 10:00:00]
+ok 8 login 1 mihon
+ok 9 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 10 click navKaiin
+ok 11 click btnXlsShiminByoin
+ok 12 wait FormOutExcelShimingyoinKaihi2  [タイトル: Excel出力：市民病院会費請求]
+ok 13 show-value iYear.Value  [値: 2027/02/01]
+ok 14 show-text iYear  [「R09」（3 字）]
+ok 15 show-text iPeriod  [「Ⅰ期」（2 字）]
+ok 16 key F12
+ok 17 wait FormMain2  [タイトル: 会員管理システム]
+ok 18 fake-now 2028/02/29 23:59:50  [（差を入れ直した） 2027/02/15 10:00:07 → 2028/02/29 23:59:50 / Today 2028/02/29]
+ok 19 culture  [ja-JP / 2028/02/29 23:59:50]
+ok 20 click btnXlsShiminByoin
+ok 21 wait FormOutExcelShimingyoinKaihi2  [タイトル: Excel出力：市民病院会費請求]
+ok 22 show-value iYear.Value  [値: 2028/02/01]
+ok 23 show-text iPeriod  [「Ⅰ期」（2 字）]
+ALL PASSED

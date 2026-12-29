@@ -1,0 +1,298 @@
+### bnd-xls : ALL PASSED / ALL PASSED
+nen-Jisseki-1.a : Print_Area@0=1 _xlnm.Print_Area@0=1 cache=17 center=1 colw=255 fcolor=688 print=1
+    NAME Print_Area@0 | '000102_1'!$A$1:$N$52 → (なし)
+    NAME _xlnm.Print_Area@0 | (なし) → '000102_1'!$A$1:$N$52
+    S0 cache B39 | (なし) → n:0
+    S0 cache C39 | (なし) → n:0
+    S0 cache D39 | (なし) → n:0
+    S0 center | (読めない NullReferenceException) → False False
+    S0 colw 0 | 8512 → 8499
+    S0 colw 1 | 1888 → 1894
+    S0 colw 10 | 1888 → 1894
+    S0 fcolor A10 | 33-33-33 → 41-41-41
+    S0 fcolor A11 | 33-33-33 → 41-41-41
+    S0 fcolor A12 | 33-33-33 → 41-41-41
+    S0 print | paper=9 land=False scale=65 fitW=1 fitH=1 fit=True autobreak=True → paper=9 land=False scale=62 fitW=1 fitH=1 fit=True autobreak=False
+nen-Jisseki-4.a : Print_Area@0=1 _xlnm.Print_Area@0=1 cache=23 center=1 colw=255 fcolor=688 print=1
+    NAME Print_Area@0 | '001001_1'!$A$1:$N$52 → (なし)
+    NAME _xlnm.Print_Area@0 | (なし) → '001001_1'!$A$1:$N$52
+    S0 cache B39 | (なし) → n:0
+    S0 cache C39 | (なし) → n:0
+    S0 cache D39 | (なし) → n:0
+    S0 center | (読めない NullReferenceException) → False False
+    S0 colw 0 | 8512 → 8499
+    S0 colw 1 | 1888 → 1894
+    S0 colw 10 | 1888 → 1894
+    S0 fcolor A10 | 33-33-33 → 41-41-41
+    S0 fcolor A11 | 33-33-33 → 41-41-41
+    S0 fcolor A12 | 33-33-33 → 41-41-41
+    S0 print | paper=9 land=False scale=65 fitW=1 fitH=1 fit=True autobreak=True → paper=9 land=False scale=62 fitW=1 fitH=1 fit=True autobreak=False
+nen-Jisseki-9.a : Print_Area@0=1 _xlnm.Print_Area@0=1 cache=29 center=1 colw=255 fcolor=688 print=1
+    NAME Print_Area@0 | '001006_1'!$A$1:$N$52 → (なし)
+    NAME _xlnm.Print_Area@0 | (なし) → '001006_1'!$A$1:$N$52
+    S0 cache B39 | (なし) → n:0
+    S0 cache C39 | (なし) → n:0
+    S0 cache D39 | (なし) → n:0
+    S0 center | (読めない NullReferenceException) → False False
+    S0 colw 0 | 8512 → 8499
+    S0 colw 1 | 1888 → 1894
+    S0 colw 10 | 1888 → 1894
+    S0 fcolor A10 | 33-33-33 → 41-41-41
+    S0 fcolor A11 | 33-33-33 → 41-41-41
+    S0 fcolor A12 | 33-33-33 → 41-41-41
+    S0 print | paper=9 land=False scale=65 fitW=1 fitH=1 fit=True autobreak=True → paper=9 land=False scale=62 fitW=1 fitH=1 fit=True autobreak=False
+nen-Yotei-1.a : Print_Area@0=1 _xlnm.Print_Area@0=1 cache=17 center=1 colw=256 print=1
+    NAME Print_Area@0 | '000102'!$A$1:$O$48 → (なし)
+    NAME _xlnm.Print_Area@0 | (なし) → '000102'!$A$1:$O$48
+    S0 cache B35 | (なし) → n:0
+    S0 cache C35 | (なし) → n:0
+    S0 cache D35 | (なし) → n:0
+    S0 center | (読めない NullReferenceException) → False False
+    S0 colw 0 | 5216 → 5222
+    S0 colw 1 | 1888 → 1894
+    S0 colw 10 | 1888 → 1894
+    S0 print | paper=9 land=False scale=69 fitW=1 fitH=1 fit=True autobreak=True → paper=9 land=False scale=67 fitW=1 fitH=1 fit=True autobreak=False
+nen-Yotei-4.a : Print_Area@0=1 _xlnm.Print_Area@0=1 cache=23 center=1 colw=256 print=1
+    NAME Print_Area@0 | '001001'!$A$1:$O$48 → (なし)
+    NAME _xlnm.Print_Area@0 | (なし) → '001001'!$A$1:$O$48
+    S0 cache B35 | (なし) → n:0
+    S0 cache C35 | (なし) → n:0
+    S0 cache D35 | (なし) → n:0
+    S0 center | (読めない NullReferenceException) → False False
+    S0 colw 0 | 5216 → 5222
+    S0 colw 1 | 1888 → 1894
+    S0 colw 10 | 1888 → 1894
+    S0 print | paper=9 land=False scale=69 fitW=1 fitH=1 fit=True autobreak=True → paper=9 land=False scale=67 fitW=1 fitH=1 fit=True autobreak=False
+nen-Yotei-9.a : Print_Area@0=1 _xlnm.Print_Area@0=1 cache=29 center=1 colw=256 print=1
+    NAME Print_Area@0 | '001006'!$A$1:$O$48 → (なし)
+    NAME _xlnm.Print_Area@0 | (なし) → '001006'!$A$1:$O$48
+    S0 cache B35 | (なし) → n:0
+    S0 cache C35 | (なし) → n:0
+    S0 cache D35 | (なし) → n:0
+    S0 center | (読めない NullReferenceException) → False False
+    S0 colw 0 | 5216 → 5222
+    S0 colw 1 | 1888 → 1894
+    S0 colw 10 | 1888 → 1894
+    S0 print | paper=9 land=False scale=69 fitW=1 fitH=1 fit=True autobreak=True → paper=9 land=False scale=67 fitW=1 fitH=1 fit=True autobreak=False
+shimin-Ken-0.a : Print_Area@0=1 _xlnm.Print_Area@0=1 border=2 colw=240 rowh=6 読めない書体=1
+    NAME Print_Area@0 | 県医!$A$1:$G$7 → (なし)
+    NAME _xlnm.Print_Area@0 | (なし) → 県医!$A$1:$G$7
+    S0 border E5 | Thin Thin Thin Thin → Thin Thin Double Thin
+    S0 border E6 | Thin Thin Thin Double → Thin Thin Double Double
+    S0 colw 0 | 5504 → 5489
+    S0 colw 100 | 2304 → (なし)
+    S0 colw 101 | 2304 → (なし)
+    S0 rowh 10 | 14.25 → 14.4
+    S0 rowh 11 | 14.25 → 14.4
+    S0 rowh 12 | 14.25 → 14.4
+    NAME _xlfn.IFS@-1 | ? → (なし)
+shimin-Ken-1.a : Print_Area@0=1 _xlnm.Print_Area@0=1 border=3 colw=240 rowh=6 読めない書体=1
+    NAME Print_Area@0 | 県医!$A$1:$G$8 → (なし)
+    NAME _xlnm.Print_Area@0 | (なし) → 県医!$A$1:$G$8
+    S0 border E5 | Thin Thin Thin Thin → Thin Thin Double Thin
+    S0 border E6 | Thin Thin Thin Thin → Thin Thin Double Thin
+    S0 border E7 | Thin Thin Thin Double → Thin Thin Double Double
+    S0 colw 0 | 5504 → 5489
+    S0 colw 100 | 2304 → (なし)
+    S0 colw 101 | 2304 → (なし)
+    S0 rowh 10 | 14.25 → 14.4
+    S0 rowh 11 | 14.25 → 14.4
+    S0 rowh 12 | 14.25 → 14.4
+    NAME _xlfn.IFS@-1 | ? → (なし)
+shimin-Shi-0.a : Print_Area@0=1 _xlnm.Print_Area@0=1 border=2 colw=240 rowh=5 読めない書体=1
+    NAME Print_Area@0 | 市医!$A$1:$G$7 → (なし)
+    NAME _xlnm.Print_Area@0 | (なし) → 市医!$A$1:$G$7
+    S0 border E5 | Thin Thin Thin Thin → Thin Thin Double Thin
+    S0 border E6 | Thin Thin Thin Double → Thin Thin Double Double
+    S0 colw 0 | 5504 → 5489
+    S0 colw 100 | 2304 → (なし)
+    S0 colw 101 | 2304 → (なし)
+    S0 rowh 10 | 14.25 → 14.4
+    S0 rowh 11 | 14.25 → 14.4
+    S0 rowh 12 | 14.25 → 14.4
+    NAME _xlfn.IFS@-1 | ? → (なし)
+shimin-Shi-1.a : Print_Area@0=1 _xlnm.Print_Area@0=1 border=3 colw=240 rowh=5 読めない書体=1
+    NAME Print_Area@0 | 市医!$A$1:$G$8 → (なし)
+    NAME _xlnm.Print_Area@0 | (なし) → 市医!$A$1:$G$8
+    S0 border E5 | Thin Thin Thin Thin → Thin Thin Double Thin
+    S0 border E6 | Thin Thin Thin Thin → Thin Thin Double Thin
+    S0 border E7 | Thin Thin Thin Double → Thin Thin Double Double
+    S0 colw 0 | 5504 → 5489
+    S0 colw 100 | 2304 → (なし)
+    S0 colw 101 | 2304 → (なし)
+    S0 rowh 10 | 14.25 → 14.4
+    S0 rowh 11 | 14.25 → 14.4
+    S0 rowh 12 | 14.25 → 14.4
+    NAME _xlfn.IFS@-1 | ? → (なし)
+sin-Henko-1.a : Print_Area@0=1 _xlnm.Print_Area@0=1 colw=12 fill=18 rowh=38
+    NAME Print_Area@0 | '000102'!$A$1:$I$55 → (なし)
+    NAME _xlnm.Print_Area@0 | (なし) → '000102'!$A$1:$I$55
+    S0 colw 0 | 832 → 824
+    S0 colw 1 | 832 → 824
+    S0 colw 10 | 2048 → 2158.08
+    S0 fill B10 | SolidForeground? → SolidForeground idx65
+    S0 fill B11 | SolidForeground? → SolidForeground idx65
+    S0 fill B12 | SolidForeground? → SolidForeground idx65
+    S0 rowh 10 | 18.95 → 18.9
+    S0 rowh 11 | 18.95 → 18.9
+    S0 rowh 12 | 18.95 → 18.9
+sin-Henko-4.a : Print_Area@0=1 _xlnm.Print_Area@0=1 colw=12 fill=18 rowh=38
+    NAME Print_Area@0 | '001001'!$A$1:$I$55 → (なし)
+    NAME _xlnm.Print_Area@0 | (なし) → '001001'!$A$1:$I$55
+    S0 colw 0 | 832 → 824
+    S0 colw 1 | 832 → 824
+    S0 colw 10 | 2048 → 2158.08
+    S0 fill B10 | SolidForeground? → SolidForeground idx65
+    S0 fill B11 | SolidForeground? → SolidForeground idx65
+    S0 fill B12 | SolidForeground? → SolidForeground idx65
+    S0 rowh 10 | 18.95 → 18.9
+    S0 rowh 11 | 18.95 → 18.9
+    S0 rowh 12 | 18.95 → 18.9
+sin-Henko-9.a : Print_Area@0=1 _xlnm.Print_Area@0=1 colw=12 fill=18 rowh=38
+    NAME Print_Area@0 | '001006'!$A$1:$I$55 → (なし)
+    NAME _xlnm.Print_Area@0 | (なし) → '001006'!$A$1:$I$55
+    S0 colw 0 | 832 → 824
+    S0 colw 1 | 832 → 824
+    S0 colw 10 | 2048 → 2158.08
+    S0 fill B10 | SolidForeground? → SolidForeground idx65
+    S0 fill B11 | SolidForeground? → SolidForeground idx65
+    S0 fill B12 | SolidForeground? → SolidForeground idx65
+    S0 rowh 10 | 18.95 → 18.9
+    S0 rowh 11 | 18.95 → 18.9
+    S0 rowh 12 | 18.95 → 18.9
+sin-Henko4joC-1.a : Print_Area@0=1 _xlnm.Print_Area@0=1 colw=12 fill=19 rowh=39
+    NAME Print_Area@0 | '000102'!$A$1:$I$56 → (なし)
+    NAME _xlnm.Print_Area@0 | (なし) → '000102'!$A$1:$I$56
+    S0 colw 0 | 832 → 824
+    S0 colw 1 | 832 → 824
+    S0 colw 10 | 2048 → 2158.08
+    S0 fill B10 | SolidForeground? → SolidForeground idx65
+    S0 fill B11 | SolidForeground? → SolidForeground idx65
+    S0 fill B12 | SolidForeground? → SolidForeground idx65
+    S0 rowh 10 | 18.95 → 18.9
+    S0 rowh 11 | 18.95 → 18.9
+    S0 rowh 12 | 18.95 → 18.9
+sin-Henko4joC-4.a : Print_Area@0=1 _xlnm.Print_Area@0=1 colw=12 fill=19 rowh=39
+    NAME Print_Area@0 | '001001'!$A$1:$I$56 → (なし)
+    NAME _xlnm.Print_Area@0 | (なし) → '001001'!$A$1:$I$56
+    S0 colw 0 | 832 → 824
+    S0 colw 1 | 832 → 824
+    S0 colw 10 | 2048 → 2158.08
+    S0 fill B10 | SolidForeground? → SolidForeground idx65
+    S0 fill B11 | SolidForeground? → SolidForeground idx65
+    S0 fill B12 | SolidForeground? → SolidForeground idx65
+    S0 rowh 10 | 18.95 → 18.9
+    S0 rowh 11 | 18.95 → 18.9
+    S0 rowh 12 | 18.95 → 18.9
+sin-Henko4joC-9.a : Print_Area@0=1 _xlnm.Print_Area@0=1 colw=12 fill=19 rowh=39
+    NAME Print_Area@0 | '001006'!$A$1:$I$56 → (なし)
+    NAME _xlnm.Print_Area@0 | (なし) → '001006'!$A$1:$I$56
+    S0 colw 0 | 832 → 824
+    S0 colw 1 | 832 → 824
+    S0 colw 10 | 2048 → 2158.08
+    S0 fill B10 | SolidForeground? → SolidForeground idx65
+    S0 fill B11 | SolidForeground? → SolidForeground idx65
+    S0 fill B12 | SolidForeground? → SolidForeground idx65
+    S0 rowh 10 | 18.95 → 18.9
+    S0 rowh 11 | 18.95 → 18.9
+    S0 rowh 12 | 18.95 → 18.9
+sin-HenkoKorei-1.a : Print_Area@0=1 _xlnm.Print_Area@0=1 colw=12 fill=17
+    NAME Print_Area@0 | '000102'!$A$1:$I$52 → (なし)
+    NAME _xlnm.Print_Area@0 | (なし) → '000102'!$A$1:$I$52
+    S0 colw 0 | 832 → 824
+    S0 colw 1 | 832 → 824
+    S0 colw 10 | 2048 → 2158.08
+    S0 fill B10 | SolidForeground? → SolidForeground idx65
+    S0 fill B11 | SolidForeground? → SolidForeground idx65
+    S0 fill B12 | SolidForeground? → SolidForeground idx65
+sin-HenkoKorei-4.a : Print_Area@0=1 _xlnm.Print_Area@0=1 colw=12 fill=17
+    NAME Print_Area@0 | '001001'!$A$1:$I$52 → (なし)
+    NAME _xlnm.Print_Area@0 | (なし) → '001001'!$A$1:$I$52
+    S0 colw 0 | 832 → 824
+    S0 colw 1 | 832 → 824
+    S0 colw 10 | 2048 → 2158.08
+    S0 fill B10 | SolidForeground? → SolidForeground idx65
+    S0 fill B11 | SolidForeground? → SolidForeground idx65
+    S0 fill B12 | SolidForeground? → SolidForeground idx65
+sin-HenkoKorei-9.a : Print_Area@0=1 _xlnm.Print_Area@0=1 colw=12 fill=17
+    NAME Print_Area@0 | '001006'!$A$1:$I$52 → (なし)
+    NAME _xlnm.Print_Area@0 | (なし) → '001006'!$A$1:$I$52
+    S0 colw 0 | 832 → 824
+    S0 colw 1 | 832 → 824
+    S0 colw 10 | 2048 → 2158.08
+    S0 fill B10 | SolidForeground? → SolidForeground idx65
+    S0 fill B11 | SolidForeground? → SolidForeground idx65
+    S0 fill B12 | SolidForeground? → SolidForeground idx65
+sin-Nyukai-1.a : Print_Area@0=1 _xlnm.Print_Area@0=1 colw=11 fill=18 rowh=36
+    NAME Print_Area@0 | '000102'!$A$1:$F$53 → (なし)
+    NAME _xlnm.Print_Area@0 | (なし) → '000102'!$A$1:$F$53
+    S0 colw 0 | 832 → 824
+    S0 colw 1 | 832 → 824
+    S0 colw 10 | 2048 → 2158.08
+    S0 fill B11 | SolidForeground? → SolidForeground idx65
+    S0 fill B12 | SolidForeground? → SolidForeground idx65
+    S0 fill B13 | SolidForeground? → SolidForeground idx65
+    S0 rowh 10 | 18.95 → 18.9
+    S0 rowh 11 | 18.95 → 18.9
+    S0 rowh 12 | 18.95 → 18.9
+sin-Nyukai-4.a : Print_Area@0=1 _xlnm.Print_Area@0=1 colw=11 fill=18 rowh=36
+    NAME Print_Area@0 | '001001'!$A$1:$F$53 → (なし)
+    NAME _xlnm.Print_Area@0 | (なし) → '001001'!$A$1:$F$53
+    S0 colw 0 | 832 → 824
+    S0 colw 1 | 832 → 824
+    S0 colw 10 | 2048 → 2158.08
+    S0 fill B11 | SolidForeground? → SolidForeground idx65
+    S0 fill B12 | SolidForeground? → SolidForeground idx65
+    S0 fill B13 | SolidForeground? → SolidForeground idx65
+    S0 rowh 10 | 18.95 → 18.9
+    S0 rowh 11 | 18.95 → 18.9
+    S0 rowh 12 | 18.95 → 18.9
+sin-Nyukai-9.a : Print_Area@0=1 _xlnm.Print_Area@0=1 colw=11 fill=18 rowh=36
+    NAME Print_Area@0 | '001006'!$A$1:$F$53 → (なし)
+    NAME _xlnm.Print_Area@0 | (なし) → '001006'!$A$1:$F$53
+    S0 colw 0 | 832 → 824
+    S0 colw 1 | 832 → 824
+    S0 colw 10 | 2048 → 2158.08
+    S0 fill B11 | SolidForeground? → SolidForeground idx65
+    S0 fill B12 | SolidForeground? → SolidForeground idx65
+    S0 fill B13 | SolidForeground? → SolidForeground idx65
+    S0 rowh 10 | 18.95 → 18.9
+    S0 rowh 11 | 18.95 → 18.9
+    S0 rowh 12 | 18.95 → 18.9
+sin-NyukaiKenshui-1.a : Print_Area@0=1 _xlnm.Print_Area@0=1 colw=10 fill=23 rowh=40
+    NAME Print_Area@0 | '000102'!$A$1:$F$56 → (なし)
+    NAME _xlnm.Print_Area@0 | (なし) → '000102'!$A$1:$F$56
+    S0 colw 0 | 832 → 824
+    S0 colw 1 | 832 → 824
+    S0 colw 10 | 2048 → 2158.08
+    S0 fill B10 | SolidForeground? → SolidForeground idx65
+    S0 fill B11 | SolidForeground? → SolidForeground idx65
+    S0 fill B12 | SolidForeground? → SolidForeground idx65
+    S0 rowh 10 | 18.95 → 18.9
+    S0 rowh 11 | 18.95 → 18.9
+    S0 rowh 12 | 18.95 → 18.9
+sin-NyukaiKenshui-4.a : Print_Area@0=1 _xlnm.Print_Area@0=1 colw=10 fill=23 rowh=40
+    NAME Print_Area@0 | '001001'!$A$1:$F$56 → (なし)
+    NAME _xlnm.Print_Area@0 | (なし) → '001001'!$A$1:$F$56
+    S0 colw 0 | 832 → 824
+    S0 colw 1 | 832 → 824
+    S0 colw 10 | 2048 → 2158.08
+    S0 fill B10 | SolidForeground? → SolidForeground idx65
+    S0 fill B11 | SolidForeground? → SolidForeground idx65
+    S0 fill B12 | SolidForeground? → SolidForeground idx65
+    S0 rowh 10 | 18.95 → 18.9
+    S0 rowh 11 | 18.95 → 18.9
+    S0 rowh 12 | 18.95 → 18.9
+sin-NyukaiKenshui-9.a : Print_Area@0=1 _xlnm.Print_Area@0=1 colw=10 fill=23 rowh=40
+    NAME Print_Area@0 | '001006'!$A$1:$F$56 → (なし)
+    NAME _xlnm.Print_Area@0 | (なし) → '001006'!$A$1:$F$56
+    S0 colw 0 | 832 → 824
+    S0 colw 1 | 832 → 824
+    S0 colw 10 | 2048 → 2158.08
+    S0 fill B10 | SolidForeground? → SolidForeground idx65
+    S0 fill B11 | SolidForeground? → SolidForeground idx65
+    S0 fill B12 | SolidForeground? → SolidForeground idx65
+    S0 rowh 10 | 18.95 → 18.9
+    S0 rowh 11 | 18.95 → 18.9
+    S0 rowh 12 | 18.95 → 18.9
+違いのある表・定義: 0

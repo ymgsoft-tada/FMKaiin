@@ -1,0 +1,269 @@
+# F004-2-noop 全会員を開いて、何も変えずに F11。値が変わるのは更新日時と、未設定の ID の 0 → NULL だけ（実行の後に DB を比べる）
+#db qa-boundary
+#timeout 1500
+login 1 mihon
+wait-long FormMain2 60
+click btnKaiin
+wait-long FormKaiin2 60
+set chkUnUsed checked:true
+expect-value dvKaiin.Count 52
+select-row grid 0
+key F3
+wait FormKaiin2_DlgEntry
+key F11
+wait FormKaiin2
+select-row grid 1
+key F3
+wait FormKaiin2_DlgEntry
+key F11
+wait FormKaiin2
+select-row grid 2
+key F3
+wait FormKaiin2_DlgEntry
+key F11
+wait FormKaiin2
+select-row grid 3
+key F3
+wait FormKaiin2_DlgEntry
+key F11
+wait FormKaiin2
+select-row grid 4
+key F3
+wait FormKaiin2_DlgEntry
+key F11
+wait FormKaiin2
+select-row grid 5
+key F3
+wait FormKaiin2_DlgEntry
+key F11
+wait FormKaiin2
+select-row grid 6
+key F3
+wait FormKaiin2_DlgEntry
+key F11
+wait FormKaiin2
+select-row grid 7
+key F3
+wait FormKaiin2_DlgEntry
+key F11
+wait FormKaiin2
+select-row grid 8
+key F3
+wait FormKaiin2_DlgEntry
+key F11
+wait FormKaiin2
+select-row grid 9
+key F3
+wait FormKaiin2_DlgEntry
+key F11
+wait FormKaiin2
+select-row grid 10
+key F3
+wait FormKaiin2_DlgEntry
+key F11
+wait FormKaiin2
+select-row grid 11
+key F3
+wait FormKaiin2_DlgEntry
+key F11
+wait FormKaiin2
+select-row grid 12
+key F3
+wait FormKaiin2_DlgEntry
+key F11
+wait FormKaiin2
+select-row grid 13
+key F3
+wait FormKaiin2_DlgEntry
+key F11
+wait FormKaiin2
+select-row grid 14
+key F3
+wait FormKaiin2_DlgEntry
+key F11
+wait FormKaiin2
+select-row grid 15
+key F3
+wait FormKaiin2_DlgEntry
+key F11
+wait FormKaiin2
+select-row grid 16
+key F3
+wait FormKaiin2_DlgEntry
+key F11
+wait FormKaiin2
+select-row grid 17
+key F3
+wait FormKaiin2_DlgEntry
+key F11
+wait FormKaiin2
+select-row grid 18
+key F3
+wait FormKaiin2_DlgEntry
+key F11
+wait FormKaiin2
+select-row grid 19
+key F3
+wait FormKaiin2_DlgEntry
+key F11
+wait FormKaiin2
+select-row grid 20
+key F3
+wait FormKaiin2_DlgEntry
+key F11
+wait FormKaiin2
+select-row grid 21
+key F3
+wait FormKaiin2_DlgEntry
+key F11
+wait FormKaiin2
+select-row grid 22
+key F3
+wait FormKaiin2_DlgEntry
+key F11
+wait FormKaiin2
+select-row grid 23
+key F3
+wait FormKaiin2_DlgEntry
+key F11
+wait FormKaiin2
+select-row grid 24
+key F3
+wait FormKaiin2_DlgEntry
+key F11
+wait FormKaiin2
+select-row grid 25
+key F3
+wait FormKaiin2_DlgEntry
+key F11
+wait FormKaiin2
+select-row grid 26
+key F3
+wait FormKaiin2_DlgEntry
+key F11
+wait FormKaiin2
+select-row grid 27
+key F3
+wait FormKaiin2_DlgEntry
+key F11
+wait FormKaiin2
+select-row grid 28
+key F3
+wait FormKaiin2_DlgEntry
+key F11
+wait FormKaiin2
+select-row grid 29
+key F3
+wait FormKaiin2_DlgEntry
+key F11
+wait FormKaiin2
+select-row grid 30
+key F3
+wait FormKaiin2_DlgEntry
+key F11
+wait FormKaiin2
+select-row grid 31
+key F3
+wait FormKaiin2_DlgEntry
+key F11
+wait FormKaiin2
+select-row grid 32
+key F3
+wait FormKaiin2_DlgEntry
+key F11
+wait FormKaiin2
+select-row grid 33
+key F3
+wait FormKaiin2_DlgEntry
+key F11
+wait FormKaiin2
+select-row grid 34
+key F3
+wait FormKaiin2_DlgEntry
+key F11
+wait FormKaiin2
+select-row grid 35
+key F3
+wait FormKaiin2_DlgEntry
+key F11
+wait FormKaiin2
+select-row grid 36
+key F3
+wait FormKaiin2_DlgEntry
+key F11
+wait FormKaiin2
+select-row grid 37
+key F3
+wait FormKaiin2_DlgEntry
+key F11
+wait FormKaiin2
+select-row grid 38
+key F3
+wait FormKaiin2_DlgEntry
+key F11
+wait FormKaiin2
+select-row grid 39
+key F3
+wait FormKaiin2_DlgEntry
+key F11
+wait FormKaiin2
+select-row grid 40
+key F3
+wait FormKaiin2_DlgEntry
+key F11
+wait FormKaiin2
+select-row grid 41
+key F3
+wait FormKaiin2_DlgEntry
+key F11
+wait FormKaiin2
+select-row grid 42
+key F3
+wait FormKaiin2_DlgEntry
+key F11
+wait FormKaiin2
+select-row grid 43
+key F3
+wait FormKaiin2_DlgEntry
+key F11
+wait FormKaiin2
+select-row grid 44
+key F3
+wait FormKaiin2_DlgEntry
+key F11
+wait FormKaiin2
+select-row grid 45
+key F3
+wait FormKaiin2_DlgEntry
+key F11
+wait FormKaiin2
+select-row grid 46
+key F3
+wait FormKaiin2_DlgEntry
+key F11
+wait FormKaiin2
+select-row grid 47
+key F3
+wait FormKaiin2_DlgEntry
+key F11
+wait FormKaiin2
+select-row grid 48
+key F3
+wait FormKaiin2_DlgEntry
+key F11
+wait FormKaiin2
+select-row grid 49
+key F3
+wait FormKaiin2_DlgEntry
+key F11
+wait FormKaiin2
+select-row grid 50
+key F3
+wait FormKaiin2_DlgEntry
+key F11
+wait FormKaiin2
+select-row grid 51
+key F3
+wait FormKaiin2_DlgEntry
+key F11
+wait FormKaiin2

@@ -1,0 +1,33 @@
+# F051-keys 印刷プレビュー: 倍率の一覧をキーで選ぶ（実際のサイズ・ページ全体）。帳票の表示にフォーカスがあるときの Alt+F4・Esc
+# 期待値の根拠: FormReportPreview2.iZoomList_SelectionChangeCommitted・updateZoom。閉じるのは × と Alt+F4（ほかのキーは割り当てが無い）
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait-long FormMain2 60
+click btnRepKaiinJoho
+wait FormOutKaiinJoho2
+key F9
+wait FormReportPreview2
+show-text iZoom
+show-value iZoomList.Text
+focus iZoomList
+vkey Up
+show-value iZoomList.Text
+show-value ppc.ZoomMode
+show-text iZoom
+vkey Up
+show-value iZoomList.Text
+show-value ppc.ZoomMode
+show-text iZoom
+vkey Home
+show-value iZoomList.Text
+expect-text iZoom 400
+vkey End
+show-value iZoomList.Text
+expect-value ppc.ZoomMode WholePage
+focus ppc
+show-focus
+vkey Escape
+show-top
+vkey Alt+F4
+show-top

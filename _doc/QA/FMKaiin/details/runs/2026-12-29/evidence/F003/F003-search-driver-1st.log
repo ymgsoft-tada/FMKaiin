@@ -1,0 +1,116 @@
+ok 4 login 1 mihon
+ok 5 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 6 click navKaiin
+ok 7 click btnKaiin
+ok 8 wait-long FormKaiin2 60  [タイトル: 会員データ]
+ok 9 show-value dvKaiin.Count  [値: 45]
+ok 10 show-focus  [フォーカス: grid]
+ok 11 tab-order Tab 10  [grid → iSearch → iSearchBirthday → iSearchIsekiTorokuNo → iSearchZaisekiFrom → iSearchZaisekiTo → btnClear → grid → iSearch → iSearchBirthday → iSearchIsekiTorokuNo]
+ok 12 tab-order Shift+Tab 10  [iSearchIsekiTorokuNo → iSearchBirthday → iSearch → grid → btnClear → iSearchZaisekiTo → iSearchZaisekiFrom → iSearchIsekiTorokuNo → iSearchBirthday → iSearch → grid]
+ok 14 type iSearch O'B  [→ 「O'B」（3 字）]
+ok 15 show-value dvKaiin.Count  [値: 1]
+ok 16 type iSearch %  [→ 「%」（1 字）]
+ok 17 show-value dvKaiin.Count  [値: 45]
+ok 18 type iSearch *  [→ 「*」（1 字）]
+ok 19 show-value dvKaiin.Count  [値: 0]
+ok 20 type iSearch [  [→ 「[」（1 字）]
+ok 21 show-value dvKaiin.Count  [値: 0]
+ok 22 type iSearch "J"  [→ 「"J"」（3 字）]
+ok 23 show-value dvKaiin.Count  [値: 1]
+ok 24 type iSearch 102  [→ 「102」（3 字）]
+ok 25 show-value dvKaiin.Count  [値: 1]
+ok 26 type iSearch １０２  [→ 「１０２」（3 字）]
+ok 27 show-value dvKaiin.Count  [値: 1]
+ok 28 type iSearch 000102  [→ 「000102」（6 字）]
+ok 29 show-value dvKaiin.Count  [値: 1]
+ok 30 type iSearch 102.9  [→ 「102.9」（5 字）]
+ok 31 show-value dvKaiin.Count  [値: 1]
+ok 32 type iSearch -102  [→ 「-102」（4 字）]
+ok 33 show-value dvKaiin.Count  [値: 0]
+ok 34 type iSearch 99999999999  [→ 「99999999999」（11 字）]
+ok 35 show-value dvKaiin.Count  [値: 0]
+ok 36 type iSearch ｵﾌﾞ  [→ 「ｵﾌﾞ」（3 字）]
+ok 37 show-value dvKaiin.Count  [値: 1]
+ok 38 type iSearch オブ  [→ 「オブ」（2 字）]
+ok 39 show-value dvKaiin.Count  [値: 1]
+ok 40 type iSearch おぶ  [→ 「おぶ」（2 字）]
+ok 41 show-value dvKaiin.Count  [値: 1]
+ok 42 type iSearch 𠮷  [→ 「𠮷」（2 字）]
+ok 43 show-value dvKaiin.Count  [値: 1]
+ok 44 type iSearch 会  [→ 「会」（1 字）]
+ok 45 show-value dvKaiin.Count  [値: 11]
+ok 46 type iSearch 会費  [→ 「会費」（2 字）]
+ok 47 show-value dvKaiin.Count  [値: 14]
+ok 48 paste iSearch \s会費\s  [→ 「 会費 」（4 字）]
+ok 49 show-value dvKaiin.Count  [値: 0]
+ok 50 type iSearch {あ*200}  [→ 「ああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああ…（200 文字）」（200 字）]
+ok 51 show-value dvKaiin.Count  [値: 0]
+ok 52 type iSearch  [→ 「」（0 字）]
+ok 53 show-value dvKaiin.Count  [値: 45]
+ok 55 type iSearchBirthday 1970/05/05  [→ 「1970/05/05」（10 字）]
+ok 56 press Tab
+ok 57 show-value dvKaiin.Count  [値: 38]
+ok 58 type iSearchBirthday 1970/2/30  [→ 「1970/2/30」（9 字）]
+ok 59 press Tab
+ok 60 show-text iSearchBirthday  [「昭和 45年05月05日」（12 字）]
+ok 61 show-value dvKaiin.Count  [値: 38]
+ok 62 type iSearchBirthday 2000/02/29  [→ 「2000/02/29」（10 字）]
+ok 63 press Tab
+ok 64 show-value dvKaiin.Count  [値: 1]
+ok 65 click btnClear
+ok 66 show-value dvKaiin.Count  [値: 45]
+ok 68 type iSearchIsekiTorokuNo abc  [→ 「」（0 字）]
+ok 69 show-text iSearchIsekiTorokuNo  [「」（0 字）]
+ok 70 type iSearchIsekiTorokuNo 310003  [→ 「310003」（6 字）]
+ok 71 show-value dvKaiin.Count  [値: 1]
+ok 72 type iSearchIsekiTorokuNo 12345678  [→ 「1234567」（7 字）]
+ok 73 show-text iSearchIsekiTorokuNo  [「1234567」（7 字）]
+ok 74 paste iSearchIsekiTorokuNo ３１０００３  [→ 「310003」（6 字）]
+ok 75 show-text iSearchIsekiTorokuNo  [「310003」（6 字）]
+ok 76 show-value dvKaiin.Count  [値: 1]
+ok 77 vkey Ctrl+Shift+D6  [フォーカス: iSearchIsekiTorokuNo]
+ok 78 show-text iSearchIsekiTorokuNo  [「310003\x1E」（7 字）]
+ok 79 show-value dvKaiin.Count  [値: 45]
+ok 80 click btnClear
+ok 82 type iSearchZaisekiFrom 20  [→ 「20」（2 字）]
+ok 83 press Tab
+ok 84 show-value dvKaiin.Count  [値: 33]
+ok 85 type iSearchZaisekiTo 10  [→ 「10」（2 字）]
+ok 86 press Tab
+ok 87 show-value dvKaiin.Count  [値: 0]
+ok 88 type iSearchZaisekiFrom 1000  [→ 「100」（3 字）]
+ok 89 show-text iSearchZaisekiFrom  [「100」（3 字）]
+ok 90 type iSearchZaisekiFrom -1  [→ 「1」（1 字）]
+ok 91 show-text iSearchZaisekiFrom  [「1」（1 字）]
+ok 92 type iSearchZaisekiFrom 1.5  [→ 「15」（2 字）]
+ok 93 show-text iSearchZaisekiFrom  [「15」（2 字）]
+ok 94 press Tab
+ok 95 click btnClear
+ok 96 type iSearchZaisekiTo 1  [→ 「1」（1 字）]
+ok 97 press Tab
+ok 98 show-value dvKaiin.Count  [値: 6]
+    ID_Auto	ID_Kaiin	ID_KaiinGroup	CD_Kaiin	Kaiin_Name	Kaiin_NameKana	Kaiin_Sex	Kaiin_DateBirth	Kaiin_Post	Kaiin_Addr1	Kaiin_Addr2	Kaiin_Tel1	Kaiin_Tel2	Kaiin_Fax	Kaiin_Mail1	Kaiin_Mail2	Kaiin_IsekiTorokuNo	Kaiin_DateIsekiToroku	Kaiin_ShusshinKo	Kaiin_DateSotsugyo	Kaiin_ShusshinIn	Kaiin_DateShuryo	Kaiin_DateShutokuGakui	Kaiin_TypeZaiseki	Kaiin_DateShonin	Kaiin_DateToroku	Kaiin_DateNyukai	Kaiin_TypeKaiin	ID_Ishikai_Idomae	ID_Shinryoka_Main	ID_Iryokikan	ID_ShisetsuGyomu	Kaiin_Shiteii	Kaiin_ShiteiiEtc	Kaiin_BankCode1	Kaiin_BankShitenCode1	Kaiin_BankKozaType1	Kaiin_BankKozaNo1	Kaiin_BankKozaName1	Kaiin_BankCode2	Kaiin_BankShitenCode2	Kaiin_BankKozaType2	Kaiin_BankKozaNo2	Kaiin_BankKozaName2	Kaiin_BankCode3	Kaiin_BankShitenCode3	Kaiin_BankKozaType3	Kaiin_BankKozaNo3	Kaiin_BankKozaName3	Kaiin_DateTaikai	Kaiin_TypeTaikaiJiyu	Kaiin_TaikaiEtcmemo	Kaiin_BunshoSofusaki	Kaiin_FaxSofusaki	Kaiin_KaihiUchiwake	Kaiin_DateShinsei	Kaiin_TypeGenmen	Kaiin_NameOld	Kaiin_NameKanaOld	ID_Ishikai_Idosaki	Kaiin_JushoKeisai	Kaiin_Memo	LastUpdateUser	LastUpdate
+    1452	24	24	3001	入会2026/10/31	ﾆｭｳｶｲ20261031	1	1970/05/05	251-0000	藤沢市見本町24-1		0466-01-0024					310024	1996/05/20						1		2026/10/01	2026/10/31	3	0	1	2	8	0		138	611	1	2000024	ﾆｭｳｶｲ20261031	0	0	0			0	0	0				0		true	true	true		0			0	false		2	2026/12/01 10:00:00
+    1453	25	25	3002	入会2026/11/01	ﾆｭｳｶｲ20261101	1	1970/05/05	251-0000	藤沢市見本町25-1		0466-01-0025					310025	1996/05/20						1		2026/10/01	2026/11/01	3	0	1	2	8	0		138	611	1	2000025	ﾆｭｳｶｲ20261101	0	0	0			0	0	0				0		true	true	true		0			0	false		2	2026/12/01 10:00:00
+    1454	26	26	3003	入会2026/11/30	ﾆｭｳｶｲ20261130	1	1970/05/05	251-0000	藤沢市見本町26-1		0466-01-0026					310026	1996/05/20						1		2026/10/01	2026/11/30	3	0	1	2	8	0		138	611	1	2000026	ﾆｭｳｶｲ20261130	0	0	0			0	0	0				0		true	true	true		0			0	false		2	2026/12/01 10:00:00
+    1455	27	27	3004	入会2026/12/01	ﾆｭｳｶｲ20261201	1	1970/05/05	251-0000	藤沢市見本町27-1		0466-01-0027					310027	1996/05/20						1		2026/10/01	2026/12/01	3	0	1	2	8	0		138	611	1	2000027	ﾆｭｳｶｲ20261201	0	0	0			0	0	0				0		true	true	true		0			0	false		2	2026/12/01 10:00:00
+    1456	28	28	3005	入会2027/01/10	ﾆｭｳｶｲ20270110	1	1970/05/05	251-0000	藤沢市見本町28-1		0466-01-0028					310028	1996/05/20						1		2026/10/01	2027/01/10	3	0	1	2	8	0		138	611	1	2000028	ﾆｭｳｶｲ20270110	0	0	0			0	0	0				0		true	true	true		0			0	false		2	2026/12/01 10:00:00
+    1474	46	46	4005	市民病院の会員	ｼﾐﾝ	1	1970/05/05	251-0000	藤沢市見本町46-1		0466-01-0046					310046	1996/05/20						1		2026/08/31	2026/08/31	3	0	1	5	8	0		138	611	1	2000046	ｼﾐﾝ	0	0	0			0	0	0				0		true	true	true		0			0	false		2	2026/12/01 10:00:00
+    （6 行）
+ok 99 show-table dvKaiin
+ok 100 set chkUnUsed checked:true
+ok 101 show-value dvKaiin.Count  [値: 7]
+ok 102 type iSearch 該当なしの名前  [→ 「該当なしの名前」（7 字）]
+ok 103 show-value dvKaiin.Count  [値: 0]
+ok 104 expect-value dvKaiin.Count 0
+ok 105 key F3
+ok 106 key F4
+ok 107 key F5
+ok 108 key F6
+ok 109 key F9
+ok 110 key F10
+ok 111 msgbox-none
+ok 112 capture F003-zero
+ok 113 click btnClear
+ok 114 show-value dvKaiin.Count  [値: 52]
+ALL PASSED

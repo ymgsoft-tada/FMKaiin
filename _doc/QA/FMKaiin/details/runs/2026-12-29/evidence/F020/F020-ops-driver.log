@@ -1,0 +1,105 @@
+ok 3 login 1 mihon
+ok 4 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 5 click navHikiotoshi
+ok 6 click btnHikiotoshi
+ok 7 wait-long FormHikiotoshi2 60  [タイトル: 引落データ作成]
+ok 8 set iDateYM 2026/12/01
+ok 9 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 11 type iDateYM 2027/02  [→ 「2027/02」（7 字）]
+ok 12 vkey F5  [フォーカス: SMsgBoxButton]
+ok 13 msgbox No  [メッセージ: [確認] 令和09年02月度の引落データを作成します。よろしいですか？]
+ok 14 show-value iDateYM.Value  [値: 2027/02/01]
+ok 15 show-value dvGrid.Count  [値: 0]
+ok 16 set iDateYM 2026/12/01
+ok 17 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 18 type iDateYM 2026/11  [→ 「2026/11」（7 字）]
+ok 19 show-value iDateYM.Value  [値: 2026/12/01]
+ok 20 vkey F8  [フォーカス: grid]
+ok 21 wait FormHikiotoshi2_DlgEntry  [タイトル: 引落データ作成：引落データ編集]
+ok 22 show-text iDateYM  [「令和08年11月」（8 字）]
+ok 23 show-value iTotalCost.Value  [値: 29150]
+ok 24 key F12
+ok 25 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 26 type iDateYM 2026/10  [→ 「2026/10」（7 字）]
+ok 27 vkey F6  [フォーカス: SMsgBoxButton]
+ok 28 msgbox No  [メッセージ: [確認] 10001：見本　太郎の引落データを再作成します。 / 作成済みのデータは全てクリアされますが、よろしいですか？]
+ok 29 show-value iDateYM.Value  [値: 2026/10/01]
+ok 30 show-value iTotalCost.Value  [値: 271466]
+ok 32 type iDateYM 2031/05  [→ 「2031/05」（7 字）]
+ok 33 vkey F8  [フォーカス: iDateYM]
+ok 34 sleep 300
+ok 35 show-top  [FormHikiotoshi2 引落データ作成]
+ok 36 vkey F6  [フォーカス: iDateYM]
+ok 37 sleep 300
+ok 38 show-top  [FormHikiotoshi2 引落データ作成]
+ok 39 type iDateYM  [→ 「」（0 字）]
+ok 40 press Tab
+ok 41 show-value iDateYM.Value  [値: ]
+ok 42 show-value dvGrid.Count  [値: 0]
+ok 43 vkey F5  [フォーカス: iDateYM]
+ok 44 sleep 300
+ok 45 show-tooltip  [[入力必須項目] 空欄にする事はできません。]
+ok 46 show-top  [FormHikiotoshi2 引落データ作成]
+ok 47 vkey F8  [フォーカス: iDateYM]
+ok 48 vkey F6  [フォーカス: iDateYM]
+ok 49 sleep 300
+ok 50 show-top  [FormHikiotoshi2 引落データ作成]
+ok 51 type iDateYM 2026/13  [→ 「2026/13」（7 字）]
+ok 52 press Tab
+ok 53 show-value iDateYM.Value  [値: ]
+ok 54 type iDateYM abc  [→ 「」（0 字）]
+ok 55 press Tab
+ok 56 show-value iDateYM.Value  [値: ]
+ok 57 type iDateYM R9.1  [→ 「R9.1」（4 字）]
+ok 58 press Tab
+ok 59 show-value iDateYM.Value  [値: 2027/01/01]
+ok 60 show-value iDateYM.Text  [値: 令和 09年01月]
+ok 61 capture F020-ops1
+ok 63 set iDateYM 2027/01/01
+ok 64 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 65 vkey F5 6 50  [フォーカス: SMsgBoxButton]
+ok 66 sleep 500
+ok 67 show-top  [SMsgBox [確認] 令和09年01月度の引落データを作成します。よろしいですか？]
+ok 68 msgbox Yes  [メッセージ: [確認] 令和09年01月度の引落データを作成します。よろしいですか？]
+ok 69 msgbox OK  [メッセージ: [成功] 令和09年01月度の引落データを作成しました。]
+ok 70 sleep 500
+ok 71 show-top  [FormHikiotoshi2 引落データ作成]
+ok 72 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 73 show-value iTotalCost.Value  [値: 276466]
+ok 74 expect-sql 83 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/01#
+ok 75 set iDateYM 2026/12/01
+ok 76 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 78 select-row grid 0
+ok 79 key F8
+ok 80 wait FormHikiotoshi2_DlgEntry  [タイトル: 引落データ作成：引落データ編集]
+ok 81 expect-text iKaiin 10001*
+ok 82 repeat 7 key F4 | msgbox Yes | sleep 200  [7 回 11061ms]
+ok 83 show-value dvHiki.Count  [値: 0]
+ok 84 show-value iTotalCost.Value  [値: 0]
+ok 85 key F4
+ok 86 sleep 300
+ok 87 show-top  [FormHikiotoshi2_DlgEntry 引落データ作成：引落データ編集]
+ok 88 capture F021-empty
+ok 89 key F11
+ok 90 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+    ID_Kaiin	Hiki_DateYM	F_Hiki_CostTotal	CD_Kaiin	Kaiin_Name
+    2	2026/12/01	25650	10002	見本　花子
+    3	2026/12/01	27950	10003	藤沢　一郎
+    4	2026/12/01	26650	10004	湘南　美咲
+    5	2026/12/01	26650	10005	江島　健
+    6	2026/12/01	27550	10006	片瀬　陽子
+    7	2026/12/01	26650	10007	鵠沼　誠
+    10	2026/12/01	26650	10010	善行　清
+    11	2026/12/01	0	10011	長後　若葉
+    12	2026/12/01	10600	10012	六会　隠居
+    13	2026/12/01	15933	10013	石川　移
+    15	2026/12/01	10700	10015	市民　一子
+    16	2026/12/01	6050	10016	市民　二郎
+    19	2026/12/01	11283	10019	大庭　他
+    （13 行）
+ok 91 show-table dvGrid
+ok 92 capture F020-lost
+ok 93 dblclick grid
+ok 94 sleep 500
+ok 95 show-top  [FormHikiotoshi2_DlgEntry 引落データ作成：引落データ編集]
+ALL PASSED

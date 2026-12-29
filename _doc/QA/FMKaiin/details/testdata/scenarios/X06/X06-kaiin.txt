@@ -1,0 +1,36 @@
+# X06-kaiin 会員データの一覧と入力画面の開閉（負荷用）
+# 道具: X06 のドライバーの写し（filedialog-over を足した）。go.sh で流す
+#db qa-load
+#timeout 3600
+login 1 mihon
+wait-long FormMain2 60
+res
+click navKaiin
+repeat 25 click btnKaiin | wait-long FormKaiin2 60 | key F12 | wait-long FormMain2 60
+res
+repeat 25 click btnKaiin | wait-long FormKaiin2 60 | key F12 | wait-long FormMain2 60
+res
+repeat 25 click btnKaiin | wait-long FormKaiin2 60 | key F12 | wait-long FormMain2 60
+res
+repeat 25 click btnKaiin | wait-long FormKaiin2 60 | key F12 | wait-long FormMain2 60
+res
+click btnKaiin
+wait-long FormKaiin2 60
+select-row grid 0
+res
+repeat 25 key F3 | wait-long FormKaiin2_DlgEntry 60 | key F12 | wait-long FormKaiin2 60
+res
+repeat 25 key F3 | wait-long FormKaiin2_DlgEntry 60 | key F12 | wait-long FormKaiin2 60
+res
+repeat 25 key F3 | wait-long FormKaiin2_DlgEntry 60 | key F12 | wait-long FormKaiin2 60
+res
+repeat 25 key F3 | wait-long FormKaiin2_DlgEntry 60 | key F12 | wait-long FormKaiin2 60
+res
+repeat 25 key F3 | wait-long FormKaiin2_DlgEntry 60 | key F12 | wait-long FormKaiin2 60
+res
+repeat 25 key F3 | wait-long FormKaiin2_DlgEntry 60 | key F12 | wait-long FormKaiin2 60
+res
+repeat 25 key F3 | wait-long FormKaiin2_DlgEntry 60 | key F12 | wait-long FormKaiin2 60
+res
+repeat 25 key F3 | wait-long FormKaiin2_DlgEntry 60 | key F12 | wait-long FormKaiin2 60
+res

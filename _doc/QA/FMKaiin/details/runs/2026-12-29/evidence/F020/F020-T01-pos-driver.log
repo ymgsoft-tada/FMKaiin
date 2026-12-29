@@ -1,0 +1,36 @@
+ok 3 login 1 mihon
+ok 4 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 5 click navHikiotoshi
+ok 6 click btnHikiotoshi
+ok 7 wait-long FormHikiotoshi2 60  [タイトル: 引落データ作成]
+ok 8 set iDateYM 2026/12/01
+ok 9 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 10 show-value dvGrid.Count  [値: 14]
+ok 11 select-row grid 3
+ok 12 key F8
+ok 13 wait FormHikiotoshi2_DlgEntry  [タイトル: 引落データ作成：引落データ編集]
+ok 14 expect-text iKaiin 10004*
+ok 15 repeat 6 key F4 | msgbox Yes | sleep 200  [6 回 9430ms]
+ok 16 expect-value dvHiki.Count 0
+ok 17 key F11
+ok 18 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 19 expect-value dvGrid.Count 13
+ok 20 key F6
+ok 21 msgbox No 10005  [メッセージ: [確認] 10005：江島　健の引落データを再作成します。 / 作成済みのデータは全てクリアされますが、よろしいですか？]
+ok 22 select-row grid 12
+ok 23 key F6
+ok 24 msgbox No 10019  [メッセージ: [確認] 10019：大庭　他の引落データを再作成します。 / 作成済みのデータは全てクリアされますが、よろしいですか？]
+ok 25 key F8
+ok 26 wait FormHikiotoshi2_DlgEntry  [タイトル: 引落データ作成：引落データ編集]
+ok 27 expect-text iKaiin 10019*
+ok 28 repeat 9 key F4 | msgbox Yes | sleep 200  [9 回 14125ms]
+ok 29 expect-value dvHiki.Count 0
+ok 30 key F11
+ok 31 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 32 expect-value dvGrid.Count 12
+ok 33 show-value grid.Row  [値: 0]
+ok 34 show-value dvGrid.Row  [値: 0]
+ok 35 capture F020-pos3
+ok 36 key F6
+ok 37 msgbox No  [メッセージ: [確認] 10001：見本　太郎の引落データを再作成します。 / 作成済みのデータは全てクリアされますが、よろしいですか？]
+ALL PASSED

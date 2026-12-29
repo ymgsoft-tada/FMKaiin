@@ -1,0 +1,2 @@
+行数 t_kaiin 19 -> 20
+追加 t_kaiin 1448 ID_Auto='1448' ID_Kaiin='20' ID_KaiinGroup='20' CD_Kaiin='10020' Kaiin_Name='失敗　追加' Kaiin_NameKana='ｼｯﾊﾟｲ ﾂｲｶ' Kaiin_Sex='1' Kaiin_TypeZaiseki='1' Kaiin_DateToroku=2026/12/29 00:00:00 Kaiin_DateNyukai=2026/04/01 00:00:00 Kaiin_Shiteii='0' Kaiin_BunshoSofusaki='True' Kaiin_FaxSofusaki='True' Kaiin_KaihiUchiwake='True' Kaiin_JushoKeisai='False' LastUpdateUser='2' LastUpdate=2026/12/29 13:22:28

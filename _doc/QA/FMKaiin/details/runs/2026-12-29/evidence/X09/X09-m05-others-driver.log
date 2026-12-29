@@ -1,0 +1,118 @@
+ok 5 login 1 mihon
+ok 6 wait FormMain2  [タイトル: 会員管理システム]
+ok 7 click navKaiin
+ok 8 click btnRepKaiinJoho
+ok 9 wait FormOutKaiinJoho2  [タイトル: 会員情報]
+ok 10 set iKaiinFrom index:1
+ok 11 set iKaiinTo index:3
+ok 12 key F9
+ok 13 wait-long FormReportPreview2 120  [タイトル: 印刷プレビュー]
+ok 14 show-value repInfo.MaxPage  [値: 3]
+ok 15 click btnSave
+ok 16 filedialog out\r001.pdf  [ダイアログ: 名前を付けて保存]
+ok 17 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 18 copy out\r001.pdf out\r001-first.pdf
+ok 19 click btnSave
+ok 20 filedialog-over out\r001.pdf No  [確認: 名前を付けて保存の確認: [Button はい(&Y)][Button いいえ(&N)] → 保存の画面は残った（取り消した）]
+ok 21 wait FormReportPreview2  [タイトル: 印刷プレビュー]
+ok 22 msgbox-none
+ok 23 click btnSave
+ok 24 filedialog-over out\r001.pdf Yes  [確認: 名前を付けて保存の確認: [Button はい(&Y)][Button いいえ(&N)]]
+ok 25 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 26 msgbox-none
+ok 27 copy out\r001.pdf out\r001-yes.pdf
+ok 28 lock-read out\r001.pdf  [つかんだ（Read、ほかに許すのは Read）: D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\X09\a\X09-m05-others\out\r001.pdf]
+ok 29 click btnSave
+ok 30 filedialog-over out\r001.pdf Yes  [確認: 名前を付けて保存の確認: [Button はい(&Y)][Button いいえ(&N)]]
+ok 31 msgbox OK PDF を保存できませんでした  [メッセージ: [印刷プレビュー] PDF を保存できませんでした。保存先のファイルを開いていないか、保存先に書き込めるかを確かめてください。 / D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\X09\a\X09-m05-others\out\r001.pdf]
+ok 32 wait FormReportPreview2  [タイトル: 印刷プレビュー]
+ok 33 unlock  [放した: D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\X09\a\X09-m05-others\out\r001.pdf]
+ok 34 copy out\r001.pdf out\r001-afterlock.pdf
+ok 35 click btnSave
+ok 36 filedialog-over out\r001.pdf Yes  [確認: 名前を付けて保存の確認: [Button はい(&Y)][Button いいえ(&N)]]
+ok 37 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 38 msgbox-none
+ok 39 file-info out\r001.pdf  [224873 バイト、SHA-256 0a1212f486f5]
+ok 40 print-pdf repInfo out\print-r001.pdf  [ページ数: 3、Run の戻り値: True、PDF 618742 バイト]
+ok 41 close
+ok 42 wait FormOutKaiinJoho2  [タイトル: 会員情報]
+ok 43 key F12
+ok 44 wait FormMain2  [タイトル: 会員管理システム]
+ok 45 click navKaiin
+ok 46 click btnMamisImport
+ok 47 wait FormMamisImport2  [タイトル: MAMISデータ取込]
+ok 48 drop-info iFile  [型 SFileSelect < SEditBase < TextBox < TextBoxBase < Control < Component < MarshalByRefObject / [iFile AllowDrop=True OLE=True ファイル=False][secBody AllowDrop=False OLE=False ファイル=False][FormMamisImport2 AllowDrop=False OLE=False ファイル=False]]
+ok 49 key F12
+ok 50 wait FormMain2  [タイトル: 会員管理システム]
+ok 51 click navHikiotoshi
+ok 52 click btnRepHikiMeisai
+ok 53 wait FormOutHikiotoshiKaiinMeisai2  [タイトル: 会員別引落明細表]
+ok 54 set iTaishoYM 2026/12/01
+ok 55 key F9
+ok 56 wait-long FormReportPreview2 180  [タイトル: 印刷プレビュー]
+ok 57 show-value repInfo.MaxPage  [値: 2]
+ok 58 click btnSave
+ok 59 filedialog out\r011.pdf  [ダイアログ: 名前を付けて保存]
+ok 60 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 61 copy out\r011.pdf out\r011-first.pdf
+ok 62 click btnSave
+ok 63 filedialog-over out\r011.pdf No  [確認: 名前を付けて保存の確認: [Button はい(&Y)][Button いいえ(&N)] → 保存の画面は残った（取り消した）]
+ok 64 wait FormReportPreview2  [タイトル: 印刷プレビュー]
+ok 65 msgbox-none
+ok 66 click btnSave
+ok 67 filedialog-over out\r011.pdf Yes  [確認: 名前を付けて保存の確認: [Button はい(&Y)][Button いいえ(&N)]]
+ok 68 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 69 msgbox-none
+ok 70 copy out\r011.pdf out\r011-yes.pdf
+ok 71 lock-read out\r011.pdf  [つかんだ（Read、ほかに許すのは Read）: D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\X09\a\X09-m05-others\out\r011.pdf]
+ok 72 click btnSave
+ok 73 filedialog-over out\r011.pdf Yes  [確認: 名前を付けて保存の確認: [Button はい(&Y)][Button いいえ(&N)]]
+ok 74 msgbox OK PDF を保存できませんでした  [メッセージ: [印刷プレビュー] PDF を保存できませんでした。保存先のファイルを開いていないか、保存先に書き込めるかを確かめてください。 / D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\X09\a\X09-m05-others\out\r011.pdf]
+ok 75 wait FormReportPreview2  [タイトル: 印刷プレビュー]
+ok 76 unlock  [放した: D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\X09\a\X09-m05-others\out\r011.pdf]
+ok 77 copy out\r011.pdf out\r011-afterlock.pdf
+ok 78 click btnSave
+ok 79 filedialog-over out\r011.pdf Yes  [確認: 名前を付けて保存の確認: [Button はい(&Y)][Button いいえ(&N)]]
+ok 80 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 81 msgbox-none
+ok 82 file-info out\r011.pdf  [229209 バイト、SHA-256 04bce89de8dc]
+ok 83 close
+ok 84 wait FormOutHikiotoshiKaiinMeisai2  [タイトル: 会員別引落明細表]
+ok 85 key F12
+ok 86 wait FormMain2  [タイトル: 会員管理システム]
+ok 87 click btnRepSeikyuMinyukin
+ok 88 wait FormOutSeikyuMinyukin2  [タイトル: 未入金者用請求書]
+ok 89 set iTaishoYM 2026/12/01
+ok 90 key F9
+ok 91 wait-long FormReportPreview2 180  [タイトル: 印刷プレビュー]
+ok 92 show-value repInfo.MaxPage  [値: 14]
+ok 93 click btnSave
+ok 94 filedialog out\r015.pdf  [ダイアログ: 名前を付けて保存]
+ok 95 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 96 copy out\r015.pdf out\r015-first.pdf
+ok 97 click btnSave
+ok 98 filedialog-over out\r015.pdf No  [確認: 名前を付けて保存の確認: [Button はい(&Y)][Button いいえ(&N)] → 保存の画面は残った（取り消した）]
+ok 99 wait FormReportPreview2  [タイトル: 印刷プレビュー]
+ok 100 msgbox-none
+ok 101 click btnSave
+ok 102 filedialog-over out\r015.pdf Yes  [確認: 名前を付けて保存の確認: [Button はい(&Y)][Button いいえ(&N)]]
+ok 103 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 104 msgbox-none
+ok 105 copy out\r015.pdf out\r015-yes.pdf
+ok 106 lock-read out\r015.pdf  [つかんだ（Read、ほかに許すのは Read）: D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\X09\a\X09-m05-others\out\r015.pdf]
+ok 107 click btnSave
+ok 108 filedialog-over out\r015.pdf Yes  [確認: 名前を付けて保存の確認: [Button はい(&Y)][Button いいえ(&N)]]
+ok 109 msgbox OK PDF を保存できませんでした  [メッセージ: [印刷プレビュー] PDF を保存できませんでした。保存先のファイルを開いていないか、保存先に書き込めるかを確かめてください。 / D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\X09\a\X09-m05-others\out\r015.pdf]
+ok 110 wait FormReportPreview2  [タイトル: 印刷プレビュー]
+ok 111 unlock  [放した: D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\X09\a\X09-m05-others\out\r015.pdf]
+ok 112 copy out\r015.pdf out\r015-afterlock.pdf
+ok 113 click btnSave
+ok 114 filedialog-over out\r015.pdf Yes  [確認: 名前を付けて保存の確認: [Button はい(&Y)][Button いいえ(&N)]]
+ok 115 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 116 msgbox-none
+ok 117 file-info out\r015.pdf  [575507 バイト、SHA-256 e6ef460503fe]
+ok 118 close
+ok 119 wait FormOutSeikyuMinyukin2  [タイトル: 未入金者用請求書]
+ok 120 key F12
+ok 121 wait FormMain2  [タイトル: 会員管理システム]
+ALL PASSED

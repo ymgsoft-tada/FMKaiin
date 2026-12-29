@@ -1,0 +1,49 @@
+ok 4 login 1 mihon
+ok 5 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 6 click navKaiin
+ok 7 click btnKaiin
+ok 8 wait-long FormKaiin2 60  [タイトル: 会員データ]
+ok 9 key F2
+ok 10 wait-long FormKaiin2_DlgEntry 60  [タイトル: 会員データ：追加]
+ok 11 type iName 削除　見本  [→ 「削除　見本」（5 字）]
+ok 12 type iNameFurigana ｻｸｼﾞｮ ﾐﾎﾝ  [→ 「ｻｸｼﾞｮ ﾐﾎﾝ」（9 字）]
+ok 13 type iNyukaiDate 2026/04/01  [→ 「2026/04/01」（10 字）]
+ok 14 press Tab
+ok 15 key F11
+ok 16 wait-long FormKaiin2 60  [タイトル: 会員データ]
+ok 17 expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 20
+ok 18 expect-sql 3 SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = 20
+ok 19 show-value dvKaiin.Count  [値: 15]
+ok 20 put result\lockon.png on
+ok 21 sleep 3000
+ok 22 key F4
+ok 23 msgbox Yes  [メッセージ: [確認] 選択中の行を削除しますか？]
+ok 24 wait-long FormKaiin2 90  [タイトル: 会員データ]
+ok 25 show-top  [FormKaiin2 会員データ]
+ok 26 capture after-del
+ok 27 show-value dvKaiin.Count  [値: 14]
+ok 28 show-sql SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 20  [値: 0]
+ok 29 show-sql SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = 20  [値: 3]
+ok 30 put result\lockoff.png off
+ok 31 sleep 3000
+NG 0 (err.log) : 実行中に、エラー ログへの書き込みがありました。
+▼ [Error Log System] is starting... time = 2026/12/29 13:11:18
+▼---------- [2026/12/29 13:13:58][ : 0] Update
+の書き出しに失敗。
+
+▼---------- [2026/12/29 13:13:58][ : 0] Update
+■■■ Exception
+   Source     = Microsoft JET Database Engine
+   Type       = System.Data.OleDb.OleDbException
+   Message    = Could not update; currently locked.
+   StackTrace = 
+   場所 System.Data.Common.DbDataAdapter.UpdatedRowStatusErrors(RowUpdatedEventArgs rowUpdatedEvent, BatchCommandInfo[] batchCommands, Int32 commandCount)
+   場所 System.Data.Common.DbDataAdapter.UpdatedRowStatus(RowUpdatedEventArgs rowUpdatedEvent, BatchCommandInfo[] batchCommands, Int32 commandCount)
+   場所 System.Data.Common.DbDataAdapter.Update(DataRow[] dataRows, DataTableMapping tableMapping)
+   場所 System.Data.Common.DbDataAdapter.UpdateFromDataTable(DataTable dataTable, DataTableMapping tableMapping)
+   場所 System.Data.Common.DbDataAdapter.Update(DataTable dataTable)
+   場所 ComponentDB.DBAdapter.Update(DataTable dtbl)
+■■■ Exception
+
+
+FAILED 1

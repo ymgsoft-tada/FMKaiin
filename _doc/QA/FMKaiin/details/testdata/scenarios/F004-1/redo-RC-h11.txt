@@ -1,0 +1,39 @@
+# RC-h11 H-11: 氏名の欄で IME の確定を、起こし方を変えて起こし、読みが部品に届くかと、フリガナに何が入るかを見る
+#db qa-demo
+#timeout 900
+login 1 mihon
+wait-long FormMain2 120
+click navKaiin
+click btnKaiin
+wait-long FormKaiin2 60
+key F2
+wait-long FormKaiin2_DlgEntry 60
+ime-fields result\RC-fields-F004.tsv
+# 1. FH と同じ（変換中の文字列と読み）
+ime-probe iName both 見本　太郎|みほん　たろう
+show-text iNameFurigana
+type iName
+type iNameFurigana
+# 2. 読みを半角カタカナで
+ime-probe iName kana 見本　太郎|みほん　たろう
+show-text iNameFurigana
+type iName
+type iNameFurigana
+# 3. 変換中の文字列だけ（読みは IME が作る）
+ime-probe iName comp 見本|
+show-text iNameFurigana
+type iName
+type iNameFurigana
+# 4. ひらがなを入れて IME に変換させる
+ime-probe iName hira x|みほん
+show-text iNameFurigana
+type iName
+type iNameFurigana
+# 5. 読みだけ入れて IME に変換させる
+ime-probe iName read x|みほん
+show-text iNameFurigana
+type iName
+type iNameFurigana
+# 6. 部品の受け口だけ（確定の知らせを直接送る）
+ime-probe iName msg 見本|
+show-text iNameFurigana

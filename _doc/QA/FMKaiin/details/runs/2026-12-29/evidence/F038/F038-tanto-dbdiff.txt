@@ -1,0 +1,7 @@
+追加 ('t_mamis_log', 3) ? ID_MamisLog='9001' MLG_Date=2026/12/01 00:00:00 ID_Tanto='90' MLG_TantoName='取込　七郎' MLG_FileName='g13.csv' LastUpdate=2026/12/01 00:00:00
+変更 ('t_tantosha', 2) ? LastUpdate: 2026/12/01 10:00:00 -> 2026/12/29 11:50:36
+変更 ('t_tantosha', 3) ? TNT_Name: '見本　次郎' -> '検証　二郎' | TNT_Password: 'mihon2' -> 'Kensa22' | LastUpdate: 2026/12/01 10:00:00 -> 2026/12/29 11:50:38
+追加 ('t_tantosha', 4) ? CD_Tanto='7' ID_Tanto='90' TNT_Name='取込　七郎' TNT_Password='mamis7' TNT_Auth='3' TNT_Used='True' TNT_AvailableMyNo='False' LastUpdate=2026/12/01 00:00:00
+追加 ('t_tantosha', 6) ? CD_Tanto='6' ID_Tanto='92' TNT_Name=' 空白　六郎 ' TNT_Password='  ' TNT_Auth='3' TNT_Used='True' TNT_AvailableMyNo='False' LastUpdate=2026/12/29 11:49:11
+追加 ('t_tantosha', 7) ? CD_Tanto='999999' ID_Tanto='93' TNT_Name='最大　コード' TNT_Password='max9' TNT_Auth='3' TNT_Used='True' TNT_AvailableMyNo='False' LastUpdate=2026/12/29 11:49:14
+追加 ('t_tantosha', 8) ? CD_Tanto='8' ID_Tanto='94' TNT_Name='連打　八郎' TNT_Password='ren8' TNT_Auth='3' TNT_Used='True' TNT_AvailableMyNo='False' LastUpdate=2026/12/29 11:49:52

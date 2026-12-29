@@ -1,0 +1,669 @@
+ok 6 login 1 mihon
+ok 7 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 8 dump-sql out\m00\t_kaiin.tsv SELECT * FROM t_kaiin ORDER BY ID_Auto
+ok 9 dump-sql out\m00\t_kaiin_kaihi.tsv SELECT * FROM t_kaiin_kaihi ORDER BY ID_Auto
+ok 10 dump-sql out\m00\t_kaiin_chosei.tsv SELECT * FROM t_kaiin_chosei ORDER BY ID_Auto
+ok 11 dump-sql out\m00\t_kaihi.tsv SELECT * FROM t_kaihi ORDER BY ID_Auto
+ok 12 dump-sql out\m00\t_hikiotoshi.tsv SELECT * FROM t_hikiotoshi ORDER BY ID_Auto
+ok 13 dump-sql out\m00\t_bank_code.tsv SELECT * FROM t_bank_code ORDER BY ID_Auto
+ok 16 click navHikiotoshi
+ok 17 click btnHikiotoshi
+ok 18 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 19 set iDateYM 2027/01/01
+ok 20 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 21 expect-sql 0 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/01#
+ok 22 key F5
+ok 23 msgbox Yes 引落データを作成します  [メッセージ: [確認] 令和09年01月度の引落データを作成します。よろしいですか？]
+ok 24 msgbox OK 引落データを作成しました  [メッセージ: [成功] 令和09年01月度の引落データを作成しました。]
+ok 25 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 26 show-value iTotalCount.Value  [値: 14]
+ok 27 show-value iTotalCost.Value  [値: 276466]
+ok 28 expect-value-sql iTotalCost.Value SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/01#  [値: 276466]
+ok 29 dump-table dvGrid out\grid-202701.tsv  [行数: 14]
+ok 30 key F12
+ok 31 wait FormMain2  [タイトル: 会員管理システム]
+ok 32 dump-sql out\m01\t_kaiin.tsv SELECT * FROM t_kaiin ORDER BY ID_Auto
+ok 33 dump-sql out\m01\t_kaiin_kaihi.tsv SELECT * FROM t_kaiin_kaihi ORDER BY ID_Auto
+ok 34 dump-sql out\m01\t_kaiin_chosei.tsv SELECT * FROM t_kaiin_chosei ORDER BY ID_Auto
+ok 35 dump-sql out\m01\t_kaihi.tsv SELECT * FROM t_kaihi ORDER BY ID_Auto
+ok 36 dump-sql out\m01\t_hikiotoshi.tsv SELECT * FROM t_hikiotoshi ORDER BY ID_Auto
+ok 37 click navHikiotoshi
+ok 38 click btnRepHikiotoshiKakunin
+ok 39 wait FormOutHikiotoshiKakunin2  [タイトル: 引落金額確認表]
+ok 42 set rdoTangetsu checked:true
+ok 43 set iTaishoYM 2027/01/01
+ok 44 set iKaiinFrom index:-1
+ok 45 set iKaiinTo index:-1
+ok 46 set iShiharaiFrom index:-1
+ok 47 set iShiharaiTo index:-1
+ok 48 key F9
+ok 49 wait-long FormReportPreview2 120  [タイトル: 印刷プレビュー]
+ok 50 show-value repInfo.MaxPage  [値: 1]
+ok 51 click btnSave
+ok 52 filedialog out\k-202701.pdf  [ダイアログ: 名前を付けて保存]
+ok 53 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 54 close
+ok 55 wait FormOutHikiotoshiKakunin2  [タイトル: 引落金額確認表]
+ok 58 set rdoTangetsu checked:true
+ok 59 set iTaishoYM 2027/01/01
+ok 60 set iKaiinFrom index:-1
+ok 61 set iKaiinTo index:-1
+ok 62 set iShiharaiFrom index:1
+ok 63 show-value iShiharaiFrom.Text  [値: 1：口座①]
+ok 64 set iShiharaiTo index:3
+ok 65 show-value iShiharaiTo.Text  [値: 3：口座③]
+ok 66 key F9
+ok 67 wait-long FormReportPreview2 120  [タイトル: 印刷プレビュー]
+ok 68 show-value repInfo.MaxPage  [値: 1]
+ok 69 click btnSave
+ok 70 filedialog out\k-202701-koza.pdf  [ダイアログ: 名前を付けて保存]
+ok 71 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 72 close
+ok 73 wait FormOutHikiotoshiKakunin2  [タイトル: 引落金額確認表]
+ok 74 key F12
+ok 75 wait FormMain2  [タイトル: 会員管理システム]
+ok 76 click btnCreateBankFile
+ok 77 wait FormCreateBankFile2  [タイトル: FBデータ作成]
+ok 78 set iDateYM 2027/01/01
+ok 79 set iDate 2027/01/25
+ok 80 key F11
+ok 81 filedialog out\fb-202701.txt  [ダイアログ: 保存先を指定してください。]
+ok 82 wait-long FormLogView2 120  [タイトル: 実行結果]
+ok 83 dump-table Table out\fb-202701-log.tsv  [行数: 10]
+ok 84 click btnClose
+ok 85 wait FormCreateBankFile2  [タイトル: FBデータ作成]
+ok 86 key F12
+ok 87 wait FormMain2  [タイトル: 会員管理システム]
+ok 88 click btnXlsFurikomi
+ok 89 wait FormOutExcelFurikomi2  [タイトル: Excel出力：医師信用組合振込データ一覧]
+ok 90 set iDateYM 2027/01/01
+ok 91 wait FormOutExcelFurikomi2  [タイトル: Excel出力：医師信用組合振込データ一覧]
+ok 92 key F11
+ok 93 filedialog out\furikomi-202701.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 94 sleep 2500
+ok 95 expect-file out\furikomi-202701.xlsx exists
+ok 96 wait FormOutExcelFurikomi2  [タイトル: Excel出力：医師信用組合振込データ一覧]
+ok 97 key F12
+ok 98 wait FormMain2  [タイトル: 会員管理システム]
+ok 99 click btnXlsFurikomiIrai
+ok 100 wait FormOutExcelFurikomiIrai2  [タイトル: Excel出力：振込依頼書]
+ok 101 set iDateYM 2027/01/01
+ok 102 wait FormOutExcelFurikomiIrai2  [タイトル: Excel出力：振込依頼書]
+ok 103 key F11
+ok 104 filedialog out\irai-202701.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 105 sleep 1500
+ok 106 wait FormOutExcelFurikomiIrai2  [タイトル: Excel出力：振込依頼書]
+ok 107 expect-file out\irai-202701.xlsx exists
+ok 108 key F12
+ok 109 wait FormMain2  [タイトル: 会員管理システム]
+ok 110 click btnXlsNofusho
+ok 111 wait FormOutExcelNofusho2  [タイトル: Excel出力：会費納付書]
+ok 112 set iDateYM 2027/01/01
+ok 113 wait FormOutExcelNofusho2  [タイトル: Excel出力：会費納付書]
+ok 114 set rdoNichii checked:true
+ok 115 key F11
+ok 116 filedialog out\nof-202701-1.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 117 sleep 1200
+ok 118 wait FormOutExcelNofusho2  [タイトル: Excel出力：会費納付書]
+ok 119 expect-file out\nof-202701-1.xlsx exists
+ok 120 set rdoKeni checked:true
+ok 121 key F11
+ok 122 filedialog out\nof-202701-2.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 123 sleep 1200
+ok 124 wait FormOutExcelNofusho2  [タイトル: Excel出力：会費納付書]
+ok 125 expect-file out\nof-202701-2.xlsx exists
+ok 126 set rdoShii checked:true
+ok 127 key F11
+ok 128 filedialog out\nof-202701-3.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 129 sleep 1200
+ok 130 wait FormOutExcelNofusho2  [タイトル: Excel出力：会費納付書]
+ok 131 expect-file out\nof-202701-3.xlsx exists
+ok 132 key F12
+ok 133 wait FormMain2  [タイトル: 会員管理システム]
+ok 134 click navHikiotoshi
+ok 135 click btnRepHikiMeisai
+ok 136 wait FormOutHikiotoshiKaiinMeisai2  [タイトル: 会員別引落明細表]
+ok 137 set rdoTangetsu checked:true
+ok 138 set iTaishoYM 2027/01/01
+ok 139 key F9
+ok 140 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 141 show-value repInfo.MaxPage  [値: 2]
+ok 142 click btnSave
+ok 143 filedialog out\r011-202701.pdf  [ダイアログ: 名前を付けて保存]
+ok 144 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 145 close
+ok 146 wait FormOutHikiotoshiKaiinMeisai2  [タイトル: 会員別引落明細表]
+ok 147 key F12
+ok 148 wait FormMain2  [タイトル: 会員管理システム]
+ok 149 click btnRepHikiIkaiMeisai
+ok 150 wait FormOutHikiotoshiIkaiMeisai2  [タイトル: 所属医会別引落明細表]
+ok 151 set rdoTangetsu checked:true
+ok 152 set iTaishoYM 2027/01/01
+ok 153 key F9
+ok 154 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 155 show-value repInfo.MaxPage  [値: 3]
+ok 156 click btnSave
+ok 157 filedialog out\r012-202701.pdf  [ダイアログ: 名前を付けて保存]
+ok 158 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 159 close
+ok 160 wait FormOutHikiotoshiIkaiMeisai2  [タイトル: 所属医会別引落明細表]
+ok 161 key F12
+ok 162 wait FormMain2  [タイトル: 会員管理システム]
+ok 163 click btnRepHikiIkaiShukei
+ok 164 wait FormOutHikiotoshiIkaiShukei2  [タイトル: 所属医会別引落集計表]
+ok 165 set rdoTangetsu checked:true
+ok 166 set iTaishoYM 2027/01/01
+ok 167 key F9
+ok 168 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 169 show-value repInfo.MaxPage  [値: 2]
+ok 170 click btnSave
+ok 171 filedialog out\r013-202701.pdf  [ダイアログ: 名前を付けて保存]
+ok 172 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 173 close
+ok 174 wait FormOutHikiotoshiIkaiShukei2  [タイトル: 所属医会別引落集計表]
+ok 175 key F12
+ok 176 wait FormMain2  [タイトル: 会員管理システム]
+ok 177 click btnRepHikiKozaShukei
+ok 178 wait FormOutHikiotoshiKozaShukei2  [タイトル: 引落口座別集計表]
+ok 179 set rdoTangetsu checked:true
+ok 180 set iTaishoYM 2027/01/01
+ok 181 key F9
+ok 182 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 183 show-value repInfo.MaxPage  [値: 3]
+ok 184 click btnSave
+ok 185 filedialog out\r017-202701.pdf  [ダイアログ: 名前を付けて保存]
+ok 186 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 187 close
+ok 188 wait FormOutHikiotoshiKozaShukei2  [タイトル: 引落口座別集計表]
+ok 189 key F12
+ok 190 wait FormMain2  [タイトル: 会員管理システム]
+ok 191 click btnRepSeikyuMinyukin
+ok 192 wait FormOutSeikyuMinyukin2  [タイトル: 未入金者用請求書]
+ok 193 set iTaishoYM 2027/01/01
+ok 194 key F9
+ok 195 sleep 2000
+ok 196 show-top  [FormReportPreview2 印刷プレビュー]
+ok 197 chk msgbox OK  [DIFF 画面が開きませんでした: SMsgBox（いちばん手前の画面: FormReportPreview2）]
+ok 198 chk wait-long FormReportPreview2 300  [SAME タイトル: 印刷プレビュー]
+ok 199 chk show-value repInfo.MaxPage  [SAME 値: 14]
+ok 200 chk click btnSave  [SAME]
+ok 201 chk filedialog out\r015-202701.pdf  [SAME ダイアログ: 名前を付けて保存]
+ok 202 chk wait-long FormReportPreview2 300  [SAME タイトル: 印刷プレビュー]
+ok 203 chk close  [SAME]
+ok 204 wait FormOutSeikyuMinyukin2  [タイトル: 未入金者用請求書]
+ok 205 key F12
+ok 206 wait FormMain2  [タイトル: 会員管理システム]
+ok 210 click navKaiin
+ok 211 click btnKaiin
+ok 212 wait-long FormKaiin2 60  [タイトル: 会員データ]
+ok 213 set chkUnUsed checked:true
+ok 214 key F2
+ok 215 wait-long FormKaiin2_DlgEntry 60  [タイトル: 会員データ：追加]
+ok 216 expect-text iCode 10020
+ok 217 type iName 入会　一年  [→ 「入会　一年」（5 字）]
+ok 218 type iNameFurigana ﾆｭｳｶｲ ｲﾁﾈﾝ  [→ 「ﾆｭｳｶｲ ｲﾁﾈﾝ」（10 字）]
+ok 219 type iNyukaiDate 2027/02/01  [→ 「2027/02/01」（10 字）]
+ok 220 focus iIshikaiIdomae  [フォーカス: iIshikaiIdomae]
+ok 221 vkey Tab  [フォーカス: iGenmen]
+ok 222 vkey Tab  [フォーカス: iIshikai]
+ok 223 expect-focus iIshikai
+ok 224 type iIshikai 12000  [→ 「12000」（5 字）]
+ok 225 vkey Tab  [フォーカス: iIshikaiShiharai]
+ok 226 vkey Tab  [フォーカス: iIshikai]
+ok 227 type iIshikai 21000  [→ 「21000」（5 字）]
+ok 228 vkey Tab  [フォーカス: iIshikaiShiharai]
+ok 229 vkey Tab  [フォーカス: iIshikai]
+ok 230 type iIshikai 31001  [→ 「31001」（5 字）]
+ok 231 vkey Tab  [フォーカス: iIshikaiShiharai]
+ok 232 key F6
+ok 233 click btnKaihiAdd
+ok 234 type iSankaIkai 40600  [→ 「40600」（5 字）]
+ok 235 vkey Tab  [フォーカス: iShiharai]
+ok 236 expect-focus iShiharai
+ok 237 set iShiharai index:0
+ok 238 expect-text iShiharai 口座①
+ok 239 type iBankCD1 138  [→ 「138」（3 字）]
+ok 240 type iShitenCD1 611  [→ 「611」（3 字）]
+ok 241 set iKozaType1 index:1
+ok 242 type iKozaNo1 3000020  [→ 「3000020」（7 字）]
+ok 243 type iKozaName1 ﾆｭｳｶｲ ｲﾁﾈﾝ  [→ 「ﾆｭｳｶｲ ｲﾁﾈﾝ」（10 字）]
+ok 244 expect-text iBankName1 横浜銀行
+ok 245 key F11
+ok 246 wait FormKaiin2  [タイトル: 会員データ]
+ok 247 expect-sql 4 SELECT COUNT(*) FROM t_kaiin_kaihi k INNER JOIN t_kaiin m ON k.ID_Kaiin = m.ID_Kaiin WHERE m.CD_Kaiin = 10020
+ok 248 key F12
+ok 249 wait FormMain2  [タイトル: 会員管理システム]
+ok 250 click navHikiotoshi
+ok 251 click btnHikiotoshi
+ok 252 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 253 set iDateYM 2027/02/01
+ok 254 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 255 expect-sql 0 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/02/01#
+ok 256 key F5
+ok 257 msgbox Yes 引落データを作成します  [メッセージ: [確認] 令和09年02月度の引落データを作成します。よろしいですか？]
+ok 258 msgbox OK 引落データを作成しました  [メッセージ: [成功] 令和09年02月度の引落データを作成しました。]
+ok 259 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 260 show-value iTotalCount.Value  [値: 15]
+ok 261 show-value iTotalCost.Value  [値: 295866]
+ok 262 expect-value-sql iTotalCost.Value SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/02/01#  [値: 295866]
+ok 263 dump-table dvGrid out\grid-202702.tsv  [行数: 15]
+ok 264 key F12
+ok 265 wait FormMain2  [タイトル: 会員管理システム]
+ok 266 dump-sql out\m02\t_kaiin.tsv SELECT * FROM t_kaiin ORDER BY ID_Auto
+ok 267 dump-sql out\m02\t_kaiin_kaihi.tsv SELECT * FROM t_kaiin_kaihi ORDER BY ID_Auto
+ok 268 dump-sql out\m02\t_kaiin_chosei.tsv SELECT * FROM t_kaiin_chosei ORDER BY ID_Auto
+ok 269 dump-sql out\m02\t_kaihi.tsv SELECT * FROM t_kaihi ORDER BY ID_Auto
+ok 270 dump-sql out\m02\t_hikiotoshi.tsv SELECT * FROM t_hikiotoshi ORDER BY ID_Auto
+ok 271 click navHikiotoshi
+ok 272 click btnRepHikiotoshiKakunin
+ok 273 wait FormOutHikiotoshiKakunin2  [タイトル: 引落金額確認表]
+ok 276 set rdoTangetsu checked:true
+ok 277 set iTaishoYM 2027/02/01
+ok 278 set iKaiinFrom index:-1
+ok 279 set iKaiinTo index:-1
+ok 280 set iShiharaiFrom index:-1
+ok 281 set iShiharaiTo index:-1
+ok 282 key F9
+ok 283 wait-long FormReportPreview2 120  [タイトル: 印刷プレビュー]
+ok 284 show-value repInfo.MaxPage  [値: 1]
+ok 285 click btnSave
+ok 286 filedialog out\k-202702.pdf  [ダイアログ: 名前を付けて保存]
+ok 287 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 288 close
+ok 289 wait FormOutHikiotoshiKakunin2  [タイトル: 引落金額確認表]
+ok 292 set rdoTangetsu checked:true
+ok 293 set iTaishoYM 2027/02/01
+ok 294 set iKaiinFrom index:-1
+ok 295 set iKaiinTo index:-1
+ok 296 set iShiharaiFrom index:1
+ok 297 show-value iShiharaiFrom.Text  [値: 1：口座①]
+ok 298 set iShiharaiTo index:3
+ok 299 show-value iShiharaiTo.Text  [値: 3：口座③]
+ok 300 key F9
+ok 301 wait-long FormReportPreview2 120  [タイトル: 印刷プレビュー]
+ok 302 show-value repInfo.MaxPage  [値: 1]
+ok 303 click btnSave
+ok 304 filedialog out\k-202702-koza.pdf  [ダイアログ: 名前を付けて保存]
+ok 305 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 306 close
+ok 307 wait FormOutHikiotoshiKakunin2  [タイトル: 引落金額確認表]
+ok 308 key F12
+ok 309 wait FormMain2  [タイトル: 会員管理システム]
+ok 310 click btnCreateBankFile
+ok 311 wait FormCreateBankFile2  [タイトル: FBデータ作成]
+ok 312 set iDateYM 2027/02/01
+ok 313 set iDate 2027/02/25
+ok 314 key F11
+ok 315 filedialog out\fb-202702.txt  [ダイアログ: 保存先を指定してください。]
+ok 316 wait-long FormLogView2 120  [タイトル: 実行結果]
+ok 317 dump-table Table out\fb-202702-log.tsv  [行数: 10]
+ok 318 click btnClose
+ok 319 wait FormCreateBankFile2  [タイトル: FBデータ作成]
+ok 320 key F12
+ok 321 wait FormMain2  [タイトル: 会員管理システム]
+ok 322 click btnXlsFurikomi
+ok 323 wait FormOutExcelFurikomi2  [タイトル: Excel出力：医師信用組合振込データ一覧]
+ok 324 set iDateYM 2027/02/01
+ok 325 wait FormOutExcelFurikomi2  [タイトル: Excel出力：医師信用組合振込データ一覧]
+ok 326 key F11
+ok 327 filedialog out\furikomi-202702.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 328 sleep 2500
+ok 329 expect-file out\furikomi-202702.xlsx exists
+ok 330 wait FormOutExcelFurikomi2  [タイトル: Excel出力：医師信用組合振込データ一覧]
+ok 331 key F12
+ok 332 wait FormMain2  [タイトル: 会員管理システム]
+ok 333 click btnXlsFurikomiIrai
+ok 334 wait FormOutExcelFurikomiIrai2  [タイトル: Excel出力：振込依頼書]
+ok 335 set iDateYM 2027/02/01
+ok 336 wait FormOutExcelFurikomiIrai2  [タイトル: Excel出力：振込依頼書]
+ok 337 key F11
+ok 338 filedialog out\irai-202702.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 339 sleep 1500
+ok 340 wait FormOutExcelFurikomiIrai2  [タイトル: Excel出力：振込依頼書]
+ok 341 expect-file out\irai-202702.xlsx exists
+ok 342 key F12
+ok 343 wait FormMain2  [タイトル: 会員管理システム]
+ok 344 click btnXlsNofusho
+ok 345 wait FormOutExcelNofusho2  [タイトル: Excel出力：会費納付書]
+ok 346 set iDateYM 2027/02/01
+ok 347 wait FormOutExcelNofusho2  [タイトル: Excel出力：会費納付書]
+ok 348 set rdoNichii checked:true
+ok 349 key F11
+ok 350 filedialog out\nof-202702-1.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 351 sleep 1200
+ok 352 wait FormOutExcelNofusho2  [タイトル: Excel出力：会費納付書]
+ok 353 expect-file out\nof-202702-1.xlsx exists
+ok 354 set rdoKeni checked:true
+ok 355 key F11
+ok 356 filedialog out\nof-202702-2.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 357 sleep 1200
+ok 358 wait FormOutExcelNofusho2  [タイトル: Excel出力：会費納付書]
+ok 359 expect-file out\nof-202702-2.xlsx exists
+ok 360 set rdoShii checked:true
+ok 361 key F11
+ok 362 filedialog out\nof-202702-3.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 363 sleep 1200
+ok 364 wait FormOutExcelNofusho2  [タイトル: Excel出力：会費納付書]
+ok 365 expect-file out\nof-202702-3.xlsx exists
+ok 366 key F12
+ok 367 wait FormMain2  [タイトル: 会員管理システム]
+ok 368 click navHikiotoshi
+ok 369 click btnRepHikiMeisai
+ok 370 wait FormOutHikiotoshiKaiinMeisai2  [タイトル: 会員別引落明細表]
+ok 371 set rdoTangetsu checked:true
+ok 372 set iTaishoYM 2027/02/01
+ok 373 key F9
+ok 374 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 375 show-value repInfo.MaxPage  [値: 2]
+ok 376 click btnSave
+ok 377 filedialog out\r011-202702.pdf  [ダイアログ: 名前を付けて保存]
+ok 378 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 379 close
+ok 380 wait FormOutHikiotoshiKaiinMeisai2  [タイトル: 会員別引落明細表]
+ok 381 key F12
+ok 382 wait FormMain2  [タイトル: 会員管理システム]
+ok 383 click btnRepHikiIkaiMeisai
+ok 384 wait FormOutHikiotoshiIkaiMeisai2  [タイトル: 所属医会別引落明細表]
+ok 385 set rdoTangetsu checked:true
+ok 386 set iTaishoYM 2027/02/01
+ok 387 key F9
+ok 388 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 389 show-value repInfo.MaxPage  [値: 3]
+ok 390 click btnSave
+ok 391 filedialog out\r012-202702.pdf  [ダイアログ: 名前を付けて保存]
+ok 392 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 393 close
+ok 394 wait FormOutHikiotoshiIkaiMeisai2  [タイトル: 所属医会別引落明細表]
+ok 395 key F12
+ok 396 wait FormMain2  [タイトル: 会員管理システム]
+ok 397 click btnRepHikiIkaiShukei
+ok 398 wait FormOutHikiotoshiIkaiShukei2  [タイトル: 所属医会別引落集計表]
+ok 399 set rdoTangetsu checked:true
+ok 400 set iTaishoYM 2027/02/01
+ok 401 key F9
+ok 402 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 403 show-value repInfo.MaxPage  [値: 2]
+ok 404 click btnSave
+ok 405 filedialog out\r013-202702.pdf  [ダイアログ: 名前を付けて保存]
+ok 406 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 407 close
+ok 408 wait FormOutHikiotoshiIkaiShukei2  [タイトル: 所属医会別引落集計表]
+ok 409 key F12
+ok 410 wait FormMain2  [タイトル: 会員管理システム]
+ok 411 click btnRepHikiKozaShukei
+ok 412 wait FormOutHikiotoshiKozaShukei2  [タイトル: 引落口座別集計表]
+ok 413 set rdoTangetsu checked:true
+ok 414 set iTaishoYM 2027/02/01
+ok 415 key F9
+ok 416 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 417 show-value repInfo.MaxPage  [値: 3]
+ok 418 click btnSave
+ok 419 filedialog out\r017-202702.pdf  [ダイアログ: 名前を付けて保存]
+ok 420 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 421 close
+ok 422 wait FormOutHikiotoshiKozaShukei2  [タイトル: 引落口座別集計表]
+ok 423 key F12
+ok 424 wait FormMain2  [タイトル: 会員管理システム]
+ok 425 click btnRepSeikyuMinyukin
+ok 426 wait FormOutSeikyuMinyukin2  [タイトル: 未入金者用請求書]
+ok 427 set iTaishoYM 2027/02/01
+ok 428 key F9
+ok 429 sleep 2000
+ok 430 show-top  [FormReportPreview2 印刷プレビュー]
+ok 431 chk msgbox OK  [DIFF 画面が開きませんでした: SMsgBox（いちばん手前の画面: FormReportPreview2）]
+ok 432 chk wait-long FormReportPreview2 300  [SAME タイトル: 印刷プレビュー]
+ok 433 chk show-value repInfo.MaxPage  [SAME 値: 15]
+ok 434 chk click btnSave  [SAME]
+ok 435 chk filedialog out\r015-202702.pdf  [SAME ダイアログ: 名前を付けて保存]
+ok 436 chk wait-long FormReportPreview2 300  [SAME タイトル: 印刷プレビュー]
+ok 437 chk close  [SAME]
+ok 438 wait FormOutSeikyuMinyukin2  [タイトル: 未入金者用請求書]
+ok 439 key F12
+ok 440 wait FormMain2  [タイトル: 会員管理システム]
+ok 444 click navKaiin
+ok 445 click btnKaiin
+ok 446 wait-long FormKaiin2 60  [タイトル: 会員データ]
+ok 447 set chkUnUsed checked:true
+ok 448 select-row grid 2
+ok 449 key F3
+ok 450 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 451 expect-text iCode 10003
+ok 452 key F6
+ok 453 type iBankCD1 2304  [→ 「2304」（4 字）]
+ok 454 type iShitenCD1 1  [→ 「1」（1 字）]
+ok 455 set iKozaType1 index:2
+ok 456 type iKozaNo1 7654321  [→ 「7654321」（7 字）]
+ok 457 type iKozaName1 ﾌｼﾞｻﾜ ｲﾁﾛｳ  [→ 「ﾌｼﾞｻﾜ ｲﾁﾛｳ」（10 字）]
+ok 458 expect-text iBankName1 神奈川県医師信用組合
+ok 459 key F11
+ok 460 wait FormKaiin2  [タイトル: 会員データ]
+ok 461 expect-sql 7654321 SELECT Kaiin_BankKozaNo1 FROM t_kaiin WHERE CD_Kaiin = 10003
+ok 462 key F12
+ok 463 wait FormMain2  [タイトル: 会員管理システム]
+ok 464 click navHikiotoshi
+ok 465 click btnHikiotoshi
+ok 466 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 467 set iDateYM 2027/03/01
+ok 468 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 469 expect-sql 0 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/03/01#
+ok 470 key F5
+ok 471 msgbox Yes 引落データを作成します  [メッセージ: [確認] 令和09年03月度の引落データを作成します。よろしいですか？]
+ok 472 msgbox OK 引落データを作成しました  [メッセージ: [成功] 令和09年03月度の引落データを作成しました。]
+ok 473 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 474 show-value iTotalCount.Value  [値: 15]
+ok 475 show-value iTotalCost.Value  [値: 296616]
+ok 476 expect-value-sql iTotalCost.Value SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/03/01#  [値: 296616]
+ok 477 dump-table dvGrid out\grid-202703.tsv  [行数: 15]
+ok 478 key F12
+ok 479 wait FormMain2  [タイトル: 会員管理システム]
+ok 480 dump-sql out\m03\t_kaiin.tsv SELECT * FROM t_kaiin ORDER BY ID_Auto
+ok 481 dump-sql out\m03\t_kaiin_kaihi.tsv SELECT * FROM t_kaiin_kaihi ORDER BY ID_Auto
+ok 482 dump-sql out\m03\t_kaiin_chosei.tsv SELECT * FROM t_kaiin_chosei ORDER BY ID_Auto
+ok 483 dump-sql out\m03\t_kaihi.tsv SELECT * FROM t_kaihi ORDER BY ID_Auto
+ok 484 dump-sql out\m03\t_hikiotoshi.tsv SELECT * FROM t_hikiotoshi ORDER BY ID_Auto
+ok 485 click navHikiotoshi
+ok 486 click btnRepHikiotoshiKakunin
+ok 487 wait FormOutHikiotoshiKakunin2  [タイトル: 引落金額確認表]
+ok 490 set rdoTangetsu checked:true
+ok 491 set iTaishoYM 2027/03/01
+ok 492 set iKaiinFrom index:-1
+ok 493 set iKaiinTo index:-1
+ok 494 set iShiharaiFrom index:-1
+ok 495 set iShiharaiTo index:-1
+ok 496 key F9
+ok 497 wait-long FormReportPreview2 120  [タイトル: 印刷プレビュー]
+ok 498 show-value repInfo.MaxPage  [値: 1]
+ok 499 click btnSave
+ok 500 filedialog out\k-202703.pdf  [ダイアログ: 名前を付けて保存]
+ok 501 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 502 close
+ok 503 wait FormOutHikiotoshiKakunin2  [タイトル: 引落金額確認表]
+ok 506 set rdoTangetsu checked:true
+ok 507 set iTaishoYM 2027/03/01
+ok 508 set iKaiinFrom index:-1
+ok 509 set iKaiinTo index:-1
+ok 510 set iShiharaiFrom index:1
+ok 511 show-value iShiharaiFrom.Text  [値: 1：口座①]
+ok 512 set iShiharaiTo index:3
+ok 513 show-value iShiharaiTo.Text  [値: 3：口座③]
+ok 514 key F9
+ok 515 wait-long FormReportPreview2 120  [タイトル: 印刷プレビュー]
+ok 516 show-value repInfo.MaxPage  [値: 1]
+ok 517 click btnSave
+ok 518 filedialog out\k-202703-koza.pdf  [ダイアログ: 名前を付けて保存]
+ok 519 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 520 close
+ok 521 wait FormOutHikiotoshiKakunin2  [タイトル: 引落金額確認表]
+ok 522 key F12
+ok 523 wait FormMain2  [タイトル: 会員管理システム]
+ok 524 click btnCreateBankFile
+ok 525 wait FormCreateBankFile2  [タイトル: FBデータ作成]
+ok 526 set iDateYM 2027/03/01
+ok 527 set iDate 2027/03/25
+ok 528 key F11
+ok 529 filedialog out\fb-202703.txt  [ダイアログ: 保存先を指定してください。]
+ok 530 wait-long FormLogView2 120  [タイトル: 実行結果]
+ok 531 dump-table Table out\fb-202703-log.tsv  [行数: 10]
+ok 532 click btnClose
+ok 533 wait FormCreateBankFile2  [タイトル: FBデータ作成]
+ok 534 key F12
+ok 535 wait FormMain2  [タイトル: 会員管理システム]
+ok 536 click btnXlsFurikomi
+ok 537 wait FormOutExcelFurikomi2  [タイトル: Excel出力：医師信用組合振込データ一覧]
+ok 538 set iDateYM 2027/03/01
+ok 539 wait FormOutExcelFurikomi2  [タイトル: Excel出力：医師信用組合振込データ一覧]
+ok 540 key F11
+ok 541 filedialog out\furikomi-202703.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 542 sleep 2500
+ok 543 expect-file out\furikomi-202703.xlsx exists
+ok 544 wait FormOutExcelFurikomi2  [タイトル: Excel出力：医師信用組合振込データ一覧]
+ok 545 key F12
+ok 546 wait FormMain2  [タイトル: 会員管理システム]
+ok 547 click btnXlsFurikomiIrai
+ok 548 wait FormOutExcelFurikomiIrai2  [タイトル: Excel出力：振込依頼書]
+ok 549 set iDateYM 2027/03/01
+ok 550 wait FormOutExcelFurikomiIrai2  [タイトル: Excel出力：振込依頼書]
+ok 551 key F11
+ok 552 filedialog out\irai-202703.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 553 sleep 1500
+ok 554 wait FormOutExcelFurikomiIrai2  [タイトル: Excel出力：振込依頼書]
+ok 555 expect-file out\irai-202703.xlsx exists
+ok 556 key F12
+ok 557 wait FormMain2  [タイトル: 会員管理システム]
+ok 558 click btnXlsNofusho
+ok 559 wait FormOutExcelNofusho2  [タイトル: Excel出力：会費納付書]
+ok 560 set iDateYM 2027/03/01
+ok 561 wait FormOutExcelNofusho2  [タイトル: Excel出力：会費納付書]
+ok 562 set rdoNichii checked:true
+ok 563 key F11
+ok 564 filedialog out\nof-202703-1.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 565 sleep 1200
+ok 566 wait FormOutExcelNofusho2  [タイトル: Excel出力：会費納付書]
+ok 567 expect-file out\nof-202703-1.xlsx exists
+ok 568 set rdoKeni checked:true
+ok 569 key F11
+ok 570 filedialog out\nof-202703-2.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 571 sleep 1200
+ok 572 wait FormOutExcelNofusho2  [タイトル: Excel出力：会費納付書]
+ok 573 expect-file out\nof-202703-2.xlsx exists
+ok 574 set rdoShii checked:true
+ok 575 key F11
+ok 576 filedialog out\nof-202703-3.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 577 sleep 1200
+ok 578 wait FormOutExcelNofusho2  [タイトル: Excel出力：会費納付書]
+ok 579 expect-file out\nof-202703-3.xlsx exists
+ok 580 key F12
+ok 581 wait FormMain2  [タイトル: 会員管理システム]
+ok 582 click navHikiotoshi
+ok 583 click btnRepHikiMeisai
+ok 584 wait FormOutHikiotoshiKaiinMeisai2  [タイトル: 会員別引落明細表]
+ok 585 set rdoTangetsu checked:true
+ok 586 set iTaishoYM 2027/03/01
+ok 587 key F9
+ok 588 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 589 show-value repInfo.MaxPage  [値: 2]
+ok 590 click btnSave
+ok 591 filedialog out\r011-202703.pdf  [ダイアログ: 名前を付けて保存]
+ok 592 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 593 close
+ok 594 wait FormOutHikiotoshiKaiinMeisai2  [タイトル: 会員別引落明細表]
+ok 595 key F12
+ok 596 wait FormMain2  [タイトル: 会員管理システム]
+ok 597 click btnRepHikiIkaiMeisai
+ok 598 wait FormOutHikiotoshiIkaiMeisai2  [タイトル: 所属医会別引落明細表]
+ok 599 set rdoTangetsu checked:true
+ok 600 set iTaishoYM 2027/03/01
+ok 601 key F9
+ok 602 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 603 show-value repInfo.MaxPage  [値: 3]
+ok 604 click btnSave
+ok 605 filedialog out\r012-202703.pdf  [ダイアログ: 名前を付けて保存]
+ok 606 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 607 close
+ok 608 wait FormOutHikiotoshiIkaiMeisai2  [タイトル: 所属医会別引落明細表]
+ok 609 key F12
+ok 610 wait FormMain2  [タイトル: 会員管理システム]
+ok 611 click btnRepHikiIkaiShukei
+ok 612 wait FormOutHikiotoshiIkaiShukei2  [タイトル: 所属医会別引落集計表]
+ok 613 set rdoTangetsu checked:true
+ok 614 set iTaishoYM 2027/03/01
+ok 615 key F9
+ok 616 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 617 show-value repInfo.MaxPage  [値: 2]
+ok 618 click btnSave
+ok 619 filedialog out\r013-202703.pdf  [ダイアログ: 名前を付けて保存]
+ok 620 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 621 close
+ok 622 wait FormOutHikiotoshiIkaiShukei2  [タイトル: 所属医会別引落集計表]
+ok 623 key F12
+ok 624 wait FormMain2  [タイトル: 会員管理システム]
+ok 625 click btnRepHikiKozaShukei
+ok 626 wait FormOutHikiotoshiKozaShukei2  [タイトル: 引落口座別集計表]
+ok 627 set rdoTangetsu checked:true
+ok 628 set iTaishoYM 2027/03/01
+ok 629 key F9
+ok 630 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 631 show-value repInfo.MaxPage  [値: 3]
+ok 632 click btnSave
+ok 633 filedialog out\r017-202703.pdf  [ダイアログ: 名前を付けて保存]
+ok 634 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 635 close
+ok 636 wait FormOutHikiotoshiKozaShukei2  [タイトル: 引落口座別集計表]
+ok 637 key F12
+ok 638 wait FormMain2  [タイトル: 会員管理システム]
+ok 639 click btnRepSeikyuMinyukin
+ok 640 wait FormOutSeikyuMinyukin2  [タイトル: 未入金者用請求書]
+ok 641 set iTaishoYM 2027/03/01
+ok 642 key F9
+ok 643 sleep 2000
+ok 644 show-top  [FormReportPreview2 印刷プレビュー]
+ok 645 chk msgbox OK  [DIFF 画面が開きませんでした: SMsgBox（いちばん手前の画面: FormReportPreview2）]
+ok 646 chk wait-long FormReportPreview2 300  [SAME タイトル: 印刷プレビュー]
+ok 647 chk show-value repInfo.MaxPage  [SAME 値: 15]
+ok 648 chk click btnSave  [SAME]
+ok 649 chk filedialog out\r015-202703.pdf  [SAME ダイアログ: 名前を付けて保存]
+ok 650 chk wait-long FormReportPreview2 300  [SAME タイトル: 印刷プレビュー]
+ok 651 chk close  [SAME]
+ok 652 wait FormOutSeikyuMinyukin2  [タイトル: 未入金者用請求書]
+ok 653 key F12
+ok 654 wait FormMain2  [タイトル: 会員管理システム]
+ok 657 click navKaiin
+ok 658 click btnRepKaihiYoteiYear
+ok 659 wait FormOutKaihiYoteiYear2  [タイトル: 年間会費徴収予定通知書]
+ok 660 set iTaishoYM 2027/04/01
+ok 661 key F9
+ok 662 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 663 show-value repInfo.MaxPage  [値: 15]
+ok 664 click btnSave
+ok 665 filedialog out\r010-2027.pdf  [ダイアログ: 名前を付けて保存]
+ok 666 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 667 close
+ok 668 wait FormOutKaihiYoteiYear2  [タイトル: 年間会費徴収予定通知書]
+ok 669 key F12
+ok 670 wait FormMain2  [タイトル: 会員管理システム]
+ok 671 click btnXlsNenkanChoshu
+ok 672 wait FormOutExcelNenkanChoshu2  [タイトル: Excel出力：年間会費徴収書類]
+ok 673 set iYear 2026/04/01
+ok 674 set iKaiinFrom index:0
+ok 675 set rdoYotei checked:true
+ok 676 key F11
+ok 677 filedialog out\nen-Yotei-2027.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 678 sleep 3000
+ok 679 wait-long FormOutExcelNenkanChoshu2 600  [タイトル: Excel出力：年間会費徴収書類]
+ok 680 expect-file out\nen-Yotei-2027.xlsx exists
+ok 681 set iYear 2026/04/01
+ok 682 set iKaiinFrom index:0
+ok 683 set rdoJisseki checked:true
+ok 684 key F11
+ok 685 filedialog out\nen-Jisseki-2027.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 686 sleep 3000
+ok 687 wait-long FormOutExcelNenkanChoshu2 600  [タイトル: Excel出力：年間会費徴収書類]
+ok 688 expect-file out\nen-Jisseki-2027.xlsx exists
+ok 689 key F12
+ok 690 wait FormMain2  [タイトル: 会員管理システム]
+ok 691 dump-sql out\final\t_kaiin.tsv SELECT * FROM t_kaiin ORDER BY ID_Auto
+ok 692 dump-sql out\final\t_kaiin_kaihi.tsv SELECT * FROM t_kaiin_kaihi ORDER BY ID_Auto
+ok 693 dump-sql out\final\t_kaiin_chosei.tsv SELECT * FROM t_kaiin_chosei ORDER BY ID_Auto
+ok 694 dump-sql out\final\t_kaihi.tsv SELECT * FROM t_kaihi ORDER BY ID_Auto
+ok 695 dump-sql out\final\t_hikiotoshi.tsv SELECT * FROM t_hikiotoshi ORDER BY ID_Auto
+ALL PASSED

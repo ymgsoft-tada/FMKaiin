@@ -1,0 +1,24 @@
+# R038-names 【NG になる: QA-161・QA-162】会員データの CSV の結果のログを CSV に出す。カンマ・引用符のある氏名、Shift_JIS に無い字の氏名、カンマのあるファイル名が入る。どの行も 3 列で、字が「?」に変わらないのが正しい（照合は R038-names.check.py）
+# 足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
+#db qa-boundary
+#timeout 600
+sql UPDATE t_kaiin SET Kaiin_DateBirth = NULL WHERE CD_Kaiin IN (102, 103)
+login 1 mihon
+wait-long FormMain2 60
+click navKaiin
+click btnKaiin
+wait-long FormKaiin2 60
+set chkUnUsed checked:true
+expect-value dvKaiin.Count 52
+key F10
+filedialog out\a,b.csv
+wait FormLogView2
+show-table dv
+capture R038-names-screen
+click btnLog
+filedialog out\log.csv
+msgbox OK
+wait FormLogView2
+click btnClose
+wait FormKaiin2
+expect-file out\log.csv exists

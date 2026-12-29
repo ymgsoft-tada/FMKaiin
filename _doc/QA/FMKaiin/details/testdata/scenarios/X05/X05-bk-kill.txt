@@ -1,0 +1,9 @@
+# データ保存の途中で止める: 負荷用の DB を保存している途中で、保存先のファイルができたら止める
+#db qa-load
+#timeout 300
+login 1 mihon
+wait-long FormMain2 300
+kill-on-exists out\k.dbz
+click btnDataSave
+filedialog out\k.dbz
+sleep 60000

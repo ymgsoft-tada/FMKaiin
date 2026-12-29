@@ -1,0 +1,85 @@
+# F002-bkerr データ保存: 上書きの確認、書けない保存先、拡張子、作業用フォルダーの残り
+# 期待値の根拠: FormMain2.BackupData、AppDb.ShowSaveFilePath・BackupToZip。書けないときは BackupFailed の知らせ
+# 失敗のときはアプリがエラーログに書くので、最後にドライバーがエラーログで NG にする（期待どおり）
+#db qa-demo
+#timeout 1200
+login 1 mihon
+wait-long FormMain2 60
+click btnDataSave
+filedialog out\b1.dbz
+msgbox OK データを指定パスに保存しました。
+wait FormMain2
+file-info out\b1.dbz
+# 上書きの確認に「いいえ」
+click btnDataSave
+filedialog-over out\b1.dbz No
+wait FormMain2
+file-info out\b1.dbz
+# 上書きの確認に「はい」
+click btnDataSave
+filedialog-over out\b1.dbz Yes
+msgbox OK データを指定パスに保存しました。
+wait FormMain2
+file-info out\b1.dbz
+# 拡張子なし・別の拡張子（.zip のときの正しい動きは F002-zip.txt で確かめる。QA-047）
+click btnDataSave
+filedialog out\noext
+msgbox OK データを指定パスに保存しました。
+wait FormMain2
+file-info out\noext
+file-info out\noext.dbz
+click btnDataSave
+filedialog out\other.zip
+msgbox OK データを指定パスに保存しました。
+wait FormMain2
+file-info out\other.zip
+file-info out\other.zip.dbz
+# 作業用フォルダー temp_bk にほかのファイルが残っていたとき
+put temp_bk\stale.txt G15
+click btnDataSave
+filedialog out\stale.dbz
+msgbox OK データを指定パスに保存しました。
+wait FormMain2
+file-info temp_bk\stale.txt
+# ほかのプロセスが開いたままのファイル（同じ名前）へ
+copy out\b1.dbz out\lk.dbz
+file-info out\lk.dbz
+lock out\lk.dbz
+click btnDataSave
+filedialog-over out\lk.dbz Yes
+msgbox OK 何らかの理由によりデータのバックアップに失敗しました。
+wait FormMain2
+unlock
+file-info out\lk.dbz
+# 読むだけで開かれているファイルへ
+lock-read out\lk.dbz
+click btnDataSave
+filedialog-over out\lk.dbz Yes
+msgbox OK 何らかの理由によりデータのバックアップに失敗しました。
+wait FormMain2
+unlock
+file-info out\lk.dbz
+# 読み取り専用のファイルへ
+copy out\b1.dbz out\ro.dbz
+attr out\ro.dbz ro
+click btnDataSave
+filedialog-try out\ro.dbz
+wait FormMain2
+attr out\ro.dbz rw
+file-info out\ro.dbz
+# 書き込みを禁じたフォルダーへ
+put out\dn\keep.txt G15
+deny out\dn
+click btnDataSave
+filedialog-try out\dn\x.dbz
+show-top
+# 読み取り専用のファイルと、書き込みを禁じたフォルダーは、OS の保存の画面が先に止める（filedialog-try が OS の知らせを閉じて取り消す）。アプリの知らせまでは届かない
+wait FormMain2
+allow out\dn
+file-info out\dn\x.dbz
+# 失敗の後も、保存できる
+click btnDataSave
+filedialog out\after.dbz
+msgbox OK データを指定パスに保存しました。
+wait FormMain2
+file-info out\after.dbz

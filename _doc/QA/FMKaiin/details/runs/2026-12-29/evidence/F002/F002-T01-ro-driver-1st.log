@@ -1,0 +1,37 @@
+ok 5 login 1 ＊＊＊
+ok 6 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 7 click btnDataSave
+ok 8 filedialog out\g.dbz  [ダイアログ: 保存先を指定してください。]
+ok 9 msgbox OK データを指定パスに保存しました。  [メッセージ: [成功] データを指定パスに保存しました。]
+ok 10 wait FormMain2  [タイトル: 会員管理システム]
+ok 11 click btnKaiin
+ok 12 wait FormKaiin2  [タイトル: 会員データ]
+ok 13 select-row grid 0
+ok 14 key F3
+ok 15 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 16 set iMemo G15保存の後の変更
+ok 17 key F11
+ok 18 wait FormKaiin2  [タイトル: 会員データ]
+ok 19 key F12
+ok 20 wait FormMain2  [タイトル: 会員管理システム]
+ok 21 file-info Data.db  [5369856 バイト、SHA-256 5ad84e5590eb]
+ok 22 attr Data.db ro
+ok 23 click btnDataRestore
+ok 24 filedialog out\g.dbz  [ダイアログ: 復元するファイルを指定してください。]
+NG 25 msgbox OK 何らかの理由により : ScenarioException: メッセージが違います。期待: 「何らかの理由により」を含む / 実際: [成功] データの復元に成功しました。アプリケーションを再起動します。
+NG 0 (err.log) : 実行中に、エラー ログへの書き込みがありました。
+▼ [Error Log System] is starting... time = 2026/12/29 13:15:34
+▼---------- [2026/12/29 13:16:21][ : 0] Copy
+■■■ Exception
+   Source     = mscorlib
+   Type       = System.UnauthorizedAccessException
+   Message    = パス 'Data.db' へのアクセスが拒否されました。
+   StackTrace = 
+   場所 System.IO.__Error.WinIOError(Int32 errorCode, String maybeFullPath)
+   場所 System.IO.File.InternalCopy(String sourceFileName, String destFileName, Boolean overwrite, Boolean checkHost)
+   場所 System.IO.File.Copy(String sourceFileName, String destFileName, Boolean overwrite)
+   場所 ComponentFile.FileIO.Copy(String src, String dst)
+■■■ Exception
+
+
+FAILED 2

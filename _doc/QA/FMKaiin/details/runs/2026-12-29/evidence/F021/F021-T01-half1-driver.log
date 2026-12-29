@@ -1,0 +1,74 @@
+ok 4 login 1 mihon
+ok 5 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 6 click navHikiotoshi
+ok 7 click btnHikiotoshi
+ok 8 wait-long FormHikiotoshi2 60  [タイトル: 引落データ作成]
+ok 9 set iDateYM 2025/04/01
+ok 10 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 11 select-row grid 0
+ok 12 key F8
+ok 13 wait FormHikiotoshi2_DlgEntry  [タイトル: 引落データ作成：引落データ編集]
+ok 14 key F2
+ok 15 type iKaihi 10611  [→ 「10611」（5 字）]
+ok 16 press Tab
+ok 17 type iCost 777  [→ 「777」（3 字）]
+ok 18 press Tab
+ok 19 key F11
+ok 20 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 21 expect-sql 1 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_Cost = 777
+ok 22 key F8
+ok 23 wait FormHikiotoshi2_DlgEntry  [タイトル: 引落データ作成：引落データ編集]
+    ID_Auto	ID_Hikiotoshi	ID_Kaiin	ID_Kaihi	Hiki_DateYM	Hiki_Cost	Hiki_Memo	Hiki_Shiharai	LastUpdate	LastUpdateUser
+    1	1	1	1	2025/04/01	10500		1	2025/04/10 10:00:00	2
+    2	2	1	18	2025/04/01	8650		1	2025/04/10 10:00:00	2
+    3	3	1	41	2025/04/01	4500		1	2025/04/10 10:00:00	2
+    4	4	1	1025	2025/04/01	2000		1	2025/04/10 10:00:00	2
+    5	5	1	1022	2025/04/01	1000		1	2025/04/10 10:00:00	2
+    6	6	1	1023	2025/04/01	500		2	2025/04/10 10:00:00	2
+    7	7	1	1043	2025/04/01	2000		1	2025/04/10 10:00:00	2
+    1757	1757	1	548	2025/04/01	777		1	2026/12/29 09:23:20	2
+    （8 行）
+ok 24 show-table dvHiki
+ok 25 select-row grid 0
+ok 26 call sgrid.SelectInput
+ok 27 type iCost 11111  [→ 「11111」（5 字）]
+ok 28 press Tab
+ok 29 select-row grid 7
+ok 30 call sgrid.SelectInput
+ok 31 show-value iCost.Value  [値: 777]
+ok 32 type iCost 22222  [→ 「22222」（5 字）]
+ok 33 press Tab
+ok 34 show-value iTotalCost.Value  [値: 51983]
+ok 35 capture lockon
+ok 36 sleep 3000
+ok 37 key F11
+ok 38 sleep 15000
+ok 39 show-top  [FormHikiotoshi2 引落データ作成]
+ok 40 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 41 show-sql SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_Cost = 11111  [値: 1]
+ok 42 show-sql SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_Cost = 22222  [値: 0]
+ok 43 show-value iTotalCost.Value  [値: 321836]
+ok 44 capture F021-partial2
+ok 45 capture lockoff
+ok 46 sleep 2000
+NG 0 (err.log) : 実行中に、エラー ログへの書き込みがありました。
+▼ [Error Log System] is starting... time = 2026/12/29 9:22:59
+▼---------- [2026/12/29 9:23:56][ : 0] Update
+の書き出しに失敗。
+
+▼---------- [2026/12/29 9:23:56][ : 0] Update
+■■■ Exception
+   Source     = Microsoft JET Database Engine
+   Type       = System.Data.OleDb.OleDbException
+   Message    = Could not update; currently locked.
+   StackTrace = 
+   場所 System.Data.Common.DbDataAdapter.UpdatedRowStatusErrors(RowUpdatedEventArgs rowUpdatedEvent, BatchCommandInfo[] batchCommands, Int32 commandCount)
+   場所 System.Data.Common.DbDataAdapter.UpdatedRowStatus(RowUpdatedEventArgs rowUpdatedEvent, BatchCommandInfo[] batchCommands, Int32 commandCount)
+   場所 System.Data.Common.DbDataAdapter.Update(DataRow[] dataRows, DataTableMapping tableMapping)
+   場所 System.Data.Common.DbDataAdapter.UpdateFromDataTable(DataTable dataTable, DataTableMapping tableMapping)
+   場所 System.Data.Common.DbDataAdapter.Update(DataTable dataTable)
+   場所 ComponentDB.DBAdapter.Update(DataTable dtbl)
+■■■ Exception
+
+
+FAILED 1

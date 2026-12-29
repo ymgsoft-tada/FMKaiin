@@ -1,0 +1,6 @@
+# F001-load 負荷用のデータで、ログインからメイン画面が出るまでの時間（結果の timing.log）
+#db qa-load
+#timeout 900
+login 1 mihon
+wait-long FormMain2 300
+res

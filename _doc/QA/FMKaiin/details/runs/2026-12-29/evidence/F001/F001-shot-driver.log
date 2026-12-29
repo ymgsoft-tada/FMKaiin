@@ -1,0 +1,10 @@
+ok 3 wait FormLogin2  [タイトル: 藤沢市医師会 会員管理システム ＜ログイン＞]
+ok 4 capture F001-login
+ok 5 show-value Size  [値: {Width=466, Height=309}]
+ok 6 show-value FormBorderStyle  [値: FixedSingle]
+ok 7 show-value ControlBox  [値: true]
+ok 8 show-value MaximizeBox  [値: false]
+ok 9 show-value KeyPreview  [値: true]
+ok 10 show-value CancelButton  [値: ]
+ok 11 show-value AcceptButton  [値: ]
+ALL PASSED

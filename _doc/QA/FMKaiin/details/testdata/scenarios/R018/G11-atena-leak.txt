@@ -1,0 +1,19 @@
+# R018 宛名ラベルのプレビューをくり返し開いて閉じ、メモリとハンドルが増え続けないかを res で見る（demo）
+#db qa-demo
+#timeout 900
+login 1 mihon
+wait-long FormMain2 300
+click navHikiotoshi
+click btnRepAtenaLabel
+wait-long FormOutAtenaLabel2 300
+key F9
+wait-long FormReportPreview2 900
+close
+wait FormOutAtenaLabel2
+res
+repeat 30 key F9 | wait-long FormReportPreview2 900 | close | wait FormOutAtenaLabel2
+res
+repeat 30 key F9 | wait-long FormReportPreview2 900 | close | wait FormOutAtenaLabel2
+res
+repeat 30 key F9 | wait-long FormReportPreview2 900 | close | wait FormOutAtenaLabel2
+res

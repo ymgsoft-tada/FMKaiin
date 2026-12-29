@@ -1,0 +1,106 @@
+# F004-3-boundary 境界用でのコピー追加と、翌月の引落データ（実行の後に DB を比べる）
+#db qa-boundary
+#timeout 900
+sql DELETE FROM t_kaiin_kaihi WHERE ID_Kaiin IN (SELECT ID_Kaiin FROM t_kaiin WHERE CD_Kaiin = 999999)
+sql DELETE FROM t_kaiin_ido WHERE ID_Kaiin IN (SELECT ID_Kaiin FROM t_kaiin WHERE CD_Kaiin = 999999)
+sql DELETE FROM t_kaiin WHERE CD_Kaiin = 999999
+login 1 mihon
+wait-long FormMain2 60
+click btnKaiin
+wait-long FormKaiin2 60
+set chkUnUsed checked:true
+select-row grid 48
+key F5
+wait FormKaiin2_DlgEntry
+show-text lblModeInfo
+show-text iCode
+key F6
+capture F004-3-boundary-48
+select-row grid_Kaihi 1
+show-text iSankaIkai
+show-text iShiharai
+type iName 写し1
+type iNameFurigana ｳﾂｼ1
+key F11
+wait FormKaiin2
+select-row grid 15
+key F5
+wait FormKaiin2_DlgEntry
+show-text lblModeInfo
+show-text iCode
+key F6
+capture F004-3-boundary-15
+select-row grid_Kaihi 1
+show-text iSankaIkai
+show-text iShiharai
+type iName 写し2
+type iNameFurigana ｳﾂｼ2
+key F11
+wait FormKaiin2
+select-row grid 47
+key F5
+wait FormKaiin2_DlgEntry
+show-text lblModeInfo
+show-text iCode
+key F6
+capture F004-3-boundary-47
+select-row grid_Kaihi 1
+show-text iSankaIkai
+show-text iShiharai
+type iName 写し3
+type iNameFurigana ｳﾂｼ3
+key F11
+wait FormKaiin2
+select-row grid 45
+key F5
+wait FormKaiin2_DlgEntry
+show-text lblModeInfo
+show-text iCode
+key F6
+capture F004-3-boundary-45
+select-row grid_Kaihi 1
+show-text iSankaIkai
+show-text iShiharai
+type iName 写し4
+type iNameFurigana ｳﾂｼ4
+key F11
+wait FormKaiin2
+select-row grid 41
+key F5
+wait FormKaiin2_DlgEntry
+show-text lblModeInfo
+show-text iCode
+key F6
+capture F004-3-boundary-41
+select-row grid_Kaihi 1
+show-text iSankaIkai
+show-text iShiharai
+type iName 写し5
+type iNameFurigana ｳﾂｼ5
+key F11
+wait FormKaiin2
+select-row grid 0
+key F5
+wait FormKaiin2_DlgEntry
+show-text lblModeInfo
+show-text iCode
+key F6
+capture F004-3-boundary-0
+select-row grid_Kaihi 1
+show-text iSankaIkai
+show-text iShiharai
+type iName 写し6
+type iNameFurigana ｳﾂｼ6
+key F11
+wait FormKaiin2
+key F12
+wait FormMain2
+click navHikiotoshi
+click btnHikiotoshi
+wait FormHikiotoshi2
+type iDateYM 2027/01
+press Tab
+key F5
+msgbox Yes
+msgbox OK
+wait FormHikiotoshi2

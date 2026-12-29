@@ -1,0 +1,29 @@
+# QA-147: 処理日が前の月分の送金指定日と同じ日のときの、送金通知
+#   期待値: Excel で開くと、送金通知の月と金額が、出した月分（2026/12 と 2026/11）のものになる。いまは 1 つ前の月分になる
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+click btnXlsFurikomiIrai
+wait FormOutExcelFurikomiIrai2
+set iDateYM 2026/12/01
+wait FormOutExcelFurikomiIrai2
+set iDate 2026/12/15
+show-value iDate.Value
+key F11
+filedialog out\dup-202612.xlsx
+sleep 1500
+wait FormOutExcelFurikomiIrai2
+expect-file out\dup-202612.xlsx exists
+set iDateYM 2026/11/01
+wait FormOutExcelFurikomiIrai2
+set iDate 2026/11/16
+show-value iDate.Value
+key F11
+filedialog out\dup-202611.xlsx
+sleep 1500
+wait FormOutExcelFurikomiIrai2
+expect-file out\dup-202611.xlsx exists
+key F12
+wait FormMain2

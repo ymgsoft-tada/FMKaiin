@@ -1,0 +1,102 @@
+ok 3 login 1 mihon
+ok 4 wait-long FormMain2 90  [タイトル: 会員管理システム]
+ok 5 click navHikiotoshi
+ok 6 dump-sql out\kaihi.tsv SELECT * FROM t_kaihi
+ok 7 dump-sql out\kaiin.tsv SELECT CD_Kaiin, ID_Kaiin, Kaiin_Name, Kaiin_TypeZaiseki, ID_Iryokikan, Kaiin_Fax, Kaiin_FaxSofusaki FROM t_kaiin
+ok 8 dump-sql out\hiki.tsv SELECT * FROM t_hikiotoshi
+ok 9 dump-sql out\ifax.tsv SELECT * FROM t_ifax
+ok 10 dump-sql out\kk.tsv SELECT * FROM t_kaiin_kaihi
+ok 11 dump-sql out\irk.tsv SELECT ID_Iryokikan, IRK_Name, IRK_Fax1 FROM t_iryokikan
+ok 12 click btnXlsFurikomi
+ok 13 wait FormOutExcelFurikomi2  [タイトル: Excel出力：医師信用組合振込データ一覧]
+ok 14 capture f032
+ok 15 show-focus  [フォーカス: iDateYM]
+ok 16 tab-order Tab 4  [iDateYM → iDate → iDateYM → iDate → iDateYM]
+ok 17 tab-order Shift+Tab 4  [iDateYM → iDate → iDateYM → iDate → iDateYM]
+ok 18 tab-order Enter 4  [iDateYM → iDate → iDateYM → iDate → iDateYM]
+ok 19 show-text iDateYM  [「R08/12」（6 字）]
+ok 20 show-text iDate  [「令和 09年01月15日」（12 字）]
+ok 21 type iDateYM 2026/12  [→ 「2026/12」（7 字）]
+ok 22 press Tab
+ok 23 show-text iDate  [「R09/01/15」（9 字）]
+ok 24 tick  [19472ms]
+ok 25 key F11
+ok 26 filedialog out\d202612.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 27 sleep 1500
+ok 28 wait-long FormOutExcelFurikomi2 120  [タイトル: Excel出力：医師信用組合振込データ一覧]
+ok 29 tick  [5228ms]
+ok 30 file-info out\d202612.xlsx  [28588 バイト]
+ok 31 type iDateYM 2026/11  [→ 「2026/11」（7 字）]
+ok 32 press Tab
+ok 33 show-text iDate  [「R08/12/15」（9 字）]
+ok 34 tick  [8ms]
+ok 35 key F11
+ok 36 filedialog out\d202611.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 37 sleep 1500
+ok 38 wait-long FormOutExcelFurikomi2 120  [タイトル: Excel出力：医師信用組合振込データ一覧]
+ok 39 tick  [3929ms]
+ok 40 file-info out\d202611.xlsx  [28587 バイト]
+ok 41 type iDateYM 2026/04  [→ 「2026/04」（7 字）]
+ok 42 press Tab
+ok 43 show-text iDate  [「R08/05/15」（9 字）]
+ok 44 type iDateYM 2026/07  [→ 「2026/07」（7 字）]
+ok 45 press Tab
+ok 46 show-text iDate  [「R08/08/17」（9 字）]
+ok 47 type iDateYM 2027/03  [→ 「2027/03」（7 字）]
+ok 48 press Tab
+ok 49 show-text iDate  [「R09/04/15」（9 字）]
+ok 50 type iDateYM 2027/04  [→ 「2027/04」（7 字）]
+ok 51 press Tab
+ok 52 show-text iDate  [「R09/05/17」（9 字）]
+ok 53 type iDateYM 2028/01  [→ 「2028/01」（7 字）]
+ok 54 press Tab
+ok 55 show-text iDate  [「R10/02/15」（9 字）]
+ok 56 type iDateYM 2100/11  [→ 「2100/11」（7 字）]
+ok 57 press Tab
+ok 58 show-text iDate  [「R82/12/15」（9 字）]
+ok 59 type iDateYM 2100/12  [→ 「2100/12」（7 字）]
+ok 60 press Tab
+ok 61 show-text iDate  [「R82/12/31」（9 字）]
+ok 62 type iDateYM 2026/12  [→ 「2026/12」（7 字）]
+ok 63 press Tab
+ok 64 type iDate 2027/01/20  [→ 「2027/01/20」（10 字）]
+ok 65 press Tab
+ok 66 type iDateYM 2026/12  [→ 「2026/12」（7 字）]
+ok 67 press Tab
+ok 68 show-text iDate  [「R09/01/20」（9 字）]
+ok 69 type iDateYM 2026/11  [→ 「2026/11」（7 字）]
+ok 70 press Tab
+ok 71 show-text iDate  [「R08/12/15」（9 字）]
+ok 72 type iDate  [→ 「」（0 字）]
+ok 73 probe F11  [保存の画面は出ない。[入力必須項目] 空欄にする事はできません。 フォーカス: iDate 画面: FormOutExcelFurikomi2]
+ok 74 type iDate 2026/2/30  [→ 「2026/2/30」（9 字）]
+ok 75 probe F11  [保存の画面は出ない。[入力必須項目] 空欄にする事はできません。 フォーカス: iDate 画面: FormOutExcelFurikomi2]
+ok 76 show-text iDate  [「」（0 字）]
+ok 77 type iDate 2020/1/1  [→ 「2020/1/1」（8 字）]
+ok 78 probe F11  [保存の画面が出た（名前「2026(R08) 11月 総合振込.xlsx」）]
+ok 79 type iDate 2027/1/17  [→ 「2027/1/17」（9 字）]
+ok 80 probe F11  [保存の画面が出た（名前「2026(R08) 11月 総合振込.xlsx」）]
+ok 81 type iDateYM  [→ 「」（0 字）]
+ok 82 probe F11  [保存の画面は出ない。[入力必須項目] 空欄にする事はできません。 フォーカス: iDateYM 画面: FormOutExcelFurikomi2]
+ok 83 type iDateYM 2026/13  [→ 「2026/13」（7 字）]
+ok 84 probe F11  [保存の画面は出ない。[入力必須項目] 空欄にする事はできません。 フォーカス: iDateYM 画面: FormOutExcelFurikomi2]
+ok 85 show-text iDateYM  [「」（0 字）]
+ok 86 type iDateYM 2026/11  [→ 「2026/11」（7 字）]
+ok 87 type iDate 2026/12/20  [→ 「2026/12/20」（10 字）]
+ok 88 probe F11  [保存の画面が出た（名前「2026(R08) 11月 総合振込.xlsx」）]
+ok 89 show-text iDateYM  [「令和 08年11月」（9 字）]
+ok 90 type iDateYM 2026/10  [→ 「2026/10」（7 字）]
+ok 91 vkey F11  [フォーカス: （フォーカスなし）]
+ok 92 dialog-show  [題「保存先を指定してください。」 名前「2026(R08) 10月 総合振込.xlsx」 保存先を指定してください。: [ComboBox 2026(R08) 10月 総合振込.xlsx][Edit 2026(R08) 10月 総合振込.xlsx][NamespaceTreeControl Namespace Tree Control][SysTreeView32 ナビゲーション ウィンドウ][SHELLDLL_DefView ShellView][ComboBox Excelファイル (*.xlsx)][Button 保存(&S)][Button キャンセル][ToolbarWindow32 ナビゲーション ボタン][ToolbarWindow32 アップ バンド][ToolbarWindow32 アドレス: D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\G4\b\fuD\out][ToolbarWindow32 アドレス バンド]]
+ok 93 filedialog cancel  [ダイアログ: 保存先を指定してください。]
+ok 94 show-text iDate  [「令和 08年11月16日」（12 字）]
+ok 95 type iDateYM 2025/01  [→ 「2025/01」（7 字）]
+ok 96 probe F11  [知らせ「[警告] 対象となるデータがありません。」]
+ok 97 type iDateYM 1800/1  [→ 「1800/1」（6 字）]
+ok 98 press Tab
+ok 99 show-text iDateYM  [「1868年01月」（8 字）]
+ok 100 show-text iDate  [「1868/02/17」（10 字）]
+ok 101 vkey Escape  [フォーカス: iDate]
+ok 102 sleep 700
+ok 103 show-top  [FormOutExcelFurikomi2 Excel出力：医師信用組合振込データ一覧]
+ALL PASSED

@@ -1,0 +1,89 @@
+# RA-a 倍率の確かめ（K-22）: ログイン・メニュー・会員データとその子の画面を開き、大きさと配置（layout）と画像を残す。100% と 125% で同じものを流して比べる
+#   125% で流すには、ドライバーをコンパイルする行に -win32manifest:<検査する版のツリー>/FMKaiin/app.manifest を足す（notes/cannot-check.md の「足した道具」）。足さなければ 100%
+#   layout は担当 RA が足した命令の案（testdata/tools/proposed/RaCommands.cs）。結果は notes/redo-RA.md
+#db qa-demo
+#timeout 900
+wait FormLogin2
+layout F001
+capture F001
+login 1 mihon
+wait-long FormMain2 120
+layout F002
+capture F002
+click navKaiin
+capture F002-navKaiin
+click navHikiotoshi
+capture F002-navHikiotoshi
+click navMaster
+capture F002-navMaster
+click navKaiin
+click btnKaiin
+wait-long FormKaiin2 60
+layout F003
+capture F003
+key F6
+wait FormKaiin2_DlgHistory
+layout F003-history
+capture F003-history
+key F12
+wait FormKaiin2
+key F2
+wait-long FormKaiin2_DlgEntry 60
+layout F004-1
+capture F004-1
+key F12
+sleep 500
+show-top
+wait FormKaiin2
+select-row grid 0
+key F3
+wait FormKaiin2_DlgEntry
+layout F004-2
+capture F004-2
+key F6
+layout F004-2-tab2
+capture F004-2-tab2
+key F7
+layout F004-2-tab3
+capture F004-2-tab3
+click btnIdoAdd
+wait FormKaiin2_DlgEntry_Idoinfo
+layout F005
+capture F005
+key F12
+wait FormKaiin2_DlgEntry
+key F12
+sleep 500
+show-top
+wait FormKaiin2
+select-row grid 0
+key F5
+wait FormKaiin2_DlgEntry
+layout F004-3
+capture F004-3
+key F12
+sleep 500
+show-top
+wait FormKaiin2
+select-row grid 0
+key F9
+wait FormKaiin2_DlgChosei
+layout F006
+capture F006
+key F12
+sleep 500
+show-top
+wait FormKaiin2
+set chkUnUsed checked:true
+select-row grid 7
+key F8
+wait FormKaiin2_DlgEntry
+expect-title 会員データ：追加(再入会)
+layout F004-4
+capture F004-4
+key F12
+sleep 500
+show-top
+wait FormKaiin2
+key F12
+wait FormMain2

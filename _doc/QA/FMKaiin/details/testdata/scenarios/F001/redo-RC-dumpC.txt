@@ -1,0 +1,12 @@
+# RC-dumpC ログインと旧データ移行の画面の、入力欄の規則を書き出す
+# SU のパスワードは書かない。流す前に testdata/tools/fill-su-password.ps1 で埋めた写しを作る（testdata/README.md）
+#db qa-demo
+#timeout 600
+wait-long FormLogin2 60
+ime-fields result\F001.tsv
+login 0 <SUのパスワード>
+wait-long FormMain2 120
+click navMaster
+click btnMasterKyuDataIko
+wait FormKyuDataIko2
+ime-fields result\F050.tsv

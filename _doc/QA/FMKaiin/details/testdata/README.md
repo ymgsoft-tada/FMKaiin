@@ -22,6 +22,13 @@
 - 期待値は `expected/` を上書きする。変えたくないときは `-ExpectedDir` に別の場所を渡す
 - 前回の `fingerprint.csv` があれば、全部の表の中身を比べて、違う表を表示する
 - ログインは `1` / `mihon`（管理者）と `2` / `mihon2`（一般）。3 組とも同じ
+- SU（コード 0）のパスワードは、どの文書・シナリオ・証拠にも書かない。SU でログインするシナリオは `login 0 <SUのパスワード>` と書いておき、流す前に [tools/fill-su-password.ps1](tools/fill-su-password.ps1) で、値を埋めた写しを作業フォルダーに作る。値は、シナリオの `#db` の DB の SU の行から読む。DB のパスワードはツリーの `AppConst.cs` から読む。32 ビット版の PowerShell で、`QaHidden.exe` から起動する
+
+```sh
+<UITEST_WORK>/_driver/QaHidden.exe 'C:\Windows\SysWOW64\WindowsPowerShell\v1.0\powershell.exe' -NoProfile -NonInteractive -ExecutionPolicy Bypass -File tools/fill-su-password.ps1 -Scenario <シナリオ.txt> -OutDir <QA_SCENARIOS のフォルダー> -DbDir <QA_DB_DIR のフォルダー> -Tree <FMKaiin のツリーの根>
+```
+
+- 埋めた写しと、それを流した記録（`driver.log`・`result.log`）には値が入る。証拠に写すときは「＊＊＊」に替える
 
 ## 基準日と、引落データの月の分け方
 

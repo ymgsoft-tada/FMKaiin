@@ -1,0 +1,53 @@
+ok 5 sql UPDATE t_kaiin SET CD_Kaiin = 999937 WHERE ID_Kaiin = 937  [行数: 1]
+ok 6 login 1 mihon
+ok 7 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 8 click navKaiin
+ok 9 open-time click:btnKaiin FormKaiin2  [636ms]
+ok 10 show-value dvKaiin.Count  [値: 700]
+ok 11 type iSearch 山  [→ 「山」（1 字）]
+ok 12 show-value dvKaiin.Count  [値: 0]
+ok 13 type iSearch  [→ 「」（0 字）]
+ok 14 type iSearchZaisekiFrom 10  [→ 「10」（2 字）]
+ok 15 press Tab
+ok 16 show-value dvKaiin.Count  [値: 383]
+ok 17 type iSearchZaisekiTo 20  [→ 「20」（2 字）]
+ok 18 press Tab
+ok 19 show-value dvKaiin.Count  [値: 221]
+ok 20 click btnClear
+ok 21 set chkUnUsed checked:true
+ok 22 show-value dvKaiin.Count  [値: 1800]
+ok 23 dump-table dvKaiin out\kaiin-list.tsv  [行数: 1800]
+ok 24 key F10
+ok 25 filedialog out\kaiin.csv  [ダイアログ: 保存先を指定してください。]
+ok 26 wait-long FormLogView2 300  [タイトル: 実行結果]
+    F_No	F_Type	F_Message
+    1	0	会員データCSVの作成処理を開始します。
+    2	0	一覧に表示されている1800件の会員データを作成しました。
+    3	0	CSVファイルを作成します。
+    4	0	ファイルパス：D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\G2\b\G2-load\out\kaiin.csv
+    5	3	会員データCSVの作成が完了しました。
+    （5 行）
+ok 27 show-table dv
+ok 28 click btnLog
+ok 29 filedialog out\log.csv  [ダイアログ: ログファイルの保存先を指定してください。]
+ok 30 msgbox OK  [メッセージ: [確認] ログファイルの出力が完了しました。]
+ok 31 wait FormLogView2  [タイトル: 実行結果]
+ok 32 click btnClose
+ok 33 wait FormKaiin2  [タイトル: 会員データ]
+ok 34 type iSearch 999937  [→ 「999937」（6 字）]
+ok 35 expect-value dvKaiin.Count 1
+ok 36 show-sql SELECT COUNT(*) FROM t_kaiin_chosei WHERE ID_Kaiin = 937  [値: 12]
+ok 37 open-time fkey:F9 FormKaiin2_DlgChosei  [199ms]
+ok 38 show-value dvGrid.Count  [値: 12]
+ok 39 key F12
+ok 40 wait FormKaiin2  [タイトル: 会員データ]
+ok 41 type iSearch  [→ 「」（0 字）]
+ok 42 res  [USER 194, GDI 225, ハンドル 1299, Private 219440 KB, 最大 Working 284212 KB, 管理 117339 KB]
+ok 43 repeat 20 key F9 | wait FormKaiin2_DlgChosei | key F12 | wait FormKaiin2  [20 回 42633ms]
+ok 44 res  [USER 190, GDI 225, ハンドル 1249, Private 220084 KB, 最大 Working 284212 KB, 管理 117352 KB]
+ok 45 key F12
+ok 46 wait FormMain2  [タイトル: 会員管理システム]
+ok 47 res  [USER 154, GDI 203, ハンドル 1249, Private 217656 KB, 最大 Working 284212 KB, 管理 115822 KB]
+ok 48 repeat 10 click btnKaiin | wait-long FormKaiin2 120 | key F12 | wait FormMain2  [10 回 21242ms]
+ok 49 res  [USER 154, GDI 205, ハンドル 1246, Private 214164 KB, 最大 Working 284212 KB, 管理 116390 KB]
+ALL PASSED

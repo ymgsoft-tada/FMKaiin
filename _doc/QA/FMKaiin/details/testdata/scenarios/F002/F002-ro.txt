@@ -1,0 +1,27 @@
+# QA-045 F002-ro データ復旧で、Data.db を書き換えられないとき（読み取り専用の印）。正しくは、失敗を知らせて再起動しない
+# 期待値の根拠: AppDb.RestoreFromZip は FileIO.Copy の結果を見ずに Success を返す（読んだだけ）。それを動かして確かめる
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait-long FormMain2 60
+click btnDataSave
+filedialog out\g.dbz
+msgbox OK データを指定パスに保存しました。
+wait FormMain2
+click btnKaiin
+wait FormKaiin2
+select-row grid 0
+key F3
+wait FormKaiin2_DlgEntry
+set iMemo G15保存の後の変更
+key F11
+wait FormKaiin2
+key F12
+wait FormMain2
+file-info Data.db
+attr Data.db ro
+click btnDataRestore
+filedialog out\g.dbz
+msgbox OK 何らかの理由により
+wait FormMain2
+attr Data.db rw

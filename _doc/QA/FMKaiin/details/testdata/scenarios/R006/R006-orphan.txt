@@ -1,0 +1,179 @@
+# QA-118 QA-121 QA-123 QA-123 QA-124 QA-121 この不具合で NG になる。最後のブロックは QA-118 の例外で止まるので、それより前の PDF は R006-orphan.check.py を手で流して照らす。期待は正しい動き
+# R006-orphan マスターに無いもの・口座の欠けを、DB に直に入れて出す。照らすのは R006-orphan.check.py。作り方は mk_r006_orphan.py
+#   会員マスターに無い会員（ID 9999）の引落 2026/11、会費マスターに無い会費（ID 99999）の調整 2026/05 と引落 2026/12（会員 ID 1）
+#   会費 12000 の銀行を銀行マスターに無い 9999 に、12010 の口座番号を空に、12020 のコードを 0 に、会員 ID 2 の口座①の番号を空に
+#db qa-demo
+#timeout 1200
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (900001, 9999, 1, #2026/11/01#, 1234, 1, #2026/11/10#, 1)
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Memo, KCS_Shiharai, LastUpdate) VALUES (1, 99999, #2026/05/01#, 777, 'qa', 1, #2026/04/10#)
+sql UPDATE t_kaihi SET Kaihi_BankCode = 9999 WHERE CD_Kaihi = 12000
+sql UPDATE t_kaihi SET Kaihi_BankKozaNo = NULL WHERE CD_Kaihi = 12010
+sql UPDATE t_kaihi SET CD_Kaihi = 0 WHERE CD_Kaihi = 12020
+sql UPDATE t_kaiin SET Kaiin_BankKozaNo1 = NULL WHERE ID_Kaiin = 2
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (900002, 1, 99999, #2026/12/01#, 4321, 1, #2026/12/10#, 1)
+login 1 mihon
+wait FormMain2
+
+click navKaiin
+click btnRepKaihiUchiwakeMonth
+wait FormOutKaihiUchiwakeMonth2
+
+# r006-o2611
+set iTaishoYM 2026/11/01
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+set iZaisekiFrom index:1
+set iZaisekiTo index:2
+set iUchiwakeFrom index:0
+show-value iTaishoYM.Value
+show-value iKaiinFrom.SelectedValue
+show-value iKaiinTo.SelectedValue
+show-value iZaisekiFrom.SelectedIndex
+show-value iZaisekiTo.SelectedIndex
+show-value iUchiwakeFrom.SelectedIndex
+key F9
+wait-long FormReportPreview2 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r006-o2611.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiUchiwakeMonth2
+key F12
+wait FormMain2
+
+click navKaiin
+click btnRepKaihiUchiwakeYear
+wait FormOutKaihiUchiwakeYear2
+
+# r007-o2026
+set iTaishoYear 2026/01/01
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+set iZaisekiFrom index:1
+set iZaisekiTo index:2
+set iUchiwakeFrom index:0
+show-value iTaishoYear.Value
+show-value iKaiinFrom.SelectedValue
+show-value iKaiinTo.SelectedValue
+show-value iZaisekiFrom.SelectedIndex
+show-value iZaisekiTo.SelectedIndex
+show-value iUchiwakeFrom.SelectedIndex
+key F9
+wait-long FormReportPreview2 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r007-o2026.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiUchiwakeYear2
+key F12
+wait FormMain2
+
+click navKaiin
+click btnRepKaihiYoteiYear
+wait FormOutKaihiYoteiYear2
+
+# r010-o2601
+set iTaishoYM 2026/01/01
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+set iZaisekiFrom index:1
+set iZaisekiTo index:2
+set iIryoFrom index:-1
+set iIryoTo index:-1
+show-value iTaishoYM.Value
+show-value iKaiinFrom.SelectedValue
+show-value iKaiinTo.SelectedValue
+show-value iZaisekiFrom.SelectedIndex
+show-value iZaisekiTo.SelectedIndex
+show-value iIryoFrom.SelectedValue
+show-value iIryoTo.SelectedValue
+key F9
+wait-long FormReportPreview2 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r010-o2601.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiYoteiYear2
+key F12
+wait FormMain2
+
+click navKaiin
+click btnRepKaihiList
+wait FormOutKaihiList2
+
+# r008-o-t1
+set iTypeKaihiFrom index:1
+set iTypeKaihiTo index:1
+set iKaihiFrom index:-1
+set iKaihiTo index:-1
+set iFlgBankList checked:false
+set iFlgHidden checked:false
+show-value iTypeKaihiFrom.SelectedIndex
+show-value iTypeKaihiTo.SelectedIndex
+show-value iKaihiFrom.SelectedValue
+show-value iKaihiTo.SelectedValue
+show-value iFlgBankList.Checked
+show-value iFlgHidden.Checked
+key F9
+wait-long FormReportPreview2 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r008-o-t1.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiList2
+
+# r009-o-t1
+set iTypeKaihiFrom index:1
+set iTypeKaihiTo index:1
+set iKaihiFrom index:-1
+set iKaihiTo index:-1
+set iFlgBankList checked:true
+set iFlgHidden checked:false
+show-value iTypeKaihiFrom.SelectedIndex
+show-value iTypeKaihiTo.SelectedIndex
+show-value iKaihiFrom.SelectedValue
+show-value iKaihiTo.SelectedValue
+show-value iFlgBankList.Checked
+show-value iFlgHidden.Checked
+key F9
+wait-long FormReportPreview2 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r009-o-t1.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiList2
+key F12
+wait FormMain2
+
+click navKaiin
+click btnRepKaihiUchiwakeMonth
+wait FormOutKaihiUchiwakeMonth2
+
+# r006-o2612
+set iTaishoYM 2026/12/01
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+set iZaisekiFrom index:1
+set iZaisekiTo index:2
+set iUchiwakeFrom index:0
+show-value iTaishoYM.Value
+show-value iKaiinFrom.SelectedValue
+show-value iKaiinTo.SelectedValue
+show-value iZaisekiFrom.SelectedIndex
+show-value iZaisekiTo.SelectedIndex
+show-value iUchiwakeFrom.SelectedIndex
+key F9
+wait-long FormReportPreview2 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r006-o2612.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiUchiwakeMonth2
+key F12
+wait FormMain2

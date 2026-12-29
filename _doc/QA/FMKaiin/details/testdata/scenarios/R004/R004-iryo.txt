@@ -1,0 +1,101 @@
+# QA-113・QA-114・QA-116 が出る（見るだけの命令なので合否は合格になる。PDF を画像で見る）
+# R004-iryo 医療機関の欄の扱い（医療機関情報 R004・医療機関一覧表 R005・会員情報 R001 の所属施設）。デモ用のデータを書き換えて出す
+#   20001: 主でない標榜科目（チェックなし）を 1 行足す  20002: 併設施設は「その他」だけ（名称あり）
+#   20003: 併設施設のチェックなしで、名称だけ入っている  20004: 「その他」だけ（名称なし）
+#   20005: 組コード 0・開設主体なし（QA-114 の 2 回め）  20006: 介護施設とその他（元のまま。QA-113 の 2 回め）
+#   20001: 住所を上 23 字・下 22 字（計 45 字。QA-116 の 2 回め）
+#db qa-demo
+#timeout 900
+sql INSERT INTO t_iryokikan_shinryoka (ID_Iryokikan, ID_Shinryoka, Chk_Shinryoka) VALUES (1, 2, False)
+sql UPDATE t_iryokikan SET IRK_Kaigo = False, IRK_Etc = True, IRK_Memo = '訪問看護' WHERE IRK_Code = 20002
+sql UPDATE t_iryokikan SET IRK_Kaigo = False, IRK_Etc = False, IRK_Memo = '名称だけ' WHERE IRK_Code = 20003
+sql UPDATE t_iryokikan SET IRK_Kaigo = False, IRK_Etc = True, IRK_Memo = NULL WHERE IRK_Code = 20004
+sql UPDATE t_iryokikan SET IRK_KumiCode = 0, IRK_KaisetsuShutai = NULL WHERE IRK_Code = 20005
+sql UPDATE t_iryokikan SET IRK_Addr1 = '神奈川県藤沢市見本町一丁目二番三号見本ビル四階', IRK_Addr2 = '見本の住所の下の段の二十五文字の例の例の例例' WHERE IRK_Code = 20001
+login 1 mihon
+wait FormMain2
+click navKaiin
+click btnRepIryoKikanJoho
+wait FormOutIryoKikan2
+set iIryo index:0
+show-text iIryo
+key F9
+wait-long FormReportPreview2 120
+click btnSave
+filedialog out\iryo-r004-0.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutIryoKikan2
+set iIryo index:1
+show-text iIryo
+key F9
+wait-long FormReportPreview2 120
+sleep 1000
+capture iryo-r004-1
+click btnSave
+filedialog out\iryo-r004-1.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutIryoKikan2
+set iIryo index:2
+show-text iIryo
+key F9
+wait-long FormReportPreview2 120
+sleep 1000
+capture iryo-r004-2
+click btnSave
+filedialog out\iryo-r004-2.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutIryoKikan2
+set iIryo index:3
+show-text iIryo
+key F9
+wait-long FormReportPreview2 120
+click btnSave
+filedialog out\iryo-r004-3.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutIryoKikan2
+set iIryo index:4
+show-text iIryo
+key F9
+wait-long FormReportPreview2 120
+click btnSave
+filedialog out\iryo-r004-4.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutIryoKikan2
+set iIryo index:5
+show-text iIryo
+key F9
+wait-long FormReportPreview2 120
+click btnSave
+filedialog out\iryo-r004-5.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutIryoKikan2
+key F12
+wait FormMain2
+click btnRepIryoKikanList
+wait FormOutIryoKikan2
+set chkTaikaiNozoku checked:false
+key F9
+wait-long FormReportPreview2 120
+click btnSave
+filedialog out\iryo-r005.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutIryoKikan2
+key F12
+wait FormMain2
+click btnRepKaiinJoho
+wait FormOutKaiinJoho2
+set chkTaikai checked:true
+key F9
+wait-long FormReportPreview2 120
+click btnSave
+filedialog out\iryo-r001.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutKaiinJoho2

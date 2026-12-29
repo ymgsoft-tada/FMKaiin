@@ -1,0 +1,31 @@
+ok 5 login 1 mihon
+ok 6 wait FormMain2  [タイトル: 会員管理システム]
+ok 7 click navKaiin
+ok 8 click btnXlsShiminByoin
+ok 9 wait FormOutExcelShimingyoinKaihi2  [タイトル: Excel出力：市民病院会費請求]
+ok 10 type iYear 2026  [→ 「2026」（4 字）]
+ok 11 press Tab
+ok 12 repeat 3 key F11 | filedialog cancel | wait FormOutExcelShimingyoinKaihi2  [3 回 8248ms]
+ok 13 set iPeriod index:0
+ok 14 set rdoKen checked:true
+ok 15 key F11
+ok 16 filedialog out\load-2026-1-Ken.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 17 sleep 3000
+ok 18 wait FormOutExcelShimingyoinKaihi2  [タイトル: Excel出力：市民病院会費請求]
+ok 19 msgbox-none
+ok 20 set iPeriod index:0
+ok 21 set rdoShi checked:true
+ok 22 key F11
+ok 23 filedialog out\load-2026-1-Shi.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 24 sleep 3000
+ok 25 wait FormOutExcelShimingyoinKaihi2  [タイトル: Excel出力：市民病院会費請求]
+ok 26 msgbox-none
+ok 27 set iPeriod index:2
+ok 28 set rdoShi checked:true
+ok 29 key F11
+ok 30 filedialog out\load-2026-3-Shi.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 31 sleep 3000
+ok 32 wait FormOutExcelShimingyoinKaihi2  [タイトル: Excel出力：市民病院会費請求]
+ok 33 msgbox-none
+ok 34 res  [USER 193, GDI 218, ハンドル 1534, Private 231424 KB, 最大 Working 292844 KB, 管理 116134 KB]
+ALL PASSED

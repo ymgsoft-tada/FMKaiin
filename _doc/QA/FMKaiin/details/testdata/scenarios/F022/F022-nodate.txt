@@ -1,0 +1,19 @@
+# QA-003: 無い年月・日付を打って F11 を押したら、前の値のまま進まずに、その欄で知らせる（probe で保存の画面が出たら NG）
+#   足した命令は R036/R036-commands.cs。使い方はそのファイルの先頭
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait-long FormMain2 90
+click navHikiotoshi
+click btnCreateBankFile
+wait FormCreateBankFile2
+type iDateYM 2026/11
+press Tab
+type iDateYM 2026/13
+probe F11
+show-text iDateYM
+type iDate 2026/12/18
+press Tab
+type iDate 2026/11/31
+probe F11
+show-text iDate

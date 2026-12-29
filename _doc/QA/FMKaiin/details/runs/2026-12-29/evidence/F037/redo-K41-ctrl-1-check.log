@@ -1,0 +1,7 @@
+ヘッダー 120 バイト b'1911123456789\x1e\xbc\xd4\xc0\xde\xdd\xce\xb3\xbc\xde\xdd\xcc\xbc\xde\xbb\xdc\xbc\xb2\xbc\xb6\xb2                    12252304\xb6\xc5\xb6\xde\xdc\xb9\xdd\xb2\xbc\xbc\xdd\xb8\xd0  001\xce\xdd\xc3\xdd           1123456\x1e                 '
+ok どの行も 120 バイト（120）
+NG ヘッダーに見えない字（0x1E）が無い
+NG 委託者コード（5～14 バイトめ）が数字だけ: b'123456789\x1e'
+NG 口座番号（97～103 バイトめ）が数字だけ: b'123456\x1e'
+請求書の口座の行 ["'：普通\\u3000123456'"]
+NG 請求書の口座番号が 7 桁（0 埋め）で出る

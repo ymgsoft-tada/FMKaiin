@@ -1,0 +1,44 @@
+# F004-2-load 負荷用での開く時間と、開閉を繰り返したときの資源の量。異動情報の画面も含む
+#db qa-load
+#timeout 1800
+login 1 mihon
+wait-long FormMain2 60
+click btnKaiin
+wait-long FormKaiin2 120
+show-sql SELECT TOP 1 ID_Kaiin FROM t_kaiin_ido GROUP BY ID_Kaiin ORDER BY COUNT(*) DESC, ID_Kaiin
+show-sql SELECT TOP 1 CD_Kaiin FROM t_kaiin WHERE ID_Kaiin IN (SELECT TOP 1 ID_Kaiin FROM t_kaiin_ido GROUP BY ID_Kaiin ORDER BY COUNT(*) DESC, ID_Kaiin)
+select-row grid 0
+open-time fkey:F3 FormKaiin2_DlgEntry
+key F12
+wait FormKaiin2
+open-time fkey:F3 FormKaiin2_DlgEntry
+key F12
+wait FormKaiin2
+open-time fkey:F5 FormKaiin2_DlgEntry
+key F12
+wait FormKaiin2
+res
+repeat 15 key F3 | wait-long FormKaiin2_DlgEntry 60 | key F6 | key F7 | key F12 | wait-long FormKaiin2 60
+res
+repeat 15 key F3 | wait-long FormKaiin2_DlgEntry 60 | key F6 | key F7 | key F12 | wait-long FormKaiin2 60
+res
+repeat 10 key F5 | wait-long FormKaiin2_DlgEntry 60 | key F12 | wait-long FormKaiin2 60
+res
+key F3
+wait FormKaiin2_DlgEntry
+key F7
+open-time click:btnIdoAdd FormKaiin2_DlgEntry_Idoinfo
+key F12
+wait FormKaiin2_DlgEntry
+res
+repeat 15 click btnIdoAdd | wait-long FormKaiin2_DlgEntry_Idoinfo 60 | key F12 | wait-long FormKaiin2_DlgEntry 60
+res
+repeat 15 click btnIdoAdd | wait-long FormKaiin2_DlgEntry_Idoinfo 60 | key F12 | wait-long FormKaiin2_DlgEntry 60
+res
+type iMemo 負荷
+key F11
+wait-long FormKaiin2 120
+set chkUnUsed checked:true
+sleep 1500
+show-value dvKaiin.Count
+dump-table dvKaiin list-load.tsv

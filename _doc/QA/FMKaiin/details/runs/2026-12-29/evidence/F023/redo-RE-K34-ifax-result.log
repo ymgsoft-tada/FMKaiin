@@ -1,0 +1,33 @@
+ok 4 login 1 mihon
+ok 5 wait-long FormMain2 90  [タイトル: 会員管理システム]
+ok 6 click navHikiotoshi
+ok 7 click btnCreateIfaxFile
+ok 8 wait FormCreateIfaxFile2  [タイトル: iFAXデータ作成]
+ok 9 key F11
+ok 10 filedialog out\re-ifax.txt  [ダイアログ: 保存先を指定してください。]
+ok 11 wait-long FormLogView2 120  [タイトル: 実行結果]
+ok 12 dump-table Table out\re-ifax-log-screen.tsv  [行数: 6]
+    F_No	F_Type	F_Message
+    1	0	iFAXデータの作成処理を開始します。
+    2	0	同一グループ内で同じ会員の行が重複しています（2行目以降：32行）。会費ごとに1行出力しています。
+    3	0	32グループ、80件の宛先を作成しました。
+    4	0	iFAXデータファイルを作成します。
+    5	0	ファイルパス：D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\re\c\redo-RE-K34-ifax\out\re-ifax.txt
+    6	3	iFAXデータの作成が完了しました。
+    （6 行）
+ok 13 show-table Table
+ok 14 click btnLog
+ok 15 filedialog-show  [題「ログファイルの保存先を指定してください。」 名前「iFAXデータ作成結果.csv」 [ComboBox iFAXデータ作成結果.csv][Edit iFAXデータ作成結果.csv][NamespaceTreeControl Namespace Tree Control][SysTreeView32 ナビゲーション ウィンドウ][SHELLDLL_DefView ShellView][ComboBox csvファイル (*.csv)][Button 保存(&S)][Button キャンセル][ToolbarWindow32 ナビゲーション ボタン][ToolbarWindow32 アップ バンド][ToolbarWindow32 アドレス: D:\win_redirect\desktop][ToolbarWindow32 アドレス バンド]]
+ok 16 filedialog out\re-ifax-log.csv  [ダイアログ: ログファイルの保存先を指定してください。]
+ok 17 msgbox OK  [メッセージ: [確認] ログファイルの出力が完了しました。]
+ok 18 wait FormLogView2  [タイトル: 実行結果]
+ok 19 expect-file out\re-ifax-log.csv exists
+ok 21 click btnLog
+ok 22 filedialog-over out\re-ifax-log.csv Yes  [確認: 名前を付けて保存の確認: [Button はい(&Y)][Button いいえ(&N)]]
+ok 23 msgbox OK  [メッセージ: [確認] ログファイルの出力が完了しました。]
+ok 24 wait FormLogView2  [タイトル: 実行結果]
+ok 25 click btnClose
+ok 26 wait FormCreateIfaxFile2  [タイトル: iFAXデータ作成]
+ok 27 close
+ok 28 wait FormMain2  [タイトル: 会員管理システム]
+ALL PASSED

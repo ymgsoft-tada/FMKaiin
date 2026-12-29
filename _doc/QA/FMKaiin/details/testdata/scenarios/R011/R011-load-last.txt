@@ -1,0 +1,56 @@
+# R011-load-last 長い期間の最後のページ（大きい総合計の桁）を絵で見る。負荷用のデータ
+#db qa-load
+#timeout 1800
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+click btnRepHikiMeisai
+wait FormOutHikiotoshiKaiinMeisai2
+set rdoFukusu checked:true
+set iTaishoYM 2025/12/01
+set iTaishoYMTo 2026/11/01
+key F9
+wait-long FormReportPreview2 900
+show-value repInfo.MaxPage
+click btnPageLast
+sleep 1500
+capture r011-l-long-last
+close
+wait FormOutHikiotoshiKaiinMeisai2
+key F12
+wait FormMain2
+click navHikiotoshi
+click btnRepHikiIkaiMeisai
+wait FormOutHikiotoshiIkaiMeisai2
+set rdoFukusu checked:true
+set iTaishoYM 2025/12/01
+set iTaishoYMTo 2026/11/01
+key F9
+wait-long FormReportPreview2 900
+show-value repInfo.MaxPage
+click btnPageLast
+sleep 1500
+capture r012-l-long-last
+close
+wait FormOutHikiotoshiIkaiMeisai2
+key F12
+wait FormMain2
+click navHikiotoshi
+click btnRepHikiIkaiShukei
+wait FormOutHikiotoshiIkaiShukei2
+set rdoFukusu checked:true
+set iTaishoYM 2016/12/01
+set iTaishoYMTo 2026/11/01
+key F9
+wait-long FormReportPreview2 900
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r013-l-long.pdf
+wait-long FormReportPreview2 900
+click btnPageLast
+sleep 1500
+capture r013-l-long-last
+close
+wait FormOutHikiotoshiIkaiShukei2
+key F12
+wait FormMain2

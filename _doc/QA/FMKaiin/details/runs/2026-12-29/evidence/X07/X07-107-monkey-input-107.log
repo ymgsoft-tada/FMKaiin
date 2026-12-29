@@ -1,0 +1,402 @@
+# monkey 種 107、400 手、モード input
+1	メニュー: btnRepKaihiList
+2	入力: iKaihiTo ← 「' OR '1'='1あいう」 → 「' OR '1'='1あいう」
+3	入力: iKaihiFrom ← 「  前後の空白  😀」 → 「  前後の空白  😀」
+4	キー: F12（FormOutKaihiList2）
+5	メニュー: btnXlsKaihiShinsei
+6	入力: iKaiinFrom ← 「a見本　太郎あいう」 → 「a見本　太郎あいう」
+7	入力: iKaiinFrom ← 「abc@example.jp見本　太郎-1」 → 「abc@example.jp見本　太郎-1」
+8	選択: rdoNyukai クリック
+9	入力: iKaiinFrom ← 「0.5|」 → 「0.5|」
+10	選択: rdoNyukaiKenshui クリック
+11	入力: iKaiinFrom ← 「\x09」 → 「」
+12	選択: rdoNyukaiKenshui クリック
+13	×: FormOutExcelKaihiShinsei2
+14	メニュー: btnRepKaiinJoho
+15	入力: iKaiinTo ← 「髙﨑髙﨑」 → 「髙﨑髙﨑」
+16	入力: iKaiinFrom ← 「251-0000a」 → 「251-0000a」
+17	キー: F12（FormOutKaiinJoho2）
+18	メニュー: navHikiotoshi
+19	メニュー: btnRepHikiIkaiMeisai
+20	入力: iIkaiTo ← 「9999/12/31見本　太郎\」 → 「9999/12/31見本　太郎\」
+21	キー: F9（FormOutHikiotoshiIkaiMeisai2）
+22	入力: iPage ← 「"\x09%」 → 「1」
+23	入力: iZoom ← 「]」 → 「138」
+24	入力: iZoom ← 「\\x01」 → 「138」
+25	入力: iZoom ← 「1e5０」 → 「150」
+26	入力: iZoom ← 「' OR '1'='1」 → 「  11」
+27	入力: iPage ← 「ｱｲｳｱｲｳ」 → 「1」
+28	入力: iZoom ← 「--」 → 「11」
+29	入力: iPage ← 「&０」 → 「0」
+30	入力: iZoom ← 「0.5」 → 「05」
+31	入力: iZoom ← 「2026/02/30」 → 「2026」
+32	×: FormReportPreview2
+33	入力: iIkaiTo ← 「]」 → 「]」
+34	キー: F9（FormOutHikiotoshiIkaiMeisai2）
+35	×: FormReportPreview2
+36	キー: F9（FormOutHikiotoshiIkaiMeisai2）
+37	入力: iPage ← 「0.5」 → 「05」
+38	×: FormReportPreview2
+39	入力: iCostFrom ← 「\x0D\x0A1e5H31/05/01」 → 「1531050」
+40	キー: F9（FormOutHikiotoshiIkaiMeisai2）
+41	メッセージ: OK [警告] 出力するデータがありません。
+42	キー: F9（FormOutHikiotoshiIkaiMeisai2）
+43	メッセージ: × [警告] 出力するデータがありません。
+44	キー: F9（FormOutHikiotoshiIkaiMeisai2）
+45	メッセージ: OK [警告] 出力するデータがありません。
+46	入力: iCostFrom ← 「2026/02/30_」 → 「2026023」
+47	入力: iCostTo ← 「０"」 → 「0」
+48	入力: iTaishoYM ← 「--」 → 「--」
+49	選択: rdoTangetsu クリック
+50	入力: iIkaiFrom ← 「-99999999」 → 「-99999999」
+51	入力: iCostTo ← 「1,000」 → 「1000」
+52	キー: F12（FormOutHikiotoshiIkaiMeisai2）
+53	メニュー: btnRepChosyuMeisaiYear
+54	キー: F9（FormOutChosyuMeisaiYear2）
+55	入力: iZoom ← 「  前後の空白  」 → 「    」
+56	入力: iZoom ← 「99999999999999999999[」 → 「9999」
+57	入力: iPage ← 「0000/00/00\x01𠮷野家」 → 「0000」
+58	入力: iZoom ← 「&😀[」 → 「1000」
+59	×: FormReportPreview2
+60	入力: iIryoFrom ← 「;\]」 → 「;\]」
+61	キー: F12（FormOutChosyuMeisaiYear2）
+62	メニュー: navHikiotoshi
+63	メニュー: navKaiin
+64	メニュー: btnRepKaihiUchiwakeYear
+65	入力: iTaishoYear ← 「9999/12/31」 → 「9999/12/31」
+66	キー: F9（FormOutKaihiUchiwakeYear2）
+67	入力: iZoom ← 「_」 → 「138」
+68	入力: iPage ← 「\」 → 「1」
+69	×: FormReportPreview2
+70	入力: iKaiinTo ← 「あいうあいうあいうあいうあいうあいうあいうあいうあいうあいうあいうあいうあいうあいうあいうあいうあいうあいうあいうあいう…（300 文字）」 → 「あいうあいうあいうあいうあいうあいうあいうあいうあいうあいうあいうあいうあいうあいうあいうあいうあいうあいうあいうあいう…（300 文字）」
+71	キー: F12（FormOutKaihiUchiwakeYear2）
+72	メニュー: btnRepIryoKikanList
+73	キー: F9（FormOutIryoKikan2）
+74	×: FormReportPreview2
+75	×: FormOutIryoKikan2
+76	メニュー: navMaster
+77	メニュー: btnMasterBankCode
+78	キー: F4（FormMasterBankCode2）
+79	メッセージ: Yes [確認] 銀行コード：1　支店コード:1を削除しますか？
+80	メッセージ: × [確認] 削除すると元には戻せません。本当によろしいですか？
+81	×: FormMasterBankCode2
+82	メニュー: btnMasterIryoKikan
+83	入力: iKumiCode ← 「\x090466-00-0000  前後の空白  」 → 「0466-00-0000  前後の空白  」
+84	入力: iKumiCode ← 「\x01」 → 「0466-00-0000  前後の空白  」
+85	キー: F12（FormMasterIryoKikan2）
+86	メニュー: navMaster
+87	メニュー: btnMasterBasic
+88	入力: iPost2 ← 「長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長…（300 文字）」 → 「0000」
+89	×: FormMasterBasic2
+90	メニュー: btnDataSave
+91	待つ: OS のダイアログが出た
+92	OS ダイアログ: 取り消し「保存先を指定してください。」
+93	メニュー: btnMasterBasic
+94	入力: iNameFurigana ← 「-1R08.12.08\x1F」 → 「-1R08.12.08\x1F」
+95	入力: iPost1 ← 「0000/00/00\x01*」 → 「000」
+96	入力: iFax_1 ← 「~」 → 「0466」
+97	入力: iName ← 「"」 → 「＂」
+98	入力: iPost1 ← 「0466-00-00002026/02/30251-0000」 → 「046」
+99	入力: iHojinNo ← 「/」 → 「/」
+100	入力: iTel1_1 ← 「あいう」 → 「0466」
+101	入力: iAddr2 ← 「見本　太郎--abc@example.jp」 → 「見本　太郎--abc@example.jp」
+102	入力: iTel1_2 ← 「'0466-00-00000466-00-0000」 → 「0466」
+103	キー: F12（FormMasterBasic2）
+104	メッセージ: × [確認] 入力内容をキャンセルします。編集した内容は破棄されますがよろしいですか？
+105	キー: F12（FormMasterBasic2）
+106	メッセージ: × [確認] 入力内容をキャンセルします。編集した内容は破棄されますがよろしいですか？
+107	入力: iFax_1 ← 「あいう」 → 「0466」
+108	キー: F5（FormMasterBasic2）
+109	キー: F2（FormMasterBasic2_Bank）
+110	入力: iKozaNo ← 「H31/05/019999/12/31」 → 「3105019」
+111	キー: F11（FormMasterBasic2_Bank_DlgEntry）
+112	選択: iKozaType 選ぶ 0
+113	入力: iKozaNo ← 「ｱｲｳ」 → 「3105019」
+114	入力: iCodeCompany ← 「2026/02/30  前後の空白  １２３４５」 → 「2026023012」
+115	入力: iBankCode ← 「--」 → 「」
+116	キー: F12（FormMasterBasic2_Bank_DlgEntry）
+117	メッセージ: No [確認] 入力内容をキャンセルします。編集した内容は破棄されますがよろしいですか？
+118	入力: iCodeCompany ← 「0.5」 → 「05」
+119	入力: iBankCode ← 「H31/05/01-99999999*H31/05/01-99999999*H31/05/01-99999999*H31…（304 文字）」 → 「3105」
+120	入力: iBankCode ← 「]」 → 「3105」
+121	選択: iKozaType 選ぶ 1
+122	入力: iCodeCompany ← 「𠮷野家」 → 「05」
+123	入力: iCodeCompany ← 「０\x0D\x0A」 → 「0」
+124	×: FormMasterBasic2_Bank_DlgEntry
+125	メッセージ: Yes [確認] 入力内容をキャンセルします。編集した内容は破棄されますがよろしいですか？
+126	×: FormMasterBasic2_Bank
+127	キー: F11（FormMasterBasic2）
+128	メニュー: btnDataSave
+129	OS ダイアログ: 取り消し「保存先を指定してください。」
+130	メニュー: btnMasterShinryoka
+131	キー: F3（FormMasterShinryoka2）
+132	キー: F11（FormMasterShinryoka2_DlgEntry）
+133	キー: F12（FormMasterShinryoka2）
+134	メニュー: btnMasterShinryoka
+135	キー: F2（FormMasterShinryoka2）
+136	入力: iName ← 「0466-00-0000」 → 「0466-00-0000」
+137	キー: F11（FormMasterShinryoka2_DlgEntry）
+138	キー: F11（FormMasterShinryoka2_DlgEntry）
+139	入力: iCode ← 「a0.52026/02/30」 → 「0520」
+140	入力: iCode ← 「~」 → 「0520」
+141	キー: F11（FormMasterShinryoka2_DlgEntry）
+142	入力: iNameShinryoka ← 「*abc@example.jp」 → 「*abc@example.jp」
+143	入力: iCodeShinryoka ← 「-99999999」 → 「9999」
+144	入力: iCodeShinryoka ← 「|𠮷野家2026/02/30」 → 「2026」
+145	入力: iNameShinryoka ← 「0000/00/00」 → 「0000/00/00」
+146	入力: iCodeShinryoka ← 「-11,000\」 → 「1100」
+147	入力: iCodeShinryoka ← 「0466-00-0000"」 → 「0466」
+148	入力: iCodeShinryoka ← 「' OR '1'='1」 → 「11」
+149	入力: iNameShinryoka ← 「R08.12.08\x1F」 → 「R08.12.08\x1F」
+150	キー: F3（FormMasterShinryoka2）
+151	入力: iCodeShinryoka ← 「1,000」 → 「1000」
+152	入力: iNameShinryoka ← 「abc@example.jp😀」 → 「abc@example.jp😀」
+153	キー: F12（FormMasterShinryoka2）
+154	メニュー: navHikiotoshi
+155	メニュー: navKaiin
+156	メニュー: navHikiotoshi
+157	メニュー: btnRepChosyuMeisaiYear
+158	×: FormOutChosyuMeisaiYear2
+159	メニュー: btnXlsFurikomiIrai
+160	入力: iDate ← 「aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa…（300 文字）」 → 「R09/01/15」
+161	入力: iDate ← 「1,000'\」 → 「1000」
+162	×: FormOutExcelFurikomiIrai2
+163	メニュー: btnRepHikiIkaiMeisai
+164	入力: iIkaiTo ← 「a"-99999999」 → 「a"-99999999」
+165	キー: F9（FormOutHikiotoshiIkaiMeisai2）
+166	入力: iZoom ← 「~2026/02/30R08.12.08」 → 「2026」
+167	入力: iZoom ← 「%;\x0D\x0A」 → 「2026」
+168	入力: iZoom ← 「-1」 → 「1」
+169	入力: iZoom ← 「😀1,000」 → 「1000」
+170	選択: iZoomList 選ぶ 5
+171	入力: iZoom ← 「１２３４５]1e5」 → 「1234」
+172	×: FormReportPreview2
+173	入力: iIkaiFrom ← 「0000/00/009999/12/319999/12/31」 → 「0000/00/009999/12/319999/12/31」
+174	入力: iIkaiTo ← 「--[*」 → 「--[*」
+175	入力: iTaishoYM ← 「]」 → 「R08/12」
+176	入力: iCostTo ← 「"０"０"０"０"０"０"０"０"０"０"０"０"０"０"０"０"０"０"０"０"０"０"０"０"０"０"０"０"０"０…（300 文字）」 → 「0」
+177	入力: iIkaiTo ← 「あいう０見本　太郎」 → 「あいう０見本　太郎」
+178	入力: iIkaiFrom ← 「」 → 「」
+179	キー: F9（FormOutHikiotoshiIkaiMeisai2）
+180	入力: iPage ← 「2026/02/30"あいう」 → 「2026」
+181	×: FormReportPreview2
+182	入力: iIkaiFrom ← 「abc@example.jpabc@example.jp０」 → 「abc@example.jpabc@example.jp０」
+183	入力: iIkaiTo ← 「]\x01\x09」 → 「]」
+184	選択: rdoTangetsu クリック
+185	キー: F9（FormOutHikiotoshiIkaiMeisai2）
+186	入力: iZoom ← 「あいう]」 → 「138」
+187	入力: iPage ← 「H31/05/01」 → 「3105」
+188	×: FormReportPreview2
+189	入力: iCostFrom ← 「髙﨑」 → 「」
+190	入力: iIkaiFrom ← 「😀」 → 「😀」
+191	入力: iCostFrom ← 「あいう」 → 「」
+192	キー: F12（FormOutHikiotoshiIkaiMeisai2）
+193	メニュー: btnCreateIfaxFile
+194	キー: F12（FormCreateIfaxFile2）
+195	メニュー: btnRepHikiIkaiShukei
+196	×: FormOutHikiotoshiIkaiShukei2
+197	メニュー: navKaiin
+198	メニュー: btnXlsKaihiShinsei
+199	キー: F11（FormOutExcelKaihiShinsei2）
+200	入力: iKaiinFrom ← 「2026-12-080.5」 → 「2026-12-080.5」
+201	入力: iKaiinFrom ← 「1,000a_」 → 「1,000a_」
+202	入力: iKaiinFrom ← 「\x0D\x0A」 → 「1,000a_」
+203	キー: F12（FormOutExcelKaihiShinsei2）
+204	メニュー: btnXlsShiminByoin
+205	×: FormOutExcelShimingyoinKaihi2
+206	メニュー: btnRepKaiinJoho
+207	選択: chkTaikai クリック
+208	キー: F9（FormOutKaiinJoho2）
+209	入力: iZoom ← 「|」 → 「138」
+210	入力: iZoom ← 「\x01」 → 「138」
+211	×: FormReportPreview2
+212	キー: F9（FormOutKaiinJoho2）
+213	入力: iZoom ← 「9999/12/31𠮷野家]」 → 「9999」
+214	入力: iZoom ← 「abc@example.jp０あいう」 → 「0」
+215	入力: iPage ← 「' OR '1'='1😀0000/00/00」 → 「  11」
+216	入力: iZoom ← 「1e5」 → 「15」
+217	×: FormReportPreview2
+218	選択: rdoOpSignNone クリック
+219	選択: chkZaiseki クリック
+220	選択: rdoOpSignAto クリック
+221	キー: F12（FormOutKaiinJoho2）
+222	メニュー: navMaster
+223	メニュー: btnMasterBankCode
+224	入力: iShiten ← 「&０[」 → 「＆０［」
+225	キー: F2（FormMasterBankCode2）
+226	入力: iFullNameBank ← 「~a~a~a~a~a~a~a~a~a~a~a~a~a~a~a~a~a~a~a~a~a~a~a~a~a~a~a~a~a~a…（300 文字）」 → 「~a~a~a~a~a~a~a~a~a~a~a~a~a~a~a~a~a~a~a~a~a~a~a~a~a~a~a~a~a~a…（255 文字）」
+227	キー: F11（FormMasterBankCode2_DlgEntry）
+228	キー: F11（FormMasterBankCode2_DlgEntry）
+229	キー: F11（FormMasterBankCode2_DlgEntry）
+230	入力: iNameKanaBank ← 「*髙﨑０」 → 「*0」
+231	入力: iNameShiten ← 「1e5髙﨑」 → 「1e5髙﨑」
+232	入力: iNameShiten ← 「--」 → 「－－」
+233	キー: F12（FormMasterBankCode2_DlgEntry）
+234	メッセージ: Yes [確認] 入力内容をキャンセルします。編集した内容は破棄されますがよろしいですか？
+235	入力: iBank ← 「0466-00-0000"」 → 「0466－00－0000＂」
+236	キー: F2（FormMasterBankCode2）
+237	入力: iBankCode ← 「😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀…（300 文字）」 → 「」
+238	キー: F12（FormMasterBankCode2_DlgEntry）
+239	キー: F3（FormMasterBankCode2）
+240	入力: iBank ← 「\x1F0000/00/00𠮷野家」 → 「0466－00－0000＂\x1F0000／0」
+241	入力: iBank ← 「0000/00/00髙﨑」 → 「0000／00／00髙﨑」
+242	キー: F4（FormMasterBankCode2）
+243	入力: iBank ← 「あいう\x1F」 → 「あいう\x1F」
+244	入力: iBank ← 「`😀見本　太郎」 → 「｀😀見本　太郎」
+245	入力: iShiten ← 「|0000/00/00%」 → 「｜0000／00／00％」
+246	キー: F12（FormMasterBankCode2）
+247	メニュー: navMaster
+248	メニュー: btnMasterTantosha
+249	キー: F3（FormMasterTantosha2）
+250	選択: iAuth 選ぶ 1
+251	キー: F11（FormMasterTantosha2_DlgEntry）
+252	メッセージ: × [警告] 管理者が1人もいなくなるため、1 : 見本　花子を一般に変更、または削除することはできません。
+253	入力: iCode ← 「R08.12.08--𠮷野家」 → 「081208」
+254	キー: F5（FormMasterTantosha2_DlgEntry）
+255	キー: F12（FormMasterTantosha2_DlgPwd）
+256	×: FormMasterTantosha2_DlgEntry
+257	メッセージ: × [確認] 入力内容をキャンセルします。編集した内容は破棄されますがよろしいですか？
+258	キー: F11（FormMasterTantosha2_DlgEntry）
+259	メッセージ: × [警告] 管理者が1人もいなくなるため、81208 : 見本　花子を一般に変更、または削除することはできません。
+260	入力: iCode ← 「|𠮷野家」 → 「081208」
+261	入力: iCode ← 「'髙﨑R08.12.08」 → 「081208」
+262	入力: iName ← 「251-0000」 → 「251-0000」
+263	キー: F11（FormMasterTantosha2_DlgEntry）
+264	メッセージ: OK [警告] 管理者が1人もいなくなるため、81208 : 251-0000を一般に変更、または削除することはできません。
+265	入力: iCode ← 「`-999999992026-12-08」 → 「999999」
+266	キー: F11（FormMasterTantosha2_DlgEntry）
+267	メッセージ: OK [警告] 管理者が1人もいなくなるため、999999 : 251-0000を一般に変更、または削除することはできません。
+268	入力: iName ← 「髙﨑」 → 「髙﨑」
+269	選択: iAuth 選ぶ 0
+270	キー: F11（FormMasterTantosha2_DlgEntry）
+271	×: FormMasterTantosha2
+272	メニュー: navKaiin
+273	メニュー: btnXlsKaihiShinsei
+274	入力: iKaiinFrom ← 「--」 → 「--」
+275	入力: iKaiinFrom ← 「\x01%2026/02/30」 → 「%2026/02/30」
+276	入力: iKaiinFrom ← 「0466-00-0000H31/05/01'」 → 「0466-00-0000H31/05/01'」
+277	入力: iKaiinFrom ← 「9999/12/31」 → 「9999/12/31」
+278	入力: iKaiinFrom ← 「-99999999\2026-12-08」 → 「-99999999\2026-12-08」
+279	選択: chkTaikai クリック
+280	選択: rdoNyukaiKenshui クリック
+281	入力: iKaiinFrom ← 「abc@example.jp」 → 「abc@example.jp」
+282	キー: F11（FormOutExcelKaihiShinsei2）
+283	キー: F12（FormOutExcelKaihiShinsei2）
+284	メニュー: btnRepKaiinJoho
+285	×: FormOutKaiinJoho2
+286	メニュー: btnRepIryoKikanList
+287	キー: F9（FormOutIryoKikan2）
+288	×: FormReportPreview2
+289	キー: F12（FormOutIryoKikan2）
+290	メニュー: navKaiin
+291	メニュー: btnRepKaihiUchiwakeYear
+292	入力: iKaiinTo ← 「髙﨑」 → 「髙﨑」
+293	選択: iZaisekiTo 選ぶ 3
+294	キー: F12（FormOutKaihiUchiwakeYear2）
+295	メニュー: navKaiin
+296	メニュー: btnKaiin
+297	入力: iSearchIsekiTorokuNo ← 「0466-00-0000」 → 「0466000」
+298	入力: iSearch ← 「abc@example.jp」 → 「abc@example.jp」
+299	×: FormKaiin2
+300	メニュー: btnRepKaiinJoho
+301	×: FormOutKaiinJoho2
+302	メニュー: btnRepIryoKikanList
+303	入力: iKumiCode ← 「𠮷野家\x01」 → 「𠮷野家」
+304	選択: chkTaikaiNozoku クリック
+305	×: FormOutIryoKikan2
+306	メニュー: navMaster
+307	メニュー: btnMasterBankCode
+308	入力: iBank ← 「'」 → 「＇」
+309	入力: iShiten ← 「2026/02/30」 → 「2026／02／30」
+310	入力: iBank ← 「--0000/00/00」 → 「－－0000／00／00」
+311	キー: F3（FormMasterBankCode2）
+312	キー: F12（FormMasterBankCode2）
+313	メニュー: navHikiotoshi
+314	メニュー: navHikiotoshi
+315	メニュー: navKaiin
+316	メニュー: btnKaiin
+317	×: FormKaiin2
+318	メニュー: btnRepIryoKikanList
+319	×: FormOutIryoKikan2
+320	メニュー: btnRepKaihiYoteiYear
+321	選択: iZaisekiFrom 選ぶ -1
+322	入力: iIryoFrom ← 「0466-00-0000&😀」 → 「0466-00-0000&😀」
+323	キー: F12（FormOutKaihiYoteiYear2）
+324	メニュー: btnRepKaihiUchiwakeYear
+325	キー: F12（FormOutKaihiUchiwakeYear2）
+326	メニュー: btnMamisImport
+327	入力: iFile ← 「-1[`」 → 「-1[`」
+328	キー: F11（FormMamisImport2）
+329	メッセージ: × [エラー] ファイルが存在しません。
+330	入力: iFile ← 「-99999999」 → 「-99999999」
+331	入力: iFile ← 「a」 → 「a」
+332	キー: F11（FormMamisImport2）
+333	メッセージ: OK [エラー] ファイルが存在しません。
+334	キー: F11（FormMamisImport2）
+335	メッセージ: OK [エラー] ファイルが存在しません。
+336	入力: iFile ← 「\251-000099999999999999999999」 → 「\251-000099999999999999999999」
+337	入力: iFile ← 「\x1F\x0D\x0A」 → 「\251-000099999999999999999999\x1F」
+338	キー: F11（FormMamisImport2）
+339	メッセージ: OK [エラー] ファイルが存在しません。
+340	入力: iFile ← 「"*𠮷野家」 → 「"*𠮷野家」
+341	キー: F11（FormMamisImport2）
+342	メッセージ: OK [エラー] ファイルが存在しません。
+343	入力: iFile ← 「0466-00-0000&」 → 「0466-00-0000&」
+344	×: FormMamisImport2
+345	メニュー: btnRepKaihiUchiwakeMonth
+346	入力: iTaishoYM ← 「ｱｲｳ」 → 「R08/12」
+347	入力: iKaiinTo ← 「%0.5」 → 「%0.5」
+348	選択: iZaisekiFrom 選ぶ -1
+349	入力: iTaishoYM ← 「\x1F2026/02/30」 → 「R08/12\x1F2026/02/30」
+350	キー: F9（FormOutKaihiUchiwakeMonth2）
+351	入力: iPage ← 「a」 → 「1」
+352	×: FormReportPreview2
+353	入力: iTaishoYM ← 「あいう」 → 「R08/12」
+354	入力: iKaiinFrom ← 「1,000」 → 「1,000」
+355	キー: F12（FormOutKaihiUchiwakeMonth2）
+356	メニュー: btnRepKaihiUchiwakeYear
+357	入力: iKaiinTo ← 「2026/02/30|2026/02/30|2026/02/30|2026/02/30|2026/02/30|2026/…（308 文字）」 → 「2026/02/30|2026/02/30|2026/02/30|2026/02/30|2026/02/30|2026/…（308 文字）」
+358	入力: iTaishoYear ← 「%」 → 「R08」
+359	入力: iKaiinTo ← 「H31/05/01abc@example.jp99999999999999999999」 → 「H31/05/01abc@example.jp99999999999999999999」
+360	×: FormOutKaihiUchiwakeYear2
+361	メニュー: navMaster
+362	メニュー: navHikiotoshi
+363	メニュー: btnCreateBankFile
+364	入力: iDateYM ← 「~ｱｲｳ」 → 「R08/12」
+365	入力: iDate ← 「251-0000R08.12.08」 → 「251-0000R08.12.08」
+366	入力: iBank ← 「251-0000[」 → 「251-0000[」
+367	入力: iBank ← 「&」 → 「&」
+368	キー: F11（FormCreateBankFile2）
+369	入力: iBank ← 「ｱｲｳ」 → 「ｱｲｳ」
+370	キー: F12（FormCreateBankFile2）
+371	メニュー: btnCreateBankFile
+372	入力: iBank ← 「😀」 → 「😀」
+373	×: FormCreateBankFile2
+374	メニュー: btnRepHikiIkaiMeisai
+375	入力: iIkaiFrom ← 「H31/05/01」 → 「H31/05/01」
+376	×: FormOutHikiotoshiIkaiMeisai2
+377	メニュー: btnRepHikiMeisai
+378	入力: iKaiinFrom ← 「[」 → 「[」
+379	入力: iCostFrom ← 「~」 → 「」
+380	×: FormOutHikiotoshiKaiinMeisai2
+381	メニュー: btnRepHikiIkaiMeisai
+382	キー: F9（FormOutHikiotoshiIkaiMeisai2）
+383	×: FormReportPreview2
+384	キー: F9（FormOutHikiotoshiIkaiMeisai2）
+385	入力: iZoom ← 「髙﨑0000/00/00」 → 「0000」
+386	×: FormReportPreview2
+387	入力: iTaishoYM ← 「_R08.12.08」 → 「R08.12.08」
+388	入力: iTaishoYM ← 「2026-12-082026-12-082026-12-082026-12-082026-12-082026-12-08…（300 文字）」 → 「2026-12-082026-12-082026-12-082026-12-082026-12-082026-12-08…（300 文字）」
+389	キー: F12（FormOutHikiotoshiIkaiMeisai2）
+390	メニュー: btnRepHikiKozaShukei
+391	×: FormOutHikiotoshiKozaShukei2
+392	メニュー: btnRepHikiIkaiShukei
+393	選択: rdoFukusu クリック
+394	入力: iTaishoYM ← 「999999999999999999999999999999999999999999999999999999999999…（320 文字）」 → 「999999999999999999999999999999999999999999999999999999999999…（320 文字）」
+395	入力: iIkaiTo ← 「"' OR '1'='10.5」 → 「"' OR '1'='10.5」
+396	入力: iIkaiFrom ← 「2026-12-08~𠮷野家」 → 「2026-12-08~𠮷野家」
+397	入力: iIkaiFrom ← 「0.5\x01０」 → 「０」
+398	入力: iTaishoYMTo ← 「\」 → 「R08/12」
+399	入力: iTaishoYM ← 「\a\x09」 → 「R08/12」
+400	入力: iIkaiFrom ← 「_||」 → 「_||」
+後始末	×: FormOutHikiotoshiIkaiShukei2

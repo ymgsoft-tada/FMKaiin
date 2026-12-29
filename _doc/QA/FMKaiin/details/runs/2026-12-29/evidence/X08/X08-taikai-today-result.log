@@ -1,0 +1,50 @@
+ok 6 login 1 mihon
+ok 7 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 8 click btnKaiin
+ok 9 wait-long FormKaiin2 60  [タイトル: 会員データ]
+ok 10 select-row grid 0
+ok 12 key F6
+ok 13 wait FormKaiin2_DlgHistory  [タイトル: 会員情報：在籍期間]
+ok 14 show-value iTotal.Text  [値:  28年8ヶ月]
+    F_Code	F_Range	F_From
+    10001	平成10年04月01日 ～ 令和08年12月29日（28年8ヶ月）	1998/04/01
+    （1 行）
+ok 15 show-table dvGrid
+ok 16 key F12
+ok 17 wait FormKaiin2  [タイトル: 会員データ]
+ok 18 key F3
+ok 19 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 20 set iZaiseki index:0
+ok 21 key F7
+ok 22 type iTaikaiDate 2026/12/29  [→ 「2026/12/29」（10 字）]
+ok 23 press Tab
+ok 24 show-value iTaikaiDate.Value  [値: 2026/12/29]
+ok 25 key F11
+ok 26 expect-tooltip 在籍区分を「退会」にしてください。  [表示: [入力値不正] 退会年月日が入力されています。在籍区分を「退会」にしてください。]
+ok 27 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 28 type iTaikaiDate 2026/12/30  [→ 「2026/12/30」（10 字）]
+ok 29 press Tab
+ok 30 show-value iTaikaiDate.Value  [値: 2026/12/30]
+ok 31 key F11
+ok 32 wait FormKaiin2  [タイトル: 会員データ]
+ok 34 select-row grid 0
+ok 35 key F3
+ok 36 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 37 key F7
+ok 38 type iTaikaiDate 2099/03/31  [→ 「2099/03/31」（10 字）]
+ok 39 press Tab
+ok 40 key F11
+ok 41 wait FormKaiin2  [タイトル: 会員データ]
+ok 42 select-row grid 0
+ok 43 key F6
+ok 44 wait FormKaiin2_DlgHistory  [タイトル: 会員情報：在籍期間]
+ok 45 show-value iTotal.Text  [値:  101年0ヶ月]
+    F_Code	F_Range	F_From
+    10001	平成10年04月01日 ～ 令和81年03月31日（101年0ヶ月）	1998/04/01
+    （1 行）
+ok 46 show-table dvGrid
+ok 47 key F12
+ok 48 wait FormKaiin2  [タイトル: 会員データ]
+ok 49 key F12
+ok 50 wait FormMain2  [タイトル: 会員管理システム]
+ALL PASSED

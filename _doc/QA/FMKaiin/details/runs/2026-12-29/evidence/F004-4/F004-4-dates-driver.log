@@ -1,0 +1,97 @@
+ok 4 sql UPDATE t_kaiin SET Kaiin_Memo = '備考の1行目' , Kaiin_TypeGenmen = 2, ID_Ishikai_Idomae = 5, Kaiin_Shiteii = 1026, Kaiin_ShiteiiEtc = '他', Kaiin_DateShonin=#2010/04/01#, Kaiin_DateShinsei=#2010/03/01#, ID_Ishikai_Idosaki=6, Kaiin_TypeTaikaiJiyu=3 WHERE CD_Kaiin = 3103  [行数: 1]
+ok 5 login 1 mihon
+ok 6 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 7 click btnKaiin
+ok 8 wait-long FormKaiin2 60  [タイトル: 会員データ]
+ok 9 expect-value dvKaiin.Count 45
+ok 11 select-row grid 0
+ok 12 show-value funckey.Name  [値: funckey]
+ok 13 set chkUnUsed checked:true
+ok 14 select-row grid 29
+ok 15 key F8
+ok 16 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：追加(再入会)]
+ok 17 show-text lblModeInfo  [「退会した会員：3103　退会2026/11/30　　同じ人を、新しい会員データとして登録します（異動情報を引き継ぎます）」（60 字）]
+ok 18 show-text iCode  [「」（0 字）]
+ok 19 capture G1-rejoin-open
+ok 20 key F11
+ok 21 expect-tooltip 空欄  [表示: [入力必須項目] 空欄にする事はできません。]
+ok 22 type iCode 3103  [→ 「3103」（4 字）]
+ok 23 type iNyukaiDate 2026/12/01  [→ 「2026/12/01」（10 字）]
+ok 24 key F11
+ok 25 show-tooltip  [[重複しています。] 入力されたコードは既に使用されています。他のコードを指定してください。]
+ok 26 type iCode 8001  [→ 「8001」（4 字）]
+ok 27 type iNyukaiDate 2026/11/30  [→ 「2026/11/30」（10 字）]
+ok 28 key F11
+ok 29 show-tooltip  [[入力値不正] 前回の退会年月日（R08/11/30）より後の日付を指定してください。]
+ok 30 type iNyukaiDate 2026/11/29  [→ 「2026/11/29」（10 字）]
+ok 31 key F11
+ok 32 show-tooltip  [[入力値不正] 前回の退会年月日（R08/11/30）より後の日付を指定してください。]
+ok 33 type iNyukaiDate 2026/12/01  [→ 「2026/12/01」（10 字）]
+ok 34 key F7
+ok 35 show-text iTaikaiDate  [「」（0 字）]
+ok 36 show-text iTaikaiJiyu  [「」（0 字）]
+ok 37 show-text iIshikaiIdosaki  [「」（0 字）]
+ok 38 show-text iMemo  [「備考の1行目」（6 字）]
+ok 39 show-value dvKaiinIdo.Count  [値: 0]
+ok 40 key F11
+ok 41 wait FormKaiin2  [タイトル: 会員データ]
+ok 42 show-value dvKaiin.Count  [値: 53]
+ok 44 select-row grid 29
+ok 45 key F8
+ok 46 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：追加(再入会)]
+ok 47 type iCode 8002  [→ 「8002」（4 字）]
+ok 48 type iNyukaiDate 2027/01/01  [→ 「2027/01/01」（10 字）]
+ok 49 key F11
+ok 50 show-tooltip  [[入力値不正] 同じ人の在籍中の会員データの入会年月日（R08/12/01）より前の日付を指定してください。]
+ok 51 key F12
+ok 52 msgbox Yes  [メッセージ: [確認] 入力内容をキャンセルします。編集した内容は破棄されますがよろしいですか？]
+ok 53 wait FormKaiin2  [タイトル: 会員データ]
+ok 55 select-row grid 28
+ok 56 key F8
+ok 57 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：追加(再入会)]
+ok 58 type iCode 8003  [→ 「8003」（4 字）]
+ok 59 type iNyukaiDate 2026/11/02  [→ 「2026/11/02」（10 字）]
+ok 60 key F11
+ok 61 wait FormKaiin2  [タイトル: 会員データ]
+ok 63 select-row grid 28
+ok 64 key F3
+ok 65 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 66 key F7
+ok 67 type iTaikaiDate 2026/11/02  [→ 「2026/11/02」（10 字）]
+ok 68 key F11
+ok 69 show-tooltip  [[入力値不正] 再入会後の入会年月日（R08/11/02）より前の日付を指定してください。]
+ok 70 type iTaikaiDate 2026/12/31  [→ 「2026/12/31」（10 字）]
+ok 71 key F11
+ok 72 show-tooltip  [[入力値不正] 再入会後の入会年月日（R08/11/02）より前の日付を指定してください。]
+ok 74 type iTaikaiDate  [→ 「」（0 字）]
+ok 75 set iZaiseki index:0
+ok 76 key F11
+ok 77 show-tooltip  [[入力値不正] 再入会後の入会年月日（R08/11/02）より前の日付を指定してください。]
+ok 78 key F12
+ok 79 msgbox Yes  [メッセージ: [確認] 入力内容をキャンセルします。編集した内容は破棄されますがよろしいですか？]
+ok 80 wait FormKaiin2  [タイトル: 会員データ]
+ok 82 select-row grid 31
+ok 83 key F3
+ok 84 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 85 show-text iCode  [「3105」（4 字）]
+ok 86 set iZaiseki index:2
+ok 87 key F11
+ok 88 wait FormKaiin2  [タイトル: 会員データ]
+ok 89 key F8
+ok 90 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：追加(再入会)]
+ok 91 type iCode 8004  [→ 「8004」（4 字）]
+ok 92 type iNyukaiDate 2027/04/01  [→ 「2027/04/01」（10 字）]
+ok 93 key F11
+ok 94 wait FormKaiin2  [タイトル: 会員データ]
+ok 95 key F12
+ok 96 wait FormMain2  [タイトル: 会員管理システム]
+ok 97 click navHikiotoshi
+ok 98 click btnHikiotoshi
+ok 99 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 100 type iDateYM 2026/12  [→ 「2026/12」（7 字）]
+ok 101 press Tab
+ok 102 key F5
+ok 103 msgbox Yes  [メッセージ: [確認] 令和08年12月度の引落データを作成します。よろしいですか？]
+ok 104 msgbox OK  [メッセージ: [成功] 令和08年12月度の引落データを作成しました。]
+ok 105 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ALL PASSED

@@ -1,0 +1,56 @@
+ok 5 login 1 mihon
+ok 6 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 7 click navMaster
+ok 8 click btnMasterBasic
+ok 9 wait FormMasterBasic2  [タイトル: 基本情報]
+ok 10 show-text iName  [「公益社団法人　見本市医師会」（13 字）]
+ok 11 type iName 鍵の医師会  [→ 「鍵の医師会」（5 字）]
+ok 12 vkey Tab  [フォーカス: iNameFurigana]
+ok 13 type iTel1_1 099  [→ 「099」（3 字）]
+ok 14 type iTel1_2 111  [→ 「111」（3 字）]
+ok 15 type iTel1_3 2222  [→ 「2222」（4 字）]
+ok 16 vkey Tab  [フォーカス: iFax_1]
+ok 17 put result\lockon.png on
+ok 18 sleep 3000
+ok 19 key F11
+ok 20 wait-long FormMain2 90  [タイトル: 会員管理システム]
+ok 21 show-top  [FormMain2 会員管理システム]
+ok 22 capture after-f11
+ok 23 show-sql SELECT BAS_Name FROM t_basic  [値: 公益社団法人　見本市医師会]
+ok 24 show-sql SELECT BAS_Tel1 FROM t_basic  [値: 0466-00-0000]
+ok 25 put result\lockoff.png off
+ok 26 sleep 3000
+ok 27 click navMaster
+ok 28 click btnMasterBasic
+ok 29 wait FormMasterBasic2  [タイトル: 基本情報]
+ok 30 show-text iName  [「公益社団法人　見本市医師会」（13 字）]
+ok 31 show-text iTel1_1  [「0466」（4 字）]
+ok 32 capture reopen
+ok 33 type iNameDaihyo 後の代表  [→ 「後の代表」（4 字）]
+ok 34 vkey Tab  [フォーカス: iPost1]
+ok 35 key F11
+ok 36 wait-long FormMain2 90  [タイトル: 会員管理システム]
+ok 37 show-sql SELECT BAS_Name FROM t_basic  [値: 公益社団法人　見本市医師会]
+ok 38 show-sql SELECT BAS_NameDaihyo FROM t_basic  [値: 後の代表]
+ok 39 show-sql SELECT BAS_Tel1 FROM t_basic  [値: 0466-00-0000]
+NG 0 (err.log) : 実行中に、エラー ログへの書き込みがありました。
+▼ [Error Log System] is starting... time = 2026/12/29 15:34:13
+▼---------- [2026/12/29 15:34:28][ : 0] Update
+の書き出しに失敗。
+
+▼---------- [2026/12/29 15:34:28][ : 0] Update
+■■■ Exception
+   Source     = Microsoft JET Database Engine
+   Type       = System.Data.OleDb.OleDbException
+   Message    = Could not update; currently locked.
+   StackTrace = 
+   場所 System.Data.Common.DbDataAdapter.UpdatedRowStatusErrors(RowUpdatedEventArgs rowUpdatedEvent, BatchCommandInfo[] batchCommands, Int32 commandCount)
+   場所 System.Data.Common.DbDataAdapter.UpdatedRowStatus(RowUpdatedEventArgs rowUpdatedEvent, BatchCommandInfo[] batchCommands, Int32 commandCount)
+   場所 System.Data.Common.DbDataAdapter.Update(DataRow[] dataRows, DataTableMapping tableMapping)
+   場所 System.Data.Common.DbDataAdapter.UpdateFromDataTable(DataTable dataTable, DataTableMapping tableMapping)
+   場所 System.Data.Common.DbDataAdapter.Update(DataTable dataTable)
+   場所 ComponentDB.DBAdapter.Update(DataTable dtbl)
+■■■ Exception
+
+
+FAILED 1

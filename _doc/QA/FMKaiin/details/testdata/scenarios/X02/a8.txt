@@ -1,0 +1,6 @@
+login 1 mihon
+wait FormMain2
+click btnKaiin
+wait FormKaiin2
+key F12
+wait FormMain2

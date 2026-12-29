@@ -1,0 +1,112 @@
+# redo-RE-K35-ctrl6 A7: Ctrl+Shift+6（見えない字 U+001E）を、F012-2・F014・F015・F016・F031 の画面で押す。QA-005 が起きるか（欄を離れると未選択・前の値になるか、その後 F9 で何が起きるか）。K-35
+#db qa-demo
+#timeout 1200
+login 1 mihon
+wait-long FormMain2 120
+kbd
+# F012-2 医療機関一覧表
+click navKaiin
+click btnRepIryoKikanList
+wait FormOutIryoKikan2
+type iIryoFrom 20002
+vkey Ctrl+Shift+D6
+show-text iIryoFrom
+vkey Tab
+show-value iIryoFrom.SelectedValue
+show-text iIryoFrom
+vkey F9
+wait-long FormReportPreview2 180
+show-value repInfo.MaxPage
+close
+wait FormOutIryoKikan2
+key F12
+wait FormMain2
+# F014 年会費内訳書
+click btnRepKaihiUchiwakeYear
+wait FormOutKaihiUchiwakeYear2
+type iKaiinFrom 10002
+vkey Ctrl+Shift+D6
+show-text iKaiinFrom
+vkey Tab
+show-value iKaiinFrom.SelectedValue
+show-text iKaiinFrom
+show-text iTaishoYear
+focus iTaishoYear
+vkey End
+vkey Ctrl+Shift+D6
+show-text iTaishoYear
+vkey Tab
+show-text iTaishoYear
+show-value iTaishoYear.Value
+vkey F9
+wait-long FormReportPreview2 180
+show-value repInfo.MaxPage
+close
+wait FormOutKaihiUchiwakeYear2
+key F12
+wait FormMain2
+# F015 会費種別一覧表
+click btnRepKaihiList
+wait FormOutKaihiList2
+type iKaihiFrom 12000
+vkey Ctrl+Shift+D6
+show-text iKaihiFrom
+vkey Tab
+show-value iKaihiFrom.SelectedValue
+show-text iKaihiFrom
+vkey F9
+wait-long FormReportPreview2 180
+show-value repInfo.MaxPage
+close
+wait FormOutKaihiList2
+key F12
+wait FormMain2
+# F016 年間会費徴収予定通知書
+click btnRepKaihiYoteiYear
+wait FormOutKaihiYoteiYear2
+type iKaiinFrom 10002
+vkey Ctrl+Shift+D6
+show-text iKaiinFrom
+vkey Tab
+show-value iKaiinFrom.SelectedValue
+show-text iKaiinFrom
+type iIryoFrom 20002
+vkey Ctrl+Shift+D6
+show-text iIryoFrom
+vkey Tab
+show-value iIryoFrom.SelectedValue
+show-text iIryoFrom
+show-text iTaishoYM
+focus iTaishoYM
+vkey End
+vkey Ctrl+Shift+D6
+show-text iTaishoYM
+vkey Tab
+show-text iTaishoYM
+show-value iTaishoYM.Value
+vkey F9
+wait-long FormReportPreview2 180
+show-value repInfo.MaxPage
+close
+wait FormOutKaihiYoteiYear2
+key F12
+wait FormMain2
+# F031 宛名ラベル
+click navHikiotoshi
+click btnRepAtenaLabel
+wait-long FormOutAtenaLabel2 120
+type iKaiinFrom 10002
+vkey Ctrl+Shift+D6
+show-text iKaiinFrom
+vkey Tab
+show-value iKaiinFrom.SelectedValue
+show-text iKaiinFrom
+type iSearch 10002
+vkey Ctrl+Shift+D6
+show-text iSearch
+show-value grid.RowCount
+vkey F9
+wait-long FormReportPreview2 180
+show-value repInfo.MaxPage
+close
+wait FormOutAtenaLabel2

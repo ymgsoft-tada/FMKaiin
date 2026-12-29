@@ -1,0 +1,69 @@
+# redo-RF-X09-m04 K-44（M-04）: R014 引落金額確認表のプレビューの「印刷」で、印刷の画面で選んだページの範囲・部数・「選択した部分」が、出力に効くか（負荷用、全会員、10 月、25 ページ）
+# 印刷の画面（PrintDlgExW）は printdlg-fake で、選んで「印刷」を押したことにする。出力は Microsoft Print to PDF で、保存先のファイルへ直に書く（紙は出ない。保存先を聞く画面も出ない）
+# 道具: 担当 RF の写しのドライバー。go.sh で流す。比べるのは redo-RF-X09-m04.check.py
+#db qa-load
+#timeout 1800
+login 1 mihon
+wait-long FormMain2 60
+click navHikiotoshi
+click btnRepHikiotoshiKakunin
+wait FormOutHikiotoshiKakunin2
+set rdoTangetsu checked:true
+set iTaishoYM 2026/10/01
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+set iShiharaiFrom index:-1
+set iShiharaiTo index:-1
+key F9
+wait-long FormReportPreview2 120
+preview-ready 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\ref.pdf
+wait-long FormReportPreview2 300
+# 印刷の画面を取り消した。何も出ず、プレビューに戻る
+printdlg-fake cancel
+click btnPrint
+wait FormReportPreview2
+msgbox-none
+printdlg-seen
+# ページの範囲
+printdlg-fake some:2-3 1 collate out\p-2-3.pdf
+click btnPrint
+wait-file out\p-2-3.pdf 180
+printdlg-seen
+wait FormReportPreview2
+printdlg-fake some:25-25 1 collate out\p-25-25.pdf
+click btnPrint
+wait-file out\p-25-25.pdf 180
+printdlg-seen
+printdlg-fake all 1 collate out\p-all.pdf
+click btnPrint
+wait-file out\p-all.pdf 300
+printdlg-seen
+# 選択した部分（いまのページ）: 1 ページ目を表示しているとき
+printdlg-fake sel 1 collate out\p-sel-1.pdf
+click btnPrint
+wait-file out\p-sel-1.pdf 180
+printdlg-seen
+# 最後のページまで進めてから
+preview-walk
+printdlg-fake sel 1 collate out\p-sel-25.pdf
+click btnPrint
+wait-file out\p-sel-25.pdf 180
+printdlg-seen
+# 部数
+printdlg-fake some:1-2 2 collate out\p-c2.pdf
+click btnPrint
+wait-file out\p-c2.pdf 180
+printdlg-seen
+printdlg-fake some:1-2 2 nocollate out\p-c2n.pdf
+click btnPrint
+wait-file out\p-c2n.pdf 180
+printdlg-seen
+wait FormReportPreview2
+msgbox-none
+close
+wait FormOutHikiotoshiKakunin2
+key F12
+wait FormMain2

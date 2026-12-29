@@ -1,0 +1,148 @@
+ok 6 copy D:/temp/cc/claude/f9695674968b5f73/82bab010-d321-4caa-aafe-a52c3bfbb51b/scratchpad/qa/scen/G15/files/notzip.dbz out\notzip.dbz
+ok 7 copy D:/temp/cc/claude/f9695674968b5f73/82bab010-d321-4caa-aafe-a52c3bfbb51b/scratchpad/qa/scen/G15/files/empty.dbz out\empty.dbz
+ok 8 copy D:/temp/cc/claude/f9695674968b5f73/82bab010-d321-4caa-aafe-a52c3bfbb51b/scratchpad/qa/scen/G15/files/cut.dbz out\cut.dbz
+ok 9 copy D:/temp/cc/claude/f9695674968b5f73/82bab010-d321-4caa-aafe-a52c3bfbb51b/scratchpad/qa/scen/G15/files/garbagedb.dbz out\garbagedb.dbz
+ok 10 copy D:/temp/cc/claude/f9695674968b5f73/82bab010-d321-4caa-aafe-a52c3bfbb51b/scratchpad/qa/scen/G15/files/halfdb.dbz out\halfdb.dbz
+ok 11 copy D:/temp/cc/claude/f9695674968b5f73/82bab010-d321-4caa-aafe-a52c3bfbb51b/scratchpad/qa/scen/G15/files/nodb.dbz out\nodb.dbz
+ok 12 copy D:/temp/cc/claude/f9695674968b5f73/82bab010-d321-4caa-aafe-a52c3bfbb51b/scratchpad/qa/scen/G15/files/subdir.dbz out\subdir.dbz
+ok 13 copy D:/temp/cc/claude/f9695674968b5f73/82bab010-d321-4caa-aafe-a52c3bfbb51b/scratchpad/qa/scen/G15/files/notkaiin.dbz out\notkaiin.dbz
+ok 14 copy D:/temp/cc/claude/f9695674968b5f73/82bab010-d321-4caa-aafe-a52c3bfbb51b/scratchpad/qa/scen/G15/files/upper.dbz out\upper.dbz
+ok 15 copy D:/temp/cc/claude/f9695674968b5f73/82bab010-d321-4caa-aafe-a52c3bfbb51b/scratchpad/qa/scen/G15/files/good.dbz out\good.dbz
+ok 16 login 1 ＊＊＊
+ok 17 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 18 file-info Data.db  [5369856 バイト、SHA-256 52a28c282357]
+ok 19 click btnDataRestore
+ok 20 filedialog out\notzip.dbz  [ダイアログ: 復元するファイルを指定してください。]
+ok 21 msgbox OK 何らかの理由により  [メッセージ: [エラー] 何らかの理由によりデータのデータ復元に失敗しました。]
+ok 22 wait FormMain2  [タイトル: 会員管理システム]
+ok 23 expect-file temp_re missing
+ok 24 click btnDataRestore
+ok 25 filedialog out\empty.dbz  [ダイアログ: 復元するファイルを指定してください。]
+ok 26 msgbox OK 何らかの理由により  [メッセージ: [エラー] 何らかの理由によりデータのデータ復元に失敗しました。]
+ok 27 wait FormMain2  [タイトル: 会員管理システム]
+ok 28 expect-file temp_re missing
+ok 29 click btnDataRestore
+ok 30 filedialog out\cut.dbz  [ダイアログ: 復元するファイルを指定してください。]
+ok 31 msgbox OK 何らかの理由により  [メッセージ: [エラー] 何らかの理由によりデータのデータ復元に失敗しました。]
+ok 32 wait FormMain2  [タイトル: 会員管理システム]
+ok 33 expect-file temp_re missing
+ok 34 click btnDataRestore
+ok 35 filedialog out\garbagedb.dbz  [ダイアログ: 復元するファイルを指定してください。]
+ok 36 msgbox OK 何らかの理由により  [メッセージ: [エラー] 何らかの理由によりデータのデータ復元に失敗しました。]
+ok 37 wait FormMain2  [タイトル: 会員管理システム]
+ok 38 expect-file temp_re missing
+ok 39 click btnDataRestore
+ok 40 filedialog out\halfdb.dbz  [ダイアログ: 復元するファイルを指定してください。]
+ok 41 msgbox OK 何らかの理由により  [メッセージ: [エラー] 何らかの理由によりデータのデータ復元に失敗しました。]
+ok 42 wait FormMain2  [タイトル: 会員管理システム]
+ok 43 expect-file temp_re missing
+ok 44 click btnDataRestore
+ok 45 filedialog out\nodb.dbz  [ダイアログ: 復元するファイルを指定してください。]
+ok 46 msgbox OK 何らかの理由により  [メッセージ: [エラー] 何らかの理由によりデータのデータ復元に失敗しました。]
+ok 47 wait FormMain2  [タイトル: 会員管理システム]
+ok 48 expect-file temp_re missing
+ok 49 click btnDataRestore
+ok 50 filedialog out\subdir.dbz  [ダイアログ: 復元するファイルを指定してください。]
+ok 51 msgbox OK 何らかの理由により  [メッセージ: [エラー] 何らかの理由によりデータのデータ復元に失敗しました。]
+ok 52 wait FormMain2  [タイトル: 会員管理システム]
+ok 53 expect-file temp_re missing
+ok 54 click btnDataRestore
+ok 55 filedialog out\notkaiin.dbz  [ダイアログ: 復元するファイルを指定してください。]
+ok 56 msgbox OK 会員管理システムのデータではありません  [メッセージ: [警告] 指定されたファイルは、会員管理システムのデータではありません。データ復旧を中止しました。]
+ok 57 wait FormMain2  [タイトル: 会員管理システム]
+ok 58 expect-file temp_re missing
+ok 59 click btnDataRestore
+ok 60 filedialog out\upper.dbz  [ダイアログ: 復元するファイルを指定してください。]
+ok 61 msgbox OK 9.9.9  [メッセージ: [エラー] DBVersion：9.9.9 は、システムでは管理できないデータです。]
+ok 62 wait FormMain2  [タイトル: 会員管理システム]
+ok 63 expect-file temp_re missing
+ok 64 lock out\good.dbz  [つかんだ（ReadWrite、ほかに許すのは None）: D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\G15\b\F002-bad\out\good.dbz]
+ok 65 click btnDataRestore
+NG 66 filedialog out\good.dbz : ScenarioException: ダイアログ「復元するファイルを指定してください。」が閉じませんでした（上書きの確認などが出ている可能性があります）。
+NG 0 (err.log) : 実行中に、エラー ログへの書き込みがありました。
+▼ [Error Log System] is starting... time = 2026/12/29 12:51:28
+▼---------- [2026/12/29 12:51:41][ : 0] Uncompress
+■■■ Exception
+   Source     = ICSharpCode.SharpZipLib
+   Type       = ICSharpCode.SharpZipLib.Zip.ZipException
+   Message    = Cannot find central directory
+   StackTrace = 
+   場所 ICSharpCode.SharpZipLib.Zip.ZipFile.ReadEntries()
+   場所 ICSharpCode.SharpZipLib.Zip.ZipFile..ctor(Stream stream, Boolean leaveOpen, StringCodec stringCodec)
+   場所 ICSharpCode.SharpZipLib.Zip.FastZip.ExtractZip(Stream inputStream, String targetDirectory, Overwrite overwrite, ConfirmOverwriteDelegate confirmDelegate, String fileFilter, String directoryFilter, Boolean restoreDateTime, Boolean isStreamOwner, Boolean allowParentTraversal)
+   場所 ICSharpCode.SharpZipLib.Zip.FastZip.ExtractZip(String zipFileName, String targetDirectory, String fileFilter)
+   場所 ComponentFile.SharpZip.Uncompress(String zipfile, String extractdir)
+■■■ Exception
+
+▼---------- [2026/12/29 12:51:44][ : 0] RestoreFromZip
+復元するData.dbが見つかりません。
+
+▼---------- [2026/12/29 12:51:48][ : 0] Uncompress
+■■■ Exception
+   Source     = ICSharpCode.SharpZipLib
+   Type       = ICSharpCode.SharpZipLib.Zip.ZipException
+   Message    = Cannot find central directory
+   StackTrace = 
+   場所 ICSharpCode.SharpZipLib.Zip.ZipFile.ReadEntries()
+   場所 ICSharpCode.SharpZipLib.Zip.ZipFile..ctor(Stream stream, Boolean leaveOpen, StringCodec stringCodec)
+   場所 ICSharpCode.SharpZipLib.Zip.FastZip.ExtractZip(Stream inputStream, String targetDirectory, Overwrite overwrite, ConfirmOverwriteDelegate confirmDelegate, String fileFilter, String directoryFilter, Boolean restoreDateTime, Boolean isStreamOwner, Boolean allowParentTraversal)
+   場所 ICSharpCode.SharpZipLib.Zip.FastZip.ExtractZip(String zipFileName, String targetDirectory, String fileFilter)
+   場所 ComponentFile.SharpZip.Uncompress(String zipfile, String extractdir)
+■■■ Exception
+
+▼---------- [2026/12/29 12:51:51][ : 0] set_ConnectString
+■■■ Exception
+   Source     = Microsoft JET Database Engine
+   Type       = System.Data.OleDb.OleDbException
+   Message    = Unrecognized database format 'D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\G15\b\F002-bad\temp_re\Data.db'.
+   StackTrace = 
+   場所 System.Data.OleDb.OleDbConnectionInternal..ctor(OleDbConnectionString constr, OleDbConnection connection)
+   場所 System.Data.OleDb.OleDbConnectionFactory.CreateConnection(DbConnectionOptions options, DbConnectionPoolKey poolKey, Object poolGroupProviderInfo, DbConnectionPool pool, DbConnection owningObject)
+   場所 System.Data.ProviderBase.DbConnectionFactory.CreateConnection(DbConnectionOptions options, DbConnectionPoolKey poolKey, Object poolGroupProviderInfo, DbConnectionPool pool, DbConnection owningConnection, DbConnectionOptions userOptions)
+   場所 System.Data.ProviderBase.DbConnectionFactory.CreateNonPooledConnection(DbConnection owningConnection, DbConnectionPoolGroup poolGroup, DbConnectionOptions userOptions)
+   場所 System.Data.ProviderBase.DbConnectionFactory.TryGetConnection(DbConnection owningConnection, TaskCompletionSource`1 retry, DbConnectionOptions userOptions, DbConnectionInternal oldConnection, DbConnectionInternal& connection)
+   場所 System.Data.ProviderBase.DbConnectionInternal.TryOpenConnectionInternal(DbConnection outerConnection, DbConnectionFactory connectionFactory, TaskCompletionSource`1 retry, DbConnectionOptions userOptions)
+   場所 System.Data.ProviderBase.DbConnectionClosed.TryOpenConnection(DbConnection outerConnection, DbConnectionFactory connectionFactory, TaskCompletionSource`1 retry, DbConnectionOptions userOptions)
+   場所 System.Data.ProviderBase.DbConnectionInternal.OpenConnection(DbConnection outerConnection, DbConnectionFactory connectionFactory)
+   場所 System.Data.OleDb.OleDbConnection.Open()
+   場所 ComponentDB.DB.set_ConnectString(String value)
+■■■ Exception
+
+▼---------- [2026/12/29 12:51:51][ : 0] checkRestoreFile
+復元するData.dbを開けません。
+
+▼---------- [2026/12/29 12:51:55][ : 0] set_ConnectString
+■■■ Exception
+   Source     = Microsoft JET Database Engine
+   Type       = System.Data.OleDb.OleDbException
+   Message    = Unrecognized database format 'D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\G15\b\F002-bad\temp_re\Data.db'.
+   StackTrace = 
+   場所 System.Data.OleDb.OleDbConnectionInternal..ctor(OleDbConnectionString constr, OleDbConnection connection)
+   場所 System.Data.OleDb.OleDbConnectionFactory.CreateConnection(DbConnectionOptions options, DbConnectionPoolKey poolKey, Object poolGroupProviderInfo, DbConnectionPool pool, DbConnection owningObject)
+   場所 System.Data.ProviderBase.DbConnectionFactory.CreateConnection(DbConnectionOptions options, DbConnectionPoolKey poolKey, Object poolGroupProviderInfo, DbConnectionPool pool, DbConnection owningConnection, DbConnectionOptions userOptions)
+   場所 System.Data.ProviderBase.DbConnectionFactory.CreateNonPooledConnection(DbConnection owningConnection, DbConnectionPoolGroup poolGroup, DbConnectionOptions userOptions)
+   場所 System.Data.ProviderBase.DbConnectionFactory.TryGetConnection(DbConnection owningConnection, TaskCompletionSource`1 retry, DbConnectionOptions userOptions, DbConnectionInternal oldConnection, DbConnectionInternal& connection)
+   場所 System.Data.ProviderBase.DbConnectionInternal.TryOpenConnectionInternal(DbConnection outerConnection, DbConnectionFactory connectionFactory, TaskCompletionSource`1 retry, DbConnectionOptions userOptions)
+   場所 System.Data.ProviderBase.DbConnectionClosed.TryOpenConnection(DbConnection outerConnection, DbConnectionFactory connectionFactory, TaskCompletionSource`1 retry, DbConnectionOptions userOptions)
+   場所 System.Data.ProviderBase.DbConnectionInternal.OpenConnection(DbConnection outerConnection, DbConnectionFactory connectionFactory)
+   場所 System.Data.OleDb.OleDbConnection.Open()
+   場所 ComponentDB.DB.set_ConnectString(String value)
+■■■ Exception
+
+▼---------- [2026/12/29 12:51:55][ : 0] checkRestoreFile
+復元するData.dbを開けません。
+
+▼---------- [2026/12/29 12:51:58][ : 0] RestoreFromZip
+復元するData.dbが見つかりません。
+
+▼---------- [2026/12/29 12:52:02][ : 0] RestoreFromZip
+復元するData.dbが見つかりません。
+
+▼---------- [2026/12/29 12:52:05][ : 0] checkRestoreFile
+復元するData.dbは会員管理システムのデータではありません。
+
+▼---------- [2026/12/29 12:52:09][ : 0] checkRestoreFile
+復元するData.dbのバージョンがシステムより新しいため、復元できません。
+
+
+FAILED 2

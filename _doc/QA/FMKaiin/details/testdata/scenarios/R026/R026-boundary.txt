@@ -1,0 +1,71 @@
+# 市民病院会費請求（R026）: 境界用。長い氏名とサロゲートペアの字の氏名に替えて、2026 年度の全部の期と医会を出す
+#   中身は R026-boundary.check.py が expected/boundary/shimin.csv と照らす（氏名だけ替えた分を読み替える）
+#db qa-boundary
+#timeout 900
+sql UPDATE t_kaiin SET Kaiin_Name='会員氏名十五文字例例例例例例例' WHERE CD_Kaiin=4006
+sql UPDATE t_kaiin SET Kaiin_Name='𠮷野　𩸽髙﨑' WHERE CD_Kaiin=4007
+login 1 mihon
+wait FormMain2
+click navKaiin
+click btnXlsShiminByoin
+wait FormOutExcelShimingyoinKaihi2
+type iYear 2026
+press Tab
+set iPeriod index:0
+set rdoKen checked:true
+key F11
+sleep 500
+filedialog out\bnd-2026-1-Ken.xlsx
+sleep 1500
+wait FormOutExcelShimingyoinKaihi2
+msgbox-none
+type iYear 2026
+press Tab
+set iPeriod index:0
+set rdoShi checked:true
+key F11
+sleep 500
+filedialog out\bnd-2026-1-Shi.xlsx
+sleep 1500
+wait FormOutExcelShimingyoinKaihi2
+msgbox-none
+type iYear 2026
+press Tab
+set iPeriod index:1
+set rdoKen checked:true
+key F11
+sleep 500
+filedialog out\bnd-2026-2-Ken.xlsx
+sleep 1500
+wait FormOutExcelShimingyoinKaihi2
+msgbox-none
+type iYear 2026
+press Tab
+set iPeriod index:1
+set rdoShi checked:true
+key F11
+sleep 500
+filedialog out\bnd-2026-2-Shi.xlsx
+sleep 1500
+wait FormOutExcelShimingyoinKaihi2
+msgbox-none
+type iYear 2026
+press Tab
+set iPeriod index:2
+set rdoKen checked:true
+key F11
+sleep 500
+filedialog out\bnd-2026-3-Ken.xlsx
+sleep 1500
+wait FormOutExcelShimingyoinKaihi2
+msgbox-none
+type iYear 2026
+press Tab
+set iPeriod index:2
+set rdoShi checked:true
+key F11
+sleep 500
+filedialog out\bnd-2026-3-Shi.xlsx
+sleep 1500
+wait FormOutExcelShimingyoinKaihi2
+msgbox-none

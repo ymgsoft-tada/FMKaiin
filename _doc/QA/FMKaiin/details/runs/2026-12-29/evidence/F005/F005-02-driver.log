@@ -1,0 +1,18 @@
+ok 5 login 1 mihon
+ok 6 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 7 click btnKaiin
+ok 8 wait-long FormKaiin2 60  [タイトル: 会員データ]
+ok 9 select-row grid 0
+ok 10 key F3
+ok 11 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 12 type iMail1 mada@example.jp  [→ 「mada@example.jp」（15 字）]
+ok 13 key F7
+ok 14 click btnIdoAdd
+ok 15 wait FormKaiin2_DlgEntry_Idoinfo  [タイトル: 会員情報：異動情報：追加]
+ok 16 type iIdoDate 2026/3/3  [→ 「2026/3/3」（8 字）]
+ok 17 vkey F11 2 200  [フォーカス: grid]
+ok 18 sleep 1500
+ok 19 show-top  [FormKaiin2 会員データ]
+ok 20 show-sql SELECT Kaiin_Mail1 FROM t_kaiin WHERE CD_Kaiin = 10001  [値: mada@example.jp]
+NG 21 wait FormKaiin2_DlgEntry : ScenarioException: 画面が開きませんでした: FormKaiin2_DlgEntry（いちばん手前の画面: FormKaiin2）
+FAILED 1

@@ -1,0 +1,100 @@
+# F004-4-demo デモ用での再入会・在籍期間・引落データ（実行の後に DB を比べる）
+#db qa-demo
+#timeout 900
+sql UPDATE t_kaiin SET Kaiin_Memo='備考', Kaiin_Shiteii=1026, Kaiin_ShiteiiEtc='他', Kaiin_DateShonin=#2011/03/20#, Kaiin_DateShinsei=#2011/03/01# WHERE CD_Kaiin = 10014
+sql INSERT INTO t_kaiin_ido (ID_Ido, ID_Kaiin, IdoDate, IdoJiyuKbn, IdoJiyuDetail_Kaiin, IdoJiyuDetail_KaiinMemo) VALUES (50, 14, #2012/01/01#, 2, 1, '前の異動')
+login 1 mihon
+wait-long FormMain2 60
+click btnKaiin
+wait-long FormKaiin2 60
+set chkUnUsed checked:true
+select-row grid 7
+key F8
+wait FormKaiin2_DlgEntry
+expect-title 会員データ：追加(再入会)
+show-text iCode
+show-text iIsekiTourokuNo
+capture F004-4-demo-7
+type iNyukaiDate 2026/12/01
+key F11
+wait FormKaiin2
+show-value grid.Row
+key F6
+wait FormKaiin2_DlgHistory
+capture F004-4-demo-hist-7
+key F12
+wait FormKaiin2
+select-row grid 13
+key F8
+wait FormKaiin2_DlgEntry
+expect-title 会員データ：追加(再入会)
+show-text iCode
+show-text iIsekiTourokuNo
+capture F004-4-demo-13
+type iNyukaiDate 2026/12/02
+key F11
+wait FormKaiin2
+show-value grid.Row
+key F6
+wait FormKaiin2_DlgHistory
+capture F004-4-demo-hist-13
+key F12
+wait FormKaiin2
+select-row grid 16
+key F8
+wait FormKaiin2_DlgEntry
+expect-title 会員データ：追加(再入会)
+show-text iCode
+show-text iIsekiTourokuNo
+capture F004-4-demo-16
+type iNyukaiDate 2026/12/03
+key F11
+wait FormKaiin2
+show-value grid.Row
+key F6
+wait FormKaiin2_DlgHistory
+capture F004-4-demo-hist-16
+key F12
+wait FormKaiin2
+select-row grid 17
+key F8
+wait FormKaiin2_DlgEntry
+expect-title 会員データ：追加(再入会)
+show-text iCode
+show-text iIsekiTourokuNo
+capture F004-4-demo-17
+type iNyukaiDate 2026/12/04
+key F11
+wait FormKaiin2
+show-value grid.Row
+key F6
+wait FormKaiin2_DlgHistory
+capture F004-4-demo-hist-17
+key F12
+wait FormKaiin2
+select-row grid 8
+key F8
+wait FormKaiin2_DlgEntry
+type iNyukaiDate 2016/01/01
+key F11
+show-tooltip
+key F7
+type iTaikaiDate 2018/03/31
+set iZaiseki index:2
+key F11
+sleep 500
+show-top
+wait FormKaiin2
+show-value dvKaiin.Count
+dump-table dvKaiin list-d.tsv
+key F12
+wait FormMain2
+click navHikiotoshi
+click btnHikiotoshi
+wait FormHikiotoshi2
+type iDateYM 2027/01
+press Tab
+key F5
+msgbox Yes
+msgbox OK
+wait FormHikiotoshi2

@@ -1,0 +1,17 @@
+ok 4 sql UPDATE t_tantosha SET TNT_Auth = 9 WHERE CD_Tanto = 1  [行数: 1]
+ok 5 login 1 ＊＊＊
+ok 6 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 7 show-value lblLoginUser.Text  [値: ログイン：見本　花子]
+ok 8 show-value navMaster.Visible  [値: false]
+ok 9 show-value btnDataSave.Visible  [値: true]
+ok 10 show-value btnDataRestore.Visible  [値: false]
+ok 11 show-value btnRemoteSupport.Visible  [値: true]
+ok 12 show-value btnLogout.Visible  [値: true]
+ok 13 show-value btnDataSave.Left  [値: 26]
+ok 14 show-value btnDataRestore.Left  [値: 169]
+ok 15 show-value btnRemoteSupport.Left  [値: 169]
+ok 16 show-value btnLogout.Left  [値: 326]
+ok 17 capture main
+ok 18 expect-visible navMaster false
+ok 19 expect-visible btnDataRestore false
+ALL PASSED

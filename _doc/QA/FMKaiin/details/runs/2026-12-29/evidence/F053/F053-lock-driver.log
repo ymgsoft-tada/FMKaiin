@@ -1,0 +1,67 @@
+ok 5 login 1 mihon
+ok 6 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 7 click navKaiin
+ok 8 click btnKaiin
+ok 9 wait-long FormKaiin2 60  [タイトル: 会員データ]
+ok 10 key F10
+ok 11 filedialog-over D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\G2\lock\kaiin-locked.csv Yes  [確認: 名前を付けて保存の確認 <Button:はい(&Y)><Button:いいえ(&N)>]
+ok 12 wait FormLogView2  [タイトル: 実行結果]
+    F_No	F_Type	F_Message
+    1	0	会員データCSVの作成処理を開始します。
+    2	0	一覧に表示されている14件の会員データを作成しました。
+    3	0	CSVファイルを作成します。
+    4	0	ファイルパス：D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\G2\lock\kaiin-locked.csv
+    5	1	ファイルの書き込みに失敗しました。kaiin-locked.csvは、他で使用されている可能性があります。
+    6	1	会員データCSVの作成に失敗したため、処理を中断しました。
+    （6 行）
+ok 13 show-table dv
+ok 14 expect-table-contains dv 他で使用されている可能性があります
+ok 15 capture R034-lock-log
+ok 16 click btnLog
+ok 17 filedialog-over D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\G2\lock\log-locked.csv Yes  [確認: 名前を付けて保存の確認 <Button:はい(&Y)><Button:いいえ(&N)>]
+ok 18 show-top  [SMsgBox [エラー] ログファイルの出力に失敗しました。ファイルがなんらかのアプリケーションによって開かれている可能性があります。]
+ok 19 msgbox OK  [メッセージ: [エラー] ログファイルの出力に失敗しました。ファイルがなんらかのアプリケーションによって開かれている可能性があります。]
+ok 20 wait FormLogView2  [タイトル: 実行結果]
+ok 21 capture R038-lock-after
+ok 23 click btnLog
+ok 24 filedialog cancel  [ダイアログ: ログファイルの保存先を指定してください。]
+ok 25 wait FormLogView2  [タイトル: 実行結果]
+ok 26 msgbox-none
+ok 28 vkey Escape  [フォーカス: btnLog]
+ok 29 sleep 800
+ok 30 show-top  [FormLogView2 実行結果]
+NG 0 (err.log) : 実行中に、エラー ログへの書き込みがありました。
+▼ [Error Log System] is starting... time = 2026/12/29 10:36:22
+▼---------- [2026/12/29 10:36:34][ : 0] Write
+■■■ Exception
+   Source     = mscorlib
+   Type       = System.IO.IOException
+   Message    = 別のプロセスで使用されているため、プロセスはファイル 'D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\G2\lock\kaiin-locked.csv' にアクセスできません。
+   StackTrace = 
+   場所 System.IO.__Error.WinIOError(Int32 errorCode, String maybeFullPath)
+   場所 System.IO.FileStream.Init(String path, FileMode mode, FileAccess access, Int32 rights, Boolean useRights, FileShare share, Int32 bufferSize, FileOptions options, SECURITY_ATTRIBUTES secAttrs, String msgPath, Boolean bFromProxy, Boolean useLongPath, Boolean checkHost)
+   場所 System.IO.FileStream..ctor(String path, FileMode mode, FileAccess access, FileShare share, Int32 bufferSize, FileOptions options, String msgPath, Boolean bFromProxy, Boolean useLongPath, Boolean checkHost)
+   場所 System.IO.StreamWriter.CreateFile(String path, Boolean append, Boolean checkHost)
+   場所 System.IO.StreamWriter..ctor(String path, Boolean append, Encoding encoding, Int32 bufferSize, Boolean checkHost)
+   場所 System.IO.StreamWriter..ctor(String path, Boolean append, Encoding encoding)
+   場所 ComponentFile.FileText.Write(String filename, String buff, Encoding enc)
+■■■ Exception
+
+▼---------- [2026/12/29 10:36:38][ : 0] btnLog_Click
+■■■ Exception
+   Source     = mscorlib
+   Type       = System.IO.IOException
+   Message    = 別のプロセスで使用されているため、プロセスはファイル 'D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\G2\lock\log-locked.csv' にアクセスできません。
+   StackTrace = 
+   場所 System.IO.__Error.WinIOError(Int32 errorCode, String maybeFullPath)
+   場所 System.IO.FileStream.Init(String path, FileMode mode, FileAccess access, Int32 rights, Boolean useRights, FileShare share, Int32 bufferSize, FileOptions options, SECURITY_ATTRIBUTES secAttrs, String msgPath, Boolean bFromProxy, Boolean useLongPath, Boolean checkHost)
+   場所 System.IO.FileStream..ctor(String path, FileMode mode, FileAccess access, FileShare share, Int32 bufferSize, FileOptions options, String msgPath, Boolean bFromProxy, Boolean useLongPath, Boolean checkHost)
+   場所 System.IO.StreamWriter.CreateFile(String path, Boolean append, Boolean checkHost)
+   場所 System.IO.StreamWriter..ctor(String path, Boolean append, Encoding encoding, Int32 bufferSize, Boolean checkHost)
+   場所 System.IO.StreamWriter..ctor(String path, Boolean append, Encoding encoding)
+   場所 ComponentSUI.SDataGrid.ExportToDelimitedFile(String fileName, String delimiter, String prefix, String suffix, Boolean headers, String encoding)
+   場所 App.FormLogView2.btnLog_Click(Object sender, EventArgs e)
+■■■ Exception
+
+
+FAILED 1

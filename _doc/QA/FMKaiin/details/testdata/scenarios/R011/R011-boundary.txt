@@ -1,0 +1,347 @@
+# 失敗する（QA-127・QA-119・QA-119・QA-012・QA-119・QA-028）。期待は正しい動き
+# R011-boundary R011・R012・R013 を、境界用のデータで出す。照らすのは R011-boundary.check.py
+#db qa-boundary
+#timeout 1500
+login 1 mihon
+wait FormMain2
+
+click navHikiotoshi
+click btnRepHikiMeisai
+wait FormOutHikiotoshiKaiinMeisai2
+
+# r011-b1010
+set rdoTangetsu checked:true
+set iTaishoYM 2026/10/01
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+set iCostFrom
+set iCostTo
+show-value rdoFukusu.Checked
+show-value iTaishoYM.Value
+show-value iTaishoYMTo.Value
+show-value iKaiinFrom.SelectedValue
+show-value iKaiinTo.SelectedValue
+show-value iCostFrom.Value
+show-value iCostTo.Value
+key F9
+wait-long FormReportPreview2 180
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r011-b1010.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiKaiinMeisai2
+
+# r011-b1111
+set rdoTangetsu checked:true
+set iTaishoYM 2026/11/01
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+set iCostFrom
+set iCostTo
+show-value rdoFukusu.Checked
+show-value iTaishoYM.Value
+show-value iTaishoYMTo.Value
+show-value iKaiinFrom.SelectedValue
+show-value iKaiinTo.SelectedValue
+show-value iCostFrom.Value
+show-value iCostTo.Value
+key F9
+wait-long FormReportPreview2 180
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r011-b1111.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiKaiinMeisai2
+
+# r011-b1011
+set rdoFukusu checked:true
+set iTaishoYM 2026/10/01
+set iTaishoYMTo 2026/11/01
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+set iCostFrom
+set iCostTo
+show-value rdoFukusu.Checked
+show-value iTaishoYM.Value
+show-value iTaishoYMTo.Value
+show-value iKaiinFrom.SelectedValue
+show-value iKaiinTo.SelectedValue
+show-value iCostFrom.Value
+show-value iCostTo.Value
+key F9
+wait-long FormReportPreview2 180
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r011-b1011.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiKaiinMeisai2
+
+# r011-b-minus
+set rdoTangetsu checked:true
+set iTaishoYM 2026/11/01
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+set iCostFrom -9999999
+set iCostTo -1
+show-value rdoFukusu.Checked
+show-value iTaishoYM.Value
+show-value iTaishoYMTo.Value
+show-value iKaiinFrom.SelectedValue
+show-value iKaiinTo.SelectedValue
+show-value iCostFrom.Value
+show-value iCostTo.Value
+key F9
+wait-long FormReportPreview2 180
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r011-b-minus.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiKaiinMeisai2
+
+# r011-b-big
+set rdoTangetsu checked:true
+set iTaishoYM 2026/11/01
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+set iCostFrom 1000000
+set iCostTo 9999999
+show-value rdoFukusu.Checked
+show-value iTaishoYM.Value
+show-value iTaishoYMTo.Value
+show-value iKaiinFrom.SelectedValue
+show-value iKaiinTo.SelectedValue
+show-value iCostFrom.Value
+show-value iCostTo.Value
+key F9
+wait-long FormReportPreview2 180
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r011-b-big.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiKaiinMeisai2
+
+# r011-b1111 の絵
+set rdoTangetsu checked:true
+set iTaishoYM 2026/11/01
+key F9
+wait-long FormReportPreview2 180
+sleep 1500
+capture r011-b1111-preview
+print-image repInfo out\r011-b1111-print
+close
+wait FormOutHikiotoshiKaiinMeisai2
+key F12
+wait FormMain2
+
+click navHikiotoshi
+click btnRepHikiIkaiMeisai
+wait FormOutHikiotoshiIkaiMeisai2
+
+# r012-b1010
+set rdoTangetsu checked:true
+set iTaishoYM 2026/10/01
+set iIkaiFrom index:-1
+set iIkaiTo index:-1
+set iCostFrom
+set iCostTo
+show-value rdoFukusu.Checked
+show-value iTaishoYM.Value
+show-value iTaishoYMTo.Value
+show-value iIkaiFrom.SelectedValue
+show-value iIkaiTo.SelectedValue
+show-value iCostFrom.Value
+show-value iCostTo.Value
+key F9
+wait-long FormReportPreview2 180
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r012-b1010.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiIkaiMeisai2
+
+# r012-b1111
+set rdoTangetsu checked:true
+set iTaishoYM 2026/11/01
+set iIkaiFrom index:-1
+set iIkaiTo index:-1
+set iCostFrom
+set iCostTo
+show-value rdoFukusu.Checked
+show-value iTaishoYM.Value
+show-value iTaishoYMTo.Value
+show-value iIkaiFrom.SelectedValue
+show-value iIkaiTo.SelectedValue
+show-value iCostFrom.Value
+show-value iCostTo.Value
+key F9
+wait-long FormReportPreview2 180
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r012-b1111.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiIkaiMeisai2
+
+# r012-b1011
+set rdoFukusu checked:true
+set iTaishoYM 2026/10/01
+set iTaishoYMTo 2026/11/01
+set iIkaiFrom index:-1
+set iIkaiTo index:-1
+set iCostFrom
+set iCostTo
+show-value rdoFukusu.Checked
+show-value iTaishoYM.Value
+show-value iTaishoYMTo.Value
+show-value iIkaiFrom.SelectedValue
+show-value iIkaiTo.SelectedValue
+show-value iCostFrom.Value
+show-value iCostTo.Value
+key F9
+wait-long FormReportPreview2 180
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r012-b1011.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiIkaiMeisai2
+
+# r012-b-minus
+set rdoTangetsu checked:true
+set iTaishoYM 2026/11/01
+set iIkaiFrom index:-1
+set iIkaiTo index:-1
+set iCostFrom -9999999
+set iCostTo -1
+show-value rdoFukusu.Checked
+show-value iTaishoYM.Value
+show-value iTaishoYMTo.Value
+show-value iIkaiFrom.SelectedValue
+show-value iIkaiTo.SelectedValue
+show-value iCostFrom.Value
+show-value iCostTo.Value
+key F9
+wait-long FormReportPreview2 180
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r012-b-minus.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiIkaiMeisai2
+
+# r012-b-big
+set rdoTangetsu checked:true
+set iTaishoYM 2026/11/01
+set iIkaiFrom index:-1
+set iIkaiTo index:-1
+set iCostFrom 1000000
+set iCostTo 9999999
+show-value rdoFukusu.Checked
+show-value iTaishoYM.Value
+show-value iTaishoYMTo.Value
+show-value iIkaiFrom.SelectedValue
+show-value iIkaiTo.SelectedValue
+show-value iCostFrom.Value
+show-value iCostTo.Value
+key F9
+wait-long FormReportPreview2 180
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r012-b-big.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiIkaiMeisai2
+
+# r012-b1111 の絵
+set rdoTangetsu checked:true
+set iTaishoYM 2026/11/01
+key F9
+wait-long FormReportPreview2 180
+sleep 1500
+capture r012-b1111-preview
+print-image repInfo out\r012-b1111-print
+close
+wait FormOutHikiotoshiIkaiMeisai2
+key F12
+wait FormMain2
+
+click navHikiotoshi
+click btnRepHikiIkaiShukei
+wait FormOutHikiotoshiIkaiShukei2
+
+# r013-b1010
+set rdoTangetsu checked:true
+set iTaishoYM 2026/10/01
+set iIkaiFrom index:-1
+set iIkaiTo index:-1
+show-value rdoFukusu.Checked
+show-value iTaishoYM.Value
+show-value iTaishoYMTo.Value
+show-value iIkaiFrom.SelectedValue
+show-value iIkaiTo.SelectedValue
+key F9
+wait-long FormReportPreview2 180
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r013-b1010.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiIkaiShukei2
+
+# r013-b1111
+set rdoTangetsu checked:true
+set iTaishoYM 2026/11/01
+set iIkaiFrom index:-1
+set iIkaiTo index:-1
+show-value rdoFukusu.Checked
+show-value iTaishoYM.Value
+show-value iTaishoYMTo.Value
+show-value iIkaiFrom.SelectedValue
+show-value iIkaiTo.SelectedValue
+key F9
+wait-long FormReportPreview2 180
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r013-b1111.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiIkaiShukei2
+
+# r013-b1011
+set rdoFukusu checked:true
+set iTaishoYM 2026/10/01
+set iTaishoYMTo 2026/11/01
+set iIkaiFrom index:-1
+set iIkaiTo index:-1
+show-value rdoFukusu.Checked
+show-value iTaishoYM.Value
+show-value iTaishoYMTo.Value
+show-value iIkaiFrom.SelectedValue
+show-value iIkaiTo.SelectedValue
+key F9
+wait-long FormReportPreview2 180
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r013-b1011.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiIkaiShukei2
+
+# r013-b1111 の絵
+set rdoTangetsu checked:true
+set iTaishoYM 2026/11/01
+key F9
+wait-long FormReportPreview2 180
+sleep 1500
+capture r013-b1111-preview
+print-image repInfo out\r013-b1111-print
+close
+wait FormOutHikiotoshiIkaiShukei2
+key F12
+wait FormMain2

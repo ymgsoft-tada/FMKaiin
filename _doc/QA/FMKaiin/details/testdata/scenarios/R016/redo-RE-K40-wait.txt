@@ -1,0 +1,30 @@
+# redo-RE-K40-wait 負荷用で年間会費徴収明細書（R016・F029 の画面）の F9 を押し、プレビューが出るまでの間、画面が応答するか・砂時計・進み具合の画面を、別のスレッドで記録する（hang-watch。ReCommands.cs）。QA-135 の待つ間の様子。K-40
+#db qa-load
+#timeout 1800
+login 1 mihon
+wait-long FormMain2 300
+click navHikiotoshi
+click btnRepChosyuMeisaiYear
+wait FormOutChosyuMeisaiYear2
+set iTaishoYear 2026/01/01
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+set iZaisekiFrom index:-1
+set iZaisekiTo index:-1
+set iIryoFrom index:-1
+set iIryoTo index:-1
+# 対照: 何もしていないときの記録
+hang-watch start
+sleep 3000
+hang-watch stop
+tick
+hang-watch start
+vkey F9
+wait-long FormReportPreview2 900
+tick
+hang-watch stop
+show-value repInfo.MaxPage
+close
+wait FormOutChosyuMeisaiYear2
+key F12
+wait FormMain2

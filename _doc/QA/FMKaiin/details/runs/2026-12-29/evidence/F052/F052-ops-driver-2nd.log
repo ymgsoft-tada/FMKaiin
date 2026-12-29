@@ -1,0 +1,128 @@
+ok 7 login 1 ＊＊＊
+ok 8 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 9 click btnRepKaiinList
+ok 10 wait FormOutKaiinList2  [タイトル: 会員一覧表]
+ok 11 key F9
+ok 12 wait FormReportPreview2  [タイトル: 印刷プレビュー]
+ok 13 show-value repInfo.OffsetXMm  [値: -4.953]
+ok 14 show-value repInfo.OffsetYMm  [値: -4.953]
+ok 15 show-value repInfo.Filename  [値: system\report\KaiinJoho.rep]
+ok 16 show-value repInfo.Reportname  [値: KaiinList]
+ok 19 click btnSetting
+ok 20 wait FormOutBlankSetting2  [タイトル: 余白設定]
+ok 21 show-value hScroll.Value  [値: 31]
+ok 22 show-value vScroll.Value  [値: 31]
+ok 23 show-text lblH  [「横　-4.8mm」（8 字）]
+ok 24 show-text lblV  [「縦　-4.8mm」（8 字）]
+ok 25 show-value hScroll.LargeChange  [値: 10]
+ok 26 show-value hScroll.SmallChange  [値: 1]
+ok 27 show-value ActiveControl.Name  [値: hScroll]
+ok 28 show-focus  [フォーカス: hScroll]
+ok 29 tab-order Tab 6  [hScroll → btnClear → btnOK → btnCancel → btnClear → btnOK → btnCancel]
+ok 30 capture F052-open
+ok 33 focus hScroll  [フォーカス: hScroll]
+ok 34 vkey Right  [フォーカス: hScroll]
+ok 35 show-value hScroll.Value  [値: 32]
+ok 36 vkey End  [フォーカス: hScroll]
+ok 37 show-value hScroll.Value  [値: 100]
+ok 38 show-text lblH  [「横　12.7mm」（8 字）]
+ok 39 vkey Right 3 100  [フォーカス: hScroll]
+ok 40 show-value hScroll.Value  [値: 100]
+ok 41 vkey Home  [フォーカス: hScroll]
+ok 42 show-value hScroll.Value  [値: 0]
+ok 43 show-text lblH  [「横　-12.7mm」（9 字）]
+ok 44 vkey Left  [フォーカス: hScroll]
+ok 45 show-value hScroll.Value  [値: 0]
+ok 46 vkey PageDown  [フォーカス: hScroll]
+ok 47 show-value hScroll.Value  [値: 10]
+ok 48 focus vScroll  [フォーカス: vScroll]
+ok 49 vkey End  [フォーカス: vScroll]
+ok 50 show-value vScroll.Value  [値: 100]
+ok 51 show-text lblV  [「縦　12.7mm」（8 字）]
+ok 52 vkey Home  [フォーカス: vScroll]
+ok 53 show-value vScroll.Value  [値: 0]
+ok 54 show-text lblV  [「縦　-12.7mm」（9 字）]
+ok 55 capture F052-edge
+ok 58 click btnClear
+ok 59 expect-value hScroll.Value 50
+ok 60 expect-value vScroll.Value 50
+ok 61 expect-text lblH 横　0.0mm
+ok 62 expect-text lblV 縦　0.0mm
+ok 65 focus hScroll  [フォーカス: hScroll]
+ok 66 vkey Escape  [フォーカス: hScroll]
+ok 67 show-top  [FormOutBlankSetting2 余白設定]
+ok 68 vkey Enter  [フォーカス: btnClear]
+ok 69 show-top  [FormOutBlankSetting2 余白設定]
+ok 72 set hScroll value:80
+ok 73 click btnCancel
+ok 74 wait FormReportPreview2  [タイトル: 印刷プレビュー]
+ok 75 show-value repInfo.OffsetXMm  [値: -4.953]
+ok 76 show-value repInfo.OffsetYMm  [値: -4.953]
+ok 79 click btnSetting
+ok 80 wait FormOutBlankSetting2  [タイトル: 余白設定]
+ok 81 show-value hScroll.Value  [値: 31]
+ok 82 set hScroll value:80
+ok 83 close
+ok 84 wait FormReportPreview2  [タイトル: 印刷プレビュー]
+ok 85 show-value repInfo.OffsetXMm  [値: -4.953]
+ok 88 click btnSetting
+ok 89 wait FormOutBlankSetting2  [タイトル: 余白設定]
+ok 90 show-value hScroll.Value  [値: 31]
+ok 91 show-value vScroll.Value  [値: 31]
+ok 92 click btnOK
+ok 93 wait FormReportPreview2  [タイトル: 印刷プレビュー]
+ok 94 show-value repInfo.OffsetXMm  [値: -4.826]
+ok 95 show-value repInfo.OffsetYMm  [値: -4.826]
+ok 98 click btnSetting
+ok 99 wait FormOutBlankSetting2  [タイトル: 余白設定]
+ok 100 focus hScroll  [フォーカス: hScroll]
+ok 101 vkey End  [フォーカス: hScroll]
+ok 102 focus vScroll  [フォーカス: vScroll]
+ok 103 vkey Home  [フォーカス: vScroll]
+ok 104 show-text lblH  [「横　12.7mm」（8 字）]
+ok 105 show-text lblV  [「縦　-12.7mm」（9 字）]
+ok 106 click btnOK
+ok 107 wait FormReportPreview2  [タイトル: 印刷プレビュー]
+ok 108 expect-value repInfo.OffsetXMm 12.7
+ok 109 expect-value repInfo.OffsetYMm -12.7
+ok 110 capture F052-max-preview
+ok 111 close
+ok 112 wait FormOutKaiinList2  [タイトル: 会員一覧表]
+ok 115 key F9
+ok 116 wait FormReportPreview2  [タイトル: 印刷プレビュー]
+ok 117 expect-value repInfo.OffsetXMm 12.7
+ok 118 expect-value repInfo.OffsetYMm -12.7
+ok 119 click btnSetting
+ok 120 wait FormOutBlankSetting2  [タイトル: 余白設定]
+ok 121 expect-value hScroll.Value 100
+ok 122 expect-value vScroll.Value 0
+ok 123 click btnCancel
+ok 124 wait FormReportPreview2  [タイトル: 印刷プレビュー]
+ok 125 close
+ok 126 wait FormOutKaiinList2  [タイトル: 会員一覧表]
+ok 127 close
+ok 128 wait FormMain2  [タイトル: 会員管理システム]
+ok 131 click btnRepKaiinJoho
+ok 132 wait FormOutKaiinJoho2  [タイトル: 会員情報]
+ok 133 key F9
+ok 134 wait FormReportPreview2  [タイトル: 印刷プレビュー]
+ok 135 show-value repInfo.Filename  [値: system\report\KaiinJoho.rep]
+ok 136 show-value repInfo.Reportname  [値: KaiinJoho]
+ok 137 show-value repInfo.OffsetXMm  [値: -5.969]
+ok 138 show-value repInfo.OffsetYMm  [値: -7.4965]
+ok 139 close
+ok 140 wait FormOutKaiinJoho2  [タイトル: 会員情報]
+ok 141 close
+ok 142 wait FormMain2  [タイトル: 会員管理システム]
+ok 145 click btnRepKaiinList
+ok 146 wait FormOutKaiinList2  [タイトル: 会員一覧表]
+ok 147 set rdoIkai checked:true
+ok 148 key F9
+ok 149 wait FormReportPreview2  [タイトル: 印刷プレビュー]
+ok 150 show-value repInfo.Filename  [値: system\report\KaiinJoho.rep]
+ok 151 show-value repInfo.Reportname  [値: KaiinListIkai]
+ok 152 show-value repInfo.OffsetXMm  [値: -5.969]
+ok 153 show-value repInfo.OffsetYMm  [値: -4.953]
+ok 154 close
+ok 155 wait FormOutKaiinList2  [タイトル: 会員一覧表]
+ALL PASSED

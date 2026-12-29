@@ -1,0 +1,29 @@
+# 印刷プレビューの PDF 保存: 同じ名前の PDF を、ほかのプロセスが読むだけで開いている（PDF の表示のアプリと同じ共有の形）ときに上書きする
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait FormMain2
+click navKaiin
+click btnRepKaiinJoho
+wait FormOutKaiinJoho2
+key F9
+wait-long FormReportPreview2 600
+click btnSave
+filedialog out\p.pdf
+wait-long FormReportPreview2 600
+file-info out\p.pdf
+copy out\p.pdf out\p-first.pdf
+lock-read out\p.pdf
+click btnSave
+filedialog-over out\p.pdf Yes
+show-top
+capture locked
+msgbox OK
+wait FormReportPreview2
+unlock
+file-info out\p.pdf
+file-info out\p-first.pdf
+click btnSave
+filedialog-over out\p.pdf Yes
+wait-long FormReportPreview2 600
+file-info out\p.pdf

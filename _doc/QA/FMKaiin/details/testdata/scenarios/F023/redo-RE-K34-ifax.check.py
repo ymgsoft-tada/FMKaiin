@@ -1,0 +1,21 @@
+# -*- coding: utf-8 -*-
+# redo-RE-K34-ifax: ログ出力の CSV（Shift_JIS）が、画面の表（dump-table の TSV、UTF-8）と同じ行・同じ内容か。引数は作業フォルダー
+import sys, os, csv, io
+w = sys.argv[1] if len(sys.argv) > 1 else ''
+if not w or not os.path.isdir(w):
+    sys.exit('作業フォルダーがありません')
+scr = [l.rstrip('\r\n').split('\t') for l in io.open(os.path.join(w, 'out', 're-ifax-log-screen.tsv'), encoding='utf-8-sig') if l.strip()]
+raw = open(os.path.join(w, 'out', 're-ifax-log.csv'), 'rb').read()
+txt = raw.decode('cp932')
+rows = list(csv.reader(io.StringIO(txt)))
+print('ok screen rows', len(scr) - 1, 'csv rows', len(rows) - 1, 'csv header', rows[0])
+ng = 0
+if len(scr) != len(rows):
+    print('NG 行数が違う'); ng += 1
+msgs_s = [r[-1] for r in scr[1:]]
+msgs_c = [r[-1] for r in rows[1:]]
+for i, (a, b) in enumerate(zip(msgs_s, msgs_c)):
+    if a != b:
+        print('NG', i + 1, repr(a), repr(b)); ng += 1
+print('ok 本文が同じ' if ng == 0 else 'NG %d' % ng)
+sys.exit(1 if ng else 0)

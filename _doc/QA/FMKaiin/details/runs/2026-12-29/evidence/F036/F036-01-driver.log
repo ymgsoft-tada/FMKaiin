@@ -1,0 +1,66 @@
+ok 4 sql UPDATE t_basic SET ID_Bank = 2  [行数: 1]
+ok 5 login 1 mihon
+ok 6 wait FormMain2  [タイトル: 会員管理システム]
+ok 7 click navMaster
+ok 10 click btnMasterBasic
+ok 11 wait FormMasterBasic2  [タイトル: 基本情報]
+ok 12 show-value iBank.SelectedValue  [値: 2]
+ok 13 set iBank index:1
+ok 14 show-value iBank.SelectedValue  [値: 1]
+ok 15 key F12
+ok 16 msgbox Yes  [メッセージ: [確認] 入力内容をキャンセルします。編集した内容は破棄されますがよろしいですか？]
+ok 17 wait FormMain2  [タイトル: 会員管理システム]
+ok 18 click navHikiotoshi
+ok 19 click btnCreateBankFile
+ok 20 wait FormCreateBankFile2  [タイトル: FBデータ作成]
+ok 21 show-value iBank.SelectedValue  [値: 1]
+ok 22 chk expect-value iBank.SelectedValue 2  [DIFF 期待: 2 / 実際: 1]
+ok 23 key F12
+ok 24 wait FormMain2  [タイトル: 会員管理システム]
+ok 27 click navMaster
+ok 28 click btnMasterBasic
+ok 29 wait FormMasterBasic2  [タイトル: 基本情報]
+ok 30 show-value iBank.SelectedValue  [値: 2]
+ok 31 set iBank index:1
+ok 32 vkey Tab  [フォーカス: iName]
+ok 33 show-value iBank.SelectedValue  [値: 1]
+ok 34 key F5
+ok 35 wait FormMasterBasic2_Bank  [タイトル: 銀行情報]
+    ID_Auto	ID_Bank	BNK_Code	BNK_Name	BNK_CodeShiten	BNK_NameShiten	BNK_NameFurigana	BNK_NameFuriganaShiten	BNK_CodeCompany	BNK_KozaType	BNK_KozaNo	BNK_FDFile	LastUpdate
+    3	2	138	横浜	611	藤沢	ﾖｺﾊﾏ	ﾌｼﾞｻﾜ	0000000002	1	9100002		2026/12/01 10:00:00
+    2	1	2304	神奈川県医師信組	1	本店	ｶﾅｶﾞﾜｹﾝｲｼｼﾝｸﾐ	ﾎﾝﾃﾝ	0000000001	1	9100001		2026/12/01 10:00:00
+    （2 行）
+ok 36 show-table dvBank
+ok 37 select-row grid 0
+ok 38 key F4
+ok 39 show-top  [SMsgBox [確認] 138 : 横浜銀行　藤沢支店を削除しますか？]
+ok 40 msgbox Yes  [メッセージ: [確認] 138 : 横浜銀行　藤沢支店を削除しますか？]
+ok 41 wait FormMasterBasic2_Bank  [タイトル: 銀行情報]
+ok 42 show-sql SELECT COUNT(*) FROM t_bank WHERE ID_Bank = 2  [値: 0]
+ok 43 key F12
+ok 44 wait FormMasterBasic2  [タイトル: 基本情報]
+ok 45 show-value iBank.SelectedValue  [値: ]
+ok 46 show-text iBank  [「」（0 字）]
+ok 47 capture G13-bank-deleted
+ok 48 key F11
+ok 49 show-top  [FormMain2 会員管理システム]
+ok 50 wait FormMain2  [タイトル: 会員管理システム]
+ok 51 show-sql SELECT ID_Bank FROM t_basic  [値: 2]
+ok 52 click navHikiotoshi
+ok 53 click btnCreateBankFile
+ok 54 wait FormCreateBankFile2  [タイトル: FBデータ作成]
+ok 55 show-value iBank.SelectedValue  [値: ]
+ok 56 show-text iBank  [「」（0 字）]
+ok 57 capture G13-bank-deleted-fb
+ok 58 key F12
+ok 59 wait FormMain2  [タイトル: 会員管理システム]
+ok 60 click btnRepSeikyuMinyukin
+ok 61 wait FormOutSeikyuMinyukin2  [タイトル: 未入金者用請求書]
+ok 62 set iTaishoYM 2026/12/01
+ok 63 set iKaiinFrom index:0
+ok 64 set iKaiinTo index:0
+ok 65 key F9
+ok 66 sleep 3000
+ok 67 show-top  [ThreadExceptionDialog Microsoft .NET Framework]
+NG 68 wait-long FormReportPreview2 180 : ScenarioException: 画面が開きませんでした: FormReportPreview2（いちばん手前の画面: ThreadExceptionDialog）
+FAILED 1

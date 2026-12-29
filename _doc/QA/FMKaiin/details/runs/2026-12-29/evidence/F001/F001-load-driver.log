@@ -1,0 +1,4 @@
+ok 4 login 1 ＊＊＊
+ok 5 wait-long FormMain2 300  [タイトル: 会員管理システム]
+ok 6 res  [USER 116, GDI 97, ハンドル 709, Private 196856 KB, 最大 Working 229712 KB, 管理 114956 KB]
+ALL PASSED

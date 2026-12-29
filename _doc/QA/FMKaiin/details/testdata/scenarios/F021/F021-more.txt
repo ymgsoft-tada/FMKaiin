@@ -1,0 +1,92 @@
+# F021: 見るだけで閉じる・打ちかけで閉じる・空の金額・会費の付け替え・見えない字・二度押し
+#db qa-demo
+#timeout 500
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+click btnHikiotoshi
+wait FormHikiotoshi2
+set iDateYM 2026/12/01
+wait FormHikiotoshi2
+select-row grid 0
+key F8
+wait FormHikiotoshi2_DlgEntry
+call sgrid.SelectInput
+tab-order Tab 30
+key F12
+sleep 700
+show-top
+wait FormHikiotoshi2
+# 打ちかけで ×
+key F8
+wait FormHikiotoshi2_DlgEntry
+call sgrid.SelectInput
+type iMemo 打ちかけ
+close
+msgbox No 破棄
+wait FormHikiotoshi2_DlgEntry
+show-text iMemo
+close
+msgbox Yes 破棄
+wait FormHikiotoshi2
+# 会費だけの行: 金額が空
+key F8
+wait FormHikiotoshi2_DlgEntry
+key F2
+key F11
+sleep 300
+show-tooltip
+show-focus
+type iKaihi 10611
+press Tab
+capture F021-blankcost
+key F11
+wait FormHikiotoshi2
+show-sql SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaihi = 548 AND Hiki_Cost IS NULL
+show-sql SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaihi = 548 AND Hiki_Cost = 0
+# 会費の付け替え: 金額は前の会費のまま
+key F8
+wait FormHikiotoshi2_DlgEntry
+select-row grid 0
+call sgrid.SelectInput
+type iKaihi 19999
+press Tab
+show-value iKaihi.Text
+show-value iCost.Value
+show-value iShiharai.Text
+# 見えない字
+type iMemo 備考
+vkey Ctrl+Shift+D6
+show-text iMemo
+focus iCost
+type iCost 333
+vkey Ctrl+Shift+D6
+show-text iCost
+press Tab
+show-value iCost.Value
+show-value iTotalCost.Value
+# 追加の二度押しと、追加した行の削除
+vkey F2 2 50
+sleep 300
+show-value dvHiki.Count
+key F4
+msgbox Yes
+sleep 200
+key F4
+msgbox Yes
+sleep 200
+show-value dvHiki.Count
+vkey F11 3 50
+wait FormHikiotoshi2
+sleep 500
+show-top
+show-sql SELECT Hiki_Memo FROM t_hikiotoshi WHERE ID_Auto = 1675
+show-sql SELECT Hiki_Cost FROM t_hikiotoshi WHERE ID_Auto = 1675
+show-value iTotalCost.Value
+# 一般の担当者・画面を最大化した編集
+key F8
+wait FormHikiotoshi2_DlgEntry
+window-state Maximized
+capture F021-max
+key F12
+wait FormHikiotoshi2

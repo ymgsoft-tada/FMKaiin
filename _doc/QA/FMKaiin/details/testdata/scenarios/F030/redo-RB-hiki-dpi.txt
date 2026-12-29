@@ -1,0 +1,53 @@
+# RB-hiki 倍率の確かめ（C2）: 引落業務の出力条件の画面 F030〜F034。layout-check で配置を書き出し、画像を撮る
+#db qa-demo
+#timeout 900
+login 1 mihon
+wait-long FormMain2 120
+click navHikiotoshi
+click btnRepHikiKozaShukei
+wait FormOutHikiotoshiKozaShukei2
+layout-check F030-tangetsu
+capture F030-tangetsu
+set rdoFukusu checked:true
+layout-check F030-fukusu
+capture F030-fukusu
+key F12
+wait FormMain2
+click btnRepAtenaLabel
+wait-long FormOutAtenaLabel2 60
+layout-check F031-kaiin
+capture F031-kaiin
+set rdoIkai checked:true
+sleep 1000
+layout-check F031-ikai
+capture F031-ikai
+set rdoIryo checked:true
+sleep 1000
+layout-check F031-iryo
+capture F031-iryo
+key F12
+wait FormMain2
+click btnXlsFurikomi
+wait FormOutExcelFurikomi2
+layout-check F032
+capture F032
+key F12
+wait FormMain2
+click btnXlsFurikomiIrai
+wait FormOutExcelFurikomiIrai2
+layout-check F033
+capture F033
+key F12
+wait FormMain2
+click btnXlsNofusho
+wait FormOutExcelNofusho2
+layout-check F034-nichii
+capture F034-nichii
+set rdoKeni checked:true
+layout-check F034-keni
+capture F034-keni
+set rdoShii checked:true
+layout-check F034-shii
+capture F034-shii
+key F12
+wait FormMain2

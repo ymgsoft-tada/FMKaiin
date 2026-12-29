@@ -1,0 +1,43 @@
+ok 3 sql UPDATE t_kaiin SET Kaiin_BankCode1 = NULL WHERE CD_Kaiin = 10001  [行数: 1]
+ok 4 sql UPDATE t_kaiin SET Kaiin_BankCode1 = 0 WHERE CD_Kaiin = 10002  [行数: 1]
+ok 5 sql UPDATE t_kaiin SET Kaiin_BankShitenCode1 = NULL WHERE CD_Kaiin = 10003  [行数: 1]
+ok 6 sql UPDATE t_kaiin SET Kaiin_BankKozaType1 = 0 WHERE CD_Kaiin = 10004  [行数: 1]
+ok 7 sql UPDATE t_kaiin SET Kaiin_BankKozaNo1 = NULL WHERE CD_Kaiin = 10005  [行数: 1]
+ok 8 sql UPDATE t_kaiin SET Kaiin_BankKozaName1 = NULL WHERE CD_Kaiin = 10006  [行数: 1]
+ok 9 sql UPDATE t_kaiin SET Kaiin_BankShitenCode1 = 0 WHERE CD_Kaiin = 10010  [行数: 1]
+ok 10 sql UPDATE t_kaiin SET Kaiin_BankCode1 = 185, Kaiin_BankShitenCode1 = 0 WHERE CD_Kaiin = 10013  [行数: 1]
+ok 11 sql UPDATE t_hikiotoshi SET ID_Kaiin = 88888 WHERE ID_Kaiin = 19 AND Hiki_DateYM = #2026/12/01#  [行数: 9]
+ok 12 login 1 mihon
+ok 13 wait-long FormMain2 90  [タイトル: 会員管理システム]
+ok 14 click navHikiotoshi
+ok 15 click btnCreateBankFile
+ok 16 wait FormCreateBankFile2  [タイトル: FBデータ作成]
+ok 17 put out\e\ZENGIN.TXT mae
+ok 18 type iDateYM 2026/12  [→ 「2026/12」（7 字）]
+ok 19 press Tab
+ok 20 key F11
+ok 21 filedialog-ow out\e\ZENGIN.TXT Yes  [名前を付けて保存の確認: [Button はい(&Y)][Button いいえ(&N)]]
+ok 22 wait FormLogView2  [タイトル: 実行結果]
+ok 23 dump-table Table out\e.log.tsv  [行数: 14]
+    F_No	F_Type	F_Message
+    1	0	FBデータの作成処理を開始します。
+    2	0	ヘッダーレコードを作成しました。
+    3	0	口座引落以外の明細11件は対象外としました。
+    4	1	会員ID:88888の会員情報が存在しません。
+    5	1	10001:見本　太郎（口座①）の銀行コードが登録されていません。
+    6	1	10002:見本　花子（口座①）の銀行コードが登録されていません。
+    7	1	10003:藤沢　一郎（口座①）の支店コードが登録されていません。
+    8	1	10004:湘南　美咲（口座①）の口座区分が登録されていません。
+    9	1	10005:江島　健（口座①）の口座番号が登録されていません。
+    10	1	10006:片瀬　陽子（口座①）の口座名が登録されていません。
+    11	1	10010:善行　清（口座①）の支店コードが登録されていません。
+    12	2	10011:長後　若葉（口座①）の引落金額が0円以下のため対象外としました。
+    13	1	8件の引落データに不整合があります。×の行の内容を確認してください。
+    14	1	FBデータの作成に失敗したため、処理を中断しました。
+    （14 行）
+ok 24 chk show-table Table  [SAME]
+ok 25 capture err
+ok 26 click btnClose
+ok 27 wait FormCreateBankFile2  [タイトル: FBデータ作成]
+ok 28 file-info out\e\ZENGIN.TXT  [3 バイト]
+ALL PASSED

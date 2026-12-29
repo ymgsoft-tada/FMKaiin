@@ -1,0 +1,50 @@
+変更 ('t_kaiin', 1431) '10003' Kaiin_Mail1: 'member03@example.jp' -> 'after@example.jp' | ID_Ishikai_Idosaki: '0' -> NULL | LastUpdateUser: '1' -> '2'
+変更 ('t_kaiin', 1442) '10014' Kaiin_Mail2: NULL -> 'm2@example.jp' | Kaiin_ShusshinIn: NULL -> '院' | Kaiin_DateShuryo: NULL -> 1995/03/01 00:00:00 | Kaiin_DateShutokuGakui: NULL -> 1996/03/01 00:00:00 | Kaiin_DateShonin: NULL -> 1998/03/20 00:00:00 | Kaiin_Shiteii: '0' -> '1026' | Kaiin_ShiteiiEtc: NULL -> '他' | Kaiin_BankCode3: '0' -> '138' | Kaiin_BankShitenCode3: '0' -> '611' | Kaiin_BankKozaType3: '0' -> '1' | Kaiin_BankKozaNo3: NULL -> '1234567' | Kaiin_BankKozaName3: NULL -> 'ﾐﾎﾝ' | Kaiin_DateShinsei: NULL -> 1998/03/01 00:00:00 | Kaiin_Memo: NULL -> '備考'
+追加 ('t_kaiin', 1448) '10020' ID_Kaiin='20' ID_KaiinGroup='20' CD_Kaiin='10020' Kaiin_Name='写し1' Kaiin_NameKana='ｳﾂｼ1' Kaiin_Sex='1' Kaiin_TypeZaiseki='1' Kaiin_DateToroku=2026/12/29 00:00:00 Kaiin_DateNyukai=1998/04/01 00:00:00 Kaiin_TypeKaiin='2' ID_Shinryoka_Main='1' ID_Iryokikan='1' ID_ShisetsuGyomu='1' Kaiin_Shiteii='1058' Kaiin_ShiteiiEtc='学校医' Kaiin_BunshoSofusaki='True' Kaiin_FaxSofusaki='True' Kaiin_KaihiUchiwake='True' Kaiin_JushoKeisai='False' LastUpdateUser='2' LastUpdate=2026/12/29 09:00:22
+追加 ('t_kaiin', 1449) '10021' ID_Kaiin='21' ID_KaiinGroup='21' CD_Kaiin='10021' Kaiin_Name='写し2' Kaiin_NameKana='ｳﾂｼ2' Kaiin_Sex='2' Kaiin_TypeZaiseki='1' Kaiin_DateToroku=2026/12/29 00:00:00 Kaiin_DateNyukai=2006/10/01 00:00:00 Kaiin_TypeKaiin='3' ID_Shinryoka_Main='4' ID_Iryokikan='1' ID_ShisetsuGyomu='4' Kaiin_BunshoSofusaki='True' Kaiin_FaxSofusaki='True' Kaiin_KaihiUchiwake='True' Kaiin_JushoKeisai='False' LastUpdateUser='2' LastUpdate=2026/12/29 09:00:30
+追加 ('t_kaiin', 1450) '10022' ID_Kaiin='22' ID_KaiinGroup='22' CD_Kaiin='10022' Kaiin_Name='写し3' Kaiin_NameKana='ｳﾂｼ3' Kaiin_Sex='1' Kaiin_TypeZaiseki='1' Kaiin_DateToroku=2026/12/29 00:00:00 Kaiin_DateNyukai=1975/04/01 00:00:00 Kaiin_TypeKaiin='4' ID_Shinryoka_Main='24' ID_ShisetsuGyomu='26' Kaiin_BunshoSofusaki='False' Kaiin_FaxSofusaki='False' Kaiin_KaihiUchiwake='False' Kaiin_JushoKeisai='False' LastUpdateUser='2' LastUpdate=2026/12/29 09:00:36
+追加 ('t_kaiin', 1451) '10023' ID_Kaiin='23' ID_KaiinGroup='23' CD_Kaiin='10023' Kaiin_Name='写し4' Kaiin_NameKana='ｳﾂｼ4' Kaiin_Sex='1' Kaiin_TypeZaiseki='1' Kaiin_DateToroku=2026/12/29 00:00:00 Kaiin_DateNyukai=2015/07/01 00:00:00 Kaiin_TypeKaiin='5' ID_Shinryoka_Main='30' ID_Iryokikan='2' ID_ShisetsuGyomu='8' Kaiin_BunshoSofusaki='True' Kaiin_FaxSofusaki='True' Kaiin_KaihiUchiwake='True' Kaiin_JushoKeisai='False' LastUpdateUser='2' LastUpdate=2026/12/29 09:00:44
+追加 ('t_kaiin', 1452) '10024' ID_Kaiin='24' ID_KaiinGroup='24' CD_Kaiin='10024' Kaiin_Name='写し5' Kaiin_NameKana='ｳﾂｼ5' Kaiin_Sex='1' Kaiin_TypeZaiseki='1' Kaiin_DateShonin=1998/03/20 00:00:00 Kaiin_DateToroku=2026/12/29 00:00:00 Kaiin_DateNyukai=2011/04/01 00:00:00 Kaiin_TypeKaiin='3' ID_Shinryoka_Main='27' ID_Iryokikan='2' ID_ShisetsuGyomu='8' Kaiin_Shiteii='1026' Kaiin_ShiteiiEtc='他' Kaiin_BunshoSofusaki='True' Kaiin_FaxSofusaki='True' Kaiin_KaihiUchiwake='True' Kaiin_DateShinsei=1998/03/01 00:00:00 Kaiin_JushoKeisai='False' LastUpdateUser='2' LastUpdate=2026/12/29 09:00:56
+追加 ('t_kaiin', 1453) '10025' ID_Kaiin='25' ID_KaiinGroup='25' CD_Kaiin='10025' Kaiin_Name='写し6' Kaiin_NameKana='ｳﾂｼ6' Kaiin_Sex='1' Kaiin_TypeZaiseki='1' Kaiin_DateToroku=2026/12/29 00:00:00 Kaiin_DateNyukai=2008/10/01 00:00:00 Kaiin_TypeKaiin='3' ID_Shinryoka_Main='1' ID_Iryokikan='2' ID_ShisetsuGyomu='8' Kaiin_BunshoSofusaki='True' Kaiin_FaxSofusaki='True' Kaiin_KaihiUchiwake='True' Kaiin_JushoKeisai='False' LastUpdateUser='2' LastUpdate=2026/12/29 09:01:19
+追加 ('t_kaiin_gakkai', 11) '10020' ID_Kaiin='20' ID_Gakkai='17' LastUpdate=2026/12/29 09:00:22
+追加 ('t_kaiin_gakkai', 12) '10020' ID_Kaiin='20' ID_Gakkai='22' LastUpdate=2026/12/29 09:00:22
+追加 ('t_kaiin_kaihi', 112) '10020' ID_Kaiin='20' ID_Kaihi='1' KaihiShiharai='1' KaihiTypeIkai='1' LastUpdate=2026/12/29 09:00:22
+追加 ('t_kaiin_kaihi', 113) '10020' ID_Kaiin='20' ID_Kaihi='18' KaihiShiharai='1' KaihiTypeIkai='2' LastUpdate=2026/12/29 09:00:22
+追加 ('t_kaiin_kaihi', 114) '10020' ID_Kaiin='20' ID_Kaihi='41' KaihiShiharai='1' KaihiTypeIkai='3' LastUpdate=2026/12/29 09:00:22
+追加 ('t_kaiin_kaihi', 115) '10020' ID_Kaiin='20' ID_Kaihi='1025' KaihiShiharai='1' KaihiTypeIkai='4' LastUpdate=2026/12/29 09:00:22
+追加 ('t_kaiin_kaihi', 116) '10020' ID_Kaiin='20' ID_Kaihi='1022' KaihiShiharai='1' KaihiTypeIkai='4' LastUpdate=2026/12/29 09:00:22
+追加 ('t_kaiin_kaihi', 117) '10020' ID_Kaiin='20' ID_Kaihi='1023' KaihiShiharai='2' KaihiTypeIkai='4' LastUpdate=2026/12/29 09:00:22
+追加 ('t_kaiin_kaihi', 118) '10020' ID_Kaiin='20' ID_Kaihi='1043' KaihiShiharai='1' KaihiTypeIkai='4' LastUpdate=2026/12/29 09:00:22
+追加 ('t_kaiin_kaihi', 119) '10021' ID_Kaiin='21' ID_Kaihi='1' KaihiShiharai='1' KaihiTypeIkai='1' LastUpdate=2026/12/29 09:00:30
+追加 ('t_kaiin_kaihi', 120) '10021' ID_Kaiin='21' ID_Kaihi='18' KaihiShiharai='1' KaihiTypeIkai='2' LastUpdate=2026/12/29 09:00:30
+追加 ('t_kaiin_kaihi', 121) '10021' ID_Kaiin='21' ID_Kaihi='43' KaihiShiharai='1' KaihiTypeIkai='3' LastUpdate=2026/12/29 09:00:30
+追加 ('t_kaiin_kaihi', 122) '10021' ID_Kaiin='21' ID_Kaihi='1037' KaihiShiharai='1' KaihiTypeIkai='4' LastUpdate=2026/12/29 09:00:30
+追加 ('t_kaiin_kaihi', 123) '10021' ID_Kaiin='21' ID_Kaihi='1046' KaihiShiharai='1' KaihiTypeIkai='4' LastUpdate=2026/12/29 09:00:30
+追加 ('t_kaiin_kaihi', 124) '10021' ID_Kaiin='21' ID_Kaihi='1115' KaihiShiharai='1' KaihiTypeIkai='4' LastUpdate=2026/12/29 09:00:30
+追加 ('t_kaiin_kaihi', 125) '10022' ID_Kaiin='22' ID_Kaihi='2' KaihiShiharai='1' KaihiTypeIkai='1' LastUpdate=2026/12/29 09:00:36
+追加 ('t_kaiin_kaihi', 126) '10022' ID_Kaiin='22' ID_Kaihi='19' KaihiShiharai='1' KaihiTypeIkai='2' LastUpdate=2026/12/29 09:00:36
+追加 ('t_kaiin_kaihi', 127) '10022' ID_Kaiin='22' ID_Kaihi='42' KaihiShiharai='1' KaihiTypeIkai='3' LastUpdate=2026/12/29 09:00:36
+追加 ('t_kaiin_kaihi', 128) '10022' ID_Kaiin='22' ID_Kaihi='1119' KaihiShiharai='2' KaihiTypeIkai='4' LastUpdate=2026/12/29 09:00:36
+追加 ('t_kaiin_kaihi', 129) '10022' ID_Kaiin='22' ID_Kaihi='1120' KaihiShiharai='3' KaihiTypeIkai='4' LastUpdate=2026/12/29 09:00:36
+追加 ('t_kaiin_kaihi', 130) '10022' ID_Kaiin='22' ID_Kaihi='1031' KaihiShiharai='3' KaihiTypeIkai='4' LastUpdate=2026/12/29 09:00:36
+追加 ('t_kaiin_kaihi', 131) '10022' ID_Kaiin='22' ID_Kaihi='210' KaihiShiharai='1' KaihiTypeIkai='4' LastUpdate=2026/12/29 09:00:36
+追加 ('t_kaiin_kaihi', 132) '10023' ID_Kaiin='23' ID_Kaihi='4' KaihiShiharai='1' KaihiTypeIkai='1' LastUpdate=2026/12/29 09:00:44
+追加 ('t_kaiin_kaihi', 133) '10023' ID_Kaiin='23' ID_Kaihi='22' KaihiShiharai='1' KaihiTypeIkai='2' LastUpdate=2026/12/29 09:00:44
+追加 ('t_kaiin_kaihi', 134) '10023' ID_Kaiin='23' ID_Kaihi='43' KaihiShiharai='1' KaihiTypeIkai='3' LastUpdate=2026/12/29 09:00:44
+追加 ('t_kaiin_kaihi', 135) '10023' ID_Kaiin='23' ID_Kaihi='1032' KaihiShiharai='1' KaihiTypeIkai='4' LastUpdate=2026/12/29 09:00:44
+追加 ('t_kaiin_kaihi', 136) '10023' ID_Kaiin='23' ID_Kaihi='1054' KaihiShiharai='1' KaihiTypeIkai='4' LastUpdate=2026/12/29 09:00:44
+追加 ('t_kaiin_kaihi', 137) '10024' ID_Kaiin='24' ID_Kaihi='4' KaihiShiharai='1' KaihiTypeIkai='1' LastUpdate=2026/12/29 09:00:56
+追加 ('t_kaiin_kaihi', 138) '10024' ID_Kaiin='24' ID_Kaihi='22' KaihiShiharai='1' KaihiTypeIkai='2' LastUpdate=2026/12/29 09:00:56
+追加 ('t_kaiin_kaihi', 139) '10024' ID_Kaiin='24' ID_Kaihi='43' KaihiShiharai='1' KaihiTypeIkai='3' LastUpdate=2026/12/29 09:00:56
+追加 ('t_kaiin_kaihi', 140) '10024' ID_Kaiin='24' ID_Kaihi='1034' KaihiShiharai='1' KaihiTypeIkai='4' LastUpdate=2026/12/29 09:00:56
+追加 ('t_kaiin_kaihi', 141) '10024' ID_Kaiin='24' ID_Kaihi='1055' KaihiShiharai='1' KaihiTypeIkai='4' LastUpdate=2026/12/29 09:00:56
+追加 ('t_kaiin_kaihi', 142) '10025' ID_Kaiin='25' ID_Kaihi='4' KaihiShiharai='1' KaihiTypeIkai='1' LastUpdate=2026/12/29 09:01:19
+追加 ('t_kaiin_kaihi', 143) '10025' ID_Kaiin='25' ID_Kaihi='22' KaihiShiharai='1' KaihiTypeIkai='2' LastUpdate=2026/12/29 09:01:19
+追加 ('t_kaiin_kaihi', 144) '10025' ID_Kaiin='25' ID_Kaihi='43' KaihiShiharai='1' KaihiTypeIkai='3' LastUpdate=2026/12/29 09:01:19
+追加 ('t_kaiin_kaihi', 145) '10025' ID_Kaiin='25' ID_Kaihi='1038' KaihiShiharai='1' KaihiTypeIkai='4' LastUpdate=2026/12/29 09:01:19
+追加 ('t_kaiin_shinryoka', 28) '10020' ID_Kaiin='20' ID_Shinryoka='1' LastUpdate=2026/12/29 09:00:22
+追加 ('t_kaiin_shinryoka', 29) '10021' ID_Kaiin='21' ID_Shinryoka='4' LastUpdate=2026/12/29 09:00:30
+追加 ('t_kaiin_shinryoka', 30) '10022' ID_Kaiin='22' ID_Shinryoka='24' LastUpdate=2026/12/29 09:00:36
+追加 ('t_kaiin_shinryoka', 31) '10023' ID_Kaiin='23' ID_Shinryoka='30' LastUpdate=2026/12/29 09:00:44
+追加 ('t_kaiin_shinryoka', 32) '10024' ID_Kaiin='24' ID_Shinryoka='27' LastUpdate=2026/12/29 09:00:56
+追加 ('t_kaiin_shinryoka', 33) '10025' ID_Kaiin='25' ID_Shinryoka='1' LastUpdate=2026/12/29 09:01:19

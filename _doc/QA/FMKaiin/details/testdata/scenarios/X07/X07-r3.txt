@@ -1,0 +1,15 @@
+# X07-r3 編集画面を開かずに、個別再作成（F6）だけ
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait-long FormMain2 60
+click navHikiotoshi
+click btnHikiotoshi
+wait FormHikiotoshi2
+set iDateYM 2026/06/01
+wait FormHikiotoshi2
+select-row grid 0
+key F6
+msgbox Yes 再作成します
+msgbox OK 再作成しました
+wait FormHikiotoshi2

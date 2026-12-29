@@ -1,0 +1,214 @@
+# 振込依頼書: 初めの値・移動の順・月分と処理日の打鍵（桁・種類・範囲・空欄・貼り付け）
+#   落ちずに通ることと、最後の空欄の知らせを見る。値は show-value の結果を読む
+#db qa-demo
+#timeout 1200
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+click btnXlsFurikomiIrai
+wait FormOutExcelFurikomiIrai2
+show-value iDateYM.Value
+show-value iDate.Value
+show-focus
+capture init
+focus iDateYM
+tab-order Tab 7
+focus iDateYM
+tab-order Enter 7
+focus iDateYM
+tab-order Shift+Tab 7
+type iDateYM 2026/10
+press Tab
+type iDateYM 
+press Tab
+show-text iDateYM
+show-value iDateYM.Value
+show-value iDate.Value
+type iDateYM 2026/10
+press Tab
+type iDateYM {2*1}
+press Tab
+show-text iDateYM
+show-value iDateYM.Value
+show-value iDate.Value
+type iDateYM 2026/10
+press Tab
+type iDateYM 2026/13
+press Tab
+show-text iDateYM
+show-value iDateYM.Value
+show-value iDate.Value
+type iDateYM 2026/10
+press Tab
+type iDateYM abc
+press Tab
+show-text iDateYM
+show-value iDateYM.Value
+show-value iDate.Value
+type iDateYM 2026/10
+press Tab
+type iDateYM -1
+press Tab
+show-text iDateYM
+show-value iDateYM.Value
+show-value iDate.Value
+type iDateYM 2026/10
+press Tab
+type iDateYM \uFF12\uFF10\uFF12\uFF16\uFF0F\uFF11\uFF11
+press Tab
+show-text iDateYM
+show-value iDateYM.Value
+show-value iDate.Value
+type iDateYM 2026/10
+press Tab
+type iDateYM 26/11
+press Tab
+show-text iDateYM
+show-value iDateYM.Value
+show-value iDate.Value
+type iDateYM 2026/10
+press Tab
+type iDateYM 8/11
+press Tab
+show-text iDateYM
+show-value iDateYM.Value
+show-value iDate.Value
+type iDateYM 2026/10
+press Tab
+type iDateYM R8.11
+press Tab
+show-text iDateYM
+show-value iDateYM.Value
+show-value iDate.Value
+type iDateYM 2026/10
+press Tab
+type iDateYM 202611
+press Tab
+show-text iDateYM
+show-value iDateYM.Value
+show-value iDate.Value
+type iDateYM 2026/10
+press Tab
+type iDateYM 1868/01
+press Tab
+show-text iDateYM
+show-value iDateYM.Value
+show-value iDate.Value
+type iDateYM 2026/10
+press Tab
+type iDateYM 1867/12
+press Tab
+show-text iDateYM
+show-value iDateYM.Value
+show-value iDate.Value
+type iDateYM 2026/10
+press Tab
+type iDateYM 2100/12
+press Tab
+show-text iDateYM
+show-value iDateYM.Value
+show-value iDate.Value
+type iDateYM 2026/10
+press Tab
+type iDateYM 2101/01
+press Tab
+show-text iDateYM
+show-value iDateYM.Value
+show-value iDate.Value
+type iDateYM 2026/10
+press Tab
+type iDateYM 2026/11\t
+press Tab
+show-text iDateYM
+show-value iDateYM.Value
+show-value iDate.Value
+type iDateYM 2026/11
+press Tab
+type iDate 2026/12/15
+press Tab
+type iDate 2027/2/29
+press Tab
+show-text iDate
+show-value iDate.Value
+type iDate 2026/12/15
+press Tab
+type iDate 2028/2/29
+press Tab
+show-text iDate
+show-value iDate.Value
+type iDate 2026/12/15
+press Tab
+type iDate 2026/2/30
+press Tab
+show-text iDate
+show-value iDate.Value
+type iDate 2026/12/15
+press Tab
+type iDate 12/20
+press Tab
+show-text iDate
+show-value iDate.Value
+type iDate 2026/12/15
+press Tab
+type iDate 20
+press Tab
+show-text iDate
+show-value iDate.Value
+type iDate 2026/12/15
+press Tab
+type iDate 2019/4/30
+press Tab
+show-text iDate
+show-value iDate.Value
+type iDate 2026/12/15
+press Tab
+type iDate 2019/5/1
+press Tab
+show-text iDate
+show-value iDate.Value
+type iDate 2026/12/15
+press Tab
+type iDate 2101/1/1
+press Tab
+show-text iDate
+show-value iDate.Value
+type iDate 2026/12/15
+press Tab
+type iDate abc
+press Tab
+show-text iDate
+show-value iDate.Value
+type iDate 2026/12/15
+press Tab
+type iDate 2026/12/20\t
+press Tab
+show-text iDate
+show-value iDate.Value
+paste iDate \s2026/12/18\r\n
+press Tab
+show-text iDate
+paste iDateYM 2026/12\n2027/01
+press Tab
+show-text iDateYM
+show-value iDate.Value
+focus iDateYM
+vkey Ctrl+Shift+D6
+show-text iDateYM
+press Tab
+show-value iDateYM.Value
+type iDateYM
+vkey F11
+expect-tooltip 空欄にする事はできません
+expect-focus iDateYM
+capture blank-ym
+type iDateYM 2026/11
+press Tab
+sleep 4000
+type iDate
+vkey F11
+expect-tooltip 空欄にする事はできません
+expect-focus iDate
+type iDate 2026/12/15
+press Tab
+key F12
+wait FormMain2

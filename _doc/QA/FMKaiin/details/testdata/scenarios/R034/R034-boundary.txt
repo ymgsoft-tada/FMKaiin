@@ -1,0 +1,27 @@
+# R034-boundary 境界用の全会員の CSV と、そのログの CSV
+# 足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
+#db qa-boundary
+#timeout 400
+login 1 mihon
+wait-long FormMain2 60
+click navKaiin
+click btnKaiin
+wait-long FormKaiin2 60
+set chkUnUsed checked:true
+expect-value dvKaiin.Count 52
+dump-table dvKaiin out\kaiin-list.tsv
+key F10
+filedialog out\kaiin.csv
+wait FormLogView2
+show-table dv
+expect-text lblHeading CSV出力結果
+show-value InitialLogFileName
+capture R034-b-log
+click btnLog
+filedialog out\log.csv
+msgbox OK
+wait FormLogView2
+click btnClose
+wait FormKaiin2
+expect-file out\kaiin.csv exists
+expect-file out\log.csv exists

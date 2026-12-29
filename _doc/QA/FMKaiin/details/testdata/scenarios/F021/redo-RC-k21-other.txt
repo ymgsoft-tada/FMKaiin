@@ -1,0 +1,179 @@
+# RC-k21-other K-21: 引落データ編集（F021）の備考、マスターの一覧の検索（F041・F043・F045・F047）、銀行コード選択（F049）、選ぶ欄（STableComboBox・SComboBox）、日付の欄、印刷プレビュー（F051）のページと倍率の欄、宛名ラベル（F031）の検索で、IME の確定（ime-commit）を打鍵（type）と比べる
+#db qa-demo
+#timeout 1500
+login 1 mihon
+wait-long FormMain2 120
+# ===== F021 引落データ編集の備考（Hiragana・20） =====
+click navHikiotoshi
+click btnHikiotoshi
+wait-long FormHikiotoshi2 60
+set iDateYM 2026/12/01
+wait FormHikiotoshi2
+select-row grid 1
+key F8
+wait FormHikiotoshi2_DlgEntry
+select-row grid 0
+call sgrid.SelectInput
+focus iMemo
+type iMemo
+ime-commit iMemo {引*21}
+expect-text iMemo 引引引引引引引引引引引引引引引引引引引引
+type iMemo {引*21}
+expect-text iMemo 引引引引引引引引引引引引引引引引引引引引
+type iMemo
+ime-commit iMemo 引落{引*30}
+press Tab
+ime-commit iCost １２３
+show-value iCost.Value
+vkey F11
+wait FormHikiotoshi2
+expect-sql 1 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_Memo LIKE '引落引%' AND LEN(Hiki_Memo) = 20
+key F12
+wait FormMain2
+# ===== F031 宛名ラベルの検索（Hiragana・書式なし） =====
+click btnRepAtenaLabel
+wait-long FormOutAtenaLabel2 120
+ime-commit iSearch 見本
+show-text iSearch
+show-value grid.RowCount
+type iSearch 見本
+show-value grid.RowCount
+ime-commit numCopy ２
+show-text numCopy
+key F12
+wait FormMain2
+# ===== F010 会員の範囲（STableComboBox。文字の制限なし）と日付の欄（Disable） =====
+click navKaiin
+click btnRepKaiinJoho
+wait FormOutKaiinJoho2
+ime-commit iKaiinFrom 存在しない
+show-text iKaiinFrom
+show-value iKaiinFrom.SelectedValue
+type iKaiinFrom 存在しない
+show-text iKaiinFrom
+show-value iKaiinFrom.SelectedValue
+key F12
+wait FormMain2
+click btnRepKaihiUchiwakeMonth
+wait FormOutKaihiUchiwakeMonth2
+ime-commit iTaishoYM ２０２６／１２
+show-text iTaishoYM
+show-value iZaisekiFrom.DropDownStyle
+ime-commit iZaisekiFrom あ
+show-text iZaisekiFrom
+key F12
+wait FormMain2
+# ===== マスターの一覧の検索 =====
+click navMaster
+click btnMasterBankCode
+wait FormMasterBankCode2
+ime-commit iBank みずほ
+show-text iBank
+show-value dvBankCode.Count
+type iBank みずほ
+show-value dvBankCode.Count
+type iBank
+ime-commit iBank 見本!
+show-text iBank
+type iBank 見本!
+show-text iBank
+type iBank
+ime-commit iBank {あ*21}
+show-value iBank.TextLength
+key F12
+wait FormMain2
+click btnMasterShinryoka
+wait FormMasterShinryoka2
+ime-commit iNameShinryoka 内科
+show-value dvShinryoka.Count
+type iNameShinryoka 内科
+show-value dvShinryoka.Count
+key F12
+wait FormMain2
+click btnMasterIryoKikan
+wait FormMasterIryoKikan2
+ime-commit iNameIryo みほん
+show-value dvKikan.Count
+type iNameIryo みほん
+show-value dvKikan.Count
+type iNameIryo
+# F046 の選ぶ欄: 開設主体（STableComboBox）・病床（SComboBox）
+key F2
+wait FormMasterIryoKikan2_DlgEntry
+type iCode 99998
+type iShisetsuName 選ぶ欄の確かめ
+ime-commit iKaisetsushutai 存在しない主体
+show-text iKaisetsushutai
+show-value iKaisetsushutai.SelectedValue
+show-value iByoshoUmu.DropDownStyle
+ime-commit iByoshoUmu あ
+show-text iByoshoUmu
+key F11
+sleep 800
+show-top
+show-sql SELECT IIF(IRK_KaisetsuShutai IS NULL, 'null', IRK_KaisetsuShutai) & '/' & IRK_ByoshoUmu FROM t_iryokikan WHERE IRK_Code = 99998
+chk key F12
+chk msgbox Yes
+wait FormMasterIryoKikan2
+key F12
+wait FormMain2
+click btnMasterIkaiKaihi
+wait FormMasterKaihi2
+ime-commit iNameKaihi 会費
+show-value dvKaihi.Count
+type iNameKaihi 会費
+show-value dvKaihi.Count
+key F12
+wait FormMain2
+# ===== F049 銀行コード選択（基本情報 > 銀行情報 > F5） =====
+click btnMasterBasic
+wait FormMasterBasic2
+key F5
+wait FormMasterBasic2_Bank
+key F2
+wait FormMasterBasic2_Bank_DlgEntry
+ime-commit iBankCode ０１３８
+show-text iBankCode
+key F5
+wait FormSelectorBankCode2
+ime-commit iBank 横浜
+show-text iBank
+show-value dvBC.Count
+type iBank 横浜
+show-value dvBC.Count
+type iBank
+ime-commit iShiten 藤沢!
+show-text iShiten
+key F12
+wait FormMasterBasic2_Bank_DlgEntry
+key F12
+chk msgbox Yes
+wait FormMasterBasic2_Bank
+key F12
+wait FormMasterBasic2
+key F12
+chk msgbox Yes
+wait FormMain2
+# ===== F051 印刷プレビューのページ・倍率（NoControl・9・4 字） =====
+click navKaiin
+click btnRepKaiinList
+wait FormOutKaiinList2
+key F9
+wait-long FormReportPreview2 120
+show-text iPage
+type iPage
+ime-commit iPage ２
+show-text iPage
+type iPage ２
+show-text iPage
+type iPage
+ime-commit iPage あ１２３４５
+show-text iPage
+type iPage あ１２３４５
+show-text iPage
+type iZoom
+ime-commit iZoom １５０％
+show-text iZoom
+type iZoom １５０％
+show-text iZoom
+close

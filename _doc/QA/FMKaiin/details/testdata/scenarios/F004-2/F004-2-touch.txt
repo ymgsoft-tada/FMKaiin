@@ -1,0 +1,71 @@
+# F004-2-touch すべての欄を Tab で通って F11。実行の後に DB を比べる
+#db qa-boundary
+#timeout 1500
+login 1 mihon
+wait-long FormMain2 60
+click btnKaiin
+wait-long FormKaiin2 60
+set chkUnUsed checked:true
+select-row grid 0
+key F3
+wait FormKaiin2_DlgEntry
+show-text iCode
+tab-order Tab 130
+key F11
+wait FormKaiin2
+select-row grid 1
+key F3
+wait FormKaiin2_DlgEntry
+show-text iCode
+tab-order Tab 130
+key F11
+wait FormKaiin2
+select-row grid 2
+key F3
+wait FormKaiin2_DlgEntry
+show-text iCode
+tab-order Tab 130
+key F11
+wait FormKaiin2
+select-row grid 26
+key F3
+wait FormKaiin2_DlgEntry
+show-text iCode
+tab-order Tab 130
+key F11
+wait FormKaiin2
+select-row grid 31
+key F3
+wait FormKaiin2_DlgEntry
+show-text iCode
+tab-order Tab 130
+key F11
+wait FormKaiin2
+select-row grid 37
+key F3
+wait FormKaiin2_DlgEntry
+show-text iCode
+tab-order Tab 130
+key F11
+wait FormKaiin2
+select-row grid 41
+key F3
+wait FormKaiin2_DlgEntry
+show-text iCode
+tab-order Tab 130
+key F11
+wait FormKaiin2
+select-row grid 48
+key F3
+wait FormKaiin2_DlgEntry
+show-text iCode
+tab-order Tab 130
+key F11
+wait FormKaiin2
+select-row grid 51
+key F3
+wait FormKaiin2_DlgEntry
+show-text iCode
+tab-order Tab 130
+key F11
+wait FormKaiin2

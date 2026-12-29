@@ -1,0 +1,19 @@
+ok 3 login 1 mihon
+ok 4 wait FormMain2  [タイトル: 会員管理システム]
+ok 6 click navHikiotoshi
+ok 7 click btnRepHikiIkaiShukei
+ok 8 wait FormOutHikiotoshiIkaiShukei2  [タイトル: 所属医会別引落集計表]
+ok 11 set rdoTangetsu checked:true
+ok 12 set iTaishoYM 2026/12/01
+ok 13 type iIkaiFrom 40410  [→ 「40410」（5 字）]
+ok 14 vkey Tab  [フォーカス: iIkaiTo]
+ok 15 type iIkaiTo 40410  [→ 「40410」（5 字）]
+ok 16 vkey Tab  [フォーカス: rdoTangetsu]
+ok 17 show-value rdoFukusu.Checked  [値: false]
+ok 18 show-value iTaishoYM.Value  [値: 2026/12/01]
+ok 19 show-value iTaishoYMTo.Value  [値: ]
+ok 20 show-value iIkaiFrom.SelectedValue  [値: 1026]
+ok 21 show-value iIkaiTo.SelectedValue  [値: 1026]
+ok 22 key F9
+NG 23 msgbox OK 出力するデータがありません : ScenarioException: 画面が開きませんでした: SMsgBox（いちばん手前の画面: FormReportPreview2）
+FAILED 1

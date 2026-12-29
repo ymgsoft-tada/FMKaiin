@@ -1,0 +1,183 @@
+ok 6 login 1 mihon
+ok 7 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 9 click navHikiotoshi
+ok 10 click btnCreateBankFile
+ok 11 wait FormCreateBankFile2  [タイトル: FBデータ作成]
+ok 12 show-value iBank.SelectedValue  [値: 1]
+ok 13 type iDateYM 2026/12  [→ 「2026/12」（7 字）]
+ok 14 press Tab
+ok 15 type iDate 2026/12/25  [→ 「2026/12/25」（10 字）]
+ok 16 press Tab
+ok 17 key F11
+ok 18 filedialog out\pre-fb.TXT  [ダイアログ: 保存先を指定してください。]
+ok 19 wait-long FormLogView2 120  [タイトル: 実行結果]
+ok 20 dump-table Table out\pre-fblog.tsv  [行数: 10]
+ok 21 click btnClose
+ok 22 wait FormCreateBankFile2  [タイトル: FBデータ作成]
+ok 23 key F12
+ok 24 wait FormMain2  [タイトル: 会員管理システム]
+ok 25 click navHikiotoshi
+ok 26 click btnRepSeikyuMinyukin
+ok 27 wait FormOutSeikyuMinyukin2  [タイトル: 未入金者用請求書]
+ok 28 set iTaishoYM 2026/12/01
+ok 29 set iKaiinFrom index:0
+ok 30 set iKaiinTo index:0
+ok 31 key F9
+ok 32 wait-long FormReportPreview2 180  [タイトル: 印刷プレビュー]
+ok 33 click btnSave
+ok 34 filedialog out\pre-r015.pdf  [ダイアログ: 名前を付けて保存]
+ok 35 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 36 close
+ok 37 wait FormOutSeikyuMinyukin2  [タイトル: 未入金者用請求書]
+ok 38 key F12
+ok 39 wait FormMain2  [タイトル: 会員管理システム]
+ok 40 click navHikiotoshi
+ok 41 click btnRepHikiIkaiShukei
+ok 42 wait FormOutHikiotoshiIkaiShukei2  [タイトル: 所属医会別引落集計表]
+ok 43 set rdoTangetsu checked:true
+ok 44 set iTaishoYM 2026/12/01
+ok 45 set iIkaiFrom index:-1
+ok 46 set iIkaiTo index:-1
+ok 47 key F9
+ok 48 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 49 dump-table repInfo.View out\pre-r013.tsv  [行数: 64]
+ok 50 click btnSave
+ok 51 filedialog out\pre-r013.pdf  [ダイアログ: 名前を付けて保存]
+ok 52 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 53 close
+ok 54 wait FormOutHikiotoshiIkaiShukei2  [タイトル: 所属医会別引落集計表]
+ok 55 key F12
+ok 56 wait FormMain2  [タイトル: 会員管理システム]
+ok 57 click navHikiotoshi
+ok 58 click btnRepHikiKozaShukei
+ok 59 wait FormOutHikiotoshiKozaShukei2  [タイトル: 引落口座別集計表]
+ok 60 set rdoTangetsu checked:true
+ok 61 set iTaishoYM 2026/12/01
+ok 62 key F9
+ok 63 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 64 dump-table repInfo.View out\pre-r017.tsv  [行数: 96]
+ok 65 click btnSave
+ok 66 filedialog out\pre-r017.pdf  [ダイアログ: 名前を付けて保存]
+ok 67 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 68 close
+ok 69 wait FormOutHikiotoshiKozaShukei2  [タイトル: 引落口座別集計表]
+ok 70 key F12
+ok 71 wait FormMain2  [タイトル: 会員管理システム]
+ok 72 click navHikiotoshi
+ok 73 click btnXlsFurikomi
+ok 74 wait FormOutExcelFurikomi2  [タイトル: Excel出力：医師信用組合振込データ一覧]
+ok 75 type iDateYM 2026/12  [→ 「2026/12」（7 字）]
+ok 76 press Tab
+ok 77 key F11
+ok 78 filedialog out\pre-r029.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 79 sleep 1500
+ok 80 wait-long FormOutExcelFurikomi2 120  [タイトル: Excel出力：医師信用組合振込データ一覧]
+ok 81 key F12
+ok 82 wait FormMain2  [タイトル: 会員管理システム]
+ok 84 click navMaster
+ok 85 click btnMasterBankCode
+ok 86 wait FormMasterBankCode2  [タイトル: 銀行コードマスタ]
+ok 87 type iBank 0138  [→ 「0138」（4 字）]
+ok 88 type iShiten 611  [→ 「611」（3 字）]
+ok 89 select-row grid 0
+ok 90 key F3
+ok 91 wait FormMasterBankCode2_DlgEntry  [タイトル: 銀行コードマスタ：訂正]
+ok 92 type iShitenCode 999  [→ 「999」（3 字）]
+ok 93 key F11
+ok 94 wait FormMasterBankCode2  [タイトル: 銀行コードマスタ]
+ok 95 type iBank 2304  [→ 「2304」（4 字）]
+ok 96 type iShiten 1  [→ 「1」（1 字）]
+ok 97 select-row grid 0
+ok 98 key F3
+ok 99 wait FormMasterBankCode2_DlgEntry  [タイトル: 銀行コードマスタ：訂正]
+ok 100 show-text iShitenCode  [「1」（1 字）]
+ok 101 type iShitenCode 998  [→ 「998」（3 字）]
+ok 102 key F11
+ok 103 wait FormMasterBankCode2  [タイトル: 銀行コードマスタ]
+ok 104 key F12
+ok 105 wait FormMain2  [タイトル: 会員管理システム]
+ok 106 show-sql SELECT COUNT(*) FROM t_bank_code WHERE (BCD_Code = 138 AND BCD_CodeShiten = 999) OR (BCD_Code = 2304 AND BCD_CodeShiten = 998)  [値: 2]
+ok 107 show-sql SELECT COUNT(*) FROM t_kaihi WHERE Kaihi_BankCode = 2304 AND Kaihi_BankCodeShiten = 1  [値: 618]
+ok 108 show-sql SELECT COUNT(*) FROM t_bank WHERE BNK_Code = 2304 AND BNK_CodeShiten = 1  [値: 1]
+ok 110 click navHikiotoshi
+ok 111 click btnCreateBankFile
+ok 112 wait FormCreateBankFile2  [タイトル: FBデータ作成]
+ok 113 show-value iBank.SelectedValue  [値: 1]
+ok 114 type iDateYM 2026/12  [→ 「2026/12」（7 字）]
+ok 115 press Tab
+ok 116 type iDate 2026/12/25  [→ 「2026/12/25」（10 字）]
+ok 117 press Tab
+ok 118 key F11
+ok 119 filedialog out\post-fb.TXT  [ダイアログ: 保存先を指定してください。]
+ok 120 wait-long FormLogView2 120  [タイトル: 実行結果]
+ok 121 dump-table Table out\post-fblog.tsv  [行数: 24]
+ok 122 click btnClose
+ok 123 wait FormCreateBankFile2  [タイトル: FBデータ作成]
+ok 124 key F12
+ok 125 wait FormMain2  [タイトル: 会員管理システム]
+ok 126 click navHikiotoshi
+ok 127 click btnRepSeikyuMinyukin
+ok 128 wait FormOutSeikyuMinyukin2  [タイトル: 未入金者用請求書]
+ok 129 set iTaishoYM 2026/12/01
+ok 130 set iKaiinFrom index:0
+ok 131 set iKaiinTo index:0
+ok 132 key F9
+ok 133 wait-long FormReportPreview2 180  [タイトル: 印刷プレビュー]
+ok 134 click btnSave
+ok 135 filedialog out\post-r015.pdf  [ダイアログ: 名前を付けて保存]
+ok 136 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 137 close
+ok 138 wait FormOutSeikyuMinyukin2  [タイトル: 未入金者用請求書]
+ok 139 key F12
+ok 140 wait FormMain2  [タイトル: 会員管理システム]
+ok 141 click navHikiotoshi
+ok 142 click btnRepHikiIkaiShukei
+ok 143 wait FormOutHikiotoshiIkaiShukei2  [タイトル: 所属医会別引落集計表]
+ok 144 set rdoTangetsu checked:true
+ok 145 set iTaishoYM 2026/12/01
+ok 146 set iIkaiFrom index:-1
+ok 147 set iIkaiTo index:-1
+ok 148 key F9
+ok 149 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 150 dump-table repInfo.View out\post-r013.tsv  [行数: 64]
+ok 151 click btnSave
+ok 152 filedialog out\post-r013.pdf  [ダイアログ: 名前を付けて保存]
+ok 153 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 154 close
+ok 155 wait FormOutHikiotoshiIkaiShukei2  [タイトル: 所属医会別引落集計表]
+ok 156 key F12
+ok 157 wait FormMain2  [タイトル: 会員管理システム]
+ok 158 click navHikiotoshi
+ok 159 click btnRepHikiKozaShukei
+ok 160 wait FormOutHikiotoshiKozaShukei2  [タイトル: 引落口座別集計表]
+ok 161 set rdoTangetsu checked:true
+ok 162 set iTaishoYM 2026/12/01
+ok 163 key F9
+ok 164 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 165 dump-table repInfo.View out\post-r017.tsv  [行数: 96]
+ok 166 click btnSave
+ok 167 filedialog out\post-r017.pdf  [ダイアログ: 名前を付けて保存]
+ok 168 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 169 close
+ok 170 wait FormOutHikiotoshiKozaShukei2  [タイトル: 引落口座別集計表]
+ok 171 key F12
+ok 172 wait FormMain2  [タイトル: 会員管理システム]
+ok 173 click navHikiotoshi
+ok 174 click btnXlsFurikomi
+ok 175 wait FormOutExcelFurikomi2  [タイトル: Excel出力：医師信用組合振込データ一覧]
+ok 176 type iDateYM 2026/12  [→ 「2026/12」（7 字）]
+ok 177 press Tab
+ok 178 key F11
+ok 179 filedialog out\post-r029.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 180 sleep 1500
+ok 181 wait-long FormOutExcelFurikomi2 120  [タイトル: Excel出力：医師信用組合振込データ一覧]
+ok 182 key F12
+ok 183 wait FormMain2  [タイトル: 会員管理システム]
+ok 184 click navMaster
+ok 185 click btnMasterBasic
+ok 186 wait FormMasterBasic2  [タイトル: 基本情報]
+ok 187 show-text iBank  [「神奈川県医師信用組合 本店 9100001」（21 字）]
+ok 188 capture post-basic
+ok 189 key F12
+ok 190 wait FormMain2  [タイトル: 会員管理システム]
+ALL PASSED

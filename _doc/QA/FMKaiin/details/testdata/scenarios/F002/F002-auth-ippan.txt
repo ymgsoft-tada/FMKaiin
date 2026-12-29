@@ -1,0 +1,22 @@
+# F002-auth-ippan 権限によるメインメニューの違い（FormMain2.ApplyAuth・RegisterMenuActions）
+#db qa-demo
+#timeout 600
+login 2 mihon2
+wait-long FormMain2 60
+show-value lblLoginUser.Text
+show-value navMaster.Visible
+show-value btnDataSave.Visible
+show-value btnDataRestore.Visible
+show-value btnRemoteSupport.Visible
+show-value btnLogout.Visible
+show-value btnDataSave.Left
+show-value btnDataRestore.Left
+show-value btnRemoteSupport.Left
+show-value btnLogout.Left
+capture main
+expect-visible navMaster false
+expect-visible btnDataRestore false
+expect-visible btnDataSave true
+expect-visible btnRemoteSupport true
+click navHikiotoshi
+capture hikiotoshi

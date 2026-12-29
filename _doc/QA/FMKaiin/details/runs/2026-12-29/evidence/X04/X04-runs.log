@@ -1,0 +1,242 @@
+# X04 の実行の記録（2026-12-29）
+
+## 1. X04-rel を Release（app）で 2 回、Debug の検査用ビルドで 1 回
+### rel
+X04-rel: 失敗（終了コード 1。D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\X04\rel\X04-rel\result）
+NG 83 expect-file out\kaiin.csv : ScenarioException: 期待:  / 実際: exists
+FAILED 1
+失敗があります
+ok 8 show-text iCode  [「」（0 字）]
+ok 9 show-text iPwd  [「」（0 字）]
+ok 12 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 31 show-value dvKaiin.Count  [値: 14]
+ok 35 wait-long FormLogView2 300  [タイトル: 実行結果]
+ok 45 wait-long FormReportPreview2 120  [タイトル: 印刷プレビュー]
+ok 49 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 65 wait-long FormLogView2 120  [タイトル: 実行結果]
+ok 79 wait-long FormOutExcelFurikomi2 120  [タイトル: Excel出力：医師信用組合振込データ一覧]
+NG 83 expect-file out\kaiin.csv : ScenarioException: 期待:  / 実際: exists
+### rel2
+X04-rel: 合格（69 行）
+ok 8 show-text iCode  [「」（0 字）]
+ok 9 show-text iPwd  [「」（0 字）]
+ok 12 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 31 show-value dvKaiin.Count  [値: 14]
+ok 35 wait-long FormLogView2 300  [タイトル: 実行結果]
+ok 45 wait-long FormReportPreview2 120  [タイトル: 印刷プレビュー]
+ok 49 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 65 wait-long FormLogView2 120  [タイトル: 実行結果]
+ok 79 wait-long FormOutExcelFurikomi2 120  [タイトル: Excel出力：医師信用組合振込データ一覧]
+ok 83 expect-file out\kaiin.csv exists
+ok 84 expect-file out\iryo.pdf exists
+ok 85 expect-file out\fb.TXT exists
+ok 86 expect-file out\furikomi.xlsx exists
+### dbg
+X04-rel: 失敗（終了コード 1。D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\X04\dbg\X04-rel\result）
+NG 83 expect-file out\kaiin.csv : ScenarioException: 期待:  / 実際: exists
+FAILED 1
+失敗があります
+ok 8 show-text iCode  [「0」（1 字）]
+ok 9 show-text iPwd  [「＊＊＊」（3 字）]
+ok 12 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 31 show-value dvKaiin.Count  [値: 14]
+ok 35 wait-long FormLogView2 300  [タイトル: 実行結果]
+ok 45 wait-long FormReportPreview2 120  [タイトル: 印刷プレビュー]
+ok 49 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 65 wait-long FormLogView2 120  [タイトル: 実行結果]
+ok 79 wait-long FormOutExcelFurikomi2 120  [タイトル: Excel出力：医師信用組合振込データ一覧]
+NG 83 expect-file out\kaiin.csv : ScenarioException: 期待:  / 実際: exists
+
+## 2. 出力の比べ（X04-compare.py。Release と Debug）
+### rel と dbg
+ok fb.TXT �o�C�g������
+ok furikomi.xlsx �o�C�g������
+ok iryo.pdf 1 �y�[�W�A�����ƊG�������i�Ⴄ���: creationDate,modDate�j
+ok kaiin.csv �o�C�g������
+### rel2 と dbg
+ok fb.TXT �o�C�g������
+ok furikomi.xlsx �o�C�g������
+ok iryo.pdf 1 �y�[�W�A�����ƊG�������i�Ⴄ���: creationDate,modDate�j
+ok kaiin.csv �o�C�g������
+
+## 3. X04-nosys（system フォルダーの無い Release の出力。Data.db はある）
+ok 5 login 1 mihon
+ok 6 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 10 wait FormOutIryoKikan2  [タイトル: 医療機関一覧表]
+ok 11 key F9
+ok 13 show-top  [FormOutIryoKikan2 医療機関一覧表]
+ok 15 chk msgbox OK  [DIFF 画面が開きませんでした: SMsgBox（いちばん手前の画面: FormOutIryoKikan2）]
+ok 17 show-top  [FormOutIryoKikan2 医療機関一覧表]
+ok 18 chk close  [SAME]
+ok 20 show-top  [FormMain2 会員管理システム]
+NG 0 (err.log) : 実行中に、エラー ログへの書き込みがありました。
+err.log の見出し:
+▼ [Error Log System] is starting... time = 2026/12/29 13:10:30
+▼---------- [2026/12/29 13:13:21][ : 0] set_ConnectString
+   Message    = 'W\run\X04\nosys\X04-nosys\system\Post.db' is not a valid path.  Make sure that the path name is spelled correctly and that you are connected to the server on which the file resides.
+▼---------- [2026/12/29 13:14:48][ : 0] ReportExec
+レポートファイルが見つかりません。
+
+## 4. X04-cwd（作業フォルダーを実行ファイルの横でない所にする。ドライバーの写しで X04_CWD=cwd）
+### cwd-rel3
+X04: カレント フォルダー = W\run\X04\cwd-rel3\X04-cwd\cwd
+ok 7 show-top  [SMsgBox [エラー] データベースに正しくアクセスできません。]
+ok 8 wait SMsgBox  [タイトル: エラー]
+ok 9 capture X04-cwd-1
+NG 0 (起動) : シナリオが終わる前に FMKaiin.exe が終了しました（アプリを実行中のときは、終了してからやり直してください）。
+### cwd-dbg2
+X04: カレント フォルダー = W\run\X04\cwd-dbg2\X04-cwd\cwd
+ok 7 show-top  [SMsgBox [エラー] データベースに正しくアクセスできません。]
+NG 8 capture X04-cwd-1 : ScenarioException: 操作の対象の画面がありません（先に wait で画面を指定してください）。
+NG 0 (err.log) : 実行中に、エラー ログへの書き込みがありました。
+
+## 5. X04-startup.ps1（Release の FMKaiin.exe を QaHidden の中で直接起動）
+# A-04
+info 起動 pid=41164 32 ビット(WOW64)=True 作業フォルダー=W\run\X04\st1\A-04
+ok   1 つ目のログイン画面が出る  [True]
+info 起動 pid=26372 32 ビット(WOW64)=True 作業フォルダー=W\run\X04\st1\A-04
+ok   2 つ目は 15 秒以内に終了する  [True]
+ok   残っているのは 1 つ目だけ  [41164]
+NG   前面の画面は 1 つ目  期待: 41164 / 実際: 0
+ok   1 つ目の画面はログイン画面だけ  [1]
+info 止める pid=41164
+A-04 : 失敗 1
+
+# A-05
+ok   起動前 Data.db なし  [False]
+info 起動 pid=51532 32 ビット(WOW64)=True 作業フォルダー=W\run\X04\st1\A-05
+ok   ログイン画面が出る  [True]
+ok   起動後 Data.db あり  [True]
+ok   ログイン画面を閉じると終了する  [True]
+ok   コピーした DB の会員 0 件  [0]
+NG   コピーした DB の版  期待: 0.3.0 / 実際: 0.4.0
+A-05 : 失敗 1
+
+# J-01
+ok   準備: 版 0.1.0  [0.1.0]
+ok   準備: BAS_MamisOffItems なし  [False]
+ok   準備: KaihiAtenaPrtNo なし  [False]
+info 起動 pid=37540 32 ビット(WOW64)=True 作業フォルダー=W\run\X04\st1\J-01
+info プロセス pid=37540
+info 画面 「」 pid=37540（dialog-1.png）
+info 画面 「」 pid=37540（dialog-2.png）
+info ログイン画面 pid=37540
+ok   1 回目: ログイン画面が出る  [1]
+NG   1 回目: メッセージは出ない（更新中の画面を除く）  期待: True / 実際: False
+ok   1 回目: プロセスは 1 つ  [1]
+NG   1 回目の後: 版 0.3.0  期待: 0.3.0 / 実際: 0.4.0
+ok   1 回目の後: BAS_MamisOffItems あり  [True]
+ok   1 回目の後: KaihiAtenaPrtNo あり  [True]
+ok   1 回目の後: 会員の件数が同じ  [19]
+ok   1 回目の後: 会員の会費の件数が同じ  [101]
+ok   1 回目の後: 更新前のバックアップ（*_verup0.1.0.dbz）が 1 つ  [1]
+info backup の中: 20261229122036.dbz, 20261229122036_verup0.1.0.dbz
+ok   1 回目の後: backup.tmp が残っていない  [False]
+info 起動 pid=33644 32 ビット(WOW64)=True 作業フォルダー=W\run\X04\st1\J-01
+info プロセス pid=33644
+info 画面 「」 pid=33644（dialog-1.png）
+info 画面 「」 pid=33644（dialog-2.png）
+info ログイン画面 pid=33644
+ok   2 回目: ログイン画面が出る  [1]
+NG   2 回目: ほかの画面は出ない  期待: 0 / 実際: 2
+NG   2 回目の後: 版 0.3.0  期待: 0.3.0 / 実際: 0.4.0
+ok   2 回目の後: 更新前のバックアップは増えない  [1]
+J-01 : 失敗 4
+
+# J-02
+info 起動 pid=47332 32 ビット(WOW64)=True 作業フォルダー=W\run\X04\st1\J-02
+info プロセス pid=47332
+info 画面 「」 pid=47332（dialog-1.png）
+info 画面 「」 pid=47332（dialog-2.png）
+info ログイン画面 pid=47332
+info 止める pid=47332
+NG   メッセージは 1 回  期待: 1 / 実際: 2
+ok   プロセスは 1 つだけ（再起動しない）  [1]
+ok   ログイン画面は 1 回  [1]
+NG   観察の終わりに残っているプロセスは 0  期待: 0 / 実際: 1
+ok   Data.db の版は 9.9.9 のまま  [9.9.9]
+ok   Data.db の会員の件数が同じ  [19]
+J-02 : 失敗 2
+
+# J-03a
+info 起動 pid=43072 32 ビット(WOW64)=True 作業フォルダー=W\run\X04\st1\J-03a
+info プロセス pid=43072
+info 画面 「」 pid=43072（dialog-1.png）
+info 画面 「」 pid=43072（dialog-2.png）
+info ログイン画面 pid=43072
+info 止める pid=43072
+NG   メッセージは 1 回  期待: 1 / 実際: 2
+ok   プロセスは 1 つだけ（再起動しない）  [1]
+ok   ログイン画面は 1 回  [1]
+NG   観察の終わりに残っているプロセスは 0  期待: 0 / 実際: 1
+ok   Data.db は読み取り専用のまま  [True]
+ok   Data.db の中身が同じ（ハッシュ）  [5CE4E1D349F94E11193EF2928D126949368214CC17F1DB84503CCCA244C82774]
+ok   Data.db の会員の件数が同じ  [19]
+J-03a : 失敗 2
+
+# J-03b
+info Data.db を排他で開いた
+info 起動 pid=49368 32 ビット(WOW64)=True 作業フォルダー=W\run\X04\st1\J-03b
+info プロセス pid=49368
+info 画面 「」 pid=49368（dialog-1.png）
+info 画面 「」 pid=49368（dialog-2.png）
+info ログイン画面 pid=49368
+info 画面 「エラー」 pid=49368（dialog-3.png）
+NG   メッセージは 1 回  期待: 1 / 実際: 3
+ok   プロセスは 1 つだけ（再起動しない）  [1]
+ok   ログイン画面は 1 回  [1]
+ok   観察の終わりに残っているプロセスは 0  [0]
+ok   Data.db の会員の件数が同じ  [19]
+J-03b : 失敗 1
+
+# J-03c
+info 壊した Data.db の大きさ 3694592 バイト
+info 起動 pid=8780 32 ビット(WOW64)=True 作業フォルダー=W\run\X04\st1\J-03c
+info プロセス pid=8780
+info 画面 「」 pid=8780（dialog-1.png）
+info 画面 「」 pid=8780（dialog-2.png）
+info ログイン画面 pid=8780
+info 画面 「エラー」 pid=8780（dialog-3.png）
+NG   メッセージは 1 回  期待: 1 / 実際: 3
+ok   プロセスは 1 つだけ（再起動しない）  [1]
+ok   ログイン画面は 1 回  [1]
+ok   観察の終わりに残っているプロセスは 0  [0]
+ok   Data.db を置き換えない（大きさ）  [3694592]
+J-03c : 失敗 1
+
+# J-06
+NG   テンプレートの版 = AppConst.AppDBVersion  期待: 0.4.0 / 実際: 0.3.0
+ok   基本情報 1 行  [1]
+ok   会員 0 件  [0]
+ok   会員の会費 0 件  [0]
+ok   医療機関 0 件  [0]
+ok   引落 0 件  [0]
+ok   MAMIS の記録 0 件  [0]
+ok   0.2.0 の列 t_basic.BAS_MamisOffItems  [True]
+ok   0.3.0 の列 t_kaiin_kaihi.KaihiAtenaPrtNo  [True]
+info 担当者 1 人、会費 1145 件、銀行コード 29782 件
+J-06 : 失敗 1
+
+# X-cwd
+info 起動 pid=16716 32 ビット(WOW64)=True 作業フォルダー=W\run\X04\st1\X-cwd\cwd
+info プロセス pid=16716
+info 画面 「」 pid=16716（dialog-1.png）
+info 画面 「」 pid=16716（dialog-2.png）
+info ログイン画面 pid=16716
+info 止める pid=16716
+info 観察: プロセス 1、メッセージ 2、ログイン画面 1、残り 1
+info 作業フォルダーにできたもの: \err.log
+ok   実行ファイルの横の Data.db は変わらない（会員の件数）  [19]
+X-cwd : 合格
+
+# X-nosys
+info 起動 pid=26352 32 ビット(WOW64)=True 作業フォルダー=W\run\X04\st1\X-nosys
+info プロセス pid=26352
+info 画面 「」 pid=26352（dialog-1.png）
+info 画面 「」 pid=26352（dialog-2.png）
+info ログイン画面 pid=26352
+info 止める pid=26352
+info 観察: プロセス 1、メッセージ 2、ログイン画面 1、残り 1
+info できたもの: err.log
+X-nosys : 合格
+

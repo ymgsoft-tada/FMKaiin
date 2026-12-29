@@ -1,0 +1,34 @@
+# 会費予定額調整: 調整の表（t_kaiin_chosei）に鍵をかけて登録する。鍵: UPDATE t_kaiin_chosei SET LastUpdate = LastUpdate（全行）
+# NG になる: QA-083（保存に失敗しても知らせが出ない。F11 の後の msgbox で止まる）
+#   期待値: 保存に失敗したことを知らせる。DB は変わらない
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait-long FormMain2 120
+click navKaiin
+click btnKaiin
+wait-long FormKaiin2 60
+select-row grid 1
+key F9
+wait FormKaiin2_DlgChosei
+expect-text iKaiin 10002*
+show-table dvGrid
+select-row grid 0 2
+call sgrid.SelectInput
+type iCost -9999
+press Tab
+put result\lockon.png on
+sleep 3000
+key F11
+msgbox OK
+show-top
+capture after-f11
+wait-long FormKaiin2 90
+show-top
+show-sql SELECT COUNT(*) FROM t_kaiin_chosei
+show-sql SELECT COUNT(*) FROM t_kaiin_chosei WHERE KCS_Cost = -9999
+put result\lockoff.png off
+sleep 3000
+key F9
+wait FormKaiin2_DlgChosei
+show-table dvGrid

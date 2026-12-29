@@ -1,0 +1,45 @@
+# RB-zoom 倍率の確かめ（C2）: 印刷プレビュー F051 の倍率の一覧をキーで選び、ページの欄を使う（125% の画面で使えるか）
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait-long FormMain2 60
+click btnRepKaiinJoho
+wait FormOutKaiinJoho2
+key F9
+wait-long FormReportPreview2 120
+sleep 1500
+show-text iZoom
+focus iZoomList
+vkey Home
+sleep 800
+show-value iZoomList.Text
+expect-text iZoom 400
+capture F051-z400
+vkey Down 4
+sleep 800
+show-value iZoomList.Text
+expect-text iZoom 100
+capture F051-z100
+vkey Down 2
+sleep 800
+show-value iZoomList.Text
+expect-text iZoom 50
+capture F051-z50
+vkey End
+sleep 800
+show-value iZoomList.Text
+show-value ppc.ZoomMode
+show-text iZoom
+capture F051-whole
+type iPage 5
+vkey Enter
+expect-text iPage 5
+type iZoom 75
+vkey Enter
+sleep 800
+expect-text iZoom 75
+show-value iZoomList.Text
+layout-check F051-zoom
+capture F051-z75
+close
+wait FormOutKaiinJoho2

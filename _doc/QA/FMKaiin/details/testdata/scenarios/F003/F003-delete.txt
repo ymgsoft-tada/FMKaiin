@@ -1,0 +1,61 @@
+# F003-delete 会員データの削除（デモ用）。使用中は消せない。消すと、ぶら下がる行も消える
+# 足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
+#   会員 3（10003）は MAMIS の取込の履歴に載っている。引落データと調整を消して、履歴だけで消せなくなるかを見る（QA-038）
+#db qa-demo
+#timeout 900
+sql DELETE FROM t_hikiotoshi WHERE ID_Kaiin = 3
+sql DELETE FROM t_kaiin_chosei WHERE ID_Kaiin = 3
+show-sql SELECT CD_Kaiin FROM t_kaiin WHERE ID_Kaiin = 8
+show-sql SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = 8
+show-sql SELECT COUNT(*) FROM t_kaiin_shinryoka WHERE ID_Kaiin = 8
+show-sql SELECT COUNT(*) FROM t_kaiin_gakkai WHERE ID_Kaiin = 8
+show-sql SELECT COUNT(*) FROM t_kaiin_ido WHERE ID_Kaiin = 8
+login 1 mihon
+wait-long FormMain2 60
+click navKaiin
+click btnKaiin
+wait-long FormKaiin2 60
+# 調整のある会員
+type iSearch 10001
+expect-value dvKaiin.Count 1
+key F4
+msgbox OK 使用
+wait FormKaiin2
+expect-value dvKaiin.Count 1
+# MAMIS の履歴だけがある会員
+type iSearch 10003
+expect-value dvKaiin.Count 1
+key F4
+msgbox OK 使用
+wait FormKaiin2
+show-value dvKaiin.Count
+# どこにも使われていない退会の会員
+set chkUnUsed checked:true
+type iSearch 10008
+expect-value dvKaiin.Count 1
+key F4
+msgbox No 削除
+wait FormKaiin2
+expect-value dvKaiin.Count 1
+focus grid
+vkey F4 2 50
+msgbox Yes 削除
+wait FormKaiin2
+sleep 1000
+msgbox-none
+expect-value dvKaiin.Count 0
+type iSearch
+show-value dvKaiin.Count
+show-value dvKaiin.CurrentRow.Row.ItemArray
+expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 8
+expect-sql 0 SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = 8
+expect-sql 0 SELECT COUNT(*) FROM t_kaiin_shinryoka WHERE ID_Kaiin = 8
+expect-sql 0 SELECT COUNT(*) FROM t_kaiin_gakkai WHERE ID_Kaiin = 8
+expect-sql 0 SELECT COUNT(*) FROM t_kaiin_ido WHERE ID_Kaiin = 8
+expect-sql 18 SELECT COUNT(*) FROM t_kaiin
+key F12
+wait FormMain2
+click btnKaiin
+wait-long FormKaiin2 60
+set chkUnUsed checked:true
+expect-value dvKaiin.Count 18

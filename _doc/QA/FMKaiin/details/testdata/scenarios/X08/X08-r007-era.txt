@@ -1,0 +1,48 @@
+# QA-134 と同じ原因で NG になる（期待は正しい動き: 同じ 2019 年分なら、出す日によらず同じ題）
+# X08-r007-era 年会費内訳書（R007）の題。対象年の欄は、初めの値が「今日」のまま月日を隠して持つ。
+#   「2019」は今日開いた画面に打つ（隠れた月日は今日のもの）。set で欄に「2019/04/30」「2019/05/01」を入れるのは、その日に画面を開いて年を打たずに出したときと同じ値を作るため
+#   照らすのは X08-r007-era.check.py（PDF の 1 ページめの題）
+#db qa-demo
+#timeout 900
+login 1 mihon
+wait FormMain2
+click navKaiin
+click btnRepKaihiUchiwakeYear
+wait FormOutKaihiUchiwakeYear2
+type iTaishoYear 2019
+press Tab
+set iKaiinFrom index:0
+set iKaiinTo index:0
+show-value iTaishoYear.Value
+show-text iTaishoYear
+key F9
+wait-long FormReportPreview2 300
+click btnSave
+filedialog out\t2019.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiUchiwakeYear2
+set iTaishoYear 2019/04/30
+set iKaiinFrom index:0
+set iKaiinTo index:0
+show-value iTaishoYear.Value
+show-text iTaishoYear
+key F9
+wait-long FormReportPreview2 300
+click btnSave
+filedialog out\e0430.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiUchiwakeYear2
+set iTaishoYear 2019/05/01
+set iKaiinFrom index:0
+set iKaiinTo index:0
+show-value iTaishoYear.Value
+show-text iTaishoYear
+key F9
+wait-long FormReportPreview2 300
+click btnSave
+filedialog out\e0501.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiUchiwakeYear2

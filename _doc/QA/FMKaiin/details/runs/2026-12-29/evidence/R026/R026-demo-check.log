@@ -1,0 +1,205 @@
+ok  demo-2025-1-Ken.xlsx シートは 1 枚で「県医」 ['県医']
+ok  demo-2025-1-Ken.xlsx 年度 A3 2025年度
+ok  demo-2025-1-Ken.xlsx 見出し B4:F4 ['4月', '5月', '6月', '7月', 'Ⅰ期計']
+ok  demo-2025-1-Ken.xlsx 題名 A1 に医会の名前 True
+ok  demo-2025-1-Ken.xlsx 行5 期計の式 SUM(B5:E5)
+ok  demo-2025-1-Ken.xlsx 明細（氏名と 4 か月） [('市民\u3000一子', [2950, 2950, 2950, 2950])]
+ok  demo-2025-1-Ken.xlsx 合計の行の位置 6
+ok  demo-2025-1-Ken.xlsx 合計の見出し 合計
+ok  demo-2025-1-Ken.xlsx 合計 B6 の式 SUM(B5)
+ok  demo-2025-1-Ken.xlsx 合計 C6 の式 SUM(C5)
+ok  demo-2025-1-Ken.xlsx 合計 D6 の式 SUM(D5)
+ok  demo-2025-1-Ken.xlsx 合計 E6 の式 SUM(E5)
+ok  demo-2025-1-Ken.xlsx 合計 F6 の式 SUM(F5)
+ok  demo-2025-1-Ken.xlsx 印刷範囲が合計の行まで ["'県医'!$A$1:$G$6"]
+info demo-2025-1-Ken.xlsx 明細 1 人 月の合計 [2950, 2950, 2950, 2950] 期計 11800 ファイルに保存された合計の値 [None, None, None, None, None]
+ok  demo-2025-1-Shi.xlsx シートは 1 枚で「市医」 ['市医']
+ok  demo-2025-1-Shi.xlsx 年度 A3 2025年度
+ok  demo-2025-1-Shi.xlsx 見出し B4:F4 ['4月', '5月', '6月', '7月', 'Ⅰ期計']
+ok  demo-2025-1-Shi.xlsx 題名 A1 に医会の名前 True
+ok  demo-2025-1-Shi.xlsx 行5 期計の式 SUM(B5:E5)
+ok  demo-2025-1-Shi.xlsx 明細（氏名と 4 か月） [('市民\u3000一子', [4500, 4500, 4500, 4500])]
+ok  demo-2025-1-Shi.xlsx 合計の行の位置 6
+ok  demo-2025-1-Shi.xlsx 合計の見出し 合計
+ok  demo-2025-1-Shi.xlsx 合計 B6 の式 SUM(B5)
+ok  demo-2025-1-Shi.xlsx 合計 C6 の式 SUM(C5)
+ok  demo-2025-1-Shi.xlsx 合計 D6 の式 SUM(D5)
+ok  demo-2025-1-Shi.xlsx 合計 E6 の式 SUM(E5)
+ok  demo-2025-1-Shi.xlsx 合計 F6 の式 SUM(F5)
+ok  demo-2025-1-Shi.xlsx 印刷範囲が合計の行まで ["'市医'!$A$1:$G$6"]
+info demo-2025-1-Shi.xlsx 明細 1 人 月の合計 [4500, 4500, 4500, 4500] 期計 18000 ファイルに保存された合計の値 [None, None, None, None, None]
+ok  demo-2025-2-Ken.xlsx シートは 1 枚で「県医」 ['県医']
+ok  demo-2025-2-Ken.xlsx 年度 A3 2025年度
+ok  demo-2025-2-Ken.xlsx 見出し B4:F4 ['8月', '9月', '10月', '11月', 'Ⅱ期計']
+ok  demo-2025-2-Ken.xlsx 題名 A1 に医会の名前 True
+ok  demo-2025-2-Ken.xlsx 行5 期計の式 SUM(B5:E5)
+ok  demo-2025-2-Ken.xlsx 明細（氏名と 4 か月） [('市民\u3000一子', [2950, 2950, 2950, 2950])]
+ok  demo-2025-2-Ken.xlsx 合計の行の位置 6
+ok  demo-2025-2-Ken.xlsx 合計の見出し 合計
+ok  demo-2025-2-Ken.xlsx 合計 B6 の式 SUM(B5)
+ok  demo-2025-2-Ken.xlsx 合計 C6 の式 SUM(C5)
+ok  demo-2025-2-Ken.xlsx 合計 D6 の式 SUM(D5)
+ok  demo-2025-2-Ken.xlsx 合計 E6 の式 SUM(E5)
+ok  demo-2025-2-Ken.xlsx 合計 F6 の式 SUM(F5)
+ok  demo-2025-2-Ken.xlsx 印刷範囲が合計の行まで ["'県医'!$A$1:$G$6"]
+info demo-2025-2-Ken.xlsx 明細 1 人 月の合計 [2950, 2950, 2950, 2950] 期計 11800 ファイルに保存された合計の値 [None, None, None, None, None]
+ok  demo-2025-2-Shi.xlsx シートは 1 枚で「市医」 ['市医']
+ok  demo-2025-2-Shi.xlsx 年度 A3 2025年度
+ok  demo-2025-2-Shi.xlsx 見出し B4:F4 ['8月', '9月', '10月', '11月', 'Ⅱ期計']
+ok  demo-2025-2-Shi.xlsx 題名 A1 に医会の名前 True
+ok  demo-2025-2-Shi.xlsx 行5 期計の式 SUM(B5:E5)
+ok  demo-2025-2-Shi.xlsx 明細（氏名と 4 か月） [('市民\u3000一子', [4500, 4500, 4500, 4500])]
+ok  demo-2025-2-Shi.xlsx 合計の行の位置 6
+ok  demo-2025-2-Shi.xlsx 合計の見出し 合計
+ok  demo-2025-2-Shi.xlsx 合計 B6 の式 SUM(B5)
+ok  demo-2025-2-Shi.xlsx 合計 C6 の式 SUM(C5)
+ok  demo-2025-2-Shi.xlsx 合計 D6 の式 SUM(D5)
+ok  demo-2025-2-Shi.xlsx 合計 E6 の式 SUM(E5)
+ok  demo-2025-2-Shi.xlsx 合計 F6 の式 SUM(F5)
+ok  demo-2025-2-Shi.xlsx 印刷範囲が合計の行まで ["'市医'!$A$1:$G$6"]
+info demo-2025-2-Shi.xlsx 明細 1 人 月の合計 [4500, 4500, 4500, 4500] 期計 18000 ファイルに保存された合計の値 [None, None, None, None, None]
+ok  demo-2025-3-Ken.xlsx シートは 1 枚で「県医」 ['県医']
+ok  demo-2025-3-Ken.xlsx 年度 A3 2025年度
+ok  demo-2025-3-Ken.xlsx 見出し B4:F4 ['12月', '1月', '2月', '3月', 'Ⅲ期計']
+ok  demo-2025-3-Ken.xlsx 題名 A1 に医会の名前 True
+ok  demo-2025-3-Ken.xlsx 行5 期計の式 SUM(B5:E5)
+ok  demo-2025-3-Ken.xlsx 明細（氏名と 4 か月） [('市民\u3000一子', [2950, 2950, 2950, 2950])]
+ok  demo-2025-3-Ken.xlsx 合計の行の位置 6
+ok  demo-2025-3-Ken.xlsx 合計の見出し 合計
+ok  demo-2025-3-Ken.xlsx 合計 B6 の式 SUM(B5)
+ok  demo-2025-3-Ken.xlsx 合計 C6 の式 SUM(C5)
+ok  demo-2025-3-Ken.xlsx 合計 D6 の式 SUM(D5)
+ok  demo-2025-3-Ken.xlsx 合計 E6 の式 SUM(E5)
+ok  demo-2025-3-Ken.xlsx 合計 F6 の式 SUM(F5)
+ok  demo-2025-3-Ken.xlsx 印刷範囲が合計の行まで ["'県医'!$A$1:$G$6"]
+info demo-2025-3-Ken.xlsx 明細 1 人 月の合計 [2950, 2950, 2950, 2950] 期計 11800 ファイルに保存された合計の値 [None, None, None, None, None]
+ok  demo-2025-3-Shi.xlsx シートは 1 枚で「市医」 ['市医']
+ok  demo-2025-3-Shi.xlsx 年度 A3 2025年度
+ok  demo-2025-3-Shi.xlsx 見出し B4:F4 ['12月', '1月', '2月', '3月', 'Ⅲ期計']
+ok  demo-2025-3-Shi.xlsx 題名 A1 に医会の名前 True
+ok  demo-2025-3-Shi.xlsx 行5 期計の式 SUM(B5:E5)
+ok  demo-2025-3-Shi.xlsx 明細（氏名と 4 か月） [('市民\u3000一子', [4500, 4500, 4500, 4500])]
+ok  demo-2025-3-Shi.xlsx 合計の行の位置 6
+ok  demo-2025-3-Shi.xlsx 合計の見出し 合計
+ok  demo-2025-3-Shi.xlsx 合計 B6 の式 SUM(B5)
+ok  demo-2025-3-Shi.xlsx 合計 C6 の式 SUM(C5)
+ok  demo-2025-3-Shi.xlsx 合計 D6 の式 SUM(D5)
+ok  demo-2025-3-Shi.xlsx 合計 E6 の式 SUM(E5)
+ok  demo-2025-3-Shi.xlsx 合計 F6 の式 SUM(F5)
+ok  demo-2025-3-Shi.xlsx 印刷範囲が合計の行まで ["'市医'!$A$1:$G$6"]
+info demo-2025-3-Shi.xlsx 明細 1 人 月の合計 [4500, 4500, 4500, 4500] 期計 18000 ファイルに保存された合計の値 [None, None, None, None, None]
+ok  demo-2026-1-Ken.xlsx シートは 1 枚で「県医」 ['県医']
+ok  demo-2026-1-Ken.xlsx 年度 A3 2026年度
+ok  demo-2026-1-Ken.xlsx 見出し B4:F4 ['4月', '5月', '6月', '7月', 'Ⅰ期計']
+ok  demo-2026-1-Ken.xlsx 題名 A1 に医会の名前 True
+ok  demo-2026-1-Ken.xlsx 行5 期計の式 SUM(B5:E5)
+ok  demo-2026-1-Ken.xlsx 明細（氏名と 4 か月） [('市民\u3000一子', [2950, 2950, 2950, 2950])]
+ok  demo-2026-1-Ken.xlsx 合計の行の位置 6
+ok  demo-2026-1-Ken.xlsx 合計の見出し 合計
+ok  demo-2026-1-Ken.xlsx 合計 B6 の式 SUM(B5)
+ok  demo-2026-1-Ken.xlsx 合計 C6 の式 SUM(C5)
+ok  demo-2026-1-Ken.xlsx 合計 D6 の式 SUM(D5)
+ok  demo-2026-1-Ken.xlsx 合計 E6 の式 SUM(E5)
+ok  demo-2026-1-Ken.xlsx 合計 F6 の式 SUM(F5)
+ok  demo-2026-1-Ken.xlsx 印刷範囲が合計の行まで ["'県医'!$A$1:$G$6"]
+info demo-2026-1-Ken.xlsx 明細 1 人 月の合計 [2950, 2950, 2950, 2950] 期計 11800 ファイルに保存された合計の値 [None, None, None, None, None]
+ok  demo-2026-1-Shi.xlsx シートは 1 枚で「市医」 ['市医']
+ok  demo-2026-1-Shi.xlsx 年度 A3 2026年度
+ok  demo-2026-1-Shi.xlsx 見出し B4:F4 ['4月', '5月', '6月', '7月', 'Ⅰ期計']
+ok  demo-2026-1-Shi.xlsx 題名 A1 に医会の名前 True
+ok  demo-2026-1-Shi.xlsx 行5 期計の式 SUM(B5:E5)
+ok  demo-2026-1-Shi.xlsx 明細（氏名と 4 か月） [('市民\u3000一子', [4500, 4500, 4500, 4500])]
+ok  demo-2026-1-Shi.xlsx 合計の行の位置 6
+ok  demo-2026-1-Shi.xlsx 合計の見出し 合計
+ok  demo-2026-1-Shi.xlsx 合計 B6 の式 SUM(B5)
+ok  demo-2026-1-Shi.xlsx 合計 C6 の式 SUM(C5)
+ok  demo-2026-1-Shi.xlsx 合計 D6 の式 SUM(D5)
+ok  demo-2026-1-Shi.xlsx 合計 E6 の式 SUM(E5)
+ok  demo-2026-1-Shi.xlsx 合計 F6 の式 SUM(F5)
+ok  demo-2026-1-Shi.xlsx 印刷範囲が合計の行まで ["'市医'!$A$1:$G$6"]
+info demo-2026-1-Shi.xlsx 明細 1 人 月の合計 [4500, 4500, 4500, 4500] 期計 18000 ファイルに保存された合計の値 [None, None, None, None, None]
+ok  demo-2026-2-Ken.xlsx シートは 1 枚で「県医」 ['県医']
+ok  demo-2026-2-Ken.xlsx 年度 A3 2026年度
+ok  demo-2026-2-Ken.xlsx 見出し B4:F4 ['8月', '9月', '10月', '11月', 'Ⅱ期計']
+ok  demo-2026-2-Ken.xlsx 題名 A1 に医会の名前 True
+ok  demo-2026-2-Ken.xlsx 行5 期計の式 SUM(B5:E5)
+ok  demo-2026-2-Ken.xlsx 行6 期計の式 SUM(B6:E6)
+ok  demo-2026-2-Ken.xlsx 明細（氏名と 4 か月） 
+ok  demo-2026-2-Ken.xlsx 合計の行の位置 7
+ok  demo-2026-2-Ken.xlsx 合計の見出し 合計
+ok  demo-2026-2-Ken.xlsx 合計 B7 の式 SUM(B5:B6)
+ok  demo-2026-2-Ken.xlsx 合計 C7 の式 SUM(C5:C6)
+ok  demo-2026-2-Ken.xlsx 合計 D7 の式 SUM(D5:D6)
+ok  demo-2026-2-Ken.xlsx 合計 E7 の式 SUM(E5:E6)
+ok  demo-2026-2-Ken.xlsx 合計 F7 の式 SUM(F5:F6)
+ok  demo-2026-2-Ken.xlsx 印刷範囲が合計の行まで ["'県医'!$A$1:$G$7"]
+info demo-2026-2-Ken.xlsx 明細 2 人 月の合計 [3250, 3250, 3250, 3250] 期計 13000 ファイルに保存された合計の値 [None, None, None, None, None]
+ok  demo-2026-2-Shi.xlsx シートは 1 枚で「市医」 ['市医']
+ok  demo-2026-2-Shi.xlsx 年度 A3 2026年度
+ok  demo-2026-2-Shi.xlsx 見出し B4:F4 ['8月', '9月', '10月', '11月', 'Ⅱ期計']
+ok  demo-2026-2-Shi.xlsx 題名 A1 に医会の名前 True
+ok  demo-2026-2-Shi.xlsx 行5 期計の式 SUM(B5:E5)
+ok  demo-2026-2-Shi.xlsx 行6 期計の式 SUM(B6:E6)
+ok  demo-2026-2-Shi.xlsx 明細（氏名と 4 か月） 
+ok  demo-2026-2-Shi.xlsx 合計の行の位置 7
+ok  demo-2026-2-Shi.xlsx 合計の見出し 合計
+ok  demo-2026-2-Shi.xlsx 合計 B7 の式 SUM(B5:B6)
+ok  demo-2026-2-Shi.xlsx 合計 C7 の式 SUM(C5:C6)
+ok  demo-2026-2-Shi.xlsx 合計 D7 の式 SUM(D5:D6)
+ok  demo-2026-2-Shi.xlsx 合計 E7 の式 SUM(E5:E6)
+ok  demo-2026-2-Shi.xlsx 合計 F7 の式 SUM(F5:F6)
+ok  demo-2026-2-Shi.xlsx 印刷範囲が合計の行まで ["'市医'!$A$1:$G$7"]
+info demo-2026-2-Shi.xlsx 明細 2 人 月の合計 [8000, 8000, 8000, 8000] 期計 32000 ファイルに保存された合計の値 [None, None, None, None, None]
+ok  demo-2026-3-Ken.xlsx シートは 1 枚で「県医」 ['県医']
+ok  demo-2026-3-Ken.xlsx 年度 A3 2026年度
+ok  demo-2026-3-Ken.xlsx 見出し B4:F4 ['12月', '1月', '2月', '3月', 'Ⅲ期計']
+ok  demo-2026-3-Ken.xlsx 題名 A1 に医会の名前 True
+ok  demo-2026-3-Ken.xlsx 行5 期計の式 SUM(B5:E5)
+ok  demo-2026-3-Ken.xlsx 行6 期計の式 SUM(B6:E6)
+ok  demo-2026-3-Ken.xlsx 明細（氏名と 4 か月） 
+ok  demo-2026-3-Ken.xlsx 合計の行の位置 7
+ok  demo-2026-3-Ken.xlsx 合計の見出し 合計
+ok  demo-2026-3-Ken.xlsx 合計 B7 の式 SUM(B5:B6)
+ok  demo-2026-3-Ken.xlsx 合計 C7 の式 SUM(C5:C6)
+ok  demo-2026-3-Ken.xlsx 合計 D7 の式 SUM(D5:D6)
+ok  demo-2026-3-Ken.xlsx 合計 E7 の式 SUM(E5:E6)
+ok  demo-2026-3-Ken.xlsx 合計 F7 の式 SUM(F5:F6)
+ok  demo-2026-3-Ken.xlsx 印刷範囲が合計の行まで ["'県医'!$A$1:$G$7"]
+info demo-2026-3-Ken.xlsx 明細 2 人 月の合計 [3250, 3250, 3250, 3250] 期計 13000 ファイルに保存された合計の値 [None, None, None, None, None]
+ok  demo-2026-3-Shi.xlsx シートは 1 枚で「市医」 ['市医']
+ok  demo-2026-3-Shi.xlsx 年度 A3 2026年度
+ok  demo-2026-3-Shi.xlsx 見出し B4:F4 ['12月', '1月', '2月', '3月', 'Ⅲ期計']
+ok  demo-2026-3-Shi.xlsx 題名 A1 に医会の名前 True
+ok  demo-2026-3-Shi.xlsx 行5 期計の式 SUM(B5:E5)
+ok  demo-2026-3-Shi.xlsx 行6 期計の式 SUM(B6:E6)
+ok  demo-2026-3-Shi.xlsx 明細（氏名と 4 か月） 
+ok  demo-2026-3-Shi.xlsx 合計の行の位置 7
+ok  demo-2026-3-Shi.xlsx 合計の見出し 合計
+ok  demo-2026-3-Shi.xlsx 合計 B7 の式 SUM(B5:B6)
+ok  demo-2026-3-Shi.xlsx 合計 C7 の式 SUM(C5:C6)
+ok  demo-2026-3-Shi.xlsx 合計 D7 の式 SUM(D5:D6)
+ok  demo-2026-3-Shi.xlsx 合計 E7 の式 SUM(E5:E6)
+ok  demo-2026-3-Shi.xlsx 合計 F7 の式 SUM(F5:F6)
+ok  demo-2026-3-Shi.xlsx 印刷範囲が合計の行まで ["'市医'!$A$1:$G$7"]
+info demo-2026-3-Shi.xlsx 明細 2 人 月の合計 [8000, 8000, 9500, 8000] 期計 33500 ファイルに保存された合計の値 [None, None, None, None, None]
+ok  D4 2 回出したシートの中身が同じ True
+ok  年を打ち間違えて打ち直した後も同じ中身 True
+ok  上書きの後は市医のシート ['市医']
+ok  .xls と打つと .xlsx で保存される（中身は zip） True
+ok  y2100-3 シートは 1 枚で「市医」 ['市医']
+ok  y2100-3 年度 A3 2100年度
+ok  y2100-3 見出し B4:F4 ['12月', '1月', '2月', '3月', 'Ⅲ期計']
+ok  y2100-3 題名 A1 に医会の名前 True
+ok  y2100-3 行5 期計の式 SUM(B5:E5)
+ok  y2100-3 行6 期計の式 SUM(B6:E6)
+ok  y2100-3 明細（氏名と 4 か月） 
+ok  y2100-3 合計の行の位置 7
+ok  y2100-3 合計の見出し 合計
+ok  y2100-3 合計 B7 の式 SUM(B5:B6)
+ok  y2100-3 合計 C7 の式 SUM(C5:C6)
+ok  y2100-3 合計 D7 の式 SUM(D5:D6)
+ok  y2100-3 合計 E7 の式 SUM(E5:E6)
+ok  y2100-3 合計 F7 の式 SUM(F5:F6)
+ok  y2100-3 印刷範囲が合計の行まで ["'市医'!$A$1:$G$7"]
+info y2100-3 明細 2 人 月の合計 [8000, 8000, 8000, 8000] 期計 32000 ファイルに保存された合計の値 [None, None, None, None, None]
+ok  出したファイルを開く処理が呼ばれた回数（出した数） 19

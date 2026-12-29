@@ -1,0 +1,42 @@
+# F020・F021 の負荷用での時間と、開閉をくり返したときの量
+#db qa-load
+#timeout 1500
+login 1 mihon
+wait-long FormMain2 120
+click navHikiotoshi
+open-time click:btnHikiotoshi FormHikiotoshi2
+show-value iTotalCount.Value
+set iDateYM 2026/11/01
+wait-long FormHikiotoshi2 60
+select-row grid 0
+open-time fkey:F8 FormHikiotoshi2_DlgEntry
+capture F021-load
+key F2
+show-value dvHiki.Count
+type iKaihi 12000
+press Tab
+type iCost 100
+press Tab
+key F11
+wait-long FormHikiotoshi2 60
+show-value iTotalCost.Value
+select-row grid 300
+show-value grid.FirstRow
+key F6
+msgbox Yes
+msgbox OK
+wait-long FormHikiotoshi2 60
+show-value grid.Row
+show-value grid.FirstRow
+capture F020-load-remake
+res
+repeat 20 select-row grid 5 | key F8 | wait-long FormHikiotoshi2_DlgEntry 30 | key F12 | wait-long FormHikiotoshi2 30
+res
+repeat 20 select-row grid 5 | key F8 | wait-long FormHikiotoshi2_DlgEntry 30 | key F12 | wait-long FormHikiotoshi2 30
+res
+key F12
+wait FormMain2
+repeat 10 click btnHikiotoshi | wait-long FormHikiotoshi2 30 | key F12 | wait-long FormMain2 30
+res
+repeat 10 click btnHikiotoshi | wait-long FormHikiotoshi2 30 | key F12 | wait-long FormMain2 30
+res

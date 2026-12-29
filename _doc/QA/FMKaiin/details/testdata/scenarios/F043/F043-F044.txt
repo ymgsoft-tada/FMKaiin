@@ -1,0 +1,137 @@
+# F043-F044 診療科マスタ: 使われている診療科の削除、入力の端、重複、閉じる確かめ、二度押し（空白だけの名前とコード 0 は show-sql で数を見るだけ。QA-008・QA-026）
+#   足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
+#   コード 1（会員の担当・標榜）、13（医療機関の標榜だけ）、71（会員 10019 の主だけ。DB で入れた）、202（どこにも使われていない）
+#db qa-demo
+#timeout 600
+sql UPDATE t_kaiin SET ID_Shinryoka_Main = 50 WHERE CD_Kaiin = 10019
+login 1 mihon
+wait FormMain2
+click navMaster
+click btnMasterShinryoka
+wait FormMasterShinryoka2
+expect-title 診療科マスタ
+expect-value dvShinryoka.Count 108
+show-focus
+type iCodeShinryoka 1
+show-value dvShinryoka.Count
+type iCodeShinryoka 0001
+show-value dvShinryoka.Count
+type iCodeShinryoka 1
+select-row grid 0
+show-value dvShinryoka.CurrentRow.Row.ItemArray
+key F4
+msgbox OK 使用されている
+type iCodeShinryoka 13
+select-row grid 0
+key F4
+msgbox OK 使用されている
+type iCodeShinryoka 71
+select-row grid 0
+key F4
+msgbox OK 使用されている
+type iCodeShinryoka 202
+expect-value dvShinryoka.Count 1
+select-row grid 0
+key F4
+msgbox Yes
+wait FormMasterShinryoka2
+expect-sql 0 SELECT COUNT(*) FROM t_shinryoka WHERE SRK_Code = 202
+type iCodeShinryoka
+type iNameShinryoka '
+show-value dvShinryoka.Count
+type iNameShinryoka 内科
+show-value dvShinryoka.Count
+type iNameShinryoka ﾅｲｶ
+show-value dvShinryoka.Count
+click btnClear
+expect-value dvShinryoka.Count 107
+# 追加: 端の値
+key F2
+wait FormMasterShinryoka2_DlgEntry
+expect-title 診療科マスタ：追加
+show-focus
+show-text iCode
+type iCode 99999
+expect-text iCode 9999
+type iCode ９９８
+expect-text iCode 998
+type iCode -1a.
+show-text iCode
+type iCode 998
+type iName 𠮷{あ*28}𠮷X
+show-text iName
+key F11
+wait FormMasterShinryoka2
+expect-sql 1 SELECT COUNT(*) FROM t_shinryoka WHERE SRK_Code = 998
+show-sql SELECT LEN(SRK_Name) FROM t_shinryoka WHERE SRK_Code = 998
+key F3
+wait FormMasterShinryoka2_DlgEntry
+expect-title 診療科マスタ：訂正
+expect-text iCode 998
+show-text iName
+key F12
+wait FormMasterShinryoka2
+# 重複（先頭の 0）・空・空白だけ
+key F2
+wait FormMasterShinryoka2_DlgEntry
+type iName 重複
+type iCode 0001
+key F11
+expect-tooltip 既に使用されています
+expect-focus iCode
+wait FormMasterShinryoka2_DlgEntry
+type iCode
+key F11
+expect-tooltip 空欄
+expect-focus iCode
+wait FormMasterShinryoka2_DlgEntry
+type iCode 997
+type iName
+key F11
+expect-tooltip 空欄
+expect-focus iName
+wait FormMasterShinryoka2_DlgEntry
+type iName \s　\s
+key F11
+wait FormMasterShinryoka2
+show-sql SELECT COUNT(*) FROM t_shinryoka WHERE SRK_Code = 997
+# コード 0
+key F2
+wait FormMasterShinryoka2_DlgEntry
+type iCode 0
+type iName ゼロ
+key F11
+wait FormMasterShinryoka2
+show-sql SELECT COUNT(*) FROM t_shinryoka WHERE SRK_Code = 0
+# 使われている 内科（コード 1）のコードを 996 に変える
+type iCodeShinryoka 1
+type iNameShinryoka 内科
+select-row grid 0
+show-value dvShinryoka.Count
+key F3
+wait FormMasterShinryoka2_DlgEntry
+show-text iCode
+show-text iName
+type iCode 996
+key F11
+wait FormMasterShinryoka2
+expect-sql 1 SELECT COUNT(*) FROM t_shinryoka WHERE SRK_Code = 996 AND ID_Shinryoka = 1
+# 閉じるときの確かめ
+key F2
+wait FormMasterShinryoka2_DlgEntry
+key F12
+wait FormMasterShinryoka2
+key F2
+wait FormMasterShinryoka2_DlgEntry
+type iCode 995
+close
+msgbox No 入力内容をキャンセルします
+wait FormMasterShinryoka2_DlgEntry
+expect-text iCode 995
+tab-order Tab 3
+type iName 二度押し
+vkey F11 2
+wait FormMasterShinryoka2
+expect-sql 1 SELECT COUNT(*) FROM t_shinryoka WHERE SRK_Code = 995
+key F12
+wait FormMain2

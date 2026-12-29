@@ -1,0 +1,52 @@
+# QA-005・QA-003: 見えない字を口座番号に打って登録し、FB データに入らないこと。無い日付で前の値のまま進まないこと
+#   足した命令は R036/R036-commands.cs。使い方はそのファイルの先頭
+#db qa-demo
+#timeout 900
+login 1 mihon
+wait-long FormMain2 90
+click btnKaiin
+wait-long FormKaiin2 60
+key F3
+wait-long FormKaiin2_DlgEntry 60
+show-text iCode
+key F6
+show-text iKozaNo1
+show-text iKozaName1
+type iKozaNo1 12\x1e345
+type iKozaName1 ﾐﾎﾝ ｼｮｳｼﾞ-ﾛｰ
+show-text iKozaNo1
+show-text iKozaName1
+key F11
+wait-long FormKaiin2 60
+key F12
+wait FormMain2
+dump-sql out\bank.tsv SELECT * FROM t_bank_code
+dump-sql out\t_bank.tsv SELECT * FROM t_bank
+dump-sql out\kaihi.tsv SELECT * FROM t_kaihi
+dump-sql out\kaiin.tsv SELECT CD_Kaiin, ID_Kaiin, Kaiin_Name, Kaiin_TypeZaiseki, ID_Iryokikan, Kaiin_Fax, Kaiin_FaxSofusaki, Kaiin_BankCode1, Kaiin_BankShitenCode1, Kaiin_BankKozaType1, Kaiin_BankKozaNo1, Kaiin_BankKozaName1, Kaiin_BankCode2, Kaiin_BankShitenCode2, Kaiin_BankKozaType2, Kaiin_BankKozaNo2, Kaiin_BankKozaName2, Kaiin_BankCode3, Kaiin_BankShitenCode3, Kaiin_BankKozaType3, Kaiin_BankKozaNo3, Kaiin_BankKozaName3 FROM t_kaiin
+dump-sql out\hiki.tsv SELECT * FROM t_hikiotoshi
+dump-sql out\ifax.tsv SELECT * FROM t_ifax
+dump-sql out\kk.tsv SELECT * FROM t_kaiin_kaihi
+dump-sql out\irk.tsv SELECT ID_Iryokikan, IRK_Name, IRK_Fax1 FROM t_iryokikan
+click navHikiotoshi
+click btnCreateBankFile
+wait FormCreateBankFile2
+type iDateYM 2026/12
+press Tab
+type iDate 2026/12/25
+press Tab
+tick
+key F11
+filedialog out\x.TXT
+wait-long FormLogView2 120
+tick
+dump-table Table out\x.log.tsv
+chk show-table Table
+click btnClose
+wait FormCreateBankFile2
+type iDate 2026/11/31
+probe F11
+show-text iDate
+type iDateYM 2026/13
+probe F11
+show-text iDateYM

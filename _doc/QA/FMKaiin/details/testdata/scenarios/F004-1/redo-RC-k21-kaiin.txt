@@ -1,0 +1,128 @@
+# RC-k21-kaiin K-21: 会員データの追加（F004-1）で、IME の確定（ime-commit）が桁と文字の種類の制限を通るかを、打鍵（type）・貼り付け（paste）と比べ、登録して DB を見る
+# 期待値は F004-1-limits の打鍵の結果と同じ
+#db qa-demo
+#timeout 1200
+login 1 mihon
+wait-long FormMain2 120
+click navKaiin
+click btnKaiin
+wait-long FormKaiin2 60
+key F2
+wait-long FormKaiin2_DlgEntry 60
+# --- 氏名（Hiragana・^@・15）: 桁を超える漢字
+type iName
+ime-commit iName 一二三四五六七八九十一二三四五六
+expect-text iName 一二三四五六七八九十一二三四五
+type iName 一二三四五六七八九十一二三四五六
+expect-text iName 一二三四五六七八九十一二三四五
+# 半角の記号（^@ で入らず、全角に直る）
+type iName
+ime-commit iName 山田,'"%太郎
+expect-text iName 山田，＇＂％太郎
+type iName 山田,'"%太郎
+expect-text iName 山田，＇＂％太郎
+# サロゲートの字を 16 字（見た目の字で 15 まで）
+type iName
+ime-commit iName {𠮷*16}
+expect-text iName 𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷
+paste iName {𠮷*16}
+expect-text iName 𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷
+# 改行とタブ（IME の確定に混ぜる）
+type iName
+ime-commit iName タブ\tあり
+show-text iName
+type iName タブ\tあり
+show-text iName
+# --- フリガナ（KatakanaHalf・H・Narrow・30）: ひらがな・漢字・全角英数
+type iNameFurigana
+ime-commit iNameFurigana ひらがな漢字abcＡＢ１
+expect-text iNameFurigana ﾋﾗｶﾞﾅabcAB1
+type iNameFurigana ひらがな漢字abcＡＢ１
+expect-text iNameFurigana ﾋﾗｶﾞﾅabcAB1
+# 濁点で 2 字になる字で桁を超える
+type iNameFurigana
+ime-commit iNameFurigana {ガ*16}
+expect-text iNameFurigana ｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞ
+type iNameFurigana {ガ*16}
+expect-text iNameFurigana ｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞ
+# --- 住所1（Hiragana・^@・30）
+type iAddr1
+ime-commit iAddr1 藤沢市1-2-3
+expect-text iAddr1 藤沢市1－2－3
+type iAddr1 藤沢市1-2-3
+expect-text iAddr1 藤沢市1－2－3
+type iAddr1
+ime-commit iAddr1 {住*31}
+expect-text iAddr1 住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住
+# --- 住所2（Hiragana・書式なし・30）
+type iAddr2
+ime-commit iAddr2 {ビ*31}
+expect-text iAddr2 ビビビビビビビビビビビビビビビビビビビビビビビビビビビビビビ
+type iAddr2 {ビ*31}
+expect-text iAddr2 ビビビビビビビビビビビビビビビビビビビビビビビビビビビビビビ
+# --- 出身校・大学院（Hiragana・書式なし・40）
+type iShusshinKou
+ime-commit iShusshinKou {校*41}
+expect-text iShusshinKou 校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校
+type iShusshinDaigakuin
+ime-commit iShusshinDaigakuin {院*41}
+expect-text iShusshinDaigakuin 院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院
+# --- IME が使えない欄（Disable）: コード・医籍登録番号・郵便番号・電話・メール
+ime-commit iIsekiTourokuNo １２３４５６７８
+expect-text iIsekiTourokuNo
+ime-commit iTel1_1 ０４６６
+expect-text iTel1_1
+ime-commit iMail1 あいう
+expect-text iMail1
+# --- 情報（F5）: 指定医その他（Hiragana・20）
+key F5
+click iIryoShiteii10
+type iIryoShiteiiEtc
+ime-commit iIryoShiteiiEtc {他*21}
+expect-text iIryoShiteiiEtc 他他他他他他他他他他他他他他他他他他他他
+# --- 口座（F6）: 口座名義（KatakanaHalf・H・30）、口座番号（Disable）
+key F6
+type iBankCD1 0001
+type iShitenCD1 001
+type iKozaNo1 1234567
+type iKozaName1
+ime-commit iKozaName1 山田ﾔﾏﾀﾞ
+expect-text iKozaName1 ﾔﾏﾀﾞ
+type iKozaName1 山田ﾔﾏﾀﾞ
+expect-text iKozaName1 ﾔﾏﾀﾞ
+type iKozaName1
+ime-commit iKozaName1 ヤマダ　タロウ{ア*30}
+expect-text iKozaName1 ﾔﾏﾀﾞ ﾀﾛｳｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱ
+ime-commit iKozaNo2 １２３
+expect-text iKozaNo2
+# --- 備考（F7。Hiragana・複数行・1000）
+key F7
+type iMemo
+ime-commit iMemo {備*1001}
+show-value iMemo.TextLength
+# --- 登録する値を IME で入れ直す
+key F5
+type iName
+type iNameFurigana
+ime-commit iName {漢*16}
+ime-commit iNameFurigana ミホン　タロウかな漢字
+expect-text iNameFurigana ﾐﾎﾝ ﾀﾛｳｶﾅ
+type iAddr1
+ime-commit iAddr1 藤沢市1-2-3{住*30}
+type iAddr2
+ime-commit iAddr2 {ビ*31}
+type iShusshinKou
+ime-commit iShusshinKou {校*41}
+type iNyukaiDate 2026/04/01
+show-text iCode
+key F11
+wait-long FormKaiin2 60
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE CD_Kaiin = 10020 AND Kaiin_Name = '漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢'
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE CD_Kaiin = 10020 AND Kaiin_NameKana = 'ﾐﾎﾝ ﾀﾛｳｶﾅ'
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE CD_Kaiin = 10020 AND Kaiin_Addr1 = '藤沢市1－2－3住住住住住住住住住住住住住住住住住住住住住住'
+expect-sql 30 SELECT LEN(Kaiin_Addr2) FROM t_kaiin WHERE CD_Kaiin = 10020
+expect-sql 40 SELECT LEN(Kaiin_ShusshinKo) FROM t_kaiin WHERE CD_Kaiin = 10020
+expect-sql 20 SELECT LEN(Kaiin_ShiteiiEtc) FROM t_kaiin WHERE CD_Kaiin = 10020
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE CD_Kaiin = 10020 AND Kaiin_BankKozaName1 = 'ﾔﾏﾀﾞ ﾀﾛｳｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱ'
+show-sql SELECT LEN(Kaiin_Memo) FROM t_kaiin WHERE CD_Kaiin = 10020
+show-sql SELECT Kaiin_Mail1 & '|' & Kaiin_IsekiTorokuNo & '|' & Kaiin_Tel1 FROM t_kaiin WHERE CD_Kaiin = 10020

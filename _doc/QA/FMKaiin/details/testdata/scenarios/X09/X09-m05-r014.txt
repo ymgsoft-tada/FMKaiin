@@ -1,0 +1,99 @@
+# X09 M-05 PDF の上書き・M-04 仮想のプリンターへの印刷（R014 引落金額確認表のプレビュー）。照らすのは X09-m05-r014.check.py
+#   足した命令（filedialog-show・filedialog-over・lock-read・lock・unlock・file-info・copy・printdialog-…・print-pdf）は testdata/tools/proposed/QaCommands.cs
+#db qa-demo
+#timeout 1200
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+click btnRepHikiotoshiKakunin
+wait FormOutHikiotoshiKakunin2
+set rdoTangetsu checked:true
+set iTaishoYM 2026/12/01
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+set iShiharaiFrom index:-1
+set iShiharaiTo index:-1
+key F9
+wait-long FormReportPreview2 120
+show-value repInfo.MaxPage
+show-value repInfo.OffsetXMm
+show-value repInfo.OffsetYMm
+# 1. 新しい名前で保存
+click btnSave
+filedialog-show
+filedialog out\r014.pdf
+wait-long FormReportPreview2 300
+file-info out\r014.pdf
+copy out\r014.pdf out\ref-1212.pdf
+# M-04 印刷の画面（Microsoft Print to PDF を選び、取り消す）と、印刷と同じ処理で仮想のプリンターへ出す
+click btnPrint
+printdialog-show
+printdialog-select Microsoft Print to PDF
+printdialog cancel
+wait FormReportPreview2
+msgbox-none
+print-pdf repInfo out\print-1212.pdf
+msgbox-none
+# 2. 同じ名前で、上書きの確認に「いいえ」
+click btnSave
+filedialog-over out\r014.pdf No
+wait FormReportPreview2
+msgbox-none
+file-info out\r014.pdf
+copy out\r014.pdf out\after-no.pdf
+close
+wait FormOutHikiotoshiKakunin2
+# 3. 10 月で出し直し、同じ名前に「はい」
+set iTaishoYM 2026/10/01
+key F9
+wait-long FormReportPreview2 120
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\ref-1010.pdf
+wait-long FormReportPreview2 300
+click btnSave
+filedialog-over out\r014.pdf Yes
+wait-long FormReportPreview2 300
+msgbox-none
+file-info out\r014.pdf
+copy out\r014.pdf out\after-yes.pdf
+# 4. 読むだけで開いたまま（PDF の表示のアプリが開いているときと同じ共有の形）
+lock-read out\r014.pdf
+click btnSave
+filedialog-over out\r014.pdf Yes
+msgbox OK PDF を保存できませんでした
+wait FormReportPreview2
+file-info out\r014.pdf
+unlock
+copy out\r014.pdf out\after-lockread.pdf
+# 5. ほかに何も許さない形で開いたまま
+lock out\r014.pdf
+click btnSave
+filedialog-over out\r014.pdf Yes
+msgbox OK PDF を保存できませんでした
+wait FormReportPreview2
+unlock
+copy out\r014.pdf out\after-lock.pdf
+# 6. 放した後は、同じ名前で保存できる（中身を 12 月に戻すため、出し直す）
+close
+wait FormOutHikiotoshiKakunin2
+set iTaishoYM 2026/12/01
+key F9
+wait-long FormReportPreview2 120
+click btnSave
+filedialog-over out\r014.pdf Yes
+wait-long FormReportPreview2 300
+msgbox-none
+file-info out\r014.pdf
+copy out\r014.pdf out\after-unlock.pdf
+# M-04 の比べる相手: 10 月も仮想のプリンターへ
+close
+wait FormOutHikiotoshiKakunin2
+set iTaishoYM 2026/10/01
+key F9
+wait-long FormReportPreview2 120
+print-pdf repInfo out\print-1010.pdf
+close
+wait FormOutHikiotoshiKakunin2
+key F12
+wait FormMain2

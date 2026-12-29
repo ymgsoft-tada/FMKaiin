@@ -1,0 +1,95 @@
+# 境界用の 4 か月（60 行を超える）。合計の式が全部の行を含む。会員 5001 の QA-002 で、作り直した月は期待値と 2,000 円違う。最後に、鍵をかけたファイルへ上書きする（QA-086）
+#   足した命令は R036/R036-commands.cs。使い方はそのファイルの先頭
+#db qa-boundary
+#timeout 1500
+login 1 mihon
+wait-long FormMain2 90
+click navHikiotoshi
+click btnHikiotoshi
+wait FormHikiotoshi2
+set iDateYM 2026/12/01
+wait FormHikiotoshi2
+key F5
+msgbox Yes
+msgbox OK
+wait FormHikiotoshi2
+key F12
+wait FormMain2
+click btnHikiotoshi
+wait FormHikiotoshi2
+set iDateYM 2027/01/01
+wait FormHikiotoshi2
+key F5
+msgbox Yes
+msgbox OK
+wait FormHikiotoshi2
+key F12
+wait FormMain2
+dump-sql out\kaihi.tsv SELECT * FROM t_kaihi
+dump-sql out\kaiin.tsv SELECT CD_Kaiin, ID_Kaiin, Kaiin_Name, Kaiin_TypeZaiseki, ID_Iryokikan, Kaiin_Fax, Kaiin_FaxSofusaki FROM t_kaiin
+dump-sql out\hiki.tsv SELECT * FROM t_hikiotoshi
+dump-sql out\ifax.tsv SELECT * FROM t_ifax
+dump-sql out\kk.tsv SELECT * FROM t_kaiin_kaihi
+dump-sql out\irk.tsv SELECT ID_Iryokikan, IRK_Name, IRK_Fax1 FROM t_iryokikan
+click btnXlsFurikomi
+wait FormOutExcelFurikomi2
+type iDateYM 2026/10
+press Tab
+show-text iDate
+tick
+key F11
+filedialog out\b202610.xlsx
+sleep 1500
+wait-long FormOutExcelFurikomi2 120
+tick
+file-info out\b202610.xlsx
+type iDateYM 2026/11
+press Tab
+show-text iDate
+tick
+key F11
+filedialog out\b202611.xlsx
+sleep 1500
+wait-long FormOutExcelFurikomi2 120
+tick
+file-info out\b202611.xlsx
+type iDateYM 2026/12
+press Tab
+show-text iDate
+tick
+key F11
+filedialog out\b202612.xlsx
+sleep 1500
+wait-long FormOutExcelFurikomi2 120
+tick
+file-info out\b202612.xlsx
+type iDateYM 2027/01
+press Tab
+show-text iDate
+tick
+key F11
+filedialog out\b202701.xlsx
+sleep 1500
+wait-long FormOutExcelFurikomi2 120
+tick
+file-info out\b202701.xlsx
+key F11
+dialog-show
+filedialog-ow out\b202701.xlsx No
+wait FormOutExcelFurikomi2
+lock out\b202701.xlsx
+key F11
+filedialog-ow out\b202701.xlsx Yes
+show-top
+chk msgbox OK
+wait FormOutExcelFurikomi2
+unlock
+file-info out\b202701.xlsx
+key F11
+filedialog-ow out\b202701.xlsx Yes
+sleep 1500
+wait FormOutExcelFurikomi2
+file-info out\b202701.xlsx
+res
+repeat 25 key F12 | wait FormMain2 | click btnXlsFurikomi | wait FormOutExcelFurikomi2
+res

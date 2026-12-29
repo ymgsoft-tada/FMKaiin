@@ -1,0 +1,22 @@
+# F008: 実行（F11）の確かめで「いいえ」と答えると、取込確認の画面に留まり、DB は変わらない。キャンセル（F12）でも変わらない
+#   CSV のパスは、gen.py（F007/F007-gen.py）で作った W/scen/G12/data を指す。別の場所に作ったら書き換える
+#db qa-demo
+#timeout 900
+login 1 mihon
+wait-long FormMain2 120
+click navKaiin
+click btnMamisImport
+wait FormMamisImport2
+set iFile D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-main.csv
+key F11
+wait-long FormMamisImport2_DlgConfirm 60
+show-focus
+key F11
+msgbox No
+sleep 1000
+show-top
+wait FormMamisImport2_DlgConfirm
+key F12
+wait FormMamisImport2
+expect-sql 2 SELECT COUNT(*) FROM t_mamis_log
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 2 AND Kaiin_Mail1 = 'member02@example.jp'

@@ -1,0 +1,46 @@
+# 行	命令の時間(ms)	開始からの時間(ms)	命令
+5	7142	7142	sql UPDATE t_kaiin SET CD_Kaiin = 999937 WHERE ID_Kaiin = 937
+6	1047	8189	login 1 mihon
+7	7612	15801	wait-long FormMain2 120
+8	313	16114	click navKaiin
+9	639	16753	open-time click:btnKaiin FormKaiin2
+10	7	16761	show-value dvKaiin.Count
+11	34	16795	type iSearch 山
+12	1	16796	show-value dvKaiin.Count
+13	14	16810	type iSearch
+14	206	17016	type iSearchZaisekiFrom 10
+15	77	17093	press Tab
+16	7	17100	show-value dvKaiin.Count
+17	98	17199	type iSearchZaisekiTo 20
+18	4	17203	press Tab
+19	2	17205	show-value dvKaiin.Count
+20	310	17515	click btnClear
+21	9	17525	set chkUnUsed checked:true
+22	17	17542	show-value dvKaiin.Count
+23	51	17595	dump-table dvKaiin out\kaiin-list.tsv
+24	304	17899	key F10
+25	1552	19451	filedialog out\kaiin.csv
+26	1387	20838	wait-long FormLogView2 300
+27	1	20839	show-table dv
+28	306	21145	click btnLog
+29	1405	22550	filedialog out\log.csv
+30	1066	23616	msgbox OK
+31	756	24372	wait FormLogView2
+32	308	24680	click btnClose
+33	754	25435	wait FormKaiin2
+34	10	25445	type iSearch 999937
+35	2	25448	expect-value dvKaiin.Count 1
+36	63	25511	show-sql SELECT COUNT(*) FROM t_kaiin_chosei WHERE ID_Kaiin = 937
+37	200	25711	open-time fkey:F9 FormKaiin2_DlgChosei
+38	1	25712	show-value dvGrid.Count
+39	307	26019	key F12
+40	753	26772	wait FormKaiin2
+41	19	26791	type iSearch
+42	158	26949	res
+43	42634	69583	repeat 20 key F9 | wait FormKaiin2_DlgChosei | key F12 | wait FormKaiin2
+44	238	69821	res
+45	304	70125	key F12
+46	741	70866	wait FormMain2
+47	168	71034	res
+48	21242	92277	repeat 10 click btnKaiin | wait-long FormKaiin2 120 | key F12 | wait FormMain2
+49	233	92510	res

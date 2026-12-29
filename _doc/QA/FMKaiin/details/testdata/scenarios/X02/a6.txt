@@ -1,0 +1,58 @@
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+click btnRepHikiotoshiKakunin
+wait FormOutHikiotoshiKakunin2
+set iTaishoYM 2026/12/01
+key F9
+wait-long FormReportPreview2 900
+click btnSave
+filedialog out\m101-first2.pdf
+wait-long FormReportPreview2 1800
+close
+wait FormOutHikiotoshiKakunin2
+key F12
+wait FormMain2
+click btnRepHikiotoshiKakunin
+wait FormOutHikiotoshiKakunin2
+set iTaishoYM 2026/12/01
+reg-on ..\hive.dat
+key F9
+wait-long FormReportPreview2 900
+click btnSetting
+wait FormOutBlankSetting2
+show-value hScroll.Value
+show-value vScroll.Value
+click btnCancel
+wait FormReportPreview2
+reg-off
+click btnSave
+filedialog out\m101-back.pdf
+wait-long FormReportPreview2 1800
+close
+wait FormOutHikiotoshiKakunin2
+key F12
+wait FormMain2
+click btnCreateBankFile
+wait FormCreateBankFile2
+set iDateYM 2027/01/01
+set iDate 2027/01/27
+key F11
+filedialog out\fb101b.txt
+wait-long FormLogView2 600
+dump-table Table out\fb101b.txt.log.tsv
+click btnClose
+wait FormCreateBankFile2
+key F12
+wait FormMain2
+click btnXlsFurikomi
+wait FormOutExcelFurikomi2
+set iDateYM 2027/01/01
+set iDate 2027/01/27
+key F11
+filedialog out\furikomi101b.xls
+sleep 3000
+wait-long FormOutExcelFurikomi2 600
+expect-file out\furikomi101b.xls exists
+key F12
+wait FormMain2

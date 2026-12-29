@@ -1,0 +1,163 @@
+# K-33 D5 同じ名前の PDF への上書き（R012・R013・R016・R017）。X09-m05-others の段を帳票ごとに流す。照らすのは redo-K33-hiki.check.py
+#   「いいえ」で保存し直さない・「はい」で上書き・読むだけで開かれているときは知らせてもとのファイルを変えない・放した後は保存できる
+#   足した命令（filedialog-over・lock-read・unlock・copy・file-info）は testdata/tools/proposed/QaCommands.cs のもの
+#db qa-demo
+#timeout 2400
+login 1 mihon
+wait-long FormMain2 120
+# ---- R012 ----
+click navHikiotoshi
+click btnRepHikiIkaiMeisai
+wait FormOutHikiotoshiIkaiMeisai2
+set rdoTangetsu checked:true
+set iTaishoYM 2026/12/01
+set iIkaiFrom index:-1
+set iIkaiTo index:-1
+key F9
+wait-long FormReportPreview2 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r012.pdf
+wait-long FormReportPreview2 300
+copy out\r012.pdf out\r012-first.pdf
+click btnSave
+filedialog-over out\r012.pdf No
+wait FormReportPreview2
+msgbox-none
+click btnSave
+filedialog-over out\r012.pdf Yes
+wait-long FormReportPreview2 300
+msgbox-none
+copy out\r012.pdf out\r012-yes.pdf
+lock-read out\r012.pdf
+click btnSave
+filedialog-over out\r012.pdf Yes
+msgbox OK PDF を保存できませんでした
+wait FormReportPreview2
+unlock
+copy out\r012.pdf out\r012-afterlock.pdf
+click btnSave
+filedialog-over out\r012.pdf Yes
+wait-long FormReportPreview2 300
+msgbox-none
+file-info out\r012.pdf
+close
+wait FormOutHikiotoshiIkaiMeisai2
+key F12
+wait FormMain2
+# ---- R013 ----
+click navHikiotoshi
+click btnRepHikiIkaiShukei
+wait FormOutHikiotoshiIkaiShukei2
+set rdoTangetsu checked:true
+set iTaishoYM 2026/12/01
+set iIkaiFrom index:-1
+set iIkaiTo index:-1
+key F9
+wait-long FormReportPreview2 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r013.pdf
+wait-long FormReportPreview2 300
+copy out\r013.pdf out\r013-first.pdf
+click btnSave
+filedialog-over out\r013.pdf No
+wait FormReportPreview2
+msgbox-none
+click btnSave
+filedialog-over out\r013.pdf Yes
+wait-long FormReportPreview2 300
+msgbox-none
+copy out\r013.pdf out\r013-yes.pdf
+lock-read out\r013.pdf
+click btnSave
+filedialog-over out\r013.pdf Yes
+msgbox OK PDF を保存できませんでした
+wait FormReportPreview2
+unlock
+copy out\r013.pdf out\r013-afterlock.pdf
+click btnSave
+filedialog-over out\r013.pdf Yes
+wait-long FormReportPreview2 300
+msgbox-none
+file-info out\r013.pdf
+close
+wait FormOutHikiotoshiIkaiShukei2
+key F12
+wait FormMain2
+# ---- R016 ----
+click navHikiotoshi
+click btnRepChosyuMeisaiYear
+wait FormOutChosyuMeisaiYear2
+type iTaishoYear 2026
+vkey Tab
+key F9
+wait-long FormReportPreview2 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r016.pdf
+wait-long FormReportPreview2 300
+copy out\r016.pdf out\r016-first.pdf
+click btnSave
+filedialog-over out\r016.pdf No
+wait FormReportPreview2
+msgbox-none
+click btnSave
+filedialog-over out\r016.pdf Yes
+wait-long FormReportPreview2 300
+msgbox-none
+copy out\r016.pdf out\r016-yes.pdf
+lock-read out\r016.pdf
+click btnSave
+filedialog-over out\r016.pdf Yes
+msgbox OK PDF を保存できませんでした
+wait FormReportPreview2
+unlock
+copy out\r016.pdf out\r016-afterlock.pdf
+click btnSave
+filedialog-over out\r016.pdf Yes
+wait-long FormReportPreview2 300
+msgbox-none
+file-info out\r016.pdf
+close
+wait FormOutChosyuMeisaiYear2
+key F12
+wait FormMain2
+# ---- R017 ----
+click navHikiotoshi
+click btnRepHikiKozaShukei
+wait FormOutHikiotoshiKozaShukei2
+set rdoTangetsu checked:true
+set iTaishoYM 2026/12/01
+key F9
+wait-long FormReportPreview2 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r017.pdf
+wait-long FormReportPreview2 300
+copy out\r017.pdf out\r017-first.pdf
+click btnSave
+filedialog-over out\r017.pdf No
+wait FormReportPreview2
+msgbox-none
+click btnSave
+filedialog-over out\r017.pdf Yes
+wait-long FormReportPreview2 300
+msgbox-none
+copy out\r017.pdf out\r017-yes.pdf
+lock-read out\r017.pdf
+click btnSave
+filedialog-over out\r017.pdf Yes
+msgbox OK PDF を保存できませんでした
+wait FormReportPreview2
+unlock
+copy out\r017.pdf out\r017-afterlock.pdf
+click btnSave
+filedialog-over out\r017.pdf Yes
+wait-long FormReportPreview2 300
+msgbox-none
+file-info out\r017.pdf
+close
+wait FormOutHikiotoshiKozaShukei2
+key F12
+wait FormMain2

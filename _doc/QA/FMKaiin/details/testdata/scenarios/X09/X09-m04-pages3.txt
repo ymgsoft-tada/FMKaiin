@@ -1,0 +1,27 @@
+# X09-m04-pages3 M-04 ページの多い引落金額確認表（R014。負荷用のデータ、全会員、2026/10）を、プレビューの保存と、印刷と同じ処理で仮想のプリンターへ出して比べる。照らすのは X09-m04-pages3.check.py
+#   足した命令（print-pdf）は testdata/tools/proposed/QaCommands.cs のもの
+#db qa-load
+#timeout 1500
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+click btnRepHikiotoshiKakunin
+wait FormOutHikiotoshiKakunin2
+set rdoTangetsu checked:true
+set iTaishoYM 2026/10/01
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+set iShiharaiFrom index:-1
+set iShiharaiTo index:-1
+key F9
+wait-long FormReportPreview2 120
+show-value repInfo.MaxPage
+show-value repInfo.OffsetXMm
+click btnSave
+filedialog out\ref-pages.pdf
+wait-long FormReportPreview2 300
+print-pdf repInfo out\print-pages.pdf
+close
+wait FormOutHikiotoshiKakunin2
+key F12
+wait FormMain2

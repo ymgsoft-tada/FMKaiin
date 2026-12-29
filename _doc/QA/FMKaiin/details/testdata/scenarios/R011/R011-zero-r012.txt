@@ -1,0 +1,49 @@
+# 失敗する（QA-013）。期待は正しい動き
+# R011-zero-r012 R012 で、該当の無い条件。知らせで止まるのが正しい（Test/cases の F-03 の決定）
+#db qa-demo
+login 1 mihon
+wait FormMain2
+
+click navHikiotoshi
+click btnRepHikiIkaiMeisai
+wait FormOutHikiotoshiIkaiMeisai2
+
+# r012-z-kaihi
+set rdoTangetsu checked:true
+set iTaishoYM 2026/12/01
+type iIkaiFrom 40410
+vkey Tab
+type iIkaiTo 40410
+vkey Tab
+set iCostFrom
+set iCostTo
+show-value rdoFukusu.Checked
+show-value iTaishoYM.Value
+show-value iTaishoYMTo.Value
+show-value iIkaiFrom.SelectedValue
+show-value iIkaiTo.SelectedValue
+show-value iCostFrom.Value
+show-value iCostTo.Value
+key F9
+msgbox OK 出力するデータがありません
+wait FormOutHikiotoshiIkaiMeisai2
+
+# r012-z-cost
+set rdoTangetsu checked:true
+set iTaishoYM 2026/12/01
+set iIkaiFrom index:-1
+set iIkaiTo index:-1
+set iCostFrom 9000000
+set iCostTo 9999999
+show-value rdoFukusu.Checked
+show-value iTaishoYM.Value
+show-value iTaishoYMTo.Value
+show-value iIkaiFrom.SelectedValue
+show-value iIkaiTo.SelectedValue
+show-value iCostFrom.Value
+show-value iCostTo.Value
+key F9
+msgbox OK 出力するデータがありません
+wait FormOutHikiotoshiIkaiMeisai2
+key F12
+wait FormMain2

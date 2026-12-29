@@ -1,0 +1,12 @@
+ok 5 login 1 ＊＊＊
+ok 6 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 7 click btnRepKaiinList
+ok 8 wait FormOutKaiinList2  [タイトル: 会員一覧表]
+ok 9 key F9
+ok 10 wait FormReportPreview2  [タイトル: 印刷プレビュー]
+ok 11 click btnSetting
+ok 12 wait FormOutBlankSetting2  [タイトル: 余白設定]
+ok 13 expect-focus hScroll
+ok 14 vkey Tab  [フォーカス: btnClear]
+NG 15 expect-focus vScroll : ScenarioException: 期待: vScroll / 実際: btnClear
+FAILED 1

@@ -1,0 +1,90 @@
+ok 4 sql UPDATE t_kaiin SET Kaiin_TypeZaiseki = 3, Kaiin_TypeTaikaiJiyu = 1, Kaiin_DateTaikai = #2026/11/30# WHERE CD_Kaiin = 10001  [行数: 1]
+ok 5 login 1 mihon
+ok 6 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 7 click btnKaiin
+ok 8 wait-long FormKaiin2 60  [タイトル: 会員データ]
+ok 9 set chkUnUsed checked:true
+ok 10 select-row grid 0
+ok 11 key F8
+ok 12 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：追加(再入会)]
+ok 13 expect-title 会員データ：追加(再入会)
+ok 14 type iNyukaiDate 2026/12/01  [→ 「2026/12/01」（10 字）]
+ok 15 key F7
+ok 16 show-value dvKaiinIdo.Count  [値: 2]
+ok 17 select-row grid_Ido 0
+ok 18 click btnIdoDel
+ok 19 msgbox Yes  [メッセージ: [確認] 選択中の異動情報を削除しますか？]
+ok 20 select-row grid_Ido 0
+ok 21 click btnIdoEdit
+ok 22 wait FormKaiin2_DlgEntry_Idoinfo  [タイトル: 会員情報：異動情報：訂正]
+ok 23 type iIdoShozaiMemo 再入会で直した  [→ 「再入会で直した」（7 字）]
+ok 24 key F11
+ok 25 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：追加(再入会)]
+ok 26 click btnIdoAdd
+ok 27 wait FormKaiin2_DlgEntry_Idoinfo  [タイトル: 会員情報：異動情報：追加]
+ok 28 key F11
+ok 29 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：追加(再入会)]
+ok 30 capture F004-4-ido
+ok 31 key F11
+ok 32 wait FormKaiin2  [タイトル: 会員データ]
+ok 33 expect-sql 2 SELECT COUNT(*) FROM t_kaiin_ido WHERE ID_Kaiin = 1
+ok 34 expect-sql 1 SELECT COUNT(*) FROM t_kaiin_ido WHERE ID_Kaiin = 1 AND IdoJiyuDetail_ShozaiMemo = '見本町内で移転'
+ok 35 expect-sql 2 SELECT COUNT(*) FROM t_kaiin_ido WHERE ID_Kaiin = 20
+ok 37 key F3
+ok 38 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 39 show-text iCode  [「10020」（5 字）]
+ok 40 key F7
+    ID_Auto	ID_Kaiin	ID_Ido	IdoDate	IdoJiyuKbn	IdoJiyuDetail_Ido	IdoJiyuDetail_IdoMemo	IdoJiyuDetail_Kaiin	IdoJiyuDetail_KaiinMemo	IdoJiyuDetail_Shozai	IdoJiyuDetail_ShozaiMemo	IdoJiyuDetail_Address	IdoJiyuDetail_AddressMemo	IdoJiyuDetail_Etc	IdoJiyuDetail_EtcMemo	LastUpdate
+    16	20	3	2022/10/01	3	0		0		1	再入会で直した	0		0		2026/12/29 09:25:42
+    17	20	6			0		0		0		0		0		2026/12/29 09:25:42
+    （2 行）
+ok 41 show-table dvKaiinIdo
+ok 42 click btnIdoDel
+ok 43 msgbox Yes  [メッセージ: [確認] 選択中の異動情報を削除しますか？]
+ok 44 key F11
+ok 45 wait FormKaiin2  [タイトル: 会員データ]
+ok 46 expect-sql 2 SELECT COUNT(*) FROM t_kaiin_ido WHERE ID_Kaiin = 1
+ok 47 expect-sql 1 SELECT COUNT(*) FROM t_kaiin_ido WHERE ID_Kaiin = 20
+ok 49 select-row grid 0
+ok 50 key F4
+ok 51 msgbox OK  [メッセージ: [警告] 既に他のデータで使用されているため、削除する事ができません。]
+ok 52 wait FormKaiin2  [タイトル: 会員データ]
+ok 53 show-sql SELECT COUNT(*) FROM t_kaiin_ido WHERE ID_Kaiin = 1  [値: 2]
+ok 54 expect-sql 1 SELECT COUNT(*) FROM t_kaiin_ido WHERE ID_Kaiin = 20
+ok 56 set iSearch 見本　花子
+ok 57 select-row grid 0
+ok 58 key F3
+ok 59 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 60 key F7
+ok 61 click btnIdoAdd
+ok 62 wait FormKaiin2_DlgEntry_Idoinfo  [タイトル: 会員情報：異動情報：追加]
+ok 63 key F11
+ok 64 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 65 click btnIdoAdd
+ok 66 wait FormKaiin2_DlgEntry_Idoinfo  [タイトル: 会員情報：異動情報：追加]
+ok 67 type iIdoDate 2010/1/1  [→ 「2010/1/1」（8 字）]
+ok 68 set iIdoKbn index:4
+ok 69 set iIdoAddress index:1
+ok 70 key F11
+ok 71 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 72 click btnIdoAdd
+ok 73 wait FormKaiin2_DlgEntry_Idoinfo  [タイトル: 会員情報：異動情報：追加]
+ok 74 set iIdoKbn index:5
+ok 75 type iIdoEtcMemo 日付なし  [→ 「日付なし」（4 字）]
+ok 76 key F11
+ok 77 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 78 capture F005-order
+ok 79 key F11
+ok 80 wait FormKaiin2  [タイトル: 会員データ]
+ok 81 key F12
+ok 82 wait FormMain2  [タイトル: 会員管理システム]
+ok 83 click btnRepKaiinJoho
+ok 84 wait FormOutKaiinJoho2  [タイトル: 会員情報]
+ok 85 key F9
+ok 86 wait FormReportPreview2  [タイトル: 印刷プレビュー]
+ok 87 sleep 1500
+ok 88 capture G1-joho
+ok 89 dump-table repInfo.View joho.tsv  [行数: 14]
+ok 90 close
+ok 91 wait FormOutKaiinJoho2  [タイトル: 会員情報]
+ALL PASSED

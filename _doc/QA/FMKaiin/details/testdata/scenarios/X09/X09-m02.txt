@@ -1,0 +1,69 @@
+# X09 M-02 貼り付けとドラッグ（F004-1 会員データの追加・F048 医会会費マスタの追加）。貼り付けは paste（クリップボードを読まない）
+#   足した命令（clip-mark・expect-clip-unchanged・drop-info）は testdata/tools/proposed/QaCommands.cs
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait-long FormMain2 60
+clip-mark
+click btnKaiin
+wait-long FormKaiin2 60
+key F2
+wait-long FormKaiin2_DlgEntry 60
+show-value iName.MaxLength
+show-value iCode.MaxLength
+show-value iName.InputFilter
+show-value iCode.InputFilter
+# 貼り付け（全部を選んで置き換える）
+paste iName あいうえおかきくけこさしすせそたちつてと
+expect-text iName あいうえおかきくけこさしすせそ
+paste iCode 12a345678
+expect-text iCode 123456
+show-tooltip
+# 途中に貼り付けても、制限を越えない
+type iName 山田太郎
+focus iName
+vkey Home
+vkey Right 2
+paste-add iName あいうえおかきくけこさしすせそたちつてと
+show-text iName
+type iCode 12
+paste-add iCode 12a345678
+expect-text iCode 121234
+# 英字だけを貼ると何も入らない
+paste iCode abc
+show-text iCode
+# ドラッグを受け付ける作りか
+drop-info iName
+drop-info iCode
+drop-info iNameFurigana
+key F7
+drop-info iMemo
+key F5
+capture m02-f004
+key F12
+msgbox Yes
+wait FormKaiin2
+key F12
+wait FormMain2
+click navMaster
+click btnMasterIkaiKaihi
+wait FormMasterKaihi2
+key F2
+wait FormMasterKaihi2_DlgEntry
+show-value iCode.MaxLength
+show-value iName.MaxLength
+paste iCode 12a345678
+expect-text iCode 12345
+type iCode 1
+paste-add iCode 12a345678
+expect-text iCode 11234
+paste iName {あ*40}
+show-text iName
+drop-info iCode
+drop-info iName
+drop-info iShortName
+capture m02-f048
+key F12
+msgbox Yes
+wait FormMasterKaihi2
+chk expect-clip-unchanged

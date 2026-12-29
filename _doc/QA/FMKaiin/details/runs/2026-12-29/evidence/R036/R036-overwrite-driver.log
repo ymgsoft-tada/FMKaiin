@@ -1,0 +1,130 @@
+ok 3 login 1 mihon
+ok 4 wait-long FormMain2 90  [タイトル: 会員管理システム]
+ok 5 click navHikiotoshi
+ok 6 click btnCreateBankFile
+ok 7 wait FormCreateBankFile2  [タイトル: FBデータ作成]
+ok 8 type iDateYM 2026/11  [→ 「2026/11」（7 字）]
+ok 9 press Tab
+ok 10 key F11
+ok 11 filedialog out\b202701.TXT  [ダイアログ: 保存先を指定してください。]
+ok 12 wait FormLogView2  [タイトル: 実行結果]
+ok 13 chk click btnLog  [SAME]
+ok 14 chk filedialog out\fb-log.csv  [SAME ダイアログ: ログファイルの保存先を指定してください。]
+ok 15 sleep 1500
+ok 16 show-top  [SMsgBox [確認] ログファイルの出力が完了しました。]
+ok 17 chk msgbox OK  [SAME メッセージ: [確認] ログファイルの出力が完了しました。]
+ok 18 chk wait FormLogView2  [SAME タイトル: 実行結果]
+ok 19 chk click btnClose  [SAME]
+ok 20 wait FormCreateBankFile2  [タイトル: FBデータ作成]
+ok 21 file-info out\b202701.TXT  [5612 バイト]
+ok 22 key F11
+ok 23 dialog-show  [題「保存先を指定してください。」 名前「b202701.TXT」 保存先を指定してください。: [ComboBox b202701.TXT][Edit b202701.TXT][NamespaceTreeControl Namespace Tree Control][SysTreeView32 ナビゲーション ウィンドウ][SHELLDLL_DefView ShellView][ComboBox TXTファイル (*.txt)][Button 保存(&S)][Button キャンセル][ToolbarWindow32 ナビゲーション ボタン][ToolbarWindow32 アップ バンド][ToolbarWindow32 アドレス: D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\G4\a\fbW\out][ToolbarWindow32 アドレス バンド]]
+ok 24 filedialog-ow out\b202701.TXT No  [名前を付けて保存の確認: [Button はい(&Y)][Button いいえ(&N)] → 保存の画面は残る]
+ok 25 wait FormCreateBankFile2  [タイトル: FBデータ作成]
+ok 26 type iDateYM 2026/10  [→ 「2026/10」（7 字）]
+ok 27 press Tab
+ok 28 key F11
+ok 29 filedialog-ow out\b202701.TXT Yes  [名前を付けて保存の確認: [Button はい(&Y)][Button いいえ(&N)]]
+ok 30 wait FormLogView2  [タイトル: 実行結果]
+    F_No	F_Type	F_Message
+    1	0	FBデータの作成処理を開始します。
+    2	0	ヘッダーレコードを作成しました。
+    3	0	口座引落以外の明細12件は対象外としました。
+    4	2	1010:未入会だけの会員（口座①）の引落金額が0円以下のため対象外としました。
+    5	2	2001:0円の会員（口座①）の引落金額が0円以下のため対象外としました。
+    6	2	2004:1円の会員（口座①）の引落金額が0円以下のため対象外としました。
+    7	2	2006:大きいマイナスの会員（口座②）の引落金額が0円以下のため対象外としました。
+    8	2	999999:会員氏名十五文字例例例例例例例（口座③）の銀行が銀行コードマスタに登録されていません。銀行名・支店名は空白で出力します。
+    9	0	引落金額が0円以下の4件は対象外としました。
+    10	0	41件の引落データレコードを作成しました。合計金額：40,347,205円
+    11	0	トレーラー・エンドレコードを作成しました。
+    12	0	FBデータファイルを作成します。
+    13	0	ファイルパス：D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\G4\a\fbW\out\b202701.TXT
+    14	3	FBデータの作成が完了しました。
+    （14 行）
+ok 31 chk show-table Table  [SAME]
+ok 32 click btnClose
+ok 33 wait FormCreateBankFile2  [タイトル: FBデータ作成]
+ok 34 file-info out\b202701.TXT  [5368 バイト]
+ok 35 put out\lock\ZENGIN.TXT mae
+ok 36 lock out\lock\ZENGIN.TXT
+ok 37 key F11
+ok 38 filedialog-ow out\lock\ZENGIN.TXT Yes  [名前を付けて保存の確認: [Button はい(&Y)][Button いいえ(&N)]]
+ok 39 wait FormLogView2  [タイトル: 実行結果]
+    F_No	F_Type	F_Message
+    1	0	FBデータの作成処理を開始します。
+    2	0	ヘッダーレコードを作成しました。
+    3	0	口座引落以外の明細12件は対象外としました。
+    4	2	1010:未入会だけの会員（口座①）の引落金額が0円以下のため対象外としました。
+    5	2	2001:0円の会員（口座①）の引落金額が0円以下のため対象外としました。
+    6	2	2004:1円の会員（口座①）の引落金額が0円以下のため対象外としました。
+    7	2	2006:大きいマイナスの会員（口座②）の引落金額が0円以下のため対象外としました。
+    8	2	999999:会員氏名十五文字例例例例例例例（口座③）の銀行が銀行コードマスタに登録されていません。銀行名・支店名は空白で出力します。
+    9	0	引落金額が0円以下の4件は対象外としました。
+    10	0	41件の引落データレコードを作成しました。合計金額：40,347,205円
+    11	0	トレーラー・エンドレコードを作成しました。
+    12	0	FBデータファイルを作成します。
+    13	0	ファイルパス：D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\G4\a\fbW\out\lock\ZENGIN.TXT
+    14	1	ファイルの書き込みに失敗しました。ZENGIN.TXTは、他で使用されている可能性があります。
+    15	1	FBデータの作成に失敗したため、処理を中断しました。
+    （15 行）
+ok 40 chk show-table Table  [SAME]
+ok 41 capture locked
+ok 42 click btnClose
+ok 43 wait FormCreateBankFile2  [タイトル: FBデータ作成]
+ok 44 unlock
+ok 45 file-info out\lock\ZENGIN.TXT  [3 バイト]
+ok 46 key F11
+ok 47 filedialog-ow out\lock\ZENGIN.TXT Yes  [名前を付けて保存の確認: [Button はい(&Y)][Button いいえ(&N)]]
+ok 48 wait FormLogView2  [タイトル: 実行結果]
+ok 49 chk expect-table-contains Table FBデータの作成が完了しました。  [SAME]
+ok 50 click btnClose
+ok 51 wait FormCreateBankFile2  [タイトル: FBデータ作成]
+ok 52 file-info out\lock\ZENGIN.TXT  [5368 バイト]
+ok 53 type iDateYM 2025/01  [→ 「2025/01」（7 字）]
+ok 54 press Tab
+ok 55 key F11
+ok 56 filedialog-ow out\lock\ZENGIN.TXT Yes  [名前を付けて保存の確認: [Button はい(&Y)][Button いいえ(&N)]]
+ok 57 wait FormLogView2  [タイトル: 実行結果]
+    F_No	F_Type	F_Message
+    1	0	FBデータの作成処理を開始します。
+    2	0	ヘッダーレコードを作成しました。
+    3	2	令和07年01月度の引落明細データが作成されていません。
+    4	1	FBデータの作成に失敗したため、処理を中断しました。
+    （4 行）
+ok 58 chk show-table Table  [SAME]
+ok 59 click btnClose
+ok 60 wait FormCreateBankFile2  [タイトル: FBデータ作成]
+ok 61 file-info out\lock\ZENGIN.TXT  [5368 バイト]
+ok 62 type iDateYM 2026/11  [→ 「2026/11」（7 字）]
+ok 63 press Tab
+ok 64 put out\deny\x.txt a
+ok 65 deny out\deny
+ok 66 key F11
+ok 67 chk filedialog-try out\deny\ZENGIN.TXT  [SAME 保存先を指定してください。: [Button はい(&Y)][Button いいえ(&N)] → 保存の画面は残る]
+ok 68 chk filedialog cancel  [DIFF ファイルのダイアログが出ませんでした。]
+ok 69 allow out\deny
+ok 70 chk close  [SAME]
+ok 71 chk wait FormCreateBankFile2  [DIFF 画面が開きませんでした: FormCreateBankFile2（いちばん手前の画面: FormMain2）]
+ok 72 put out\ro\ZENGIN.TXT mae
+ok 73 attr out\ro\ZENGIN.TXT ro
+NG 74 key F11 : ScenarioException: 操作の対象の画面がありません（先に wait で画面を指定してください）。
+NG 0 (err.log) : 実行中に、エラー ログへの書き込みがありました。
+▼ [Error Log System] is starting... time = 2026/12/29 9:07:53
+▼---------- [2026/12/29 9:08:30][ : 0] Write
+■■■ Exception
+   Source     = mscorlib
+   Type       = System.IO.IOException
+   Message    = 別のプロセスで使用されているため、プロセスはファイル 'D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\G4\a\fbW\out\lock\ZENGIN.TXT' にアクセスできません。
+   StackTrace = 
+   場所 System.IO.__Error.WinIOError(Int32 errorCode, String maybeFullPath)
+   場所 System.IO.FileStream.Init(String path, FileMode mode, FileAccess access, Int32 rights, Boolean useRights, FileShare share, Int32 bufferSize, FileOptions options, SECURITY_ATTRIBUTES secAttrs, String msgPath, Boolean bFromProxy, Boolean useLongPath, Boolean checkHost)
+   場所 System.IO.FileStream..ctor(String path, FileMode mode, FileAccess access, FileShare share, Int32 bufferSize, FileOptions options, String msgPath, Boolean bFromProxy, Boolean useLongPath, Boolean checkHost)
+   場所 System.IO.StreamWriter.CreateFile(String path, Boolean append, Boolean checkHost)
+   場所 System.IO.StreamWriter..ctor(String path, Boolean append, Encoding encoding, Int32 bufferSize, Boolean checkHost)
+   場所 System.IO.StreamWriter..ctor(String path, Boolean append, Encoding encoding)
+   場所 ComponentFile.FileText.Write(String filename, String buff, Encoding enc)
+■■■ Exception
+
+
+FAILED 2

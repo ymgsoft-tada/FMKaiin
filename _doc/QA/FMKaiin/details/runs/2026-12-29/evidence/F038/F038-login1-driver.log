@@ -1,0 +1,22 @@
+ok 3 wait FormLogin2  [タイトル: 藤沢市医師会 会員管理システム ＜ログイン＞]
+ok 4 set iCode 2
+ok 5 set iPwd mihon2
+ok 6 click btnLogin
+ok 7 expect-tooltip パスワードが異なります。  [表示: [認証エラー] パスワードが異なります。]
+ok 8 wait FormLogin2  [タイトル: 藤沢市医師会 会員管理システム ＜ログイン＞]
+ok 9 set iPwd kensa22
+ok 10 click btnLogin
+ok 11 expect-tooltip パスワードが異なります。  [表示: [認証エラー] パスワードが異なります。]
+ok 12 wait FormLogin2  [タイトル: 藤沢市医師会 会員管理システム ＜ログイン＞]
+ok 13 set iCode 5
+ok 14 set iPwd zzz9
+ok 15 click btnLogin
+ok 16 expect-tooltip 該当する担当者が見つかりません。  [表示: [担当者コードが存在しません] 該当する担当者が見つかりません。]
+ok 17 wait FormLogin2  [タイトル: 藤沢市医師会 会員管理システム ＜ログイン＞]
+ok 18 login 2 Kensa22
+ok 19 wait FormMain2  [タイトル: 会員管理システム]
+ok 20 show-value lblLoginUser.Text  [値: ログイン：検証　二郎]
+ok 21 expect-visible navMaster false
+ok 22 expect-visible btnDataRestore false
+ok 23 capture G13-login1-ippan
+ALL PASSED

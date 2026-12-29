@@ -1,0 +1,72 @@
+# redo-RF-X06-other K-42（X06 の残り）: 宛名ラベル・MAMIS の取込（照合まで）・FB の作成・iFAX のくり返しで、量が増え続けないか（負荷用）
+# MAMIS の CSV は、担当 FH の gen-load-mamis.py で作ったもの（<作業フォルダー>/scen/RF/data/fh-load-mamis.csv）。取り込みはせず、照合の画面を開いて閉じる
+# 道具: 担当 RF の写しのドライバー。go.sh で流す
+#db qa-load
+#timeout 7200
+login 1 mihon
+wait-long FormMain2 60
+res
+click navHikiotoshi
+click btnCreateBankFile
+wait FormCreateBankFile2
+set iDateYM 2026/11/01
+set iDate 2026/11/25
+key F11
+filedialog out\fb.txt
+wait-long FormLogView2 300
+click btnClose
+wait FormCreateBankFile2
+res
+repeat 25 key F11 | filedialog-over out\fb.txt Yes | wait-long FormLogView2 300 | click btnClose | wait FormCreateBankFile2
+res
+repeat 25 key F11 | filedialog-over out\fb.txt Yes | wait-long FormLogView2 300 | click btnClose | wait FormCreateBankFile2
+res
+file-info out\fb.txt
+key F12
+wait FormMain2
+click btnCreateIfaxFile
+wait FormCreateIfaxFile2
+key F11
+filedialog out\ifax.txt
+wait-long FormLogView2 300
+click btnClose
+wait FormCreateIfaxFile2
+res
+repeat 25 key F11 | filedialog-over out\ifax.txt Yes | wait-long FormLogView2 300 | click btnClose | wait FormCreateIfaxFile2
+res
+repeat 25 key F11 | filedialog-over out\ifax.txt Yes | wait-long FormLogView2 300 | click btnClose | wait FormCreateIfaxFile2
+res
+key F12
+wait FormMain2
+click btnRepAtenaLabel
+wait-long FormOutAtenaLabel2 300
+set rdoKaiin checked:true
+key F9
+wait-long FormReportPreview2 900
+preview-ready 600
+close
+wait FormOutAtenaLabel2
+res
+repeat 25 key F9 | wait-long FormReportPreview2 900 | preview-ready 600 | close | wait FormOutAtenaLabel2
+res
+repeat 25 key F9 | wait-long FormReportPreview2 900 | preview-ready 600 | close | wait FormOutAtenaLabel2
+res
+key F12
+wait FormMain2
+click navKaiin
+click btnMamisImport
+wait FormMamisImport2
+set iFile <作業フォルダー>\scen\RF\data\fh-load-mamis.csv
+key F11
+wait-long FormMamisImport2_DlgConfirm 300
+key F12
+wait FormMamisImport2
+res
+repeat 25 key F11 | wait-long FormMamisImport2_DlgConfirm 300 | key F12 | wait FormMamisImport2
+res
+repeat 25 key F11 | wait-long FormMamisImport2_DlgConfirm 300 | key F12 | wait FormMamisImport2
+res
+repeat 25 key F12 | wait FormMain2 | click btnMamisImport | wait FormMamisImport2
+res
+key F12
+wait FormMain2

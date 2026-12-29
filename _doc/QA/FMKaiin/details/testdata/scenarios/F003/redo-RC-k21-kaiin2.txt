@@ -1,0 +1,87 @@
+# RC-k21-kaiin2 K-21: 会員データの一覧（F003）の検索、異動情報（F005）・会費予定額調整（F006）の備考、MAMIS 取込（F007）のファイルの欄で、IME の確定（ime-commit）を打鍵（type）と比べ、保存して DB を見る
+#db qa-demo
+#timeout 1200
+login 1 mihon
+wait-long FormMain2 120
+click navKaiin
+click btnKaiin
+wait-long FormKaiin2 60
+# ===== F003 検索（Hiragana・書式なし）と、一覧の表（NoControl） =====
+show-value dvKaiin.Count
+ime-commit iSearch 見本
+show-text iSearch
+show-value dvKaiin.Count
+type iSearch 見本
+show-value dvKaiin.Count
+type iSearch
+ime-commit iSearchIsekiTorokuNo １２３
+expect-text iSearchIsekiTorokuNo
+ime-commit grid あ
+show-focus
+show-value dvKaiin.Count
+# ===== F006 会費予定額調整の備考（Hiragana・20） =====
+select-row grid 0
+key F9
+wait FormKaiin2_DlgChosei
+key F2
+focus iDateYM
+type iDateYM 2027/03
+press Tab
+type iKaihi 12000
+press Tab
+show-value iKaihi.Text
+focus iCost
+type iCost 1234
+press Tab
+ime-commit iCost １２３
+show-value iCost.Value
+type iMemo
+ime-commit iMemo {調*21}
+expect-text iMemo 調調調調調調調調調調調調調調調調調調調調
+type iMemo {調*21}
+expect-text iMemo 調調調調調調調調調調調調調調調調調調調調
+type iMemo
+ime-commit iMemo 備考{調*30}
+expect-text iMemo 備考調調調調調調調調調調調調調調調調調調
+press Tab
+key F11
+sleep 800
+show-top
+show-sql SELECT COUNT(*) & '/' & MAX(LEN(KCS_Memo)) FROM t_kaiin_chosei WHERE KCS_Memo LIKE '備考%'
+expect-sql 20 SELECT MAX(LEN(KCS_Memo)) FROM t_kaiin_chosei WHERE KCS_Memo LIKE '備考調%'
+wait FormKaiin2
+# ===== F005 異動情報のメモ（Hiragana・20）。5 つの欄は同じ規則 =====
+select-row grid 0
+key F3
+wait-long FormKaiin2_DlgEntry 60
+key F7
+click btnIdoAdd
+wait FormKaiin2_DlgEntry_Idoinfo
+set iIdoDate 2026/12/01
+set iIdoKbn index:1
+set iIdoIdo index:1
+show-value iIdoIdoMemo.Visible
+type iIdoIdoMemo
+ime-commit iIdoIdoMemo {異*21}
+expect-text iIdoIdoMemo 異異異異異異異異異異異異異異異異異異異異
+type iIdoIdoMemo {異*21}
+expect-text iIdoIdoMemo 異異異異異異異異異異異異異異異異異異異異
+type iIdoIdoMemo
+ime-commit iIdoIdoMemo 異動{異*30}
+key F11
+wait FormKaiin2_DlgEntry
+key F11
+wait-long FormKaiin2 60
+expect-sql 20 SELECT MAX(LEN(IdoJiyuDetail_IdoMemo)) FROM t_kaiin_ido WHERE IdoJiyuDetail_IdoMemo LIKE '異動異%'
+key F12
+wait FormMain2
+# ===== F007 MAMIS 取込のファイルの欄（SFileSelect・NoControl） =====
+click btnMamisImport
+wait FormMamisImport2
+show-value iFile.ImeMode
+ime-commit iFile Ｃ：￥見本.csv
+show-text iFile
+type iFile Ｃ：￥見本.csv
+show-text iFile
+key F12
+wait FormMain2

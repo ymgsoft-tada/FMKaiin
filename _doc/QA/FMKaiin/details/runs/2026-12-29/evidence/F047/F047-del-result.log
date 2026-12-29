@@ -1,0 +1,65 @@
+ok 5 sql DELETE FROM t_kaiin_kaihi WHERE ID_Kaihi = 1022  [行数: 1]
+ok 6 login 1 mihon
+ok 7 wait FormMain2  [タイトル: 会員管理システム]
+ok 8 click navMaster
+ok 9 click btnMasterIkaiKaihi
+ok 10 wait FormMasterKaihi2  [タイトル: 医会会費マスタ]
+ok 11 expect-title 医会会費マスタ
+ok 12 expect-value dvKaihi.Count 1146
+ok 13 show-focus  [フォーカス: grid]
+ok 14 type iCodeKaihi 40200  [→ 「40200」（5 字）]
+ok 15 expect-value dvKaihi.Count 1
+ok 16 select-row grid 0
+ok 17 key F4
+ok 18 msgbox OK  [メッセージ: [警告] 既に他のデータで使用されているため、削除する事ができません。]
+ok 19 expect-sql 1 SELECT COUNT(*) FROM t_kaihi WHERE ID_Kaihi = 1022
+ok 20 type iCodeKaihi 19200  [→ 「19200」（5 字）]
+ok 21 select-row grid 0
+ok 22 key F4
+ok 23 msgbox OK  [メッセージ: [警告] 既に他のデータで使用されているため、削除する事ができません。]
+ok 24 type iCodeKaihi 19999  [→ 「19999」（5 字）]
+ok 25 select-row grid 0
+ok 26 key F4
+ok 27 msgbox OK  [メッセージ: [警告] 既に他のデータで使用されているため、削除する事ができません。]
+ok 28 type iCodeKaihi 12020  [→ 「12020」（5 字）]
+ok 29 expect-value dvKaihi.Count 1
+ok 30 select-row grid 0
+ok 31 key F4
+ok 32 msgbox No  [メッセージ: [確認] 選択中の行を削除しますか？]
+ok 33 expect-sql 1 SELECT COUNT(*) FROM t_kaihi WHERE ID_Kaihi = 3
+ok 34 key F4
+ok 35 msgbox Yes  [メッセージ: [確認] 選択中の行を削除しますか？]
+ok 36 wait FormMasterKaihi2  [タイトル: 医会会費マスタ]
+ok 37 expect-sql 0 SELECT COUNT(*) FROM t_kaihi WHERE ID_Kaihi = 3
+ok 38 expect-value dvKaihi.Count 0
+ok 39 click btnClear
+ok 40 expect-value dvKaihi.Count 1145
+ok 42 type iNameKaihi '  [→ 「'」（1 字）]
+ok 43 show-value dvKaihi.Count  [値: 0]
+ok 44 type iNameKaihi %  [→ 「%」（1 字）]
+ok 45 show-value dvKaihi.Count  [値: 0]
+ok 46 type iNameKaihi [  [→ 「[」（1 字）]
+ok 47 show-value dvKaihi.Count  [値: 0]
+ok 48 type iNameKaihi *  [→ 「*」（1 字）]
+ok 49 show-value dvKaihi.Count  [値: 0]
+ok 50 type iNameKaihi 日医  [→ 「日医」（2 字）]
+ok 51 show-value dvKaihi.Count  [値: 458]
+ok 52 type iNameKaihi ﾆﾁｲ  [→ 「ﾆﾁｲ」（3 字）]
+ok 53 show-value dvKaihi.Count  [値: 0]
+ok 54 type iNameKaihi  [→ 「」（0 字）]
+ok 55 type iCodeKaihi ａ１  [→ 「1」（1 字）]
+ok 56 show-text iCodeKaihi  [「1」（1 字）]
+ok 57 show-value dvKaihi.Count  [値: 982]
+ok 58 type iCodeKaihi 1  [→ 「1」（1 字）]
+ok 59 show-value dvKaihi.Count  [値: 982]
+ok 60 type iCodeKaihi  [→ 「」（0 字）]
+ok 61 set iKbnKaihi index:1
+ok 62 show-value dvKaihi.Count  [値: 50]
+ok 63 set iKbnUsed index:2
+ok 64 show-value dvKaihi.Count  [値: 0]
+ok 65 click btnClear
+ok 66 expect-value dvKaihi.Count 1145
+ok 67 tab-order Tab 8  [btnClear → grid → iKbnKaihi → iCodeKaihi → iNameKaihi → iKbnUsed → btnClear → grid → iKbnKaihi]
+ok 68 key F12
+ok 69 wait FormMain2  [タイトル: 会員管理システム]
+ALL PASSED

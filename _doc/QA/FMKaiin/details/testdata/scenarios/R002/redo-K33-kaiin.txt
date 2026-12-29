@@ -1,0 +1,164 @@
+# K-33 D5 同じ名前の PDF への上書き（R002・R003・R004・R005）。X09-m05-others の段を帳票ごとに流す。照らすのは redo-K33-kaiin.check.py
+#   「いいえ」で保存し直さない・「はい」で上書き・読むだけで開かれているときは知らせてもとのファイルを変えない・放した後は保存できる
+#   足した命令（filedialog-over・lock-read・unlock・copy・file-info）は testdata/tools/proposed/QaCommands.cs のもの
+#db qa-demo
+#timeout 2400
+login 1 mihon
+wait-long FormMain2 120
+# ---- R002 ----
+click navKaiin
+click btnRepKaiinList
+wait FormOutKaiinList2
+set rdoBank checked:true
+set chkZaiseki checked:true
+set chkIdo checked:true
+set chkTaikai checked:false
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+key F9
+wait-long FormReportPreview2 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r002.pdf
+wait-long FormReportPreview2 300
+copy out\r002.pdf out\r002-first.pdf
+click btnSave
+filedialog-over out\r002.pdf No
+wait FormReportPreview2
+msgbox-none
+click btnSave
+filedialog-over out\r002.pdf Yes
+wait-long FormReportPreview2 300
+msgbox-none
+copy out\r002.pdf out\r002-yes.pdf
+lock-read out\r002.pdf
+click btnSave
+filedialog-over out\r002.pdf Yes
+msgbox OK PDF を保存できませんでした
+wait FormReportPreview2
+unlock
+copy out\r002.pdf out\r002-afterlock.pdf
+click btnSave
+filedialog-over out\r002.pdf Yes
+wait-long FormReportPreview2 300
+msgbox-none
+file-info out\r002.pdf
+close
+wait FormOutKaiinList2
+key F12
+wait FormMain2
+# ---- R003 ----
+click navKaiin
+click btnRepKaiinList
+wait FormOutKaiinList2
+set rdoIkai checked:true
+set chkZaiseki checked:true
+set chkIdo checked:true
+set chkTaikai checked:false
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+key F9
+wait-long FormReportPreview2 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r003.pdf
+wait-long FormReportPreview2 300
+copy out\r003.pdf out\r003-first.pdf
+click btnSave
+filedialog-over out\r003.pdf No
+wait FormReportPreview2
+msgbox-none
+click btnSave
+filedialog-over out\r003.pdf Yes
+wait-long FormReportPreview2 300
+msgbox-none
+copy out\r003.pdf out\r003-yes.pdf
+lock-read out\r003.pdf
+click btnSave
+filedialog-over out\r003.pdf Yes
+msgbox OK PDF を保存できませんでした
+wait FormReportPreview2
+unlock
+copy out\r003.pdf out\r003-afterlock.pdf
+click btnSave
+filedialog-over out\r003.pdf Yes
+wait-long FormReportPreview2 300
+msgbox-none
+file-info out\r003.pdf
+close
+wait FormOutKaiinList2
+key F12
+wait FormMain2
+# ---- R004 ----
+click navKaiin
+click btnRepIryoKikanJoho
+wait FormOutIryoKikan2
+set iIryo index:1
+key F9
+wait-long FormReportPreview2 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r004.pdf
+wait-long FormReportPreview2 300
+copy out\r004.pdf out\r004-first.pdf
+click btnSave
+filedialog-over out\r004.pdf No
+wait FormReportPreview2
+msgbox-none
+click btnSave
+filedialog-over out\r004.pdf Yes
+wait-long FormReportPreview2 300
+msgbox-none
+copy out\r004.pdf out\r004-yes.pdf
+lock-read out\r004.pdf
+click btnSave
+filedialog-over out\r004.pdf Yes
+msgbox OK PDF を保存できませんでした
+wait FormReportPreview2
+unlock
+copy out\r004.pdf out\r004-afterlock.pdf
+click btnSave
+filedialog-over out\r004.pdf Yes
+wait-long FormReportPreview2 300
+msgbox-none
+file-info out\r004.pdf
+close
+wait FormOutIryoKikan2
+key F12
+wait FormMain2
+# ---- R005 ----
+click navKaiin
+click btnRepIryoKikanList
+wait FormOutIryoKikan2
+key F9
+wait-long FormReportPreview2 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r005.pdf
+wait-long FormReportPreview2 300
+copy out\r005.pdf out\r005-first.pdf
+click btnSave
+filedialog-over out\r005.pdf No
+wait FormReportPreview2
+msgbox-none
+click btnSave
+filedialog-over out\r005.pdf Yes
+wait-long FormReportPreview2 300
+msgbox-none
+copy out\r005.pdf out\r005-yes.pdf
+lock-read out\r005.pdf
+click btnSave
+filedialog-over out\r005.pdf Yes
+msgbox OK PDF を保存できませんでした
+wait FormReportPreview2
+unlock
+copy out\r005.pdf out\r005-afterlock.pdf
+click btnSave
+filedialog-over out\r005.pdf Yes
+wait-long FormReportPreview2 300
+msgbox-none
+file-info out\r005.pdf
+close
+wait FormOutIryoKikan2
+key F12
+wait FormMain2

@@ -1,0 +1,91 @@
+# 境界用の 4 か月。1 バイトずつの照合は fb.py（名義の小書きは QA-159 で NG になる）
+#   足した命令は R036/R036-commands.cs。使い方はそのファイルの先頭
+#db qa-boundary
+#timeout 1500
+login 1 mihon
+wait-long FormMain2 90
+click navHikiotoshi
+click btnHikiotoshi
+wait FormHikiotoshi2
+set iDateYM 2026/12/01
+wait FormHikiotoshi2
+key F5
+msgbox Yes
+msgbox OK
+wait FormHikiotoshi2
+key F12
+wait FormMain2
+click btnHikiotoshi
+wait FormHikiotoshi2
+set iDateYM 2027/01/01
+wait FormHikiotoshi2
+key F5
+msgbox Yes
+msgbox OK
+wait FormHikiotoshi2
+key F12
+wait FormMain2
+dump-sql out\bank.tsv SELECT * FROM t_bank_code
+dump-sql out\t_bank.tsv SELECT * FROM t_bank
+dump-sql out\kaihi.tsv SELECT * FROM t_kaihi
+dump-sql out\kaiin.tsv SELECT CD_Kaiin, ID_Kaiin, Kaiin_Name, Kaiin_TypeZaiseki, ID_Iryokikan, Kaiin_Fax, Kaiin_FaxSofusaki, Kaiin_BankCode1, Kaiin_BankShitenCode1, Kaiin_BankKozaType1, Kaiin_BankKozaNo1, Kaiin_BankKozaName1, Kaiin_BankCode2, Kaiin_BankShitenCode2, Kaiin_BankKozaType2, Kaiin_BankKozaNo2, Kaiin_BankKozaName2, Kaiin_BankCode3, Kaiin_BankShitenCode3, Kaiin_BankKozaType3, Kaiin_BankKozaNo3, Kaiin_BankKozaName3 FROM t_kaiin
+dump-sql out\hiki.tsv SELECT * FROM t_hikiotoshi
+dump-sql out\ifax.tsv SELECT * FROM t_ifax
+dump-sql out\kk.tsv SELECT * FROM t_kaiin_kaihi
+dump-sql out\irk.tsv SELECT ID_Iryokikan, IRK_Name, IRK_Fax1 FROM t_iryokikan
+click btnCreateBankFile
+wait FormCreateBankFile2
+type iDateYM 2026/10
+press Tab
+type iDate 2026/10/27
+press Tab
+tick
+key F11
+filedialog out\b202610.TXT
+wait-long FormLogView2 120
+tick
+dump-table Table out\b202610.log.tsv
+chk show-table Table
+click btnClose
+wait FormCreateBankFile2
+type iDateYM 2026/11
+press Tab
+type iDate 2026/11/25
+press Tab
+tick
+key F11
+filedialog out\b202611.TXT
+wait-long FormLogView2 120
+tick
+dump-table Table out\b202611.log.tsv
+chk show-table Table
+click btnClose
+wait FormCreateBankFile2
+type iDateYM 2026/12
+press Tab
+type iDate 2026/12/25
+press Tab
+tick
+key F11
+filedialog out\b202612.TXT
+wait-long FormLogView2 120
+tick
+dump-table Table out\b202612.log.tsv
+chk show-table Table
+click btnClose
+wait FormCreateBankFile2
+type iDateYM 2027/01
+press Tab
+type iDate 2027/01/04
+press Tab
+tick
+key F11
+filedialog out\b202701.TXT
+wait-long FormLogView2 120
+tick
+dump-table Table out\b202701.log.tsv
+chk show-table Table
+click btnClose
+wait FormCreateBankFile2
+key F12
+wait FormMain2

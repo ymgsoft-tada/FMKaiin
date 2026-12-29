@@ -1,0 +1,32 @@
+--- QaUiDriver.cs（Test の元）
++++ QaUiDriver.cs（K-46 の写し）
+@@ -104,7 +104,8 @@
+ 			Console.WriteLine("NG 0 (QA) : 音を止められなかったので、動かしません。");
+ 			return false;
+ 		}
+-		if (QaPrivateMutex() == false)
++		// RF（K-46）: RF_REAL_MUTEX=1 のときは、二重起動の鍵を分けない（製品と同じ名前付きの鍵を持つ）
++		if (Environment.GetEnvironmentVariable("RF_REAL_MUTEX") != "1" && QaPrivateMutex() == false)
+ 		{
+ 			Console.WriteLine("NG 0 (QA) : 二重起動を防ぐ鍵を分けられなかったので、動かしません。");
+ 			return false;
+@@ -204,6 +205,9 @@
+ 		domain.SetData("timeout", timeout);
+ 		domain.DoCallBack(StartAutomation);
+ 		domain.ExecuteAssembly(app);
++		// RF（K-46）: RF_EXIT_DELAY（ミリ秒）だけ、終わるのを遅らせる。二重起動の鍵は、このスレッドが持ったまま（前のプロセスの終わりが遅い PC の代わり）
++		int rfDelay;
++		if (int.TryParse(Environment.GetEnvironmentVariable("RF_EXIT_DELAY"), out rfDelay) && rfDelay > 0) { Thread.Sleep(rfDelay); }
+ 
+ 		//¶ 2026/12/04 CC ここへ来るのは、シナリオが終わる前にアプリが終了したとき（二重起動で終了した、など）
+ 		Console.WriteLine("NG 0 (起動) : シナリオが終わる前に FMKaiin.exe が終了しました（アプリを実行中のときは、終了してからやり直してください）。");
+@@ -282,7 +286,8 @@
+ 				{
+ 					Ui(login, delegate ()
+ 					{
+-						((Mutex)AppType("Program").GetField("_mutex", BindingFlags.Static | BindingFlags.NonPublic).GetValue(null)).ReleaseMutex();
++						// RF（K-46）: RF_REAL_MUTEX=1 のときは放さない（製品と同じく、終わるまで持つ）
++						if (Environment.GetEnvironmentVariable("RF_REAL_MUTEX") != "1") ((Mutex)AppType("Program").GetField("_mutex", BindingFlags.Static | BindingFlags.NonPublic).GetValue(null)).ReleaseMutex();
+ 					});
+ 					return;
+ 				}

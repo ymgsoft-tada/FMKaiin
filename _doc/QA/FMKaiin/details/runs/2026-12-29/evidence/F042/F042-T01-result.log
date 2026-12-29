@@ -1,0 +1,352 @@
+ok 4 login 1 mihon
+ok 5 wait FormMain2  [タイトル: 会員管理システム]
+ok 6 click navKaiin
+ok 7 click btnRepKaihiUchiwakeMonth
+ok 8 wait FormOutKaihiUchiwakeMonth2  [タイトル: 会費月別内訳]
+ok 9 set iTaishoYM 2026/11/01
+ok 10 set iKaiinFrom index:-1
+ok 11 set iKaiinTo index:-1
+ok 12 set iZaisekiFrom index:1
+ok 13 set iZaisekiTo index:2
+ok 14 set iUchiwakeFrom index:0
+ok 15 key F9
+ok 16 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 17 show-value repInfo.MaxPage  [値: 14]
+ok 18 click btnSave
+ok 19 filedialog out\g14-r006-base.pdf  [ダイアログ: 名前を付けて保存]
+ok 20 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 21 close
+ok 22 wait FormOutKaihiUchiwakeMonth2  [タイトル: 会費月別内訳]
+ok 23 key F12
+ok 24 wait FormMain2  [タイトル: 会員管理システム]
+ok 25 click navMaster
+ok 26 click btnMasterShinryoka
+ok 27 wait FormMasterShinryoka2  [タイトル: 診療科マスタ]
+ok 28 key F2
+ok 29 wait FormMasterShinryoka2_DlgEntry  [タイトル: 診療科マスタ：追加]
+ok 30 type iCode 994  [→ 「994」（3 字）]
+ok 31 vkey Ctrl+Shift+D6  [フォーカス: iCode]
+ok 32 show-text iCode  [「994\x1E」（4 字）]
+ok 33 type iName 制御文字  [→ 「制御文字」（4 字）]
+ok 34 key F11
+ok 35 wait FormMasterShinryoka2  [タイトル: 診療科マスタ]
+ok 36 show-sql SELECT COUNT(*) FROM t_shinryoka WHERE SRK_Code = 994  [値: 0]
+ok 37 show-sql SELECT COUNT(*) FROM t_shinryoka WHERE SRK_Name = '制御文字' AND SRK_Code IS NULL  [値: 1]
+ok 38 key F12
+ok 39 wait FormMain2  [タイトル: 会員管理システム]
+ok 40 click btnMasterIryoKikan
+ok 41 wait FormMasterIryoKikan2  [タイトル: 医療機関マスタ]
+ok 42 key F2
+ok 43 wait FormMasterIryoKikan2_DlgEntry  [タイトル: 医療機関マスタ：追加]
+ok 44 type iCode 20090  [→ 「20090」（5 字）]
+ok 45 vkey Ctrl+Shift+D6  [フォーカス: iCode]
+ok 46 show-text iCode  [「20090\x1E」（6 字）]
+ok 47 type iShisetsuName 制御文字  [→ 「制御文字」（4 字）]
+ok 48 key F11
+ok 49 wait FormMasterIryoKikan2  [タイトル: 医療機関マスタ]
+ok 50 show-sql SELECT COUNT(*) FROM t_iryokikan WHERE IRK_Code = 20090  [値: 0]
+ok 51 show-sql SELECT COUNT(*) FROM t_iryokikan WHERE IRK_Name = '制御文字' AND IRK_Code IS NULL  [値: 1]
+ok 52 key F12
+ok 53 wait FormMain2  [タイトル: 会員管理システム]
+ok 54 click btnMasterBankCode
+ok 55 wait FormMasterBankCode2  [タイトル: 銀行コードマスタ]
+ok 56 key F2
+ok 57 wait FormMasterBankCode2_DlgEntry  [タイトル: 銀行コードマスタ：追加]
+ok 58 type iBankCode 9  [→ 「9」（1 字）]
+ok 59 type iShitenCode 2  [→ 「2」（1 字）]
+ok 60 type iNameBank \s  [→ 「 」（1 字）]
+ok 61 type iNameKanaBank \s  [→ 「 」（1 字）]
+ok 62 type iNameShiten \s  [→ 「 」（1 字）]
+ok 63 show-text iNameShiten  [「 」（1 字）]
+ok 64 type iNameKanaShiten \s  [→ 「 」（1 字）]
+ok 65 type iFullNameBank \s  [→ 「 」（1 字）]
+ok 66 show-text iFullNameBank  [「 」（1 字）]
+ok 67 key F11
+ok 68 wait FormMasterBankCode2  [タイトル: 銀行コードマスタ]
+ok 69 show-sql SELECT COUNT(*) FROM t_bank_code WHERE BCD_Code = 9 AND BCD_CodeShiten = 2  [値: 1]
+ok 70 key F2
+ok 71 wait FormMasterBankCode2_DlgEntry  [タイトル: 銀行コードマスタ：追加]
+ok 72 type iBankCode 9  [→ 「9」（1 字）]
+ok 73 type iShitenCode 3  [→ 「3」（1 字）]
+ok 74 vkey Ctrl+Shift+D6  [フォーカス: iShitenCode]
+ok 75 show-text iShitenCode  [「3\x1E」（2 字）]
+ok 76 type iNameBank 制御  [→ 「制御」（2 字）]
+ok 77 type iNameKanaBank ｾｲｷﾞｮ  [→ 「ｾｲｷﾞｮ」（5 字）]
+ok 78 type iNameShiten 制御  [→ 「制御」（2 字）]
+ok 79 type iNameKanaShiten ｾｲｷﾞｮ  [→ 「ｾｲｷﾞｮ」（5 字）]
+ok 80 type iFullNameBank 制御  [→ 「制御」（2 字）]
+ok 81 key F11
+ok 82 wait FormMasterBankCode2  [タイトル: 銀行コードマスタ]
+ok 83 show-sql SELECT COUNT(*) FROM t_bank_code WHERE BCD_Code = 9 AND BCD_CodeShiten = 3  [値: 0]
+ok 84 show-sql SELECT COUNT(*) FROM t_bank_code WHERE BCD_Name = '制御' AND BCD_CodeShiten IS NULL  [値: 1]
+ok 85 key F12
+ok 86 wait FormMain2  [タイトル: 会員管理システム]
+ok 87 click navMaster
+ok 88 click btnMasterIryoKikan
+ok 89 wait FormMasterIryoKikan2  [タイトル: 医療機関マスタ]
+ok 90 key F2
+ok 91 wait FormMasterIryoKikan2_DlgEntry  [タイトル: 医療機関マスタ：追加]
+ok 92 type iShisetsuName \s  [→ 「 」（1 字）]
+ok 93 key F11
+ok 94 wait FormMasterIryoKikan2  [タイトル: 医療機関マスタ]
+ok 95 show-sql SELECT COUNT(*) FROM t_iryokikan WHERE IRK_Code = 20007  [値: 1]
+ok 96 show-value dvKikan.Count  [値: 8]
+ok 97 key F2
+ok 98 wait FormMasterIryoKikan2_DlgEntry  [タイトル: 医療機関マスタ：追加]
+ok 99 show-text iCode  [「20008」（5 字）]
+ok 100 type iShisetsuName 長い併設  [→ 「長い併設」（4 字）]
+ok 101 set chkEtc checked:true
+ok 102 paste iHeisetsu {併*300}  [→ 「併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併…（300 文字）」（300 字）]
+ok 103 show-text iHeisetsu  [「併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併…（300 文字）」（300 字）]
+ok 104 key F11
+ok 105 wait FormMasterIryoKikan2  [タイトル: 医療機関マスタ]
+ok 106 show-value dvKikan.Count  [値: 9]
+ok 107 show-sql SELECT COUNT(*) FROM t_iryokikan WHERE IRK_Name = '長い併設'  [値: 1]
+ok 108 show-sql SELECT LEN(IRK_Memo) FROM t_iryokikan WHERE IRK_Name = '長い併設'  [値: 255]
+ok 109 type iCodeIryo 20008  [→ 「20008」（5 字）]
+ok 110 select-row grid 0
+ok 111 key F3
+ok 112 wait FormMasterIryoKikan2_DlgEntry  [タイトル: 医療機関マスタ：訂正]
+ok 113 expect-text iShisetsuName 長い併設
+ok 114 show-text iHeisetsu  [「併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併…（300 文字）」（300 字）]
+ok 115 key F12
+ok 116 wait FormMasterIryoKikan2  [タイトル: 医療機関マスタ]
+ok 117 type iCodeIryo  [→ 「」（0 字）]
+ok 118 type iCodeIryo 20002  [→ 「20002」（5 字）]
+ok 119 select-row grid 0
+ok 120 key F3
+ok 121 wait FormMasterIryoKikan2_DlgEntry  [タイトル: 医療機関マスタ：訂正]
+ok 122 show-value dvIryokikanShinryo.Count  [値: 3]
+ok 123 click btnKamokuDel
+ok 124 msgbox Yes  [メッセージ: [確認] 選択中の標榜科目情報を削除しますか？]
+ok 125 show-value dvIryokikanShinryo.Count  [値: 2]
+ok 126 key F12
+ok 127 msgbox Yes 入力内容をキャンセルします  [メッセージ: [確認] 入力内容をキャンセルします。編集した内容は破棄されますがよろしいですか？]
+ok 128 wait FormMasterIryoKikan2  [タイトル: 医療機関マスタ]
+ok 129 expect-sql 3 SELECT COUNT(*) FROM t_iryokikan_shinryoka WHERE ID_Iryokikan = 2
+ok 130 key F3
+ok 131 wait FormMasterIryoKikan2_DlgEntry  [タイトル: 医療機関マスタ：訂正]
+ok 132 expect-value dvIryokikanShinryo.Count 3
+ok 133 key F12
+ok 134 wait FormMasterIryoKikan2  [タイトル: 医療機関マスタ]
+ok 135 key F12
+ok 136 wait FormMain2  [タイトル: 会員管理システム]
+ok 137 click navMaster
+ok 138 click btnMasterIkaiKaihi
+ok 139 wait FormMasterKaihi2  [タイトル: 医会会費マスタ]
+ok 140 key F2
+ok 141 wait FormMasterKaihi2_DlgEntry  [タイトル: 医会会費マスタ：追加]
+ok 142 type iBankCD 138  [→ 「138」（3 字）]
+ok 143 type iShitenCD 611  [→ 「611」（3 字）]
+ok 144 vkey F9  [フォーカス: grid]
+ok 145 wait FormSelectorBankCode2  [タイトル: 銀行コード選択]
+ok 146 expect-title 銀行コード選択
+ok 147 show-focus  [フォーカス: grid]
+ok 148 show-value dvBC.Count  [値: 29784]
+ok 149 show-value grid.Row  [値: 5020]
+ok 150 capture G14-sel-open
+ok 151 tab-order Tab 4  [grid → iBank → iShiten → grid → iBank]
+ok 152 type iBank ﾖｺﾊﾏ  [→ 「ﾖｺﾊﾏ」（4 字）]
+ok 153 show-value dvBC.Count  [値: 345]
+ok 154 type iBank よこはま  [→ 「よこはま」（4 字）]
+ok 155 show-value dvBC.Count  [値: 345]
+ok 156 type iBank 横浜  [→ 「横浜」（2 字）]
+ok 157 show-value dvBC.Count  [値: 345]
+ok 158 type iBank ０１３８  [→ 「０１３８」（4 字）]
+ok 159 show-text iBank  [「０１３８」（4 字）]
+ok 160 show-value dvBC.Count  [値: 203]
+ok 161 type iShiten ﾌｼﾞｻﾜ  [→ 「ﾌｼﾞｻﾜ」（5 字）]
+ok 162 show-value dvBC.Count  [値: 2]
+ok 163 type iShiten 611  [→ 「611」（3 字）]
+ok 164 show-value dvBC.Count  [値: 1]
+ok 165 type iShiten  [→ 「」（0 字）]
+ok 166 type iBank '  [→ 「＇」（1 字）]
+ok 167 show-value dvBC.Count  [値: 0]
+ok 168 type iBank [  [→ 「［」（1 字）]
+ok 169 show-value dvBC.Count  [値: 0]
+ok 170 type iBank %  [→ 「％」（1 字）]
+ok 171 show-value dvBC.Count  [値: 29784]
+ok 172 type iBank 99999999999999999999  [→ 「99999999999999999999」（20 字）]
+ok 173 show-text iBank  [「99999999999999999999」（20 字）]
+ok 174 show-value dvBC.Count  [値: 0]
+ok 175 type iShiten 99999999999999999999  [→ 「99999999999999999999」（20 字）]
+ok 176 show-text iShiten  [「99999999999999999999」（20 字）]
+ok 177 show-value dvBC.Count  [値: 0]
+ok 178 vkey F11  [フォーカス: iShiten]
+ok 179 wait FormSelectorBankCode2  [タイトル: 銀行コード選択]
+ok 180 focus grid  [フォーカス: grid]
+ok 181 vkey Enter  [フォーカス: iBank]
+ok 182 wait FormSelectorBankCode2  [タイトル: 銀行コード選択]
+ok 183 key F2
+ok 184 show-value dvBC.Count  [値: 29784]
+ok 185 show-focus  [フォーカス: iBank]
+ok 186 type iBank 2304  [→ 「2304」（4 字）]
+ok 187 type iShiten 1  [→ 「1」（1 字）]
+ok 188 show-value dvBC.Count  [値: 1]
+ok 189 focus grid  [フォーカス: grid]
+ok 190 vkey Enter  [フォーカス: iShitenCD]
+ok 191 wait FormMasterKaihi2_DlgEntry  [タイトル: 医会会費マスタ：追加]
+ok 192 expect-text iBankCD 2304
+ok 193 expect-text iShitenCD 1
+ok 194 show-text iShitenCD  [「1」（1 字）]
+ok 195 show-text iBankName  [「神奈川県医師信用組合」（10 字）]
+ok 196 show-text iShitenName  [「本店」（2 字）]
+ok 197 show-focus  [フォーカス: iShitenCD]
+ok 198 vkey F9  [フォーカス: grid]
+ok 199 wait FormSelectorBankCode2  [タイトル: 銀行コード選択]
+ok 200 capture G14-sel-cancel
+ok 201 type iBank 9  [→ 「9」（1 字）]
+ok 202 key F12
+ok 203 wait FormMasterKaihi2_DlgEntry  [タイトル: 医会会費マスタ：追加]
+ok 204 expect-text iBankCD 2304
+ok 205 type iBankCD 9997  [→ 「9997」（4 字）]
+ok 206 type iShitenCD 1  [→ 「1」（1 字）]
+ok 207 vkey F9  [フォーカス: grid]
+ok 208 wait FormSelectorBankCode2  [タイトル: 銀行コード選択]
+ok 209 show-value grid.Row  [値: 0]
+ok 210 key F11
+ok 211 wait FormMasterKaihi2_DlgEntry  [タイトル: 医会会費マスタ：追加]
+ok 212 show-text iBankCD  [「1」（1 字）]
+ok 213 show-text iShitenCD  [「1」（1 字）]
+ok 214 key F12
+ok 215 msgbox Yes  [メッセージ: [確認] 入力内容をキャンセルします。編集した内容は破棄されますがよろしいですか？]
+ok 216 wait FormMasterKaihi2  [タイトル: 医会会費マスタ]
+ok 217 key F12
+ok 218 wait FormMain2  [タイトル: 会員管理システム]
+ok 219 click navMaster
+ok 220 click btnMasterBankCode
+ok 221 wait FormMasterBankCode2  [タイトル: 銀行コードマスタ]
+ok 222 expect-title 銀行コードマスタ
+ok 223 show-value dvBankCode.Count  [値: 29784]
+ok 224 show-focus  [フォーカス: grid]
+ok 225 type iBank 0138  [→ 「0138」（4 字）]
+ok 226 type iShiten 611  [→ 「611」（3 字）]
+ok 227 expect-value dvBankCode.Count 1
+ok 228 select-row grid 0
+ok 229 key F4
+ok 230 msgbox OK 使用されている  [メッセージ: [警告] 既に他のデータで使用されているため、削除する事ができません。]
+ok 231 expect-sql 1 SELECT COUNT(*) FROM t_bank_code WHERE BCD_Code = 138 AND BCD_CodeShiten = 611
+ok 232 type iBank 2304  [→ 「2304」（4 字）]
+ok 233 type iShiten 1  [→ 「1」（1 字）]
+ok 234 expect-value dvBankCode.Count 1
+ok 235 select-row grid 0
+ok 236 key F4
+ok 237 msgbox OK 使用されている  [メッセージ: [警告] 既に他のデータで使用されているため、削除する事ができません。]
+ok 238 type iBank 9  [→ 「9」（1 字）]
+ok 239 type iShiten 1  [→ 「1」（1 字）]
+ok 240 expect-value dvBankCode.Count 1
+ok 241 select-row grid 0
+ok 242 key F4
+ok 243 msgbox No  [メッセージ: [確認] 銀行コード：9　支店コード:1を削除しますか？]
+ok 244 key F4
+ok 245 msgbox Yes  [メッセージ: [確認] 銀行コード：9　支店コード:1を削除しますか？]
+ok 246 msgbox No  [メッセージ: [確認] 削除すると元には戻せません。本当によろしいですか？]
+ok 247 expect-sql 1 SELECT COUNT(*) FROM t_bank_code WHERE BCD_Code = 9 AND BCD_CodeShiten = 1
+ok 248 key F4
+ok 249 msgbox Yes  [メッセージ: [確認] 銀行コード：9　支店コード:1を削除しますか？]
+ok 250 msgbox Yes  [メッセージ: [確認] 削除すると元には戻せません。本当によろしいですか？]
+ok 251 wait FormMasterBankCode2  [タイトル: 銀行コードマスタ]
+ok 252 expect-sql 0 SELECT COUNT(*) FROM t_bank_code WHERE BCD_Code = 9 AND BCD_CodeShiten = 1
+ok 253 key F2
+ok 254 wait FormMasterBankCode2_DlgEntry  [タイトル: 銀行コードマスタ：追加]
+ok 255 key F12
+ok 256 wait FormMasterBankCode2  [タイトル: 銀行コードマスタ]
+ok 257 key F2
+ok 258 wait FormMasterBankCode2_DlgEntry  [タイトル: 銀行コードマスタ：追加]
+ok 259 type iBankCode 9  [→ 「9」（1 字）]
+ok 260 close
+ok 261 msgbox No 入力内容をキャンセルします  [メッセージ: [確認] 入力内容をキャンセルします。編集した内容は破棄されますがよろしいですか？]
+ok 262 wait FormMasterBankCode2_DlgEntry  [タイトル: 銀行コードマスタ：追加]
+ok 263 expect-text iBankCode 9
+ok 264 key F12
+ok 265 msgbox Yes  [メッセージ: [確認] 入力内容をキャンセルします。編集した内容は破棄されますがよろしいですか？]
+ok 266 wait FormMasterBankCode2  [タイトル: 銀行コードマスタ]
+ok 267 type iBank 0138  [→ 「0138」（4 字）]
+ok 268 type iShiten 611  [→ 「611」（3 字）]
+ok 269 select-row grid 0
+ok 270 key F3
+ok 271 wait FormMasterBankCode2_DlgEntry  [タイトル: 銀行コードマスタ：訂正]
+ok 272 expect-title 銀行コードマスタ：訂正
+ok 273 show-text iBankCode  [「138」（3 字）]
+ok 274 show-text iShitenCode  [「611」（3 字）]
+ok 275 show-text iNameBank  [「横浜」（2 字）]
+ok 276 show-text iNameKanaBank  [「ﾖｺﾊﾏ」（4 字）]
+ok 277 show-text iNameShiten  [「藤沢」（2 字）]
+ok 278 show-text iNameKanaShiten  [「ﾌｼﾞｻﾜ」（5 字）]
+ok 279 show-text iFullNameBank  [「横浜銀行」（4 字）]
+ok 280 show-focus  [フォーカス: iBankCode]
+ok 281 type iShitenCode 612  [→ 「612」（3 字）]
+ok 282 key F11
+ok 283 expect-tooltip 既に使用されています  [表示: [重複しています。] 入力されたコードは既に使用されています。他のコードを指定してください。]
+ok 284 wait FormMasterBankCode2_DlgEntry  [タイトル: 銀行コードマスタ：訂正]
+ok 285 type iShitenCode 999  [→ 「999」（3 字）]
+ok 286 capture G14-bank-edit
+ok 287 key F11
+ok 288 wait FormMasterBankCode2  [タイトル: 銀行コードマスタ]
+ok 289 expect-sql 0 SELECT COUNT(*) FROM t_bank_code WHERE BCD_Code = 138 AND BCD_CodeShiten = 611
+ok 290 expect-sql 1 SELECT COUNT(*) FROM t_bank_code WHERE BCD_Code = 138 AND BCD_CodeShiten = 999
+ok 291 expect-sql 17 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_BankCode1 = 138 AND Kaiin_BankShitenCode1 = 611
+ok 292 key F12
+ok 293 wait FormMain2  [タイトル: 会員管理システム]
+ok 294 click navKaiin
+ok 295 click btnRepKaihiUchiwakeMonth
+ok 296 wait FormOutKaihiUchiwakeMonth2  [タイトル: 会費月別内訳]
+ok 297 set iTaishoYM 2026/11/01
+ok 298 set iKaiinFrom index:-1
+ok 299 set iKaiinTo index:-1
+ok 300 set iZaisekiFrom index:1
+ok 301 set iZaisekiTo index:2
+ok 302 set iUchiwakeFrom index:0
+ok 303 key F9
+ok 304 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 305 show-value repInfo.MaxPage  [値: 14]
+ok 306 click btnSave
+ok 307 filedialog out\g14-r006-after.pdf  [ダイアログ: 名前を付けて保存]
+ok 308 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 309 close
+ok 310 wait FormOutKaihiUchiwakeMonth2  [タイトル: 会費月別内訳]
+ok 311 key F12
+ok 312 wait FormMain2  [タイトル: 会員管理システム]
+NG 0 (err.log) : 実行中に、エラー ログへの書き込みがありました。
+▼ [Error Log System] is starting... time = 2026/12/29 13:24:10
+▼---------- [2026/12/29 13:24:26][ : 0] UpdateRowValue
+■■■ Exception
+   Source     = System.Data
+   Type       = System.ArgumentException
+   Message    = 入力文字列の形式が正しくありません。列 SRK_Code に <994> を格納できませんでした。 必要な型は Int32 です。
+   StackTrace = 
+   場所 System.Data.DataColumn.set_Item(Int32 record, Object value)
+   場所 System.Data.DataRow.set_Item(DataColumn column, Object value)
+   場所 System.Data.DataRow.set_Item(String columnName, Object value)
+   場所 ComponentSUI.SDataRow.set_Item(String field, Object value)
+   場所 ComponentSUI.SControlDBItem.UpdateRowValue(ISRow row, Int32 index, Object value)
+■■■ Exception
+
+▼---------- [2026/12/29 13:24:31][ : 0] UpdateRowValue
+■■■ Exception
+   Source     = System.Data
+   Type       = System.ArgumentException
+   Message    = 入力文字列の形式が正しくありません。列 IRK_Code に <20090> を格納できませんでした。 必要な型は Int32 です。
+   StackTrace = 
+   場所 System.Data.DataColumn.set_Item(Int32 record, Object value)
+   場所 System.Data.DataRow.set_Item(DataColumn column, Object value)
+   場所 System.Data.DataRow.set_Item(String columnName, Object value)
+   場所 ComponentSUI.SDataRow.set_Item(String field, Object value)
+   場所 ComponentSUI.SControlDBItem.UpdateRowValue(ISRow row, Int32 index, Object value)
+■■■ Exception
+
+▼---------- [2026/12/29 13:24:38][ : 0] UpdateRowValue
+■■■ Exception
+   Source     = System.Data
+   Type       = System.ArgumentException
+   Message    = 入力文字列の形式が正しくありません。列 BCD_CodeShiten に <3> を格納できませんでした。 必要な型は Int32 です。
+   StackTrace = 
+   場所 System.Data.DataColumn.set_Item(Int32 record, Object value)
+   場所 System.Data.DataRow.set_Item(DataColumn column, Object value)
+   場所 System.Data.DataRow.set_Item(String columnName, Object value)
+   場所 ComponentSUI.SDataRow.set_Item(String field, Object value)
+   場所 ComponentSUI.SControlDBItem.UpdateRowValue(ISRow row, Int32 index, Object value)
+■■■ Exception
+
+
+FAILED 1

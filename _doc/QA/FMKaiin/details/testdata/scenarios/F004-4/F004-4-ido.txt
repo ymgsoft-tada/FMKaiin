@@ -1,0 +1,91 @@
+# F004-4-ido 引き継いだ異動情報を直しても、前の会員データの分は変わらない
+#db qa-demo
+#timeout 600
+sql UPDATE t_kaiin SET Kaiin_TypeZaiseki = 3, Kaiin_TypeTaikaiJiyu = 1, Kaiin_DateTaikai = #2026/11/30# WHERE CD_Kaiin = 10001
+login 1 mihon
+wait-long FormMain2 60
+click btnKaiin
+wait-long FormKaiin2 60
+set chkUnUsed checked:true
+select-row grid 0
+key F8
+wait FormKaiin2_DlgEntry
+expect-title 会員データ：追加(再入会)
+type iNyukaiDate 2026/12/01
+key F7
+show-value dvKaiinIdo.Count
+select-row grid_Ido 0
+click btnIdoDel
+msgbox Yes
+select-row grid_Ido 0
+click btnIdoEdit
+wait FormKaiin2_DlgEntry_Idoinfo
+type iIdoShozaiMemo 再入会で直した
+key F11
+wait FormKaiin2_DlgEntry
+click btnIdoAdd
+wait FormKaiin2_DlgEntry_Idoinfo
+key F11
+wait FormKaiin2_DlgEntry
+capture F004-4-ido
+key F11
+wait FormKaiin2
+expect-sql 2 SELECT COUNT(*) FROM t_kaiin_ido WHERE ID_Kaiin = 1
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin_ido WHERE ID_Kaiin = 1 AND IdoJiyuDetail_ShozaiMemo = '見本町内で移転'
+expect-sql 2 SELECT COUNT(*) FROM t_kaiin_ido WHERE ID_Kaiin = 20
+# 登録した新しい方を、開き直して訂正
+key F3
+wait FormKaiin2_DlgEntry
+show-text iCode
+key F7
+show-table dvKaiinIdo
+click btnIdoDel
+msgbox Yes
+key F11
+wait FormKaiin2
+expect-sql 2 SELECT COUNT(*) FROM t_kaiin_ido WHERE ID_Kaiin = 1
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin_ido WHERE ID_Kaiin = 20
+# 前の会員データを削除しても、新しい方は残る
+select-row grid 0
+key F4
+msgbox OK
+wait FormKaiin2
+show-sql SELECT COUNT(*) FROM t_kaiin_ido WHERE ID_Kaiin = 1
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin_ido WHERE ID_Kaiin = 20
+# 会員 10002 に空の異動、10003 に古い日付の異動
+set iSearch 見本　花子
+select-row grid 0
+key F3
+wait FormKaiin2_DlgEntry
+key F7
+click btnIdoAdd
+wait FormKaiin2_DlgEntry_Idoinfo
+key F11
+wait FormKaiin2_DlgEntry
+click btnIdoAdd
+wait FormKaiin2_DlgEntry_Idoinfo
+type iIdoDate 2010/1/1
+set iIdoKbn index:4
+set iIdoAddress index:1
+key F11
+wait FormKaiin2_DlgEntry
+click btnIdoAdd
+wait FormKaiin2_DlgEntry_Idoinfo
+set iIdoKbn index:5
+type iIdoEtcMemo 日付なし
+key F11
+wait FormKaiin2_DlgEntry
+capture F005-order
+key F11
+wait FormKaiin2
+key F12
+wait FormMain2
+click btnRepKaiinJoho
+wait FormOutKaiinJoho2
+key F9
+wait FormReportPreview2
+sleep 1500
+capture G1-joho
+dump-table repInfo.View joho.tsv
+close
+wait FormOutKaiinJoho2

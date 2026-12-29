@@ -1,0 +1,70 @@
+# F047-del 医会会費マスタの一覧: 使われている会費は消せない、使われていない会費は消せる、検索欄
+#   足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
+#   1022(40200) は会員の会費設定を DB で消して、引落データだけに残した。553(19200) は調整と引落、17(19999) は会費設定だけ、3(12020) はどこにも使われていない
+#db qa-demo
+#timeout 500
+sql DELETE FROM t_kaiin_kaihi WHERE ID_Kaihi = 1022
+login 1 mihon
+wait FormMain2
+click navMaster
+click btnMasterIkaiKaihi
+wait FormMasterKaihi2
+expect-title 医会会費マスタ
+expect-value dvKaihi.Count 1146
+show-focus
+type iCodeKaihi 40200
+expect-value dvKaihi.Count 1
+select-row grid 0
+key F4
+msgbox OK
+expect-sql 1 SELECT COUNT(*) FROM t_kaihi WHERE ID_Kaihi = 1022
+type iCodeKaihi 19200
+select-row grid 0
+key F4
+msgbox OK
+type iCodeKaihi 19999
+select-row grid 0
+key F4
+msgbox OK
+type iCodeKaihi 12020
+expect-value dvKaihi.Count 1
+select-row grid 0
+key F4
+msgbox No
+expect-sql 1 SELECT COUNT(*) FROM t_kaihi WHERE ID_Kaihi = 3
+key F4
+msgbox Yes
+wait FormMasterKaihi2
+expect-sql 0 SELECT COUNT(*) FROM t_kaihi WHERE ID_Kaihi = 3
+expect-value dvKaihi.Count 0
+click btnClear
+expect-value dvKaihi.Count 1145
+# 検索欄
+type iNameKaihi '
+show-value dvKaihi.Count
+type iNameKaihi %
+show-value dvKaihi.Count
+type iNameKaihi [
+show-value dvKaihi.Count
+type iNameKaihi *
+show-value dvKaihi.Count
+type iNameKaihi 日医
+show-value dvKaihi.Count
+type iNameKaihi ﾆﾁｲ
+show-value dvKaihi.Count
+type iNameKaihi
+type iCodeKaihi ａ１
+show-text iCodeKaihi
+show-value dvKaihi.Count
+type iCodeKaihi 1
+show-value dvKaihi.Count
+type iCodeKaihi
+set iKbnKaihi index:1
+show-value dvKaihi.Count
+set iKbnUsed index:2
+show-value dvKaihi.Count
+click btnClear
+expect-value dvKaihi.Count 1145
+tab-order Tab 8
+key F12
+wait FormMain2

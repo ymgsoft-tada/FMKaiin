@@ -1,0 +1,40 @@
+ok 4 login 1 mihon
+ok 5 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 6 click navHikiotoshi
+ok 7 open-time click:btnHikiotoshi FormHikiotoshi2  [2774ms]
+ok 8 show-value iTotalCount.Value  [値: 0]
+ok 9 set iDateYM 2026/11/01
+ok 10 wait-long FormHikiotoshi2 60  [タイトル: 引落データ作成]
+ok 11 select-row grid 0
+ok 12 open-time fkey:F8 FormHikiotoshi2_DlgEntry  [1013ms]
+ok 13 capture F021-load
+ok 14 key F2
+ok 15 show-value dvHiki.Count  [値: 7]
+ok 16 type iKaihi 12000  [→ 「12000」（5 字）]
+ok 17 press Tab
+ok 18 type iCost 100  [→ 「100」（3 字）]
+ok 19 press Tab
+ok 20 key F11
+ok 21 wait-long FormHikiotoshi2 60  [タイトル: 引落データ作成]
+ok 22 show-value iTotalCost.Value  [値: 35405148]
+ok 23 select-row grid 300
+ok 24 show-value grid.FirstRow  [値: 300]
+ok 25 key F6
+ok 26 msgbox Yes  [メッセージ: [確認] 11346：白旗　例１３４６の引落データを再作成します。 / 作成済みのデータは全てクリアされますが、よろしいですか？]
+ok 27 msgbox OK  [メッセージ: [成功] 11346：白旗　例１３４６の引落データを再作成しました。]
+ok 28 wait-long FormHikiotoshi2 60  [タイトル: 引落データ作成]
+ok 29 show-value grid.Row  [値: 300]
+ok 30 show-value grid.FirstRow  [値: 300]
+ok 31 capture F020-load-remake
+ok 32 res  [USER 157, GDI 121, ハンドル 676, Private 309528 KB, 最大 Working 467608 KB, 管理 155668 KB]
+ok 33 repeat 20 select-row grid 5 | key F8 | wait-long FormHikiotoshi2_DlgEntry 30 | key F12 | wait-long FormHikiotoshi2 30  [20 回 44259ms]
+ok 34 res  [USER 157, GDI 121, ハンドル 675, Private 305088 KB, 最大 Working 467608 KB, 管理 155583 KB]
+ok 35 repeat 20 select-row grid 5 | key F8 | wait-long FormHikiotoshi2_DlgEntry 30 | key F12 | wait-long FormHikiotoshi2 30  [20 回 43161ms]
+ok 36 res  [USER 153, GDI 121, ハンドル 670, Private 304772 KB, 最大 Working 467608 KB, 管理 155583 KB]
+ok 37 key F12
+ok 38 wait FormMain2  [タイトル: 会員管理システム]
+ok 39 repeat 10 click btnHikiotoshi | wait-long FormHikiotoshi2 30 | key F12 | wait-long FormMain2 30  [10 回 32588ms]
+ok 40 res  [USER 131, GDI 107, ハンドル 686, Private 297044 KB, 最大 Working 467608 KB, 管理 148337 KB]
+ok 41 repeat 10 click btnHikiotoshi | wait-long FormHikiotoshi2 30 | key F12 | wait-long FormMain2 30  [10 回 34471ms]
+ok 42 res  [USER 131, GDI 107, ハンドル 684, Private 252576 KB, 最大 Working 467608 KB, 管理 148337 KB]
+ALL PASSED

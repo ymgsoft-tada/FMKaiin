@@ -1,0 +1,43 @@
+# redo-RE-K36-misc 負荷用で、余白設定（F052）を開く時間と、年間会費徴収予定通知書（R010）を閉じた後の量。K-36
+#db qa-load
+#timeout 2400
+login 1 mihon
+wait-long FormMain2 300
+click btnRepKaiinList
+wait FormOutKaiinList2
+key F9
+wait-long FormReportPreview2 600
+open-time click:btnSetting FormOutBlankSetting2
+close
+wait FormReportPreview2
+open-time click:btnSetting FormOutBlankSetting2
+close
+wait FormReportPreview2
+close
+wait FormOutKaiinList2
+key F12
+wait FormMain2
+res
+click btnRepKaihiYoteiYear
+wait FormOutKaihiYoteiYear2
+set iTaishoYM 2026/01/01
+res
+open-time fkey:F9 FormReportPreview2
+show-value repInfo.MaxPage
+res
+close
+wait FormOutKaihiYoteiYear2
+res
+key F12
+wait FormMain2
+res
+click btnRepKaihiYoteiYear
+wait FormOutKaihiYoteiYear2
+set iTaishoYM 2026/01/01
+key F9
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiYoteiYear2
+key F12
+wait FormMain2
+res

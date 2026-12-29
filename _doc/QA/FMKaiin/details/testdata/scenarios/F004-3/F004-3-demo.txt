@@ -1,0 +1,135 @@
+# F004-3-demo デモ用でのコピー追加と取り消し（実行の後に DB を比べる）
+#db qa-demo
+#timeout 600
+sql UPDATE t_kaiin SET Kaiin_Mail2='m2@example.jp', Kaiin_Memo='備考', Kaiin_Shiteii=1026, Kaiin_ShiteiiEtc='他', Kaiin_ShusshinIn='院', Kaiin_DateShuryo=#1995/03/01#, Kaiin_DateShutokuGakui=#1996/03/01#, Kaiin_DateShonin=#1998/03/20#, Kaiin_DateShinsei=#1998/03/01#, Kaiin_BankCode3=138, Kaiin_BankShitenCode3=611, Kaiin_BankKozaType3=1, Kaiin_BankKozaNo3='1234567', Kaiin_BankKozaName3='ﾐﾎﾝ' WHERE CD_Kaiin = 10014
+login 1 mihon
+wait-long FormMain2 60
+click btnKaiin
+wait-long FormKaiin2 60
+set chkUnUsed checked:true
+select-row grid 0
+key F5
+wait FormKaiin2_DlgEntry
+expect-title 会員データ：コピー追加
+show-text lblModeInfo
+show-text iCode
+show-text iZaiseki
+show-text iNyukaiDate
+show-text iShoninDate
+capture F004-3-demo-0
+key F11
+expect-tooltip 空欄
+type iName 写し1
+type iNameFurigana ｳﾂｼ1
+key F11
+wait FormKaiin2
+show-value grid.Row
+select-row grid 1
+key F5
+wait FormKaiin2_DlgEntry
+expect-title 会員データ：コピー追加
+show-text lblModeInfo
+show-text iCode
+show-text iZaiseki
+show-text iNyukaiDate
+show-text iShoninDate
+capture F004-3-demo-1
+key F11
+expect-tooltip 空欄
+type iName 写し2
+type iNameFurigana ｳﾂｼ2
+key F11
+wait FormKaiin2
+show-value grid.Row
+select-row grid 11
+key F5
+wait FormKaiin2_DlgEntry
+expect-title 会員データ：コピー追加
+show-text lblModeInfo
+show-text iCode
+show-text iZaiseki
+show-text iNyukaiDate
+show-text iShoninDate
+capture F004-3-demo-11
+key F11
+expect-tooltip 空欄
+type iName 写し3
+type iNameFurigana ｳﾂｼ3
+key F11
+wait FormKaiin2
+show-value grid.Row
+select-row grid 12
+key F5
+wait FormKaiin2_DlgEntry
+expect-title 会員データ：コピー追加
+show-text lblModeInfo
+show-text iCode
+show-text iZaiseki
+show-text iNyukaiDate
+show-text iShoninDate
+capture F004-3-demo-12
+key F11
+expect-tooltip 空欄
+type iName 写し4
+type iNameFurigana ｳﾂｼ4
+key F11
+wait FormKaiin2
+show-value grid.Row
+select-row grid 13
+key F5
+wait FormKaiin2_DlgEntry
+expect-title 会員データ：コピー追加
+show-text lblModeInfo
+show-text iCode
+show-text iZaiseki
+show-text iNyukaiDate
+show-text iShoninDate
+capture F004-3-demo-13
+key F11
+expect-tooltip 空欄
+type iName 写し5
+type iNameFurigana ｳﾂｼ5
+key F11
+wait FormKaiin2
+show-value grid.Row
+select-row grid 16
+key F5
+wait FormKaiin2_DlgEntry
+expect-title 会員データ：コピー追加
+show-text lblModeInfo
+show-text iCode
+show-text iZaiseki
+show-text iNyukaiDate
+show-text iShoninDate
+capture F004-3-demo-16
+key F11
+expect-tooltip 空欄
+type iName 写し6
+type iNameFurigana ｳﾂｼ6
+key F11
+wait FormKaiin2
+show-value grid.Row
+# 取り消しは何も残らない
+select-row grid 0
+key F5
+wait FormKaiin2_DlgEntry
+key F12
+wait FormKaiin2
+select-row grid 0
+key F5
+wait FormKaiin2_DlgEntry
+type iName 捨てる
+key F12
+msgbox No
+wait FormKaiin2_DlgEntry
+expect-text iName 捨てる
+key F12
+msgbox Yes
+wait FormKaiin2
+# 続けて別の会員を訂正しても、捨てた行が保存されない
+select-row grid 2
+key F3
+wait FormKaiin2_DlgEntry
+type iMail1 after@example.jp
+key F11
+wait FormKaiin2

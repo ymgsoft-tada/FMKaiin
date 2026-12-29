@@ -1,0 +1,96 @@
+# F020: 欄を離れずにキーを押す・空・無い月・連打・全行を消した会員
+#db qa-demo
+#timeout 400
+login 1 mihon
+wait-long FormMain2 120
+click navHikiotoshi
+click btnHikiotoshi
+wait-long FormHikiotoshi2 60
+set iDateYM 2026/12/01
+wait FormHikiotoshi2
+# 月度を打って、欄を離れずにキーを押す
+type iDateYM 2027/02
+vkey F5
+msgbox No
+show-value iDateYM.Value
+show-value dvGrid.Count
+set iDateYM 2026/12/01
+wait FormHikiotoshi2
+type iDateYM 2026/11
+show-value iDateYM.Value
+vkey F8
+wait FormHikiotoshi2_DlgEntry
+show-text iDateYM
+show-value iTotalCost.Value
+key F12
+wait FormHikiotoshi2
+type iDateYM 2026/10
+vkey F6
+msgbox No
+show-value iDateYM.Value
+show-value iTotalCost.Value
+# 作成の後に再び空・0 件
+type iDateYM 2031/05
+vkey F8
+sleep 300
+show-top
+vkey F6
+sleep 300
+show-top
+type iDateYM
+press Tab
+show-value iDateYM.Value
+show-value dvGrid.Count
+vkey F5
+sleep 300
+show-tooltip
+show-top
+vkey F8
+vkey F6
+sleep 300
+show-top
+type iDateYM 2026/13
+press Tab
+show-value iDateYM.Value
+type iDateYM abc
+press Tab
+show-value iDateYM.Value
+type iDateYM R9.1
+press Tab
+show-value iDateYM.Value
+show-value iDateYM.Text
+capture F020-ops1
+# 連打
+set iDateYM 2027/01/01
+wait FormHikiotoshi2
+vkey F5 6 50
+sleep 500
+show-top
+msgbox Yes
+msgbox OK
+sleep 500
+show-top
+wait FormHikiotoshi2
+show-value iTotalCost.Value
+expect-sql 83 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/01#
+set iDateYM 2026/12/01
+wait FormHikiotoshi2
+# 全行を消した会員は、一覧から消えて、個別再作成できない
+select-row grid 0
+key F8
+wait FormHikiotoshi2_DlgEntry
+expect-text iKaiin 10001*
+repeat 7 key F4 | msgbox Yes | sleep 200
+show-value dvHiki.Count
+show-value iTotalCost.Value
+key F4
+sleep 300
+show-top
+capture F021-empty
+key F11
+wait FormHikiotoshi2
+show-table dvGrid
+capture F020-lost
+dblclick grid
+sleep 500
+show-top

@@ -1,0 +1,32 @@
+ok 5 sql UPDATE t_kaiin SET Kaiin_DateTaikai = #2026/10/31# WHERE CD_Kaiin = 10001 AND Kaiin_TypeZaiseki = 3  [行数: 1]
+ok 6 login 1 mihon
+ok 7 wait-long FormMain2 300  [タイトル: 会員管理システム]
+ok 8 open-time click:btnKaiin FormKaiin2  [616ms]
+ok 9 set chkUnUsed checked:true
+ok 10 type iSearch 10001  [→ 「10001」（5 字）]
+ok 11 show-value dvKaiin.Count  [値: 1]
+ok 12 select-row grid 0
+ok 13 res  [USER 151, GDI 121, ハンドル 700, Private 205580 KB, 最大 Working 239232 KB, 管理 116872 KB]
+ok 14 open-time fkey:F8 FormKaiin2_DlgEntry  [932ms]
+ok 15 expect-title 会員データ：追加(再入会)
+ok 16 key F12
+ok 17 wait-long FormKaiin2 120  [タイトル: 会員データ]
+ok 18 res  [USER 149, GDI 122, ハンドル 701, Private 211220 KB, 最大 Working 258804 KB, 管理 117230 KB]
+ok 19 repeat 15 key F8 | wait-long FormKaiin2_DlgEntry 120 | key F12 | wait-long FormKaiin2 120  [15 回 33285ms]
+ok 20 res  [USER 146, GDI 123, ハンドル 677, Private 209608 KB, 最大 Working 268880 KB, 管理 117349 KB]
+ok 21 repeat 15 key F8 | wait-long FormKaiin2_DlgEntry 120 | key F12 | wait-long FormKaiin2 120  [15 回 32177ms]
+ok 22 res  [USER 147, GDI 125, ハンドル 675, Private 209912 KB, 最大 Working 268880 KB, 管理 117351 KB]
+ok 23 key F8
+ok 24 wait-long FormKaiin2_DlgEntry 120  [タイトル: 会員データ：追加(再入会)]
+ok 25 show-text iCode  [「11801」（5 字）]
+ok 26 type iNyukaiDate 2026/12/01  [→ 「2026/12/01」（10 字）]
+ok 27 tick  [96074ms]
+ok 28 key F11
+ok 29 wait-long FormKaiin2 300  [タイトル: 会員データ]
+ok 30 tick  [1072ms]
+ok 31 show-sql SELECT COUNT(*) FROM t_kaiin  [値: 1801]
+ok 32 res  [USER 147, GDI 125, ハンドル 675, Private 214284 KB, 最大 Working 268880 KB, 管理 117105 KB]
+ok 33 key F12
+ok 34 wait FormMain2  [タイトル: 会員管理システム]
+ok 35 res  [USER 112, GDI 105, ハンドル 675, Private 202884 KB, 最大 Working 268880 KB, 管理 115935 KB]
+ALL PASSED

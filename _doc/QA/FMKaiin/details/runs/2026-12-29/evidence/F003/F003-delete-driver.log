@@ -1,0 +1,54 @@
+ok 5 sql DELETE FROM t_hikiotoshi WHERE ID_Kaiin = 3  [行数: 126]
+ok 6 sql DELETE FROM t_kaiin_chosei WHERE ID_Kaiin = 3  [行数: 0]
+ok 7 show-sql SELECT CD_Kaiin FROM t_kaiin WHERE ID_Kaiin = 8  [値: 10008]
+ok 8 show-sql SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = 8  [値: 3]
+ok 9 show-sql SELECT COUNT(*) FROM t_kaiin_shinryoka WHERE ID_Kaiin = 8  [値: 1]
+ok 10 show-sql SELECT COUNT(*) FROM t_kaiin_gakkai WHERE ID_Kaiin = 8  [値: 0]
+ok 11 show-sql SELECT COUNT(*) FROM t_kaiin_ido WHERE ID_Kaiin = 8  [値: 0]
+ok 12 login 1 mihon
+ok 13 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 14 click navKaiin
+ok 15 click btnKaiin
+ok 16 wait-long FormKaiin2 60  [タイトル: 会員データ]
+ok 18 type iSearch 10001  [→ 「10001」（5 字）]
+ok 19 expect-value dvKaiin.Count 1
+ok 20 key F4
+ok 21 msgbox OK 使用  [メッセージ: [警告] 既に他のデータで使用されているため、削除する事ができません。]
+ok 22 wait FormKaiin2  [タイトル: 会員データ]
+ok 23 expect-value dvKaiin.Count 1
+ok 25 type iSearch 10003  [→ 「10003」（5 字）]
+ok 26 expect-value dvKaiin.Count 1
+ok 27 key F4
+ok 28 msgbox OK 使用  [メッセージ: [警告] 既に他のデータで使用されているため、削除する事ができません。]
+ok 29 wait FormKaiin2  [タイトル: 会員データ]
+ok 30 show-value dvKaiin.Count  [値: 1]
+ok 32 set chkUnUsed checked:true
+ok 33 type iSearch 10008  [→ 「10008」（5 字）]
+ok 34 expect-value dvKaiin.Count 1
+ok 35 key F4
+ok 36 msgbox No 削除  [メッセージ: [確認] 選択中の行を削除しますか？]
+ok 37 wait FormKaiin2  [タイトル: 会員データ]
+ok 38 expect-value dvKaiin.Count 1
+ok 39 focus grid  [フォーカス: grid]
+ok 40 vkey F4 2 50  [フォーカス: SMsgBoxButton]
+ok 41 msgbox Yes 削除  [メッセージ: [確認] 選択中の行を削除しますか？]
+ok 42 wait FormKaiin2  [タイトル: 会員データ]
+ok 43 sleep 1000
+ok 44 msgbox-none
+ok 45 expect-value dvKaiin.Count 0
+ok 46 type iSearch  [→ 「」（0 字）]
+ok 47 show-value dvKaiin.Count  [値: 18]
+ok 48 show-value dvKaiin.CurrentRow.Row.ItemArray  [値: System.Object[]]
+ok 49 expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 8
+ok 50 expect-sql 0 SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = 8
+ok 51 expect-sql 0 SELECT COUNT(*) FROM t_kaiin_shinryoka WHERE ID_Kaiin = 8
+ok 52 expect-sql 0 SELECT COUNT(*) FROM t_kaiin_gakkai WHERE ID_Kaiin = 8
+ok 53 expect-sql 0 SELECT COUNT(*) FROM t_kaiin_ido WHERE ID_Kaiin = 8
+ok 54 expect-sql 18 SELECT COUNT(*) FROM t_kaiin
+ok 55 key F12
+ok 56 wait FormMain2  [タイトル: 会員管理システム]
+ok 57 click btnKaiin
+ok 58 wait-long FormKaiin2 60  [タイトル: 会員データ]
+ok 59 set chkUnUsed checked:true
+ok 60 expect-value dvKaiin.Count 18
+ALL PASSED

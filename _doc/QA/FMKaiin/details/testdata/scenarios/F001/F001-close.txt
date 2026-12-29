@@ -1,0 +1,12 @@
+# F001-close ログイン画面を右上の × で閉じると、アプリが終わる（Program.Main は、ログインに成功したときだけメイン画面を開く）
+# アプリが終わるので、ドライバーは「シナリオが終わる前に FMKaiin.exe が終了しました」で止まる（期待どおり）
+#db qa-demo
+sql UPDATE t_tantosha SET TNT_Auth = TNT_Auth WHERE CD_Tanto = 1
+wait FormLogin2
+call iCode.Focus
+vkey Escape
+show-top
+vkey Alt+F4
+show-top
+close
+sleep 5000

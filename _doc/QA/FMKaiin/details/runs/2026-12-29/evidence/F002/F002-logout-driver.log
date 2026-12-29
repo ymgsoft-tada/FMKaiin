@@ -1,0 +1,14 @@
+ok 5 login 1 ＊＊＊
+ok 6 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 7 click btnLogout
+ok 8 msgbox No アプリケーションを終了します。よろしいですか？  [メッセージ: [確認] アプリケーションを終了します。よろしいですか？]
+ok 9 wait FormMain2  [タイトル: 会員管理システム]
+ok 10 focus btnKaiin  [フォーカス: btnKaiin]
+ok 11 vkey Escape  [フォーカス: btnKaiin]
+ok 12 show-top  [FormMain2 会員管理システム]
+ok 13 vkey Alt+F4  [フォーカス: SMsgBoxButton]
+ok 14 show-top  [SMsgBox [確認] アプリケーションを終了します。よろしいですか？]
+ok 15 click btnLogout
+（G15）アプリの終了の後、5 秒待つ
+ok 16 msgbox Yes アプリケーションを終了します。よろしいですか？  [メッセージ: [確認] アプリケーションを終了します。よろしいですか？]
+NG 0 (起動) : シナリオが終わる前に FMKaiin.exe が終了しました（アプリを実行中のときは、終了してからやり直してください）。

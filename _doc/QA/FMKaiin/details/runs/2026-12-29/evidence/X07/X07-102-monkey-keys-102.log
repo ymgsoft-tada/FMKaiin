@@ -1,0 +1,503 @@
+# monkey 種 102、500 手、モード keys
+1	メニュー: btnDataSave
+2	メニュー: btnRepIryoKikanList
+3	OS ダイアログ: 取り消し「保存先を指定してください。」
+4	キー入力: S F2（FormOutIryoKikan2）
+5	入力: iIryoTo ← 「R08.12.08*」 → 「R08.12.08*」
+6	選択: chkTaikaiNozoku クリック
+7	選択: chkTaikaiNozoku クリック
+8	キー入力: Oem4 Ctrl+Left K Enter（FormOutIryoKikan2）
+9	入力: iIryoFrom ← 「R08.12.08`」 → 「R08.12.08`」
+10	キー: F9（FormOutIryoKikan2）
+11	キー入力: S Divide Back（FormReportPreview2）
+12	キー入力: Escape（FormReportPreview2）
+13	×: FormReportPreview2
+14	キー: F12（FormOutIryoKikan2）
+15	メニュー: btnDataSave
+16	OS ダイアログ: 取り消し「保存先を指定してください。」
+17	メニュー: btnRepKaihiUchiwakeMonth
+18	キー: F12（FormOutKaihiUchiwakeMonth2）
+19	メニュー: btnRepKaihiList
+20	キー入力: NumPad0（FormOutKaihiList2）
+21	入力: iKaihiFrom ← 「\x0D\x0A-99999999<>」 → 「-99999999<>」
+22	キー入力: Tab NumPad9（FormOutKaihiList2）
+23	キー入力: Ctrl+Delete Oem4 D4（STablePopup）
+24	キー入力: B Shift+A A B（FormOutKaihiList2）
+25	キー: F9（FormOutKaihiList2）
+26	キー入力: Oemplus Oem6 Oem102 Ctrl+P（FormReportPreview2）
+27	キー入力: Right（FormReportPreview2）
+28	選択: iZoomList 選ぶ 6
+29	キー入力: D4 Ctrl+Shift+D2 NumPad5（FormReportPreview2）
+30	入力: iZoom ← 「~」 → 「50」
+31	キー入力: NumPad0（FormReportPreview2）
+32	選択: iZoomList 選ぶ 2
+33	×: FormReportPreview2
+34	選択: iFlgHidden クリック
+35	キー入力: Divide Z（FormOutKaihiList2）
+36	キー入力: D9 Oem102 End（FormOutKaihiList2）
+37	キー入力: Ctrl+Shift+OemMinus Ctrl+Back（FormOutKaihiList2）
+38	キー入力: Home F6 Shift+A Add（FormOutKaihiList2）
+39	キー入力: Up（FormOutKaihiList2）
+40	選択: iFlgHidden クリック
+41	キー入力: Tab Oem102（FormOutKaihiList2）
+42	キー入力: F11 Ctrl+End（FormOutKaihiList2）
+43	キー入力: Ctrl+Delete Oem5 F9（FormOutKaihiList2）
+44	入力: iZoom ← 「``」 → 「195」
+45	キー入力: Shift+Z（FormReportPreview2）
+46	入力: iPage ← 「見本　太郎」 → 「　」
+47	入力: iZoom ← 「0000/00/00' OR '1'='1」 → 「0000」
+48	キー入力: Shift+D5（FormReportPreview2）
+49	キー入力: Oemplus（FormReportPreview2）
+50	選択: iZoomList 選ぶ 2
+51	キー入力: D0 Add Ctrl+F Enter(送らない)（FormReportPreview2）
+52	選択: iZoomList 選ぶ 0
+53	×: FormReportPreview2
+54	キー入力: F8 Ctrl+Left（FormOutKaihiList2）
+55	キー入力: Oem6 Subtract F2 Multiply（FormOutKaihiList2）
+56	キー入力: F4（FormOutKaihiList2）
+57	キー入力: Oem102 Shift+OemMinus Ctrl+Enter NumPad0（FormOutKaihiList2）
+58	入力: iKaihiFrom ← 「<>ｱｲｳ2026-12-08」 → 「<>ｱｲｳ2026-12-08」
+59	キー入力: Escape（FormOutKaihiList2）
+60	キー: F9（FormOutKaihiList2）
+61	キー入力: Escape（FormReportPreview2）
+62	×: FormReportPreview2
+63	キー入力: Ctrl+D（FormOutKaihiList2）
+64	キー入力: Down Shift+A Ctrl+Back F2（FormOutKaihiList2）
+65	入力: iKaihiFrom ← 「' OR '1'='1」 → 「' OR '1'='1」
+66	キー入力: Tab（FormOutKaihiList2）
+67	キー入力: Multiply Ctrl+Back Ctrl+End（FormOutKaihiList2）
+68	入力: iKaihiFrom ← 「2026/02/30」 → 「2026/02/30」
+69	キー入力: Escape（FormOutKaihiList2）
+70	入力: iKaihiTo ← 「\x1F」 → 「\x1F」
+71	キー入力: F9（FormOutKaihiList2）
+72	キー入力: Escape（FormReportPreview2）
+73	×: FormReportPreview2
+74	キー: F9（FormOutKaihiList2）
+75	キー入力: D8 K（FormReportPreview2）
+76	選択: iZoomList 選ぶ -1
+77	入力: iPage ← 「|」 → 「1」
+78	選択: iZoomList 選ぶ -1
+79	キー入力: E Add（FormReportPreview2）
+80	キー入力: Escape（FormReportPreview2）
+81	キー入力: Ctrl+Z（FormReportPreview2）
+82	キー入力: Z（FormReportPreview2）
+83	キー入力: Decimal Oem3 F3（FormReportPreview2）
+84	キー入力: Ctrl+S Ctrl+Home Shift+D3（FormReportPreview2）
+85	キー入力: Oem102 F4（FormReportPreview2）
+86	キー入力: Ctrl+F4（FormReportPreview2）
+87	入力: iPage ← 「見本　太郎"」 → 「　」
+88	選択: iZoomList 選ぶ 2
+89	×: FormReportPreview2
+90	キー入力: Escape（FormOutKaihiList2）
+91	キー: F12（FormOutKaihiList2）
+92	メニュー: btnRepKaihiUchiwakeYear
+93	キー入力: Delete（FormOutKaihiUchiwakeYear2）
+94	キー入力: Escape（FormOutKaihiUchiwakeYear2）
+95	キー入力: Escape（FormOutKaihiUchiwakeYear2）
+96	キー入力: Delete Shift+D3（FormOutKaihiUchiwakeYear2）
+97	キー: F12（FormOutKaihiUchiwakeYear2）
+98	メニュー: navKaiin
+99	メニュー: navHikiotoshi
+100	メニュー: btnRepChosyuMeisaiYear
+101	キー入力: Shift+D2 Shift+Tab NumPad0 Multiply（FormOutChosyuMeisaiYear2）
+102	キー入力: F3（FormOutChosyuMeisaiYear2）
+103	キー入力: D8 Oem6 D5 Ctrl+F4（FormOutChosyuMeisaiYear2）
+104	キー入力: NumPad5 Ctrl+F4 Ctrl+Left Down（FormOutChosyuMeisaiYear2）
+105	キー入力: F11 Oem3 Enter PageDown（STablePopup）
+106	キー入力: Right Oem1（FormOutChosyuMeisaiYear2）
+107	キー入力: Ctrl+F4 D9（FormOutChosyuMeisaiYear2）
+108	キー入力: Escape（FormOutChosyuMeisaiYear2）
+109	キー入力: F7 F1（FormOutChosyuMeisaiYear2）
+110	キー入力: Oem4 Oem2 Subtract F11（FormOutChosyuMeisaiYear2）
+111	キー入力: Delete D4（FormOutChosyuMeisaiYear2）
+112	キー入力: NumPad0 Q Subtract（FormOutChosyuMeisaiYear2）
+113	キー入力: Shift+Tab Shift+A Shift+D2 End（FormOutChosyuMeisaiYear2）
+114	キー入力: NumPad9 Ctrl+Y Shift+Oem2 F5（FormOutChosyuMeisaiYear2）
+115	キー入力: D7 D2 Space Oem4（FormOutChosyuMeisaiYear2）
+116	キー入力: Ctrl+A F11（FormOutChosyuMeisaiYear2）
+117	キー入力: Left Shift+Oem102 OemMinus（FormOutChosyuMeisaiYear2）
+118	キー入力: Space F4（FormOutChosyuMeisaiYear2）
+119	キー入力: Ctrl+Home（FormOutChosyuMeisaiYear2）
+120	キー入力: F4（FormOutChosyuMeisaiYear2）
+121	キー入力: NumPad9 Oemcomma（FormOutChosyuMeisaiYear2）
+122	×: FormOutChosyuMeisaiYear2
+123	メニュー: btnHikiotoshi
+124	キー入力: D6 F9 Oem3（FormHikiotoshi2）
+125	キー入力: End（FormHikiotoshi2）
+126	キー入力: F8 Oem1 K Oem4（FormHikiotoshi2）
+127	キー入力: Ctrl+Shift+D2 S Shift+Oem2（FormHikiotoshi2_DlgEntry）
+128	キー入力: NumPad5 Oemplus Tab（FormHikiotoshi2_DlgEntry）
+129	キー入力: D6 OemMinus Shift+Oem102 D5（FormHikiotoshi2_DlgEntry）
+130	キー入力: Ctrl+Home（FormHikiotoshi2_DlgEntry）
+131	キー入力: Ctrl+P（FormHikiotoshi2_DlgEntry）
+132	キー入力: Ctrl+Shift+OemMinus Decimal Oem1（FormHikiotoshi2_DlgEntry）
+133	×: FormHikiotoshi2_DlgEntry
+134	メッセージ: Yes [確認] 入力内容をキャンセルします。編集した内容は破棄されますがよろしいですか？
+135	キー入力: Ctrl+Home Tab F4（FormHikiotoshi2）
+136	キー入力: Ctrl+Back Ctrl+Z（FormHikiotoshi2）
+137	キー入力: Oem6 Oem2 Shift+D2（FormHikiotoshi2）
+138	キー入力: Oem4 F4（FormHikiotoshi2）
+139	キー入力: Tab（FormHikiotoshi2）
+140	入力: iDateYM ← 「'a１２３４５」 → 「12345」
+141	キー入力: D9 Shift+Tab（FormHikiotoshi2）
+142	入力: iDateYM ← 「aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa…（300 文字）」 → 「R08/06」
+143	キー入力: B Escape Shift+Z（FormHikiotoshi2）
+144	キー入力: Ctrl+Enter PageDown（FormHikiotoshi2）
+145	入力: iDateYM ← 「[\x0D\x0A」 → 「R08/06」
+146	キー入力: Escape（FormHikiotoshi2）
+147	キー入力: F6（FormHikiotoshi2）
+148	メッセージ: Yes [確認] 10001：見本　太郎の引落データを再作成します。 / 作成済みのデータは全てクリアされますが、よろしいですか？
+149	メッセージ: OK [成功] 10001：見本　太郎の引落データを再作成しました。
+150	キー入力: Shift+D7 Shift+D1 Ctrl+P（FormHikiotoshi2）
+151	キー入力: Add A（FormHikiotoshi2）
+152	キー入力: NumPad9 Ctrl+Y Back Oem1（FormHikiotoshi2）
+153	キー入力: F9（FormHikiotoshi2）
+154	キー入力: Decimal F4（FormHikiotoshi2）
+155	キー: F8（FormHikiotoshi2）
+156	キー入力: Oem6 A Home（FormHikiotoshi2_DlgEntry）
+157	キー入力: Multiply Ctrl+Delete NumPad0 Space（FormHikiotoshi2_DlgEntry）
+158	選択: iShiharai 選ぶ -1
+159	キー入力: Escape（FormHikiotoshi2_DlgEntry）
+160	キー: F2（FormHikiotoshi2_DlgEntry）
+161	キー入力: Escape（FormHikiotoshi2_DlgEntry）
+162	キー入力: Ctrl+Z Shift+Oem2 D7 F6（FormHikiotoshi2_DlgEntry）
+163	キー入力: Ctrl+Left Oem6（FormHikiotoshi2_DlgEntry）
+164	キー入力: Ctrl+D Shift+D3（FormHikiotoshi2_DlgEntry）
+165	入力: iMemo ← 「-11e5０」 → 「-11e5０」
+166	キー入力: F8 Q F4（FormHikiotoshi2_DlgEntry）
+167	メッセージ: × [確認] 選択中の行を削除しますか？
+168	入力: iKaihi ← 「9999/12/31」 → 「9999/12/31」
+169	キー入力: Oem102（FormHikiotoshi2_DlgEntry）
+170	キー: F12（FormHikiotoshi2_DlgEntry）
+171	メッセージ: No [確認] 入力内容をキャンセルします。編集した内容は破棄されますがよろしいですか？
+172	入力: iCost ← 「𠮷野家」 → 「」
+173	入力: iKaihi ← 「ｱｲｳｱｲｳｱｲｳｱｲｳｱｲｳｱｲｳｱｲｳｱｲｳｱｲｳｱｲｳｱｲｳｱｲｳｱｲｳｱｲｳｱｲｳｱｲｳｱｲｳｱｲｳｱｲｳｱｲｳ…（300 文字）」 → 「ｱｲｳｱｲｳｱｲｳｱｲｳｱｲｳｱｲｳｱｲｳｱｲｳｱｲｳｱｲｳｱｲｳｱｲｳｱｲｳｱｲｳｱｲｳｱｲｳｱｲｳｱｲｳｱｲｳｱｲｳ…（300 文字）」
+174	×: FormHikiotoshi2_DlgEntry
+175	メッセージ: No [確認] 入力内容をキャンセルします。編集した内容は破棄されますがよろしいですか？
+176	キー入力: Shift+Z NumPad9 Oem7 D6（FormHikiotoshi2_DlgEntry）
+177	キー入力: F4（FormHikiotoshi2_DlgEntry）
+178	メッセージ: × [確認] 選択中の行を削除しますか？
+179	入力: iCost ← 「  前後の空白  `  前後の空白  `  前後の空白  `  前後の空白  `  前後の空白  `  前後の空白  `…（300 文字）」 → 「」
+180	キー: F2（FormHikiotoshi2_DlgEntry）
+181	×: FormHikiotoshi2_DlgEntry
+182	メッセージ: No [確認] 入力内容をキャンセルします。編集した内容は破棄されますがよろしいですか？
+183	キー入力: D1 NumPad0 NumPad0（FormHikiotoshi2_DlgEntry）
+184	キー入力: Ctrl+F Right Oem6（STablePopup）
+185	キー入力: Oem1（FormHikiotoshi2_DlgEntry）
+186	キー入力: Shift+Z Shift+D5 F2 F5（FormHikiotoshi2_DlgEntry）
+187	キー入力: D2 Ctrl+S Home Ctrl+Shift+OemMinus（FormHikiotoshi2_DlgEntry）
+188	キー入力: Shift+D3 D3（FormHikiotoshi2_DlgEntry）
+189	キー入力: Ctrl+S D6 Ctrl+Y Up（FormHikiotoshi2_DlgEntry）
+190	キー入力: OemMinus（STablePopup）
+191	×: FormHikiotoshi2_DlgEntry
+192	メッセージ: No [確認] 入力内容をキャンセルします。編集した内容は破棄されますがよろしいですか？
+193	選択: iShiharai 選ぶ 3
+194	キー入力: Oemplus Ctrl+Shift+D2（FormHikiotoshi2_DlgEntry）
+195	選択: iShiharai 選ぶ 2
+196	キー入力: Shift+Z F8（FormHikiotoshi2_DlgEntry）
+197	キー入力: Shift+D7 Add D9（FormHikiotoshi2_DlgEntry）
+198	キー入力: Ctrl+Shift+D2（FormHikiotoshi2_DlgEntry）
+199	キー入力: OemPeriod NumPad0 Shift+Oem102（FormHikiotoshi2_DlgEntry）
+200	入力: iKaihi ← 「𠮷野家」 → 「𠮷野家」
+201	キー入力: Multiply Ctrl+A Shift+Z（FormHikiotoshi2_DlgEntry）
+202	キー入力: F1 Home Enter（FormHikiotoshi2_DlgEntry）
+203	キー入力: Shift+D5 F4（FormHikiotoshi2_DlgEntry）
+204	メッセージ: × [確認] 選択中の行を削除しますか？
+205	キー入力: Enter（FormHikiotoshi2_DlgEntry）
+206	キー入力: Shift+D1 Enter Ctrl+Y Ctrl+Z（FormHikiotoshi2_DlgEntry）
+207	キー入力: M F12（FormHikiotoshi2_DlgEntry）
+208	メッセージ: No [確認] 入力内容をキャンセルします。編集した内容は破棄されますがよろしいですか？
+209	キー入力: NumPad5 F9 Down（FormHikiotoshi2_DlgEntry）
+210	キー入力: M Right（FormHikiotoshi2_DlgEntry）
+211	キー入力: Shift+D3 Tab Delete（FormHikiotoshi2_DlgEntry）
+212	キー入力: OemPeriod Shift+D1 Oem102（FormHikiotoshi2_DlgEntry）
+213	キー入力: D1 Ctrl+Back F2（FormHikiotoshi2_DlgEntry）
+214	キー: F4（FormHikiotoshi2_DlgEntry）
+215	メッセージ: Yes [確認] 選択中の行を削除しますか？
+216	キー入力: Ctrl+Back B（FormHikiotoshi2_DlgEntry）
+217	キー入力: Tab F10 Down（FormHikiotoshi2_DlgEntry）
+218	キー入力: PageUp Ctrl+Left（FormHikiotoshi2_DlgEntry）
+219	キー入力: Shift+D2 F10 E（FormHikiotoshi2_DlgEntry）
+220	キー入力: NumPad5 Oem4（FormHikiotoshi2_DlgEntry）
+221	キー入力: Escape（FormHikiotoshi2_DlgEntry）
+222	キー入力: Space D5 A F11（FormHikiotoshi2_DlgEntry）
+223	キー入力: S Up Divide Ctrl+P（FormHikiotoshi2_DlgEntry）
+224	キー入力: Shift+D1 Oem2 Ctrl+Enter（FormHikiotoshi2_DlgEntry）
+225	キー入力: Escape（FormHikiotoshi2_DlgEntry）
+226	キー入力: Oemcomma（FormHikiotoshi2_DlgEntry）
+227	×: FormHikiotoshi2_DlgEntry
+228	メッセージ: Yes [確認] 入力内容をキャンセルします。編集した内容は破棄されますがよろしいですか？
+229	キー入力: Shift+D3 Ctrl+Enter（FormHikiotoshi2）
+230	入力: iDateYM ← 「abc@example.jpR08.12.08*」 → 「m.R08.12.08」
+231	キー入力: Enter Shift+D2 Ctrl+P（FormHikiotoshi2）
+232	キー入力: K（FormHikiotoshi2）
+233	キー入力: Shift+D2 OemPeriod Ctrl+Tab（FormHikiotoshi2）
+234	キー入力: Shift+Z Oem5 Ctrl+Home Oem3（FormHikiotoshi2）
+235	キー入力: D9 Oemcomma（FormHikiotoshi2）
+236	×: FormHikiotoshi2
+237	メニュー: btnRepChosyuMeisaiYear
+238	キー入力: OemMinus NumPad9 Ctrl+Delete（FormOutChosyuMeisaiYear2）
+239	キー入力: F11（FormOutChosyuMeisaiYear2）
+240	キー入力: F8（FormOutChosyuMeisaiYear2）
+241	キー入力: Shift+Z Ctrl+Y（FormOutChosyuMeisaiYear2）
+242	キー入力: F11 Shift+Oem102 Enter（FormOutChosyuMeisaiYear2）
+243	キー入力: End F7 Ctrl+Y（FormOutChosyuMeisaiYear2）
+244	キー入力: Space（FormOutChosyuMeisaiYear2）
+245	キー: F9（FormOutChosyuMeisaiYear2）
+246	メッセージ: OK [警告] 出力するデータがありません。
+247	入力: iIryoFrom ← 「|\x01」 → 「|」
+248	キー入力: OemPeriod Home Ctrl+Left（FormOutChosyuMeisaiYear2）
+249	キー入力: D5（FormOutChosyuMeisaiYear2）
+250	キー入力: Escape（FormOutChosyuMeisaiYear2）
+251	キー入力: Oem1 F5 Oemplus（FormOutChosyuMeisaiYear2）
+252	キー: F9（FormOutChosyuMeisaiYear2）
+253	メッセージ: OK [警告] 出力するデータがありません。
+254	×: FormOutChosyuMeisaiYear2
+255	メニュー: btnRepHikiIkaiShukei
+256	キー入力: D2 Down Ctrl+Shift+D2（FormOutHikiotoshiIkaiShukei2）
+257	×: FormOutHikiotoshiIkaiShukei2
+258	メニュー: btnXlsNofusho
+259	キー入力: F9 Enter Multiply（FormOutExcelNofusho2）
+260	キー入力: Enter D0 Oemcomma（FormOutExcelNofusho2）
+261	キー入力: OemPeriod Tab F10（FormOutExcelNofusho2）
+262	キー入力: Ctrl+P Space Oemcomma（FormOutExcelNofusho2）
+263	キー入力: Escape（SCalendarPopup）
+264	キー入力: NumPad0 F12（FormOutExcelNofusho2）
+265	メニュー: btnRepSeikyuMinyukin
+266	キー入力: End Shift+D7 F6 PageUp（FormOutSeikyuMinyukin2）
+267	キー: F9（FormOutSeikyuMinyukin2）
+268	入力: iPage ← 「R08.12.08」 → 「0812」
+269	キー入力: Escape（FormReportPreview2）
+270	キー入力: Ctrl+A Ctrl+P Ctrl+F4（FormReportPreview2）
+271	キー入力: Ctrl+Enter(送らない) Space(送らない) Add（FormReportPreview2）
+272	キー入力: Shift+D1 Enter(送らない) D6（FormReportPreview2）
+273	キー入力: Enter(送らない)（FormReportPreview2）
+274	×: FormReportPreview2
+275	キー入力: F11（FormOutSeikyuMinyukin2）
+276	キー入力: Up Ctrl+F4 F11（FormOutSeikyuMinyukin2）
+277	キー入力: S（SCalendarPopup）
+278	キー入力: Tab Tab A（FormOutSeikyuMinyukin2）
+279	キー入力: Oem102 NumPad0 Enter（FormOutSeikyuMinyukin2）
+280	キー入力: OemMinus Oem5（FormOutSeikyuMinyukin2）
+281	キー入力: Divide（FormOutSeikyuMinyukin2）
+282	キー入力: Left（FormOutSeikyuMinyukin2）
+283	キー入力: D3 Ctrl+Back（FormOutSeikyuMinyukin2）
+284	入力: iTaishoYM ← 「99999999999999999999%99999999999999999999%999999999999999999…（315 文字）」 → 「999999999999999999999999999999999999999999999999999999999999…（300 文字）」
+285	キー入力: Ctrl+Delete Q Ctrl+Back（FormOutSeikyuMinyukin2）
+286	選択: iShiharaiTo 選ぶ -1
+287	キー入力: Shift+D1 F3 End Divide（FormOutSeikyuMinyukin2）
+288	キー入力: Shift+Oem2 F4 Shift+Oem102 Shift+D5（FormOutSeikyuMinyukin2）
+289	キー: F12（FormOutSeikyuMinyukin2）
+290	メニュー: btnXlsFurikomi
+291	キー入力: Ctrl+A Enter F7 Ctrl+F（FormOutExcelFurikomi2）
+292	キー: F12（FormOutExcelFurikomi2）
+293	メニュー: btnCreateBankFile
+294	キー入力: Oemplus（FormCreateBankFile2）
+295	キー入力: D5 Shift+Oem102（FormCreateBankFile2）
+296	キー入力: Oem5（FormCreateBankFile2）
+297	キー入力: Decimal F2（FormCreateBankFile2）
+298	キー入力: Escape（FormCreateBankFile2）
+299	キー: F11（FormCreateBankFile2）
+300	OS ダイアログ: 取り消し「保存先を指定してください。」
+301	キー入力: F12（FormCreateBankFile2）
+302	メニュー: btnXlsNofusho
+303	キー入力: F2 Shift+D2 Oem6 D6（FormOutExcelNofusho2）
+304	キー入力: Ctrl+Y（FormOutExcelNofusho2）
+305	キー入力: D8（FormOutExcelNofusho2）
+306	入力: iDateYM ← 「R08.12.08[*」 → 「R08.12.08」
+307	キー入力: Shift+D1 Ctrl+Z（FormOutExcelNofusho2）
+308	キー入力: Subtract Ctrl+Enter（FormOutExcelNofusho2）
+309	キー: F11（FormOutExcelNofusho2）
+310	待つ: OS のダイアログが出た
+311	OS ダイアログ: 取り消し「保存先を指定してください。」
+312	キー入力: Ctrl+Delete（FormOutExcelNofusho2）
+313	キー入力: Ctrl+Enter（FormOutExcelNofusho2）
+314	キー入力: D0 Enter Shift+D2 M（FormOutExcelNofusho2）
+315	キー入力: Escape（FormOutExcelNofusho2）
+316	キー入力: M（FormOutExcelNofusho2）
+317	キー入力: Shift+D5 Ctrl+S Up OemMinus（FormOutExcelNofusho2）
+318	キー入力: Down Tab F9（FormOutExcelNofusho2）
+319	×: FormOutExcelNofusho2
+320	メニュー: navMaster
+321	メニュー: navKaiin
+322	メニュー: btnKaiin
+323	キー入力: Ctrl+D Shift+Tab（FormKaiin2）
+324	キー入力: Home（FormKaiin2）
+325	入力: iSearchIsekiTorokuNo ← 「あいう[」 → 「」
+326	選択: chkUnUsed クリック
+327	キー入力: Escape（FormKaiin2）
+328	入力: iSearchBirthday ← 「𠮷野家」 → 「」
+329	キー: F9（FormKaiin2）
+330	キー入力: Escape（FormKaiin2_DlgChosei）
+331	入力: iKaihi ← 「*髙﨑\」 → 「*髙﨑\」
+332	キー入力: Escape（FormKaiin2_DlgChosei）
+333	キー入力: Ctrl+S Ctrl+Shift+OemMinus（FormKaiin2_DlgChosei）
+334	キー入力: Escape（FormKaiin2_DlgChosei）
+335	入力: iMemo ← 「'2026-12-08」 → 「'2026-12-08」
+336	キー入力: PageUp F12（FormKaiin2_DlgChosei）
+337	メッセージ: No [確認] 入力内容をキャンセルします。編集した内容は破棄されますがよろしいですか？
+338	キー入力: Ctrl+Home D8 F2 Shift+D1（FormKaiin2_DlgChosei）
+339	キー入力: Ctrl+Delete Ctrl+Shift+OemMinus Up A（FormKaiin2_DlgChosei）
+340	キー入力: Shift+D7 Up Oem4 Shift+Oem102（SCalendarPopup）
+341	×: SCalendarPopup
+342	キー入力: D5 Z F7 F11（FormKaiin2_DlgChosei）
+343	キー入力: Multiply（FormKaiin2_DlgChosei）
+344	キー入力: Shift+Oem102（FormKaiin2_DlgChosei）
+345	キー入力: Q（FormKaiin2_DlgChosei）
+346	キー入力: D3 Oemcomma Up（FormKaiin2_DlgChosei）
+347	キー入力: NumPad9 F4（STablePopup）
+348	メッセージ: Yes [確認] 選択中の行を削除しますか？
+349	キー入力: D4 S K Oemplus（FormKaiin2_DlgChosei）
+350	入力: iMemo ← 「１２３４５|見本　太郎」 → 「１２３４５|見本　太郎」
+351	キー入力: D7（FormKaiin2_DlgChosei）
+352	入力: iCost ← 「999999999999999999990466-00-0000」 → 「9999999」
+353	キー入力: End D4 Ctrl+Enter Shift+D1（FormKaiin2_DlgChosei）
+354	キー: F12（FormKaiin2_DlgChosei）
+355	メッセージ: Yes [確認] 入力内容をキャンセルします。編集した内容は破棄されますがよろしいですか？
+356	キー: F9（FormKaiin2）
+357	キー入力: NumPad9 F10（FormKaiin2_DlgChosei）
+358	キー: F2（FormKaiin2_DlgChosei）
+359	入力: iCost ← 「  前後の空白  abc@example.jp」 → 「」
+360	キー入力: OemPeriod Down（FormKaiin2_DlgChosei）
+361	キー入力: PageUp Tab B Oem3（FormKaiin2_DlgChosei）
+362	キー入力: F3（FormKaiin2_DlgChosei）
+363	キー入力: Q Ctrl+Enter（FormKaiin2_DlgChosei）
+364	キー入力: Shift+D5 Z Enter NumPad9（FormKaiin2_DlgChosei）
+365	キー入力: Escape（FormKaiin2_DlgChosei）
+366	×: FormKaiin2_DlgChosei
+367	キー入力: Escape（FormKaiin2）
+368	キー入力: Enter（FormKaiin2）
+369	キー入力: OemPeriod Ctrl+A PageDown D1（FormKaiin2）
+370	キー入力: B（FormKaiin2）
+371	キー入力: PageDown Divide（FormKaiin2）
+372	キー入力: Ctrl+Enter Ctrl+Back D7（FormKaiin2）
+373	入力: iSearchZaisekiFrom ← 「<>0.5」 → 「5」
+374	キー入力: Oem4 OemMinus Shift+D3（FormKaiin2）
+375	入力: iSearchIsekiTorokuNo ← 「'abc@example.jp\x01」 → 「17」
+376	キー入力: D9 Add（FormKaiin2）
+377	キー入力: Escape（FormKaiin2）
+378	キー入力: PageDown Oem102 Ctrl+Home（FormKaiin2）
+379	キー入力: Shift+D7（FormKaiin2）
+380	×: FormKaiin2
+381	メニュー: navKaiin
+382	メニュー: btnXlsKaihiShinsei
+383	キー入力: Z F12（FormOutExcelKaihiShinsei2）
+384	メニュー: btnRepKaihiUchiwakeMonth
+385	キー入力: Ctrl+Shift+OemMinus Tab（FormOutKaihiUchiwakeMonth2）
+386	キー入力: Left Ctrl+Shift+OemMinus Right（FormOutKaihiUchiwakeMonth2）
+387	キー入力: Shift+Tab（FormOutKaihiUchiwakeMonth2）
+388	キー入力: Shift+D3 Ctrl+S Shift+OemMinus Ctrl+Left（FormOutKaihiUchiwakeMonth2）
+389	キー入力: F1 Ctrl+Z F1 Down（FormOutKaihiUchiwakeMonth2）
+390	キー入力: Shift+OemMinus Left Tab Shift+Oem102（SCalendarPopup）
+391	キー入力: Escape（FormOutKaihiUchiwakeMonth2）
+392	入力: iKaiinTo ← 「」 → 「」
+393	キー入力: F6 Back Decimal（FormOutKaihiUchiwakeMonth2）
+394	入力: iKaiinTo ← 「R08.12.08\」 → 「R08.12.08\」
+395	キー入力: Ctrl+Back Ctrl+Tab Right（FormOutKaihiUchiwakeMonth2）
+396	キー入力: F12（FormOutKaihiUchiwakeMonth2）
+397	メニュー: btnRepKaihiList
+398	キー入力: Oem1 Add（FormOutKaihiList2）
+399	×: FormOutKaihiList2
+400	メニュー: btnMamisImport
+401	キー入力: Shift+Oem2 Escape（FormMamisImport2）
+402	キー入力: OemMinus Ctrl+A Ctrl+Shift+OemMinus NumPad9（FormMamisImport2）
+403	入力: iFile ← 「abc@example.jpabc@example.jpabc@example.jpabc@example.jpabc@…（308 文字）」 → 「abc@example.jpabc@example.jpabc@example.jpabc@example.jpabc@…（308 文字）」
+404	入力: iFile ← 「0.50466-00-0000」 → 「0.50466-00-0000」
+405	入力: iFile ← 「あいう-1」 → 「あいう-1」
+406	キー入力: D4 Oem7 Oem3 Subtract（FormMamisImport2）
+407	キー入力: Z Oem6 Ctrl+Enter Oemplus（FormMamisImport2）
+408	キー入力: D5 Ctrl+D（FormMamisImport2）
+409	キー入力: NumPad5 F10（FormMamisImport2）
+410	キー入力: Tab Ctrl+Shift+D6 Ctrl+Left（FormMamisImport2）
+411	キー: F8（FormMamisImport2）
+412	キー入力: Ctrl+P Ctrl+A（FormMamisImport2_DlgItems）
+413	キー入力: D4 F7 D1 Ctrl+Tab（FormMamisImport2_DlgItems）
+414	選択: secBody/SCheckBox クリック
+415	キー入力: Ctrl+A（FormMamisImport2_DlgItems）
+416	キー入力: Add Ctrl+Shift+D2 PageUp（FormMamisImport2_DlgItems）
+417	キー入力: Ctrl+Delete Oemplus Ctrl+F（FormMamisImport2_DlgItems）
+418	キー入力: D2 Add（FormMamisImport2_DlgItems）
+419	キー入力: Space D8 Ctrl+Y（FormMamisImport2_DlgItems）
+420	キー入力: Right Oemcomma（FormMamisImport2_DlgItems）
+421	キー入力: Right D4（FormMamisImport2_DlgItems）
+422	キー入力: D2 Shift+Oem102 Decimal（FormMamisImport2_DlgItems）
+423	キー入力: Oemplus Z F2（FormMamisImport2_DlgItems）
+424	キー入力: Escape（FormMamisImport2_DlgItems）
+425	キー入力: Ctrl+Z D8 Space Tab（FormMamisImport2_DlgItems）
+426	キー入力: F4 Ctrl+Home F9（FormMamisImport2_DlgItems）
+427	キー入力: Delete Ctrl+A Ctrl+Shift+D6 Back（FormMamisImport2_DlgItems）
+428	選択: secBody/SCheckBox クリック
+429	キー入力: Enter（FormMamisImport2_DlgItems）
+430	キー入力: Shift+Z（FormMamisImport2_DlgItems）
+431	キー入力: Oem5 OemPeriod（FormMamisImport2_DlgItems）
+432	キー: F12（FormMamisImport2_DlgItems）
+433	キー: F11（FormMamisImport2）
+434	メッセージ: OK [エラー] ファイルが存在しません。
+435	キー入力: D5（FormMamisImport2）
+436	入力: iFile ← 「9999/12/31１２３４５99999999999999999999」 → 「9999/12/31１２３４５99999999999999999999」
+437	キー入力: Oemcomma Add Multiply Left（FormMamisImport2）
+438	キー入力: Escape（FormMamisImport2）
+439	キー入力: Oem102 Divide（FormMamisImport2）
+440	キー入力: E Add D0 E（FormMamisImport2）
+441	キー入力: Ctrl+Shift+D2 OemPeriod Q Ctrl+Back（FormMamisImport2）
+442	キー: F9（FormMamisImport2）
+443	キー入力: Shift+Tab Shift+D3 Ctrl+Left（FormMamisImport2_DlgLog）
+444	キー入力: Oemplus PageDown（FormMamisImport2_DlgLog）
+445	キー入力: D0 K Subtract（FormMamisImport2_DlgLog）
+446	キー入力: F10 S M Ctrl+A（FormMamisImport2_DlgLog）
+447	キー入力: Ctrl+Y Delete（FormMamisImport2_DlgLog）
+448	キー入力: Shift+D5 B Oem2（FormMamisImport2_DlgLog）
+449	キー入力: D8 Space F3 Ctrl+Home（FormMamisImport2_DlgLog）
+450	キー: F12（FormMamisImport2_DlgLog）
+451	入力: iFile ← 「\x09」 → 「9999/12/31１２３４５99999999999999999999,+\/e+0e.q*」
+452	キー入力: Enter（FormMamisImport2）
+453	キー入力: Q F3 D1 Home（FormMamisImport2）
+454	×: FormMamisImport2
+455	メニュー: btnRepIryoKikanJoho
+456	×: FormOutIryoKikan2
+457	メニュー: navMaster
+458	メニュー: btnDataSave
+459	OS ダイアログ: 取り消し「保存先を指定してください。」
+460	メニュー: btnMasterIryoKikan
+461	キー入力: Oem1 F4（FormMasterIryoKikan2）
+462	メッセージ: OK [警告] 既に他のデータで使用されているため、削除する事ができません。
+463	キー入力: Oem102（FormMasterIryoKikan2）
+464	キー入力: Oemplus Oem102 Tab（FormMasterIryoKikan2）
+465	キー入力: D0 D9 OemPeriod Ctrl+Shift+OemMinus（FormMasterIryoKikan2）
+466	入力: iKumiCode ← 「' OR '1'='1」 → 「' OR '1'='1」
+467	キー入力: Enter Ctrl+F（FormMasterIryoKikan2）
+468	キー入力: Back F9 D1（FormMasterIryoKikan2）
+469	キー入力: NumPad5 Space（FormMasterIryoKikan2）
+470	キー入力: Ctrl+Enter Ctrl+F4 Q Space（FormMasterIryoKikan2）
+471	キー入力: Shift+Z Oem5 Oem3 A（FormMasterIryoKikan2）
+472	入力: iKumiCode ← 「  前後の空白  髙﨑-1  前後の空白  髙﨑-1  前後の空白  髙﨑-1  前後の空白  髙﨑-1  前後の空白 …（312 文字）」 → 「  前後の空白  髙﨑-1  前後の空白  髙﨑-1  前後の空白  髙﨑-1  前後の空白  髙﨑-1  前後の空白 …（312 文字）」
+473	キー: F4（FormMasterIryoKikan2）
+474	メッセージ: OK [警告] 既に他のデータで使用されているため、削除する事ができません。
+475	選択: iKbnTaikai 選ぶ 0
+476	×: FormMasterIryoKikan2
+477	メニュー: btnMasterIkaiKaihi
+478	キー入力: Shift+D5 Ctrl+Y（FormMasterKaihi2）
+479	入力: iCodeKaihi ← 「'a」 → 「」
+480	入力: iNameKaihi ← 「99999999999999999999」 → 「99999999999999999999」
+481	×: FormMasterKaihi2
+482	メニュー: navMaster
+483	メニュー: btnMasterShinryoka
+484	キー入力: Shift+Tab Shift+Tab Ctrl+Back（FormMasterShinryoka2）
+485	キー入力: Escape（FormMasterShinryoka2）
+486	キー入力: Ctrl+F4 F4（FormMasterShinryoka2）
+487	メッセージ: OK [警告] 既に他のデータで使用されているため、削除する事ができません。
+488	キー: F3（FormMasterShinryoka2）
+489	キー入力: Oem6 Ctrl+Back（FormMasterShinryoka2_DlgEntry）
+490	キー入力: Escape（FormMasterShinryoka2_DlgEntry）
+491	キー入力: Subtract Shift+A Shift+Oem102（FormMasterShinryoka2_DlgEntry）
+492	キー入力: PageDown Oem4（FormMasterShinryoka2_DlgEntry）
+493	キー入力: End（FormMasterShinryoka2_DlgEntry）
+494	入力: iCode ← 「😀'」 → 「1」
+495	キー入力: Escape（FormMasterShinryoka2_DlgEntry）
+496	キー入力: Home Oem4 Shift+Oem2（FormMasterShinryoka2_DlgEntry）
+497	キー入力: Escape（FormMasterShinryoka2_DlgEntry）
+498	キー入力: Ctrl+Tab Oem3 Subtract Home（FormMasterShinryoka2_DlgEntry）
+499	キー入力: Escape（FormMasterShinryoka2_DlgEntry）
+500	キー入力: F9（FormMasterShinryoka2_DlgEntry）
+後始末	×: FormMasterShinryoka2_DlgEntry
+後始末	キー: F12（FormMasterShinryoka2）

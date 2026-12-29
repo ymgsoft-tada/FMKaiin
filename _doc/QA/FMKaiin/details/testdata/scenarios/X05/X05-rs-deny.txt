@@ -1,0 +1,14 @@
+# データ復旧: 復旧の前の自動の控え（backup フォルダー）を書けなくしてから、印の付いたバックアップ（mark.dbz）で復旧する
+# 書けなくする仕掛け: deny backup（自分に書き込みを禁じる）。流した後、シナリオの外で icacls で外す
+#db qa-demo
+#timeout 300
+login 1 mihon
+wait-long FormMain2 120
+copy Data.db out\before.db
+deny backup
+click btnDataRestore
+filedialog D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\X05\files\mark.dbz
+show-top
+msgbox OK
+show-top
+msgbox OK

@@ -1,0 +1,15 @@
+ok 5 sql UPDATE t_basic SET ID_Bank = 2  [行数: 1]
+ok 6 login 1 mihon
+ok 7 wait FormMain2  [タイトル: 会員管理システム]
+ok 8 click navMaster
+ok 9 click btnMasterBasic
+ok 10 wait FormMasterBasic2  [タイトル: 基本情報]
+ok 11 expect-value iBank.SelectedValue 2
+ok 12 set iBank index:1
+ok 13 vkey Tab  [フォーカス: iName]
+ok 14 expect-value iBank.SelectedValue 1
+ok 15 key F5
+ok 16 wait FormMasterBasic2_Bank  [タイトル: 銀行情報]
+ok 17 select-row grid 0
+ok 18 key F4
+NG 19 msgbox OK 既に他のデータで使用されているため、削除する事ができません。 : ScenarioException: メッセージが違います。期待: 「既に他のデータで使用されているため、削除する事ができません。」を含む / 実際: [確認] 138 : 横浜銀行　藤沢支店を削除しますか？

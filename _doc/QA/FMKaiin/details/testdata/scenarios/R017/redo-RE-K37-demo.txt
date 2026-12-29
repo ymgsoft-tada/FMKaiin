@@ -1,0 +1,52 @@
+# redo-RE-K37-demo データが無くて出せなかった組み合わせ（デモ用）。K-37
+#   R017: 銀行はあって口座番号が空の会費（12000 は NULL、12010 は空の文字）。帳票の表（repInfo.View）を書き出して見る
+#   R009: 口座つきでの 0 件（35111 を「表示しない」にして、その 1 件だけを、非表示の会費を含めずに出す）
+#db qa-demo
+#timeout 1200
+sql UPDATE t_kaihi SET Kaihi_BankKozaNo = NULL WHERE CD_Kaihi = 12000
+sql UPDATE t_kaihi SET Kaihi_BankKozaNo = '' WHERE CD_Kaihi = 12010
+sql UPDATE t_kaihi SET Kaihi_SearchUsed = False WHERE CD_Kaihi = 35111
+login 1 mihon
+wait-long FormMain2 120
+show-sql SELECT COUNT(*) FROM t_hikiotoshi AS h INNER JOIN t_kaihi AS k ON h.ID_Kaihi = k.ID_Kaihi WHERE k.CD_Kaihi IN (12000, 12010) AND h.Hiki_DateYM = #2026/12/01#
+show-sql SELECT COUNT(*) FROM t_hikiotoshi AS h INNER JOIN t_kaihi AS k ON h.ID_Kaihi = k.ID_Kaihi WHERE k.CD_Kaihi = 12000 AND h.Hiki_DateYM = #2026/12/01#
+show-sql SELECT COUNT(*) FROM t_hikiotoshi AS h INNER JOIN t_kaihi AS k ON h.ID_Kaihi = k.ID_Kaihi WHERE k.CD_Kaihi = 12010
+click navHikiotoshi
+click btnRepHikiKozaShukei
+wait FormOutHikiotoshiKozaShukei2
+set rdoTangetsu checked:true
+set iTaishoYM 2026/12/01
+key F9
+wait-long FormReportPreview2 180
+show-value repInfo.MaxPage
+dump-table repInfo.View out\re-r017-1212.tsv
+click btnSave
+filedialog out\re-r017-1212.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiKozaShukei2
+close
+wait FormMain2
+click navKaiin
+click btnRepKaihiList
+wait FormOutKaihiList2
+set iFlgBankList checked:true
+set iFlgHidden checked:false
+type iKaihiFrom 35111
+vkey Tab
+type iKaihiTo 35111
+vkey Tab
+show-value iKaihiFrom.SelectedValue
+show-value iKaihiTo.SelectedValue
+key F9
+msgbox OK 出力するデータがありません
+wait FormOutKaihiList2
+set iFlgHidden checked:true
+key F9
+wait-long FormReportPreview2 180
+expect-value repInfo.MaxPage 1
+dump-table repInfo.View out\re-r009-35111.tsv
+close
+wait FormOutKaihiList2
+key F12
+wait FormMain2

@@ -1,0 +1,51 @@
+ok 6 login 1 mihon
+ok 7 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 8 click navKaiin
+ok 9 click btnMamisImport
+ok 10 wait FormMamisImport2  [タイトル: MAMISデータ取込]
+ok 11 set iFile D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-lock.csv
+ok 12 key F11
+ok 13 wait-long FormMamisImport2_DlgConfirm 60  [タイトル: MAMISデータ取込：取込確認]
+ok 14 show-text lblSummary  [「CSVの会員数：1名　／　取込できる：1名　／　変更なし：0名　／　取込できない：0名」（43 字）]
+ok 15 select-row gridHead 0
+    F_No	F_Item	F_Type	F_Before	F_After
+    1	郵便番号	置換	251-0000	251-0099
+    2	申請年月日	追加		2026/11/20
+    3	診療科目（担当）	置換	内科	内科、呼吸器内科
+    （3 行）
+ok 16 show-table dvDetail
+ok 17 capture lockon
+ok 18 sleep 3000
+ok 19 key F11
+ok 20 msgbox Yes  [メッセージ: [確認] 1名の会員情報をMAMISのデータで更新します。よろしいですか？]
+ok 21 sleep 20000
+ok 22 show-top  [SMsgBox [警告] MAMISデータの取込に失敗しました。 / データベースは更新していません。]
+ok 23 msgbox OK 取込に失敗しました  [メッセージ: [警告] MAMISデータの取込に失敗しました。 / データベースは更新していません。]
+ok 24 wait FormMamisImport2  [タイトル: MAMISデータ取込]
+ok 25 capture lockoff
+ok 26 sleep 5000
+ok 27 show-sql SELECT Kaiin_Post FROM t_kaiin WHERE ID_Kaiin = 1  [値: 251-0099]
+ok 28 show-sql SELECT COUNT(*) FROM t_kaiin_shinryoka WHERE ID_Kaiin = 1  [値: 1]
+ok 29 show-sql SELECT COUNT(*) FROM t_mamis_log  [値: 2]
+NG 30 expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 1 AND Kaiin_Post = '251-0000' : ScenarioException: 期待: 1 / 実際: 0
+NG 0 (err.log) : 実行中に、エラー ログへの書き込みがありました。
+▼ [Error Log System] is starting... time = 2026/12/29 11:38:48
+▼---------- [2026/12/29 11:39:08][ : 0] Update
+の書き出しに失敗。
+
+▼---------- [2026/12/29 11:39:08][ : 0] Update
+■■■ Exception
+   Source     = Microsoft JET Database Engine
+   Type       = System.Data.OleDb.OleDbException
+   Message    = Could not update; currently locked.
+   StackTrace = 
+   場所 System.Data.Common.DbDataAdapter.UpdatedRowStatusErrors(RowUpdatedEventArgs rowUpdatedEvent, BatchCommandInfo[] batchCommands, Int32 commandCount)
+   場所 System.Data.Common.DbDataAdapter.UpdatedRowStatus(RowUpdatedEventArgs rowUpdatedEvent, BatchCommandInfo[] batchCommands, Int32 commandCount)
+   場所 System.Data.Common.DbDataAdapter.Update(DataRow[] dataRows, DataTableMapping tableMapping)
+   場所 System.Data.Common.DbDataAdapter.UpdateFromDataTable(DataTable dataTable, DataTableMapping tableMapping)
+   場所 System.Data.Common.DbDataAdapter.Update(DataTable dataTable)
+   場所 ComponentDB.DBAdapter.Update(DataTable dtbl)
+■■■ Exception
+
+
+FAILED 2

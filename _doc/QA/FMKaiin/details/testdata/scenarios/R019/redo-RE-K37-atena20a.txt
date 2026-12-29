@@ -1,0 +1,104 @@
+# F031 宛名ラベルの画面から、R018〜R020（PDF）と R035（CSV）を出す（load20a）。照らすのは redo-RE-K37-atena20a.check.py（条件は redo-RE-K37-atena20a.cases.json）
+#db qa-load
+#timeout 3000
+wait-long FormLogin2 300
+dump-sql out\t_kaiin.tsv SELECT ID_Kaiin, CD_Kaiin, ID_KaiinGroup, Kaiin_Name, Kaiin_TypeZaiseki, Kaiin_TypeKaiin, Kaiin_DateNyukai, Kaiin_DateTaikai, Kaiin_BunshoSofusaki, ID_Iryokikan, Kaiin_Post, Kaiin_Addr1, Kaiin_Addr2, Kaiin_BankCode1, Kaiin_BankShitenCode1, Kaiin_BankKozaType1, Kaiin_BankKozaNo1, Kaiin_BankCode2, Kaiin_BankShitenCode2, Kaiin_BankKozaType2, Kaiin_BankKozaNo2, Kaiin_BankCode3, Kaiin_BankShitenCode3, Kaiin_BankKozaType3, Kaiin_BankKozaNo3 FROM t_kaiin ORDER BY ID_Auto
+dump-sql out\t_kaiin_kaihi.tsv SELECT ID_Auto, ID_Kaiin, ID_Kaihi, KaihiShiharai, KaihiTypeIkai FROM t_kaiin_kaihi ORDER BY ID_Auto
+dump-sql out\t_kaihi.tsv SELECT ID_Kaihi, CD_Kaihi, Kaihi_Name, Kaihi_Zokusei, Kaihi_GetsugakuCost1, Kaihi_GetsugakuCost2, Kaihi_GetsugakuCost3, Kaihi_GetsugakuCost4, Kaihi_GetsugakuCost5, Kaihi_GetsugakuCost6, Kaihi_GetsugakuCost7, Kaihi_GetsugakuCost8, Kaihi_GetsugakuCost9, Kaihi_GetsugakuCost10, Kaihi_GetsugakuCost11, Kaihi_GetsugakuCost12 FROM t_kaihi ORDER BY ID_Auto
+dump-sql out\t_kaiin_chosei.tsv SELECT ID_Auto, ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Shiharai FROM t_kaiin_chosei ORDER BY ID_Auto
+dump-sql out\t_iryokikan.tsv SELECT ID_Iryokikan, IRK_Code, IRK_Name, IRK_Tsusho, IRK_Post, IRK_Addr1, IRK_Addr2, IRK_TaikaiKbn FROM t_iryokikan ORDER BY ID_Auto
+dump-sql out\t_bank_code.tsv SELECT BCD_Code, BCD_CodeShiten, BCD_FullName, BCD_NameShiten FROM t_bank_code ORDER BY ID_Auto
+login 1 mihon
+wait-long FormMain2 300
+click navHikiotoshi
+res
+tick
+click btnRepAtenaLabel
+wait-long FormOutAtenaLabel2 300
+tick
+show-value lblCount.Text
+# ---- kaiin-20a
+set rdoKaiin checked:true
+set cmbPaper index:1
+type numRow 1
+press Tab
+type numCol 1
+press Tab
+type numCopy 1
+press Tab
+expect-value numRow.Value 1
+expect-value numCol.Value 1
+expect-value numCopy.Value 1
+show-value lblCount.Text
+dump-table dvGrid out\kaiin-20a.grid.tsv
+tick
+key F9
+wait-long FormReportPreview2 900
+tick
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\kaiin-20a.pdf
+wait-long FormReportPreview2 900
+tick
+close
+wait FormOutAtenaLabel2
+key F7
+filedialog out\kaiin-20a.csv
+wait-long FormLogView2 300
+dump-table Table out\kaiin-20a.csv.log.tsv
+click btnClose
+wait FormOutAtenaLabel2
+# ---- ikai-20a
+set rdoIkai checked:true
+set cmbPaper index:1
+type numRow 1
+press Tab
+type numCol 1
+press Tab
+type numCopy 1
+press Tab
+expect-value numRow.Value 1
+expect-value numCol.Value 1
+expect-value numCopy.Value 1
+show-value lblCount.Text
+dump-table dvGrid out\ikai-20a.grid.tsv
+tick
+key F9
+wait-long FormReportPreview2 900
+tick
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\ikai-20a.pdf
+wait-long FormReportPreview2 900
+tick
+close
+wait FormOutAtenaLabel2
+# ---- iryo-20a
+set rdoIryo checked:true
+set cmbPaper index:1
+type numRow 1
+press Tab
+type numCol 1
+press Tab
+type numCopy 1
+press Tab
+expect-value numRow.Value 1
+expect-value numCol.Value 1
+expect-value numCopy.Value 1
+show-value lblCount.Text
+dump-table dvGrid out\iryo-20a.grid.tsv
+tick
+key F9
+wait-long FormReportPreview2 900
+tick
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\iryo-20a.pdf
+wait-long FormReportPreview2 900
+tick
+close
+wait FormOutAtenaLabel2
+res
+key F12
+wait FormMain2
+res

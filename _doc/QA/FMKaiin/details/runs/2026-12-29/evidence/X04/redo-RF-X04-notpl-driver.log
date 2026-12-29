@@ -1,0 +1,71 @@
+ok 6 login 1 mihon
+ok 7 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 8 click navHikiotoshi
+ok 9 rename system\excel\Furikomi.xlsx system\excel\Furikomi.xlsx.off  [system\excel\Furikomi.xlsx → system\excel\Furikomi.xlsx.off]
+ok 10 click btnXlsFurikomi
+ok 11 wait FormOutExcelFurikomi2  [タイトル: Excel出力：医師信用組合振込データ一覧]
+ok 12 set iDateYM 2026/12/01
+ok 13 set iDate 2026/12/25
+ok 14 key F11
+ok 15 sleep 2000
+ok 16 show-top  [SMsgBox [エラー] ファイルが存在しません。]
+ok 17 chk filedialog out\furikomi-notpl.xlsx  [DIFF ファイルのダイアログが出ませんでした。]
+ok 18 sleep 3000
+ok 19 show-top  [SMsgBox [エラー] ファイルが存在しません。]
+ok 20 chk msgbox OK  [SAME メッセージ: [エラー] ファイルが存在しません。]
+ok 21 sleep 1000
+ok 22 show-top  [FormOutExcelFurikomi2 Excel出力：医師信用組合振込データ一覧]
+ok 23 file-info out\furikomi-notpl.xlsx  [無い]
+ok 24 rename system\excel\Furikomi.xlsx.off system\excel\Furikomi.xlsx  [system\excel\Furikomi.xlsx.off → system\excel\Furikomi.xlsx]
+ok 25 wait FormOutExcelFurikomi2  [タイトル: Excel出力：医師信用組合振込データ一覧]
+ok 26 key F11
+ok 27 filedialog out\furikomi-back.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 28 sleep 3000
+ok 29 wait-long FormOutExcelFurikomi2 600  [タイトル: Excel出力：医師信用組合振込データ一覧]
+ok 30 expect-file out\furikomi-back.xlsx exists
+ok 32 rename system\excel\Furikomi.xlsx system\excel\Furikomi.xlsx.off  [system\excel\Furikomi.xlsx → system\excel\Furikomi.xlsx.off]
+ok 33 put system\excel\Furikomi.xlsx これはExcelのファイルではない
+ok 34 key F11
+ok 35 sleep 2000
+ok 36 show-top  [SMsgBox [エラー] 何らかの理由で、Excelの作成に失敗しました。]
+ok 37 chk filedialog out\furikomi-bad.xlsx  [DIFF ファイルのダイアログが出ませんでした。]
+ok 38 sleep 3000
+ok 39 show-top  [SMsgBox [エラー] 何らかの理由で、Excelの作成に失敗しました。]
+ok 40 chk msgbox OK  [SAME メッセージ: [エラー] 何らかの理由で、Excelの作成に失敗しました。]
+ok 41 sleep 1000
+ok 42 show-top  [FormOutExcelFurikomi2 Excel出力：医師信用組合振込データ一覧]
+ok 43 file-info out\furikomi-bad.xlsx  [無い]
+ok 44 key F12
+ok 45 wait FormMain2  [タイトル: 会員管理システム]
+ok 46 click navKaiin
+ok 47 rename system\excel\KaihiShinseiNyukai.xlsx system\excel\KaihiShinseiNyukai.xlsx.off  [system\excel\KaihiShinseiNyukai.xlsx → system\excel\KaihiShinseiNyukai.xlsx.off]
+ok 48 click btnXlsKaihiShinsei
+ok 49 wait FormOutExcelKaihiShinsei2  [タイトル: Excel出力：各種医会等申請書]
+ok 50 set iKaiinFrom index:0
+ok 51 set rdoNyukai checked:true
+ok 52 key F11
+ok 53 sleep 2000
+ok 54 show-top  [SMsgBox [エラー] ファイルが存在しません。]
+ok 55 chk filedialog out\sin-notpl.xlsx  [DIFF ファイルのダイアログが出ませんでした。]
+ok 56 sleep 3000
+ok 57 show-top  [SMsgBox [エラー] ファイルが存在しません。]
+ok 58 chk msgbox OK  [SAME メッセージ: [エラー] ファイルが存在しません。]
+ok 59 sleep 1000
+ok 60 show-top  [FormOutExcelKaihiShinsei2 Excel出力：各種医会等申請書]
+ok 61 file-info out\sin-notpl.xlsx  [無い]
+NG 0 (err.log) : 実行中に、エラー ログへの書き込みがありました。
+▼ [Error Log System] is starting... time = 2026/12/29 16:11:51
+▼---------- [2026/12/29 16:12:36][ : 0] Execute
+■■■ Exception
+   Source     = NPOI.OOXML
+   Type       = NPOI.OpenXml4Net.Exceptions.InvalidFormatException
+   Message    = Your InputStream was neither an OLE2 stream, nor an OOXML stream
+   StackTrace = 
+   場所 NPOI.SS.UserModel.WorkbookFactory.Create(Stream inputStream, String password)
+   場所 NPOI.SS.UserModel.WorkbookFactory.Create(Stream inputStream)
+   場所 ComponentExcel.XlsBook.Load(String fileName)
+   場所 App.AppExcel2.Execute()
+■■■ Exception
+
+
+FAILED 1

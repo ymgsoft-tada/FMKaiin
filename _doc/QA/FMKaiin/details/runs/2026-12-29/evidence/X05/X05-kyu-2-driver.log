@@ -1,0 +1,85 @@
+ok 5 sql ALTER TABLE t_kaiin_kaihi ADD CONSTRAINT X05_fail CHECK (ID_Kaiin < 20)  [行数: 0]
+ok 6 login 0 ＊＊＊
+ok 7 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 8 click navMaster
+ok 9 click btnMasterKyuDataIko
+ok 10 wait FormKyuDataIko2  [タイトル: 旧データ移行]
+ok 11 set tabMain index:2
+ok 12 set iFileKaiinExcel D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-kaiin.csv
+ok 13 set iFileKaiinText D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-kaiin-text.csv
+ok 14 set iFileKaiinYomikae D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-yomikae.csv
+ok 15 click btnKaiinCheck
+ok 16 wait-long FormLogView2 60  [タイトル: 実行結果]
+    F_No	F_Type	F_Message
+    1	0	■ 会員
+    2	0	D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-kaiin.csvを読み込みました。データ行：3件
+    3	0	会員のテキストを読み込みました。3件
+    4	0	診療科目読み替え表を読み込みました。コード：1件／名称：0件
+    5	0	突合のみ実行します。データベースは更新しません。
+    6	0	会員 10002：住所１「藤沢市見本町2-2-2」→「藤沢市見本町2-2-99」
+    7	0	会員 10002：メール「member02@example.jp」→「」
+    8	0	会員 10002：医籍登録年月日「1998/09/03 0:00:00」→「」
+    9	0	会員 10002：異動前医師会(ID)「0」→「」
+    10	0	会員 10002：施設・業務(ID)「4」→「」
+    11	0	会員 10002：口座②銀行コード「0」→「」
+    12	0	会員 10002：口座②支店コード「0」→「」
+    13	0	会員 10002：口座②口座区分「0」→「」
+    14	0	会員 10002：異動先医師会(ID)「0」→「」
+    15	0	会員 10002：文書送付先「True」→「False」
+    16	0	会員 10002：異動情報が変わります。
+    17	3	会員情報を突合しました。追加：2件／更新：1件／変更なし：0件
+    （17 行）
+ok 17 show-table Table
+ok 18 click btnClose
+ok 19 wait FormKyuDataIko2  [タイトル: 旧データ移行]
+ok 20 expect-sql 19 SELECT COUNT(*) FROM t_kaiin
+ok 21 click btnKaiinExec
+ok 22 msgbox Yes  [メッセージ: [旧データ移行] 会員の移行を実行します。よろしいですか？]
+ok 23 show-top  [FormLogView2 実行結果]
+ok 24 wait-long FormLogView2 60  [タイトル: 実行結果]
+    F_No	F_Type	F_Message
+    1	0	■ 会員
+    2	0	D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-kaiin.csvを読み込みました。データ行：3件
+    3	0	会員のテキストを読み込みました。3件
+    4	0	診療科目読み替え表を読み込みました。コード：1件／名称：0件
+    5	0	会員 10002：住所１「藤沢市見本町2-2-2」→「藤沢市見本町2-2-99」
+    6	0	会員 10002：メール「member02@example.jp」→「」
+    7	0	会員 10002：医籍登録年月日「1998/09/03 0:00:00」→「」
+    8	0	会員 10002：異動前医師会(ID)「0」→「」
+    9	0	会員 10002：施設・業務(ID)「4」→「」
+    10	0	会員 10002：口座②銀行コード「0」→「」
+    11	0	会員 10002：口座②支店コード「0」→「」
+    12	0	会員 10002：口座②口座区分「0」→「」
+    13	0	会員 10002：異動先医師会(ID)「0」→「」
+    14	0	会員 10002：文書送付先「True」→「False」
+    15	0	会員 10002：異動情報が変わります。
+    16	1	データベースの更新に失敗しました。
+    （16 行）
+ok 25 show-table Table
+ok 26 capture kyu-exec
+ok 27 click btnClose
+ok 28 wait FormKyuDataIko2  [タイトル: 旧データ移行]
+ok 29 show-sql SELECT COUNT(*) FROM t_kaiin  [値: 21]
+ok 30 show-sql SELECT COUNT(*) FROM t_kaiin_kaihi  [値: 101]
+ok 31 show-sql SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin >= 20  [値: 0]
+NG 0 (err.log) : 実行中に、エラー ログへの書き込みがありました。
+▼ [Error Log System] is starting... time = 2026/12/29 13:38:58
+▼---------- [2026/12/29 13:39:10][ : 0] Update
+の書き出しに失敗。
+
+▼---------- [2026/12/29 13:39:10][ : 0] Update
+■■■ Exception
+   Source     = Microsoft JET Database Engine
+   Type       = System.Data.OleDb.OleDbException
+   Message    = One or more values are prohibited by the validation rule 'X05_fail' set for 't_kaiin_kaihi'.  Enter a value that the expression for this field can accept.
+   StackTrace = 
+   場所 System.Data.Common.DbDataAdapter.UpdatedRowStatusErrors(RowUpdatedEventArgs rowUpdatedEvent, BatchCommandInfo[] batchCommands, Int32 commandCount)
+   場所 System.Data.Common.DbDataAdapter.UpdatedRowStatus(RowUpdatedEventArgs rowUpdatedEvent, BatchCommandInfo[] batchCommands, Int32 commandCount)
+   場所 System.Data.Common.DbDataAdapter.Update(DataRow[] dataRows, DataTableMapping tableMapping)
+   場所 System.Data.Common.DbDataAdapter.UpdateFromDataTable(DataTable dataTable, DataTableMapping tableMapping)
+   場所 System.Data.Common.DbDataAdapter.Update(DataTable dataTable)
+   場所 ComponentDB.DBAdapter.Update(DataTable dtbl)
+■■■ Exception
+
+
+FAILED 1

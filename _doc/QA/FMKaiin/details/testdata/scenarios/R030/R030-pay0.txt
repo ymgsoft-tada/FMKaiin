@@ -1,0 +1,79 @@
+# QA-148: 会費設定の支払方法が 0 の会費が、納付書だけに載る
+#   期待値: 納付書の日医の合計と、依頼書の日医の行が同じ。いまは 0 の分だけ違う
+#   中身の突き合わせは R030-check.py（引数は、データの名前と out フォルダー）
+#db qa-demo
+#timeout 1200
+sql UPDATE t_kaiin_kaihi SET KaihiShiharai = 0 WHERE ID_Kaiin = 1 AND ID_Kaihi = 1
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+click btnHikiotoshi
+wait FormHikiotoshi2
+set iDateYM 2027/01/01
+wait FormHikiotoshi2
+key F5
+msgbox Yes
+msgbox OK
+wait FormHikiotoshi2
+show-value iTotalCost.Value
+key F12
+wait FormMain2
+click btnXlsFurikomiIrai
+wait FormOutExcelFurikomiIrai2
+set iDateYM 2027/01/01
+wait FormOutExcelFurikomiIrai2
+show-value iDate.Value
+key F11
+filedialog out\irai-202701.xlsx
+sleep 1500
+wait FormOutExcelFurikomiIrai2
+expect-file out\irai-202701.xlsx exists
+key F12
+wait FormMain2
+click btnXlsNofusho
+wait FormOutExcelNofusho2
+set iDateYM 2027/01/01
+wait FormOutExcelNofusho2
+set rdoNichii checked:true
+key F11
+filedialog out\nof-202701-1.xlsx
+sleep 1200
+wait FormOutExcelNofusho2
+expect-file out\nof-202701-1.xlsx exists
+set rdoKeni checked:true
+key F11
+filedialog out\nof-202701-2.xlsx
+sleep 1200
+wait FormOutExcelNofusho2
+expect-file out\nof-202701-2.xlsx exists
+set rdoShii checked:true
+key F11
+filedialog out\nof-202701-3.xlsx
+sleep 1200
+wait FormOutExcelNofusho2
+expect-file out\nof-202701-3.xlsx exists
+key F12
+wait FormMain2
+click btnXlsFurikomi
+wait FormOutExcelFurikomi2
+set iDateYM 2027/01/01
+wait FormOutExcelFurikomi2
+key F11
+filedialog out\furi-202701.xlsx
+sleep 1200
+wait FormOutExcelFurikomi2
+key F12
+wait FormMain2
+click btnCreateBankFile
+wait FormCreateBankFile2
+set iDateYM 2027/01/01
+set iDate 2027/01/25
+key F11
+filedialog out\FB01.TXT
+wait FormLogView2
+show-table Table
+click btnClose
+wait FormCreateBankFile2
+key F12
+wait FormMain2
+show-sql SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/01# AND Hiki_Shiharai = 0

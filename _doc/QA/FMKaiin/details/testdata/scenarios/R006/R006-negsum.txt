@@ -1,0 +1,56 @@
+# QA-122 QA-122 この結果で NG になる（合計の欄で負の大きい金額が「…」で切れる）
+# R006-negsum 境界用のデータで、R008・R009 を出し直す（起こし直しの 2 回め）。照らすのは R006-negsum.check.py
+#db qa-boundary
+#timeout 1200
+login 1 mihon
+wait FormMain2
+
+click navKaiin
+click btnRepKaihiList
+wait FormOutKaihiList2
+
+# r008-b-hidden
+set iTypeKaihiFrom index:0
+set iTypeKaihiTo index:0
+set iKaihiFrom index:-1
+set iKaihiTo index:-1
+set iFlgBankList checked:false
+set iFlgHidden checked:true
+show-value iTypeKaihiFrom.SelectedIndex
+show-value iTypeKaihiTo.SelectedIndex
+show-value iKaihiFrom.SelectedValue
+show-value iKaihiTo.SelectedValue
+show-value iFlgBankList.Checked
+show-value iFlgHidden.Checked
+key F9
+wait-long FormReportPreview2 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r008-b-hidden.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiList2
+
+# r009-b-hidden
+set iTypeKaihiFrom index:0
+set iTypeKaihiTo index:0
+set iKaihiFrom index:-1
+set iKaihiTo index:-1
+set iFlgBankList checked:true
+set iFlgHidden checked:true
+show-value iTypeKaihiFrom.SelectedIndex
+show-value iTypeKaihiTo.SelectedIndex
+show-value iKaihiFrom.SelectedValue
+show-value iKaihiTo.SelectedValue
+show-value iFlgBankList.Checked
+show-value iFlgHidden.Checked
+key F9
+wait-long FormReportPreview2 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r009-b-hidden.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiList2
+key F12
+wait FormMain2

@@ -1,0 +1,10 @@
+login 1 mihon
+wait FormMain2
+click btnDataSave
+filedialog out\v110b.dbz
+msgbox OK
+wait FormMain2
+click btnDataRestore
+filedialog out\v110b.dbz
+msgbox OK
+sleep 4000

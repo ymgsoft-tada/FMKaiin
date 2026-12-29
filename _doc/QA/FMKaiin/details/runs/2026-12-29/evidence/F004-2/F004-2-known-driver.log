@@ -1,0 +1,167 @@
+ok 4 login 1 mihon
+ok 5 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 6 click btnKaiin
+ok 7 wait-long FormKaiin2 60  [タイトル: 会員データ]
+ok 8 select-row grid 0
+ok 9 key F3
+ok 10 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 11 expect-text iCode 10001
+ok 12 show-sql SELECT Kaiin_DateBirth FROM t_kaiin WHERE CD_Kaiin=10001  [値: 1965/04/12]
+ok 13 show-sql SELECT ID_Iryokikan FROM t_kaiin WHERE CD_Kaiin=10001  [値: 1]
+ok 14 type iBirthday 1965/2/30  [→ 「1965/2/30」（9 字）]
+ok 15 vkey F11  [フォーカス: grid]
+ok 16 sleep 1500
+ok 17 show-top  [FormKaiin2 会員データ]
+ok 18 wait FormKaiin2  [タイトル: 会員データ]
+ok 19 show-sql SELECT Kaiin_DateBirth FROM t_kaiin WHERE CD_Kaiin=10001  [値: 1965/04/12]
+ok 20 select-row grid 0
+ok 21 key F3
+ok 22 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 23 type iIryoKikan 99999  [→ 「99999」（5 字）]
+ok 24 vkey F11  [フォーカス: grid]
+ok 25 sleep 1500
+ok 26 show-top  [FormKaiin2 会員データ]
+ok 27 wait FormKaiin2  [タイトル: 会員データ]
+ok 28 show-sql SELECT ID_Iryokikan FROM t_kaiin WHERE CD_Kaiin=10001  [値: ]
+ok 29 select-row grid 1
+ok 30 key F3
+ok 31 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 32 type iName \u3000  [→ 「　」（1 字）]
+ok 33 type iNameFurigana \s  [→ 「 」（1 字）]
+ok 34 vkey F11  [フォーカス: grid]
+ok 35 sleep 1500
+ok 36 show-top  [FormKaiin2 会員データ]
+ok 37 wait FormKaiin2  [タイトル: 会員データ]
+ok 38 show-sql SELECT LEN(Kaiin_Name) FROM t_kaiin WHERE CD_Kaiin=10002  [値: 1]
+ok 39 select-row grid 2
+ok 40 key F3
+ok 41 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 42 key F6
+ok 43 show-text iBankCD1  [「138」（3 字）]
+ok 44 focus iBankCD1  [フォーカス: iBankCD1]
+ok 45 vkey End  [フォーカス: iBankCD1]
+ok 46 vkey Ctrl+Shift+D6  [フォーカス: iBankCD1]
+ok 47 show-text iBankCD1  [「138\x1E」（4 字）]
+ok 48 vkey F11  [フォーカス: grid]
+ok 49 sleep 1500
+ok 50 show-top  [FormKaiin2 会員データ]
+ok 51 wait FormKaiin2  [タイトル: 会員データ]
+ok 52 show-sql SELECT Kaiin_BankCode1 FROM t_kaiin WHERE CD_Kaiin=10003  [値: ]
+ok 53 select-row grid 3
+ok 54 key F3
+ok 55 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 56 focus iIshikaiIdomae  [フォーカス: iIshikaiIdomae]
+ok 57 vkey Tab  [フォーカス: iGenmen]
+ok 58 vkey Tab  [フォーカス: iIshikai]
+ok 59 show-focus  [フォーカス: iIshikai]
+ok 60 type iIshikai 県医  [→ 「県医」（2 字）]
+ok 61 vkey Tab  [フォーカス: iIshikaiShiharai]
+    ID_Auto	ID_Kaiin	ID_Kaihi	KaihiShiharai	KaihiTypeIkai	KaihiAtenaPrtNo	LastUpdate
+    21	4	18	1	1	0	2026/12/01 10:00:00
+    22	4	18	1	2	0	2026/12/01 10:00:00
+    23	4	43	1	3	0	2026/12/01 10:00:00
+    （3 行）
+ok 62 show-table dvKaiinKaihiIshikai
+ok 63 key F11
+ok 64 sleep 1500
+ok 65 show-top  [FormKaiin2 会員データ]
+ok 66 wait FormKaiin2  [タイトル: 会員データ]
+ok 67 select-row grid 4
+ok 68 key F3
+ok 69 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 70 focus iIshikaiIdomae  [フォーカス: iIshikaiIdomae]
+ok 71 vkey Tab  [フォーカス: iGenmen]
+ok 72 vkey Tab  [フォーカス: iIshikai]
+ok 73 type iIshikai  [→ 「」（0 字）]
+ok 74 vkey Tab  [フォーカス: iIshikaiShiharai]
+ok 75 key F11
+ok 76 sleep 1500
+ok 77 show-top  [FormKaiin2 会員データ]
+ok 78 wait FormKaiin2  [タイトル: 会員データ]
+ok 79 show-sql SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaihi IS NULL OR ID_Kaihi=0  [値: 1]
+ok 81 select-row grid 5
+ok 82 key F3
+ok 83 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 84 show-text iCode  [「10006」（5 字）]
+ok 85 type iCode 10001  [→ 「10001」（5 字）]
+ok 86 key F11
+ok 87 sleep 500
+ok 88 show-top  [FormKaiin2_DlgEntry 会員データ：訂正]
+ok 89 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 90 show-tooltip  [[重複しています。] 入力されたコードは既に使用されています。他のコードを指定してください。]
+ok 91 type iCode 000777  [→ 「000777」（6 字）]
+ok 92 key F11
+ok 93 wait FormKaiin2  [タイトル: 会員データ]
+ok 94 show-value grid.Row  [値: 5]
+ok 95 show-sql SELECT ID_Kaiin FROM t_kaiin WHERE CD_Kaiin=777  [値: 6]
+ok 97 select-row grid 7
+ok 98 vkey F3 6 50  [フォーカス: iNyukaiDate]
+ok 99 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 100 show-text iCode  [「10010」（5 字）]
+ok 101 type iMail1 renda@example.jp  [→ 「renda@example.jp」（16 字）]
+ok 102 vkey F11 6 50  [フォーカス: grid]
+ok 103 wait FormKaiin2  [タイトル: 会員データ]
+ok 104 sleep 1000
+ok 105 show-top  [FormKaiin2 会員データ]
+ok 106 select-row grid 7
+ok 107 vkey F5 6 50  [フォーカス: iNyukaiDate]
+ok 108 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：コピー追加]
+ok 109 expect-title 会員データ：コピー追加
+ok 110 type iName 連打  [→ 「連打」（2 字）]
+ok 111 type iNameFurigana ﾚﾝﾀﾞ  [→ 「ﾚﾝﾀﾞ」（4 字）]
+ok 112 vkey F11 6 50  [フォーカス: grid]
+ok 113 wait FormKaiin2  [タイトル: 会員データ]
+ok 114 sleep 1000
+ok 115 show-top  [FormKaiin2 会員データ]
+ok 116 show-value dvKaiin.Count  [値: 15]
+ok 118 select-row grid 8
+ok 119 key F3
+ok 120 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 121 key F6
+ok 122 key F7
+ok 123 key F12
+ok 124 sleep 500
+ok 125 show-top  [FormKaiin2 会員データ]
+ok 126 wait FormKaiin2  [タイトル: 会員データ]
+ok 128 select-row grid 0
+ok 129 key F3
+ok 130 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 131 key F7
+ok 132 click btnIdoAdd
+ok 133 wait FormKaiin2_DlgEntry_Idoinfo  [タイトル: 会員情報：異動情報：追加]
+ok 134 type iIdoDate 2026/2/30  [→ 「2026/2/30」（9 字）]
+ok 135 vkey F11  [フォーカス: btnIdoAdd]
+ok 136 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+    ID_Auto	ID_Kaiin	ID_Ido	IdoDate	IdoJiyuKbn	IdoJiyuDetail_Ido	IdoJiyuDetail_IdoMemo	IdoJiyuDetail_Kaiin	IdoJiyuDetail_KaiinMemo	IdoJiyuDetail_Shozai	IdoJiyuDetail_ShozaiMemo	IdoJiyuDetail_Address	IdoJiyuDetail_AddressMemo	IdoJiyuDetail_Etc	IdoJiyuDetail_EtcMemo	LastUpdate
+    12	1	2	2015/04/01	2	0		1	勤務医から診療所長	0		0		0		2026/12/01 10:00:00
+    13	1	3	2022/10/01	3	0		0		1	見本町内で移転	0		0		2026/12/01 10:00:00
+    	1	6			0		0		0		0		0
+    （3 行）
+ok 137 show-table dvKaiinIdo
+ok 138 click btnIdoAdd
+ok 139 wait FormKaiin2_DlgEntry_Idoinfo  [タイトル: 会員情報：異動情報：追加]
+ok 140 type iIdoDate 2026/3/3  [→ 「2026/3/3」（8 字）]
+ok 141 set iIdoKbn index:1
+ok 142 type iIdoIdoMemo A  [→ 「A」（1 字）]
+ok 143 vkey Ctrl+Shift+D6  [フォーカス: iIdoIdoMemo]
+ok 144 type-add iIdoIdoMemo B  [→ 「A\x1EB」（3 字）]
+ok 145 show-text iIdoIdoMemo  [「A\x1EB」（3 字）]
+ok 146 vkey F11 6 50  [フォーカス: grid]
+NG 147 wait FormKaiin2_DlgEntry : ScenarioException: 画面が開きませんでした: FormKaiin2_DlgEntry（いちばん手前の画面: FormKaiin2）
+NG 0 (err.log) : 実行中に、エラー ログへの書き込みがありました。
+▼ [Error Log System] is starting... time = 2026/12/29 9:04:36
+▼---------- [2026/12/29 9:05:36][ : 0] UpdateRowValue
+■■■ Exception
+   Source     = System.Data
+   Type       = System.ArgumentException
+   Message    = 入力文字列の形式が正しくありません。列 Kaiin_BankCode1 に <138> を格納できませんでした。 必要な型は Int32 です。
+   StackTrace = 
+   場所 System.Data.DataColumn.set_Item(Int32 record, Object value)
+   場所 System.Data.DataRow.set_Item(DataColumn column, Object value)
+   場所 System.Data.DataRow.set_Item(String columnName, Object value)
+   場所 ComponentSUI.SDataRow.set_Item(String field, Object value)
+   場所 ComponentSUI.SControlDBItem.UpdateRowValue(ISRow row, Int32 index, Object value)
+■■■ Exception
+
+
+FAILED 2

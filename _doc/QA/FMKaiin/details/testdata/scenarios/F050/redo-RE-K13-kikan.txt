@@ -1,0 +1,44 @@
+# redo-RE-K13-kikan 旧データ移行（F050）: 「移行前に医療機関データをクリアする」。消した後の DB と、会員の所属医療機関の ID が新しい医療機関と重なるか。K-13・K-34（ログ出力）
+# SU のパスワードは書かない。流す前に testdata/tools/fill-su-password.ps1 で埋めた写しを作る（testdata/README.md）
+#db qa-demo
+#timeout 900
+login 0 <SUのパスワード>
+wait-long FormMain2 120
+show-sql SELECT COUNT(*) FROM t_iryokikan
+show-sql SELECT COUNT(*) FROM t_iryokikan_shinryoka
+show-sql SELECT MAX(ID_Iryokikan) FROM t_iryokikan
+show-sql SELECT COUNT(*) FROM t_kaiin WHERE ID_Iryokikan > 0
+dump-sql pre-kaiin-kikan.tsv SELECT c.CD_Kaiin, c.ID_Iryokikan, i.IRK_Code FROM t_kaiin AS c LEFT JOIN t_iryokikan AS i ON c.ID_Iryokikan = i.ID_Iryokikan ORDER BY c.CD_Kaiin
+click navMaster
+click btnMasterKyuDataIko
+wait FormKyuDataIko2
+set tabMain index:1
+set iFileIryoKikan <作業フォルダー>\data\g12-kikan.csv
+set iFileYomikae <作業フォルダー>\data\g12-yomikae.csv
+set chkClearIryoKikan checked:true
+click btnIryoKikanCheck
+wait-long FormLogView2 120
+show-table Table
+click btnClose
+wait FormKyuDataIko2
+show-sql SELECT COUNT(*) FROM t_iryokikan
+click btnIryoKikanExec
+msgbox Yes 全て削除してから
+wait-long FormLogView2 120
+show-table Table
+click btnLog
+filedialog re-log-kikan.csv
+msgbox OK
+wait FormLogView2
+click btnClose
+wait FormKyuDataIko2
+expect-file re-log-kikan.csv exists
+expect-sql 3 SELECT COUNT(*) FROM t_iryokikan
+show-sql SELECT COUNT(*) FROM t_iryokikan_shinryoka
+expect-sql 0 SELECT COUNT(*) FROM t_iryokikan_shinryoka WHERE ID_Iryokikan NOT IN (SELECT ID_Iryokikan FROM t_iryokikan)
+dump-sql after-kikan.tsv SELECT ID_Iryokikan, IRK_Code, IRK_Name, IRK_TaikaiKbn FROM t_iryokikan ORDER BY ID_Iryokikan
+dump-sql after-kaiin-kikan.tsv SELECT c.CD_Kaiin, c.ID_Iryokikan, i.IRK_Code FROM t_kaiin AS c LEFT JOIN t_iryokikan AS i ON c.ID_Iryokikan = i.ID_Iryokikan ORDER BY c.CD_Kaiin
+show-sql SELECT COUNT(*) FROM t_kaiin WHERE ID_Iryokikan > 0 AND ID_Iryokikan NOT IN (SELECT ID_Iryokikan FROM t_iryokikan)
+show-sql SELECT COUNT(*) FROM t_kaiin WHERE ID_Iryokikan IN (SELECT ID_Iryokikan FROM t_iryokikan)
+click btnClose
+wait FormMain2

@@ -1,0 +1,122 @@
+# X09 M-05 PDF の上書き（D5）を、R014 のほかの代表 3 帳票で: R001 会員情報（縦）・R011 会員別引落明細表・R015 未入金者用請求書。照らすのは X09-m05-others.check.py
+#   R001 は M-04 の縦の用紙の比べる相手として、仮想のプリンターへも出す。ドラッグの受け口の確かめ方が正しいかを、受け付ける作りの欄（FormMamisImport2 の iFile）で確かめる
+#   足した命令（filedialog-over・lock-read・unlock・copy・file-info・print-pdf・drop-info）は testdata/tools/proposed/QaCommands.cs のもの
+#db qa-demo
+#timeout 1500
+login 1 mihon
+wait FormMain2
+click navKaiin
+click btnRepKaiinJoho
+wait FormOutKaiinJoho2
+set iKaiinFrom index:1
+set iKaiinTo index:3
+key F9
+wait-long FormReportPreview2 120
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r001.pdf
+wait-long FormReportPreview2 300
+copy out\r001.pdf out\r001-first.pdf
+click btnSave
+filedialog-over out\r001.pdf No
+wait FormReportPreview2
+msgbox-none
+click btnSave
+filedialog-over out\r001.pdf Yes
+wait-long FormReportPreview2 300
+msgbox-none
+copy out\r001.pdf out\r001-yes.pdf
+lock-read out\r001.pdf
+click btnSave
+filedialog-over out\r001.pdf Yes
+msgbox OK PDF を保存できませんでした
+wait FormReportPreview2
+unlock
+copy out\r001.pdf out\r001-afterlock.pdf
+click btnSave
+filedialog-over out\r001.pdf Yes
+wait-long FormReportPreview2 300
+msgbox-none
+file-info out\r001.pdf
+print-pdf repInfo out\print-r001.pdf
+close
+wait FormOutKaiinJoho2
+key F12
+wait FormMain2
+click navKaiin
+click btnMamisImport
+wait FormMamisImport2
+drop-info iFile
+key F12
+wait FormMain2
+click navHikiotoshi
+click btnRepHikiMeisai
+wait FormOutHikiotoshiKaiinMeisai2
+set iTaishoYM 2026/12/01
+key F9
+wait-long FormReportPreview2 180
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r011.pdf
+wait-long FormReportPreview2 300
+copy out\r011.pdf out\r011-first.pdf
+click btnSave
+filedialog-over out\r011.pdf No
+wait FormReportPreview2
+msgbox-none
+click btnSave
+filedialog-over out\r011.pdf Yes
+wait-long FormReportPreview2 300
+msgbox-none
+copy out\r011.pdf out\r011-yes.pdf
+lock-read out\r011.pdf
+click btnSave
+filedialog-over out\r011.pdf Yes
+msgbox OK PDF を保存できませんでした
+wait FormReportPreview2
+unlock
+copy out\r011.pdf out\r011-afterlock.pdf
+click btnSave
+filedialog-over out\r011.pdf Yes
+wait-long FormReportPreview2 300
+msgbox-none
+file-info out\r011.pdf
+close
+wait FormOutHikiotoshiKaiinMeisai2
+key F12
+wait FormMain2
+click btnRepSeikyuMinyukin
+wait FormOutSeikyuMinyukin2
+set iTaishoYM 2026/12/01
+key F9
+wait-long FormReportPreview2 180
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r015.pdf
+wait-long FormReportPreview2 300
+copy out\r015.pdf out\r015-first.pdf
+click btnSave
+filedialog-over out\r015.pdf No
+wait FormReportPreview2
+msgbox-none
+click btnSave
+filedialog-over out\r015.pdf Yes
+wait-long FormReportPreview2 300
+msgbox-none
+copy out\r015.pdf out\r015-yes.pdf
+lock-read out\r015.pdf
+click btnSave
+filedialog-over out\r015.pdf Yes
+msgbox OK PDF を保存できませんでした
+wait FormReportPreview2
+unlock
+copy out\r015.pdf out\r015-afterlock.pdf
+click btnSave
+filedialog-over out\r015.pdf Yes
+wait-long FormReportPreview2 300
+msgbox-none
+file-info out\r015.pdf
+close
+wait FormOutSeikyuMinyukin2
+key F12
+wait FormMain2

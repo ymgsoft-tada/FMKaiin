@@ -1,0 +1,146 @@
+# F051-nav 印刷プレビュー: ページの移動、倍率、ボタンの使える・使えない、キー、画面の大きさ、開閉の繰り返し
+# 期待値の根拠: FormReportPreview2（updatePage・updateZoom・refreshPane・btnZoomIn_Click・btnZoomOut_Click）
+#db qa-demo
+#timeout 900
+login 1 mihon
+wait-long FormMain2 60
+click btnRepKaiinJoho
+wait FormOutKaiinJoho2
+open-time fkey:F9 FormReportPreview2
+show-value repInfo.MaxPage
+show-text lblMaxPage
+show-text iPage
+show-text iZoom
+show-value iZoomList.Text
+show-value ppc.ZoomMode
+expect-value WindowState Maximized
+expect-enabled btnPageFirst false
+expect-enabled btnPagePrev false
+expect-enabled btnPageNext true
+expect-enabled btnPageLast true
+show-value ActiveControl.Name
+capture F051-open
+
+# ボタンでの移動
+click btnPageNext
+expect-text iPage 2
+expect-enabled btnPagePrev true
+click btnPageLast
+show-text iPage
+expect-enabled btnPageNext false
+expect-enabled btnPageLast false
+click btnPagePrev
+click btnPageFirst
+expect-text iPage 1
+expect-enabled btnPageFirst false
+
+# ページ番号の欄: Enter・欄を離れる・読めない値・範囲の外
+type iPage 3
+vkey Enter
+expect-text iPage 3
+type iPage 0
+vkey Enter
+expect-text iPage 1
+type iPage 99999
+vkey Enter
+show-text iPage
+type iPage -2
+vkey Enter
+expect-text iPage 2
+type iPage abc
+vkey Enter
+expect-text iPage 2
+type iPage ５
+vkey Enter
+show-text iPage
+type iPage 2
+vkey Tab
+show-text iPage
+type iPage 4
+focus btnPageFirst
+show-text iPage
+type iPage {9*20}
+vkey Enter
+show-text iPage
+paste iPage 1\s2
+vkey Enter
+show-text iPage
+type iPage
+vkey Enter
+show-text iPage
+
+# 倍率
+type iZoom 150
+vkey Enter
+expect-text iZoom 150
+show-value iZoomList.Text
+show-value ppc.ZoomMode
+type iZoom 5000
+vkey Enter
+expect-text iZoom 1000
+type iZoom 0
+vkey Enter
+show-text iZoom
+show-value ppc.ZoomMode
+type iZoom -5
+vkey Enter
+show-text iZoom
+type iZoom abc
+vkey Enter
+show-text iZoom
+type iZoom 1
+vkey Enter
+show-text iZoom
+type iZoom 50.5
+vkey Enter
+show-text iZoom
+type iZoom {9*20}
+vkey Enter
+show-text iZoom
+type iZoom 100
+vkey Enter
+click btnZoomIn
+show-text iZoom
+click btnZoomIn
+show-text iZoom
+repeat 10 click btnZoomIn
+expect-text iZoom 1000
+repeat 12 click btnZoomOut
+show-text iZoom
+click btnZoomOut
+show-text iZoom
+show-combo iZoomList
+set iZoomList index:7
+show-text iZoom
+show-value ppc.ZoomMode
+set iZoomList index:8
+show-text iZoom
+show-value ppc.ZoomMode
+
+# 画面の大きさを変える（ページ全体のまま）
+window-state Normal
+show-text iZoom
+capture F051-normal
+window-state Maximized
+show-text iZoom
+
+# キー
+show-focus
+vkey Escape
+show-top
+vkey PageDown
+show-text iPage
+vkey F12
+show-top
+vkey F9
+show-top
+vkey Alt+F4
+show-top
+
+close
+wait FormOutKaiinJoho2
+res
+repeat 15 key F9 | wait FormReportPreview2 | close | wait FormOutKaiinJoho2
+res
+repeat 15 key F9 | wait FormReportPreview2 | close | wait FormOutKaiinJoho2
+res

@@ -1,0 +1,125 @@
+ok 4 login 1 mihon
+ok 5 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 6 click navHikiotoshi
+ok 7 click btnCreateBankFile
+ok 8 wait FormCreateBankFile2  [タイトル: FBデータ作成]
+ok 9 set iDateYM 2026/12/01
+ok 10 set iDate 2026/12/25
+ok 11 key F11
+ok 12 filedialog out\FB0.TXT  [ダイアログ: 保存先を指定してください。]
+ok 13 wait FormLogView2  [タイトル: 実行結果]
+ok 14 click btnClose
+ok 15 wait FormCreateBankFile2  [タイトル: FBデータ作成]
+ok 16 key F12
+ok 17 wait FormMain2  [タイトル: 会員管理システム]
+ok 18 click navKaiin
+ok 19 click btnKaiin
+ok 20 wait-long FormKaiin2 60  [タイトル: 会員データ]
+ok 21 select-row grid 0
+ok 22 key F3
+ok 23 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 24 expect-text iCode 10001
+ok 25 type iName 見本　改名  [→ 「見本　改名」（5 字）]
+ok 26 type iNameFurigana ﾐﾎﾝ ｶｲﾒｲ  [→ 「ﾐﾎﾝ ｶｲﾒｲ」（8 字）]
+ok 27 set iIshikai index:3
+ok 28 show-text iIshikai  [「日医A②B（31歳以上）」（12 字）]
+ok 29 key F6
+ok 30 type iBankCD1 2304  [→ 「2304」（4 字）]
+ok 31 type iShitenCD1 1  [→ 「1」（1 字）]
+ok 32 set iKozaType1 index:2
+ok 33 type iKozaNo1 7654321  [→ 「7654321」（7 字）]
+ok 34 type iKozaName1 ﾐﾎﾝ ｶｲﾒｲ  [→ 「ﾐﾎﾝ ｶｲﾒｲ」（8 字）]
+ok 35 select-row grid_Kaihi 0
+ok 36 call sgrid_kaihi.SelectInput
+ok 37 press Tab
+ok 38 expect-focus iShiharai
+ok 39 show-text iSankaIkai  [「内科医会」（4 字）]
+ok 40 set iShiharai index:3
+    ID_Auto	ID_Kaiin	ID_Kaihi	KaihiShiharai	KaihiTypeIkai	KaihiAtenaPrtNo	LastUpdate
+    14	1	1025	1	4	0	2026/12/01 10:00:00
+    39	1	1022	1	4	0	2026/12/01 10:00:00
+    40	1	1023	2	4	0	2026/12/01 10:00:00
+    41	1	1043	1	4	0	2026/12/01 10:00:00
+    （4 行）
+ok 41 show-table dvKaiinKaihi
+ok 42 click btnKaihiAdd
+ok 43 type iSankaIkai 40600  [→ 「40600」（5 字）]
+ok 44 vkey Tab  [フォーカス: iShiharai]
+ok 45 show-text iSankaIkai  [「臨床外科医会」（6 字）]
+ok 46 select-row grid_Kaihi 1
+ok 47 show-text iSankaIkai  [「産業医部会」（5 字）]
+ok 48 click btnKaihiDel
+ok 49 msgbox Yes  [メッセージ: [確認] 選択中の参加医会情報を削除しますか？]
+    ID_Auto	ID_Kaiin	ID_Kaihi	KaihiShiharai	KaihiTypeIkai	KaihiAtenaPrtNo	LastUpdate
+    14	1	1025	9	4	0	2026/12/01 10:00:00
+    40	1	1023	2	4	0	2026/12/01 10:00:00
+    41	1	1043	1	4	0	2026/12/01 10:00:00
+    	1	1029	1	4
+    （4 行）
+ok 50 show-table dvKaiinKaihi
+ok 51 key F11
+ok 52 wait FormKaiin2  [タイトル: 会員データ]
+ok 53 select-row grid 3
+ok 54 key F3
+ok 55 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 56 expect-text iCode 10004
+ok 57 set iZaiseki index:2
+ok 58 key F7
+ok 59 type iTaikaiDate 2026/12/15  [→ 「2026/12/15」（10 字）]
+ok 60 set iTaikaiJiyu index:1
+ok 61 key F11
+ok 62 wait FormKaiin2  [タイトル: 会員データ]
+ok 63 key F12
+ok 64 wait FormMain2  [タイトル: 会員管理システム]
+ok 65 click navHikiotoshi
+ok 66 click btnCreateBankFile
+ok 67 wait FormCreateBankFile2  [タイトル: FBデータ作成]
+ok 68 set iDateYM 2026/12/01
+ok 69 set iDate 2026/12/25
+ok 70 key F11
+ok 71 filedialog out\FB1.TXT  [ダイアログ: 保存先を指定してください。]
+ok 72 wait FormLogView2  [タイトル: 実行結果]
+ok 73 click btnClose
+ok 74 wait FormCreateBankFile2  [タイトル: FBデータ作成]
+ok 75 key F12
+ok 76 wait FormMain2  [タイトル: 会員管理システム]
+ok 77 show-sql SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE ID_Kaiin = 1 AND Hiki_DateYM = #2026/12/01#  [値: 29150]
+ok 78 click btnHikiotoshi
+ok 79 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 80 type iDateYM 2026/12  [→ 「2026/12」（7 字）]
+ok 81 press Tab
+ok 82 key F5
+ok 83 msgbox Yes  [メッセージ: [確認] 令和08年12月度の引落データは既に存在します。 / 作成済みのデータは全てクリアされますが、再作成しますか？]
+ok 84 msgbox Yes  [メッセージ: [確認] 再作成すると元には戻せません。本当によろしいですか？]
+ok 85 msgbox OK  [メッセージ: [成功] 令和08年12月度の引落データを作成しました。]
+ok 86 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 87 type iDateYM 2027/01  [→ 「2027/01」（7 字）]
+ok 88 press Tab
+ok 89 key F5
+ok 90 msgbox Yes  [メッセージ: [確認] 令和09年01月度の引落データを作成します。よろしいですか？]
+ok 91 msgbox OK  [メッセージ: [成功] 令和09年01月度の引落データを作成しました。]
+ok 92 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 93 key F12
+ok 94 wait FormMain2  [タイトル: 会員管理システム]
+ok 95 click btnCreateBankFile
+ok 96 wait FormCreateBankFile2  [タイトル: FBデータ作成]
+ok 97 set iDateYM 2026/12/01
+ok 98 set iDate 2026/12/25
+ok 99 key F11
+ok 100 filedialog out\FB2.TXT  [ダイアログ: 保存先を指定してください。]
+ok 101 wait FormLogView2  [タイトル: 実行結果]
+ok 102 click btnClose
+ok 103 wait FormCreateBankFile2  [タイトル: FBデータ作成]
+ok 104 key F12
+ok 105 wait FormMain2  [タイトル: 会員管理システム]
+ok 106 click navKaiin
+ok 107 click btnRepKaiinJoho
+ok 108 wait FormOutKaiinJoho2  [タイトル: 会員情報]
+ok 109 key F9
+ok 110 wait FormReportPreview2  [タイトル: 印刷プレビュー]
+ok 111 sleep 1500
+ok 112 capture G1-joho
+ok 113 dump-table repInfo.View joho.tsv  [行数: 13]
+ok 114 close
+ok 115 wait FormOutKaiinJoho2  [タイトル: 会員情報]
+ALL PASSED

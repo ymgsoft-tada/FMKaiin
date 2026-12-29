@@ -1,0 +1,72 @@
+# X06-out 出力と保存の画面: Excel と PDF の、上書き保存と取り消しを同じ回数（負荷用）
+# 道具: X06 のドライバーの写し（filedialog-over を足した）。go.sh で流す
+#db qa-load
+#timeout 7200
+login 1 mihon
+wait-long FormMain2 60
+res
+click navHikiotoshi
+click btnXlsFurikomi
+wait FormOutExcelFurikomi2
+set iDateYM 2026/11/01
+wait FormOutExcelFurikomi2
+key F11
+filedialog out\x06-furikomi.xlsx
+sleep 3000
+wait FormOutExcelFurikomi2
+expect-file out\x06-furikomi.xlsx exists
+res
+# Excel の保存の画面を開いて取り消すだけ
+repeat 25 key F11 | filedialog cancel | sleep 800 | wait FormOutExcelFurikomi2
+res
+repeat 25 key F11 | filedialog cancel | sleep 800 | wait FormOutExcelFurikomi2
+res
+repeat 25 key F11 | filedialog cancel | sleep 800 | wait FormOutExcelFurikomi2
+res
+repeat 25 key F11 | filedialog cancel | sleep 800 | wait FormOutExcelFurikomi2
+res
+# Excel を上書きで出力
+repeat 25 key F11 | filedialog-over out\x06-furikomi.xlsx Yes | sleep 3000 | wait FormOutExcelFurikomi2
+res
+repeat 25 key F11 | filedialog-over out\x06-furikomi.xlsx Yes | sleep 3000 | wait FormOutExcelFurikomi2
+res
+repeat 25 key F11 | filedialog-over out\x06-furikomi.xlsx Yes | sleep 3000 | wait FormOutExcelFurikomi2
+res
+repeat 25 key F11 | filedialog-over out\x06-furikomi.xlsx Yes | sleep 3000 | wait FormOutExcelFurikomi2
+res
+expect-file out\x06-furikomi.xlsx exists
+key F12
+wait FormMain2
+click btnRepHikiotoshiKakunin
+wait FormOutHikiotoshiKakunin2
+set rdoTangetsu checked:true
+set iTaishoYM 2026/11/01
+key F9
+wait-long FormReportPreview2 120
+click btnSave
+filedialog out\x06-r014.pdf
+wait-long FormReportPreview2 300
+expect-file out\x06-r014.pdf exists
+res
+# PDF の保存の画面を開いて取り消すだけ
+repeat 25 click btnSave | filedialog cancel | sleep 800 | wait FormReportPreview2
+res
+repeat 25 click btnSave | filedialog cancel | sleep 800 | wait FormReportPreview2
+res
+repeat 25 click btnSave | filedialog cancel | sleep 800 | wait FormReportPreview2
+res
+repeat 25 click btnSave | filedialog cancel | sleep 800 | wait FormReportPreview2
+res
+# PDF を上書きで保存
+repeat 25 click btnSave | filedialog-over out\x06-r014.pdf Yes | wait-long FormReportPreview2 300
+res
+repeat 25 click btnSave | filedialog-over out\x06-r014.pdf Yes | wait-long FormReportPreview2 300
+res
+repeat 25 click btnSave | filedialog-over out\x06-r014.pdf Yes | wait-long FormReportPreview2 300
+res
+repeat 25 click btnSave | filedialog-over out\x06-r014.pdf Yes | wait-long FormReportPreview2 300
+res
+close
+wait FormOutHikiotoshiKakunin2
+key F12
+wait FormMain2

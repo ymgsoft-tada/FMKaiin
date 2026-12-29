@@ -1,0 +1,106 @@
+ok 3 login 1 mihon
+ok 4 wait FormMain2  [タイトル: 会員管理システム]
+ok 5 click navHikiotoshi
+ok 6 click btnXlsFurikomiIrai
+ok 7 wait FormOutExcelFurikomiIrai2  [タイトル: Excel出力：振込依頼書]
+ok 8 type iDate 2026/12/15  [→ 「2026/12/15」（10 字）]
+ok 9 press Tab
+ok 10 type iDateYM 2026/11  [→ 「2026/11」（7 字）]
+ok 11 press Tab
+ok 12 type iDateYM 2026/13  [→ 「2026/13」（7 字）]
+ok 13 vkey F11  [フォーカス: （フォーカスなし）]
+ok 14 show-top  [FormOutExcelFurikomiIrai2 Excel出力：振込依頼書]
+ok 15 filedialog-name  [保存先を指定してください。 [R08会費振込依頼書（医師信組）.xlsx]]
+ok 16 filedialog cancel  [ダイアログ: 保存先を指定してください。]
+ok 17 wait FormOutExcelFurikomiIrai2  [タイトル: Excel出力：振込依頼書]
+ok 18 show-text iDateYM  [「R08/11」（6 字）]
+ok 19 type iDate 2026/12/20  [→ 「2026/12/20」（10 字）]
+ok 20 press Tab
+ok 21 type iDate 2026/2/30  [→ 「2026/2/30」（9 字）]
+ok 22 vkey F11  [フォーカス: （フォーカスなし）]
+ok 23 filedialog cancel  [ダイアログ: 保存先を指定してください。]
+ok 24 wait FormOutExcelFurikomiIrai2  [タイトル: Excel出力：振込依頼書]
+ok 25 show-text iDate  [「R08/12/20」（9 字）]
+ok 26 msgbox-none
+ok 27 type iDate 2026/12/20  [→ 「2026/12/20」（10 字）]
+ok 28 press Tab
+ok 29 type iDateYM 2026/11  [→ 「2026/11」（7 字）]
+ok 30 press Tab
+ok 31 show-value iDate.Value  [値: 2026/12/20]
+ok 32 type iDateYM 2026/12  [→ 「2026/12」（7 字）]
+ok 33 press Tab
+ok 34 show-value iDate.Value  [値: 2027/01/15]
+ok 35 type iDate 2020/01/01  [→ 「2020/01/01」（10 字）]
+ok 36 vkey F11  [フォーカス: （フォーカスなし）]
+ok 37 filedialog cancel  [ダイアログ: 保存先を指定してください。]
+ok 38 wait FormOutExcelFurikomiIrai2  [タイトル: Excel出力：振込依頼書]
+ok 39 msgbox-none
+ok 40 show-value iDate.Value  [値: 2020/01/01]
+ok 41 type iDateYM 2025/12  [→ 「2025/12」（7 字）]
+ok 42 vkey F11  [フォーカス: （フォーカスなし）]
+ok 43 filedialog-name  [保存先を指定してください。 [R07会費振込依頼書（医師信組）.xlsx]]
+ok 44 filedialog cancel  [ダイアログ: 保存先を指定してください。]
+ok 45 wait FormOutExcelFurikomiIrai2  [タイトル: Excel出力：振込依頼書]
+ok 46 show-value iDate.Value  [値: 2026/01/15]
+ok 47 type iDateYM 2030/01  [→ 「2030/01」（7 字）]
+ok 48 vkey F11  [フォーカス: SMsgBoxButton]
+ok 49 msgbox OK 対象となるデータがありません  [メッセージ: [警告] 対象となるデータがありません。]
+ok 50 wait FormOutExcelFurikomiIrai2  [タイトル: Excel出力：振込依頼書]
+ok 51 type iDateYM 1868/01  [→ 「1868/01」（7 字）]
+ok 52 vkey F11  [フォーカス: SMsgBoxButton]
+ok 53 msgbox OK 対象となるデータがありません  [メッセージ: [警告] 対象となるデータがありません。]
+ok 54 wait FormOutExcelFurikomiIrai2  [タイトル: Excel出力：振込依頼書]
+ok 55 type iDateYM 2100/12  [→ 「2100/12」（7 字）]
+ok 56 vkey F11  [フォーカス: SMsgBoxButton]
+ok 57 msgbox OK 対象となるデータがありません  [メッセージ: [警告] 対象となるデータがありません。]
+ok 58 wait FormOutExcelFurikomiIrai2  [タイトル: Excel出力：振込依頼書]
+ok 59 type iDateYM 2026/11  [→ 「2026/11」（7 字）]
+ok 60 press Tab
+ok 61 vkey F11 2 200  [フォーカス: （フォーカスなし）]
+ok 62 filedialog cancel  [ダイアログ: 保存先を指定してください。]
+ok 63 sleep 1500
+ok 64 show-top  [FormOutExcelFurikomiIrai2 Excel出力：振込依頼書]
+ok 65 wait FormOutExcelFurikomiIrai2  [タイトル: Excel出力：振込依頼書]
+ok 66 msgbox-none
+ok 67 vkey Escape  [フォーカス: iDate]
+ok 68 sleep 500
+ok 69 show-top  [FormOutExcelFurikomiIrai2 Excel出力：振込依頼書]
+ok 70 wait FormOutExcelFurikomiIrai2  [タイトル: Excel出力：振込依頼書]
+ok 71 key F11
+ok 72 filedialog out\ext.xls  [ダイアログ: 保存先を指定してください。]
+ok 73 sleep 1500
+ok 74 wait FormOutExcelFurikomiIrai2  [タイトル: Excel出力：振込依頼書]
+ok 75 key F11
+ok 76 filedialog out\noext  [ダイアログ: 保存先を指定してください。]
+ok 77 sleep 1500
+ok 78 wait FormOutExcelFurikomiIrai2  [タイトル: Excel出力：振込依頼書]
+ok 79 key F11
+ok 80 filedialog out\R8.5月  [ダイアログ: 保存先を指定してください。]
+ok 81 sleep 1500
+ok 82 wait FormOutExcelFurikomiIrai2  [タイトル: Excel出力：振込依頼書]
+ok 83 key F11
+ok 84 filedialog out\over.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 85 sleep 1500
+ok 86 wait FormOutExcelFurikomiIrai2  [タイトル: Excel出力：振込依頼書]
+ok 87 set iDateYM 2026/12/01
+ok 88 key F11
+ok 89 filedialog-over out\over.xlsx No  [確認: 名前を付けて保存の確認 <Button:はい(&Y)><Button:いいえ(&N)>]
+ok 90 sleep 800
+ok 91 wait FormOutExcelFurikomiIrai2  [タイトル: Excel出力：振込依頼書]
+ok 92 msgbox-none
+ok 93 key F11
+ok 94 filedialog-over out\over.xlsx Yes  [確認: 名前を付けて保存の確認 <Button:はい(&Y)><Button:いいえ(&N)>]
+ok 95 sleep 1500
+ok 96 wait FormOutExcelFurikomiIrai2  [タイトル: Excel出力：振込依頼書]
+ok 97 msgbox-none
+ok 98 key F12
+ok 99 wait FormMain2  [タイトル: 会員管理システム]
+ok 100 res  [USER 194, GDI 213, ハンドル 1581, Private 112408 KB, 最大 Working 172832 KB, 管理 18386 KB]
+ok 101 repeat 3 click btnXlsFurikomiIrai | wait FormOutExcelFurikomiIrai2 | key F12 | wait FormMain2  [3 回 6347ms]
+ok 102 res  [USER 194, GDI 215, ハンドル 1577, Private 114532 KB, 最大 Working 172832 KB, 管理 18402 KB]
+ok 103 repeat 20 click btnXlsFurikomiIrai | wait FormOutExcelFurikomiIrai2 | key F12 | wait FormMain2  [20 回 42277ms]
+ok 104 res  [USER 191, GDI 215, ハンドル 1556, Private 112268 KB, 最大 Working 172832 KB, 管理 18402 KB]
+ok 105 open-time click:btnXlsFurikomiIrai FormOutExcelFurikomiIrai2  [357ms]
+ok 106 key F12
+ok 107 wait FormMain2  [タイトル: 会員管理システム]
+ALL PASSED

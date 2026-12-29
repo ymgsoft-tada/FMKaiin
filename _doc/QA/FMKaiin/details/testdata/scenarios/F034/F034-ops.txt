@@ -1,0 +1,109 @@
+# 会費納付書: F033-ops と同じ操作
+#   命令 filedialog-over・filedialog-name は、担当 G5 が足したもの（F033 の結果のファイルに説明）
+#db qa-demo
+#timeout 1200
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+click btnXlsNofusho
+wait FormOutExcelNofusho2
+type iDate 2026/12/15
+press Tab
+type iDateYM 2026/11
+press Tab
+type iDateYM 2026/13
+vkey F11
+show-top
+filedialog-name
+filedialog cancel
+wait FormOutExcelNofusho2
+show-text iDateYM
+type iDate 2026/12/20
+press Tab
+type iDate 2026/2/30
+vkey F11
+filedialog cancel
+wait FormOutExcelNofusho2
+show-text iDate
+msgbox-none
+type iDate 2026/12/20
+press Tab
+type iDateYM 2026/11
+press Tab
+show-value iDate.Value
+type iDateYM 2026/12
+press Tab
+show-value iDate.Value
+type iDate 2020/01/01
+vkey F11
+filedialog cancel
+wait FormOutExcelNofusho2
+msgbox-none
+show-value iDate.Value
+type iDateYM 2025/12
+vkey F11
+filedialog-name
+filedialog cancel
+wait FormOutExcelNofusho2
+show-value iDate.Value
+type iDateYM 2030/01
+vkey F11
+msgbox OK 対象となるデータがありません
+wait FormOutExcelNofusho2
+type iDateYM 1868/01
+vkey F11
+msgbox OK 対象となるデータがありません
+wait FormOutExcelNofusho2
+type iDateYM 2100/12
+vkey F11
+msgbox OK 対象となるデータがありません
+wait FormOutExcelNofusho2
+type iDateYM 2026/11
+press Tab
+vkey F11 2 200
+filedialog cancel
+sleep 1500
+show-top
+wait FormOutExcelNofusho2
+msgbox-none
+vkey Escape
+sleep 500
+show-top
+wait FormOutExcelNofusho2
+key F11
+filedialog out\ext.xls
+sleep 1500
+wait FormOutExcelNofusho2
+key F11
+filedialog out\noext
+sleep 1500
+wait FormOutExcelNofusho2
+key F11
+filedialog out\R8.5月
+sleep 1500
+wait FormOutExcelNofusho2
+key F11
+filedialog out\over.xlsx
+sleep 1500
+wait FormOutExcelNofusho2
+set rdoShii checked:true
+key F11
+filedialog-over out\over.xlsx No
+sleep 800
+wait FormOutExcelNofusho2
+msgbox-none
+key F11
+filedialog-over out\over.xlsx Yes
+sleep 1500
+wait FormOutExcelNofusho2
+msgbox-none
+key F12
+wait FormMain2
+res
+repeat 3 click btnXlsNofusho | wait FormOutExcelNofusho2 | key F12 | wait FormMain2
+res
+repeat 20 click btnXlsNofusho | wait FormOutExcelNofusho2 | key F12 | wait FormMain2
+res
+open-time click:btnXlsNofusho FormOutExcelNofusho2
+key F12
+wait FormMain2

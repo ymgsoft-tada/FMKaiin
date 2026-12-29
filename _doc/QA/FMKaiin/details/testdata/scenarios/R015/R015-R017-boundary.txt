@@ -1,0 +1,127 @@
+# NG になる: QA-133・QA-125
+# R015-R017-boundary 境界用のデータで、R015・R016・R017 を PDF にする（改ページの境目、0 円・マイナス・大きい金額、同じ会費の 2 行、支払方法 0）
+# 照らすのは R015-R017-boundary.check.py
+#db qa-boundary
+#timeout 1200
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+
+click btnRepSeikyuMinyukin
+wait FormOutSeikyuMinyukin2
+
+# bs-1111
+set iTaishoYM 2026/11/01
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+set iShiharaiFrom index:-1
+set iShiharaiTo index:-1
+key F9
+wait-long FormReportPreview2 180
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\bs-1111.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutSeikyuMinyukin2
+
+# bs-1010
+set iTaishoYM 2026/10/01
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+set iShiharaiFrom index:-1
+set iShiharaiTo index:-1
+key F9
+wait-long FormReportPreview2 180
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\bs-1010.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutSeikyuMinyukin2
+
+# bs-1111-koza
+set iTaishoYM 2026/11/01
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+set iShiharaiFrom index:1
+show-value iShiharaiFrom.Text
+set iShiharaiTo index:3
+show-value iShiharaiTo.Text
+key F9
+wait-long FormReportPreview2 180
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\bs-1111-koza.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutSeikyuMinyukin2
+
+# bs-1111-genkin
+set iTaishoYM 2026/11/01
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+set iShiharaiFrom index:4
+show-value iShiharaiFrom.Text
+set iShiharaiTo index:4
+show-value iShiharaiTo.Text
+key F9
+wait-long FormReportPreview2 180
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\bs-1111-genkin.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutSeikyuMinyukin2
+
+key F12
+wait FormMain2
+click btnRepChosyuMeisaiYear
+wait FormOutChosyuMeisaiYear2
+
+# by-2026
+set iTaishoYear 2026/01/01
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+set iZaisekiFrom index:-1
+set iZaisekiTo index:-1
+set iIryoFrom index:-1
+set iIryoTo index:-1
+key F9
+wait-long FormReportPreview2 180
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\by-2026.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutChosyuMeisaiYear2
+
+key F12
+wait FormMain2
+click btnRepHikiKozaShukei
+wait FormOutHikiotoshiKozaShukei2
+
+# bk-1111
+set rdoTangetsu checked:true
+set iTaishoYM 2026/11/01
+key F9
+wait-long FormReportPreview2 180
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\bk-1111.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiKozaShukei2
+
+# bk-1011
+set rdoFukusu checked:true
+set iTaishoYM 2026/10/01
+set iTaishoYMTo 2026/11/01
+key F9
+wait-long FormReportPreview2 180
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\bk-1011.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiKozaShukei2

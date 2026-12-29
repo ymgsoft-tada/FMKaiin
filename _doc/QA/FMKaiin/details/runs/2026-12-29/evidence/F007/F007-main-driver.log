@@ -1,0 +1,203 @@
+ok 4 sql UPDATE t_kaiin SET Kaiin_IsekiTorokuNo = NULL WHERE ID_Kaiin = 19  [行数: 1]
+ok 5 login 1 mihon
+ok 6 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 7 click navKaiin
+ok 8 click btnMamisImport
+ok 9 wait FormMamisImport2  [タイトル: MAMISデータ取込]
+ok 10 key F11
+ok 11 expect-tooltip 空欄  [表示: [入力必須項目] 空欄にする事はできません。]
+ok 12 set iFile "D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-main.csv"
+ok 13 key F11
+ok 14 msgbox OK ファイルが存在しません。  [メッセージ: [エラー] ファイルが存在しません。]
+ok 15 wait FormMamisImport2  [タイトル: MAMISデータ取込]
+ok 16 set iFile D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-main.csv
+ok 17 key F11
+ok 18 wait-long FormMamisImport2_DlgConfirm 60  [タイトル: MAMISデータ取込：取込確認]
+ok 19 show-text lblSummary  [「CSVの会員数：16名　／　取込できる：12名　／　変更なし：1名　／　取込できない：3名」（45 字）]
+ok 20 show-text lblSetting  [「取込項目：23項目すべてを取り込みます」（19 字）]
+ok 21 dump-table dvHead head1.tsv  [行数: 16]
+    F_No	F_Status	F_StatusType	F_Code	F_Name	F_Iseki	F_Shinsei	F_UpdateDate	F_Count	F_Content
+    1	取込可	1	010001	見本　太郎	300001	異動	2026/12/01 09:00	6	住所、住所（建物名）、電話番号 ほか
+    2	取込可	1	010002	見本　花子	0300002	異動	2026/12/01 10:00	2	メールアドレス、申請年月日
+    3	取込可	1	010002	見本　花子	300002	異動	2026/12/01 09:00	2	メールアドレス、申請年月日
+    4	取込可	1	010003	藤沢　一郎	300003	異動	2026/12/02 09:00	2	メールアドレス、申請年月日
+    5	取込可	1	010004	湘南　美咲	300004	異動	2026/12/01 09:00	2	携帯電話番号、申請年月日
+    6	会員なし	4		　					医籍登録番号、または氏名・性別・生年月日が一致する会員が登録されていません
+    7	変更なし	3	010005	江島　健	300005	異動		0
+    8	取込可	1	010006	片瀬　陽子	300006	異動	2026/12/01 09:00	2	メールアドレス、申請年月日
+    9	会員なし	4		架空　無人	399999	異動	2026/12/01 09:00		医籍登録番号、または氏名・性別・生年月日が一致する会員が登録されていません
+    10	対象外（退会）	6		辻堂　修	300008	異動	2026/12/01 09:00		退会した会員（会員コード 010008）のため取り込みません。再入会の場合は、会員データで再入会を登録してから取り込んでください
+    11	取込可	1	010010	善行　清	300009	異動	2026/12/01 09:00	2	メールアドレス、申請年月日
+    12	取込可	1	010007	鵠沼　誠	300007	退会	2026/12/01 09:00	5	申請年月日、退会年月日、在籍区分 ほか
+    13	取込可	1	010011	長後　若葉	310011	異動	2026/12/01 09:00	2	卒業年月、申請年月日
+    14	取込可（氏名変更）	7	010012	六会　隠居	310012	異動	2026/12/01 09:00	3	氏名が変わります（登録 六会　隠居 → MAMIS 六会　隠居ながいなまえながいなまえながいなまえ）
+    15	取込可	1	010013	石川　移	310013	異動	2026/12/01 09:00	2	メールアドレス、申請年月日
+    16	取込可（氏名等で照合）	2	010019	大庭　他	123456789	異動	2026/12/01 09:00	3	メールアドレス、医籍登録番号、申請年月日
+    （16 行）
+ok 22 show-table dvHead
+ok 23 capture confirm1
+ok 24 select-row gridHead 0
+    F_No	F_Item	F_Type	F_Before	F_After
+    1	住所	置換	藤沢市見本町1-1-1	神奈川県藤沢市見本町1-1-1
+    2	住所（建物名）	追加		みほん
+ビル３階
+    3	電話番号	置換	0466-00-0101	０４６６－００－０９０１
+    4	メールアドレス	置換	member01@example.jp	g12.a@example.jp
+    5	出身校	置換	見本医科大学	𠮷野医科大学
+    6	申請年月日	追加		2026/11/20
+    （6 行）
+ok 25 show-table dvDetail
+ok 26 select-row gridHead 1
+    F_No	F_Item	F_Type	F_Before	F_After
+    1	メールアドレス	置換	member02@example.jp	g12.b1@example.jp
+    2	申請年月日	追加		2026/11/20
+    （2 行）
+ok 27 show-table dvDetail
+ok 28 select-row gridHead 2
+    F_No	F_Item	F_Type	F_Before	F_After
+    1	メールアドレス	置換	member02@example.jp	g12.b2@example.jp
+    2	申請年月日	追加		2026/11/20
+    （2 行）
+ok 29 show-table dvDetail
+ok 30 select-row gridHead 3
+    F_No	F_Item	F_Type	F_Before	F_After
+    1	メールアドレス	置換	member03@example.jp	g12.c2@example.jp
+    2	申請年月日	追加		2026/11/20
+    （2 行）
+ok 31 show-table dvDetail
+ok 32 select-row gridHead 12
+    F_No	F_Item	F_Type	F_Before	F_After
+    1	卒業年月	追加		2025/03
+    2	申請年月日	置換	2026/03/20	2026/11/20
+    （2 行）
+ok 33 show-table dvDetail
+ok 34 select-row gridHead 13
+    F_No	F_Item	F_Type	F_Before	F_After
+    1	氏名	置換	六会　隠居	六会　隠居ながいなまえながいなまえながいなまえ
+    2	住所	置換	藤沢市見本町12-1	藤沢市見本町ああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああ
+    3	申請年月日	追加		2026/11/20
+    （3 行）
+ok 35 show-table dvDetail
+ok 36 select-row gridHead 14
+    F_No	F_Item	F_Type	F_Before	F_After
+    1	メールアドレス	追加		g12.m@example.jp
+    2	申請年月日	追加		2026/11/20
+    （2 行）
+ok 37 show-table dvDetail
+ok 38 select-row gridHead 15
+    F_No	F_Item	F_Type	F_Before	F_After
+    1	メールアドレス	追加		g12.o@example.jp
+    2	医籍登録番号	追加		123456789
+    3	申請年月日	追加		2026/11/20
+    （3 行）
+ok 39 show-table dvDetail
+ok 40 expect-sql 2 SELECT COUNT(*) FROM t_mamis_log
+ok 41 key F11
+ok 42 msgbox Yes  [メッセージ: [確認] 12名の会員情報をMAMISのデータで更新します。よろしいですか？]
+ok 43 wait-long FormMamisImport2_DlgLog 120  [タイトル: MAMISデータ取込：取込結果]
+ok 44 dump-table dvHead log1.tsv  [行数: 1]
+    F_No	F_ID	F_Date	F_Tanto	F_File	F_CntKaiin	F_CntItem
+    1	3	2026/12/29 11:04	見本　花子	g12-main.csv	12	33
+    （1 行）
+ok 45 show-table dvHead
+    F_No	F_Code	F_Name	F_Item	F_Type	F_Before	F_After
+    1	010001	見本　太郎	住所	置換	藤沢市見本町1-1-1	神奈川県藤沢市見本町1-1-1
+    2	010001	見本　太郎	住所（建物名）	追加		みほん
+ビル３階
+    3	010001	見本　太郎	電話番号	置換	0466-00-0101	０４６６－００－０９０１
+    4	010001	見本　太郎	メールアドレス	置換	member01@example.jp	g12.a@example.jp
+    5	010001	見本　太郎	出身校	置換	見本医科大学	𠮷野医科大学
+    6	010001	見本　太郎	申請年月日	追加		2026/11/20
+    7	010002	見本　花子	メールアドレス	置換	member02@example.jp	g12.b1@example.jp
+    8	010002	見本　花子	申請年月日	追加		2026/11/20
+    9	010002	見本　花子	メールアドレス	置換	member02@example.jp	g12.b2@example.jp
+    10	010002	見本　花子	申請年月日	追加		2026/11/20
+    11	010003	藤沢　一郎	メールアドレス	置換	member03@example.jp	g12.c2@example.jp
+    12	010003	藤沢　一郎	申請年月日	追加		2026/11/20
+    13	010004	湘南　美咲	携帯電話番号	追加		090-1111-2222
+    14	010004	湘南　美咲	申請年月日	追加		2026/11/20
+    15	010006	片瀬　陽子	メールアドレス	置換	member06@example.jp	g12.f@example.jp
+    16	010006	片瀬　陽子	申請年月日	追加		2026/11/20
+    17	010010	善行　清	メールアドレス	追加		g12.z@example.jp
+    18	010010	善行　清	申請年月日	追加		2026/11/20
+    19	010007	鵠沼　誠	申請年月日	追加		2026/11/20
+    20	010007	鵠沼　誠	退会年月日	追加		2026/12/29
+    21	010007	鵠沼　誠	在籍区分	置換	在籍	退会
+    22	010007	鵠沼　誠	退会事由	追加		その他
+    23	010007	鵠沼　誠	退会事由：その他の内容	追加		検査用の理由
+    24	010011	長後　若葉	卒業年月	追加		2025/03
+    25	010011	長後　若葉	申請年月日	置換	2026/03/20	2026/11/20
+    26	010012	六会　隠居	氏名	置換	六会　隠居	六会　隠居ながいなまえながいなまえながいなまえ
+    27	010012	六会　隠居	住所	置換	藤沢市見本町12-1	藤沢市見本町ああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああ
+    28	010012	六会　隠居	申請年月日	追加		2026/11/20
+    29	010013	石川　移	メールアドレス	追加		g12.m@example.jp
+    30	010013	石川　移	申請年月日	追加		2026/11/20
+    31	010019	大庭　他	メールアドレス	追加		g12.o@example.jp
+    32	010019	大庭　他	医籍登録番号	追加		123456789
+    33	010019	大庭　他	申請年月日	追加		2026/11/20
+    （33 行）
+ok 46 show-table dvDetail
+ok 47 capture result1
+ok 48 key F12
+ok 49 wait FormMamisImport2  [タイトル: MAMISデータ取込]
+ok 50 show-sql SELECT COUNT(*) FROM t_mamis_log_detail  [値: 37]
+ok 51 show-sql SELECT Kaiin_Mail1 FROM t_kaiin WHERE ID_Kaiin = 2  [値: g12.b2@example.jp]
+ok 52 show-sql SELECT Kaiin_Mail1 FROM t_kaiin WHERE ID_Kaiin = 3  [値: g12.c2@example.jp]
+ok 53 show-sql SELECT Kaiin_IsekiTorokuNo FROM t_kaiin WHERE ID_Kaiin = 19  [値: 123456789]
+ok 54 show-sql SELECT LEN(Kaiin_Addr2) FROM t_kaiin WHERE ID_Kaiin = 1  [値: 9]
+ok 56 key F11
+ok 57 wait-long FormMamisImport2_DlgConfirm 60  [タイトル: MAMISデータ取込：取込確認]
+ok 58 show-text lblSummary  [「CSVの会員数：16名　／　取込できる：1名　／　変更なし：11名　／　取込できない：4名」（45 字）]
+ok 59 dump-table dvHead head2.tsv  [行数: 16]
+    F_No	F_Status	F_StatusType	F_Code	F_Name	F_Iseki	F_Shinsei	F_UpdateDate	F_Count	F_Content
+    1	変更なし	3	010001	見本　太郎	300001	異動	2026/12/01 09:00	0
+    2	取込可	1	010002	見本　花子	0300002	異動	2026/12/01 10:00	1	メールアドレス
+    3	変更なし	3	010002	見本　花子	300002	異動	2026/12/01 09:00	0
+    4	変更なし	3	010003	藤沢　一郎	300003	異動	2026/12/02 09:00	0
+    5	変更なし	3	010004	湘南　美咲	300004	異動	2026/12/01 09:00	0
+    6	会員なし	4		　					医籍登録番号、または氏名・性別・生年月日が一致する会員が登録されていません
+    7	変更なし	3	010005	江島　健	300005	異動		0
+    8	変更なし	3	010006	片瀬　陽子	300006	異動	2026/12/01 09:00	0
+    9	会員なし	4		架空　無人	399999	異動	2026/12/01 09:00		医籍登録番号、または氏名・性別・生年月日が一致する会員が登録されていません
+    10	対象外（退会）	6		辻堂　修	300008	異動	2026/12/01 09:00		退会した会員（会員コード 010008）のため取り込みません。再入会の場合は、会員データで再入会を登録してから取り込んでください
+    11	変更なし	3	010010	善行　清	300009	異動	2026/12/01 09:00	0
+    12	対象外（退会）	6		鵠沼　誠	300007	退会	2026/12/01 09:00		退会した会員（会員コード 010007）のため取り込みません。再入会の場合は、会員データで再入会を登録してから取り込んでください
+    13	変更なし	3	010011	長後　若葉	310011	異動	2026/12/01 09:00	0
+    14	変更なし	3	010012	六会　隠居ながいなまえながいなまえながいなまえ	310012	異動	2026/12/01 09:00	0
+    15	変更なし	3	010013	石川　移	310013	異動	2026/12/01 09:00	0
+    16	変更なし	3	010019	大庭　他	123456789	異動	2026/12/01 09:00	0
+    （16 行）
+ok 60 show-table dvHead
+ok 61 select-row gridHead 1
+    F_No	F_Item	F_Type	F_Before	F_After
+    1	メールアドレス	置換	g12.b2@example.jp	g12.b1@example.jp
+    （1 行）
+ok 62 show-table dvDetail
+ok 63 select-row gridHead 2
+    F_No	F_Item	F_Type	F_Before	F_After
+    （0 行）
+ok 64 show-table dvDetail
+ok 65 key F12
+ok 66 wait FormMamisImport2  [タイトル: MAMISデータ取込]
+ok 67 key F12
+ok 68 wait FormMain2  [タイトル: 会員管理システム]
+ok 70 click btnKaiin
+ok 71 wait-long FormKaiin2 60  [タイトル: 会員データ]
+    ID_Auto	ID_Kaiin	ID_KaiinGroup	CD_Kaiin	Kaiin_Name	Kaiin_NameKana	Kaiin_Sex	Kaiin_DateBirth	Kaiin_Post	Kaiin_Addr1	Kaiin_Addr2	Kaiin_Tel1	Kaiin_Tel2	Kaiin_Fax	Kaiin_Mail1	Kaiin_Mail2	Kaiin_IsekiTorokuNo	Kaiin_DateIsekiToroku	Kaiin_ShusshinKo	Kaiin_DateSotsugyo	Kaiin_ShusshinIn	Kaiin_DateShuryo	Kaiin_DateShutokuGakui	Kaiin_TypeZaiseki	Kaiin_DateShonin	Kaiin_DateToroku	Kaiin_DateNyukai	Kaiin_TypeKaiin	ID_Ishikai_Idomae	ID_Shinryoka_Main	ID_Iryokikan	ID_ShisetsuGyomu	Kaiin_Shiteii	Kaiin_ShiteiiEtc	Kaiin_BankCode1	Kaiin_BankShitenCode1	Kaiin_BankKozaType1	Kaiin_BankKozaNo1	Kaiin_BankKozaName1	Kaiin_BankCode2	Kaiin_BankShitenCode2	Kaiin_BankKozaType2	Kaiin_BankKozaNo2	Kaiin_BankKozaName2	Kaiin_BankCode3	Kaiin_BankShitenCode3	Kaiin_BankKozaType3	Kaiin_BankKozaNo3	Kaiin_BankKozaName3	Kaiin_DateTaikai	Kaiin_TypeTaikaiJiyu	Kaiin_TaikaiEtcmemo	Kaiin_BunshoSofusaki	Kaiin_FaxSofusaki	Kaiin_KaihiUchiwake	Kaiin_DateShinsei	Kaiin_TypeGenmen	Kaiin_NameOld	Kaiin_NameKanaOld	ID_Ishikai_Idosaki	Kaiin_JushoKeisai	Kaiin_Memo	LastUpdateUser	LastUpdate
+    1429	1	1	10001	見本　太郎	ﾐﾎﾝ ﾀﾛｳ	1	1965/04/12	251-0000	神奈川県藤沢市見本町1-1-1	みほん
+ビル３階	０４６６－００－０９０１	090-0000-0101	0466-00-0201	g12.a@example.jp		300001	1991/04/12	𠮷野医科大学	1991/03/01	見本医科大学大学院	1995/03/01	1995/03/01	1		1998/04/01	1998/04/01	2	0	1	1	1	1058	学校医	138	611	1	1000001	ﾐﾎﾝ ﾀﾛｳ	2304	1	2	1100001	ﾐﾎﾝ ﾀﾛｳ	0	0	0				0		true	true	true	2026/11/20	0			0	false	架空の会員	2	2026/12/29 11:04:52
+    1430	2	2	10002	見本　花子	ﾐﾎﾝ ﾊﾅｺ	2	1972/09/03	251-0000	藤沢市見本町2-2-2		0466-00-0102			g12.b2@example.jp		300002	1998/09/03						1		2006/10/01	2006/10/01	3	0	4	1	4	0		138	611	1	1000002	ﾐﾎﾝ ﾊﾅｺ	0	0	0			0	0	0				0		true	true	true	2026/11/20	3	例示　花子	ﾚｲｼﾞ ﾊﾅｺ	0	false		2	2026/12/29 11:04:52
+    1431	3	3	10003	藤沢　一郎	ﾌｼﾞｻﾜ ｲﾁﾛｳ	1	1958/01/25	251-0000	藤沢市見本町3-3-3		0466-00-0103			g12.c2@example.jp		300003	1984/01/25						1		1990/06/01	1990/06/01	1	0	3	2	5	0		138	611	1	1000003	ﾌｼﾞｻﾜ ｲﾁﾛｳ	0	0	0			0	0	0				0		true	true	true	2026/11/20	0			0	false		2	2026/12/29 11:04:52
+    1432	4	4	10004	湘南　美咲	ｼｮｳﾅﾝ ﾐｻｷ	2	1980/11/30	251-0000	藤沢市見本町4-4-4		0466-00-0104	090-1111-2222		member04@example.jp		300004	2006/11/30						1		2012/04/01	2012/04/01	3	0	1	2	8	0		138	611	1	1000004	ｼｮｳﾅﾝ ﾐｻｷ	0	0	0			0	0	0				0		true	true	true	2026/11/20	0			0	false		2	2026/12/29 11:04:52
+    1433	5	5	10005	江島　健	ｴﾉｼﾏ ｹﾝ	1	1976/07/07	251-0000	藤沢市見本町5-5-5		0466-00-0105			member05@example.jp		300005	2002/07/07						1		2010/04/01	2010/04/01	3	0	4	2	8	0		138	611	1	1000005	ｴﾉｼﾏ ｹﾝ	0	0	0			0	0	0				0		true	true	true		0			0	false		1	2026/12/01 10:00:00
+    1434	6	6	10006	片瀬　陽子	ｶﾀｾ ﾖｳｺ	2	1969/02/14	251-0000	藤沢市見本町6-6-6		0466-00-0106			g12.f@example.jp		300006	1995/02/14						1		2001/08/01	2001/08/01	2	0	1	3	1	0		138	611	1	1000006	ｶﾀｾ ﾖｳｺ	0	0	0			0	0	0				0		true	true	true	2026/11/20	0			0	false		2	2026/12/29 11:04:52
+    1438	10	9	10010	善行　清	ｾﾞﾝｷﾞｮｳ ｷﾖｼ	1	1960/03/15	251-0000	藤沢市見本町10-1		0466-01-0010			g12.z@example.jp		300009	1986/05/20						1		2019/04/01	2019/04/01	3	0	15	2	8	0		138	611	1	2000010	ｾﾞﾝｷﾞｮｳ ｷﾖｼ	0	0	0			0	0	0				0		true	true	true	2026/11/20	0			0	false		2	2026/12/29 11:04:52
+    1439	11	11	10011	長後　若葉	ﾁｮｳｺﾞ ﾜｶﾊﾞ	2	2000/02/29	251-0000	藤沢市見本町11-1		0466-01-0011					310011	2026/03/25		2025/03/01				1	2026/04/01	2026/04/01	2026/04/01	6	0	39	2	8	0		138	611	1	2000011	ﾁｮｳｺﾞ ﾜｶﾊﾞ	0	0	0			0	0	0				0		true	true	true	2026/11/20	7			0	false		2	2026/12/29 11:04:52
+    1440	12	12	10012	六会　隠居ながいなまえながいなまえながいなまえ	ﾑﾂｱｲ ｲﾝｷｮ	1	1942/08/15	251-0000	藤沢市見本町ああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああ		0466-01-0012		0466-00-0212			310012	1968/05/01						1		1975/04/01	1975/04/01	4	0	24	0	26	0		138	611	1	2000012	ﾑﾂｱｲ ｲﾝｷｮ	2304	1	1	1100012	ﾑﾂｱｲ ｲﾝｷｮ	1	100	1	1200012	ﾑﾂｱｲ ﾀｶｼ		0		false	false	false	2026/11/20	1			0	false		2	2026/12/29 11:04:52
+    1441	13	13	10013	石川　移	ｲｼｶﾜ ｳﾂﾙ	1	1970/05/05	251-0000	藤沢市見本町13-1		0466-01-0013			g12.m@example.jp		310013	1996/05/20						2		2015/07/01	2015/07/01	5	365	30	2	8	0		138	611	1	2000013	ｲｼｶﾜ ｳﾂﾙ	0	0	0			0	0	0				0		true	true	true	2026/11/20	5			0	false		2	2026/12/29 11:04:52
+    1443	15	15	10015	市民　一子	ｼﾐﾝ ｲﾁｺ	2	1970/05/05	251-0000	藤沢市見本町15-1		0466-01-0015					310015	1996/05/20						1		2016/04/01	2016/04/01	3	0	28	4	8	0		138	611	1	2000015	ｼﾐﾝ ｲﾁｺ	0	0	0			0	0	0				0		true	true	true		0			0	false		2	2026/12/01 10:00:00
+    1444	16	16	10016	市民　二郎	ｼﾐﾝ ｼﾞﾛｳ	1	1997/10/10	251-0000	藤沢市見本町16-1		0466-01-0016					310016	2022/05/01						1		2026/08/01	2026/08/01	3	0	21	4	8	0		138	611	1	2000016	ｼﾐﾝ ｼﾞﾛｳ	0	0	0			0	0	0				0		true	true	true		4			0	false		2	2026/12/01 10:00:00
+    1447	19	19	10019	大庭　他	ｵｵﾊﾞ ﾎｶ	1	1997/04/02	251-0000	藤沢市見本町19-1		0466-01-0019			g12.o@example.jp		123456789	2020/03/25						1		2020/04/01	2020/04/01	9	0	27	6	25	0		138	611	1	2000019	ｵｵﾊﾞ ﾎｶ	0	0	0			0	0	0				0		true	true	true	2026/11/20	6			0	false		2	2026/12/29 11:04:52
+    （13 行）
+ok 72 show-table dvKaiin
+ALL PASSED

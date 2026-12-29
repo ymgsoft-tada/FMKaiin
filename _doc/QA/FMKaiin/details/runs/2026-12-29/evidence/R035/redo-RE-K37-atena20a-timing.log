@@ -1,0 +1,99 @@
+# 行	命令の時間(ms)	開始からの時間(ms)	命令
+4	5663	5663	wait-long FormLogin2 300
+5	69	5732	dump-sql out\t_kaiin.tsv SELECT ID_Kaiin, CD_Kaiin, ID_KaiinGroup, Kaiin_Name, Kaiin_TypeZaiseki, Kaiin_TypeKaiin, Kaiin_DateNyukai, Kaiin_DateTaikai, Kaiin_BunshoSofusaki, ID_Iryokikan, Kaiin_Post, Kaiin_Addr1, Kaiin_Addr2, Kaiin_BankCode1, Kaiin_BankShitenCode1, Kaiin_BankKozaType1, Kaiin_BankKozaNo1, Kaiin_BankCode2, Kaiin_BankShitenCode2, Kaiin_BankKozaType2, Kaiin_BankKozaNo2, Kaiin_BankCode3, Kaiin_BankShitenCode3, Kaiin_BankKozaType3, Kaiin_BankKozaNo3 FROM t_kaiin ORDER BY ID_Auto
+6	76	5808	dump-sql out\t_kaiin_kaihi.tsv SELECT ID_Auto, ID_Kaiin, ID_Kaihi, KaihiShiharai, KaihiTypeIkai FROM t_kaiin_kaihi ORDER BY ID_Auto
+7	57	5865	dump-sql out\t_kaihi.tsv SELECT ID_Kaihi, CD_Kaihi, Kaihi_Name, Kaihi_Zokusei, Kaihi_GetsugakuCost1, Kaihi_GetsugakuCost2, Kaihi_GetsugakuCost3, Kaihi_GetsugakuCost4, Kaihi_GetsugakuCost5, Kaihi_GetsugakuCost6, Kaihi_GetsugakuCost7, Kaihi_GetsugakuCost8, Kaihi_GetsugakuCost9, Kaihi_GetsugakuCost10, Kaihi_GetsugakuCost11, Kaihi_GetsugakuCost12 FROM t_kaihi ORDER BY ID_Auto
+8	63	5928	dump-sql out\t_kaiin_chosei.tsv SELECT ID_Auto, ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Shiharai FROM t_kaiin_chosei ORDER BY ID_Auto
+9	60	5988	dump-sql out\t_iryokikan.tsv SELECT ID_Iryokikan, IRK_Code, IRK_Name, IRK_Tsusho, IRK_Post, IRK_Addr1, IRK_Addr2, IRK_TaikaiKbn FROM t_iryokikan ORDER BY ID_Auto
+10	139	6127	dump-sql out\t_bank_code.tsv SELECT BCD_Code, BCD_CodeShiten, BCD_FullName, BCD_NameShiten FROM t_bank_code ORDER BY ID_Auto
+11	1074	7201	login 1 mihon
+12	6017	13218	wait-long FormMain2 300
+13	308	13526	click navHikiotoshi
+14	187	13713	res
+15	0	13713	tick
+16	304	14017	click btnRepAtenaLabel
+17	741	14758	wait-long FormOutAtenaLabel2 300
+18	0	14759	tick
+19	1	14760	show-value lblCount.Text
+21	94	14854	set rdoKaiin checked:true
+22	4	14858	set cmbPaper index:1
+23	15	14873	type numRow 1
+24	10	14883	press Tab
+25	10	14893	type numCol 1
+26	19	14912	press Tab
+27	1	14913	type numCopy 1
+28	5	14918	press Tab
+29	0	14918	expect-value numRow.Value 1
+30	0	14918	expect-value numCol.Value 1
+31	3	14922	expect-value numCopy.Value 1
+32	1	14923	show-value lblCount.Text
+33	13	14936	dump-table dvGrid out\kaiin-20a.grid.tsv
+34	0	14936	tick
+35	315	15251	key F9
+36	744	15995	wait-long FormReportPreview2 900
+37	0	15995	tick
+38	1	15996	show-value repInfo.MaxPage
+39	307	16303	click btnSave
+40	1476	17779	filedialog out\kaiin-20a.pdf
+41	759	18538	wait-long FormReportPreview2 900
+42	0	18538	tick
+43	309	18847	close
+44	757	19604	wait FormOutAtenaLabel2
+45	307	19911	key F7
+46	1298	21209	filedialog out\kaiin-20a.csv
+47	753	21962	wait-long FormLogView2 300
+48	1	21963	dump-table Table out\kaiin-20a.csv.log.tsv
+49	307	22270	click btnClose
+50	739	23009	wait FormOutAtenaLabel2
+52	136	23145	set rdoIkai checked:true
+53	4	23149	set cmbPaper index:1
+54	1	23150	type numRow 1
+55	2	23152	press Tab
+56	1	23153	type numCol 1
+57	3	23156	press Tab
+58	1	23157	type numCopy 1
+59	2	23160	press Tab
+60	0	23160	expect-value numRow.Value 1
+61	0	23160	expect-value numCol.Value 1
+62	1	23161	expect-value numCopy.Value 1
+63	0	23161	show-value lblCount.Text
+64	6	23167	dump-table dvGrid out\ikai-20a.grid.tsv
+65	0	23167	tick
+66	317	23484	key F9
+67	755	24239	wait-long FormReportPreview2 900
+68	0	24239	tick
+69	0	24239	show-value repInfo.MaxPage
+70	309	24549	click btnSave
+71	1266	25815	filedialog out\ikai-20a.pdf
+72	753	26568	wait-long FormReportPreview2 900
+73	0	26568	tick
+74	307	26875	close
+75	755	27630	wait FormOutAtenaLabel2
+77	80	27710	set rdoIryo checked:true
+78	6	27716	set cmbPaper index:1
+79	2	27718	type numRow 1
+80	5	27724	press Tab
+81	8	27732	type numCol 1
+82	20	27752	press Tab
+83	1	27753	type numCopy 1
+84	3	27756	press Tab
+85	1	27757	expect-value numRow.Value 1
+86	0	27757	expect-value numCol.Value 1
+87	0	27757	expect-value numCopy.Value 1
+88	5	27762	show-value lblCount.Text
+89	4	27766	dump-table dvGrid out\iryo-20a.grid.tsv
+90	0	27766	tick
+91	309	28075	key F9
+92	752	28827	wait-long FormReportPreview2 900
+93	0	28828	tick
+94	0	28828	show-value repInfo.MaxPage
+95	307	29135	click btnSave
+96	1252	30388	filedialog out\iryo-20a.pdf
+97	753	31141	wait-long FormReportPreview2 900
+98	0	31141	tick
+99	307	31449	close
+100	742	32191	wait FormOutAtenaLabel2
+101	184	32375	res
+102	308	32683	key F12
+103	755	33438	wait FormMain2
+104	185	33623	res

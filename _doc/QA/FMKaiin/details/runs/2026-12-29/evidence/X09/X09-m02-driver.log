@@ -1,0 +1,62 @@
+ok 5 login 1 mihon
+ok 6 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 7 clip-mark  [番号 7983]
+ok 8 click btnKaiin
+ok 9 wait-long FormKaiin2 60  [タイトル: 会員データ]
+ok 10 key F2
+ok 11 wait-long FormKaiin2_DlgEntry 60  [タイトル: 会員データ：追加]
+ok 12 show-value iName.MaxLength  [値: 15]
+ok 13 show-value iCode.MaxLength  [値: 6]
+ok 14 show-value iName.InputFilter  [値: ComponentSUI.SInputFilter]
+ok 15 show-value iCode.InputFilter  [値: ComponentSUI.SInputFilter]
+ok 17 paste iName あいうえおかきくけこさしすせそたちつてと  [→ 「あいうえおかきくけこさしすせそ」（15 字）]
+ok 18 expect-text iName あいうえおかきくけこさしすせそ
+ok 19 paste iCode 12a345678  [→ 「123456」（6 字）]
+ok 20 expect-text iCode 123456
+ok 21 show-tooltip  [なし]
+ok 23 type iName 山田太郎  [→ 「山田太郎」（4 字）]
+ok 24 focus iName  [フォーカス: iName]
+ok 25 vkey Home  [フォーカス: iName]
+ok 26 vkey Right 2  [フォーカス: iName]
+ok 27 paste-add iName あいうえおかきくけこさしすせそたちつてと  [→ 「山田太郎あいうえおかきくけこさ」（15 字）]
+ok 28 show-text iName  [「山田太郎あいうえおかきくけこさ」（15 字）]
+ok 29 type iCode 12  [→ 「12」（2 字）]
+ok 30 paste-add iCode 12a345678  [→ 「121234」（6 字）]
+ok 31 expect-text iCode 121234
+ok 33 paste iCode abc  [→ 「121234」（6 字）]
+ok 34 show-text iCode  [「121234」（6 字）]
+ok 36 drop-info iName  [型 STextBox < SEditBase < TextBox < TextBoxBase < Control < Component < MarshalByRefObject / [iName AllowDrop=False OLE=False ファイル=False][secBody AllowDrop=False OLE=False ファイル=False][FormKaiin2_DlgEntry AllowDrop=False OLE=False ファイル=False]]
+ok 37 drop-info iCode  [型 STextBox < SEditBase < TextBox < TextBoxBase < Control < Component < MarshalByRefObject / [iCode AllowDrop=False OLE=False ファイル=False][secBody AllowDrop=False OLE=False ファイル=False][FormKaiin2_DlgEntry AllowDrop=False OLE=False ファイル=False]]
+ok 38 drop-info iNameFurigana  [型 STextBox < SEditBase < TextBox < TextBoxBase < Control < Component < MarshalByRefObject / [iNameFurigana AllowDrop=False OLE=False ファイル=False][secBody AllowDrop=False OLE=False ファイル=False][FormKaiin2_DlgEntry AllowDrop=False OLE=False ファイル=False]]
+ok 39 key F7
+ok 40 drop-info iMemo  [型 STextBox < SEditBase < TextBox < TextBoxBase < Control < Component < MarshalByRefObject / [iMemo AllowDrop=False OLE=False ファイル=False][tabPage3 AllowDrop=False OLE=False ファイル=False][tabInfo AllowDrop=False OLE=False ファイル=False][secBody AllowDrop=False OLE=False ファイル=False][FormKaiin2_DlgEntry AllowDrop=False OLE=False ファイル=False]]
+ok 41 key F5
+ok 42 capture m02-f004
+ok 43 key F12
+ok 44 msgbox Yes  [メッセージ: [確認] 入力内容をキャンセルします。編集した内容は破棄されますがよろしいですか？]
+ok 45 wait FormKaiin2  [タイトル: 会員データ]
+ok 46 key F12
+ok 47 wait FormMain2  [タイトル: 会員管理システム]
+ok 48 click navMaster
+ok 49 click btnMasterIkaiKaihi
+ok 50 wait FormMasterKaihi2  [タイトル: 医会会費マスタ]
+ok 51 key F2
+ok 52 wait FormMasterKaihi2_DlgEntry  [タイトル: 医会会費マスタ：追加]
+ok 53 show-value iCode.MaxLength  [値: 5]
+ok 54 show-value iName.MaxLength  [値: 30]
+ok 55 paste iCode 12a345678  [→ 「12345」（5 字）]
+ok 56 expect-text iCode 12345
+ok 57 type iCode 1  [→ 「1」（1 字）]
+ok 58 paste-add iCode 12a345678  [→ 「11234」（5 字）]
+ok 59 expect-text iCode 11234
+ok 60 paste iName {あ*40}  [→ 「ああああああああああああああああああああああああああああああ」（30 字）]
+ok 61 show-text iName  [「ああああああああああああああああああああああああああああああ」（30 字）]
+ok 62 drop-info iCode  [型 STextBox < SEditBase < TextBox < TextBoxBase < Control < Component < MarshalByRefObject / [iCode AllowDrop=False OLE=False ファイル=False][secBody AllowDrop=False OLE=False ファイル=False][FormMasterKaihi2_DlgEntry AllowDrop=False OLE=False ファイル=False]]
+ok 63 drop-info iName  [型 STextBox < SEditBase < TextBox < TextBoxBase < Control < Component < MarshalByRefObject / [iName AllowDrop=False OLE=False ファイル=False][secBody AllowDrop=False OLE=False ファイル=False][FormMasterKaihi2_DlgEntry AllowDrop=False OLE=False ファイル=False]]
+ok 64 drop-info iShortName  [型 STextBox < SEditBase < TextBox < TextBoxBase < Control < Component < MarshalByRefObject / [iShortName AllowDrop=False OLE=False ファイル=False][secBody AllowDrop=False OLE=False ファイル=False][FormMasterKaihi2_DlgEntry AllowDrop=False OLE=False ファイル=False]]
+ok 65 capture m02-f048
+ok 66 key F12
+ok 67 msgbox Yes  [メッセージ: [確認] 入力内容をキャンセルします。編集した内容は破棄されますがよろしいですか？]
+ok 68 wait FormMasterKaihi2  [タイトル: 医会会費マスタ]
+ok 69 chk expect-clip-unchanged  [SAME]
+ALL PASSED

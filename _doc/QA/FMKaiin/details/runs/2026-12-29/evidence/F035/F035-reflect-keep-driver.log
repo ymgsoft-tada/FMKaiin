@@ -1,0 +1,108 @@
+ok 5 login 1 mihon
+ok 6 wait FormMain2  [タイトル: 会員管理システム]
+ok 7 click navMaster
+ok 8 click btnMasterBasic
+ok 9 wait FormMasterBasic2  [タイトル: 基本情報]
+ok 10 key F5
+ok 11 wait FormMasterBasic2_Bank  [タイトル: 銀行情報]
+ok 12 key F2
+ok 13 wait FormMasterBasic2_Bank_DlgEntry  [タイトル: 銀行情報：追加]
+ok 14 type iBankCode 138  [→ 「138」（3 字）]
+ok 15 vkey Tab  [フォーカス: iShitenCode]
+ok 16 type iShitenCode 611  [→ 「611」（3 字）]
+ok 17 vkey Tab  [フォーカス: iKozaType]
+ok 18 set iKozaType index:1
+ok 19 type iKozaNo 12  [→ 「12」（2 字）]
+ok 20 vkey Tab  [フォーカス: iCodeCompany]
+ok 21 type iCodeCompany 1234567890  [→ 「1234567890」（10 字）]
+ok 22 vkey Tab  [フォーカス: iBankCode]
+ok 23 key F11
+ok 24 wait FormMasterBasic2_Bank  [タイトル: 銀行情報]
+ok 25 expect-sql 1 SELECT COUNT(*) FROM t_bank WHERE ID_Bank = 3 AND BNK_Code = 138 AND BNK_CodeShiten = 611 AND BNK_KozaType = 2 AND BNK_KozaNo = '12' AND BNK_CodeCompany = '1234567890'
+ok 26 key F12
+ok 27 wait FormMasterBasic2  [タイトル: 基本情報]
+ok 28 type iName 検証用の医師会  [→ 「検証用の医師会」（7 字）]
+ok 29 vkey Tab  [フォーカス: iNameFurigana]
+ok 30 type iNameFurigana ｹﾝｼｮｳﾖｳﾉｲｼｶｲ  [→ 「ｹﾝｼｮｳﾖｳﾉｲｼｶｲ」（12 字）]
+ok 31 vkey Tab  [フォーカス: iNameDaihyo]
+ok 32 type iNameDaihyo 検証　代表  [→ 「検証　代表」（5 字）]
+ok 33 vkey Tab  [フォーカス: iPost1]
+ok 34 type iPost1 999  [→ 「999」（3 字）]
+ok 35 type iPost2 8888  [→ 「8888」（4 字）]
+ok 36 vkey Tab  [フォーカス: iAddr1]
+ok 37 type iAddr1 検証市検証町9-9  [→ 「検証市検証町9－9」（9 字）]
+ok 38 vkey Tab  [フォーカス: iAddr2]
+ok 39 type iAddr2 検証ビル  [→ 「検証ビル」（4 字）]
+ok 40 vkey Tab  [フォーカス: iTel1_1]
+ok 41 type iTel1_1 099  [→ 「099」（3 字）]
+ok 42 type iTel1_2 111  [→ 「111」（3 字）]
+ok 43 type iTel1_3 2222  [→ 「2222」（4 字）]
+ok 44 vkey Tab  [フォーカス: iFax_1]
+ok 45 type iFax_1 099  [→ 「099」（3 字）]
+ok 46 type iFax_2 333  [→ 「333」（3 字）]
+ok 47 type iFax_3 4444  [→ 「4444」（4 字）]
+ok 48 vkey Tab  [フォーカス: iHojinNo]
+ok 49 type iHojinNo 1234567890123  [→ 「1234567890123」（13 字）]
+ok 50 vkey Tab  [フォーカス: iDispSeireki]
+ok 51 set iDispSeireki index:0
+ok 52 set iBank index:1
+ok 53 expect-value iBank.SelectedValue 3
+ok 54 key F11
+ok 55 wait FormMain2  [タイトル: 会員管理システム]
+ok 56 expect-sql 3 SELECT ID_Bank FROM t_basic
+ok 57 expect-sql 1 SELECT COUNT(*) FROM t_basic WHERE BAS_Name = '検証用の医師会' AND BAS_NameFurigana = 'ｹﾝｼｮｳﾖｳﾉｲｼｶｲ' AND BAS_NameDaihyo = '検証　代表' AND BAS_Addr2 = '検証ビル' AND BAS_HojinNo = '1234567890123' AND BAS_DispSeireki = True
+ok 58 expect-sql 999-8888 SELECT BAS_Post FROM t_basic
+ok 59 expect-sql 099-111-2222 SELECT BAS_Tel1 FROM t_basic
+ok 60 expect-sql 099-333-4444 SELECT BAS_Fax FROM t_basic
+ok 61 click navHikiotoshi
+ok 62 click btnRepSeikyuMinyukin
+ok 63 wait FormOutSeikyuMinyukin2  [タイトル: 未入金者用請求書]
+ok 64 set iTaishoYM 2026/12/01
+ok 65 set iKaiinFrom index:0
+ok 66 set iKaiinTo index:0
+ok 67 key F9
+ok 68 wait-long FormReportPreview2 180  [タイトル: 印刷プレビュー]
+ok 69 click btnSave
+ok 70 filedialog out\reflect-r015.pdf  [ダイアログ: 名前を付けて保存]
+ok 71 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 72 close
+ok 73 wait FormOutSeikyuMinyukin2  [タイトル: 未入金者用請求書]
+ok 74 key F12
+ok 75 wait FormMain2  [タイトル: 会員管理システム]
+ok 76 click btnCreateBankFile
+ok 77 wait FormCreateBankFile2  [タイトル: FBデータ作成]
+ok 78 expect-value iBank.SelectedValue 3
+ok 79 type iDateYM 2026/12  [→ 「2026/12」（7 字）]
+ok 80 press Tab
+ok 81 type iDate 2026/12/25  [→ 「2026/12/25」（10 字）]
+ok 82 press Tab
+ok 83 key F11
+ok 84 filedialog out\reflect-fb.TXT  [ダイアログ: 保存先を指定してください。]
+ok 85 wait-long FormLogView2 120  [タイトル: 実行結果]
+ok 86 click btnClose
+ok 87 wait FormCreateBankFile2  [タイトル: FBデータ作成]
+ok 88 key F12
+ok 89 wait FormMain2  [タイトル: 会員管理システム]
+ok 90 click btnXlsFurikomi
+ok 91 wait FormOutExcelFurikomi2  [タイトル: Excel出力：医師信用組合振込データ一覧]
+ok 92 type iDateYM 2026/12  [→ 「2026/12」（7 字）]
+ok 93 press Tab
+ok 94 key F11
+ok 95 filedialog out\reflect-furikomi.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 96 sleep 1500
+ok 97 wait-long FormOutExcelFurikomi2 120  [タイトル: Excel出力：医師信用組合振込データ一覧]
+ok 98 key F12
+ok 99 wait FormMain2  [タイトル: 会員管理システム]
+ok 100 click navKaiin
+ok 101 click btnRepIryoKikanList
+ok 102 wait FormOutIryoKikan2  [タイトル: 医療機関一覧表]
+ok 103 key F9
+ok 104 wait-long FormReportPreview2 120  [タイトル: 印刷プレビュー]
+ok 105 click btnSave
+ok 106 filedialog out\reflect-iryo.pdf  [ダイアログ: 名前を付けて保存]
+ok 107 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 108 close
+ok 109 wait FormOutIryoKikan2  [タイトル: 医療機関一覧表]
+ok 110 key F12
+ok 111 wait FormMain2  [タイトル: 会員管理システム]
+ALL PASSED

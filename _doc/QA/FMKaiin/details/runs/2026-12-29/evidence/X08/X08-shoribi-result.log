@@ -1,0 +1,189 @@
+ok 5 login 1 mihon
+ok 6 wait FormMain2  [タイトル: 会員管理システム]
+ok 7 click navHikiotoshi
+ok 8 click btnXlsFurikomi
+ok 9 wait FormOutExcelFurikomi2  [タイトル: Excel出力：医師信用組合振込データ一覧]
+ok 10 type iDateYM 2026/12  [→ 「2026/12」（7 字）]
+ok 11 press Tab
+ok 12 show-value iDateYM.Value  [値: 2026/12/01]
+ok 13 expect-value iDate.Value 2027/01/15
+ok 14 type iDateYM 2027/01  [→ 「2027/01」（7 字）]
+ok 15 press Tab
+ok 16 show-value iDateYM.Value  [値: 2027/01/01]
+ok 17 expect-value iDate.Value 2027/02/15
+ok 18 type iDateYM 2027/02  [→ 「2027/02」（7 字）]
+ok 19 press Tab
+ok 20 show-value iDateYM.Value  [値: 2027/02/01]
+ok 21 expect-value iDate.Value 2027/03/15
+ok 22 type iDateYM 2027/03  [→ 「2027/03」（7 字）]
+ok 23 press Tab
+ok 24 show-value iDateYM.Value  [値: 2027/03/01]
+ok 25 expect-value iDate.Value 2027/04/15
+ok 26 type iDateYM 2027/04  [→ 「2027/04」（7 字）]
+ok 27 press Tab
+ok 28 show-value iDateYM.Value  [値: 2027/04/01]
+ok 29 expect-value iDate.Value 2027/05/17
+ok 30 type iDateYM 2027/07  [→ 「2027/07」（7 字）]
+ok 31 press Tab
+ok 32 show-value iDateYM.Value  [値: 2027/07/01]
+ok 33 expect-value iDate.Value 2027/08/16
+ok 34 type iDateYM 2028/01  [→ 「2028/01」（7 字）]
+ok 35 press Tab
+ok 36 show-value iDateYM.Value  [値: 2028/01/01]
+ok 37 expect-value iDate.Value 2028/02/15
+ok 38 type iDateYM 2028/02  [→ 「2028/02」（7 字）]
+ok 39 press Tab
+ok 40 show-value iDateYM.Value  [値: 2028/02/01]
+ok 41 expect-value iDate.Value 2028/03/15
+ok 42 type iDateYM 2019/04  [→ 「2019/04」（7 字）]
+ok 43 press Tab
+ok 44 show-value iDateYM.Value  [値: 2019/04/01]
+ok 45 expect-value iDate.Value 2019/05/15
+ok 46 type iDateYM 2019/05  [→ 「2019/05」（7 字）]
+ok 47 press Tab
+ok 48 show-value iDateYM.Value  [値: 2019/05/01]
+ok 49 expect-value iDate.Value 2019/06/17
+ok 50 type iDateYM H31/4  [→ 「H31/4」（5 字）]
+ok 51 press Tab
+ok 52 show-value iDateYM.Value  [値: 2019/04/01]
+ok 53 expect-value iDate.Value 2019/05/15
+ok 54 type iDateYM R1/5  [→ 「R1/5」（4 字）]
+ok 55 press Tab
+ok 56 show-value iDateYM.Value  [値: 2019/05/01]
+ok 57 expect-value iDate.Value 2019/06/17
+ok 58 type iDateYM 2100/11  [→ 「2100/11」（7 字）]
+ok 59 press Tab
+ok 60 show-value iDateYM.Value  [値: 2100/11/01]
+ok 61 expect-value iDate.Value 2100/12/15
+ok 62 key F12
+ok 63 wait FormMain2  [タイトル: 会員管理システム]
+ok 64 click btnXlsFurikomiIrai
+ok 65 wait FormOutExcelFurikomiIrai2  [タイトル: Excel出力：振込依頼書]
+ok 66 type iDateYM 2026/12  [→ 「2026/12」（7 字）]
+ok 67 press Tab
+ok 68 show-value iDateYM.Value  [値: 2026/12/01]
+ok 69 expect-value iDate.Value 2027/01/15
+ok 70 type iDateYM 2027/01  [→ 「2027/01」（7 字）]
+ok 71 press Tab
+ok 72 show-value iDateYM.Value  [値: 2027/01/01]
+ok 73 expect-value iDate.Value 2027/02/15
+ok 74 type iDateYM 2027/02  [→ 「2027/02」（7 字）]
+ok 75 press Tab
+ok 76 show-value iDateYM.Value  [値: 2027/02/01]
+ok 77 expect-value iDate.Value 2027/03/15
+ok 78 type iDateYM 2027/03  [→ 「2027/03」（7 字）]
+ok 79 press Tab
+ok 80 show-value iDateYM.Value  [値: 2027/03/01]
+ok 81 expect-value iDate.Value 2027/04/15
+ok 82 type iDateYM 2027/04  [→ 「2027/04」（7 字）]
+ok 83 press Tab
+ok 84 show-value iDateYM.Value  [値: 2027/04/01]
+ok 85 expect-value iDate.Value 2027/05/17
+ok 86 type iDateYM 2027/07  [→ 「2027/07」（7 字）]
+ok 87 press Tab
+ok 88 show-value iDateYM.Value  [値: 2027/07/01]
+ok 89 expect-value iDate.Value 2027/08/16
+ok 90 type iDateYM 2028/01  [→ 「2028/01」（7 字）]
+ok 91 press Tab
+ok 92 show-value iDateYM.Value  [値: 2028/01/01]
+ok 93 expect-value iDate.Value 2028/02/15
+ok 94 type iDateYM 2028/02  [→ 「2028/02」（7 字）]
+ok 95 press Tab
+ok 96 show-value iDateYM.Value  [値: 2028/02/01]
+ok 97 expect-value iDate.Value 2028/03/15
+ok 98 type iDateYM 2019/04  [→ 「2019/04」（7 字）]
+ok 99 press Tab
+ok 100 show-value iDateYM.Value  [値: 2019/04/01]
+ok 101 expect-value iDate.Value 2019/05/15
+ok 102 type iDateYM 2019/05  [→ 「2019/05」（7 字）]
+ok 103 press Tab
+ok 104 show-value iDateYM.Value  [値: 2019/05/01]
+ok 105 expect-value iDate.Value 2019/06/17
+ok 106 type iDateYM H31/4  [→ 「H31/4」（5 字）]
+ok 107 press Tab
+ok 108 show-value iDateYM.Value  [値: 2019/04/01]
+ok 109 expect-value iDate.Value 2019/05/15
+ok 110 type iDateYM R1/5  [→ 「R1/5」（4 字）]
+ok 111 press Tab
+ok 112 show-value iDateYM.Value  [値: 2019/05/01]
+ok 113 expect-value iDate.Value 2019/06/17
+ok 114 type iDateYM 2100/11  [→ 「2100/11」（7 字）]
+ok 115 press Tab
+ok 116 show-value iDateYM.Value  [値: 2100/11/01]
+ok 117 expect-value iDate.Value 2100/12/15
+ok 118 key F12
+ok 119 wait FormMain2  [タイトル: 会員管理システム]
+ok 120 click btnXlsNofusho
+ok 121 wait FormOutExcelNofusho2  [タイトル: Excel出力：会費納付書]
+ok 122 type iDateYM 2026/12  [→ 「2026/12」（7 字）]
+ok 123 press Tab
+ok 124 show-value iDateYM.Value  [値: 2026/12/01]
+ok 125 expect-value iDate.Value 2027/01/15
+ok 126 type iDateYM 2027/01  [→ 「2027/01」（7 字）]
+ok 127 press Tab
+ok 128 show-value iDateYM.Value  [値: 2027/01/01]
+ok 129 expect-value iDate.Value 2027/02/15
+ok 130 type iDateYM 2027/02  [→ 「2027/02」（7 字）]
+ok 131 press Tab
+ok 132 show-value iDateYM.Value  [値: 2027/02/01]
+ok 133 expect-value iDate.Value 2027/03/15
+ok 134 type iDateYM 2027/03  [→ 「2027/03」（7 字）]
+ok 135 press Tab
+ok 136 show-value iDateYM.Value  [値: 2027/03/01]
+ok 137 expect-value iDate.Value 2027/04/15
+ok 138 type iDateYM 2027/04  [→ 「2027/04」（7 字）]
+ok 139 press Tab
+ok 140 show-value iDateYM.Value  [値: 2027/04/01]
+ok 141 expect-value iDate.Value 2027/05/17
+ok 142 type iDateYM 2027/07  [→ 「2027/07」（7 字）]
+ok 143 press Tab
+ok 144 show-value iDateYM.Value  [値: 2027/07/01]
+ok 145 expect-value iDate.Value 2027/08/16
+ok 146 type iDateYM 2028/01  [→ 「2028/01」（7 字）]
+ok 147 press Tab
+ok 148 show-value iDateYM.Value  [値: 2028/01/01]
+ok 149 expect-value iDate.Value 2028/02/15
+ok 150 type iDateYM 2028/02  [→ 「2028/02」（7 字）]
+ok 151 press Tab
+ok 152 show-value iDateYM.Value  [値: 2028/02/01]
+ok 153 expect-value iDate.Value 2028/03/15
+ok 154 type iDateYM 2019/04  [→ 「2019/04」（7 字）]
+ok 155 press Tab
+ok 156 show-value iDateYM.Value  [値: 2019/04/01]
+ok 157 expect-value iDate.Value 2019/05/15
+ok 158 type iDateYM 2019/05  [→ 「2019/05」（7 字）]
+ok 159 press Tab
+ok 160 show-value iDateYM.Value  [値: 2019/05/01]
+ok 161 expect-value iDate.Value 2019/06/17
+ok 162 type iDateYM H31/4  [→ 「H31/4」（5 字）]
+ok 163 press Tab
+ok 164 show-value iDateYM.Value  [値: 2019/04/01]
+ok 165 expect-value iDate.Value 2019/05/15
+ok 166 type iDateYM R1/5  [→ 「R1/5」（4 字）]
+ok 167 press Tab
+ok 168 show-value iDateYM.Value  [値: 2019/05/01]
+ok 169 expect-value iDate.Value 2019/06/17
+ok 170 type iDateYM 2100/11  [→ 「2100/11」（7 字）]
+ok 171 press Tab
+ok 172 show-value iDateYM.Value  [値: 2100/11/01]
+ok 173 expect-value iDate.Value 2100/12/15
+ok 174 key F12
+ok 175 wait FormMain2  [タイトル: 会員管理システム]
+ok 177 click btnCreateBankFile
+ok 178 wait FormCreateBankFile2  [タイトル: FBデータ作成]
+ok 179 show-value iDate.Value  [値: 2026/12/25]
+ok 180 show-value iDate.Value.DayOfWeek  [値: Friday]
+ok 181 type iDateYM 2027/01  [→ 「2027/01」（7 字）]
+ok 182 press Tab
+ok 183 show-value iDate.Value  [値: 2026/12/25]
+ok 184 key F12
+ok 185 wait FormMain2  [タイトル: 会員管理システム]
+ok 187 click btnXlsFurikomi
+ok 188 wait FormOutExcelFurikomi2  [タイトル: Excel出力：医師信用組合振込データ一覧]
+ok 189 type iDateYM 1  [→ 「1」（1 字）]
+ok 190 press Tab
+ok 191 show-value iDateYM.Value  [値: 2026/01/01]
+ok 192 expect-value iDateYM.Value.Month 1
+ok 193 key F12
+ok 194 wait FormMain2  [タイトル: 会員管理システム]
+ALL PASSED

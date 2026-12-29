@@ -1,0 +1,156 @@
+ok 4 login 0 ＊＊＊
+ok 5 wait-long FormMain2 300  [タイトル: 会員管理システム]
+ok 6 click navMaster
+ok 7 res  [USER 124, GDI 99, ハンドル 693, Private 197048 KB, 最大 Working 229324 KB, 管理 114968 KB]
+ok 8 open-time click:btnMasterKyuDataIko FormKyuDataIko2  [403ms]
+ok 9 set iFileKaihi1 D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\RE\data\re-kaihi1.xlsx
+ok 10 set iFileKaihi2 D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\RE\data\re-kaihi2-many.xlsx
+ok 11 set iFileGunKoza
+ok 12 set iFileGunIkai
+ok 13 set iFileZokusei
+ok 14 tick  [73359ms]
+ok 15 click btnKaihiCheck
+ok 16 wait-long FormLogView2 900  [タイトル: 実行結果]
+ok 17 tick  [2356ms]
+    F_No	F_Type	F_Message
+    1	0	■ 会費（区分1）
+    2	0	D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\RE\data\re-kaihi1.xlsxを読み込みました。データ行：3件
+    3	0	会費区分：医師会会費
+    4	2	口座の列がないファイルのため、口座情報は取り込みません。
+    5	2	5行目（99002）：合計「9999」が月額の合計「3000」と一致しません。月額をそのまま登録します。
+    6	2	会費属性のファイルが指定されていません。追加する会費の会費属性は既定値にします。
+    7	2	会費群の実績ファイルが指定されていません。会費群は規則だけで設定します。
+    8	0	突合のみ実行します。データベースは更新しません。
+    9	0	会費群の設定　実績：0件／上4桁が実績と同じ：0件／医師会会費の先頭桁：0件／日医調整金：0件／設定なし：3件
+    10	3	会費マスターの突合結果（医師会会費）　追加：3件／更新：0件／変更なし：0件
+    11	0	■ 医会会費（区分2）
+    12	0	D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\RE\data\re-kaihi2-many.xlsxを読み込みました。データ行：1102件
+    13	0	会費区分：医会等会費
+    14	2	口座の列がないファイルのため、口座情報は取り込みません。
+    15	2	5行目（70002）：合計「9999」が月額の合計「3000」と一致しません。月額をそのまま登録します。
+    16	2	会費属性のファイルが指定されていません。追加する会費の会費属性は既定値にします。
+    17	2	会費群の実績ファイルが指定されていません。会費群は規則だけで設定します。
+    18	0	突合のみ実行します。データベースは更新しません。
+    19	0	会費 70100：名称「医療用自動車協会」→「負荷の会費0089」
+    20	0	会費 70100：１月「」→「189」
+    21	0	会費 70100：２月「」→「189」
+    22	0	会費 70100：３月「」→「189」
+    23	0	会費 70100：４月「」→「189」
+    24	0	会費 70100：５月「」→「189」
+    25	0	会費 70100：６月「」→「189」
+    26	0	会費 70100：７月「」→「189」
+    27	0	会費 70100：８月「11000」→「189」
+    28	0	会費 70100：９月「」→「189」
+    29	0	会費 70100：１０月「」→「189」
+    30	0	会費 70100：１１月「」→「189」
+    31	0	会費 70100：１２月「」→「189」
+    32	0	会費 70100：iFAXグループ(ID)「32」→「0」
+    33	0	会費 70110：名称「医療用自動車協会2」→「負荷の会費0099」
+    34	0	会費 70110：１月「」→「199」
+    35	0	会費 70110：２月「」→「199」
+    36	0	会費 70110：３月「」→「199」
+    37	0	会費 70110：４月「」→「199」
+    38	0	会費 70110：５月「」→「199」
+    39	0	会費 70110：６月「」→「199」
+    40	0	会費 70110：７月「」→「199」
+    41	0	会費 70110：８月「11000」→「199」
+    42	0	会費 70110：９月「」→「199」
+    43	0	会費 70110：１０月「」→「199」
+    44	0	会費 70110：１１月「」→「199」
+    45	0	会費 70110：１２月「」→「199」
+    46	0	会費 70110：iFAXグループ(ID)「41」→「0」
+    47	0	会費 70120：名称「医療用自動車協会3」→「負荷の会費0109」
+    48	0	会費 70120：１月「」→「209」
+    49	0	会費 70120：２月「」→「209」
+    50	0	会費 70120：３月「」→「209」
+    （145 行）
+ok 18 show-table Table
+ok 19 click btnClose
+ok 20 wait FormKyuDataIko2  [タイトル: 旧データ移行]
+ok 21 tick  [1045ms]
+ok 22 click btnKaihiExec
+ok 23 msgbox Yes  [メッセージ: [旧データ移行] 会費・医会会費の移行を実行します。よろしいですか？]
+ok 24 wait-long FormLogView2 900  [タイトル: 実行結果]
+ok 25 tick  [3428ms]
+ok 26 click btnClose
+ok 27 wait FormKyuDataIko2  [タイトル: 旧データ移行]
+ok 28 show-sql SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi BETWEEN 70001 AND 72000  [値: 1102]
+ok 29 set tabMain index:1
+ok 30 set iFileIryoKikan D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\RE\data\g12-kikan.csv
+ok 31 set iFileYomikae D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\RE\data\g12-yomikae.csv
+ok 32 tick  [1200ms]
+ok 33 click btnIryoKikanCheck
+ok 34 wait-long FormLogView2 900  [タイトル: 実行結果]
+ok 35 tick  [1054ms]
+ok 36 click btnClose
+ok 37 wait FormKyuDataIko2  [タイトル: 旧データ移行]
+ok 38 tick  [1063ms]
+ok 39 click btnIryoKikanExec
+ok 40 msgbox Yes  [メッセージ: [旧データ移行] 医療機関の移行を実行します。よろしいですか？]
+ok 41 wait-long FormLogView2 900  [タイトル: 実行結果]
+ok 42 tick  [2114ms]
+ok 43 click btnClose
+ok 44 wait FormKyuDataIko2  [タイトル: 旧データ移行]
+ok 45 set tabMain index:2
+ok 46 set iFileKaiinExcel D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\RE\data\g12-kaiin.csv
+ok 47 set iFileKaiinText D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\RE\data\g12-kaiin-text.csv
+ok 48 set iFileKaiinYomikae D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\RE\data\g12-yomikae.csv
+ok 49 tick  [1121ms]
+ok 50 click btnKaiinCheck
+ok 51 wait-long FormLogView2 900  [タイトル: 実行結果]
+ok 52 tick  [1059ms]
+    F_No	F_Type	F_Message
+    1	0	■ 会員
+    2	0	D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\RE\data\g12-kaiin.csvを読み込みました。データ行：3件
+    3	0	会員のテキストを読み込みました。3件
+    4	0	診療科目読み替え表を読み込みました。コード：1件／名称：0件
+    5	0	突合のみ実行します。データベースは更新しません。
+    6	0	会員 10002：氏名「江島　例２」→「見本　花子」
+    7	0	会員 10002：氏名カナ「ｴﾉｼﾏ ﾚｲ2」→「ﾐﾎﾝ ﾊﾅｺ」
+    8	0	会員 10002：旧姓「」→「例示　花子」
+    9	0	会員 10002：旧姓カナ「」→「ﾚｲｼﾞ ﾊﾅｺ」
+    10	0	会員 10002：性別「1」→「2」
+    11	0	会員 10002：生年月日「1942/04/30 0:00:00」→「1972/09/03 0:00:00」
+    12	0	会員 10002：住所１「藤沢市見本町2-1」→「藤沢市見本町2-2-99」
+    13	0	会員 10002：電話番号「0466-01-0002」→「0466-00-0102」
+    14	0	会員 10002：メール「member10002@example.jp」→「」
+    15	0	会員 10002：医籍登録番号「310002」→「300002」
+    16	0	会員 10002：医籍登録年月日「1975/04/22 0:00:00」→「」
+    17	0	会員 10002：在籍区分「3」→「1」
+    18	0	会員 10002：入会年月日「1976/04/21 0:00:00」→「2006/10/01 0:00:00」
+    19	0	会員 10002：異動前医師会(ID)「0」→「」
+    20	0	会員 10002：主たる診療科(ID)「32」→「4」
+    21	0	会員 10002：所属医療機関(ID)「298」→「1」
+    22	0	会員 10002：施設・業務(ID)「22」→「」
+    23	0	会員 10002：口座①口座番号「2000002」→「1000002」
+    24	0	会員 10002：口座①口座名義「ｴﾉｼﾏ ﾚｲ2」→「ﾐﾎﾝ ﾊﾅｺ」
+    25	0	会員 10002：口座②銀行コード「2304」→「」
+    26	0	会員 10002：口座②支店コード「1」→「」
+    27	0	会員 10002：口座②口座区分「1」→「」
+    28	0	会員 10002：口座②口座番号「3000002」→「」
+    29	0	会員 10002：口座②口座名義「ｴﾉｼﾏ」→「」
+    30	0	会員 10002：退会年月日「2007/03/04 0:00:00」→「」
+    31	0	会員 10002：退会事由「1」→「0」
+    32	0	会員 10002：異動先医師会(ID)「0」→「」
+    33	0	会員 10002：文書送付先「True」→「False」
+    34	0	会員 10002：医師会会費・診療科が変わります。
+    35	3	会員情報を突合しました。追加：2件／更新：1件／変更なし：0件
+    （35 行）
+ok 53 show-table Table
+ok 54 click btnClose
+ok 55 wait FormKyuDataIko2  [タイトル: 旧データ移行]
+ok 56 tick  [1043ms]
+ok 57 click btnKaiinExec
+ok 58 msgbox Yes  [メッセージ: [旧データ移行] 会員の移行を実行します。よろしいですか？]
+ok 59 wait-long FormLogView2 900  [タイトル: 実行結果]
+ok 60 tick  [2438ms]
+ok 61 click btnClose
+ok 62 wait FormKyuDataIko2  [タイトル: 旧データ移行]
+ok 63 click btnClose
+ok 64 wait FormMain2  [タイトル: 会員管理システム]
+ok 65 res  [USER 124, GDI 104, ハンドル 711, Private 210640 KB, 最大 Working 293076 KB, 管理 117531 KB]
+ok 66 repeat 15 click btnMasterKyuDataIko | wait FormKyuDataIko2 | click btnClose | wait FormMain2  [15 回 31750ms]
+ok 67 res  [USER 122, GDI 106, ハンドル 696, Private 210884 KB, 最大 Working 293076 KB, 管理 117549 KB]
+ok 68 repeat 15 click btnMasterKyuDataIko | wait FormKyuDataIko2 | click btnClose | wait FormMain2  [15 回 31728ms]
+ok 69 res  [USER 118, GDI 106, ハンドル 689, Private 209052 KB, 最大 Working 293076 KB, 管理 117548 KB]
+ALL PASSED

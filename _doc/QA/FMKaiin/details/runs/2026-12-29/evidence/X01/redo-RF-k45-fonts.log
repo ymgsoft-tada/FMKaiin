@@ -1,0 +1,68 @@
+bnd-money--furikomi                      {'std と同じ': 771, '違う': 26}
+bnd-money--nofu-keni                     {'std と同じ': 19, '違う': 11}
+bnd-money--nofu-nichii                   {'std と同じ': 18, '違う': 11}
+bnd-money--nofu-shii                     {'std と同じ': 18, '違う': 8}
+bnd-xls--nen-Jisseki-1                   {'std と同じ': 107}
+bnd-xls--nen-Jisseki-4                   {'std と同じ': 192}
+bnd-xls--nen-Jisseki-9                   {'std と同じ': 276}
+bnd-xls--nen-Yotei-1                     {'std と同じ': 108}
+bnd-xls--nen-Yotei-4                     {'std と同じ': 199}
+bnd-xls--nen-Yotei-9                     {'std と同じ': 289}
+bnd-xls--shimin-Ken-0                    {'std と同じ': 28}
+bnd-xls--shimin-Ken-1                    {'std と同じ': 34}
+bnd-xls--shimin-Shi-0                    {'std と同じ': 28}
+bnd-xls--shimin-Shi-1                    {'std と同じ': 34}
+bnd-xls--sin-Henko-1                     {'std と同じ': 134}
+bnd-xls--sin-Henko-4                     {'std と同じ': 131}
+bnd-xls--sin-Henko-9                     {'std と同じ': 131}
+bnd-xls--sin-Henko4joC-1                 {'std と同じ': 137}
+bnd-xls--sin-Henko4joC-4                 {'std と同じ': 134}
+bnd-xls--sin-Henko4joC-9                 {'std と同じ': 134}
+bnd-xls--sin-HenkoKorei-1                {'std と同じ': 125}
+bnd-xls--sin-HenkoKorei-4                {'std と同じ': 125}
+bnd-xls--sin-HenkoKorei-9                {'std と同じ': 125}
+bnd-xls--sin-Nyukai-1                    {'std と同じ': 125}
+bnd-xls--sin-Nyukai-4                    {'std と同じ': 122}
+bnd-xls--sin-Nyukai-9                    {'std と同じ': 122}
+bnd-xls--sin-NyukaiKenshui-1             {'std と同じ': 138}
+bnd-xls--sin-NyukaiKenshui-4             {'std と同じ': 135}
+bnd-xls--sin-NyukaiKenshui-9             {'std と同じ': 135}
+demo-money--furikomi                     {'std と同じ': 351, '違う': 1}
+demo-money--nofu-keni                    {'std と同じ': 27, '違う': 23}
+demo-money--nofu-nichii                  {'std と同じ': 26, '違う': 23}
+demo-money--nofu-shii                    {'std と同じ': 24, '違う': 17}
+demo-xls--nen-Jisseki-0                  {'std と同じ': 202}
+demo-xls--nen-Jisseki-3                  {'std と同じ': 136}
+demo-xls--nen-Jisseki-7                  {'std と同じ': 122}
+demo-xls--nen-Yotei-0                    {'std と同じ': 155}
+demo-xls--nen-Yotei-3                    {'std と同じ': 139}
+demo-xls--nen-Yotei-7                    {'std と同じ': 124}
+demo-xls--shimin-Ken-0                   {'std と同じ': 22}
+demo-xls--shimin-Ken-1                   {'std と同じ': 28}
+demo-xls--shimin-Shi-0                   {'std と同じ': 22}
+demo-xls--shimin-Shi-1                   {'std と同じ': 28}
+demo-xls--sin-Henko-0                    {'std と同じ': 139}
+demo-xls--sin-Henko-3                    {'std と同じ': 138}
+demo-xls--sin-Henko-7                    {'std と同じ': 137}
+demo-xls--sin-Henko4joC-0                {'std と同じ': 142}
+demo-xls--sin-Henko4joC-3                {'std と同じ': 141}
+demo-xls--sin-Henko4joC-7                {'std と同じ': 140}
+demo-xls--sin-HenkoKorei-0               {'std と同じ': 131}
+demo-xls--sin-HenkoKorei-3               {'std と同じ': 129}
+demo-xls--sin-HenkoKorei-7               {'std と同じ': 129}
+demo-xls--sin-Nyukai-0                   {'std と同じ': 129}
+demo-xls--sin-Nyukai-3                   {'std と同じ': 128}
+demo-xls--sin-Nyukai-7                   {'std と同じ': 127}
+demo-xls--sin-NyukaiKenshui-0            {'std と同じ': 141}
+demo-xls--sin-NyukaiKenshui-3            {'std と同じ': 140}
+demo-xls--sin-NyukaiKenshui-7            {'std と同じ': 139}
+load-money--furikomi                     {'std と同じ': 696, '違う': 8}
+load-money--nofu-keni                    {'std と同じ': 25, '違う': 20}
+load-money--nofu-nichii                  {'std と同じ': 36, '違う': 38}
+load-money--nofu-shii                    {'std と同じ': 22, '違う': 14}
+smoke--furikomi                          {'std と同じ': 329, '違う': 1}
+== 合計 {'std と同じ': 8618, '違う': 201}
+== 違うもの（帳票、1.0.1 std → 1.1.0、セル数、例）
+furikomi	?(23) → ＭＳ Ｐゴシック 11	36	bnd-money--furikomi 総振（組合）!B63「60」
+nofu	?(17) → ＭＳ Ｐゴシック 11	38	bnd-money--nofu-keni 2026年12月!C6「3」
+nofu	ＭＳ Ｐゴシック 16 → ＭＳ Ｐゴシック 11	127	bnd-money--nofu-keni 2026年12月!B6「8,650」

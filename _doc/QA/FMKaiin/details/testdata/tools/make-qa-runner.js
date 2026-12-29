@@ -5,7 +5,7 @@
 //     <ツリー>/Test/qa-run-ui.sh と <ツリー>/Test/UiDriver/QaUiDriver.cs ができる。使い方は run-ui.sh と同じ。
 //
 // 元との違い:
-//   1. 起動した後に、二重起動を防ぐ鍵（Program の _mutex）を放す。別々の UITEST_WORK で、並べて実行できる
+//   1. 二重起動を防ぐ鍵（Program の _mutex）を、プロセスごとに別のものにする。別々の UITEST_WORK で、並べて実行できる
 //      （二重起動の防止そのものの検査は、Test/startup-test.ps1 で行う）
 //   2. 環境変数 QA_SCENARIOS で、シナリオのフォルダーを指定できる
 //   3. 「#db 名前」に demo・copy・dummy 以外を書くと、環境変数 QA_DB_DIR のフォルダーの <名前>.db を写して使う
@@ -67,8 +67,41 @@ cs = patch(cs, '\t[STAThread]\n\tprivate static int Main(string[] args)\n', `	[D
 		if (ok == false)
 		{
 			Console.WriteLine("NG 0 (QA) : 音を止められなかったので、動かしません。");
+			return false;
 		}
-		return ok;
+		if (QaPrivateMutex() == false)
+		{
+			Console.WriteLine("NG 0 (QA) : 二重起動を防ぐ鍵を分けられなかったので、動かしません。");
+			return false;
+		}
+		return true;
+	}
+
+	[UnmanagedFunctionPointer(CallingConvention.StdCall)]
+	private delegate IntPtr QaCreateMutex(IntPtr attributes, int owner, IntPtr name);
+	[DllImport("kernel32.dll", SetLastError = true)]
+	private static extern IntPtr CreateMutexExW(IntPtr attributes, IntPtr name, uint flags, uint access);
+	private static readonly QaCreateMutex _qaCreateMutex = QaMutex;
+
+	/// <summary>QA: 名前の付いた鍵を、名前の無いもの（このプロセスだけのもの）にする。アプリを並べて起動できるようにするため。</summary>
+	private static IntPtr QaMutex(IntPtr attributes, int owner, IntPtr name)
+	{
+		string text = name == IntPtr.Zero ? "" : Marshal.PtrToStringUni(name);
+		return CreateMutexExW(attributes, text.IndexOf((char)92) < 0 ? IntPtr.Zero : name, owner != 0 ? 1u : 0u, 0x1F0001);
+	}
+
+	private static bool QaPrivateMutex()
+	{
+		// CreateMutexW の先頭を、QaMutex へ飛ぶ命令に替える
+		IntPtr p = GetProcAddress(LoadLibraryW("kernel32.dll"), "CreateMutexW");
+		uint old;
+		if (IntPtr.Size != 4 || p == IntPtr.Zero || VirtualProtect(p, (IntPtr)5, 0x40, out old) == false)
+		{
+			return false;
+		}
+		Marshal.WriteByte(p, 0xE9);
+		Marshal.WriteInt32(p, 1, Marshal.GetFunctionPointerForDelegate(_qaCreateMutex).ToInt32() - p.ToInt32() - 5);
+		return VirtualProtect(p, (IntPtr)5, old, out old);
 	}
 
 	private static bool QaMute(string dll, string function, byte argumentBytes)
@@ -87,29 +120,7 @@ cs = patch(cs, '\t[STAThread]\n\tprivate static int Main(string[] args)\n', `	[D
 	private static int Main(string[] args)
 `);
 // 起動の順番待ちは、専用のファイルを排他で開いて行う（プロセスが落ちても、OS が閉じるので残らない）
-cs = patch(cs, '\t\tThread worker = new Thread(Automate);\n', '\t\tQaTakeStartGate();\n\t\tThread worker = new Thread(Automate);\n');
-cs = patch(cs, '\tprivate static void Automate()\n\t{\n', `	private static FileStream _qaGate;
-
-	private static void QaTakeStartGate()
-	{
-		string path = Path.Combine(Path.GetTempPath(), "FMKaiinQaStart.lock");
-		for (int i = 0; i < 1200; i++)
-		{
-			try
-			{
-				_qaGate = new FileStream(path, FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None);
-				return;
-			}
-			catch (IOException)
-			{
-				Thread.Sleep(100);
-			}
-		}
-		Write("NG 0 (QA) : 起動の順番が回ってきませんでした。");
-		Environment.Exit(1);
-	}
-
-	/// <summary>QA: 二重起動を防ぐ鍵を、持ち主（ログイン画面のスレッド）から放して、次の起動に順番を渡す。</summary>
+cs = patch(cs, '\tprivate static void Automate()\n\t{\n', `	/// <summary>QA: 二重起動を防ぐ鍵を、持ち主（ログイン画面のスレッド）から放す。</summary>
 	private static void QaReleaseAppMutex()
 	{
 		string last = "ログイン画面が出ませんでした";
@@ -131,7 +142,6 @@ cs = patch(cs, '\tprivate static void Automate()\n\t{\n', `	private static FileS
 					{
 						((Mutex)AppType("Program").GetField("_mutex", BindingFlags.Static | BindingFlags.NonPublic).GetValue(null)).ReleaseMutex();
 					});
-					_qaGate.Dispose();
 					return;
 				}
 			}
@@ -174,6 +184,8 @@ sh = patch(sh, '      cp "$SRC/Data.db" "$WORK/Data.db"\n', '      echo "$id: QA
 sh = patch(sh, '    *)\n      echo "$id: #db の指定が誤っています',
   '    *)\n      if [ -n "$QA_DB_DIR" ] && [ -f "$QA_DB_DIR/$DB.db" ]; then\n        cp "$QA_DB_DIR/$DB.db" "$WORK/Data.db"\n      else\n      echo "$id: #db の指定が誤っています');
 sh = patch(sh, '（demo・copy・dummy）: $DB"\n      FAILED=1\n      continue\n', '（demo・dummy・QA_DB_DIR のファイル名）: $DB"\n      FAILED=1\n      continue\n      fi\n');
+// ほかの担当の検査の FMKaiin が動いていても待たない（利用者の FMKaiin のときだけ止める）
+sh = patch(sh, "if tasklist //FI \"IMAGENAME eq FMKaiin.exe\" | grep -qi \"FMKaiin.exe\"; then\n  echo \"FMKaiin.exe を実行中です。終了してからやり直してください。\" >&2\n  exit 2\nfi\n", "if tasklist //FI \"IMAGENAME eq FMKaiin.exe\" | grep -qi \"FMKaiin.exe\"; then\n  QA_RUNS=\"$(cygpath -w \"${QA_RUN_ROOT:-$(dirname \"$WORKROOT\")}\" | tr '[:upper:]' '[:lower:]')\"\n  QA_OTHER=\"$(powershell.exe -NoProfile -Command \"Get-Process FMKaiin -ErrorAction SilentlyContinue | ForEach-Object { \\$_.Path }\" | tr -d '\\r' | tr '[:upper:]' '[:lower:]' | grep -vF \"$QA_RUNS\" || true)\"\n  if [ -n \"$QA_OTHER\" ] || [ -z \"$QA_RUNS\" ]; then\n    echo \"FMKaiin.exe を実行中です。終了してからやり直してください。\" >&2\n    exit 2\n  fi\nfi\n");
 const a = sh.indexOf('if tasklist //FI "IMAGENAME eq UiDriver.exe"');
 const b = sh.indexOf('\nfi\n', a);
 if (a < 0 || b < 0) { console.error('残りのプロセスを調べる部分が見つかりません'); process.exit(1); }

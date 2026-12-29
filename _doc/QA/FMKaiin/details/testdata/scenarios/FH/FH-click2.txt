@@ -1,0 +1,17 @@
+# FH-click2 医療機関の追加で、標榜科目の行が無いとき、標榜科目の欄を押すとどうなるか（QA-010 の疑い の確かめ）。押す先は、その点でいちばん手前にある窓
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait-long FormMain2 60
+click navMaster
+click btnMasterIryoKikan
+wait FormMasterIryoKikan2
+key F2
+wait FormMasterIryoKikan2_DlgEntry
+show-value dvIryokikanShinryo.Count
+capture FH-click2-before
+mouse-click iHyoboKamoku
+show-focus
+show-top
+show-tooltip
+capture FH-click2-after

@@ -1,0 +1,111 @@
+# F035-reflect 基本情報の全部の欄と、新しく足した銀行情報を振込元にして登録し、請求書（R015）・医療機関一覧（R003 の画面から）・FB データ・総合振込に出るかを見る
+# 照らすのは F035-reflect.check.py。FB の委託者名と総合振込の依頼人は、基本情報から取らない（QA-092・QA-092）ので、変わらないことを確かめる
+#db qa-demo
+#timeout 1500
+login 1 mihon
+wait FormMain2
+click navMaster
+click btnMasterBasic
+wait FormMasterBasic2
+key F5
+wait FormMasterBasic2_Bank
+key F2
+wait FormMasterBasic2_Bank_DlgEntry
+type iBankCode 138
+vkey Tab
+type iShitenCode 611
+vkey Tab
+set iKozaType index:1
+type iKozaNo 12
+vkey Tab
+type iCodeCompany 1234567890
+vkey Tab
+key F11
+wait FormMasterBasic2_Bank
+expect-sql 1 SELECT COUNT(*) FROM t_bank WHERE ID_Bank = 3 AND BNK_Code = 138 AND BNK_CodeShiten = 611 AND BNK_KozaType = 2 AND BNK_KozaNo = '12' AND BNK_CodeCompany = '1234567890'
+key F12
+wait FormMasterBasic2
+type iName 検証用の医師会
+vkey Tab
+type iNameFurigana ｹﾝｼｮｳﾖｳﾉｲｼｶｲ
+vkey Tab
+type iNameDaihyo 検証　代表
+vkey Tab
+type iPost1 999
+type iPost2 8888
+vkey Tab
+type iAddr1 検証市検証町9-9
+vkey Tab
+type iAddr2 検証ビル
+vkey Tab
+type iTel1_1 099
+type iTel1_2 111
+type iTel1_3 2222
+vkey Tab
+type iFax_1 099
+type iFax_2 333
+type iFax_3 4444
+vkey Tab
+type iHojinNo 1234567890123
+vkey Tab
+set iDispSeireki index:0
+set iBank index:1
+expect-value iBank.SelectedValue 3
+key F11
+wait FormMain2
+expect-sql 3 SELECT ID_Bank FROM t_basic
+expect-sql 1 SELECT COUNT(*) FROM t_basic WHERE BAS_Name = '検証用の医師会' AND BAS_NameFurigana = 'ｹﾝｼｮｳﾖｳﾉｲｼｶｲ' AND BAS_NameDaihyo = '検証　代表' AND BAS_Addr2 = '検証ビル' AND BAS_HojinNo = '1234567890123' AND BAS_DispSeireki = True
+expect-sql 999-8888 SELECT BAS_Post FROM t_basic
+expect-sql 099-111-2222 SELECT BAS_Tel1 FROM t_basic
+expect-sql 099-333-4444 SELECT BAS_Fax FROM t_basic
+click navHikiotoshi
+click btnRepSeikyuMinyukin
+wait FormOutSeikyuMinyukin2
+set iTaishoYM 2026/12/01
+set iKaiinFrom index:0
+set iKaiinTo index:0
+key F9
+wait-long FormReportPreview2 180
+click btnSave
+filedialog out\reflect-r015.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutSeikyuMinyukin2
+key F12
+wait FormMain2
+click btnCreateBankFile
+wait FormCreateBankFile2
+expect-value iBank.SelectedValue 3
+type iDateYM 2026/12
+press Tab
+type iDate 2026/12/25
+press Tab
+key F11
+filedialog out\reflect-fb.TXT
+wait-long FormLogView2 120
+click btnClose
+wait FormCreateBankFile2
+key F12
+wait FormMain2
+click btnXlsFurikomi
+wait FormOutExcelFurikomi2
+type iDateYM 2026/12
+press Tab
+key F11
+filedialog out\reflect-furikomi.xlsx
+sleep 1500
+wait-long FormOutExcelFurikomi2 120
+key F12
+wait FormMain2
+click navKaiin
+click btnRepIryoKikanList
+wait FormOutIryoKikan2
+key F9
+wait-long FormReportPreview2 120
+click btnSave
+filedialog out\reflect-iryo.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutIryoKikan2
+key F12
+wait FormMain2

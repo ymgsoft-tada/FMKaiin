@@ -1,0 +1,41 @@
+# R001-koza（見るだけ。結果は R001・R002 の報告） 口座の欄の扱い（会員情報 R001・会員一覧表（銀行名）R002）。デモ用のデータの口座①を書き換えて出す
+#   10002: 口座番号が空  10003: 支店がマスターに無い  10004: 銀行がマスターに無い  10005: 口座区分が空  10006: 支店コードが 0
+#db qa-demo
+#timeout 900
+sql UPDATE t_kaiin SET Kaiin_BankKozaNo1 = NULL WHERE CD_Kaiin = 10002
+sql UPDATE t_kaiin SET Kaiin_BankShitenCode1 = 998 WHERE CD_Kaiin = 10003
+sql UPDATE t_kaiin SET Kaiin_BankCode1 = 9998 WHERE CD_Kaiin = 10004
+sql UPDATE t_kaiin SET Kaiin_BankKozaType1 = 0 WHERE CD_Kaiin = 10005
+sql UPDATE t_kaiin SET Kaiin_BankShitenCode1 = 0 WHERE CD_Kaiin = 10006
+login 1 mihon
+wait FormMain2
+click navKaiin
+click btnRepKaiinList
+wait FormOutKaiinList2
+set rdoBank checked:true
+set iKaiinFrom index:1
+set iKaiinTo index:5
+key F9
+wait-long FormReportPreview2 120
+sleep 1000
+capture koza-r002
+click btnSave
+filedialog out\koza-r002.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutKaiinList2
+key F12
+wait FormMain2
+click btnRepKaiinJoho
+wait FormOutKaiinJoho2
+set iKaiinFrom index:1
+set iKaiinTo index:5
+key F9
+wait-long FormReportPreview2 120
+sleep 1000
+capture koza-r001
+click btnSave
+filedialog out\koza-r001.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutKaiinJoho2

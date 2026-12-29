@@ -1,0 +1,111 @@
+# F022 の入力欄。無い日付・年月・一覧に無い銀行では出力に進まない
+#   足した命令は R036/R036-commands.cs。使い方はそのファイルの先頭
+#db qa-demo
+#timeout 1500
+login 1 mihon
+wait-long FormMain2 90
+click navHikiotoshi
+click btnCreateBankFile
+wait FormCreateBankFile2
+show-focus
+tab-order Tab 5
+tab-order Shift+Tab 5
+tab-order Enter 5
+show-text iDateYM
+show-text iDate
+show-text iBank
+type iDateYM
+probe F11
+type iDateYM 2026/13
+probe F11
+show-text iDateYM
+type iDateYM 2026/11
+probe F11
+show-text iDateYM
+show-text iDate
+paste iDateYM ２０２６/１２
+probe F11
+show-text iDateYM
+type iDateYM 1800/01
+press Tab
+show-text iDateYM
+type iDateYM 9999/12
+press Tab
+show-text iDateYM
+type iDateYM 2026/12
+press Tab
+show-value iDateYM.Value
+type iDate
+probe F11
+type iDate 2026/02/30
+probe F11
+show-text iDate
+type iDate 2027/2/29
+press Tab
+show-text iDate
+type iDate 2028/2/29
+press Tab
+show-text iDate
+type iDate 2020/01/01
+probe F11
+type iDate 2026/12/27
+probe F11
+type iDate abc
+press Tab
+show-text iDate
+type iDate 25
+press Tab
+show-text iDate
+type iDate 26/12/25
+press Tab
+show-text iDate
+type iDate R8.12.25
+press Tab
+show-text iDate
+paste iDate 2026/12/25\r\n
+press Tab
+show-text iDate
+type iBank
+probe F11
+show-text iBank
+type iBank xyz
+probe F11
+show-text iBank
+type iBank 横浜
+probe F11
+show-text iBank
+chk set iBank index:1
+show-text iBank
+probe F11
+capture f022
+probe F9
+vkey F11 2 50
+filedialog cancel
+sleep 1500
+show-top
+chk filedialog cancel
+press Tab
+vkey Escape
+sleep 700
+show-top
+key F12
+wait FormMain2
+res
+repeat 25 click btnCreateBankFile | wait FormCreateBankFile2 | key F12 | wait FormMain2
+res
+click btnCreateBankFile
+wait FormCreateBankFile2
+type iDateYM 2026/12
+press Tab
+key F11
+filedialog out\gone\my.TXT
+wait FormLogView2
+click btnClose
+wait FormCreateBankFile2
+key F11
+dialog-show
+filedialog out\noext
+wait FormLogView2
+chk show-table Table
+click btnClose
+wait FormCreateBankFile2

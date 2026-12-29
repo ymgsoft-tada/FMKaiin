@@ -1,0 +1,154 @@
+# QA-124 QA-125 照らすと、この不具合で NG になる。期待は正しい動き
+# R006-load R006～R010 を、負荷用のデータで出す。時間は result/timing.log、メモリは res の行。照らすのは R006-load.check.py
+# 作り方は gen_r006.py
+# R006-load
+#db qa-load
+#timeout 3600
+login 1 mihon
+wait FormMain2
+
+click navKaiin
+click btnRepKaihiUchiwakeMonth
+wait FormOutKaihiUchiwakeMonth2
+
+# r006-l2611
+set iTaishoYM 2026/11/01
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+set iZaisekiFrom index:1
+set iZaisekiTo index:2
+set iUchiwakeFrom index:0
+show-value iTaishoYM.Value
+show-value iKaiinFrom.SelectedValue
+show-value iKaiinTo.SelectedValue
+show-value iZaisekiFrom.SelectedIndex
+show-value iZaisekiTo.SelectedIndex
+show-value iUchiwakeFrom.SelectedIndex
+res
+key F9
+wait-long FormReportPreview2 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r006-l2611.pdf
+wait-long FormReportPreview2 600
+close
+res
+wait FormOutKaihiUchiwakeMonth2
+key F12
+wait FormMain2
+
+click navKaiin
+click btnRepKaihiUchiwakeYear
+wait FormOutKaihiUchiwakeYear2
+
+# r007-l2026
+set iTaishoYear 2026/01/01
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+set iZaisekiFrom index:1
+set iZaisekiTo index:2
+set iUchiwakeFrom index:0
+show-value iTaishoYear.Value
+show-value iKaiinFrom.SelectedValue
+show-value iKaiinTo.SelectedValue
+show-value iZaisekiFrom.SelectedIndex
+show-value iZaisekiTo.SelectedIndex
+show-value iUchiwakeFrom.SelectedIndex
+res
+key F9
+wait-long FormReportPreview2 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r007-l2026.pdf
+wait-long FormReportPreview2 600
+close
+res
+wait FormOutKaihiUchiwakeYear2
+key F12
+wait FormMain2
+
+click navKaiin
+click btnRepKaihiList
+wait FormOutKaihiList2
+
+# r008-l-hidden
+set iTypeKaihiFrom index:0
+set iTypeKaihiTo index:0
+set iKaihiFrom index:-1
+set iKaihiTo index:-1
+set iFlgBankList checked:false
+set iFlgHidden checked:true
+show-value iTypeKaihiFrom.SelectedIndex
+show-value iTypeKaihiTo.SelectedIndex
+show-value iKaihiFrom.SelectedValue
+show-value iKaihiTo.SelectedValue
+show-value iFlgBankList.Checked
+show-value iFlgHidden.Checked
+res
+key F9
+wait-long FormReportPreview2 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r008-l-hidden.pdf
+wait-long FormReportPreview2 600
+close
+res
+wait FormOutKaihiList2
+
+# r009-l-hidden
+set iTypeKaihiFrom index:0
+set iTypeKaihiTo index:0
+set iKaihiFrom index:-1
+set iKaihiTo index:-1
+set iFlgBankList checked:true
+set iFlgHidden checked:true
+show-value iTypeKaihiFrom.SelectedIndex
+show-value iTypeKaihiTo.SelectedIndex
+show-value iKaihiFrom.SelectedValue
+show-value iKaihiTo.SelectedValue
+show-value iFlgBankList.Checked
+show-value iFlgHidden.Checked
+res
+key F9
+wait-long FormReportPreview2 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r009-l-hidden.pdf
+wait-long FormReportPreview2 600
+close
+res
+wait FormOutKaihiList2
+key F12
+wait FormMain2
+
+click navKaiin
+click btnRepKaihiYoteiYear
+wait FormOutKaihiYoteiYear2
+
+# r010-l2601
+set iTaishoYM 2026/01/01
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+set iZaisekiFrom index:1
+set iZaisekiTo index:2
+set iIryoFrom index:-1
+set iIryoTo index:-1
+show-value iTaishoYM.Value
+show-value iKaiinFrom.SelectedValue
+show-value iKaiinTo.SelectedValue
+show-value iZaisekiFrom.SelectedIndex
+show-value iZaisekiTo.SelectedIndex
+show-value iIryoFrom.SelectedValue
+show-value iIryoTo.SelectedValue
+res
+key F9
+wait-long FormReportPreview2 300
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r010-l2601.pdf
+wait-long FormReportPreview2 600
+close
+res
+wait FormOutKaihiYoteiYear2
+key F12
+wait FormMain2

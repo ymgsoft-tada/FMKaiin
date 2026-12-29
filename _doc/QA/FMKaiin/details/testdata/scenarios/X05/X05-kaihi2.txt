@@ -1,0 +1,53 @@
+# 医会会費マスタの訂正: 会費の表（t_kaihi）に鍵をかけて、内科医会（40400。会員 10001 などが入っている）の月額を直して登録する。その後、鍵を外して、同じ画面で別の会費を訂正して登録する
+# NG になる: QA-083（保存に失敗しても知らせが出ない。F11 の後の msgbox で止まる）
+#   期待値: 保存に失敗したことを知らせる。DB は変わらない
+# 鍵: UPDATE t_kaihi SET LastUpdate = LastUpdate（全行）。鍵なしで流すときは lockrun を使わない（capture の名前は同じでよい）
+# 鍵の合図は put で作る（capture は遅いことがある）
+#db qa-demo
+#timeout 900
+login 1 mihon
+wait-long FormMain2 120
+click navMaster
+click btnMasterIkaiKaihi
+wait FormMasterKaihi2
+type iCodeKaihi 40400
+press Tab
+show-value dvKaihi.Count
+key F3
+wait FormMasterKaihi2_DlgEntry
+show-text iCode
+show-text iName
+show-value oCostAll.Value
+repeat 1 type iCost1 7777 | type iCost2 7777 | type iCost3 7777 | type iCost4 7777 | type iCost5 7777 | type iCost6 7777 | type iCost7 7777 | type iCost8 7777 | type iCost9 7777 | type iCost10 7777 | type iCost11 7777 | type iCost12 7777
+press Tab
+show-value oCostAll.Value
+put result\lockon.png on
+sleep 3000
+key F11
+msgbox OK
+wait-long FormMasterKaihi2 90
+show-top
+capture after-f11
+show-sql SELECT COUNT(*) FROM t_kaihi WHERE Kaihi_GetsugakuCost1 = 7777
+show-sql SELECT Kaihi_GetsugakuCost1 FROM t_kaihi WHERE CD_Kaihi = 40400
+put result\lockoff.png off
+sleep 3000
+# 同じ画面のまま、40400 を開き直す（メモリーの月額）。取り消して、別の会費（コード 3）の備考だけを直して登録する
+key F3
+wait FormMasterKaihi2_DlgEntry
+show-text iCode
+show-value oCostAll.Value
+close
+wait FormMasterKaihi2
+type iCodeKaihi 3
+press Tab
+select-row grid 0
+key F3
+wait FormMasterKaihi2_DlgEntry
+show-text iCode
+type iBiko X05別の訂正
+key F11
+wait-long FormMasterKaihi2 90
+show-top
+show-sql SELECT Kaihi_GetsugakuCost1 FROM t_kaihi WHERE CD_Kaihi = 40400
+show-sql SELECT COUNT(*) FROM t_kaihi WHERE Kaihi_Biko = 'X05別の訂正'

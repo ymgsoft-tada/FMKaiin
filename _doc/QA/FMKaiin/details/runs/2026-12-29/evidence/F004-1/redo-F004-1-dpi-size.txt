@@ -1,0 +1,21 @@
+# layout 命令（RA の写しのドライバー）の結果。F004-1〜4 の画面の大きさ。1 回目 = run 125/100、2 回目 = run 125b/100b
+## 125
+画面=FormKaiin2_DlgEntry dpi=120 Size=1708x1247 Client=1702x1212 Min=0x0 State=Normal 位置=1066,426 画面の作業領域=3840x2100（全体 3840x2160）
+画面=FormKaiin2_DlgEntry dpi=120 Size=1708x1247 Client=1702x1212 Min=0x0 State=Normal 位置=1066,426 画面の作業領域=3840x2100（全体 3840x2160）
+画面=FormKaiin2_DlgEntry dpi=120 Size=1708x1247 Client=1702x1212 Min=0x0 State=Normal 位置=1066,426 画面の作業領域=3840x2100（全体 3840x2160）
+画面=FormKaiin2_DlgEntry dpi=120 Size=1708x1247 Client=1702x1212 Min=0x0 State=Normal 位置=1066,426 画面の作業領域=3840x2100（全体 3840x2160）
+## 125b
+画面=FormKaiin2_DlgEntry dpi=120 Size=1708x1247 Client=1702x1212 Min=0x0 State=Normal 位置=1066,426 画面の作業領域=3840x2100（全体 3840x2160）
+画面=FormKaiin2_DlgEntry dpi=120 Size=1708x1247 Client=1702x1212 Min=0x0 State=Normal 位置=1066,426 画面の作業領域=3840x2100（全体 3840x2160）
+画面=FormKaiin2_DlgEntry dpi=120 Size=1708x1247 Client=1702x1212 Min=0x0 State=Normal 位置=1066,426 画面の作業領域=3840x2100（全体 3840x2160）
+画面=FormKaiin2_DlgEntry dpi=120 Size=1708x1247 Client=1702x1212 Min=0x0 State=Normal 位置=1066,426 画面の作業領域=3840x2100（全体 3840x2160）
+## 100
+画面=FormKaiin2_DlgEntry dpi=96 Size=1368x999 Client=1362x970 Min=0x0 State=Normal 位置=852,340 画面の作業領域=3072x1680（全体 3072x1728）
+画面=FormKaiin2_DlgEntry dpi=96 Size=1368x999 Client=1362x970 Min=0x0 State=Normal 位置=852,340 画面の作業領域=3072x1680（全体 3072x1728）
+画面=FormKaiin2_DlgEntry dpi=96 Size=1368x999 Client=1362x970 Min=0x0 State=Normal 位置=852,340 画面の作業領域=3072x1680（全体 3072x1728）
+画面=FormKaiin2_DlgEntry dpi=96 Size=1368x999 Client=1362x970 Min=0x0 State=Normal 位置=852,340 画面の作業領域=3072x1680（全体 3072x1728）
+## 100b
+画面=FormKaiin2_DlgEntry dpi=96 Size=1368x999 Client=1362x970 Min=0x0 State=Normal 位置=852,340 画面の作業領域=3072x1680（全体 3072x1728）
+画面=FormKaiin2_DlgEntry dpi=96 Size=1368x999 Client=1362x970 Min=0x0 State=Normal 位置=852,340 画面の作業領域=3072x1680（全体 3072x1728）
+画面=FormKaiin2_DlgEntry dpi=96 Size=1368x999 Client=1362x970 Min=0x0 State=Normal 位置=852,340 画面の作業領域=3072x1680（全体 3072x1728）
+画面=FormKaiin2_DlgEntry dpi=96 Size=1368x999 Client=1362x970 Min=0x0 State=Normal 位置=852,340 画面の作業領域=3072x1680（全体 3072x1728）

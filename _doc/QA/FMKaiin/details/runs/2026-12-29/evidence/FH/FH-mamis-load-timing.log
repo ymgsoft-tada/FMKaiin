@@ -1,0 +1,27 @@
+# 行	命令の時間(ms)	開始からの時間(ms)	命令
+5	1075	1075	login 1 mihon
+6	5423	6499	wait-long FormMain2 300
+7	307	6806	click navKaiin
+8	401	7208	open-time click:btnMamisImport FormMamisImport2
+9	7	7215	set iFile D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\FH\data\fh-load-mamis.csv
+10	182	7397	res
+11	366	7763	open-time fkey:F11 FormMamisImport2_DlgConfirm
+12	6	7769	show-text lblSummary
+13	143	7912	res
+14	330	8244	key F11
+15	1047	9291	msgbox Yes
+16	3675	12966	wait-long FormMamisImport2_DlgLog 1200
+17	96	13063	res
+18	59	13122	show-sql SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_Mail1 LIKE 'fh.load%'
+19	47	13169	show-sql SELECT COUNT(*) FROM t_mamis_log
+20	45	13215	show-sql SELECT COUNT(*) FROM t_mamis_log_detail
+21	313	13528	key F12
+22	747	14275	wait FormMamisImport2
+23	269	14544	open-time fkey:F11 FormMamisImport2_DlgConfirm
+24	10	14554	show-text lblSummary
+25	307	14861	key F12
+26	745	15606	wait FormMamisImport2
+27	24	15630	open-time fkey:F9 FormMamisImport2_DlgLog
+28	317	15947	key F12
+29	745	16693	wait FormMamisImport2
+30	83	16777	res

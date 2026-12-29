@@ -1,0 +1,49 @@
+# 会員データの訂正: 会員の表（t_kaiin）に鍵をかけて登録する。鍵: UPDATE t_kaiin SET LastUpdate = LastUpdate（全行）
+# NG になる: QA-083（会員の表の保存が断られても、参加医会の行だけが保存される。下の expect-sql で止まる）
+#   期待値: 1 つの表の保存に失敗したら、ほかの表も保存しない。失敗を知らせる
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait-long FormMain2 120
+click navKaiin
+click btnKaiin
+wait-long FormKaiin2 60
+select-row grid 0
+key F3
+wait FormKaiin2_DlgEntry
+expect-text iCode 10001
+type iName 見本　改名
+press Tab
+key F6
+select-row grid_Kaihi 0
+call sgrid_kaihi.SelectInput
+press Tab
+show-text iShiharai
+set iShiharai index:3
+show-text iShiharai
+show-table dvKaiinKaihi
+put result\lockon.png on
+sleep 3000
+key F11
+wait-long FormKaiin2 90
+show-top
+capture after-f11
+show-value dvKaiin.CurrentRow.Row.RowState
+chk expect-table-contains dvKaiin 見本　改名
+show-sql SELECT Kaiin_Name FROM t_kaiin WHERE CD_Kaiin = 10001
+show-sql SELECT KaihiShiharai FROM t_kaiin_kaihi WHERE ID_Auto = 14
+expect-sql 1 SELECT KaihiShiharai FROM t_kaiin_kaihi WHERE ID_Auto = 14
+put result\lockoff.png off
+sleep 3000
+# 鍵を外した後、別の会員（10004）の名前だけを直して登録する
+select-row grid 3
+key F3
+wait FormKaiin2_DlgEntry
+expect-text iCode 10004
+type iName 別人　改名
+press Tab
+key F11
+wait-long FormKaiin2 60
+show-top
+show-sql SELECT Kaiin_Name FROM t_kaiin WHERE CD_Kaiin = 10001
+show-sql SELECT Kaiin_Name FROM t_kaiin WHERE CD_Kaiin = 10004

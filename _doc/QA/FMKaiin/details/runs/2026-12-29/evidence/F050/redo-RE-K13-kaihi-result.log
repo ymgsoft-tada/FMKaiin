@@ -1,0 +1,148 @@
+ok 4 login 0 ＊＊＊
+ok 5 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 6 dump-sql pre-kaihi.tsv SELECT ID_Kaihi, CD_Kaihi, Kaihi_KaihiType, Kaihi_Name FROM t_kaihi ORDER BY ID_Kaihi
+ok 7 show-sql SELECT COUNT(*) FROM t_kaihi WHERE Kaihi_KaihiType = 1  [値: 51]
+ok 8 show-sql SELECT COUNT(*) FROM t_kaihi WHERE Kaihi_KaihiType = 2  [値: 1094]
+ok 9 show-sql SELECT COUNT(*) FROM t_kaihi WHERE Kaihi_KaihiType NOT IN (1, 2)  [値: 1]
+ok 10 show-sql SELECT MAX(ID_Kaihi) FROM t_kaihi WHERE Kaihi_KaihiType = 1  [値: 51]
+ok 11 show-sql SELECT MAX(ID_Kaihi) FROM t_kaihi WHERE Kaihi_KaihiType = 2  [値: 1145]
+ok 12 show-sql SELECT COUNT(*) FROM t_kaiin_kaihi  [値: 101]
+ok 13 show-sql SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaihi NOT IN (SELECT ID_Kaihi FROM t_kaihi)  [値: 0]
+ok 14 click navMaster
+ok 15 click btnMasterKyuDataIko
+ok 16 wait FormKyuDataIko2  [タイトル: 旧データ移行]
+ok 17 set iFileKaihi1 D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\RE\data\re-kaihi1.xlsx
+ok 18 set iFileKaihi2 D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\RE\data\re-kaihi2.xlsx
+ok 19 set iFileGunKoza
+ok 20 set iFileGunIkai
+ok 21 set iFileZokusei
+ok 23 click btnKaihiExec
+ok 24 msgbox Yes 会費・医会会費の移行を実行します  [メッセージ: [旧データ移行] 会費・医会会費の移行を実行します。よろしいですか？]
+ok 25 wait-long FormLogView2 120  [タイトル: 実行結果]
+    F_No	F_Type	F_Message
+    1	0	■ 会費（区分1）
+    2	0	D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\RE\data\re-kaihi1.xlsxを読み込みました。データ行：3件
+    3	0	会費区分：医師会会費
+    4	2	口座の列がないファイルのため、口座情報は取り込みません。
+    5	2	5行目（99002）：合計「9999」が月額の合計「3000」と一致しません。月額をそのまま登録します。
+    6	2	会費属性のファイルが指定されていません。追加する会費の会費属性は既定値にします。
+    7	2	会費群の実績ファイルが指定されていません。会費群は規則だけで設定します。
+    8	0	会費群の設定　実績：0件／上4桁が実績と同じ：0件／医師会会費の先頭桁：0件／日医調整金：0件／設定なし：3件
+    9	3	会費マスターを取り込みました。追加：3件／更新：0件／変更なし：0件
+    10	0	■ 医会会費（区分2）
+    11	0	D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\RE\data\re-kaihi2.xlsxを読み込みました。データ行：2件
+    12	0	会費区分：医会等会費
+    13	2	口座の列がないファイルのため、口座情報は取り込みません。
+    14	2	5行目（99102）：合計「9999」が月額の合計「3000」と一致しません。月額をそのまま登録します。
+    15	2	会費属性のファイルが指定されていません。追加する会費の会費属性は既定値にします。
+    16	2	会費群の実績ファイルが指定されていません。会費群は規則だけで設定します。
+    17	0	会費群の設定　実績：0件／上4桁が実績と同じ：0件／医師会会費の先頭桁：0件／日医調整金：0件／設定なし：2件
+    18	3	会費マスターを取り込みました。追加：2件／更新：0件／変更なし：0件
+    （18 行）
+ok 26 show-table Table
+ok 27 click btnLog
+ok 28 filedialog re-log-kaihi.csv  [ダイアログ: ログファイルの保存先を指定してください。]
+ok 29 msgbox OK  [メッセージ: [確認] ログファイルの出力が完了しました。]
+ok 30 wait FormLogView2  [タイトル: 実行結果]
+ok 31 click btnClose
+ok 32 wait FormKyuDataIko2  [タイトル: 旧データ移行]
+ok 33 expect-file re-log-kaihi.csv exists
+ok 34 dump-sql after1-kaihi.tsv SELECT ID_Kaihi, CD_Kaihi, Kaihi_KaihiType, Kaihi_Name, Kaihi_ShortName, Kaihi_GetsugakuCost1, Kaihi_GetsugakuCost6, Kaihi_GetsugakuCost7, Kaihi_GetsugakuCost12, Kaihi_Zokusei, Kaihi_SearchUsed, Kaihi_BankIfax FROM t_kaihi WHERE CD_Kaihi >= 99000 ORDER BY CD_Kaihi
+ok 35 expect-sql 3 SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi BETWEEN 99001 AND 99003 AND Kaihi_KaihiType = 1
+ok 36 expect-sql 2 SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi BETWEEN 99101 AND 99102 AND Kaihi_KaihiType = 2
+ok 37 expect-sql 12000 SELECT Kaihi_GetsugakuCost1+Kaihi_GetsugakuCost2+Kaihi_GetsugakuCost3+Kaihi_GetsugakuCost4+Kaihi_GetsugakuCost5+Kaihi_GetsugakuCost6+Kaihi_GetsugakuCost7+Kaihi_GetsugakuCost8+Kaihi_GetsugakuCost9+Kaihi_GetsugakuCost10+Kaihi_GetsugakuCost11+Kaihi_GetsugakuCost12 FROM t_kaihi WHERE CD_Kaihi = 99001
+ok 38 show-sql SELECT LEN(Kaihi_Name) FROM t_kaihi WHERE CD_Kaihi = 99003  [値: 8]
+ok 39 show-sql SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi = 99003 AND INSTR(Kaihi_Name, CHR(10)) > 0  [値: 1]
+ok 40 show-sql SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi = 99003 AND INSTR(Kaihi_Name, CHR(13)) > 0  [値: 0]
+ok 41 show-sql SELECT COUNT(*) FROM t_kaihi WHERE Kaihi_KaihiType = 1  [値: 54]
+ok 42 show-sql SELECT COUNT(*) FROM t_kaihi WHERE Kaihi_KaihiType = 2  [値: 1096]
+ok 44 click btnKaihiExec
+ok 45 msgbox Yes  [メッセージ: [旧データ移行] 会費・医会会費の移行を実行します。よろしいですか？]
+ok 46 wait-long FormLogView2 120  [タイトル: 実行結果]
+    F_No	F_Type	F_Message
+    1	0	■ 会費（区分1）
+    2	0	D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\RE\data\re-kaihi1.xlsxを読み込みました。データ行：3件
+    3	0	会費区分：医師会会費
+    4	2	口座の列がないファイルのため、口座情報は取り込みません。
+    5	2	5行目（99002）：合計「9999」が月額の合計「3000」と一致しません。月額をそのまま登録します。
+    6	2	会費属性のファイルが指定されていません。追加する会費の会費属性は既定値にします。
+    7	2	会費群の実績ファイルが指定されていません。会費群は規則だけで設定します。
+    8	0	会費群の設定　実績：0件／上4桁が実績と同じ：0件／医師会会費の先頭桁：0件／日医調整金：0件／設定なし：3件
+    9	3	会費マスターを取り込みました。追加：0件／更新：0件／変更なし：3件
+    10	0	■ 医会会費（区分2）
+    11	0	D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\RE\data\re-kaihi2.xlsxを読み込みました。データ行：2件
+    12	0	会費区分：医会等会費
+    13	2	口座の列がないファイルのため、口座情報は取り込みません。
+    14	2	5行目（99102）：合計「9999」が月額の合計「3000」と一致しません。月額をそのまま登録します。
+    15	2	会費属性のファイルが指定されていません。追加する会費の会費属性は既定値にします。
+    16	2	会費群の実績ファイルが指定されていません。会費群は規則だけで設定します。
+    17	0	会費群の設定　実績：0件／上4桁が実績と同じ：0件／医師会会費の先頭桁：0件／日医調整金：0件／設定なし：2件
+    18	3	会費マスターを取り込みました。追加：0件／更新：0件／変更なし：2件
+    （18 行）
+ok 47 show-table Table
+ok 48 click btnClose
+ok 49 wait FormKyuDataIko2  [タイトル: 旧データ移行]
+ok 51 set iFileKaihi1 D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\RE\data\re-kaihi1b.xlsx
+ok 52 set iFileKaihi2
+ok 53 set chkClearKaihi checked:true
+ok 54 click btnKaihiCheck
+ok 55 wait-long FormLogView2 120  [タイトル: 実行結果]
+    F_No	F_Type	F_Message
+    1	0	■ 会費（区分1）
+    2	0	D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\RE\data\re-kaihi1b.xlsxを読み込みました。データ行：2件
+    3	0	会費区分：医師会会費
+    4	2	口座の列がないファイルのため、口座情報は取り込みません。
+    5	2	5行目（99012）：合計「9999」が月額の合計「3000」と一致しません。月額をそのまま登録します。
+    6	2	会費属性のファイルが指定されていません。追加する会費の会費属性は既定値にします。
+    7	2	会費群の実績ファイルが指定されていません。会費群は規則だけで設定します。
+    8	0	突合のみ実行します。データベースは更新しません。
+    9	0	登録済みの会費（医師会会費）54件を削除する想定で突合します。
+    10	2	削除した会費の口座情報は元に戻りません。再設定が必要です。
+    11	2	削除した会費の会費属性は元に戻りません。既定値になるため、再設定が必要です。
+    12	2	削除した会費の略称・備考・検索表示区分・口座名義（漢字）は、取込時の値に戻ります。
+    13	2	会費のIDを振り直したため、登録済みの会員の会費・会費調整・引落データは再設定が必要です。
+    14	0	会費群の設定　実績：0件／上4桁が実績と同じ：0件／医師会会費の先頭桁：0件／日医調整金：0件／設定なし：2件
+    15	3	会費マスターの突合結果（医師会会費）　追加：2件／更新：0件／変更なし：0件
+    （15 行）
+ok 56 show-table Table
+ok 57 click btnClose
+ok 58 wait FormKyuDataIko2  [タイトル: 旧データ移行]
+ok 59 show-sql SELECT COUNT(*) FROM t_kaihi WHERE Kaihi_KaihiType = 1  [値: 54]
+ok 60 expect-sql 0 SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi BETWEEN 99011 AND 99012
+ok 62 click btnKaihiExec
+ok 63 msgbox Yes 全て削除してから  [メッセージ: [旧データ移行] 指定したファイルと同じ会費区分の会費データを全て削除してから、移行を実行します。 / 会費のIDが振り直しになるため、登録済みの会員の会費・会費調整・引落データとの対応が失われます。 / 元には戻せません。よろしいですか？]
+ok 64 wait-long FormLogView2 120  [タイトル: 実行結果]
+    F_No	F_Type	F_Message
+    1	0	■ 会費（区分1）
+    2	0	D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\RE\data\re-kaihi1b.xlsxを読み込みました。データ行：2件
+    3	0	会費区分：医師会会費
+    4	2	口座の列がないファイルのため、口座情報は取り込みません。
+    5	2	5行目（99012）：合計「9999」が月額の合計「3000」と一致しません。月額をそのまま登録します。
+    6	2	会費属性のファイルが指定されていません。追加する会費の会費属性は既定値にします。
+    7	2	会費群の実績ファイルが指定されていません。会費群は規則だけで設定します。
+    8	0	登録済みの会費（医師会会費）54件を削除しました。
+    9	2	削除した会費の口座情報は元に戻りません。再設定が必要です。
+    10	2	削除した会費の会費属性は元に戻りません。既定値になるため、再設定が必要です。
+    11	2	削除した会費の略称・備考・検索表示区分・口座名義（漢字）は、取込時の値に戻ります。
+    12	2	会費のIDを振り直したため、登録済みの会員の会費・会費調整・引落データは再設定が必要です。
+    13	0	会費群の設定　実績：0件／上4桁が実績と同じ：0件／医師会会費の先頭桁：0件／日医調整金：0件／設定なし：2件
+    14	3	会費マスターを取り込みました。追加：2件／更新：0件／変更なし：0件
+    （14 行）
+ok 65 show-table Table
+ok 66 click btnClose
+ok 67 wait FormKyuDataIko2  [タイトル: 旧データ移行]
+ok 68 dump-sql after2-kaihi.tsv SELECT ID_Kaihi, CD_Kaihi, Kaihi_KaihiType, Kaihi_Name FROM t_kaihi ORDER BY ID_Kaihi
+ok 69 expect-sql 2 SELECT COUNT(*) FROM t_kaihi WHERE Kaihi_KaihiType = 1
+ok 70 expect-sql 2 SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi BETWEEN 99011 AND 99012
+ok 71 expect-sql 2 SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi BETWEEN 99101 AND 99102
+ok 72 show-sql SELECT COUNT(*) FROM t_kaihi WHERE Kaihi_KaihiType = 2  [値: 1096]
+ok 73 show-sql SELECT MIN(ID_Kaihi) FROM t_kaihi WHERE Kaihi_KaihiType = 1  [値: 1152]
+ok 74 show-sql SELECT MAX(ID_Kaihi) FROM t_kaihi WHERE Kaihi_KaihiType = 1  [値: 1153]
+ok 75 show-sql SELECT COUNT(*) FROM t_kaiin_kaihi  [値: 101]
+ok 76 show-sql SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaihi NOT IN (SELECT ID_Kaihi FROM t_kaihi)  [値: 57]
+ok 77 show-sql SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaihi IN (SELECT ID_Kaihi FROM t_kaihi WHERE CD_Kaihi BETWEEN 99011 AND 99012)  [値: 0]
+ok 78 show-sql SELECT COUNT(*) FROM t_kaiin_chosei WHERE ID_Kaihi NOT IN (SELECT ID_Kaihi FROM t_kaihi)  [値: 3]
+ok 79 show-sql SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaihi NOT IN (SELECT ID_Kaihi FROM t_kaihi)  [値: 894]
+ok 80 click btnClose
+ok 81 wait FormMain2  [タイトル: 会員管理システム]
+ALL PASSED

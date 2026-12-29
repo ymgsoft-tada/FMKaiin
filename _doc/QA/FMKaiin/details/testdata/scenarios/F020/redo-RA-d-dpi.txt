@@ -1,0 +1,73 @@
+# RA-d 倍率の確かめ（K-22）: 引落業務の画面（F020〜F029。引落データ編集 F021 を含む）
+#   125% で流すには、ドライバーをコンパイルする行に -win32manifest:<検査する版のツリー>/FMKaiin/app.manifest を足す（notes/cannot-check.md の「足した道具」）。足さなければ 100%
+#   layout は担当 RA が足した命令の案（testdata/tools/proposed/RaCommands.cs）。結果は notes/redo-RA.md
+#db qa-demo
+#timeout 900
+login 1 mihon
+wait-long FormMain2 120
+click navHikiotoshi
+click btnHikiotoshi
+wait-long FormHikiotoshi2 60
+set iDateYM 2026/12/01
+wait FormHikiotoshi2
+layout F020
+capture F020
+select-row grid 1
+key F8
+wait FormHikiotoshi2_DlgEntry
+layout F021
+capture F021
+key F12
+sleep 500
+show-top
+wait FormHikiotoshi2
+key F12
+wait FormMain2
+click btnCreateBankFile
+wait-long FormCreateBankFile2 60
+layout F022
+capture F022
+key F12
+wait FormMain2
+click btnCreateIfaxFile
+wait-long FormCreateIfaxFile2 60
+layout F023
+capture F023
+key F12
+wait FormMain2
+click btnRepHikiMeisai
+wait-long FormOutHikiotoshiKaiinMeisai2 60
+layout F024
+capture F024
+key F12
+wait FormMain2
+click btnRepHikiIkaiMeisai
+wait-long FormOutHikiotoshiIkaiMeisai2 60
+layout F025
+capture F025
+key F12
+wait FormMain2
+click btnRepHikiIkaiShukei
+wait-long FormOutHikiotoshiIkaiShukei2 60
+layout F026
+capture F026
+key F12
+wait FormMain2
+click btnRepHikiotoshiKakunin
+wait-long FormOutHikiotoshiKakunin2 60
+layout F027
+capture F027
+key F12
+wait FormMain2
+click btnRepSeikyuMinyukin
+wait-long FormOutSeikyuMinyukin2 60
+layout F028
+capture F028
+key F12
+wait FormMain2
+click btnRepChosyuMeisaiYear
+wait-long FormOutChosyuMeisaiYear2 60
+layout F029
+capture F029
+key F12
+wait FormMain2

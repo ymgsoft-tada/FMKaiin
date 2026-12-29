@@ -1,0 +1,55 @@
+ok 4 login 1 mihon
+ok 5 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 6 click navMaster
+ok 7 click btnMasterIryoKikan
+ok 8 wait FormMasterIryoKikan2  [タイトル: 医療機関マスタ]
+ok 9 type iCodeIryo 20002  [→ 「20002」（5 字）]
+ok 10 select-row grid 0
+ok 11 key F3
+ok 12 wait FormMasterIryoKikan2_DlgEntry  [タイトル: 医療機関マスタ：訂正]
+ok 13 show-text iCode  [「20002」（5 字）]
+ok 14 show-text iShisetsuName  [「サンプル総合病院」（8 字）]
+ok 15 type iShisetsuName X05鍵の病院  [→ 「X05鍵の病院」（7 字）]
+ok 16 show-value dvIryokikanShinryo.Count  [値: 3]
+ok 17 click btnKamokuDel
+ok 18 msgbox Yes  [メッセージ: [確認] 選択中の標榜科目情報を削除しますか？]
+ok 19 show-value dvIryokikanShinryo.Count  [値: 2]
+ok 20 put result\lockon.png on
+ok 21 sleep 3000
+ok 22 key F11
+ok 23 wait-long FormMasterIryoKikan2 90  [タイトル: 医療機関マスタ]
+ok 24 show-top  [FormMasterIryoKikan2 医療機関マスタ]
+ok 25 capture after-f11
+ok 26 show-sql SELECT IRK_Name FROM t_iryokikan WHERE IRK_Code = 20002  [値: X05鍵の病院]
+ok 27 show-sql SELECT COUNT(*) FROM t_iryokikan_shinryoka WHERE ID_Iryokikan = 2  [値: 3]
+ok 28 put result\lockoff.png off
+ok 29 sleep 3000
+ok 31 select-row grid 0
+ok 32 key F3
+ok 33 wait FormMasterIryoKikan2_DlgEntry  [タイトル: 医療機関マスタ：訂正]
+ok 34 show-text iShisetsuName  [「X05鍵の病院」（7 字）]
+ok 35 show-value dvIryokikanShinryo.Count  [値: 2]
+ok 36 key F12
+ok 37 wait FormMasterIryoKikan2  [タイトル: 医療機関マスタ]
+ok 38 show-sql SELECT COUNT(*) FROM t_iryokikan_shinryoka WHERE ID_Iryokikan = 2  [値: 3]
+NG 0 (err.log) : 実行中に、エラー ログへの書き込みがありました。
+▼ [Error Log System] is starting... time = 2026/12/29 13:41:51
+▼---------- [2026/12/29 13:42:06][ : 0] Update
+の書き出しに失敗。
+
+▼---------- [2026/12/29 13:42:06][ : 0] Update
+■■■ Exception
+   Source     = Microsoft JET Database Engine
+   Type       = System.Data.OleDb.OleDbException
+   Message    = Could not update; currently locked.
+   StackTrace = 
+   場所 System.Data.Common.DbDataAdapter.UpdatedRowStatusErrors(RowUpdatedEventArgs rowUpdatedEvent, BatchCommandInfo[] batchCommands, Int32 commandCount)
+   場所 System.Data.Common.DbDataAdapter.UpdatedRowStatus(RowUpdatedEventArgs rowUpdatedEvent, BatchCommandInfo[] batchCommands, Int32 commandCount)
+   場所 System.Data.Common.DbDataAdapter.Update(DataRow[] dataRows, DataTableMapping tableMapping)
+   場所 System.Data.Common.DbDataAdapter.UpdateFromDataTable(DataTable dataTable, DataTableMapping tableMapping)
+   場所 System.Data.Common.DbDataAdapter.Update(DataTable dataTable)
+   場所 ComponentDB.DBAdapter.Update(DataTable dtbl)
+■■■ Exception
+
+
+FAILED 1

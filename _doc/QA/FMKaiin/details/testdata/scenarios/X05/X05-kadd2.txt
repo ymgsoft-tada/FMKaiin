@@ -1,0 +1,35 @@
+# 会員データの追加: 参加医会の表（t_kaiin_kaihi）への書き込みだけが失敗するようにして登録する
+# NG になる: QA-083（参加医会の行が断られても、会員の行だけが保存される。下の expect-sql で止まる）
+#   期待値: 参加医会の行を保存できなければ、会員も追加しない。失敗を知らせる
+# 仕掛け: 写しの DB に、会員 ID 20 以上の参加医会の行を断る制約を足す（鍵では、追加の行は断られなかった）
+#db qa-demo
+#timeout 600
+sql ALTER TABLE t_kaiin_kaihi ADD CONSTRAINT X05_fail CHECK (ID_Kaiin < 20)
+login 1 mihon
+wait-long FormMain2 120
+click navKaiin
+click btnKaiin
+wait-long FormKaiin2 60
+key F2
+wait-long FormKaiin2_DlgEntry 60
+show-text iCode
+type iName 失敗　追加
+type iNameFurigana ｼｯﾊﾟｲ ﾂｲｶ
+type iNyukaiDate 2026/04/01
+press Tab
+show-table dvKaiinKaihiIshikai
+key F11
+wait-long FormKaiin2 90
+show-top
+capture after-f11
+show-value dvKaiin.Count
+show-sql SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 20
+show-sql SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = 20
+expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 20
+# 追加した会員を開き直す（メモリーの医師会会費）
+key F3
+wait FormKaiin2_DlgEntry
+show-text iCode
+show-table dvKaiinKaihiIshikai
+close
+wait FormKaiin2

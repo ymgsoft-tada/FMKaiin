@@ -1,0 +1,244 @@
+#db qa-demo
+#timeout 900
+# 入力の動きの前の版との比べ。同じ字を打って、残った字と値を並べる。登録はしない
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+click btnHikiotoshi
+wait FormHikiotoshi2
+try type iDateYM 2026/12
+try vkey Tab
+try show-text iDateYM
+try show-value iDateYM.Value
+try type iDateYM 202612
+try vkey Tab
+try show-text iDateYM
+try show-value iDateYM.Value
+try type iDateYM R8/12
+try vkey Tab
+try show-text iDateYM
+try show-value iDateYM.Value
+try type iDateYM 8/12
+try vkey Tab
+try show-text iDateYM
+try show-value iDateYM.Value
+try type iDateYM 2612
+try vkey Tab
+try show-text iDateYM
+try show-value iDateYM.Value
+try type iDateYM 12
+try vkey Tab
+try show-text iDateYM
+try show-value iDateYM.Value
+try type iDateYM R08.12
+try vkey Tab
+try show-text iDateYM
+try show-value iDateYM.Value
+try type iDateYM 2026/13
+try vkey Tab
+try show-text iDateYM
+try show-value iDateYM.Value
+try type iDateYM 1867/01
+try vkey Tab
+try show-text iDateYM
+try show-value iDateYM.Value
+try type iDateYM 2100/12
+try vkey Tab
+try show-text iDateYM
+try show-value iDateYM.Value
+try type iDateYM S64/01
+try vkey Tab
+try show-text iDateYM
+try show-value iDateYM.Value
+try type iDateYM H31/05
+try vkey Tab
+try show-text iDateYM
+try show-value iDateYM.Value
+try type iDateYM abc
+try vkey Tab
+try show-text iDateYM
+try show-value iDateYM.Value
+try type iDateYM 2027/02
+try vkey Tab
+try show-text iDateYM
+try show-value iDateYM.Value
+key F12
+wait FormMain2
+click btnCreateBankFile
+wait FormCreateBankFile2
+try type iDate 2027/01/27
+try vkey Tab
+try show-text iDate
+try show-value iDate.Value
+try type iDate 20270127
+try vkey Tab
+try show-text iDate
+try show-value iDate.Value
+try type iDate 270127
+try vkey Tab
+try show-text iDate
+try show-value iDate.Value
+try type iDate 0127
+try vkey Tab
+try show-text iDate
+try show-value iDate.Value
+try type iDate 27
+try vkey Tab
+try show-text iDate
+try show-value iDate.Value
+try type iDate R9/1/27
+try vkey Tab
+try show-text iDate
+try show-value iDate.Value
+try type iDate 2027/02/30
+try vkey Tab
+try show-text iDate
+try show-value iDate.Value
+try type iDate S64/1/8
+try vkey Tab
+try show-text iDate
+try show-value iDate.Value
+try type iDate H31/5/1
+try vkey Tab
+try show-text iDate
+try show-value iDate.Value
+try type iDate 2101/01/01
+try vkey Tab
+try show-text iDate
+try show-value iDate.Value
+try type iDate 12/31
+try vkey Tab
+try show-text iDate
+try show-value iDate.Value
+try type iDate 31
+try vkey Tab
+try show-text iDate
+try show-value iDate.Value
+key F12
+wait FormMain2
+click navKaiin
+click btnKaiin
+wait FormKaiin2
+key F2
+wait FormKaiin2_DlgEntry
+try type iCode 1234567
+try vkey Tab
+try show-text iCode
+try type iCode 12a45
+try vkey Tab
+try show-text iCode
+try type iCode -5
+try vkey Tab
+try show-text iCode
+try type iCode ００１２３
+try vkey Tab
+try show-text iCode
+try type iIsekiTourokuNo 1234567
+try vkey Tab
+try show-text iIsekiTourokuNo
+try type iIsekiTourokuNo 12a45
+try vkey Tab
+try show-text iIsekiTourokuNo
+try type iIsekiTourokuNo １２３
+try vkey Tab
+try show-text iIsekiTourokuNo
+try type iPost1 1234
+try vkey Tab
+try show-text iPost1
+try type iPost1 １２３
+try vkey Tab
+try show-text iPost1
+try type iPost1 ab1
+try vkey Tab
+try show-text iPost1
+try type iPost2 12345
+try vkey Tab
+try show-text iPost2
+try type iTel1_1 012345
+try vkey Tab
+try show-text iTel1_1
+try type iTel1_1 ０４６６
+try vkey Tab
+try show-text iTel1_1
+try type iNameFurigana やまだ　たろう
+try vkey Tab
+try show-text iNameFurigana
+try type iNameFurigana ヤマダ
+try vkey Tab
+try show-text iNameFurigana
+try type iNameFurigana yamada
+try vkey Tab
+try show-text iNameFurigana
+try type iNameFurigana ﾊﾟﾋﾟ
+try vkey Tab
+try show-text iNameFurigana
+try type iMail1 ＡＢＣ@example.jp
+try vkey Tab
+try show-text iMail1
+try type iMail1 かな@x
+try vkey Tab
+try show-text iMail1
+try type iBirthday 1970/02/29
+try vkey Tab
+try show-text iBirthday
+try show-value iBirthday.Value
+try type iBirthday S45/2/3
+try vkey Tab
+try show-text iBirthday
+try show-value iBirthday.Value
+try type iBirthday 450203
+try vkey Tab
+try show-text iBirthday
+try show-value iBirthday.Value
+try type iBirthday 19700203
+try vkey Tab
+try show-text iBirthday
+try show-value iBirthday.Value
+try type iBirthday 2101/1/1
+try vkey Tab
+try show-text iBirthday
+try show-value iBirthday.Value
+try type iBirthday 0203
+try vkey Tab
+try show-text iBirthday
+try show-value iBirthday.Value
+try type iBirthday 3
+try vkey Tab
+try show-text iBirthday
+try show-value iBirthday.Value
+try type iName ああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああ
+try vkey Tab
+try show-text iName
+try type iAddr1 住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住
+try vkey Tab
+try show-text iAddr1
+close
+try msgbox Yes
+wait FormKaiin2
+key F12
+wait FormMain2
+click navMaster
+click btnMasterIkaiKaihi
+wait FormMasterKaihi2
+key F2
+wait FormMasterKaihi2_DlgEntry
+try type iCode 123456
+try vkey Tab
+try show-text iCode
+try type iCode 12a
+try vkey Tab
+try show-text iCode
+try type iCode -1
+try vkey Tab
+try show-text iCode
+try type iCode １２３
+try vkey Tab
+try show-text iCode
+try type iCode 77777
+try vkey Tab
+try show-text iCode
+close
+try msgbox Yes
+wait FormMasterKaihi2
+key F12
+wait FormMain2

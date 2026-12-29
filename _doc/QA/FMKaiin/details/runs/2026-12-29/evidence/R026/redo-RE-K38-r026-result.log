@@ -1,0 +1,48 @@
+ok 6 login 1 mihon
+ok 7 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 8 click navKaiin
+ok 9 click btnKaiin
+ok 10 wait-long FormKaiin2 60  [タイトル: 会員データ]
+ok 11 type iSearch 10015  [→ 「10015」（5 字）]
+ok 12 expect-value dvKaiin.Count 1
+ok 13 select-row grid 0
+ok 14 vkey F9  [フォーカス: grid]
+ok 15 wait FormKaiin2_DlgChosei  [タイトル: 会員情報：会費予定額調整]
+ok 16 vkey F2  [フォーカス: iDateYM]
+ok 17 sleep 500
+ok 18 type iDateYM 88/01  [→ 「88/01」（5 字）]
+ok 19 vkey Tab  [フォーカス: iKaihi]
+ok 20 sleep 500
+ok 21 press Shift+Tab
+ok 22 expect-focus iDateYM
+ok 23 show-text iDateYM  [「R82/12」（6 字）]
+ok 24 type iDateYM 2027/03  [→ 「2027/03」（7 字）]
+ok 25 vkey Tab  [フォーカス: iKaihi]
+ok 26 show-text iDateYM  [「令和 09年03月」（9 字）]
+ok 27 type iKaihi 32001  [→ 「32001」（5 字）]
+ok 28 vkey Tab  [フォーカス: iCost]
+ok 29 type iCost 7000  [→ 「7000」（4 字）]
+ok 30 vkey Tab  [フォーカス: iShiharai]
+ok 31 set iShiharai index:3
+ok 32 show-text iShiharai  [「現金」（2 字）]
+ok 33 capture re-k38-chosei
+ok 34 vkey F11  [フォーカス: grid]
+ok 35 wait FormKaiin2  [タイトル: 会員データ]
+ok 36 show-sql SELECT KCS_DateYM & ' / ' & KCS_Cost & ' / ' & KCS_Shiharai FROM t_kaiin_chosei WHERE KCS_Cost = 7000  [値: 2027/03/31 / 7000 / 9]
+ok 37 expect-sql 1 SELECT COUNT(*) FROM t_kaiin_chosei WHERE KCS_Cost = 7000 AND KCS_Shiharai = 9
+ok 38 vkey F12  [フォーカス: btnKaiin]
+ok 39 wait FormMain2  [タイトル: 会員管理システム]
+ok 40 click navKaiin
+ok 41 click btnXlsShiminByoin
+ok 42 wait FormOutExcelShimingyoinKaihi2  [タイトル: Excel出力：市民病院会費請求]
+ok 43 type iYear 2026  [→ 「2026」（4 字）]
+ok 44 press Tab
+ok 45 set iPeriod index:2
+ok 46 set rdoShi checked:true
+ok 47 key F11
+ok 48 filedialog out\re-k38-2026-3-Shi.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 49 sleep 1500
+ok 50 wait FormOutExcelShimingyoinKaihi2  [タイトル: Excel出力：市民病院会費請求]
+ok 51 msgbox-none
+ok 52 expect-file out\re-k38-2026-3-Shi.xlsx exists
+ALL PASSED

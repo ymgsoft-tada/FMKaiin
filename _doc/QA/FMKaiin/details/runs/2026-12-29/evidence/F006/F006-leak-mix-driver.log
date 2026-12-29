@@ -1,0 +1,59 @@
+ok 4 login 1 mihon
+ok 5 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 6 click navKaiin
+ok 7 click btnKaiin
+ok 8 wait-long FormKaiin2 60  [タイトル: 会員データ]
+ok 10 select-row grid 0
+ok 11 key F9
+ok 12 wait FormKaiin2_DlgChosei  [タイトル: 会員情報：会費予定額調整]
+ok 13 key F2
+ok 14 type iDateYM 2027/02  [→ 「2027/02」（7 字）]
+ok 15 press Tab
+ok 16 type iKaihi 12000  [→ 「12000」（5 字）]
+ok 17 press Tab
+ok 18 type iCost 5000  [→ 「5000」（4 字）]
+ok 19 press Tab
+ok 20 key F12
+ok 21 msgbox Yes  [メッセージ: [確認] 入力内容をキャンセルします。編集した内容は破棄されますがよろしいですか？]
+ok 22 wait FormKaiin2  [タイトル: 会員データ]
+ok 24 select-row grid 1
+ok 25 key F9
+ok 26 wait FormKaiin2_DlgChosei  [タイトル: 会員情報：会費予定額調整]
+ok 27 select-row grid 0 2
+ok 28 call sgrid.SelectInput
+ok 29 type iCost 9999  [→ 「9999」（4 字）]
+ok 30 press Tab
+ok 31 key F12
+ok 32 msgbox Yes  [メッセージ: [確認] 入力内容をキャンセルします。編集した内容は破棄されますがよろしいですか？]
+ok 33 wait FormKaiin2  [タイトル: 会員データ]
+ok 35 select-row grid 0
+ok 36 key F9
+ok 37 wait FormKaiin2_DlgChosei  [タイトル: 会員情報：会費予定額調整]
+ok 38 select-row grid 0
+ok 39 key F4
+ok 40 msgbox Yes  [メッセージ: [確認] 選択中の行を削除しますか？]
+ok 41 expect-value dvGrid.Count 0
+ok 42 key F12
+ok 43 msgbox Yes  [メッセージ: [確認] 入力内容をキャンセルします。編集した内容は破棄されますがよろしいですか？]
+ok 44 wait FormKaiin2  [タイトル: 会員データ]
+ok 46 select-row grid 2
+ok 47 key F9
+ok 48 wait FormKaiin2_DlgChosei  [タイトル: 会員情報：会費予定額調整]
+ok 49 expect-text iKaiin 10003*
+ok 50 key F2
+ok 51 type iDateYM 2027/02  [→ 「2027/02」（7 字）]
+ok 52 press Tab
+ok 53 type iKaihi 12000  [→ 「12000」（5 字）]
+ok 54 press Tab
+ok 55 type iCost 4000  [→ 「4000」（4 字）]
+ok 56 press Tab
+ok 57 key F11
+ok 58 wait FormKaiin2  [タイトル: 会員データ]
+ok 59 show-sql SELECT COUNT(*) FROM t_kaiin_chosei  [値: 9]
+ok 60 show-sql SELECT KCS_Cost FROM t_kaiin_chosei WHERE ID_Auto = 2  [値: -5250]
+ok 61 expect-sql 1 SELECT COUNT(*) FROM t_kaiin_chosei WHERE ID_Kaiin = 3 AND KCS_DateYM = #2027/02/01#
+ok 62 expect-sql 0 SELECT COUNT(*) FROM t_kaiin_chosei WHERE ID_Kaiin = 1 AND KCS_DateYM = #2027/02/01#
+ok 63 expect-sql 1 SELECT COUNT(*) FROM t_kaiin_chosei WHERE ID_Auto = 1
+ok 64 expect-sql -5250 SELECT KCS_Cost FROM t_kaiin_chosei WHERE ID_Auto = 2
+ok 65 expect-sql 9 SELECT COUNT(*) FROM t_kaiin_chosei
+ALL PASSED

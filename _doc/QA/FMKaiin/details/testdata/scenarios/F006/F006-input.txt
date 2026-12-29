@@ -1,0 +1,111 @@
+# F006-input 会費予定額調整の入力欄を、打鍵と貼り付けで確かめる（見るだけの行が多い。結果は F006.md）
+# 足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
+#db qa-demo
+#timeout 900
+login 1 mihon
+wait-long FormMain2 60
+click navKaiin
+click btnKaiin
+wait-long FormKaiin2 60
+select-row grid 0
+key F9
+wait FormKaiin2_DlgChosei
+show-focus
+tab-order Tab 3
+key F2
+show-focus
+show-text iDateYM
+show-text iShiharai
+tab-order Tab 6
+tab-order Shift+Tab 6
+tab-order Enter 6
+# 空のまま登録
+key F11
+show-tooltip
+show-focus
+# 月分
+focus iDateYM
+type iDateYM 2027/13
+press Tab
+show-text iDateYM
+show-value iDateYM.Value
+focus iDateYM
+type iDateYM abc
+press Tab
+show-text iDateYM
+focus iDateYM
+paste iDateYM ２０２７／０３
+press Tab
+show-text iDateYM
+show-value iDateYM.Value
+focus iDateYM
+type iDateYM R9.4
+press Tab
+show-value iDateYM.Value
+focus iDateYM
+type iDateYM 2027/2/30
+press Tab
+show-value iDateYM.Value
+focus iDateYM
+type iDateYM 1800/01
+press Tab
+show-value iDateYM.Value
+focus iDateYM
+type iDateYM 2027/03
+press Tab
+show-value iDateYM.Value
+# 会費
+show-focus
+type iKaihi 99999
+press Tab
+show-text iKaihi
+show-value iKaihi.SelectedValue
+focus iKaihi
+type iKaihi 12000
+press Tab
+show-text iKaihi
+show-value iKaihi.SelectedValue
+# 金額
+show-focus
+type iCost abc
+show-text iCost
+type iCost １２３
+show-text iCost
+type iCost 12345678
+show-text iCost
+paste iCost 12345678
+show-text iCost
+paste iCost 1,234
+show-text iCost
+type iCost -9999999
+show-text iCost
+type iCost 1.5
+show-text iCost
+type iCost 0
+press Tab
+show-value iCost.Value
+focus iCost
+type iCost 9999999
+press Tab
+show-value iCost.Value
+# 支払方法
+show-focus
+show-text iShiharai
+vkey Delete
+vkey Back
+press Tab
+show-text iShiharai
+# 備考
+show-focus
+type iMemo {あ*21}
+show-text iMemo
+paste iMemo {い*25}
+show-text iMemo
+paste iMemo a,b"c'd\te\r\nf𠮷😀
+show-text iMemo
+type iMemo \s前後に空白\s
+press Tab
+show-table dvGrid
+key F11
+show-tooltip
+show-top

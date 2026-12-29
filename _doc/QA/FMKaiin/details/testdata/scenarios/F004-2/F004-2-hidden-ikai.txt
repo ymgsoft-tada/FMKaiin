@@ -1,0 +1,21 @@
+# F004-2-hidden-ikai 【NG になる: QA-055】「表示しない」にした参加医会の行を Tab で通ってから F11。名称が空になって登録できなくなるのは誤り
+# 足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
+#db qa-demo
+#timeout 300
+sql UPDATE t_kaihi SET Kaihi_SearchUsed = FALSE WHERE CD_Kaihi = 40900
+login 1 mihon
+wait-long FormMain2 60
+click btnKaiin
+wait-long FormKaiin2 60
+set iSearch 石川　移
+select-row grid 0
+key F3
+wait FormKaiin2_DlgEntry
+expect-text iCode 10013
+key F6
+select-row grid_Kaihi 0
+call sgrid_kaihi.SelectInput
+press Tab
+press Tab
+key F11
+wait FormKaiin2

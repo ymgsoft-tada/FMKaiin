@@ -1,0 +1,166 @@
+# R011-F026-ops F026 の条件の画面の入力。見るだけの命令が多いので、結果は result.log を読む
+#db qa-demo
+#timeout 900
+login 1 mihon
+wait FormMain2
+
+res
+click navHikiotoshi
+open-time click:btnRepHikiIkaiShukei FormOutHikiotoshiIkaiShukei2
+show-focus
+show-value rdoTangetsu.Checked
+show-value iTaishoYM.Value
+show-value iTaishoYMTo.Value
+expect-enabled iTaishoYMTo false
+capture r013-open
+tab-order Tab 8
+tab-order Shift+Tab 8
+tab-order Enter 8
+
+# 必須
+set iTaishoYM
+key F9
+show-tooltip
+show-focus
+msgbox-none
+set iTaishoYM 2026/12/01
+set rdoFukusu checked:true
+show-value iTaishoYMTo.Value
+expect-enabled iTaishoYMTo true
+set iTaishoYMTo
+key F9
+show-tooltip
+show-focus
+msgbox-none
+set rdoTangetsu checked:true
+set rdoFukusu checked:true
+show-value iTaishoYMTo.Value
+set rdoTangetsu checked:true
+
+# 年月の打ち方
+type iTaishoYM 2026/12
+vkey Tab
+type iTaishoYM 202611
+vkey Tab
+show-value iTaishoYM.Value
+show-text iTaishoYM
+type iTaishoYM 2026/12
+vkey Tab
+type iTaishoYM R8.11
+vkey Tab
+show-value iTaishoYM.Value
+show-text iTaishoYM
+type iTaishoYM 2026/12
+vkey Tab
+type iTaishoYM ２０２６／１１
+vkey Tab
+show-value iTaishoYM.Value
+show-text iTaishoYM
+type iTaishoYM 2026/12
+vkey Tab
+type iTaishoYM H31.4
+vkey Tab
+show-value iTaishoYM.Value
+show-text iTaishoYM
+type iTaishoYM 2026/12
+vkey Tab
+type iTaishoYM 11
+vkey Tab
+show-value iTaishoYM.Value
+show-text iTaishoYM
+type iTaishoYM 2026/12
+vkey Tab
+type iTaishoYM 2026/2/30
+vkey Tab
+show-value iTaishoYM.Value
+show-text iTaishoYM
+type iTaishoYM 2026/12
+vkey Tab
+type iTaishoYM 2026/13
+vkey Tab
+show-value iTaishoYM.Value
+show-text iTaishoYM
+type iTaishoYM 2026/12
+vkey Tab
+type iTaishoYM abc
+vkey Tab
+show-value iTaishoYM.Value
+show-text iTaishoYM
+
+# 範囲の欄
+set iIkaiFrom index:-1
+type iIkaiFrom 40400
+vkey Tab
+show-value iIkaiFrom.SelectedValue
+show-text iIkaiFrom
+set iIkaiFrom index:-1
+type iIkaiFrom 内科
+vkey Tab
+show-value iIkaiFrom.SelectedValue
+show-text iIkaiFrom
+set iIkaiFrom index:-1
+type iIkaiFrom ナイカ
+vkey Tab
+show-value iIkaiFrom.SelectedValue
+show-text iIkaiFrom
+set iIkaiFrom index:-1
+type iIkaiFrom 99998
+vkey Tab
+show-value iIkaiFrom.SelectedValue
+show-text iIkaiFrom
+set iIkaiFrom index:-1
+type iIkaiFrom 3
+vkey Tab
+show-value iIkaiFrom.SelectedValue
+show-text iIkaiFrom
+set iIkaiFrom index:-1
+type iIkaiFrom 00003
+vkey Tab
+show-value iIkaiFrom.SelectedValue
+show-text iIkaiFrom
+set iIkaiFrom index:-1
+paste iIkaiFrom 40400
+vkey Tab
+show-value iIkaiFrom.SelectedValue
+set iIkaiFrom index:-1
+
+# F9 の連打
+set iTaishoYM 2026/12/01
+focus iTaishoYM
+vkey F9 3 50
+wait-long FormReportPreview2 180
+close
+wait FormOutHikiotoshiIkaiShukei2
+msgbox-none
+show-top
+
+# 欄を離れずに F9
+type iTaishoYM 2026/10
+vkey F9
+wait-long FormReportPreview2 180
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r013-f-noleave.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiIkaiShukei2
+
+# 保存の取り消し
+key F9
+wait-long FormReportPreview2 180
+click btnSave
+filedialog cancel
+wait FormReportPreview2
+close
+wait FormOutHikiotoshiIkaiShukei2
+
+# Esc と F12
+vkey Escape
+show-top
+key F12
+wait FormMain2
+
+# 開け閉め
+res
+repeat 20 click navHikiotoshi | click btnRepHikiIkaiShukei | wait FormOutHikiotoshiIkaiShukei2 | key F12 | wait FormMain2
+res

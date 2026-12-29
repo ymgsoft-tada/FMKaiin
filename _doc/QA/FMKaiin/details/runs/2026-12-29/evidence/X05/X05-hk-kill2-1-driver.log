@@ -1,0 +1,13 @@
+ok 4 login 1 mihon
+ok 5 wait-long FormMain2 300  [タイトル: 会員管理システム]
+ok 6 click navHikiotoshi
+ok 7 click btnHikiotoshi
+ok 8 wait-long FormHikiotoshi2 120  [タイトル: 引落データ作成]
+ok 9 set iDateYM 2026/11/01
+ok 10 wait-long FormHikiotoshi2 120  [タイトル: 引落データ作成]
+ok 11 show-value iTotalCost.Value  [値: 35405048]
+ok 12 show-value dvGrid.Count  [値: 703]
+ok 13 key F5
+ok 14 msgbox Yes  [メッセージ: [確認] 令和08年11月度の引落データは既に存在します。 / 作成済みのデータは全てクリアされますが、再作成しますか？]
+ok 15 kill-on-change Data.db  [見張る: 57290752 639341153163247669]
+ok 16 msgbox Yes  [メッセージ: [確認] 再作成すると元には戻せません。本当によろしいですか？]

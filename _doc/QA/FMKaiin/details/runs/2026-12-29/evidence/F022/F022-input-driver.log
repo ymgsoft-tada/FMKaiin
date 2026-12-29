@@ -1,0 +1,120 @@
+ok 5 login 1 mihon
+ok 6 wait-long FormMain2 90  [タイトル: 会員管理システム]
+ok 7 click navHikiotoshi
+ok 8 click btnCreateBankFile
+ok 9 wait FormCreateBankFile2  [タイトル: FBデータ作成]
+ok 10 show-focus  [フォーカス: iDate]
+ok 11 tab-order Tab 5  [iDate → iDateYM → iBank → iDate → iDateYM → iBank]
+ok 12 tab-order Shift+Tab 5  [iBank → iDateYM → iDate → iBank → iDateYM → iDate]
+ok 13 tab-order Enter 5  [iDate → iDateYM → iBank → iDate → iDateYM → iBank]
+ok 14 show-text iDateYM  [「令和 08年12月」（9 字）]
+ok 15 show-text iDate  [「令和 08年12月25日」（12 字）]
+ok 16 show-text iBank  [「神奈川県医師信用組合 本店 9100001」（21 字）]
+ok 17 type iDateYM  [→ 「」（0 字）]
+ok 18 probe F11  [保存の画面は出ない。[入力必須項目] 空欄にする事はできません。 フォーカス: iDateYM 画面: FormCreateBankFile2]
+ok 19 type iDateYM 2026/13  [→ 「2026/13」（7 字）]
+ok 20 probe F11  [保存の画面は出ない。[入力必須項目] 空欄にする事はできません。 フォーカス: iDateYM 画面: FormCreateBankFile2]
+ok 21 show-text iDateYM  [「」（0 字）]
+ok 22 type iDateYM 2026/11  [→ 「2026/11」（7 字）]
+ok 23 probe F11  [保存の画面が出た（名前「ZENGIN.TXT」）]
+ok 24 show-text iDateYM  [「R08/11」（6 字）]
+ok 25 show-text iDate  [「令和 08年12月25日」（12 字）]
+ok 26 paste iDateYM ２０２６/１２  [→ 「2026/12」（7 字）]
+ok 27 probe F11  [保存の画面が出た（名前「ZENGIN.TXT」）]
+ok 28 show-text iDateYM  [「R08/12」（6 字）]
+ok 29 type iDateYM 1800/01  [→ 「1800/01」（7 字）]
+ok 30 press Tab
+ok 31 show-text iDateYM  [「1868年01月」（8 字）]
+ok 32 type iDateYM 9999/12  [→ 「9999/12」（7 字）]
+ok 33 press Tab
+ok 34 show-text iDateYM  [「令和 82年12月」（9 字）]
+ok 35 type iDateYM 2026/12  [→ 「2026/12」（7 字）]
+ok 36 press Tab
+ok 37 show-value iDateYM.Value  [値: 2026/12/31]
+ok 38 type iDate  [→ 「」（0 字）]
+ok 39 probe F11  [保存の画面は出ない。[入力必須項目] 空欄にする事はできません。 フォーカス: iDate 画面: FormCreateBankFile2]
+ok 40 type iDate 2026/02/30  [→ 「2026/02/30」（10 字）]
+ok 41 probe F11  [保存の画面は出ない。[入力必須項目] 空欄にする事はできません。 フォーカス: iDate 画面: FormCreateBankFile2]
+ok 42 show-text iDate  [「」（0 字）]
+ok 43 type iDate 2027/2/29  [→ 「2027/2/29」（9 字）]
+ok 44 press Tab
+ok 45 show-text iDate  [「」（0 字）]
+ok 46 type iDate 2028/2/29  [→ 「2028/2/29」（9 字）]
+ok 47 press Tab
+ok 48 show-text iDate  [「令和 10年02月29日」（12 字）]
+ok 49 type iDate 2020/01/01  [→ 「2020/01/01」（10 字）]
+ok 50 probe F11  [保存の画面が出た（名前「ZENGIN.TXT」）]
+ok 51 type iDate 2026/12/27  [→ 「2026/12/27」（10 字）]
+ok 52 probe F11  [保存の画面が出た（名前「ZENGIN.TXT」）]
+ok 53 type iDate abc  [→ 「R08/12/27」（9 字）]
+ok 54 press Tab
+ok 55 show-text iDate  [「令和 08年12月27日」（12 字）]
+ok 56 type iDate 25  [→ 「25」（2 字）]
+ok 57 press Tab
+ok 58 show-text iDate  [「令和 08年12月25日」（12 字）]
+ok 59 type iDate 26/12/25  [→ 「26/12/25」（8 字）]
+ok 60 press Tab
+ok 61 show-text iDate  [「令和 26年12月25日」（12 字）]
+ok 62 type iDate R8.12.25  [→ 「R8.12.25」（8 字）]
+ok 63 press Tab
+ok 64 show-text iDate  [「令和 08年12月25日」（12 字）]
+ok 65 paste iDate 2026/12/25\r\n  [→ 「2026/12/25」（10 字）]
+ok 66 press Tab
+ok 67 show-text iDate  [「令和 08年12月25日」（12 字）]
+ok 68 type iBank  [→ 「」（0 字）]
+ok 69 probe F11  [保存の画面は出ない。[入力必須項目] 空欄にする事はできません。 フォーカス: iBank 画面: FormCreateBankFile2]
+ok 70 show-text iBank  [「」（0 字）]
+ok 71 type iBank xyz  [→ 「xyz」（3 字）]
+ok 72 probe F11  [保存の画面は出ない。[入力必須項目] 空欄にする事はできません。 フォーカス: iBank 画面: FormCreateBankFile2]
+ok 73 show-text iBank  [「」（0 字）]
+ok 74 type iBank 横浜  [→ 「横浜」（2 字）]
+ok 75 probe F11  [保存の画面が出た（名前「ZENGIN.TXT」）]
+ok 76 show-text iBank  [「横浜銀行 藤沢支店 9100002」（17 字）]
+ok 77 chk set iBank index:1  [SAME]
+ok 78 show-text iBank  [「神奈川県医師信用組合 本店 9100001」（21 字）]
+ok 79 probe F11  [保存の画面が出た（名前「ZENGIN.TXT」）]
+ok 80 capture f022
+ok 81 probe F9  [保存の画面は出ない。なし フォーカス: iBank 画面: FormCreateBankFile2]
+ok 82 vkey F11 2 50  [フォーカス: （フォーカスなし）]
+ok 83 filedialog cancel  [ダイアログ: 保存先を指定してください。]
+ok 84 sleep 1500
+ok 85 show-top  [FormCreateBankFile2 FBデータ作成]
+ok 86 chk filedialog cancel  [DIFF ファイルのダイアログが出ませんでした。]
+ok 87 press Tab
+ok 88 vkey Escape  [フォーカス: iDate]
+ok 89 sleep 700
+ok 90 show-top  [FormCreateBankFile2 FBデータ作成]
+ok 91 key F12
+ok 92 wait FormMain2  [タイトル: 会員管理システム]
+ok 93 res  [USER 179, GDI 210, ハンドル 1436, Private 110160 KB, 最大 Working 170012 KB, 管理 18329 KB]
+ok 94 repeat 25 click btnCreateBankFile | wait FormCreateBankFile2 | key F12 | wait FormMain2  [25 回 52902ms]
+ok 95 res  [USER 176, GDI 210, ハンドル 1409, Private 111488 KB, 最大 Working 170256 KB, 管理 18344 KB]
+ok 96 click btnCreateBankFile
+ok 97 wait FormCreateBankFile2  [タイトル: FBデータ作成]
+ok 98 type iDateYM 2026/12  [→ 「2026/12」（7 字）]
+ok 99 press Tab
+ok 100 key F11
+ok 101 filedialog out\gone\my.TXT  [ダイアログ: 保存先を指定してください。]
+ok 102 wait FormLogView2  [タイトル: 実行結果]
+ok 103 click btnClose
+ok 104 wait FormCreateBankFile2  [タイトル: FBデータ作成]
+ok 105 key F11
+ok 106 dialog-show  [題「保存先を指定してください。」 名前「my.TXT」 保存先を指定してください。: [ComboBox my.TXT][Edit my.TXT][NamespaceTreeControl Namespace Tree Control][SysTreeView32 ナビゲーション ウィンドウ][SHELLDLL_DefView ShellView][ComboBox TXTファイル (*.txt)][Button 保存(&S)][Button キャンセル][ToolbarWindow32 ナビゲーション ボタン][ToolbarWindow32 アップ バンド][ToolbarWindow32 アドレス: D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\G4\a\F022-input\out\gone][ToolbarWindow32 アドレス バンド]]
+ok 107 filedialog out\noext  [ダイアログ: 保存先を指定してください。]
+ok 108 wait FormLogView2  [タイトル: 実行結果]
+    F_No	F_Type	F_Message
+    1	0	FBデータの作成処理を開始します。
+    2	0	ヘッダーレコードを作成しました。
+    3	0	口座引落以外の明細11件は対象外としました。
+    4	2	10011:長後　若葉（口座①）の引落金額が0円以下のため対象外としました。
+    5	0	引落金額が0円以下の1件は対象外としました。
+    6	0	15件の引落データレコードを作成しました。合計金額：230,066円
+    7	0	トレーラー・エンドレコードを作成しました。
+    8	0	FBデータファイルを作成します。
+    9	0	ファイルパス：D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\G4\a\F022-input\out\noext.TXT
+    10	3	FBデータの作成が完了しました。
+    （10 行）
+ok 109 chk show-table Table  [SAME]
+ok 110 click btnClose
+ok 111 wait FormCreateBankFile2  [タイトル: FBデータ作成]
+ALL PASSED

@@ -1,0 +1,21 @@
+ok 4 login 1 mihon
+ok 5 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 6 click navKaiin
+ok 7 click btnKaiin
+ok 8 wait-long FormKaiin2 60  [タイトル: 会員データ]
+ok 9 type iSearch 見本  [→ 「見本」（2 字）]
+ok 10 key F10
+ok 11 filedialog out\k.csv  [ダイアログ: 保存先を指定してください。]
+ok 12 wait FormLogView2  [タイトル: 実行結果]
+ok 13 click btnClose
+ok 14 wait FormKaiin2  [タイトル: 会員データ]
+ok 15 res  [USER 194, GDI 227, ハンドル 1267, Private 111144 KB, 最大 Working 171472 KB, 管理 18708 KB]
+ok 16 repeat 20 key F10 | filedialog cancel | wait FormKaiin2  [20 回 40846ms]
+ok 17 res  [USER 195, GDI 241, ハンドル 1802, Private 114800 KB, 最大 Working 173332 KB, 管理 18718 KB]
+ok 18 repeat 20 key F10 | filedialog cancel | wait FormKaiin2  [20 回 41873ms]
+ok 19 res  [USER 195, GDI 236, ハンドル 2291, Private 115612 KB, 最大 Working 174912 KB, 管理 18718 KB]
+ok 20 repeat 20 key F10 | filedialog-over out\k.csv Yes | wait FormLogView2 | click btnClose | wait FormKaiin2  [20 回 93416ms]
+ok 21 res  [USER 197, GDI 230, ハンドル 2796, Private 115668 KB, 最大 Working 179704 KB, 管理 18720 KB]
+ok 22 repeat 20 key F10 | filedialog-over out\k.csv Yes | wait FormLogView2 | click btnClose | wait FormKaiin2  [20 回 92127ms]
+ok 23 res  [USER 197, GDI 230, ハンドル 3302, Private 116896 KB, 最大 Working 180428 KB, 管理 18722 KB]
+ALL PASSED

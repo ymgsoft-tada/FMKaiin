@@ -1,0 +1,15 @@
+# QA-108 余白設定で、上下の量（vScroll）へ Tab で移れない。正しくは 左右 → 上下 → 初期値に戻す → OK → キャンセル の順に回る
+# 期待値の根拠: FormOutBlankSetting2 の部品の並び。ScrollBar の TabStop は既定で false（1.0.1 の FormOutBlankSetting も同じ）
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait-long FormMain2 60
+click btnRepKaiinList
+wait FormOutKaiinList2
+key F9
+wait FormReportPreview2
+click btnSetting
+wait FormOutBlankSetting2
+expect-focus hScroll
+vkey Tab
+expect-focus vScroll

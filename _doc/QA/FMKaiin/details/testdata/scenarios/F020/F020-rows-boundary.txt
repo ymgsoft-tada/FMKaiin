@@ -1,0 +1,92 @@
+# F020: 作成・作り直しをいくつもの月で行い、全行を check-rows.sh で確かめる
+#db qa-boundary
+#timeout 600
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+click btnHikiotoshi
+wait FormHikiotoshi2
+set iDateYM 2026/12/01
+wait FormHikiotoshi2
+show-value dvGrid.Count
+key F5
+msgbox Yes 引落データを作成します
+msgbox OK 引落データを作成しました
+wait FormHikiotoshi2
+show-value iTotalCount.Value
+show-value iTotalCost.Value
+expect-value-sql iTotalCost.Value SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01#
+set iDateYM 2027/01/01
+wait FormHikiotoshi2
+show-value dvGrid.Count
+key F5
+msgbox Yes 引落データを作成します
+msgbox OK 引落データを作成しました
+wait FormHikiotoshi2
+show-value iTotalCount.Value
+show-value iTotalCost.Value
+expect-value-sql iTotalCost.Value SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/01#
+set iDateYM 2026/12/01
+wait FormHikiotoshi2
+show-value iTotalCost.Value
+key F5
+msgbox Yes 既に存在します
+msgbox Yes 元には戻せません
+msgbox OK 引落データを作成しました
+wait FormHikiotoshi2
+show-value iTotalCount.Value
+show-value iTotalCost.Value
+expect-value-sql iTotalCost.Value SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01#
+set iDateYM 2026/11/01
+wait FormHikiotoshi2
+show-value iTotalCost.Value
+key F5
+msgbox Yes 既に存在します
+msgbox Yes 元には戻せません
+msgbox OK 引落データを作成しました
+wait FormHikiotoshi2
+show-value iTotalCount.Value
+show-value iTotalCost.Value
+expect-value-sql iTotalCost.Value SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/11/01#
+set iDateYM 2026/10/01
+wait FormHikiotoshi2
+show-value iTotalCost.Value
+key F5
+msgbox Yes 既に存在します
+msgbox Yes 元には戻せません
+msgbox OK 引落データを作成しました
+wait FormHikiotoshi2
+show-value iTotalCount.Value
+show-value iTotalCost.Value
+expect-value-sql iTotalCost.Value SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/10/01#
+set iDateYM 2027/04/01
+wait FormHikiotoshi2
+show-value dvGrid.Count
+key F5
+msgbox Yes 引落データを作成します
+msgbox OK 引落データを作成しました
+wait FormHikiotoshi2
+show-value iTotalCount.Value
+show-value iTotalCost.Value
+expect-value-sql iTotalCost.Value SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/04/01#
+set iDateYM 2026/09/01
+wait FormHikiotoshi2
+show-value dvGrid.Count
+key F5
+msgbox Yes 引落データを作成します
+msgbox OK 引落データを作成しました
+wait FormHikiotoshi2
+show-value iTotalCount.Value
+show-value iTotalCost.Value
+expect-value-sql iTotalCost.Value SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/09/01#
+set iDateYM 1990/01/01
+wait FormHikiotoshi2
+show-value dvGrid.Count
+key F5
+msgbox Yes 引落データを作成します
+msgbox OK 引落データを作成しました
+wait FormHikiotoshi2
+show-value iTotalCount.Value
+show-value iTotalCost.Value
+expect-value-sql iTotalCost.Value SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #1990/01/01#
+capture boundary

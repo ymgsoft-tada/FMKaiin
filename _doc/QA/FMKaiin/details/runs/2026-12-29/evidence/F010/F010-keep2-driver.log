@@ -1,0 +1,98 @@
+ok 4 login 1 mihon
+ok 5 wait FormMain2  [タイトル: 会員管理システム]
+ok 6 click navKaiin
+ok 8 click btnRepKaiinJoho
+ok 9 wait FormOutKaiinJoho2  [タイトル: 会員情報]
+ok 10 type iKaiinFrom 10002  [→ 「10002」（5 字）]
+ok 11 vkey Tab  [フォーカス: iKaiinTo]
+ok 12 type iKaiinTo 10002  [→ 「10002」（5 字）]
+ok 13 key F9
+ok 14 wait-long FormReportPreview2 120  [タイトル: 印刷プレビュー]
+ok 15 show-value repInfo.MaxPage  [値: 1]
+ok 16 close
+ok 17 wait FormOutKaiinJoho2  [タイトル: 会員情報]
+ok 18 show-focus  [フォーカス: iKaiinTo]
+ok 19 show-value iKaiinFrom.SelectedValue  [値: ]
+ok 20 show-value iKaiinTo.SelectedValue  [値: ]
+ok 21 key F9
+ok 22 wait-long FormReportPreview2 120  [タイトル: 印刷プレビュー]
+ok 23 show-value repInfo.MaxPage  [値: 14]
+ok 24 close
+ok 25 wait FormOutKaiinJoho2  [タイトル: 会員情報]
+ok 27 type iKaiinFrom 10002  [→ 「10002」（5 字）]
+ok 28 vkey Tab  [フォーカス: iKaiinTo]
+ok 29 type iKaiinTo 10002  [→ 「10002」（5 字）]
+ok 30 vkey Tab  [フォーカス: chkZaiseki]
+ok 31 set chkZaiseki checked:false
+ok 32 set chkIdo checked:false
+ok 33 set chkTaikai checked:false
+ok 34 key F9
+ok 35 msgbox OK  [メッセージ: [] 条件に合う会員がいません。]
+ok 36 wait FormOutKaiinJoho2  [タイトル: 会員情報]
+ok 37 show-value iKaiinFrom.SelectedValue  [値: ]
+ok 38 show-value iKaiinTo.SelectedValue  [値: ]
+ok 39 key F12
+ok 40 wait FormMain2  [タイトル: 会員管理システム]
+ok 42 click btnRepKaiinList
+ok 43 wait FormOutKaiinList2  [タイトル: 会員一覧表]
+ok 44 type iKaiinFrom 10002  [→ 「10002」（5 字）]
+ok 45 vkey Tab  [フォーカス: iKaiinTo]
+ok 46 type iKaiinTo 10002  [→ 「10002」（5 字）]
+ok 47 vkey Tab  [フォーカス: chkZaiseki]
+ok 48 key F9
+ok 49 wait-long FormReportPreview2 120  [タイトル: 印刷プレビュー]
+ok 50 show-value repInfo.MaxPage  [値: 1]
+ok 51 dump-table repInfo.View out\keep2-f011-1.tsv  [行数: 15]
+ok 52 close
+ok 53 wait FormOutKaiinList2  [タイトル: 会員一覧表]
+ok 54 show-value iKaiinFrom.SelectedValue  [値: ]
+ok 55 show-value iKaiinTo.SelectedValue  [値: ]
+ok 56 key F9
+ok 57 wait-long FormReportPreview2 120  [タイトル: 印刷プレビュー]
+ok 58 dump-table repInfo.View out\keep2-f011-2.tsv  [行数: 15]
+ok 59 close
+ok 60 wait FormOutKaiinList2  [タイトル: 会員一覧表]
+ok 61 key F12
+ok 62 wait FormMain2  [タイトル: 会員管理システム]
+ok 64 click btnRepIryoKikanList
+ok 65 wait FormOutIryoKikan2  [タイトル: 医療機関一覧表]
+ok 66 type iIryoFrom 20002  [→ 「20002」（5 字）]
+ok 67 vkey Tab  [フォーカス: iIryoTo]
+ok 68 type iIryoTo 20002  [→ 「20002」（5 字）]
+ok 69 vkey Tab  [フォーカス: iKumiCode]
+ok 70 key F9
+ok 71 wait-long FormReportPreview2 120  [タイトル: 印刷プレビュー]
+ok 72 dump-table repInfo.View out\keep2-f0122-1.tsv  [行数: 15]
+ok 73 close
+ok 74 wait FormOutIryoKikan2  [タイトル: 医療機関一覧表]
+ok 75 show-value iIryoFrom.SelectedValue  [値: 2]
+ok 76 show-value iIryoTo.SelectedValue  [値: 2]
+ok 77 key F9
+ok 78 wait-long FormReportPreview2 120  [タイトル: 印刷プレビュー]
+ok 79 dump-table repInfo.View out\keep2-f0122-2.tsv  [行数: 15]
+ok 80 close
+ok 81 wait FormOutIryoKikan2  [タイトル: 医療機関一覧表]
+ok 82 key F12
+ok 83 wait FormMain2  [タイトル: 会員管理システム]
+ok 85 click btnRepIryoKikanJoho
+ok 86 wait FormOutIryoKikan2  [タイトル: 医療機関情報]
+ok 87 type iIryo 20002  [→ 「20002」（5 字）]
+ok 88 vkey Tab  [フォーカス: rdoOpSignNone]
+ok 89 show-focus  [フォーカス: rdoOpSignNone]
+ok 90 vkey Right  [フォーカス: rdoOpSignMae]
+ok 91 show-value opSign.Kind  [値: Mae]
+ok 92 key F9
+ok 93 wait-long FormReportPreview2 120  [タイトル: 印刷プレビュー]
+ok 94 click btnSave
+ok 95 filedialog out\keep2-r004-sign.pdf  [ダイアログ: 名前を付けて保存]
+ok 96 wait-long FormReportPreview2 120  [タイトル: 印刷プレビュー]
+ok 97 close
+ok 98 wait FormOutIryoKikan2  [タイトル: 医療機関情報]
+ok 99 show-value iIryo.SelectedValue  [値: 2]
+ok 100 show-text iIryo  [「20002」（5 字）]
+ok 101 key F9
+ok 102 show-top  [FormReportPreview2 印刷プレビュー]
+ok 103 sleep 1000
+ok 104 show-tooltip  [なし]
+ok 105 show-top  [FormReportPreview2 印刷プレビュー]
+ALL PASSED

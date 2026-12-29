@@ -1,0 +1,11 @@
+F031 宛名ラベル（FormOutAtenaLabel2）の大きさ。RB-hiki を 125% で 2 回流した
+FormOutAtenaLabel2	DPI=120	Bounds={X=1066,Y=426,Width=1708,Height=1247}	Client={Width=1702, Height=1212}	State=Normal
+FormOutAtenaLabel2	DPI=120	Bounds={X=1066,Y=426,Width=1708,Height=1247}	Client={Width=1702, Height=1212}	State=Normal
+FormOutAtenaLabel2	DPI=120	Bounds={X=1066,Y=426,Width=1708,Height=1247}	Client={Width=1702, Height=1212}	State=Normal
+FormOutAtenaLabel2	DPI=120	Bounds={X=1066,Y=426,Width=1708,Height=1247}	Client={Width=1702, Height=1212}	State=Normal
+FormOutAtenaLabel2	DPI=120	Bounds={X=1066,Y=426,Width=1708,Height=1247}	Client={Width=1702, Height=1212}	State=Normal
+FormOutAtenaLabel2	DPI=120	Bounds={X=1066,Y=426,Width=1708,Height=1247}	Client={Width=1702, Height=1212}	State=Normal
+100%:
+FormOutAtenaLabel2	DPI=96	Bounds={X=852,Y=340,Width=1368,Height=999}	Client={Width=1362, Height=970}
+FormOutAtenaLabel2	DPI=96	Bounds={X=852,Y=340,Width=1368,Height=999}	Client={Width=1362, Height=970}
+FormOutAtenaLabel2	DPI=96	Bounds={X=852,Y=340,Width=1368,Height=999}	Client={Width=1362, Height=970}

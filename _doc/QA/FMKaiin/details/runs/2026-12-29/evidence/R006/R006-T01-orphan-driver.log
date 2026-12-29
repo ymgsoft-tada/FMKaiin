@@ -1,0 +1,168 @@
+ok 7 sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (900001, 9999, 1, #2026/11/01#, 1234, 1, #2026/11/10#, 1)  [行数: 1]
+ok 8 sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Memo, KCS_Shiharai, LastUpdate) VALUES (1, 99999, #2026/05/01#, 777, 'qa', 1, #2026/04/10#)  [行数: 1]
+ok 9 sql UPDATE t_kaihi SET Kaihi_BankCode = 9999 WHERE CD_Kaihi = 12000  [行数: 1]
+ok 10 sql UPDATE t_kaihi SET Kaihi_BankKozaNo = NULL WHERE CD_Kaihi = 12010  [行数: 1]
+ok 11 sql UPDATE t_kaihi SET CD_Kaihi = 0 WHERE CD_Kaihi = 12020  [行数: 1]
+ok 12 sql UPDATE t_kaiin SET Kaiin_BankKozaNo1 = NULL WHERE ID_Kaiin = 2  [行数: 1]
+ok 13 sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (900002, 1, 99999, #2026/12/01#, 4321, 1, #2026/12/10#, 1)  [行数: 1]
+ok 14 login 1 mihon
+ok 15 wait FormMain2  [タイトル: 会員管理システム]
+ok 17 click navKaiin
+ok 18 click btnRepKaihiUchiwakeMonth
+ok 19 wait FormOutKaihiUchiwakeMonth2  [タイトル: 会費月別内訳]
+ok 22 set iTaishoYM 2026/11/01
+ok 23 set iKaiinFrom index:-1
+ok 24 set iKaiinTo index:-1
+ok 25 set iZaisekiFrom index:1
+ok 26 set iZaisekiTo index:2
+ok 27 set iUchiwakeFrom index:0
+ok 28 show-value iTaishoYM.Value  [値: 2026/11/01]
+ok 29 show-value iKaiinFrom.SelectedValue  [値: ]
+ok 30 show-value iKaiinTo.SelectedValue  [値: ]
+ok 31 show-value iZaisekiFrom.SelectedIndex  [値: 1]
+ok 32 show-value iZaisekiTo.SelectedIndex  [値: 2]
+ok 33 show-value iUchiwakeFrom.SelectedIndex  [値: 0]
+ok 34 key F9
+ok 35 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 36 show-value repInfo.MaxPage  [値: 14]
+ok 37 click btnSave
+ok 38 filedialog out\r006-o2611.pdf  [ダイアログ: 名前を付けて保存]
+ok 39 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 40 close
+ok 41 wait FormOutKaihiUchiwakeMonth2  [タイトル: 会費月別内訳]
+ok 42 key F12
+ok 43 wait FormMain2  [タイトル: 会員管理システム]
+ok 45 click navKaiin
+ok 46 click btnRepKaihiUchiwakeYear
+ok 47 wait FormOutKaihiUchiwakeYear2  [タイトル: 年会費内訳書]
+ok 50 set iTaishoYear 2026/01/01
+ok 51 set iKaiinFrom index:-1
+ok 52 set iKaiinTo index:-1
+ok 53 set iZaisekiFrom index:1
+ok 54 set iZaisekiTo index:2
+ok 55 set iUchiwakeFrom index:0
+ok 56 show-value iTaishoYear.Value  [値: 2026/01/01]
+ok 57 show-value iKaiinFrom.SelectedValue  [値: ]
+ok 58 show-value iKaiinTo.SelectedValue  [値: ]
+ok 59 show-value iZaisekiFrom.SelectedIndex  [値: 1]
+ok 60 show-value iZaisekiTo.SelectedIndex  [値: 2]
+ok 61 show-value iUchiwakeFrom.SelectedIndex  [値: 0]
+ok 62 key F9
+ok 63 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 64 show-value repInfo.MaxPage  [値: 14]
+ok 65 click btnSave
+ok 66 filedialog out\r007-o2026.pdf  [ダイアログ: 名前を付けて保存]
+ok 67 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 68 close
+ok 69 wait FormOutKaihiUchiwakeYear2  [タイトル: 年会費内訳書]
+ok 70 key F12
+ok 71 wait FormMain2  [タイトル: 会員管理システム]
+ok 73 click navKaiin
+ok 74 click btnRepKaihiYoteiYear
+ok 75 wait FormOutKaihiYoteiYear2  [タイトル: 年間会費徴収予定通知書]
+ok 78 set iTaishoYM 2026/01/01
+ok 79 set iKaiinFrom index:-1
+ok 80 set iKaiinTo index:-1
+ok 81 set iZaisekiFrom index:1
+ok 82 set iZaisekiTo index:2
+ok 83 set iIryoFrom index:-1
+ok 84 set iIryoTo index:-1
+ok 85 show-value iTaishoYM.Value  [値: 2026/01/01]
+ok 86 show-value iKaiinFrom.SelectedValue  [値: ]
+ok 87 show-value iKaiinTo.SelectedValue  [値: ]
+ok 88 show-value iZaisekiFrom.SelectedIndex  [値: 1]
+ok 89 show-value iZaisekiTo.SelectedIndex  [値: 2]
+ok 90 show-value iIryoFrom.SelectedValue  [値: ]
+ok 91 show-value iIryoTo.SelectedValue  [値: ]
+ok 92 key F9
+ok 93 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 94 show-value repInfo.MaxPage  [値: 14]
+ok 95 click btnSave
+ok 96 filedialog out\r010-o2601.pdf  [ダイアログ: 名前を付けて保存]
+ok 97 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 98 close
+ok 99 wait FormOutKaihiYoteiYear2  [タイトル: 年間会費徴収予定通知書]
+ok 100 key F12
+ok 101 wait FormMain2  [タイトル: 会員管理システム]
+ok 103 click navKaiin
+ok 104 click btnRepKaihiList
+ok 105 wait FormOutKaihiList2  [タイトル: 会費種別一覧表]
+ok 108 set iTypeKaihiFrom index:1
+ok 109 set iTypeKaihiTo index:1
+ok 110 set iKaihiFrom index:-1
+ok 111 set iKaihiTo index:-1
+ok 112 set iFlgBankList checked:false
+ok 113 set iFlgHidden checked:false
+ok 114 show-value iTypeKaihiFrom.SelectedIndex  [値: 1]
+ok 115 show-value iTypeKaihiTo.SelectedIndex  [値: 1]
+ok 116 show-value iKaihiFrom.SelectedValue  [値: ]
+ok 117 show-value iKaihiTo.SelectedValue  [値: ]
+ok 118 show-value iFlgBankList.Checked  [値: false]
+ok 119 show-value iFlgHidden.Checked  [値: false]
+ok 120 key F9
+ok 121 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 122 show-value repInfo.MaxPage  [値: 4]
+ok 123 click btnSave
+ok 124 filedialog out\r008-o-t1.pdf  [ダイアログ: 名前を付けて保存]
+ok 125 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 126 close
+ok 127 wait FormOutKaihiList2  [タイトル: 会費種別一覧表]
+ok 130 set iTypeKaihiFrom index:1
+ok 131 set iTypeKaihiTo index:1
+ok 132 set iKaihiFrom index:-1
+ok 133 set iKaihiTo index:-1
+ok 134 set iFlgBankList checked:true
+ok 135 set iFlgHidden checked:false
+ok 136 show-value iTypeKaihiFrom.SelectedIndex  [値: 1]
+ok 137 show-value iTypeKaihiTo.SelectedIndex  [値: 1]
+ok 138 show-value iKaihiFrom.SelectedValue  [値: ]
+ok 139 show-value iKaihiTo.SelectedValue  [値: ]
+ok 140 show-value iFlgBankList.Checked  [値: true]
+ok 141 show-value iFlgHidden.Checked  [値: false]
+ok 142 key F9
+ok 143 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 144 show-value repInfo.MaxPage  [値: 4]
+ok 145 click btnSave
+ok 146 filedialog out\r009-o-t1.pdf  [ダイアログ: 名前を付けて保存]
+ok 147 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 148 close
+ok 149 wait FormOutKaihiList2  [タイトル: 会費種別一覧表]
+ok 150 key F12
+ok 151 wait FormMain2  [タイトル: 会員管理システム]
+ok 153 click navKaiin
+ok 154 click btnRepKaihiUchiwakeMonth
+ok 155 wait FormOutKaihiUchiwakeMonth2  [タイトル: 会費月別内訳]
+ok 158 set iTaishoYM 2026/12/01
+ok 159 set iKaiinFrom index:-1
+ok 160 set iKaiinTo index:-1
+ok 161 set iZaisekiFrom index:1
+ok 162 set iZaisekiTo index:2
+ok 163 set iUchiwakeFrom index:0
+ok 164 show-value iTaishoYM.Value  [値: 2026/12/01]
+ok 165 show-value iKaiinFrom.SelectedValue  [値: ]
+ok 166 show-value iKaiinTo.SelectedValue  [値: ]
+ok 167 show-value iZaisekiFrom.SelectedIndex  [値: 1]
+ok 168 show-value iZaisekiTo.SelectedIndex  [値: 2]
+ok 169 show-value iUchiwakeFrom.SelectedIndex  [値: 0]
+NG 170 key F9 : ApplicationException: 画面の処理の中で例外が起きました: System.NullReferenceException: オブジェクト参照がオブジェクト インスタンスに設定されていません。
+   場所 App.ReportKaihiUchiwakeMonth.CreateView(Object fromId, Object toId, Object fromZaiseki, Object toZaiseki, Object fromUchiwake)
+   場所 App.FormOutKaihiUchiwakeMonth2.preview()
+   場所 ComponentSUI.FunctionKeyBinder.Exec(Keys key)
+System.ApplicationException: 画面の処理の中で例外が起きました: System.NullReferenceException: オブジェクト参照がオブジェクト インスタンスに設定されていません。
+   場所 App.ReportKaihiUchiwakeMonth.CreateView(Object fromId, Object toId, Object fromZaiseki, Object toZaiseki, Object fromUchiwake)
+   場所 App.FormOutKaihiUchiwakeMonth2.preview()
+   場所 ComponentSUI.FunctionKeyBinder.Exec(Keys key) ---> System.Reflection.TargetInvocationException: 呼び出しのターゲットが例外をスローしました。 ---> System.NullReferenceException: オブジェクト参照がオブジェクト インスタンスに設定されていません。
+   場所 App.ReportKaihiUchiwakeMonth.CreateView(Object fromId, Object toId, Object fromZaiseki, Object toZaiseki, Object fromUchiwake)
+   場所 App.FormOutKaihiUchiwakeMonth2.preview()
+   場所 ComponentSUI.FunctionKeyBinder.Exec(Keys key)
+   --- 内部例外スタック トレースの終わり ---
+   場所 System.RuntimeMethodHandle.InvokeMethod(Object target, Object[] arguments, Signature sig, Boolean constructor)
+   場所 System.Reflection.RuntimeMethodInfo.UnsafeInvokeInternal(Object obj, Object[] parameters, Object[] arguments)
+   場所 System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+   場所 System.Reflection.MethodBase.Invoke(Object obj, Object[] parameters)
+   場所 UiDriver.<>c__DisplayClass37_0.<PressKey>b__2()
+   場所 UiDriver.<>c__DisplayClass113_0.<Post>b__0()
+   --- 内部例外スタック トレースの終わり ---
+   場所 UiDriver.ThrowAsyncError()
+   場所 UiDriver.Automate()
+FAILED 1

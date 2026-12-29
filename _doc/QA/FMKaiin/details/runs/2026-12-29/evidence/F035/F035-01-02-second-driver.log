@@ -1,0 +1,86 @@
+ok 4 login 1 mihon
+ok 5 wait FormMain2  [タイトル: 会員管理システム]
+ok 6 click navMaster
+ok 9 click btnMasterBasic
+ok 10 wait FormMasterBasic2  [タイトル: 基本情報]
+ok 11 type iTel1_2 77  [→ 「77」（2 字）]
+ok 12 vkey Tab  [フォーカス: iTel1_3]
+ok 13 type iTel1_3 7777  [→ 「7777」（4 字）]
+ok 14 vkey Tab  [フォーカス: iFax_1]
+ok 15 type iHojinNo 1111111111111  [→ 「1111111111111」（13 字）]
+ok 16 vkey Tab  [フォーカス: iDispSeireki]
+ok 17 set iBank index:1
+ok 18 show-value iBank.SelectedValue  [値: 1]
+ok 19 key F5
+ok 20 wait FormMasterBasic2_Bank  [タイトル: 銀行情報]
+ok 21 key F12
+ok 22 wait FormMasterBasic2  [タイトル: 基本情報]
+ok 23 show-text iTel1_2  [「77」（2 字）]
+ok 24 show-text iTel1_3  [「7777」（4 字）]
+ok 25 show-text iHojinNo  [「1111111111111」（13 字）]
+ok 26 show-value iBank.SelectedValue  [値: 1]
+ok 27 key F11
+ok 28 wait FormMain2  [タイトル: 会員管理システム]
+ok 29 chk expect-sql 0466-77-7777 SELECT BAS_Tel1 FROM t_basic  [DIFF 期待: 0466-77-7777 / 実際: 0466-00-0000]
+ok 30 chk expect-sql 1111111111111 SELECT BAS_HojinNo FROM t_basic  [DIFF 期待: 1111111111111 / 実際: ]
+ok 31 show-sql SELECT ID_Bank FROM t_basic  [値: 1]
+ok 34 click btnMasterBasic
+ok 35 wait FormMasterBasic2  [タイトル: 基本情報]
+ok 36 type iName 取消二回め  [→ 「取消二回め」（5 字）]
+ok 37 vkey Tab  [フォーカス: iNameFurigana]
+ok 38 set iBank index:1
+ok 39 show-value iBank.SelectedValue  [値: 1]
+ok 40 key F12
+ok 41 msgbox Yes  [メッセージ: [確認] 入力内容をキャンセルします。編集した内容は破棄されますがよろしいですか？]
+ok 42 wait FormMain2  [タイトル: 会員管理システム]
+ok 43 click navHikiotoshi
+ok 44 click btnCreateBankFile
+ok 45 wait FormCreateBankFile2  [タイトル: FBデータ作成]
+ok 46 chk expect-value iBank.SelectedValue 1  [SAME]
+ok 47 key F12
+ok 48 wait FormMain2  [タイトル: 会員管理システム]
+ok 49 click btnRepSeikyuMinyukin
+ok 50 wait FormOutSeikyuMinyukin2  [タイトル: 未入金者用請求書]
+ok 51 set iTaishoYM 2026/12/01
+ok 52 set iKaiinFrom index:0
+ok 53 set iKaiinTo index:0
+ok 54 key F9
+ok 55 wait-long FormReportPreview2 180  [タイトル: 印刷プレビュー]
+ok 56 click btnSave
+ok 57 filedialog out\leak2-r015.pdf  [ダイアログ: 名前を付けて保存]
+ok 58 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 59 close
+ok 60 wait FormOutSeikyuMinyukin2  [タイトル: 未入金者用請求書]
+ok 61 key F12
+ok 62 wait FormMain2  [タイトル: 会員管理システム]
+ok 63 click navKaiin
+ok 64 click btnRepIryoKikanList
+ok 65 wait FormOutIryoKikan2  [タイトル: 医療機関一覧表]
+ok 66 key F9
+ok 67 wait-long FormReportPreview2 120  [タイトル: 印刷プレビュー]
+ok 68 click btnSave
+ok 69 filedialog out\leak2-iryo.pdf  [ダイアログ: 名前を付けて保存]
+ok 70 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 71 close
+ok 72 wait FormOutIryoKikan2  [タイトル: 医療機関一覧表]
+ok 73 key F12
+ok 74 wait FormMain2  [タイトル: 会員管理システム]
+ok 77 click navMaster
+ok 78 click btnMasterBasic
+ok 79 wait FormMasterBasic2  [タイトル: 基本情報]
+ok 80 show-value iBank.SelectedValue  [値: 1]
+ok 81 set iBank index:1
+ok 82 vkey Tab  [フォーカス: iName]
+ok 83 show-value iBank.SelectedValue  [値: 1]
+ok 84 key F5
+ok 85 wait FormMasterBasic2_Bank  [タイトル: 銀行情報]
+    ID_Auto	ID_Bank	BNK_Code	BNK_Name	BNK_CodeShiten	BNK_NameShiten	BNK_NameFurigana	BNK_NameFuriganaShiten	BNK_CodeCompany	BNK_KozaType	BNK_KozaNo	BNK_FDFile	LastUpdate
+    3	2	138	横浜	611	藤沢	ﾖｺﾊﾏ	ﾌｼﾞｻﾜ	0000000002	1	9100002		2026/12/01 10:00:00
+    2	1	2304	神奈川県医師信組	1	本店	ｶﾅｶﾞﾜｹﾝｲｼｼﾝｸﾐ	ﾎﾝﾃﾝ	0000000001	1	9100001		2026/12/01 10:00:00
+    （2 行）
+ok 86 show-table dvBank
+ok 87 select-row grid 1
+ok 88 key F4
+ok 89 show-top  [SMsgBox [警告] 既に他のデータで使用されているため、削除する事ができません。]
+NG 90 msgbox Yes : ScenarioException: メッセージに「Yes」のボタンがありません: [警告] 既に他のデータで使用されているため、削除する事ができません。
+FAILED 1

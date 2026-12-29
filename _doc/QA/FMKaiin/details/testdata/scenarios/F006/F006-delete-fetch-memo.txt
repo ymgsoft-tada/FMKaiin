@@ -1,0 +1,32 @@
+# F006-delete-fetch-memo QA-063 の対照: 備考の欄にフォーカスがあるまま行を消しても、残った行の備考は変わらない
+# 足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
+#db qa-demo
+#timeout 600
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Memo, KCS_Shiharai) VALUES (2, 1, #2027/06/01#, 1111, 'B', 1)
+login 1 mihon
+wait-long FormMain2 60
+click navKaiin
+click btnKaiin
+wait-long FormKaiin2 60
+select-row grid 1
+key F9
+wait FormKaiin2_DlgChosei
+show-table dvGrid
+select-row grid 0 4
+call sgrid.SelectInput
+type iMemo 消す行の備考
+show-focus
+vkey F4
+msgbox Yes 削除
+wait FormKaiin2_DlgChosei
+show-table dvGrid
+select-row grid 0 0
+call sgrid.SelectInput
+type iDateYM 2027/08
+vkey F4
+msgbox No 削除
+wait FormKaiin2_DlgChosei
+show-table dvGrid
+vkey F12
+msgbox Yes
+wait FormKaiin2

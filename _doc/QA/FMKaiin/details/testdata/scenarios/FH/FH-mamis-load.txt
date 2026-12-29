@@ -1,0 +1,30 @@
+# FH-mamis-load 負荷用（qa-load）で、会員 1,800 人ぶんの MAMIS の CSV（在籍 700 人のメールが変わる）を読み、照合し、取り込む速さを測る（F007・F008 の C4）
+#   CSV は gen-load-mamis.py で作る。時間は result/timing.log の、F11（照合）と msgbox Yes ～ wait-long（保存）の行を読む
+#db qa-load
+#timeout 2400
+login 1 mihon
+wait-long FormMain2 300
+click navKaiin
+open-time click:btnMamisImport FormMamisImport2
+set iFile D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\FH\data\fh-load-mamis.csv
+res
+open-time fkey:F11 FormMamisImport2_DlgConfirm
+show-text lblSummary
+res
+key F11
+msgbox Yes
+wait-long FormMamisImport2_DlgLog 1200
+res
+show-sql SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_Mail1 LIKE 'fh.load%'
+show-sql SELECT COUNT(*) FROM t_mamis_log
+show-sql SELECT COUNT(*) FROM t_mamis_log_detail
+key F12
+wait FormMamisImport2
+open-time fkey:F11 FormMamisImport2_DlgConfirm
+show-text lblSummary
+key F12
+wait FormMamisImport2
+open-time fkey:F9 FormMamisImport2_DlgLog
+key F12
+wait FormMamisImport2
+res

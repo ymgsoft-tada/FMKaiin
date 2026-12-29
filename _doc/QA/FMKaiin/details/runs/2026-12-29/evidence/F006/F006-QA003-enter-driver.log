@@ -1,0 +1,28 @@
+ok 4 login 1 mihon
+ok 5 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 6 click navKaiin
+ok 7 click btnKaiin
+ok 8 wait-long FormKaiin2 60  [タイトル: 会員データ]
+ok 9 select-row grid 1
+ok 10 key F9
+ok 11 wait FormKaiin2_DlgChosei  [タイトル: 会員情報：会費予定額調整]
+    ID_Auto	ID_Kaiin	ID_Kaihi	KCS_DateYM	KCS_Cost	KCS_Memo	KCS_Shiharai	LastUpdate
+    2	2	553	2026/05/01	-5250	前月の払い過ぎ	1	2026/12/01 10:00:00
+    （1 行）
+ok 12 show-table dvGrid
+ok 13 select-row grid 0 1
+ok 14 call sgrid.SelectInput
+ok 15 show-focus  [フォーカス: iKaihi]
+ok 16 vkey Enter  [フォーカス: iCost]
+ok 17 show-focus  [フォーカス: iCost]
+ok 18 vkey Enter  [フォーカス: iShiharai]
+ok 19 show-focus  [フォーカス: iShiharai]
+ok 20 select-row grid 0 0
+ok 21 call sgrid.SelectInput
+ok 22 type iDateYM 2026/13  [→ 「2026/13」（7 字）]
+ok 23 vkey F11  [フォーカス: grid]
+ok 24 sleep 1500
+ok 25 show-top  [FormKaiin2 会員データ]
+ok 26 wait FormKaiin2  [タイトル: 会員データ]
+ok 27 show-sql SELECT Format(KCS_DateYM,'yyyy/mm/dd') FROM t_kaiin_chosei WHERE ID_Auto = 2  [値: 2026/05/01]
+ALL PASSED

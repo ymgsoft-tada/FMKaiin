@@ -1,0 +1,370 @@
+[
+ {
+  "id": "ikai-12",
+  "dest": "ikai",
+  "paper": 0,
+  "row": 1,
+  "col": 1,
+  "copies": 1,
+  "pdf": true,
+  "csv": true,
+  "extra": [],
+  "cond": {},
+  "empty": false
+ },
+ {
+  "id": "ikai-20a",
+  "dest": "ikai",
+  "paper": 1,
+  "row": 1,
+  "col": 1,
+  "copies": 1,
+  "pdf": true,
+  "csv": false,
+  "extra": [],
+  "cond": {},
+  "empty": false
+ },
+ {
+  "id": "ikai-20b",
+  "dest": "ikai",
+  "paper": 2,
+  "row": 1,
+  "col": 1,
+  "copies": 1,
+  "pdf": true,
+  "csv": false,
+  "extra": [],
+  "cond": {},
+  "empty": false
+ },
+ {
+  "id": "kaiin-12",
+  "dest": "kaiin",
+  "paper": 0,
+  "row": 1,
+  "col": 1,
+  "copies": 1,
+  "pdf": true,
+  "csv": true,
+  "extra": [],
+  "cond": {},
+  "empty": false
+ },
+ {
+  "id": "kaiin-20a",
+  "dest": "kaiin",
+  "paper": 1,
+  "row": 1,
+  "col": 1,
+  "copies": 1,
+  "pdf": true,
+  "csv": false,
+  "extra": [],
+  "cond": {},
+  "empty": false
+ },
+ {
+  "id": "kaiin-20b",
+  "dest": "kaiin",
+  "paper": 2,
+  "row": 1,
+  "col": 1,
+  "copies": 1,
+  "pdf": true,
+  "csv": false,
+  "extra": [],
+  "cond": {},
+  "empty": false
+ },
+ {
+  "id": "iryo-12",
+  "dest": "iryo",
+  "paper": 0,
+  "row": 1,
+  "col": 1,
+  "copies": 1,
+  "pdf": true,
+  "csv": true,
+  "extra": [],
+  "cond": {},
+  "empty": false
+ },
+ {
+  "id": "iryo-20a",
+  "dest": "iryo",
+  "paper": 1,
+  "row": 1,
+  "col": 1,
+  "copies": 1,
+  "pdf": true,
+  "csv": false,
+  "extra": [],
+  "cond": {},
+  "empty": false
+ },
+ {
+  "id": "iryo-20b",
+  "dest": "iryo",
+  "paper": 2,
+  "row": 1,
+  "col": 1,
+  "copies": 1,
+  "pdf": true,
+  "csv": false,
+  "extra": [],
+  "cond": {},
+  "empty": false
+ },
+ {
+  "id": "kaiin-12-r6c2x3",
+  "dest": "kaiin",
+  "paper": 0,
+  "row": 6,
+  "col": 2,
+  "copies": 3,
+  "pdf": true,
+  "csv": false,
+  "extra": [],
+  "cond": {},
+  "empty": false
+ },
+ {
+  "id": "kaiin-20b-r5c4x2",
+  "dest": "kaiin",
+  "paper": 2,
+  "row": 5,
+  "col": 4,
+  "copies": 2,
+  "pdf": true,
+  "csv": false,
+  "extra": [],
+  "cond": {},
+  "empty": false
+ },
+ {
+  "id": "kaiin-20a-r3c3",
+  "dest": "kaiin",
+  "paper": 1,
+  "row": 3,
+  "col": 3,
+  "copies": 1,
+  "pdf": true,
+  "csv": false,
+  "extra": [],
+  "cond": {},
+  "empty": false
+ },
+ {
+  "id": "kaiin-shisetsu-zaiseki",
+  "dest": "kaiin",
+  "paper": 0,
+  "row": 1,
+  "col": 1,
+  "copies": 1,
+  "pdf": true,
+  "csv": true,
+  "extra": [
+   "set chkAllShisetsu checked:true",
+   "set chkIdo checked:false"
+  ],
+  "cond": {
+   "all_shisetsu": true,
+   "zaiseki": [
+    1
+   ]
+  },
+  "empty": false
+ },
+ {
+  "id": "kaiin-ido",
+  "dest": "kaiin",
+  "paper": 0,
+  "row": 1,
+  "col": 1,
+  "copies": 1,
+  "pdf": true,
+  "csv": false,
+  "extra": [
+   "set chkAllShisetsu checked:false",
+   "set chkIdo checked:true",
+   "set chkZaiseki checked:false"
+  ],
+  "cond": {
+   "zaiseki": [
+    2
+   ]
+  },
+  "empty": false
+ },
+ {
+  "id": "kaiin-range",
+  "dest": "kaiin",
+  "paper": 0,
+  "row": 1,
+  "col": 1,
+  "copies": 1,
+  "pdf": true,
+  "csv": true,
+  "extra": [
+   "set chkZaiseki checked:true",
+   "set iKaiinFrom index:2",
+   "set iKaiinTo index:9"
+  ],
+  "cond": {
+   "cd_from_idx": 2,
+   "cd_to_idx": 9
+  },
+  "empty": false
+ },
+ {
+  "id": "kaiin-range-rev",
+  "dest": "kaiin",
+  "paper": 0,
+  "row": 1,
+  "col": 1,
+  "copies": 1,
+  "pdf": true,
+  "csv": true,
+  "extra": [
+   "set iKaiinFrom index:9",
+   "set iKaiinTo index:2"
+  ],
+  "cond": {
+   "cd_from_idx": 9,
+   "cd_to_idx": 2
+  },
+  "empty": true
+ },
+ {
+  "id": "iryo-all",
+  "dest": "iryo",
+  "paper": 0,
+  "row": 1,
+  "col": 1,
+  "copies": 1,
+  "pdf": true,
+  "csv": true,
+  "extra": [
+   "set iKaiinFrom index:-1",
+   "set iKaiinTo index:-1",
+   "set chkTaikaiNozoku checked:false"
+  ],
+  "cond": {
+   "except_taikai": false
+  },
+  "empty": false
+ },
+ {
+  "id": "iryo-range",
+  "dest": "iryo",
+  "paper": 0,
+  "row": 1,
+  "col": 1,
+  "copies": 1,
+  "pdf": true,
+  "csv": false,
+  "extra": [
+   "set chkTaikaiNozoku checked:true",
+   "set iIryoFrom index:1",
+   "set iIryoTo index:3"
+  ],
+  "cond": {
+   "iryo_from_idx": 1,
+   "iryo_to_idx": 3
+  },
+  "empty": false
+ },
+ {
+  "id": "ikai-dupoff",
+  "dest": "ikai",
+  "paper": 0,
+  "row": 1,
+  "col": 1,
+  "copies": 1,
+  "pdf": true,
+  "csv": true,
+  "extra": [
+   "set iIryoFrom index:-1",
+   "set iIryoTo index:-1",
+   "click btnDupOff"
+  ],
+  "cond": {
+   "off": "dup"
+  },
+  "empty": false
+ },
+ {
+  "id": "ikai-search-off",
+  "dest": "ikai",
+  "paper": 0,
+  "row": 1,
+  "col": 1,
+  "copies": 1,
+  "pdf": true,
+  "csv": true,
+  "extra": [
+   "click btnOutOn",
+   "type iSearch 内科",
+   "click btnOutOff",
+   "show-value lblCount.Text",
+   "click btnSearchClear"
+  ],
+  "cond": {
+   "off": "search:内科"
+  },
+  "empty": false
+ },
+ {
+  "id": "ikai-all",
+  "dest": "ikai",
+  "paper": 0,
+  "row": 1,
+  "col": 1,
+  "copies": 1,
+  "pdf": true,
+  "csv": false,
+  "extra": [
+   "click btnOutOn",
+   "set rdoIkaiAll checked:true"
+  ],
+  "cond": {
+   "ikai_all": true
+  },
+  "empty": true
+ },
+ {
+  "id": "zero",
+  "dest": "ikai",
+  "paper": 0,
+  "row": 1,
+  "col": 1,
+  "copies": 1,
+  "pdf": true,
+  "csv": true,
+  "extra": [
+   "set rdoIkaiAny checked:true",
+   "click btnIkaiClear"
+  ],
+  "cond": {
+   "zokusei": []
+  },
+  "empty": true
+ },
+ {
+  "id": "kaiin-12-again",
+  "dest": "kaiin",
+  "paper": 0,
+  "row": 1,
+  "col": 1,
+  "copies": 1,
+  "pdf": true,
+  "csv": false,
+  "extra": [
+   "set chkZaiseki checked:true",
+   "set chkIdo checked:true"
+  ],
+  "cond": {},
+  "empty": false
+ }
+]

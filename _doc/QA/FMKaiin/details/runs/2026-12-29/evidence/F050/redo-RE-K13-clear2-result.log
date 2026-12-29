@@ -1,0 +1,45 @@
+ok 4 login 0 ＊＊＊
+ok 5 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 6 show-sql SELECT MAX(ID_Kaihi) FROM t_kaihi WHERE Kaihi_KaihiType <> 2  [値: 1146]
+ok 7 show-sql SELECT MIN(ID_Kaihi) FROM t_kaihi WHERE Kaihi_KaihiType = 2  [値: 52]
+ok 8 show-sql SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaihi IN (SELECT ID_Kaihi FROM t_kaihi WHERE Kaihi_KaihiType = 2)  [値: 43]
+ok 9 dump-sql pre-link.tsv SELECT k.ID_Kaiin, k.ID_Kaihi, h.CD_Kaihi, h.Kaihi_Name FROM t_kaiin_kaihi AS k INNER JOIN t_kaihi AS h ON k.ID_Kaihi = h.ID_Kaihi WHERE h.Kaihi_KaihiType = 2 ORDER BY k.ID_Kaihi
+ok 10 click navMaster
+ok 11 click btnMasterKyuDataIko
+ok 12 wait FormKyuDataIko2  [タイトル: 旧データ移行]
+ok 13 set iFileKaihi1
+ok 14 set iFileKaihi2 D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\RE\data\re-kaihi2.xlsx
+ok 15 set iFileGunKoza
+ok 16 set iFileGunIkai
+ok 17 set iFileZokusei
+ok 18 set chkClearKaihi checked:true
+ok 19 click btnKaihiExec
+ok 20 msgbox Yes 全て削除してから  [メッセージ: [旧データ移行] 指定したファイルと同じ会費区分の会費データを全て削除してから、移行を実行します。 / 会費のIDが振り直しになるため、登録済みの会員の会費・会費調整・引落データとの対応が失われます。 / 元には戻せません。よろしいですか？]
+ok 21 wait-long FormLogView2 120  [タイトル: 実行結果]
+    F_No	F_Type	F_Message
+    1	0	■ 医会会費（区分2）
+    2	0	D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\RE\data\re-kaihi2.xlsxを読み込みました。データ行：2件
+    3	0	会費区分：医会等会費
+    4	2	口座の列がないファイルのため、口座情報は取り込みません。
+    5	2	5行目（99102）：合計「9999」が月額の合計「3000」と一致しません。月額をそのまま登録します。
+    6	2	会費属性のファイルが指定されていません。追加する会費の会費属性は既定値にします。
+    7	2	会費群の実績ファイルが指定されていません。会費群は規則だけで設定します。
+    8	0	登録済みの会費（医会等会費）1094件を削除しました。
+    9	2	削除した会費の口座情報は元に戻りません。再設定が必要です。
+    10	2	削除した会費の会費属性は元に戻りません。既定値になるため、再設定が必要です。
+    11	2	削除した会費の略称・備考・検索表示区分・口座名義（漢字）は、取込時の値に戻ります。
+    12	2	会費のIDを振り直したため、登録済みの会員の会費・会費調整・引落データは再設定が必要です。
+    13	0	会費群の設定　実績：0件／上4桁が実績と同じ：0件／医師会会費の先頭桁：0件／日医調整金：0件／設定なし：2件
+    14	3	会費マスターを取り込みました。追加：2件／更新：0件／変更なし：0件
+    （14 行）
+ok 22 show-table Table
+ok 23 click btnClose
+ok 24 wait FormKyuDataIko2  [タイトル: 旧データ移行]
+ok 25 dump-sql after-link.tsv SELECT k.ID_Kaiin, k.ID_Kaihi, h.CD_Kaihi, h.Kaihi_Name FROM t_kaiin_kaihi AS k INNER JOIN t_kaihi AS h ON k.ID_Kaihi = h.ID_Kaihi WHERE h.CD_Kaihi BETWEEN 99101 AND 99102
+ok 26 show-sql SELECT MIN(ID_Kaihi) FROM t_kaihi WHERE CD_Kaihi BETWEEN 99101 AND 99102  [値: 1147]
+ok 27 show-sql SELECT MAX(ID_Kaihi) FROM t_kaihi WHERE CD_Kaihi BETWEEN 99101 AND 99102  [値: 1148]
+ok 28 show-sql SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaihi NOT IN (SELECT ID_Kaihi FROM t_kaihi)  [値: 43]
+ok 30 expect-sql 0 SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaihi IN (SELECT ID_Kaihi FROM t_kaihi WHERE CD_Kaihi BETWEEN 99101 AND 99102)
+ok 31 click btnClose
+ok 32 wait FormMain2  [タイトル: 会員管理システム]
+ALL PASSED

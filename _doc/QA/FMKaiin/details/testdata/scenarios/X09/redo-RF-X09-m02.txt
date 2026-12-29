@@ -1,0 +1,55 @@
+# redo-RF-X09-m02 K-44（M-02）: 欄の途中への貼り付け（F004-1 会員データの追加・F048 医会会費マスタの追加）。paste-at は paste と同じ規則で、選んだ位置に貼る（クリップボードは読まない）
+# 期待: 桁の上限で、貼る文字の後ろが切れる。前後にあった文字は残る。数字だけの欄では、数字以外が落ちる
+# 道具: 担当 RF の写しのドライバー。go.sh で流す
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait-long FormMain2 60
+clip-mark
+click btnKaiin
+wait-long FormKaiin2 60
+key F2
+wait-long FormKaiin2_DlgEntry 60
+type iName 山田太郎
+paste-at iName 2 あいうえおかきくけこさしすせそたちつてと
+expect-text iName 山田あいうえおかきくけこさ太郎
+type iName 山田太郎
+paste-at iName 0 {あ*20}
+expect-text iName あああああああああああ山田太郎
+type iName 山田太郎
+paste-at iName 1:2 一二
+expect-text iName 山一二郎
+type iCode 1234
+paste-at iCode 2 a9b8c7
+expect-text iCode 129834
+paste-at iCode 2:2 77
+expect-text iCode 127734
+paste-at iCode 3 5
+expect-text iCode 127734
+paste-at iCode 1:4 abc
+show-text iCode
+type iNameFurigana ﾔﾏﾀﾞ
+paste-at iNameFurigana 2 タロウ
+show-text iNameFurigana
+paste-at iNameFurigana 0 山田
+show-text iNameFurigana
+key F12
+msgbox Yes
+wait FormKaiin2
+key F12
+wait FormMain2
+click navMaster
+click btnMasterIkaiKaihi
+wait FormMasterKaihi2
+key F2
+wait FormMasterKaihi2_DlgEntry
+type iCode 1234
+paste-at iCode 1 x99
+expect-text iCode 19234
+type iName {い*28}
+paste-at iName 10 あいうえ
+expect-text iName いいいいいいいいいいあいいいいいいいいいいいいいいいいいいい
+key F12
+msgbox Yes
+wait FormMasterKaihi2
+chk expect-clip-unchanged

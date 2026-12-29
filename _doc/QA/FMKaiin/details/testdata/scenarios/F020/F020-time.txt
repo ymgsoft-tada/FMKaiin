@@ -1,0 +1,44 @@
+# F020: 負荷用のデータでの時間。前後の画像の時刻の差で測る
+#db qa-load
+#timeout 1500
+login 1 mihon
+wait-long FormMain2 120
+click navHikiotoshi
+click btnHikiotoshi
+wait-long FormHikiotoshi2 60
+capture t0
+set iDateYM 2026/12/01
+wait-long FormHikiotoshi2 60
+capture t1-month
+key F5
+msgbox Yes
+msgbox OK
+capture t2-create
+wait-long FormHikiotoshi2 60
+capture t3
+key F5
+msgbox Yes
+msgbox Yes
+msgbox OK
+capture t4-remake
+wait-long FormHikiotoshi2 60
+select-row grid 300
+capture t5
+key F6
+msgbox Yes
+msgbox OK
+capture t6-single
+wait-long FormHikiotoshi2 60
+key F8
+wait-long FormHikiotoshi2_DlgEntry 60
+capture t7
+key F2
+capture t8-add
+type iKaihi 12000
+press Tab
+type iCost 100
+press Tab
+capture t9
+key F11
+wait-long FormHikiotoshi2 60
+capture t10-save

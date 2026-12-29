@@ -1,0 +1,66 @@
+# F006-leak-mix 会費予定額調整で、追加・金額の直し・削除をキャンセルで捨ててから、別の会員の調整を登録しても、捨てた変更は保存されない
+# 足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
+#db qa-demo
+#timeout 400
+login 1 mihon
+wait-long FormMain2 60
+click navKaiin
+click btnKaiin
+wait-long FormKaiin2 60
+# 10001: 追加を捨てる
+select-row grid 0
+key F9
+wait FormKaiin2_DlgChosei
+key F2
+type iDateYM 2027/02
+press Tab
+type iKaihi 12000
+press Tab
+type iCost 5000
+press Tab
+key F12
+msgbox Yes
+wait FormKaiin2
+# 10002: 金額の直しを捨てる
+select-row grid 1
+key F9
+wait FormKaiin2_DlgChosei
+select-row grid 0 2
+call sgrid.SelectInput
+type iCost 9999
+press Tab
+key F12
+msgbox Yes
+wait FormKaiin2
+# 10001: 行の削除を捨てる
+select-row grid 0
+key F9
+wait FormKaiin2_DlgChosei
+select-row grid 0
+key F4
+msgbox Yes
+expect-value dvGrid.Count 0
+key F12
+msgbox Yes
+wait FormKaiin2
+# 10003 で 1 件足して登録する
+select-row grid 2
+key F9
+wait FormKaiin2_DlgChosei
+expect-text iKaiin 10003*
+key F2
+type iDateYM 2027/02
+press Tab
+type iKaihi 12000
+press Tab
+type iCost 4000
+press Tab
+key F11
+wait FormKaiin2
+show-sql SELECT COUNT(*) FROM t_kaiin_chosei
+show-sql SELECT KCS_Cost FROM t_kaiin_chosei WHERE ID_Auto = 2
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin_chosei WHERE ID_Kaiin = 3 AND KCS_DateYM = #2027/02/01#
+expect-sql 0 SELECT COUNT(*) FROM t_kaiin_chosei WHERE ID_Kaiin = 1 AND KCS_DateYM = #2027/02/01#
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin_chosei WHERE ID_Auto = 1
+expect-sql -5250 SELECT KCS_Cost FROM t_kaiin_chosei WHERE ID_Auto = 2
+expect-sql 9 SELECT COUNT(*) FROM t_kaiin_chosei

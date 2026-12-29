@@ -1,0 +1,15 @@
+# データ復旧: 戻す先の Data.db に読み取り専用の印を付けてから、印の付いたバックアップ（mark.dbz）で復旧する
+# NG になる: QA-045（Data.db を書き換えられないのに「成功」と出る。最後の msgbox で止まる）
+#   期待値: 戻せなかったことを知らせる
+# 最後の msgbox の後、アプリは再起動のために終わる（ドライバーは「FMKaiin.exe が終了しました」で止まる）
+#db qa-demo
+#timeout 300
+login 1 mihon
+wait-long FormMain2 120
+copy Data.db out\before.db
+attr Data.db ro
+click btnDataRestore
+filedialog D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\X05\files\mark.dbz
+show-top
+capture after
+msgbox OK 失敗

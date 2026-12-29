@@ -1,0 +1,40 @@
+ok 4 login 1 mihon
+ok 5 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 6 click navKaiin
+ok 7 click btnKaiin
+ok 8 wait-long FormKaiin2 60  [タイトル: 会員データ]
+ok 9 select-row grid 0
+ok 10 key F3
+ok 11 wait-long FormKaiin2_DlgEntry 60  [タイトル: 会員データ：訂正]
+ok 12 type iName  [→ 「」（0 字）]
+ok 13 type iNameFurigana  [→ 「」（0 字）]
+ok 14 ime-probe iName both 見本　次郎|みほん　じろう  [型=both 文脈=True 入れる=True 変換中「」読み「」 確定=True 確定の文字「見本　次郎」確定の読み「」 欄に届いた: [開始][変換 800][終わり] WM_IME_CHAR=5 WM_CHAR=5 届いた確定の読み=(なし) 部品の知らせ=(なし) → 「見本　次郎」（5 字）]
+ok 15 show-text iNameFurigana  [「」（0 字）]
+ok 16 key F12
+ok 17 chk msgbox Yes  [SAME メッセージ: [確認] 入力内容をキャンセルします。編集した内容は破棄されますがよろしいですか？]
+ok 18 wait FormKaiin2  [タイトル: 会員データ]
+ok 19 key F12
+ok 20 wait FormMain2  [タイトル: 会員管理システム]
+ok 21 click navMaster
+ok 22 click btnMasterIryoKikan
+ok 23 wait FormMasterIryoKikan2  [タイトル: 医療機関マスタ]
+ok 24 key F2
+ok 25 wait FormMasterIryoKikan2_DlgEntry  [タイトル: 医療機関マスタ：追加]
+ok 26 ime-probe iShisetsuName both 見本医院|みほんいいん  [型=both 文脈=True 入れる=True 変換中「」読み「」 確定=True 確定の文字「見本医院」確定の読み「」 欄に届いた: [開始][変換 800][終わり] WM_IME_CHAR=4 WM_CHAR=4 届いた確定の読み=(なし) 部品の知らせ=(なし) → 「見本医院」（4 字）]
+ok 27 show-text iShisetsuKana  [「」（0 字）]
+ok 28 ime-probe iShisetsuTsusho comp 見本|  [型=comp 文脈=True 入れる=True 変換中「」読み「」 確定=True 確定の文字「見本」確定の読み「」 欄に届いた: [開始][変換 800][終わり] WM_IME_CHAR=2 WM_CHAR=2 届いた確定の読み=(なし) 部品の知らせ=(なし) → 「見本」（2 字）]
+ok 29 show-text iShisetsuTsushoKana  [「」（0 字）]
+ok 30 key F12
+ok 31 chk msgbox Yes  [SAME メッセージ: [確認] 入力内容をキャンセルします。編集した内容は破棄されますがよろしいですか？]
+ok 32 wait FormMasterIryoKikan2  [タイトル: 医療機関マスタ]
+ok 33 key F12
+ok 34 wait FormMain2  [タイトル: 会員管理システム]
+ok 35 click btnMasterIkaiKaihi
+ok 36 wait FormMasterKaihi2  [タイトル: 医会会費マスタ]
+ok 37 key F2
+ok 38 wait FormMasterKaihi2_DlgEntry  [タイトル: 医会会費マスタ：追加]
+ok 39 ime-probe iName both 見本会費|みほんかいひ  [型=both 文脈=True 入れる=True 変換中「」読み「」 確定=True 確定の文字「見本会費」確定の読み「」 欄に届いた: [開始][変換 800][終わり] WM_IME_CHAR=4 WM_CHAR=4 届いた確定の読み=(なし) 部品の知らせ=(なし) → 「見本会費」（4 字）]
+ok 40 show-text iShortName  [「」（0 字）]
+ok 41 ime-probe iKozaName kana 見本名義|みほんめいぎ  [型=kana 文脈=True 入れる=True 変換中「」読み「」 確定=True 確定の文字「見本名義」確定の読み「」 欄に届いた: [開始][変換 800][終わり] WM_IME_CHAR=4 WM_CHAR=4 届いた確定の読み=(なし) 部品の知らせ=(なし) → 「見本名義」（4 字）]
+ok 42 show-text iKozaNameKana  [「」（0 字）]
+ALL PASSED

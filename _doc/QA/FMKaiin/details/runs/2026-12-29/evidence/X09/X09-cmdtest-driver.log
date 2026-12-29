@@ -1,0 +1,118 @@
+ok 4 login 1 mihon
+ok 5 wait FormMain2  [タイトル: 会員管理システム]
+ok 6 kbd  [キー配列 00000411]
+ok 7 res  [USER 116, GDI 98, ハンドル 701, Private 92132 KB, 最大 Working 125640 KB, 管理 18086 KB]
+ok 8 click navMaster
+ok 9 open-time click:btnMasterIkaiKaihi FormMasterKaihi2  [531ms]
+ok 10 open-time fkey:F2 FormMasterKaihi2_DlgEntry  [211ms]
+ok 11 show-combo iKbnKaihi  [3 件 [医師会会費][医会等会費][グループ会費]]
+ok 13 type iBiko {あ*3}\s\\n  [→ 「あああ \n」（6 字）]
+ok 14 expect-text iBiko あああ \n
+ok 15 type-add iBiko \u3042  [→ 「あああ \nあ」（7 字）]
+ok 16 expect-text iBiko あああ \nあ
+ok 17 paste iBiko 貼り付け  [→ 「貼り付け」（4 字）]
+ok 18 paste-add iBiko 後ろ  [→ 「貼り付け後ろ」（6 字）]
+ok 19 expect-text iBiko 貼り付け後ろ
+ok 20 type iBiko  [→ 「」（0 字）]
+ok 21 expect-text iBiko
+ok 22 type-read iName ｼﾞﾄﾞｳ|自動  [→ 「自動」（2 字）]
+ok 23 expect-text iName 自動
+ok 24 expect-text iShortName ｼﾞﾄﾞｳ
+ok 26 focus iCode  [フォーカス: iCode]
+ok 27 type iCode 123  [→ 「123」（3 字）]
+ok 28 vkey Back  [フォーカス: iCode]
+ok 29 expect-text iCode 12
+ok 30 vkey Home  [フォーカス: iCode]
+ok 31 vkey Delete 2 50  [フォーカス: iCode]
+ok 32 expect-text iCode
+ok 33 vkey Tab  [フォーカス: iName]
+ok 34 expect-focus iName
+ok 35 vkey Shift+Tab  [フォーカス: iCode]
+ok 36 expect-focus iCode
+ok 37 tab-order Tab 3  [iCode → iName → iShortName → iBiko]
+ok 38 expect-focus iBiko
+ok 39 show-focus  [フォーカス: iBiko]
+ok 40 vkey Ctrl+A  [フォーカス: iBiko]
+ok 41 vkey Back  [フォーカス: iBiko]
+ok 43 chk vkey Ctrl+V  [DIFF 利用者のクリップボードに触るキーは使えません（貼り付けは paste）: Ctrl+V]
+ok 44 chk expect-text iName 違う  [DIFF 期待: 違う / 実際: 自動]
+ok 45 chk expect-text iName 自動  [SAME]
+ok 47 expect-no-tooltip
+ok 48 vkey F11  [フォーカス: iKbnKaihi]
+ok 49 show-tooltip  [[入力必須項目] 空欄にする事はできません。]
+ok 50 expect-tooltip 空欄にする事はできません。  [表示: [入力必須項目] 空欄にする事はできません。]
+ok 51 msgbox-none
+ok 52 repeat 2 type iBiko a | type-add iBiko b  [2 回 7ms]
+ok 53 expect-text iBiko ab
+ok 54 vkey F12  [フォーカス: SMsgBoxButton]
+ok 55 show-top  [SMsgBox [確認] 入力内容をキャンセルします。編集した内容は破棄されますがよろしいですか？]
+ok 56 chk msgbox-none  [DIFF 期待: FormMasterKaihi2_DlgEntry / 実際: SMsgBox]
+ok 57 msgbox Yes  [メッセージ: [確認] 入力内容をキャンセルします。編集した内容は破棄されますがよろしいですか？]
+ok 58 wait FormMasterKaihi2  [タイトル: 医会会費マスタ]
+ok 59 dump-table dvKaihi out\kaihi.tsv  [行数: 1146]
+ok 60 expect-file out\kaihi.tsv exists
+ok 62 key F12
+ok 63 wait FormMain2  [タイトル: 会員管理システム]
+ok 64 clip-mark  [番号 7983]
+ok 65 click navKaiin
+ok 66 click btnKaiin
+ok 67 wait-long FormKaiin2 60  [タイトル: 会員データ]
+ok 68 key F10
+ok 69 filedialog-show  [題「保存先を指定してください。」 名前「会員データ_261229.csv」 [ComboBox 会員データ_261229.csv][Edit 会員データ_261229.csv][NamespaceTreeControl Namespace Tree Control][SysTreeView32 ナビゲーション ウィンドウ][SHELLDLL_DefView ShellView][ComboBox CSVファイル (*.csv)][Button 保存(&S)][Button キャンセル][ToolbarWindow32 ナビゲーション ボタン][ToolbarWindow32 アップ バンド][ToolbarWindow32 アドレス: D:\win_redirect\desktop][ToolbarWindow32 アドレス バンド]]
+ok 70 filedialog out\k.csv  [ダイアログ: 保存先を指定してください。]
+ok 71 wait FormLogView2  [タイトル: 実行結果]
+ok 72 click btnClose
+ok 73 wait FormKaiin2  [タイトル: 会員データ]
+ok 74 file-info out\k.csv  [12515 バイト、SHA-256 29f29142d176]
+ok 75 key F10
+ok 76 filedialog-over out\k.csv No  [確認: 名前を付けて保存の確認: [Button はい(&Y)][Button いいえ(&N)] → 保存の画面は残った（取り消した）]
+ok 77 wait FormKaiin2  [タイトル: 会員データ]
+ok 78 msgbox-none
+ok 80 chk unlock  [DIFF lock・lock-read でつかんだファイルがありません。]
+ok 81 key F10
+ok 83 chk filedialog-over out\new-name.csv Yes  [DIFF 上書きの確認が出ずに、保存の画面が閉じました（同じ名前のファイルが無かった、など）。]
+ok 84 wait FormLogView2  [タイトル: 実行結果]
+ok 85 click btnClose
+ok 86 wait FormKaiin2  [タイトル: 会員データ]
+ok 87 expect-file out\new-name.csv exists
+ok 88 tick  [32515ms]
+ok 89 key F12
+ok 90 wait FormMain2  [タイトル: 会員管理システム]
+ok 92 click navHikiotoshi
+ok 93 click btnRepHikiotoshiKakunin
+ok 94 wait FormOutHikiotoshiKakunin2  [タイトル: 引落金額確認表]
+ok 95 set rdoTangetsu checked:true
+ok 96 set iTaishoYM 2026/12/01
+ok 97 key F9
+ok 98 wait-long FormReportPreview2 120  [タイトル: 印刷プレビュー]
+ok 99 click btnSave
+ok 100 filedialog out\p.pdf  [ダイアログ: 名前を付けて保存]
+ok 101 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 102 copy out\p.pdf out\p-copy.pdf
+ok 103 file-info out\p-copy.pdf  [208979 バイト、SHA-256 7c1597e99fca]
+ok 104 lock-read out\p.pdf  [つかんだ（Read、ほかに許すのは Read）: D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\X09\a\X09-cmdtest2\out\p.pdf]
+ok 105 click btnSave
+ok 106 filedialog-over out\p.pdf Yes  [確認: 名前を付けて保存の確認: [Button はい(&Y)][Button いいえ(&N)]]
+ok 107 msgbox OK PDF を保存できませんでした  [メッセージ: [印刷プレビュー] PDF を保存できませんでした。保存先のファイルを開いていないか、保存先に書き込めるかを確かめてください。 / D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\X09\a\X09-cmdtest2\out\p.pdf]
+ok 108 wait FormReportPreview2  [タイトル: 印刷プレビュー]
+ok 109 unlock  [放した: D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\X09\a\X09-cmdtest2\out\p.pdf]
+ok 110 lock out\p.pdf  [つかんだ（ReadWrite、ほかに許すのは None）: D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\X09\a\X09-cmdtest2\out\p.pdf]
+ok 111 click btnSave
+ok 112 filedialog-over out\p.pdf Yes  [確認: 名前を付けて保存の確認: [Button はい(&Y)][Button いいえ(&N)]]
+ok 113 msgbox OK PDF を保存できませんでした  [メッセージ: [印刷プレビュー] PDF を保存できませんでした。保存先のファイルを開いていないか、保存先に書き込めるかを確かめてください。 / D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\X09\a\X09-cmdtest2\out\p.pdf]
+ok 114 wait FormReportPreview2  [タイトル: 印刷プレビュー]
+ok 115 unlock  [放した: D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\X09\a\X09-cmdtest2\out\p.pdf]
+ok 116 click btnPrint
+ok 117 printdialog-show  [題「印刷」 プリンター 2 件 [*Microsoft Print to PDF][OneNote (Desktop)]]
+ok 118 printdialog-select Microsoft Print to PDF  [プリンター 2 件 [*Microsoft Print to PDF][OneNote (Desktop)]]
+ok 119 printdialog cancel  [取り消した]
+ok 120 wait FormReportPreview2  [タイトル: 印刷プレビュー]
+ok 121 msgbox-none
+ok 122 print-pdf repInfo out\print.pdf  [ページ数: 1、Run の戻り値: True、PDF 307330 バイト]
+ok 123 expect-file out\print.pdf exists
+ok 124 close
+ok 125 wait FormOutHikiotoshiKakunin2  [タイトル: 引落金額確認表]
+ok 126 key F12
+ok 127 wait FormMain2  [タイトル: 会員管理システム]
+ok 128 chk expect-clip-unchanged  [SAME]
+ALL PASSED

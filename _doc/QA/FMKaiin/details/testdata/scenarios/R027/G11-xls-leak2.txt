@@ -1,0 +1,21 @@
+# G11-xls-leak の対照: 保存の画面を開いて取り消すだけをくり返す。ハンドルの増え方を、出力したときと比べる（demo）
+#db qa-demo
+#timeout 900
+login 1 mihon
+wait FormMain2
+click navKaiin
+click btnXlsNenkanChoshu
+wait FormOutExcelNenkanChoshu2
+set iKaiinFrom index:0
+type iYear 2026
+press Tab
+set rdoYotei checked:true
+key F11
+filedialog cancel
+sleep 800
+wait FormOutExcelNenkanChoshu2
+res
+repeat 40 key F11 | filedialog cancel | sleep 800 | wait FormOutExcelNenkanChoshu2
+res
+repeat 40 key F11 | filedialog cancel | sleep 800 | wait FormOutExcelNenkanChoshu2
+res

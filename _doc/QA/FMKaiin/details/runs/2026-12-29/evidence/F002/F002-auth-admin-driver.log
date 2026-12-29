@@ -1,0 +1,20 @@
+ok 4 login 1 ＊＊＊
+ok 5 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 6 show-value lblLoginUser.Text  [値: ログイン：見本　花子]
+ok 7 show-value navMaster.Visible  [値: true]
+ok 8 show-value btnDataSave.Visible  [値: true]
+ok 9 show-value btnDataRestore.Visible  [値: true]
+ok 10 show-value btnRemoteSupport.Visible  [値: true]
+ok 11 show-value btnLogout.Visible  [値: true]
+ok 12 show-value btnDataSave.Left  [値: 26]
+ok 13 show-value btnDataRestore.Left  [値: 169]
+ok 14 show-value btnRemoteSupport.Left  [値: 312]
+ok 15 show-value btnLogout.Left  [値: 469]
+ok 16 capture main
+ok 17 expect-visible navMaster true
+ok 18 expect-visible btnDataRestore true
+ok 19 click navMaster
+ok 20 show-value btnMasterKyuDataIko.Visible  [値: false]
+ok 21 expect-visible btnMasterKyuDataIko false
+ok 22 capture master
+ALL PASSED

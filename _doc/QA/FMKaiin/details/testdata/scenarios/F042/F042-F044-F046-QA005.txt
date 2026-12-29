@@ -1,0 +1,67 @@
+# F042-F044-F046-QA005（NG になる）: QA-005・QA-008 が F042・F044・F046 でも起きるか。起きると、コードが空の行や、名前が空白だけの行ができ、err.log に書かれる
+#   足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
+#   期待値: 見えない字は入らない。空白だけの名前は「空欄にする事はできません。」で止まる
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait FormMain2
+click navMaster
+click btnMasterShinryoka
+wait FormMasterShinryoka2
+key F2
+wait FormMasterShinryoka2_DlgEntry
+type iCode 994
+vkey Ctrl+Shift+D6
+show-text iCode
+type iName 制御文字
+key F11
+wait FormMasterShinryoka2
+show-sql SELECT COUNT(*) FROM t_shinryoka WHERE SRK_Code = 994
+show-sql SELECT COUNT(*) FROM t_shinryoka WHERE SRK_Name = '制御文字' AND SRK_Code IS NULL
+key F12
+wait FormMain2
+click btnMasterIryoKikan
+wait FormMasterIryoKikan2
+key F2
+wait FormMasterIryoKikan2_DlgEntry
+type iCode 20090
+vkey Ctrl+Shift+D6
+show-text iCode
+type iShisetsuName 制御文字
+key F11
+wait FormMasterIryoKikan2
+show-sql SELECT COUNT(*) FROM t_iryokikan WHERE IRK_Code = 20090
+show-sql SELECT COUNT(*) FROM t_iryokikan WHERE IRK_Name = '制御文字' AND IRK_Code IS NULL
+key F12
+wait FormMain2
+click btnMasterBankCode
+wait FormMasterBankCode2
+key F2
+wait FormMasterBankCode2_DlgEntry
+type iBankCode 9
+type iShitenCode 2
+type iNameBank \s
+type iNameKanaBank \s
+type iNameShiten \s
+show-text iNameShiten
+type iNameKanaShiten \s
+type iFullNameBank \s
+show-text iFullNameBank
+key F11
+wait FormMasterBankCode2
+show-sql SELECT COUNT(*) FROM t_bank_code WHERE BCD_Code = 9 AND BCD_CodeShiten = 2
+key F2
+wait FormMasterBankCode2_DlgEntry
+type iBankCode 9
+type iShitenCode 3
+vkey Ctrl+Shift+D6
+show-text iShitenCode
+type iNameBank 制御
+type iNameKanaBank ｾｲｷﾞｮ
+type iNameShiten 制御
+type iNameKanaShiten ｾｲｷﾞｮ
+type iFullNameBank 制御
+key F11
+wait FormMasterBankCode2
+show-sql SELECT COUNT(*) FROM t_bank_code WHERE BCD_Code = 9 AND BCD_CodeShiten = 3
+show-sql SELECT COUNT(*) FROM t_bank_code WHERE BCD_Name = '制御' AND BCD_CodeShiten IS NULL

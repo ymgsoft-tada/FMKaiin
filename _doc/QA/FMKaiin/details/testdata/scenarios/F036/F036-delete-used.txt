@@ -1,0 +1,26 @@
+# NG になる: QA-094
+# F036-delete-used 基本情報で振込元を選び直しただけ（登録していない）で F5 を開いても、登録済みの振込元は削除できない（期待は正しい動き）
+#db qa-demo
+#timeout 900
+sql UPDATE t_basic SET ID_Bank = 2
+login 1 mihon
+wait FormMain2
+click navMaster
+click btnMasterBasic
+wait FormMasterBasic2
+expect-value iBank.SelectedValue 2
+set iBank index:1
+vkey Tab
+expect-value iBank.SelectedValue 1
+key F5
+wait FormMasterBasic2_Bank
+select-row grid 0
+key F4
+msgbox OK 既に他のデータで使用されているため、削除する事ができません。
+wait FormMasterBasic2_Bank
+expect-sql 1 SELECT COUNT(*) FROM t_bank WHERE ID_Bank = 2
+key F12
+wait FormMasterBasic2
+key F12
+msgbox Yes
+wait FormMain2

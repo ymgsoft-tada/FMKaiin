@@ -1,0 +1,22 @@
+# R006-zero10 R010: 会員のいない医療機関（20005）だけを選ぶと「出力するデータがありません」で止まるか
+#db qa-demo
+#timeout 900
+login 1 mihon
+wait FormMain2
+click navKaiin
+click btnRepKaihiYoteiYear
+wait FormOutKaihiYoteiYear2
+set iTaishoYM 2026/01/01
+set iZaisekiFrom index:0
+set iZaisekiTo index:0
+type iIryoFrom 20005
+vkey Tab
+type iIryoTo 20005
+vkey Tab
+expect-value-sql iIryoFrom.SelectedValue SELECT ID_Iryokikan FROM t_iryokikan WHERE IRK_Code = 20005
+expect-value-sql iIryoTo.SelectedValue SELECT ID_Iryokikan FROM t_iryokikan WHERE IRK_Code = 20005
+key F9
+msgbox OK 出力するデータがありません
+wait FormOutKaihiYoteiYear2
+key F12
+wait FormMain2

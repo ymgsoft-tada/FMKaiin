@@ -1,0 +1,22 @@
+ok 4 sql UPDATE t_tantosha SET TNT_Password = '  ' WHERE CD_Tanto = 2  [行数: 1]
+ok 5 wait FormLogin2  [タイトル: 藤沢市医師会 会員管理システム ＜ログイン＞]
+ok 6 call iCode.Focus
+ok 7 type iCode 2  [→ 「2」（1 字）]
+ok 8 type iPwd \s  [→ 「 」（1 字）]
+ok 9 show-text iPwd  [「 」（1 字）]
+ok 10 click btnLogin
+ok 11 show-tooltip  [[認証エラー] パスワードが異なります。]
+ok 12 wait FormLogin2  [タイトル: 藤沢市医師会 会員管理システム ＜ログイン＞]
+ok 13 call iCode.Focus
+ok 14 type iPwd \s\s\s  [→ 「   」（3 字）]
+ok 15 show-text iPwd  [「   」（3 字）]
+ok 16 click btnLogin
+ok 17 show-tooltip  [[認証エラー] パスワードが異なります。]
+ok 18 wait FormLogin2  [タイトル: 藤沢市医師会 会員管理システム ＜ログイン＞]
+ok 19 call iCode.Focus
+ok 20 type iPwd \s\s  [→ 「  」（2 字）]
+ok 21 show-text iPwd  [「  」（2 字）]
+ok 22 click btnLogin
+ok 23 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 24 show-text lblLoginUser  [「ログイン：見本　次郎」（10 字）]
+ALL PASSED

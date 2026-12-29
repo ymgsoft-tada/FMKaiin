@@ -1,0 +1,105 @@
+ok 4 login 1 mihon
+ok 5 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 6 click navKaiin
+ok 7 click btnKaiin
+ok 8 wait-long FormKaiin2 60  [タイトル: 会員データ]
+ok 9 select-row grid 0
+ok 10 key F9
+ok 11 wait FormKaiin2_DlgChosei  [タイトル: 会員情報：会費予定額調整]
+ok 12 show-focus  [フォーカス: grid]
+ok 13 tab-order Tab 3  [grid → grid → grid → grid]
+ok 14 key F2
+ok 15 show-focus  [フォーカス: iDateYM]
+ok 16 show-text iDateYM  [「」（0 字）]
+ok 17 show-text iShiharai  [「口座①」（3 字）]
+ok 18 tab-order Tab 6  [iDateYM → iKaihi → iCost → iShiharai → iMemo → grid → grid]
+ok 19 tab-order Shift+Tab 6  [grid → grid → grid → grid → grid → grid → grid]
+ok 20 tab-order Enter 6  [grid → iDateYM → iKaihi → iCost → iShiharai → iMemo → grid]
+ok 22 key F11
+ok 23 show-tooltip  [[入力必須項目] 空欄にする事はできません。]
+ok 24 show-focus  [フォーカス: iDateYM]
+ok 26 focus iDateYM  [フォーカス: iDateYM]
+ok 27 type iDateYM 2027/13  [→ 「2027/13」（7 字）]
+ok 28 press Tab
+ok 29 show-text iDateYM  [「」（0 字）]
+ok 30 show-value iDateYM.Value  [値: ]
+ok 31 focus iDateYM  [フォーカス: iDateYM]
+ok 32 type iDateYM abc  [→ 「」（0 字）]
+ok 33 press Tab
+ok 34 show-text iDateYM  [「」（0 字）]
+ok 35 focus iDateYM  [フォーカス: iDateYM]
+ok 36 paste iDateYM ２０２７／０３  [→ 「2027/03」（7 字）]
+ok 37 press Tab
+ok 38 show-text iDateYM  [「令和 09年03月」（9 字）]
+ok 39 show-value iDateYM.Value  [値: 2027/03/01]
+ok 40 focus iDateYM  [フォーカス: iDateYM]
+ok 41 type iDateYM R9.4  [→ 「R9.4」（4 字）]
+ok 42 press Tab
+ok 43 show-value iDateYM.Value  [値: 2027/04/01]
+ok 44 focus iDateYM  [フォーカス: iDateYM]
+ok 45 type iDateYM 2027/2/30  [→ 「2027/2/30」（9 字）]
+ok 46 press Tab
+ok 47 show-value iDateYM.Value  [値: 2027/02/01]
+ok 48 focus iDateYM  [フォーカス: iDateYM]
+ok 49 type iDateYM 1800/01  [→ 「1800/01」（7 字）]
+ok 50 press Tab
+ok 51 show-value iDateYM.Value  [値: 1868/01/01]
+ok 52 focus iDateYM  [フォーカス: iDateYM]
+ok 53 type iDateYM 2027/03  [→ 「2027/03」（7 字）]
+ok 54 press Tab
+ok 55 show-value iDateYM.Value  [値: 2027/03/01]
+ok 57 show-focus  [フォーカス: iKaihi]
+ok 58 type iKaihi 99999  [→ 「99999」（5 字）]
+ok 59 press Tab
+ok 60 show-text iKaihi  [「」（0 字）]
+ok 61 show-value iKaihi.SelectedValue  [値: ]
+ok 62 focus iKaihi  [フォーカス: iKaihi]
+ok 63 type iKaihi 12000  [→ 「12000」（5 字）]
+ok 64 press Tab
+ok 65 show-text iKaihi  [「日医A①」（4 字）]
+ok 66 show-value iKaihi.SelectedValue  [値: 1]
+ok 68 show-focus  [フォーカス: iCost]
+ok 69 type iCost abc  [→ 「」（0 字）]
+ok 70 show-text iCost  [「」（0 字）]
+ok 71 type iCost １２３  [→ 「123」（3 字）]
+ok 72 show-text iCost  [「123」（3 字）]
+ok 73 type iCost 12345678  [→ 「1234567」（7 字）]
+ok 74 show-text iCost  [「1234567」（7 字）]
+ok 75 paste iCost 12345678  [→ 「1234567」（7 字）]
+ok 76 show-text iCost  [「1234567」（7 字）]
+ok 77 paste iCost 1,234  [→ 「1234」（4 字）]
+ok 78 show-text iCost  [「1234」（4 字）]
+ok 79 type iCost -9999999  [→ 「-9999999」（8 字）]
+ok 80 show-text iCost  [「-9999999」（8 字）]
+ok 81 type iCost 1.5  [→ 「10005」（5 字）]
+ok 82 show-text iCost  [「10005」（5 字）]
+ok 83 type iCost 0  [→ 「0」（1 字）]
+ok 84 press Tab
+ok 85 show-value iCost.Value  [値: 0]
+ok 86 focus iCost  [フォーカス: iCost]
+ok 87 type iCost 9999999  [→ 「9999999」（7 字）]
+ok 88 press Tab
+ok 89 show-value iCost.Value  [値: 9999999]
+ok 91 show-focus  [フォーカス: iShiharai]
+ok 92 show-text iShiharai  [「口座①」（3 字）]
+ok 93 vkey Delete  [フォーカス: iShiharai]
+ok 94 vkey Back  [フォーカス: iShiharai]
+ok 95 press Tab
+ok 96 show-text iShiharai  [「口座①」（3 字）]
+ok 98 show-focus  [フォーカス: iMemo]
+ok 99 type iMemo {あ*21}  [→ 「ああああああああああああああああああああ」（20 字）]
+ok 100 show-text iMemo  [「ああああああああああああああああああああ」（20 字）]
+ok 101 paste iMemo {い*25}  [→ 「いいいいいいいいいいいいいいいいいいいい」（20 字）]
+ok 102 show-text iMemo  [「いいいいいいいいいいいいいいいいいいいい」（20 字）]
+ok 103 paste iMemo a,b"c'd\te\r\nf𠮷😀  [→ 「a,b"c'def𠮷😀」（13 字）]
+ok 104 show-text iMemo  [「a,b"c'def𠮷😀」（13 字）]
+ok 105 type iMemo \s前後に空白\s  [→ 「 前後に空白 」（7 字）]
+ok 106 press Tab
+    ID_Auto	ID_Kaiin	ID_Kaihi	KCS_DateYM	KCS_Cost	KCS_Memo	KCS_Shiharai	LastUpdate
+    1	1	1025	2026/02/01	3000	臨時会費	1	2026/12/01 10:00:00
+    	1	1	2027/03/01	9999999	 前後に空白 	1
+    （2 行）
+ok 107 show-table dvGrid
+ok 108 key F11
+NG 109 show-tooltip : ScenarioException: 操作の対象の画面がありません（先に wait で画面を指定してください）。
+FAILED 1

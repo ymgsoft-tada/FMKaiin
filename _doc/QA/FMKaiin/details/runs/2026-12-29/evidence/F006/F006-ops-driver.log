@@ -1,0 +1,59 @@
+ok 4 login 1 mihon
+ok 5 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 6 click navKaiin
+ok 7 click btnKaiin
+ok 8 wait-long FormKaiin2 60  [タイトル: 会員データ]
+ok 9 select-row grid 1
+ok 10 key F9
+ok 11 wait FormKaiin2_DlgChosei  [タイトル: 会員情報：会費予定額調整]
+ok 12 expect-text iKaiin 10002*
+ok 14 key F12
+ok 15 wait FormKaiin2  [タイトル: 会員データ]
+ok 16 msgbox-none
+ok 18 key F9
+ok 19 wait FormKaiin2_DlgChosei  [タイトル: 会員情報：会費予定額調整]
+ok 20 select-row grid 0 2
+ok 21 call sgrid.SelectInput
+ok 22 type iCost -5250  [→ 「-5250」（5 字）]
+ok 23 press Tab
+ok 24 key F12
+ok 25 show-top  [FormKaiin2 会員データ]
+ok 26 wait FormKaiin2  [タイトル: 会員データ]
+ok 27 msgbox-none
+ok 29 key F9
+ok 30 wait FormKaiin2_DlgChosei  [タイトル: 会員情報：会費予定額調整]
+ok 31 key F2
+ok 32 key F12
+ok 33 msgbox No 破棄  [メッセージ: [確認] 入力内容をキャンセルします。編集した内容は破棄されますがよろしいですか？]
+ok 34 wait FormKaiin2_DlgChosei  [タイトル: 会員情報：会費予定額調整]
+ok 35 expect-value dvGrid.Count 2
+ok 37 key F11
+ok 38 expect-tooltip 空欄  [表示: [入力必須項目] 空欄にする事はできません。]
+ok 39 show-focus  [フォーカス: iDateYM]
+ok 41 select-row grid 1
+ok 42 key F4
+ok 43 msgbox No  [メッセージ: [確認] 選択中の行を削除しますか？]
+ok 44 expect-value dvGrid.Count 2
+ok 45 key F4
+ok 46 msgbox Yes  [メッセージ: [確認] 選択中の行を削除しますか？]
+ok 47 expect-value dvGrid.Count 1
+ok 49 key F2
+ok 50 type iDateYM 2027/04  [→ 「2027/04」（7 字）]
+ok 51 press Tab
+ok 52 type iKaihi 12000  [→ 「12000」（5 字）]
+ok 53 press Tab
+ok 54 type iCost 4444  [→ 「4444」（4 字）]
+ok 55 key F4
+ok 56 msgbox Yes  [メッセージ: [確認] 選択中の行を削除しますか？]
+ok 57 expect-value dvGrid.Count 1
+    ID_Auto	ID_Kaiin	ID_Kaihi	KCS_DateYM	KCS_Cost	KCS_Memo	KCS_Shiharai	LastUpdate
+    2	2	553	2026/05/01	4444	前月の払い過ぎ	1	2026/12/01 10:00:00
+    （1 行）
+ok 58 show-table dvGrid
+ok 60 select-row grid 0 0
+ok 61 call sgrid.SelectInput
+ok 62 type iDateYM 2026/13  [→ 「2026/13」（7 字）]
+ok 63 vkey F11  [フォーカス: grid]
+ok 64 sleep 1500
+ok 65 show-top  [FormKaiin2 会員データ]
+ALL PASSED

@@ -1,0 +1,87 @@
+ok 6 sql DELETE FROM t_hikiotoshi WHERE ID_Kaiin = 10  [行数: 105]
+ok 7 sql DELETE FROM t_kaiin_chosei WHERE ID_Kaiin = 10  [行数: 0]
+ok 8 login 1 mihon
+ok 9 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 10 click navKaiin
+ok 12 click btnKaiin
+ok 13 wait-long FormKaiin2 60  [タイトル: 会員データ]
+    ID_Auto	ID_Kaiin	ID_KaiinGroup	CD_Kaiin	Kaiin_Name	Kaiin_NameKana	Kaiin_Sex	Kaiin_DateBirth	Kaiin_Post	Kaiin_Addr1	Kaiin_Addr2	Kaiin_Tel1	Kaiin_Tel2	Kaiin_Fax	Kaiin_Mail1	Kaiin_Mail2	Kaiin_IsekiTorokuNo	Kaiin_DateIsekiToroku	Kaiin_ShusshinKo	Kaiin_DateSotsugyo	Kaiin_ShusshinIn	Kaiin_DateShuryo	Kaiin_DateShutokuGakui	Kaiin_TypeZaiseki	Kaiin_DateShonin	Kaiin_DateToroku	Kaiin_DateNyukai	Kaiin_TypeKaiin	ID_Ishikai_Idomae	ID_Shinryoka_Main	ID_Iryokikan	ID_ShisetsuGyomu	Kaiin_Shiteii	Kaiin_ShiteiiEtc	Kaiin_BankCode1	Kaiin_BankShitenCode1	Kaiin_BankKozaType1	Kaiin_BankKozaNo1	Kaiin_BankKozaName1	Kaiin_BankCode2	Kaiin_BankShitenCode2	Kaiin_BankKozaType2	Kaiin_BankKozaNo2	Kaiin_BankKozaName2	Kaiin_BankCode3	Kaiin_BankShitenCode3	Kaiin_BankKozaType3	Kaiin_BankKozaNo3	Kaiin_BankKozaName3	Kaiin_DateTaikai	Kaiin_TypeTaikaiJiyu	Kaiin_TaikaiEtcmemo	Kaiin_BunshoSofusaki	Kaiin_FaxSofusaki	Kaiin_KaihiUchiwake	Kaiin_DateShinsei	Kaiin_TypeGenmen	Kaiin_NameOld	Kaiin_NameKanaOld	ID_Ishikai_Idosaki	Kaiin_JushoKeisai	Kaiin_Memo	LastUpdateUser	LastUpdate
+    1429	1	1	10001	見本　太郎	ﾐﾎﾝ ﾀﾛｳ	1	1965/04/12	251-0000	藤沢市見本町1-1-1		0466-00-0101	090-0000-0101	0466-00-0201	member01@example.jp		300001	1991/04/12	見本医科大学	1991/03/01	見本医科大学大学院	1995/03/01	1995/03/01	1		1998/04/01	1998/04/01	2	0	1	1	1	1058	学校医	138	611	1	1000001	ﾐﾎﾝ ﾀﾛｳ	2304	1	2	1100001	ﾐﾎﾝ ﾀﾛｳ	0	0	0				0		true	true	true		0			0	false	架空の会員	1	2026/12/01 10:00:00
+    1430	2	2	10002	見本　花子	ﾐﾎﾝ ﾊﾅｺ	2	1972/09/03	251-0000	藤沢市見本町2-2-2		0466-00-0102			member02@example.jp		300002	1998/09/03						1		2006/10/01	2006/10/01	3	0	4	1	4	0		138	611	1	1000002	ﾐﾎﾝ ﾊﾅｺ	0	0	0			0	0	0				0		true	true	true		3	例示　花子	ﾚｲｼﾞ ﾊﾅｺ	0	false		1	2026/12/01 10:00:00
+    1431	3	3	10003	藤沢　一郎	ﾌｼﾞｻﾜ ｲﾁﾛｳ	1	1958/01/25	251-0000	藤沢市見本町3-3-3		0466-00-0103			member03@example.jp		300003	1984/01/25						1		1990/06/01	1990/06/01	1	0	3	2	5	0		138	611	1	1000003	ﾌｼﾞｻﾜ ｲﾁﾛｳ	0	0	0			0	0	0				0		true	true	true		0			0	false		1	2026/12/01 10:00:00
+    1432	4	4	10004	湘南　美咲	ｼｮｳﾅﾝ ﾐｻｷ	2	1980/11/30	251-0000	藤沢市見本町4-4-4		0466-00-0104			member04@example.jp		300004	2006/11/30						1		2012/04/01	2012/04/01	3	0	1	2	8	0		138	611	1	1000004	ｼｮｳﾅﾝ ﾐｻｷ	0	0	0			0	0	0				0		true	true	true		0			0	false		1	2026/12/01 10:00:00
+    1433	5	5	10005	江島　健	ｴﾉｼﾏ ｹﾝ	1	1976/07/07	251-0000	藤沢市見本町5-5-5		0466-00-0105			member05@example.jp		300005	2002/07/07						1		2010/04/01	2010/04/01	3	0	4	2	8	0		138	611	1	1000005	ｴﾉｼﾏ ｹﾝ	0	0	0			0	0	0				0		true	true	true		0			0	false		1	2026/12/01 10:00:00
+    1434	6	6	10006	片瀬　陽子	ｶﾀｾ ﾖｳｺ	2	1969/02/14	251-0000	藤沢市見本町6-6-6		0466-00-0106			member06@example.jp		300006	1995/02/14						1		2001/08/01	2001/08/01	2	0	1	3	1	0		138	611	1	1000006	ｶﾀｾ ﾖｳｺ	0	0	0			0	0	0				0		true	true	true		0			0	false		1	2026/12/01 10:00:00
+    1435	7	7	10007	鵠沼　誠	ｸｹﾞﾇﾏ ﾏｺﾄ	1	1985/05/20	251-0000	藤沢市見本町7-7-7		0466-00-0107			member07@example.jp		300007	2011/05/20						1		2018/04/01	2018/04/01	3	0	1	3	4	0		0	0	0			0	0	0			0	0	0				0		true	true	true		0			0	false		1	2026/12/01 10:00:00
+    1438	10	9	10010	善行　清	ｾﾞﾝｷﾞｮｳ ｷﾖｼ	1	1960/03/15	251-0000	藤沢市見本町10-1		0466-01-0010					300009	1986/05/20						1		2019/04/01	2019/04/01	3	0	15	2	8	0		138	611	1	2000010	ｾﾞﾝｷﾞｮｳ ｷﾖｼ	0	0	0			0	0	0				0		true	true	true		0			0	false		2	2026/12/01 10:00:00
+    1439	11	11	10011	長後　若葉	ﾁｮｳｺﾞ ﾜｶﾊﾞ	2	2000/02/29	251-0000	藤沢市見本町11-1		0466-01-0011					310011	2026/03/25						1	2026/04/01	2026/04/01	2026/04/01	6	0	39	2	8	0		138	611	1	2000011	ﾁｮｳｺﾞ ﾜｶﾊﾞ	0	0	0			0	0	0				0		true	true	true	2026/03/20	7			0	false		2	2026/12/01 10:00:00
+    1440	12	12	10012	六会　隠居	ﾑﾂｱｲ ｲﾝｷｮ	1	1942/08/15	251-0000	藤沢市見本町12-1		0466-01-0012		0466-00-0212			310012	1968/05/01						1		1975/04/01	1975/04/01	4	0	24	0	26	0		138	611	1	2000012	ﾑﾂｱｲ ｲﾝｷｮ	2304	1	1	1100012	ﾑﾂｱｲ ｲﾝｷｮ	1	100	1	1200012	ﾑﾂｱｲ ﾀｶｼ		0		false	false	false		1			0	false		2	2026/12/01 10:00:00
+    1441	13	13	10013	石川　移	ｲｼｶﾜ ｳﾂﾙ	1	1970/05/05	251-0000	藤沢市見本町13-1		0466-01-0013					310013	1996/05/20						2		2015/07/01	2015/07/01	5	365	30	2	8	0		138	611	1	2000013	ｲｼｶﾜ ｳﾂﾙ	0	0	0			0	0	0				0		true	true	true		5			0	false		2	2026/12/01 10:00:00
+    1443	15	15	10015	市民　一子	ｼﾐﾝ ｲﾁｺ	2	1970/05/05	251-0000	藤沢市見本町15-1		0466-01-0015					310015	1996/05/20						1		2016/04/01	2016/04/01	3	0	28	4	8	0		138	611	1	2000015	ｼﾐﾝ ｲﾁｺ	0	0	0			0	0	0				0		true	true	true		0			0	false		2	2026/12/01 10:00:00
+    1444	16	16	10016	市民　二郎	ｼﾐﾝ ｼﾞﾛｳ	1	1997/10/10	251-0000	藤沢市見本町16-1		0466-01-0016					310016	2022/05/01						1		2026/08/01	2026/08/01	3	0	21	4	8	0		138	611	1	2000016	ｼﾐﾝ ｼﾞﾛｳ	0	0	0			0	0	0				0		true	true	true		4			0	false		2	2026/12/01 10:00:00
+    1447	19	19	10019	大庭　他	ｵｵﾊﾞ ﾎｶ	1	1997/04/02	251-0000	藤沢市見本町19-1		0466-01-0019					310019	2020/03/25						1		2020/04/01	2020/04/01	9	0	27	6	25	0		138	611	1	2000019	ｵｵﾊﾞ ﾎｶ	0	0	0			0	0	0				0		true	true	true		6			0	false		2	2026/12/01 10:00:00
+    （14 行）
+ok 14 show-table dvKaiin
+ok 15 select-row grid 7
+ok 16 show-value grid.Row  [値: 7]
+ok 17 key F4
+ok 18 msgbox No  [メッセージ: [確認] 選択中の行を削除しますか？]
+ok 19 wait FormKaiin2  [タイトル: 会員データ]
+ok 20 key F12
+ok 21 wait FormMain2  [タイトル: 会員管理システム]
+ok 22 click btnMamisImport
+ok 23 wait FormMamisImport2  [タイトル: MAMISデータ取込]
+ok 24 set iFile D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-inv.csv
+ok 25 key F11
+ok 26 wait-long FormMamisImport2_DlgConfirm 60  [タイトル: MAMISデータ取込：取込確認]
+ok 27 show-text lblSummary  [「CSVの会員数：2名　／　取込できる：2名　／　変更なし：0名　／　取込できない：0名」（43 字）]
+    F_No	F_Status	F_StatusType	F_Code	F_Name	F_Iseki	F_Shinsei	F_UpdateDate	F_Count	F_Content
+    1	取込可	1	010010	善行　清	300009	異動	2026/12/01 09:00	2	入会年月日、申請年月日
+    2	取込可	1	010016	市民　二郎	310016	退会	2026/12/01 09:00	4	申請年月日、退会年月日、在籍区分 ほか
+    （2 行）
+ok 28 show-table dvHead
+ok 29 select-row gridHead 0
+    F_No	F_Item	F_Type	F_Before	F_After
+    1	入会年月日	置換	2019/04/01	2010/04/01
+    2	申請年月日	追加		2026/11/20
+    （2 行）
+ok 30 show-table dvDetail
+ok 31 select-row gridHead 1
+    F_No	F_Item	F_Type	F_Before	F_After
+    1	申請年月日	追加		2026/11/20
+    2	退会年月日	追加		2026/05/31
+    3	在籍区分	置換	在籍	退会
+    4	退会事由	追加		廃業・退職
+    （4 行）
+ok 32 show-table dvDetail
+ok 33 capture inv-confirm
+ok 34 key F11
+ok 35 msgbox Yes  [メッセージ: [確認] 2名の会員情報をMAMISのデータで更新します。よろしいですか？]
+ok 36 wait-long FormMamisImport2_DlgLog 120  [タイトル: MAMISデータ取込：取込結果]
+    F_No	F_Code	F_Name	F_Item	F_Type	F_Before	F_After
+    1	010010	善行　清	入会年月日	置換	2019/04/01	2010/04/01
+    2	010010	善行　清	申請年月日	追加		2026/11/20
+    3	010016	市民　二郎	申請年月日	追加		2026/11/20
+    4	010016	市民　二郎	退会年月日	追加		2026/05/31
+    5	010016	市民　二郎	在籍区分	置換	在籍	退会
+    6	010016	市民　二郎	退会事由	追加		廃業・退職
+    （6 行）
+ok 37 show-table dvDetail
+ok 38 key F12
+ok 39 wait FormMamisImport2  [タイトル: MAMISデータ取込]
+ok 40 show-sql SELECT Kaiin_DateNyukai FROM t_kaiin WHERE ID_Kaiin = 10  [値: 2010/04/01]
+ok 41 show-sql SELECT Kaiin_DateTaikai FROM t_kaiin WHERE ID_Kaiin = 9  [値: 2015/03/31]
+ok 42 show-sql SELECT Kaiin_TypeZaiseki FROM t_kaiin WHERE ID_Kaiin = 16  [値: 3]
+ok 43 show-sql SELECT Kaiin_DateTaikai FROM t_kaiin WHERE ID_Kaiin = 16  [値: 2026/05/31]
+ok 44 show-sql SELECT Kaiin_DateNyukai FROM t_kaiin WHERE ID_Kaiin = 16  [値: 2026/08/01]
+ok 45 key F12
+ok 46 wait FormMain2  [タイトル: 会員管理システム]
+ok 47 click btnKaiin
+ok 48 wait-long FormKaiin2 60  [タイトル: 会員データ]
+ok 49 select-row grid 7
+ok 50 key F4
+ok 51 msgbox OK  [メッセージ: [警告] 既に他のデータで使用されているため、削除する事ができません。]
+ok 52 wait FormKaiin2  [タイトル: 会員データ]
+ok 53 expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 10
+NG 54 expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 10 AND Kaiin_DateNyukai = #2010/04/01# : ScenarioException: 期待: 0 / 実際: 1
+FAILED 1

@@ -1,0 +1,95 @@
+ok 3 login 1 mihon
+ok 4 wait FormMain2  [タイトル: 会員管理システム]
+ok 5 click navHikiotoshi
+ok 6 click btnHikiotoshi
+ok 7 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 8 type iDateYM 2207/01  [→ 「2207/01」（7 字）]
+ok 9 vkey Tab  [フォーカス: grid]
+ok 10 show-value iDateYM.Value  [値: 2100/12/31]
+ok 11 type iDateYM 2027/01  [→ 「2027/01」（7 字）]
+ok 12 vkey Tab  [フォーカス: grid]
+ok 13 show-value iDateYM.Value  [値: 2027/01/01]
+ok 14 key F12
+ok 15 wait FormMain2  [タイトル: 会員管理システム]
+ok 16 click btnRepHikiotoshiKakunin
+ok 17 wait FormOutHikiotoshiKakunin2  [タイトル: 引落金額確認表]
+ok 18 type iTaishoYM 2026/11  [→ 「2026/11」（7 字）]
+ok 19 vkey Tab  [フォーカス: iKaiinFrom]
+ok 20 show-value iTaishoYM.Value  [値: 2026/11/01]
+ok 21 type iTaishoYM 2026/13  [→ 「2026/13」（7 字）]
+ok 22 vkey Tab  [フォーカス: iKaiinFrom]
+ok 23 show-value iTaishoYM.Value  [値: 2026/11/01]
+ok 24 show-text iTaishoYM  [「令和 08年11月」（9 字）]
+ok 25 try show-tooltip  [OK なし]
+ok 26 type iKaiinFrom 999777  [→ 「999777」（6 字）]
+ok 27 vkey Tab  [フォーカス: iKaiinTo]
+ok 28 show-value iKaiinFrom.SelectedValue  [値: ]
+ok 29 show-text iKaiinFrom  [「」（0 字）]
+ok 30 try show-tooltip  [OK なし]
+ok 31 key F12
+ok 32 wait FormMain2  [タイトル: 会員管理システム]
+ok 33 click navMaster
+ok 34 click btnMasterIkaiKaihi
+ok 35 wait FormMasterKaihi2  [タイトル: 医会会費マスタ]
+ok 36 key F2
+ok 37 wait FormMasterKaihi2_DlgEntry  [タイトル: 医会会費マスタ：追加]
+ok 38 type iCode 77777  [→ 「77777」（5 字）]
+ok 39 vkey Ctrl+Shift+D6  [フォーカス: iCode]
+ok 40 show-text iCode  [「77777\x1E」（6 字）]
+ok 41 close
+ok 42 try msgbox Yes  [FAIL 画面が開きませんでした: SMsgBox（いちばん手前の画面: FormMasterKaihi2）]
+ok 43 wait FormMasterKaihi2  [タイトル: 医会会費マスタ]
+ok 44 key F12
+ok 45 wait FormMain2  [タイトル: 会員管理システム]
+ok 46 click navKaiin
+ok 47 click btnKaiin
+ok 48 wait FormKaiin2  [タイトル: 会員データ]
+ok 49 key F2
+ok 50 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：追加]
+ok 51 type iName \u3000\u3000  [→ 「　　」（2 字）]
+ok 52 type iNameFurigana \s\s  [→ 「  」（2 字）]
+ok 53 set iNyukaiDate 2026/04/01
+ok 54 vkey F11  [フォーカス: iNyukaiDate]
+ok 55 sleep 1500
+ok 56 show-top  [FormKaiin2_DlgEntry 会員データ：追加]
+ok 57 try close  [OK ]
+ok 58 try msgbox Yes  [OK メッセージ: [確認] 入力内容をキャンセルします。編集した内容は破棄されますがよろしいですか？]
+ok 59 wait FormKaiin2  [タイトル: 会員データ]
+ok 60 select-row grid 0
+ok 61 key F3
+ok 62 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 63 set iName 𠮷田　髙﨑
+ok 64 key F11
+ok 65 wait FormKaiin2  [タイトル: 会員データ]
+ok 66 key F12
+ok 67 wait FormMain2  [タイトル: 会員管理システム]
+ok 68 click navHikiotoshi
+ok 69 click btnRepHikiotoshiKakunin
+ok 70 wait FormOutHikiotoshiKakunin2  [タイトル: 引落金額確認表]
+ok 71 set iTaishoYM 2026/12/01
+ok 72 key F9
+ok 73 wait-long FormReportPreview2 900  [タイトル: 印刷プレビュー]
+ok 74 click btnSave
+ok 75 filedialog out\R-kisyu.pdf  [ダイアログ: 名前を付けて保存]
+ok 76 wait-long FormReportPreview2 1800  [タイトル: 印刷プレビュー]
+ok 77 close
+ok 78 wait FormOutHikiotoshiKakunin2  [タイトル: 引落金額確認表]
+ok 79 key F12
+ok 80 wait FormMain2  [タイトル: 会員管理システム]
+NG 0 (err.log) : 実行中に、エラー ログへの書き込みがありました。
+▼ [Error Log System] is starting... time = 2026/12/29 9:36:44
+▼---------- [2026/12/29 9:37:00][ : 0] UpdateRowValue
+■■■ Exception
+   Source     = System.Data
+   Type       = System.ArgumentException
+   Message    = 入力文字列の形式が正しくありません。列 CD_Kaihi に <77777> を格納できませんでした。 必要な型は Int32 です。
+   StackTrace = 
+   場所 System.Data.DataColumn.set_Item(Int32 record, Object value)
+   場所 System.Data.DataRow.set_Item(DataColumn column, Object value)
+   場所 System.Data.DataRow.set_Item(String columnName, Object value)
+   場所 ComponentSUI.SDataRow.set_Item(String field, Object value)
+   場所 ComponentSUI.SControlDBItem.UpdateRowValue(ISRow row, Int32 index, Object value)
+■■■ Exception
+
+
+FAILED 1

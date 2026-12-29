@@ -1,0 +1,65 @@
+ok 6 login 1 mihon
+ok 7 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 8 click navMaster
+ok 9 click btnMasterIkaiKaihi
+ok 10 wait FormMasterKaihi2  [タイトル: 医会会費マスタ]
+ok 11 type iCodeKaihi 40400  [→ 「40400」（5 字）]
+ok 12 press Tab
+ok 13 show-value dvKaihi.Count  [値: 1]
+ok 14 key F3
+ok 15 wait FormMasterKaihi2_DlgEntry  [タイトル: 医会会費マスタ：訂正]
+ok 16 show-text iCode  [「40400」（5 字）]
+ok 17 show-text iName  [「内科医会」（4 字）]
+ok 18 show-value oCostAll.Value  [値: 24000]
+ok 19 repeat 1 type iCost1 7777 | type iCost2 7777 | type iCost3 7777 | type iCost4 7777 | type iCost5 7777 | type iCost6 7777 | type iCost7 7777 | type iCost8 7777 | type iCost9 7777 | type iCost10 7777 | type iCost11 7777 | type iCost12 7777  [1 回 109ms]
+ok 20 press Tab
+ok 21 show-value oCostAll.Value  [値: 93324]
+ok 22 put result\lockon.png on
+ok 23 sleep 3000
+ok 24 key F11
+ok 25 wait-long FormMasterKaihi2 90  [タイトル: 医会会費マスタ]
+ok 26 show-top  [FormMasterKaihi2 医会会費マスタ]
+ok 27 capture after-f11
+ok 28 show-sql SELECT COUNT(*) FROM t_kaihi WHERE Kaihi_GetsugakuCost1 = 7777  [値: 0]
+ok 29 show-sql SELECT Kaihi_GetsugakuCost1 FROM t_kaihi WHERE CD_Kaihi = 40400  [値: 2000]
+ok 30 put result\lockoff.png off
+ok 31 sleep 3000
+ok 33 key F3
+ok 34 wait FormMasterKaihi2_DlgEntry  [タイトル: 医会会費マスタ：訂正]
+ok 35 show-text iCode  [「40400」（5 字）]
+ok 36 show-value oCostAll.Value  [値: 24000]
+ok 37 close
+ok 38 wait FormMasterKaihi2  [タイトル: 医会会費マスタ]
+ok 39 type iCodeKaihi 3  [→ 「3」（1 字）]
+ok 40 press Tab
+ok 41 select-row grid 0
+ok 42 key F3
+ok 43 wait FormMasterKaihi2_DlgEntry  [タイトル: 医会会費マスタ：訂正]
+ok 44 show-text iCode  [「3」（1 字）]
+ok 45 type iBiko X05別の訂正  [→ 「X05別の訂正」（7 字）]
+ok 46 key F11
+ok 47 wait-long FormMasterKaihi2 90  [タイトル: 医会会費マスタ]
+ok 48 show-top  [FormMasterKaihi2 医会会費マスタ]
+ok 49 show-sql SELECT Kaihi_GetsugakuCost1 FROM t_kaihi WHERE CD_Kaihi = 40400  [値: 2000]
+ok 50 show-sql SELECT COUNT(*) FROM t_kaihi WHERE Kaihi_Biko = 'X05別の訂正'  [値: 1]
+NG 0 (err.log) : 実行中に、エラー ログへの書き込みがありました。
+▼ [Error Log System] is starting... time = 2026/12/29 13:21:42
+▼---------- [2026/12/29 13:21:55][ : 0] Update
+の書き出しに失敗。
+
+▼---------- [2026/12/29 13:21:55][ : 0] Update
+■■■ Exception
+   Source     = Microsoft JET Database Engine
+   Type       = System.Data.OleDb.OleDbException
+   Message    = Could not update; currently locked.
+   StackTrace = 
+   場所 System.Data.Common.DbDataAdapter.UpdatedRowStatusErrors(RowUpdatedEventArgs rowUpdatedEvent, BatchCommandInfo[] batchCommands, Int32 commandCount)
+   場所 System.Data.Common.DbDataAdapter.UpdatedRowStatus(RowUpdatedEventArgs rowUpdatedEvent, BatchCommandInfo[] batchCommands, Int32 commandCount)
+   場所 System.Data.Common.DbDataAdapter.Update(DataRow[] dataRows, DataTableMapping tableMapping)
+   場所 System.Data.Common.DbDataAdapter.UpdateFromDataTable(DataTable dataTable, DataTableMapping tableMapping)
+   場所 System.Data.Common.DbDataAdapter.Update(DataTable dataTable)
+   場所 ComponentDB.DBAdapter.Update(DataTable dtbl)
+■■■ Exception
+
+
+FAILED 1

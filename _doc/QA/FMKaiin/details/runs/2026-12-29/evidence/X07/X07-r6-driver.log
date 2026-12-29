@@ -1,0 +1,15 @@
+ok 4 login 1 mihon
+ok 5 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 6 click navMaster
+ok 7 click btnMasterIryoKikan
+ok 8 wait FormMasterIryoKikan2  [タイトル: 医療機関マスタ]
+ok 9 key F2
+ok 10 wait FormMasterIryoKikan2_DlgEntry  [タイトル: 医療機関マスタ：追加]
+ok 11 show-value iHyoboKamoku.Visible  [値: true]
+ok 12 show-value grid_Sinryo.Visible  [値: true]
+ok 13 show-value dvIryokikanShinryo.Count  [値: 0]
+ok 14 key F11
+ok 15 sleep 1500
+ok 16 show-top  [FormMasterIryoKikan2_DlgEntry 医療機関マスタ：追加]
+ok 17 show-tooltip  [[入力必須項目] 空欄にする事はできません。]
+ALL PASSED

@@ -1,0 +1,45 @@
+# R034-demo 会員データの CSV は、一覧に出ている会員だけ。同じ条件で 2 回出すと同じ。0 件のときは何もしない（デモ用）
+# 足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait-long FormMain2 60
+click navKaiin
+click btnKaiin
+wait-long FormKaiin2 60
+type iSearch 見本
+expect-value dvKaiin.Count 2
+dump-table dvKaiin out\kaiin-list.tsv
+key F10
+filedialog out\kaiin.csv
+wait FormLogView2
+expect-table-contains dv 2件の会員データ
+click btnClose
+wait FormKaiin2
+key F10
+filedialog out\kaiin-again.csv
+wait FormLogView2
+click btnClose
+wait FormKaiin2
+# 退会者を含めた全員
+type iSearch
+set chkUnUsed checked:true
+expect-value dvKaiin.Count 19
+dump-table dvKaiin out\kaiin-all-list.tsv
+key F10
+filedialog out\kaiin-all.csv
+wait FormLogView2
+show-table dv
+click btnClose
+wait FormKaiin2
+# 保存の画面を取り消す
+key F10
+filedialog cancel
+wait FormKaiin2
+msgbox-none
+# 0 件
+type iSearch 該当なし
+expect-value dvKaiin.Count 0
+key F10
+sleep 1500
+msgbox-none

@@ -1,0 +1,199 @@
+--- D:/temp/cc/claude/f9695674968b5f73/82bab010-d321-4caa-aafe-a52c3bfbb51b/scratchpad/qa/src/Ishikai/FMKaiin/Test/UiDriver/QaUiDriver.cs	2026-12-29 09:14:24.624638700 +0900
++++ QaUiDriver.cs	2026-12-29 13:46:54.965657900 +0900
+@@ -622,6 +622,11 @@
+ 				// filedialog <保存先・開くファイルのパス | cancel>   （OS 標準の「名前を付けて保存」「開く」に答える）
+ 				return AnswerFileDialog(arg);
+ 
++			case "filedialog-over":
++				// X06 で足した（G2 の写しから）。filedialog-over <パス> <Yes|No>   上書きの確認が出るパスを入れて、確認に答える
++				Split(arg, out a, out b);
++				return AnswerFileDialogOver(a, b);
++
+ 			case "expect-value":
+ 				// expect-value <メンバーの道筋> <値>   （例: expect-value dvGrid.Count 7 / expect-value iTotalCost.Value 173550）
+ 				Split(arg, out a, out b);
+@@ -1491,7 +1496,7 @@
+ 		int seed = int.Parse(p[0]);
+ 		int steps = int.Parse(p[1]);
+ 		string mode = p[2];
+-		if (mode != "open" && mode != "fkey" && mode != "input" && mode != "burst")
++		if (mode != "open" && mode != "fkey" && mode != "input" && mode != "burst" && mode != "keys")
+ 		{
+ 			throw new ScenarioException("モードは open・fkey・input・burst のどれかです: " + mode);
+ 		}
+@@ -1510,6 +1515,8 @@
+ 			rlog.WriteLine("# 手\tUSER\tGDI\tハンドル\tPrivateBytes(KB)\tマネージド(KB、GC 後)");
+ 			WriteResource(rlog, 0);
+ 
++			string errPath0 = Path.Combine(Directory.GetCurrentDirectory(), "err.log");
++			long monkeyErrSize = File.Exists(errPath0) ? new FileInfo(errPath0).Length : 0;
+ 			for (int step = 1; step <= steps; step++)
+ 			{
+ 				string action;
+@@ -1530,6 +1537,15 @@
+ 				}
+ 
+ 				string line = step + "\t" + action;
++				//¶ X07 err.log が増えた手を、その場で記録する（どの手で書かれたかを、後から探せるように）
++				string errPath = Path.Combine(Directory.GetCurrentDirectory(), "err.log");
++				long errNow = File.Exists(errPath) ? new FileInfo(errPath).Length : 0;
++				if (errNow > monkeyErrSize)
++				{
++					line += "\t[err.log が " + (errNow - monkeyErrSize) + " バイト増えた。画面: " + (Top() != null ? Top().GetType().Name : "なし") + "]";
++					Write("  monkey " + step + " 手目で err.log が増えた: " + action);
++					monkeyErrSize = errNow;
++				}
+ 				mlog.WriteLine(line);
+ 				recent.Enqueue(line);
+ 				if (recent.Count > 20)
+@@ -1634,6 +1650,31 @@
+ 				}
+ 				return MonkeyClose(top);
+ 
++			case "keys":
++				//¶ X07 実際のキーの道で打つ（数字・英字・記号・Ctrl の組み合わせ・F キー・Esc・Tab）。ときどき文字列・選択・F キー・閉じる
++				if (dice < 60)
++				{
++					return MonkeyVKey(rnd, top);
++				}
++				if (dice < 72)
++				{
++					return MonkeyType(rnd, top) ?? MonkeyVKey(rnd, top);
++				}
++				if (dice < 80)
++				{
++					return MonkeyChoose(rnd, top) ?? MonkeyVKey(rnd, top);
++				}
++				if (dice < 88)
++				{
++					return MonkeyRandomKey(rnd, top, keys);
++				}
++				if (dice < 94)
++				{
++					try { QaKeys("Escape", 1, 200); } catch (ScenarioException ex) { return "キー入力: Escape(送れない: " + ex.Message + ")（" + type + "）"; }
++					return "キー入力: Escape（" + type + "）";
++				}
++				return MonkeyClose(top);
++
+ 			default: // burst
+ 				if (dice < 70 && keys.Count > 0)
+ 				{
+@@ -2012,6 +2053,118 @@
+ 		return "入力: " + PathOf(ctl) + " ← " + Escape(text) + " → " + Escape(result ?? "（入れられなかった）");
+ 	}
+ 
++	// ---- X06・X07 で足した ----
++
++	private static string AnswerFileDialogOver(string arg, string answer)
++	{
++		IntPtr first = IntPtr.Zero;
++		for (int i = 0; i < 150 && first == IntPtr.Zero; i++) { ThrowAsyncError(); first = FindDialog(); Thread.Sleep(100); }
++		if (first == IntPtr.Zero) { throw new ScenarioException("ダイアログが出ませんでした。"); }
++		Thread.Sleep(500);
++		IntPtr edit = FileNameEdit(first);
++		if (edit == IntPtr.Zero) { throw new ScenarioException("ファイル名の入力欄が見つかりません。"); }
++		SendMessage(edit, 0x000C, IntPtr.Zero, Path.GetFullPath(arg));
++		Thread.Sleep(300);
++		PostMessage(first, 0x0111, (IntPtr)1, IntPtr.Zero);
++		IntPtr conf = IntPtr.Zero;
++		uint me = (uint)System.Diagnostics.Process.GetCurrentProcess().Id;
++		for (int i = 0; i < 80 && conf == IntPtr.Zero; i++)
++		{
++			Thread.Sleep(100);
++			EnumWindows(delegate (IntPtr h, IntPtr l)
++			{
++				uint pid; GetWindowThreadProcessId(h, out pid);
++				if (pid == me && h != first && IsWindowVisible(h) == true && ClassOf(h) == "#32770") { conf = h; return false; }
++				return true;
++			}, IntPtr.Zero);
++			if (conf == IntPtr.Zero && IsWindowVisible(first) == false) { throw new ScenarioException("確認が出ずに閉じました。"); }
++		}
++		if (conf == IntPtr.Zero) { throw new ScenarioException("確認が出ませんでした。"); }
++		Thread.Sleep(400);
++		IntPtr btn = IntPtr.Zero;
++		EnumChildWindows(conf, delegate (IntPtr h, IntPtr l)
++		{
++			string s = CaptionOf(h);
++			if (ClassOf(h) == "Button" && (s.Contains(answer == "Yes" ? "はい" : "いいえ") || s.Contains(answer))) { btn = h; }
++			return true;
++		}, IntPtr.Zero);
++		if (btn != IntPtr.Zero) { PostMessage(btn, 0x00F5, IntPtr.Zero, IntPtr.Zero); }
++		else { PostMessage(conf, 0x0111, (IntPtr)(answer == "Yes" ? 6 : 7), IntPtr.Zero); }
++		Thread.Sleep(800);
++		if (answer != "Yes" && IsWindow(first) == true && IsWindowVisible(first) == true) { PostMessage(first, 0x0111, (IntPtr)2, IntPtr.Zero); }
++		for (int i = 0; i < 100 && IsWindow(first) == true && IsWindowVisible(first) == true; i++) { Thread.Sleep(100); }
++		if (IsWindow(first) == true && IsWindowVisible(first) == true) { throw new ScenarioException("保存の画面が閉じませんでした。"); }
++		Thread.Sleep(300);
++		return "上書きの確認: " + answer;
++	}
++
++	//¶ X07 実際のキーの道（vkey と同じ）で送るキー。Alt・Shift+F10・アプリケーション キーは使わない（メニューの「貼り付け」や、
++	// 押してはいけないボタンの選択につながるため）。クリップボードに触る組み合わせは QaKeys が断るので入れない
++	private static readonly string[] MonkeyVKeys =
++	{
++		"D0", "D1", "D2", "D3", "D4", "D5", "D6", "D7", "D8", "D9", "NumPad0", "NumPad5", "NumPad9", "Decimal", "Subtract", "Add", "Multiply", "Divide",
++		"A", "B", "E", "K", "M", "Q", "S", "Z", "Shift+A", "Shift+Z",
++		"OemMinus", "Oemplus", "Oemcomma", "OemPeriod", "Oem1", "Oem2", "Oem3", "Oem4", "Oem5", "Oem6", "Oem7", "Oem102",
++		"Shift+D1", "Shift+D2", "Shift+D3", "Shift+D5", "Shift+D7", "Shift+OemMinus", "Shift+Oem2", "Shift+Oem102",
++		"Space", "Back", "Delete", "Home", "End", "Left", "Right", "Up", "Down", "PageUp", "PageDown",
++		"Tab", "Tab", "Shift+Tab", "Enter", "Enter", "Escape",
++		"F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "F9", "F10", "F11", "F12",
++		"Ctrl+A", "Ctrl+Z", "Ctrl+Y", "Ctrl+Home", "Ctrl+End", "Ctrl+Left", "Ctrl+Back", "Ctrl+Delete", "Ctrl+Tab", "Ctrl+Enter",
++		"Ctrl+Shift+D6", "Ctrl+Shift+D2", "Ctrl+Shift+OemMinus", "Ctrl+D", "Ctrl+F", "Ctrl+S", "Ctrl+P", "Ctrl+F4",
++	};
++
++	/// <summary>手前の画面で、フォーカスのあるいちばん奥のコントロール。</summary>
++	private static Control MonkeyFocused(Form form)
++	{
++		Control c = null;
++		Ui(form, delegate ()
++		{
++			c = form.ActiveControl;
++			while (c is ContainerControl && ((ContainerControl)c).ActiveControl != null && ((ContainerControl)c).ActiveControl != c)
++			{
++				c = ((ContainerControl)c).ActiveControl;
++			}
++		});
++		return c;
++	}
++
++	/// <summary>X07: 実際のキーの道で、でたらめなキーを 1～4 個送る。印刷のボタンや印刷プレビューの上では、Enter・Space を送らない。</summary>
++	private static string MonkeyVKey(Random rnd, Form form)
++	{
++		int n = 1 + rnd.Next(4);
++		StringBuilder sb = new StringBuilder();
++		for (int i = 0; i < n; i++)
++		{
++			string k = MonkeyVKeys[rnd.Next(MonkeyVKeys.Length)];
++			Form top = Top();
++			if (top == null || top.GetType().Name == "SMsgBox" || top.GetType().Name == "FormMain2" || FindDialog() != IntPtr.Zero)
++			{
++				break;
++			}
++			if (k == "Enter" || k == "Space" || k == "Ctrl+Enter")
++			{
++				Control f = MonkeyFocused(top);
++				string fname = f != null ? f.Name : "";
++				if (top.GetType().Name == "FormReportPreview2" || fname.IndexOf("Print", StringComparison.OrdinalIgnoreCase) >= 0)
++				{
++					sb.Append(k).Append("(送らない) ");
++					continue;
++				}
++			}
++			try
++			{
++				QaKeys(k, 1, 120);
++				sb.Append(k).Append(' ');
++			}
++			catch (ScenarioException ex)
++			{
++				sb.Append(k).Append("(送れない: ").Append(ex.Message).Append(") ");
++				break;
++			}
++		}
++		return "キー入力: " + sb.ToString().Trim() + "（" + form.GetType().Name + "）";
++	}
++
+ 	/// <summary>コンボ・チェック・ラジオを 1 つ選んで、でたらめに変える。無ければ null。</summary>
+ 	private static string MonkeyChoose(Random rnd, Form form)
+ 	{

@@ -1,0 +1,47 @@
+ok 5 login 1 mihon
+ok 6 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 7 click navKaiin
+ok 8 click btnMamisImport
+ok 9 wait FormMamisImport2  [タイトル: MAMISデータ取込]
+ok 10 set iFile D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-overflow.csv
+ok 11 key F11
+ok 12 wait-long FormMamisImport2_DlgConfirm 60  [タイトル: MAMISデータ取込：取込確認]
+ok 13 show-text lblSummary  [「CSVの会員数：2名　／　取込できる：2名　／　変更なし：0名　／　取込できない：0名」（43 字）]
+    F_No	F_Status	F_StatusType	F_Code	F_Name	F_Iseki	F_Shinsei	F_UpdateDate	F_Count	F_Content
+    1	取込可	1	010006	片瀬　陽子	300006	異動	2026/12/01 09:00	2	メールアドレス、申請年月日
+    2	取込可	1	010005	江島　健	300005	異動	2026/12/01 09:00	2	住所、申請年月日
+    （2 行）
+ok 14 show-table dvHead
+ok 15 select-row gridHead 1
+    F_No	F_Item	F_Type	F_Before	F_After
+    1	住所	置換	藤沢市見本町5-5-5	藤沢市いいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいい
+    2	申請年月日	追加		2026/11/20
+    （2 行）
+ok 16 show-table dvDetail
+ok 17 key F11
+ok 18 msgbox Yes  [メッセージ: [確認] 2名の会員情報をMAMISのデータで更新します。よろしいですか？]
+ok 19 wait-long FormMamisImport2_DlgLog 120  [タイトル: MAMISデータ取込：取込結果]
+    F_No	F_Code	F_Name	F_Item	F_Type	F_Before	F_After
+    1	010006	片瀬　陽子	メールアドレス	置換	member06@example.jp	g12.ov6@example.jp
+    2	010006	片瀬　陽子	申請年月日	追加		2026/11/20
+    3	010005	江島　健	住所	置換	藤沢市見本町5-5-5	藤沢市いいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいい
+    4	010005	江島　健	申請年月日	追加		2026/11/20
+    （4 行）
+ok 20 show-table dvDetail
+ok 21 capture overflow-log
+ok 22 key F12
+ok 23 wait FormMamisImport2  [タイトル: MAMISデータ取込]
+ok 24 show-sql SELECT LEN(Kaiin_Addr1) FROM t_kaiin WHERE ID_Kaiin = 5  [値: 255]
+ok 25 show-sql SELECT LEN(MLD_After) FROM t_mamis_log_detail WHERE ID_Kaiin = 5 AND MLD_ItemName = '住所'  [値: 300]
+ok 26 show-sql SELECT Kaiin_Mail1 FROM t_kaiin WHERE ID_Kaiin = 6  [値: g12.ov6@example.jp]
+ok 28 key F11
+ok 29 wait-long FormMamisImport2_DlgConfirm 60  [タイトル: MAMISデータ取込：取込確認]
+ok 30 show-text lblSummary  [「CSVの会員数：2名　／　取込できる：0名　／　変更なし：2名　／　取込できない：0名」（43 字）]
+ok 31 select-row gridHead 1
+    F_No	F_Item	F_Type	F_Before	F_After
+    （0 行）
+ok 32 show-table dvDetail
+ok 33 key F12
+ok 34 wait FormMamisImport2  [タイトル: MAMISデータ取込]
+NG 35 expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 5 AND LEN(Kaiin_Addr1) = 255 : ScenarioException: 期待: 0 / 実際: 1
+FAILED 1

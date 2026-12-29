@@ -1,0 +1,24 @@
+# F038-login 担当者のパスワードを変えた後（ここでは sql で変える。画面での変え方は F038-tanto）、古いパスワード・大文字小文字の違い・消した担当者では入れず、新しいパスワードで入れる。一般には、マスター設定とデータ復旧が出ない
+#db qa-demo
+#timeout 900
+sql UPDATE t_tantosha SET TNT_Password = 'Kensa22' WHERE CD_Tanto = 2
+sql DELETE FROM t_tantosha WHERE CD_Tanto = 99
+wait FormLogin2
+set iCode 2
+set iPwd mihon2
+click btnLogin
+expect-tooltip パスワードが異なります。
+wait FormLogin2
+set iPwd kensa22
+click btnLogin
+expect-tooltip パスワードが異なります。
+wait FormLogin2
+set iCode 99
+set iPwd Kensa22
+click btnLogin
+expect-tooltip 該当する担当者が見つかりません。
+wait FormLogin2
+login 2 Kensa22
+wait FormMain2
+expect-visible navMaster false
+expect-visible btnDataRestore false

@@ -1,0 +1,16 @@
+ok 5 login 1 mihon
+ok 6 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 7 check-db data\monkey\db-check.sql  [検査 29 件、問題なし（「増えない」の検査で、最初からある行: 443）]
+ok 8 check-db D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\X06\X07-inv.sql  [検査 19 件、問題なし]
+ok 9 show-sql SELECT COUNT(*) FROM t_kaiin  [値: 19]
+ok 10 show-sql SELECT COUNT(*) FROM t_hikiotoshi  [値: 1756]
+ok 11 show-sql SELECT SUM(Hiki_Cost) FROM t_hikiotoshi  [値: 6222407]
+ok 12 res  [USER 114, GDI 97, ハンドル 694, Private 91012 KB, 最大 Working 124880 KB, 管理 18058 KB]
+ok 13 monkey 103 500 keys  [種 103、500 手（メニュー 42、キー入力 295、選択 28、× 25、OS ダイアログ 7、キー 36、入力 58、メッセージ 8、待つ 1）。記録: monkey-keys-103.log]
+ok 14 res  [USER 177, GDI 217, ハンドル 1359, Private 149000 KB, 最大 Working 249936 KB, 管理 20177 KB]
+ok 15 show-sql SELECT COUNT(*) FROM t_kaiin  [値: 19]
+ok 16 show-sql SELECT COUNT(*) FROM t_hikiotoshi  [値: 1756]
+ok 17 show-sql SELECT SUM(Hiki_Cost) FROM t_hikiotoshi  [値: 6222407]
+ok 18 check-db data\monkey\db-check.sql  [検査 29 件、問題なし（「増えない」の検査で、最初からある行: 443）]
+ok 19 check-db D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\X06\X07-inv.sql  [検査 19 件、問題なし]
+ALL PASSED

@@ -1,0 +1,47 @@
+ok 4 login 1 mihon
+ok 5 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 6 click navKaiin
+ok 7 click btnKaiin
+ok 8 wait-long FormKaiin2 60  [タイトル: 会員データ]
+ok 9 select-row grid 2
+ok 10 key F9
+ok 11 wait FormKaiin2_DlgChosei  [タイトル: 会員情報：会費予定額調整]
+ok 12 expect-text iKaiin 10003*
+ok 13 show-value dvGrid.Count  [値: 0]
+ok 15 key F4
+ok 16 msgbox-none
+ok 18 key F2
+ok 19 show-focus  [フォーカス: iDateYM]
+ok 20 vkey Escape  [フォーカス: grid]
+ok 21 show-focus  [フォーカス: grid]
+ok 22 vkey Enter  [フォーカス: iDateYM]
+ok 23 show-focus  [フォーカス: iDateYM]
+ok 24 type iDateYM 2027/05  [→ 「2027/05」（7 字）]
+ok 25 vkey Enter  [フォーカス: iKaihi]
+ok 26 show-focus  [フォーカス: iKaihi]
+ok 27 type iKaihi 12000  [→ 「12000」（5 字）]
+ok 28 vkey Enter  [フォーカス: iKaihi]
+ok 29 type iCost 3333  [→ 「3333」（4 字）]
+ok 30 vkey Enter  [フォーカス: iShiharai]
+ok 31 vkey Enter  [フォーカス: iMemo]
+ok 32 vkey Enter  [フォーカス: grid]
+ok 33 show-focus  [フォーカス: grid]
+ok 35 focus grid  [フォーカス: grid]
+ok 36 vkey F11 3 50  [フォーカス: grid]
+ok 37 sleep 1500
+ok 38 show-top  [FormKaiin2 会員データ]
+ok 39 wait FormKaiin2  [タイトル: 会員データ]
+ok 40 expect-sql 1 SELECT COUNT(*) FROM t_kaiin_chosei WHERE ID_Kaiin = 3 AND KCS_Cost = 3333
+ok 42 key F9
+ok 43 wait FormKaiin2_DlgChosei  [タイトル: 会員情報：会費予定額調整]
+ok 44 focus grid  [フォーカス: grid]
+ok 45 vkey F2 6 50  [フォーカス: iDateYM]
+ok 46 show-value dvGrid.Count  [値: 7]
+ok 47 key F12
+ok 48 msgbox Yes  [メッセージ: [確認] 入力内容をキャンセルします。編集した内容は破棄されますがよろしいですか？]
+ok 49 wait FormKaiin2  [タイトル: 会員データ]
+ok 50 expect-sql 1 SELECT COUNT(*) FROM t_kaiin_chosei WHERE ID_Kaiin = 3
+ok 52 res  [USER 151, GDI 120, ハンドル 712, Private 101412 KB, 最大 Working 140548 KB, 管理 18754 KB]
+ok 53 repeat 30 key F9 | wait FormKaiin2_DlgChosei | key F12 | wait FormKaiin2  [30 回 63663ms]
+ok 54 res  [USER 149, GDI 120, ハンドル 685, Private 100252 KB, 最大 Working 142008 KB, 管理 18753 KB]
+ALL PASSED

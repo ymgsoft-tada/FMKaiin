@@ -1,0 +1,2 @@
+t_kaiin 変更 1429 Kaiin_Post: 251-0000 -> 251-0099 | Kaiin_DateShinsei: NULL -> 2026/11/20 00:00:00 | LastUpdateUser: 1 -> 2 | LastUpdate: 2026/12/01 10:00:00 -> 2026/12/29 11:31:13
+-- t_kaiin 1 行が違う

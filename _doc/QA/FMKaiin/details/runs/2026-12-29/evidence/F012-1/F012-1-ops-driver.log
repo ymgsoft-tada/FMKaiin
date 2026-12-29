@@ -1,0 +1,116 @@
+ok 4 login 1 mihon
+ok 5 wait FormMain2  [タイトル: 会員管理システム]
+ok 6 click navKaiin
+ok 7 res  [USER 116, GDI 97, ハンドル 693, Private 91924 KB, 最大 Working 125220 KB, 管理 18107 KB]
+ok 8 open-time click:btnRepIryoKikanJoho FormOutIryoKikan2  [421ms]
+ok 9 expect-title 医療機関情報
+ok 10 show-value lblHeading.Text  [値: 医療機関情報]
+ok 11 show-focus  [フォーカス: iIryo]
+ok 12 show-text iIryo  [「」（0 字）]
+ok 13 show-value opSign.Kind  [値: None]
+ok 14 tab-order Tab 6  [iIryo → rdoOpSignNone → iIryo → rdoOpSignNone → iIryo → rdoOpSignNone → iIryo]
+ok 15 tab-order Shift+Tab 6  [iIryo → rdoOpSignNone → iIryo → rdoOpSignNone → iIryo → rdoOpSignNone → iIryo]
+ok 16 capture fi-f0121-open
+ok 17 key F9
+ok 18 show-tooltip  [[入力必須項目] 空欄にする事はできません。]
+ok 19 show-focus  [フォーカス: iIryo]
+ok 20 type iIryo 20003  [→ 「20003」（5 字）]
+ok 21 vkey Tab  [フォーカス: rdoOpSignNone]
+ok 22 show-value iIryo.SelectedValue  [値: 3]
+ok 23 show-text iIryo  [「20003」（5 字）]
+ok 24 type iIryo 99999  [→ 「99999」（5 字）]
+ok 25 vkey Tab  [フォーカス: rdoOpSignNone]
+ok 26 show-value iIryo.SelectedValue  [値: ]
+ok 27 show-text iIryo  [「」（0 字）]
+ok 28 type iIryo みほん  [→ 「みほん」（3 字）]
+ok 29 vkey Tab  [フォーカス: rdoOpSignNone]
+ok 30 show-value iIryo.SelectedValue  [値: 1]
+ok 31 show-text iIryo  [「20001」（5 字）]
+ok 32 type iIryo 20003  [→ 「20003」（5 字）]
+ok 33 vkey Ctrl+Shift+D6  [フォーカス: iIryo]
+ok 34 vkey Tab  [フォーカス: rdoOpSignNone]
+ok 35 show-value iIryo.SelectedValue  [値: ]
+ok 36 show-text iIryo  [「」（0 字）]
+ok 37 paste iIryo \s20003\s  [→ 「 20003 」（7 字）]
+ok 38 vkey Tab  [フォーカス: rdoOpSignNone]
+ok 39 show-value iIryo.SelectedValue  [値: ]
+ok 40 type iIryo 20003  [→ 「20003」（5 字）]
+ok 41 vkey Tab  [フォーカス: rdoOpSignNone]
+ok 42 type iIryo 99999  [→ 「99999」（5 字）]
+ok 43 vkey F9  [フォーカス: iIryo]
+ok 44 show-top  [FormOutIryoKikan2 医療機関情報]
+ok 45 sleep 1000
+ok 46 show-tooltip  [[入力必須項目] 空欄にする事はできません。]
+ok 47 show-top  [FormOutIryoKikan2 医療機関情報]
+ok 48 wait FormOutIryoKikan2  [タイトル: 医療機関情報]
+ok 49 set iIryo index:1
+ok 50 vkey F9 2 50  [フォーカス: ppc]
+ok 51 show-top  [FormReportPreview2 印刷プレビュー]
+ok 52 wait-long FormReportPreview2 120  [タイトル: 印刷プレビュー]
+ok 53 close
+ok 54 sleep 1500
+ok 55 show-top  [FormOutIryoKikan2 医療機関情報]
+ok 56 wait FormOutIryoKikan2  [タイトル: 医療機関情報]
+ok 57 msgbox-none
+ok 58 key F12
+ok 59 wait FormMain2  [タイトル: 会員管理システム]
+ok 60 res  [USER 115, GDI 101, ハンドル 712, Private 98344 KB, 最大 Working 161952 KB, 管理 18408 KB]
+ok 61 repeat 20 click btnRepIryoKikanJoho | wait FormOutIryoKikan2 | key F12 | wait FormMain2  [20 回 42416ms]
+ok 62 res  [USER 113, GDI 103, ハンドル 687, Private 97672 KB, 最大 Working 161952 KB, 管理 18406 KB]
+ok 63 repeat 20 click btnRepIryoKikanJoho | wait FormOutIryoKikan2 | key F12 | wait FormMain2  [20 回 42329ms]
+ok 64 res  [USER 113, GDI 103, ハンドル 688, Private 98108 KB, 最大 Working 161952 KB, 管理 18407 KB]
+ok 65 open-time click:btnRepIryoKikanList FormOutIryoKikan2  [358ms]
+ok 66 expect-title 医療機関一覧表
+ok 67 show-focus  [フォーカス: iIryoFrom]
+ok 68 show-value chkTaikaiNozoku.Checked  [値: true]
+ok 69 show-value opSign  [値: ]
+ok 70 tab-order Tab 8  [iIryoFrom → iIryoTo → iKumiCode → chkTaikaiNozoku → iIryoFrom → iIryoTo → iKumiCode → chkTaikaiNozoku → iIryoFrom]
+ok 71 tab-order Shift+Tab 8  [iIryoFrom → chkTaikaiNozoku → iKumiCode → iIryoTo → iIryoFrom → chkTaikaiNozoku → iKumiCode → iIryoTo → iIryoFrom]
+ok 72 capture fi-f0122-open
+ok 73 type iIryoFrom 20002  [→ 「20002」（5 字）]
+ok 74 vkey Tab  [フォーカス: iIryoTo]
+ok 75 show-value iIryoFrom.SelectedValue  [値: 2]
+ok 76 type iIryoTo 99999  [→ 「99999」（5 字）]
+ok 77 vkey F9  [フォーカス: ppc]
+ok 78 show-top  [FormReportPreview2 印刷プレビュー]
+ok 79 wait-long FormReportPreview2 120  [タイトル: 印刷プレビュー]
+ok 80 show-value repInfo.MaxPage  [値: 1]
+ok 81 dump-table repInfo.View out\fi-to99999.tsv  [行数: 15]
+ok 82 close
+ok 83 wait FormOutIryoKikan2  [タイトル: 医療機関一覧表]
+ok 84 set iIryoFrom index:-1
+ok 85 set iIryoTo index:-1
+ok 86 type iKumiCode 11  [→ 「11」（2 字）]
+ok 87 vkey Tab  [フォーカス: chkTaikaiNozoku]
+ok 88 show-value iKumiCode.SelectedValue  [値: 11]
+ok 89 show-text iKumiCode  [「市民病院」（4 字）]
+ok 90 type iKumiCode 市民病院  [→ 「市民病院」（4 字）]
+ok 91 vkey Tab  [フォーカス: chkTaikaiNozoku]
+ok 92 show-value iKumiCode.SelectedValue  [値: 11]
+ok 93 show-text iKumiCode  [「市民病院」（4 字）]
+ok 94 type iKumiCode 99  [→ 「99」（2 字）]
+ok 95 vkey F9  [フォーカス: ppc]
+ok 96 show-top  [FormReportPreview2 印刷プレビュー]
+ok 97 wait-long FormReportPreview2 120  [タイトル: 印刷プレビュー]
+ok 98 show-value repInfo.MaxPage  [値: 1]
+ok 99 close
+ok 100 wait FormOutIryoKikan2  [タイトル: 医療機関一覧表]
+ok 101 set iKumiCode index:-1
+ok 102 type iIryoFrom 20005  [→ 「20005」（5 字）]
+ok 103 vkey Tab  [フォーカス: iIryoTo]
+ok 104 type iIryoTo 20005  [→ 「20005」（5 字）]
+ok 105 vkey Tab  [フォーカス: iKumiCode]
+ok 106 set chkTaikaiNozoku checked:true
+ok 107 key F9
+ok 108 show-top  [SMsgBox [] 条件に合う医療機関がありません。]
+ok 109 msgbox OK  [メッセージ: [] 条件に合う医療機関がありません。]
+ok 110 wait FormOutIryoKikan2  [タイトル: 医療機関一覧表]
+ok 111 show-focus  [フォーカス: chkTaikaiNozoku]
+ok 112 key F12
+ok 113 wait FormMain2  [タイトル: 会員管理システム]
+ok 114 res  [USER 113, GDI 101, ハンドル 686, Private 101620 KB, 最大 Working 182616 KB, 管理 18424 KB]
+ok 115 repeat 20 click btnRepIryoKikanList | wait FormOutIryoKikan2 | key F12 | wait FormMain2  [20 回 42507ms]
+ok 116 res  [USER 109, GDI 103, ハンドル 676, Private 101384 KB, 最大 Working 182616 KB, 管理 18424 KB]
+ok 117 repeat 20 click btnRepIryoKikanList | wait FormOutIryoKikan2 | key F12 | wait FormMain2  [20 回 42529ms]
+ok 118 res  [USER 108, GDI 103, ハンドル 674, Private 101304 KB, 最大 Working 182616 KB, 管理 18424 KB]
+ALL PASSED

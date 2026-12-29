@@ -1,0 +1,252 @@
+# F021: 金額・備考・参加医会・支払方法の入力の制限を記録する（show が多いので、driver.log を読む）
+#db qa-demo
+#timeout 400
+login 1 mihon
+wait-long FormMain2 120
+click navHikiotoshi
+click btnHikiotoshi
+wait-long FormHikiotoshi2 60
+show-focus
+tab-order Tab 6
+tab-order Shift+Tab 6
+set iDateYM 2026/12/01
+wait FormHikiotoshi2
+show-table dvGrid
+capture F020-list
+window-state Maximized
+capture F020-max
+window-state Normal
+select-row grid 0
+key F8
+wait FormHikiotoshi2_DlgEntry
+show-focus
+show-table dvHiki
+capture F021-open
+tab-order Tab 6
+key F12
+wait FormHikiotoshi2
+select-row grid 0
+key F8
+wait FormHikiotoshi2_DlgEntry
+select-row grid 0
+call sgrid.SelectInput
+show-focus
+tab-order Enter 9
+tab-order Tab 9
+select-row grid 0
+call sgrid.SelectInput
+type iCost 1234567
+show-text iCost
+press Tab
+show-value iCost.Value
+show-value iTotalCost.Value
+type iCost 12345678
+show-text iCost
+press Tab
+show-value iCost.Value
+show-value iTotalCost.Value
+type iCost -1234567
+show-text iCost
+press Tab
+show-value iCost.Value
+show-value iTotalCost.Value
+type iCost -12345678
+show-text iCost
+press Tab
+show-value iCost.Value
+show-value iTotalCost.Value
+type iCost ０１２３
+show-text iCost
+press Tab
+show-value iCost.Value
+show-value iTotalCost.Value
+type iCost abc
+show-text iCost
+press Tab
+show-value iCost.Value
+show-value iTotalCost.Value
+type iCost 1.5
+show-text iCost
+press Tab
+show-value iCost.Value
+show-value iTotalCost.Value
+type iCost 1\s2
+show-text iCost
+press Tab
+show-value iCost.Value
+show-value iTotalCost.Value
+type iCost -
+show-text iCost
+press Tab
+show-value iCost.Value
+show-value iTotalCost.Value
+type iCost 
+show-text iCost
+press Tab
+show-value iCost.Value
+show-value iTotalCost.Value
+type iCost 0
+show-text iCost
+press Tab
+show-value iCost.Value
+show-value iTotalCost.Value
+type iCost -0
+show-text iCost
+press Tab
+show-value iCost.Value
+show-value iTotalCost.Value
+type iCost 1,234
+show-text iCost
+press Tab
+show-value iCost.Value
+show-value iTotalCost.Value
+type iCost +5
+show-text iCost
+press Tab
+show-value iCost.Value
+show-value iTotalCost.Value
+paste iCost ¥1,234
+show-text iCost
+press Tab
+show-value iCost.Value
+paste iCost 123456789
+show-text iCost
+press Tab
+show-value iCost.Value
+paste iCost abc
+show-text iCost
+press Tab
+show-value iCost.Value
+paste iCost -500
+show-text iCost
+press Tab
+show-value iCost.Value
+paste iCost １２３４
+show-text iCost
+press Tab
+show-value iCost.Value
+paste iCost 1\n2
+show-text iCost
+press Tab
+show-value iCost.Value
+paste iCost 1e3
+show-text iCost
+press Tab
+show-value iCost.Value
+paste iCost (500)
+show-text iCost
+press Tab
+show-value iCost.Value
+paste iCost \s77\s
+show-text iCost
+press Tab
+show-value iCost.Value
+set iCost 10500
+type iMemo {あ*20}
+show-text iMemo
+press Tab
+type iMemo {あ*21}
+show-text iMemo
+press Tab
+type iMemo {a*21}
+show-text iMemo
+press Tab
+type iMemo a\tb
+show-text iMemo
+press Tab
+type iMemo a\r\nb
+show-text iMemo
+press Tab
+type iMemo \s\s
+show-text iMemo
+press Tab
+type iMemo O'B"r,;%
+show-text iMemo
+press Tab
+type iMemo 😀{あ*19}
+show-text iMemo
+press Tab
+type iMemo 𠮷髙㈱①
+show-text iMemo
+press Tab
+paste iMemo {あ*20}
+show-text iMemo
+press Tab
+paste iMemo {あ*21}
+show-text iMemo
+press Tab
+paste iMemo {a*21}
+show-text iMemo
+press Tab
+paste iMemo a\tb
+show-text iMemo
+press Tab
+paste iMemo a\r\nb
+show-text iMemo
+press Tab
+paste iMemo \s\s
+show-text iMemo
+press Tab
+paste iMemo O'B"r,;%
+show-text iMemo
+press Tab
+paste iMemo 😀{あ*19}
+show-text iMemo
+press Tab
+paste iMemo 𠮷髙㈱①
+show-text iMemo
+press Tab
+type iKaihi 99999999
+show-text iKaihi
+press Tab
+show-text iKaihi
+show-value iKaihi.SelectedValue
+show-value iShiharai.Text
+type iKaihi 12000
+show-text iKaihi
+press Tab
+show-text iKaihi
+show-value iKaihi.SelectedValue
+show-value iShiharai.Text
+type iKaihi 日医A①
+show-text iKaihi
+press Tab
+show-text iKaihi
+show-value iKaihi.SelectedValue
+show-value iShiharai.Text
+type iKaihi 日
+show-text iKaihi
+press Tab
+show-text iKaihi
+show-value iKaihi.SelectedValue
+show-value iShiharai.Text
+type iKaihi 
+show-text iKaihi
+press Tab
+show-text iKaihi
+show-value iKaihi.SelectedValue
+show-value iShiharai.Text
+type iKaihi あああ
+show-text iKaihi
+press Tab
+show-text iKaihi
+show-value iKaihi.SelectedValue
+show-value iShiharai.Text
+type iShiharai 9
+press Tab
+show-value iShiharai.Text
+type iShiharai 現金
+press Tab
+show-value iShiharai.Text
+type iShiharai 5
+press Tab
+show-value iShiharai.Text
+type iShiharai 
+press Tab
+show-value iShiharai.Text
+show-table dvHiki
+show-combo iShiharai
+capture F021-typed
+key F12
+msgbox Yes 破棄
+wait FormHikiotoshi2

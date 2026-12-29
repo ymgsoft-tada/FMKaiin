@@ -1,0 +1,18 @@
+# 通らない: 2026-12-29 には、進行状況の画面が wait より先に閉じて捕まらなかった（いちばん手前は実行結果）。進行状況の画面を待つ命令か、出ている時間の長いデータが要る
+# RB-prog 倍率の確かめ（C2）: 進行状況 F057。負荷用の DB で FB データを作り、出ている間に配置を書き出す（出ている時間が短いと捕まらない）
+#db qa-load
+#timeout 900
+login 1 mihon
+wait-long FormMain2 120
+click navHikiotoshi
+click btnCreateBankFile
+wait FormCreateBankFile2
+type iDateYM 2026/11
+press Tab
+type iDate 2026/11/25
+press Tab
+key F11
+filedialog out\load.TXT
+wait-long FormBg_Progress 30
+layout-check F057
+capture F057

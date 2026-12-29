@@ -1,0 +1,29 @@
+ok 3 sql UPDATE t_mamis_log SET ID_Tanto = 1  [行数: 2]
+ok 4 login 1 mihon
+ok 5 wait FormMain2  [タイトル: 会員管理システム]
+ok 6 show-value lblLoginUser.Text  [値: ログイン：見本　花子]
+ok 7 click navMaster
+ok 8 click btnMasterTantosha
+ok 9 wait FormMasterTantosha2  [タイトル: 担当者マスタ]
+ok 10 select-row grid 0
+ok 11 key F4
+ok 12 msgbox OK  [メッセージ: [警告] 1 : 見本　花子は現在ログイン中のため、削除することができません。]
+ok 13 wait FormMasterTantosha2  [タイトル: 担当者マスタ]
+ok 14 expect-sql 1 SELECT COUNT(*) FROM t_tantosha WHERE CD_Tanto = 1
+ok 15 key F3
+ok 16 wait FormMasterTantosha2_DlgEntry  [タイトル: 担当者マスタ：訂正]
+ok 17 type iCode 11  [→ 「11」（2 字）]
+ok 18 vkey Tab  [フォーカス: iName]
+ok 19 type iName 改名　花子  [→ 「改名　花子」（5 字）]
+ok 20 vkey Tab  [フォーカス: iAuth]
+ok 21 key F11
+ok 22 wait FormMasterTantosha2  [タイトル: 担当者マスタ]
+ok 23 expect-sql 1 SELECT COUNT(*) FROM t_tantosha WHERE CD_Tanto = 11 AND ID_Tanto = 2
+ok 24 select-row grid 0
+ok 25 key F4
+ok 26 msgbox OK  [メッセージ: [警告] 11 : 改名　花子は現在ログイン中のため、削除することができません。]
+ok 27 wait FormMasterTantosha2  [タイトル: 担当者マスタ]
+ok 28 key F12
+ok 29 wait FormMain2  [タイトル: 会員管理システム]
+ok 30 show-value lblLoginUser.Text  [値: ログイン：見本　花子]
+ALL PASSED

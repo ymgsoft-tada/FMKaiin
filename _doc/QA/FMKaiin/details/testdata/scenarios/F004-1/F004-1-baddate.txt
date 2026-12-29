@@ -1,4 +1,4 @@
-# F004-1-baddate 【NG になる: T-F004-1-01】無い日付を打ったまま F11。登録せずに画面に留まるのが正しい
+# F004-1-baddate 【NG になる: QA-003】無い日付を打ったまま F11。登録せずに画面に留まるのが正しい
 # 足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
 #db qa-demo
 #timeout 300

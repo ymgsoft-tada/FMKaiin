@@ -1,0 +1,84 @@
+ok 4 login 1 mihon
+ok 5 wait FormMain2  [タイトル: 会員管理システム]
+ok 6 click navHikiotoshi
+ok 7 click btnHikiotoshi
+ok 8 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 9 set iDateYM 2026/12/01
+ok 10 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 11 select-row grid 0
+ok 12 key F8
+ok 13 wait FormHikiotoshi2_DlgEntry  [タイトル: 引落データ作成：引落データ編集]
+ok 14 call sgrid.SelectInput
+ok 15 tab-order Tab 30  [iKaihi → iCost → iShiharai → iMemo → iKaihi → iCost → iShiharai → iMemo → iKaihi → iCost → iShiharai → iMemo → iKaihi → iCost → iShiharai → iMemo → iKaihi → iCost → iShiharai → iMemo → iKaihi → iCost → iShiharai → iMemo → iKaihi → iCost → iShiharai → iMemo → grid → grid → grid]
+ok 16 key F12
+ok 17 sleep 700
+ok 18 show-top  [FormHikiotoshi2 引落データ作成]
+ok 19 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 21 key F8
+ok 22 wait FormHikiotoshi2_DlgEntry  [タイトル: 引落データ作成：引落データ編集]
+ok 23 call sgrid.SelectInput
+ok 24 type iMemo 打ちかけ  [→ 「打ちかけ」（4 字）]
+ok 25 close
+ok 26 msgbox No 破棄  [メッセージ: [確認] 入力内容をキャンセルします。編集した内容は破棄されますがよろしいですか？]
+ok 27 wait FormHikiotoshi2_DlgEntry  [タイトル: 引落データ作成：引落データ編集]
+ok 28 show-text iMemo  [「打ちかけ」（4 字）]
+ok 29 close
+ok 30 msgbox Yes 破棄  [メッセージ: [確認] 入力内容をキャンセルします。編集した内容は破棄されますがよろしいですか？]
+ok 31 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 33 key F8
+ok 34 wait FormHikiotoshi2_DlgEntry  [タイトル: 引落データ作成：引落データ編集]
+ok 35 key F2
+ok 36 key F11
+ok 37 sleep 300
+ok 38 show-tooltip  [[入力必須項目] 空欄にする事はできません。]
+ok 39 show-focus  [フォーカス: iKaihi]
+ok 40 type iKaihi 10611  [→ 「10611」（5 字）]
+ok 41 press Tab
+ok 42 capture F021-blankcost
+ok 43 key F11
+ok 44 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 45 show-sql SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaihi = 548 AND Hiki_Cost IS NULL  [値: 1]
+ok 46 show-sql SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaihi = 548 AND Hiki_Cost = 0  [値: 0]
+ok 48 key F8
+ok 49 wait FormHikiotoshi2_DlgEntry  [タイトル: 引落データ作成：引落データ編集]
+ok 50 select-row grid 0
+ok 51 call sgrid.SelectInput
+ok 52 type iKaihi 19999  [→ 「19999」（5 字）]
+ok 53 press Tab
+ok 54 show-value iKaihi.Text  [値: 日医未入会]
+ok 55 show-value iCost.Value  [値: 10500]
+ok 56 show-value iShiharai.Text  [値: 口座①]
+ok 58 type iMemo 備考  [→ 「備考」（2 字）]
+ok 59 vkey Ctrl+Shift+D6  [フォーカス: iMemo]
+ok 60 show-text iMemo  [「備考\x1E」（3 字）]
+ok 61 focus iCost  [フォーカス: iCost]
+ok 62 type iCost 333  [→ 「333」（3 字）]
+ok 63 vkey Ctrl+Shift+D6  [フォーカス: iCost]
+ok 64 show-text iCost  [「333」（3 字）]
+ok 65 press Tab
+ok 66 show-value iCost.Value  [値: 333]
+ok 67 show-value iTotalCost.Value  [値: 18983]
+ok 69 vkey F2 2 50  [フォーカス: iKaihi]
+ok 70 sleep 300
+ok 71 show-value dvHiki.Count  [値: 10]
+ok 72 key F4
+ok 73 msgbox Yes  [メッセージ: [確認] 選択中の行を削除しますか？]
+ok 74 sleep 200
+ok 75 key F4
+ok 76 msgbox Yes  [メッセージ: [確認] 選択中の行を削除しますか？]
+ok 77 sleep 200
+ok 78 show-value dvHiki.Count  [値: 8]
+ok 79 vkey F11 3 50  [フォーカス: grid]
+ok 80 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 81 sleep 500
+ok 82 show-top  [FormHikiotoshi2 引落データ作成]
+ok 83 show-sql SELECT Hiki_Memo FROM t_hikiotoshi WHERE ID_Auto = 1675  [値: 備考]
+ok 84 show-sql SELECT Hiki_Cost FROM t_hikiotoshi WHERE ID_Auto = 1675  [値: 333]
+ok 85 show-value iTotalCost.Value  [値: 261299]
+ok 87 key F8
+ok 88 wait FormHikiotoshi2_DlgEntry  [タイトル: 引落データ作成：引落データ編集]
+ok 89 window-state Maximized
+ok 90 capture F021-max
+ok 91 key F12
+ok 92 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ALL PASSED

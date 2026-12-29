@@ -1,0 +1,107 @@
+login 1 mihon
+wait FormMain2
+click btnKaiin
+wait FormKaiin2
+select-row grid 1
+key F3
+wait FormKaiin2_DlgEntry
+set iMemo 旧の版で直した
+set iAddr2 旧の版で直した
+key F11
+wait FormKaiin2
+key F12
+wait FormMain2
+click navHikiotoshi
+click btnHikiotoshi
+wait FormHikiotoshi2
+set iDateYM 2027/01/01
+wait FormHikiotoshi2
+key F5
+msgbox Yes
+msgbox OK
+wait-long FormHikiotoshi2 900
+dump-table dvGrid out\hiki-grid.tsv
+key F12
+wait FormMain2
+click btnCreateBankFile
+wait FormCreateBankFile2
+set iDateYM 2027/01/01
+set iDate 2027/01/27
+key F11
+filedialog out\fb101.txt
+wait-long FormLogView2 600
+dump-table Table out\fb101.txt.log.tsv
+click btnClose
+wait FormCreateBankFile2
+key F12
+wait FormMain2
+click btnXlsFurikomi
+wait FormOutExcelFurikomi2
+set iDateYM 2027/01/01
+set iDate 2027/01/27
+key F11
+filedialog out\furikomi101.xls
+sleep 3000
+wait-long FormOutExcelFurikomi2 600
+expect-file out\furikomi101.xls exists
+key F12
+wait FormMain2
+click btnRepHikiotoshiKakunin
+wait FormOutHikiotoshiKakunin2
+set iTaishoYM 2026/12/01
+key F9
+wait-long FormReportPreview2 900
+click btnSave
+filedialog out\m101-first.pdf
+wait-long FormReportPreview2 1800
+close
+wait FormOutHikiotoshiKakunin2
+key F12
+wait FormMain2
+reg-on ..\hive.dat
+reg-set blank_H 50
+reg-set blank_V 50
+reg-off
+click btnRepHikiotoshiKakunin
+wait FormOutHikiotoshiKakunin2
+set iTaishoYM 2026/12/01
+reg-on ..\hive.dat
+key F9
+wait-long FormReportPreview2 900
+click btnSetting
+wait FormOutBlankSetting2
+show-value hScroll.Value
+show-value vScroll.Value
+set hScroll value:70
+set vScroll value:30
+click btnOK
+wait FormReportPreview2
+reg-off
+click btnSave
+filedialog out\m101-set.pdf
+wait-long FormReportPreview2 1800
+close
+wait FormOutHikiotoshiKakunin2
+key F12
+wait FormMain2
+click btnRepHikiotoshiKakunin
+wait FormOutHikiotoshiKakunin2
+set iTaishoYM 2026/12/01
+reg-on ..\hive.dat
+key F9
+wait-long FormReportPreview2 900
+reg-off
+click btnSave
+filedialog out\m101-reopen.pdf
+wait-long FormReportPreview2 1800
+close
+wait FormOutHikiotoshiKakunin2
+key F12
+wait FormMain2
+reg-on ..\hive.dat
+reg-show
+reg-off
+click btnDataSave
+filedialog out\v101.dbz
+msgbox OK
+wait FormMain2

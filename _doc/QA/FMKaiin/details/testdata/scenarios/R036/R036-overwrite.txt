@@ -1,0 +1,65 @@
+# 上書きの はい・いいえ、鍵をかけた上書き、データの無い月。鍵のときの err.log への書き込みは想定どおり
+#   足した命令は R036/R036-commands.cs。使い方はそのファイルの先頭
+#db qa-boundary
+#timeout 1500
+login 1 mihon
+wait-long FormMain2 90
+click navHikiotoshi
+click btnCreateBankFile
+wait FormCreateBankFile2
+type iDateYM 2026/11
+press Tab
+key F11
+filedialog out\b202701.TXT
+wait FormLogView2
+chk click btnLog
+chk filedialog out\fb-log.csv
+sleep 1500
+show-top
+chk msgbox OK
+chk wait FormLogView2
+chk click btnClose
+wait FormCreateBankFile2
+file-info out\b202701.TXT
+key F11
+dialog-show
+filedialog-ow out\b202701.TXT No
+wait FormCreateBankFile2
+type iDateYM 2026/10
+press Tab
+key F11
+filedialog-ow out\b202701.TXT Yes
+wait FormLogView2
+chk show-table Table
+click btnClose
+wait FormCreateBankFile2
+file-info out\b202701.TXT
+put out\lock\ZENGIN.TXT mae
+lock out\lock\ZENGIN.TXT
+key F11
+filedialog-ow out\lock\ZENGIN.TXT Yes
+wait FormLogView2
+chk show-table Table
+capture locked
+click btnClose
+wait FormCreateBankFile2
+unlock
+file-info out\lock\ZENGIN.TXT
+key F11
+filedialog-ow out\lock\ZENGIN.TXT Yes
+wait FormLogView2
+chk expect-table-contains Table FBデータの作成が完了しました。
+click btnClose
+wait FormCreateBankFile2
+file-info out\lock\ZENGIN.TXT
+type iDateYM 2025/01
+press Tab
+key F11
+filedialog-ow out\lock\ZENGIN.TXT Yes
+wait FormLogView2
+chk show-table Table
+click btnClose
+wait FormCreateBankFile2
+file-info out\lock\ZENGIN.TXT
+type iDateYM 2026/11
+press Tab

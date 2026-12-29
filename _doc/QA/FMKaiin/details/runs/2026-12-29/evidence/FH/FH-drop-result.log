@@ -1,0 +1,17 @@
+ok 4 login 1 mihon
+ok 5 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 6 click navKaiin
+ok 7 click btnMamisImport
+ok 8 wait FormMamisImport2  [タイトル: MAMISデータ取込]
+ok 9 drop-info iFile  [型 SFileSelect < SEditBase < TextBox < TextBoxBase < Control < Component < MarshalByRefObject / [iFile AllowDrop=True OLE=True ファイル=False][secBody AllowDrop=False OLE=False ファイル=False][FormMamisImport2 AllowDrop=False OLE=False ファイル=False]]
+ok 10 drop-files iFile D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\FH\data\fh-load-mamis.csv  [AllowDrop=True 受け付け=Copy → 「D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\FH\data\fh-load-mamis.csv」]
+ok 11 show-text iFile  [「D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a…（116 文字）」（116 字）]
+ok 12 drop-files iFile D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\FH\data\fh-kaihi1.xlsx|D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\FH\data\fh-load-mamis.csv  [AllowDrop=True 受け付け=Copy → 「D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\FH\data\fh-kaihi1.xlsx」]
+ok 13 show-text iFile  [「D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a…（113 文字）」（113 字）]
+ok 14 drop-files iFile D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\FH\data  [AllowDrop=True 受け付け=Copy → 「D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\FH\data」]
+ok 15 show-text iFile  [「D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a…（98 文字）」（98 字）]
+ok 16 drop-files iFile D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\FH\data\無いファイル.csv  [AllowDrop=True 受け付け=Copy → 「D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\FH\data\無いファイル.csv」]
+ok 17 show-text iFile  [「D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a…（109 文字）」（109 字）]
+ok 18 key F11
+ok 19 show-top  [SMsgBox [エラー] ファイルが存在しません。]
+ALL PASSED

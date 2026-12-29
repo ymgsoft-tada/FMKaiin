@@ -1,0 +1,24 @@
+# F004-2-shitei-bank 【NG になる: QA-057】指定医のチェックを外した後、F9 銀行選択で口座を選ぶと、チェックが元に戻る。外したまま登録されるのが正しい
+# 足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
+#db qa-demo
+#timeout 300
+sql UPDATE t_kaiin SET Kaiin_Shiteii = 1026, Kaiin_ShiteiiEtc = 'もとのメモ' WHERE CD_Kaiin = 10001
+login 1 mihon
+wait-long FormMain2 60
+click btnKaiin
+wait-long FormKaiin2 60
+select-row grid 0
+key F3
+wait FormKaiin2_DlgEntry
+key F5
+click iIryoShiteii1
+click iIryoShiteii10
+key F6
+focus iBankCD1
+vkey F9
+wait FormSelectorBankCode2
+key F11
+wait FormKaiin2_DlgEntry
+key F11
+wait FormKaiin2
+expect-sql 0 SELECT Kaiin_Shiteii FROM t_kaiin WHERE CD_Kaiin = 10001

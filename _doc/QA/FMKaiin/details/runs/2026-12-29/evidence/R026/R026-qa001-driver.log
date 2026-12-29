@@ -1,0 +1,17 @@
+ok 5 sql UPDATE t_kaiin_chosei SET KCS_DateYM=#2027/02/28# WHERE KCS_Cost=6000 AND ID_Kaiin IN (SELECT ID_Kaiin FROM t_kaiin WHERE CD_Kaiin=10015)  [行数: 1]
+ok 6 expect-sql 1 SELECT COUNT(*) FROM t_kaiin_chosei WHERE KCS_DateYM=#2027/02/28#
+ok 7 login 1 mihon
+ok 8 wait FormMain2  [タイトル: 会員管理システム]
+ok 9 click navKaiin
+ok 10 click btnXlsShiminByoin
+ok 11 wait FormOutExcelShimingyoinKaihi2  [タイトル: Excel出力：市民病院会費請求]
+ok 12 type iYear 2026  [→ 「2026」（4 字）]
+ok 13 press Tab
+ok 14 set iPeriod index:2
+ok 15 set rdoShi checked:true
+ok 16 key F11
+ok 17 filedialog out\qa001-2026-3-Shi.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 18 sleep 1500
+ok 19 wait FormOutExcelShimingyoinKaihi2  [タイトル: Excel出力：市民病院会費請求]
+ok 20 msgbox-none
+ALL PASSED

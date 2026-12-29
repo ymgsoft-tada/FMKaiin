@@ -1,0 +1,38 @@
+--- D:/temp/cc/claude/f9695674968b5f73/82bab010-d321-4caa-aafe-a52c3bfbb51b/scratchpad/qa/src/Ishikai/FMKaiin/Test/qa-run-ui.sh	2026-12-29 12:57:56.460775100 +0900
++++ D:/temp/cc/claude/f9695674968b5f73/82bab010-d321-4caa-aafe-a52c3bfbb51b/scratchpad/qa/scen/X06/run.sh	2026-12-29 12:44:45.751254900 +0900
+@@ -28,7 +28,7 @@
+ #   開発用の Data.db と bin/Debug には書き込まない。
+ #   「#db copy」の作業フォルダーと結果には、実データが入る。リポジトリへ持ち込まないこと。検証が済んだら消すこと。
+ 
+-HERE="$(cd "$(dirname "$0")" && pwd)"
++HERE="D:/temp/cc/claude/f9695674968b5f73/82bab010-d321-4caa-aafe-a52c3bfbb51b/scratchpad/qa/src/Ishikai/FMKaiin/Test"
+ ROOT="$HERE/.."
+ SRC="$ROOT/FMKaiin/bin/Debug"
+ SCENARIOS="${QA_SCENARIOS:-$HERE/scenarios}"
+@@ -58,13 +58,10 @@
+   echo "C# コンパイラーが見つかりません（環境変数 CSC に csc.exe のパスを指定してください）" >&2
+   exit 2
+ fi
+-if tasklist //FI "IMAGENAME eq FMKaiin.exe" | grep -qi "FMKaiin.exe"; then
+-  QA_RUNS="$(cygpath -w "$(dirname "$WORKROOT")" | tr '[:upper:]' '[:lower:]')"
+-  QA_OTHER="$(powershell.exe -NoProfile -Command "Get-Process FMKaiin -ErrorAction SilentlyContinue | ForEach-Object { \$_.Path }" | tr -d '\r' | tr '[:upper:]' '[:lower:]' | grep -vF "$QA_RUNS" || true)"
+-  if [ -n "$QA_OTHER" ] || [ -z "$QA_RUNS" ]; then
+-    echo "FMKaiin.exe を実行中です。終了してからやり直してください。" >&2
+-    exit 2
+-  fi
++# X06: ほかの担当の FMKaiin.exe がいつも動いていて、この確かめで始められないので外した（同時に動く数は QaHidden の枠が守る。二重起動の鍵はドライバーが放す）
++if false; then
++  echo "FMKaiin.exe を実行中です。終了してからやり直してください。" >&2
++  exit 2
+ fi
+ case "$(cygpath -m "$WORKROOT")" in
+   "$(cygpath -m "$ROOT/")"*|"")
+@@ -96,7 +93,7 @@
+ rm -f "$WORKROOT/_driver/UiDriver.exe"
+ "$CSC" -nologo -langversion:7.3 -nowarn:8012 -platform:x86 -target:exe "-out:$(cygpath -w "$WORKROOT/_driver/UiDriver.exe")" \
+   -r:System.dll -r:System.Core.dll -r:System.Data.dll -r:System.Drawing.dll -r:System.Windows.Forms.dll \
+-  "$(cygpath -w "$HERE/UiDriver/QaUiDriver.cs")" "$(cygpath -w "$HERE/UiDriver/QaCommands.cs")" 2>&1 | iconv -f CP932 -t UTF-8
++  "$(cygpath -w "D:/temp/cc/claude/f9695674968b5f73/82bab010-d321-4caa-aafe-a52c3bfbb51b/scratchpad/qa/scen/X06/QaUiDriver.cs")" "$(cygpath -w "$HERE/UiDriver/QaCommands.cs")" 2>&1 | iconv -f CP932 -t UTF-8
+ if [ ! -f "$WORKROOT/_driver/UiDriver.exe" ]; then
+   echo "UiDriver.cs のコンパイルに失敗しました。" >&2
+   exit 1

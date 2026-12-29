@@ -1,0 +1,179 @@
+ok 5 login 1 mihon
+ok 6 wait FormMain2  [タイトル: 会員管理システム]
+ok 7 click navKaiin
+ok 8 open-time click:btnXlsNenkanChoshu FormOutExcelNenkanChoshu2  [411ms]
+ok 9 show-focus  [フォーカス: iYear]
+ok 10 show-text iYear  [「R08」（3 字）]
+ok 11 expect-value iYear.Value 2026/12/01
+ok 12 expect-value rdoYotei.Checked true
+ok 13 expect-value rdoJisseki.Checked false
+ok 14 expect-value chkTaikai.Checked false
+ok 15 expect-value iKaiinFrom.SelectedValue
+ok 16 tab-order Tab 5  [iYear → iKaiinFrom → chkTaikai → rdoYotei → iYear → iKaiinFrom]
+ok 17 tab-order Shift+Tab 5  [iKaiinFrom → iYear → rdoYotei → chkTaikai → iKaiinFrom → iYear]
+ok 18 capture F019-initial
+ok 20 vkey F11  [フォーカス: iKaiinFrom]
+ok 21 show-tooltip  [[入力必須項目] 空欄にする事はできません。]
+ok 22 msgbox-none
+ok 24 type iYear H31  [→ 「H31」（3 字）]
+ok 25 press Tab
+ok 26 expect-value iYear.Value.Year 2019
+ok 27 show-text iYear  [「令和 01年」（6 字）]
+ok 28 type iYear R1  [→ 「R1」（2 字）]
+ok 29 press Tab
+ok 30 expect-value iYear.Value.Year 2019
+ok 31 type iYear 2019  [→ 「2019」（4 字）]
+ok 32 press Tab
+ok 33 expect-value iYear.Value.Year 2019
+ok 34 type iYear １９９９  [→ 「1999」（4 字）]
+ok 35 press Tab
+ok 36 show-value iYear.Value  [値: 1999/05/01]
+ok 37 type iYear abc  [→ 「H11」（3 字）]
+ok 38 press Tab
+ok 39 show-value iYear.Value  [値: 1999/05/01]
+ok 40 show-text iYear  [「平成 11年」（6 字）]
+ok 41 type iYear 26  [→ 「26」（2 字）]
+ok 42 press Tab
+ok 43 show-value iYear.Value  [値: 2044/05/01]
+ok 44 type iYear 3026  [→ 「3026」（4 字）]
+ok 45 press Tab
+ok 46 show-value iYear.Value  [値: 2100/12/31]
+ok 47 type iYear 2026  [→ 「2026」（4 字）]
+ok 48 press Tab
+ok 49 expect-value iYear.Value.Year 2026
+ok 50 show-value iYear.Value  [値: 2026/12/31]
+ok 51 type iYear 1867  [→ 「1867」（4 字）]
+ok 52 press Tab
+ok 53 show-value iYear.Value  [値: 1868/01/01]
+ok 54 type iYear 2026  [→ 「2026」（4 字）]
+ok 55 press Tab
+ok 56 paste iYear 2025\r\n  [→ 「2025」（4 字）]
+ok 57 press Tab
+ok 58 show-value iYear.Value  [値: 2025/01/01]
+ok 59 type iYear 2026  [→ 「2026」（4 字）]
+ok 60 vkey Ctrl+Shift+D6  [フォーカス: iYear]
+ok 61 show-text iYear  [「2026\x1E」（5 字）]
+ok 62 press Tab
+ok 63 show-value iYear.Value  [値: 2025/01/01]
+ok 64 show-text iYear  [「令和 07年」（6 字）]
+ok 66 type iYear  [→ 「」（0 字）]
+ok 67 vkey F11  [フォーカス: iYear]
+ok 68 show-tooltip  [[入力必須項目] 空欄にする事はできません。]
+ok 69 show-focus  [フォーカス: iYear]
+ok 70 type iYear 2026  [→ 「2026」（4 字）]
+ok 71 press Tab
+ok 73 type iKaiinFrom ありえない名前  [→ 「ありえない名前」（7 字）]
+ok 74 press Tab
+ok 75 show-value iKaiinFrom.SelectedValue  [値: ]
+ok 76 show-text iKaiinFrom  [「」（0 字）]
+ok 77 vkey F11  [フォーカス: iKaiinFrom]
+ok 78 show-tooltip  [[入力必須項目] 空欄にする事はできません。]
+ok 79 msgbox-none
+ok 80 type iKaiinFrom 見本　太郎  [→ 「見本　太郎」（5 字）]
+ok 81 press Tab
+ok 82 show-value iKaiinFrom.SelectedValue  [値: 1]
+ok 83 type iKaiinFrom 10001  [→ 「10001」（5 字）]
+ok 84 press Tab
+ok 85 show-value iKaiinFrom.SelectedValue  [値: 1]
+ok 87 set iKaiinFrom index:7
+ok 88 show-value iKaiinFrom.SelectedValue  [値: 10]
+ok 89 set chkTaikai checked:true
+ok 90 set iKaiinFrom index:7
+ok 91 expect-value iKaiinFrom.SelectedValue 8
+ok 92 set chkTaikai checked:false
+ok 93 show-value iKaiinFrom.SelectedValue  [値: ]
+ok 94 show-text iKaiinFrom  [「辻堂　修」（4 字）]
+ok 96 set chkTaikai checked:true
+ok 97 set iKaiinFrom index:8
+ok 98 expect-value iKaiinFrom.SelectedValue 9
+ok 99 vkey F11  [処理中]
+ok 100 msgbox OK 対象となるデータがありません  [メッセージ: [警告] 対象となるデータがありません。]
+ok 101 wait FormOutExcelNenkanChoshu2  [タイトル: Excel出力：年間会費徴収書類]
+ok 102 set rdoJisseki checked:true
+ok 103 vkey F11  [フォーカス: SMsgBoxButton]
+ok 104 msgbox OK 対象となるデータがありません  [メッセージ: [警告] 対象となるデータがありません。]
+ok 105 wait FormOutExcelNenkanChoshu2  [タイトル: Excel出力：年間会費徴収書類]
+ok 107 set iKaiinFrom index:0
+ok 108 type iYear 2030  [→ 「2030」（4 字）]
+ok 109 press Tab
+ok 110 vkey F11  [フォーカス: SMsgBoxButton]
+ok 111 msgbox OK 対象となるデータがありません  [メッセージ: [警告] 対象となるデータがありません。]
+ok 112 wait FormOutExcelNenkanChoshu2  [タイトル: Excel出力：年間会費徴収書類]
+ok 114 set rdoYotei checked:true
+ok 115 vkey F11  [フォーカス: （フォーカスなし）]
+ok 116 dialog-show  [題「保存先を指定してください。」 名前「2030年分_年間会費徴収予定通知書_010001見本　太郎.xlsx」 保存先を指定してください。: [ComboBox 2030年分_年間会費徴収予定通知書_010001見本　太郎.xlsx][Edit 2030年分_年間会費徴収予定通知書_010001見本　太郎.xlsx][NamespaceTreeControl Namespace Tree Control][SysTreeView32 ナビゲーション ウィンドウ][SHELLDLL_DefView ShellView][ComboBox Excelファイル (*.xlsx)][Button 保存(&S)][Button キャンセル][ToolbarWindow32 ナビゲーション ボタン][ToolbarWindow32 アップ バンド][ToolbarWindow32 アドレス: D:\win_redirect\desktop][ToolbarWindow32 アドレス バンド]]
+ok 117 filedialog out\y2030.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 118 sleep 1500
+ok 119 wait FormOutExcelNenkanChoshu2  [タイトル: Excel出力：年間会費徴収書類]
+ok 120 file-info out\y2030.xlsx  [16702 バイト]
+ok 121 type iYear 2026  [→ 「2026」（4 字）]
+ok 122 press Tab
+ok 124 vkey F11  [フォーカス: （フォーカスなし）]
+ok 125 filedialog cancel  [ダイアログ: 保存先を指定してください。]
+ok 126 sleep 800
+ok 127 msgbox-none
+ok 128 wait FormOutExcelNenkanChoshu2  [タイトル: Excel出力：年間会費徴収書類]
+ok 129 expect-file out\cancel.xlsx missing
+ok 131 vkey F11 2 200  [フォーカス: （フォーカスなし）]
+ok 132 filedialog cancel  [ダイアログ: 保存先を指定してください。]
+ok 133 sleep 1500
+ok 134 show-top  [FormOutExcelNenkanChoshu2 Excel出力：年間会費徴収書類]
+ok 135 msgbox-none
+ok 136 wait FormOutExcelNenkanChoshu2  [タイトル: Excel出力：年間会費徴収書類]
+ok 138 key F11
+ok 139 filedialog out\ext.xls  [ダイアログ: 保存先を指定してください。]
+ok 140 sleep 1500
+ok 141 wait FormOutExcelNenkanChoshu2  [タイトル: Excel出力：年間会費徴収書類]
+ok 142 expect-file out\ext.xlsx exists
+ok 143 expect-file out\ext.xls missing
+ok 144 key F11
+ok 145 filedialog out\noext  [ダイアログ: 保存先を指定してください。]
+ok 146 sleep 1500
+ok 147 wait FormOutExcelNenkanChoshu2  [タイトル: Excel出力：年間会費徴収書類]
+ok 148 expect-file out\noext.xlsx exists
+ok 150 key F11
+ok 151 filedialog out\ow.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 152 sleep 1500
+ok 153 wait FormOutExcelNenkanChoshu2  [タイトル: Excel出力：年間会費徴収書類]
+ok 154 file-info out\ow.xlsx  [16702 バイト]
+ok 155 set rdoJisseki checked:true
+ok 156 key F11
+ok 157 filedialog-ow out\ow.xlsx No  [名前を付けて保存の確認: [Button はい(&Y)][Button いいえ(&N)] → 保存の画面は残る]
+ok 158 wait FormOutExcelNenkanChoshu2  [タイトル: Excel出力：年間会費徴収書類]
+ok 159 file-info out\ow.xlsx  [16702 バイト]
+ok 160 key F11
+ok 161 filedialog-ow out\ow.xlsx Yes  [名前を付けて保存の確認: [Button はい(&Y)][Button いいえ(&N)]]
+ok 162 sleep 1500
+ok 163 wait FormOutExcelNenkanChoshu2  [タイトル: Excel出力：年間会費徴収書類]
+ok 164 file-info out\ow.xlsx  [21031 バイト]
+ok 166 copy out\ow.xlsx out\ow-before.xlsx
+ok 167 lock out\ow.xlsx
+ok 168 set rdoYotei checked:true
+ok 169 key F11
+ok 170 filedialog-ow out\ow.xlsx Yes  [名前を付けて保存の確認: [Button はい(&Y)][Button いいえ(&N)]]
+ok 171 show-top  [SMsgBox [エラー] 何らかの理由で、Excelの作成に失敗しました。]
+ok 172 msgbox OK  [メッセージ: [エラー] 何らかの理由で、Excelの作成に失敗しました。]
+ok 173 wait FormOutExcelNenkanChoshu2  [タイトル: Excel出力：年間会費徴収書類]
+ok 174 unlock
+ok 175 file-info out\ow.xlsx  [21031 バイト]
+ok 178 vkey Escape  [フォーカス: rdoYotei]
+ok 179 sleep 500
+ok 180 show-top  [FormOutExcelNenkanChoshu2 Excel出力：年間会費徴収書類]
+ok 181 wait FormOutExcelNenkanChoshu2  [タイトル: Excel出力：年間会費徴収書類]
+ok 182 res  [USER 197, GDI 228, ハンドル 1558, Private 114164 KB, 最大 Working 176924 KB, 管理 19386 KB]
+ok 183 repeat 25 key F12 | wait FormMain2 | click btnXlsNenkanChoshu | wait FormOutExcelNenkanChoshu2  [25 回 53091ms]
+ok 184 res  [USER 193, GDI 227, ハンドル 1530, Private 113512 KB, 最大 Working 178496 KB, 管理 19390 KB]
+ok 185 key F12
+ok 186 wait FormMain2  [タイトル: 会員管理システム]
+NG 0 (err.log) : 実行中に、エラー ログへの書き込みがありました。
+▼ [Error Log System] is starting... time = 2026/12/29 11:11:50
+▼---------- [2026/12/29 11:12:47][ : 0] Execute
+■■■ Exception
+   Source     = mscorlib
+   Type       = System.IO.IOException
+   Message    = 別のプロセスで使用されているため、プロセスはファイル 'D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\G11\a\G11-F019-ops\out\ow.xlsx' にアクセスできません。
+   StackTrace = 
+■■■ Exception
+
+
+FAILED 1

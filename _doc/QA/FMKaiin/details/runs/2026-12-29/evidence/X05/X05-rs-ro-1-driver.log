@@ -1,0 +1,25 @@
+ok 5 login 1 mihon
+ok 6 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 7 copy Data.db out\before.db
+ok 8 attr Data.db ro
+ok 9 click btnDataRestore
+ok 10 filedialog D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\X05\files\mark.dbz  [ダイアログ: 復元するファイルを指定してください。]
+ok 11 show-top  [SMsgBox [成功] データの復元に成功しました。アプリケーションを再起動します。]
+ok 12 capture after
+ok 13 msgbox OK  [メッセージ: [成功] データの復元に成功しました。アプリケーションを再起動します。]
+NG 0 (err.log) : 実行中に、エラー ログへの書き込みがありました。
+▼ [Error Log System] is starting... time = 2026/12/29 13:24:41
+▼---------- [2026/12/29 13:24:48][ : 0] Copy
+■■■ Exception
+   Source     = mscorlib
+   Type       = System.UnauthorizedAccessException
+   Message    = パス 'Data.db' へのアクセスが拒否されました。
+   StackTrace = 
+   場所 System.IO.__Error.WinIOError(Int32 errorCode, String maybeFullPath)
+   場所 System.IO.File.InternalCopy(String sourceFileName, String destFileName, Boolean overwrite, Boolean checkHost)
+   場所 System.IO.File.Copy(String sourceFileName, String destFileName, Boolean overwrite)
+   場所 ComponentFile.FileIO.Copy(String src, String dst)
+■■■ Exception
+
+
+FAILED 1

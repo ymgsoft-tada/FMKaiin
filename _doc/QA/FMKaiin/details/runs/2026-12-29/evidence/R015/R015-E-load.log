@@ -1,0 +1,59 @@
+# 負荷用（会員 1,800 人）。台本 R015-R017-load の時間（timing.log から、待ちと保存の行）と、メモリー（result.log の res と MaxPage）
+# ls- は R015、ly- は R016、lk- は R017。wait-long FormReportPreview2 180 が、F9 からプレビューが開くまで
+
+# 行	命令の時間(ms)	開始からの時間(ms)	命令
+7	207	9743	res
+18	318	11160	key F9
+19	2928	14088	wait-long FormReportPreview2 180
+22	1461	15856	filedialog out\ls-1111.pdf
+23	1396	17253	wait-long FormReportPreview2 300
+26	168	18483	res
+34	311	18826	key F9
+35	2592	21418	wait-long FormReportPreview2 180
+38	1258	22982	filedialog out\ls-1111-again.pdf
+39	740	23722	wait-long FormReportPreview2 300
+42	252	25032	res
+57	312	27486	key F9
+58	131398	158884	wait-long FormReportPreview2 180
+61	1419	160612	filedialog out\ly-2026.pdf
+62	2251	162863	wait-long FormReportPreview2 300
+65	361	164382	res
+75	307	164714	key F9
+76	141347	306061	wait-long FormReportPreview2 180
+79	1384	307752	filedialog out\ly-2025.pdf
+80	2353	310105	wait-long FormReportPreview2 300
+83	273	311517	res
+93	316	313940	key F9
+94	742	314682	wait-long FormReportPreview2 180
+97	1278	316267	filedialog out\lk-1111.pdf
+98	744	317011	wait-long FormReportPreview2 300
+106	308	318430	key F9
+107	850	319280	wait-long FormReportPreview2 180
+110	1277	320863	filedialog out\lk-1011.pdf
+111	753	321616	wait-long FormReportPreview2 300
+119	312	323123	key F9
+120	1613	324736	wait-long FormReportPreview2 180
+123	1232	326277	filedialog out\lk-all.pdf
+124	755	327033	wait-long FormReportPreview2 300
+127	168	328253	res
+
+ok 7 res  [USER 137, GDI 103, ハンドル 704, Private 199452 KB, 最大 Working 231428 KB, 管理 114957 KB]
+ok 20 show-value repInfo.MaxPage  [値: 709]
+ok 22 filedialog out\ls-1111.pdf  [ダイアログ: 名前を付けて保存]
+ok 26 res  [USER 219, GDI 232, ハンドル 1334, Private 241000 KB, 最大 Working 328768 KB, 管理 116154 KB]
+ok 36 show-value repInfo.MaxPage  [値: 709]
+ok 38 filedialog out\ls-1111-again.pdf  [ダイアログ: 名前を付けて保存]
+ok 42 res  [USER 219, GDI 249, ハンドル 1370, Private 252060 KB, 最大 Working 337112 KB, 管理 116155 KB]
+ok 59 show-value repInfo.MaxPage  [値: 839]
+ok 61 filedialog out\ly-2026.pdf  [ダイアログ: 名前を付けて保存]
+ok 65 res  [USER 216, GDI 236, ハンドル 1334, Private 239800 KB, 最大 Working 397896 KB, 管理 116382 KB]
+ok 77 show-value repInfo.MaxPage  [値: 864]
+ok 79 filedialog out\ly-2025.pdf  [ダイアログ: 名前を付けて保存]
+ok 83 res  [USER 216, GDI 238, ハンドル 1363, Private 247472 KB, 最大 Working 407860 KB, 管理 116486 KB]
+ok 95 show-value repInfo.MaxPage  [値: 4]
+ok 97 filedialog out\lk-1111.pdf  [ダイアログ: 名前を付けて保存]
+ok 108 show-value repInfo.MaxPage  [値: 4]
+ok 110 filedialog out\lk-1011.pdf  [ダイアログ: 名前を付けて保存]
+ok 121 show-value repInfo.MaxPage  [値: 5]
+ok 123 filedialog out\lk-all.pdf  [ダイアログ: 名前を付けて保存]
+ok 127 res  [USER 209, GDI 246, ハンドル 1435, Private 258232 KB, 最大 Working 407860 KB, 管理 116198 KB]

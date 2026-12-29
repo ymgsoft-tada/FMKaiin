@@ -1,0 +1,115 @@
+# F003-search 会員データの検索欄（境界用。件数を見る）
+# 足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
+#db qa-boundary
+#timeout 900
+login 1 mihon
+wait-long FormMain2 60
+click navKaiin
+click btnKaiin
+wait-long FormKaiin2 60
+show-value dvKaiin.Count
+show-focus
+tab-order Tab 10
+tab-order Shift+Tab 10
+# 検索（氏名・フリガナ・コード）
+type iSearch O'B
+show-value dvKaiin.Count
+type iSearch %
+show-value dvKaiin.Count
+type iSearch *
+show-value dvKaiin.Count
+type iSearch [
+show-value dvKaiin.Count
+type iSearch "J"
+show-value dvKaiin.Count
+type iSearch 102
+show-value dvKaiin.Count
+type iSearch １０２
+show-value dvKaiin.Count
+type iSearch 000102
+show-value dvKaiin.Count
+type iSearch 102.9
+show-value dvKaiin.Count
+type iSearch -102
+show-value dvKaiin.Count
+type iSearch 99999999999
+show-value dvKaiin.Count
+type iSearch ｵﾌﾞ
+show-value dvKaiin.Count
+type iSearch オブ
+show-value dvKaiin.Count
+type iSearch おぶ
+show-value dvKaiin.Count
+type iSearch 𠮷
+show-value dvKaiin.Count
+type iSearch 会
+show-value dvKaiin.Count
+type iSearch 会費
+show-value dvKaiin.Count
+paste iSearch \s会費\s
+show-value dvKaiin.Count
+type iSearch {あ*200}
+show-value dvKaiin.Count
+type iSearch
+show-value dvKaiin.Count
+# 生年月日
+type iSearchBirthday 1970/05/05
+press Tab
+show-value dvKaiin.Count
+type iSearchBirthday 1970/2/30
+press Tab
+show-text iSearchBirthday
+show-value dvKaiin.Count
+type iSearchBirthday 2000/02/29
+press Tab
+show-value dvKaiin.Count
+click btnClear
+show-value dvKaiin.Count
+# 医籍登録番号
+type iSearchIsekiTorokuNo abc
+show-text iSearchIsekiTorokuNo
+type iSearchIsekiTorokuNo 310003
+show-value dvKaiin.Count
+type iSearchIsekiTorokuNo 12345678
+show-text iSearchIsekiTorokuNo
+paste iSearchIsekiTorokuNo ３１０００３
+show-text iSearchIsekiTorokuNo
+show-value dvKaiin.Count
+vkey Ctrl+Shift+D6
+show-text iSearchIsekiTorokuNo
+show-value dvKaiin.Count
+click btnClear
+# 在籍期間
+type iSearchZaisekiFrom 20
+press Tab
+show-value dvKaiin.Count
+type iSearchZaisekiTo 10
+press Tab
+show-value dvKaiin.Count
+type iSearchZaisekiFrom 1000
+show-text iSearchZaisekiFrom
+type iSearchZaisekiFrom -1
+show-text iSearchZaisekiFrom
+type iSearchZaisekiFrom 1.5
+show-text iSearchZaisekiFrom
+press Tab
+click btnClear
+type iSearchZaisekiTo 1
+press Tab
+show-value dvKaiin.Count
+show-table dvKaiin
+set chkUnUsed checked:true
+show-value dvKaiin.Count
+type iSearch 該当なしの名前
+show-value dvKaiin.Count
+expect-value dvKaiin.Count 0
+key F3
+key F4
+key F5
+key F6
+key F9
+key F10
+msgbox-none
+capture F003-zero
+click btnClear
+show-value dvKaiin.Count

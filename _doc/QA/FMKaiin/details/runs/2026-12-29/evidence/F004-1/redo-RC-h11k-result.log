@@ -1,0 +1,21 @@
+ok 4 login 1 mihon
+ok 5 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 6 click navKaiin
+ok 7 click btnKaiin
+ok 8 wait-long FormKaiin2 60  [タイトル: 会員データ]
+ok 9 key F2
+ok 10 wait-long FormKaiin2_DlgEntry 60  [タイトル: 会員データ：追加]
+ok 11 ime-open iName  [開く=True 入力の形=True 今の形=19 開いている=True]
+ok 12 ime-spy iName  [数え始め: iName]
+ok 13 vkey M  [フォーカス: iName]
+ok 14 vkey I  [フォーカス: iName]
+ok 15 vkey H  [フォーカス: iName]
+ok 16 vkey O  [フォーカス: iName]
+ok 17 vkey N  [フォーカス: iName]
+ok 18 vkey N  [フォーカス: iName]
+ok 19 vkey Space  [フォーカス: iName]
+ok 20 vkey Enter  [フォーカス: iNameFurigana]
+ok 21 ime-spy end  [欄に届いた:  WM_IME_CHAR=0 WM_CHAR=8 届いた確定の読み=(なし) 部品の知らせ=(なし) → 「mihonn 」]
+ok 22 show-text iName  [「mihonn 」（7 字）]
+ok 23 show-text iNameFurigana  [「」（0 字）]
+ALL PASSED

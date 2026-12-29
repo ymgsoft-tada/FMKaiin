@@ -1,0 +1,128 @@
+# NG になる: QA-133・QA-135
+# R015-R017-load 負荷用のデータで、R015・R016・R017 を PDF にし、時間（timing.log）とメモリー（res）を見る。照らすのは R015-R017-load.check.py
+#db qa-load
+#timeout 2400
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+res
+
+click btnRepSeikyuMinyukin
+wait FormOutSeikyuMinyukin2
+
+# ls-1111
+set iTaishoYM 2026/11/01
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+set iShiharaiFrom index:-1
+set iShiharaiTo index:-1
+key F9
+wait-long FormReportPreview2 180
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\ls-1111.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutSeikyuMinyukin2
+res
+
+# ls-1111-again
+set iTaishoYM 2026/11/01
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+set iShiharaiFrom index:-1
+set iShiharaiTo index:-1
+key F9
+wait-long FormReportPreview2 180
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\ls-1111-again.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutSeikyuMinyukin2
+res
+
+key F12
+wait FormMain2
+click btnRepChosyuMeisaiYear
+wait FormOutChosyuMeisaiYear2
+
+# ly-2026
+set iTaishoYear 2026/01/01
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+set iZaisekiFrom index:-1
+set iZaisekiTo index:-1
+set iIryoFrom index:-1
+set iIryoTo index:-1
+key F9
+wait-long FormReportPreview2 180
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\ly-2026.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutChosyuMeisaiYear2
+res
+
+# ly-2025
+set iTaishoYear 2025/01/01
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+set iZaisekiFrom index:-1
+set iZaisekiTo index:-1
+set iIryoFrom index:-1
+set iIryoTo index:-1
+key F9
+wait-long FormReportPreview2 180
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\ly-2025.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutChosyuMeisaiYear2
+res
+
+key F12
+wait FormMain2
+click btnRepHikiKozaShukei
+wait FormOutHikiotoshiKozaShukei2
+
+# lk-1111
+set rdoTangetsu checked:true
+set iTaishoYM 2026/11/01
+key F9
+wait-long FormReportPreview2 180
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\lk-1111.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiKozaShukei2
+
+# lk-1011
+set rdoFukusu checked:true
+set iTaishoYM 2026/10/01
+set iTaishoYMTo 2026/11/01
+key F9
+wait-long FormReportPreview2 180
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\lk-1011.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiKozaShukei2
+
+# lk-all
+set rdoFukusu checked:true
+set iTaishoYM 2016/12/01
+set iTaishoYMTo 2026/11/01
+key F9
+wait-long FormReportPreview2 180
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\lk-all.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiKozaShukei2
+res

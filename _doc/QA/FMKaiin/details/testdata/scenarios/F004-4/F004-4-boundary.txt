@@ -1,0 +1,105 @@
+# F004-4-boundary 境界用での再入会。日付の前後と、引落データ
+#db qa-boundary
+#timeout 900
+sql UPDATE t_kaiin SET Kaiin_Memo = '備考の1行目' , Kaiin_TypeGenmen = 2, ID_Ishikai_Idomae = 5, Kaiin_Shiteii = 1026, Kaiin_ShiteiiEtc = '他', Kaiin_DateShonin=#2010/04/01#, Kaiin_DateShinsei=#2010/03/01#, ID_Ishikai_Idosaki=6, Kaiin_TypeTaikaiJiyu=3 WHERE CD_Kaiin = 3103
+login 1 mihon
+wait-long FormMain2 60
+click btnKaiin
+wait-long FormKaiin2 60
+expect-value dvKaiin.Count 45
+# 退会以外は再入会を押せない
+select-row grid 0
+show-value funckey.Name
+set chkUnUsed checked:true
+select-row grid 29
+key F8
+wait FormKaiin2_DlgEntry
+show-text lblModeInfo
+show-text iCode
+capture G1-rejoin-open
+key F11
+expect-tooltip 空欄
+type iCode 3103
+type iNyukaiDate 2026/12/01
+key F11
+show-tooltip
+type iCode 8001
+type iNyukaiDate 2026/11/30
+key F11
+show-tooltip
+type iNyukaiDate 2026/11/29
+key F11
+show-tooltip
+type iNyukaiDate 2026/12/01
+key F7
+show-text iTaikaiDate
+show-text iTaikaiJiyu
+show-text iIshikaiIdosaki
+show-text iMemo
+show-value dvKaiinIdo.Count
+key F11
+wait FormKaiin2
+show-value dvKaiin.Count
+# 同じ退会の行から 2 度目
+select-row grid 29
+key F8
+wait FormKaiin2_DlgEntry
+type iCode 8002
+type iNyukaiDate 2027/01/01
+key F11
+show-tooltip
+key F12
+msgbox Yes
+wait FormKaiin2
+# 退会した月のうちに再入会（3102: 11/01 退会 → 11/02 入会）
+select-row grid 28
+key F8
+wait FormKaiin2_DlgEntry
+type iCode 8003
+type iNyukaiDate 2026/11/02
+key F11
+wait FormKaiin2
+# 新旧の片方を直す: 旧（3102）の退会日を後ろへ
+select-row grid 28
+key F3
+wait FormKaiin2_DlgEntry
+key F7
+type iTaikaiDate 2026/11/02
+key F11
+show-tooltip
+type iTaikaiDate 2026/12/31
+key F11
+show-tooltip
+# 旧を在籍に戻す
+type iTaikaiDate
+set iZaiseki index:0
+key F11
+show-tooltip
+key F12
+msgbox Yes
+wait FormKaiin2
+# 先の退会日で退会にしてから、もう一度再入会（退会の翌日が先の日付）
+select-row grid 31
+key F3
+wait FormKaiin2_DlgEntry
+show-text iCode
+set iZaiseki index:2
+key F11
+wait FormKaiin2
+key F8
+wait FormKaiin2_DlgEntry
+type iCode 8004
+type iNyukaiDate 2027/04/01
+key F11
+wait FormKaiin2
+key F12
+wait FormMain2
+click navHikiotoshi
+click btnHikiotoshi
+wait FormHikiotoshi2
+type iDateYM 2026/12
+press Tab
+key F5
+msgbox Yes
+msgbox OK
+wait FormHikiotoshi2

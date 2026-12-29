@@ -1,0 +1,29 @@
+# QA-074 で NG になる（いまの版では、プレビューを閉じたあとの「expect-value iKaiinTo.SelectedValue 2」で止まる。原因は F010 と同じ）
+# F011-keep 会員一覧表（F011）で、一度出したあとも会員コードの範囲が残り、同じ範囲でもう一度出せる
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait FormMain2
+click navKaiin
+click btnRepKaiinList
+wait FormOutKaiinList2
+type iKaiinFrom 10002
+vkey Tab
+type iKaiinTo 10002
+vkey Tab
+expect-value iKaiinTo.SelectedValue 2
+key F9
+wait-long FormReportPreview2 120
+expect-value repInfo.MaxPage 1
+close
+wait FormOutKaiinList2
+expect-text iKaiinTo 10002
+expect-value iKaiinTo.SelectedValue 2
+expect-value iKaiinFrom.SelectedValue 2
+key F9
+wait-long FormReportPreview2 120
+expect-value repInfo.MaxPage 1
+close
+wait FormOutKaiinList2
+key F12
+wait FormMain2

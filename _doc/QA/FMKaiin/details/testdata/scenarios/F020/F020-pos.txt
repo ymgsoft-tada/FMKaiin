@@ -1,0 +1,37 @@
+# F020: 個別に編集して行を全部消した後も、選んでいる行と、編集・個別再作成の対象の会員が同じ（最後の会員を消した時も）
+#db qa-demo
+login 1 mihon
+wait-long FormMain2 120
+click navHikiotoshi
+click btnHikiotoshi
+wait-long FormHikiotoshi2 60
+set iDateYM 2026/12/01
+wait FormHikiotoshi2
+show-value dvGrid.Count
+select-row grid 3
+key F8
+wait FormHikiotoshi2_DlgEntry
+expect-text iKaiin 10004*
+repeat 6 key F4 | msgbox Yes | sleep 200
+expect-value dvHiki.Count 0
+key F11
+wait FormHikiotoshi2
+expect-value dvGrid.Count 13
+key F6
+msgbox No 10005
+select-row grid 12
+key F6
+msgbox No 10019
+key F8
+wait FormHikiotoshi2_DlgEntry
+expect-text iKaiin 10019*
+repeat 9 key F4 | msgbox Yes | sleep 200
+expect-value dvHiki.Count 0
+key F11
+wait FormHikiotoshi2
+expect-value dvGrid.Count 12
+show-value grid.Row
+show-value dvGrid.Row
+capture F020-pos
+key F6
+msgbox No

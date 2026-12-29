@@ -1,0 +1,26 @@
+ok 4 login 1 mihon
+ok 5 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 6 click navHikiotoshi
+ok 7 click btnHikiotoshi
+ok 8 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 9 set iDateYM 2026/06/01
+ok 10 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 11 select-row grid 0
+ok 12 key F8
+ok 13 wait FormHikiotoshi2_DlgEntry  [タイトル: 引落データ作成：引落データ編集]
+ok 14 select-row grid 0
+ok 15 type iCost 5  [→ 「5」（1 字）]
+ok 16 close
+ok 17 msgbox Yes キャンセル  [メッセージ: [確認] 入力内容をキャンセルします。編集した内容は破棄されますがよろしいですか？]
+ok 18 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 19 key F6
+ok 20 msgbox Yes 再作成します  [メッセージ: [確認] 10001：見本　太郎の引落データを再作成します。 / 作成済みのデータは全てクリアされますが、よろしいですか？]
+ok 21 msgbox OK 再作成しました  [メッセージ: [成功] 10001：見本　太郎の引落データを再作成しました。]
+ok 22 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+NG 0 (err.log) : 実行中に、エラー ログへの書き込みがありました。
+▼ [Error Log System] is starting... time = 2026/12/29 14:35:05
+▼---------- [2026/12/29 14:35:18][ : 0] CanUpdate
+書き戻す先の行がありません。
+
+
+FAILED 1

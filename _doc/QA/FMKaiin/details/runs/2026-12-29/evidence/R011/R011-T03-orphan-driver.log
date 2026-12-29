@@ -1,0 +1,34 @@
+ok 3 sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (900001, 9999, 1, #2026/12/01#, 1234, 1, #2026/12/10#, 1)  [行数: 1]
+ok 4 sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (900002, 1, 99999, #2026/12/01#, 4321, 1, #2026/12/10#, 1)  [行数: 1]
+ok 5 login 1 mihon
+ok 6 wait FormMain2  [タイトル: 会員管理システム]
+ok 8 click navHikiotoshi
+ok 9 click btnRepHikiMeisai
+ok 10 wait FormOutHikiotoshiKaiinMeisai2  [タイトル: 会員別引落明細表]
+ok 13 set rdoTangetsu checked:true
+ok 14 set iTaishoYM 2026/12/01
+ok 15 set iKaiinFrom index:-1
+ok 16 set iKaiinTo index:-1
+ok 17 set iCostFrom
+ok 18 set iCostTo
+ok 19 show-value rdoFukusu.Checked  [値: false]
+ok 20 show-value iTaishoYM.Value  [値: 2026/12/01]
+ok 21 show-value iTaishoYMTo.Value  [値: ]
+ok 22 show-value iKaiinFrom.SelectedValue  [値: ]
+ok 23 show-value iKaiinTo.SelectedValue  [値: ]
+ok 24 show-value iCostFrom.Value  [値: ]
+ok 25 show-value iCostTo.Value  [値: ]
+NG 26 key F9 : ApplicationException: 画面の処理の中で例外が起きました: System.NullReferenceException: オブジェクト参照がオブジェクト インスタンスに設定されていません。
+   場所 App.ReportHikiotoshiKaiinMeisai.CreateView(Object fromId, Object toId, Object fromCost, Object toCost)
+   場所 App.FormOutHikiotoshiKaiinMeisai2.preview()
+   場所 ComponentSUI.FunctionKeyBinder.Exec(Keys key)
+System.ApplicationException: 画面の処理の中で例外が起きました: System.NullReferenceException: オブジェクト参照がオブジェクト インスタンスに設定されていません。
+   場所 App.ReportHikiotoshiKaiinMeisai.CreateView(Object fromId, Object toId, Object fromCost, Object toCost)
+   場所 App.FormOutHikiotoshiKaiinMeisai2.preview()
+   場所 ComponentSUI.FunctionKeyBinder.Exec(Keys key) ---> System.Reflection.TargetInvocationException: 呼び出しのターゲットが例外をスローしました。 ---> System.NullReferenceException: オブジェクト参照がオブジェクト インスタンスに設定されていません。
+   場所 App.ReportHikiotoshiKaiinMeisai.CreateView(Object fromId, Object toId, Object fromCost, Object toCost)
+   場所 App.FormOutHikiotoshiKaiinMeisai2.preview()
+   場所 ComponentSUI.FunctionKeyBinder.Exec(Keys key)
+   --- 内部例外スタック トレースの終わり ---
+   --- 内部例外スタック トレースの終わり ---
+FAILED 1

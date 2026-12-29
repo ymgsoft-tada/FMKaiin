@@ -1,0 +1,30 @@
+ok 5 login 1 ＊＊＊
+ok 6 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 7 click btnRepKaiinJoho
+ok 8 wait FormOutKaiinJoho2  [タイトル: 会員情報]
+ok 9 key F9
+ok 10 wait FormReportPreview2  [タイトル: 印刷プレビュー]
+ok 11 show-text iZoom  [「138」（3 字）]
+ok 12 show-value iZoomList.Text  [値: ページ全体]
+ok 13 focus iZoomList  [フォーカス: iZoomList]
+ok 14 vkey Up  [フォーカス: iZoomList]
+ok 15 show-value iZoomList.Text  [値: 実際のサイズ]
+ok 16 show-value ppc.ZoomMode  [値: ActualSize]
+ok 17 show-text iZoom  [「100」（3 字）]
+ok 18 vkey Up  [フォーカス: iZoomList]
+ok 19 show-value iZoomList.Text  [値: 50%]
+ok 20 show-value ppc.ZoomMode  [値: Custom]
+ok 21 show-text iZoom  [「50」（2 字）]
+ok 22 vkey Home  [フォーカス: iZoomList]
+ok 23 show-value iZoomList.Text  [値: 400%]
+ok 24 expect-text iZoom 400
+ok 25 vkey End  [フォーカス: iZoomList]
+ok 26 show-value iZoomList.Text  [値: ページ全体]
+ok 27 expect-value ppc.ZoomMode WholePage
+ok 28 focus ppc  [フォーカス: ppc]
+ok 29 show-focus  [フォーカス: ppc]
+ok 30 vkey Escape  [フォーカス: ppc]
+ok 31 show-top  [FormReportPreview2 印刷プレビュー]
+ok 32 vkey Alt+F4  [フォーカス: ppc]
+ok 33 show-top  [FormReportPreview2 印刷プレビュー]
+ALL PASSED

@@ -1,5 +1,5 @@
 # R014-koza1 銀行コードマスターに無い銀行（会員 10002）・支店（10003）の口座。確認表と FB データが同じ口座を出すかを R014-koza1.check.py が照らす
-# いまの版では NG になる: T-R014-01
+# いまの版では NG になる: QA-009
 # 足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
 #db qa-demo
 #timeout 900

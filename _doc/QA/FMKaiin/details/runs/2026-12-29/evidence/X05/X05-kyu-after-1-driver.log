@@ -1,0 +1,49 @@
+ok 4 sql ALTER TABLE t_kaiin_kaihi DROP CONSTRAINT X05_fail  [行数: 0]
+ok 5 show-sql SELECT COUNT(*) FROM t_kaiin  [値: 21]
+ok 6 show-sql SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin >= 20  [値: 0]
+ok 7 login 0 ＊＊＊
+ok 8 wait-long FormMain2 300  [タイトル: 会員管理システム]
+ok 9 click navMaster
+ok 10 click btnMasterKyuDataIko
+ok 11 wait FormKyuDataIko2  [タイトル: 旧データ移行]
+ok 12 set tabMain index:2
+ok 13 set iFileKaiinExcel D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-kaiin.csv
+ok 14 set iFileKaiinText D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-kaiin-text.csv
+ok 15 set iFileKaiinYomikae D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-yomikae.csv
+ok 16 click btnKaiinCheck
+ok 17 wait-long FormLogView2 60  [タイトル: 実行結果]
+    F_No	F_Type	F_Message
+    1	0	■ 会員
+    2	0	D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-kaiin.csvを読み込みました。データ行：3件
+    3	0	会員のテキストを読み込みました。3件
+    4	0	診療科目読み替え表を読み込みました。コード：1件／名称：0件
+    5	0	突合のみ実行します。データベースは更新しません。
+    6	0	会員 10002：異動情報が変わります。
+    7	0	会員 20001：医師会会費・診療科・所属学会が変わります。
+    8	0	会員 20002：医師会会費・診療科が変わります。
+    9	3	会員情報を突合しました。追加：0件／更新：3件／変更なし：0件
+    （9 行）
+ok 18 show-table Table
+ok 19 click btnClose
+ok 20 wait FormKyuDataIko2  [タイトル: 旧データ移行]
+ok 21 click btnKaiinExec
+ok 22 msgbox Yes  [メッセージ: [旧データ移行] 会員の移行を実行します。よろしいですか？]
+ok 23 show-top  [FormLogView2 実行結果]
+ok 24 wait-long FormLogView2 60  [タイトル: 実行結果]
+    F_No	F_Type	F_Message
+    1	0	■ 会員
+    2	0	D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-kaiin.csvを読み込みました。データ行：3件
+    3	0	会員のテキストを読み込みました。3件
+    4	0	診療科目読み替え表を読み込みました。コード：1件／名称：0件
+    5	0	会員 10002：異動情報が変わります。
+    6	0	会員 20001：医師会会費・診療科・所属学会が変わります。
+    7	0	会員 20002：医師会会費・診療科が変わります。
+    8	3	会員情報を取り込みました。追加：0件／更新：3件／変更なし：0件
+    （8 行）
+ok 25 show-table Table
+ok 26 click btnClose
+ok 27 wait FormKyuDataIko2  [タイトル: 旧データ移行]
+ok 28 show-sql SELECT COUNT(*) FROM t_kaiin  [値: 21]
+ok 29 expect-sql 21 SELECT COUNT(*) FROM t_kaiin
+ok 30 show-sql SELECT ID_Kaiin, COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin >= 20 GROUP BY ID_Kaiin  [値: 20]
+ALL PASSED

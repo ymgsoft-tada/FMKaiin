@@ -1,0 +1,54 @@
+login 1 mihon
+wait FormMain2
+click btnKaiin
+wait FormKaiin2
+select-row grid 3
+key F3
+wait FormKaiin2_DlgEntry
+set iMemo 新の版で直した２
+set iAddr2 新の版で直した２
+key F11
+wait FormKaiin2
+key F12
+wait FormMain2
+click navHikiotoshi
+click btnRepHikiotoshiKakunin
+wait FormOutHikiotoshiKakunin2
+set iTaishoYM 2026/12/01
+key F9
+wait-long FormReportPreview2 900
+click btnSetting
+wait FormOutBlankSetting2
+show-value hScroll.Value
+show-value vScroll.Value
+set hScroll value:60
+set vScroll value:45
+click btnOK
+wait FormReportPreview2
+show-value repInfo.OffsetXMm
+show-value repInfo.OffsetYMm
+click btnSave
+filedialog out\m110-set.pdf
+wait-long FormReportPreview2 1800
+close
+wait FormOutHikiotoshiKakunin2
+key F12
+wait FormMain2
+click btnRepHikiotoshiKakunin
+wait FormOutHikiotoshiKakunin2
+set iTaishoYM 2026/12/01
+key F9
+wait-long FormReportPreview2 900
+show-value repInfo.OffsetXMm
+show-value repInfo.OffsetYMm
+click btnSave
+filedialog out\m110-set2.pdf
+wait-long FormReportPreview2 1800
+close
+wait FormOutHikiotoshiKakunin2
+key F12
+wait FormMain2
+click btnDataSave
+filedialog out\v110c.dbz
+msgbox OK
+wait FormMain2

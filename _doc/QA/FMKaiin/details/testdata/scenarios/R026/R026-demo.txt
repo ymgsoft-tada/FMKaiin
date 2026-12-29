@@ -1,0 +1,292 @@
+# 市民病院会費請求（F018・R026）: デモ用で 2025・2026 年度の全部の期と医会を出し、入力の端・保存の画面の扱い・開閉のくり返しを見る
+#   期待値: 出したファイルの中身は R026-demo.check.py が expected/demo/shimin.csv と照らす
+#   命令 filedialog-name・filedialog-over は、担当 G5 が足したもの（testdata/scenarios/F033/filedialog-commands.cs）
+#db qa-demo
+#timeout 1500
+login 1 mihon
+wait FormMain2
+click navKaiin
+click btnXlsShiminByoin
+wait FormOutExcelShimingyoinKaihi2
+expect-focus iYear
+show-value iYear.Value
+show-text iYear
+expect-text iPeriod Ⅰ期
+expect-value rdoKen.Checked true
+expect-value rdoShi.Checked false
+show-value iPeriod.DropDownStyle
+show-combo iPeriod
+tab-order Tab 6
+tab-order Shift+Tab 6
+tab-order Enter 6
+type iYear 2025
+press Tab
+set iPeriod index:0
+set rdoKen checked:true
+key F11
+filedialog-name
+filedialog out\demo-2025-1-Ken.xlsx
+sleep 1500
+wait FormOutExcelShimingyoinKaihi2
+msgbox-none
+type iYear 2025
+press Tab
+set iPeriod index:0
+set rdoShi checked:true
+key F11
+filedialog-name
+filedialog out\demo-2025-1-Shi.xlsx
+sleep 1500
+wait FormOutExcelShimingyoinKaihi2
+msgbox-none
+type iYear 2025
+press Tab
+set iPeriod index:1
+set rdoKen checked:true
+key F11
+filedialog-name
+filedialog out\demo-2025-2-Ken.xlsx
+sleep 1500
+wait FormOutExcelShimingyoinKaihi2
+msgbox-none
+type iYear 2025
+press Tab
+set iPeriod index:1
+set rdoShi checked:true
+key F11
+filedialog-name
+filedialog out\demo-2025-2-Shi.xlsx
+sleep 1500
+wait FormOutExcelShimingyoinKaihi2
+msgbox-none
+type iYear 2025
+press Tab
+set iPeriod index:2
+set rdoKen checked:true
+key F11
+filedialog-name
+filedialog out\demo-2025-3-Ken.xlsx
+sleep 1500
+wait FormOutExcelShimingyoinKaihi2
+msgbox-none
+type iYear 2025
+press Tab
+set iPeriod index:2
+set rdoShi checked:true
+key F11
+filedialog-name
+filedialog out\demo-2025-3-Shi.xlsx
+sleep 1500
+wait FormOutExcelShimingyoinKaihi2
+msgbox-none
+type iYear 2026
+press Tab
+set iPeriod index:0
+set rdoKen checked:true
+key F11
+filedialog-name
+filedialog out\demo-2026-1-Ken.xlsx
+sleep 1500
+wait FormOutExcelShimingyoinKaihi2
+msgbox-none
+type iYear 2026
+press Tab
+set iPeriod index:0
+set rdoShi checked:true
+key F11
+filedialog-name
+filedialog out\demo-2026-1-Shi.xlsx
+sleep 1500
+wait FormOutExcelShimingyoinKaihi2
+msgbox-none
+type iYear 2026
+press Tab
+set iPeriod index:1
+set rdoKen checked:true
+key F11
+filedialog-name
+filedialog out\demo-2026-2-Ken.xlsx
+sleep 1500
+wait FormOutExcelShimingyoinKaihi2
+msgbox-none
+type iYear 2026
+press Tab
+set iPeriod index:1
+set rdoShi checked:true
+key F11
+filedialog-name
+filedialog out\demo-2026-2-Shi.xlsx
+sleep 1500
+wait FormOutExcelShimingyoinKaihi2
+msgbox-none
+type iYear 2026
+press Tab
+set iPeriod index:2
+set rdoKen checked:true
+key F11
+filedialog-name
+filedialog out\demo-2026-3-Ken.xlsx
+sleep 1500
+wait FormOutExcelShimingyoinKaihi2
+msgbox-none
+type iYear 2026
+press Tab
+set iPeriod index:2
+set rdoShi checked:true
+key F11
+filedialog-name
+filedialog out\demo-2026-3-Shi.xlsx
+sleep 1500
+wait FormOutExcelShimingyoinKaihi2
+msgbox-none
+# 同じ条件をもう一度（D4）
+set iPeriod index:2
+set rdoShi checked:true
+key F11
+filedialog out\again-2026-3-Shi.xlsx
+sleep 1500
+wait FormOutExcelShimingyoinKaihi2
+# データの無い年度（D1）
+type iYear 2010
+press Tab
+key F11
+msgbox OK 対象となるデータがありません
+wait FormOutExcelShimingyoinKaihi2
+# 範囲の端（2100 年度の Ⅲ期は 2101 年 1〜3 月を含む）
+type iYear 2100
+press Tab
+set iPeriod index:2
+key F11
+show-top
+filedialog-name
+filedialog out\y2100-3.xlsx
+sleep 1500
+wait FormOutExcelShimingyoinKaihi2
+msgbox-none
+type iYear 1868
+press Tab
+show-value iYear.Value
+key F11
+msgbox OK 対象となるデータがありません
+wait FormOutExcelShimingyoinKaihi2
+# 年の欄の打ち方（A1・A2・A5）
+type iYear 2026
+press Tab
+type iYear abc
+show-text iYear
+press Tab
+show-text iYear
+show-value iYear.Value
+type iYear ２０２５
+press Tab
+show-value iYear.Value
+type iYear 26
+press Tab
+show-value iYear.Value
+type iYear R7
+press Tab
+show-value iYear.Value
+type iYear H31
+press Tab
+show-value iYear.Value
+type iYear 2101
+press Tab
+show-value iYear.Value
+type iYear 3026
+press Tab
+type iYear 2026
+press Tab
+show-value iYear.Value
+set iPeriod index:2
+set rdoShi checked:true
+key F11
+filedialog out\typo-2026-3-Shi.xlsx
+sleep 1500
+wait FormOutExcelShimingyoinKaihi2
+type iYear 2026/13
+press Tab
+show-text iYear
+show-value iYear.Value
+type iYear 2025
+press Tab
+type iYear 2026/13
+vkey F11
+show-top
+filedialog-name
+filedialog cancel
+wait FormOutExcelShimingyoinKaihi2
+type iYear 2026
+press Tab
+paste iYear \s2024\s
+press Tab
+show-value iYear.Value
+# 空（A4）
+type iYear
+press Tab
+show-value iYear.Value
+key F11
+expect-tooltip 空欄
+msgbox-none
+type iYear 2026
+press Tab
+# 期の欄に打つ
+focus iPeriod
+type iPeriod Ⅳ期
+press Tab
+show-text iPeriod
+show-value iPeriod.SelectedValue
+set iPeriod index:0
+# 保存の画面: 取り消し・.xls・上書き・2 度押し・Esc（B2・B6・D5）
+key F11
+filedialog cancel
+wait FormOutExcelShimingyoinKaihi2
+msgbox-none
+key F11
+filedialog out\ext.xls
+sleep 1500
+wait FormOutExcelShimingyoinKaihi2
+expect-file out\ext.xlsx exists
+expect-file out\ext.xls missing
+key F11
+filedialog out\noext
+sleep 1500
+wait FormOutExcelShimingyoinKaihi2
+expect-file out\noext.xlsx exists
+set rdoShi checked:true
+key F11
+filedialog-over out\demo-2026-1-Ken.xlsx No
+sleep 800
+wait FormOutExcelShimingyoinKaihi2
+msgbox-none
+set rdoKen checked:true
+key F11
+filedialog out\over.xlsx
+sleep 1500
+wait FormOutExcelShimingyoinKaihi2
+set rdoShi checked:true
+key F11
+filedialog-over out\over.xlsx Yes
+sleep 1500
+wait FormOutExcelShimingyoinKaihi2
+msgbox-none
+vkey F11 2 200
+filedialog cancel
+sleep 1500
+show-top
+wait FormOutExcelShimingyoinKaihi2
+msgbox-none
+vkey Escape
+sleep 500
+show-top
+wait FormOutExcelShimingyoinKaihi2
+capture R026-form
+key F12
+wait FormMain2
+res
+repeat 3 click btnXlsShiminByoin | wait FormOutExcelShimingyoinKaihi2 | key F12 | wait FormMain2
+res
+repeat 20 click btnXlsShiminByoin | wait FormOutExcelShimingyoinKaihi2 | key F12 | wait FormMain2
+res
+open-time click:btnXlsShiminByoin FormOutExcelShimingyoinKaihi2
+key F12
+wait FormMain2

@@ -1,0 +1,104 @@
+ok 5 sql ALTER TABLE t_iryokikan ADD CONSTRAINT RD_fail CHECK (IRK_Code <> 20007)  [行数: 0]
+ok 6 login 1 mihon
+ok 7 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 8 click navMaster
+ok 9 click btnMasterIryoKikan
+ok 10 wait FormMasterIryoKikan2  [タイトル: 医療機関マスタ]
+ok 11 show-value dvKikan.Count  [値: 6]
+ok 12 vkey F2  [フォーカス: iCode]
+ok 13 wait FormMasterIryoKikan2_DlgEntry  [タイトル: 医療機関マスタ：追加]
+ok 14 show-text iCode  [「20007」（5 字）]
+ok 15 type-read iShisetsuName しっぱい|失敗の医院  [→ 「失敗の医院」（5 字）]
+ok 16 type iShisetsuKana ｼｯﾊﾟｲﾉｲｲﾝ  [→ 「ｼｯﾊﾟｲﾉｲｲﾝ」（9 字）]
+ok 17 click btnKamokuAdd
+ok 18 set iHyoboKamoku index:3
+ok 19 show-value dvIryokikanShinryo.Count  [値: 1]
+ok 20 vkey F11  [フォーカス: Button]
+ok 21 sleep 1500
+ok 22 show-top  [ThreadExceptionDialog Microsoft .NET Framework]
+ok 23 show-sql SELECT COUNT(*) FROM t_iryokikan WHERE ID_Iryokikan = 7  [値: 0]
+ok 24 show-sql SELECT COUNT(*) FROM t_iryokikan_shinryoka WHERE ID_Iryokikan = 7  [値: 1]
+ok 25 wait ThreadExceptionDialog  [タイトル: Microsoft .NET Framework]
+ok 26 capture add-crash
+ok 27 close
+ok 28 wait-long FormMasterIryoKikan2 60  [タイトル: 医療機関マスタ]
+ok 29 show-top  [FormMasterIryoKikan2 医療機関マスタ]
+ok 30 show-value dvKikan.Count  [値: 6]
+ok 31 put result\lockon.png on
+ok 32 sleep 3000
+ok 33 type iCodeIryo 20005  [→ 「20005」（5 字）]
+ok 34 select-row grid 0
+ok 35 key F4
+ok 36 msgbox Yes  [メッセージ: [確認] 20005 : みほん旧診療所を削除しますか？]
+ok 37 wait-long FormMasterIryoKikan2 90  [タイトル: 医療機関マスタ]
+ok 38 show-top  [FormMasterIryoKikan2 医療機関マスタ]
+ok 39 capture del-after
+ok 40 show-value dvKikan.Count  [値: 1]
+ok 41 show-sql SELECT COUNT(*) FROM t_iryokikan WHERE ID_Iryokikan = 5  [値: 1]
+ok 42 show-sql SELECT COUNT(*) FROM t_iryokikan_shinryoka WHERE ID_Iryokikan = 5  [値: 0]
+ok 43 put result\lockoff.png off
+ok 44 sleep 3000
+ok 45 click btnClear
+ok 46 show-value dvKikan.Count  [値: 6]
+ok 47 type iCodeIryo 20005  [→ 「20005」（5 字）]
+ok 48 select-row grid 0
+ok 49 key F3
+ok 50 wait FormMasterIryoKikan2_DlgEntry  [タイトル: 医療機関マスタ：訂正]
+ok 51 show-text iShisetsuName  [「みほん旧診療所」（7 字）]
+ok 52 show-value dvIryokikanShinryo.Count  [値: 0]
+ok 53 key F12
+ok 54 wait FormMasterIryoKikan2  [タイトル: 医療機関マスタ]
+ok 55 click btnClear
+ok 56 type iCodeIryo 20003  [→ 「20003」（5 字）]
+ok 57 select-row grid 0
+ok 58 key F3
+ok 59 wait FormMasterIryoKikan2_DlgEntry  [タイトル: 医療機関マスタ：訂正]
+ok 60 type iShisetsuName 後の医院  [→ 「後の医院」（4 字）]
+ok 61 key F11
+ok 62 wait-long FormMasterIryoKikan2 90  [タイトル: 医療機関マスタ]
+ok 63 show-top  [FormMasterIryoKikan2 医療機関マスタ]
+ok 64 show-sql SELECT IRK_Name FROM t_iryokikan WHERE ID_Iryokikan = 3  [値: 後の医院]
+ok 65 show-sql SELECT COUNT(*) FROM t_iryokikan WHERE ID_Iryokikan = 5  [値: 1]
+ok 66 show-sql SELECT COUNT(*) FROM t_iryokikan WHERE ID_Iryokikan = 7  [値: 0]
+ok 67 show-sql SELECT COUNT(*) FROM t_iryokikan_shinryoka WHERE ID_Iryokikan = 5  [値: 0]
+ok 68 show-sql SELECT COUNT(*) FROM t_iryokikan_shinryoka WHERE ID_Iryokikan = 7  [値: 1]
+ok 69 key F12
+ok 70 wait FormMain2  [タイトル: 会員管理システム]
+NG 0 (err.log) : 実行中に、エラー ログへの書き込みがありました。
+▼ [Error Log System] is starting... time = 2026/12/29 15:34:13
+▼---------- [2026/12/29 15:34:25][ : 0] Update
+の書き出しに失敗。
+
+▼---------- [2026/12/29 15:34:25][ : 0] Update
+■■■ Exception
+   Source     = Microsoft JET Database Engine
+   Type       = System.Data.OleDb.OleDbException
+   Message    = One or more values are prohibited by the validation rule 'RD_fail' set for 't_iryokikan'.  Enter a value that the expression for this field can accept.
+   StackTrace = 
+   場所 System.Data.Common.DbDataAdapter.UpdatedRowStatusErrors(RowUpdatedEventArgs rowUpdatedEvent, BatchCommandInfo[] batchCommands, Int32 commandCount)
+   場所 System.Data.Common.DbDataAdapter.UpdatedRowStatus(RowUpdatedEventArgs rowUpdatedEvent, BatchCommandInfo[] batchCommands, Int32 commandCount)
+   場所 System.Data.Common.DbDataAdapter.Update(DataRow[] dataRows, DataTableMapping tableMapping)
+   場所 System.Data.Common.DbDataAdapter.UpdateFromDataTable(DataTable dataTable, DataTableMapping tableMapping)
+   場所 System.Data.Common.DbDataAdapter.Update(DataTable dataTable)
+   場所 ComponentDB.DBAdapter.Update(DataTable dtbl)
+■■■ Exception
+
+▼---------- [2026/12/29 15:34:44][ : 0] Update
+の書き出しに失敗。
+
+▼---------- [2026/12/29 15:34:44][ : 0] Update
+■■■ Exception
+   Source     = Microsoft JET Database Engine
+   Type       = System.Data.OleDb.OleDbException
+   Message    = Could not update; currently locked.
+   StackTrace = 
+   場所 System.Data.Common.DbDataAdapter.UpdatedRowStatusErrors(RowUpdatedEventArgs rowUpdatedEvent, BatchCommandInfo[] batchCommands, Int32 commandCount)
+   場所 System.Data.Common.DbDataAdapter.UpdatedRowStatus(RowUpdatedEventArgs rowUpdatedEvent, BatchCommandInfo[] batchCommands, Int32 commandCount)
+   場所 System.Data.Common.DbDataAdapter.Update(DataRow[] dataRows, DataTableMapping tableMapping)
+   場所 System.Data.Common.DbDataAdapter.UpdateFromDataTable(DataTable dataTable, DataTableMapping tableMapping)
+   場所 System.Data.Common.DbDataAdapter.Update(DataTable dataTable)
+   場所 ComponentDB.DBAdapter.Update(DataTable dtbl)
+■■■ Exception
+
+
+FAILED 1

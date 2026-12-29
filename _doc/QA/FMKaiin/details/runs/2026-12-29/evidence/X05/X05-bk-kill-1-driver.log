@@ -1,0 +1,4 @@
+ok 4 login 1 mihon
+ok 5 wait-long FormMain2 300  [タイトル: 会員管理システム]
+ok 6 kill-on-exists out\k.dbz
+ok 7 click btnDataSave

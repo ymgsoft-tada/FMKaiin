@@ -1,0 +1,31 @@
+ok 4 login 1 mihon
+ok 5 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 6 click navMaster
+ok 7 click btnMasterIryoKikan
+ok 8 wait FormMasterIryoKikan2  [タイトル: 医療機関マスタ]
+ok 9 key F2
+ok 10 wait FormMasterIryoKikan2_DlgEntry  [タイトル: 医療機関マスタ：追加]
+ok 11 kbd  [キー配列 00000411]
+ok 12 show-value iShisetsuName.MaxLength  [値: 30]
+ok 13 show-value iShisetsuName.ImeMode  [値: Hiragana]
+ok 14 show-value iShisetsuKana.ImeMode  [値: Hiragana]
+ok 15 show-value iCode.ImeMode  [値: Disable]
+ok 17 ime-commit iShisetsuName 見本医院|みほんいいん  [配列=4110411 IME の窓=True 性質=1D000A 設定できる文字列=7 文脈=True 開いていた=True 開く=True 入れる=True 確定=True → 「見本医院」（4 字） ImeMode=Hiragana]
+ok 18 show-text iShisetsuName  [「見本医院」（4 字）]
+ok 19 show-text iShisetsuKana  [「」（0 字）]
+ok 21 ime-commit iShisetsuName {医*200}  [配列=4110411 IME の窓=True 性質=1D000A 設定できる文字列=7 文脈=True 開いていた=True 開く=True 入れる=True 確定=True → 「見本医院医医医医医医医医医医医医医医医医医医医医医医医医医医」（30 字） ImeMode=Hiragana]
+ok 22 show-text iShisetsuName  [「見本医院医医医医医医医医医医医医医医医医医医医医医医医医医医」（30 字）]
+ok 23 type iShisetsuName {医*200}  [→ 「医医医医医医医医医医医医医医医医医医医医医医医医医医医医医医」（30 字）]
+ok 24 show-text iShisetsuName  [「医医医医医医医医医医医医医医医医医医医医医医医医医医医医医医」（30 字）]
+ok 26 type iShisetsuKana  [→ 「」（0 字）]
+ok 27 ime-commit iShisetsuKana かな漢字ｶﾅABCあ  [配列=4110411 IME の窓=True 性質=1D000A 設定できる文字列=7 文脈=True 開いていた=True 開く=True 入れる=True 確定=True → 「かな漢字ｶﾅABCあ」（10 字） ImeMode=Hiragana]
+ok 28 show-text iShisetsuKana  [「かな漢字ｶﾅABCあ」（10 字）]
+ok 29 type iShisetsuKana かな漢字ｶﾅABCあ  [→ 「かな漢字ｶﾅABCあ」（10 字）]
+ok 30 show-text iShisetsuKana  [「かな漢字ｶﾅABCあ」（10 字）]
+ok 32 ime-commit iCode １２３あ  [配列=4110411 IME の窓=True 性質=1D000A 設定できる文字列=7 文脈=False → 「20007」（5 字） ImeMode=Disable]
+ok 33 show-text iCode  [「20007」（5 字）]
+ok 34 type iCode １２３あ  [→ 「123」（3 字）]
+ok 35 show-text iCode  [「123」（3 字）]
+ok 36 ime-commit iPost1 １２３あ  [配列=4110411 IME の窓=True 性質=1D000A 設定できる文字列=7 文脈=False → 「」（0 字） ImeMode=Disable]
+ok 37 show-text iPost1  [「」（0 字）]
+ALL PASSED

@@ -1,0 +1,30 @@
+# R038-boundary FB データ作成（2026/11）の結果の画面から、ログを CSV に出す
+# 足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
+#db qa-boundary
+#timeout 600
+login 1 mihon
+wait-long FormMain2 90
+click navHikiotoshi
+click btnCreateBankFile
+wait FormCreateBankFile2
+type iDateYM 2026/11
+press Tab
+type iDate 2026/11/25
+press Tab
+key F11
+filedialog out\fb202611.TXT
+wait-long FormLogView2 120
+expect-title 実行結果
+show-value InitialLogFileName
+show-table dv
+dump-table Table out\log-table.tsv
+show-focus
+tab-order Tab 4
+capture R038-boundary-screen
+click btnLog
+filedialog out\log.csv
+msgbox OK
+wait FormLogView2
+click btnClose
+wait FormCreateBankFile2
+expect-file out\log.csv exists

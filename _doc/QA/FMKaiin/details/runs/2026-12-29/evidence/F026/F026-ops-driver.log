@@ -1,0 +1,147 @@
+ok 4 login 1 mihon
+ok 5 wait FormMain2  [タイトル: 会員管理システム]
+ok 7 res  [USER 115, GDI 98, ハンドル 702, Private 91732 KB, 最大 Working 125224 KB, 管理 18105 KB]
+ok 8 click navHikiotoshi
+ok 9 open-time click:btnRepHikiIkaiShukei FormOutHikiotoshiIkaiShukei2  [402ms]
+ok 10 show-focus  [フォーカス: rdoTangetsu]
+ok 11 show-value rdoTangetsu.Checked  [値: true]
+ok 12 show-value iTaishoYM.Value  [値: 2026/12/01]
+ok 13 show-value iTaishoYMTo.Value  [値: ]
+ok 14 expect-enabled iTaishoYMTo false
+ok 15 capture r013-open
+ok 16 tab-order Tab 8  [rdoTangetsu → iTaishoYM → iIkaiFrom → iIkaiTo → rdoTangetsu → iTaishoYM → iIkaiFrom → iIkaiTo → rdoTangetsu]
+ok 17 tab-order Shift+Tab 8  [rdoTangetsu → iIkaiTo → iIkaiFrom → iTaishoYM → rdoTangetsu → iIkaiTo → iIkaiFrom → iTaishoYM → rdoTangetsu]
+ok 18 tab-order Enter 8  [rdoTangetsu → iTaishoYM → iIkaiFrom → iIkaiTo → rdoTangetsu → iTaishoYM → iIkaiFrom → iIkaiTo → rdoTangetsu]
+ok 21 set iTaishoYM
+ok 22 key F9
+ok 23 show-tooltip  [[入力必須項目] 空欄にする事はできません。]
+ok 24 show-focus  [フォーカス: iTaishoYM]
+ok 25 msgbox-none
+ok 26 set iTaishoYM 2026/12/01
+ok 27 set rdoFukusu checked:true
+ok 28 show-value iTaishoYMTo.Value  [値: 2026/12/01]
+ok 29 expect-enabled iTaishoYMTo true
+ok 30 set iTaishoYMTo
+ok 31 key F9
+ok 32 show-tooltip  [[入力必須項目] 空欄にする事はできません。]
+ok 33 show-focus  [フォーカス: iTaishoYMTo]
+ok 34 msgbox-none
+ok 35 set rdoTangetsu checked:true  [注意: フォーカスが移らなかった（行へ書き戻されない可能性がある。一覧の入力欄なら、先に call sgrid.SelectInput で入力状態にする）]
+ok 36 set rdoFukusu checked:true
+ok 37 show-value iTaishoYMTo.Value  [値: 2026/12/01]
+ok 38 set rdoTangetsu checked:true
+ok 41 type iTaishoYM 2026/12  [→ 「2026/12」（7 字）]
+ok 42 vkey Tab  [フォーカス: iIkaiFrom]
+ok 43 type iTaishoYM 202611  [→ 「202611」（6 字）]
+ok 44 vkey Tab  [フォーカス: iIkaiFrom]
+ok 45 show-value iTaishoYM.Value  [値: 2026/11/01]
+ok 46 show-text iTaishoYM  [「令和 08年11月」（9 字）]
+ok 47 type iTaishoYM 2026/12  [→ 「2026/12」（7 字）]
+ok 48 vkey Tab  [フォーカス: iIkaiFrom]
+ok 49 type iTaishoYM R8.11  [→ 「R8.11」（5 字）]
+ok 50 vkey Tab  [フォーカス: iIkaiFrom]
+ok 51 show-value iTaishoYM.Value  [値: 2026/11/01]
+ok 52 show-text iTaishoYM  [「令和 08年11月」（9 字）]
+ok 53 type iTaishoYM 2026/12  [→ 「2026/12」（7 字）]
+ok 54 vkey Tab  [フォーカス: iIkaiFrom]
+ok 55 type iTaishoYM ２０２６／１１  [→ 「2026/11」（7 字）]
+ok 56 vkey Tab  [フォーカス: iIkaiFrom]
+ok 57 show-value iTaishoYM.Value  [値: 2026/11/01]
+ok 58 show-text iTaishoYM  [「令和 08年11月」（9 字）]
+ok 59 type iTaishoYM 2026/12  [→ 「2026/12」（7 字）]
+ok 60 vkey Tab  [フォーカス: iIkaiFrom]
+ok 61 type iTaishoYM H31.4  [→ 「H31.4」（5 字）]
+ok 62 vkey Tab  [フォーカス: iIkaiFrom]
+ok 63 show-value iTaishoYM.Value  [値: 2019/04/01]
+ok 64 show-text iTaishoYM  [「平成 31年04月」（9 字）]
+ok 65 type iTaishoYM 2026/12  [→ 「2026/12」（7 字）]
+ok 66 vkey Tab  [フォーカス: iIkaiFrom]
+ok 67 type iTaishoYM 11  [→ 「11」（2 字）]
+ok 68 vkey Tab  [フォーカス: iIkaiFrom]
+ok 69 show-value iTaishoYM.Value  [値: 2026/11/01]
+ok 70 show-text iTaishoYM  [「令和 08年11月」（9 字）]
+ok 71 type iTaishoYM 2026/12  [→ 「2026/12」（7 字）]
+ok 72 vkey Tab  [フォーカス: iIkaiFrom]
+ok 73 type iTaishoYM 2026/2/30  [→ 「2026/2/30」（9 字）]
+ok 74 vkey Tab  [フォーカス: iIkaiFrom]
+ok 75 show-value iTaishoYM.Value  [値: 2026/02/01]
+ok 76 show-text iTaishoYM  [「令和 08年02月」（9 字）]
+ok 77 type iTaishoYM 2026/12  [→ 「2026/12」（7 字）]
+ok 78 vkey Tab  [フォーカス: iIkaiFrom]
+ok 79 type iTaishoYM 2026/13  [→ 「2026/13」（7 字）]
+ok 80 vkey Tab  [フォーカス: iIkaiFrom]
+ok 81 show-value iTaishoYM.Value  [値: 2026/12/01]
+ok 82 show-text iTaishoYM  [「令和 08年12月」（9 字）]
+ok 83 type iTaishoYM 2026/12  [→ 「2026/12」（7 字）]
+ok 84 vkey Tab  [フォーカス: iIkaiFrom]
+ok 85 type iTaishoYM abc  [→ 「R08/12」（6 字）]
+ok 86 vkey Tab  [フォーカス: iIkaiFrom]
+ok 87 show-value iTaishoYM.Value  [値: 2026/12/01]
+ok 88 show-text iTaishoYM  [「令和 08年12月」（9 字）]
+ok 91 set iIkaiFrom index:-1
+ok 92 type iIkaiFrom 40400  [→ 「40400」（5 字）]
+ok 93 vkey Tab  [フォーカス: iIkaiTo]
+ok 94 show-value iIkaiFrom.SelectedValue  [値: 1025]
+ok 95 show-text iIkaiFrom  [「内科医会」（4 字）]
+ok 96 set iIkaiFrom index:-1
+ok 97 type iIkaiFrom 内科  [→ 「内科」（2 字）]
+ok 98 vkey Tab  [フォーカス: iIkaiTo]
+ok 99 show-value iIkaiFrom.SelectedValue  [値: 1025]
+ok 100 show-text iIkaiFrom  [「内科医会」（4 字）]
+ok 101 set iIkaiFrom index:-1
+ok 102 type iIkaiFrom ナイカ  [→ 「ナイカ」（3 字）]
+ok 103 vkey Tab  [フォーカス: iIkaiTo]
+ok 104 show-value iIkaiFrom.SelectedValue  [値: ]
+ok 105 show-text iIkaiFrom  [「」（0 字）]
+ok 106 set iIkaiFrom index:-1
+ok 107 type iIkaiFrom 99998  [→ 「99998」（5 字）]
+ok 108 vkey Tab  [フォーカス: iIkaiTo]
+ok 109 show-value iIkaiFrom.SelectedValue  [値: ]
+ok 110 show-text iIkaiFrom  [「」（0 字）]
+ok 111 set iIkaiFrom index:-1
+ok 112 type iIkaiFrom 3  [→ 「3」（1 字）]
+ok 113 vkey Tab  [フォーカス: iIkaiTo]
+ok 114 show-value iIkaiFrom.SelectedValue  [値: 41]
+ok 115 show-text iIkaiFrom  [「市医A」（3 字）]
+ok 116 set iIkaiFrom index:-1
+ok 117 type iIkaiFrom 00003  [→ 「00003」（5 字）]
+ok 118 vkey Tab  [フォーカス: iIkaiTo]
+ok 119 show-value iIkaiFrom.SelectedValue  [値: ]
+ok 120 show-text iIkaiFrom  [「」（0 字）]
+ok 121 set iIkaiFrom index:-1
+ok 122 paste iIkaiFrom 40400  [→ 「40400」（5 字）]
+ok 123 vkey Tab  [フォーカス: iIkaiTo]
+ok 124 show-value iIkaiFrom.SelectedValue  [値: 1025]
+ok 125 set iIkaiFrom index:-1
+ok 128 set iTaishoYM 2026/12/01
+ok 129 focus iTaishoYM  [フォーカス: iTaishoYM]
+ok 130 vkey F9 3 50  [フォーカス: ppc]
+ok 131 wait-long FormReportPreview2 180  [タイトル: 印刷プレビュー]
+ok 132 close
+ok 133 wait FormOutHikiotoshiIkaiShukei2  [タイトル: 所属医会別引落集計表]
+ok 134 msgbox-none
+ok 135 show-top  [FormOutHikiotoshiIkaiShukei2 所属医会別引落集計表]
+ok 138 type iTaishoYM 2026/10  [→ 「2026/10」（7 字）]
+ok 139 vkey F9  [フォーカス: ppc]
+ok 140 wait-long FormReportPreview2 180  [タイトル: 印刷プレビュー]
+ok 141 show-value repInfo.MaxPage  [値: 2]
+ok 142 click btnSave
+ok 143 filedialog out\r013-f-noleave.pdf  [ダイアログ: 名前を付けて保存]
+ok 144 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 145 close
+ok 146 wait FormOutHikiotoshiIkaiShukei2  [タイトル: 所属医会別引落集計表]
+ok 149 key F9
+ok 150 wait-long FormReportPreview2 180  [タイトル: 印刷プレビュー]
+ok 151 click btnSave
+ok 152 filedialog cancel  [ダイアログ: 名前を付けて保存]
+ok 153 wait FormReportPreview2  [タイトル: 印刷プレビュー]
+ok 154 close
+ok 155 wait FormOutHikiotoshiIkaiShukei2  [タイトル: 所属医会別引落集計表]
+ok 158 vkey Escape  [フォーカス: iTaishoYM]
+ok 159 show-top  [FormOutHikiotoshiIkaiShukei2 所属医会別引落集計表]
+ok 160 key F12
+ok 161 wait FormMain2  [タイトル: 会員管理システム]
+ok 164 res  [USER 192, GDI 213, ハンドル 1361, Private 123176 KB, 最大 Working 221296 KB, 管理 18625 KB]
+ok 165 repeat 20 click navHikiotoshi | click btnRepHikiIkaiShukei | wait FormOutHikiotoshiIkaiShukei2 | key F12 | wait FormMain2  [20 回 48610ms]
+ok 166 res  [USER 187, GDI 215, ハンドル 1317, Private 121104 KB, 最大 Working 221296 KB, 管理 18624 KB]
+ALL PASSED

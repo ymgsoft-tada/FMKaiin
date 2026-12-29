@@ -1,0 +1,68 @@
+ok 4 show-sql SELECT Kaiin_Name FROM t_kaiin WHERE CD_Kaiin = 102  [値: O'Brien, "J" %*[]
+ok 5 login 1 mihon
+ok 6 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 7 click navKaiin
+ok 8 click btnKaiin
+ok 9 wait-long FormKaiin2 60  [タイトル: 会員データ]
+ok 10 set chkUnUsed checked:true
+ok 11 show-value dvKaiin.Count  [値: 52]
+ok 12 type iSearch %  [→ 「%」（1 字）]
+ok 13 show-value dvKaiin.Count  [値: 52]
+ok 14 type iSearch *  [→ 「*」（1 字）]
+ok 15 show-value dvKaiin.Count  [値: 0]
+ok 16 type iSearch [  [→ 「[」（1 字）]
+ok 17 show-value dvKaiin.Count  [値: 0]
+ok 18 type iSearch _  [→ 「_」（1 字）]
+ok 19 show-value dvKaiin.Count  [値: 0]
+ok 20 type iSearch  [→ 「」（0 字）]
+ok 21 type iSearchZaisekiFrom 1.5  [→ 「15」（2 字）]
+ok 22 show-text iSearchZaisekiFrom  [「15」（2 字）]
+ok 23 click btnClear
+ok 25 type iSearch 3201  [→ 「3201」（4 字）]
+ok 26 show-value dvKaiin.Count  [値: 1]
+ok 27 key F6
+ok 28 wait FormKaiin2_DlgHistory  [タイトル: 会員情報：在籍期間]
+    F_Code	F_Range	F_From
+    3201	平成22年04月01日 ～ 令和08年11月10日（16年7ヶ月）	2010/04/01
+    （1 行）
+ok 29 show-table dvGrid
+ok 30 show-value iTotal.Text  [値:  16年7ヶ月]
+ok 31 capture F054-3201
+ok 32 key F12
+ok 33 wait FormKaiin2  [タイトル: 会員データ]
+ok 34 type iSearch 3202  [→ 「3202」（4 字）]
+ok 35 show-value dvKaiin.Count  [値: 1]
+ok 36 key F6
+ok 37 wait FormKaiin2_DlgHistory  [タイトル: 会員情報：在籍期間]
+    F_Code	F_Range	F_From
+    3201	平成22年04月01日 ～ 令和08年11月10日（16年7ヶ月）	2010/04/01
+    3202	令和08年11月11日 ～ 令和08年12月29日（0年1ヶ月）	2026/11/11
+    （2 行）
+ok 38 show-table dvGrid
+ok 39 show-value iTotal.Text  [値:  16年8ヶ月]
+ok 40 key F12
+ok 41 wait FormKaiin2  [タイトル: 会員データ]
+ok 42 type iSearch 3105  [→ 「3105」（4 字）]
+ok 43 show-value dvKaiin.Count  [値: 1]
+ok 44 key F6
+ok 45 wait FormKaiin2_DlgHistory  [タイトル: 会員情報：在籍期間]
+    F_Code	F_Range	F_From
+    3105	平成22年04月01日 ～ 令和09年03月31日（17年0ヶ月）	2010/04/01
+    （1 行）
+ok 46 show-table dvGrid
+ok 47 show-value iTotal.Text  [値:  17年0ヶ月]
+ok 48 capture F054-3105
+ok 49 key F12
+ok 50 wait FormKaiin2  [タイトル: 会員データ]
+NG 51 show-sql SELECT Kaiin_DateJoin & '|' & Kaiin_DateLeave & '|' & Kaiin_TypeZaiseki FROM t_kaiin WHERE CD_Kaiin = 3105 : OleDbException: 1 つ以上の必要なパラメーターの値が設定されていません。
+System.Data.OleDb.OleDbException (0x80040E10): 1 つ以上の必要なパラメーターの値が設定されていません。
+   場所 System.Data.OleDb.OleDbCommand.ExecuteCommandTextErrorHandling(OleDbHResult hr)
+   場所 System.Data.OleDb.OleDbCommand.ExecuteCommandTextForSingleResult(tagDBPARAMS dbParams, Object& executeResult)
+   場所 System.Data.OleDb.OleDbCommand.ExecuteCommandText(Object& executeResult)
+   場所 System.Data.OleDb.OleDbCommand.ExecuteCommand(CommandBehavior behavior, Object& executeResult)
+   場所 System.Data.OleDb.OleDbCommand.ExecuteReaderInternal(CommandBehavior behavior, String method)
+   場所 System.Data.OleDb.OleDbCommand.ExecuteScalar()
+   場所 UiDriver.Scalar(String sql)
+   場所 UiDriver.Run(String cmd, String arg)
+   場所 UiDriver.Automate()
+FAILED 1

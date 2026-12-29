@@ -1,0 +1,31 @@
+ok 4 login 1 mihon
+ok 5 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 6 click navKaiin
+ok 7 click btnKaiin
+ok 8 wait-long FormKaiin2 60  [タイトル: 会員データ]
+ok 9 key F2
+ok 10 wait-long FormKaiin2_DlgEntry 60  [タイトル: 会員データ：追加]
+ok 11 ime-fields result\RC-fields-F004.tsv  [97 欄 → result\RC-fields-F004.tsv]
+ok 13 ime-probe iName both 見本　太郎|みほん　たろう  [型=both 文脈=True 入れる=True 変換中「」読み「」 確定=True 確定の文字「見本　太郎」確定の読み「」 欄に届いた: [開始][変換 800][終わり] WM_IME_CHAR=5 WM_CHAR=5 届いた確定の読み=(なし) 部品の知らせ=(なし) → 「見本　太郎」（5 字）]
+ok 14 show-text iNameFurigana  [「」（0 字）]
+ok 15 type iName  [→ 「」（0 字）]
+ok 16 type iNameFurigana  [→ 「」（0 字）]
+ok 18 ime-probe iName kana 見本　太郎|みほん　たろう  [型=kana 文脈=True 入れる=True 変換中「」読み「」 確定=True 確定の文字「見本　太郎」確定の読み「」 欄に届いた: [開始][変換 800][終わり] WM_IME_CHAR=5 WM_CHAR=5 届いた確定の読み=(なし) 部品の知らせ=(なし) → 「見本　太郎」（5 字）]
+ok 19 show-text iNameFurigana  [「」（0 字）]
+ok 20 type iName  [→ 「」（0 字）]
+ok 21 type iNameFurigana  [→ 「」（0 字）]
+ok 23 ime-probe iName comp 見本|  [型=comp 文脈=True 入れる=True 変換中「」読み「」 確定=True 確定の文字「見本」確定の読み「」 欄に届いた: [開始][変換 800][終わり] WM_IME_CHAR=2 WM_CHAR=2 届いた確定の読み=(なし) 部品の知らせ=(なし) → 「見本」（2 字）]
+ok 24 show-text iNameFurigana  [「」（0 字）]
+ok 25 type iName  [→ 「」（0 字）]
+ok 26 type iNameFurigana  [→ 「」（0 字）]
+ok 28 ime-probe iName hira x|みほん  [型=hira 文脈=True 入れる=True 変換中「」読み「」 変換=False 変換後「みほん」読み「」 確定=True 確定の文字「みほん」確定の読み「」 欄に届いた: [開始][変換 1B8][変換 1B8][変換 1C00][終わり] WM_IME_CHAR=3 WM_CHAR=3 届いた確定の読み=(なし) 部品の知らせ=(なし) → 「みほん」（3 字）]
+ok 29 show-text iNameFurigana  [「」（0 字）]
+ok 30 type iName  [→ 「」（0 字）]
+ok 31 type iNameFurigana  [→ 「」（0 字）]
+ok 33 ime-probe iName read x|みほん  [型=read 文脈=True 入れる=True 変換中「」読み「」 変換=False 変換後「」読み「」 確定=True 確定の文字「みほん」確定の読み「」 欄に届いた:  WM_IME_CHAR=0 WM_CHAR=0 届いた確定の読み=(なし) 部品の知らせ=(なし) → 「」（0 字）]
+ok 34 show-text iNameFurigana  [「」（0 字）]
+ok 35 type iName  [→ 「」（0 字）]
+ok 36 type iNameFurigana  [→ 「」（0 字）]
+ok 38 ime-probe iName msg 見本|  [型=msg 欄に届いた: [変換 A00] WM_IME_CHAR=3 WM_CHAR=5 届いた確定の読み=「」 部品の知らせ=読み「」文字「みほん」 → 「見本みほん」（5 字）]
+ok 39 show-text iNameFurigana  [「」（0 字）]
+ALL PASSED

@@ -1,0 +1,132 @@
+ok 5 login 1 ＊＊＊
+ok 6 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 7 click btnRepKaiinJoho
+ok 8 wait FormOutKaiinJoho2  [タイトル: 会員情報]
+ok 9 open-time fkey:F9 FormReportPreview2  [260ms]
+ok 10 show-value repInfo.MaxPage  [値: 14]
+ok 11 show-text lblMaxPage  [「/ 14」（4 字）]
+ok 12 show-text iPage  [「1」（1 字）]
+ok 13 show-text iZoom  [「138」（3 字）]
+ok 14 show-value iZoomList.Text  [値: ページ全体]
+ok 15 show-value ppc.ZoomMode  [値: WholePage]
+ok 16 expect-value WindowState Maximized
+ok 17 expect-enabled btnPageFirst false
+ok 18 expect-enabled btnPagePrev false
+ok 19 expect-enabled btnPageNext true
+ok 20 expect-enabled btnPageLast true
+ok 21 show-value ActiveControl.Name  [値: ppc]
+ok 22 capture F051-open
+ok 25 click btnPageNext
+ok 26 expect-text iPage 2
+ok 27 expect-enabled btnPagePrev true
+ok 28 click btnPageLast
+ok 29 show-text iPage  [「14」（2 字）]
+ok 30 expect-enabled btnPageNext false
+ok 31 expect-enabled btnPageLast false
+ok 32 click btnPagePrev
+ok 33 click btnPageFirst
+ok 34 expect-text iPage 1
+ok 35 expect-enabled btnPageFirst false
+ok 38 type iPage 3  [→ 「3」（1 字）]
+ok 39 vkey Enter  [フォーカス: ppc]
+ok 40 expect-text iPage 3
+ok 41 type iPage 0  [→ 「0」（1 字）]
+ok 42 vkey Enter  [フォーカス: ppc]
+ok 43 expect-text iPage 1
+ok 44 type iPage 99999  [→ 「9999」（4 字）]
+ok 45 vkey Enter  [フォーカス: ppc]
+ok 46 show-text iPage  [「14」（2 字）]
+ok 47 type iPage -2  [→ 「2」（1 字）]
+ok 48 vkey Enter  [フォーカス: ppc]
+ok 49 expect-text iPage 2
+ok 50 type iPage abc  [→ 「2」（1 字）]
+ok 51 vkey Enter  [フォーカス: btnPageNext]
+ok 52 expect-text iPage 2
+ok 53 type iPage ５  [→ 「5」（1 字）]
+ok 54 vkey Enter  [フォーカス: ppc]
+ok 55 show-text iPage  [「5」（1 字）]
+ok 56 type iPage 2  [→ 「2」（1 字）]
+ok 57 vkey Tab  [フォーカス: ppc]
+ok 58 show-text iPage  [「2」（1 字）]
+ok 59 type iPage 4  [→ 「4」（1 字）]
+ok 60 focus btnPageFirst  [フォーカス: ppc]
+ok 61 show-text iPage  [「4」（1 字）]
+ok 62 type iPage {9*20}  [→ 「9999」（4 字）]
+ok 63 vkey Enter  [フォーカス: ppc]
+ok 64 show-text iPage  [「14」（2 字）]
+ok 65 paste iPage 1\s2  [→ 「1 2」（3 字）]
+ok 66 vkey Enter  [フォーカス: ppc]
+ok 67 show-text iPage  [「1」（1 字）]
+ok 68 type iPage  [→ 「」（0 字）]
+ok 69 vkey Enter  [フォーカス: btnPageNext]
+ok 70 show-text iPage  [「1」（1 字）]
+ok 73 type iZoom 150  [→ 「150」（3 字）]
+ok 74 vkey Enter  [フォーカス: btnZoomIn]
+ok 75 expect-text iZoom 150
+ok 76 show-value iZoomList.Text  [値: 150%]
+ok 77 show-value ppc.ZoomMode  [値: Custom]
+ok 78 type iZoom 5000  [→ 「5000」（4 字）]
+ok 79 vkey Enter  [フォーカス: btnZoomIn]
+ok 80 expect-text iZoom 1000
+ok 81 type iZoom 0  [→ 「0」（1 字）]
+ok 82 vkey Enter  [フォーカス: btnZoomIn]
+ok 83 show-text iZoom  [「138」（3 字）]
+ok 84 show-value ppc.ZoomMode  [値: WholePage]
+ok 85 type iZoom -5  [→ 「5」（1 字）]
+ok 86 vkey Enter  [フォーカス: btnZoomIn]
+ok 87 show-text iZoom  [「5」（1 字）]
+ok 88 type iZoom abc  [→ 「5」（1 字）]
+ok 89 vkey Enter  [フォーカス: btnZoomIn]
+ok 90 show-text iZoom  [「5」（1 字）]
+ok 91 type iZoom 1  [→ 「1」（1 字）]
+ok 92 vkey Enter  [フォーカス: btnZoomIn]
+ok 93 show-text iZoom  [「1」（1 字）]
+ok 94 type iZoom 50.5  [→ 「505」（3 字）]
+ok 95 vkey Enter  [フォーカス: btnZoomIn]
+ok 96 show-text iZoom  [「505」（3 字）]
+ok 97 type iZoom {9*20}  [→ 「9999」（4 字）]
+ok 98 vkey Enter  [フォーカス: btnZoomIn]
+ok 99 show-text iZoom  [「1000」（4 字）]
+ok 100 type iZoom 100  [→ 「100」（3 字）]
+ok 101 vkey Enter  [フォーカス: btnZoomIn]
+ok 102 click btnZoomIn
+ok 103 show-text iZoom  [「125」（3 字）]
+ok 104 click btnZoomIn
+ok 105 show-text iZoom  [「150」（3 字）]
+ok 106 repeat 10 click btnZoomIn  [10 回 3074ms]
+ok 107 expect-text iZoom 1000
+ok 108 repeat 12 click btnZoomOut  [12 回 3692ms]
+ok 109 show-text iZoom  [「5」（1 字）]
+ok 110 click btnZoomOut
+ok 111 show-text iZoom  [「5」（1 字）]
+ok 112 show-combo iZoomList  [9 件 [400%][200%][150%][125%][100%][75%][50%][実際のサイズ][ページ全体]]
+ok 113 set iZoomList index:7
+ok 114 show-text iZoom  [「5」（1 字）]
+ok 115 show-value ppc.ZoomMode  [値: Custom]
+ok 116 set iZoomList index:8
+ok 117 show-text iZoom  [「5」（1 字）]
+ok 118 show-value ppc.ZoomMode  [値: Custom]
+ok 121 window-state Normal
+ok 122 show-text iZoom  [「5」（1 字）]
+ok 123 capture F051-normal
+ok 124 window-state Maximized
+ok 125 show-text iZoom  [「5」（1 字）]
+ok 128 show-focus  [フォーカス: iZoomList]
+ok 129 vkey Escape  [フォーカス: iZoomList]
+ok 130 show-top  [FormReportPreview2 印刷プレビュー]
+ok 131 vkey PageDown  [フォーカス: iZoomList]
+ok 132 show-text iPage  [「1」（1 字）]
+ok 133 vkey F12  [フォーカス: iZoomList]
+ok 134 show-top  [FormReportPreview2 印刷プレビュー]
+ok 135 vkey F9  [フォーカス: iZoomList]
+ok 136 show-top  [FormReportPreview2 印刷プレビュー]
+ok 137 vkey Alt+F4  [フォーカス: iZoomList]
+ok 138 show-top  [FormReportPreview2 印刷プレビュー]
+ok 140 close
+ok 141 wait FormOutKaiinJoho2  [タイトル: 会員情報]
+ok 142 res  [USER 137, GDI 116, ハンドル 688, Private 107604 KB, 最大 Working 225412 KB, 管理 18876 KB]
+ok 143 repeat 15 key F9 | wait FormReportPreview2 | close | wait FormOutKaiinJoho2  [15 回 31780ms]
+ok 144 res  [USER 137, GDI 116, ハンドル 686, Private 160012 KB, 最大 Working 252544 KB, 管理 18879 KB]
+ok 145 repeat 15 key F9 | wait FormReportPreview2 | close | wait FormOutKaiinJoho2  [15 回 31794ms]
+ok 146 res  [USER 137, GDI 116, ハンドル 683, Private 158492 KB, 最大 Working 254840 KB, 管理 18881 KB]
+ALL PASSED

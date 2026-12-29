@@ -1,0 +1,22 @@
+ok 5 login 1 ＊＊＊
+ok 6 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 7 click btnDataSave
+ok 8 filedialog out\g.dbz  [ダイアログ: 保存先を指定してください。]
+ok 9 msgbox OK データを指定パスに保存しました。  [メッセージ: [成功] データを指定パスに保存しました。]
+ok 10 wait FormMain2  [タイトル: 会員管理システム]
+ok 11 click btnKaiin
+ok 12 wait FormKaiin2  [タイトル: 会員データ]
+ok 13 select-row grid 0
+ok 14 key F3
+ok 15 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 16 set iMemo G15保存の後の変更
+ok 17 key F11
+ok 18 wait FormKaiin2  [タイトル: 会員データ]
+ok 19 key F12
+ok 20 wait FormMain2  [タイトル: 会員管理システム]
+ok 21 click btnDataRestore
+ok 22 filedialog out\g.dbz  [ダイアログ: 復元するファイルを指定してください。]
+ok 23 msgbox OK データの復元に成功しました。  [メッセージ: [成功] データの復元に成功しました。アプリケーションを再起動します。]
+（G15）アプリの終了の後、240 秒待つ
+ok 24 sleep 30000
+ALL PASSED

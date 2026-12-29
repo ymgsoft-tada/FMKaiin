@@ -1,0 +1,100 @@
+ok 3 login 1 mihon
+ok 4 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 5 click navHikiotoshi
+ok 6 click btnHikiotoshi
+ok 7 wait-long FormHikiotoshi2 60  [タイトル: 引落データ作成]
+ok 8 set iDateYM 2026/12/01
+ok 9 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 10 select-row grid 0
+ok 11 key F8
+ok 12 wait FormHikiotoshi2_DlgEntry  [タイトル: 引落データ作成：引落データ編集]
+    ID_Auto	ID_Hikiotoshi	ID_Kaiin	ID_Kaihi	Hiki_DateYM	Hiki_Cost	Hiki_Memo	Hiki_Shiharai	LastUpdate	LastUpdateUser
+    1675	1674	1	1	2026/12/01	10500		1	2026/12/10 10:00:00	2
+    1676	1675	1	18	2026/12/01	8650		1	2026/12/10 10:00:00	2
+    1677	1676	1	41	2026/12/01	4500		1	2026/12/10 10:00:00	2
+    1678	1677	1	1025	2026/12/01	2000		1	2026/12/10 10:00:00	2
+    1679	1678	1	1022	2026/12/01	1000		1	2026/12/10 10:00:00	2
+    1680	1679	1	1023	2026/12/01	500		2	2026/12/10 10:00:00	2
+    1681	1680	1	1043	2026/12/01	2000		1	2026/12/10 10:00:00	2
+    （7 行）
+ok 13 show-table dvHiki
+ok 14 select-row grid 0
+ok 15 call sgrid.SelectInput
+ok 16 type iCost 11111  [→ 「11111」（5 字）]
+ok 17 press Tab
+ok 18 select-row grid 6
+ok 19 call sgrid.SelectInput
+ok 20 type iCost 22222  [→ 「22222」（5 字）]
+ok 21 press Tab
+ok 22 show-value iTotalCost.Value  [値: 49983]
+ok 23 capture lockon
+ok 24 sleep 3000
+ok 25 key F11
+ok 26 sleep 20000
+ok 27 show-top  [FormHikiotoshi2 引落データ作成]
+ok 28 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+    ID_Kaiin	Hiki_DateYM	F_Hiki_CostTotal	CD_Kaiin	Kaiin_Name
+    1	2026/12/01	29150	10001	見本　太郎
+    2	2026/12/01	25650	10002	見本　花子
+    3	2026/12/01	27950	10003	藤沢　一郎
+    4	2026/12/01	26650	10004	湘南　美咲
+    5	2026/12/01	26650	10005	江島　健
+    6	2026/12/01	27550	10006	片瀬　陽子
+    7	2026/12/01	26650	10007	鵠沼　誠
+    10	2026/12/01	26650	10010	善行　清
+    11	2026/12/01	0	10011	長後　若葉
+    12	2026/12/01	10600	10012	六会　隠居
+    13	2026/12/01	15933	10013	石川　移
+    15	2026/12/01	10700	10015	市民　一子
+    16	2026/12/01	6050	10016	市民　二郎
+    19	2026/12/01	11283	10019	大庭　他
+    （14 行）
+ok 29 show-table dvGrid
+ok 30 capture F021-lock-saved
+ok 31 show-sql SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaiin = 1 AND Hiki_Cost IN (11111, 22222)  [値: 0]
+ok 32 capture lockoff
+ok 33 sleep 3000
+ok 35 select-row grid 2
+ok 36 key F6
+ok 37 msgbox Yes  [メッセージ: [確認] 10003：藤沢　一郎の引落データを再作成します。 / 作成済みのデータは全てクリアされますが、よろしいですか？]
+ok 38 msgbox OK  [メッセージ: [成功] 10003：藤沢　一郎の引落データを再作成しました。]
+ok 39 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+    ID_Kaiin	Hiki_DateYM	F_Hiki_CostTotal	CD_Kaiin	Kaiin_Name
+    1	2026/12/01	49983	10001	見本　太郎
+    2	2026/12/01	25650	10002	見本　花子
+    3	2026/12/01	27950	10003	藤沢　一郎
+    4	2026/12/01	26650	10004	湘南　美咲
+    5	2026/12/01	26650	10005	江島　健
+    6	2026/12/01	27550	10006	片瀬　陽子
+    7	2026/12/01	26650	10007	鵠沼　誠
+    10	2026/12/01	26650	10010	善行　清
+    11	2026/12/01	0	10011	長後　若葉
+    12	2026/12/01	10600	10012	六会　隠居
+    13	2026/12/01	15933	10013	石川　移
+    15	2026/12/01	10700	10015	市民　一子
+    16	2026/12/01	6050	10016	市民　二郎
+    19	2026/12/01	11283	10019	大庭　他
+    （14 行）
+ok 40 show-table dvGrid
+ok 41 show-sql SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaiin = 1 AND Hiki_Cost IN (11111, 22222)  [値: 2]
+NG 0 (err.log) : 実行中に、エラー ログへの書き込みがありました。
+▼ [Error Log System] is starting... time = 2026/12/29 8:59:33
+▼---------- [2026/12/29 8:59:54][ : 0] Update
+の書き出しに失敗。
+
+▼---------- [2026/12/29 8:59:54][ : 0] Update
+■■■ Exception
+   Source     = Microsoft JET Database Engine
+   Type       = System.Data.OleDb.OleDbException
+   Message    = Could not update; currently locked.
+   StackTrace = 
+   場所 System.Data.Common.DbDataAdapter.UpdatedRowStatusErrors(RowUpdatedEventArgs rowUpdatedEvent, BatchCommandInfo[] batchCommands, Int32 commandCount)
+   場所 System.Data.Common.DbDataAdapter.UpdatedRowStatus(RowUpdatedEventArgs rowUpdatedEvent, BatchCommandInfo[] batchCommands, Int32 commandCount)
+   場所 System.Data.Common.DbDataAdapter.Update(DataRow[] dataRows, DataTableMapping tableMapping)
+   場所 System.Data.Common.DbDataAdapter.UpdateFromDataTable(DataTable dataTable, DataTableMapping tableMapping)
+   場所 System.Data.Common.DbDataAdapter.Update(DataTable dataTable)
+   場所 ComponentDB.DBAdapter.Update(DataTable dtbl)
+■■■ Exception
+
+
+FAILED 1

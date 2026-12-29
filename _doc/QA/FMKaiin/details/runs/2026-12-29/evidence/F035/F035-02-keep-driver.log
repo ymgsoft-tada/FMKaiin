@@ -1,0 +1,18 @@
+ok 4 sql UPDATE t_basic SET ID_Bank = 2  [行数: 1]
+ok 5 login 1 mihon
+ok 6 wait FormMain2  [タイトル: 会員管理システム]
+ok 7 click navMaster
+ok 8 click btnMasterBasic
+ok 9 wait FormMasterBasic2  [タイトル: 基本情報]
+ok 10 type iName 取消した名称  [→ 「取消した名称」（6 字）]
+ok 11 vkey Tab  [フォーカス: iNameFurigana]
+ok 12 set iBank index:1
+ok 13 key F12
+ok 14 msgbox Yes 入力内容をキャンセルします  [メッセージ: [確認] 入力内容をキャンセルします。編集した内容は破棄されますがよろしいですか？]
+ok 15 wait FormMain2  [タイトル: 会員管理システム]
+ok 16 click navHikiotoshi
+ok 17 click btnCreateBankFile
+ok 18 wait FormCreateBankFile2  [タイトル: FBデータ作成]
+NG 19 expect-value iBank.SelectedValue 2 : ScenarioException: 期待: 2 / 実際: 1
+NG 0 (全体) : 制限時間（180 秒）を過ぎたので終了します。
+FAILED 1

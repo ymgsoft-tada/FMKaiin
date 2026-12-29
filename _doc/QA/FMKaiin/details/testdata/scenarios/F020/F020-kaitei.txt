@@ -1,0 +1,95 @@
+# F020: 作った後に、会費の月額・会費額調整・退会を登録してから作り直すと、新しい設定で作られ、前の月は変わらない。照らすのは hiki.py
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+click btnHikiotoshi
+wait FormHikiotoshi2
+set iDateYM 2027/01/01
+wait FormHikiotoshi2
+key F5
+msgbox Yes 引落データを作成します
+msgbox OK 引落データを作成しました
+wait FormHikiotoshi2
+expect-value iTotalCost.Value 276466
+key F12
+wait FormMain2
+# 会費の改定
+click navMaster
+click btnMasterIkaiKaihi
+wait FormMasterKaihi2
+select-row grid 1009
+key F3
+wait FormMasterKaihi2_DlgEntry
+expect-text iCode 32001
+type iCost1 9000
+press Tab
+type iCost2 9100
+press Tab
+key F11
+wait FormMasterKaihi2
+key F12
+wait FormMain2
+# 前の月（保存済み）は、改定しても変わらない
+click navHikiotoshi
+click btnHikiotoshi
+wait FormHikiotoshi2
+set iDateYM 2027/01/01
+wait FormHikiotoshi2
+expect-value iTotalCost.Value 276466
+key F12
+wait FormMain2
+# 調整（会員 10003 の日医 12000 を 100 円に）
+click navKaiin
+click btnKaiin
+wait FormKaiin2
+select-row grid 2
+key F9
+wait FormKaiin2_DlgChosei
+expect-text iKaiin 10003*
+key F2
+type iDateYM 2027/01
+press Tab
+type iKaihi 12000
+press Tab
+type iCost 100
+press Tab
+key F11
+wait FormKaiin2
+# 退会（会員 10002、2026/12/28）
+select-row grid 1
+key F3
+wait FormKaiin2_DlgEntry
+show-text iCode
+show-combo iZaiseki
+set iZaiseki index:2
+key F7
+type iTaikaiDate 2026/12/28
+press Tab
+set iTaikaiJiyu index:0
+capture kaitei-taikai
+key F11
+wait FormKaiin2
+key F12
+wait FormMain2
+click navHikiotoshi
+click btnHikiotoshi
+wait FormHikiotoshi2
+set iDateYM 2027/01/01
+wait FormHikiotoshi2
+key F5
+msgbox Yes
+msgbox Yes
+msgbox OK
+wait FormHikiotoshi2
+show-value iTotalCount.Value
+show-value iTotalCost.Value
+set iDateYM 2027/02/01
+wait FormHikiotoshi2
+key F5
+msgbox Yes
+msgbox OK
+wait FormHikiotoshi2
+show-value iTotalCost.Value
+capture F020-kaitei

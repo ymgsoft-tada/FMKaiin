@@ -1,0 +1,187 @@
+# デモ用: 依頼書・納付書 3 種・総合振込・FB を、いくつかの月で出す
+#   期待値: すべて一致。中身の突き合わせは R030-check.py（引数は、データの名前と out フォルダー）。R031〜R033 もこれで見る
+#db qa-demo
+#timeout 1200
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+click btnXlsFurikomiIrai
+wait FormOutExcelFurikomiIrai2
+set iDateYM 2026/11/01
+wait FormOutExcelFurikomiIrai2
+show-value iDate.Value
+key F11
+filedialog out\irai-202611.xlsx
+sleep 1500
+wait FormOutExcelFurikomiIrai2
+expect-file out\irai-202611.xlsx exists
+set iDateYM 2026/12/01
+wait FormOutExcelFurikomiIrai2
+show-value iDate.Value
+key F11
+filedialog out\irai-202612.xlsx
+sleep 1500
+wait FormOutExcelFurikomiIrai2
+expect-file out\irai-202612.xlsx exists
+set iDateYM 2026/01/01
+wait FormOutExcelFurikomiIrai2
+show-value iDate.Value
+key F11
+filedialog out\irai-202601.xlsx
+sleep 1500
+wait FormOutExcelFurikomiIrai2
+expect-file out\irai-202601.xlsx exists
+set iDateYM 2025/12/01
+wait FormOutExcelFurikomiIrai2
+show-value iDate.Value
+key F11
+filedialog out\irai-202512.xlsx
+sleep 1500
+wait FormOutExcelFurikomiIrai2
+expect-file out\irai-202512.xlsx exists
+set iDateYM 2025/04/01
+wait FormOutExcelFurikomiIrai2
+show-value iDate.Value
+key F11
+filedialog out\irai-202504.xlsx
+sleep 1500
+wait FormOutExcelFurikomiIrai2
+expect-file out\irai-202504.xlsx exists
+set iDateYM 2026/12/01
+wait FormOutExcelFurikomiIrai2
+set iDate 2026/12/15
+show-value iDate.Value
+key F11
+filedialog out\dup-1212.xlsx
+sleep 1500
+wait FormOutExcelFurikomiIrai2
+expect-file out\dup-1212.xlsx exists
+set iDateYM 2026/12/01
+wait FormOutExcelFurikomiIrai2
+set iDate 2027/01/18
+show-value iDate.Value
+key F11
+filedialog out\adj-1212.xlsx
+sleep 1500
+wait FormOutExcelFurikomiIrai2
+expect-file out\adj-1212.xlsx exists
+key F12
+wait FormMain2
+click btnXlsNofusho
+wait FormOutExcelNofusho2
+set iDateYM 2026/11/01
+wait FormOutExcelNofusho2
+set rdoNichii checked:true
+key F11
+filedialog out\nof-202611-1.xlsx
+sleep 1200
+wait FormOutExcelNofusho2
+expect-file out\nof-202611-1.xlsx exists
+set rdoKeni checked:true
+key F11
+filedialog out\nof-202611-2.xlsx
+sleep 1200
+wait FormOutExcelNofusho2
+expect-file out\nof-202611-2.xlsx exists
+set rdoShii checked:true
+key F11
+filedialog out\nof-202611-3.xlsx
+sleep 1200
+wait FormOutExcelNofusho2
+expect-file out\nof-202611-3.xlsx exists
+set iDateYM 2026/12/01
+wait FormOutExcelNofusho2
+set rdoNichii checked:true
+key F11
+filedialog out\nof-202612-1.xlsx
+sleep 1200
+wait FormOutExcelNofusho2
+expect-file out\nof-202612-1.xlsx exists
+set rdoKeni checked:true
+key F11
+filedialog out\nof-202612-2.xlsx
+sleep 1200
+wait FormOutExcelNofusho2
+expect-file out\nof-202612-2.xlsx exists
+set rdoShii checked:true
+key F11
+filedialog out\nof-202612-3.xlsx
+sleep 1200
+wait FormOutExcelNofusho2
+expect-file out\nof-202612-3.xlsx exists
+set iDateYM 2026/08/01
+wait FormOutExcelNofusho2
+set rdoNichii checked:true
+key F11
+filedialog out\nof-202608-1.xlsx
+sleep 1200
+wait FormOutExcelNofusho2
+expect-file out\nof-202608-1.xlsx exists
+set rdoKeni checked:true
+key F11
+filedialog out\nof-202608-2.xlsx
+sleep 1200
+wait FormOutExcelNofusho2
+expect-file out\nof-202608-2.xlsx exists
+set rdoShii checked:true
+key F11
+filedialog out\nof-202608-3.xlsx
+sleep 1200
+wait FormOutExcelNofusho2
+expect-file out\nof-202608-3.xlsx exists
+set iDateYM 2025/04/01
+wait FormOutExcelNofusho2
+set rdoNichii checked:true
+key F11
+filedialog out\nof-202504-1.xlsx
+sleep 1200
+wait FormOutExcelNofusho2
+expect-file out\nof-202504-1.xlsx exists
+set rdoKeni checked:true
+key F11
+filedialog out\nof-202504-2.xlsx
+sleep 1200
+wait FormOutExcelNofusho2
+expect-file out\nof-202504-2.xlsx exists
+set rdoShii checked:true
+key F11
+filedialog out\nof-202504-3.xlsx
+sleep 1200
+wait FormOutExcelNofusho2
+expect-file out\nof-202504-3.xlsx exists
+key F12
+wait FormMain2
+click btnXlsFurikomi
+wait FormOutExcelFurikomi2
+set iDateYM 2026/11/01
+wait FormOutExcelFurikomi2
+key F11
+filedialog out\furi-202611.xlsx
+sleep 1200
+wait FormOutExcelFurikomi2
+set iDateYM 2026/12/01
+wait FormOutExcelFurikomi2
+key F11
+filedialog out\furi-202612.xlsx
+sleep 1200
+wait FormOutExcelFurikomi2
+set iDateYM 2026/01/01
+wait FormOutExcelFurikomi2
+key F11
+filedialog out\furi-202601.xlsx
+sleep 1200
+wait FormOutExcelFurikomi2
+key F12
+wait FormMain2
+click btnCreateBankFile
+wait FormCreateBankFile2
+set iDateYM 2026/11/01
+set iDate 2026/11/25
+key F11
+filedialog out\FB11.TXT
+wait FormLogView2
+show-table Table
+click btnClose
+wait FormCreateBankFile2
+key F12
+wait FormMain2

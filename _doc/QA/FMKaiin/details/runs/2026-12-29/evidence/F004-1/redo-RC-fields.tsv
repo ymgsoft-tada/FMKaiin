@@ -1,0 +1,363 @@
+F001	FormLogin2	iCode	STextBox	True	True	False	Disable	6	TextElement	9	None
+F001	FormLogin2	iPwd	STextBox	True	True	False	Disable	32767	Char		Both
+F003	FormKaiin2	grid	SDataGrid	True	True		NoControl				
+F003	FormKaiin2	iSearch	STextBox	True	True	False	Hiragana	0	TextElement		Both
+F003	FormKaiin2	iSearchBirthday	SDateBox	True	True	False	Disable	32767			
+F003	FormKaiin2	iSearchIsekiTorokuNo	STextBox	True	True	False	Disable	7	TextElement	9	None
+F003	FormKaiin2	iSearchZaisekiFrom	SNumberBox	True	True	False	Disable	32767			
+F003	FormKaiin2	iSearchZaisekiTo	SNumberBox	True	True	False	Disable	32767			
+F004	FormKaiin2_DlgEntry	grid_Gakkai	SDataGrid	False	True		Disable				
+F004	FormKaiin2_DlgEntry	grid_Ido	SDataGrid	False	True		NoControl				
+F004	FormKaiin2_DlgEntry	grid_Kaihi	SDataGrid	False	True		Disable				
+F004	FormKaiin2_DlgEntry	grid_KaihiIshikai	SDataGrid	True	True		Disable				
+F004	FormKaiin2_DlgEntry	grid_Sinryo	SDataGrid	True	True		Disable				
+F004	FormKaiin2_DlgEntry	iAddr1	STextBox	True	True	False	Hiragana	30	TextElement	^@	Both
+F004	FormKaiin2_DlgEntry	iAddr2	STextBox	True	True	False	Hiragana	30	TextElement		Both
+F004	FormKaiin2_DlgEntry	iBankCD1	STextBox	False	True	False	Disable	4	TextElement	9	None
+F004	FormKaiin2_DlgEntry	iBankCD2	STextBox	False	True	False	Disable	4	TextElement	9	None
+F004	FormKaiin2_DlgEntry	iBankCD3	STextBox	False	True	False	Disable	4	TextElement	9	None
+F004	FormKaiin2_DlgEntry	iBankName1	STextBox	False	False	False	NoControl	32767	Char		Both
+F004	FormKaiin2_DlgEntry	iBankName2	STextBox	False	False	False	NoControl	32767	Char		Both
+F004	FormKaiin2_DlgEntry	iBankName3	STextBox	False	False	False	NoControl	32767	Char		Both
+F004	FormKaiin2_DlgEntry	iBirthday	SDateBox	True	True	False	Disable	32767			
+F004	FormKaiin2_DlgEntry	iBunshoSofu	SComboBox	False	True	False	NoControl	0			
+F004	FormKaiin2_DlgEntry	iCode	STextBox	True	True	False	Disable	6	TextElement	9	None
+F004	FormKaiin2_DlgEntry	iFaxSofu	SComboBox	False	True	False	NoControl	0			
+F004	FormKaiin2_DlgEntry	iFax_1	STextBox	True	True	False	Disable	5	TextElement	9	None
+F004	FormKaiin2_DlgEntry	iFax_2	STextBox	True	True	False	Disable	4	TextElement	9	None
+F004	FormKaiin2_DlgEntry	iFax_3	STextBox	True	True	False	Disable	5	TextElement	9	None
+F004	FormKaiin2_DlgEntry	iGakuiNengetsu	SDateBox	True	True	False	Disable	32767			
+F004	FormKaiin2_DlgEntry	iGenmen	SComboBox	True	True	False	NoControl	0			
+F004	FormKaiin2_DlgEntry	iIryoAddr1	STextBox	True	False	False	NoControl	32767	Char		Both
+F004	FormKaiin2_DlgEntry	iIryoAddr2	STextBox	True	False	False	Hiragana	30	TextElement		Both
+F004	FormKaiin2_DlgEntry	iIryoByoshoCnt	STextBox	True	False	False	Disable	4	TextElement	9	None
+F004	FormKaiin2_DlgEntry	iIryoByoshoUmu	STextBox	True	False	False	NoControl	32767	Char		Both
+F004	FormKaiin2_DlgEntry	iIryoFax1_1	STextBox	True	False	False	Disable	5	TextElement	9	None
+F004	FormKaiin2_DlgEntry	iIryoFax1_2	STextBox	True	False	False	Disable	4	TextElement	9	None
+F004	FormKaiin2_DlgEntry	iIryoFax1_3	STextBox	True	False	False	Disable	5	TextElement	9	None
+F004	FormKaiin2_DlgEntry	iIryoHeisetsuName	STextBox	True	False	False	NoControl	32767	Char		Both
+F004	FormKaiin2_DlgEntry	iIryoKaisetsushutai	STextBox	True	False	False	NoControl	32767	Char		Both
+F004	FormKaiin2_DlgEntry	iIryoKikan	STableComboBox	True	True	False	Hiragana	32767			
+F004	FormKaiin2_DlgEntry	iIryoKumi	STextBox	True	False	False	NoControl	32767	Char		Both
+F004	FormKaiin2_DlgEntry	iIryoPost1	STextBox	True	False	False	Disable	3	TextElement	9	None
+F004	FormKaiin2_DlgEntry	iIryoPost2	STextBox	True	False	False	Disable	4	TextElement	9	None
+F004	FormKaiin2_DlgEntry	iIryoShisetsuName	STextBox	True	False	False	Hiragana	30	TextElement		Both
+F004	FormKaiin2_DlgEntry	iIryoShisetsuNameKana	STextBox	True	False	False	NoControl	32767	Char		Both
+F004	FormKaiin2_DlgEntry	iIryoShisetsugyomu	STableComboBox	True	True	False	Hiragana	32767			
+F004	FormKaiin2_DlgEntry	iIryoShiteiiEtc	STextBox	True	False	False	Hiragana	20	TextElement		Both
+F004	FormKaiin2_DlgEntry	iIryoTel1_1	STextBox	True	False	False	Disable	5	TextElement	9	None
+F004	FormKaiin2_DlgEntry	iIryoTel1_2	STextBox	True	False	False	Disable	4	TextElement	9	None
+F004	FormKaiin2_DlgEntry	iIryoTel1_3	STextBox	True	False	False	Disable	5	TextElement	9	None
+F004	FormKaiin2_DlgEntry	iIsekiTorokuDate	SDateBox	True	True	False	Disable	32767			
+F004	FormKaiin2_DlgEntry	iIsekiTourokuNo	STextBox	True	True	False	Disable	7	TextElement	9	None
+F004	FormKaiin2_DlgEntry	iIshikai	STableComboBox	True	True	False	Hiragana	32767			
+F004	FormKaiin2_DlgEntry	iIshikaiIdomae	STableComboBox	True	True	False	Hiragana	32767			
+F004	FormKaiin2_DlgEntry	iIshikaiIdosaki	STableComboBox	False	False	False	Hiragana	32767			
+F004	FormKaiin2_DlgEntry	iIshikaiShiharai	SComboBox	True	True	False	NoControl	0			
+F004	FormKaiin2_DlgEntry	iKaihiUchiwake	SComboBox	False	True	False	NoControl	0			
+F004	FormKaiin2_DlgEntry	iKaiinKbn	SComboBox	True	True	False	NoControl	0			
+F004	FormKaiin2_DlgEntry	iKozaName1	STextBox	False	True	False	KatakanaHalf	30	TextElement	H	Narrow
+F004	FormKaiin2_DlgEntry	iKozaName2	STextBox	False	True	False	KatakanaHalf	30	TextElement	H	Narrow
+F004	FormKaiin2_DlgEntry	iKozaName3	STextBox	False	True	False	KatakanaHalf	30	TextElement	H	Narrow
+F004	FormKaiin2_DlgEntry	iKozaNo1	STextBox	False	True	False	Disable	7	TextElement	9	None
+F004	FormKaiin2_DlgEntry	iKozaNo2	STextBox	False	True	False	Disable	7	TextElement	9	None
+F004	FormKaiin2_DlgEntry	iKozaNo3	STextBox	False	True	False	Disable	7	TextElement	9	None
+F004	FormKaiin2_DlgEntry	iKozaType1	SComboBox	False	True	False	NoControl	0			
+F004	FormKaiin2_DlgEntry	iKozaType2	SComboBox	False	True	False	NoControl	0			
+F004	FormKaiin2_DlgEntry	iKozaType3	SComboBox	False	True	False	NoControl	0			
+F004	FormKaiin2_DlgEntry	iMail1	STextBox	True	True	False	Disable	80	TextElement		Both
+F004	FormKaiin2_DlgEntry	iMemo	STextBox	False	True	False	Hiragana	1000	TextElement		Both
+F004	FormKaiin2_DlgEntry	iName	STextBox	True	True	False	Hiragana	15	TextElement	^@	Both
+F004	FormKaiin2_DlgEntry	iNameFurigana	STextBox	True	True	False	KatakanaHalf	30	TextElement	H	Narrow
+F004	FormKaiin2_DlgEntry	iNameFuriganaOld	STextBox	True	True	False	KatakanaHalf	30	TextElement	H	Narrow
+F004	FormKaiin2_DlgEntry	iNameOld	STextBox	True	True	False	Hiragana	15	TextElement	^@	Both
+F004	FormKaiin2_DlgEntry	iNyukaiDate	SDateBox	True	True	False	Disable	32767			
+F004	FormKaiin2_DlgEntry	iPost1	STextBox	True	True	False	Disable	3	TextElement	9	None
+F004	FormKaiin2_DlgEntry	iPost2	STextBox	True	True	False	Disable	4	TextElement	9	None
+F004	FormKaiin2_DlgEntry	iSankaIkai	STableComboBox	False	True	False	Hiragana	32767			
+F004	FormKaiin2_DlgEntry	iSex	SComboBox	True	True	False	NoControl	0			
+F004	FormKaiin2_DlgEntry	iShiharai	SComboBox	False	True	False	NoControl	0			
+F004	FormKaiin2_DlgEntry	iShinseiDate	SDateBox	True	True	False	Disable	32767			
+F004	FormKaiin2_DlgEntry	iShitenCD1	STextBox	False	True	False	Disable	3	TextElement	9	None
+F004	FormKaiin2_DlgEntry	iShitenCD2	STextBox	False	True	False	Disable	3	TextElement	9	None
+F004	FormKaiin2_DlgEntry	iShitenCD3	STextBox	False	True	False	Disable	3	TextElement	9	None
+F004	FormKaiin2_DlgEntry	iShitenName1	STextBox	False	False	False	NoControl	32767	Char		Both
+F004	FormKaiin2_DlgEntry	iShitenName2	STextBox	False	False	False	NoControl	32767	Char		Both
+F004	FormKaiin2_DlgEntry	iShitenName3	STextBox	False	False	False	NoControl	32767	Char		Both
+F004	FormKaiin2_DlgEntry	iShoninDate	SDateBox	True	True	False	Disable	32767			
+F004	FormKaiin2_DlgEntry	iShuryoNengetsu	SDateBox	True	True	False	Disable	32767			
+F004	FormKaiin2_DlgEntry	iShusshinDaigakuin	STextBox	True	True	False	Hiragana	40	TextElement		Both
+F004	FormKaiin2_DlgEntry	iShusshinKou	STextBox	True	True	False	Hiragana	40	TextElement		Both
+F004	FormKaiin2_DlgEntry	iSotsugyoNengetsu	SDateBox	True	True	False	Disable	32767			
+F004	FormKaiin2_DlgEntry	iSyozokuGakkai	STableComboBox	False	True	False	Hiragana	32767			
+F004	FormKaiin2_DlgEntry	iTaikaiDate	SDateBox	False	True	False	Disable	32767			
+F004	FormKaiin2_DlgEntry	iTaikaiJiyu	SComboBox	False	True	False	NoControl	0			
+F004	FormKaiin2_DlgEntry	iTaikaiJiyuEtc	STextBox	False	False	False	Hiragana	40	TextElement		Both
+F004	FormKaiin2_DlgEntry	iTantoKamoku	STableComboBox	True	True	False	Hiragana	32767			
+F004	FormKaiin2_DlgEntry	iTantoMainKamoku	STableComboBox	True	True	False	Hiragana	32767			
+F004	FormKaiin2_DlgEntry	iTel1_1	STextBox	True	True	False	Disable	5	TextElement	9	None
+F004	FormKaiin2_DlgEntry	iTel1_2	STextBox	True	True	False	Disable	4	TextElement	9	None
+F004	FormKaiin2_DlgEntry	iTel1_3	STextBox	True	True	False	Disable	5	TextElement	9	None
+F004	FormKaiin2_DlgEntry	iTel2_1	STextBox	True	True	False	Disable	5	TextElement	9	None
+F004	FormKaiin2_DlgEntry	iTel2_2	STextBox	True	True	False	Disable	4	TextElement	9	None
+F004	FormKaiin2_DlgEntry	iTel2_3	STextBox	True	True	False	Disable	5	TextElement	9	None
+F004	FormKaiin2_DlgEntry	iTorokuDate	SDateBox	True	True	False	Disable	32767			
+F004	FormKaiin2_DlgEntry	iZaiseki	SComboBox	True	True	False	NoControl	0			
+F005	FormKaiin2_DlgEntry_Idoinfo	iIdoAddress	SComboBox	False	True	False	NoControl	0			
+F005	FormKaiin2_DlgEntry_Idoinfo	iIdoAddressMemo	STextBox	False	True	False	Hiragana	20	TextElement		Both
+F005	FormKaiin2_DlgEntry_Idoinfo	iIdoDate	SDateBox	True	True	False	Disable	32767			
+F005	FormKaiin2_DlgEntry_Idoinfo	iIdoEtc	SComboBox	False	True	False	NoControl	0			
+F005	FormKaiin2_DlgEntry_Idoinfo	iIdoEtcMemo	STextBox	False	True	False	Hiragana	20	TextElement		Both
+F005	FormKaiin2_DlgEntry_Idoinfo	iIdoIdo	SComboBox	False	True	False	NoControl	0			
+F005	FormKaiin2_DlgEntry_Idoinfo	iIdoIdoMemo	STextBox	False	True	False	Hiragana	20	TextElement		Both
+F005	FormKaiin2_DlgEntry_Idoinfo	iIdoKaiin	SComboBox	False	True	False	NoControl	0			
+F005	FormKaiin2_DlgEntry_Idoinfo	iIdoKaiinMemo	STextBox	False	True	False	Hiragana	20	TextElement		Both
+F005	FormKaiin2_DlgEntry_Idoinfo	iIdoKbn	SComboBox	True	True	False	NoControl	0			
+F005	FormKaiin2_DlgEntry_Idoinfo	iIdoShozai	SComboBox	False	True	False	NoControl	0			
+F005	FormKaiin2_DlgEntry_Idoinfo	iIdoShozaiMemo	STextBox	False	True	False	Hiragana	20	TextElement		Both
+F006	FormKaiin2_DlgChosei	grid	SDataGrid	True	True		Disable				
+F006	FormKaiin2_DlgChosei	iCost	SNumberBox	True	True	False	Disable	32767			
+F006	FormKaiin2_DlgChosei	iDateYM	SDateBox	True	True	False	Disable	32767			
+F006	FormKaiin2_DlgChosei	iKaihi	STableComboBox	True	True	False	Hiragana	32767			
+F006	FormKaiin2_DlgChosei	iKaiin	STextBox	True	False	False	NoControl	32767	Char		Both
+F006	FormKaiin2_DlgChosei	iMemo	STextBox	True	True	False	Hiragana	20	TextElement		Both
+F006	FormKaiin2_DlgChosei	iShiharai	SComboBox	True	True	False	NoControl	0			
+F007	FormMamisImport2	iFile	SFileSelect	True	True	False	NoControl	32767			
+F010	FormOutKaiinJoho2	iKaiinFrom	STableComboBox	True	True	False	Hiragana	32767			
+F010	FormOutKaiinJoho2	iKaiinTo	STableComboBox	True	True	False	Hiragana	32767			
+F011	FormOutKaiinList2	iKaiinFrom	STableComboBox	True	True	False	Hiragana	32767			
+F011	FormOutKaiinList2	iKaiinTo	STableComboBox	True	True	False	Hiragana	32767			
+F012-1	FormOutIryoKikan2	iIryo	STableComboBox	True	True	False	Hiragana	32767			
+F012-1	FormOutIryoKikan2	iIryoFrom	STableComboBox	False	True	False	Hiragana	32767			
+F012-1	FormOutIryoKikan2	iIryoTo	STableComboBox	False	True	False	Hiragana	32767			
+F012-1	FormOutIryoKikan2	iKumiCode	STableComboBox	False	True	False	Hiragana	32767			
+F012-2	FormOutIryoKikan2	iIryo	STableComboBox	False	True	False	Hiragana	32767			
+F012-2	FormOutIryoKikan2	iIryoFrom	STableComboBox	True	True	False	Hiragana	32767			
+F012-2	FormOutIryoKikan2	iIryoTo	STableComboBox	True	True	False	Hiragana	32767			
+F012-2	FormOutIryoKikan2	iKumiCode	STableComboBox	True	True	False	Hiragana	32767			
+F013	FormOutKaihiUchiwakeMonth2	iKaiinFrom	STableComboBox	True	True	False	Hiragana	32767			
+F013	FormOutKaihiUchiwakeMonth2	iKaiinTo	STableComboBox	True	True	False	Hiragana	32767			
+F013	FormOutKaihiUchiwakeMonth2	iTaishoYM	SDateBox	True	True	False	Disable	32767			
+F013	FormOutKaihiUchiwakeMonth2	iUchiwakeFrom	SComboBox	True	True	False	NoControl	0			
+F013	FormOutKaihiUchiwakeMonth2	iZaisekiFrom	SComboBox	True	True	False	NoControl	0			
+F013	FormOutKaihiUchiwakeMonth2	iZaisekiTo	SComboBox	True	True	False	NoControl	0			
+F014	FormOutKaihiUchiwakeYear2	iKaiinFrom	STableComboBox	True	True	False	Hiragana	32767			
+F014	FormOutKaihiUchiwakeYear2	iKaiinTo	STableComboBox	True	True	False	Hiragana	32767			
+F014	FormOutKaihiUchiwakeYear2	iTaishoYear	SDateBox	True	True	False	Disable	32767			
+F014	FormOutKaihiUchiwakeYear2	iUchiwakeFrom	SComboBox	True	True	False	NoControl	0			
+F014	FormOutKaihiUchiwakeYear2	iZaisekiFrom	SComboBox	True	True	False	NoControl	0			
+F014	FormOutKaihiUchiwakeYear2	iZaisekiTo	SComboBox	True	True	False	NoControl	0			
+F015	FormOutKaihiList2	iKaihiFrom	STableComboBox	True	True	False	Hiragana	32767			
+F015	FormOutKaihiList2	iKaihiTo	STableComboBox	True	True	False	Hiragana	32767			
+F015	FormOutKaihiList2	iTypeKaihiFrom	SComboBox	True	True	False	NoControl	0			
+F015	FormOutKaihiList2	iTypeKaihiTo	SComboBox	True	True	False	NoControl	0			
+F016	FormOutKaihiYoteiYear2	iIryoFrom	STableComboBox	True	True	False	Hiragana	32767			
+F016	FormOutKaihiYoteiYear2	iIryoTo	STableComboBox	True	True	False	Hiragana	32767			
+F016	FormOutKaihiYoteiYear2	iKaiinFrom	STableComboBox	True	True	False	Hiragana	32767			
+F016	FormOutKaihiYoteiYear2	iKaiinTo	STableComboBox	True	True	False	Hiragana	32767			
+F016	FormOutKaihiYoteiYear2	iTaishoYM	SDateBox	True	True	False	Disable	32767			
+F016	FormOutKaihiYoteiYear2	iZaisekiFrom	SComboBox	True	True	False	NoControl	0			
+F016	FormOutKaihiYoteiYear2	iZaisekiTo	SComboBox	True	True	False	NoControl	0			
+F017	FormOutExcelKaihiShinsei2	iKaiinFrom	STableComboBox	True	True	False	Hiragana	32767			
+F018	FormOutExcelShimingyoinKaihi2	iPeriod	SComboBox	True	True	False	NoControl	0			
+F018	FormOutExcelShimingyoinKaihi2	iYear	SDateBox	True	True	False	Disable	32767			
+F019	FormOutExcelNenkanChoshu2	iKaiinFrom	STableComboBox	True	True	False	Hiragana	32767			
+F019	FormOutExcelNenkanChoshu2	iYear	SDateBox	True	True	False	Disable	32767			
+F020	FormHikiotoshi2	grid	SDataGrid	True	True		NoControl				
+F020	FormHikiotoshi2	iDateYM	SDateBox	True	True	False	Disable	32767			
+F020	FormHikiotoshi2	iTotalCost	SNumberBox	True	False	False	Disable	32767			
+F020	FormHikiotoshi2	iTotalCount	SNumberBox	True	False	False	Disable	32767			
+F021	FormHikiotoshi2_DlgEntry	grid	SDataGrid	True	True		Disable				
+F021	FormHikiotoshi2_DlgEntry	iCost	SNumberBox	True	True	False	Disable	32767			
+F021	FormHikiotoshi2_DlgEntry	iDateYM	STextBox	True	False	False	NoControl	32767	Char		Both
+F021	FormHikiotoshi2_DlgEntry	iKaihi	STableComboBox	True	True	False	Hiragana	32767			
+F021	FormHikiotoshi2_DlgEntry	iKaiin	STextBox	True	False	False	NoControl	32767	Char		Both
+F021	FormHikiotoshi2_DlgEntry	iMemo	STextBox	True	True	False	Hiragana	20	TextElement		Both
+F021	FormHikiotoshi2_DlgEntry	iShiharai	SComboBox	True	True	False	NoControl	0			
+F021	FormHikiotoshi2_DlgEntry	iTotalCost	SNumberBox	True	False	False	Disable	32767			
+F022	FormCreateBankFile2	iBank	STableComboBox	True	True	False	Hiragana	32767			
+F022	FormCreateBankFile2	iDate	SDateBox	True	True	False	Disable	32767			
+F022	FormCreateBankFile2	iDateYM	SDateBox	True	True	False	Disable	32767			
+F023	FormCreateIfaxFile2	iIfax	STableComboBox	True	True	False	Hiragana	32767			
+F024	FormOutHikiotoshiKaiinMeisai2	iCostFrom	SNumberBox	True	True	False	Disable	32767			
+F024	FormOutHikiotoshiKaiinMeisai2	iCostTo	SNumberBox	True	True	False	Disable	32767			
+F024	FormOutHikiotoshiKaiinMeisai2	iKaiinFrom	STableComboBox	True	True	False	Hiragana	32767			
+F024	FormOutHikiotoshiKaiinMeisai2	iKaiinTo	STableComboBox	True	True	False	Hiragana	32767			
+F024	FormOutHikiotoshiKaiinMeisai2	iTaishoYM	SDateBox	True	True	False	Disable	32767			
+F024	FormOutHikiotoshiKaiinMeisai2	iTaishoYMTo	SDateBox	True	False	False	Disable	32767			
+F025	FormOutHikiotoshiIkaiMeisai2	iCostFrom	SNumberBox	True	True	False	Disable	32767			
+F025	FormOutHikiotoshiIkaiMeisai2	iCostTo	SNumberBox	True	True	False	Disable	32767			
+F025	FormOutHikiotoshiIkaiMeisai2	iIkaiFrom	STableComboBox	True	True	False	Hiragana	32767			
+F025	FormOutHikiotoshiIkaiMeisai2	iIkaiTo	STableComboBox	True	True	False	Hiragana	32767			
+F025	FormOutHikiotoshiIkaiMeisai2	iTaishoYM	SDateBox	True	True	False	Disable	32767			
+F025	FormOutHikiotoshiIkaiMeisai2	iTaishoYMTo	SDateBox	True	False	False	Disable	32767			
+F026	FormOutHikiotoshiIkaiShukei2	iIkaiFrom	STableComboBox	True	True	False	Hiragana	32767			
+F026	FormOutHikiotoshiIkaiShukei2	iIkaiTo	STableComboBox	True	True	False	Hiragana	32767			
+F026	FormOutHikiotoshiIkaiShukei2	iTaishoYM	SDateBox	True	True	False	Disable	32767			
+F026	FormOutHikiotoshiIkaiShukei2	iTaishoYMTo	SDateBox	True	False	False	Disable	32767			
+F027	FormOutHikiotoshiKakunin2	iKaiinFrom	STableComboBox	True	True	False	Hiragana	32767			
+F027	FormOutHikiotoshiKakunin2	iKaiinTo	STableComboBox	True	True	False	Hiragana	32767			
+F027	FormOutHikiotoshiKakunin2	iShiharaiFrom	SComboBox	True	True	False	NoControl	0			
+F027	FormOutHikiotoshiKakunin2	iShiharaiTo	SComboBox	True	True	False	NoControl	0			
+F027	FormOutHikiotoshiKakunin2	iTaishoYM	SDateBox	True	True	False	Disable	32767			
+F027	FormOutHikiotoshiKakunin2	iTaishoYMTo	SDateBox	True	False	False	Disable	32767			
+F028	FormOutSeikyuMinyukin2	iKaiinFrom	STableComboBox	True	True	False	Hiragana	32767			
+F028	FormOutSeikyuMinyukin2	iKaiinTo	STableComboBox	True	True	False	Hiragana	32767			
+F028	FormOutSeikyuMinyukin2	iShiharaiFrom	SComboBox	True	True	False	NoControl	0			
+F028	FormOutSeikyuMinyukin2	iShiharaiTo	SComboBox	True	True	False	NoControl	0			
+F028	FormOutSeikyuMinyukin2	iTaishoYM	SDateBox	True	True	False	Disable	32767			
+F029	FormOutChosyuMeisaiYear2	iIryoFrom	STableComboBox	True	True	False	Hiragana	32767			
+F029	FormOutChosyuMeisaiYear2	iIryoTo	STableComboBox	True	True	False	Hiragana	32767			
+F029	FormOutChosyuMeisaiYear2	iKaiinFrom	STableComboBox	True	True	False	Hiragana	32767			
+F029	FormOutChosyuMeisaiYear2	iKaiinTo	STableComboBox	True	True	False	Hiragana	32767			
+F029	FormOutChosyuMeisaiYear2	iTaishoYear	SDateBox	True	True	False	Disable	32767			
+F029	FormOutChosyuMeisaiYear2	iZaisekiFrom	SComboBox	True	True	False	NoControl	0			
+F029	FormOutChosyuMeisaiYear2	iZaisekiTo	SComboBox	True	True	False	NoControl	0			
+F030	FormOutHikiotoshiKozaShukei2	iTaishoYM	SDateBox	True	True	False	Disable	32767			
+F030	FormOutHikiotoshiKozaShukei2	iTaishoYMTo	SDateBox	True	False	False	Disable	32767			
+F031	FormOutAtenaLabel2	cmbPaper	SComboBox	True	True	False	NoControl	0			
+F031	FormOutAtenaLabel2	grid	SDataGrid	True	True		NoControl				
+F031	FormOutAtenaLabel2	iIryoFrom	STableComboBox	False	True	False	Hiragana	32767			
+F031	FormOutAtenaLabel2	iIryoTo	STableComboBox	False	True	False	Hiragana	32767			
+F031	FormOutAtenaLabel2	iKaiinFrom	STableComboBox	True	True	False	Hiragana	32767			
+F031	FormOutAtenaLabel2	iKaiinTo	STableComboBox	True	True	False	Hiragana	32767			
+F031	FormOutAtenaLabel2	iSearch	STextBox	True	True	False	Hiragana	0	TextElement		Both
+F031	FormOutAtenaLabel2	numCol	SNumberBox	True	True	False	Disable	32767			
+F031	FormOutAtenaLabel2	numCopy	SNumberBox	True	True	False	Disable	32767			
+F031	FormOutAtenaLabel2	numRow	SNumberBox	True	True	False	Disable	32767			
+F032	FormOutExcelFurikomi2	iDate	SDateBox	True	True	False	Disable	32767			
+F032	FormOutExcelFurikomi2	iDateYM	SDateBox	True	True	False	Disable	32767			
+F033	FormOutExcelFurikomiIrai2	iDate	SDateBox	True	True	False	Disable	32767			
+F033	FormOutExcelFurikomiIrai2	iDateYM	SDateBox	True	True	False	Disable	32767			
+F034	FormOutExcelNofusho2	iDate	SDateBox	True	True	False	Disable	32767			
+F034	FormOutExcelNofusho2	iDateYM	SDateBox	True	True	False	Disable	32767			
+F035	FormMasterBasic2	iAddr1	STextBox	True	True	False	Hiragana	30	TextElement	^@	Both
+F035	FormMasterBasic2	iAddr2	STextBox	True	True	False	Hiragana	30	TextElement		Both
+F035	FormMasterBasic2	iBank	STableComboBox	True	True	False	Hiragana	32767			
+F035	FormMasterBasic2	iDispSeireki	SComboBox	True	True	False	NoControl	0			
+F035	FormMasterBasic2	iFax_1	STextBox	True	True	False	Disable	5	TextElement	9	None
+F035	FormMasterBasic2	iFax_2	STextBox	True	True	False	Disable	4	TextElement	9	None
+F035	FormMasterBasic2	iFax_3	STextBox	True	True	False	Disable	5	TextElement	9	None
+F035	FormMasterBasic2	iHojinNo	STextBox	True	True	False	Disable	13	TextElement		Both
+F035	FormMasterBasic2	iName	STextBox	True	True	False	Hiragana	40	TextElement	^@	Both
+F035	FormMasterBasic2	iNameDaihyo	STextBox	True	True	False	Hiragana	30	TextElement		Both
+F035	FormMasterBasic2	iNameFurigana	STextBox	True	True	False	KatakanaHalf	80	TextElement	H	Narrow
+F035	FormMasterBasic2	iPost1	STextBox	True	True	False	Disable	3	TextElement	9	None
+F035	FormMasterBasic2	iPost2	STextBox	True	True	False	Disable	4	TextElement	9	None
+F035	FormMasterBasic2	iTel1_1	STextBox	True	True	False	Disable	5	TextElement	9	None
+F035	FormMasterBasic2	iTel1_2	STextBox	True	True	False	Disable	4	TextElement	9	None
+F035	FormMasterBasic2	iTel1_3	STextBox	True	True	False	Disable	5	TextElement	9	None
+F036	FormMasterBasic2_Bank	grid	SDataGrid	True	True		NoControl				
+F037	FormMasterBasic2_Bank_DlgEntry	iBankCode	STextBox	True	True	False	Disable	4	TextElement	9	None
+F037	FormMasterBasic2_Bank_DlgEntry	iCodeCompany	STextBox	True	True	False	Disable	10	TextElement	9	None
+F037	FormMasterBasic2_Bank_DlgEntry	iKozaNo	STextBox	True	True	False	Disable	7	TextElement	9	None
+F037	FormMasterBasic2_Bank_DlgEntry	iKozaType	SComboBox	True	True	False	NoControl	0			
+F037	FormMasterBasic2_Bank_DlgEntry	iNameBank	STextBox	True	False	False	NoControl	32767	Char		Both
+F037	FormMasterBasic2_Bank_DlgEntry	iNameKanaBank	STextBox	True	False	False	NoControl	32767	Char		Both
+F037	FormMasterBasic2_Bank_DlgEntry	iNameKanaShiten	STextBox	True	False	False	NoControl	32767	Char		Both
+F037	FormMasterBasic2_Bank_DlgEntry	iNameShiten	STextBox	True	False	False	NoControl	32767	Char		Both
+F037	FormMasterBasic2_Bank_DlgEntry	iShitenCode	STextBox	True	True	False	Disable	3	TextElement	9	None
+F038	FormMasterTantosha2	grid	SDataGrid	True	True		NoControl				
+F039	FormMasterTantosha2_DlgEntry	iAuth	SComboBox	True	True	False	NoControl	0			
+F039	FormMasterTantosha2_DlgEntry	iCode	STextBox	True	True	False	Disable	6	TextElement	9	None
+F039	FormMasterTantosha2_DlgEntry	iName	STextBox	True	True	False	Hiragana	20	TextElement		Both
+F039	FormMasterTantosha2_DlgEntry	iPwd	STextBox	True	True	False	Disable	20	TextElement		Both
+F040	FormMasterTantosha2_DlgPwd	iPwd_New	STextBox	True	True	False	Disable	20	TextElement		Both
+F040	FormMasterTantosha2_DlgPwd	iPwd_New2	STextBox	True	True	False	Disable	20	TextElement		Both
+F040	FormMasterTantosha2_DlgPwd	iPwd_Old	STextBox	True	True	False	Off	20	TextElement		Both
+F041	FormMasterBankCode2	grid	SDataGrid	True	True		NoControl				
+F041	FormMasterBankCode2	iBank	STextBox	True	True	False	Hiragana	20	TextElement	^@	Both
+F041	FormMasterBankCode2	iShiten	STextBox	True	True	False	Hiragana	20	TextElement	^@	Both
+F042	FormMasterBankCode2_DlgEntry	iBankCode	STextBox	True	True	False	Disable	4	TextElement	9	None
+F042	FormMasterBankCode2_DlgEntry	iFullNameBank	STextBox	True	True	False	Hiragana	255	TextElement		Both
+F042	FormMasterBankCode2_DlgEntry	iNameBank	STextBox	True	True	False	Hiragana	20	TextElement	^@	Both
+F042	FormMasterBankCode2_DlgEntry	iNameKanaBank	STextBox	True	True	False	KatakanaHalf	40	TextElement	H	Narrow
+F042	FormMasterBankCode2_DlgEntry	iNameKanaShiten	STextBox	True	True	False	KatakanaHalf	40	TextElement	H	Narrow
+F042	FormMasterBankCode2_DlgEntry	iNameShiten	STextBox	True	True	False	Hiragana	20	TextElement	^@	Both
+F042	FormMasterBankCode2_DlgEntry	iShitenCode	STextBox	True	True	False	Disable	3	TextElement	9	None
+F043	FormMasterShinryoka2	grid	SDataGrid	True	True		NoControl				
+F043	FormMasterShinryoka2	iCodeShinryoka	STextBox	True	True	False	Disable	4	TextElement	9	None
+F043	FormMasterShinryoka2	iNameShinryoka	STextBox	True	True	False	Hiragana	30	TextElement		Both
+F044	FormMasterShinryoka2_DlgEntry	iCode	STextBox	True	True	False	Disable	4	TextElement	9	None
+F044	FormMasterShinryoka2_DlgEntry	iName	STextBox	True	True	False	Hiragana	30	TextElement		Both
+F045	FormMasterIryoKikan2	grid	SDataGrid	True	True		NoControl				
+F045	FormMasterIryoKikan2	iCodeIryo	STextBox	True	True	False	Disable	5	TextElement	9	None
+F045	FormMasterIryoKikan2	iKbnTaikai	SComboBox	True	True	False	NoControl	0			
+F045	FormMasterIryoKikan2	iKumiCode	STableComboBox	True	True	False	Hiragana	32767			
+F045	FormMasterIryoKikan2	iNameIryo	STextBox	True	True	False	Hiragana	30	TextElement		Both
+F046	FormMasterIryoKikan2_DlgEntry	grid_Sinryo	SDataGrid	True	True		Disable				
+F046	FormMasterIryoKikan2_DlgEntry	iAddr1	STextBox	True	True	False	Hiragana	30	TextElement	^@	Both
+F046	FormMasterIryoKikan2_DlgEntry	iAddr2	STextBox	True	True	False	Hiragana	30	TextElement		Both
+F046	FormMasterIryoKikan2_DlgEntry	iByoshoUmu	SComboBox	True	True	False	NoControl	0			
+F046	FormMasterIryoKikan2_DlgEntry	iCode	STextBox	True	True	False	Disable	5	TextElement	9	None
+F046	FormMasterIryoKikan2_DlgEntry	iHeisetsu	STextBox	True	False	False	NoControl	32767	Char		Both
+F046	FormMasterIryoKikan2_DlgEntry	iHyoboKamoku	STableComboBox	True	True	False	Hiragana	32767			
+F046	FormMasterIryoKikan2_DlgEntry	iKaisetsushutai	STableComboBox	True	True	False	Hiragana	32767			
+F046	FormMasterIryoKikan2_DlgEntry	iKumiCode	STableComboBox	True	True	False	Hiragana	32767			
+F046	FormMasterIryoKikan2_DlgEntry	iKyokabyosho	STextBox	True	True	False	Disable	4	TextElement	9	None
+F046	FormMasterIryoKikan2_DlgEntry	iPost1	STextBox	True	True	False	Disable	3	TextElement	9	None
+F046	FormMasterIryoKikan2_DlgEntry	iPost2	STextBox	True	True	False	Disable	4	TextElement	9	None
+F046	FormMasterIryoKikan2_DlgEntry	iShisetsuKana	STextBox	True	True	False	Hiragana	30	TextElement		Both
+F046	FormMasterIryoKikan2_DlgEntry	iShisetsuName	STextBox	True	True	False	Hiragana	30	TextElement		Both
+F046	FormMasterIryoKikan2_DlgEntry	iShisetsuTsusho	STextBox	True	True	False	Hiragana	30	TextElement		Both
+F046	FormMasterIryoKikan2_DlgEntry	iShisetsuTsushoKana	STextBox	True	True	False	Hiragana	30	TextElement		Both
+F046	FormMasterIryoKikan2_DlgEntry	iTaikaiKbn	SComboBox	True	True	False	NoControl	0			
+F046	FormMasterIryoKikan2_DlgEntry	iTel1_1	STextBox	True	True	False	Disable	5	TextElement	9	None
+F046	FormMasterIryoKikan2_DlgEntry	iTel1_2	STextBox	True	True	False	Disable	4	TextElement	9	None
+F046	FormMasterIryoKikan2_DlgEntry	iTel1_3	STextBox	True	True	False	Disable	5	TextElement	9	None
+F046	FormMasterIryoKikan2_DlgEntry	iTel2_1	STextBox	True	True	False	Disable	5	TextElement	9	None
+F046	FormMasterIryoKikan2_DlgEntry	iTel2_2	STextBox	True	True	False	Disable	4	TextElement	9	None
+F046	FormMasterIryoKikan2_DlgEntry	iTel2_3	STextBox	True	True	False	Disable	5	TextElement	9	None
+F047	FormMasterKaihi2	grid	SDataGrid	True	True		NoControl				
+F047	FormMasterKaihi2	iCodeKaihi	STextBox	True	True	False	Disable	5	TextElement	9	None
+F047	FormMasterKaihi2	iKbnKaihi	SComboBox	True	True	False	NoControl	0			
+F047	FormMasterKaihi2	iKbnUsed	SComboBox	True	True	False	NoControl	0			
+F047	FormMasterKaihi2	iNameKaihi	STextBox	True	True	False	Hiragana	30	TextElement		Both
+F048	FormMasterKaihi2_DlgEntry	iBankCD	STextBox	True	True	False	Disable	4	TextElement	9	None
+F048	FormMasterKaihi2_DlgEntry	iBankIfax	STableComboBox	True	True	False	Hiragana	32767			
+F048	FormMasterKaihi2_DlgEntry	iBankName	STextBox	True	False	False	NoControl	32767	Char		Both
+F048	FormMasterKaihi2_DlgEntry	iBiko	STextBox	True	True	False	Hiragana	20	TextElement		Both
+F048	FormMasterKaihi2_DlgEntry	iCode	STextBox	True	True	False	Disable	5	TextElement	9	None
+F048	FormMasterKaihi2_DlgEntry	iCost1	SNumberBox	True	True	False	Disable	32767			
+F048	FormMasterKaihi2_DlgEntry	iCost10	SNumberBox	True	True	False	Disable	32767			
+F048	FormMasterKaihi2_DlgEntry	iCost11	SNumberBox	True	True	False	Disable	32767			
+F048	FormMasterKaihi2_DlgEntry	iCost12	SNumberBox	True	True	False	Disable	32767			
+F048	FormMasterKaihi2_DlgEntry	iCost2	SNumberBox	True	True	False	Disable	32767			
+F048	FormMasterKaihi2_DlgEntry	iCost3	SNumberBox	True	True	False	Disable	32767			
+F048	FormMasterKaihi2_DlgEntry	iCost4	SNumberBox	True	True	False	Disable	32767			
+F048	FormMasterKaihi2_DlgEntry	iCost5	SNumberBox	True	True	False	Disable	32767			
+F048	FormMasterKaihi2_DlgEntry	iCost6	SNumberBox	True	True	False	Disable	32767			
+F048	FormMasterKaihi2_DlgEntry	iCost7	SNumberBox	True	True	False	Disable	32767			
+F048	FormMasterKaihi2_DlgEntry	iCost8	SNumberBox	True	True	False	Disable	32767			
+F048	FormMasterKaihi2_DlgEntry	iCost9	SNumberBox	True	True	False	Disable	32767			
+F048	FormMasterKaihi2_DlgEntry	iKaihiGunCode	STextBox	True	True	False	Disable	4	TextElement	9	None
+F048	FormMasterKaihi2_DlgEntry	iKaihiZokusei	SComboBox	True	True	False	NoControl	0			
+F048	FormMasterKaihi2_DlgEntry	iKbnKaihi	SComboBox	True	True	False	NoControl	0			
+F048	FormMasterKaihi2_DlgEntry	iKozaName	STextBox	True	True	False	Hiragana	15	TextElement	^@	Both
+F048	FormMasterKaihi2_DlgEntry	iKozaNameKana	STextBox	True	True	False	KatakanaHalf	30	TextElement	H	Narrow
+F048	FormMasterKaihi2_DlgEntry	iKozaNo	STextBox	True	True	False	Disable	7	TextElement	9	None
+F048	FormMasterKaihi2_DlgEntry	iKozaType	SComboBox	True	True	False	NoControl	0			
+F048	FormMasterKaihi2_DlgEntry	iName	STextBox	True	True	False	Hiragana	30	TextElement		Both
+F048	FormMasterKaihi2_DlgEntry	iSearchUsed	SComboBox	True	True	False	NoControl	0			
+F048	FormMasterKaihi2_DlgEntry	iShitenCD	STextBox	True	True	False	Disable	3	TextElement	9	None
+F048	FormMasterKaihi2_DlgEntry	iShitenName	STextBox	True	False	False	NoControl	32767	Char		Both
+F048	FormMasterKaihi2_DlgEntry	iShortName	STextBox	True	True	False	Hiragana	30	TextElement		Both
+F048	FormMasterKaihi2_DlgEntry	oCostAll	SNumberBox	True	False	False	Disable	32767			
+F049	FormSelectorBankCode2	grid	SDataGrid	True	True		NoControl				
+F049	FormSelectorBankCode2	iBank	STextBox	True	True	False	Hiragana	20	TextElement	^@	Both
+F049	FormSelectorBankCode2	iShiten	STextBox	True	True	False	Hiragana	20	TextElement	^@	Both
+F050	FormKyuDataIko2	iFileGunIkai	SFileSelect	True	True	False	NoControl	32767			
+F050	FormKyuDataIko2	iFileGunKoza	SFileSelect	True	True	False	NoControl	32767			
+F050	FormKyuDataIko2	iFileIryoKikan	SFileSelect	False	True	False	NoControl	32767			
+F050	FormKyuDataIko2	iFileKaihi1	SFileSelect	True	True	False	NoControl	32767			
+F050	FormKyuDataIko2	iFileKaihi2	SFileSelect	True	True	False	NoControl	32767			
+F050	FormKyuDataIko2	iFileKaiinExcel	SFileSelect	False	True	False	NoControl	32767			
+F050	FormKyuDataIko2	iFileKaiinText	SFileSelect	False	True	False	NoControl	32767			
+F050	FormKyuDataIko2	iFileKaiinYomikae	SFileSelect	False	True	False	NoControl	32767			
+F050	FormKyuDataIko2	iFileSankaIkai	SFileSelect	False	True	False	NoControl	32767			
+F050	FormKyuDataIko2	iFileShiharai	SFileSelect	False	True	False	NoControl	32767			
+F050	FormKyuDataIko2	iFileYomikae	SFileSelect	False	True	False	NoControl	32767			
+F050	FormKyuDataIko2	iFileZokusei	SFileSelect	True	True	False	NoControl	32767			
+F051	FormReportPreview2	iPage	STextBox	True	True	False	NoControl	4	Char	9	Both
+F051	FormReportPreview2	iZoom	STextBox	True	True	False	NoControl	4	Char	9	Both
+F051	FormReportPreview2	iZoomList	SComboBox	True	True	False	NoControl	0			

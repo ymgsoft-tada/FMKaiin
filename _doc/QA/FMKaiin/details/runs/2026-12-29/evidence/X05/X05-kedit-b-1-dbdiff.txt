@@ -1,0 +1,3 @@
+変更 t_kaiin 1429 ID_Ishikai_Idosaki: '0' -> NULL | Kaiin_Name: '見本　太郎' -> '見本　改名' | LastUpdate: 2026/12/01 10:00:00 -> 2026/12/29 12:52:46 | LastUpdateUser: '1' -> '2'
+変更 t_kaiin 1432 ID_Ishikai_Idosaki: '0' -> NULL | LastUpdate: 2026/12/01 10:00:00 -> 2026/12/29 12:56:24 | LastUpdateUser: '1' -> '2'
+変更 t_kaiin_kaihi 24 KaihiShiharai: '1' -> '9' | LastUpdate: 2026/12/01 10:00:00 -> 2026/12/29 12:56:24

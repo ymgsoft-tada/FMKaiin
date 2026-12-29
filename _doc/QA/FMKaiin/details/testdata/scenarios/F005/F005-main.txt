@@ -1,0 +1,198 @@
+# F005-main 異動情報の追加・訂正・削除・取り消しと、親を保存せずに閉じたとき
+#db qa-demo
+#timeout 900
+login 1 mihon
+wait-long FormMain2 60
+click btnKaiin
+wait-long FormKaiin2 60
+select-row grid 0
+key F3
+wait FormKaiin2_DlgEntry
+key F7
+show-value dvKaiinIdo.Count
+click btnIdoAdd
+wait FormKaiin2_DlgEntry_Idoinfo
+expect-title 会員情報：異動情報：追加
+show-focus
+show-combo iIdoKbn
+tab-order Enter 6
+capture F005-add-empty
+# 何も入れずに F12 は確かめが出ない
+key F12
+wait FormKaiin2_DlgEntry
+expect-value dvKaiinIdo.Count 2
+# 全部空で F11
+click btnIdoAdd
+wait FormKaiin2_DlgEntry_Idoinfo
+key F11
+sleep 500
+show-top
+wait FormKaiin2_DlgEntry
+show-value dvKaiinIdo.Count
+capture F005-empty-list
+click btnIdoDel
+msgbox Yes
+show-value dvKaiinIdo.Count
+# 桁・文字
+click btnIdoAdd
+wait FormKaiin2_DlgEntry_Idoinfo
+set iIdoKbn index:1
+show-combo iIdoIdo
+type iIdoIdoMemo {あ*25}
+show-text iIdoIdoMemo
+paste iIdoIdoMemo {A*19}\uD842\uDFB7BC
+show-text iIdoIdoMemo
+tab-order Tab 5
+set iIdoKbn index:2
+show-combo iIdoKaiin
+type iIdoKaiinMemo {あ*25}
+show-text iIdoKaiinMemo
+paste iIdoKaiinMemo {A*19}\uD842\uDFB7BC
+show-text iIdoKaiinMemo
+tab-order Tab 5
+set iIdoKbn index:3
+show-combo iIdoShozai
+type iIdoShozaiMemo {あ*25}
+show-text iIdoShozaiMemo
+paste iIdoShozaiMemo {A*19}\uD842\uDFB7BC
+show-text iIdoShozaiMemo
+tab-order Tab 5
+set iIdoKbn index:4
+show-combo iIdoAddress
+type iIdoAddressMemo {あ*25}
+show-text iIdoAddressMemo
+paste iIdoAddressMemo {A*19}\uD842\uDFB7BC
+show-text iIdoAddressMemo
+tab-order Tab 5
+set iIdoKbn index:5
+show-combo iIdoEtc
+type iIdoEtcMemo {あ*25}
+show-text iIdoEtcMemo
+paste iIdoEtcMemo {A*19}\uD842\uDFB7BC
+show-text iIdoEtcMemo
+tab-order Tab 5
+type iIdoDate 2026/2/30
+vkey Tab
+show-text iIdoDate
+show-tooltip
+type iIdoDate 1700/1/1
+vkey Tab
+show-text iIdoDate
+type iIdoDate 2099/12/31
+vkey Tab
+show-text iIdoDate
+set iIdoKbn index:1
+set iIdoIdo index:3
+set iIdoKbn index:3
+type iIdoShozaiMemo 'x,"y"%_[]
+capture F005-filled
+key F12
+msgbox No
+wait FormKaiin2_DlgEntry_Idoinfo
+show-text iIdoShozaiMemo
+key F11
+wait FormKaiin2_DlgEntry
+show-table dvKaiinIdo
+# 訂正して事由を変える
+click btnIdoEdit
+wait FormKaiin2_DlgEntry_Idoinfo
+expect-title 会員情報：異動情報：訂正
+show-text iIdoShozaiMemo
+set iIdoKbn index:5
+set iIdoEtc index:3
+type iIdoEtcMemo 直した
+key F11
+wait FormKaiin2_DlgEntry
+show-table dvKaiinIdo
+# 訂正して取り消し
+click btnIdoEdit
+wait FormKaiin2_DlgEntry_Idoinfo
+type iIdoEtcMemo 捨てる
+vkey F12
+msgbox Yes
+wait FormKaiin2_DlgEntry
+show-table dvKaiinIdo
+# 1 行めを削除（いいえ → はい）
+select-row grid_Ido 0
+click btnIdoDel
+msgbox No
+expect-value dvKaiinIdo.Count 3
+click btnIdoDel
+msgbox Yes
+expect-value dvKaiinIdo.Count 2
+# 親を保存せずに閉じる
+key F12
+msgbox No
+wait FormKaiin2_DlgEntry
+expect-value dvKaiinIdo.Count 2
+key F12
+msgbox Yes
+wait FormKaiin2
+expect-sql 2 SELECT COUNT(*) FROM t_kaiin_ido WHERE ID_Kaiin = 1
+key F3
+wait FormKaiin2_DlgEntry
+key F7
+show-table dvKaiinIdo
+# 訂正だけ → 親を × で閉じて捨てる
+select-row grid_Ido 0
+focus grid_Ido
+vkey Enter
+wait FormKaiin2_DlgEntry_Idoinfo
+set iIdoKbn index:0
+key F11
+wait FormKaiin2_DlgEntry
+show-table dvKaiinIdo
+close
+msgbox Yes
+wait FormKaiin2
+key F3
+wait FormKaiin2_DlgEntry
+key F7
+show-table dvKaiinIdo
+# 追加・訂正・削除をまとめて保存
+click btnIdoAdd
+wait FormKaiin2_DlgEntry_Idoinfo
+type iIdoDate 2010/1/1
+set iIdoKbn index:4
+set iIdoAddress index:1
+key F11
+wait FormKaiin2_DlgEntry
+select-row grid_Ido 0
+show-table dvKaiinIdo
+click btnIdoDel
+msgbox Yes
+select-row grid_Ido 0
+click btnIdoEdit
+wait FormKaiin2_DlgEntry_Idoinfo
+type iIdoShozaiMemo 保存する
+key F11
+wait FormKaiin2_DlgEntry
+capture F005-list
+key F11
+wait FormKaiin2
+# 別の会員へ追加した ID
+select-row grid 1
+key F3
+wait FormKaiin2_DlgEntry
+key F7
+show-table dvKaiinIdo
+click btnIdoAdd
+wait FormKaiin2_DlgEntry_Idoinfo
+type iIdoDate 2026/12/1
+set iIdoKbn index:2
+set iIdoKaiin index:2
+key F11
+wait FormKaiin2_DlgEntry
+key F11
+wait FormKaiin2
+# 開いて何も変えずに F11 → 親の F12 で確かめが出るか
+key F3
+wait FormKaiin2_DlgEntry
+key F7
+click btnIdoEdit
+wait FormKaiin2_DlgEntry_Idoinfo
+key F11
+wait FormKaiin2_DlgEntry
+key F12
+sleep 500
+show-top

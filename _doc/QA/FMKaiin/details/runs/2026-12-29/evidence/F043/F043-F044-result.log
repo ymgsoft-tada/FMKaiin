@@ -1,0 +1,128 @@
+ok 5 sql UPDATE t_kaiin SET ID_Shinryoka_Main = 50 WHERE CD_Kaiin = 10019  [行数: 1]
+ok 6 login 1 mihon
+ok 7 wait FormMain2  [タイトル: 会員管理システム]
+ok 8 click navMaster
+ok 9 click btnMasterShinryoka
+ok 10 wait FormMasterShinryoka2  [タイトル: 診療科マスタ]
+ok 11 expect-title 診療科マスタ
+ok 12 expect-value dvShinryoka.Count 108
+ok 13 show-focus  [フォーカス: grid]
+ok 14 type iCodeShinryoka 1  [→ 「1」（1 字）]
+ok 15 show-value dvShinryoka.Count  [値: 24]
+ok 16 type iCodeShinryoka 0001  [→ 「0001」（4 字）]
+ok 17 show-value dvShinryoka.Count  [値: 0]
+ok 18 type iCodeShinryoka 1  [→ 「1」（1 字）]
+ok 19 select-row grid 0
+ok 20 show-value dvShinryoka.CurrentRow.Row.ItemArray  [値: System.Object[]]
+ok 21 key F4
+ok 22 msgbox OK 使用されている  [メッセージ: [警告] 既に他のデータで使用されているため、削除する事ができません。]
+ok 23 type iCodeShinryoka 13  [→ 「13」（2 字）]
+ok 24 select-row grid 0
+ok 25 key F4
+ok 26 msgbox OK 使用されている  [メッセージ: [警告] 既に他のデータで使用されているため、削除する事ができません。]
+ok 27 type iCodeShinryoka 71  [→ 「71」（2 字）]
+ok 28 select-row grid 0
+ok 29 key F4
+ok 30 msgbox OK 使用されている  [メッセージ: [警告] 既に他のデータで使用されているため、削除する事ができません。]
+ok 31 type iCodeShinryoka 202  [→ 「202」（3 字）]
+ok 32 expect-value dvShinryoka.Count 1
+ok 33 select-row grid 0
+ok 34 key F4
+ok 35 msgbox Yes  [メッセージ: [確認] 選択中の行を削除しますか？]
+ok 36 wait FormMasterShinryoka2  [タイトル: 診療科マスタ]
+ok 37 expect-sql 0 SELECT COUNT(*) FROM t_shinryoka WHERE SRK_Code = 202
+ok 38 type iCodeShinryoka  [→ 「」（0 字）]
+ok 39 type iNameShinryoka '  [→ 「'」（1 字）]
+ok 40 show-value dvShinryoka.Count  [値: 0]
+ok 41 type iNameShinryoka 内科  [→ 「内科」（2 字）]
+ok 42 show-value dvShinryoka.Count  [値: 39]
+ok 43 type iNameShinryoka ﾅｲｶ  [→ 「ﾅｲｶ」（3 字）]
+ok 44 show-value dvShinryoka.Count  [値: 0]
+ok 45 click btnClear
+ok 46 expect-value dvShinryoka.Count 107
+ok 48 key F2
+ok 49 wait FormMasterShinryoka2_DlgEntry  [タイトル: 診療科マスタ：追加]
+ok 50 expect-title 診療科マスタ：追加
+ok 51 show-focus  [フォーカス: iCode]
+ok 52 show-text iCode  [「」（0 字）]
+ok 53 type iCode 99999  [→ 「9999」（4 字）]
+ok 54 expect-text iCode 9999
+ok 55 type iCode ９９８  [→ 「998」（3 字）]
+ok 56 expect-text iCode 998
+ok 57 type iCode -1a.  [→ 「1」（1 字）]
+ok 58 show-text iCode  [「1」（1 字）]
+ok 59 type iCode 998  [→ 「998」（3 字）]
+ok 60 type iName 𠮷{あ*28}𠮷X  [→ 「𠮷ああああああああああああああああああああああああああああ𠮷」（32 字）]
+ok 61 show-text iName  [「𠮷ああああああああああああああああああああああああああああ𠮷」（32 字）]
+ok 62 key F11
+ok 63 wait FormMasterShinryoka2  [タイトル: 診療科マスタ]
+ok 64 expect-sql 1 SELECT COUNT(*) FROM t_shinryoka WHERE SRK_Code = 998
+ok 65 show-sql SELECT LEN(SRK_Name) FROM t_shinryoka WHERE SRK_Code = 998  [値: 32]
+ok 66 key F3
+ok 67 wait FormMasterShinryoka2_DlgEntry  [タイトル: 診療科マスタ：訂正]
+ok 68 expect-title 診療科マスタ：訂正
+ok 69 expect-text iCode 998
+ok 70 show-text iName  [「𠮷ああああああああああああああああああああああああああああ𠮷」（32 字）]
+ok 71 key F12
+ok 72 wait FormMasterShinryoka2  [タイトル: 診療科マスタ]
+ok 74 key F2
+ok 75 wait FormMasterShinryoka2_DlgEntry  [タイトル: 診療科マスタ：追加]
+ok 76 type iName 重複  [→ 「重複」（2 字）]
+ok 77 type iCode 0001  [→ 「0001」（4 字）]
+ok 78 key F11
+ok 79 expect-tooltip 既に使用されています  [表示: [重複しています。] 入力されたコードは既に使用されています。他のコードを指定してください。]
+ok 80 expect-focus iCode
+ok 81 wait FormMasterShinryoka2_DlgEntry  [タイトル: 診療科マスタ：追加]
+ok 82 type iCode  [→ 「」（0 字）]
+ok 83 key F11
+ok 84 expect-tooltip 空欄  [表示: [入力必須項目] 空欄にする事はできません。]
+ok 85 expect-focus iCode
+ok 86 wait FormMasterShinryoka2_DlgEntry  [タイトル: 診療科マスタ：追加]
+ok 87 type iCode 997  [→ 「997」（3 字）]
+ok 88 type iName  [→ 「」（0 字）]
+ok 89 key F11
+ok 90 expect-tooltip 空欄  [表示: [入力必須項目] 空欄にする事はできません。]
+ok 91 expect-focus iName
+ok 92 wait FormMasterShinryoka2_DlgEntry  [タイトル: 診療科マスタ：追加]
+ok 93 type iName \s　\s  [→ 「 　 」（3 字）]
+ok 94 key F11
+ok 95 wait FormMasterShinryoka2  [タイトル: 診療科マスタ]
+ok 96 show-sql SELECT COUNT(*) FROM t_shinryoka WHERE SRK_Code = 997  [値: 1]
+ok 98 key F2
+ok 99 wait FormMasterShinryoka2_DlgEntry  [タイトル: 診療科マスタ：追加]
+ok 100 type iCode 0  [→ 「0」（1 字）]
+ok 101 type iName ゼロ  [→ 「ゼロ」（2 字）]
+ok 102 key F11
+ok 103 wait FormMasterShinryoka2  [タイトル: 診療科マスタ]
+ok 104 show-sql SELECT COUNT(*) FROM t_shinryoka WHERE SRK_Code = 0  [値: 1]
+ok 106 type iCodeShinryoka 1  [→ 「1」（1 字）]
+ok 107 type iNameShinryoka 内科  [→ 「内科」（2 字）]
+ok 108 select-row grid 0
+ok 109 show-value dvShinryoka.Count  [値: 3]
+ok 110 key F3
+ok 111 wait FormMasterShinryoka2_DlgEntry  [タイトル: 診療科マスタ：訂正]
+ok 112 show-text iCode  [「1」（1 字）]
+ok 113 show-text iName  [「内科」（2 字）]
+ok 114 type iCode 996  [→ 「996」（3 字）]
+ok 115 key F11
+ok 116 wait FormMasterShinryoka2  [タイトル: 診療科マスタ]
+ok 117 expect-sql 1 SELECT COUNT(*) FROM t_shinryoka WHERE SRK_Code = 996 AND ID_Shinryoka = 1
+ok 119 key F2
+ok 120 wait FormMasterShinryoka2_DlgEntry  [タイトル: 診療科マスタ：追加]
+ok 121 key F12
+ok 122 wait FormMasterShinryoka2  [タイトル: 診療科マスタ]
+ok 123 key F2
+ok 124 wait FormMasterShinryoka2_DlgEntry  [タイトル: 診療科マスタ：追加]
+ok 125 type iCode 995  [→ 「995」（3 字）]
+ok 126 close
+ok 127 msgbox No 入力内容をキャンセルします  [メッセージ: [確認] 入力内容をキャンセルします。編集した内容は破棄されますがよろしいですか？]
+ok 128 wait FormMasterShinryoka2_DlgEntry  [タイトル: 診療科マスタ：追加]
+ok 129 expect-text iCode 995
+ok 130 tab-order Tab 3  [iCode → iName → iCode → iName]
+ok 131 type iName 二度押し  [→ 「二度押し」（4 字）]
+ok 132 vkey F11 2  [フォーカス: grid]
+ok 133 wait FormMasterShinryoka2  [タイトル: 診療科マスタ]
+ok 134 expect-sql 1 SELECT COUNT(*) FROM t_shinryoka WHERE SRK_Code = 995
+ok 135 key F12
+ok 136 wait FormMain2  [タイトル: 会員管理システム]
+ALL PASSED

@@ -1,0 +1,50 @@
+ok 4 login 1 mihon
+ok 5 wait FormMain2  [タイトル: 会員管理システム]
+ok 6 click navMaster
+ok 7 click btnMasterBasic
+ok 8 wait FormMasterBasic2  [タイトル: 基本情報]
+ok 9 type iName \s\s  [→ 「  」（2 字）]
+ok 10 vkey Tab  [フォーカス: iNameFurigana]
+ok 11 type iNameFurigana \s  [→ 「 」（1 字）]
+ok 12 vkey Tab  [フォーカス: iNameDaihyo]
+ok 13 show-text iName  [「  」（2 字）]
+ok 14 show-text iNameFurigana  [「 」（1 字）]
+ok 15 key F11
+ok 16 show-top  [FormMain2 会員管理システム]
+ok 17 wait FormMain2  [タイトル: 会員管理システム]
+ok 18 show-sql SELECT BAS_Name & '|' FROM t_basic  [値:   |]
+ok 19 show-sql SELECT BAS_NameFurigana & '|' FROM t_basic  [値:  |]
+ok 20 click btnMasterBasic
+ok 21 wait FormMasterBasic2  [タイトル: 基本情報]
+ok 22 type iName 見本市医師会  [→ 「見本市医師会」（6 字）]
+ok 23 vkey Tab  [フォーカス: iNameFurigana]
+ok 24 type iNameFurigana ﾐﾎﾝｼｲｼｶｲ  [→ 「ﾐﾎﾝｼｲｼｶｲ」（8 字）]
+ok 25 vkey Tab  [フォーカス: iNameDaihyo]
+ok 26 show-value iBank.SelectedValue  [値: 1]
+ok 27 type iBank zzz  [→ 「zzz」（3 字）]
+ok 28 vkey Tab  [フォーカス: iName]
+ok 29 show-value iBank.SelectedValue  [値: ]
+ok 30 show-text iBank  [「」（0 字）]
+ok 31 key F11
+ok 32 show-top  [FormMain2 会員管理システム]
+ok 33 wait FormMain2  [タイトル: 会員管理システム]
+ok 34 show-sql SELECT ID_Bank & '|' FROM t_basic  [値: |]
+ok 35 click navHikiotoshi
+ok 36 click btnCreateBankFile
+ok 37 wait FormCreateBankFile2  [タイトル: FBデータ作成]
+ok 38 show-value iBank.SelectedValue  [値: ]
+ok 39 show-text iBank  [「」（0 字）]
+ok 40 key F11
+ok 41 show-tooltip  [[入力必須項目] 空欄にする事はできません。]
+ok 42 key F12
+ok 43 wait FormMain2  [タイトル: 会員管理システム]
+ok 44 click btnRepSeikyuMinyukin
+ok 45 wait FormOutSeikyuMinyukin2  [タイトル: 未入金者用請求書]
+ok 46 set iTaishoYM 2026/12/01
+ok 47 set iKaiinFrom index:0
+ok 48 set iKaiinTo index:0
+ok 49 key F9
+ok 50 sleep 3000
+ok 51 show-top  [ThreadExceptionDialog Microsoft .NET Framework]
+NG 52 wait-long FormReportPreview2 180 : ScenarioException: 画面が開きませんでした: FormReportPreview2（いちばん手前の画面: ThreadExceptionDialog）
+FAILED 1

@@ -1,0 +1,154 @@
+ok 6 sql INSERT INTO t_bank (ID_Bank, BNK_Code, BNK_Name, BNK_CodeShiten, BNK_NameShiten, BNK_NameFurigana, BNK_NameFuriganaShiten, BNK_CodeCompany, BNK_KozaType, BNK_KozaNo, LastUpdate) VALUES (3, 9, '三井住友', 8, '長野', 'ﾐﾂｲｽﾐﾄﾓ', 'ﾅｶﾞﾉ', '0000000003', 1, '9100003', #2026/12/01#)  [行数: 1]
+ok 7 sql ALTER TABLE t_bank ADD CONSTRAINT RD_fail CHECK (BNK_KozaNo <> '9999999')  [行数: 0]
+ok 8 login 1 mihon
+ok 9 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 10 click navMaster
+ok 11 click btnMasterBasic
+ok 12 wait FormMasterBasic2  [タイトル: 基本情報]
+ok 13 key F5
+ok 14 wait FormMasterBasic2_Bank  [タイトル: 銀行情報]
+ok 15 show-value dvBank.Count  [値: 3]
+ok 16 vkey F2  [フォーカス: iBankCode]
+ok 17 wait FormMasterBasic2_Bank_DlgEntry  [タイトル: 銀行情報：追加]
+ok 18 type iBankCode 138  [→ 「138」（3 字）]
+ok 19 vkey Tab  [フォーカス: iShitenCode]
+ok 20 type iShitenCode 611  [→ 「611」（3 字）]
+ok 21 vkey Tab  [フォーカス: iKozaType]
+ok 22 type iKozaNo 9999999  [→ 「9999999」（7 字）]
+ok 23 vkey Tab  [フォーカス: iCodeCompany]
+ok 24 type iCodeCompany 9999999999  [→ 「9999999999」（10 字）]
+ok 25 vkey Tab  [フォーカス: iBankCode]
+ok 26 vkey F11  [フォーカス: grid]
+ok 27 sleep 1500
+ok 28 show-top  [FormMasterBasic2_Bank 銀行情報]
+ok 29 wait-long FormMasterBasic2_Bank 60  [タイトル: 銀行情報]
+ok 30 capture add-after
+ok 31 show-value dvBank.Count  [値: 4]
+ok 32 show-sql SELECT COUNT(*) FROM t_bank WHERE BNK_KozaNo = '9999999'  [値: 0]
+ok 33 put result\lockon.png on
+ok 34 sleep 3000
+ok 35 select-row grid 1
+ok 36 key F3
+ok 37 wait FormMasterBasic2_Bank_DlgEntry  [タイトル: 銀行情報：訂正]
+ok 38 show-text iKozaNo  [「9100002」（7 字）]
+ok 39 type iKozaNo 1111111  [→ 「1111111」（7 字）]
+ok 40 vkey Tab  [フォーカス: iCodeCompany]
+ok 41 key F11
+ok 42 wait-long FormMasterBasic2_Bank 90  [タイトル: 銀行情報]
+ok 43 show-top  [FormMasterBasic2_Bank 銀行情報]
+ok 44 capture edit-after
+ok 45 show-sql SELECT BNK_KozaNo FROM t_bank WHERE ID_Bank = 2  [値: 9100002]
+ok 46 select-row grid 0
+ok 47 key F3
+ok 48 wait FormMasterBasic2_Bank_DlgEntry  [タイトル: 銀行情報：訂正]
+ok 49 show-text iKozaNo  [「9100003」（7 字）]
+ok 50 key F12
+ok 51 wait FormMasterBasic2_Bank  [タイトル: 銀行情報]
+ok 52 key F4
+ok 53 msgbox Yes  [メッセージ: [確認] 9 : 三井住友銀行　長野支店を削除しますか？]
+ok 54 wait-long FormMasterBasic2_Bank 90  [タイトル: 銀行情報]
+ok 55 show-top  [FormMasterBasic2_Bank 銀行情報]
+ok 56 show-value dvBank.Count  [値: 3]
+ok 57 show-sql SELECT COUNT(*) FROM t_bank WHERE ID_Bank = 3  [値: 1]
+ok 58 put result\lockoff.png off
+ok 59 sleep 3000
+ok 60 capture del-after
+ok 61 vkey F2  [フォーカス: iBankCode]
+ok 62 wait FormMasterBasic2_Bank_DlgEntry  [タイトル: 銀行情報：追加]
+ok 63 type iBankCode 138  [→ 「138」（3 字）]
+ok 64 vkey Tab  [フォーカス: iShitenCode]
+ok 65 type iShitenCode 611  [→ 「611」（3 字）]
+ok 66 vkey Tab  [フォーカス: iKozaType]
+ok 67 type iKozaNo 1234567  [→ 「1234567」（7 字）]
+ok 68 vkey Tab  [フォーカス: iCodeCompany]
+ok 69 type iCodeCompany 1234567890  [→ 「1234567890」（10 字）]
+ok 70 vkey Tab  [フォーカス: iBankCode]
+ok 71 vkey F11  [フォーカス: grid]
+ok 72 sleep 1500
+ok 73 show-top  [FormMasterBasic2_Bank 銀行情報]
+ok 74 wait-long FormMasterBasic2_Bank 60  [タイトル: 銀行情報]
+ok 75 capture after-add2
+ok 76 show-value dvBank.Count  [値: 4]
+ok 77 show-sql SELECT COUNT(*) FROM t_bank WHERE BNK_KozaNo = '1234567'  [値: 0]
+ok 78 show-sql SELECT BNK_KozaNo FROM t_bank WHERE ID_Bank = 2  [値: 1111111]
+ok 79 show-sql SELECT COUNT(*) FROM t_bank WHERE ID_Bank = 3  [値: 0]
+ok 80 show-sql SELECT COUNT(*) FROM t_bank WHERE BNK_KozaNo = '9999999'  [値: 0]
+ok 81 key F12
+ok 82 wait FormMasterBasic2  [タイトル: 基本情報]
+ok 83 key F12
+ok 84 wait FormMain2  [タイトル: 会員管理システム]
+ok 85 show-sql SELECT COUNT(*) FROM t_bank WHERE BNK_KozaNo = '1234567'  [値: 0]
+ok 86 show-sql SELECT BNK_KozaNo FROM t_bank WHERE ID_Bank = 2  [値: 1111111]
+ok 87 show-sql SELECT COUNT(*) FROM t_bank WHERE ID_Bank = 3  [値: 0]
+NG 0 (err.log) : 実行中に、エラー ログへの書き込みがありました。
+▼ [Error Log System] is starting... time = 2026/12/29 15:55:41
+▼---------- [2026/12/29 15:55:54][ : 0] Update
+の書き出しに失敗。
+
+▼---------- [2026/12/29 15:55:54][ : 0] Update
+■■■ Exception
+   Source     = Microsoft JET Database Engine
+   Type       = System.Data.OleDb.OleDbException
+   Message    = One or more values are prohibited by the validation rule 'RD_fail' set for 't_bank'.  Enter a value that the expression for this field can accept.
+   StackTrace = 
+   場所 System.Data.Common.DbDataAdapter.UpdatedRowStatusErrors(RowUpdatedEventArgs rowUpdatedEvent, BatchCommandInfo[] batchCommands, Int32 commandCount)
+   場所 System.Data.Common.DbDataAdapter.UpdatedRowStatus(RowUpdatedEventArgs rowUpdatedEvent, BatchCommandInfo[] batchCommands, Int32 commandCount)
+   場所 System.Data.Common.DbDataAdapter.Update(DataRow[] dataRows, DataTableMapping tableMapping)
+   場所 System.Data.Common.DbDataAdapter.UpdateFromDataTable(DataTable dataTable, DataTableMapping tableMapping)
+   場所 System.Data.Common.DbDataAdapter.Update(DataTable dataTable)
+   場所 ComponentDB.DBAdapter.Update(DataTable dtbl)
+■■■ Exception
+
+▼---------- [2026/12/29 15:56:05][ : 0] Update
+の書き出しに失敗。
+
+▼---------- [2026/12/29 15:56:05][ : 0] Update
+■■■ Exception
+   Source     = Microsoft JET Database Engine
+   Type       = System.Data.OleDb.OleDbException
+   Message    = Could not update; currently locked.
+   StackTrace = 
+   場所 System.Data.Common.DbDataAdapter.UpdatedRowStatusErrors(RowUpdatedEventArgs rowUpdatedEvent, BatchCommandInfo[] batchCommands, Int32 commandCount)
+   場所 System.Data.Common.DbDataAdapter.UpdatedRowStatus(RowUpdatedEventArgs rowUpdatedEvent, BatchCommandInfo[] batchCommands, Int32 commandCount)
+   場所 System.Data.Common.DbDataAdapter.Update(DataRow[] dataRows, DataTableMapping tableMapping)
+   場所 System.Data.Common.DbDataAdapter.UpdateFromDataTable(DataTable dataTable, DataTableMapping tableMapping)
+   場所 System.Data.Common.DbDataAdapter.Update(DataTable dataTable)
+   場所 ComponentDB.DBAdapter.Update(DataTable dtbl)
+■■■ Exception
+
+▼---------- [2026/12/29 15:56:13][ : 0] Update
+の書き出しに失敗。
+
+▼---------- [2026/12/29 15:56:13][ : 0] Update
+■■■ Exception
+   Source     = Microsoft JET Database Engine
+   Type       = System.Data.OleDb.OleDbException
+   Message    = Could not update; currently locked.
+   StackTrace = 
+   場所 System.Data.Common.DbDataAdapter.UpdatedRowStatusErrors(RowUpdatedEventArgs rowUpdatedEvent, BatchCommandInfo[] batchCommands, Int32 commandCount)
+   場所 System.Data.Common.DbDataAdapter.UpdatedRowStatus(RowUpdatedEventArgs rowUpdatedEvent, BatchCommandInfo[] batchCommands, Int32 commandCount)
+   場所 System.Data.Common.DbDataAdapter.Update(DataRow[] dataRows, DataTableMapping tableMapping)
+   場所 System.Data.Common.DbDataAdapter.UpdateFromDataTable(DataTable dataTable, DataTableMapping tableMapping)
+   場所 System.Data.Common.DbDataAdapter.Update(DataTable dataTable)
+   場所 ComponentDB.DBAdapter.Update(DataTable dtbl)
+■■■ Exception
+
+▼---------- [2026/12/29 15:56:21][ : 0] Update
+の書き出しに失敗。
+
+▼---------- [2026/12/29 15:56:21][ : 0] Update
+■■■ Exception
+   Source     = Microsoft JET Database Engine
+   Type       = System.Data.OleDb.OleDbException
+   Message    = One or more values are prohibited by the validation rule 'RD_fail' set for 't_bank'.  Enter a value that the expression for this field can accept.
+   StackTrace = 
+   場所 System.Data.Common.DbDataAdapter.UpdatedRowStatusErrors(RowUpdatedEventArgs rowUpdatedEvent, BatchCommandInfo[] batchCommands, Int32 commandCount)
+   場所 System.Data.Common.DbDataAdapter.UpdatedRowStatus(RowUpdatedEventArgs rowUpdatedEvent, BatchCommandInfo[] batchCommands, Int32 commandCount)
+   場所 System.Data.Common.DbDataAdapter.Update(DataRow[] dataRows, DataTableMapping tableMapping)
+   場所 System.Data.Common.DbDataAdapter.UpdateFromDataTable(DataTable dataTable, DataTableMapping tableMapping)
+   場所 System.Data.Common.DbDataAdapter.Update(DataTable dataTable)
+   場所 ComponentDB.DBAdapter.Update(DataTable dtbl)
+■■■ Exception
+
+
+FAILED 1

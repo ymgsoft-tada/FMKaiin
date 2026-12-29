@@ -1,0 +1,23 @@
+# FH-now このプロセスの中だけ今の日時をずらして、市民病院会費請求（F018）の初めの値を見る（QA-079・X08 の確かめ）。PC の時計は変えない
+#db qa-demo
+#timeout 900
+wait FormLogin2
+culture
+fake-now 2027/02/15 10:00:00
+culture
+login 1 mihon
+wait-long FormMain2 120
+click navKaiin
+click btnXlsShiminByoin
+wait FormOutExcelShimingyoinKaihi2
+show-value iYear.Value
+show-text iYear
+show-text iPeriod
+key F12
+wait FormMain2
+fake-now 2028/02/29 23:59:50
+culture
+click btnXlsShiminByoin
+wait FormOutExcelShimingyoinKaihi2
+show-value iYear.Value
+show-text iPeriod
