@@ -43,6 +43,28 @@ namespace App
 										int nWidth,
 										int nHeight,
 										bool bRepaint);
+
+		//¶ 2026/12/29 CC 作業領域に合わせて縮めるまでの間、画面より大きいウィンドウを Windows に縮めさせないために使う（QA-054）
+		/// <summary>ウィンドウの大きさの上限と下限を尋ねるメッセージ</summary>
+		const int WM_GETMINMAXINFO = 0x0024;
+
+		[System.Runtime.InteropServices.StructLayout(System.Runtime.InteropServices.LayoutKind.Sequential)]
+		struct POINT
+		{
+			public int x;
+			public int y;
+		}
+
+		/// <summary>WM_GETMINMAXINFO で受け渡す、ウィンドウの大きさの上限と下限</summary>
+		[System.Runtime.InteropServices.StructLayout(System.Runtime.InteropServices.LayoutKind.Sequential)]
+		struct MINMAXINFO
+		{
+			public POINT ptReserved;
+			public POINT ptMaxSize;
+			public POINT ptMaxPosition;
+			public POINT ptMinTrackSize;
+			public POINT ptMaxTrackSize;
+		}
 		#endregion
 
 		#region *** Protected Value ***
@@ -69,6 +91,20 @@ namespace App
 		/// ※継承先のコンストラクタで指定すること
 		/// </summary>
 		protected bool startPositionFixed = false;
+
+		//¶ 2026/12/29 CC 画面が作業領域に収まらないときに、縮めてスクロールさせるか（QA-054）
+		/// <summary>
+		/// 画面が作業領域（画面からタスク バーを除いた範囲）に収まらないときに、収まる大きさまで縮めて、スクロール バーで見られるようにするか
+		/// ※画面の大きさを自分で決める継承クラス（最大化して開く画面など）は、コンストラクタで false にすること
+		/// </summary>
+		protected bool fitsToWorkingArea = true;
+		#endregion
+
+		#region *** Private Value（作業領域に合わせる処理） ***
+		/// <summary>
+		/// 作業領域に合わせる処理（fitToWorkingArea）を済ませたか。済むまでは、ウィンドウの大きさの上限を外しておく（WndProc）
+		/// </summary>
+		bool fittedToWorkingArea = false;
 		#endregion
 
 		#region *** Private Value ***
@@ -171,6 +207,9 @@ namespace App
 			scaleForDeviceDpi();
 
 			base.OnLoad(e);
+
+			//¶ 2026/12/29 CC Load の処理（継承クラスが大きさを変えることがある）と、親の中央へ寄せる処理が済んでから、大きさを確かめる
+			fitToWorkingArea();
 		}
 
 		/// <summary>
@@ -232,6 +271,125 @@ namespace App
 			}
 		}
 		//¶ 2026/11/25 ClaudeCode ここまで
+
+		//¶ 2026/12/29 CC ここから 倍率を上げた PC や小さい画面で、画面の下や右が作業領域からはみ出す問題への対応（QA-054）
+		/// <summary>
+		/// 画面が作業領域に収まらないときに、収まる大きさまで縮め、はみ出した部分をスクロール バーで見られるようにします。
+		/// 収まるときは何もしません。
+		/// </summary>
+		/// <remarks>
+		/// 字や欄の大きさ（DPI に合わせた拡大の率）は変えず、画面の枠だけを縮める。ファンクション キーの帯も画面の一部として一緒にスクロールする。
+		/// 縮める前の中の大きさを AutoScrollMinSize に入れておくので、Anchor や Dock で置いたコントロールは、縮めた枠に合わせて動かず、
+		/// 元の位置のままスクロールする（AutoScrollMinSize を入れないと、下や右に寄せたコントロールが上や左へ詰まって重なる）。
+		/// フォーカスが移ると、Windows フォームがそのコントロールが見える所までスクロールする。
+		/// </remarks>
+		void fitToWorkingArea()
+		{
+			if (fittedToWorkingArea == true)
+			{
+				return;
+			}
+			fittedToWorkingArea = true;
+
+			if (DesignMode == true || fitsToWorkingArea == false || isDialogForm == false || this.WindowState != FormWindowState.Normal)
+			{
+				return;
+			}
+
+			Rectangle area = getTargetScreen().WorkingArea;
+			Size outer = this.Size;
+			bool tooHigh = outer.Height > area.Height;
+			bool tooWide = outer.Width  > area.Width;
+			if (tooHigh == false && tooWide == false)
+			{
+				return;
+			}
+
+			// 中のコントロールの配置は、縮める前の大きさのままにする
+			this.AutoScrollMinSize = this.ClientSize;
+			this.AutoScroll = true;
+
+			// 縦だけはみ出すときは、縦のスクロール バーの分だけ幅を広げる（広げないと中の幅が足りなくなり、横のスクロール バーまで出る）。横も同じ
+			int width  = tooWide ? area.Width  : outer.Width  + (tooHigh ? SystemInformation.VerticalScrollBarWidth   : 0);
+			int height = tooHigh ? area.Height : outer.Height + (tooWide ? SystemInformation.HorizontalScrollBarHeight : 0);
+			width  = Math.Min(width,  area.Width);
+			height = Math.Min(height, area.Height);
+			this.Size = new Size(width, height);
+
+			// 縮めた大きさで、親（無ければ作業領域）の中央へ置き直し、作業領域の外へ出ないようにする
+			Rectangle center = (this.Owner != null) ? this.Owner.Bounds : area;
+			int x = center.Left + (center.Width  - width)  / 2;
+			int y = center.Top  + (center.Height - height) / 2;
+			x = Math.Max(area.Left, Math.Min(x, area.Right  - width));
+			y = Math.Max(area.Top,  Math.Min(y, area.Bottom - height));
+			this.StartPosition = FormStartPosition.Manual;
+			this.Location = new Point(x, y);
+		}
+
+		/// <summary>
+		/// 画面を出す先のディスプレイを返します。親があれば親のディスプレイ、無ければマウスのあるディスプレイ。
+		/// </summary>
+		Screen getTargetScreen()
+		{
+			if (this.Owner != null)
+			{
+				return Screen.FromControl(this.Owner);
+			}
+			return Screen.FromPoint(Cursor.Position);
+		}
+
+		/// <summary>
+		/// 作業領域に合わせる処理が済むまでは、ウィンドウの大きさの上限（既定では画面の大きさほど）を外します。
+		/// </summary>
+		/// <remarks>
+		/// 上限を外さないと、DPI に合わせて拡大した時点で、画面より大きいウィンドウを Windows が縮めてしまう。
+		/// 縮めたのはウィンドウだけで、中のコントロールは拡大した位置のままなので、下や右のコントロールがウィンドウの外に出て、
+		/// 縮める前の大きさ（スクロールで見せる範囲）も分からなくなる。
+		/// 継承クラスが MaximumSize を指定しているときは、その指定に従う（上限を外さない）。
+		/// </remarks>
+		protected override void WndProc(ref Message m)
+		{
+			base.WndProc(ref m);
+
+			if (m.Msg == WM_GETMINMAXINFO && liftsSizeLimit() == true)
+			{
+				MINMAXINFO info = (MINMAXINFO)System.Runtime.InteropServices.Marshal.PtrToStructure(m.LParam, typeof(MINMAXINFO));
+				// Windows の座標の上限（約 32767）より小さい、十分に大きい値
+				info.ptMaxTrackSize.x = 30000;
+				info.ptMaxTrackSize.y = 30000;
+				System.Runtime.InteropServices.Marshal.StructureToPtr(info, m.LParam, false);
+			}
+		}
+
+		/// <summary>
+		/// 作業領域に合わせる処理が済むまでは、画面より大きい大きさの指定も、そのとおりにします。
+		/// </summary>
+		/// <remarks>
+		/// Form.SetBoundsCore は、指定の大きさを画面の大きさほど（SystemInformation.MaxWindowTrackSize）で切り詰める。
+		/// DPI に合わせた拡大でそれが起きると、中のコントロールだけが拡大した位置に残り、ウィンドウの外へ出る。
+		/// そこで、切り詰められたときは、SetBoundsUnlimited と同じく MoveWindow で指定の大きさにし直す（上限は WndProc で外してある）。
+		/// </remarks>
+		protected override void SetBoundsCore(int x, int y, int width, int height, BoundsSpecified specified)
+		{
+			base.SetBoundsCore(x, y, width, height, specified);
+
+			if (liftsSizeLimit() == true && this.IsHandleCreated == true && (width > this.Width || height > this.Height))
+			{
+				MoveWindow(this.Handle, this.Left, this.Top, Math.Max(width, this.Width), Math.Max(height, this.Height), false);
+				this.UpdateBounds();
+			}
+		}
+
+		/// <summary>
+		/// ウィンドウの大きさの上限を外すか。作業領域に合わせる処理の対象の画面で、その処理が済むまでの間だけ外す。
+		/// 継承クラスが MaximumSize を指定しているときは、その指定に従う（外さない）。
+		/// </summary>
+		bool liftsSizeLimit()
+		{
+			return fittedToWorkingArea == false && fitsToWorkingArea == true && isDialogForm == true
+				&& this.WindowState == FormWindowState.Normal && this.MaximumSize.IsEmpty == true && DesignMode == false;
+		}
+		//¶ 2026/12/29 CC ここまで
 
 		//¶ 2026/11/26 ClaudeCode ここから タイトルバーの色を、メイン画面（FormMain2）と同じにする
 		/// <summary>

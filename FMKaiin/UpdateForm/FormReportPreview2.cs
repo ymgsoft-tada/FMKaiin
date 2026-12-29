@@ -52,6 +52,9 @@ namespace App
         {
             InitializeComponent();
 
+            //¶ 2026/12/29 CC 最大化して開き、帳票の表示を画面の大きさに合わせる（OnLoad）ので、作業領域に合わせて縮める処理はしない（QA-054）
+            fitsToWorkingArea = false;
+
             // 背景の画像と、その上に重ねる透明なコントロールをまとめて描いて、ちらつきを抑える
             DoubleBuffered = true;
 
