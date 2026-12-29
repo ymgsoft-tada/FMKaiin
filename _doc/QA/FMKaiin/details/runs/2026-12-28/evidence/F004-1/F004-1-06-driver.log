@@ -1,0 +1,84 @@
+ok 3 login 1 mihon
+ok 4 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 5 click btnKaiin
+ok 6 wait-long FormKaiin2 60  [タイトル: 会員データ]
+ok 7 key F2
+ok 8 wait-long FormKaiin2_DlgEntry 60  [タイトル: 会員データ：追加]
+ok 9 type iName 会費　二行  [「「会費　二行」」 5 字]
+ok 10 type iNameFurigana ｶｲﾋ ﾆｷﾞｮｳ  [「「ｶｲﾋ ﾆｷﾞｮｳ」」 9 字]
+ok 11 type iNyukaiDate 2026/04/01  [「「2026/04/01」」 10 字]
+ok 12 key F6
+ok 13 click btnKaihiAdd
+ok 14 type iSankaIkai 40400  [「「40400」」 5 字]
+ok 15 vk Tab  [フォーカス: iShiharai]
+ok 16 click btnKaihiAdd
+ok 17 type iSankaIkai 40400  [「「40400」」 5 字]
+ok 18 vk Tab  [フォーカス: iShiharai]
+ok 19 set iShiharai index:3
+ok 20 vk Tab  [フォーカス: iBankCD1]
+    ID_Auto	ID_Kaiin	ID_Kaihi	KaihiShiharai	KaihiTypeIkai	KaihiAtenaPrtNo	LastUpdate
+    	20	1025	1	4
+    	20	1025	9	4
+    （2 行）
+ok 21 show-table dvKaiinKaihi
+ok 22 capture dup-kaihi
+ok 24 focus iBankCD1  [フォーカス: iBankCD1]
+ok 25 post F11 2
+ok 26 sleep 1500
+ok 27 top  [手前の画面: FormKaiin2]
+ok 28 wait FormKaiin2  [タイトル: 会員データ]
+ok 29 expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE CD_Kaiin = 10020
+ok 30 show-sql SELECT ID_KaiinGroup & '/' & ID_Kaiin FROM t_kaiin WHERE CD_Kaiin=10020  [値: 20/20]
+ok 31 expect-sql 3 SELECT COUNT(*) FROM t_kaiin_kaihi AS k INNER JOIN t_kaiin AS m ON k.ID_Kaiin=m.ID_Kaiin WHERE m.CD_Kaiin=10020 AND k.KaihiTypeIkai IN (1,2,3)
+ok 33 key F2
+ok 34 wait-long FormKaiin2_DlgEntry 60  [タイトル: 会員データ：追加]
+ok 35 key F5
+ok 36 click btnKamokuAdd
+ok 37 set iTantoKamoku index:0
+ok 38 key F12
+ok 39 msgbox Yes  [メッセージ: [確認] 入力内容をキャンセルします。編集した内容は破棄されますがよろしいですか？]
+ok 40 wait FormKaiin2  [タイトル: 会員データ]
+ok 41 key F2
+ok 42 wait-long FormKaiin2_DlgEntry 60  [タイトル: 会員データ：追加]
+ok 43 show-value dvKaiinShinryo.Count  [値: 0]
+ok 44 show-value dvKaiinKaihiIshikai.Count  [値: 3]
+ok 45 show-text iCode  [「「10021」」 5 字]
+ok 46 key F12
+ok 47 wait FormKaiin2  [タイトル: 会員データ]
+ok 49 key F2
+ok 50 wait-long FormKaiin2_DlgEntry 60  [タイトル: 会員データ：追加]
+ok 51 type iName 空行  [「「空行」」 2 字]
+ok 52 type iNameFurigana ｸｳｷﾞｮｳ  [「「ｸｳｷﾞｮｳ」」 6 字]
+ok 53 type iNyukaiDate 2026/04/01  [「「2026/04/01」」 10 字]
+ok 54 key F6
+ok 55 click btnKaihiAdd
+ok 56 key F5
+ok 57 key F11
+ok 58 show-tooltip  [[入力必須項目] 空欄にする事はできません。]
+ok 59 show-focus  [フォーカス: iSankaIkai]
+ok 60 show-value tabInfo.SelectedIndex  [値: 1]
+ok 61 key F12
+ok 62 msgbox Yes  [メッセージ: [確認] 入力内容をキャンセルします。編集した内容は破棄されますがよろしいですか？]
+ok 63 wait FormKaiin2  [タイトル: 会員データ]
+ok 64 key F12
+ok 65 wait FormMain2  [タイトル: 会員管理システム]
+ok 66 click navHikiotoshi
+ok 67 click btnHikiotoshi
+ok 68 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 69 set iDateYM 2027/01/01
+ok 70 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 71 key F5
+ok 72 msgbox Yes  [メッセージ: [確認] 令和09年01月度の引落データを作成します。よろしいですか？]
+ok 73 msgbox OK  [メッセージ: [成功] 令和09年01月度の引落データを作成しました。]
+ok 74 wait-long FormHikiotoshi2 60  [タイトル: 引落データ作成]
+ok 75 show-sql SELECT COUNT(*) & '件 ' & SUM(h.Hiki_Cost) & '円 口座' & SUM(IIF(h.Hiki_Shiharai=1,1,0)) & ' 現金' & SUM(IIF(h.Hiki_Shiharai=9,1,0)) FROM t_hikiotoshi AS h INNER JOIN t_kaiin AS k ON h.ID_Kaiin=k.ID_Kaiin WHERE k.CD_Kaiin = 10020 AND h.Hiki_DateYM=#2027/01/01#  [値: 5件 4000円 口座5 現金0]
+NG 0 (err.log) : 実行中に、エラー ログへの書き込みがありました。
+▼ [Error Log System] is starting... time = 2026/12/29 0:40:22
+▼---------- [2026/12/29 0:40:40][ : 0] CanUpdate
+書き戻す先の行がありません。
+
+▼---------- [2026/12/29 0:40:47][ : 0] CanUpdate
+書き戻す先の行がありません。
+
+
+FAILED 1

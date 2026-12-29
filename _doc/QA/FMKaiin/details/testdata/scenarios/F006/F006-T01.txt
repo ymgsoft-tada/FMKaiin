@@ -1,0 +1,71 @@
+# T-F027-01 の広がり（NG になる）: 会費予定額調整の月分で年を打ち間違えて打ち直すと、月末日で保存され、引落データに調整が効かない
+#   期待値: 会員 10001 の日医A①（10,500 円）を 2027/01 だけ 5,000 円にする。月額計は 276,466 - 5,500 = 270,966 円
+#   足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait FormMain2
+click navKaiin
+click btnKaiin
+wait FormKaiin2
+select-row grid 0
+key F9
+wait FormKaiin2_DlgChosei
+expect-text iKaiin 10001*
+key F2
+type iDateYM 3027/01
+press Tab
+call sgrid.SelectInput
+
+type iDateYM 2027/01
+press Tab
+type iKaihi 12000
+press Tab
+show-text iKaihi
+type iCost 5000
+press Tab
+
+capture F006-T01
+key F11
+wait FormKaiin2
+show-sql SELECT ID_Kaihi FROM t_kaihi WHERE CD_Kaihi = 12000
+show-sql SELECT COUNT(*) FROM t_kaiin_chosei WHERE ID_Kaiin = 1 AND KCS_Cost = 5000 AND KCS_DateYM = #2027/01/01#
+show-sql SELECT COUNT(*) FROM t_kaiin_chosei WHERE ID_Kaiin = 1 AND KCS_Cost = 5000 AND KCS_DateYM = #2027/01/31#
+key F9
+wait FormKaiin2_DlgChosei
+show-table dvGrid
+key F12
+wait FormKaiin2
+key F12
+wait FormMain2
+click navHikiotoshi
+click btnHikiotoshi
+wait FormHikiotoshi2
+type iDateYM 2027/01
+press Tab
+key F5
+msgbox Yes
+msgbox OK
+wait FormHikiotoshi2
+show-value iTotalCost.Value
+show-sql SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE ID_Kaiin = 1 AND Hiki_DateYM = #2027/01/01#
+show-sql SELECT Hiki_Cost FROM t_hikiotoshi WHERE ID_Kaiin = 1 AND Hiki_DateYM = #2027/01/01# AND ID_Kaihi = (SELECT MIN(ID_Kaihi) FROM t_kaihi WHERE CD_Kaihi = 12000)
+capture F006-T01-hiki
+key F12
+wait FormMain2
+click navKaiin
+click btnKaiin
+wait FormKaiin2
+select-row grid 0
+key F9
+wait FormKaiin2_DlgChosei
+# 保存した行の月分を、正しく打ち直しても 1 日に戻らない
+select-row grid 1
+call sgrid.SelectInput
+type iDateYM 2027/01
+press Tab
+key F11
+wait FormKaiin2
+show-sql SELECT COUNT(*) FROM t_kaiin_chosei WHERE ID_Kaiin = 1 AND KCS_Cost = 5000 AND KCS_DateYM = #2027/01/31#
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin_chosei WHERE ID_Kaiin = 1 AND KCS_Cost = 5000 AND KCS_DateYM = #2027/01/01#
+expect-sql 270966 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/01#

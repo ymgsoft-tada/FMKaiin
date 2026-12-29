@@ -1,0 +1,44 @@
+ok 3 login 1 mihon
+ok 4 wait FormMain2  [タイトル: 会員管理システム]
+ok 5 click navHikiotoshi
+ok 6 click btnHikiotoshi
+ok 7 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 8 show-sql SELECT COUNT(*) FROM t_hikiotoshi  [値: 1756]
+ok 9 type iDateYM 3027/01  [→ 「3027/01」（7 字）]
+ok 10 press Tab
+ok 11 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 12 type iDateYM 2027/01  [→ 「2027/01」（7 字）]
+ok 13 press Tab
+ok 14 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 15 show-value iDateYM.Value  [値: 2027/01/31]
+ok 16 key F5
+ok 17 msgbox Yes  [メッセージ: [確認] 令和09年01月度の引落データを作成します。よろしいですか？]
+ok 18 msgbox OK  [メッセージ: [成功] 令和09年01月度の引落データを作成しました。]
+ok 19 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 20 capture hiki-0131
+ok 21 show-sql SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/01#  [値: 0]
+ok 22 show-sql SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/31#  [値: 82]
+ok 24 key F12
+ok 25 wait FormMain2  [タイトル: 会員管理システム]
+ok 26 click btnRepHikiotoshiKakunin
+ok 27 wait FormOutHikiotoshiKakunin2  [タイトル: 引落金額確認表]
+ok 28 type iTaishoYM 2027/01  [→ 「2027/01」（7 字）]
+ok 29 vkey F9
+ok 30 msgbox OK  [メッセージ: [警告] 出力するデータがありません。]
+ok 31 wait FormOutHikiotoshiKakunin2  [タイトル: 引落金額確認表]
+ok 32 key F12
+ok 33 wait FormMain2  [タイトル: 会員管理システム]
+ok 35 click btnHikiotoshi
+ok 36 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 37 type iDateYM 2027/01  [→ 「2027/01」（7 字）]
+ok 38 press Tab
+ok 39 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 40 show-value dvGrid.Count  [値: 0]
+ok 41 key F5
+ok 42 msgbox Yes  [メッセージ: [確認] 令和09年01月度の引落データを作成します。よろしいですか？]
+ok 43 msgbox OK  [メッセージ: [成功] 令和09年01月度の引落データを作成しました。]
+ok 44 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 45 show-sql SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM >= #2027/01/01# AND Hiki_DateYM <= #2027/01/31#  [値: 165]
+ok 46 key F12
+ok 47 wait FormMain2  [タイトル: 会員管理システム]
+ALL PASSED

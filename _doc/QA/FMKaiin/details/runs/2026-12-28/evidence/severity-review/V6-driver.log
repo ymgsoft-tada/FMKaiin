@@ -1,0 +1,63 @@
+ok 3 login 1 mihon
+ok 4 wait FormMain2  [タイトル: 会員管理システム]
+ok 5 click navKaiin
+ok 6 click btnKaiin
+ok 7 wait FormKaiin2  [タイトル: 会員データ]
+ok 8 select-row grid 0
+ok 9 vkey F9
+ok 10 wait FormKaiin2_DlgChosei  [タイトル: 会員情報：会費予定額調整]
+ok 11 vkey F2
+ok 12 sleep 500
+ok 13 rtype iDateYM 88/01  [→ 「88/01」（5 字）]
+ok 14 vkey Tab
+ok 15 sleep 500
+ok 16 press Shift+Tab
+ok 17 expect-focus iDateYM
+ok 18 show-text iDateYM  [「R82/12」（6 字）]
+ok 19 rtype iDateYM 2027/01  [→ 「2027/01」（7 字）]
+ok 20 vkey Tab
+ok 21 rtype iKaihi 12000  [→ 「12000」（5 字）]
+ok 22 vkey Tab
+ok 23 rtype iCost 5000  [→ 「5000」（4 字）]
+ok 24 vkey Tab
+ok 25 capture V6-chosei
+ok 26 vkey F11
+ok 27 wait FormKaiin2  [タイトル: 会員データ]
+ok 28 show-sql SELECT KCS_DateYM & ' / ' & KCS_Cost FROM t_kaiin_chosei WHERE ID_Kaiin = 1 AND KCS_Cost = 5000  [値: 2027/01/31 / 5000]
+ok 29 vkey F12
+ok 30 wait FormMain2  [タイトル: 会員管理システム]
+ok 31 click navHikiotoshi
+ok 32 click btnHikiotoshi
+ok 33 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 34 rtype iDateYM 2027/01  [→ 「2027/01」（7 字）]
+ok 35 vkey Tab
+ok 36 sleep 1500
+ok 37 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 38 vkey F5
+ok 39 msgbox Yes  [メッセージ: [確認] 令和09年01月度の引落データを作成します。よろしいですか？]
+ok 40 msgbox OK  [メッセージ: [成功] 令和09年01月度の引落データを作成しました。]
+ok 41 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 42 show-value iTotalCost.Value  [値: 276466]
+ok 43 show-sql SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE ID_Kaiin = 1 AND Hiki_DateYM = #2027/01/01#  [値: 29150]
+ok 44 vkey F12
+ok 45 wait FormMain2  [タイトル: 会員管理システム]
+ok 46 click btnRepHikiotoshiKakunin
+ok 47 wait FormOutHikiotoshiKakunin2  [タイトル: 引落金額確認表]
+ok 48 set rdoFukusu checked:true
+ok 49 rtype iTaishoYM 88/11  [→ 「88/11」（5 字）]
+ok 50 vkey Tab
+ok 51 show-text iTaishoYM  [「令和 82年12月」（9 字）]
+ok 52 rtype iTaishoYM 2026/11  [→ 「2026/11」（7 字）]
+ok 53 vkey Tab
+ok 54 show-text iTaishoYM  [「令和 08年11月」（9 字）]
+ok 55 show-value iTaishoYM.Value  [値: 2026/11/30]
+ok 56 rtype iTaishoYMTo 2026/12  [→ 「2026/12」（7 字）]
+ok 57 vkey F9
+ok 58 wait FormReportPreview2  [タイトル: 印刷プレビュー]
+ok 59 sleep 1500
+ok 60 capture V6-kakunin
+ok 61 expect-table-contains repInfo.View 271466
+ok 62 expect-table-lacks repInfo.View 542932
+ok 63 close
+ok 64 wait FormOutHikiotoshiKakunin2  [タイトル: 引落金額確認表]
+ALL PASSED

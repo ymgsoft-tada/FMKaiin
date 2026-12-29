@@ -1,0 +1,45 @@
+#db qa-demo
+#timeout 400
+login 1 mihon
+wait FormMain2
+click navMaster
+click btnMasterIkaiKaihi
+wait FormMasterKaihi2
+vkey F2
+wait FormMasterKaihi2_DlgEntry
+set iKbnKaihi index:1
+rtype iCode 77777
+chord Ctrl+Shift+D6
+show-text iCode
+type iName 見直しの会費
+type iShortName 見直しの会費
+set iKaihiZokusei index:41
+rtype iBankCD 138
+rtype iShitenCD 611
+chord Ctrl+Shift+OemMinus
+show-text iShitenCD
+capture V3-before
+vkey F11
+show-top
+wait FormMasterKaihi2
+capture V3-list
+show-sql SELECT IIF(CD_Kaihi IS NULL,'NULL',CD_Kaihi) & ' / ' & IIF(Kaihi_BankCode IS NULL,'NULL',Kaihi_BankCode) & ' / ' & IIF(Kaihi_BankCodeShiten IS NULL,'NULL',Kaihi_BankCodeShiten) FROM t_kaihi WHERE Kaihi_Name = '見直しの会費'
+vkey F12
+wait FormMain2
+click btnMasterBankCode
+wait FormMasterBankCode2
+vkey F2
+wait FormMasterBankCode2_DlgEntry
+rtype iBankCode 9998
+rtype iShitenCode 51
+chord Ctrl+Shift+D6
+show-text iShitenCode
+type iNameBank 検証
+type iNameShiten 検証支店
+type iNameKanaBank ｹﾝｼｮｳ
+type iNameKanaShiten ｹﾝｼｮｳ
+type iFullNameBank 検証銀行
+vkey F11
+show-top
+wait FormMasterBankCode2
+show-sql SELECT IIF(BCD_CodeShiten IS NULL,'NULL',BCD_CodeShiten) FROM t_bank_code WHERE BCD_Code = 9998

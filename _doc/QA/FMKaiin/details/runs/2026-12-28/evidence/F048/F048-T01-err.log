@@ -1,0 +1,27 @@
+▼ [Error Log System] is starting... time = 2026/12/29 0:59:15
+▼---------- [2026/12/29 0:59:24][ : 0] UpdateRowValue
+■■■ Exception
+   Source     = System.Data
+   Type       = System.ArgumentException
+   Message    = 入力文字列の形式が正しくありません。列 CD_Kaihi に <77777> を格納できませんでした。 必要な型は Int32 です。
+   StackTrace = 
+   場所 System.Data.DataColumn.set_Item(Int32 record, Object value)
+   場所 System.Data.DataRow.set_Item(DataColumn column, Object value)
+   場所 System.Data.DataRow.set_Item(String columnName, Object value)
+   場所 ComponentSUI.SDataRow.set_Item(String field, Object value)
+   場所 ComponentSUI.SControlDBItem.UpdateRowValue(ISRow row, Int32 index, Object value)
+■■■ Exception
+
+▼---------- [2026/12/29 0:59:25][ : 0] UpdateRowValue
+■■■ Exception
+   Source     = System.Data
+   Type       = System.ArgumentException
+   Message    = 入力文字列の形式が正しくありません。列 Kaihi_BankCodeShiten に <611> を格納できませんでした。 必要な型は Int32 です。
+   StackTrace = 
+   場所 System.Data.DataColumn.set_Item(Int32 record, Object value)
+   場所 System.Data.DataRow.set_Item(DataColumn column, Object value)
+   場所 System.Data.DataRow.set_Item(String columnName, Object value)
+   場所 ComponentSUI.SDataRow.set_Item(String field, Object value)
+   場所 ComponentSUI.SControlDBItem.UpdateRowValue(ISRow row, Int32 index, Object value)
+■■■ Exception
+

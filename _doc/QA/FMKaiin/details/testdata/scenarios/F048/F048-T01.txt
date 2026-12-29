@@ -1,0 +1,28 @@
+# T-F048-01（NG になる）: コードの欄で Ctrl+Shift+6 を押すと、見えない制御文字が入り、登録するとコードが空で保存される
+#   期待値: 制御文字は入らない。入ったときも、コードは 77777 で保存されるか、登録を止めて知らせる
+#   足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
+#db qa-demo
+login 1 mihon
+wait FormMain2
+click navMaster
+click btnMasterIkaiKaihi
+wait FormMasterKaihi2
+key F2
+wait FormMasterKaihi2_DlgEntry
+set iKbnKaihi index:1
+type iCode 77777
+vkey Ctrl+Shift+D6
+show-text iCode
+type iName 制御文字の確かめ
+type iShortName 制御文字の確かめ
+set iKaihiZokusei index:41
+type iBankCD 138
+type iShitenCD 611
+vkey Ctrl+Shift+OemMinus
+show-text iShitenCD
+capture F048-T01-before
+key F11
+wait FormMasterKaihi2
+capture F048-T01-list
+show-sql SELECT COUNT(*) FROM t_kaihi WHERE Kaihi_Name = '制御文字の確かめ' AND CD_Kaihi IS NULL AND Kaihi_BankCodeShiten IS NULL
+expect-sql 1 SELECT COUNT(*) FROM t_kaihi WHERE Kaihi_Name = '制御文字の確かめ' AND CD_Kaihi = 77777 AND Kaihi_BankCodeShiten = 611

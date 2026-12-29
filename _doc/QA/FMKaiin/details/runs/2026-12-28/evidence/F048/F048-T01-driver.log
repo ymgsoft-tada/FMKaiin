@@ -1,0 +1,54 @@
+ok 5 login 1 mihon
+ok 6 wait FormMain2  [タイトル: 会員管理システム]
+ok 7 click navMaster
+ok 8 click btnMasterIkaiKaihi
+ok 9 wait FormMasterKaihi2  [タイトル: 医会会費マスタ]
+ok 10 key F2
+ok 11 wait FormMasterKaihi2_DlgEntry  [タイトル: 医会会費マスタ：追加]
+ok 12 set iKbnKaihi index:1
+ok 13 type iCode 77777  [→ 「77777」（5 字）]
+ok 14 vkey Ctrl+Shift+D6
+ok 15 show-text iCode  [「77777\x1E」（6 字）]
+ok 16 type iName 制御文字の確かめ  [→ 「制御文字の確かめ」（8 字）]
+ok 17 type iShortName 制御文字の確かめ  [→ 「制御文字の確かめ」（8 字）]
+ok 18 set iKaihiZokusei index:41
+ok 19 type iBankCD 138  [→ 「138」（3 字）]
+ok 20 type iShitenCD 611  [→ 「611」（3 字）]
+ok 21 vkey Ctrl+Shift+OemMinus
+ok 22 show-text iShitenCD  [「611\x1F」（4 字）]
+ok 23 capture F048-T01-before
+ok 24 key F11
+ok 25 wait FormMasterKaihi2  [タイトル: 医会会費マスタ]
+ok 26 capture F048-T01-list
+ok 27 show-sql SELECT COUNT(*) FROM t_kaihi WHERE Kaihi_Name = '制御文字の確かめ' AND CD_Kaihi IS NULL AND Kaihi_BankCodeShiten IS NULL  [値: 1]
+NG 28 expect-sql 1 SELECT COUNT(*) FROM t_kaihi WHERE Kaihi_Name = '制御文字の確かめ' AND CD_Kaihi = 77777 AND Kaihi_BankCodeShiten = 611 : ScenarioException: 期待: 1 / 実際: 0
+NG 0 (err.log) : 実行中に、エラー ログへの書き込みがありました。
+▼ [Error Log System] is starting... time = 2026/12/29 0:59:15
+▼---------- [2026/12/29 0:59:24][ : 0] UpdateRowValue
+■■■ Exception
+   Source     = System.Data
+   Type       = System.ArgumentException
+   Message    = 入力文字列の形式が正しくありません。列 CD_Kaihi に <77777> を格納できませんでした。 必要な型は Int32 です。
+   StackTrace = 
+   場所 System.Data.DataColumn.set_Item(Int32 record, Object value)
+   場所 System.Data.DataRow.set_Item(DataColumn column, Object value)
+   場所 System.Data.DataRow.set_Item(String columnName, Object value)
+   場所 ComponentSUI.SDataRow.set_Item(String field, Object value)
+   場所 ComponentSUI.SControlDBItem.UpdateRowValue(ISRow row, Int32 index, Object value)
+■■■ Exception
+
+▼---------- [2026/12/29 0:59:25][ : 0] UpdateRowValue
+■■■ Exception
+   Source     = System.Data
+   Type       = System.ArgumentException
+   Message    = 入力文字列の形式が正しくありません。列 Kaihi_BankCodeShiten に <611> を格納できませんでした。 必要な型は Int32 です。
+   StackTrace = 
+   場所 System.Data.DataColumn.set_Item(Int32 record, Object value)
+   場所 System.Data.DataRow.set_Item(DataColumn column, Object value)
+   場所 System.Data.DataRow.set_Item(String columnName, Object value)
+   場所 ComponentSUI.SDataRow.set_Item(String field, Object value)
+   場所 ComponentSUI.SControlDBItem.UpdateRowValue(ISRow row, Int32 index, Object value)
+■■■ Exception
+
+
+FAILED 2

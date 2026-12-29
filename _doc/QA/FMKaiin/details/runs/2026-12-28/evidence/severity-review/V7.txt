@@ -1,0 +1,19 @@
+#db qa-demo
+login 1 mihon
+wait FormMain2
+click navMaster
+click btnMasterIkaiKaihi
+wait FormMasterKaihi2
+vkey F2
+wait FormMasterKaihi2_DlgEntry
+rtype iCode 777
+chord Ctrl+OemOpenBrackets
+show-text iCode
+chord Ctrl+Oem6
+show-text iCode
+chord Ctrl+Oem5
+show-text iCode
+chord Ctrl+OemBackslash
+show-text iCode
+chord Ctrl+Shift+D6
+show-text iCode

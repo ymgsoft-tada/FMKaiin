@@ -1,0 +1,32 @@
+ok 6 login 1 mihon
+ok 7 wait FormMain2  [タイトル: 会員管理システム]
+ok 8 click navHikiotoshi
+ok 9 click btnXlsFurikomiIrai
+ok 10 wait FormOutExcelFurikomiIrai2  [タイトル: Excel出力：振込依頼書]
+ok 11 type iDateYM 2026/11  [→ 「2026/11」（7 字）]
+ok 12 press Tab
+ok 13 show-value iDateYM.Value  [値: 2026/11/01]
+ok 14 show-value iDate.Value  [値: 2026/12/15]
+ok 15 key F11
+ok 16 filedialog out\normal.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 17 sleep 3000
+ok 18 wait FormOutExcelFurikomiIrai2  [タイトル: Excel出力：振込依頼書]
+ok 19 key F12
+ok 20 wait FormMain2  [タイトル: 会員管理システム]
+ok 21 click btnXlsFurikomiIrai
+ok 22 wait FormOutExcelFurikomiIrai2  [タイトル: Excel出力：振込依頼書]
+ok 23 type iDateYM 3026/11  [→ 「3026/11」（7 字）]
+ok 24 press Tab
+ok 25 show-text iDateYM  [「令和 82年12月」（9 字）]
+ok 26 show-value iDate.Value  [値: 2100/12/31]
+ok 27 type iDateYM 2026/11  [→ 「2026/11」（7 字）]
+ok 28 press Tab
+ok 29 show-value iDateYM.Value  [値: 2026/11/30]
+ok 30 show-value iDate.Value  [値: 2026/12/15]
+ok 31 key F11
+ok 32 filedialog out\typo.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 33 sleep 3000
+ok 34 wait FormOutExcelFurikomiIrai2  [タイトル: Excel出力：振込依頼書]
+ok 35 key F12
+ok 36 wait FormMain2  [タイトル: 会員管理システム]
+ALL PASSED

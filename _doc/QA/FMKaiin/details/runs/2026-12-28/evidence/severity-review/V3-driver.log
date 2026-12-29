@@ -1,0 +1,86 @@
+ok 3 login 1 mihon
+ok 4 wait FormMain2  [タイトル: 会員管理システム]
+ok 5 click navMaster
+ok 6 click btnMasterIkaiKaihi
+ok 7 wait FormMasterKaihi2  [タイトル: 医会会費マスタ]
+ok 8 vkey F2
+ok 9 wait FormMasterKaihi2_DlgEntry  [タイトル: 医会会費マスタ：追加]
+ok 10 set iKbnKaihi index:1
+ok 11 rtype iCode 77777  [→ 「77777」（5 字）]
+ok 12 chord Ctrl+Shift+D6
+ok 13 show-text iCode  [「77777\x1E」（6 字）]
+ok 14 type iName 見直しの会費  [→ 「見直しの会費」（6 字）]
+ok 15 type iShortName 見直しの会費  [→ 「見直しの会費」（6 字）]
+ok 16 set iKaihiZokusei index:41
+ok 17 rtype iBankCD 138  [→ 「138」（3 字）]
+ok 18 rtype iShitenCD 611  [→ 「611」（3 字）]
+ok 19 chord Ctrl+Shift+OemMinus
+ok 20 show-text iShitenCD  [「611\x1F」（4 字）]
+ok 21 capture V3-before
+ok 22 vkey F11
+ok 23 show-top  [FormMasterKaihi2 医会会費マスタ]
+ok 24 wait FormMasterKaihi2  [タイトル: 医会会費マスタ]
+ok 25 capture V3-list
+ok 26 show-sql SELECT IIF(CD_Kaihi IS NULL,'NULL',CD_Kaihi) & ' / ' & IIF(Kaihi_BankCode IS NULL,'NULL',Kaihi_BankCode) & ' / ' & IIF(Kaihi_BankCodeShiten IS NULL,'NULL',Kaihi_BankCodeShiten) FROM t_kaihi WHERE Kaihi_Name = '見直しの会費'  [値: NULL / 138 / NULL]
+ok 27 vkey F12
+ok 28 wait FormMain2  [タイトル: 会員管理システム]
+ok 29 click btnMasterBankCode
+ok 30 wait FormMasterBankCode2  [タイトル: 銀行コードマスタ]
+ok 31 vkey F2
+ok 32 wait FormMasterBankCode2_DlgEntry  [タイトル: 銀行コードマスタ：追加]
+ok 33 rtype iBankCode 9998  [→ 「9998」（4 字）]
+ok 34 rtype iShitenCode 51  [→ 「51」（2 字）]
+ok 35 chord Ctrl+Shift+D6
+ok 36 show-text iShitenCode  [「51\x1E」（3 字）]
+ok 37 type iNameBank 検証  [→ 「検証」（2 字）]
+ok 38 type iNameShiten 検証支店  [→ 「検証支店」（4 字）]
+ok 39 type iNameKanaBank ｹﾝｼｮｳ  [→ 「ｹﾝｼｮｳ」（5 字）]
+ok 40 type iNameKanaShiten ｹﾝｼｮｳ  [→ 「ｹﾝｼｮｳ」（5 字）]
+ok 41 type iFullNameBank 検証銀行  [→ 「検証銀行」（4 字）]
+ok 42 vkey F11
+ok 43 show-top  [FormMasterBankCode2 銀行コードマスタ]
+ok 44 wait FormMasterBankCode2  [タイトル: 銀行コードマスタ]
+ok 45 show-sql SELECT IIF(BCD_CodeShiten IS NULL,'NULL',BCD_CodeShiten) FROM t_bank_code WHERE BCD_Code = 9998  [値: NULL]
+NG 0 (err.log) : 実行中に、エラー ログへの書き込みがありました。
+▼ [Error Log System] is starting... time = 2026/12/29 1:12:03
+▼---------- [2026/12/29 1:12:14][ : 0] UpdateRowValue
+■■■ Exception
+   Source     = System.Data
+   Type       = System.ArgumentException
+   Message    = 入力文字列の形式が正しくありません。列 CD_Kaihi に <77777> を格納できませんでした。 必要な型は Int32 です。
+   StackTrace = 
+   場所 System.Data.DataColumn.set_Item(Int32 record, Object value)
+   場所 System.Data.DataRow.set_Item(DataColumn column, Object value)
+   場所 System.Data.DataRow.set_Item(String columnName, Object value)
+   場所 ComponentSUI.SDataRow.set_Item(String field, Object value)
+   場所 ComponentSUI.SControlDBItem.UpdateRowValue(ISRow row, Int32 index, Object value)
+■■■ Exception
+
+▼---------- [2026/12/29 1:12:17][ : 0] UpdateRowValue
+■■■ Exception
+   Source     = System.Data
+   Type       = System.ArgumentException
+   Message    = 入力文字列の形式が正しくありません。列 Kaihi_BankCodeShiten に <611> を格納できませんでした。 必要な型は Int32 です。
+   StackTrace = 
+   場所 System.Data.DataColumn.set_Item(Int32 record, Object value)
+   場所 System.Data.DataRow.set_Item(DataColumn column, Object value)
+   場所 System.Data.DataRow.set_Item(String columnName, Object value)
+   場所 ComponentSUI.SDataRow.set_Item(String field, Object value)
+   場所 ComponentSUI.SControlDBItem.UpdateRowValue(ISRow row, Int32 index, Object value)
+■■■ Exception
+
+▼---------- [2026/12/29 1:12:26][ : 0] UpdateRowValue
+■■■ Exception
+   Source     = System.Data
+   Type       = System.ArgumentException
+   Message    = 入力文字列の形式が正しくありません。列 BCD_CodeShiten に <51> を格納できませんでした。 必要な型は Int32 です。
+   StackTrace = 
+   場所 System.Data.DataColumn.set_Item(Int32 record, Object value)
+   場所 System.Data.DataRow.set_Item(DataColumn column, Object value)
+   場所 System.Data.DataRow.set_Item(String columnName, Object value)
+   場所 ComponentSUI.SDataRow.set_Item(String field, Object value)
+   場所 ComponentSUI.SControlDBItem.UpdateRowValue(ISRow row, Int32 index, Object value)
+■■■ Exception
+
+
+FAILED 1

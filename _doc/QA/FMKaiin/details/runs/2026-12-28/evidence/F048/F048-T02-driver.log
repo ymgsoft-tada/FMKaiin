@@ -1,0 +1,16 @@
+ok 5 login 1 mihon
+ok 6 wait FormMain2  [タイトル: 会員管理システム]
+ok 7 click navMaster
+ok 8 click btnMasterIkaiKaihi
+ok 9 wait FormMasterKaihi2  [タイトル: 医会会費マスタ]
+ok 10 key F2
+ok 11 wait FormMasterKaihi2_DlgEntry  [タイトル: 医会会費マスタ：追加]
+ok 12 set iKbnKaihi index:1
+ok 13 type iCode 77701  [→ 「77701」（5 字）]
+ok 14 type iName \u3000  [→ 「　」（1 字）]
+ok 15 type iShortName \s  [→ 「 」（1 字）]
+ok 16 set iKaihiZokusei index:41
+ok 17 key F11
+ok 18 sleep 1000
+NG 19 expect-sql 0 SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi = 77701 : ScenarioException: 期待: 0 / 実際: 1
+FAILED 1

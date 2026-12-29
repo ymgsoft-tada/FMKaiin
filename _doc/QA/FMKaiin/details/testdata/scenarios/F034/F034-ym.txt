@@ -1,0 +1,58 @@
+# 会費納付書: 年を打ち間違えて打ち直しても、普通に入れたときと同じものが出る（T-F027-01 の起き方。データは正しい）
+#   期待値: 2 つの出力が同じ。中身の比較は F034-ym.check.py
+#   足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+click btnXlsNofusho
+wait FormOutExcelNofusho2
+type iDateYM 2026/11
+press Tab
+show-value iDateYM.Value
+show-value iDate.Value
+set rdoNichii checked:true
+key F11
+filedialog out\normal-Nichii.xlsx
+sleep 3000
+wait FormOutExcelNofusho2
+set rdoKeni checked:true
+key F11
+filedialog out\normal-Keni.xlsx
+sleep 3000
+wait FormOutExcelNofusho2
+set rdoShii checked:true
+key F11
+filedialog out\normal-Shii.xlsx
+sleep 3000
+wait FormOutExcelNofusho2
+key F12
+wait FormMain2
+click btnXlsNofusho
+wait FormOutExcelNofusho2
+type iDateYM 3026/11
+press Tab
+show-text iDateYM
+show-value iDate.Value
+type iDateYM 2026/11
+press Tab
+show-value iDateYM.Value
+show-value iDate.Value
+set rdoNichii checked:true
+key F11
+filedialog out\typo-Nichii.xlsx
+sleep 3000
+wait FormOutExcelNofusho2
+set rdoKeni checked:true
+key F11
+filedialog out\typo-Keni.xlsx
+sleep 3000
+wait FormOutExcelNofusho2
+set rdoShii checked:true
+key F11
+filedialog out\typo-Shii.xlsx
+sleep 3000
+wait FormOutExcelNofusho2
+key F12
+wait FormMain2

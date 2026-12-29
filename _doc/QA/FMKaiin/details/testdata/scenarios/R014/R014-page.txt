@@ -1,0 +1,68 @@
+# R014-page 1 ページ（32 行）の境目。明細 31・32・33 行に、総合計の行を足して 1・2・2 ページになる
+#db qa-boundary
+#timeout 900
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+click btnRepHikiotoshiKakunin
+wait FormOutHikiotoshiKakunin2
+
+# p-31
+set rdoTangetsu checked:true
+set iTaishoYM 2026/11/01
+set iKaiinFrom index:-1
+set iKaiinTo index:32
+expect-value-sql iKaiinTo.SelectedValue SELECT ID_Kaiin FROM t_kaiin WHERE CD_Kaiin = (SELECT MAX(CD_Kaiin) FROM (SELECT TOP 33 CD_Kaiin FROM t_kaiin ORDER BY CD_Kaiin))
+show-sql SELECT MAX(CD_Kaiin) FROM (SELECT TOP 33 CD_Kaiin FROM t_kaiin ORDER BY CD_Kaiin)
+set iShiharaiFrom index:-1
+set iShiharaiTo index:-1
+key F9
+wait-long FormReportPreview2 120
+expect-value repInfo.MaxPage 1
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\p-31.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiKakunin2
+
+# p-32
+set rdoTangetsu checked:true
+set iTaishoYM 2026/11/01
+set iKaiinFrom index:-1
+set iKaiinTo index:33
+expect-value-sql iKaiinTo.SelectedValue SELECT ID_Kaiin FROM t_kaiin WHERE CD_Kaiin = (SELECT MAX(CD_Kaiin) FROM (SELECT TOP 34 CD_Kaiin FROM t_kaiin ORDER BY CD_Kaiin))
+show-sql SELECT MAX(CD_Kaiin) FROM (SELECT TOP 34 CD_Kaiin FROM t_kaiin ORDER BY CD_Kaiin)
+set iShiharaiFrom index:-1
+set iShiharaiTo index:-1
+key F9
+wait-long FormReportPreview2 120
+expect-value repInfo.MaxPage 2
+show-value repInfo.MaxPage
+click btnPageLast
+sleep 1000
+capture p-32-last
+click btnSave
+filedialog out\p-32.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiKakunin2
+
+# p-33
+set rdoTangetsu checked:true
+set iTaishoYM 2026/11/01
+set iKaiinFrom index:-1
+set iKaiinTo index:34
+expect-value-sql iKaiinTo.SelectedValue SELECT ID_Kaiin FROM t_kaiin WHERE CD_Kaiin = (SELECT MAX(CD_Kaiin) FROM (SELECT TOP 35 CD_Kaiin FROM t_kaiin ORDER BY CD_Kaiin))
+show-sql SELECT MAX(CD_Kaiin) FROM (SELECT TOP 35 CD_Kaiin FROM t_kaiin ORDER BY CD_Kaiin)
+set iShiharaiFrom index:-1
+set iShiharaiTo index:-1
+key F9
+wait-long FormReportPreview2 120
+expect-value repInfo.MaxPage 2
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\p-33.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiKakunin2

@@ -1,0 +1,41 @@
+# R014-koza3 長い銀行名・支店名、桁いっぱいの氏名と名義。体裁は k3.pdf と print-k3-p1.png を絵で見る
+# 足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
+#db qa-demo
+#timeout 300
+show-sql SELECT TOP 1 BCD_FullName FROM t_bank_code WHERE LEN(BCD_FullName) = 25
+show-sql SELECT TOP 1 BCD_FullName FROM t_bank_code WHERE LEN(BCD_FullName) = 24
+show-sql SELECT TOP 1 BCD_FullName FROM t_bank_code WHERE LEN(BCD_FullName) = 20
+show-sql SELECT TOP 1 BCD_FullName FROM t_bank_code WHERE LEN(BCD_FullName) = 16
+show-sql SELECT TOP 1 BCD_FullName FROM t_bank_code WHERE LEN(BCD_FullName) = 15
+show-sql SELECT TOP 1 BCD_FullName FROM t_bank_code WHERE LEN(BCD_FullName) = 14
+show-sql SELECT TOP 1 BCD_FullName FROM t_bank_code WHERE LEN(BCD_FullName) = 13
+show-sql SELECT COUNT(*) FROM (SELECT DISTINCT BCD_Code FROM t_bank_code WHERE LEN(BCD_FullName) > 13)
+show-sql SELECT TOP 1 BCD_NameShiten FROM t_bank_code WHERE LEN(BCD_NameShiten) = 14
+show-sql SELECT TOP 1 BCD_NameShiten FROM t_bank_code WHERE LEN(BCD_NameShiten) = 13
+sql UPDATE t_kaiin, t_bank_code SET Kaiin_BankCode1 = BCD_Code, Kaiin_BankShitenCode1 = BCD_CodeShiten WHERE CD_Kaiin = 10002 AND LEN(BCD_FullName) = 25
+sql UPDATE t_kaiin, t_bank_code SET Kaiin_BankCode1 = BCD_Code, Kaiin_BankShitenCode1 = BCD_CodeShiten WHERE CD_Kaiin = 10003 AND LEN(BCD_NameShiten) = 14
+sql UPDATE t_kaiin, t_bank_code SET Kaiin_BankCode1 = BCD_Code, Kaiin_BankShitenCode1 = BCD_CodeShiten WHERE CD_Kaiin = 10004 AND LEN(BCD_FullName) = 14
+sql UPDATE t_kaiin, t_bank_code SET Kaiin_BankCode1 = BCD_Code, Kaiin_BankShitenCode1 = BCD_CodeShiten WHERE CD_Kaiin = 10005 AND LEN(BCD_NameShiten) = 13
+sql UPDATE t_kaiin, t_bank_code SET Kaiin_BankCode1 = BCD_Code, Kaiin_BankShitenCode1 = BCD_CodeShiten WHERE CD_Kaiin = 10006 AND LEN(BCD_FullName) = 13
+sql UPDATE t_kaiin SET Kaiin_BankKozaName1 = 'ﾜﾜﾜﾜﾜﾜﾜﾜﾜﾜﾜﾜﾜﾜﾜﾜﾜﾜﾜﾜﾜﾜﾜﾜﾜﾜﾜﾜﾜﾜ' WHERE CD_Kaiin = 10010
+sql UPDATE t_kaiin SET Kaiin_Name = '＠＠＠＠＠＠＠＠＠＠＠＠＠＠＠' WHERE CD_Kaiin = 10010
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+click btnRepHikiotoshiKakunin
+wait FormOutHikiotoshiKakunin2
+set iTaishoYM 2026/12/01
+key F9
+wait FormReportPreview2
+sleep 1500
+capture k3
+click btnZoomIn
+click btnZoomIn
+click btnZoomIn
+sleep 1000
+capture k3-zoom
+dump-table repInfo.View out\k3.tsv
+print-image repInfo out\print-k3
+click btnSave
+filedialog out\k3.pdf
+wait-long FormReportPreview2 60

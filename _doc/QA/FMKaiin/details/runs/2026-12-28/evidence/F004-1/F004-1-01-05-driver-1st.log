@@ -1,0 +1,83 @@
+ok 3 login 1 mihon
+ok 4 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 5 click btnKaiin
+ok 6 wait-long FormKaiin2 60  [タイトル: 会員データ]
+ok 8 key F2
+ok 9 wait-long FormKaiin2_DlgEntry 60  [タイトル: 会員データ：追加]
+ok 10 type iName 検証　壱  [「「検証　壱」」 4 字]
+ok 11 type iNameFurigana ｹﾝｼｮｳ ｲﾁ  [「「ｹﾝｼｮｳ ｲﾁ」」 8 字]
+ok 12 type iNyukaiDate 2026/04/01  [「「2026/04/01」」 10 字]
+ok 13 type iBirthday 1965/2/30  [「「1965/2/30」」 9 字]
+ok 14 show-text iBirthday  [「「1965/2/30」」 9 字]
+ok 15 key F11
+ok 16 top  [手前の画面: FormKaiin2]
+ok 17 show-sql SELECT COUNT(*) FROM t_kaiin WHERE CD_Kaiin = 10020  [値: 1]
+ok 18 show-sql SELECT IIF(Kaiin_DateBirth IS NULL,'生年月日は空',Kaiin_DateBirth) FROM t_kaiin WHERE CD_Kaiin = 10020  [値: 生年月日は空]
+ok 19 wait FormKaiin2  [タイトル: 会員データ]
+ok 21 key F2
+ok 22 wait-long FormKaiin2_DlgEntry 60  [タイトル: 会員データ：追加]
+ok 23 type iName 検証　弐  [「「検証　弐」」 4 字]
+ok 24 type iNameFurigana ｹﾝｼｮｳ ﾆ  [「「ｹﾝｼｮｳ ﾆ」」 7 字]
+ok 25 type iNyukaiDate 2026/04/01  [「「2026/04/01」」 10 字]
+ok 26 type iIryoKikan 99999  [「「99999」」 5 字]
+ok 27 show-text iIryoKikan  [「「99999」」 5 字]
+ok 28 key F11
+ok 29 top  [手前の画面: FormKaiin2]
+ok 30 show-sql SELECT IIF(ID_Iryokikan IS NULL,'医療機関は空',ID_Iryokikan) FROM t_kaiin WHERE CD_Kaiin = 10021  [値: 医療機関は空]
+ok 31 wait FormKaiin2  [タイトル: 会員データ]
+ok 33 key F2
+ok 34 wait-long FormKaiin2_DlgEntry 60  [タイトル: 会員データ：追加]
+ok 35 type iName 検証　参  [「「検証　参」」 4 字]
+ok 36 type iNameFurigana ｹﾝｼｮｳ ｻﾝ  [「「ｹﾝｼｮｳ ｻﾝ」」 8 字]
+ok 37 type iNyukaiDate 2026/04/01  [「「2026/04/01」」 10 字]
+ok 38 focus iIshikaiIdomae  [フォーカス: iIshikaiIdomae]
+ok 39 vk Tab  [フォーカス: iGenmen]
+ok 40 vk Tab  [フォーカス: iIshikai]
+ok 41 show-text iIshikai  [「「日医未入会」」 5 字]
+ok 42 type iIshikai  [「「」」 0 字]
+ok 43 vk Tab  [フォーカス: iIshikaiShiharai]
+ok 44 vk Tab  [フォーカス: iIshikai]
+    ID_Auto	ID_Kaiin	ID_Kaihi	KaihiShiharai	KaihiTypeIkai	KaihiAtenaPrtNo	LastUpdate
+    	22		1	1
+    	22	40	1	2
+    	22	51	1	3
+    （3 行）
+ok 45 show-table dvKaiinKaihiIshikai
+ok 46 capture ishikai-blank
+ok 47 key F11
+ok 48 top  [手前の画面: FormKaiin2]
+ok 49 show-sql SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = (SELECT ID_Kaiin FROM t_kaiin WHERE CD_Kaiin = 10022)  [値: 3]
+ok 50 show-sql SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = (SELECT ID_Kaiin FROM t_kaiin WHERE CD_Kaiin = 10022) AND (ID_Kaihi IS NULL OR ID_Kaihi = 0)  [値: 1]
+ok 51 wait FormKaiin2  [タイトル: 会員データ]
+ok 53 key F2
+ok 54 wait-long FormKaiin2_DlgEntry 60  [タイトル: 会員データ：追加]
+ok 55 type iName 検証　四  [「「検証　四」」 4 字]
+ok 56 type iNameFurigana ｹﾝｼｮｳ ﾖﾝ  [「「ｹﾝｼｮｳ ﾖﾝ」」 8 字]
+ok 57 type iNyukaiDate 2026/04/01  [「「2026/04/01」」 10 字]
+ok 58 focus iIshikaiIdomae  [フォーカス: iIshikaiIdomae]
+ok 59 vk Tab  [フォーカス: iGenmen]
+ok 60 vk Tab  [フォーカス: iIshikai]
+ok 61 type iIshikai 県医  [「「県医」」 2 字]
+ok 62 show-text iIshikai  [「「県医」」 2 字]
+ok 63 vk Tab  [フォーカス: iIshikaiShiharai]
+    ID_Auto	ID_Kaiin	ID_Kaihi	KaihiShiharai	KaihiTypeIkai	KaihiAtenaPrtNo	LastUpdate
+    	23	18	1	1
+    	23	40	1	2
+    	23	51	1	3
+    （3 行）
+ok 64 show-table dvKaiinKaihiIshikai
+ok 65 capture ishikai-mismatch
+ok 66 key F11
+ok 67 top  [手前の画面: FormKaiin2]
+ok 68 show-sql SELECT COUNT(*) FROM t_kaiin_kaihi AS k INNER JOIN t_kaihi AS h ON k.ID_Kaihi = h.ID_Kaihi WHERE k.ID_Kaiin = (SELECT ID_Kaiin FROM t_kaiin WHERE CD_Kaiin = 10023) AND k.KaihiTypeIkai = 1 AND h.Kaihi_Name LIKE '県医%'  [値: 1]
+ok 69 wait FormKaiin2  [タイトル: 会員データ]
+ok 71 key F2
+ok 72 wait-long FormKaiin2_DlgEntry 60  [タイトル: 会員データ：追加]
+ok 73 type iName  [「「」」 0 字]
+ok 74 type iNameFurigana \s  [「「 」」 1 字]
+ok 75 type iNyukaiDate 2026/04/01  [「「2026/04/01」」 10 字]
+ok 76 key F11
+ok 77 top  [手前の画面: FormKaiin2_DlgEntry]
+ok 78 show-tooltip  [[入力必須項目] 空欄にする事はできません。]
+ok 79 show-sql SELECT COUNT(*) FROM t_kaiin WHERE CD_Kaiin = 10024  [値: 0]
+ALL PASSED

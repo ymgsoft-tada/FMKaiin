@@ -1,0 +1,280 @@
+# R014-load 引落金額確認表。負荷用のデータ。時間は result/timing.log、メモリーは res の行。照らすのは R014-load.check.py
+# 足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
+#db qa-load
+#timeout 1800
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+res
+click btnRepHikiotoshiKakunin
+wait FormOutHikiotoshiKakunin2
+
+# l-1010
+set rdoTangetsu checked:true
+set iTaishoYM 2026/10/01
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+set iShiharaiFrom index:-1
+set iShiharaiTo index:-1
+key F9
+wait-long FormReportPreview2 120
+show-value repInfo.MaxPage
+sleep 1500
+capture l-1010
+click btnPageLast
+sleep 1000
+capture l-1010-last
+res
+dump-table repInfo.View out\l-1010.tsv
+click btnSave
+filedialog out\l-1010.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiKakunin2
+
+# l-1111
+set rdoTangetsu checked:true
+set iTaishoYM 2026/11/01
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+set iShiharaiFrom index:-1
+set iShiharaiTo index:-1
+key F9
+wait-long FormReportPreview2 120
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\l-1111.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiKakunin2
+
+# l-1111-koza
+set rdoTangetsu checked:true
+set iTaishoYM 2026/11/01
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+set iShiharaiFrom index:1
+show-value iShiharaiFrom.Text
+set iShiharaiTo index:3
+show-value iShiharaiTo.Text
+key F9
+wait-long FormReportPreview2 120
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\l-1111-koza.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiKakunin2
+
+# l-1011
+set rdoFukusu checked:true
+set iTaishoYM 2026/10/01
+set iTaishoYMTo 2026/11/01
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+set iShiharaiFrom index:-1
+set iShiharaiTo index:-1
+key F9
+wait-long FormReportPreview2 120
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\l-1011.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiKakunin2
+
+# l-lo
+set rdoTangetsu checked:true
+set iTaishoYM 2026/11/01
+set iKaiinFrom index:-1
+set iKaiinTo index:899
+expect-value-sql iKaiinTo.SelectedValue SELECT ID_Kaiin FROM t_kaiin WHERE CD_Kaiin = (SELECT MAX(CD_Kaiin) FROM (SELECT TOP 900 CD_Kaiin FROM t_kaiin ORDER BY CD_Kaiin))
+show-sql SELECT MAX(CD_Kaiin) FROM (SELECT TOP 900 CD_Kaiin FROM t_kaiin ORDER BY CD_Kaiin)
+set iShiharaiFrom index:-1
+set iShiharaiTo index:-1
+key F9
+wait-long FormReportPreview2 120
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\l-lo.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiKakunin2
+
+# l-hi
+set rdoTangetsu checked:true
+set iTaishoYM 2026/11/01
+set iKaiinFrom index:900
+expect-value-sql iKaiinFrom.SelectedValue SELECT ID_Kaiin FROM t_kaiin WHERE CD_Kaiin = (SELECT MAX(CD_Kaiin) FROM (SELECT TOP 901 CD_Kaiin FROM t_kaiin ORDER BY CD_Kaiin))
+show-sql SELECT MAX(CD_Kaiin) FROM (SELECT TOP 901 CD_Kaiin FROM t_kaiin ORDER BY CD_Kaiin)
+set iKaiinTo index:-1
+set iShiharaiFrom index:-1
+set iShiharaiTo index:-1
+key F9
+wait-long FormReportPreview2 120
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\l-hi.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiKakunin2
+
+# l-all
+set rdoFukusu checked:true
+set iTaishoYM 2016/12/01
+set iTaishoYMTo 2026/11/01
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+set iShiharaiFrom index:-1
+set iShiharaiTo index:-1
+key F9
+wait-long FormReportPreview2 120
+show-value repInfo.MaxPage
+res
+dump-table repInfo.View out\l-all.tsv
+click btnSave
+filedialog out\l-all.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiKakunin2
+set rdoFukusu checked:true
+set iTaishoYM 2016/12/01
+set iTaishoYMTo 2026/11/01
+key F9
+wait-long FormReportPreview2 120
+res
+close
+wait FormOutHikiotoshiKakunin2
+res
+set rdoFukusu checked:true
+set iTaishoYM 2016/12/01
+set iTaishoYMTo 2026/11/01
+key F9
+wait-long FormReportPreview2 120
+res
+close
+wait FormOutHikiotoshiKakunin2
+res
+set rdoFukusu checked:true
+set iTaishoYM 2016/12/01
+set iTaishoYMTo 2026/11/01
+key F9
+wait-long FormReportPreview2 120
+res
+close
+wait FormOutHikiotoshiKakunin2
+res
+set rdoFukusu checked:true
+set iTaishoYM 2016/12/01
+set iTaishoYMTo 2026/11/01
+key F9
+wait-long FormReportPreview2 120
+res
+close
+wait FormOutHikiotoshiKakunin2
+res
+set rdoFukusu checked:true
+set iTaishoYM 2016/12/01
+set iTaishoYMTo 2026/11/01
+key F9
+wait-long FormReportPreview2 120
+res
+close
+wait FormOutHikiotoshiKakunin2
+res
+set rdoFukusu checked:true
+set iTaishoYM 2016/12/01
+set iTaishoYMTo 2026/11/01
+key F9
+wait-long FormReportPreview2 120
+res
+close
+wait FormOutHikiotoshiKakunin2
+res
+key F12
+wait FormMain2
+click btnHikiotoshi
+wait FormHikiotoshi2
+set iDateYM 2026/11/01
+wait FormHikiotoshi2
+sleep 500
+show-value iTotalCount.Value
+show-value iTotalCost.Value
+dump-table dvGrid out\grid-202611.tsv
+key F12
+wait FormMain2
+click btnCreateBankFile
+wait FormCreateBankFile2
+set iDateYM 2026/11/01
+set iDate 2026/11/25
+key F11
+filedialog out\fb-202611.txt
+wait-long FormLogView2 120
+dump-table Table out\fb-202611-log.tsv
+click btnClose
+wait FormCreateBankFile2
+key F12
+wait FormMain2
+click btnXlsFurikomi
+wait FormOutExcelFurikomi2
+set iDateYM 2026/11/01
+wait FormOutExcelFurikomi2
+key F11
+filedialog out\furikomi-202611.xlsx
+sleep 2500
+expect-file out\furikomi-202611.xlsx exists
+wait FormOutExcelFurikomi2
+key F12
+wait FormMain2
+click btnRepHikiMeisai
+wait FormOutHikiotoshiKaiinMeisai2
+set iTaishoYM 2026/11/01
+key F9
+wait-long FormReportPreview2 180
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\l-kaiinmeisai-1111.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiKaiinMeisai2
+key F12
+wait FormMain2
+click btnRepHikiIkaiMeisai
+wait FormOutHikiotoshiIkaiMeisai2
+set iTaishoYM 2026/11/01
+key F9
+wait-long FormReportPreview2 180
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\l-ikaimeisai-1111.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiIkaiMeisai2
+key F12
+wait FormMain2
+click btnRepHikiIkaiShukei
+wait FormOutHikiotoshiIkaiShukei2
+set iTaishoYM 2026/11/01
+key F9
+wait-long FormReportPreview2 180
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\l-ikaishukei-1111.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiIkaiShukei2
+key F12
+wait FormMain2
+click btnRepHikiKozaShukei
+wait FormOutHikiotoshiKozaShukei2
+set iTaishoYM 2026/11/01
+key F9
+wait-long FormReportPreview2 180
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\l-kozashukei-1111.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiKozaShukei2
+key F12
+wait FormMain2

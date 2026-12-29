@@ -1,0 +1,33 @@
+ok 3 login 1 mihon
+ok 4 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 5 click btnKaiin
+ok 6 wait-long FormKaiin2 120  [タイトル: 会員データ]
+ok 7 show-sql SELECT COUNT(*) FROM t_kaiin WHERE CD_Kaiin=888888  [値: 0]
+ok 8 show-sql SELECT k.ID_Kaiin & ':' & k.ID_Kaihi & ':' & IIF(k.KaihiShiharai IS NULL,'空',k.KaihiShiharai) FROM t_kaiin_kaihi AS k INNER JOIN t_kaiin AS m ON k.ID_Kaiin=m.ID_Kaiin WHERE m.CD_Kaiin=5002 AND k.KaihiTypeIkai=4  [値: 50:1025:1]
+ok 9 type iSearch 5002  [「「5002」」 4 字]
+ok 10 sleep 1500
+ok 11 show-value dvKaiin.Count  [値: 1]
+ok 12 select-row grid 0
+ok 13 key F5
+ok 14 wait-long FormKaiin2_DlgEntry 60  [タイトル: 会員データ：コピー追加]
+    ID_Auto	ID_Kaiin	ID_Kaihi	KaihiShiharai	KaihiTypeIkai	KaihiAtenaPrtNo	LastUpdate
+    	53	1025	1	4	0	2026/12/01 10:00:00
+    	53	1022	0	4	0	2026/12/01 10:00:00
+    （2 行）
+ok 15 show-table dvKaiinKaihi
+    ID_Auto	ID_Kaiin	ID_Kaihi	KaihiShiharai	KaihiTypeIkai	KaihiAtenaPrtNo	LastUpdate
+    	53	17	1	1	0	2026/12/01 10:00:00
+    	53	40	1	2	0	2026/12/01 10:00:00
+    	53	51	1	3	0	2026/12/01 10:00:00
+    （3 行）
+ok 16 show-table dvKaiinKaihiIshikai
+ok 17 type iCode 5992  [「「5992」」 4 字]
+ok 18 type iName 検証　コピー  [「「検証　コピー」」 6 字]
+ok 19 type iNameFurigana ｹﾝｼｮｳ ｺﾋﾟｰ  [「「ｹﾝｼｮｳ ｺﾋﾟｰ」」 10 字]
+ok 20 key F6
+ok 21 capture copy5002
+ok 22 key F11
+ok 23 top  [手前の画面: FormKaiin2]
+ok 24 wait FormKaiin2  [タイトル: 会員データ]
+ok 25 show-sql SELECT COUNT(*) FROM t_kaiin_kaihi AS k INNER JOIN t_kaiin AS m ON k.ID_Kaiin=m.ID_Kaiin WHERE m.CD_Kaiin=5992 AND (k.KaihiShiharai IS NULL OR k.KaihiShiharai=0)  [値: 1]
+ALL PASSED

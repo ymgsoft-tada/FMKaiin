@@ -1,0 +1,20 @@
+ok 5 login 1 mihon
+ok 6 wait FormMain2  [タイトル: 会員管理システム]
+ok 7 click navHikiotoshi
+ok 8 click btnRepHikiotoshiKakunin
+ok 9 wait FormOutHikiotoshiKakunin2  [タイトル: 引落金額確認表]
+ok 10 type iTaishoYM 2026/11  [→ 「2026/11」（7 字）]
+ok 11 press Tab
+ok 12 type iTaishoYM 2026/13  [→ 「2026/13」（7 字）]
+ok 13 vkey F9
+ok 14 show-top  [FormReportPreview2 印刷プレビュー]
+ok 15 wait FormReportPreview2  [タイトル: 印刷プレビュー]
+ok 16 sleep 1000
+ok 17 capture F027-T02-month
+ok 18 close
+ok 19 wait FormOutHikiotoshiKakunin2  [タイトル: 引落金額確認表]
+ok 20 type iKaiinFrom 010002  [→ 「010002」（6 字）]
+ok 21 vkey F9
+ok 22 show-top  [FormReportPreview2 印刷プレビュー]
+NG 23 wait FormOutHikiotoshiKakunin2 : ScenarioException: 画面が開きませんでした: FormOutHikiotoshiKakunin2（いちばん手前の画面: FormReportPreview2）
+FAILED 1

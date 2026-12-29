@@ -1,0 +1,40 @@
+ok 6 login 1 mihon
+ok 7 wait FormMain2  [タイトル: 会員管理システム]
+ok 8 click navHikiotoshi
+ok 10 click btnRepHikiotoshiKakunin
+ok 11 wait FormOutHikiotoshiKakunin2  [タイトル: 引落金額確認表]
+ok 12 type iTaishoYM 3026/11  [→ 「3026/11」（7 字）]
+ok 13 type iTaishoYM 2026/11  [→ 「2026/11」（7 字）]
+ok 14 press Tab
+ok 15 show-value iTaishoYM.Value  [値: 2026/11/01]
+ok 16 key F12
+ok 17 wait FormMain2  [タイトル: 会員管理システム]
+ok 19 click btnRepHikiotoshiKakunin
+ok 20 wait FormOutHikiotoshiKakunin2  [タイトル: 引落金額確認表]
+ok 21 type iTaishoYM 3026/11  [→ 「3026/11」（7 字）]
+ok 22 vkey F9
+ok 23 msgbox OK  [メッセージ: [警告] 出力するデータがありません。]
+ok 24 wait FormOutHikiotoshiKakunin2  [タイトル: 引落金額確認表]
+ok 25 show-text iTaishoYM  [「R82/12」（6 字）]
+ok 26 type iTaishoYM 2026/11  [→ 「2026/11」（7 字）]
+ok 27 vkey F9
+ok 28 show-top  [SMsgBox [警告] 出力するデータがありません。]
+ok 29 msgbox OK  [メッセージ: [警告] 出力するデータがありません。]
+ok 30 wait FormOutHikiotoshiKakunin2  [タイトル: 引落金額確認表]
+ok 31 show-value iTaishoYM.Value  [値: 2026/11/30]
+ok 32 key F12
+ok 33 wait FormMain2  [タイトル: 会員管理システム]
+ok 35 click btnRepHikiotoshiKakunin
+ok 36 wait FormOutHikiotoshiKakunin2  [タイトル: 引落金額確認表]
+ok 37 type iTaishoYM 88/11  [→ 「88/11」（5 字）]
+ok 38 press Enter
+ok 39 show-text iTaishoYM  [「令和 82年12月」（9 字）]
+ok 40 type iTaishoYM 8/11  [→ 「8/11」（4 字）]
+ok 41 press Enter
+ok 42 show-value iTaishoYM.Value  [値: 2026/11/30]
+ok 44 type iTaishoYM 8/10  [→ 「8/10」（4 字）]
+ok 45 press Enter
+ok 46 show-value iTaishoYM.Value  [値: 2026/10/30]
+ok 47 key F12
+ok 48 wait FormMain2  [タイトル: 会員管理システム]
+ALL PASSED

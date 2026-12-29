@@ -1,0 +1,23 @@
+# T-F027-01（NG になる）: 対象年月に範囲の外の年月（年の打ち間違い）を入れてから打ち直すと、日が月末日のまま残り、その月のデータが無いことになる
+#   期待値: demo の 2026/11 と 2026/12 の引落データは、それぞれ 271,466 円（expected/demo/hikiotoshi_month.csv）。2 か月で 542,932 円
+#   足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
+#db qa-demo
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+click btnRepHikiotoshiKakunin
+wait FormOutHikiotoshiKakunin2
+set rdoFukusu checked:true
+type iTaishoYM 3026/11
+press Tab
+type iTaishoYM 2026/11
+press Tab
+type iTaishoYMTo 2026/12
+vkey F9
+wait FormReportPreview2
+sleep 1500
+capture F027-T01-preview
+expect-table-contains repInfo.View 542932
+close
+wait FormOutHikiotoshiKakunin2
+expect-value iTaishoYM.Value 2026/11/01

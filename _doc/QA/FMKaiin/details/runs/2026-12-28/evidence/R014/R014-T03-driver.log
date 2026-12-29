@@ -1,0 +1,13 @@
+ok 5 login 1 mihon
+ok 6 wait FormMain2  [タイトル: 会員管理システム]
+ok 7 click navHikiotoshi
+ok 8 click btnRepHikiotoshiKakunin
+ok 9 wait FormOutHikiotoshiKakunin2  [タイトル: 引落金額確認表]
+ok 10 set iTaishoYM 2026/12/01
+ok 11 set iKaiinFrom index:8
+ok 12 set iKaiinTo index:8
+ok 13 expect-sql 0 SELECT COUNT(*) FROM t_hikiotoshi AS h INNER JOIN t_kaiin AS k ON h.ID_Kaiin = k.ID_Kaiin WHERE k.CD_Kaiin = 10009 AND h.Hiki_DateYM = #2026/12/01#
+ok 14 key F9
+ok 15 sleep 1500
+NG 16 msgbox OK : ScenarioException: 画面が開きませんでした: SMsgBox（いちばん手前の画面: FormReportPreview2）
+FAILED 1

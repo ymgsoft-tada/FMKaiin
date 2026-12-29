@@ -1,0 +1,30 @@
+ok 3 login 1 mihon
+ok 4 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 5 click btnKaiin
+ok 6 wait-long FormKaiin2 60  [タイトル: 会員データ]
+ok 7 select-row grid 0
+ok 8 show-sql SELECT ID_Iryokikan & ' / ' & Kaiin_DateNyukai & ' / ' & Kaiin_BunshoSofusaki FROM t_kaiin WHERE CD_Kaiin = 10001  [値: 1 / 1998/04/01 / -1]
+ok 9 vkey F3
+ok 10 wait-long FormKaiin2_DlgEntry 60  [タイトル: 会員データ：訂正]
+ok 11 show-text iCode  [「10001」（5 字）]
+ok 12 show-text iIryoKikan  [「20001」（5 字）]
+ok 13 show-text iIryoShisetsuName  [「みほん内科クリニック」（10 字）]
+ok 14 rtype iIryoKikan 99999  [→ 「99999」（5 字）]
+ok 15 show-text iIryoShisetsuName  [「」（0 字）]
+ok 16 capture V2-edit-badcode
+ok 17 vkey F11
+ok 18 show-top  [FormKaiin2 会員データ]
+ok 19 wait FormKaiin2  [タイトル: 会員データ]
+ok 20 show-sql SELECT IIF(ID_Iryokikan IS NULL,'NULL',ID_Iryokikan) FROM t_kaiin WHERE CD_Kaiin = 10001  [値: NULL]
+ok 21 select-row grid 1
+ok 22 vkey F3
+ok 23 wait-long FormKaiin2_DlgEntry 60  [タイトル: 会員データ：訂正]
+ok 24 show-text iCode  [「10002」（5 字）]
+ok 25 show-value iNyukaiDate.Value  [値: 2006/10/01]
+ok 26 rtype iNyukaiDate 2020/2/30  [→ 「2020/2/30」（9 字）]
+ok 27 capture V2-edit-baddate
+ok 28 vkey F11
+ok 29 show-top  [FormKaiin2 会員データ]
+ok 30 wait FormKaiin2  [タイトル: 会員データ]
+ok 31 show-sql SELECT Kaiin_DateNyukai FROM t_kaiin WHERE CD_Kaiin = 10002  [値: 2006/10/01]
+ALL PASSED

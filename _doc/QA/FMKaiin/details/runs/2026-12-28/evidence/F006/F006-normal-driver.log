@@ -1,0 +1,58 @@
+ok 3 login 1 mihon
+ok 4 wait FormMain2  [タイトル: 会員管理システム]
+ok 5 click navKaiin
+ok 6 click btnKaiin
+ok 7 wait FormKaiin2  [タイトル: 会員データ]
+ok 8 select-row grid 0
+ok 9 key F9
+ok 10 wait FormKaiin2_DlgChosei  [タイトル: 会員情報：会費予定額調整]
+ok 11 expect-text iKaiin 10001*
+ok 12 key F2
+ok 14 type iDateYM 2027/01  [→ 「2027/01」（7 字）]
+ok 15 press Tab
+ok 16 type iKaihi 12000  [→ 「12000」（5 字）]
+ok 17 press Tab
+ok 18 show-text iKaihi  [「日医A①」（4 字）]
+ok 19 type iCost 5000  [→ 「5000」（4 字）]
+ok 20 press Tab
+ok 22 capture F006-normal
+ok 23 key F11
+ok 24 wait FormKaiin2  [タイトル: 会員データ]
+ok 25 show-sql SELECT ID_Kaihi FROM t_kaihi WHERE CD_Kaihi = 12000  [値: 1]
+ok 26 show-sql SELECT COUNT(*) FROM t_kaiin_chosei WHERE ID_Kaiin = 1 AND KCS_Cost = 5000 AND KCS_DateYM = #2027/01/01#  [値: 1]
+ok 27 show-sql SELECT COUNT(*) FROM t_kaiin_chosei WHERE ID_Kaiin = 1 AND KCS_Cost = 5000 AND KCS_DateYM = #2027/01/31#  [値: 0]
+ok 28 key F9
+ok 29 wait FormKaiin2_DlgChosei  [タイトル: 会員情報：会費予定額調整]
+    ID_Auto	ID_Kaiin	ID_Kaihi	KCS_DateYM	KCS_Cost	KCS_Memo	KCS_Shiharai	LastUpdate
+    （2 行）
+ok 30 show-table dvGrid
+ok 31 key F12
+ok 32 wait FormKaiin2  [タイトル: 会員データ]
+ok 33 key F12
+ok 34 wait FormMain2  [タイトル: 会員管理システム]
+ok 35 click navHikiotoshi
+ok 36 click btnHikiotoshi
+ok 37 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 38 type iDateYM 2027/01  [→ 「2027/01」（7 字）]
+ok 39 press Tab
+ok 40 key F5
+ok 41 msgbox Yes  [メッセージ: [確認] 令和09年01月度の引落データを作成します。よろしいですか？]
+ok 42 msgbox OK  [メッセージ: [成功] 令和09年01月度の引落データを作成しました。]
+ok 43 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 44 show-value iTotalCost.Value  [値: 270966]
+ok 45 show-sql SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE ID_Kaiin = 1 AND Hiki_DateYM = #2027/01/01#  [値: 23650]
+ok 46 show-sql SELECT Hiki_Cost FROM t_hikiotoshi WHERE ID_Kaiin = 1 AND Hiki_DateYM = #2027/01/01# AND ID_Kaihi = (SELECT MIN(ID_Kaihi) FROM t_kaihi WHERE CD_Kaihi = 12000)  [値: 5000]
+ok 47 capture F006-normal-hiki
+ok 48 key F12
+ok 49 wait FormMain2  [タイトル: 会員管理システム]
+ok 50 click navKaiin
+ok 51 click btnRepKaihiYoteiYear
+ok 52 wait FormOutKaihiYoteiYear2  [タイトル: 年間会費徴収予定通知書]
+ok 53 type iTaishoYM 2027/01  [→ 「2027/01」（7 字）]
+ok 54 key F9
+ok 55 wait FormReportPreview2  [タイトル: 印刷プレビュー]
+    F_Line	F_Page	F_ID_Kaiin	F_KaihiName	F_Cost1	FCost2	F_Cost3	F_Cost4	F_Cost5	F_Cost6	F_Cost7	F_Cost8	F_Cost9	F_Cost10	F_Cost11	F_Cost12	F_CostTotalKaihi	F_BankIdx
+    （210 行）
+ok 57 close
+ok 58 wait FormOutKaihiYoteiYear2  [タイトル: 年間会費徴収予定通知書]
+ALL PASSED

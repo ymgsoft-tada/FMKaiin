@@ -1,0 +1,82 @@
+# F027 引落金額確認表の条件: 必須、複数月、開始と終了の逆順、支払方法の範囲、該当なし
+#   期待値: デモ用の 2026/10・2026/11 の引落データ（expected/demo/hikiotoshi_month.csv）
+#   足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+click btnRepHikiotoshiKakunin
+wait FormOutHikiotoshiKakunin2
+# 空欄 → 知らせ、フォーカス
+type iTaishoYM 
+vkey F9
+expect-tooltip 空欄にする事はできません
+expect-focus iTaishoYM
+capture blank
+wait FormOutHikiotoshiKakunin2
+# 複数月へ切り替え（開始が空のとき）
+set rdoFukusu checked:true
+show-text iTaishoYMTo
+type iTaishoYM 2026/11
+press Tab
+show-value iTaishoYMTo.Value
+key F9
+expect-tooltip 空欄にする事はできません
+expect-focus iTaishoYMTo
+wait FormOutHikiotoshiKakunin2
+# 逆順の範囲（11 月 ～ 10 月）は入れ替えて 2 か月の合計。10 月 271466 + 11 月 271466 = 542932
+type iTaishoYMTo 2026/10
+vkey F9
+wait FormReportPreview2
+expect-table-contains repInfo.View 542932
+capture prev-rev
+close
+wait FormOutHikiotoshiKakunin2
+show-text iTaishoYM
+show-text iTaishoYMTo
+# 単月に戻すと、終了は使わない
+set rdoTangetsu checked:true
+expect-enabled iTaishoYMTo false
+key F9
+wait FormReportPreview2
+expect-table-contains repInfo.View 271466
+close
+wait FormOutHikiotoshiKakunin2
+# 支払方法。11 月: 口座① 227316 ② 1500 ③ 1000 現金 41650
+set iShiharaiFrom index:1
+set iShiharaiTo index:3
+key F9
+wait FormReportPreview2
+expect-table-contains repInfo.View 229816
+expect-table-lacks repInfo.View 271466
+close
+wait FormOutHikiotoshiKakunin2
+set iShiharaiFrom index:4
+set iShiharaiTo index:2
+key F9
+wait FormReportPreview2
+expect-table-contains repInfo.View 44150
+close
+wait FormOutHikiotoshiKakunin2
+set iShiharaiFrom index:4
+set iShiharaiTo index:0
+key F9
+wait FormReportPreview2
+expect-table-contains repInfo.View 41650
+close
+wait FormOutHikiotoshiKakunin2
+set iShiharaiFrom index:0
+set iShiharaiTo index:1
+key F9
+wait FormReportPreview2
+expect-table-contains repInfo.View 227316
+close
+wait FormOutHikiotoshiKakunin2
+set iShiharaiTo index:0
+type iTaishoYM 2030/01
+vkey F9
+msgbox OK 出力するデータがありません
+wait FormOutHikiotoshiKakunin2
+key F12
+wait FormMain2

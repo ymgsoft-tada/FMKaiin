@@ -1,0 +1,45 @@
+# R014-E10b Test/scenarios の E-10b を、いまの決まり（調整は月額の代わり。行は足さない）に合わせて直したもの
+#   もとの台本は、調整を「月額に足す行」として期待値を計算していた。目的（会員 5 を 0 円、会員 6 を -4,350 円にする）はそのままに、調整額を直した
+#   会員 5: 23,650 - 10,500（日医の月額）- 13,150（調整）= 0　会員 6: 25,650 - 10,500 - 19,500 = -4,350　行数は 25 のまま
+#db demo
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Shiharai, LastUpdate) VALUES (5, 1, #2026/12/01#, -13150, 1, #2026/12/04#)
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Shiharai, LastUpdate) VALUES (6, 1, #2026/12/01#, -19500, 1, #2026/12/04#)
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+click btnHikiotoshi
+wait FormHikiotoshi2
+set iDateYM 2026/12/01
+wait FormHikiotoshi2
+key F5
+msgbox Yes 引落データを作成します
+msgbox OK 引落データを作成しました
+wait FormHikiotoshi2
+expect-sql 25 SELECT COUNT(*) FROM t_hikiotoshi
+expect-sql 0 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE ID_Kaiin = 5
+expect-sql -4350 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE ID_Kaiin = 6
+key F12
+wait FormMain2
+
+click btnCreateBankFile
+wait FormCreateBankFile2
+set iDateYM 2026/12/01
+set iDate 2026/12/25
+key F11
+filedialog out\ZENGIN.TXT
+wait FormLogView2
+show-table Table
+expect-table-contains Table 口座引落以外の明細4件は対象外としました。
+expect-table-contains Table 10005:江島　健（口座①）の引落金額が0円以下のため対象外としました。
+expect-table-contains Table 10006:片瀬　陽子（口座①）の引落金額が0円以下のため対象外としました。
+expect-table-contains Table 引落金額が0円以下の2件は対象外としました。
+expect-table-contains Table 4件の引落データレコードを作成しました。合計金額：98,600円
+expect-table-contains Table FBデータの作成が完了しました。
+expect-table-lacks Table 不整合があります
+capture log
+click btnClose
+wait FormCreateBankFile2
+expect-file out\ZENGIN.TXT exists
+
+key F12
+wait FormMain2

@@ -1,0 +1,58 @@
+ok 3 login 1 mihon
+ok 4 wait FormMain2  [タイトル: 会員管理システム]
+ok 5 click btnKaiin
+ok 6 wait FormKaiin2  [タイトル: 会員データ]
+ok 7 vkey F2
+ok 8 wait-long FormKaiin2_DlgEntry 60  [タイトル: 会員データ：追加]
+ok 9 type iName 二行　口現  [→ 「二行　口現」（5 字）]
+ok 10 type iNameFurigana ﾆｷﾞｮｳ ｲﾁ  [→ 「ﾆｷﾞｮｳ ｲﾁ」（8 字）]
+ok 11 rtype iNyukaiDate 2026/04/01  [→ 「2026/04/01」（10 字）]
+ok 12 vkey F6
+ok 13 click btnKaihiAdd
+ok 14 rtype iSankaIkai 40400  [→ 「40400」（5 字）]
+ok 15 vkey Tab
+ok 16 click btnKaihiAdd
+ok 17 rtype iSankaIkai 40400  [→ 「40400」（5 字）]
+ok 18 vkey Tab
+ok 19 set iShiharai index:3
+ok 20 vkey Tab
+ok 21 capture V5a-1
+ok 22 vkey F11
+ok 23 show-top  [FormKaiin2 会員データ]
+ok 24 wait FormKaiin2  [タイトル: 会員データ]
+ok 25 vkey F2
+ok 26 wait-long FormKaiin2_DlgEntry 60  [タイトル: 会員データ：追加]
+ok 27 type iName 二行　現口  [→ 「二行　現口」（5 字）]
+ok 28 type iNameFurigana ﾆｷﾞｮｳ ﾆ  [→ 「ﾆｷﾞｮｳ ﾆ」（7 字）]
+ok 29 rtype iNyukaiDate 2026/04/01  [→ 「2026/04/01」（10 字）]
+ok 30 vkey F6
+ok 31 click btnKaihiAdd
+ok 32 rtype iSankaIkai 40400  [→ 「40400」（5 字）]
+ok 33 vkey Tab
+ok 34 set iShiharai index:3
+ok 35 vkey Tab
+ok 36 click btnKaihiAdd
+ok 37 rtype iSankaIkai 40400  [→ 「40400」（5 字）]
+ok 38 vkey Tab
+ok 39 capture V5a-2
+ok 40 vkey F11
+ok 41 show-top  [FormKaiin2 会員データ]
+ok 42 wait FormKaiin2  [タイトル: 会員データ]
+ok 43 show-sql SELECT COUNT(*) & '行 口座①' & SUM(IIF(k.KaihiShiharai=1,1,0)) & ' 現金' & SUM(IIF(k.KaihiShiharai=9,1,0)) FROM t_kaiin_kaihi AS k INNER JOIN t_kaiin AS m ON k.ID_Kaiin=m.ID_Kaiin WHERE m.CD_Kaiin=10020 AND k.ID_Kaihi=(SELECT ID_Kaihi FROM t_kaihi WHERE CD_Kaihi=40400)  [値: 2行 口座①1 現金1]
+ok 44 show-sql SELECT COUNT(*) & '行 口座①' & SUM(IIF(k.KaihiShiharai=1,1,0)) & ' 現金' & SUM(IIF(k.KaihiShiharai=9,1,0)) FROM t_kaiin_kaihi AS k INNER JOIN t_kaiin AS m ON k.ID_Kaiin=m.ID_Kaiin WHERE m.CD_Kaiin=10021 AND k.ID_Kaihi=(SELECT ID_Kaihi FROM t_kaihi WHERE CD_Kaihi=40400)  [値: 2行 口座①1 現金1]
+ok 45 vkey F12
+ok 46 wait FormMain2  [タイトル: 会員管理システム]
+ok 47 click navHikiotoshi
+ok 48 click btnHikiotoshi
+ok 49 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 50 rtype iDateYM 2027/01  [→ 「2027/01」（7 字）]
+ok 51 vkey Tab
+ok 52 sleep 1500
+ok 53 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 54 vkey F5
+ok 55 msgbox Yes  [メッセージ: [確認] 令和09年01月度の引落データを作成します。よろしいですか？]
+ok 56 msgbox OK  [メッセージ: [成功] 令和09年01月度の引落データを作成しました。]
+ok 57 wait-long FormHikiotoshi2 60  [タイトル: 引落データ作成]
+ok 58 show-sql SELECT COUNT(*) & '行 口座①' & SUM(IIF(h.Hiki_Shiharai=1,h.Hiki_Cost,0)) & '円 現金' & SUM(IIF(h.Hiki_Shiharai=9,h.Hiki_Cost,0)) & '円' FROM t_hikiotoshi AS h INNER JOIN t_kaiin AS m ON h.ID_Kaiin=m.ID_Kaiin WHERE m.CD_Kaiin=10020 AND h.Hiki_DateYM=#2027/01/01#  [値: 5行 口座①4000円 現金0円]
+ok 59 show-sql SELECT COUNT(*) & '行 口座①' & SUM(IIF(h.Hiki_Shiharai=1,h.Hiki_Cost,0)) & '円 現金' & SUM(IIF(h.Hiki_Shiharai=9,h.Hiki_Cost,0)) & '円' FROM t_hikiotoshi AS h INNER JOIN t_kaiin AS m ON h.ID_Kaiin=m.ID_Kaiin WHERE m.CD_Kaiin=10021 AND h.Hiki_DateYM=#2027/01/01#  [値: 5行 口座①0円 現金4000円]
+ALL PASSED

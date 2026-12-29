@@ -1,0 +1,82 @@
+# F004-1-bank 郵便番号から住所・銀行選択・×と Esc
+# 足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
+#db qa-demo
+#timeout 900
+login 1 mihon
+wait-long FormMain2 60
+click btnKaiin
+wait-long FormKaiin2 60
+show-sql SELECT ID_KaiinGroup & '/' & ID_Kaiin FROM t_kaiin WHERE CD_Kaiin=10019
+# 郵便番号→住所(住所が空のときだけ)
+key F2
+wait-long FormKaiin2_DlgEntry 60
+type iPost1 251
+type iPost2 0025
+sleep 1500
+expect-text iAddr1 神奈川県藤沢市鵠沼石上
+type iPost2 0054
+sleep 1500
+expect-text iAddr1 神奈川県藤沢市鵠沼石上
+vkey Tab
+expect-text iAddr1 神奈川県藤沢市鵠沼石上
+type iAddr1
+type iPost1 999
+type iPost2 9999
+sleep 1500
+vkey Tab
+expect-text iAddr1
+# 銀行: ダブルクリック・F9 の有効無効・無いコード
+key F6
+focus iKozaNo1
+# 口座番号の欄では F9 は無効(押せない): key F9
+type iBankCD1 9999
+expect-text iBankName1
+dblclick iBankCD1
+wait FormSelectorBankCode2
+capture bank
+key F12
+wait FormKaiin2_DlgEntry
+expect-text iBankCD1 9999
+expect-focus iBankCD1
+type iBankCD1 138
+type iShitenCD1 611
+key F9
+wait FormSelectorBankCode2
+key F11
+wait FormKaiin2_DlgEntry
+expect-text iBankName1 横浜銀行
+expect-text iShitenName1 藤沢支店
+# 銀行の選択で、まだ書き戻していない欄が消えないか
+type iKozaNo2 7654321
+dblclick iBankCD2
+wait FormSelectorBankCode2
+key F11
+wait FormKaiin2_DlgEntry
+expect-text iKozaNo2 7654321
+expect-text iBankCD2 1
+# 指定医 + 銀行選択(rowFetch で戻らないか)
+key F5
+click iIryoShiteii1
+click iIryoShiteii10
+type iIryoShiteiiEtc 指定医のメモ
+key F6
+dblclick iShitenCD3
+wait FormSelectorBankCode2
+key F11
+wait FormKaiin2_DlgEntry
+key F5
+expect-value iIryoShiteii1.Checked true
+expect-value iIryoShiteii10.Checked true
+expect-text iIryoShiteiiEtc 指定医のメモ
+click iIryoShiteii1
+expect-value iIryoShiteii1.Checked false
+key F6
+dblclick iShitenCD3
+wait FormSelectorBankCode2
+key F12
+wait FormKaiin2_DlgEntry
+# × で閉じる・Esc
+focus iName
+vkey Escape
+close
+msgbox No

@@ -1,0 +1,38 @@
+#db qa-demo
+#timeout 400
+login 1 mihon
+wait-long FormMain2 60
+kbd
+click btnKaiin
+wait-long FormKaiin2 60
+vkey F2
+wait-long FormKaiin2_DlgEntry 60
+ctrl-chars
+type iName 見直　壱
+type iNameFurigana ﾐﾅｵｼ ｲﾁ
+rtype iNyukaiDate 2026/04/01
+vkey Tab
+rtype iBirthday 1965/2/30
+capture V1-before
+vkey F11
+show-top
+wait FormKaiin2
+show-sql SELECT IIF(Kaiin_DateBirth IS NULL,'NULL',Kaiin_DateBirth) FROM t_kaiin WHERE CD_Kaiin = 10020
+vkey F2
+wait-long FormKaiin2_DlgEntry 60
+type iName 見直　弐
+type iNameFurigana ﾐﾅｵｼ ﾆ
+rtype iNyukaiDate 2026/04/01
+rtype iBirthday 1965/2/30
+vkey Tab
+sleep 500
+show-text iBirthday
+show-top
+capture V1-after-tab
+rtype iBirthday 1965/2/28
+rtype iIryoKikan 99999
+capture V1-badcode
+vkey F11
+show-top
+wait FormKaiin2
+show-sql SELECT IIF(Kaiin_DateBirth IS NULL,'NULL',Kaiin_DateBirth) & ' / ' & IIF(ID_Iryokikan IS NULL,'NULL',ID_Iryokikan) FROM t_kaiin WHERE CD_Kaiin = 10021

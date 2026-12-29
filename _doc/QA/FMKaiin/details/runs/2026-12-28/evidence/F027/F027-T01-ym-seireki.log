@@ -1,0 +1,71 @@
+ok 6 sql UPDATE t_basic SET BAS_DispSeireki = TRUE  [行数: 1]
+ok 7 login 1 mihon
+ok 8 wait FormMain2  [タイトル: 会員管理システム]
+ok 9 click navHikiotoshi
+ok 10 click btnRepHikiotoshiKakunin
+ok 11 wait FormOutHikiotoshiKakunin2  [タイトル: 引落金額確認表]
+ok 12 type iTaishoYM 2062/11  [→ 「2062/11」（7 字）]
+ok 13 press Tab
+ok 14 show-text iTaishoYM  [「2062年11月」（8 字）]
+ok 15 show-value iTaishoYM.Value  [値: 2062/11/01]
+ok 16 type iTaishoYM 2026/11  [→ 「2026/11」（7 字）]
+ok 17 press Tab
+ok 18 show-value iTaishoYM.Value  [値: 2026/11/01]
+ok 19 key F12
+ok 20 wait FormMain2  [タイトル: 会員管理システム]
+ok 21 click btnRepHikiotoshiKakunin
+ok 22 wait FormOutHikiotoshiKakunin2  [タイトル: 引落金額確認表]
+ok 23 type iTaishoYM 2206/11  [→ 「2206/11」（7 字）]
+ok 24 press Tab
+ok 25 show-text iTaishoYM  [「2100年12月」（8 字）]
+ok 26 show-value iTaishoYM.Value  [値: 2100/12/31]
+ok 27 type iTaishoYM 2026/11  [→ 「2026/11」（7 字）]
+ok 28 press Tab
+ok 29 show-value iTaishoYM.Value  [値: 2026/11/30]
+ok 30 key F12
+ok 31 wait FormMain2  [タイトル: 会員管理システム]
+ok 32 click btnRepHikiotoshiKakunin
+ok 33 wait FormOutHikiotoshiKakunin2  [タイトル: 引落金額確認表]
+ok 34 type iTaishoYM 3026/11  [→ 「3026/11」（7 字）]
+ok 35 press Tab
+ok 36 show-text iTaishoYM  [「2100年12月」（8 字）]
+ok 37 show-value iTaishoYM.Value  [値: 2100/12/31]
+ok 38 type iTaishoYM 2026/11  [→ 「2026/11」（7 字）]
+ok 39 press Tab
+ok 40 show-value iTaishoYM.Value  [値: 2026/11/30]
+ok 41 key F12
+ok 42 wait FormMain2  [タイトル: 会員管理システム]
+ok 43 click btnRepHikiotoshiKakunin
+ok 44 wait FormOutHikiotoshiKakunin2  [タイトル: 引落金額確認表]
+ok 45 type iTaishoYM 88/11  [→ 「88/11」（5 字）]
+ok 46 press Tab
+ok 47 show-text iTaishoYM  [「1988年11月」（8 字）]
+ok 48 show-value iTaishoYM.Value  [値: 1988/11/01]
+ok 49 type iTaishoYM 26/11  [→ 「26/11」（5 字）]
+ok 50 press Tab
+ok 51 show-value iTaishoYM.Value  [値: 2026/11/01]
+ok 52 key F12
+ok 53 wait FormMain2  [タイトル: 会員管理システム]
+ok 54 click btnRepHikiotoshiKakunin
+ok 55 wait FormOutHikiotoshiKakunin2  [タイトル: 引落金額確認表]
+ok 56 type iTaishoYM 26/11  [→ 「26/11」（5 字）]
+ok 57 press Tab
+ok 58 show-text iTaishoYM  [「2026年11月」（8 字）]
+ok 59 show-value iTaishoYM.Value  [値: 2026/11/01]
+ok 60 type iTaishoYM 2026/11  [→ 「2026/11」（7 字）]
+ok 61 press Tab
+ok 62 show-value iTaishoYM.Value  [値: 2026/11/01]
+ok 63 key F12
+ok 64 wait FormMain2  [タイトル: 会員管理システム]
+ok 65 click btnRepHikiotoshiKakunin
+ok 66 wait FormOutHikiotoshiKakunin2  [タイトル: 引落金額確認表]
+ok 67 type iTaishoYM R88/11  [→ 「R88/11」（6 字）]
+ok 68 press Tab
+ok 69 show-text iTaishoYM  [「2100年12月」（8 字）]
+ok 70 show-value iTaishoYM.Value  [値: 2100/12/31]
+ok 71 type iTaishoYM 2026/11  [→ 「2026/11」（7 字）]
+ok 72 press Tab
+ok 73 show-value iTaishoYM.Value  [値: 2026/11/30]
+ok 74 key F12
+ok 75 wait FormMain2  [タイトル: 会員管理システム]
+ALL PASSED

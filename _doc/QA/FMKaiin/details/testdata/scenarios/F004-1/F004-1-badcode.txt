@@ -1,0 +1,19 @@
+# F004-1-badcode 【NG になる: T-F004-1-02】一覧に無い医療機関コードを打ったまま F11。登録せずに画面に留まるのが正しい
+# 足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
+#db qa-demo
+#timeout 300
+login 1 mihon
+wait-long FormMain2 60
+click btnKaiin
+wait-long FormKaiin2 60
+key F2
+wait-long FormKaiin2_DlgEntry 60
+type iName 検証　太郎
+type iNameFurigana ｹﾝｼｮｳ ﾀﾛｳ
+type iNyukaiDate 2026/04/01
+type iIryoKikan 99999
+capture before
+vkey F11
+sleep 1500
+expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE CD_Kaiin = 10020
+wait FormKaiin2_DlgEntry

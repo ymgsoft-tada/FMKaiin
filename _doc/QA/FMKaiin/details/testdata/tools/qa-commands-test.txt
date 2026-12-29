@@ -1,0 +1,60 @@
+# 足した命令（QaCommands.cs）が動くかの確かめ。命令を直したときに流す。使い方は qa-commands.md
+#db qa-demo
+#timeout 300
+login 1 mihon
+wait FormMain2
+kbd
+res
+click navMaster
+open-time click:btnMasterIkaiKaihi FormMasterKaihi2
+open-time fkey:F2 FormMasterKaihi2_DlgEntry
+show-combo iKbnKaihi
+# 打鍵と貼り付け
+type iBiko {あ*3}\s\\n
+expect-text iBiko あああ \n
+type-add iBiko \u3042
+expect-text iBiko あああ \nあ
+paste iBiko 貼り付け
+paste-add iBiko 後ろ
+expect-text iBiko 貼り付け後ろ
+type iBiko
+expect-text iBiko
+type-read iName ｼﾞﾄﾞｳ|自動
+expect-text iName 自動
+expect-text iShortName ｼﾞﾄﾞｳ
+# キーとフォーカス
+focus iCode
+type iCode 123
+vkey Back
+expect-text iCode 12
+vkey Home
+vkey Delete 2 50
+expect-text iCode
+vkey Tab
+expect-focus iName
+vkey Shift+Tab
+expect-focus iCode
+tab-order Tab 3
+expect-focus iBiko
+show-focus
+vkey Ctrl+A
+vkey Back
+# クリップボードに触るキーは断る（DIFF になる）
+chk vkey Ctrl+V
+chk expect-text iName 違う
+chk expect-text iName 自動
+# 知らせ・手前の画面
+expect-no-tooltip
+vkey F11
+show-tooltip
+expect-tooltip 空欄にする事はできません。
+msgbox-none
+repeat 2 type iBiko a | type-add iBiko b
+expect-text iBiko ab
+vkey F12
+show-top
+chk msgbox-none
+msgbox Yes
+wait FormMasterKaihi2
+dump-table dvKaihi out\kaihi.tsv
+expect-file out\kaihi.tsv exists

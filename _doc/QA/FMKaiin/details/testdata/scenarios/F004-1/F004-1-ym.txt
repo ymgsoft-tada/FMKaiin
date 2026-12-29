@@ -1,0 +1,54 @@
+# 会員の追加で、日まで打つ欄と年月だけの欄の、打ち間違いからの打ち直し（T-F027-01 の広がり）。値を表示するだけで、合否は付けない
+#   正しい動き: 年月だけの欄も、月の 1 日で保存される
+#   足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait FormMain2
+click btnKaiin
+wait FormKaiin2
+key F2
+wait FormKaiin2_DlgEntry
+type iName 検証　太郎
+type iNameFurigana ｹﾝｼｮｳ ﾀﾛｳ
+# 日まで打つ欄
+type iNyukaiDate 3026/04/01
+press Tab
+show-text iNyukaiDate
+type iNyukaiDate 2026/04/01
+press Tab
+show-value iNyukaiDate.Value
+type iBirthday 2965/04/12
+press Tab
+show-text iBirthday
+type iBirthday 1965/04/12
+press Tab
+show-value iBirthday.Value
+type iTorokuDate 3026/12/5
+press Tab
+show-text iTorokuDate
+type iTorokuDate 12/5
+press Tab
+show-value iTorokuDate.Value
+# 年月だけの欄
+type iSotsugyoNengetsu 2990/03
+press Tab
+show-text iSotsugyoNengetsu
+type iSotsugyoNengetsu 1990/03
+press Tab
+show-text iSotsugyoNengetsu
+show-value iSotsugyoNengetsu.Value
+type iShuryoNengetsu 2994/02
+press Tab
+type iShuryoNengetsu 1994/02
+press Tab
+show-value iShuryoNengetsu.Value
+type iGakuiNengetsu 1995/03
+press Tab
+show-value iGakuiNengetsu.Value
+key F11
+wait FormKaiin2
+show-sql SELECT Kaiin_DateNyukai FROM t_kaiin WHERE Kaiin_Name = '検証　太郎'
+show-sql SELECT Kaiin_DateSotsugyo FROM t_kaiin WHERE Kaiin_Name = '検証　太郎'
+show-sql SELECT Kaiin_DateShuryo FROM t_kaiin WHERE Kaiin_Name = '検証　太郎'
+show-sql SELECT Kaiin_DateShutokuGakui FROM t_kaiin WHERE Kaiin_Name = '検証　太郎'

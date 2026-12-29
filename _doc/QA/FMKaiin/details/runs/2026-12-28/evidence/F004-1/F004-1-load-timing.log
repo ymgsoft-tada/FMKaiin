@@ -1,0 +1,279 @@
+# 行	命令の時間(ms)	開始からの時間(ms)	命令
+3	1091	1091	login 1 mihon
+4	7757	8848	wait-long FormMain2 60
+5	307	9155	click btnKaiin
+6	753	9908	wait-long FormKaiin2 120
+7	1	9909	show-value dvKaiin.Count
+8	175	10087	res
+9	312	10399	key F2
+10	861	11261	wait-long FormKaiin2_DlgEntry 60
+11	399	11660	key F12
+12	755	12415	wait FormKaiin2
+13	307	12722	key F2
+14	751	13473	wait-long FormKaiin2_DlgEntry 60
+15	309	13782	key F12
+16	752	14534	wait FormKaiin2
+17	304	14839	key F2
+18	750	15590	wait-long FormKaiin2_DlgEntry 60
+19	305	15897	key F12
+20	752	16649	wait FormKaiin2
+21	218	16867	res
+22	305	17172	key F2
+23	739	17911	wait-long FormKaiin2_DlgEntry 60
+24	321	18232	key F6
+25	306	18539	key F7
+26	400	18940	key F12
+27	751	19692	wait FormKaiin2
+28	307	19999	key F2
+29	753	20752	wait-long FormKaiin2_DlgEntry 60
+30	308	21060	key F6
+31	309	21369	key F7
+32	385	21754	key F12
+33	753	22507	wait FormKaiin2
+34	306	22813	key F2
+35	749	23562	wait-long FormKaiin2_DlgEntry 60
+36	321	23884	key F6
+37	307	24191	key F7
+38	306	24497	key F12
+39	753	25250	wait FormKaiin2
+40	307	25557	key F2
+41	749	26306	wait-long FormKaiin2_DlgEntry 60
+42	307	26613	key F6
+43	309	26922	key F7
+44	308	27230	key F12
+45	754	27984	wait FormKaiin2
+46	305	28289	key F2
+47	751	29040	wait-long FormKaiin2_DlgEntry 60
+48	305	29345	key F6
+49	309	29654	key F7
+50	306	29960	key F12
+51	752	30713	wait FormKaiin2
+52	307	31021	key F2
+53	752	31773	wait-long FormKaiin2_DlgEntry 60
+54	307	32080	key F6
+55	307	32387	key F7
+56	383	32770	key F12
+57	751	33521	wait FormKaiin2
+58	305	33827	key F2
+59	755	34582	wait-long FormKaiin2_DlgEntry 60
+60	306	34888	key F6
+61	307	35195	key F7
+62	387	35582	key F12
+63	753	36335	wait FormKaiin2
+64	306	36641	key F2
+65	862	37504	wait-long FormKaiin2_DlgEntry 60
+66	308	37812	key F6
+67	306	38118	key F7
+68	307	38426	key F12
+69	753	39179	wait FormKaiin2
+70	308	39488	key F2
+71	753	40241	wait-long FormKaiin2_DlgEntry 60
+72	323	40564	key F6
+73	307	40871	key F7
+74	384	41255	key F12
+75	740	41995	wait FormKaiin2
+76	308	42303	key F2
+77	752	43055	wait-long FormKaiin2_DlgEntry 60
+78	308	43364	key F6
+79	308	43673	key F7
+80	388	44061	key F12
+81	756	44817	wait FormKaiin2
+82	304	45121	key F2
+83	739	45860	wait-long FormKaiin2_DlgEntry 60
+84	306	46166	key F6
+85	322	46488	key F7
+86	383	46871	key F12
+87	752	47623	wait FormKaiin2
+88	307	47930	key F2
+89	755	48685	wait-long FormKaiin2_DlgEntry 60
+90	307	48992	key F6
+91	307	49299	key F7
+92	385	49684	key F12
+93	754	50438	wait FormKaiin2
+94	306	50744	key F2
+95	752	51496	wait-long FormKaiin2_DlgEntry 60
+96	308	51804	key F6
+97	308	52112	key F7
+98	308	52420	key F12
+99	752	53172	wait FormKaiin2
+100	306	53478	key F2
+101	753	54231	wait-long FormKaiin2_DlgEntry 60
+102	308	54539	key F6
+103	303	54844	key F7
+104	385	55229	key F12
+105	744	55973	wait FormKaiin2
+106	306	56279	key F2
+107	799	57078	wait-long FormKaiin2_DlgEntry 60
+108	308	57386	key F6
+109	308	57694	key F7
+110	307	58001	key F12
+111	751	58752	wait FormKaiin2
+112	307	59059	key F2
+113	757	59816	wait-long FormKaiin2_DlgEntry 60
+114	303	60119	key F6
+115	307	60427	key F7
+116	384	60811	key F12
+117	750	61561	wait FormKaiin2
+118	307	61868	key F2
+119	753	62621	wait-long FormKaiin2_DlgEntry 60
+120	305	62927	key F6
+121	308	63235	key F7
+122	400	63635	key F12
+123	752	64387	wait FormKaiin2
+124	306	64693	key F2
+125	864	65557	wait-long FormKaiin2_DlgEntry 60
+126	304	65863	key F6
+127	308	66172	key F7
+128	382	66554	key F12
+129	753	67307	wait FormKaiin2
+130	321	67628	key F2
+131	753	68382	wait-long FormKaiin2_DlgEntry 60
+132	307	68689	key F6
+133	324	69013	key F7
+134	384	69397	key F12
+135	742	70140	wait FormKaiin2
+136	306	70446	key F2
+137	753	71199	wait-long FormKaiin2_DlgEntry 60
+138	306	71505	key F6
+139	322	71827	key F7
+140	385	72212	key F12
+141	752	72964	wait FormKaiin2
+142	155	73119	res
+143	308	73427	key F2
+144	754	74182	wait-long FormKaiin2_DlgEntry 60
+145	305	74487	key F6
+146	308	74796	key F7
+147	307	75103	key F12
+148	751	75856	wait FormKaiin2
+149	307	76163	key F2
+150	754	76917	wait-long FormKaiin2_DlgEntry 60
+151	307	77224	key F6
+152	306	77530	key F7
+153	308	77838	key F12
+154	753	78591	wait FormKaiin2
+155	306	78897	key F2
+156	769	79666	wait-long FormKaiin2_DlgEntry 60
+157	305	79972	key F6
+158	306	80279	key F7
+159	400	80680	key F12
+160	738	81418	wait FormKaiin2
+161	309	81727	key F2
+162	763	82490	wait-long FormKaiin2_DlgEntry 60
+163	315	82805	key F6
+164	312	83117	key F7
+165	383	83500	key F12
+166	741	84241	wait FormKaiin2
+167	309	84550	key F2
+168	876	85426	wait-long FormKaiin2_DlgEntry 60
+169	305	85731	key F6
+170	305	86036	key F7
+171	383	86419	key F12
+172	752	87172	wait FormKaiin2
+173	307	87479	key F2
+174	755	88234	wait-long FormKaiin2_DlgEntry 60
+175	322	88556	key F6
+176	308	88864	key F7
+177	307	89171	key F12
+178	740	89911	wait FormKaiin2
+179	305	90216	key F2
+180	743	90959	wait-long FormKaiin2_DlgEntry 60
+181	309	91268	key F6
+182	307	91575	key F7
+183	307	91882	key F12
+184	750	92632	wait FormKaiin2
+185	306	92939	key F2
+186	755	93694	wait-long FormKaiin2_DlgEntry 60
+187	308	94002	key F6
+188	307	94309	key F7
+189	384	94693	key F12
+190	740	95433	wait FormKaiin2
+191	306	95739	key F2
+192	753	96492	wait-long FormKaiin2_DlgEntry 60
+193	309	96801	key F6
+194	306	97107	key F7
+195	307	97414	key F12
+196	756	98170	wait FormKaiin2
+197	308	98478	key F2
+198	755	99233	wait-long FormKaiin2_DlgEntry 60
+199	307	99540	key F6
+200	307	99847	key F7
+201	305	100153	key F12
+202	752	100905	wait FormKaiin2
+203	309	101214	key F2
+204	755	101969	wait-long FormKaiin2_DlgEntry 60
+205	306	102275	key F6
+206	307	102583	key F7
+207	305	102888	key F12
+208	755	103643	wait FormKaiin2
+209	309	103952	key F2
+210	754	104706	wait-long FormKaiin2_DlgEntry 60
+211	308	105014	key F6
+212	307	105321	key F7
+213	309	105630	key F12
+214	755	106385	wait FormKaiin2
+215	307	106692	key F2
+216	752	107444	wait-long FormKaiin2_DlgEntry 60
+217	307	107751	key F6
+218	309	108060	key F7
+219	308	108368	key F12
+220	752	109120	wait FormKaiin2
+221	307	109427	key F2
+222	752	110180	wait-long FormKaiin2_DlgEntry 60
+223	308	110488	key F6
+224	306	110794	key F7
+225	307	111101	key F12
+226	752	111853	wait FormKaiin2
+227	307	112160	key F2
+228	743	112903	wait-long FormKaiin2_DlgEntry 60
+229	307	113210	key F6
+230	322	113532	key F7
+231	306	113838	key F12
+232	737	114575	wait FormKaiin2
+233	307	114882	key F2
+234	755	115637	wait-long FormKaiin2_DlgEntry 60
+235	305	115942	key F6
+236	306	116249	key F7
+237	309	116559	key F12
+238	753	117312	wait FormKaiin2
+239	307	117619	key F2
+240	860	118480	wait-long FormKaiin2_DlgEntry 60
+241	309	118789	key F6
+242	305	119094	key F7
+243	309	119404	key F12
+244	753	120157	wait FormKaiin2
+245	307	120464	key F2
+246	753	121217	wait-long FormKaiin2_DlgEntry 60
+247	306	121523	key F6
+248	304	121828	key F7
+249	309	122137	key F12
+250	740	122877	wait FormKaiin2
+251	313	123190	key F2
+252	759	123949	wait-long FormKaiin2_DlgEntry 60
+253	322	124271	key F6
+254	310	124581	key F7
+255	389	124970	key F12
+256	741	125711	wait FormKaiin2
+257	308	126020	key F2
+258	754	126774	wait-long FormKaiin2_DlgEntry 60
+259	305	127079	key F6
+260	310	127389	key F7
+261	305	127694	key F12
+262	755	128449	wait FormKaiin2
+263	142	128591	res
+264	304	128895	key F2
+265	754	129649	wait-long FormKaiin2_DlgEntry 60
+266	2	129651	show-text iCode
+267	15	129666	type iName 負荷　0
+268	8	129674	type iNameFurigana ﾌｶ
+269	6	129681	type iNyukaiDate 2026/04/01
+270	507	130188	post F11 1
+271	754	130942	wait-long FormKaiin2 120
+272	307	131249	key F2
+273	752	132001	wait-long FormKaiin2_DlgEntry 60
+274	2	132003	show-text iCode
+275	5	132008	type iName 負荷　1
+276	5	132013	type iNameFurigana ﾌｶ
+277	6	132020	type iNyukaiDate 2026/04/01
+278	502	132522	post F11 1
+279	740	133262	wait-long FormKaiin2 120
+280	0	133262	show-value dvKaiin.Count

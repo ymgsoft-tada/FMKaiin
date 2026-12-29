@@ -1,0 +1,48 @@
+# 欄を離れたか、F9 を押したかで、起き方が変わるか（T-F027-01 の起きる条件）。知らせが出る所は、いまの動きに合わせてある
+#   正しい動き: 打ち直した後の値は、どれも月の 1 日。直したら (b) の 2 回めの F9 は帳票が出る
+#   足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+# (a) 欄を離れずに直す
+click btnRepHikiotoshiKakunin
+wait FormOutHikiotoshiKakunin2
+type iTaishoYM 3026/11
+type iTaishoYM 2026/11
+press Tab
+show-value iTaishoYM.Value
+key F12
+wait FormMain2
+# (b) 欄を離れずに F9、知らせの後に直して F9
+click btnRepHikiotoshiKakunin
+wait FormOutHikiotoshiKakunin2
+type iTaishoYM 3026/11
+vkey F9
+msgbox OK
+wait FormOutHikiotoshiKakunin2
+show-text iTaishoYM
+type iTaishoYM 2026/11
+vkey F9
+show-top
+msgbox OK
+wait FormOutHikiotoshiKakunin2
+show-value iTaishoYM.Value
+key F12
+wait FormMain2
+# (c) Enter で離れる
+click btnRepHikiotoshiKakunin
+wait FormOutHikiotoshiKakunin2
+type iTaishoYM 88/11
+press Enter
+show-text iTaishoYM
+type iTaishoYM 8/11
+press Enter
+show-value iTaishoYM.Value
+# (d) 直した後に、別の月へ変えても残る
+type iTaishoYM 8/10
+press Enter
+show-value iTaishoYM.Value
+key F12
+wait FormMain2

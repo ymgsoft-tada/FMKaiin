@@ -1,0 +1,25 @@
+# T-F042-01（NG になる）: 支店コードの欄で Ctrl+Shift+6 を押すと、見えない制御文字が入り、登録すると支店コードが空で保存される（T-F048-01 と同じ原因）
+#   期待値: 支店コードは 51 で保存されるか、登録を止めて知らせる
+#   足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
+#db qa-boundary
+login 1 mihon
+wait FormMain2
+click navMaster
+click btnMasterBankCode
+wait FormMasterBankCode2
+key F2
+wait FormMasterBankCode2_DlgEntry
+type iBankCode 9998
+type iShitenCode 51
+vkey Ctrl+Shift+D6
+show-text iShitenCode
+type iNameBank 検証
+type iNameShiten 検証支店
+type iNameKanaBank ｹﾝｼｮｳ
+type iNameKanaShiten ｹﾝｼｮｳ
+type iFullNameBank 検証銀行
+capture F042-T01-before
+key F11
+wait FormMasterBankCode2
+show-sql SELECT COUNT(*) FROM t_bank_code WHERE BCD_Code = 9998 AND BCD_CodeShiten IS NULL
+expect-sql 1 SELECT COUNT(*) FROM t_bank_code WHERE BCD_Code = 9998 AND BCD_CodeShiten = 51

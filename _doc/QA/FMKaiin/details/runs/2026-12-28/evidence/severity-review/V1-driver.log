@@ -1,0 +1,37 @@
+ok 3 login 1 mihon
+ok 4 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 5 kbd  [キー配列 00000411、Ctrl+Shift+6 の走査コード 7]
+ok 6 click btnKaiin
+ok 7 wait-long FormKaiin2 60  [タイトル: 会員データ]
+ok 8 vkey F2
+ok 9 wait-long FormKaiin2_DlgEntry 60  [タイトル: 会員データ：追加]
+ok 10 ctrl-chars  [Ctrl+Back=7F Ctrl+Escape=1B Ctrl+Space=20 Ctrl+OemOpenBrackets=1B Ctrl+Oem5=1C Ctrl+Oem6=1D Ctrl+OemBackslash=1C Ctrl+Shift+D6=1E Ctrl+Shift+OemMinus=1F ]
+ok 11 type iName 見直　壱  [→ 「見直　壱」（4 字）]
+ok 12 type iNameFurigana ﾐﾅｵｼ ｲﾁ  [→ 「ﾐﾅｵｼ ｲﾁ」（7 字）]
+ok 13 rtype iNyukaiDate 2026/04/01  [→ 「2026/04/01」（10 字）]
+ok 14 vkey Tab
+ok 15 rtype iBirthday 1965/2/30  [→ 「1965/2/30」（9 字）]
+ok 16 capture V1-before
+ok 17 vkey F11
+ok 18 show-top  [FormKaiin2 会員データ]
+ok 19 wait FormKaiin2  [タイトル: 会員データ]
+ok 20 show-sql SELECT IIF(Kaiin_DateBirth IS NULL,'NULL',Kaiin_DateBirth) FROM t_kaiin WHERE CD_Kaiin = 10020  [値: NULL]
+ok 21 vkey F2
+ok 22 wait-long FormKaiin2_DlgEntry 60  [タイトル: 会員データ：追加]
+ok 23 type iName 見直　弐  [→ 「見直　弐」（4 字）]
+ok 24 type iNameFurigana ﾐﾅｵｼ ﾆ  [→ 「ﾐﾅｵｼ ﾆ」（6 字）]
+ok 25 rtype iNyukaiDate 2026/04/01  [→ 「2026/04/01」（10 字）]
+ok 26 rtype iBirthday 1965/2/30  [→ 「1965/2/30」（9 字）]
+ok 27 vkey Tab
+ok 28 sleep 500
+ok 29 show-text iBirthday  [「」（0 字）]
+ok 30 show-top  [FormKaiin2_DlgEntry 会員データ：追加]
+ok 31 capture V1-after-tab
+ok 32 rtype iBirthday 1965/2/28  [→ 「1965/2/28」（9 字）]
+ok 33 rtype iIryoKikan 99999  [→ 「99999」（5 字）]
+ok 34 capture V1-badcode
+ok 35 vkey F11
+ok 36 show-top  [FormKaiin2 会員データ]
+ok 37 wait FormKaiin2  [タイトル: 会員データ]
+ok 38 show-sql SELECT IIF(Kaiin_DateBirth IS NULL,'NULL',Kaiin_DateBirth) & ' / ' & IIF(ID_Iryokikan IS NULL,'NULL',ID_Iryokikan) FROM t_kaiin WHERE CD_Kaiin = 10021  [値: 1965/02/28 / NULL]
+ALL PASSED

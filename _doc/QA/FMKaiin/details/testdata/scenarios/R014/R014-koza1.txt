@@ -1,0 +1,49 @@
+# R014-koza1 銀行コードマスターに無い銀行（会員 10002）・支店（10003）の口座。確認表と FB データが同じ口座を出すかを R014-koza1.check.py が照らす
+# いまの版では NG になる: T-R014-01
+# 足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
+#db qa-demo
+#timeout 900
+show-sql SELECT MAX(LEN(BCD_FullName)) FROM t_bank_code
+show-sql SELECT MAX(LEN(BCD_NameShiten)) FROM t_bank_code
+show-sql SELECT COUNT(*) FROM t_bank_code WHERE LEN(BCD_FullName) > 13
+show-sql SELECT COUNT(*) FROM t_bank_code WHERE LEN(BCD_NameShiten) > 12
+sql UPDATE t_kaiin SET Kaiin_BankCode1 = 9998 WHERE CD_Kaiin = 10002
+sql UPDATE t_kaiin SET Kaiin_BankShitenCode1 = 998 WHERE CD_Kaiin = 10003
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+click btnRepHikiotoshiKakunin
+wait FormOutHikiotoshiKakunin2
+
+# k1-1212
+set rdoTangetsu checked:true
+set iTaishoYM 2026/12/01
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+set iShiharaiFrom index:-1
+set iShiharaiTo index:-1
+key F9
+wait-long FormReportPreview2 120
+show-value repInfo.MaxPage
+sleep 1500
+capture k1-1212
+dump-table repInfo.View out\k1-1212.tsv
+click btnSave
+filedialog out\k1-1212.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiKakunin2
+key F12
+wait FormMain2
+click btnCreateBankFile
+wait FormCreateBankFile2
+set iDateYM 2026/12/01
+set iDate 2026/12/25
+key F11
+filedialog out\fb-202612.txt
+wait-long FormLogView2 120
+dump-table Table out\fb-202612-log.tsv
+click btnClose
+wait FormCreateBankFile2
+key F12
+wait FormMain2

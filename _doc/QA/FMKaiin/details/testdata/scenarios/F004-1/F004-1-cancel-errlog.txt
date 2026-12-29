@@ -1,0 +1,16 @@
+# F004-1-cancel-errlog 【NG になる: T-F004-1-06】追加した行に入力の位置を置いたまま F12 で捨てる。err.log に書かれないのが正しい(命令はすべて通り、最後の err.log の検査で NG)
+# 足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
+#db qa-demo
+#timeout 300
+login 1 mihon
+wait-long FormMain2 60
+click btnKaiin
+wait-long FormKaiin2 60
+key F2
+wait-long FormKaiin2_DlgEntry 60
+click btnKamokuAdd
+set iTantoKamoku index:0
+key F12
+msgbox Yes
+wait FormKaiin2
+expect-sql 19 SELECT COUNT(*) FROM t_kaiin

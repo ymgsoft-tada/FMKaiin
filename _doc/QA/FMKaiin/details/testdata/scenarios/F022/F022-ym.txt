@@ -1,0 +1,44 @@
+# FBデータ: 年を打ち間違えて打ち直しても、普通に入れたときと同じものが出る（T-F027-01 の起き方。データは正しい）
+#   期待値: 2 つの出力が同じ。中身の比較は F022-ym.check.py
+#   足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+click btnCreateBankFile
+wait FormCreateBankFile2
+type iDateYM 2026/11
+press Tab
+show-value iDateYM.Value
+show-value iDate.Value
+type iDate 2026/11/25
+press Tab
+key F11
+filedialog out\normal.TXT
+wait FormLogView2
+show-table Table
+click btnClose
+wait FormCreateBankFile2
+key F12
+wait FormMain2
+click btnCreateBankFile
+wait FormCreateBankFile2
+type iDateYM 3026/11
+press Tab
+show-text iDateYM
+show-value iDate.Value
+type iDateYM 2026/11
+press Tab
+show-value iDateYM.Value
+show-value iDate.Value
+type iDate 2026/11/25
+press Tab
+key F11
+filedialog out\typo.TXT
+wait FormLogView2
+show-table Table
+click btnClose
+wait FormCreateBankFile2
+key F12
+wait FormMain2

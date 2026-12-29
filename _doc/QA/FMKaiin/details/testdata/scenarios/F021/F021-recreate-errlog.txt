@@ -1,0 +1,28 @@
+# F021 引落データ編集: 金額を直した後、同じ画面のまま作り直すと、エラーログに「書き戻す先の行がありません。」が書かれる（QA-010）
+# 直るまでは NG になる。画面と金額は正しい
+#db demo
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+click btnHikiotoshi
+wait FormHikiotoshi2
+set iDateYM 2026/12/01
+wait FormHikiotoshi2
+key F5
+msgbox Yes 引落データを作成します
+msgbox OK 引落データを作成しました
+wait FormHikiotoshi2
+select-row grid 5
+key F8
+wait FormHikiotoshi2_DlgEntry
+select-row grid 0
+set iCost 12700
+key F11
+wait FormHikiotoshi2
+show-sql SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01#
+key F5
+msgbox Yes 既に存在します
+msgbox Yes 元には戻せません
+msgbox OK 引落データを作成しました
+wait FormHikiotoshi2
+show-sql SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01#

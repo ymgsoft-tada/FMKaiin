@@ -1,0 +1,59 @@
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait FormMain2
+click btnKaiin
+wait FormKaiin2
+vkey F2
+wait-long FormKaiin2_DlgEntry 60
+type iName 二行　口現
+type iNameFurigana ﾆｷﾞｮｳ ｲﾁ
+rtype iNyukaiDate 2026/04/01
+vkey F6
+click btnKaihiAdd
+rtype iSankaIkai 40400
+vkey Tab
+click btnKaihiAdd
+rtype iSankaIkai 40400
+vkey Tab
+set iShiharai index:3
+vkey Tab
+capture V5a-1
+vkey F11
+show-top
+wait FormKaiin2
+vkey F2
+wait-long FormKaiin2_DlgEntry 60
+type iName 二行　現口
+type iNameFurigana ﾆｷﾞｮｳ ﾆ
+rtype iNyukaiDate 2026/04/01
+vkey F6
+click btnKaihiAdd
+rtype iSankaIkai 40400
+vkey Tab
+set iShiharai index:3
+vkey Tab
+click btnKaihiAdd
+rtype iSankaIkai 40400
+vkey Tab
+capture V5a-2
+vkey F11
+show-top
+wait FormKaiin2
+show-sql SELECT COUNT(*) & '行 口座①' & SUM(IIF(k.KaihiShiharai=1,1,0)) & ' 現金' & SUM(IIF(k.KaihiShiharai=9,1,0)) FROM t_kaiin_kaihi AS k INNER JOIN t_kaiin AS m ON k.ID_Kaiin=m.ID_Kaiin WHERE m.CD_Kaiin=10020 AND k.ID_Kaihi=(SELECT ID_Kaihi FROM t_kaihi WHERE CD_Kaihi=40400)
+show-sql SELECT COUNT(*) & '行 口座①' & SUM(IIF(k.KaihiShiharai=1,1,0)) & ' 現金' & SUM(IIF(k.KaihiShiharai=9,1,0)) FROM t_kaiin_kaihi AS k INNER JOIN t_kaiin AS m ON k.ID_Kaiin=m.ID_Kaiin WHERE m.CD_Kaiin=10021 AND k.ID_Kaihi=(SELECT ID_Kaihi FROM t_kaihi WHERE CD_Kaihi=40400)
+vkey F12
+wait FormMain2
+click navHikiotoshi
+click btnHikiotoshi
+wait FormHikiotoshi2
+rtype iDateYM 2027/01
+vkey Tab
+sleep 1500
+wait FormHikiotoshi2
+vkey F5
+msgbox Yes
+msgbox OK
+wait-long FormHikiotoshi2 60
+show-sql SELECT COUNT(*) & '行 口座①' & SUM(IIF(h.Hiki_Shiharai=1,h.Hiki_Cost,0)) & '円 現金' & SUM(IIF(h.Hiki_Shiharai=9,h.Hiki_Cost,0)) & '円' FROM t_hikiotoshi AS h INNER JOIN t_kaiin AS m ON h.ID_Kaiin=m.ID_Kaiin WHERE m.CD_Kaiin=10020 AND h.Hiki_DateYM=#2027/01/01#
+show-sql SELECT COUNT(*) & '行 口座①' & SUM(IIF(h.Hiki_Shiharai=1,h.Hiki_Cost,0)) & '円 現金' & SUM(IIF(h.Hiki_Shiharai=9,h.Hiki_Cost,0)) & '円' FROM t_hikiotoshi AS h INNER JOIN t_kaiin AS m ON h.ID_Kaiin=m.ID_Kaiin WHERE m.CD_Kaiin=10021 AND h.Hiki_DateYM=#2027/01/01#

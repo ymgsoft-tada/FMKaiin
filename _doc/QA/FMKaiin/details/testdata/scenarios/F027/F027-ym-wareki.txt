@@ -1,0 +1,261 @@
+# 和暦の表示で、どの打ち間違いから打ち直すと日が 1 日でなくなるか（T-F027-01 の起きる条件）。値を表示するだけで、合否は付けない
+#   正しい動き: 打ち直した後の値は、どれも月の 1 日
+#   足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
+#db qa-demo
+#timeout 900
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+click btnRepHikiotoshiKakunin
+wait FormOutHikiotoshiKakunin2
+type iTaishoYM 2062/11
+press Tab
+show-text iTaishoYM
+show-value iTaishoYM.Value
+type iTaishoYM 2026/11
+press Tab
+show-value iTaishoYM.Value
+key F12
+wait FormMain2
+click btnRepHikiotoshiKakunin
+wait FormOutHikiotoshiKakunin2
+type iTaishoYM 2099/11
+press Tab
+show-text iTaishoYM
+show-value iTaishoYM.Value
+type iTaishoYM 2026/11
+press Tab
+show-value iTaishoYM.Value
+key F12
+wait FormMain2
+click btnRepHikiotoshiKakunin
+wait FormOutHikiotoshiKakunin2
+type iTaishoYM 2100/11
+press Tab
+show-text iTaishoYM
+show-value iTaishoYM.Value
+type iTaishoYM 2026/11
+press Tab
+show-value iTaishoYM.Value
+key F12
+wait FormMain2
+click btnRepHikiotoshiKakunin
+wait FormOutHikiotoshiKakunin2
+type iTaishoYM 2101/11
+press Tab
+show-text iTaishoYM
+show-value iTaishoYM.Value
+type iTaishoYM 2026/11
+press Tab
+show-value iTaishoYM.Value
+key F12
+wait FormMain2
+click btnRepHikiotoshiKakunin
+wait FormOutHikiotoshiKakunin2
+type iTaishoYM 2126/11
+press Tab
+show-text iTaishoYM
+show-value iTaishoYM.Value
+type iTaishoYM 2026/11
+press Tab
+show-value iTaishoYM.Value
+key F12
+wait FormMain2
+click btnRepHikiotoshiKakunin
+wait FormOutHikiotoshiKakunin2
+type iTaishoYM 2206/11
+press Tab
+show-text iTaishoYM
+show-value iTaishoYM.Value
+type iTaishoYM 2026/11
+press Tab
+show-value iTaishoYM.Value
+key F12
+wait FormMain2
+click btnRepHikiotoshiKakunin
+wait FormOutHikiotoshiKakunin2
+type iTaishoYM 3026/11
+press Tab
+show-text iTaishoYM
+show-value iTaishoYM.Value
+type iTaishoYM 2026/11
+press Tab
+show-value iTaishoYM.Value
+key F12
+wait FormMain2
+click btnRepHikiotoshiKakunin
+wait FormOutHikiotoshiKakunin2
+type iTaishoYM 302611
+press Tab
+show-text iTaishoYM
+show-value iTaishoYM.Value
+type iTaishoYM 202611
+press Tab
+show-value iTaishoYM.Value
+key F12
+wait FormMain2
+click btnRepHikiotoshiKakunin
+wait FormOutHikiotoshiKakunin2
+type iTaishoYM 226/11
+press Tab
+show-text iTaishoYM
+show-value iTaishoYM.Value
+type iTaishoYM 2026/11
+press Tab
+show-value iTaishoYM.Value
+key F12
+wait FormMain2
+click btnRepHikiotoshiKakunin
+wait FormOutHikiotoshiKakunin2
+type iTaishoYM 1026/11
+press Tab
+show-text iTaishoYM
+show-value iTaishoYM.Value
+type iTaishoYM 2026/11
+press Tab
+show-value iTaishoYM.Value
+key F12
+wait FormMain2
+click btnRepHikiotoshiKakunin
+wait FormOutHikiotoshiKakunin2
+type iTaishoYM 20226/11
+press Tab
+show-text iTaishoYM
+show-value iTaishoYM.Value
+type iTaishoYM 2026/11
+press Tab
+show-value iTaishoYM.Value
+key F12
+wait FormMain2
+click btnRepHikiotoshiKakunin
+wait FormOutHikiotoshiKakunin2
+type iTaishoYM 88/11
+press Tab
+show-text iTaishoYM
+show-value iTaishoYM.Value
+type iTaishoYM 8/11
+press Tab
+show-value iTaishoYM.Value
+key F12
+wait FormMain2
+click btnRepHikiotoshiKakunin
+wait FormOutHikiotoshiKakunin2
+type iTaishoYM 82/11
+press Tab
+show-text iTaishoYM
+show-value iTaishoYM.Value
+type iTaishoYM 8/11
+press Tab
+show-value iTaishoYM.Value
+key F12
+wait FormMain2
+click btnRepHikiotoshiKakunin
+wait FormOutHikiotoshiKakunin2
+type iTaishoYM 83/11
+press Tab
+show-text iTaishoYM
+show-value iTaishoYM.Value
+type iTaishoYM 8/11
+press Tab
+show-value iTaishoYM.Value
+key F12
+wait FormMain2
+click btnRepHikiotoshiKakunin
+wait FormOutHikiotoshiKakunin2
+type iTaishoYM 8811
+press Tab
+show-text iTaishoYM
+show-value iTaishoYM.Value
+type iTaishoYM 0811
+press Tab
+show-value iTaishoYM.Value
+key F12
+wait FormMain2
+click btnRepHikiotoshiKakunin
+wait FormOutHikiotoshiKakunin2
+type iTaishoYM R88/11
+press Tab
+show-text iTaishoYM
+show-value iTaishoYM.Value
+type iTaishoYM R8/11
+press Tab
+show-value iTaishoYM.Value
+key F12
+wait FormMain2
+click btnRepHikiotoshiKakunin
+wait FormOutHikiotoshiKakunin2
+type iTaishoYM R088/11
+press Tab
+show-text iTaishoYM
+show-value iTaishoYM.Value
+type iTaishoYM R8/11
+press Tab
+show-value iTaishoYM.Value
+key F12
+wait FormMain2
+click btnRepHikiotoshiKakunin
+wait FormOutHikiotoshiKakunin2
+type iTaishoYM R108/11
+press Tab
+show-text iTaishoYM
+show-value iTaishoYM.Value
+type iTaishoYM R8/11
+press Tab
+show-value iTaishoYM.Value
+key F12
+wait FormMain2
+click btnRepHikiotoshiKakunin
+wait FormOutHikiotoshiKakunin2
+type iTaishoYM 26/11
+press Tab
+show-text iTaishoYM
+show-value iTaishoYM.Value
+type iTaishoYM 2026/11
+press Tab
+show-value iTaishoYM.Value
+key F12
+wait FormMain2
+click btnRepHikiotoshiKakunin
+wait FormOutHikiotoshiKakunin2
+type iTaishoYM 88/11
+press Tab
+show-text iTaishoYM
+show-value iTaishoYM.Value
+type iTaishoYM 11
+press Tab
+show-value iTaishoYM.Value
+key F12
+wait FormMain2
+click btnRepHikiotoshiKakunin
+wait FormOutHikiotoshiKakunin2
+type iTaishoYM 2106/11
+press Tab
+show-text iTaishoYM
+show-value iTaishoYM.Value
+type iTaishoYM 2026/11
+press Tab
+show-value iTaishoYM.Value
+key F12
+wait FormMain2
+click btnRepHikiotoshiKakunin
+wait FormOutHikiotoshiKakunin2
+type iTaishoYM 3026/11
+press Tab
+show-text iTaishoYM
+show-value iTaishoYM.Value
+type iTaishoYM 2026/12
+press Tab
+show-value iTaishoYM.Value
+key F12
+wait FormMain2
+click btnRepHikiotoshiKakunin
+wait FormOutHikiotoshiKakunin2
+type iTaishoYM 3026/11
+press Tab
+show-text iTaishoYM
+show-value iTaishoYM.Value
+type iTaishoYM 2027/02
+press Tab
+show-value iTaishoYM.Value
+key F12
+wait FormMain2

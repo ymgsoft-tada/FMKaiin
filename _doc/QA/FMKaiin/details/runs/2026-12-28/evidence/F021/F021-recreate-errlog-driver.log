@@ -1,0 +1,32 @@
+ok 2 login 1 mihon
+ok 3 wait FormMain2  [タイトル: 会員管理システム]
+ok 4 click navHikiotoshi
+ok 5 click btnHikiotoshi
+ok 6 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 7 set iDateYM 2026/12/01
+ok 8 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 9 key F5
+ok 10 msgbox Yes 引落データを作成します  [メッセージ: [確認] 令和08年12月度の引落データを作成します。よろしいですか？]
+ok 11 msgbox OK 引落データを作成しました  [メッセージ: [成功] 令和08年12月度の引落データを作成しました。]
+ok 12 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 13 select-row grid 5
+ok 14 key F8
+ok 15 wait FormHikiotoshi2_DlgEntry  [タイトル: 引落データ作成：引落データ編集]
+ok 16 select-row grid 0
+ok 17 set iCost 12700
+ok 18 key F11
+ok 19 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 20 show-sql SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01#  [値: 175750]
+ok 21 key F5
+ok 22 msgbox Yes 既に存在します  [メッセージ: [確認] 令和08年12月度の引落データは既に存在します。 / 作成済みのデータは全てクリアされますが、再作成しますか？]
+ok 23 msgbox Yes 元には戻せません  [メッセージ: [確認] 再作成すると元には戻せません。本当によろしいですか？]
+ok 24 msgbox OK 引落データを作成しました  [メッセージ: [成功] 令和08年12月度の引落データを作成しました。]
+ok 25 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 26 show-sql SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01#  [値: 173550]
+NG 0 (err.log) : 実行中に、エラー ログへの書き込みがありました。
+▼ [Error Log System] is starting... time = 2026/12/29 7:06:22
+▼---------- [2026/12/29 7:06:38][ : 0] CanUpdate
+書き戻す先の行がありません。
+
+
+FAILED 1

@@ -1,0 +1,54 @@
+ok 6 login 1 mihon
+ok 7 wait FormMain2  [タイトル: 会員管理システム]
+ok 8 click navHikiotoshi
+ok 9 click btnXlsNofusho
+ok 10 wait FormOutExcelNofusho2  [タイトル: Excel出力：会費納付書]
+ok 11 type iDateYM 2026/11  [→ 「2026/11」（7 字）]
+ok 12 press Tab
+ok 13 show-value iDateYM.Value  [値: 2026/11/01]
+ok 14 show-value iDate.Value  [値: 2026/12/15]
+ok 15 set rdoNichii checked:true
+ok 16 key F11
+ok 17 filedialog out\normal-Nichii.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 18 sleep 3000
+ok 19 wait FormOutExcelNofusho2  [タイトル: Excel出力：会費納付書]
+ok 20 set rdoKeni checked:true
+ok 21 key F11
+ok 22 filedialog out\normal-Keni.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 23 sleep 3000
+ok 24 wait FormOutExcelNofusho2  [タイトル: Excel出力：会費納付書]
+ok 25 set rdoShii checked:true
+ok 26 key F11
+ok 27 filedialog out\normal-Shii.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 28 sleep 3000
+ok 29 wait FormOutExcelNofusho2  [タイトル: Excel出力：会費納付書]
+ok 30 key F12
+ok 31 wait FormMain2  [タイトル: 会員管理システム]
+ok 32 click btnXlsNofusho
+ok 33 wait FormOutExcelNofusho2  [タイトル: Excel出力：会費納付書]
+ok 34 type iDateYM 3026/11  [→ 「3026/11」（7 字）]
+ok 35 press Tab
+ok 36 show-text iDateYM  [「令和 82年12月」（9 字）]
+ok 37 show-value iDate.Value  [値: 2100/12/31]
+ok 38 type iDateYM 2026/11  [→ 「2026/11」（7 字）]
+ok 39 press Tab
+ok 40 show-value iDateYM.Value  [値: 2026/11/30]
+ok 41 show-value iDate.Value  [値: 2026/12/15]
+ok 42 set rdoNichii checked:true
+ok 43 key F11
+ok 44 filedialog out\typo-Nichii.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 45 sleep 3000
+ok 46 wait FormOutExcelNofusho2  [タイトル: Excel出力：会費納付書]
+ok 47 set rdoKeni checked:true
+ok 48 key F11
+ok 49 filedialog out\typo-Keni.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 50 sleep 3000
+ok 51 wait FormOutExcelNofusho2  [タイトル: Excel出力：会費納付書]
+ok 52 set rdoShii checked:true
+ok 53 key F11
+ok 54 filedialog out\typo-Shii.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 55 sleep 3000
+ok 56 wait FormOutExcelNofusho2  [タイトル: Excel出力：会費納付書]
+ok 57 key F12
+ok 58 wait FormMain2  [タイトル: 会員管理システム]
+ALL PASSED

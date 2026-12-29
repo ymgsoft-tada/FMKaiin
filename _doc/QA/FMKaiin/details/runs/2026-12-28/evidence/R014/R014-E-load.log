@@ -1,0 +1,105 @@
+# R014-load の操作の時間（ミリ秒。左から 番号・その操作・初めから・操作）
+14	6	10572	set iTaishoYM 2026/10/01
+19	315	10918	key F9
+20	761	11679	wait-long FormReportPreview2 120
+30	1571	18067	filedialog out\l-1010.pdf
+31	742	18810	wait-long FormReportPreview2 300
+37	5	19877	set iTaishoYM 2026/11/01
+42	315	20206	key F9
+43	747	20959	wait-long FormReportPreview2 120
+46	1261	22527	filedialog out\l-1111.pdf
+47	753	23281	wait-long FormReportPreview2 300
+53	8	24344	set iTaishoYM 2026/11/01
+60	311	24684	key F9
+61	972	25656	wait-long FormReportPreview2 120
+64	1261	27225	filedialog out\l-1111-koza.pdf
+65	754	27979	wait-long FormReportPreview2 300
+71	3	29114	set iTaishoYM 2026/10/01
+72	2	29116	set iTaishoYMTo 2026/11/01
+77	306	29443	key F9
+78	861	30305	wait-long FormReportPreview2 120
+81	1260	31870	filedialog out\l-1011.pdf
+82	744	32614	wait-long FormReportPreview2 300
+88	3	33686	set iTaishoYM 2026/11/01
+95	302	34126	key F9
+96	758	34884	wait-long FormReportPreview2 120
+99	1261	36453	filedialog out\l-lo.pdf
+100	757	37210	wait-long FormReportPreview2 300
+106	3	38261	set iTaishoYM 2026/11/01
+113	312	38718	key F9
+114	739	39457	wait-long FormReportPreview2 120
+117	1246	41009	filedialog out\l-hi.pdf
+118	755	41764	wait-long FormReportPreview2 300
+124	3	42928	set iTaishoYM 2016/12/01
+125	2	42930	set iTaishoYMTo 2026/11/01
+130	306	43251	key F9
+131	1711	44962	wait-long FormReportPreview2 120
+136	1237	46659	filedialog out\l-all.pdf
+137	742	47401	wait-long FormReportPreview2 300
+141	4	48471	set iTaishoYM 2016/12/01
+142	4	48475	set iTaishoYMTo 2026/11/01
+143	311	48786	key F9
+144	1722	50508	wait-long FormReportPreview2 120
+150	5	51907	set iTaishoYM 2016/12/01
+151	3	51910	set iTaishoYMTo 2026/11/01
+152	313	52223	key F9
+153	1617	53840	wait-long FormReportPreview2 120
+159	4	55311	set iTaishoYM 2016/12/01
+160	3	55314	set iTaishoYMTo 2026/11/01
+161	309	55623	key F9
+162	1717	57340	wait-long FormReportPreview2 120
+168	3	58762	set iTaishoYM 2016/12/01
+169	2	58764	set iTaishoYMTo 2026/11/01
+170	306	59070	key F9
+171	1724	60794	wait-long FormReportPreview2 120
+177	2	62219	set iTaishoYM 2016/12/01
+178	3	62222	set iTaishoYMTo 2026/11/01
+179	316	62538	key F9
+180	1773	64311	wait-long FormReportPreview2 120
+186	4	65678	set iTaishoYM 2016/12/01
+187	5	65683	set iTaishoYMTo 2026/11/01
+188	309	65992	key F9
+189	1737	67729	wait-long FormReportPreview2 120
+198	1558	74541	set iDateYM 2026/11/01
+208	8	78029	set iDateYM 2026/11/01
+211	1348	79697	filedialog out\fb-202611.txt
+212	969	80666	wait-long FormLogView2 120
+220	3	83919	set iDateYM 2026/11/01
+223	2572	87549	filedialog out\furikomi-202611.xlsx
+231	5	92941	set iTaishoYM 2026/11/01
+232	316	93258	key F9
+233	972	94230	wait-long FormReportPreview2 180
+236	1352	95889	filedialog out\l-kaiinmeisai-1111.pdf
+237	756	96645	wait-long FormReportPreview2 300
+244	4	99813	set iTaishoYM 2026/11/01
+245	317	100130	key F9
+246	752	100882	wait-long FormReportPreview2 180
+249	1255	102443	filedialog out\l-ikaimeisai-1111.pdf
+250	741	103184	wait-long FormReportPreview2 300
+257	4	106430	set iTaishoYM 2026/11/01
+258	317	106747	key F9
+259	740	107487	wait-long FormReportPreview2 180
+262	1243	109039	filedialog out\l-ikaishukei-1111.pdf
+263	754	109793	wait-long FormReportPreview2 300
+270	4	113032	set iTaishoYM 2026/11/01
+271	329	113362	key F9
+272	747	114109	wait-long FormReportPreview2 180
+275	1249	115670	filedialog out\l-kozashukei-1111.pdf
+276	738	116408	wait-long FormReportPreview2 300
+
+# プレビューを 6 回くり返したときの資源（R014-load の driver.log）
+ok 8 show-mem  [Private 199452 KB, 最大 Working 231048 KB, 管理 114923 KB, USER 137, GDI 103, ハンドル 698]
+ok 27 show-mem  [Private 226100 KB, 最大 Working 337468 KB, 管理 118824 KB, USER 192, GDI 139, ハンドル 718]
+ok 133 show-mem  [Private 256068 KB, 最大 Working 339852 KB, 管理 125384 KB, USER 250, GDI 246, ハンドル 1465]
+ok 145 show-mem  [Private 277860 KB, 最大 Working 348492 KB, 管理 125941 KB, USER 250, GDI 246, ハンドル 1484]
+ok 148 show-mem  [Private 256916 KB, 最大 Working 348492 KB, 管理 116462 KB, USER 225, GDI 233, ハンドル 1477]
+ok 154 show-mem  [Private 264732 KB, 最大 Working 349028 KB, 管理 125437 KB, USER 250, GDI 246, ハンドル 1477]
+ok 157 show-mem  [Private 256200 KB, 最大 Working 349028 KB, 管理 116462 KB, USER 225, GDI 233, ハンドル 1470]
+ok 163 show-mem  [Private 263168 KB, 最大 Working 349028 KB, 管理 121100 KB, USER 249, GDI 246, ハンドル 1477]
+ok 166 show-mem  [Private 258712 KB, 最大 Working 349028 KB, 管理 116462 KB, USER 225, GDI 233, ハンドル 1472]
+ok 172 show-mem  [Private 267580 KB, 最大 Working 349748 KB, 管理 121100 KB, USER 249, GDI 246, ハンドル 1477]
+ok 175 show-mem  [Private 264084 KB, 最大 Working 349748 KB, 管理 116462 KB, USER 225, GDI 233, ハンドル 1472]
+ok 181 show-mem  [Private 266696 KB, 最大 Working 349748 KB, 管理 121100 KB, USER 249, GDI 245, ハンドル 1477]
+ok 184 show-mem  [Private 261252 KB, 最大 Working 349748 KB, 管理 116462 KB, USER 225, GDI 232, ハンドル 1472]
+ok 190 show-mem  [Private 268448 KB, 最大 Working 350520 KB, 管理 125436 KB, USER 248, GDI 245, ハンドル 1465]
+ok 193 show-mem  [Private 266836 KB, 最大 Working 350520 KB, 管理 116461 KB, USER 223, GDI 232, ハンドル 1458]

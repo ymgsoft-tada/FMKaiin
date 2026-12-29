@@ -1,0 +1,29 @@
+# F004-1-zero 会員も医療機関も 0 件で最初の会員を登録
+# 足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
+#db qa-demo
+#timeout 900
+sql DELETE FROM t_kaiin_kaihi
+sql DELETE FROM t_kaiin_ido
+sql DELETE FROM t_kaiin_shinryoka
+sql DELETE FROM t_kaiin_gakkai
+sql DELETE FROM t_kaiin
+sql DELETE FROM t_iryokikan
+login 1 mihon
+wait-long FormMain2 60
+click btnKaiin
+wait-long FormKaiin2 60
+expect-value dvKaiin.Count 0
+key F2
+wait-long FormKaiin2_DlgEntry 60
+expect-text iCode 1
+show-table dvKaiinKaihiIshikai
+type iName 最初の会員
+type iNameFurigana ｻｲｼｮ
+type iNyukaiDate 2026/04/01
+type iMail1 = ' OR 1=1 --
+capture zero
+key F11
+wait FormKaiin2
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin
+expect-sql 3 SELECT COUNT(*) FROM t_kaiin_kaihi
+expect-value dvKaiin.Count 1

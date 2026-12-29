@@ -1,0 +1,113 @@
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+click btnHikiotoshi
+wait FormHikiotoshi2
+rtype iDateYM 2207/01
+vkey Tab
+sleep 1500
+wait FormHikiotoshi2
+show-text iDateYM
+capture V4-typo
+rtype iDateYM 2027/01
+vkey Tab
+sleep 1500
+wait FormHikiotoshi2
+show-text iDateYM
+show-value iDateYM.Value
+vkey F5
+msgbox Yes
+msgbox OK
+wait FormHikiotoshi2
+show-value iTotalCost.Value
+capture V4-created
+vkey F12
+wait FormMain2
+show-sql SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/31#
+click btnCreateBankFile
+wait FormCreateBankFile2
+rtype iDateYM 2027/01
+vkey F11
+filedialog out\fb0.txt
+wait FormLogView2
+show-table Table
+click btnClose
+wait FormCreateBankFile2
+vkey F12
+wait FormMain2
+click btnHikiotoshi
+wait FormHikiotoshi2
+rtype iDateYM 2027/01
+vkey Tab
+sleep 1500
+wait FormHikiotoshi2
+show-value iDateYM.Value
+show-value dvGrid.Count
+vkey F5
+msgbox Yes
+msgbox OK
+wait FormHikiotoshi2
+show-value iTotalCost.Value
+rtype iDateYM 2027/02
+vkey Tab
+sleep 1500
+wait FormHikiotoshi2
+show-value iDateYM.Value
+vkey F5
+msgbox Yes
+msgbox OK
+wait FormHikiotoshi2
+show-value iTotalCost.Value
+vkey F12
+wait FormMain2
+show-sql SELECT COUNT(*) & '行 ' & SUM(Hiki_Cost) & '円' FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/01#
+show-sql SELECT COUNT(*) & '行 ' FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/31#
+click btnRepHikiMeisai
+wait FormOutHikiotoshiKaiinMeisai2
+set rdoFukusu checked:true
+rtype iTaishoYM 2027/01
+rtype iTaishoYMTo 2027/02
+vkey F9
+wait FormReportPreview2
+sleep 1500
+show-value repInfo.View.Count
+capture V4-meisai
+expect-table-contains repInfo.View 819648
+close
+wait FormOutHikiotoshiKaiinMeisai2
+vkey F12
+wait FormMain2
+click btnXlsFurikomiIrai
+wait FormOutExcelFurikomiIrai2
+rtype iDateYM 2027/02
+vkey F11
+filedialog out\irai.xlsx
+sleep 5000
+expect-file out\irai.xlsx exists
+wait FormOutExcelFurikomiIrai2
+vkey F12
+wait FormMain2
+click navKaiin
+click btnXlsNenkanChoshu
+wait FormOutExcelNenkanChoshu2
+rtype iYear 2027
+set rdoJisseki checked:true
+set iKaiinFrom index:0
+show-text iKaiinFrom
+vkey F11
+filedialog out\meisai.xlsx
+sleep 5000
+expect-file out\meisai.xlsx exists
+wait FormOutExcelNenkanChoshu2
+vkey F12
+wait FormMain2
+click navHikiotoshi
+click btnCreateBankFile
+wait FormCreateBankFile2
+rtype iDateYM 2027/01
+vkey F11
+filedialog out\fb.txt
+wait FormLogView2
+show-table Table

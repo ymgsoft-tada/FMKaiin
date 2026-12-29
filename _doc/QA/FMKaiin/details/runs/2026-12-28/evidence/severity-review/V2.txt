@@ -1,0 +1,31 @@
+#db qa-demo
+#timeout 400
+login 1 mihon
+wait-long FormMain2 60
+click btnKaiin
+wait-long FormKaiin2 60
+select-row grid 0
+show-sql SELECT ID_Iryokikan & ' / ' & Kaiin_DateNyukai & ' / ' & Kaiin_BunshoSofusaki FROM t_kaiin WHERE CD_Kaiin = 10001
+vkey F3
+wait-long FormKaiin2_DlgEntry 60
+show-text iCode
+show-text iIryoKikan
+show-text iIryoShisetsuName
+rtype iIryoKikan 99999
+show-text iIryoShisetsuName
+capture V2-edit-badcode
+vkey F11
+show-top
+wait FormKaiin2
+show-sql SELECT IIF(ID_Iryokikan IS NULL,'NULL',ID_Iryokikan) FROM t_kaiin WHERE CD_Kaiin = 10001
+select-row grid 1
+vkey F3
+wait-long FormKaiin2_DlgEntry 60
+show-text iCode
+show-value iNyukaiDate.Value
+rtype iNyukaiDate 2020/2/30
+capture V2-edit-baddate
+vkey F11
+show-top
+wait FormKaiin2
+show-sql SELECT Kaiin_DateNyukai FROM t_kaiin WHERE CD_Kaiin = 10002

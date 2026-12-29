@@ -1,0 +1,18 @@
+#db qa-boundary
+#timeout 600
+login 1 mihon
+wait FormMain2
+show-sql SELECT COUNT(*) & '行 口座①' & SUM(IIF(k.KaihiShiharai=1,1,0)) & ' 現金' & SUM(IIF(k.KaihiShiharai=9,1,0)) FROM t_kaiin_kaihi AS k INNER JOIN t_kaiin AS m ON k.ID_Kaiin=m.ID_Kaiin WHERE m.CD_Kaiin=5001
+click navHikiotoshi
+click btnHikiotoshi
+wait FormHikiotoshi2
+rtype iDateYM 2027/01
+vkey Tab
+sleep 1500
+wait FormHikiotoshi2
+vkey F5
+msgbox Yes
+msgbox OK
+wait-long FormHikiotoshi2 60
+show-sql SELECT COUNT(*) & '行 口座①' & SUM(IIF(h.Hiki_Shiharai=1,h.Hiki_Cost,0)) & '円 現金' & SUM(IIF(h.Hiki_Shiharai=9,h.Hiki_Cost,0)) & '円' FROM t_hikiotoshi AS h INNER JOIN t_kaiin AS m ON h.ID_Kaiin=m.ID_Kaiin WHERE m.CD_Kaiin=5001 AND h.Hiki_DateYM=#2027/01/01#
+show-sql SELECT COUNT(*) & '行 口座①' & SUM(IIF(h.Hiki_Shiharai=1,h.Hiki_Cost,0)) & '円 現金' & SUM(IIF(h.Hiki_Shiharai=9,h.Hiki_Cost,0)) & '円' FROM t_hikiotoshi AS h WHERE h.Hiki_DateYM=#2027/01/01#

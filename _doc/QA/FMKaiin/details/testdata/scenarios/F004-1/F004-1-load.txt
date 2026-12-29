@@ -1,0 +1,282 @@
+# F004-1-load 負荷用の DB での開く・保存の速さ(timing.log)と、40 回開閉した資源の量(res)
+# 足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
+#db qa-load
+#timeout 1800
+login 1 mihon
+wait-long FormMain2 60
+click btnKaiin
+wait-long FormKaiin2 120
+expect-value dvKaiin.Count 700
+res
+key F2
+wait-long FormKaiin2_DlgEntry 60
+key F12
+wait FormKaiin2
+key F2
+wait-long FormKaiin2_DlgEntry 60
+key F12
+wait FormKaiin2
+key F2
+wait-long FormKaiin2_DlgEntry 60
+key F12
+wait FormKaiin2
+res
+key F2
+wait-long FormKaiin2_DlgEntry 60
+key F6
+key F7
+key F12
+wait FormKaiin2
+key F2
+wait-long FormKaiin2_DlgEntry 60
+key F6
+key F7
+key F12
+wait FormKaiin2
+key F2
+wait-long FormKaiin2_DlgEntry 60
+key F6
+key F7
+key F12
+wait FormKaiin2
+key F2
+wait-long FormKaiin2_DlgEntry 60
+key F6
+key F7
+key F12
+wait FormKaiin2
+key F2
+wait-long FormKaiin2_DlgEntry 60
+key F6
+key F7
+key F12
+wait FormKaiin2
+key F2
+wait-long FormKaiin2_DlgEntry 60
+key F6
+key F7
+key F12
+wait FormKaiin2
+key F2
+wait-long FormKaiin2_DlgEntry 60
+key F6
+key F7
+key F12
+wait FormKaiin2
+key F2
+wait-long FormKaiin2_DlgEntry 60
+key F6
+key F7
+key F12
+wait FormKaiin2
+key F2
+wait-long FormKaiin2_DlgEntry 60
+key F6
+key F7
+key F12
+wait FormKaiin2
+key F2
+wait-long FormKaiin2_DlgEntry 60
+key F6
+key F7
+key F12
+wait FormKaiin2
+key F2
+wait-long FormKaiin2_DlgEntry 60
+key F6
+key F7
+key F12
+wait FormKaiin2
+key F2
+wait-long FormKaiin2_DlgEntry 60
+key F6
+key F7
+key F12
+wait FormKaiin2
+key F2
+wait-long FormKaiin2_DlgEntry 60
+key F6
+key F7
+key F12
+wait FormKaiin2
+key F2
+wait-long FormKaiin2_DlgEntry 60
+key F6
+key F7
+key F12
+wait FormKaiin2
+key F2
+wait-long FormKaiin2_DlgEntry 60
+key F6
+key F7
+key F12
+wait FormKaiin2
+key F2
+wait-long FormKaiin2_DlgEntry 60
+key F6
+key F7
+key F12
+wait FormKaiin2
+key F2
+wait-long FormKaiin2_DlgEntry 60
+key F6
+key F7
+key F12
+wait FormKaiin2
+key F2
+wait-long FormKaiin2_DlgEntry 60
+key F6
+key F7
+key F12
+wait FormKaiin2
+key F2
+wait-long FormKaiin2_DlgEntry 60
+key F6
+key F7
+key F12
+wait FormKaiin2
+key F2
+wait-long FormKaiin2_DlgEntry 60
+key F6
+key F7
+key F12
+wait FormKaiin2
+res
+key F2
+wait-long FormKaiin2_DlgEntry 60
+key F6
+key F7
+key F12
+wait FormKaiin2
+key F2
+wait-long FormKaiin2_DlgEntry 60
+key F6
+key F7
+key F12
+wait FormKaiin2
+key F2
+wait-long FormKaiin2_DlgEntry 60
+key F6
+key F7
+key F12
+wait FormKaiin2
+key F2
+wait-long FormKaiin2_DlgEntry 60
+key F6
+key F7
+key F12
+wait FormKaiin2
+key F2
+wait-long FormKaiin2_DlgEntry 60
+key F6
+key F7
+key F12
+wait FormKaiin2
+key F2
+wait-long FormKaiin2_DlgEntry 60
+key F6
+key F7
+key F12
+wait FormKaiin2
+key F2
+wait-long FormKaiin2_DlgEntry 60
+key F6
+key F7
+key F12
+wait FormKaiin2
+key F2
+wait-long FormKaiin2_DlgEntry 60
+key F6
+key F7
+key F12
+wait FormKaiin2
+key F2
+wait-long FormKaiin2_DlgEntry 60
+key F6
+key F7
+key F12
+wait FormKaiin2
+key F2
+wait-long FormKaiin2_DlgEntry 60
+key F6
+key F7
+key F12
+wait FormKaiin2
+key F2
+wait-long FormKaiin2_DlgEntry 60
+key F6
+key F7
+key F12
+wait FormKaiin2
+key F2
+wait-long FormKaiin2_DlgEntry 60
+key F6
+key F7
+key F12
+wait FormKaiin2
+key F2
+wait-long FormKaiin2_DlgEntry 60
+key F6
+key F7
+key F12
+wait FormKaiin2
+key F2
+wait-long FormKaiin2_DlgEntry 60
+key F6
+key F7
+key F12
+wait FormKaiin2
+key F2
+wait-long FormKaiin2_DlgEntry 60
+key F6
+key F7
+key F12
+wait FormKaiin2
+key F2
+wait-long FormKaiin2_DlgEntry 60
+key F6
+key F7
+key F12
+wait FormKaiin2
+key F2
+wait-long FormKaiin2_DlgEntry 60
+key F6
+key F7
+key F12
+wait FormKaiin2
+key F2
+wait-long FormKaiin2_DlgEntry 60
+key F6
+key F7
+key F12
+wait FormKaiin2
+key F2
+wait-long FormKaiin2_DlgEntry 60
+key F6
+key F7
+key F12
+wait FormKaiin2
+key F2
+wait-long FormKaiin2_DlgEntry 60
+key F6
+key F7
+key F12
+wait FormKaiin2
+res
+key F2
+wait-long FormKaiin2_DlgEntry 60
+expect-text iCode 11801
+type iName 負荷　0
+type iNameFurigana ﾌｶ
+type iNyukaiDate 2026/04/01
+vkey F11
+wait-long FormKaiin2 120
+key F2
+wait-long FormKaiin2_DlgEntry 60
+expect-text iCode 11802
+type iName 負荷　1
+type iNameFurigana ﾌｶ
+type iNyukaiDate 2026/04/01
+vkey F11
+wait-long FormKaiin2 120
+expect-value dvKaiin.Count 702

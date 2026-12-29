@@ -1,0 +1,24 @@
+# F004-1-ishikai-mismatch 【NG になる: T-F004-1-04】日医の行に県医の会費を選んで F11。登録せずに画面に留まるのが正しい
+# 足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
+#db qa-demo
+#timeout 300
+login 1 mihon
+wait-long FormMain2 60
+click btnKaiin
+wait-long FormKaiin2 60
+key F2
+wait-long FormKaiin2_DlgEntry 60
+type iName 検証　太郎
+type iNameFurigana ｹﾝｼｮｳ ﾀﾛｳ
+type iNyukaiDate 2026/04/01
+focus iIshikaiIdomae
+vkey Tab
+vkey Tab
+expect-focus iIshikai
+type iIshikai 県医
+vkey Tab
+capture before
+key F11
+sleep 1500
+expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE CD_Kaiin = 10020
+wait FormKaiin2_DlgEntry

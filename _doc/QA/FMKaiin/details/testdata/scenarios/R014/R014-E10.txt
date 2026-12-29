@@ -1,0 +1,83 @@
+# R014-E10 Test/scenarios の E-10 を、いまの決まり（調整は月額の代わり。行は足さない）に合わせて直したもの
+#   もとの台本は、調整を「月額に足す行」として期待値を計算していた。目的（会員 5 を 0 円、会員 6 を -4,350 円にする）はそのままに、調整額を直した
+#   会員 5: 23,650 - 10,500（日医の月額）- 13,150（調整）= 0　会員 6: 25,650 - 10,500 - 19,500 = -4,350　行数は 25 のまま
+#db demo
+sql UPDATE t_kaiin SET Kaiin_BankKozaNo1 = NULL WHERE ID_Kaiin = 1
+sql UPDATE t_kaiin SET Kaiin_BankCode1 = NULL, Kaiin_BankShitenCode1 = NULL WHERE ID_Kaiin = 2
+sql UPDATE t_kaiin SET Kaiin_BankKozaType1 = 0 WHERE ID_Kaiin = 3
+sql UPDATE t_kaiin SET Kaiin_BankKozaName1 = NULL WHERE ID_Kaiin = 4
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Shiharai, LastUpdate) VALUES (5, 1, #2026/12/01#, -13150, 1, #2026/12/04#)
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Shiharai, LastUpdate) VALUES (6, 1, #2026/12/01#, -19500, 1, #2026/12/04#)
+sql UPDATE t_kaiin_kaihi SET KaihiShiharai = 2 WHERE ID_Kaiin = 7
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+
+# 先に、12 月度の引落データを作る
+click btnHikiotoshi
+wait FormHikiotoshi2
+set iDateYM 2026/12/01
+wait FormHikiotoshi2
+key F5
+msgbox Yes 引落データを作成します
+msgbox OK 引落データを作成しました
+wait FormHikiotoshi2
+# 会員 5 の合計は 0 円、会員 6 は -4,350 円
+expect-sql 0 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE ID_Kaiin = 5
+expect-sql -4350 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE ID_Kaiin = 6
+expect-sql 4 SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaiin = 7 AND Hiki_Shiharai = 2
+expect-sql 25 SELECT COUNT(*) FROM t_hikiotoshi
+key F12
+wait FormMain2
+
+# 12 月度の FB: 不整合で中断し、ファイルは作られない。ログは画面に出る
+click btnCreateBankFile
+wait FormCreateBankFile2
+set iDateYM 2026/12/01
+set iDate 2026/12/25
+key F11
+filedialog out\ZENGIN.TXT
+wait FormLogView2
+expect-text lblHeading FBデータ作成結果
+show-table Table
+expect-table-contains Table 10005:江島　健（口座①）の引落金額が0円以下のため対象外としました。
+expect-table-contains Table 10006:片瀬　陽子（口座①）の引落金額が0円以下のため対象外としました。
+expect-table-contains Table 10001:見本　太郎（口座①）の口座番号が登録されていません。
+expect-table-contains Table 10002:見本　花子（口座①）の銀行コードが登録されていません。
+expect-table-contains Table 10002:見本　花子（口座①）の支店コードが登録されていません。
+expect-table-contains Table 10003:藤沢　一郎（口座①）の口座区分が登録されていません。
+expect-table-contains Table 10004:湘南　美咲（口座①）の口座名が登録されていません。
+# 2026/12/04 に変更: 銀行コード・支店コードが 0（列の既定値）のときも、「登録されていません」になる（それまでは NULL だけ）
+expect-table-contains Table 10007:鵠沼　誠（口座②）の銀行コードが登録されていません。
+expect-table-contains Table 10007:鵠沼　誠（口座②）の支店コードが登録されていません。
+expect-table-contains Table 10007:鵠沼　誠（口座②）の口座番号が登録されていません。
+expect-table-contains Table 10007:鵠沼　誠（口座②）の口座名が登録されていません。
+expect-table-contains Table 5件の引落データに不整合があります。×の行の内容を確認してください。
+expect-table-contains Table FBデータの作成に失敗したため、処理を中断しました。
+expect-table-lacks Table FBデータの作成が完了しました。
+expect-table-lacks Table 口座引落以外の明細
+expect-table-lacks Table ファイルパス
+# 口座が正しい会員（会員 6 の 0 円以下を除く）のレコードは作らない（全体を中断する）
+expect-table-lacks Table 件の引落データレコードを作成しました
+capture unmatch
+click btnClose
+wait FormCreateBankFile2
+expect-file out\ZENGIN.TXT missing
+
+# 引落データが無い月（2027/01）
+set iDateYM 2027/01/01
+set iDate 2027/01/25
+key F11
+filedialog out\none.txt
+wait FormLogView2
+show-table Table
+expect-table-contains Table 度の引落明細データが作成されていません。
+expect-table-contains Table FBデータの作成に失敗したため、処理を中断しました。
+expect-table-lacks Table FBデータの作成が完了しました。
+capture nodata
+click btnClose
+wait FormCreateBankFile2
+expect-file out\none.txt missing
+
+key F12
+wait FormMain2

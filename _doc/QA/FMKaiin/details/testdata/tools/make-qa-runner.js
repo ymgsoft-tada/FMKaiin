@@ -1,0 +1,183 @@
+// QA 用の実行スクリプトとドライバーを、Test/run-ui.sh と Test/UiDriver/UiDriver.cs の写しから作る（製品と Test のファイルは変えない）。
+//
+// 使い方:
+//   node make-qa-runner.js <検査する版を取り出したツリー>
+//     <ツリー>/Test/qa-run-ui.sh と <ツリー>/Test/UiDriver/QaUiDriver.cs ができる。使い方は run-ui.sh と同じ。
+//
+// 元との違い:
+//   1. 起動した後に、二重起動を防ぐ鍵（Program の _mutex）を放す。別々の UITEST_WORK で、並べて実行できる
+//      （二重起動の防止そのものの検査は、Test/startup-test.ps1 で行う）
+//   2. 環境変数 QA_SCENARIOS で、シナリオのフォルダーを指定できる
+//   3. 「#db 名前」に demo・copy・dummy 以外を書くと、環境変数 QA_DB_DIR のフォルダーの <名前>.db を写して使う
+//   4. 「#db copy」（開発用の実データ）は使えない
+//   5. QaHidden.cs で、利用者に見えないデスクトップの中で動かす。見えるデスクトップで直接動かしたときは、アプリを起動せずに止まる
+//   6. ドライバーのプロセスの中だけ、音を鳴らす API を無効にする（Windows の音の設定は変えない）
+//   7. この PC 全体で同時に 2 本まで（環境変数 QA_LANES で変えられる）。何人で呼んでも、空くまで待つ。優先度と CPU の数も抑える
+//   8. 出力の検査（check.py）は、中で Excel を起動するので、同時に 1 つだけ
+// 写しを直す先の行が見つからないときは、止まる。
+const fs = require('fs');
+const path = require('path');
+
+const root = process.argv[2];
+if (!root) { console.error('使い方: node make-qa-runner.js <ツリー>'); process.exit(2); }
+
+function patch(text, from, to, all) {
+  if (!text.includes(from)) { console.error('直す先の行が見つかりません: ' + from); process.exit(1); }
+  return all ? text.split(from).join(to) : text.replace(from, () => to);
+}
+
+let cs = fs.readFileSync(path.join(root, 'Test/UiDriver/UiDriver.cs'), 'utf8');
+const nl = cs.includes('\r\n') ? '\r\n' : '\n';
+cs = cs.split('\r\n').join('\n');
+// 見えるデスクトップでは動かさない。音は、アプリを読み込む前に止める
+cs = patch(cs, '\t\tstring here = Directory.GetCurrentDirectory();\n', '\t\tif (QaPrepare() == false)\n\t\t{\n\t\t\treturn 2;\n\t\t}\n\n\t\tstring here = Directory.GetCurrentDirectory();\n');
+cs = patch(cs, '\t[STAThread]\n\tprivate static int Main(string[] args)\n', `	[DllImport("user32.dll")]
+	private static extern IntPtr GetThreadDesktop(int threadId);
+	[DllImport("kernel32.dll")]
+	private static extern int GetCurrentThreadId();
+	[DllImport("user32.dll", CharSet = CharSet.Unicode)]
+	private static extern bool GetUserObjectInformationW(IntPtr h, int index, StringBuilder info, int length, out int needed);
+	[DllImport("kernel32.dll", CharSet = CharSet.Unicode)]
+	private static extern IntPtr LoadLibraryW(string name);
+	[DllImport("kernel32.dll", CharSet = CharSet.Ansi)]
+	private static extern IntPtr GetProcAddress(IntPtr module, string name);
+	[DllImport("kernel32.dll")]
+	private static extern bool VirtualProtect(IntPtr address, IntPtr size, uint protect, out uint old);
+
+	/// <summary>QA: 見えないデスクトップにいることを確かめ、このプロセスの音を止める。</summary>
+	private static bool QaPrepare()
+	{
+		StringBuilder name = new StringBuilder(256);
+		int needed;
+		if (GetUserObjectInformationW(GetThreadDesktop(GetCurrentThreadId()), 2, name, 512, out needed) == false
+			|| name.ToString().StartsWith("FMKaiinQa_", StringComparison.Ordinal) == false)
+		{
+			Console.WriteLine("NG 0 (QA) : 見えないデスクトップではないので、動かしません（" + name + "）。QaHidden.exe から実行してください。");
+			return false;
+		}
+
+		// 32 ビットの stdcall の関数を、成功（1）を返すだけの命令に替える。数は引数のバイト数
+		bool ok = QaMute("user32.dll", "MessageBeep", 4);
+		QaMute("win32u.dll", "NtUserMessageBeep", 4);
+		ok &= QaMute("kernel32.dll", "Beep", 8);
+		ok &= QaMute("winmm.dll", "PlaySoundW", 12);
+		ok &= QaMute("winmm.dll", "PlaySoundA", 12);
+		ok &= QaMute("winmm.dll", "sndPlaySoundW", 8);
+		ok &= QaMute("winmm.dll", "sndPlaySoundA", 8);
+		if (ok == false)
+		{
+			Console.WriteLine("NG 0 (QA) : 音を止められなかったので、動かしません。");
+		}
+		return ok;
+	}
+
+	private static bool QaMute(string dll, string function, byte argumentBytes)
+	{
+		IntPtr p = GetProcAddress(LoadLibraryW(dll), function);
+		uint old;
+		if (IntPtr.Size != 4 || p == IntPtr.Zero || VirtualProtect(p, (IntPtr)8, 0x40, out old) == false)
+		{
+			return false;
+		}
+		Marshal.Copy(new byte[] { 0xB8, 1, 0, 0, 0, 0xC2, argumentBytes, 0 }, 0, p, 8);
+		return VirtualProtect(p, (IntPtr)8, old, out old);
+	}
+
+	[STAThread]
+	private static int Main(string[] args)
+`);
+// 起動の順番待ちは、専用のファイルを排他で開いて行う（プロセスが落ちても、OS が閉じるので残らない）
+cs = patch(cs, '\t\tThread worker = new Thread(Automate);\n', '\t\tQaTakeStartGate();\n\t\tThread worker = new Thread(Automate);\n');
+cs = patch(cs, '\tprivate static void Automate()\n\t{\n', `	private static FileStream _qaGate;
+
+	private static void QaTakeStartGate()
+	{
+		string path = Path.Combine(Path.GetTempPath(), "FMKaiinQaStart.lock");
+		for (int i = 0; i < 1200; i++)
+		{
+			try
+			{
+				_qaGate = new FileStream(path, FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None);
+				return;
+			}
+			catch (IOException)
+			{
+				Thread.Sleep(100);
+			}
+		}
+		Write("NG 0 (QA) : 起動の順番が回ってきませんでした。");
+		Environment.Exit(1);
+	}
+
+	/// <summary>QA: 二重起動を防ぐ鍵を、持ち主（ログイン画面のスレッド）から放して、次の起動に順番を渡す。</summary>
+	private static void QaReleaseAppMutex()
+	{
+		string last = "ログイン画面が出ませんでした";
+		for (int i = 0; i < 600; i++)
+		{
+			try
+			{
+				Form login = null;
+				foreach (Form f in Application.OpenForms)
+				{
+					if (f != null && f.GetType().Name == "FormLogin2" && f.IsHandleCreated == true)
+					{
+						login = f;
+					}
+				}
+				if (login != null)
+				{
+					Ui(login, delegate ()
+					{
+						((Mutex)AppType("Program").GetField("_mutex", BindingFlags.Static | BindingFlags.NonPublic).GetValue(null)).ReleaseMutex();
+					});
+					_qaGate.Dispose();
+					return;
+				}
+			}
+			catch (Exception ex)
+			{
+				// 画面が開閉されている途中。見直す
+				last = Unwrap(ex).Message;
+			}
+			Thread.Sleep(50);
+		}
+		Write("NG 0 (QA) : 二重起動を防ぐ鍵を放せませんでした: " + last);
+		Environment.Exit(1);
+	}
+
+	private static void Automate()
+	{
+		QaReleaseAppMutex();
+`);
+fs.writeFileSync(path.join(root, 'Test/UiDriver/QaUiDriver.cs'), cs.split('\n').join(nl));
+
+let sh = fs.readFileSync(path.join(root, 'Test/run-ui.sh'), 'utf8');
+sh = patch(sh, 'SCENARIOS="$HERE/scenarios"', 'SCENARIOS="${QA_SCENARIOS:-$HERE/scenarios}"');
+sh = patch(sh, '$HERE/UiDriver/UiDriver.cs', '$HERE/UiDriver/QaUiDriver.cs');
+sh = patch(sh, '# ドライバーのコンパイル', `# 見えないデスクトップで動かす道具
+if [ -z "$QA_IN_SLOT" ]; then
+rm -f "$WORKROOT/_driver/QaHidden.exe"
+"$CSC" -nologo -langversion:7.3 -target:exe "-out:$(cygpath -w "$WORKROOT/_driver/QaHidden.exe")" "$(cygpath -w "$HERE/UiDriver/QaHidden.cs")" 2>&1 | iconv -f CP932 -t UTF-8
+if [ ! -f "$WORKROOT/_driver/QaHidden.exe" ]; then
+  echo "QaHidden.cs のコンパイルに失敗しました。" >&2
+  exit 1
+fi
+# 枠を 1 つ取って、この後の全部（複製・コンパイル・実行・検査）を、抑えた優先度で動かす
+QA_IN_SLOT=1 exec "$WORKROOT/_driver/QaHidden.exe" --limit run "\${QA_LANES:-2}" "$(cygpath -w /usr/bin/sh)" "$0" "$@"
+fi
+
+# ドライバーのコンパイル`);
+sh = patch(sh, '&& ./UiDriver.exe "', '&& "$WORKROOT/_driver/QaHidden.exe" "$(cygpath -w "$WORK/UiDriver.exe")" "');
+sh = patch(sh, 'PYTHONIOENCODING=utf-8 python "', 'PYTHONIOENCODING=utf-8 "$WORKROOT/_driver/QaHidden.exe" --limit excel 1 "${QA_PYTHON:-python}" "');
+sh = patch(sh, '      cp "$SRC/Data.db" "$WORK/Data.db"\n', '      echo "$id: QA では #db copy（開発用の実データ）を使いません"\n      FAILED=1\n      continue\n');
+sh = patch(sh, '    *)\n      echo "$id: #db の指定が誤っています',
+  '    *)\n      if [ -n "$QA_DB_DIR" ] && [ -f "$QA_DB_DIR/$DB.db" ]; then\n        cp "$QA_DB_DIR/$DB.db" "$WORK/Data.db"\n      else\n      echo "$id: #db の指定が誤っています');
+sh = patch(sh, '（demo・copy・dummy）: $DB"\n      FAILED=1\n      continue\n', '（demo・dummy・QA_DB_DIR のファイル名）: $DB"\n      FAILED=1\n      continue\n      fi\n');
+const a = sh.indexOf('if tasklist //FI "IMAGENAME eq UiDriver.exe"');
+const b = sh.indexOf('\nfi\n', a);
+if (a < 0 || b < 0) { console.error('残りのプロセスを調べる部分が見つかりません'); process.exit(1); }
+sh = sh.slice(0, a) + sh.slice(b + 4);
+fs.writeFileSync(path.join(root, 'Test/qa-run-ui.sh'), sh);
+fs.copyFileSync(path.join(__dirname, 'QaHidden.cs'), path.join(root, 'Test/UiDriver/QaHidden.cs'));
+console.log('作りました: Test/qa-run-ui.sh, Test/UiDriver/QaUiDriver.cs');

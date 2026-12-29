@@ -1,0 +1,19 @@
+ok 2 login 1 mihon
+ok 3 wait FormMain2  [タイトル: 会員管理システム]
+ok 4 click navMaster
+ok 5 click btnMasterIkaiKaihi
+ok 6 wait FormMasterKaihi2  [タイトル: 医会会費マスタ]
+ok 7 vkey F2
+ok 8 wait FormMasterKaihi2_DlgEntry  [タイトル: 医会会費マスタ：追加]
+ok 9 rtype iCode 777  [→ 「777」（3 字）]
+ok 10 chord Ctrl+OemOpenBrackets
+ok 11 show-text iCode  [「777」（3 字）]
+ok 12 chord Ctrl+Oem6
+ok 13 show-text iCode  [「777」（3 字）]
+ok 14 chord Ctrl+Oem5
+ok 15 show-text iCode  [「777」（3 字）]
+ok 16 chord Ctrl+OemBackslash
+ok 17 show-text iCode  [「777」（3 字）]
+ok 18 chord Ctrl+Shift+D6
+ok 19 show-text iCode  [「777\x1E」（4 字）]
+ALL PASSED

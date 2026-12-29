@@ -1,0 +1,9 @@
+run/repA/E-10/driver.log:19:NG 46 expect-sql 0 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE ID_Kaiin = 5 : ScenarioException: 期待: 0 / 実際: -10500
+run/repA/E-10b/driver.log:14:NG 27 expect-sql 27 SELECT COUNT(*) FROM t_hikiotoshi : ScenarioException: 期待: 27 / 実際: 25
+run/repA/R014-E10/driver.log:19:ok 26 expect-sql 0 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE ID_Kaiin = 5
+run/repA/R014-E10/driver.log:20:ok 27 expect-sql -4350 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE ID_Kaiin = 6
+run/repA/R014-E10/driver.log:21:ok 28 expect-sql 4 SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaiin = 7 AND Hiki_Shiharai = 2
+run/repA/R014-E10/driver.log:22:ok 29 expect-sql 25 SELECT COUNT(*) FROM t_hikiotoshi
+run/repA/R014-E10b/driver.log:14:ok 18 expect-sql 25 SELECT COUNT(*) FROM t_hikiotoshi
+run/repA/R014-E10b/driver.log:15:ok 19 expect-sql 0 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE ID_Kaiin = 5
+run/repA/R014-E10b/driver.log:16:ok 20 expect-sql -4350 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE ID_Kaiin = 6

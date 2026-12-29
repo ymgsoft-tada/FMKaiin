@@ -1,0 +1,64 @@
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait FormMain2
+click navKaiin
+click btnKaiin
+wait FormKaiin2
+select-row grid 0
+vkey F9
+wait FormKaiin2_DlgChosei
+vkey F2
+sleep 500
+rtype iDateYM 88/01
+vkey Tab
+sleep 500
+press Shift+Tab
+expect-focus iDateYM
+show-text iDateYM
+rtype iDateYM 2027/01
+vkey Tab
+rtype iKaihi 12000
+vkey Tab
+rtype iCost 5000
+vkey Tab
+capture V6-chosei
+vkey F11
+wait FormKaiin2
+show-sql SELECT KCS_DateYM & ' / ' & KCS_Cost FROM t_kaiin_chosei WHERE ID_Kaiin = 1 AND KCS_Cost = 5000
+vkey F12
+wait FormMain2
+click navHikiotoshi
+click btnHikiotoshi
+wait FormHikiotoshi2
+rtype iDateYM 2027/01
+vkey Tab
+sleep 1500
+wait FormHikiotoshi2
+vkey F5
+msgbox Yes
+msgbox OK
+wait FormHikiotoshi2
+show-value iTotalCost.Value
+show-sql SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE ID_Kaiin = 1 AND Hiki_DateYM = #2027/01/01#
+vkey F12
+wait FormMain2
+click btnRepHikiotoshiKakunin
+wait FormOutHikiotoshiKakunin2
+set rdoFukusu checked:true
+rtype iTaishoYM 88/11
+vkey Tab
+show-text iTaishoYM
+rtype iTaishoYM 2026/11
+vkey Tab
+show-text iTaishoYM
+show-value iTaishoYM.Value
+rtype iTaishoYMTo 2026/12
+vkey F9
+wait FormReportPreview2
+sleep 1500
+capture V6-kakunin
+expect-table-contains repInfo.View 271466
+expect-table-lacks repInfo.View 542932
+close
+wait FormOutHikiotoshiKakunin2

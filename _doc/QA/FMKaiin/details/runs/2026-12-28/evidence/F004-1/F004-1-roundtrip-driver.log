@@ -1,0 +1,231 @@
+ok 3 login 1 mihon
+ok 4 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 5 click btnKaiin
+ok 6 wait-long FormKaiin2 60  [タイトル: 会員データ]
+ok 7 show-value dvKaiin.Count  [値: 45]
+ok 8 key F2
+ok 9 wait-long FormKaiin2_DlgEntry 60  [タイトル: 会員データ：追加]
+ok 11 show-text iCode  [「「」」 0 字]
+ok 12 key F11
+ok 13 show-tooltip  [[入力必須項目] 空欄にする事はできません。]
+ok 14 type iCode 888888  [「「888888」」 6 字]
+ok 15 type iName \uD842\uDFB7\uD842\uDFB7\uD842\uDFB7\uD842\uDFB7\uD842\uDFB7\uD842\uDFB7\uD842\uDFB7\uD842\uDFB7\uD842\uDFB7\uD842\uDFB7\uD842\uDFB7\uD842\uDFB7\uD842\uDFB7\uD842\uDFB7\uD842\uDFB7  [「「𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷」」 30 字]
+ok 16 type iNameFurigana アアアアアアアアアアアアアアアアアアアアアアアアアアアアアア  [「「ｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱ」」 30 字]
+ok 17 type iNameOld 髙﨑①㈱ⅳ～－∥旧旧旧旧旧旧旧  [「「髙﨑①㈱ⅳ～－∥旧旧旧旧旧旧旧」」 15 字]
+ok 18 type iNameFuriganaOld ｷｭｳ-ﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞ  [「「ｷｭｳ-ﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞ」」 30 字]
+ok 19 type iPost1 000  [「「000」」 3 字]
+ok 20 type iPost2 0000  [「「0000」」 4 字]
+ok 21 type iAddr1 ああああああああああああああああああああああああああああああ  [「「ああああああああああああああああああああああああああああああ」」 30 字]
+ok 22 type iAddr2 aaaaaaaaaaaaaaaaaaaaaaaaaaaa'"  [「「aaaaaaaaaaaaaaaaaaaaaaaaaaaa'"」」 30 字]
+ok 23 type iTel2_1 09000  [「「09000」」 5 字]
+ok 24 type iTel2_2 0000  [「「0000」」 4 字]
+ok 25 type iTel2_3 00001  [「「00001」」 5 字]
+ok 26 type iTel1_1 0466  [「「0466」」 4 字]
+ok 27 type iTel1_2 22  [「「22」」 2 字]
+ok 28 type iTel1_3 3333  [「「3333」」 4 字]
+ok 29 type iFax_1 0466  [「「0466」」 4 字]
+ok 30 type iFax_2 44  [「「44」」 2 字]
+ok 31 type iFax_3 5555  [「「5555」」 4 字]
+ok 32 type iMail1 mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm@example.com  [「「mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm…（80 文字）」」 80 字]
+ok 33 type iIsekiTourokuNo 0000001  [「「0000001」」 7 字]
+ok 34 type iShusshinKou 校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校  [「「校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校」」 40 字]
+ok 35 type iShusshinDaigakuin 院,"'%_*[]院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院  [「「院,"'%_*[]院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院」」 40 字]
+ok 36 type iNyukaiDate 2024/2/29  [「「2024/2/29」」 9 字]
+ok 37 type iShoninDate 2024/2/29  [「「2024/2/29」」 9 字]
+ok 38 type iShinseiDate 2024/2/29  [「「2024/2/29」」 9 字]
+ok 39 type iIsekiTorokuDate 1989/1/8  [「「1989/1/8」」 8 字]
+ok 40 type iBirthday 1989/1/7  [「「1989/1/7」」 8 字]
+ok 41 type iSotsugyoNengetsu 2019/4  [「「2019/4」」 6 字]
+ok 42 type iShuryoNengetsu 2019/5  [「「2019/5」」 6 字]
+ok 43 type iGakuiNengetsu 1926/12  [「「1926/12」」 7 字]
+ok 44 set iSex index:1
+ok 45 show-text iSex  [「「男性」」 2 字]
+ok 46 set iKaiinKbn index:7
+ok 47 show-text iKaiinKbn  [「「その他」」 3 字]
+ok 48 set iZaiseki index:1
+ok 49 show-text iZaiseki  [「「異動」」 2 字]
+ok 50 set iIshikaiIdomae index:0
+ok 51 show-text iIshikaiIdomae  [「「北海道医師会」」 6 字]
+ok 52 set iGenmen index:7
+ok 53 show-text iGenmen  [「「研修医」」 3 字]
+ok 54 key F5
+ok 55 set iTantoMainKamoku index:0
+ok 56 show-text iTantoMainKamoku  [「「内科」」 2 字]
+ok 57 click btnKamokuAdd
+ok 58 set iTantoKamoku index:2
+ok 59 click btnKamokuAdd
+ok 60 set iTantoKamoku index:0
+ok 61 set iIryoKikan index:0
+ok 62 show-text iIryoKikan  [「「1」」 1 字]
+ok 63 show-text iIryoShisetsuName  [「「」」 0 字]
+ok 64 set iIryoShisetsugyomu index:0
+ok 65 show-text iIryoShisetsugyomu  [「「診療所：開設者・代表者で管理者」」 15 字]
+ok 66 click iIryoShiteii1
+ok 67 click iIryoShiteii2
+ok 68 click iIryoShiteii3
+ok 69 click iIryoShiteii4
+ok 70 click iIryoShiteii5
+ok 71 click iIryoShiteii6
+ok 72 click iIryoShiteii7
+ok 73 click iIryoShiteii8
+ok 74 click iIryoShiteii9
+ok 75 click iIryoShiteii10
+ok 76 type iIryoShiteiiEtc 他他他他他他他他他他他他他他他他他他他他  [「「他他他他他他他他他他他他他他他他他他他他」」 20 字]
+ok 77 key F6
+ok 78 click btnKaihiAdd
+ok 79 type iSankaIkai 99999  [「「99999」」 5 字]
+ok 80 vk Tab  [フォーカス: iShiharai]
+ok 81 show-focus  [フォーカス: iShiharai]
+ok 82 set iShiharai index:2
+ok 83 click btnKaihiAdd
+ok 84 set iSankaIkai index:1
+ok 85 vk Tab  [フォーカス: iShiharai]
+ok 86 set iShiharai index:3
+ok 87 type iBankCD1 9999  [「「9999」」 4 字]
+ok 88 type iShitenCD1 999  [「「999」」 3 字]
+ok 89 set iKozaType1 index:2
+ok 90 type iKozaNo1 9999999  [「「9999999」」 7 字]
+ok 91 type iKozaName1 ｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱ  [「「ｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱ」」 30 字]
+ok 92 show-text iBankName1  [「「見本二十文字銀行例例例例例例例例例例例例」」 20 字]
+ok 93 show-text iShitenName1  [「「見本二十文字支店例例例例例例例例例例例例支店」」 22 字]
+ok 94 type iBankCD2 0138  [「「0138」」 4 字]
+ok 95 type iShitenCD2 611  [「「611」」 3 字]
+ok 96 set iKozaType2 index:1
+ok 97 type iKozaNo2 0000001  [「「0000001」」 7 字]
+ok 98 type iKozaName2 ﾊﾟﾋﾟ()-.｢｣ﾞ  [「「ﾊﾟﾋﾟ()-.｢｣ﾞ」」 11 字]
+ok 99 show-text iBankName2  [「「横浜銀行」」 4 字]
+ok 100 show-text iShitenName2  [「「藤沢支店」」 4 字]
+ok 101 type iBankCD3 0001  [「「0001」」 4 字]
+ok 102 type iShitenCD3 001  [「「001」」 3 字]
+ok 103 set iKozaType3 index:2
+ok 104 type iKozaNo3 0123456  [「「0123456」」 7 字]
+ok 105 type iKozaName3 A B C/123  [「「A B C/123」」 9 字]
+ok 106 show-text iBankName3  [「「みずほ銀行」」 5 字]
+ok 107 show-text iShitenName3  [「「東京営業部」」 5 字]
+ok 108 key F7
+ok 109 click btnGakkaiAdd
+ok 110 set iSyozokuGakkai index:0
+ok 111 click btnIdoAdd
+ok 112 wait FormKaiin2_DlgEntry_Idoinfo  [タイトル: 会員情報：異動情報：追加]
+ok 113 set iIdoDate 2026/12/01
+ok 114 set iIdoKbn index:1
+ok 115 set iIdoIdo index:1
+ok 116 type iIdoIdoMemo 異異異異異異異異異異異異異異異異異異異異異  [「「異異異異異異異異異異異異異異異異異異異異」」 20 字]
+ok 117 capture ido
+ok 118 key F11
+ok 119 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：追加]
+ok 120 show-value dvKaiinIdo.Count  [値: 1]
+ok 121 type iTaikaiDate 2099/12/31  [「「2099/12/31」」 10 字]
+ok 122 set iTaikaiJiyu index:4
+ok 123 type iTaikaiJiyuEtc 退退退退退退退退退退退退退退退退退退退退退退退退退退退退退退退退退退退退退退退退退  [「「退退退退退退退退退退退退退退退退退退退退退退退退退退退退退退退退退退退退退退退退」」 40 字]
+ok 124 set iTaikaiJiyu index:3
+ok 125 show-value iTaikaiJiyuEtc.Enabled  [値: false]
+ok 126 show-text iTaikaiJiyuEtc  [「「退退退退退退退退退退退退退退退退退退退退退退退退退退退退退退退退退退退退退退退退」」 40 字]
+ok 127 set iIshikaiIdosaki index:0
+ok 128 show-text iIshikaiIdosaki  [「「北海道医師会」」 6 字]
+ok 129 capture taikai
+ok 130 set iBunshoSofu index:1
+ok 131 set iFaxSofu index:1
+ok 132 set iKaihiUchiwake index:1
+ok 133 paste iMemo 備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備\r\nX  [「「備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備…（999 文字）」」 999 字]
+ok 134 pasteadd iMemo YZ  [「「備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備…（1000 文字）」」 1000 字]
+ok 135 show-value iMemo.TextLength  [値: 1000]
+ok 136 type iTorokuDate 2100/12/31  [「「2100/12/31」」 10 字]
+ok 137 capture full3
+ok 138 key F5
+ok 139 capture full1
+ok 140 key F6
+ok 141 capture full2
+ok 142 key F11
+ok 143 top  [手前の画面: FormKaiin2]
+ok 144 wait FormKaiin2  [タイトル: 会員データ]
+ok 145 show-value dvKaiin.Count  [値: 46]
+ok 146 capture list
+ok 148 key F3
+ok 149 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 150 expect-value iCode.Text 888888
+ok 151 show-text iName  [「「𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷」」 30 字]
+same 152 expect-text iNameFurigana ｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱ
+ok 153 show-text iNameOld  [「「髙﨑①㈱ⅳ～－∥旧旧旧旧旧旧旧」」 15 字]
+same 154 expect-text iNameFuriganaOld ｷｭｳ-ﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞ
+same 155 expect-text iPost1 000
+same 156 expect-text iPost2 0000
+same 157 expect-text iAddr1 ああああああああああああああああああああああああああああああ
+same 158 expect-text iAddr2 aaaaaaaaaaaaaaaaaaaaaaaaaaaa'"
+same 159 expect-text iTel2_1 09000
+same 160 expect-text iTel2_2 0000
+same 161 expect-text iTel2_3 00001
+same 162 expect-text iTel1_1 0466
+same 163 expect-text iTel1_2 22
+same 164 expect-text iTel1_3 3333
+same 165 expect-text iFax_1 0466
+same 166 expect-text iFax_2 44
+same 167 expect-text iFax_3 5555
+same 168 expect-text iMail1 mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm@example.com
+DIFF 169 expect-text iIsekiTourokuNo 0000001 : 期待: 0000001 / 実際: 1
+same 170 expect-text iShusshinKou 校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校
+same 171 expect-text iShusshinDaigakuin 院,"'%_*[]院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院
+ok 172 show-text iNyukaiDate  [「「R06/02/29」」 9 字]
+ok 173 show-text iShoninDate  [「「令和 06年02月29日」」 12 字]
+ok 174 show-text iShinseiDate  [「「令和 06年02月29日」」 12 字]
+ok 175 show-text iIsekiTorokuDate  [「「平成 01年01月08日」」 12 字]
+ok 176 show-text iBirthday  [「「昭和 64年01月07日」」 12 字]
+ok 177 show-text iSotsugyoNengetsu  [「「平成 31年04月」」 9 字]
+ok 178 show-text iShuryoNengetsu  [「「令和 01年05月」」 9 字]
+ok 179 show-text iGakuiNengetsu  [「「昭和 01年12月」」 9 字]
+ok 180 show-text iSex  [「「男性」」 2 字]
+ok 181 show-text iKaiinKbn  [「「その他」」 3 字]
+ok 182 show-text iZaiseki  [「「異動」」 2 字]
+ok 183 show-text iIshikaiIdomae  [「「北海道医師会」」 6 字]
+ok 184 show-text iGenmen  [「「研修医」」 3 字]
+ok 185 show-text iTantoMainKamoku  [「「内科」」 2 字]
+ok 186 show-text iIryoKikan  [「「1」」 1 字]
+ok 187 show-text iIryoShisetsugyomu  [「「診療所：開設者・代表者で管理者」」 15 字]
+ok 188 show-text iIryoShiteiiEtc  [「「他他他他他他他他他他他他他他他他他他他他」」 20 字]
+ok 189 show-text iBankCD1  [「「9999」」 4 字]
+ok 190 show-text iShitenCD1  [「「999」」 3 字]
+ok 191 show-text iKozaType1  [「「当座」」 2 字]
+ok 192 show-text iKozaNo1  [「「9999999」」 7 字]
+ok 193 show-text iKozaName1  [「「ｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱ」」 30 字]
+ok 194 show-text iBankCD2  [「「138」」 3 字]
+ok 195 show-text iShitenCD2  [「「611」」 3 字]
+ok 196 show-text iKozaType2  [「「普通」」 2 字]
+ok 197 show-text iKozaNo2  [「「0000001」」 7 字]
+ok 198 show-text iKozaName2  [「「ﾊﾟﾋﾟ()-.｢｣ﾞ」」 11 字]
+ok 199 show-text iBankCD3  [「「1」」 1 字]
+ok 200 show-text iShitenCD3  [「「1」」 1 字]
+ok 201 show-text iKozaType3  [「「当座」」 2 字]
+ok 202 show-text iKozaNo3  [「「0123456」」 7 字]
+ok 203 show-text iKozaName3  [「「A B C/123」」 9 字]
+ok 204 show-text iTaikaiDate  [「「令和 81年12月31日」」 12 字]
+ok 205 show-text iTaikaiJiyu  [「「医師会の異動」」 6 字]
+ok 206 show-text iTaikaiJiyuEtc  [「「」」 0 字]
+ok 207 show-text iIshikaiIdosaki  [「「北海道医師会」」 6 字]
+ok 208 show-text iBunshoSofu  [「「自宅」」 2 字]
+ok 209 show-text iFaxSofu  [「「自宅」」 2 字]
+ok 210 show-text iKaihiUchiwake  [「「必要」」 2 字]
+ok 211 show-text iTorokuDate  [「「令和 82年12月31日」」 12 字]
+ok 212 show-value iMemo.TextLength  [値: 1000]
+    ID_Auto	ID_Kaiin	ID_Shinryoka	LastUpdate
+    79	53	3	2026/12/29 00:36:26
+    80	53	1	2026/12/29 00:36:26
+    （2 行）
+ok 213 show-table dvKaiinShinryo
+    ID_Auto	ID_Kaiin	ID_Kaihi	KaihiShiharai	KaihiTypeIkai	KaihiAtenaPrtNo	LastUpdate
+    328	53	1194	3	4		2026/12/29 00:36:26
+    329	53	52	9	4		2026/12/29 00:36:26
+    （2 行）
+ok 214 show-table dvKaiinKaihi
+    ID_Auto	ID_Kaiin	ID_Gakkai	LastUpdate
+    27	53	1	2026/12/29 00:36:26
+    （1 行）
+ok 215 show-table dvKaiinGakkai
+    ID_Auto	ID_Kaiin	ID_Ido	IdoDate	IdoJiyuKbn	IdoJiyuDetail_Ido	IdoJiyuDetail_IdoMemo	IdoJiyuDetail_Kaiin	IdoJiyuDetail_KaiinMemo	IdoJiyuDetail_Shozai	IdoJiyuDetail_ShozaiMemo	IdoJiyuDetail_Address	IdoJiyuDetail_AddressMemo	IdoJiyuDetail_Etc	IdoJiyuDetail_EtcMemo	LastUpdate
+    12	53	1	2026/12/01	1	1	異異異異異異異異異異異異異異異異異異異異	0		0		0		0		2026/12/29 00:36:26
+    （1 行）
+ok 216 show-table dvKaiinIdo
+ok 217 show-sql SELECT Kaiin_Shiteii FROM t_kaiin WHERE CD_Kaiin=888888  [値: 2046]
+ok 218 capture re1
+ok 220 key F12
+ok 221 wait FormKaiin2  [タイトル: 会員データ]
+ALL PASSED

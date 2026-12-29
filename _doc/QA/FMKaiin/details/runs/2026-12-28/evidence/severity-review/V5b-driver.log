@@ -1,0 +1,17 @@
+ok 3 login 1 mihon
+ok 4 wait FormMain2  [タイトル: 会員管理システム]
+ok 5 show-sql SELECT COUNT(*) & '行 口座①' & SUM(IIF(k.KaihiShiharai=1,1,0)) & ' 現金' & SUM(IIF(k.KaihiShiharai=9,1,0)) FROM t_kaiin_kaihi AS k INNER JOIN t_kaiin AS m ON k.ID_Kaiin=m.ID_Kaiin WHERE m.CD_Kaiin=5001  [値: 5行 口座①4 現金1]
+ok 6 click navHikiotoshi
+ok 7 click btnHikiotoshi
+ok 8 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 9 rtype iDateYM 2027/01  [→ 「2027/01」（7 字）]
+ok 10 vkey Tab
+ok 11 sleep 1500
+ok 12 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 13 vkey F5
+ok 14 msgbox Yes  [メッセージ: [確認] 令和09年01月度の引落データを作成します。よろしいですか？]
+ok 15 msgbox OK  [メッセージ: [成功] 令和09年01月度の引落データを作成しました。]
+ok 16 wait-long FormHikiotoshi2 60  [タイトル: 引落データ作成]
+ok 17 show-sql SELECT COUNT(*) & '行 口座①' & SUM(IIF(h.Hiki_Shiharai=1,h.Hiki_Cost,0)) & '円 現金' & SUM(IIF(h.Hiki_Shiharai=9,h.Hiki_Cost,0)) & '円' FROM t_hikiotoshi AS h INNER JOIN t_kaiin AS m ON h.ID_Kaiin=m.ID_Kaiin WHERE m.CD_Kaiin=5001 AND h.Hiki_DateYM=#2027/01/01#  [値: 5行 口座①4000円 現金0円]
+ok 18 show-sql SELECT COUNT(*) & '行 口座①' & SUM(IIF(h.Hiki_Shiharai=1,h.Hiki_Cost,0)) & '円 現金' & SUM(IIF(h.Hiki_Shiharai=9,h.Hiki_Cost,0)) & '円' FROM t_hikiotoshi AS h WHERE h.Hiki_DateYM=#2027/01/01#  [値: 293行 口座①40331046円 現金50783円]
+ALL PASSED

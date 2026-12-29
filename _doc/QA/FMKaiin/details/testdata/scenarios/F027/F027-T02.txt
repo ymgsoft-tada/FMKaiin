@@ -1,0 +1,23 @@
+# T-F027-02（NG になる）: 会員の欄に一覧に無い文字や、読めない年月を打ってすぐ F9 を押すと、知らせなしに、条件を捨てて・前の値で帳票が出る
+#   期待値: 帳票を出さずに、その欄で止まる（または知らせる）。いまは印刷プレビューが開く
+#   足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
+#db qa-demo
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+click btnRepHikiotoshiKakunin
+wait FormOutHikiotoshiKakunin2
+type iTaishoYM 2026/11
+press Tab
+type iTaishoYM 2026/13
+vkey F9
+show-top
+wait FormReportPreview2
+sleep 1000
+capture F027-T02-month
+close
+wait FormOutHikiotoshiKakunin2
+type iKaiinFrom 010002
+vkey F9
+show-top
+wait FormOutHikiotoshiKakunin2

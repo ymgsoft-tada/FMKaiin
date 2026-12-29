@@ -1,0 +1,141 @@
+# F004-1-limits 初めの状態・Tab の順番・桁数と文字の種類・捨てる前の確かめ
+# 足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait-long FormMain2 60
+click btnKaiin
+wait-long FormKaiin2 60
+show-sql SELECT COUNT(*) FROM t_kaiin
+show-sql SELECT MAX(CD_Kaiin) FROM t_kaiin
+key F2
+wait-long FormKaiin2_DlgEntry 60
+# 初めの状態
+expect-focus iNyukaiDate
+expect-title 会員データ：追加
+expect-value lblMode.Text 追加
+expect-value lblModeInfo.Text 新しい会員を登録します
+expect-text iCode 10020
+show-value iTorokuDate.Value
+expect-text iSex 男性
+expect-text iZaiseki 在籍
+expect-text iKaiinKbn
+expect-text iBunshoSofu 施設
+expect-text iFaxSofu 施設
+expect-text iKaihiUchiwake 不要
+expect-text iGenmen
+expect-text iTaikaiJiyu
+expect-value iTaikaiJiyuEtc.Enabled false
+expect-value iIshikaiIdosaki.Enabled false
+show-table dvKaiinKaihiIshikai
+expect-value dvKaiinKaihi.Count 0
+capture init1
+key F6
+capture init2
+key F7
+capture init3
+key F5
+focus iNyukaiDate
+tab-order Tab 100
+focus iNyukaiDate
+tab-order Shift+Tab 12
+focus iNyukaiDate
+tab-order Enter 45
+# 何も変えずに閉じる(確かめが出ないこと)
+key F12
+wait FormKaiin2
+key F2
+wait-long FormKaiin2_DlgEntry 60
+# 打鍵: 桁と文字の種類
+focus iCode
+type iCode 1234567
+expect-text iCode 123456
+type iCode -12
+expect-text iCode 12
+type iCode 1.5
+expect-text iCode 15
+type iCode １２３ａ
+expect-text iCode 123
+type iCode abc
+paste iCode 1234567
+expect-text iCode 123456
+paste iCode 12a34
+expect-text iCode 1234
+type iIsekiTourokuNo 12345678
+expect-text iIsekiTourokuNo 1234567
+type iIsekiTourokuNo -5
+expect-text iIsekiTourokuNo 5
+type iIsekiTourokuNo 0012345
+type iName 一二三四五六七八九十一二三四五六
+expect-text iName 一二三四五六七八九十一二三四五
+paste iName 一二三四五六七八九十一二三四五六
+expect-text iName 一二三四五六七八九十一二三四五
+type iName 山田,'"%太郎
+expect-text iName 山田，＇＂％太郎
+type iName \uD842\uDFB7野屋 太郎
+expect-text iName 𠮷野屋 太郎
+paste iName \uD842\uDFB7\uD842\uDFB7\uD842\uDFB7\uD842\uDFB7\uD842\uDFB7\uD842\uDFB7\uD842\uDFB7\uD842\uDFB7\uD842\uDFB7\uD842\uDFB7\uD842\uDFB7\uD842\uDFB7\uD842\uDFB7\uD842\uDFB7\uD842\uDFB7\uD842\uDFB7
+expect-text iName 𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷
+paste iName 絵文字\uD83D\uDE00①㈱
+expect-text iName 絵文字😀①㈱
+paste iName 一行目\r\n二行目
+expect-text iName 一行目二行目
+paste iName タブ\tあり
+expect-text iName タブあり
+type iNameFurigana ヤマダ タロウ
+expect-text iNameFurigana ﾔﾏﾀﾞ ﾀﾛｳ
+type iNameFurigana ひらがな漢字abcＡＢ１
+expect-text iNameFurigana ﾋﾗｶﾞﾅabcAB1
+type iNameFurigana ガガガガガガガガガガガガガガガガ
+expect-text iNameFurigana ｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞ
+paste iNameFurigana ガガガガガガガガガガガガガガガガ
+expect-text iNameFurigana ｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞ
+type iPost1 1234
+expect-text iPost1 123
+type iPost2 abcd
+expect-text iPost2
+type iTel1_1 123456
+expect-text iTel1_1 12345
+type iTel1_2 12345
+expect-text iTel1_2 1234
+type iAddr1 一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十あ
+expect-text iAddr1 一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十
+type iAddr1 藤沢市1-2-3
+expect-text iAddr1 藤沢市1－2－3
+type iAddr2 ビル1-2 #3
+type iMail1 あいう@例.jp
+type iMail1 a b,c
+type iShusshinKou 一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十あ
+expect-text iShusshinKou 一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十
+key F6
+type iBankCD1 12345
+expect-text iBankCD1 1234
+type iShitenCD1 1234
+expect-text iShitenCD1 123
+type iKozaNo1 12345678
+expect-text iKozaNo1 1234567
+type iKozaNo1 １２-３
+expect-text iKozaNo1 123
+type iKozaName1 ヤマダ　タロウ
+expect-text iKozaName1 ﾔﾏﾀﾞ ﾀﾛｳ
+type iKozaName1 山田ﾔﾏﾀﾞ
+expect-text iKozaName1 ﾔﾏﾀﾞ
+type iKozaName1 abcｧｰ@\\!
+expect-text iKozaName1 abcｧｰ@\!
+paste iKozaName1 ｱｲｳｴｵｱｲｳｴｵｱｲｳｴｵｱｲｳｴｵｱｲｳｴｵｱｲｳｴｵX
+expect-text iKozaName1 ｱｲｳｴｵｱｲｳｴｵｱｲｳｴｵｱｲｳｴｵｱｲｳｴｵｱｲｳｴｵ
+key F7
+paste iMemo 一行目\r\n二行目\tタブ
+expect-value iMemo.MaxLength 1000
+key F5
+click iIryoShiteii10
+type iIryoShiteiiEtc 一二三四五六七八九十一二三四五六七八九十あ
+expect-text iIryoShiteiiEtc 一二三四五六七八九十一二三四五六七八九十
+capture filled
+key F12
+msgbox No
+wait FormKaiin2_DlgEntry
+key F12
+msgbox Yes
+wait FormKaiin2
+show-sql SELECT COUNT(*) FROM t_kaiin

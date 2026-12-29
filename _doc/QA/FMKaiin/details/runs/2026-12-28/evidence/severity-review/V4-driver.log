@@ -1,0 +1,130 @@
+ok 3 login 1 mihon
+ok 4 wait FormMain2  [タイトル: 会員管理システム]
+ok 5 click navHikiotoshi
+ok 6 click btnHikiotoshi
+ok 7 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 8 rtype iDateYM 2207/01  [→ 「2207/01」（7 字）]
+ok 9 vkey Tab
+ok 10 sleep 1500
+ok 11 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 12 show-text iDateYM  [「令和 82年12月」（9 字）]
+ok 13 capture V4-typo
+ok 14 rtype iDateYM 2027/01  [→ 「2027/01」（7 字）]
+ok 15 vkey Tab
+ok 16 sleep 1500
+ok 17 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 18 show-text iDateYM  [「令和 09年01月」（9 字）]
+ok 19 show-value iDateYM.Value  [値: 2027/01/31]
+ok 20 vkey F5
+ok 21 msgbox Yes  [メッセージ: [確認] 令和09年01月度の引落データを作成します。よろしいですか？]
+ok 22 msgbox OK  [メッセージ: [成功] 令和09年01月度の引落データを作成しました。]
+ok 23 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 24 show-value iTotalCost.Value  [値: 271966]
+ok 25 capture V4-created
+ok 26 vkey F12
+ok 27 wait FormMain2  [タイトル: 会員管理システム]
+ok 28 show-sql SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/31#  [値: 82]
+ok 29 click btnCreateBankFile
+ok 30 wait FormCreateBankFile2  [タイトル: FBデータ作成]
+ok 31 rtype iDateYM 2027/01  [→ 「2027/01」（7 字）]
+ok 32 vkey F11
+ok 33 filedialog out\fb0.txt  [ダイアログ: 保存先を指定してください。]
+ok 34 wait FormLogView2  [タイトル: 実行結果]
+    F_No	F_Type	F_Message
+    1	0	FBデータの作成処理を開始します。
+    2	0	ヘッダーレコードを作成しました。
+    3	2	令和09年01月度の引落明細データが作成されていません。
+    4	1	FBデータの作成に失敗したため、処理を中断しました。
+    （4 行）
+ok 35 show-table Table
+ok 36 click btnClose
+ok 37 wait FormCreateBankFile2  [タイトル: FBデータ作成]
+ok 38 vkey F12
+ok 39 wait FormMain2  [タイトル: 会員管理システム]
+ok 40 click btnHikiotoshi
+ok 41 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 42 rtype iDateYM 2027/01  [→ 「2027/01」（7 字）]
+ok 43 vkey Tab
+ok 44 sleep 1500
+ok 45 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 46 show-value iDateYM.Value  [値: 2027/01/01]
+ok 47 show-value dvGrid.Count  [値: 0]
+ok 48 vkey F5
+ok 49 msgbox Yes  [メッセージ: [確認] 令和09年01月度の引落データを作成します。よろしいですか？]
+ok 50 msgbox OK  [メッセージ: [成功] 令和09年01月度の引落データを作成しました。]
+ok 51 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 52 show-value iTotalCost.Value  [値: 276466]
+ok 53 rtype iDateYM 2027/02  [→ 「2027/02」（7 字）]
+ok 54 vkey Tab
+ok 55 sleep 1500
+ok 56 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 57 show-value iDateYM.Value  [値: 2027/02/01]
+ok 58 vkey F5
+ok 59 msgbox Yes  [メッセージ: [確認] 令和09年02月度の引落データを作成します。よろしいですか？]
+ok 60 msgbox OK  [メッセージ: [成功] 令和09年02月度の引落データを作成しました。]
+ok 61 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 62 show-value iTotalCost.Value  [値: 271216]
+ok 63 vkey F12
+ok 64 wait FormMain2  [タイトル: 会員管理システム]
+ok 65 show-sql SELECT COUNT(*) & '行 ' & SUM(Hiki_Cost) & '円' FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/01#  [値: 83行 276466円]
+ok 66 show-sql SELECT COUNT(*) & '行 ' FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/31#  [値: 82行 ]
+ok 67 click btnRepHikiMeisai
+ok 68 wait FormOutHikiotoshiKaiinMeisai2  [タイトル: 会員別引落明細表]
+ok 69 set rdoFukusu checked:true
+ok 70 rtype iTaishoYM 2027/01  [→ 「2027/01」（7 字）]
+ok 71 rtype iTaishoYMTo 2027/02  [→ 「2027/02」（7 字）]
+ok 72 vkey F9
+ok 73 wait FormReportPreview2  [タイトル: 印刷プレビュー]
+ok 74 sleep 1500
+ok 75 show-value repInfo.View.Count  [値: 292]
+ok 76 capture V4-meisai
+ok 77 expect-table-contains repInfo.View 819648
+ok 78 close
+ok 79 wait FormOutHikiotoshiKaiinMeisai2  [タイトル: 会員別引落明細表]
+ok 80 vkey F12
+ok 81 wait FormMain2  [タイトル: 会員管理システム]
+ok 82 click btnXlsFurikomiIrai
+ok 83 wait FormOutExcelFurikomiIrai2  [タイトル: Excel出力：振込依頼書]
+ok 84 rtype iDateYM 2027/02  [→ 「2027/02」（7 字）]
+ok 85 vkey F11
+ok 86 filedialog out\irai.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 87 sleep 5000
+ok 88 expect-file out\irai.xlsx exists
+ok 89 wait FormOutExcelFurikomiIrai2  [タイトル: Excel出力：振込依頼書]
+ok 90 vkey F12
+ok 91 wait FormMain2  [タイトル: 会員管理システム]
+ok 92 click navKaiin
+ok 93 click btnXlsNenkanChoshu
+ok 94 wait FormOutExcelNenkanChoshu2  [タイトル: Excel出力：年間会費徴収書類]
+ok 95 rtype iYear 2027  [→ 「2027」（4 字）]
+ok 96 set rdoJisseki checked:true
+ok 97 set iKaiinFrom index:0
+ok 98 show-text iKaiinFrom  [「見本　太郎」（5 字）]
+ok 99 vkey F11
+ok 100 filedialog out\meisai.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 101 sleep 5000
+ok 102 expect-file out\meisai.xlsx exists
+ok 103 wait FormOutExcelNenkanChoshu2  [タイトル: Excel出力：年間会費徴収書類]
+ok 104 vkey F12
+ok 105 wait FormMain2  [タイトル: 会員管理システム]
+ok 106 click navHikiotoshi
+ok 107 click btnCreateBankFile
+ok 108 wait FormCreateBankFile2  [タイトル: FBデータ作成]
+ok 109 rtype iDateYM 2027/01  [→ 「2027/01」（7 字）]
+ok 110 vkey F11
+ok 111 filedialog out\fb.txt  [ダイアログ: 保存先を指定してください。]
+ok 112 wait FormLogView2  [タイトル: 実行結果]
+    F_No	F_Type	F_Message
+    1	0	FBデータの作成処理を開始します。
+    2	0	ヘッダーレコードを作成しました。
+    3	0	口座引落以外の明細11件は対象外としました。
+    4	2	10011:長後　若葉（口座①）の引落金額が0円以下のため対象外としました。
+    5	0	引落金額が0円以下の1件は対象外としました。
+    6	0	15件の引落データレコードを作成しました。合計金額：235,066円
+    7	0	トレーラー・エンドレコードを作成しました。
+    8	0	FBデータファイルを作成します。
+    9	0	ファイルパス：D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\review\A\V4\out\fb.txt
+    10	3	FBデータの作成が完了しました。
+    （10 行）
+ok 113 show-table Table
+ALL PASSED

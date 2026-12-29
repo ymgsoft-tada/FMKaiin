@@ -1,0 +1,67 @@
+ok 6 login 1 mihon
+ok 7 wait FormMain2  [タイトル: 会員管理システム]
+ok 8 click navKaiin
+ok 9 click btnKaiin
+ok 10 wait FormKaiin2  [タイトル: 会員データ]
+ok 11 select-row grid 0
+ok 12 key F9
+ok 13 wait FormKaiin2_DlgChosei  [タイトル: 会員情報：会費予定額調整]
+ok 14 expect-text iKaiin 10001*
+ok 15 key F2
+ok 16 type iDateYM 3027/01  [→ 「3027/01」（7 字）]
+ok 17 press Tab
+ok 18 call sgrid.SelectInput
+ok 20 type iDateYM 2027/01  [→ 「2027/01」（7 字）]
+ok 21 press Tab
+ok 22 type iKaihi 12000  [→ 「12000」（5 字）]
+ok 23 press Tab
+ok 24 show-text iKaihi  [「日医A①」（4 字）]
+ok 25 type iCost 5000  [→ 「5000」（4 字）]
+ok 26 press Tab
+ok 28 capture F006-T01
+ok 29 key F11
+ok 30 wait FormKaiin2  [タイトル: 会員データ]
+ok 31 show-sql SELECT ID_Kaihi FROM t_kaihi WHERE CD_Kaihi = 12000  [値: 1]
+ok 32 show-sql SELECT COUNT(*) FROM t_kaiin_chosei WHERE ID_Kaiin = 1 AND KCS_Cost = 5000 AND KCS_DateYM = #2027/01/01#  [値: 0]
+ok 33 show-sql SELECT COUNT(*) FROM t_kaiin_chosei WHERE ID_Kaiin = 1 AND KCS_Cost = 5000 AND KCS_DateYM = #2027/01/31#  [値: 1]
+ok 34 key F9
+ok 35 wait FormKaiin2_DlgChosei  [タイトル: 会員情報：会費予定額調整]
+    ID_Auto	ID_Kaiin	ID_Kaihi	KCS_DateYM	KCS_Cost	KCS_Memo	KCS_Shiharai	LastUpdate
+    1	1	1025	2026/02/01	3000	臨時会費	1	2026/12/01 10:00:00
+    9	1	1	2027/01/31	5000		1	2026/12/29 01:15:19
+    （2 行）
+ok 36 show-table dvGrid
+ok 37 key F12
+ok 38 wait FormKaiin2  [タイトル: 会員データ]
+ok 39 key F12
+ok 40 wait FormMain2  [タイトル: 会員管理システム]
+ok 41 click navHikiotoshi
+ok 42 click btnHikiotoshi
+ok 43 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 44 type iDateYM 2027/01  [→ 「2027/01」（7 字）]
+ok 45 press Tab
+ok 46 key F5
+ok 47 msgbox Yes  [メッセージ: [確認] 令和09年01月度の引落データを作成します。よろしいですか？]
+ok 48 msgbox OK  [メッセージ: [成功] 令和09年01月度の引落データを作成しました。]
+ok 49 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 50 show-value iTotalCost.Value  [値: 276466]
+ok 51 show-sql SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE ID_Kaiin = 1 AND Hiki_DateYM = #2027/01/01#  [値: 29150]
+ok 52 show-sql SELECT Hiki_Cost FROM t_hikiotoshi WHERE ID_Kaiin = 1 AND Hiki_DateYM = #2027/01/01# AND ID_Kaihi = (SELECT MIN(ID_Kaihi) FROM t_kaihi WHERE CD_Kaihi = 12000)  [値: 10500]
+ok 53 capture F006-T01-hiki
+ok 54 key F12
+ok 55 wait FormMain2  [タイトル: 会員管理システム]
+ok 56 click navKaiin
+ok 57 click btnKaiin
+ok 58 wait FormKaiin2  [タイトル: 会員データ]
+ok 59 select-row grid 0
+ok 60 key F9
+ok 61 wait FormKaiin2_DlgChosei  [タイトル: 会員情報：会費予定額調整]
+ok 63 select-row grid 1
+ok 64 call sgrid.SelectInput
+ok 65 type iDateYM 2027/01  [→ 「2027/01」（7 字）]
+ok 66 press Tab
+ok 67 key F11
+ok 68 wait FormKaiin2  [タイトル: 会員データ]
+ok 69 show-sql SELECT COUNT(*) FROM t_kaiin_chosei WHERE ID_Kaiin = 1 AND KCS_Cost = 5000 AND KCS_DateYM = #2027/01/31#  [値: 1]
+NG 70 expect-sql 1 SELECT COUNT(*) FROM t_kaiin_chosei WHERE ID_Kaiin = 1 AND KCS_Cost = 5000 AND KCS_DateYM = #2027/01/01# : ScenarioException: 期待: 1 / 実際: 0
+FAILED 1

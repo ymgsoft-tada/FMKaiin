@@ -1,0 +1,79 @@
+# F048 医会会費マスタの追加・訂正: 端の値の保存と開き直し、コードの重複（先頭の 0）、直していないときの閉じる確かめ
+#   期待値: 境界用の会費は 1,200 件。桁は product-model.md の「桁」。月額の合計は 9,999,999 × 12 = 119,999,988
+#   足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
+#db qa-boundary
+#timeout 500
+login 1 mihon
+wait FormMain2
+click navMaster
+click btnMasterIkaiKaihi
+wait FormMasterKaihi2
+expect-value dvKaihi.Count 1200
+# (a) 端の値で追加
+key F2
+wait FormMasterKaihi2_DlgEntry
+set iKbnKaihi index:2
+type iCode 99990
+type iName 𠮷{あ*28}𠮷
+type iShortName 前"',\s髙﨑①\s
+type iBiko {備*18}\s"
+type iKaihiGunCode 9999
+set iSearchUsed index:1
+set iKaihiZokusei index:41
+repeat 1 type iCost1 9999999 | type iCost2 9999999 | type iCost3 9999999 | type iCost4 9999999 | type iCost5 9999999 | type iCost6 9999999 | type iCost7 9999999 | type iCost8 9999999 | type iCost9 9999999 | type iCost10 9999999 | type iCost11 9999999 | type iCost12 9999999
+press Tab
+show-value oCostAll.Value
+show-text oCostAll
+type iBankCD 9999
+type iShitenCD 999
+show-text iBankName
+show-text iShitenName
+set iKozaType index:1
+type iKozaNo 0000001
+type iKozaName {名*15}
+type iKozaNameKana {ｶ*30}
+capture max
+key F11
+wait FormMasterKaihi2
+expect-value dvKaihi.Count 1201
+expect-sql 1 SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi = 99990 AND Kaihi_KaihiType = 3 AND Kaihi_GunCode = 9999 AND Kaihi_SearchUsed = False AND Kaihi_Zokusei = 99 AND Kaihi_BankCode = 9999 AND Kaihi_BankCodeShiten = 999 AND Kaihi_BankKozaType = 2 AND Kaihi_BankKozaNo = '0000001'
+expect-sql 1 SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi = 99990 AND Kaihi_GetsugakuCost1 = 9999999 AND Kaihi_GetsugakuCost7 = 9999999 AND Kaihi_GetsugakuCost12 = 9999999 AND LEN(Kaihi_Name) = 32 AND LEN(Kaihi_BankKozaName) = 15 AND LEN(Kaihi_BankKozaNameKana) = 30
+# 開き直し
+key F3
+wait FormMasterKaihi2_DlgEntry
+expect-title 医会会費マスタ：訂正
+expect-text iCode 99990
+expect-text iName 𠮷ああああああああああああああああああああああああああああ𠮷
+show-text iShortName
+show-text iBiko
+expect-text iKozaNo 0000001
+expect-text iKozaNameKana ｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶ
+expect-value iKbnKaihi.SelectedIndex 2
+expect-value iKaihiZokusei.SelectedIndex 41
+expect-value iSearchUsed.SelectedIndex 1
+expect-value iKozaType.SelectedIndex 1
+expect-value oCostAll.Value 119999988
+expect-text iBankCD 9999
+expect-text iShitenCD 999
+# 直していなければ確かめは出ない（Tab で全部の欄を通っても）
+tab-order Tab 28
+key F12
+wait FormMasterKaihi2
+# (b) 重複: 先頭の 0 と全角
+key F2
+wait FormMasterKaihi2_DlgEntry
+set iKbnKaihi index:0
+type iCode 00001
+type iName 重複
+type iShortName 重複
+set iKaihiZokusei index:0
+key F11
+expect-tooltip 既に使用されています
+expect-focus iCode
+expect-text iName 重複
+wait FormMasterKaihi2_DlgEntry
+key F12
+msgbox Yes 入力内容をキャンセルします
+wait FormMasterKaihi2
+key F12
+wait FormMain2

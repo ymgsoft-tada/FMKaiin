@@ -1,0 +1,227 @@
+# F004-1-roundtrip 全部の欄を桁いっぱい・特別な文字で入れて登録し、開き直して同じか
+# 足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
+#db qa-boundary
+#timeout 900
+login 1 mihon
+wait-long FormMain2 60
+click btnKaiin
+wait-long FormKaiin2 60
+expect-value dvKaiin.Count 45
+key F2
+wait-long FormKaiin2_DlgEntry 60
+# 会員コード 999999 があるとき、次の番号は入らない
+expect-text iCode
+key F11
+expect-tooltip 空欄にする事はできません。
+type iCode 888888
+type iName \uD842\uDFB7\uD842\uDFB7\uD842\uDFB7\uD842\uDFB7\uD842\uDFB7\uD842\uDFB7\uD842\uDFB7\uD842\uDFB7\uD842\uDFB7\uD842\uDFB7\uD842\uDFB7\uD842\uDFB7\uD842\uDFB7\uD842\uDFB7\uD842\uDFB7
+expect-text iName 𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷
+type iNameFurigana アアアアアアアアアアアアアアアアアアアアアアアアアアアアアア
+expect-text iNameFurigana ｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱ
+type iNameOld 髙﨑①㈱ⅳ～－∥旧旧旧旧旧旧旧
+type iNameFuriganaOld ｷｭｳ-ﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞ
+type iPost1 000
+type iPost2 0000
+type iAddr1 ああああああああああああああああああああああああああああああ
+type iAddr2 aaaaaaaaaaaaaaaaaaaaaaaaaaaa'"
+type iTel2_1 09000
+type iTel2_2 0000
+type iTel2_3 00001
+type iTel1_1 0466
+type iTel1_2 22
+type iTel1_3 3333
+type iFax_1 0466
+type iFax_2 44
+type iFax_3 5555
+type iMail1 mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm@example.com
+type iIsekiTourokuNo 0000001
+type iShusshinKou 校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校
+type iShusshinDaigakuin 院,"'%_*[]院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院
+type iNyukaiDate 2024/2/29
+type iShoninDate 2024/2/29
+type iShinseiDate 2024/2/29
+type iIsekiTorokuDate 1989/1/8
+type iBirthday 1989/1/7
+type iSotsugyoNengetsu 2019/4
+type iShuryoNengetsu 2019/5
+type iGakuiNengetsu 1926/12
+set iSex index:1
+expect-text iSex 男性
+set iKaiinKbn index:7
+expect-text iKaiinKbn その他
+set iZaiseki index:1
+expect-text iZaiseki 異動
+set iIshikaiIdomae index:0
+expect-text iIshikaiIdomae 北海道医師会
+set iGenmen index:7
+expect-text iGenmen 研修医
+key F5
+set iTantoMainKamoku index:0
+expect-text iTantoMainKamoku 内科
+click btnKamokuAdd
+set iTantoKamoku index:2
+click btnKamokuAdd
+set iTantoKamoku index:0
+set iIryoKikan index:0
+expect-text iIryoKikan 1
+expect-text iIryoShisetsuName
+set iIryoShisetsugyomu index:0
+expect-text iIryoShisetsugyomu 診療所：開設者・代表者で管理者
+click iIryoShiteii1
+click iIryoShiteii2
+click iIryoShiteii3
+click iIryoShiteii4
+click iIryoShiteii5
+click iIryoShiteii6
+click iIryoShiteii7
+click iIryoShiteii8
+click iIryoShiteii9
+click iIryoShiteii10
+type iIryoShiteiiEtc 他他他他他他他他他他他他他他他他他他他他
+key F6
+click btnKaihiAdd
+type iSankaIkai 99999
+vkey Tab
+expect-focus iShiharai
+set iShiharai index:2
+click btnKaihiAdd
+set iSankaIkai index:1
+vkey Tab
+set iShiharai index:3
+type iBankCD1 9999
+type iShitenCD1 999
+set iKozaType1 index:2
+type iKozaNo1 9999999
+type iKozaName1 ｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱ
+expect-text iBankName1 見本二十文字銀行例例例例例例例例例例例例
+expect-text iShitenName1 見本二十文字支店例例例例例例例例例例例例支店
+type iBankCD2 0138
+type iShitenCD2 611
+set iKozaType2 index:1
+type iKozaNo2 0000001
+type iKozaName2 ﾊﾟﾋﾟ()-.｢｣ﾞ
+expect-text iBankName2 横浜銀行
+expect-text iShitenName2 藤沢支店
+type iBankCD3 0001
+type iShitenCD3 001
+set iKozaType3 index:2
+type iKozaNo3 0123456
+type iKozaName3 A B C/123
+expect-text iBankName3 みずほ銀行
+expect-text iShitenName3 東京営業部
+key F7
+click btnGakkaiAdd
+set iSyozokuGakkai index:0
+click btnIdoAdd
+wait FormKaiin2_DlgEntry_Idoinfo
+set iIdoDate 2026/12/01
+set iIdoKbn index:1
+set iIdoIdo index:1
+type iIdoIdoMemo 異異異異異異異異異異異異異異異異異異異異異
+expect-text iIdoIdoMemo 異異異異異異異異異異異異異異異異異異異異
+capture ido
+key F11
+wait FormKaiin2_DlgEntry
+expect-value dvKaiinIdo.Count 1
+type iTaikaiDate 2099/12/31
+set iTaikaiJiyu index:4
+type iTaikaiJiyuEtc 退退退退退退退退退退退退退退退退退退退退退退退退退退退退退退退退退退退退退退退退退
+expect-text iTaikaiJiyuEtc 退退退退退退退退退退退退退退退退退退退退退退退退退退退退退退退退退退退退退退退退
+set iTaikaiJiyu index:3
+expect-value iTaikaiJiyuEtc.Enabled false
+expect-text iTaikaiJiyuEtc 退退退退退退退退退退退退退退退退退退退退退退退退退退退退退退退退退退退退退退退退
+set iIshikaiIdosaki index:0
+expect-text iIshikaiIdosaki 北海道医師会
+capture taikai
+set iBunshoSofu index:1
+set iFaxSofu index:1
+set iKaihiUchiwake index:1
+paste iMemo 備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備備\r\nX
+paste-add iMemo YZ
+expect-value iMemo.TextLength 1000
+type iTorokuDate 2100/12/31
+capture full3
+key F5
+capture full1
+key F6
+capture full2
+key F11
+wait FormKaiin2
+expect-value dvKaiin.Count 46
+capture list
+# 選択行は追加した会員。開き直す
+key F3
+wait FormKaiin2_DlgEntry
+expect-value iCode.Text 888888
+expect-text iName 𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷
+expect-text iNameFurigana ｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱ
+expect-text iNameOld 髙﨑①㈱ⅳ～－∥旧旧旧旧旧旧旧
+expect-text iNameFuriganaOld ｷｭｳ-ﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞﾞ
+expect-text iPost1 000
+expect-text iPost2 0000
+expect-text iAddr1 ああああああああああああああああああああああああああああああ
+expect-text iAddr2 aaaaaaaaaaaaaaaaaaaaaaaaaaaa'"
+expect-text iTel2_1 09000
+expect-text iTel2_2 0000
+expect-text iTel2_3 00001
+expect-text iTel1_1 0466
+expect-text iTel1_2 22
+expect-text iTel1_3 3333
+expect-text iFax_1 0466
+expect-text iFax_2 44
+expect-text iFax_3 5555
+expect-text iMail1 mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm@example.com
+# 登録の後は数で保存されて頭の 0 が落ちるので、比べない: expect-text iIsekiTourokuNo 0000001
+expect-text iShusshinKou 校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校校
+expect-text iShusshinDaigakuin 院,"'%_*[]院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院
+expect-text iNyukaiDate R06/02/29
+expect-text iShoninDate 令和 06年02月29日
+expect-text iShinseiDate 令和 06年02月29日
+expect-text iIsekiTorokuDate 平成 01年01月08日
+expect-text iBirthday 昭和 64年01月07日
+expect-text iSotsugyoNengetsu 平成 31年04月
+expect-text iShuryoNengetsu 令和 01年05月
+expect-text iGakuiNengetsu 昭和 01年12月
+expect-text iSex 男性
+expect-text iKaiinKbn その他
+expect-text iZaiseki 異動
+expect-text iIshikaiIdomae 北海道医師会
+expect-text iGenmen 研修医
+expect-text iTantoMainKamoku 内科
+expect-text iIryoKikan 1
+expect-text iIryoShisetsugyomu 診療所：開設者・代表者で管理者
+expect-text iIryoShiteiiEtc 他他他他他他他他他他他他他他他他他他他他
+expect-text iBankCD1 9999
+expect-text iShitenCD1 999
+expect-text iKozaType1 当座
+expect-text iKozaNo1 9999999
+expect-text iKozaName1 ｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱ
+expect-text iBankCD2 138
+expect-text iShitenCD2 611
+expect-text iKozaType2 普通
+expect-text iKozaNo2 0000001
+expect-text iKozaName2 ﾊﾟﾋﾟ()-.｢｣ﾞ
+expect-text iBankCD3 1
+expect-text iShitenCD3 1
+expect-text iKozaType3 当座
+expect-text iKozaNo3 0123456
+expect-text iKozaName3 A B C/123
+expect-text iTaikaiDate 令和 81年12月31日
+expect-text iTaikaiJiyu 医師会の異動
+expect-text iTaikaiJiyuEtc
+expect-text iIshikaiIdosaki 北海道医師会
+expect-text iBunshoSofu 自宅
+expect-text iFaxSofu 自宅
+expect-text iKaihiUchiwake 必要
+expect-text iTorokuDate 令和 82年12月31日
+expect-value iMemo.TextLength 1000
+show-table dvKaiinShinryo
+show-table dvKaiinKaihi
+show-table dvKaiinGakkai
+show-table dvKaiinIdo
+show-sql SELECT Kaiin_Shiteii FROM t_kaiin WHERE CD_Kaiin=888888
+capture re1
+# 何も変えずに閉じる
+key F12
+wait FormKaiin2
+# 支払方法 0 の会員 5002 をコピー追加(F004-3)
