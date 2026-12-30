@@ -15,6 +15,9 @@
 //   7. この PC 全体で同時に 2 本まで（環境変数 QA_LANES で変えられる）。何人で呼んでも、空くまで待つ。優先度と CPU の数も抑える
 //   8. 出力の検査（check.py）は、中で Excel を起動するので、同時に 1 つだけ
 //   9. 画像は、dwm.exe に描かせずに撮る（題の帯は Windows の古い形の絵になる）。環境変数 QA_CAPTURE_DWM=1 で、もとの撮り方に戻せる
+//  10. シナリオごとの時間を、<UITEST_WORK>/qa-times.tsv に 1 行ずつ書き足す（環境変数 QA_TIMES で、別のファイルにできる）。
+//      列は、終わった時刻・シナリオ・結果（合格・失敗・流せず）と、秒で、全体・枠待ち・用意・操作・照らし。
+//      枠待ち（同時に流す数の空きを待った時間）と、用意に入るドライバーのコンパイルは、1 回の呼び出しの初めのシナリオにだけ付く
 // 写しを直す先の行が見つからないときは、止まる。
 const fs = require('fs');
 const path = require('path');
@@ -260,6 +263,8 @@ sh = patch(sh, 'SCENARIOS="$HERE/scenarios"', 'SCENARIOS="${QA_SCENARIOS:-$HERE/
 sh = patch(sh, '$HERE/UiDriver/UiDriver.cs', '$HERE/UiDriver/QaUiDriver.cs');
 sh = patch(sh, '# ドライバーのコンパイル', `# 見えないデスクトップで動かす道具
 if [ -z "$QA_IN_SLOT" ]; then
+# QA: 枠を待つ前の時刻（ミリ秒）。枠の中の自分へ渡して、待った時間を出す
+export QA_T0="$(date +%s%3N)"
 rm -f "$WORKROOT/_driver/QaHidden.exe"
 "$CSC" -nologo -langversion:7.3 -target:exe "-out:$(cygpath -w "$WORKROOT/_driver/QaHidden.exe")" "$(cygpath -w "$HERE/UiDriver/QaHidden.cs")" 2>&1 | iconv -f CP932 -t UTF-8
 if [ ! -f "$WORKROOT/_driver/QaHidden.exe" ]; then
@@ -270,7 +275,50 @@ fi
 QA_IN_SLOT=1 exec "$WORKROOT/_driver/QaHidden.exe" --limit run "\${QA_LANES:-2}" "$(cygpath -w /usr/bin/sh)" "$0" "$@"
 fi
 
+# QA: シナリオごとの時間を、1 つの表（タブ区切り）に書き足す。時刻はミリ秒で持ち、表には秒で書く
+QA_TIMES="$(cygpath -u "\${QA_TIMES:-$WORKROOT/qa-times.tsv}")"
+mkdir -p "$(dirname "$QA_TIMES")"
+qa_now() { date +%s%3N; }
+qa_sec() { echo "$(( $1 / 1000 )).$(( $1 % 1000 / 100 ))"; }
+QA_TPREV="$(qa_now)"
+QA_WAIT=$(( QA_TPREV - \${QA_T0:-$QA_TPREV} ))
+QA_ID=""
+# 前のシナリオの 1 行を書く。繰り返しの先頭と、繰り返しの後で呼ぶ（途中で continue したシナリオの行も書けるように）
+qa_time_row() {
+  [ -n "$QA_ID" ] || return 0
+  qa_end="$(qa_now)"
+  if [ -z "$QA_TD1" ]; then
+    # 操作まで進まなかった（シナリオが無い、複製や DB の用意に失敗した）
+    qa_res="流せず"
+    QA_TD0="$qa_end"
+    QA_TD1="$qa_end"
+  elif [ "$QA_RC" != "0" ] || [ "\${QA_CHECK:-0}" != "0" ]; then
+    qa_res="失敗"
+  else
+    qa_res="合格"
+  fi
+  # 見出しは、ファイルが無いときだけ書く（set -C。並べて流しても、見出しが 2 つにならない）
+  ( set -C; printf '終わった時刻\\tシナリオ\\t結果\\t全体(秒)\\t枠待ち(秒)\\t用意(秒)\\t操作(秒)\\t照らし(秒)\\n' > "$QA_TIMES" ) 2> /dev/null
+  printf '%s\\t%s\\t%s\\t%s\\t%s\\t%s\\t%s\\t%s\\n' "$(date '+%Y-%m-%d %H:%M:%S')" "$QA_ID" "$qa_res" \\
+    "$(qa_sec $(( qa_end - QA_TPREV + QA_WAIT )))" "$(qa_sec $QA_WAIT)" "$(qa_sec $(( QA_TD0 - QA_TPREV )))" \\
+    "$(qa_sec $(( QA_TD1 - QA_TD0 )))" "$(qa_sec $(( \${QA_TC1:-$QA_TD1} - QA_TD1 )))" >> "$QA_TIMES"
+  QA_TPREV="$qa_end"
+  QA_WAIT=0
+  QA_ID=""
+  QA_TD0=""
+  QA_TD1=""
+  QA_TC1=""
+  QA_RC=""
+  QA_CHECK=""
+}
+
 # ドライバーのコンパイル`);
+// 時間の表: シナリオの始まり、操作の前後、照らしの後に時刻を取り、次のシナリオの先頭（と、繰り返しの後）で 1 行を書く
+sh = patch(sh, 'FAILED=0\nfor id in $IDS; do\n', 'FAILED=0\nfor id in $IDS; do\n  qa_time_row\n  QA_ID="$id"\n');
+sh = patch(sh, '  (cd "$WORK" && ', '  QA_TD0="$(qa_now)"\n  (cd "$WORK" && ');
+sh = patch(sh, '  RESULT=$?\n', '  RESULT=$?\n  QA_TD1="$(qa_now)"\n  QA_RC=$RESULT\n');
+sh = patch(sh, '"$WORK/check.log" 2>&1\n    if [ $? -ne 0 ]; then\n', '"$WORK/check.log" 2>&1\n    QA_CHECK=$?\n    QA_TC1="$(qa_now)"\n    if [ $QA_CHECK -ne 0 ]; then\n');
+sh = patch(sh, 'if [ $FAILED -ne 0 ]; then\n  echo "失敗があります"', 'qa_time_row\nif [ $FAILED -ne 0 ]; then\n  echo "失敗があります"');
 sh = patch(sh, '&& ./UiDriver.exe "', '&& "$WORKROOT/_driver/QaHidden.exe" "$(cygpath -w "$WORK/UiDriver.exe")" "');
 sh = patch(sh, 'PYTHONIOENCODING=utf-8 python "', 'PYTHONIOENCODING=utf-8 "$WORKROOT/_driver/QaHidden.exe" --limit excel 1 "${QA_PYTHON:-python}" "');
 sh = patch(sh, '      cp "$SRC/Data.db" "$WORK/Data.db"\n', '      echo "$id: QA では #db copy（開発用の実データ）を使いません"\n      FAILED=1\n      continue\n');

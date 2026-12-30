@@ -370,6 +370,7 @@ UITEST_WORK=<リポジトリの外の、担当ごとに別のフォルダー> sh
 | `QA_LANES` | この PC 全体で同時に流す数。既定は 2。利用者の許しなしに増やさない。途中で変えるときは [qa-load.sh](testdata/tools/qa-load.sh) を使う |
 | `QA_DB_DIR` | 自分の DB のフォルダー。シナリオに `#db 名前` と書くと `<名前>.db` を写して使う |
 | `QA_CAPTURE_DWM` | `1` にすると、画像をもとの撮り方（dwm.exe に描かせる）で撮る。題の帯の色を見たいときだけ使い、ほかの検査と重ねない |
+| `QA_TIMES` | シナリオごとの時間の表（タブ区切り）を書く所。書かなければ `<UITEST_WORK>/qa-times.tsv`。作業フォルダーを消す流し方のときは、消えない所を指定する。列の意味は `make-qa-runner.js` の「元との違い」の 10 |
 
 - アプリは、[QaHidden.cs](testdata/tools/QaHidden.cs) が作る、利用者に見えないデスクトップの中で動く。窓もフォーカスも利用者の画面には出ず、音も鳴らない。ドライバー（`UiDriver.exe`）を見えるデスクトップで直接動かすと、起動せずに止まる
 - 自分で作った検査用のプログラムや、画面を開くスクリプト（`Test/startup-test.ps1` など）も、必ず `<UITEST_WORK>/_driver/QaHidden.exe <コマンド> [引数…]` から動かす
