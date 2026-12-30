@@ -1,0 +1,53 @@
+# X08-r016-at-20190501 今日を 2019/05/01 にずらして、年間会費徴収明細書を、対象年を打たずに（初めの値＝今日の日時のまま）出す（gen-x08.py で作る。データの足し方は R016-2019 と同じ）
+#   期待値: 003301（2019/04/30 入会）は 1〜3 月、003302（2019/05/01 入会）は 1〜4 月が空欄。見出しは 2019年分。照らすのは X08-r016-at.check.py
+#qa QA-134
+#db qa-boundary
+#timeout 600
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9001, 9001, 37, 4, #2019/01/01#, 5500, '', 1, #2019/01/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9002, 9002, 37, 4, #2019/02/01#, 5500, '', 1, #2019/02/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9003, 9003, 37, 4, #2019/03/01#, 5500, '', 1, #2019/03/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9004, 9004, 37, 4, #2019/04/01#, 5500, '', 1, #2019/04/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9005, 9005, 37, 4, #2019/05/01#, 5500, '', 1, #2019/05/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9006, 9006, 37, 4, #2019/06/01#, 5500, '', 1, #2019/06/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9007, 9007, 37, 4, #2019/07/01#, 5500, '', 1, #2019/07/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9008, 9008, 37, 4, #2019/08/01#, 5500, '', 1, #2019/08/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9009, 9009, 37, 4, #2019/09/01#, 5500, '', 1, #2019/09/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9010, 9010, 37, 4, #2019/10/01#, 5500, '', 1, #2019/10/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9011, 9011, 37, 4, #2019/11/01#, 5500, '', 1, #2019/11/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9012, 9012, 37, 4, #2019/12/01#, 5500, '', 1, #2019/12/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9013, 9013, 38, 4, #2019/01/01#, 5500, '', 1, #2019/01/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9014, 9014, 38, 4, #2019/02/01#, 5500, '', 1, #2019/02/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9015, 9015, 38, 4, #2019/03/01#, 5500, '', 1, #2019/03/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9016, 9016, 38, 4, #2019/04/01#, 5500, '', 1, #2019/04/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9017, 9017, 38, 4, #2019/05/01#, 5500, '', 1, #2019/05/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9018, 9018, 38, 4, #2019/06/01#, 5500, '', 1, #2019/06/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9019, 9019, 38, 4, #2019/07/01#, 5500, '', 1, #2019/07/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9020, 9020, 38, 4, #2019/08/01#, 5500, '', 1, #2019/08/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9021, 9021, 38, 4, #2019/09/01#, 5500, '', 1, #2019/09/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9022, 9022, 38, 4, #2019/10/01#, 5500, '', 1, #2019/10/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9023, 9023, 38, 4, #2019/11/01#, 5500, '', 1, #2019/11/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9024, 9024, 38, 4, #2019/12/01#, 5500, '', 1, #2019/12/10#, 1)
+wait FormLogin2
+fake-now 2019/05/01 10:00:00
+culture
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+click btnRepChosyuMeisaiYear
+wait FormOutChosyuMeisaiYear2
+show-value iTaishoYear.Value
+show-text iTaishoYear
+set iKaiinFrom index:35
+show-value iKaiinFrom.Text
+set iKaiinTo index:36
+show-value iKaiinTo.Text
+key F9
+wait-long FormReportPreview2 180
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\e-2019-open.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutChosyuMeisaiYear2
+key F12
+wait FormMain2

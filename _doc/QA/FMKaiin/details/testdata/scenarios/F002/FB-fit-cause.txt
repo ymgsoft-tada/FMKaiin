@@ -1,0 +1,23 @@
+# FB-fit-cause スクロールにした画面で、帯（funckey）の上に空きができるわけの確かめ（QA-173）。帯を隠すと、スクロールの範囲が帯の高さぶん縮むか
+#   読み: FormFrame2.fitToWorkingArea は AutoScrollMinSize に、帯を含む中の大きさを入れる。Windows フォームは、下にドッキングした部品の高さを、その値に足してスクロールの範囲にする
+#look 値を書き出すだけ
+#qa QA-173
+#dpi-aware
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait-long FormMain2 120
+fake-monitor 1600 900 840
+click navHikiotoshi
+click btnHikiotoshi
+wait-long FormHikiotoshi2 60
+show-value AutoScrollMinSize
+show-value funckey.Bounds
+show-value DisplayRectangle
+call funckey.Hide
+show-value DisplayRectangle
+call funckey.Show
+show-value DisplayRectangle
+show-value funckey.Bounds
+key F12
+wait FormMain2

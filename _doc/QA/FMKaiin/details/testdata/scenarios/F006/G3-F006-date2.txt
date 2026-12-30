@@ -1,0 +1,42 @@
+# G3-F006-date2 会費予定額調整の月分で、範囲の外の年（3027/01）を打ったまま登録したときの保存の値と、年だけ（2027）を打ったときの値
+#   期待値: 範囲の外の年（3027/01）を打って保存した行は、いまの動き（端の 2100/12/31）。知らせなしに端へ変わるのは QA-020（要確認）なので、いまの動きを期待値にする
+#   ほかの行の月分は、どの行も月の 1 日（INV-67）
+#   年だけの値は、決まった正しい値が無いので表示だけ
+#qa QA-001 QA-020
+#spec-open QA-020
+#db qa-demo
+#timeout 900
+login 1 mihon
+wait-long FormMain2 120
+click navKaiin
+click btnKaiin
+wait-long FormKaiin2 60
+select-row grid 1
+key F9
+wait FormKaiin2_DlgChosei
+vkey F2
+type iDateYM 2027
+vkey Tab
+show-text iDateYM
+show-value iDateYM.Value
+focus iDateYM
+type iDateYM 2026/08
+vkey Tab
+focus iDateYM
+type iDateYM 2027
+vkey Tab
+show-text iDateYM
+show-value iDateYM.Value
+focus iDateYM
+type iDateYM 3027/01
+vkey Tab
+show-text iDateYM
+show-value iDateYM.Value
+type iKaihi 12000
+vkey Tab
+type iCost 4321
+vkey Tab
+vkey F11
+wait FormKaiin2
+must expect-sql 2100/12/31 SELECT KCS_DateYM FROM t_kaiin_chosei WHERE ID_Kaiin = 2 AND KCS_Cost = 4321
+must expect-sql 0 SELECT COUNT(*) FROM t_kaiin_chosei WHERE Day(KCS_DateYM) <> 1 AND KCS_Cost <> 4321

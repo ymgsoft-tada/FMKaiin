@@ -1,0 +1,68 @@
+# G5-dpi F027〜F034 を倍率を上げた画面（#dpi-aware）で開き、欄の配置を書き出して撮る。F027・F032 は知らせの窓も撮る（FormFrame2 のスクロール・SMsgBox・ファンクションキーの帯）
+#look 書き出して撮るだけ。100% の G5-look100 と比べる
+#dpi-aware
+#db qa-demo
+#timeout 900
+login 1 mihon
+wait-long FormMain2 120
+click navHikiotoshi
+click btnRepHikiotoshiKakunin
+wait-long FormOutHikiotoshiKakunin2 60
+layout-check F027-dpi
+capture F027-dpi
+set iTaishoYM 2030/01/01
+key F9
+wait SMsgBox
+capture F027-dpi-msg
+msgbox OK 出力するデータがありません
+wait FormOutHikiotoshiKakunin2
+key F12
+wait FormMain2
+click btnRepSeikyuMinyukin
+wait-long FormOutSeikyuMinyukin2 60
+layout-check F028-dpi
+capture F028-dpi
+key F12
+wait FormMain2
+click btnRepChosyuMeisaiYear
+wait-long FormOutChosyuMeisaiYear2 60
+layout-check F029-dpi
+capture F029-dpi
+key F12
+wait FormMain2
+click btnRepHikiKozaShukei
+wait-long FormOutHikiotoshiKozaShukei2 60
+layout-check F030-dpi
+capture F030-dpi
+key F12
+wait FormMain2
+click btnRepAtenaLabel
+wait-long FormOutAtenaLabel2 60
+layout-check F031-dpi
+capture F031-dpi
+key F12
+wait FormMain2
+click btnXlsFurikomi
+wait-long FormOutExcelFurikomi2 60
+layout-check F032-dpi
+capture F032-dpi
+set iDateYM 2030/01/01
+key F11
+wait SMsgBox
+capture F032-dpi-msg
+msgbox OK 対象となるデータがありません
+wait FormOutExcelFurikomi2
+key F12
+wait FormMain2
+click btnXlsFurikomiIrai
+wait-long FormOutExcelFurikomiIrai2 60
+layout-check F033-dpi
+capture F033-dpi
+key F12
+wait FormMain2
+click btnXlsNofusho
+wait-long FormOutExcelNofusho2 60
+layout-check F034-dpi
+capture F034-dpi
+key F12
+wait FormMain2

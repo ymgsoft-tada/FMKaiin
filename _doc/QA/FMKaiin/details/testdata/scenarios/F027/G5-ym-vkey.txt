@@ -1,0 +1,332 @@
+# G5-ym-vkey F027・F028・F030・F032〜F034 の年月の欄に、打鍵（vkey で 1 字ずつ）で年月を入れる。打ち間違い（302611）から打ち直す（QA-001 の直しの確かめ）
+#   期待値: 打ち直した値はその月の 1 日。201904 は 2019/04/01（平成 31年04月）、R1.5 は 2019/05/01
+#   範囲の外の年（3026）を端に寄せること（QA-020）は表示だけ
+#qa QA-001 QA-020
+#db qa-demo
+#timeout 900
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+# F027
+click btnRepHikiotoshiKakunin
+wait FormOutHikiotoshiKakunin2
+set rdoFukusu checked:true
+type iTaishoYM
+focus iTaishoYM
+vkey D3
+vkey D0
+vkey D2
+vkey D6
+vkey D1
+vkey D1
+vkey Tab
+show-value iTaishoYM.Value
+show-text iTaishoYM
+type iTaishoYM
+focus iTaishoYM
+vkey D2
+vkey D0
+vkey D2
+vkey D6
+vkey D1
+vkey D1
+vkey Tab
+must expect-value iTaishoYM.Value 2026/11/01
+type iTaishoYM
+focus iTaishoYM
+vkey D2
+vkey D0
+vkey D1
+vkey D9
+vkey D0
+vkey D4
+vkey Tab
+must expect-value iTaishoYM.Value 2019/04/01
+show-text iTaishoYM
+type iTaishoYM R1.5
+vkey Tab
+must expect-value iTaishoYM.Value 2019/05/01
+show-text iTaishoYM
+type iTaishoYMTo
+focus iTaishoYMTo
+vkey D3
+vkey D0
+vkey D2
+vkey D6
+vkey D1
+vkey D1
+vkey Tab
+show-value iTaishoYMTo.Value
+show-text iTaishoYMTo
+type iTaishoYMTo
+focus iTaishoYMTo
+vkey D2
+vkey D0
+vkey D2
+vkey D6
+vkey D1
+vkey D1
+vkey Tab
+must expect-value iTaishoYMTo.Value 2026/11/01
+type iTaishoYMTo
+focus iTaishoYMTo
+vkey D2
+vkey D0
+vkey D1
+vkey D9
+vkey D0
+vkey D4
+vkey Tab
+must expect-value iTaishoYMTo.Value 2019/04/01
+show-text iTaishoYMTo
+type iTaishoYMTo R1.5
+vkey Tab
+must expect-value iTaishoYMTo.Value 2019/05/01
+show-text iTaishoYMTo
+key F12
+wait FormMain2
+# F028
+click btnRepSeikyuMinyukin
+wait FormOutSeikyuMinyukin2
+type iTaishoYM
+focus iTaishoYM
+vkey D3
+vkey D0
+vkey D2
+vkey D6
+vkey D1
+vkey D1
+vkey Tab
+show-value iTaishoYM.Value
+show-text iTaishoYM
+type iTaishoYM
+focus iTaishoYM
+vkey D2
+vkey D0
+vkey D2
+vkey D6
+vkey D1
+vkey D1
+vkey Tab
+must expect-value iTaishoYM.Value 2026/11/01
+type iTaishoYM
+focus iTaishoYM
+vkey D2
+vkey D0
+vkey D1
+vkey D9
+vkey D0
+vkey D4
+vkey Tab
+must expect-value iTaishoYM.Value 2019/04/01
+show-text iTaishoYM
+type iTaishoYM R1.5
+vkey Tab
+must expect-value iTaishoYM.Value 2019/05/01
+show-text iTaishoYM
+key F12
+wait FormMain2
+# F030
+click btnRepHikiKozaShukei
+wait FormOutHikiotoshiKozaShukei2
+set rdoFukusu checked:true
+type iTaishoYM
+focus iTaishoYM
+vkey D3
+vkey D0
+vkey D2
+vkey D6
+vkey D1
+vkey D1
+vkey Tab
+show-value iTaishoYM.Value
+show-text iTaishoYM
+type iTaishoYM
+focus iTaishoYM
+vkey D2
+vkey D0
+vkey D2
+vkey D6
+vkey D1
+vkey D1
+vkey Tab
+must expect-value iTaishoYM.Value 2026/11/01
+type iTaishoYM
+focus iTaishoYM
+vkey D2
+vkey D0
+vkey D1
+vkey D9
+vkey D0
+vkey D4
+vkey Tab
+must expect-value iTaishoYM.Value 2019/04/01
+show-text iTaishoYM
+type iTaishoYM R1.5
+vkey Tab
+must expect-value iTaishoYM.Value 2019/05/01
+show-text iTaishoYM
+type iTaishoYMTo
+focus iTaishoYMTo
+vkey D3
+vkey D0
+vkey D2
+vkey D6
+vkey D1
+vkey D1
+vkey Tab
+show-value iTaishoYMTo.Value
+show-text iTaishoYMTo
+type iTaishoYMTo
+focus iTaishoYMTo
+vkey D2
+vkey D0
+vkey D2
+vkey D6
+vkey D1
+vkey D1
+vkey Tab
+must expect-value iTaishoYMTo.Value 2026/11/01
+type iTaishoYMTo
+focus iTaishoYMTo
+vkey D2
+vkey D0
+vkey D1
+vkey D9
+vkey D0
+vkey D4
+vkey Tab
+must expect-value iTaishoYMTo.Value 2019/04/01
+show-text iTaishoYMTo
+type iTaishoYMTo R1.5
+vkey Tab
+must expect-value iTaishoYMTo.Value 2019/05/01
+show-text iTaishoYMTo
+key F12
+wait FormMain2
+# F032
+click btnXlsFurikomi
+wait FormOutExcelFurikomi2
+type iDateYM
+focus iDateYM
+vkey D3
+vkey D0
+vkey D2
+vkey D6
+vkey D1
+vkey D1
+vkey Tab
+show-value iDateYM.Value
+show-text iDateYM
+type iDateYM
+focus iDateYM
+vkey D2
+vkey D0
+vkey D2
+vkey D6
+vkey D1
+vkey D1
+vkey Tab
+must expect-value iDateYM.Value 2026/11/01
+type iDateYM
+focus iDateYM
+vkey D2
+vkey D0
+vkey D1
+vkey D9
+vkey D0
+vkey D4
+vkey Tab
+must expect-value iDateYM.Value 2019/04/01
+show-text iDateYM
+type iDateYM R1.5
+vkey Tab
+must expect-value iDateYM.Value 2019/05/01
+show-text iDateYM
+show-value iDate.Value
+key F12
+wait FormMain2
+# F033
+click btnXlsFurikomiIrai
+wait FormOutExcelFurikomiIrai2
+type iDateYM
+focus iDateYM
+vkey D3
+vkey D0
+vkey D2
+vkey D6
+vkey D1
+vkey D1
+vkey Tab
+show-value iDateYM.Value
+show-text iDateYM
+type iDateYM
+focus iDateYM
+vkey D2
+vkey D0
+vkey D2
+vkey D6
+vkey D1
+vkey D1
+vkey Tab
+must expect-value iDateYM.Value 2026/11/01
+type iDateYM
+focus iDateYM
+vkey D2
+vkey D0
+vkey D1
+vkey D9
+vkey D0
+vkey D4
+vkey Tab
+must expect-value iDateYM.Value 2019/04/01
+show-text iDateYM
+type iDateYM R1.5
+vkey Tab
+must expect-value iDateYM.Value 2019/05/01
+show-text iDateYM
+show-value iDate.Value
+key F12
+wait FormMain2
+# F034
+click btnXlsNofusho
+wait FormOutExcelNofusho2
+type iDateYM
+focus iDateYM
+vkey D3
+vkey D0
+vkey D2
+vkey D6
+vkey D1
+vkey D1
+vkey Tab
+show-value iDateYM.Value
+show-text iDateYM
+type iDateYM
+focus iDateYM
+vkey D2
+vkey D0
+vkey D2
+vkey D6
+vkey D1
+vkey D1
+vkey Tab
+must expect-value iDateYM.Value 2026/11/01
+type iDateYM
+focus iDateYM
+vkey D2
+vkey D0
+vkey D1
+vkey D9
+vkey D0
+vkey D4
+vkey Tab
+must expect-value iDateYM.Value 2019/04/01
+show-text iDateYM
+type iDateYM R1.5
+vkey Tab
+must expect-value iDateYM.Value 2019/05/01
+show-text iDateYM
+show-value iDate.Value
+key F12
+wait FormMain2

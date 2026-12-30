@@ -1,0 +1,26 @@
+# RS-F019-ro-yes 読み取り専用の印を付けた同じ名前のファイルへ保存し、OS の上書きの確かめに「はい」と答える（F019 の B6。RS-F019-ro で、OS は先に断らず上書きの確かめを出したため）
+#   期待値: 「はい」の後に OS が「このファイルは読み取り専用に設定されています。」と断り、保存の画面を取り消すと製品は何も書かない（知らせもエラー ログも無い）。ファイルの中身は変わらない
+#   仕掛けは作業フォルダーの写しの out\ro.xlsx にだけ。最後に attr rw で戻す
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait FormMain2
+click navKaiin
+click btnXlsNenkanChoshu
+wait FormOutExcelNenkanChoshu2
+set iKaiinFrom index:0
+key F11
+filedialog out\ro.xlsx
+sleep 1500
+wait FormOutExcelNenkanChoshu2
+file-info out\ro.xlsx
+attr out\ro.xlsx ro
+set rdoJisseki checked:true
+key F11
+filedialog-chain out\ro.xlsx Yes,OK
+sleep 3000
+show-top
+must msgbox-none
+capture RS-F019-ro-yes-after
+file-info out\ro.xlsx
+attr out\ro.xlsx rw

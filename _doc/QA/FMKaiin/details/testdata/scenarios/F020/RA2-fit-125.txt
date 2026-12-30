@@ -1,0 +1,233 @@
+# RA2-fit-125 倍率 125% で 1920×1080（作業領域 1920×1020） のディスプレイに見せて、引落業務のメニューの画面（F020・F021・F023〜F030・F032〜F034）を順に開く。作業領域に収まらない画面がスクロールになるか、帯（funckey）の上に空きができるか（QA-054 の直し、QA-173）を書き出して撮る
+#   命令 fake-monitor・scroll-to は G2 が足したもの（testdata/tools/G2Commands.cs）。F022・F031 は FB の FB-fit-125・FB-fit-150 が見たので入れない
+#look 大きさ・スクロールの範囲・帯の位置を書き出して撮るだけ
+#qa QA-054 QA-173
+#dpi-aware
+#db qa-demo
+#timeout 1200
+login 1 mihon
+wait-long FormMain2 120
+fake-monitor 1920 1080 1020
+click navHikiotoshi
+click btnHikiotoshi
+wait-long FormHikiotoshi2 60
+set iDateYM 2026/12/01
+wait FormHikiotoshi2
+select-row grid 0
+key F8
+wait-long FormHikiotoshi2_DlgEntry 60
+try show-value Size
+try show-value Location
+try show-value ClientSize
+try show-value AutoScroll
+try show-value AutoScrollMinSize
+try show-value DisplayRectangle
+try show-value VerticalScroll.Visible
+try show-value HorizontalScroll.Visible
+try show-value funckey.Bounds
+capture RA2-fit-125-F021-top
+scroll-to 0 9999
+try show-value funckey.Bounds
+capture RA2-fit-125-F021-end
+key F12
+wait FormHikiotoshi2
+key F12
+wait FormMain2
+click navHikiotoshi
+click btnCreateIfaxFile
+wait-long FormCreateIfaxFile2 60
+try show-value Size
+try show-value Location
+try show-value ClientSize
+try show-value AutoScroll
+try show-value AutoScrollMinSize
+try show-value DisplayRectangle
+try show-value VerticalScroll.Visible
+try show-value HorizontalScroll.Visible
+try show-value funckey.Bounds
+capture RA2-fit-125-F023-top
+scroll-to 0 9999
+try show-value funckey.Bounds
+capture RA2-fit-125-F023-end
+key F12
+wait FormMain2
+click navHikiotoshi
+click btnRepHikiMeisai
+wait-long FormOutHikiotoshiKaiinMeisai2 60
+try show-value Size
+try show-value Location
+try show-value ClientSize
+try show-value AutoScroll
+try show-value AutoScrollMinSize
+try show-value DisplayRectangle
+try show-value VerticalScroll.Visible
+try show-value HorizontalScroll.Visible
+try show-value funckey.Bounds
+capture RA2-fit-125-F024-top
+scroll-to 0 9999
+try show-value funckey.Bounds
+capture RA2-fit-125-F024-end
+key F12
+wait FormMain2
+click navHikiotoshi
+click btnRepHikiIkaiMeisai
+wait-long FormOutHikiotoshiIkaiMeisai2 60
+try show-value Size
+try show-value Location
+try show-value ClientSize
+try show-value AutoScroll
+try show-value AutoScrollMinSize
+try show-value DisplayRectangle
+try show-value VerticalScroll.Visible
+try show-value HorizontalScroll.Visible
+try show-value funckey.Bounds
+capture RA2-fit-125-F025-top
+scroll-to 0 9999
+try show-value funckey.Bounds
+capture RA2-fit-125-F025-end
+key F12
+wait FormMain2
+click navHikiotoshi
+click btnRepHikiIkaiShukei
+wait-long FormOutHikiotoshiIkaiShukei2 60
+try show-value Size
+try show-value Location
+try show-value ClientSize
+try show-value AutoScroll
+try show-value AutoScrollMinSize
+try show-value DisplayRectangle
+try show-value VerticalScroll.Visible
+try show-value HorizontalScroll.Visible
+try show-value funckey.Bounds
+capture RA2-fit-125-F026-top
+scroll-to 0 9999
+try show-value funckey.Bounds
+capture RA2-fit-125-F026-end
+key F12
+wait FormMain2
+click navHikiotoshi
+click btnRepHikiotoshiKakunin
+wait-long FormOutHikiotoshiKakunin2 60
+try show-value Size
+try show-value Location
+try show-value ClientSize
+try show-value AutoScroll
+try show-value AutoScrollMinSize
+try show-value DisplayRectangle
+try show-value VerticalScroll.Visible
+try show-value HorizontalScroll.Visible
+try show-value funckey.Bounds
+capture RA2-fit-125-F027-top
+scroll-to 0 9999
+try show-value funckey.Bounds
+capture RA2-fit-125-F027-end
+key F12
+wait FormMain2
+click navHikiotoshi
+click btnRepSeikyuMinyukin
+wait-long FormOutSeikyuMinyukin2 60
+try show-value Size
+try show-value Location
+try show-value ClientSize
+try show-value AutoScroll
+try show-value AutoScrollMinSize
+try show-value DisplayRectangle
+try show-value VerticalScroll.Visible
+try show-value HorizontalScroll.Visible
+try show-value funckey.Bounds
+capture RA2-fit-125-F028-top
+scroll-to 0 9999
+try show-value funckey.Bounds
+capture RA2-fit-125-F028-end
+key F12
+wait FormMain2
+click navHikiotoshi
+click btnRepChosyuMeisaiYear
+wait-long FormOutChosyuMeisaiYear2 60
+try show-value Size
+try show-value Location
+try show-value ClientSize
+try show-value AutoScroll
+try show-value AutoScrollMinSize
+try show-value DisplayRectangle
+try show-value VerticalScroll.Visible
+try show-value HorizontalScroll.Visible
+try show-value funckey.Bounds
+capture RA2-fit-125-F029-top
+scroll-to 0 9999
+try show-value funckey.Bounds
+capture RA2-fit-125-F029-end
+key F12
+wait FormMain2
+click navHikiotoshi
+click btnRepHikiKozaShukei
+wait-long FormOutHikiotoshiKozaShukei2 60
+try show-value Size
+try show-value Location
+try show-value ClientSize
+try show-value AutoScroll
+try show-value AutoScrollMinSize
+try show-value DisplayRectangle
+try show-value VerticalScroll.Visible
+try show-value HorizontalScroll.Visible
+try show-value funckey.Bounds
+capture RA2-fit-125-F030-top
+scroll-to 0 9999
+try show-value funckey.Bounds
+capture RA2-fit-125-F030-end
+key F12
+wait FormMain2
+click navHikiotoshi
+click btnXlsFurikomi
+wait-long FormOutExcelFurikomi2 60
+try show-value Size
+try show-value Location
+try show-value ClientSize
+try show-value AutoScroll
+try show-value AutoScrollMinSize
+try show-value DisplayRectangle
+try show-value VerticalScroll.Visible
+try show-value HorizontalScroll.Visible
+try show-value funckey.Bounds
+capture RA2-fit-125-F032-top
+scroll-to 0 9999
+try show-value funckey.Bounds
+capture RA2-fit-125-F032-end
+key F12
+wait FormMain2
+click navHikiotoshi
+click btnXlsFurikomiIrai
+wait-long FormOutExcelFurikomiIrai2 60
+try show-value Size
+try show-value Location
+try show-value ClientSize
+try show-value AutoScroll
+try show-value AutoScrollMinSize
+try show-value DisplayRectangle
+try show-value VerticalScroll.Visible
+try show-value HorizontalScroll.Visible
+try show-value funckey.Bounds
+capture RA2-fit-125-F033-top
+scroll-to 0 9999
+try show-value funckey.Bounds
+capture RA2-fit-125-F033-end
+key F12
+wait FormMain2
+click navHikiotoshi
+click btnXlsNofusho
+wait-long FormOutExcelNofusho2 60
+try show-value Size
+try show-value Location
+try show-value ClientSize
+try show-value AutoScroll
+try show-value AutoScrollMinSize
+try show-value DisplayRectangle
+try show-value VerticalScroll.Visible
+try show-value HorizontalScroll.Visible
+try show-value funckey.Bounds
+capture RA2-fit-125-F034-top
+scroll-to 0 9999
+try show-value funckey.Bounds
+capture RA2-fit-125-F034-end
+key F12
+wait FormMain2

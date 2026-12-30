@@ -1,0 +1,46 @@
+ok 7 login 1 mihon
+ok 8 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 9 click navKaiin
+ok 10 click btnRepKaiinList
+ok 11 wait FormOutKaiinList2  [タイトル: 会員一覧表]
+ok 12 type iKaiinFrom 10002  [→ 「10002」（5 字）]
+ok 13 vkey Tab  [フォーカス: iKaiinTo]
+ok 14 type iKaiinTo 10003  [→ 「10003」（5 字）]
+ok 15 vkey Ctrl+Shift+D6  [フォーカス: iKaiinTo]
+ok 16 show-text iKaiinTo  [「10003\x1E」（6 字）]
+ok 17 vkey Tab  [フォーカス: chkZaiseki]
+ok 18 show-text iKaiinTo  [「」（0 字）]
+ok 19 show-value iKaiinTo.SelectedValue  [値: ]
+ok 20 vkey F9  [フォーカス: ppc]
+ok 21 sleep 3000
+ok 22 show-top  [FormReportPreview2 印刷プレビュー]
+ok 23 try wait-long FormReportPreview2 60  [OK タイトル: 印刷プレビュー]
+ok 24 try dump-table repInfo.View out\f011.tsv  [OK 行数: 15]
+ok 25 try close  [OK ]
+ok 26 sleep 1500
+ok 27 show-top  [FormOutKaiinList2 会員一覧表]
+ok 28 wait FormOutKaiinList2  [タイトル: 会員一覧表]
+ok 29 key F12
+ok 30 wait FormMain2  [タイトル: 会員管理システム]
+ok 31 click btnRepIryoKikanList
+ok 32 wait FormOutIryoKikan2  [タイトル: 医療機関一覧表]
+ok 33 type iIryoFrom 20002  [→ 「20002」（5 字）]
+ok 34 vkey Tab  [フォーカス: iIryoTo]
+ok 35 type iIryoTo 20003  [→ 「20003」（5 字）]
+ok 36 vkey Ctrl+Shift+D6  [フォーカス: iIryoTo]
+ok 37 show-text iIryoTo  [「20003\x1E」（6 字）]
+ok 38 vkey Tab  [フォーカス: iKumiCode]
+ok 39 show-text iIryoTo  [「」（0 字）]
+ok 40 show-value iIryoTo.SelectedValue  [値: ]
+ok 41 vkey F9  [フォーカス: ppc]
+ok 42 sleep 3000
+ok 43 show-top  [FormReportPreview2 印刷プレビュー]
+ok 44 try wait-long FormReportPreview2 60  [OK タイトル: 印刷プレビュー]
+ok 45 try dump-table repInfo.View out\f0122.tsv  [OK 行数: 15]
+ok 46 try close  [OK ]
+ok 47 sleep 1500
+ok 48 show-top  [FormOutIryoKikan2 医療機関一覧表]
+ok 49 wait FormOutIryoKikan2  [タイトル: 医療機関一覧表]
+ok 50 key F12
+ok 51 wait FormMain2  [タイトル: 会員管理システム]
+ALL PASSED

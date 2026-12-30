@@ -1,0 +1,436 @@
+# RA3-fit-150 倍率 125% で 1600×900（作業領域 1600×840。1920×1080・150% と画面との比が同じ） のディスプレイに見せて、ログイン・メインメニューと、マスター設定の画面（F036〜F049。一覧から開く入力の画面は追加と、データのある行の訂正）を順に開く。作業領域に収まらない画面がスクロールになるか、帯（funckey）の上に空きができるか（QA-054 の直し、QA-173）
+#   命令 fake-monitor・scroll-to は G2 が足したもの（testdata/tools/G2Commands.cs）
+#   ログインは、開いた後（大きさの判定の後）に fake-monitor を書くので、判定には効かない。大きさを書き出すだけ
+#   スクロールになる見込みの画面（150% に当たる比の F046・F048）は、いちばん下の欄へ focus、帯まで scroll-to、打って F11 で登録できるかを見る
+#   大きさ・スクロールの範囲・帯の位置は書き出して撮るだけで比べない（比べるのは、登録の行の must だけ）
+#qa QA-054 QA-173 QA-174
+#dpi-aware
+#db qa-demo
+#timeout 1500
+wait FormLogin2
+fake-monitor 1600 900 840
+try show-value Size
+try show-value AutoScroll
+capture RA3-150-F001
+login 1 mihon
+wait-long FormMain2 120
+try show-value Size
+try show-value Location
+try show-value AutoScroll
+capture RA3-150-F002
+click navMaster
+click btnMasterBasic
+wait-long FormMasterBasic2 60
+key F5
+wait FormMasterBasic2_Bank
+try show-value Size
+try show-value ClientSize
+try show-value Location
+try show-value AutoScroll
+try show-value AutoScrollMinSize
+try show-value DisplayRectangle
+try show-value VerticalScroll.Visible
+try show-value HorizontalScroll.Visible
+try show-value funckey.Bounds
+capture RA3-150-F036-top
+scroll-to 0 9999
+try show-value funckey.Bounds
+try show-value DisplayRectangle
+capture RA3-150-F036-end
+scroll-to 0 0
+key F2
+wait FormMasterBasic2_Bank_DlgEntry
+try show-value Size
+try show-value ClientSize
+try show-value Location
+try show-value AutoScroll
+try show-value AutoScrollMinSize
+try show-value DisplayRectangle
+try show-value VerticalScroll.Visible
+try show-value HorizontalScroll.Visible
+try show-value funckey.Bounds
+capture RA3-150-F037-add-top
+scroll-to 0 9999
+try show-value funckey.Bounds
+try show-value DisplayRectangle
+capture RA3-150-F037-add-end
+scroll-to 0 0
+key F12
+try msgbox Yes
+wait FormMasterBasic2_Bank
+select-row grid 0
+key F3
+wait FormMasterBasic2_Bank_DlgEntry
+try show-value Size
+try show-value ClientSize
+try show-value Location
+try show-value AutoScroll
+try show-value AutoScrollMinSize
+try show-value DisplayRectangle
+try show-value VerticalScroll.Visible
+try show-value HorizontalScroll.Visible
+try show-value funckey.Bounds
+capture RA3-150-F037-edit-top
+scroll-to 0 9999
+try show-value funckey.Bounds
+try show-value DisplayRectangle
+capture RA3-150-F037-edit-end
+scroll-to 0 0
+key F12
+try msgbox Yes
+wait FormMasterBasic2_Bank
+key F12
+wait FormMasterBasic2
+key F12
+wait FormMain2
+click navMaster
+click btnMasterTantosha
+wait FormMasterTantosha2
+key F2
+wait FormMasterTantosha2_DlgEntry
+try show-value Size
+try show-value ClientSize
+try show-value Location
+try show-value AutoScroll
+try show-value AutoScrollMinSize
+try show-value DisplayRectangle
+try show-value VerticalScroll.Visible
+try show-value HorizontalScroll.Visible
+try show-value funckey.Bounds
+capture RA3-150-F039-1-top
+scroll-to 0 9999
+try show-value funckey.Bounds
+try show-value DisplayRectangle
+capture RA3-150-F039-1-end
+scroll-to 0 0
+key F12
+try msgbox Yes
+wait FormMasterTantosha2
+select-row grid 0
+key F3
+wait FormMasterTantosha2_DlgEntry
+try show-value Size
+try show-value ClientSize
+try show-value Location
+try show-value AutoScroll
+try show-value AutoScrollMinSize
+try show-value DisplayRectangle
+try show-value VerticalScroll.Visible
+try show-value HorizontalScroll.Visible
+try show-value funckey.Bounds
+capture RA3-150-F039-2-top
+scroll-to 0 9999
+try show-value funckey.Bounds
+try show-value DisplayRectangle
+capture RA3-150-F039-2-end
+scroll-to 0 0
+key F5
+wait FormMasterTantosha2_DlgPwd
+try show-value Size
+try show-value ClientSize
+try show-value Location
+try show-value AutoScroll
+try show-value AutoScrollMinSize
+try show-value DisplayRectangle
+try show-value VerticalScroll.Visible
+try show-value HorizontalScroll.Visible
+try show-value funckey.Bounds
+capture RA3-150-F040-top
+scroll-to 0 9999
+try show-value funckey.Bounds
+try show-value DisplayRectangle
+capture RA3-150-F040-end
+scroll-to 0 0
+key F12
+try msgbox Yes
+wait FormMasterTantosha2_DlgEntry
+key F12
+try msgbox Yes
+wait FormMasterTantosha2
+key F12
+wait FormMain2
+click navMaster
+click btnMasterBankCode
+wait FormMasterBankCode2
+try show-value Size
+try show-value ClientSize
+try show-value Location
+try show-value AutoScroll
+try show-value AutoScrollMinSize
+try show-value DisplayRectangle
+try show-value VerticalScroll.Visible
+try show-value HorizontalScroll.Visible
+try show-value funckey.Bounds
+capture RA3-150-F041-top
+scroll-to 0 9999
+try show-value funckey.Bounds
+try show-value DisplayRectangle
+capture RA3-150-F041-end
+scroll-to 0 0
+key F2
+wait FormMasterBankCode2_DlgEntry
+try show-value Size
+try show-value ClientSize
+try show-value Location
+try show-value AutoScroll
+try show-value AutoScrollMinSize
+try show-value DisplayRectangle
+try show-value VerticalScroll.Visible
+try show-value HorizontalScroll.Visible
+try show-value funckey.Bounds
+capture RA3-150-F042-add-top
+scroll-to 0 9999
+try show-value funckey.Bounds
+try show-value DisplayRectangle
+capture RA3-150-F042-add-end
+scroll-to 0 0
+key F12
+try msgbox Yes
+wait FormMasterBankCode2
+select-row grid 0
+key F3
+wait FormMasterBankCode2_DlgEntry
+try show-value Size
+try show-value ClientSize
+try show-value Location
+try show-value AutoScroll
+try show-value AutoScrollMinSize
+try show-value DisplayRectangle
+try show-value VerticalScroll.Visible
+try show-value HorizontalScroll.Visible
+try show-value funckey.Bounds
+capture RA3-150-F042-edit-top
+scroll-to 0 9999
+try show-value funckey.Bounds
+try show-value DisplayRectangle
+capture RA3-150-F042-edit-end
+scroll-to 0 0
+key F12
+try msgbox Yes
+wait FormMasterBankCode2
+key F12
+wait FormMain2
+click navMaster
+click btnMasterShinryoka
+wait FormMasterShinryoka2
+try show-value Size
+try show-value ClientSize
+try show-value Location
+try show-value AutoScroll
+try show-value AutoScrollMinSize
+try show-value DisplayRectangle
+try show-value VerticalScroll.Visible
+try show-value HorizontalScroll.Visible
+try show-value funckey.Bounds
+capture RA3-150-F043-top
+scroll-to 0 9999
+try show-value funckey.Bounds
+try show-value DisplayRectangle
+capture RA3-150-F043-end
+scroll-to 0 0
+key F2
+wait FormMasterShinryoka2_DlgEntry
+try show-value Size
+try show-value ClientSize
+try show-value Location
+try show-value AutoScroll
+try show-value AutoScrollMinSize
+try show-value DisplayRectangle
+try show-value VerticalScroll.Visible
+try show-value HorizontalScroll.Visible
+try show-value funckey.Bounds
+capture RA3-150-F044-add-top
+scroll-to 0 9999
+try show-value funckey.Bounds
+try show-value DisplayRectangle
+capture RA3-150-F044-add-end
+scroll-to 0 0
+key F12
+try msgbox Yes
+wait FormMasterShinryoka2
+select-row grid 0
+key F3
+wait FormMasterShinryoka2_DlgEntry
+try show-value Size
+try show-value ClientSize
+try show-value Location
+try show-value AutoScroll
+try show-value AutoScrollMinSize
+try show-value DisplayRectangle
+try show-value VerticalScroll.Visible
+try show-value HorizontalScroll.Visible
+try show-value funckey.Bounds
+capture RA3-150-F044-edit-top
+scroll-to 0 9999
+try show-value funckey.Bounds
+try show-value DisplayRectangle
+capture RA3-150-F044-edit-end
+scroll-to 0 0
+key F12
+try msgbox Yes
+wait FormMasterShinryoka2
+key F12
+wait FormMain2
+click navMaster
+click btnMasterIryoKikan
+wait FormMasterIryoKikan2
+key F2
+wait FormMasterIryoKikan2_DlgEntry
+try show-value Size
+try show-value ClientSize
+try show-value Location
+try show-value AutoScroll
+try show-value AutoScrollMinSize
+try show-value DisplayRectangle
+try show-value VerticalScroll.Visible
+try show-value HorizontalScroll.Visible
+try show-value funckey.Bounds
+capture RA3-150-F046-add-top
+scroll-to 0 9999
+try show-value funckey.Bounds
+try show-value DisplayRectangle
+capture RA3-150-F046-add-end
+scroll-to 0 0
+focus iTaikaiKbn
+try show-value VerticalScroll.Value
+try show-value HorizontalScroll.Value
+capture RA3-150-F046-add-focus
+scroll-to 0 0
+type iCode 99997
+type iShisetsuName 収まり
+type iShisetsuKana ｵｻﾏﾘ
+focus iTaikaiKbn
+key F11
+wait FormMasterIryoKikan2
+must expect-sql 1 SELECT COUNT(*) FROM t_iryokikan WHERE IRK_Code = 99997 AND IRK_Name = '収まり'
+select-row grid 0
+key F3
+wait FormMasterIryoKikan2_DlgEntry
+try show-value Size
+try show-value ClientSize
+try show-value Location
+try show-value AutoScroll
+try show-value AutoScrollMinSize
+try show-value DisplayRectangle
+try show-value VerticalScroll.Visible
+try show-value HorizontalScroll.Visible
+try show-value funckey.Bounds
+capture RA3-150-F046-edit-top
+scroll-to 0 9999
+try show-value funckey.Bounds
+try show-value DisplayRectangle
+capture RA3-150-F046-edit-end
+scroll-to 0 0
+try show-text iCode
+focus iTaikaiKbn
+try show-value VerticalScroll.Value
+type iAddr2 RA3訂正
+key F11
+wait FormMasterIryoKikan2
+must expect-sql 1 SELECT COUNT(*) FROM t_iryokikan WHERE IRK_Addr2 = 'RA3訂正'
+key F12
+wait FormMain2
+click navMaster
+click btnMasterIkaiKaihi
+wait FormMasterKaihi2
+key F2
+wait FormMasterKaihi2_DlgEntry
+try show-value Size
+try show-value ClientSize
+try show-value Location
+try show-value AutoScroll
+try show-value AutoScrollMinSize
+try show-value DisplayRectangle
+try show-value VerticalScroll.Visible
+try show-value HorizontalScroll.Visible
+try show-value funckey.Bounds
+capture RA3-150-F048-add-top
+scroll-to 0 9999
+try show-value funckey.Bounds
+try show-value DisplayRectangle
+capture RA3-150-F048-add-end
+scroll-to 0 0
+focus iBankIfax
+try show-value VerticalScroll.Value
+try show-value HorizontalScroll.Value
+capture RA3-150-F048-add-focus
+type iBankCD 138
+type iShitenCD 611
+vkey F9
+wait FormSelectorBankCode2
+try show-value Size
+try show-value ClientSize
+try show-value Location
+try show-value AutoScroll
+try show-value AutoScrollMinSize
+try show-value DisplayRectangle
+try show-value VerticalScroll.Visible
+try show-value HorizontalScroll.Visible
+try show-value funckey.Bounds
+capture RA3-150-F049-top
+scroll-to 0 9999
+try show-value funckey.Bounds
+try show-value DisplayRectangle
+capture RA3-150-F049-end
+scroll-to 0 0
+key F12
+wait FormMasterKaihi2_DlgEntry
+set iKbnKaihi index:0
+type iCode 99991
+type iName 収まり
+type iShortName 収まり
+set iKaihiZokusei index:0
+type iBankCD
+type iShitenCD
+focus iBankIfax
+key F11
+wait FormMasterKaihi2
+must expect-sql 1 SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi = 99991 AND Kaihi_Name = '収まり'
+select-row grid 0
+key F3
+wait FormMasterKaihi2_DlgEntry
+try show-value Size
+try show-value ClientSize
+try show-value Location
+try show-value AutoScroll
+try show-value AutoScrollMinSize
+try show-value DisplayRectangle
+try show-value VerticalScroll.Visible
+try show-value HorizontalScroll.Visible
+try show-value funckey.Bounds
+capture RA3-150-F048-edit-top
+scroll-to 0 9999
+try show-value funckey.Bounds
+try show-value DisplayRectangle
+capture RA3-150-F048-edit-end
+scroll-to 0 0
+try show-text iCode
+focus iBankIfax
+try show-value VerticalScroll.Value
+type iBiko RA3訂正
+key F11
+wait FormMasterKaihi2
+must expect-sql 1 SELECT COUNT(*) FROM t_kaihi WHERE Kaihi_Biko = 'RA3訂正'
+select-row grid 0
+key F5
+wait FormMasterKaihi2_DlgEntry
+try show-value Size
+try show-value ClientSize
+try show-value Location
+try show-value AutoScroll
+try show-value AutoScrollMinSize
+try show-value DisplayRectangle
+try show-value VerticalScroll.Visible
+try show-value HorizontalScroll.Visible
+try show-value funckey.Bounds
+capture RA3-150-F048-copy-top
+scroll-to 0 9999
+try show-value funckey.Bounds
+try show-value DisplayRectangle
+capture RA3-150-F048-copy-end
+scroll-to 0 0
+key F12
+try msgbox Yes
+wait FormMasterKaihi2
+key F12
+wait FormMain2

@@ -1,0 +1,181 @@
+# F017 各種医会等申請書の画面: 初めの状態・会員の打ち方・退会者の扱い・書類タイプ・保存の画面（取り消し・拡張子・上書き）・2 度押し・開かれているファイル・開閉のくり返し
+#   期待値: 初めは会員が空・新入会・退会者を含めない、フォーカスは会員。会員が空の F11 は空欄の知らせで止まる。0 埋めなしのコードと氏名の一部で選べる。退会者はチェックを付けたときだけ選べ、外すと欄も空になる（QA-077 の正しくは）
+#   期待値: 「いいえ」では変わらず、「はい」で上書きする。.xls と拡張子なしは .xlsx になる。開かれているファイルへは保存できず、知らせで止まり、元のファイルは変わらない（QA-086 の正しくは、わけの分かる知らせ。ここでは知らせが出ることと、元のまま残ることだけを見る）
+#   中身の比べは G4-F017-ops.check.py（「いいえ」・開かれていて保存できなかった後は保存の前と同じ、「はい」の後は違う）
+#qa QA-077 QA-086 QA-078 QA-004
+#spec-open QA-078
+#errlog-ok lk.xlsx' にアクセスできません
+#db qa-demo
+#timeout 1500
+login 1 mihon
+wait FormMain2
+click navKaiin
+open-time click:btnXlsKaihiShinsei FormOutExcelKaihiShinsei2
+must expect-focus iKaiinFrom
+must expect-value iKaiinFrom.SelectedValue
+must expect-value rdoNyukai.Checked true
+must expect-value chkTaikai.Checked false
+must expect-value iKaiinFrom.RowCount 14
+tab-order Tab 4
+tab-order Shift+Tab 4
+capture F017-initial
+layout F017-layout
+# ---- 会員を選ばずに F11（A4）
+vkey F11
+expect-tooltip 空欄
+msgbox-none
+must expect-focus iKaiinFrom
+# ---- 会員の打ち方（A1・A2・A3・A6）
+type iKaiinFrom 10001
+press Tab
+must expect-value iKaiinFrom.SelectedValue 1
+type iKaiinFrom 010001
+press Tab
+show-text iKaiinFrom
+show-value iKaiinFrom.SelectedValue
+type iKaiinFrom 市民
+press Tab
+show-text iKaiinFrom
+show-value iKaiinFrom.SelectedValue
+type iKaiinFrom 99999
+press Tab
+must expect-value iKaiinFrom.SelectedValue
+paste iKaiinFrom \s10003\s
+press Tab
+show-text iKaiinFrom
+show-value iKaiinFrom.SelectedValue
+type iKaiinFrom 10002
+vkey Ctrl+Shift+D6
+press Tab
+show-text iKaiinFrom
+show-value iKaiinFrom.SelectedValue
+# ---- 退会者（10008）は、チェックを付けたときだけ選べる
+type iKaiinFrom 10008
+press Tab
+must expect-value iKaiinFrom.SelectedValue
+set chkTaikai checked:true
+must expect-value iKaiinFrom.RowCount 19
+type iKaiinFrom 10008
+press Tab
+must expect-value iKaiinFrom.SelectedValue 8
+# チェックを外すと、退会者の選択が外れ、欄の氏名も消える（QA-077）
+set chkTaikai checked:false
+must expect-value iKaiinFrom.SelectedValue
+must expect-value iKaiinFrom.Text
+vkey F11
+show-tooltip
+msgbox-none
+# ---- 欄を離れずに F11（B2）: 打った会員で保存の画面が出る
+type iKaiinFrom 10001
+press Tab
+type iKaiinFrom 10002
+vkey F11
+filedialog-show
+filedialog cancel
+sleep 800
+msgbox-none
+wait FormOutExcelKaihiShinsei2
+must expect-value iKaiinFrom.SelectedValue 2
+# ---- 書類タイプ 5 つ（会員 10001）
+type iKaiinFrom 10001
+press Tab
+set rdoNyukai checked:true
+key F11
+filedialog-show
+filedialog out\t1.xlsx
+sleep 1500
+wait FormOutExcelKaihiShinsei2
+set rdoNyukaiKenshui checked:true
+key F11
+filedialog out\t2.xlsx
+sleep 1500
+wait FormOutExcelKaihiShinsei2
+set rdoHenko checked:true
+key F11
+filedialog-show
+filedialog out\t3.xlsx
+sleep 1500
+wait FormOutExcelKaihiShinsei2
+set rdoHenkoKorei checked:true
+key F11
+filedialog out\t4.xlsx
+sleep 1500
+wait FormOutExcelKaihiShinsei2
+set rdoHenko4joC checked:true
+key F11
+filedialog out\t5.xlsx
+sleep 1500
+wait FormOutExcelKaihiShinsei2
+expect-file out\t1.xlsx exists
+expect-file out\t2.xlsx exists
+expect-file out\t3.xlsx exists
+expect-file out\t4.xlsx exists
+expect-file out\t5.xlsx exists
+# ---- 取り消し・2 度押し
+set rdoNyukai checked:true
+vkey F11
+filedialog cancel
+sleep 800
+msgbox-none
+wait FormOutExcelKaihiShinsei2
+vkey F11 2 200
+filedialog cancel
+sleep 1500
+msgbox-none
+wait FormOutExcelKaihiShinsei2
+# ---- .xls と拡張子なし
+key F11
+filedialog out\ext.xls
+sleep 1500
+wait FormOutExcelKaihiShinsei2
+must expect-file out\ext.xlsx exists
+must expect-file out\ext.xls missing
+key F11
+filedialog out\noext
+sleep 1500
+wait FormOutExcelKaihiShinsei2
+must expect-file out\noext.xlsx exists
+# ---- 同じ名前: いいえ → 変わらない、はい → 上書き（新入会の t1 を、変更で上書き）
+copy out\t1.xlsx out\ow-before.xlsx
+set rdoHenko checked:true
+key F11
+filedialog-ow out\t1.xlsx No
+wait FormOutExcelKaihiShinsei2
+copy out\t1.xlsx out\ow-no.xlsx
+key F11
+filedialog-ow out\t1.xlsx Yes
+sleep 1500
+wait FormOutExcelKaihiShinsei2
+copy out\t1.xlsx out\ow-yes.xlsx
+# ---- 開かれているファイルへ（QA-086）
+key F11
+filedialog out\lk.xlsx
+sleep 1500
+wait FormOutExcelKaihiShinsei2
+copy out\lk.xlsx out\lk-before.xlsx
+lock out\lk.xlsx
+set rdoNyukai checked:true
+key F11
+filedialog-ow out\lk.xlsx Yes
+show-top
+wait SMsgBox
+capture F017-lock-msg
+msgbox OK
+wait FormOutExcelKaihiShinsei2
+unlock
+copy out\lk.xlsx out\lk-after.xlsx
+# 失敗の後も使える
+key F11
+filedialog out\after.xlsx
+sleep 1500
+wait FormOutExcelKaihiShinsei2
+must expect-file out\after.xlsx exists
+# ---- Esc では閉じない。開閉のくり返し（C6）
+vkey Escape
+sleep 500
+wait FormOutExcelKaihiShinsei2
+res
+repeat 25 key F12 | wait FormMain2 | click btnXlsKaihiShinsei | wait FormOutExcelKaihiShinsei2
+res
+key F12
+wait FormMain2

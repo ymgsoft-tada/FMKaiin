@@ -1,0 +1,5 @@
+ok 19 hang-watch start  [対象: FormOutChosyuMeisaiYear2]
+ok 21 hang-watch stop  [記録 3167ms・15 回。応答なし 0 回（-、続いた最長 0ms）。IsHungAppWindow 0 回。砂時計 0 回。見えた窓: 「年間会費徴収明細書」15、「会員管理システム」15]
+ok 23 hang-watch start  [対象: FormOutChosyuMeisaiYear2]
+ok 25 wait-long FormReportPreview2 900  [タイトル: 印刷プレビュー]
+ok 27 hang-watch stop  [記録 113919ms・530 回。応答なし 526 回（210～113057ms、続いた最長 112380ms）。IsHungAppWindow 512 回。砂時計 0 回。見えた窓: 「年間会費徴収明細書」530、「会員管理システム」530、「印刷プレビュー」3]

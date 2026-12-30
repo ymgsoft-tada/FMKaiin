@@ -1,0 +1,12 @@
+# FB-F050-hidden 管理者（SU でない担当者）でログインすると、マスター設定に旧データ移行（F050）のボタンが出ない
+#   期待値の根拠: FormMain2 は、ログインした担当者の権限が SU のときだけ btnMasterKyuDataIko を見せる。一般はマスター設定そのものが出ない（F038-login）
+#db qa-demo
+#timeout 400
+show-sql SELECT TNT_Auth FROM t_tantosha WHERE CD_Tanto = 1
+login 1 mihon
+wait-long FormMain2 120
+click navMaster
+must expect-value btnMasterBasic.Visible true
+must expect-value btnMasterIkaiKaihi.Visible true
+must expect-value btnMasterKyuDataIko.Visible false
+capture FB-F050-hidden-master

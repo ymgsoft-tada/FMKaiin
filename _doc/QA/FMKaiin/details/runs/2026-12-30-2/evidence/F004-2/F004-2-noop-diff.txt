@@ -1,0 +1,15 @@
+# G2-F004-2-noop-dump の前後の比べ（coldiff.py。1 列めの ID_Auto を鍵にした。LastUpdate は値を伏せて数だけ）
+## t_kaiin
+行 52 → 52  片方だけ []
+  ID_Ishikai_Idosaki '0' → '' 52 行。鍵の例 ['1429', '1430', '1431', '1432', '1433', '1434']
+  LastUpdate '…' → '…' 52 行。鍵の例 ['1429', '1430', '1431', '1432', '1433', '1434']
+## t_kaiin_kaihi
+行 314 → 314  片方だけ []
+## t_kaiin_shinryoka
+行 70 → 70  片方だけ []
+## t_kaiin_gakkai
+行 20 → 20  片方だけ []
+## t_kaiin_ido
+行 1 → 1  片方だけ []
+## t_kaiin_chosei
+行 14 → 14  片方だけ []

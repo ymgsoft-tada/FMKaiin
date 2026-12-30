@@ -1,0 +1,41 @@
+# X01（2026-12-30-2、XA）: この版で変わった見た目（ファンクションキーの帯の左右の分け方・知らせの窓のボタン）を、前の版（1.0.1）と絵で並べる
+#look 絵を撮るだけ。比べは両方の版の絵を人が見て行う（題の帯は道具の撮り方で古い形になる）
+#db qa-demo
+#timeout 900
+login 1 mihon
+wait FormMain2
+capture main
+click btnKaiin
+wait FormKaiin2
+capture kaiin
+key F2
+wait FormKaiin2_DlgEntry
+capture kaiin-entry
+close
+try msgbox Yes
+wait FormKaiin2
+key F12
+wait FormMain2
+click navHikiotoshi
+click btnHikiotoshi
+wait FormHikiotoshi2
+capture hiki
+set iDateYM 2027/01/01
+key F5
+sleep 1500
+capture hiki-confirm
+msgbox No
+wait FormHikiotoshi2
+key F12
+wait FormMain2
+click btnRepHikiotoshiKakunin
+wait FormOutHikiotoshiKakunin2
+capture kakunin
+key F12
+wait FormMain2
+click navMaster
+click btnMasterIkaiKaihi
+wait FormMasterKaihi2
+capture kaihi
+key F12
+wait FormMain2

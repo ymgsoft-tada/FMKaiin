@@ -1,0 +1,47 @@
+ok 7 login 1 mihon
+ok 8 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 9 click btnKaiin
+ok 10 wait-long FormKaiin2 60  [タイトル: 会員データ]
+ok 11 fake-monitor 1366 768 728  [ディスプレイ 1366×768、作業領域 1366×728。いまの Screen.PrimaryScreen.WorkingArea: {X=0,Y=0,Width=1366,Height=728}、Screen.FromPoint(0,0).WorkingArea: {X=0,Y=0,Width=1366,Height=728}]
+ok 12 key F2
+ok 13 wait-long FormKaiin2_DlgEntry 60  [タイトル: 会員データ：追加]
+ok 14 show-value Size  [値: {Width=1366, Height=728}]
+ok 15 show-value ClientSize  [値: {Width=1343, Height=682}]
+ok 16 show-value Location  [値: {X=0,Y=0}]
+ok 17 show-value AutoScroll  [値: true]
+ok 18 show-value AutoScrollMinSize  [値: {Width=1362, Height=970}]
+ok 19 show-value VerticalScroll.Visible  [値: true]
+ok 20 show-value HorizontalScroll.Visible  [値: true]
+ok 21 show-value VerticalScroll.Value  [値: 0]
+ok 22 capture G2-F004-1-fit-b-top
+ok 23 focus iTorokuDate  [フォーカス: iTorokuDate]
+ok 24 show-value VerticalScroll.Value  [値: 254]
+ok 25 show-value HorizontalScroll.Value  [値: 0]
+ok 26 capture G2-F004-1-fit-b-bottom
+ok 27 show-value funckey.Bounds  [値: {X=0,Y=716,Width=1362,Height=66}]
+ok 28 show-value funckey.Visible  [値: true]
+ok 29 show-value funckey.Dock  [値: Bottom]
+ok 30 show-value funckey.Parent.Name  [値: FormKaiin2_DlgEntry]
+ok 31 scroll-to 0 9999  [位置: {X=0,Y=-354}、縦 354/1035、横 0/1361]
+ok 32 show-value funckey.Bounds  [値: {X=0,Y=616,Width=1362,Height=66}]
+ok 33 capture G2-F004-1-fit-b-end
+ok 34 scroll-to 9999 9999  [位置: {X=-19,Y=-354}、縦 354/1035、横 19/1361]
+ok 35 capture G2-F004-1-fit-b-end2
+ok 36 type iName 収まり  [→ 「収まり」（3 字）]
+ok 37 type iNameFurigana ｵｻﾏﾘ  [→ 「ｵｻﾏﾘ」（4 字）]
+ok 38 type iNyukaiDate 2026/12/01  [→ 「2026/12/01」（10 字）]
+ok 39 vkey F11  [フォーカス: grid]
+ok 40 wait FormKaiin2  [タイトル: 会員データ]
+ok 41 show-sql SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_Name = '収まり'  [値: 1]
+ok 42 select-row grid 0
+ok 43 key F3
+ok 44 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 45 show-value Size  [値: {Width=1366, Height=728}]
+ok 46 show-value AutoScroll  [値: true]
+ok 47 key F7
+ok 48 click btnIdoAdd
+ok 49 wait FormKaiin2_DlgEntry_Idoinfo  [タイトル: 会員情報：異動情報：追加]
+ok 50 show-value Size  [値: {Width=506, Height=334}]
+ok 51 show-value AutoScroll  [値: false]
+ok 52 capture G2-F005-fit-b
+ALL PASSED

@@ -1,6 +1,6 @@
 # redo-RE-K13-kaiin 旧データ移行（F050）: 「移行前に会員データをクリアする」。会員に紐づく表が残らないか、MAMIS の記録の会員 ID が新しい会員と重ならないか。K-13・K-34（ログ出力）
 #   期待値: 会員と、会員に紐づく表がすべて消え、ファイルの 3 人が入る。指す先の無い行は残らない（notes/redo-RE.md の K-13）
-#   <作業フォルダー> の xlsx・csv は、流す前に作業フォルダーの data に置く（redo-RE-mk-kaihi-xlsx.py、F007/F007-gen.py）
+#   <データのフォルダー> の xlsx・csv は、流す前に作って置く（書き方は product-model.md の「残すシナリオと失敗の控え」。作る道具は redo-RE-mk-kaihi-xlsx.py、F007/F007-gen.py）
 # SU のパスワードは書かない。流す前に testdata/tools/fill-su-password.ps1 で埋めた写しを作る（testdata/README.md）
 #db qa-demo
 #timeout 900
@@ -17,9 +17,9 @@ click navMaster
 click btnMasterKyuDataIko
 wait FormKyuDataIko2
 set tabMain index:2
-set iFileKaiinExcel <作業フォルダー>\data\g12-kaiin.csv
-set iFileKaiinText <作業フォルダー>\data\g12-kaiin-text.csv
-set iFileKaiinYomikae <作業フォルダー>\data\g12-yomikae.csv
+set iFileKaiinExcel <データのフォルダー>\g12-kaiin.csv
+set iFileKaiinText <データのフォルダー>\g12-kaiin-text.csv
+set iFileKaiinYomikae <データのフォルダー>\g12-yomikae.csv
 set chkClearKaiin checked:true
 click btnKaiinCheck
 wait-long FormLogView2 120

@@ -1,0 +1,22 @@
+ok 6 login 1 mihon
+ok 7 wait FormMain2  [タイトル: 会員管理システム]
+ok 8 click navKaiin
+ok 9 click btnXlsNenkanChoshu
+ok 10 wait FormOutExcelNenkanChoshu2  [タイトル: Excel出力：年間会費徴収書類]
+ok 11 set iKaiinFrom index:0
+ok 12 key F11
+ok 13 filedialog out\ro.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 14 sleep 1500
+ok 15 wait FormOutExcelNenkanChoshu2  [タイトル: Excel出力：年間会費徴収書類]
+ok 16 file-info out\ro.xlsx  [16703 バイト、SHA-256 683ba5250a72]
+ok 17 attr out\ro.xlsx ro
+ok 18 set rdoJisseki checked:true
+ok 19 key F11
+ok 20 filedialog-chain out\ro.xlsx Yes,OK  [「名前を付けて保存の確認: MainInstructionIcon / ro.xlsx は既に存在します。  上書きしますか? / はい(Y) / いいえ(N) / 名前を付けて保存の確認」→ Yes 「保存先を指定してください。: MainInstructionIcon / ro.xlsx  このファイルは読み取り専用に設定されています。  別のファイル名を選んで再実行してください。 / OK / 保存先を指定してください。 / システム メニュー バー / システム / 閉じる」→ OK  → 保存の画面は残ったので取り消した]
+ok 21 sleep 3000
+ok 22 show-top  [FormOutExcelNenkanChoshu2 Excel出力：年間会費徴収書類]
+ok 23 must msgbox-none
+ok 24 capture RS-F019-ro-yes-after
+ok 25 file-info out\ro.xlsx  [16703 バイト、SHA-256 683ba5250a72、読み取り専用]
+ok 26 attr out\ro.xlsx rw
+ALL PASSED

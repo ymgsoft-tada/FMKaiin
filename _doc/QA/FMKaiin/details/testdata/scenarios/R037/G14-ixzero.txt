@@ -1,0 +1,20 @@
+# G14-ixzero どの会費にも iFAX グループが無いとき（デモ用の会費の Kaihi_BankIfax を空にする）、iFAX データを作る
+#   期待値: 作るものが無いと実行結果の画面で知らせ、ファイルを作らない（前の回の R037 の D1）。知らせの形は決まっていないので、ファイルが無いことで確かめる
+#db qa-demo
+#timeout 600
+sql UPDATE t_kaihi SET Kaihi_BankIfax = NULL
+login 1 mihon
+wait-long FormMain2 90
+click navHikiotoshi
+click btnCreateIfaxFile
+wait FormCreateIfaxFile2
+key F11
+filedialog out\zero.txt
+wait-long FormLogView2 120
+show-table Table
+capture G14-ixzero
+click btnClose
+wait FormCreateIfaxFile2
+must expect-file out\zero.txt missing
+key F12
+wait FormMain2

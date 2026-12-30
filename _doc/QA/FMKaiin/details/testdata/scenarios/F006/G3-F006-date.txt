@@ -1,0 +1,82 @@
+# G3-F006-date 会費予定額調整の月分（年月の SDateBox）を、打鍵（type と vkey）で確かめ直す。この版の PeriodEdge（QA-001 の直し）の後
+#   期待値: 年月の欄は、どの書き方でもその月の 1 日になる（PeriodEdge は既定の Start。INV-67）。12 月・うるう年の 2 月・改元の月も 1 日。保存した行も 1 日
+#   2 桁の年・区切りなし・年だけの書き方は、決まった正しい値が無いので表示だけ
+#qa QA-001
+#db qa-demo
+#timeout 900
+login 1 mihon
+wait-long FormMain2 120
+click navKaiin
+click btnKaiin
+wait-long FormKaiin2 60
+select-row grid 1
+key F9
+wait FormKaiin2_DlgChosei
+vkey F2
+type iDateYM 2027/12
+vkey Tab
+must expect-value iDateYM.Value 2027/12/01
+focus iDateYM
+type iDateYM 2028/02
+vkey Tab
+must expect-value iDateYM.Value 2028/02/01
+focus iDateYM
+type iDateYM H31/04
+vkey Tab
+must expect-value iDateYM.Value 2019/04/01
+focus iDateYM
+type iDateYM R1/05
+vkey Tab
+must expect-value iDateYM.Value 2019/05/01
+focus iDateYM
+type iDateYM 2027/2/30
+vkey Tab
+must expect-value iDateYM.Value 2027/02/01
+focus iDateYM
+type iDateYM 27/4
+vkey Tab
+show-text iDateYM
+show-value iDateYM.Value
+focus iDateYM
+type iDateYM 202704
+vkey Tab
+show-text iDateYM
+show-value iDateYM.Value
+focus iDateYM
+type iDateYM 2027
+vkey Tab
+show-text iDateYM
+show-value iDateYM.Value
+# vkey で 1 字ずつ打つ（3027/01 と打ち間違えて、打ち直す）
+focus iDateYM
+type iDateYM
+vkey D3
+vkey D0
+vkey D2
+vkey D7
+vkey Divide
+vkey D0
+vkey D1
+vkey Tab
+show-text iDateYM
+show-value iDateYM.Value
+focus iDateYM
+type iDateYM
+vkey D2
+vkey D0
+vkey D2
+vkey D7
+vkey Divide
+vkey D0
+vkey D3
+vkey Tab
+show-text iDateYM
+must expect-value iDateYM.Value 2027/03/01
+type iKaihi 12000
+vkey Tab
+type iCost 1234
+vkey Tab
+vkey F11
+wait FormKaiin2
+must expect-sql 1 SELECT COUNT(*) FROM t_kaiin_chosei WHERE ID_Kaiin = 2 AND KCS_DateYM = #2027/03/01# AND KCS_Cost = 1234
+must expect-sql 0 SELECT COUNT(*) FROM t_kaiin_chosei WHERE Day(KCS_DateYM) <> 1

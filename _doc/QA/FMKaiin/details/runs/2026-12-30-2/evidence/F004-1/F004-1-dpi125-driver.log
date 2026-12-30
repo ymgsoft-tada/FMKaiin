@@ -1,0 +1,54 @@
+-- 倍率: 125%（DPI 120。高 DPI の宣言あり。#dpi-aware）
+ok 7 login 1 mihon
+ok 8 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 9 click btnKaiin
+ok 10 wait-long FormKaiin2 60  [タイトル: 会員データ]
+ok 11 key F2
+ok 12 wait-long FormKaiin2_DlgEntry 60  [タイトル: 会員データ：追加]
+ok 13 show-value Size  [値: {Width=1708, Height=1247}]
+ok 14 show-value ClientSize  [値: {Width=1702, Height=1212}]
+ok 15 show-value AutoScroll  [値: false]
+ok 16 show-value Location  [値: {X=1066,Y=426}]
+ok 17 layout-check G2-F004-1  [FORM FormKaiin2_DlgEntry DPI=120 Bounds={X=1066,Y=426,Width=1708,Height=1247} Client={Width=1702, Height=1212} State=Normal Min={Width=0, Height=0} Screen={X=0,Y=0,Width=3840,Height=2160} Working={X=0,Y=0,Width=3840,Height=2100} Fits1920x1080=False Fits1920x1032=False CLIP=3 OVER=4 TEXT=0 COL=0]
+ok 18 capture G2-F004-1-dpi
+ok 19 key F12
+ok 20 sleep 500
+ok 21 show-top  [FormKaiin2 会員データ]
+ok 22 wait FormKaiin2  [タイトル: 会員データ]
+ok 23 select-row grid 0
+ok 24 key F3
+ok 25 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 26 show-value Size  [値: {Width=1708, Height=1247}]
+ok 27 show-value AutoScroll  [値: false]
+ok 28 layout-check G2-F004-2  [FORM FormKaiin2_DlgEntry DPI=120 Bounds={X=1066,Y=426,Width=1708,Height=1247} Client={Width=1702, Height=1212} State=Normal Min={Width=0, Height=0} Screen={X=0,Y=0,Width=3840,Height=2160} Working={X=0,Y=0,Width=3840,Height=2100} Fits1920x1080=False Fits1920x1032=False CLIP=3 OVER=4 TEXT=0 COL=0]
+ok 29 capture G2-F004-2-dpi
+ok 30 key F7
+ok 31 click btnIdoAdd
+ok 32 wait FormKaiin2_DlgEntry_Idoinfo  [タイトル: 会員情報：異動情報：追加]
+ok 33 show-value Size  [値: {Width=631, Height=416}]
+ok 34 show-value AutoScroll  [値: false]
+ok 35 layout-check G2-F005  [FORM FormKaiin2_DlgEntry_Idoinfo DPI=120 Bounds={X=1604,Y=841,Width=631,Height=416} Client={Width=625, Height=381} State=Normal Min={Width=0, Height=0} Screen={X=0,Y=0,Width=3840,Height=2160} Working={X=0,Y=0,Width=3840,Height=2100} Fits1920x1080=True Fits1920x1032=True CLIP=0 OVER=0 TEXT=0 COL=0]
+ok 36 capture G2-F005-dpi
+ok 37 key F12
+ok 38 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 39 key F12
+ok 40 sleep 500
+ok 41 show-top  [FormKaiin2 会員データ]
+ok 42 wait FormKaiin2  [タイトル: 会員データ]
+ok 43 key F5
+ok 44 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：コピー追加]
+ok 45 show-value Size  [値: {Width=1708, Height=1247}]
+ok 46 show-value AutoScroll  [値: false]
+ok 47 capture G2-F004-3-dpi
+ok 48 key F12
+ok 49 sleep 500
+ok 50 show-top  [FormKaiin2 会員データ]
+ok 51 wait FormKaiin2  [タイトル: 会員データ]
+ok 52 set chkUnUsed checked:true
+ok 53 select-row grid 7
+ok 54 key F8
+ok 55 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：追加(再入会)]
+ok 56 show-value Size  [値: {Width=1708, Height=1247}]
+ok 57 show-value AutoScroll  [値: false]
+ok 58 capture G2-F004-4-dpi
+ALL PASSED

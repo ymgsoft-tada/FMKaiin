@@ -1,0 +1,162 @@
+ok 10 login 1 mihon
+ok 11 wait FormMain2  [タイトル: 会員管理システム]
+ok 12 click navKaiin
+ok 13 open-time click:btnXlsKaihiShinsei FormOutExcelKaihiShinsei2  [454ms]
+ok 14 must expect-focus iKaiinFrom
+ok 15 must expect-value iKaiinFrom.SelectedValue
+ok 16 must expect-value rdoNyukai.Checked true
+ok 17 must expect-value chkTaikai.Checked false
+ok 18 must expect-value iKaiinFrom.RowCount 14
+ok 19 tab-order Tab 4  [iKaiinFrom → chkTaikai → rdoNyukai → iKaiinFrom → chkTaikai]
+ok 20 tab-order Shift+Tab 4  [chkTaikai → iKaiinFrom → rdoNyukai → chkTaikai → iKaiinFrom]
+ok 21 capture F017-initial
+ok 22 layout F017-layout  [画面=FormOutExcelKaihiShinsei2 dpi=96 Size=466x431 Client=460x402 Min=0x0 State=Normal 位置=1303,624 画面の作業領域=3072x1680（全体 3072x1728） 気になる所=0]
+ok 24 vkey F11  [フォーカス: iKaiinFrom]
+ok 25 expect-tooltip 空欄  [表示: [入力必須項目] 空欄にする事はできません。]
+ok 26 msgbox-none
+ok 27 must expect-focus iKaiinFrom
+ok 29 type iKaiinFrom 10001  [→ 「10001」（5 字）]
+ok 30 press Tab
+ok 31 must expect-value iKaiinFrom.SelectedValue 1
+ok 32 type iKaiinFrom 010001  [→ 「010001」（6 字）]
+ok 33 press Tab
+ok 34 show-text iKaiinFrom  [「」（0 字）]
+ok 35 show-value iKaiinFrom.SelectedValue  [値: ]
+ok 36 type iKaiinFrom 市民  [→ 「市民」（2 字）]
+ok 37 press Tab
+ok 38 show-text iKaiinFrom  [「市民　一子」（5 字）]
+ok 39 show-value iKaiinFrom.SelectedValue  [値: 15]
+ok 40 type iKaiinFrom 99999  [→ 「99999」（5 字）]
+ok 41 press Tab
+ok 42 must expect-value iKaiinFrom.SelectedValue
+ok 43 paste iKaiinFrom \s10003\s  [→ 「 10003 」（7 字）]
+ok 44 press Tab
+ok 45 show-text iKaiinFrom  [「」（0 字）]
+ok 46 show-value iKaiinFrom.SelectedValue  [値: ]
+ok 47 type iKaiinFrom 10002  [→ 「10002」（5 字）]
+ok 48 vkey Ctrl+Shift+D6  [フォーカス: iKaiinFrom]
+ok 49 press Tab
+ok 50 show-text iKaiinFrom  [「」（0 字）]
+ok 51 show-value iKaiinFrom.SelectedValue  [値: ]
+ok 53 type iKaiinFrom 10008  [→ 「10008」（5 字）]
+ok 54 press Tab
+ok 55 must expect-value iKaiinFrom.SelectedValue
+ok 56 set chkTaikai checked:true
+ok 57 must expect-value iKaiinFrom.RowCount 19
+ok 58 type iKaiinFrom 10008  [→ 「10008」（5 字）]
+ok 59 press Tab
+ok 60 must expect-value iKaiinFrom.SelectedValue 8
+ok 62 set chkTaikai checked:false
+ok 63 must expect-value iKaiinFrom.SelectedValue
+NG 64 must expect-value iKaiinFrom.Text : ScenarioException: 期待:  / 実際: 辻堂　修（止めずに続けた）
+ok 65 vkey F11  [フォーカス: iKaiinFrom]
+ok 66 show-tooltip  [[入力必須項目] 空欄にする事はできません。]
+ok 67 msgbox-none
+ok 69 type iKaiinFrom 10001  [→ 「10001」（5 字）]
+ok 70 press Tab
+ok 71 type iKaiinFrom 10002  [→ 「10002」（5 字）]
+ok 72 vkey F11  [処理中]
+ok 73 filedialog-show  [題「保存先を指定してください。」 名前「各種医会等申請書（新入会）_010002見本　花子.xlsx」 [ComboBox 各種医会等申請書（新入会）_010002見本　花子.xlsx][Edit 各種医会等申請書（新入会）_010002見本　花子.xlsx][ComboBox Excelファイル (*.xlsx)][Button 保存(&S)][Button キャンセル][ToolbarWindow32 ナビゲーション ボタン][ToolbarWindow32 アップ バンド][ToolbarWindow32 アドレス: D:\win_redirect\desktop][ToolbarWindow32 アドレス バンド]]
+ok 74 filedialog cancel  [ダイアログ: 保存先を指定してください。]
+ok 75 sleep 800
+ok 76 msgbox-none
+ok 77 wait FormOutExcelKaihiShinsei2  [タイトル: Excel出力：各種医会等申請書]
+ok 78 must expect-value iKaiinFrom.SelectedValue 2
+ok 80 type iKaiinFrom 10001  [→ 「10001」（5 字）]
+ok 81 press Tab
+ok 82 set rdoNyukai checked:true
+ok 83 key F11
+ok 84 filedialog-show  [題「保存先を指定してください。」 名前「各種医会等申請書（新入会）_010001見本　太郎.xlsx」 [ComboBox 各種医会等申請書（新入会）_010001見本　太郎.xlsx][Edit 各種医会等申請書（新入会）_010001見本　太郎.xlsx][ComboBox Excelファイル (*.xlsx)][Button 保存(&S)][Button キャンセル][ToolbarWindow32 ナビゲーション ボタン][ToolbarWindow32 アップ バンド][ToolbarWindow32 アドレス: D:\win_redirect\desktop][ToolbarWindow32 アドレス バンド]]
+ok 85 filedialog out\t1.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 86 sleep 1500
+ok 87 wait FormOutExcelKaihiShinsei2  [タイトル: Excel出力：各種医会等申請書]
+ok 88 set rdoNyukaiKenshui checked:true
+ok 89 key F11
+ok 90 filedialog out\t2.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 91 sleep 1500
+ok 92 wait FormOutExcelKaihiShinsei2  [タイトル: Excel出力：各種医会等申請書]
+ok 93 set rdoHenko checked:true
+ok 94 key F11
+ok 95 filedialog-show  [題「保存先を指定してください。」 名前「各種医会等申請書（変更）_010001見本　太郎.xlsx」 [ComboBox 各種医会等申請書（変更）_010001見本　太郎.xlsx][Edit 各種医会等申請書（変更）_010001見本　太郎.xlsx][ComboBox Excelファイル (*.xlsx)][Button 保存(&S)][Button キャンセル][ToolbarWindow32 ナビゲーション ボタン][ToolbarWindow32 アップ バンド][ToolbarWindow32 アドレス: D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\full2\work\G4\G4-F017-ops\G4-F017-ops\out][ToolbarWindow32 アドレス バンド]]
+ok 96 filedialog out\t3.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 97 sleep 1500
+ok 98 wait FormOutExcelKaihiShinsei2  [タイトル: Excel出力：各種医会等申請書]
+ok 99 set rdoHenkoKorei checked:true
+ok 100 key F11
+ok 101 filedialog out\t4.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 102 sleep 1500
+ok 103 wait FormOutExcelKaihiShinsei2  [タイトル: Excel出力：各種医会等申請書]
+ok 104 set rdoHenko4joC checked:true
+ok 105 key F11
+ok 106 filedialog out\t5.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 107 sleep 1500
+ok 108 wait FormOutExcelKaihiShinsei2  [タイトル: Excel出力：各種医会等申請書]
+ok 109 expect-file out\t1.xlsx exists
+ok 110 expect-file out\t2.xlsx exists
+ok 111 expect-file out\t3.xlsx exists
+ok 112 expect-file out\t4.xlsx exists
+ok 113 expect-file out\t5.xlsx exists
+ok 115 set rdoNyukai checked:true
+ok 116 vkey F11  [フォーカス: （フォーカスなし）]
+ok 117 filedialog cancel  [ダイアログ: 保存先を指定してください。]
+ok 118 sleep 800
+ok 119 msgbox-none
+ok 120 wait FormOutExcelKaihiShinsei2  [タイトル: Excel出力：各種医会等申請書]
+ok 121 vkey F11 2 200  [フォーカス: （フォーカスなし）]
+ok 122 filedialog cancel  [ダイアログ: 保存先を指定してください。]
+ok 123 sleep 1500
+ok 124 msgbox-none
+ok 125 wait FormOutExcelKaihiShinsei2  [タイトル: Excel出力：各種医会等申請書]
+ok 127 key F11
+ok 128 filedialog out\ext.xls  [ダイアログ: 保存先を指定してください。]
+ok 129 sleep 1500
+ok 130 wait FormOutExcelKaihiShinsei2  [タイトル: Excel出力：各種医会等申請書]
+ok 131 must expect-file out\ext.xlsx exists
+ok 132 must expect-file out\ext.xls missing
+ok 133 key F11
+ok 134 filedialog out\noext  [ダイアログ: 保存先を指定してください。]
+ok 135 sleep 1500
+ok 136 wait FormOutExcelKaihiShinsei2  [タイトル: Excel出力：各種医会等申請書]
+ok 137 must expect-file out\noext.xlsx exists
+ok 139 copy out\t1.xlsx out\ow-before.xlsx
+ok 140 set rdoHenko checked:true
+ok 141 key F11
+ok 142 filedialog-ow out\t1.xlsx No  [確認: 名前を付けて保存の確認: [Button はい(&Y)][Button いいえ(&N)] → 保存の画面は残った（取り消した）]
+ok 143 wait FormOutExcelKaihiShinsei2  [タイトル: Excel出力：各種医会等申請書]
+ok 144 copy out\t1.xlsx out\ow-no.xlsx
+ok 145 key F11
+ok 146 filedialog-ow out\t1.xlsx Yes  [確認: 名前を付けて保存の確認: [Button はい(&Y)][Button いいえ(&N)]]
+ok 147 sleep 1500
+ok 148 wait FormOutExcelKaihiShinsei2  [タイトル: Excel出力：各種医会等申請書]
+ok 149 copy out\t1.xlsx out\ow-yes.xlsx
+ok 151 key F11
+ok 152 filedialog out\lk.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 153 sleep 1500
+ok 154 wait FormOutExcelKaihiShinsei2  [タイトル: Excel出力：各種医会等申請書]
+ok 155 copy out\lk.xlsx out\lk-before.xlsx
+ok 156 lock out\lk.xlsx  [つかんだ（ReadWrite、ほかに許すのは None）: D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\full2\work\G4\G4-F017-ops\G4-F017-ops\out\lk.xlsx]
+ok 157 set rdoNyukai checked:true
+ok 158 key F11
+ok 159 filedialog-ow out\lk.xlsx Yes  [確認: 名前を付けて保存の確認: [Button はい(&Y)][Button いいえ(&N)]]
+ok 160 show-top  [SMsgBox [エラー] 何らかの理由で、Excelの作成に失敗しました。]
+ok 161 wait SMsgBox  [タイトル: エラー]
+ok 162 capture F017-lock-msg
+ok 163 msgbox OK  [メッセージ: [エラー] 何らかの理由で、Excelの作成に失敗しました。]
+ok 164 wait FormOutExcelKaihiShinsei2  [タイトル: Excel出力：各種医会等申請書]
+ok 165 unlock  [放した: D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\full2\work\G4\G4-F017-ops\G4-F017-ops\out\lk.xlsx]
+ok 166 copy out\lk.xlsx out\lk-after.xlsx
+ok 168 key F11
+ok 169 filedialog out\after.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 170 sleep 1500
+ok 171 wait FormOutExcelKaihiShinsei2  [タイトル: Excel出力：各種医会等申請書]
+ok 172 must expect-file out\after.xlsx exists
+ok 174 vkey Escape  [フォーカス: rdoNyukai]
+ok 175 sleep 500
+ok 176 wait FormOutExcelKaihiShinsei2  [タイトル: Excel出力：各種医会等申請書]
+ok 177 res  [USER 185, GDI 226, ハンドル 1373, Private 112072 KB, 最大 Working 175084 KB, 管理 19369 KB]
+ok 178 repeat 25 key F12 | wait FormMain2 | click btnXlsKaihiShinsei | wait FormOutExcelKaihiShinsei2  [25 回 52930ms]
+ok 179 res  [USER 177, GDI 223, ハンドル 1323, Private 111764 KB, 最大 Working 175084 KB, 管理 19363 KB]
+ok 180 key F12
+ok 181 wait FormMain2  [タイトル: 会員管理システム]
+見逃した 0 (err.log) : #errlog-ok「lk.xlsx' にアクセスできません」に当てはまる書き込み: ▼---------- [2026/12/30 12:00:26][ : 0] Execute
+FAILED 1

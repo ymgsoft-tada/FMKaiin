@@ -10,17 +10,20 @@
  		{
  			Console.WriteLine("NG 0 (QA) : 二重起動を防ぐ鍵を分けられなかったので、動かしません。");
  			return false;
-@@ -204,6 +205,9 @@
+@@ -204,7 +205,11 @@
  		domain.SetData("timeout", timeout);
  		domain.DoCallBack(StartAutomation);
  		domain.ExecuteAssembly(app);
+-		if (QaExitOk(domain, args[0]) == true)
 +		// RF（K-46）: RF_EXIT_DELAY（ミリ秒）だけ、終わるのを遅らせる。二重起動の鍵は、このスレッドが持ったまま（前のプロセスの終わりが遅い PC の代わり）
 +		int rfDelay;
 +		if (int.TryParse(Environment.GetEnvironmentVariable("RF_EXIT_DELAY"), out rfDelay) && rfDelay > 0) { Thread.Sleep(rfDelay); }
- 
- 		//¶ 2026/12/04 CC ここへ来るのは、シナリオが終わる前にアプリが終了したとき（二重起動で終了した、など）
- 		Console.WriteLine("NG 0 (起動) : シナリオが終わる前に FMKaiin.exe が終了しました（アプリを実行中のときは、終了してからやり直してください）。");
-@@ -282,7 +286,8 @@
++		// RK（K-46 の流し直し）: RF_REAL_MUTEX=1 のときは、#exit-ok の待ち（QaExitOk。残りの命令の sleep を流し終えるまで鍵を持ったまま待つ）に入らず、前の回の道具と同じにすぐ終わる（製品はすぐ終わるため）
++		if (Environment.GetEnvironmentVariable("RF_REAL_MUTEX") != "1" && QaExitOk(domain, args[0]) == true)
+ 		{
+ 			Thread.Sleep(Timeout.Infinite);
+ 		}
+@@ -287,7 +292,8 @@
  				{
  					Ui(login, delegate ()
  					{

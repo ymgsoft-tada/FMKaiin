@@ -1,0 +1,24 @@
+## SELECT ID_Kaiin, CD_Kaiin, Kaiin_Name FROM t_kaiin ORDER BY ID_Kaiin
+ID_Kaiin	CD_Kaiin	Kaiin_Name
+1	10002	見本　花子
+2	20001	移行　一郎
+3	20002	長長長長長長長長長長　名名名名名名名名名名
+
+## SELECT COUNT(*) AS kaiin_kaihi FROM t_kaiin_kaihi
+kaiin_kaihi
+0
+
+## SELECT ID_Kaiin, COUNT(*) AS n, SUM(Hiki_Cost) AS total FROM t_hikiotoshi WHERE ID_Kaiin <= 3 GROUP BY ID_Kaiin
+ID_Kaiin	n	total
+1	147	613150
+2	127	538400
+3	126	608450
+
+## SELECT COUNT(*) AS hiki_no_kaiin FROM t_hikiotoshi h WHERE NOT EXISTS (SELECT * FROM t_kaiin k WHERE k.ID_Kaiin = h.ID_Kaiin)
+hiki_no_kaiin
+1356
+
+## SELECT COUNT(*) AS chosei_all, SUM(IIF(ID_Kaiin <= 3, 1, 0)) AS chosei_id_1_3 FROM t_kaiin_chosei
+chosei_all	chosei_id_1_3
+8	2
+

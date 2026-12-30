@@ -1,0 +1,30 @@
+# X07-focus-cbf FB データ作成の画面を開いた直後に、フォーカスのある欄があるか（X07-101 の 331 手目の切り分け）
+#   期待値: 画面を開いた直後から、フォーカスのある欄があり、キーが届く
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait-long FormMain2 60
+click navHikiotoshi
+click btnCreateBankFile
+wait FormCreateBankFile2
+show-focus
+sleep 1000
+show-focus
+vkey Shift+D1
+show-focus
+key F12
+wait FormMain2
+click btnCreateBankFile
+wait FormCreateBankFile2
+vkey Shift+D1
+show-focus
+key F12
+wait FormMain2
+click btnHikiotoshi
+wait-long FormHikiotoshi2 60
+show-focus
+key F12
+wait FormMain2
+click btnCreateIfaxFile
+wait FormCreateIfaxFile2
+show-focus

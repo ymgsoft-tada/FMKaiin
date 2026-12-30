@@ -1,0 +1,170 @@
+# G12-r016-era 改元の年の年間会費徴収明細書。対象年の打ち方（西暦・前の元号・後の元号）で、入会月より前・退会月より後を空けるかどうかと、見出しが変わらないか
+# 3301: 1989/03/01 入会、2019/04/30 退会（在籍区分 3）。3302: 1988/12/01 入会、2019/05/01 退会（在籍区分 3）。1989 年と 2019 年の 12 か月に 5,500 円の行を直接入れる
+# 期待値: 1989 年分は、3301 は 1〜2 月が空、3302 は 12 か月とも出る。2019 年分は、3301 は 5〜12 月が空、3302 は 6〜12 月が空。見出しは「1989年分」「2019年分」。照らすのは G12-r016-era.check.py
+#qa QA-134
+#db qa-boundary
+#timeout 900
+sql UPDATE t_kaiin SET Kaiin_DateNyukai = #1989/03/01#, Kaiin_TypeZaiseki = 3, Kaiin_DateTaikai = #2019/04/30# WHERE ID_Kaiin = 37
+sql UPDATE t_kaiin SET Kaiin_DateNyukai = #1988/12/01#, Kaiin_TypeZaiseki = 3, Kaiin_DateTaikai = #2019/05/01# WHERE ID_Kaiin = 38
+show-sql SELECT CD_Kaiin, Kaiin_DateNyukai, Kaiin_TypeZaiseki, Kaiin_DateTaikai FROM t_kaiin WHERE ID_Kaiin IN (37, 38)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9101, 9101, 37, 4, #1989/01/01#, 5500, '', 1, #1989/01/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9102, 9102, 37, 4, #1989/02/01#, 5500, '', 1, #1989/02/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9103, 9103, 37, 4, #1989/03/01#, 5500, '', 1, #1989/03/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9104, 9104, 37, 4, #1989/04/01#, 5500, '', 1, #1989/04/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9105, 9105, 37, 4, #1989/05/01#, 5500, '', 1, #1989/05/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9106, 9106, 37, 4, #1989/06/01#, 5500, '', 1, #1989/06/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9107, 9107, 37, 4, #1989/07/01#, 5500, '', 1, #1989/07/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9108, 9108, 37, 4, #1989/08/01#, 5500, '', 1, #1989/08/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9109, 9109, 37, 4, #1989/09/01#, 5500, '', 1, #1989/09/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9110, 9110, 37, 4, #1989/10/01#, 5500, '', 1, #1989/10/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9111, 9111, 37, 4, #1989/11/01#, 5500, '', 1, #1989/11/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9112, 9112, 37, 4, #1989/12/01#, 5500, '', 1, #1989/12/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9113, 9113, 38, 4, #1989/01/01#, 5500, '', 1, #1989/01/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9114, 9114, 38, 4, #1989/02/01#, 5500, '', 1, #1989/02/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9115, 9115, 38, 4, #1989/03/01#, 5500, '', 1, #1989/03/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9116, 9116, 38, 4, #1989/04/01#, 5500, '', 1, #1989/04/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9117, 9117, 38, 4, #1989/05/01#, 5500, '', 1, #1989/05/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9118, 9118, 38, 4, #1989/06/01#, 5500, '', 1, #1989/06/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9119, 9119, 38, 4, #1989/07/01#, 5500, '', 1, #1989/07/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9120, 9120, 38, 4, #1989/08/01#, 5500, '', 1, #1989/08/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9121, 9121, 38, 4, #1989/09/01#, 5500, '', 1, #1989/09/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9122, 9122, 38, 4, #1989/10/01#, 5500, '', 1, #1989/10/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9123, 9123, 38, 4, #1989/11/01#, 5500, '', 1, #1989/11/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9124, 9124, 38, 4, #1989/12/01#, 5500, '', 1, #1989/12/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9125, 9125, 37, 4, #2019/01/01#, 5500, '', 1, #2019/01/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9126, 9126, 37, 4, #2019/02/01#, 5500, '', 1, #2019/02/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9127, 9127, 37, 4, #2019/03/01#, 5500, '', 1, #2019/03/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9128, 9128, 37, 4, #2019/04/01#, 5500, '', 1, #2019/04/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9129, 9129, 37, 4, #2019/05/01#, 5500, '', 1, #2019/05/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9130, 9130, 37, 4, #2019/06/01#, 5500, '', 1, #2019/06/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9131, 9131, 37, 4, #2019/07/01#, 5500, '', 1, #2019/07/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9132, 9132, 37, 4, #2019/08/01#, 5500, '', 1, #2019/08/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9133, 9133, 37, 4, #2019/09/01#, 5500, '', 1, #2019/09/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9134, 9134, 37, 4, #2019/10/01#, 5500, '', 1, #2019/10/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9135, 9135, 37, 4, #2019/11/01#, 5500, '', 1, #2019/11/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9136, 9136, 37, 4, #2019/12/01#, 5500, '', 1, #2019/12/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9137, 9137, 38, 4, #2019/01/01#, 5500, '', 1, #2019/01/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9138, 9138, 38, 4, #2019/02/01#, 5500, '', 1, #2019/02/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9139, 9139, 38, 4, #2019/03/01#, 5500, '', 1, #2019/03/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9140, 9140, 38, 4, #2019/04/01#, 5500, '', 1, #2019/04/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9141, 9141, 38, 4, #2019/05/01#, 5500, '', 1, #2019/05/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9142, 9142, 38, 4, #2019/06/01#, 5500, '', 1, #2019/06/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9143, 9143, 38, 4, #2019/07/01#, 5500, '', 1, #2019/07/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9144, 9144, 38, 4, #2019/08/01#, 5500, '', 1, #2019/08/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9145, 9145, 38, 4, #2019/09/01#, 5500, '', 1, #2019/09/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9146, 9146, 38, 4, #2019/10/01#, 5500, '', 1, #2019/10/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9147, 9147, 38, 4, #2019/11/01#, 5500, '', 1, #2019/11/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9148, 9148, 38, 4, #2019/12/01#, 5500, '', 1, #2019/12/10#, 1)
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+click btnRepChosyuMeisaiYear
+wait FormOutChosyuMeisaiYear2
+
+# e-1989
+type iTaishoYear 1989
+vkey Tab
+show-value iTaishoYear.Value
+show-text iTaishoYear
+set iKaiinFrom index:35
+show-value iKaiinFrom.Text
+set iKaiinTo index:36
+show-value iKaiinTo.Text
+key F9
+wait-long FormReportPreview2 180
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\e-1989.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutChosyuMeisaiYear2
+
+# e-S64
+type iTaishoYear S64
+vkey Tab
+show-value iTaishoYear.Value
+show-text iTaishoYear
+set iKaiinFrom index:35
+show-value iKaiinFrom.Text
+set iKaiinTo index:36
+show-value iKaiinTo.Text
+key F9
+wait-long FormReportPreview2 180
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\e-S64.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutChosyuMeisaiYear2
+
+# e-H1
+type iTaishoYear H1
+vkey Tab
+show-value iTaishoYear.Value
+show-text iTaishoYear
+set iKaiinFrom index:35
+show-value iKaiinFrom.Text
+set iKaiinTo index:36
+show-value iKaiinTo.Text
+key F9
+wait-long FormReportPreview2 180
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\e-H1.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutChosyuMeisaiYear2
+
+# e-2019
+type iTaishoYear 2019
+vkey Tab
+show-value iTaishoYear.Value
+show-text iTaishoYear
+set iKaiinFrom index:35
+show-value iKaiinFrom.Text
+set iKaiinTo index:36
+show-value iKaiinTo.Text
+key F9
+wait-long FormReportPreview2 180
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\e-2019.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutChosyuMeisaiYear2
+
+# e-H31
+type iTaishoYear H31
+vkey Tab
+show-value iTaishoYear.Value
+show-text iTaishoYear
+set iKaiinFrom index:35
+show-value iKaiinFrom.Text
+set iKaiinTo index:36
+show-value iKaiinTo.Text
+key F9
+wait-long FormReportPreview2 180
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\e-H31.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutChosyuMeisaiYear2
+
+# e-R1
+type iTaishoYear R1
+vkey Tab
+show-value iTaishoYear.Value
+show-text iTaishoYear
+set iKaiinFrom index:35
+show-value iKaiinFrom.Text
+set iKaiinTo index:36
+show-value iKaiinTo.Text
+key F9
+wait-long FormReportPreview2 180
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\e-R1.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutChosyuMeisaiYear2

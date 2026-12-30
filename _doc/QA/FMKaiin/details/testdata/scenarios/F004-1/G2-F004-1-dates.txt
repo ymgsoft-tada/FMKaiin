@@ -1,0 +1,192 @@
+# G2-F004-1-dates 会員の追加で、日付の欄の打ち間違いからの打ち直し・年だけ・年月だけ・和暦・無い日付を、打鍵（type）とキー（vkey）で確かめる（QA-001 の直し、SDateBox.PeriodEdge）
+# 期待値: 打ち直した値で保存される。年月だけの欄は、前の値に関係なく、その月の 1 日で保存される（台帳 QA-001 の「正しくは」。PeriodEdge の既定は始まり）
+#   和暦は元号の年として読む。無い日付・年だけ（年月の欄に「1995年」）は読めず、前の値に戻る（値は変わらない）。欄の横の知らせが出ないのは QA-003 で、ここでは比べない（F004-1-required が比べる）
+#qa QA-001 QA-003 QA-020
+#db qa-demo
+#timeout 900
+login 1 mihon
+wait FormMain2
+click btnKaiin
+wait FormKaiin2
+key F2
+wait FormKaiin2_DlgEntry
+type iName 日付　検証
+type iNameFurigana ﾋﾂﾞｹ ｹﾝｼｮｳ
+# --- 年月日の欄: 範囲の外を確定させてから打ち直す（type）
+type iNyukaiDate 3026/04/01
+press Tab
+show-value iNyukaiDate.Value
+type iNyukaiDate 2026/04/01
+press Tab
+must expect-value iNyukaiDate.Value 2026/04/01
+# --- 同じことをキーで（vkey）
+focus iShinseiDate
+vkey End 1 30
+vkey Back 14 20
+vkey D3 1 30
+vkey D0 1 30
+vkey D2 1 30
+vkey D6 1 30
+vkey Divide 1 30
+vkey D0 1 30
+vkey D3 1 30
+vkey Divide 1 30
+vkey D1 1 30
+vkey D5 1 30
+vkey Tab
+show-value iShinseiDate.Value
+focus iShinseiDate
+vkey End 1 30
+vkey Back 14 20
+vkey D2 1 30
+vkey D0 1 30
+vkey D2 1 30
+vkey D6 1 30
+vkey Divide 1 30
+vkey D0 1 30
+vkey D3 1 30
+vkey Divide 1 30
+vkey D1 1 30
+vkey D5 1 30
+vkey Tab
+must expect-value iShinseiDate.Value 2026/03/15
+# --- 和暦（キー）。元号の英字は小文字で打つ
+focus iShoninDate
+vkey End 1 30
+vkey Back 14 20
+vkey R 1 30
+vkey D8 1 30
+vkey Decimal 1 30
+vkey D3 1 30
+vkey Decimal 1 30
+vkey D2 1 30
+vkey D0 1 30
+vkey Tab
+must expect-value iShoninDate.Value 2026/03/20
+focus iBirthday
+vkey End 1 30
+vkey Back 14 20
+vkey S 1 30
+vkey D4 1 30
+vkey D0 1 30
+vkey Decimal 1 30
+vkey D4 1 30
+vkey Decimal 1 30
+vkey D1 1 30
+vkey D2 1 30
+vkey Tab
+must expect-value iBirthday.Value 1965/04/12
+# 元号の期間の外の月日（平成 31 年 5 月 1 日は令和元年 5 月 1 日として受け付ける）
+type iIsekiTorokuDate H31.5.1
+press Tab
+must expect-value iIsekiTorokuDate.Value 2019/05/01
+type iIsekiTorokuDate 平成2年5月1日
+press Tab
+must expect-value iIsekiTorokuDate.Value 1990/05/01
+# --- 無い日付は前の値に戻る（type と vkey）
+type iBirthday 1965/2/30
+press Tab
+must expect-value iBirthday.Value 1965/04/12
+show-tooltip
+focus iBirthday
+vkey End 1 30
+vkey Back 14 20
+vkey D1 1 30
+vkey D9 1 30
+vkey D6 1 30
+vkey D5 1 30
+vkey Divide 1 30
+vkey D2 1 30
+vkey Divide 1 30
+vkey D3 1 30
+vkey D0 1 30
+vkey Tab
+must expect-value iBirthday.Value 1965/04/12
+# 元号に無い年（昭和 65 年）
+type iBirthday S65.1.1
+press Tab
+must expect-value iBirthday.Value 1965/04/12
+# 年だけ（年月日の欄に 4 桁）
+type iIsekiTorokuDate 1990
+press Tab
+must expect-value iIsekiTorokuDate.Value 1990/05/01
+# --- 年を省いた日付（今年になる）。範囲の外から打ち直す
+type iTorokuDate 3026/12/5
+press Tab
+focus iTorokuDate
+vkey End 1 30
+vkey Back 14 20
+vkey D1 1 30
+vkey D2 1 30
+vkey Divide 1 30
+vkey D5 1 30
+vkey Tab
+show-value iTorokuDate.Value
+# --- 年月だけの欄: 範囲の外を確定させてから打ち直す（type）。QA-001 の手順
+type iSotsugyoNengetsu 2207/01
+press Tab
+show-value iSotsugyoNengetsu.Value
+type iSotsugyoNengetsu 1990/03
+press Tab
+must expect-value iSotsugyoNengetsu.Value 1990/03/01
+# 和暦の表示で「8」を重ねた 88/01（令和 88 年で範囲の外）から、キーで和暦に打ち直す
+focus iShuryoNengetsu
+vkey End 1 30
+vkey Back 14 20
+vkey D8 1 30
+vkey D8 1 30
+vkey Divide 1 30
+vkey D0 1 30
+vkey D1 1 30
+vkey Tab
+show-value iShuryoNengetsu.Value
+focus iShuryoNengetsu
+vkey End 1 30
+vkey Back 14 20
+vkey H 1 30
+vkey D6 1 30
+vkey Decimal 1 30
+vkey D2 1 30
+vkey Tab
+must expect-value iShuryoNengetsu.Value 1994/02/01
+# 年だけ（年月の欄に「1995年」）は読めず、空のまま
+type iGakuiNengetsu 1995年
+press Tab
+must expect-value iGakuiNengetsu.Value
+# 月だけ（今年になる）から、年月に打ち直す
+type iGakuiNengetsu 2100/12
+press Tab
+focus iGakuiNengetsu
+vkey End 1 30
+vkey Back 14 20
+vkey D3 1 30
+vkey Tab
+show-value iGakuiNengetsu.Value
+focus iGakuiNengetsu
+vkey End 1 30
+vkey Back 14 20
+vkey D1 1 30
+vkey D9 1 30
+vkey D9 1 30
+vkey D5 1 30
+vkey Divide 1 30
+vkey D0 1 30
+vkey D3 1 30
+vkey Tab
+must expect-value iGakuiNengetsu.Value 1995/03/01
+# 元号に無い年（平成 32 年）は前の値のまま
+type iGakuiNengetsu H32.1
+press Tab
+must expect-value iGakuiNengetsu.Value 1995/03/01
+capture G2-F004-1-dates-before-f11
+vkey F11
+wait FormKaiin2
+must expect-sql 2026/04/01 SELECT Kaiin_DateNyukai FROM t_kaiin WHERE Kaiin_Name = '日付　検証'
+must expect-sql 2026/03/15 SELECT Kaiin_DateShinsei FROM t_kaiin WHERE Kaiin_Name = '日付　検証'
+must expect-sql 2026/03/20 SELECT Kaiin_DateShonin FROM t_kaiin WHERE Kaiin_Name = '日付　検証'
+must expect-sql 1965/04/12 SELECT Kaiin_DateBirth FROM t_kaiin WHERE Kaiin_Name = '日付　検証'
+must expect-sql 1990/05/01 SELECT Kaiin_DateIsekiToroku FROM t_kaiin WHERE Kaiin_Name = '日付　検証'
+must expect-sql 2026/12/05 SELECT Kaiin_DateToroku FROM t_kaiin WHERE Kaiin_Name = '日付　検証'
+must expect-sql 1990/03/01 SELECT Kaiin_DateSotsugyo FROM t_kaiin WHERE Kaiin_Name = '日付　検証'
+must expect-sql 1994/02/01 SELECT Kaiin_DateShuryo FROM t_kaiin WHERE Kaiin_Name = '日付　検証'
+must expect-sql 1995/03/01 SELECT Kaiin_DateShutokuGakui FROM t_kaiin WHERE Kaiin_Name = '日付　検証'

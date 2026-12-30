@@ -193,7 +193,10 @@ internal static partial class UiDriver
 			|| QaRunRc(cmd, arg, out note)
 			|| QaRunRe(cmd, arg, out note)
 			|| QaRunRf(cmd, arg, out note)
-			|| X01Run(cmd, arg, out note);
+			|| X01Run(cmd, arg, out note)
+			|| QaRunG2(cmd, arg, out note)
+			|| QaRunFb(cmd, arg, out note)
+			|| QaRunFbSnap(cmd, arg, out note);
 	}
 
 	/// <summary>must の命令が違っていたときに、結果の末尾に付ける印。</summary>
@@ -472,6 +475,17 @@ internal static partial class UiDriver
 		{
 			if (ctrl || shift || alt)
 			{
+				// フォーカスが無いことは、送る前に、こちらのスレッドで調べる（画面のスレッドの中で投げると、呼んだ側で受け止められない）
+				QaGuiInfo modInfo = new QaGuiInfo();
+				modInfo.cbSize = Marshal.SizeOf(typeof(QaGuiInfo));
+				if (GetGUIThreadInfo(thread, ref modInfo) == false || modInfo.hwndFocus == IntPtr.Zero)
+				{
+					if (i == 0)
+					{
+						throw new ScenarioException("フォーカスのあるウィンドウがありません。");
+					}
+					break;
+				}
 				Post(Top(), delegate () { QaModifiedKey((int)key, scan, ctrl, shift, alt); });
 			}
 			else
@@ -496,7 +510,8 @@ internal static partial class UiDriver
 	private static void QaModifiedKey(int key, long scan, bool ctrl, bool shift, bool alt)
 	{
 		IntPtr hwnd = GetFocus();
-		if (hwnd == IntPtr.Zero) { throw new ScenarioException("フォーカスのあるウィンドウがありません。"); }
+		// 調べた後、送る直前にフォーカスが外れたときは、送らない（画面のスレッドの中では投げない）
+		if (hwnd == IntPtr.Zero) { return; }
 		byte[] saved = new byte[256], state = new byte[256];
 		GetKeyboardState(saved);
 		state[0x11] = state[0xA2] = (byte)(ctrl ? 0x80 : 0);

@@ -1,0 +1,180 @@
+# FB-fit-150 倍率 125% で 1600×900（作業領域 1600×840）のディスプレイ（画面との比が、1920×1080・150% と同じ） に見せて、メニューの画面を順に開く。作業領域に収まらない画面がスクロールになるか、帯（funckey）の上に空きができるか（QA-054 の直し、QA-173）を書き出して撮る
+#   命令 fake-monitor・scroll-to は G2 が足したもの（testdata/tools/G2Commands.cs）
+#look 大きさ・スクロールの範囲・帯の位置を書き出して撮るだけ
+#qa QA-054 QA-173
+#dpi-aware
+#db qa-demo
+#timeout 900
+login 1 mihon
+wait-long FormMain2 120
+fake-monitor 1600 900 840
+click navKaiin
+click btnKaiin
+wait-long FormKaiin2 60
+try show-value Size
+try show-value ClientSize
+try show-value AutoScroll
+try show-value AutoScrollMinSize
+try show-value DisplayRectangle
+try show-value VerticalScroll.Visible
+try show-value HorizontalScroll.Visible
+try show-value funckey.Bounds
+capture FB-fit-150-F003-top
+scroll-to 0 9999
+try show-value funckey.Bounds
+capture FB-fit-150-F003-end
+key F12
+wait FormMain2
+click navKaiin
+click btnMamisImport
+wait-long FormMamisImport2 60
+try show-value Size
+try show-value ClientSize
+try show-value AutoScroll
+try show-value AutoScrollMinSize
+try show-value DisplayRectangle
+try show-value VerticalScroll.Visible
+try show-value HorizontalScroll.Visible
+try show-value funckey.Bounds
+capture FB-fit-150-F007-top
+scroll-to 0 9999
+try show-value funckey.Bounds
+capture FB-fit-150-F007-end
+key F12
+wait FormMain2
+click navKaiin
+click btnRepKaiinList
+wait-long FormOutKaiinList2 60
+try show-value Size
+try show-value ClientSize
+try show-value AutoScroll
+try show-value AutoScrollMinSize
+try show-value DisplayRectangle
+try show-value VerticalScroll.Visible
+try show-value HorizontalScroll.Visible
+try show-value funckey.Bounds
+capture FB-fit-150-F014x-top
+scroll-to 0 9999
+try show-value funckey.Bounds
+capture FB-fit-150-F014x-end
+key F12
+wait FormMain2
+click navHikiotoshi
+click btnHikiotoshi
+wait-long FormHikiotoshi2 60
+try show-value Size
+try show-value ClientSize
+try show-value AutoScroll
+try show-value AutoScrollMinSize
+try show-value DisplayRectangle
+try show-value VerticalScroll.Visible
+try show-value HorizontalScroll.Visible
+try show-value funckey.Bounds
+capture FB-fit-150-F020-top
+scroll-to 0 9999
+try show-value funckey.Bounds
+capture FB-fit-150-F020-end
+key F12
+wait FormMain2
+click navHikiotoshi
+click btnCreateBankFile
+wait-long FormCreateBankFile2 60
+try show-value Size
+try show-value ClientSize
+try show-value AutoScroll
+try show-value AutoScrollMinSize
+try show-value DisplayRectangle
+try show-value VerticalScroll.Visible
+try show-value HorizontalScroll.Visible
+try show-value funckey.Bounds
+capture FB-fit-150-F021-top
+scroll-to 0 9999
+try show-value funckey.Bounds
+capture FB-fit-150-F021-end
+key F12
+wait FormMain2
+click navHikiotoshi
+click btnRepAtenaLabel
+wait-long FormOutAtenaLabel2 60
+try show-value Size
+try show-value ClientSize
+try show-value AutoScroll
+try show-value AutoScrollMinSize
+try show-value DisplayRectangle
+try show-value VerticalScroll.Visible
+try show-value HorizontalScroll.Visible
+try show-value funckey.Bounds
+capture FB-fit-150-F031-top
+scroll-to 0 9999
+try show-value funckey.Bounds
+capture FB-fit-150-F031-end
+key F12
+wait FormMain2
+click navMaster
+click btnMasterBasic
+wait-long FormMasterBasic2 60
+try show-value Size
+try show-value ClientSize
+try show-value AutoScroll
+try show-value AutoScrollMinSize
+try show-value DisplayRectangle
+try show-value VerticalScroll.Visible
+try show-value HorizontalScroll.Visible
+try show-value funckey.Bounds
+capture FB-fit-150-F035-top
+scroll-to 0 9999
+try show-value funckey.Bounds
+capture FB-fit-150-F035-end
+key F12
+wait FormMain2
+click navMaster
+click btnMasterTantosha
+wait-long FormMasterTantosha2 60
+try show-value Size
+try show-value ClientSize
+try show-value AutoScroll
+try show-value AutoScrollMinSize
+try show-value DisplayRectangle
+try show-value VerticalScroll.Visible
+try show-value HorizontalScroll.Visible
+try show-value funckey.Bounds
+capture FB-fit-150-F038-top
+scroll-to 0 9999
+try show-value funckey.Bounds
+capture FB-fit-150-F038-end
+key F12
+wait FormMain2
+click navMaster
+click btnMasterIryoKikan
+wait-long FormMasterIryoKikan2 60
+try show-value Size
+try show-value ClientSize
+try show-value AutoScroll
+try show-value AutoScrollMinSize
+try show-value DisplayRectangle
+try show-value VerticalScroll.Visible
+try show-value HorizontalScroll.Visible
+try show-value funckey.Bounds
+capture FB-fit-150-F043x-top
+scroll-to 0 9999
+try show-value funckey.Bounds
+capture FB-fit-150-F043x-end
+key F12
+wait FormMain2
+click navMaster
+click btnMasterIkaiKaihi
+wait-long FormMasterKaihi2 60
+try show-value Size
+try show-value ClientSize
+try show-value AutoScroll
+try show-value AutoScrollMinSize
+try show-value DisplayRectangle
+try show-value VerticalScroll.Visible
+try show-value HorizontalScroll.Visible
+try show-value funckey.Bounds
+capture FB-fit-150-F047x-top
+scroll-to 0 9999
+try show-value funckey.Bounds
+capture FB-fit-150-F047x-end
+key F12
+wait FormMain2

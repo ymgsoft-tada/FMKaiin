@@ -1,0 +1,22 @@
+ok 7 res  [USER 116, GDI 97, ハンドル 702, Private 196764 KB, 最大 Working 229144 KB, 管理 115115 KB]
+ok 17 expect-file out\x06-furikomi.xlsx exists
+ok 18 res  [USER 194, GDI 221, ハンドル 1228, Private 215496 KB, 最大 Working 273280 KB, 管理 116092 KB]
+ok 21 res  [USER 196, GDI 223, ハンドル 1407, Private 220328 KB, 最大 Working 279456 KB, 管理 116107 KB]
+ok 23 res  [USER 195, GDI 226, ハンドル 1560, Private 227736 KB, 最大 Working 287684 KB, 管理 116108 KB]
+ok 25 res  [USER 195, GDI 228, ハンドル 1730, Private 223632 KB, 最大 Working 290360 KB, 管理 116109 KB]
+ok 27 res  [USER 192, GDI 225, ハンドル 1889, Private 228652 KB, 最大 Working 290360 KB, 管理 116110 KB]
+ok 30 res  [USER 197, GDI 228, ハンドル 2147, Private 243860 KB, 最大 Working 305372 KB, 管理 116113 KB]
+ok 32 res  [USER 197, GDI 228, ハンドル 2341, Private 224552 KB, 最大 Working 309336 KB, 管理 116113 KB]
+ok 34 res  [USER 197, GDI 228, ハンドル 2547, Private 224856 KB, 最大 Working 309336 KB, 管理 116113 KB]
+ok 36 res  [USER 194, GDI 228, ハンドル 2695, Private 234664 KB, 最大 Working 309336 KB, 管理 116114 KB]
+ok 37 expect-file out\x06-furikomi.xlsx exists
+ok 49 expect-file out\x06-r014.pdf exists
+ok 50 res  [USER 245, GDI 257, ハンドル 2787, Private 242808 KB, 最大 Working 332520 KB, 管理 119754 KB]
+ok 53 res  [USER 244, GDI 248, ハンドル 2830, Private 241524 KB, 最大 Working 332520 KB, 管理 119753 KB]
+ok 55 res  [USER 244, GDI 248, ハンドル 2885, Private 242024 KB, 最大 Working 332520 KB, 管理 119753 KB]
+ok 57 res  [USER 244, GDI 248, ハンドル 2930, Private 242020 KB, 最大 Working 332520 KB, 管理 119753 KB]
+ok 59 res  [USER 244, GDI 248, ハンドル 2984, Private 241080 KB, 最大 Working 332520 KB, 管理 119753 KB]
+ok 62 res  [USER 249, GDI 255, ハンドル 3048, Private 248952 KB, 最大 Working 341004 KB, 管理 119754 KB]
+ok 64 res  [USER 247, GDI 248, ハンドル 3096, Private 249124 KB, 最大 Working 341004 KB, 管理 119754 KB]
+ok 66 res  [USER 246, GDI 248, ハンドル 3143, Private 249608 KB, 最大 Working 344012 KB, 管理 119754 KB]
+ok 68 res  [USER 247, GDI 265, ハンドル 3196, Private 249880 KB, 最大 Working 344012 KB, 管理 119754 KB]

@@ -1,0 +1,33 @@
+ok 8 login 1 ＊＊＊
+ok 9 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 10 capture G1-F002-main
+ok 11 layout-check G1-F002  [FORM FormMain2 DPI=96 Bounds={X=988,Y=468,Width=1096,Height=744} Client={Width=1080, Height=705} State=Normal Min={Width=1096, Height=744} Screen={X=0,Y=0,Width=3072,Height=1728} Working={X=0,Y=0,Width=3072,Height=1680} Fits1920x1080=True Fits1920x1032=True CLIP=1 OVER=0 TEXT=0 COL=0]
+ok 13 click btnDataSave
+ok 14 filedialog out\m.dbz  [ダイアログ: 保存先を指定してください。]
+ok 15 wait SMsgBox  [タイトル: 成功]
+ok 16 show-top  [SMsgBox [成功] データを指定パスに保存しました。]
+ok 17 capture G1-F002-backup-ok
+ok 18 vkey Enter  [フォーカス: btnDataSave]
+ok 19 wait FormMain2  [タイトル: 会員管理システム]
+ok 20 must msgbox-none
+ok 21 must expect-file out\m.dbz exists
+ok 23 click btnLogout
+ok 24 wait SMsgBox  [タイトル: 確認]
+ok 25 show-top  [SMsgBox [確認] アプリケーションを終了します。よろしいですか？]
+ok 26 capture G1-F002-shutdown-first
+ok 27 vkey Escape  [フォーカス: btnLogout]
+ok 28 wait FormMain2  [タイトル: 会員管理システム]
+ok 29 must msgbox-none
+ok 31 click btnLogout
+ok 32 wait SMsgBox  [タイトル: 確認]
+ok 33 vkey Tab  [フォーカス: SMsgBoxButton]
+ok 34 capture G1-F002-shutdown-tab
+ok 35 vkey Enter  [フォーカス: btnLogout]
+ok 36 wait FormMain2  [タイトル: 会員管理システム]
+ok 37 must msgbox-none
+ok 39 click btnLogout
+ok 40 wait SMsgBox  [タイトル: 確認]
+-- アプリが終了しました（#exit-ok。残りの命令を流し終えるのを待ちます）
+ok 41 vkey Enter
+ok 42 sleep 10000
+ALL PASSED

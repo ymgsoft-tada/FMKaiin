@@ -1,0 +1,84 @@
+ok 6 login 1 mihon
+ok 7 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 8 click btnKaiin
+ok 9 wait-long FormKaiin2 60  [タイトル: 会員データ]
+ok 10 select-row grid 0
+ok 11 key F3
+ok 12 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 13 key F7
+ok 14 click btnIdoAdd
+ok 15 wait FormKaiin2_DlgEntry_Idoinfo  [タイトル: 会員情報：異動情報：追加]
+ok 16 capture G2-F005-dates-open
+ok 17 type iIdoDate 3026/04/01  [→ 「3026/04/01」（10 字）]
+ok 18 press Tab
+ok 19 show-value iIdoDate.Value  [値: 2100/12/31]
+ok 20 type iIdoDate 2026/04/01  [→ 「2026/04/01」（10 字）]
+ok 21 press Tab
+ok 22 must expect-value iIdoDate.Value 2026/04/01
+ok 23 focus iIdoDate  [フォーカス: iIdoDate]
+ok 24 vkey End 1 30  [フォーカス: iIdoDate]
+ok 25 vkey Back 14 20  [フォーカス: iIdoDate]
+ok 26 vkey D3 1 30  [フォーカス: iIdoDate]
+ok 27 vkey D0 1 30  [フォーカス: iIdoDate]
+ok 28 vkey D2 1 30  [フォーカス: iIdoDate]
+ok 29 vkey D6 1 30  [フォーカス: iIdoDate]
+ok 30 vkey Divide 1 30  [フォーカス: iIdoDate]
+ok 31 vkey D0 1 30  [フォーカス: iIdoDate]
+ok 32 vkey D4 1 30  [フォーカス: iIdoDate]
+ok 33 vkey Divide 1 30  [フォーカス: iIdoDate]
+ok 34 vkey D0 1 30  [フォーカス: iIdoDate]
+ok 35 vkey D2 1 30  [フォーカス: iIdoDate]
+ok 36 vkey Tab  [フォーカス: iIdoKbn]
+ok 37 focus iIdoDate  [フォーカス: iIdoDate]
+ok 38 vkey End 1 30  [フォーカス: iIdoDate]
+ok 39 vkey Back 14 20  [フォーカス: iIdoDate]
+ok 40 vkey R 1 30  [フォーカス: iIdoDate]
+ok 41 vkey D8 1 30  [フォーカス: iIdoDate]
+ok 42 vkey Decimal 1 30  [フォーカス: iIdoDate]
+ok 43 vkey D4 1 30  [フォーカス: iIdoDate]
+ok 44 vkey Decimal 1 30  [フォーカス: iIdoDate]
+ok 45 vkey D2 1 30  [フォーカス: iIdoDate]
+ok 46 vkey Tab  [フォーカス: iIdoKbn]
+ok 47 must expect-value iIdoDate.Value 2026/04/02
+ok 48 type iIdoDate 2026/2/30  [→ 「2026/2/30」（9 字）]
+ok 49 press Tab
+ok 50 must expect-value iIdoDate.Value 2026/04/02
+ok 51 focus iIdoDate  [フォーカス: iIdoDate]
+ok 52 vkey End 1 30  [フォーカス: iIdoDate]
+ok 53 vkey Back 14 20  [フォーカス: iIdoDate]
+ok 54 vkey D2 1 30  [フォーカス: iIdoDate]
+ok 55 vkey D0 1 30  [フォーカス: iIdoDate]
+ok 56 vkey D2 1 30  [フォーカス: iIdoDate]
+ok 57 vkey D6 1 30  [フォーカス: iIdoDate]
+ok 58 vkey Divide 1 30  [フォーカス: iIdoDate]
+ok 59 vkey D2 1 30  [フォーカス: iIdoDate]
+ok 60 vkey Divide 1 30  [フォーカス: iIdoDate]
+ok 61 vkey D3 1 30  [フォーカス: iIdoDate]
+ok 62 vkey D0 1 30  [フォーカス: iIdoDate]
+ok 63 vkey Tab  [フォーカス: iIdoKbn]
+ok 64 must expect-value iIdoDate.Value 2026/04/02
+ok 65 focus iIdoDate  [フォーカス: iIdoDate]
+ok 66 vkey End 1 30  [フォーカス: iIdoDate]
+ok 67 vkey Back 14 20  [フォーカス: iIdoDate]
+ok 68 vkey D2 1 30  [フォーカス: iIdoDate]
+ok 69 vkey D0 1 30  [フォーカス: iIdoDate]
+ok 70 vkey D2 1 30  [フォーカス: iIdoDate]
+ok 71 vkey D6 1 30  [フォーカス: iIdoDate]
+ok 72 vkey Tab  [フォーカス: iIdoKbn]
+ok 73 must expect-value iIdoDate.Value 2026/04/02
+ok 74 focus iIdoDate  [フォーカス: iIdoDate]
+ok 75 vkey End 1 30  [フォーカス: iIdoDate]
+ok 76 vkey Back 14 20  [フォーカス: iIdoDate]
+ok 77 vkey D1 1 30  [フォーカス: iIdoDate]
+ok 78 vkey D2 1 30  [フォーカス: iIdoDate]
+ok 79 vkey Divide 1 30  [フォーカス: iIdoDate]
+ok 80 vkey D5 1 30  [フォーカス: iIdoDate]
+ok 81 vkey Tab  [フォーカス: iIdoKbn]
+ok 82 must expect-value iIdoDate.Value 2026/12/05
+ok 83 set iIdoKbn index:1
+ok 84 key F11
+ok 85 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 86 key F11
+ok 87 wait FormKaiin2  [タイトル: 会員データ]
+ok 88 must expect-sql 1 SELECT COUNT(*) FROM t_kaiin_ido WHERE IdoDate = #2026/12/05#
+ALL PASSED

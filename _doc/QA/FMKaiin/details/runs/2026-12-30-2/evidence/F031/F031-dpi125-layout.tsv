@@ -1,0 +1,4 @@
+FORM	FormOutAtenaLabel2	DPI=120	Bounds={X=1066,Y=426,Width=1708,Height=1247}	Client={Width=1702, Height=1212}	State=Normal	Min={Width=0, Height=0}	Screen={X=0,Y=0,Width=3840,Height=2160}	Working={X=0,Y=0,Width=3840,Height=2100}	Fits1920x1080=False	Fits1920x1032=False
+GRID	FormOutAtenaLabel2/secBody/pnlKaiin/iKaiinFrom	STableComboBox	Columns=3	TotalWidth=440	Client={Width=124, Height=18}
+GRID	FormOutAtenaLabel2/secBody/pnlKaiin/iKaiinTo	STableComboBox	Columns=3	TotalWidth=440	Client={Width=124, Height=18}
+GRID	FormOutAtenaLabel2/secBody/grid	SDataGrid	Columns=10	TotalWidth=1866	Client={Width=1128, Height=890}

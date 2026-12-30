@@ -1,0 +1,27 @@
+# RS-F019-ro 年間会費徴収書類の Excel を、読み取り専用の印を付けた同じ名前のファイルへ保存しようとする（F019 の B6。2026-12-29 の cannot-check.md の K-32 の方法）
+#   期待値: Windows の保存の画面が先に断り（知らせの文を記録する）、ファイルの中身は変わらない。製品の保存までは届かない
+#   仕掛けは作業フォルダーの写しの out\ro.xlsx にだけ。最後に attr rw で戻す
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait FormMain2
+click navKaiin
+click btnXlsNenkanChoshu
+wait FormOutExcelNenkanChoshu2
+set iKaiinFrom index:0
+key F11
+filedialog out\ro.xlsx
+sleep 1500
+wait FormOutExcelNenkanChoshu2
+expect-file out\ro.xlsx exists
+file-info out\ro.xlsx
+attr out\ro.xlsx ro
+set rdoJisseki checked:true
+key F11
+filedialog-try out\ro.xlsx
+wait FormOutExcelNenkanChoshu2
+must msgbox-none
+file-info out\ro.xlsx
+attr out\ro.xlsx rw
+key F12
+wait FormMain2

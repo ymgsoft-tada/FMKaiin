@@ -1,0 +1,61 @@
+# X02 段ごとの Data.db の写しの比べ（dbdiff.py。ID_Auto と LastUpdate の違いは別に数える）
+## 1 段の後 と 2 段の後
+違いのある表・定義: 0
+## 1 段の後 と 3 段の後
+違いのある表・定義: 0
+## 3 段の後 と 4 段の後
+違いのある表・定義: 0
+## 4 段の後 と 5 段の後
+違いのある表・定義: 0
+## 5 段の後 と 6 段の後
+違いのある表・定義: 0
+## 6 段の後 と 7 段の後
+違う t_kaiin 行 19 19
+    [('Kaiin_Addr2', '<null>', '新の版で直した２'), ('ID_Ishikai_Idosaki', '0', '<null>'), ('Kaiin_Memo', '<null>', '新の版で直した２'), ('LastUpdateUser', '1', '2')]
+    A だけ 1 B だけ 1
+違いのある表・定義: 1
+## 7 段の後 と 8 段の後
+違いのある表・定義: 0
+## 7 段の後 と 9 段の後
+違いのある表・定義: 0
+## 9 段の後 と 10 段の後
+違いのある表・定義: 0
+## 10 段の後 と 11 段の後
+違いのある表・定義: 0
+## 11 段の後 と 12 段の後
+違いのある表・定義: 0
+
+## 0 は元の qa-demo（段 1 の 1.0.1 での訂正で、同じく ID_Ishikai_Idosaki が 0 から <null> になる。今の版の段 7 と同じ動き）
+違う t_kaiin 行 19 19
+    [('Kaiin_Addr2', '<null>', '旧の版で直した'), ('ID_Ishikai_Idosaki', '0', '<null>'), ('Kaiin_Memo', '<null>', '旧の版で直した'), ('LastUpdateUser', '1', '2')]
+    A だけ 1 B だけ 1
+
+## DB の版の更新の後の DB: 1.0.1 で更新したものと、今の版で更新したもの
+### 030
+違いのある表・定義: 0
+up030-101 の BAS_DBVersion: 0.4.0
+up030-now の BAS_DBVersion: 0.4.0
+### 000
+違いのある表・定義: 0
+up000-101 の BAS_DBVersion: 0.4.0
+up000-now の BAS_DBVersion: 0.4.0
+
+## FB データと総合振込
+fb101.txt と fb110.txt: バイトまで同じ (2196)
+fb101.txt と fb101b.txt: バイトまで同じ (2196)
+furikomi101.xls と furikomi101b.xls: furikomi101.xls.txt : 同じ
+furikomi101.xls と furikomi110.xlsx（X01 の demo-money と同じ書式の違いだけ）:
+furikomi101.xls.txt : Print_Area@0=1 Print_Titles@0=1 _xlnm.Print_Area@0=1 _xlnm.Print_Titles@0=1 _xlnm._FilterDatabase@0=1 center=1 colw=251 print=1 rowh=197 読めない書体=4852
+    NAME Print_Area@0 | '総振（組合）'!$B$1:$J$72 → (なし)
+    NAME Print_Titles@0 | '総振（組合）'!$A$3:$IV$3 → (なし)
+    NAME _xlnm.Print_Area@0 | (なし) → '総振（組合）'!$B$1:$J$72
+    NAME _xlnm.Print_Titles@0 | (なし) → '総振（組合）'!$3:$3
+    NAME _xlnm._FilterDatabase@0 | (なし) → '総振（組合）'!$A$3:$V$63
+    S0 center | (読めない NullReferenceException) → True False
+    S0 colw 1 | 1344 → 1336
+    S0 colw 10 | 6816 → 6826
+    S0 print | paper=9 land=False scale=58 fitW=1 fitH=1 fit=True autobreak=True → paper=9 land=False scale=33 fitW=1 fitH=1 fit=True autobreak=False
+    S0 rowh 10 | 33.95 → 33.9
+    S0 rowh 100 | 17.25 → 16.2
+    S0 fcolor AA33 | ? → auto
+    S0 fcolor AB33 | ? → auto

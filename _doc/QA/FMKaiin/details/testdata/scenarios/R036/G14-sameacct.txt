@@ -1,0 +1,34 @@
+# G14-sameacct 会員 10001（ID_Kaiin 1）の口座②を口座①と同じ実口座にし、2026/11 の引落 1 行を口座②に変えて、FB データを作る
+#   今の動き（QA-040 は決まっていない）: 同じ実口座が 2 件で出る。照らしは G14-sameacct.check.py（fb.py。DB と 1 バイトずつ合うかと、同じ口座の件の数）
+#qa QA-040
+#spec-open QA-040
+#db qa-demo
+#timeout 900
+sql UPDATE t_kaiin SET Kaiin_BankCode2 = Kaiin_BankCode1, Kaiin_BankShitenCode2 = Kaiin_BankShitenCode1, Kaiin_BankKozaType2 = Kaiin_BankKozaType1, Kaiin_BankKozaNo2 = Kaiin_BankKozaNo1, Kaiin_BankKozaName2 = Kaiin_BankKozaName1 WHERE ID_Kaiin = 1
+sql UPDATE t_hikiotoshi SET Hiki_Shiharai = 2 WHERE ID_Hikiotoshi = (SELECT MIN(ID_Hikiotoshi) FROM t_hikiotoshi WHERE ID_Kaiin = 1 AND Hiki_DateYM = #2026/11/01# AND Hiki_Shiharai = 1)
+login 1 mihon
+wait-long FormMain2 120
+click navHikiotoshi
+dump-sql out\bank.tsv SELECT * FROM t_bank_code
+dump-sql out\t_bank.tsv SELECT * FROM t_bank
+dump-sql out\kaihi.tsv SELECT * FROM t_kaihi
+dump-sql out\kaiin.tsv SELECT CD_Kaiin, ID_Kaiin, Kaiin_Name, Kaiin_TypeZaiseki, ID_Iryokikan, Kaiin_Fax, Kaiin_FaxSofusaki, Kaiin_BankCode1, Kaiin_BankShitenCode1, Kaiin_BankKozaType1, Kaiin_BankKozaNo1, Kaiin_BankKozaName1, Kaiin_BankCode2, Kaiin_BankShitenCode2, Kaiin_BankKozaType2, Kaiin_BankKozaNo2, Kaiin_BankKozaName2, Kaiin_BankCode3, Kaiin_BankShitenCode3, Kaiin_BankKozaType3, Kaiin_BankKozaNo3, Kaiin_BankKozaName3 FROM t_kaiin
+dump-sql out\hiki.tsv SELECT * FROM t_hikiotoshi
+dump-sql out\ifax.tsv SELECT * FROM t_ifax
+dump-sql out\kk.tsv SELECT * FROM t_kaiin_kaihi
+dump-sql out\irk.tsv SELECT ID_Iryokikan, IRK_Name, IRK_Fax1 FROM t_iryokikan
+click btnCreateBankFile
+wait FormCreateBankFile2
+type iDateYM 2026/11
+press Tab
+type iDate 2026/11/25
+press Tab
+key F11
+filedialog out\S.TXT
+wait-long FormLogView2 120
+dump-table Table out\S.log.tsv
+show-table Table
+click btnClose
+wait FormCreateBankFile2
+key F12
+wait FormMain2

@@ -1,0 +1,28 @@
+# FB-F052-savefail 余白設定で OK を押した後、設定を保存できなかったときの知らせ（FormReportPreview2.btnSetting_Click）が出て、開いているプレビューには反映されるか
+#   期待値の根拠: btnSetting_Click の注記（保存できなかったことを伝える。いま開いているプレビューと印刷には反映される）。AppReportMargin.Save は理由をエラー ログに書いて false を返す
+#   保存の失敗は、足した命令 settings-save-fail（testdata/tools/FbCommands.cs）で、このプロセスの中だけで起こす。user.config には触らない
+#errlog-ok 設定の保存を失敗させた
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait-long FormMain2 60
+click btnRepKaiinList
+wait FormOutKaiinList2
+key F9
+wait FormReportPreview2
+show-value repInfo.OffsetXMm
+settings-save-fail on
+click btnSetting
+wait FormOutBlankSetting2
+focus hScroll
+vkey End
+must expect-value hScroll.Value 100
+click btnOK
+wait SMsgBox
+show-top
+capture FB-F052-savefail-msg
+msgbox OK 余白設定を保存できませんでした
+wait FormReportPreview2
+must msgbox-none
+must expect-value repInfo.OffsetXMm 12.7
+settings-save-fail off

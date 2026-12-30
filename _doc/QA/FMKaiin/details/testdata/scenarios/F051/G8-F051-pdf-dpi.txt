@@ -1,0 +1,111 @@
+# G8-F051-pdf-dpi（倍率 125%） 印刷プレビュー（F051）: 最大化して開くこと、画面の土台がスクロールにしないこと、余白設定への行き来、PDF の保存と上書き、保存の失敗の知らせ（SMsgBox）、閉じ方
+#   期待値の根拠: FormReportPreview2（OnLoad で最大化、fitsToWorkingArea = false、savePdf）、FormFrame2.fitToWorkingArea。保存に失敗したら理由を知らせて画面に戻る（forms/F051.md、X09 の M-05）
+#   倍率 125% は、同じ中身に #dpi-aware を付けた G8-F051-pdf-dpi で流す
+#dpi-aware
+#db qa-demo
+#timeout 900
+login 1 mihon
+wait-long FormMain2 60
+click btnRepKaiinJoho
+wait FormOutKaiinJoho2
+key F9
+wait-long FormReportPreview2 120
+preview-ready 120
+must expect-value WindowState Maximized
+must expect-value AutoScroll false
+show-value Size
+show-value ClientSize
+show-value HorizontalScroll.Visible
+show-value VerticalScroll.Visible
+show-value secTool.Size
+show-value ppc.Size
+show-text iZoom
+must expect-value iZoomList.Text ページ全体
+layout-check G8-F051-open-dpi
+capture G8-F051-open-dpi
+
+# ページの送りと、倍率（ボタンと欄）
+click btnPageNext
+must expect-text iPage 2
+click btnPageLast
+must expect-text iPage 14
+click btnPageFirst
+must expect-text iPage 1
+click btnZoomIn
+show-text iZoom
+type iZoom 200
+vkey Enter
+must expect-text iZoom 200
+must expect-value iZoomList.Text 200%
+click btnZoomOut
+must expect-text iZoom 150
+focus iZoomList
+vkey End
+must expect-value iZoomList.Text ページ全体
+show-text iZoom
+focus ppc
+vkey PageDown
+show-text iPage
+show-focus
+
+# 余白設定への行き来（キャンセル・× のあとも最大化のまま）
+click btnSetting
+wait FormOutBlankSetting2
+must expect-value AutoScroll false
+show-value Size
+layout-check G8-F052-open-dpi
+capture G8-F052-open-dpi
+click btnCancel
+wait FormReportPreview2
+must expect-value WindowState Maximized
+must expect-text iPage 1
+click btnSetting
+wait FormOutBlankSetting2
+close
+wait FormReportPreview2
+must expect-value WindowState Maximized
+
+# PDF の保存（初めのファイル名、保存、上書きの いいえ・はい）
+click btnSave
+filedialog-show
+filedialog out\g8-p1.pdf
+wait-file out\g8-p1.pdf 60
+file-info out\g8-p1.pdf
+msgbox-none
+click btnSave
+filedialog-over out\g8-p1.pdf No
+msgbox-none
+click btnSave
+filedialog-over out\g8-p1.pdf Yes
+wait-file out\g8-p1.pdf 60
+msgbox-none
+file-info out\g8-p1.pdf
+
+# 保存の失敗: 開かれている PDF へ上書き → 知らせの窓（ボタンの色とフォーカスの印を撮る）
+lock-read out\g8-p1.pdf
+click btnSave
+filedialog-over out\g8-p1.pdf Yes
+wait SMsgBox
+show-top
+show-focus
+capture G8-F051-msg-dpi
+msgbox OK
+wait FormReportPreview2
+unlock
+must expect-value WindowState Maximized
+
+# 元の大きさにして戻す
+window-state Normal
+show-value Size
+show-text iZoom
+capture G8-F051-normal-dpi
+window-state Maximized
+must expect-value WindowState Maximized
+
+# 閉じ方: Esc・F12 では閉じず、× で閉じる
+vkey Escape
+wait FormReportPreview2
+vkey F12
+wait FormReportPreview2
+close
+wait FormOutKaiinJoho2

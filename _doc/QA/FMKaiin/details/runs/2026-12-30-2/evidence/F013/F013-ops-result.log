@@ -1,0 +1,223 @@
+ok 9 login 1 mihon
+ok 10 wait FormMain2  [タイトル: 会員管理システム]
+ok 13 res  [USER 115, GDI 97, ハンドル 694, Private 92328 KB, 最大 Working 125748 KB, 管理 18138 KB]
+ok 14 click navKaiin
+ok 15 open-time click:btnRepKaihiUchiwakeMonth FormOutKaihiUchiwakeMonth2  [461ms]
+ok 16 tab-order Shift+Tab 8  [iTaishoYM → rdoOpSignNone → iUchiwakeFrom → iZaisekiTo → iZaisekiFrom → iKaiinTo → iKaiinFrom → iTaishoYM → rdoOpSignNone]
+ok 17 tab-order Enter 8  [rdoOpSignNone → iTaishoYM → iKaiinFrom → iKaiinTo → iZaisekiFrom → iZaisekiTo → iUchiwakeFrom → rdoOpSignNone → iTaishoYM]
+ok 19 set iTaishoYM
+ok 20 key F9
+ok 21 expect-tooltip 空欄にする事はできません。  [表示: [入力必須項目] 空欄にする事はできません。]
+ok 22 must expect-focus iTaishoYM
+ok 23 msgbox-none
+ok 25 type iTaishoYM 202611  [→ 「202611」（6 字）]
+ok 26 vkey Tab  [フォーカス: iKaiinFrom]
+ok 27 must expect-value iTaishoYM.Value 2026/11/01
+ok 28 type iTaishoYM R8.11  [→ 「R8.11」（5 字）]
+ok 29 vkey Tab  [フォーカス: iKaiinFrom]
+ok 30 must expect-value iTaishoYM.Value 2026/11/01
+ok 31 type iTaishoYM ２０２６／１１  [→ 「2026/11」（7 字）]
+ok 32 vkey Tab  [フォーカス: iKaiinFrom]
+ok 33 must expect-value iTaishoYM.Value 2026/11/01
+ok 35 type iTaishoYM 11  [→ 「11」（2 字）]
+ok 36 vkey Tab  [フォーカス: iKaiinFrom]
+ok 37 must expect-value iTaishoYM.Value 2026/11/01
+ok 38 type iTaishoYM 2026/2/30  [→ 「2026/2/30」（9 字）]
+ok 39 vkey Tab  [フォーカス: iKaiinFrom]
+ok 40 show-value iTaishoYM.Value  [値: 2026/02/01]
+ok 42 type iTaishoYM 2026/12  [→ 「2026/12」（7 字）]
+ok 43 vkey Tab  [フォーカス: iKaiinFrom]
+ok 44 must expect-value iTaishoYM.Value 2026/12/01
+ok 45 type iTaishoYM 2026/13  [→ 「2026/13」（7 字）]
+ok 46 vkey Tab  [フォーカス: iKaiinFrom]
+ok 47 show-value iTaishoYM.Value  [値: 2026/12/01]
+ok 48 show-text iTaishoYM  [「令和 08年12月」（9 字）]
+ok 49 type iTaishoYM abc  [→ 「R08/12」（6 字）]
+ok 50 vkey Tab  [フォーカス: iKaiinFrom]
+ok 51 show-value iTaishoYM.Value  [値: 2026/12/01]
+ok 53 type iTaishoYM 1867/12  [→ 「1867/12」（7 字）]
+ok 54 vkey Tab  [フォーカス: iKaiinFrom]
+ok 55 must expect-value iTaishoYM.Value 1868/01/01
+ok 56 type iTaishoYM 2101/01  [→ 「2101/01」（7 字）]
+ok 57 vkey Tab  [フォーカス: iKaiinFrom]
+ok 58 must expect-value iTaishoYM.Value 2100/12/31
+ok 59 paste iTaishoYM 2026/11  [→ 「2026/11」（7 字）]
+ok 60 vkey Tab  [フォーカス: iKaiinFrom]
+ok 61 must expect-value iTaishoYM.Value 2026/11/01
+ok 63 type iTaishoYM 2026/12  [→ 「2026/12」（7 字）]
+ok 64 vkey Ctrl+Shift+D6  [フォーカス: iTaishoYM]
+ok 65 vkey Tab  [フォーカス: iKaiinFrom]
+NG 66 must expect-value iTaishoYM.Value 2026/12/01 : ScenarioException: 期待: 2026/12/01 / 実際: 2026/11/01（止めずに続けた）
+NG 67 must expect-text iTaishoYM 令和 08年12月 : ScenarioException: 期待: 令和 08年12月 / 実際: 令和 08年11月（止めずに続けた）
+ok 69 type iTaishoYM 3026/11  [→ 「3026/11」（7 字）]
+ok 70 vkey Tab  [フォーカス: iKaiinFrom]
+ok 71 type iTaishoYM 2026/11  [→ 「2026/11」（7 字）]
+ok 72 vkey Tab  [フォーカス: iKaiinFrom]
+ok 73 expect-value iTaishoYM.Value 2026/11/01
+ok 74 key F9
+ok 75 wait-long FormReportPreview2 180  [タイトル: 印刷プレビュー]
+ok 76 show-value repInfo.MaxPage  [値: 14]
+ok 77 close
+ok 78 wait FormOutKaihiUchiwakeMonth2  [タイトル: 会費月別内訳]
+ok 80 set iTaishoYM 2026/12/01
+ok 81 type iTaishoYM 2026/10  [→ 「2026/10」（7 字）]
+ok 82 vkey F9  [フォーカス: ppc]
+ok 83 wait-long FormReportPreview2 180  [タイトル: 印刷プレビュー]
+ok 84 show-value repInfo.View.Count  [値: 238]
+ok 85 close
+ok 86 wait FormOutKaihiUchiwakeMonth2  [タイトル: 会費月別内訳]
+ok 87 must expect-value iTaishoYM.Value 2026/10/01
+ok 89 set iTaishoYM 2026/12/01
+ok 90 type iKaiinFrom 10003  [→ 「10003」（5 字）]
+ok 91 vkey Tab  [フォーカス: iKaiinTo]
+ok 92 must expect-value iKaiinFrom.SelectedValue 3
+ok 93 must expect-text iKaiinFrom 藤沢　一郎
+ok 94 type iKaiinFrom 010003  [→ 「010003」（6 字）]
+ok 95 vkey Tab  [フォーカス: iKaiinTo]
+ok 96 show-value iKaiinFrom.SelectedValue  [値: ]
+ok 97 type iKaiinFrom 見本  [→ 「見本」（2 字）]
+ok 98 vkey Tab  [フォーカス: iKaiinTo]
+ok 99 must expect-value iKaiinFrom.SelectedValue 1
+ok 100 must expect-text iKaiinFrom 見本　太郎
+ok 101 type iKaiinFrom ミホン  [→ 「ミホン」（3 字）]
+ok 102 vkey Tab  [フォーカス: iKaiinTo]
+ok 103 show-value iKaiinFrom.SelectedValue  [値: 1]
+ok 104 type iKaiinFrom 99998  [→ 「99998」（5 字）]
+ok 105 vkey Tab  [フォーカス: iKaiinTo]
+ok 106 show-value iKaiinFrom.SelectedValue  [値: ]
+ok 107 show-text iKaiinFrom  [「」（0 字）]
+ok 108 paste iKaiinFrom 10004  [→ 「10004」（5 字）]
+ok 109 vkey Tab  [フォーカス: iKaiinTo]
+ok 110 must expect-value iKaiinFrom.SelectedValue 4
+ok 112 type iKaiinFrom 10005  [→ 「10005」（5 字）]
+ok 113 vkey Ctrl+Shift+D6  [フォーカス: iKaiinFrom]
+ok 114 vkey Tab  [フォーカス: iKaiinTo]
+NG 115 must expect-value iKaiinFrom.SelectedValue 5 : ScenarioException: 期待: 5 / 実際: （止めずに続けた）
+ok 116 show-text iKaiinFrom  [「」（0 字）]
+ok 117 set iKaiinFrom index:-1
+ok 119 type iZaisekiFrom 3  [→ 「3：退会」（4 字）]
+ok 120 vkey Tab  [フォーカス: iZaisekiTo]
+ok 121 must expect-value iZaisekiFrom.SelectedIndex 3
+ok 122 must expect-text iZaisekiFrom 3：退会
+ok 123 type iZaisekiFrom 退会  [→ 「3：退会」（4 字）]
+ok 124 vkey Tab  [フォーカス: iZaisekiTo]
+ok 125 must expect-value iZaisekiFrom.SelectedIndex 3
+ok 126 type iZaisekiFrom 9  [→ 「3：退会」（4 字）]
+ok 127 vkey Tab  [フォーカス: iZaisekiTo]
+ok 128 show-value iZaisekiFrom.SelectedIndex  [値: 3]
+ok 129 show-text iZaisekiFrom  [「3：退会」（4 字）]
+ok 130 type iUchiwakeFrom 必要  [→ 「必要」（2 字）]
+ok 131 vkey Tab  [フォーカス: rdoOpSignNone]
+ok 132 must expect-value iUchiwakeFrom.SelectedIndex 2
+ok 133 type iUchiwakeFrom xyz  [→ 「必要」（2 字）]
+ok 134 vkey Tab  [フォーカス: rdoOpSignNone]
+ok 135 show-value iUchiwakeFrom.SelectedIndex  [値: 2]
+ok 136 show-text iUchiwakeFrom  [「必要」（2 字）]
+ok 137 set iZaisekiFrom index:1
+ok 138 set iUchiwakeFrom index:0
+ok 140 focus iUchiwakeFrom  [フォーカス: iUchiwakeFrom]
+ok 141 vkey Tab  [フォーカス: rdoOpSignNone]
+ok 142 vkey Right  [フォーカス: rdoOpSignMae]
+ok 143 show-focus  [フォーカス: rdoOpSignMae]
+ok 144 key F9
+ok 145 wait-long FormReportPreview2 180  [タイトル: 印刷プレビュー]
+ok 146 capture f013-opsign
+ok 147 close
+ok 148 wait FormOutKaihiUchiwakeMonth2  [タイトル: 会費月別内訳]
+ok 149 focus iUchiwakeFrom  [フォーカス: iUchiwakeFrom]
+ok 150 vkey Tab  [フォーカス: rdoOpSignMae]
+ok 151 vkey Left  [フォーカス: rdoOpSignNone]
+ok 152 show-focus  [フォーカス: rdoOpSignNone]
+ok 154 focus iTaishoYM  [フォーカス: iTaishoYM]
+ok 155 vkey F9 3 50  [フォーカス: ppc]
+ok 156 wait-long FormReportPreview2 180  [タイトル: 印刷プレビュー]
+ok 157 close
+ok 158 wait FormOutKaihiUchiwakeMonth2  [タイトル: 会費月別内訳]
+ok 159 msgbox-none
+ok 161 key F9
+ok 162 wait-long FormReportPreview2 180  [タイトル: 印刷プレビュー]
+ok 163 click btnSave
+ok 164 filedialog cancel  [ダイアログ: 名前を付けて保存]
+ok 165 wait FormReportPreview2  [タイトル: 印刷プレビュー]
+ok 166 close
+ok 167 wait FormOutKaihiUchiwakeMonth2  [タイトル: 会費月別内訳]
+ok 168 vkey Escape  [フォーカス: iTaishoYM]
+ok 169 show-top  [FormOutKaihiUchiwakeMonth2 会費月別内訳]
+ok 170 key F12
+ok 171 wait FormMain2  [タイトル: 会員管理システム]
+ok 172 res  [USER 164, GDI 211, ハンドル 1262, Private 141320 KB, 最大 Working 285912 KB, 管理 18642 KB]
+ok 173 repeat 20 click navKaiin | click btnRepKaihiUchiwakeMonth | wait FormOutKaihiUchiwakeMonth2 | key F12 | wait FormMain2  [20 回 48749ms]
+ok 174 res  [USER 161, GDI 213, ハンドル 1235, Private 140156 KB, 最大 Working 285912 KB, 管理 18682 KB]
+ok 177 click navKaiin
+ok 178 open-time click:btnRepKaihiUchiwakeYear FormOutKaihiUchiwakeYear2  [524ms]
+ok 179 tab-order Shift+Tab 8  [iTaishoYear → rdoOpSignNone → iUchiwakeFrom → iZaisekiTo → iZaisekiFrom → iKaiinTo → iKaiinFrom → iTaishoYear → rdoOpSignNone]
+ok 180 set iTaishoYear
+ok 181 key F9
+ok 182 expect-tooltip 空欄にする事はできません。  [表示: [入力必須項目] 空欄にする事はできません。]
+ok 183 must expect-focus iTaishoYear
+ok 184 msgbox-none
+ok 185 type iTaishoYear 2025  [→ 「2025」（4 字）]
+ok 186 vkey Tab  [フォーカス: iKaiinFrom]
+ok 187 must expect-value iTaishoYear.Value 2025/12/31 23:59:59
+ok 188 must expect-text iTaishoYear 令和 07年
+ok 189 type iTaishoYear R7  [→ 「R7」（2 字）]
+ok 190 vkey Tab  [フォーカス: iKaiinFrom]
+ok 191 must expect-value iTaishoYear.Value 2025/12/31 23:59:59
+ok 192 type iTaishoYear H31  [→ 「H31」（3 字）]
+ok 193 vkey Tab  [フォーカス: iKaiinFrom]
+ok 194 must expect-value iTaishoYear.Value 2019/12/31 23:59:59
+ok 195 show-text iTaishoYear  [「令和 01年」（6 字）]
+ok 197 type iTaishoYear 8  [→ 「8」（1 字）]
+ok 198 vkey Tab  [フォーカス: iKaiinFrom]
+ok 199 must expect-value iTaishoYear.Value 2026/12/31 23:59:59
+ok 200 type iTaishoYear ２０２４  [→ 「2024」（4 字）]
+ok 201 vkey Tab  [フォーカス: iKaiinFrom]
+ok 202 must expect-value iTaishoYear.Value 2024/12/31 23:59:59
+ok 204 type iTaishoYear 2026/13  [→ 「2026/13」（7 字）]
+ok 205 vkey Tab  [フォーカス: iKaiinFrom]
+ok 206 show-value iTaishoYear.Value  [値: 2026/12/31 23:59:59]
+ok 207 type iTaishoYear abc  [→ 「R08」（3 字）]
+ok 208 vkey Tab  [フォーカス: iKaiinFrom]
+ok 209 show-value iTaishoYear.Value  [値: 2026/12/31 23:59:59]
+ok 211 type iTaishoYear 1867  [→ 「1867」（4 字）]
+ok 212 vkey Tab  [フォーカス: iKaiinFrom]
+ok 213 must expect-value iTaishoYear.Value 1868/01/01
+ok 214 type iTaishoYear 2101  [→ 「2101」（4 字）]
+ok 215 vkey Tab  [フォーカス: iKaiinFrom]
+ok 216 must expect-value iTaishoYear.Value 2100/12/31 23:59:59
+ok 218 type iTaishoYear 3026  [→ 「3026」（4 字）]
+ok 219 vkey Tab  [フォーカス: iKaiinFrom]
+ok 220 type iTaishoYear 2026  [→ 「2026」（4 字）]
+ok 221 vkey Tab  [フォーカス: iKaiinFrom]
+ok 222 must expect-value iTaishoYear.Value 2026/12/31 23:59:59
+ok 224 type iTaishoYear 2025  [→ 「2025」（4 字）]
+ok 225 vkey F9  [フォーカス: ppc]
+ok 226 wait-long FormReportPreview2 180  [タイトル: 印刷プレビュー]
+ok 227 capture f014-noleave
+ok 228 close
+ok 229 wait FormOutKaihiUchiwakeYear2  [タイトル: 年会費内訳書]
+ok 230 must expect-value iTaishoYear.Value 2025/12/31 23:59:59
+ok 231 type iKaiinFrom 10003  [→ 「10003」（5 字）]
+ok 232 vkey Tab  [フォーカス: iKaiinTo]
+ok 233 must expect-value iKaiinFrom.SelectedValue 3
+ok 234 must expect-text iKaiinFrom 10003
+ok 235 type iKaiinFrom 見本  [→ 「見本」（2 字）]
+ok 236 vkey Tab  [フォーカス: iKaiinTo]
+ok 237 must expect-value iKaiinFrom.SelectedValue 1
+ok 238 must expect-text iKaiinFrom 10001
+ok 239 type iKaiinFrom 99998  [→ 「99998」（5 字）]
+ok 240 vkey Tab  [フォーカス: iKaiinTo]
+ok 241 show-value iKaiinFrom.SelectedValue  [値: ]
+ok 242 set iKaiinFrom index:-1
+ok 244 focus iTaishoYear  [フォーカス: iTaishoYear]
+ok 245 vkey F9 3 50  [フォーカス: ppc]
+ok 246 wait-long FormReportPreview2 180  [タイトル: 印刷プレビュー]
+ok 247 close
+ok 248 wait FormOutKaihiUchiwakeYear2  [タイトル: 年会費内訳書]
+ok 249 msgbox-none
+ok 250 key F12
+ok 251 wait FormMain2  [タイトル: 会員管理システム]
+ok 252 res  [USER 161, GDI 213, ハンドル 1231, Private 152116 KB, 最大 Working 309488 KB, 管理 18690 KB]
+ok 253 repeat 20 click navKaiin | click btnRepKaihiUchiwakeYear | wait FormOutKaihiUchiwakeYear2 | key F12 | wait FormMain2  [20 回 50400ms]
+ok 254 res  [USER 157, GDI 213, ハンドル 1193, Private 150836 KB, 最大 Working 309488 KB, 管理 18722 KB]
+FAILED 3

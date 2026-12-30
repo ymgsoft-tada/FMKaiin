@@ -31,7 +31,7 @@ function patch(text, from, to) {
 }
 
 // 足した命令のファイル。QaCommands.cs の QaRun が、残りのファイルの入口（QaRunFh など）を順に呼ぶ
-const commandFiles = ['QaCommands.cs', 'FhCommands.cs', 'RaCommands.cs', 'RbCommands.cs', 'RcCommands.cs', 'RdCommands.cs', 'ReCommands.cs', 'RfCommands.cs', 'X01Commands.cs', 'X07Commands.cs'];
+const commandFiles = ['QaCommands.cs', 'FhCommands.cs', 'RaCommands.cs', 'RbCommands.cs', 'RcCommands.cs', 'RdCommands.cs', 'ReCommands.cs', 'RfCommands.cs', 'X01Commands.cs', 'X07Commands.cs', 'G2Commands.cs', 'FbCommands.cs', 'FbSnapCommands.cs'];
 // 足した命令が使う参照（RcCommands.cs が Microsoft.VisualBasic、RdCommands.cs が UI オートメーション。UI オートメーションは WPF のフォルダーにある）
 const references = '"-lib:$(cygpath -w "${WINDIR:-/c/Windows}/Microsoft.NET/Framework/v4.0.30319/WPF")" -r:Microsoft.VisualBasic.dll -r:UIAutomationClient.dll -r:UIAutomationTypes.dll -r:WindowsBase.dll';
 

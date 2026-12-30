@@ -1,0 +1,34 @@
+ok 5 sql UPDATE t_kaihi SET Kaihi_SearchUsed = False WHERE CD_Kaihi = 35111  [行数: 1]
+ok 6 login 1 mihon
+ok 7 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 8 click navKaiin
+ok 9 click btnRepKaihiList
+ok 10 wait FormOutKaihiList2  [タイトル: 会費種別一覧表]
+ok 11 set iFlgBankList checked:true
+ok 12 set iFlgHidden checked:false
+ok 13 type iKaihiFrom 35111  [→ 「35111」（5 字）]
+ok 14 vkey Tab  [フォーカス: iKaihiTo]
+ok 15 type iKaihiTo 35111  [→ 「35111」（5 字）]
+ok 16 vkey Tab  [フォーカス: iFlgBankList]
+ok 17 show-value iKaihiFrom.SelectedValue  [値: 49]
+ok 18 show-value iKaihiTo.SelectedValue  [値: 49]
+ok 19 key F9
+ok 20 show-top  [SMsgBox [警告] 出力するデータがありません。]
+ok 21 msgbox OK 出力するデータがありません  [メッセージ: [警告] 出力するデータがありません。]
+ok 22 wait FormOutKaihiList2  [タイトル: 会費種別一覧表]
+ok 23 show-focus  [フォーカス: iFlgBankList]
+ok 24 set iFlgBankList checked:false
+ok 25 key F9
+ok 26 msgbox OK 出力するデータがありません  [メッセージ: [警告] 出力するデータがありません。]
+ok 27 wait FormOutKaihiList2  [タイトル: 会費種別一覧表]
+ok 28 set iFlgBankList checked:true
+ok 29 set iFlgHidden checked:true
+ok 30 key F9
+ok 31 wait-long FormReportPreview2 180  [タイトル: 印刷プレビュー]
+ok 32 expect-value repInfo.MaxPage 1
+ok 33 dump-table repInfo.View out\g10-r009-35111.tsv  [行数: 14]
+ok 34 close
+ok 35 wait FormOutKaihiList2  [タイトル: 会費種別一覧表]
+ok 36 key F12
+ok 37 wait FormMain2  [タイトル: 会員管理システム]
+ALL PASSED

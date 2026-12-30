@@ -1,0 +1,97 @@
+ok  demo-10001-Henko.xlsx シートは 1 枚で、名前は会員コード ['010001']
+ok  demo-10001-Henko.xlsx 書き込んだセルとテンプレートのままのセル []
+ok  demo-10001-Henko.xlsx 印刷範囲がテンプレートと同じ ['$A$1:$I$55']
+ok  demo-10001-Henko.xlsx 結合がテンプレートと同じ 
+info demo-10001-Henko.xlsx 書式に行の無い会費（○が付かない） [] グループ [50101]
+ok  demo-10001-Henko4joC.xlsx シートは 1 枚で、名前は会員コード ['010001']
+ok  demo-10001-Henko4joC.xlsx 書き込んだセルとテンプレートのままのセル []
+ok  demo-10001-Henko4joC.xlsx 印刷範囲がテンプレートと同じ ['$A$1:$I$56']
+ok  demo-10001-Henko4joC.xlsx 結合がテンプレートと同じ 
+info demo-10001-Henko4joC.xlsx 書式に行の無い会費（○が付かない） [] グループ [50101]
+ok  demo-10001-HenkoKorei.xlsx シートは 1 枚で、名前は会員コード ['010001']
+ok  demo-10001-HenkoKorei.xlsx 書き込んだセルとテンプレートのままのセル []
+ok  demo-10001-HenkoKorei.xlsx 印刷範囲がテンプレートと同じ ['$A$1:$I$52']
+ok  demo-10001-HenkoKorei.xlsx 結合がテンプレートと同じ 
+info demo-10001-HenkoKorei.xlsx 書式に行の無い会費（○が付かない） [12000, 21000] グループ [50101]
+ok  demo-10001-Nyukai.xlsx シートは 1 枚で、名前は会員コード ['010001']
+ok  demo-10001-Nyukai.xlsx 書き込んだセルとテンプレートのままのセル []
+ok  demo-10001-Nyukai.xlsx 印刷範囲がテンプレートと同じ ['$A$1:$F$53']
+ok  demo-10001-Nyukai.xlsx 結合がテンプレートと同じ ['B24:C24', 'B25:C25', 'B2:C2', 'B3:F3', 'B9:C9', 'C5:F6', 'C7:F8']
+info demo-10001-Nyukai.xlsx 書式に行の無い会費（○が付かない） [] グループ [50101]
+ok  demo-10001-NyukaiKenshui.xlsx シートは 1 枚で、名前は会員コード ['010001']
+ok  demo-10001-NyukaiKenshui.xlsx 書き込んだセルとテンプレートのままのセル []
+ok  demo-10001-NyukaiKenshui.xlsx 印刷範囲がテンプレートと同じ ['$A$1:$F$56']
+ok  demo-10001-NyukaiKenshui.xlsx 結合がテンプレートと同じ ['B28:C28', 'B29:C29', 'B2:F2', 'B8:C8', 'C4:F5', 'C6:F7']
+info demo-10001-NyukaiKenshui.xlsx 書式に行の無い会費（○が付かない） [50101] グループ []
+ok  demo-10002-Henko.xlsx シートは 1 枚で、名前は会員コード ['010002']
+ok  demo-10002-Henko.xlsx 書き込んだセルとテンプレートのままのセル []
+ok  demo-10002-Henko.xlsx 印刷範囲がテンプレートと同じ ['$A$1:$I$55']
+ok  demo-10002-Henko.xlsx 結合がテンプレートと同じ 
+info demo-10002-Henko.xlsx 書式に行の無い会費（○が付かない） [] グループ [50200]
+ok  demo-10005-Henko.xlsx シートは 1 枚で、名前は会員コード ['010005']
+ok  demo-10005-Henko.xlsx 書き込んだセルとテンプレートのままのセル []
+ok  demo-10005-Henko.xlsx 印刷範囲がテンプレートと同じ ['$A$1:$I$55']
+ok  demo-10005-Henko.xlsx 結合がテンプレートと同じ 
+NG  demo-10005-Henko.xlsx 組グループの行に、グループ会費 2 件がすべて出る（合わせた額か、すべての名称） 期待 額 2000 か、名称 第5グループ会（学術）・第5グループ会（互助会） / 実際 額 1000、名称 第5グループ会（互助会）
+info demo-10005-Henko.xlsx 書式に行の無い会費（○が付かない） [] グループ [50500, 50510]
+ok  demo-10005-Henko4joC.xlsx シートは 1 枚で、名前は会員コード ['010005']
+ok  demo-10005-Henko4joC.xlsx 書き込んだセルとテンプレートのままのセル []
+ok  demo-10005-Henko4joC.xlsx 印刷範囲がテンプレートと同じ ['$A$1:$I$56']
+ok  demo-10005-Henko4joC.xlsx 結合がテンプレートと同じ 
+NG  demo-10005-Henko4joC.xlsx 組グループの行に、グループ会費 2 件がすべて出る（合わせた額か、すべての名称） 期待 額 2000 か、名称 第5グループ会（学術）・第5グループ会（互助会） / 実際 額 1000、名称 第5グループ会（互助会）
+info demo-10005-Henko4joC.xlsx 書式に行の無い会費（○が付かない） [] グループ [50500, 50510]
+ok  demo-10005-HenkoKorei.xlsx シートは 1 枚で、名前は会員コード ['010005']
+ok  demo-10005-HenkoKorei.xlsx 書き込んだセルとテンプレートのままのセル []
+ok  demo-10005-HenkoKorei.xlsx 印刷範囲がテンプレートと同じ ['$A$1:$I$52']
+ok  demo-10005-HenkoKorei.xlsx 結合がテンプレートと同じ 
+NG  demo-10005-HenkoKorei.xlsx 組グループの行に、グループ会費 2 件がすべて出る（合わせた額か、すべての名称） 期待 額 2000 か、名称 第5グループ会（学術）・第5グループ会（互助会） / 実際 額 1000、名称 第5グループ会（互助会）
+info demo-10005-HenkoKorei.xlsx 書式に行の無い会費（○が付かない） [12000, 21000, 32001] グループ [50500, 50510]
+ok  demo-10005-Nyukai.xlsx シートは 1 枚で、名前は会員コード ['010005']
+ok  demo-10005-Nyukai.xlsx 書き込んだセルとテンプレートのままのセル []
+ok  demo-10005-Nyukai.xlsx 印刷範囲がテンプレートと同じ ['$A$1:$F$53']
+ok  demo-10005-Nyukai.xlsx 結合がテンプレートと同じ ['B24:C24', 'B25:C25', 'B2:C2', 'B3:F3', 'B9:C9', 'C5:F6', 'C7:F8']
+info demo-10005-Nyukai.xlsx 書式に行の無い会費（○が付かない） [] グループ [50500, 50510]
+ok  demo-10006-Nyukai.xlsx シートは 1 枚で、名前は会員コード ['010006']
+ok  demo-10006-Nyukai.xlsx 書き込んだセルとテンプレートのままのセル []
+ok  demo-10006-Nyukai.xlsx 印刷範囲がテンプレートと同じ ['$A$1:$F$53']
+ok  demo-10006-Nyukai.xlsx 結合がテンプレートと同じ ['B24:C24', 'B25:C25', 'B2:C2', 'B3:F3', 'B9:C9', 'C5:F6', 'C7:F8']
+info demo-10006-Nyukai.xlsx 書式に行の無い会費（○が付かない） [] グループ []
+ok  demo-10008-Nyukai.xlsx シートは 1 枚で、名前は会員コード ['010008']
+ok  demo-10008-Nyukai.xlsx 書き込んだセルとテンプレートのままのセル []
+ok  demo-10008-Nyukai.xlsx 印刷範囲がテンプレートと同じ ['$A$1:$F$53']
+ok  demo-10008-Nyukai.xlsx 結合がテンプレートと同じ ['B24:C24', 'B25:C25', 'B2:C2', 'B3:F3', 'B9:C9', 'C5:F6', 'C7:F8']
+info demo-10008-Nyukai.xlsx 書式に行の無い会費（○が付かない） [19999, 29999] グループ []
+ok  demo-10011-NyukaiKenshui.xlsx シートは 1 枚で、名前は会員コード ['010011']
+ok  demo-10011-NyukaiKenshui.xlsx 書き込んだセルとテンプレートのままのセル []
+ok  demo-10011-NyukaiKenshui.xlsx 印刷範囲がテンプレートと同じ ['$A$1:$F$56']
+ok  demo-10011-NyukaiKenshui.xlsx 結合がテンプレートと同じ ['B28:C28', 'B29:C29', 'B2:F2', 'B8:C8', 'C4:F5', 'C6:F7']
+info demo-10011-NyukaiKenshui.xlsx 書式に行の無い会費（○が付かない） [] グループ []
+ok  demo-10012-Henko.xlsx シートは 1 枚で、名前は会員コード ['010012']
+ok  demo-10012-Henko.xlsx 書き込んだセルとテンプレートのままのセル []
+ok  demo-10012-Henko.xlsx 印刷範囲がテンプレートと同じ ['$A$1:$I$55']
+ok  demo-10012-Henko.xlsx 結合がテンプレートと同じ 
+info demo-10012-Henko.xlsx 書式に行の無い会費（○が付かない） [12010, 21010, 31011, 90100, 10157] グループ []
+ok  demo-10012-HenkoKorei.xlsx シートは 1 枚で、名前は会員コード ['010012']
+ok  demo-10012-HenkoKorei.xlsx 書き込んだセルとテンプレートのままのセル []
+ok  demo-10012-HenkoKorei.xlsx 印刷範囲がテンプレートと同じ ['$A$1:$I$52']
+ok  demo-10012-HenkoKorei.xlsx 結合がテンプレートと同じ 
+info demo-10012-HenkoKorei.xlsx 書式に行の無い会費（○が付かない） [31011, 90100, 10157] グループ []
+ok  demo-10015-Henko.xlsx シートは 1 枚で、名前は会員コード ['010015']
+ok  demo-10015-Henko.xlsx 書き込んだセルとテンプレートのままのセル []
+ok  demo-10015-Henko.xlsx 印刷範囲がテンプレートと同じ ['$A$1:$I$55']
+ok  demo-10015-Henko.xlsx 結合がテンプレートと同じ 
+info demo-10015-Henko.xlsx 書式に行の無い会費（○が付かない） [] グループ []
+ok  demo-10016-NyukaiKenshui.xlsx シートは 1 枚で、名前は会員コード ['010016']
+ok  demo-10016-NyukaiKenshui.xlsx 書き込んだセルとテンプレートのままのセル []
+ok  demo-10016-NyukaiKenshui.xlsx 印刷範囲がテンプレートと同じ ['$A$1:$F$56']
+ok  demo-10016-NyukaiKenshui.xlsx 結合がテンプレートと同じ ['B28:C28', 'B29:C29', 'B2:F2', 'B8:C8', 'C4:F5', 'C6:F7']
+info demo-10016-NyukaiKenshui.xlsx 書式に行の無い会費（○が付かない） [] グループ []
+ok  demo-10019-Henko4joC.xlsx シートは 1 枚で、名前は会員コード ['010019']
+ok  demo-10019-Henko4joC.xlsx 書き込んだセルとテンプレートのままのセル []
+ok  demo-10019-Henko4joC.xlsx 印刷範囲がテンプレートと同じ ['$A$1:$I$56']
+ok  demo-10019-Henko4joC.xlsx 結合がテンプレートと同じ 
+info demo-10019-Henko4joC.xlsx 書式に行の無い会費（○が付かない） [55001, 70400, 99900, 3] グループ [51000]
+ok  D4 2 回出したシートの中身が同じ True
+ok  .xls と打つと .xlsx で保存される（中身は zip） True
+ok  上書きの確認に「いいえ」でファイルが変わらない True
+ok  上書きの確認に「はい」で上書きされる（シートの中身が 10001 の変更の申請書と同じ） True

@@ -1,0 +1,62 @@
+ok 9 login 1 mihon
+ok 10 wait FormMain2  [タイトル: 会員管理システム]
+ok 11 click navMaster
+ok 12 click btnMasterIkaiKaihi
+ok 13 wait FormMasterKaihi2  [タイトル: 医会会費マスタ]
+ok 14 key F2
+ok 15 wait FormMasterKaihi2_DlgEntry  [タイトル: 医会会費マスタ：追加]
+ok 16 set iKbnKaihi index:1
+ok 17 type iCode 0  [→ 「0」（1 字）]
+ok 18 type iName ゼロの会費  [→ 「ゼロの会費」（5 字）]
+ok 19 type iShortName ゼロ  [→ 「ゼロ」（2 字）]
+ok 20 set iKaihiZokusei index:41
+ok 21 type iCost1 5.  [→ 「5000」（4 字）]
+ok 22 press Tab
+ok 23 must expect-text iCost1 5,000
+ok 24 type iCost2 1.5  [→ 「10005」（5 字）]
+ok 25 press Tab
+ok 26 must expect-text iCost2 10,005
+ok 27 type iCost3 123  [→ 「123」（3 字）]
+ok 28 paste iCost3 99999999  [→ 「123」（3 字）]
+ok 29 press Tab
+ok 30 show-text iCost3  [「123」（3 字）]
+ok 31 paste iCost4 -10000000  [→ 「」（0 字）]
+ok 32 press Tab
+ok 33 show-text iCost4  [「」（0 字）]
+ok 34 show-text oCostAll  [「15,128」（6 字）]
+ok 35 type iBankCD 9997  [→ 「9997」（4 字）]
+ok 36 press Tab
+ok 37 show-text iBankName  [「」（0 字）]
+ok 38 key F11
+ok 39 wait FormMasterKaihi2  [タイトル: 医会会費マスタ]
+ok 40 must expect-sql 1 SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi = 0 AND Kaihi_GetsugakuCost1 = 5000 AND Kaihi_GetsugakuCost2 = 10005 AND Kaihi_BankCode = 9997 AND Kaihi_BankCodeShiten IS NULL
+ok 41 show-sql SELECT Kaihi_GetsugakuCost3 & '/' & Kaihi_GetsugakuCost4 FROM t_kaihi WHERE CD_Kaihi = 0  [値: 123/]
+ok 43 type iCodeKaihi 12020  [→ 「12020」（5 字）]
+ok 44 select-row grid 0
+ok 45 key F3
+ok 46 wait FormMasterKaihi2_DlgEntry  [タイトル: 医会会費マスタ：訂正]
+ok 47 show-text iName  [「日医疾病減免A①」（8 字）]
+ok 48 show-text iShortName  [「日医疾病減免A①」（8 字）]
+ok 49 type iName  [→ 「」（0 字）]
+ok 50 show-text iShortName  [「」（0 字）]
+ok 51 type-read iName ないかぶかい|内科部会  [→ 「内科部会」（4 字）]
+ok 52 show-text iShortName  [「ないかぶかい」（6 字）]
+ok 53 key F12
+ok 54 msgbox Yes  [メッセージ: [確認] 入力内容をキャンセルします。編集した内容は破棄されますがよろしいですか？]
+ok 55 wait FormMasterKaihi2  [タイトル: 医会会費マスタ]
+ok 57 show-sql SELECT Kaihi_KaihiType FROM t_kaihi WHERE CD_Kaihi = 19200  [値: 2]
+ok 58 type iCodeKaihi 19200  [→ 「19200」（5 字）]
+ok 59 select-row grid 0
+ok 60 key F3
+ok 61 wait FormMasterKaihi2_DlgEntry  [タイトル: 医会会費マスタ：訂正]
+ok 62 show-value iKbnKaihi.SelectedIndex  [値: 1]
+ok 63 set iKbnKaihi index:2
+ok 64 key F11
+ok 65 sleep 1000
+ok 66 show-top  [FormMasterKaihi2 医会会費マスタ]
+ok 67 try msgbox OK  [FAIL 画面が開きませんでした: SMsgBox（いちばん手前の画面: FormMasterKaihi2）]
+ok 68 wait FormMasterKaihi2  [タイトル: 医会会費マスタ]
+ok 69 show-sql SELECT Kaihi_KaihiType FROM t_kaihi WHERE CD_Kaihi = 19200  [値: 3]
+ok 70 key F12
+ok 71 wait FormMain2  [タイトル: 会員管理システム]
+ALL PASSED

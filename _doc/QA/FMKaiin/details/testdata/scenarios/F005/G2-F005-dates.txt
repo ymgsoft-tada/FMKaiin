@@ -1,0 +1,88 @@
+# G2-F005-dates 異動情報の追加で、異動年月日の打ち間違いからの打ち直し・和暦・無い日付・年を省いた日付を、type と vkey で確かめる（QA-001 の直しの広がり）
+# 期待値: 打ち直した値で保存される。無い日付は、前の値に戻る（値は変わらない。知らせが出ないのは QA-003 で、ここでは比べない）
+#qa QA-001 QA-003
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait-long FormMain2 60
+click btnKaiin
+wait-long FormKaiin2 60
+select-row grid 0
+key F3
+wait FormKaiin2_DlgEntry
+key F7
+click btnIdoAdd
+wait FormKaiin2_DlgEntry_Idoinfo
+capture G2-F005-dates-open
+type iIdoDate 3026/04/01
+press Tab
+show-value iIdoDate.Value
+type iIdoDate 2026/04/01
+press Tab
+must expect-value iIdoDate.Value 2026/04/01
+focus iIdoDate
+vkey End 1 30
+vkey Back 14 20
+vkey D3 1 30
+vkey D0 1 30
+vkey D2 1 30
+vkey D6 1 30
+vkey Divide 1 30
+vkey D0 1 30
+vkey D4 1 30
+vkey Divide 1 30
+vkey D0 1 30
+vkey D2 1 30
+vkey Tab
+focus iIdoDate
+vkey End 1 30
+vkey Back 14 20
+vkey R 1 30
+vkey D8 1 30
+vkey Decimal 1 30
+vkey D4 1 30
+vkey Decimal 1 30
+vkey D2 1 30
+vkey Tab
+must expect-value iIdoDate.Value 2026/04/02
+type iIdoDate 2026/2/30
+press Tab
+must expect-value iIdoDate.Value 2026/04/02
+focus iIdoDate
+vkey End 1 30
+vkey Back 14 20
+vkey D2 1 30
+vkey D0 1 30
+vkey D2 1 30
+vkey D6 1 30
+vkey Divide 1 30
+vkey D2 1 30
+vkey Divide 1 30
+vkey D3 1 30
+vkey D0 1 30
+vkey Tab
+must expect-value iIdoDate.Value 2026/04/02
+focus iIdoDate
+vkey End 1 30
+vkey Back 14 20
+vkey D2 1 30
+vkey D0 1 30
+vkey D2 1 30
+vkey D6 1 30
+vkey Tab
+must expect-value iIdoDate.Value 2026/04/02
+focus iIdoDate
+vkey End 1 30
+vkey Back 14 20
+vkey D1 1 30
+vkey D2 1 30
+vkey Divide 1 30
+vkey D5 1 30
+vkey Tab
+must expect-value iIdoDate.Value 2026/12/05
+set iIdoKbn index:1
+key F11
+wait FormKaiin2_DlgEntry
+key F11
+wait FormKaiin2
+must expect-sql 1 SELECT COUNT(*) FROM t_kaiin_ido WHERE IdoDate = #2026/12/05#

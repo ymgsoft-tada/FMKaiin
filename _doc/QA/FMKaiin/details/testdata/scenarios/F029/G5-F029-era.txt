@@ -1,0 +1,104 @@
+# G5-F029-era F029 年間会費徴収明細書の対象年で、改元のあった年（1989・2019）を、西暦・元号つき・打鍵（vkey）で入れたときの値と表示
+#   期待値: 年の形の値は、どの書き方でもその年の 1 月 1 日（SDateText.FillHiddenPart、PeriodEdge の既定は始まり）。
+#   表示は、その年の 12 月 31 日の元号（SDateText.GetPeriodEnd の注記。2019 年は「令和 01年」）。1989 年は「平成 01年」、S64 と打っても同じ
+#   打ち間違い（3026）から打ち直すと、その年の 1 月 1 日（QA-001 の直し）
+#qa QA-001 QA-134
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+click btnRepChosyuMeisaiYear
+wait FormOutChosyuMeisaiYear2
+show-value iTaishoYear.Value
+show-text iTaishoYear
+# 2019（西暦）
+type iTaishoYear 2019
+vkey Tab
+must expect-value iTaishoYear.Value 2019/01/01
+must expect-text iTaishoYear 令和 01年
+focus iTaishoYear
+show-text iTaishoYear
+# H31
+type iTaishoYear H31
+vkey Tab
+must expect-value iTaishoYear.Value 2019/01/01
+must expect-text iTaishoYear 令和 01年
+# R1
+type iTaishoYear R1
+vkey Tab
+must expect-value iTaishoYear.Value 2019/01/01
+must expect-text iTaishoYear 令和 01年
+# 令和元年
+type iTaishoYear 令和元年
+vkey Tab
+must expect-value iTaishoYear.Value 2019/01/01
+# 2018・2020
+type iTaishoYear 2018
+vkey Tab
+must expect-text iTaishoYear 平成 30年
+type iTaishoYear 2020
+vkey Tab
+must expect-text iTaishoYear 令和 02年
+# 1989（西暦）・S64・H1
+type iTaishoYear 1989
+vkey Tab
+must expect-value iTaishoYear.Value 1989/01/01
+must expect-text iTaishoYear 平成 01年
+type iTaishoYear S64
+vkey Tab
+must expect-value iTaishoYear.Value 1989/01/01
+must expect-text iTaishoYear 平成 01年
+type iTaishoYear H1
+vkey Tab
+must expect-value iTaishoYear.Value 1989/01/01
+type iTaishoYear 1988
+vkey Tab
+must expect-text iTaishoYear 昭和 63年
+# 無い年（S65・H32）は読めない
+type iTaishoYear 2026
+vkey Tab
+type iTaishoYear S65
+vkey Tab
+show-value iTaishoYear.Value
+show-text iTaishoYear
+type iTaishoYear H32
+vkey Tab
+show-value iTaishoYear.Value
+show-text iTaishoYear
+# 打鍵（vkey）で 2019
+type iTaishoYear
+focus iTaishoYear
+vkey D2
+vkey D0
+vkey D1
+vkey D9
+vkey Tab
+must expect-value iTaishoYear.Value 2019/01/01
+must expect-text iTaishoYear 令和 01年
+# 打ち間違いから打ち直す（QA-001）。vkey で 3026 → 2026
+type iTaishoYear
+focus iTaishoYear
+vkey D3
+vkey D0
+vkey D2
+vkey D6
+vkey Tab
+show-value iTaishoYear.Value
+show-text iTaishoYear
+type iTaishoYear
+focus iTaishoYear
+vkey D2
+vkey D0
+vkey D2
+vkey D6
+vkey Tab
+must expect-value iTaishoYear.Value 2026/01/01
+must expect-text iTaishoYear 令和 08年
+# 2019 年で F9（デモのデータに 2019 年の引落は無い見込み。出るか、知らせかを見る）
+type iTaishoYear 2019
+vkey Tab
+key F9
+sleep 2000
+show-top
+capture F029-2019-f9

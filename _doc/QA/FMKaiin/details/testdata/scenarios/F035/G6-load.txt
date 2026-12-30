@@ -1,0 +1,42 @@
+# G6-load 負荷用で、基本情報・銀行情報・担当者マスタ（F035〜F040）の開く時間と、20 回の開け閉めの資源の量（C4・C6。前の回の F035-load-driver.log の命令を写したもの）
+#look 時間と資源の量を見るだけ
+#db qa-load
+#timeout 1800
+login 1 mihon
+wait-long FormMain2 120
+click navMaster
+open-time click:btnMasterBasic FormMasterBasic2
+res
+open-time fkey:F5 FormMasterBasic2_Bank
+open-time fkey:F3 FormMasterBasic2_Bank_DlgEntry
+key F12
+wait FormMasterBasic2_Bank
+res
+repeat 20 key F3 | wait FormMasterBasic2_Bank_DlgEntry | key F12 | wait FormMasterBasic2_Bank
+res
+key F12
+wait FormMasterBasic2
+repeat 20 key F5 | wait FormMasterBasic2_Bank | key F12 | wait FormMasterBasic2
+res
+key F12
+wait FormMain2
+repeat 20 click btnMasterBasic | wait FormMasterBasic2 | key F12 | wait FormMain2
+res
+open-time click:btnMasterTantosha FormMasterTantosha2
+open-time fkey:F3 FormMasterTantosha2_DlgEntry
+open-time fkey:F5 FormMasterTantosha2_DlgPwd
+key F12
+wait FormMasterTantosha2_DlgEntry
+repeat 20 key F5 | wait FormMasterTantosha2_DlgPwd | key F12 | wait FormMasterTantosha2_DlgEntry
+res
+key F12
+wait FormMasterTantosha2
+open-time fkey:F2 FormMasterTantosha2_DlgEntry
+key F12
+wait FormMasterTantosha2
+repeat 20 key F2 | wait FormMasterTantosha2_DlgEntry | key F12 | wait FormMasterTantosha2
+res
+key F12
+wait FormMain2
+repeat 20 click btnMasterTantosha | wait FormMasterTantosha2 | key F12 | wait FormMain2
+res

@@ -1,0 +1,58 @@
+# F021: 編集の登録（10001 の 2026/12 の 1・2 行めを 11111・22222 に直す）が鍵で失敗した後、鍵を外して別の会員（10003）を個別再作成する
+#   期待値（QA-083 の正しくは）: 失敗した編集は、後のほかの操作で保存されない。10001 の 2026/12 は 29,150 円のまま（testdata/expected/demo の hikiotoshi_kaiin.csv）。10003 の個別再作成は通る
+#   失敗の知らせ（QA-083 の正しくは、知らせて編集の画面に留まるか元に戻す）は F021-T01-save-fail で確かめる。ここでは知らせの有無にかかわらず先へ進めるため、try msgbox OK で受ける
+#   直って、失敗の後に編集の画面に留まる形になったら、F12 で閉じる流れに直す
+# 流す前に、鍵の道具を待たせておく（F020/QaJet.cs の lock。合図は result の lockon.png・lockoff.png）。鍵の SQL は 10001 の 2026/12 の最初の行を更新するもの:
+#   UPDATE t_hikiotoshi SET LastUpdateUser = LastUpdateUser WHERE ID_Auto = (SELECT MIN(ID_Auto) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01# AND ID_Kaiin = 1)
+#qa QA-083
+#errlog-ok currently locked
+#errlog-ok の書き出しに失敗
+#db qa-demo
+#timeout 500
+login 1 mihon
+wait-long FormMain2 120
+click navHikiotoshi
+click btnHikiotoshi
+wait-long FormHikiotoshi2 60
+set iDateYM 2026/12/01
+wait FormHikiotoshi2
+expect-value iTotalCost.Value 271466
+expect-sql 29150 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01# AND ID_Kaiin = 1
+select-row grid 0
+key F8
+wait FormHikiotoshi2_DlgEntry
+select-row grid 0
+call sgrid.SelectInput
+type iCost 11111
+press Tab
+select-row grid 1
+call sgrid.SelectInput
+type iCost 22222
+press Tab
+show-value iTotalCost.Value
+capture lockon
+sleep 3000
+key F11
+sleep 10000
+show-top
+try wait SMsgBox
+try capture G4-F021-qa083-after-f11
+try msgbox OK
+must expect-sql 29150 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01# AND ID_Kaiin = 1
+wait FormHikiotoshi2
+capture lockoff
+sleep 3000
+show-value iTotalCost.Value
+show-value lblUpdateUser.Text
+# 鍵を外した後に、別の会員を個別再作成する
+select-row grid 2
+show-value dvHiki.Count
+key F6
+msgbox Yes
+msgbox OK 再作成しました
+wait FormHikiotoshi2
+must expect-sql 29150 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01# AND ID_Kaiin = 1
+must expect-sql 0 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_Cost IN (11111, 22222)
+must expect-value iTotalCost.Value 271466
+key F12
+wait FormMain2

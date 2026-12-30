@@ -1,7 +1,7 @@
 # redo-RE-K13-kaihi 旧データ移行（F050）の会費・医会会費の移行と「移行前に会費データをクリアする」。K-13・K-34（ログ出力）・K-37（改行とサロゲートの字の名称）
 #   期待値: notes/redo-RE.md の K-13 で正しいとした動き（区分・名称・月額が入り、ほかの会費は変わらない。突合では DB は変わらない。クリアの移行は同じ区分だけを消す）
 #   改行の入った会費名（QA-105）は、画面で登録できない値なので入らない。どう止めるか（行の誤りか、改行を外すか）は決まっていないので、入った後の名称だけを must で見る
-#   <作業フォルダー> の xlsx・csv は、流す前に作業フォルダーの data に置く（redo-RE-mk-kaihi-xlsx.py、F007/F007-gen.py）
+#   <データのフォルダー> の xlsx・csv は、流す前に作って置く（書き方は product-model.md の「残すシナリオと失敗の控え」。作る道具は redo-RE-mk-kaihi-xlsx.py、F007/F007-gen.py）
 # SU のパスワードは書かない。流す前に testdata/tools/fill-su-password.ps1 で埋めた写しを作る（testdata/README.md）
 #qa QA-105
 #db qa-demo
@@ -19,8 +19,8 @@ show-sql SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaihi NOT IN (SELECT ID_Kai
 click navMaster
 click btnMasterKyuDataIko
 wait FormKyuDataIko2
-set iFileKaihi1 <作業フォルダー>\data\re-kaihi1.xlsx
-set iFileKaihi2 <作業フォルダー>\data\re-kaihi2.xlsx
+set iFileKaihi1 <データのフォルダー>\re-kaihi1.xlsx
+set iFileKaihi2 <データのフォルダー>\re-kaihi2.xlsx
 set iFileGunKoza
 set iFileGunIkai
 set iFileZokusei
@@ -54,7 +54,7 @@ must expect-table-contains Table 変更なし
 click btnClose
 wait FormKyuDataIko2
 # 3. クリアを付けて突合（DB は変わらないはず）
-set iFileKaihi1 <作業フォルダー>\data\re-kaihi1b.xlsx
+set iFileKaihi1 <データのフォルダー>\re-kaihi1b.xlsx
 set iFileKaihi2
 set chkClearKaihi checked:true
 click btnKaihiCheck

@@ -1,0 +1,33 @@
+ok 7 login 1 mihon
+ok 8 wait FormMain2  [タイトル: 会員管理システム]
+ok 9 click navHikiotoshi
+ok 10 click btnHikiotoshi
+ok 11 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 12 type iDateYM 2207/01  [→ 「2207/01」（7 字）]
+ok 13 vkey Tab  [フォーカス: grid]
+ok 14 show-value iDateYM.Value  [値: 2100/12/31]
+ok 15 type iDateYM 2027/01  [→ 「2027/01」（7 字）]
+ok 16 vkey Tab  [フォーカス: grid]
+ok 17 must expect-value iDateYM.Value 2027/01/01
+ok 18 show-text iDateYM  [「令和 09年01月」（9 字）]
+ok 19 capture k001-ym
+ok 20 key F5
+ok 21 msgbox Yes  [メッセージ: [確認] 令和09年01月度の引落データを作成します。よろしいですか？]
+ok 22 msgbox OK  [メッセージ: [成功] 令和09年01月度の引落データを作成しました。]
+ok 23 wait-long FormHikiotoshi2 900  [タイトル: 引落データ作成]
+ok 24 capture k001-made
+ok 25 must expect-sql 83 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/01#
+ok 26 must expect-sql 276466 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/01#
+ok 27 must expect-sql 0 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/31#
+ok 28 key F12
+ok 29 wait FormMain2  [タイトル: 会員管理システム]
+ok 31 click btnRepHikiotoshiKakunin
+ok 32 wait FormOutHikiotoshiKakunin2  [タイトル: 引落金額確認表]
+ok 33 type iTaishoYM 2207/01  [→ 「2207/01」（7 字）]
+ok 34 vkey Tab  [フォーカス: iKaiinFrom]
+ok 35 type iTaishoYM 2026/12  [→ 「2026/12」（7 字）]
+ok 36 vkey Tab  [フォーカス: iKaiinFrom]
+ok 37 must expect-value iTaishoYM.Value 2026/12/01
+ok 38 key F12
+ok 39 wait FormMain2  [タイトル: 会員管理システム]
+ALL PASSED

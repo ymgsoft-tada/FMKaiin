@@ -1,0 +1,35 @@
+# G3-F007-load 負荷用（qa-load）で、在籍・異動の 700 人のメールアドレスを変える CSV を読み、取り込む。速さ（読込・照合・保存・履歴）と開け閉めの量を測る
+#   <データのフォルダー> のファイルは、流す前に作って置く（書き方は product-model.md の「残すシナリオと失敗の控え」。作る道具は F007/G3-gen-load.py）
+#   CSV は G3 が作った架空のもの（<データのフォルダー>\g3-load700.csv。F007/G3-gen-load.py で qa-load の会員から作る）
+#   期待値: 700 人が照合されて取込でき（INV-80）、取り込むと 700 人のメールアドレスが変わり、取込履歴が 1 回分増える（INV-81）
+#db qa-load
+#timeout 1800
+login 1 mihon
+wait-long FormMain2 180
+click navKaiin
+open-time click:btnMamisImport FormMamisImport2
+set iFile <データのフォルダー>\g3-load700.csv
+open-time fkey:F11 FormMamisImport2_DlgConfirm
+show-text lblSummary
+must expect-text lblSummary CSVの会員数：700名*
+show-sql SELECT COUNT(*) FROM t_mamis_log
+tick
+key F11
+msgbox Yes
+wait-long FormMamisImport2_DlgLog 600
+tick
+capture G3-F007-load-log
+key F12
+wait FormMamisImport2
+must expect-sql 700 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_Mail1 LIKE 'g3load%'
+show-sql SELECT COUNT(*) FROM t_mamis_log
+open-time fkey:F9 FormMamisImport2_DlgLog
+key F12
+wait FormMamisImport2
+res
+repeat 15 key F8 | wait FormMamisImport2_DlgItems | key F12 | wait FormMamisImport2
+res
+repeat 15 key F9 | wait FormMamisImport2_DlgLog | key F12 | wait FormMamisImport2
+res
+key F12
+wait FormMain2

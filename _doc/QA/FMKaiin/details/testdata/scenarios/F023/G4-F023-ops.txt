@@ -1,0 +1,96 @@
+# F023 iFAXデータ作成の画面: 初めの状態・グループの選び方・出力・保存の画面（取り消し・2 度押し・上書き・開かれているファイル）・開閉のくり返し
+#   期待値: 初めはグループが空（全グループ）で、フォーカスはグループ。コード「45」も名前の一部「内科」も同じグループに決まる
+#   期待値: 空のまま出すと全グループ、45 を選ぶとそのグループだけ。行数は G4-F023-ops.check.py が testdata/expected/boundary/ifax.csv と比べる
+#   期待値: 上書きの「いいえ」では変わらず、「はい」で替わる。開かれているファイルへは書けず、知らせで止まり、元のまま残る（中身の比べも .check.py）
+#qa QA-004
+#errlog-ok 別のプロセスで使用されているため
+#db qa-boundary
+#timeout 1200
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+open-time click:btnCreateIfaxFile FormCreateIfaxFile2
+must expect-focus iIfax
+must expect-value iIfax.SelectedValue
+show-text iIfax
+tab-order Tab 2
+capture F023-initial
+# ---- 選び方
+type iIfax 45
+press Tab
+show-text iIfax
+show-value iIfax.SelectedValue
+type iIfax 内科
+press Tab
+show-text iIfax
+show-value iIfax.SelectedValue
+# ---- 全グループ
+type iIfax
+press Tab
+key F11
+filedialog-show
+filedialog out\all.txt
+wait-long FormLogView2 120
+show-table Table
+click btnClose
+wait FormCreateIfaxFile2
+# ---- 45 だけ（欄を離れずに F11）
+type iIfax 45
+key F11
+filedialog out\g45.txt
+wait-long FormLogView2 120
+show-table Table
+click btnClose
+wait FormCreateIfaxFile2
+must expect-file out\all.txt exists
+must expect-file out\g45.txt exists
+# ---- 取り消し・2 度押し
+vkey F11
+filedialog cancel
+sleep 800
+msgbox-none
+wait FormCreateIfaxFile2
+vkey F11 2 200
+filedialog cancel
+sleep 1500
+msgbox-none
+wait FormCreateIfaxFile2
+# ---- 上書き: 45 の g45 を、全グループで（いいえ → はい）
+copy out\g45.txt out\ow-before.txt
+type iIfax
+press Tab
+key F11
+filedialog-ow out\g45.txt No
+wait FormCreateIfaxFile2
+copy out\g45.txt out\ow-no.txt
+key F11
+filedialog-ow out\g45.txt Yes
+wait-long FormLogView2 120
+click btnClose
+wait FormCreateIfaxFile2
+copy out\g45.txt out\ow-yes.txt
+# ---- 開かれているファイルへ
+copy out\all.txt out\lk.txt
+copy out\all.txt out\lk-before.txt
+lock out\lk.txt
+type iIfax 45
+press Tab
+key F11
+filedialog-ow out\lk.txt Yes
+wait-long FormLogView2 120
+dump-table Table out\lk-log.tsv
+show-table Table
+capture F023-lock-log
+click btnClose
+unlock
+copy out\lk.txt out\lk-after.txt
+# ---- Esc では閉じない。開閉のくり返し
+wait FormCreateIfaxFile2
+vkey Escape
+sleep 500
+wait FormCreateIfaxFile2
+res
+repeat 25 key F12 | wait FormMain2 | click btnCreateIfaxFile | wait FormCreateIfaxFile2
+res
+key F12
+wait FormMain2

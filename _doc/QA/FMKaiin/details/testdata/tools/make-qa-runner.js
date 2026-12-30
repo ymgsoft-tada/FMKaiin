@@ -18,6 +18,11 @@
 //  10. シナリオごとの時間を、<UITEST_WORK>/qa-times.tsv に 1 行ずつ書き足す（環境変数 QA_TIMES で、別のファイルにできる）。
 //      列は、終わった時刻・シナリオ・結果（合格・失敗・流せず）と、秒で、全体・枠待ち・用意・操作・照らし。
 //      枠待ち（同時に流す数の空きを待った時間）と、用意に入るドライバーのコンパイルは、1 回の呼び出しの初めのシナリオにだけ付く
+//  11. 環境変数 QA_ROOT で、検査する版のツリーの場所を指定できる。命令を足した Test の写しを、ツリーの外に置いて流せる
+//      （写しの隣にツリーを見せるために、リンク（ジャンクションなど）を作らなくて済むようにする）
+//      環境変数 QA_SRC で、流すビルドのフォルダーも指定できる（前の版のビルドを、今の版の道具で流して比べるとき）
+//  12. 作業フォルダーの中にリンク（ジャンクション・シンボリックリンク）があるシナリオは、作業フォルダーを消さずに止める
+//      （消す道具によっては、リンクの先まで消える）。作業フォルダーを消す道具は qa-clean.js
 // 写しを直す先の行が見つからないときは、止まる。
 const fs = require('fs');
 const path = require('path');
@@ -260,6 +265,11 @@ fs.writeFileSync(path.join(root, 'Test/UiDriver/QaUiDriver.cs'), cs.split('\n').
 
 let sh = fs.readFileSync(path.join(root, 'Test/run-ui.sh'), 'utf8');
 sh = patch(sh, 'SCENARIOS="$HERE/scenarios"', 'SCENARIOS="${QA_SCENARIOS:-$HERE/scenarios}"');
+// ツリーの場所を、環境変数で替えられるようにする（Test の写しを、ツリーの外に置いて流すため）
+sh = patch(sh, 'ROOT="$HERE/.."\n', 'ROOT="$(cygpath -u "${QA_ROOT:-$HERE/..}")"\nif [ ! -d "$ROOT/FMKaiin" ]; then\n  echo "検査する版のツリーが見つかりません（QA_ROOT）: $ROOT" >&2\n  exit 2\nfi\n');
+sh = patch(sh, 'SRC="$ROOT/FMKaiin/bin/Debug"\n', 'SRC="$(cygpath -u "${QA_SRC:-$ROOT/FMKaiin/bin/Debug}")"\nif [ ! -f "$SRC/FMKaiin.exe" ]; then\n  echo "流すビルドが見つかりません（QA_SRC）: $SRC" >&2\n  exit 2\nfi\n');
+// 作業フォルダーを消す前に、中のリンクを探す。あれば消さずに、そのシナリオを止める
+sh = patch(sh, '  rm -rf "$WORK"\n', '  QA_LINK="$(find "$WORK" -type l -print -quit 2> /dev/null)"\n  if [ -n "$QA_LINK" ]; then\n    echo "$id: 作業フォルダーの中にリンクがあるので、消さずに止めました。リンクを外してから、やり直してください（qa-clean.js の --links）: $QA_LINK"\n    FAILED=1\n    continue\n  fi\n  rm -rf "$WORK"\n');
 sh = patch(sh, '$HERE/UiDriver/UiDriver.cs', '$HERE/UiDriver/QaUiDriver.cs');
 sh = patch(sh, '# ドライバーのコンパイル', `# 見えないデスクトップで動かす道具
 if [ -z "$QA_IN_SLOT" ]; then

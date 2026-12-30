@@ -1,0 +1,94 @@
+ok 7 login 1 mihon
+ok 8 wait FormMain2  [タイトル: 会員管理システム]
+ok 10 click navKaiin
+ok 11 open-time click:btnRepKaihiList FormOutKaihiList2  [756ms]
+ok 12 tab-order Shift+Tab 8  [iTypeKaihiFrom → iFlgHidden → iFlgBankList → iKaihiTo → iKaihiFrom → iTypeKaihiTo → iTypeKaihiFrom → iFlgHidden → iFlgBankList]
+ok 13 type iKaihiFrom 12000  [→ 「12000」（5 字）]
+ok 14 vkey Tab  [フォーカス: iKaihiTo]
+ok 15 must expect-value iKaihiFrom.SelectedValue 1
+ok 16 must expect-text iKaihiFrom 日医A①
+ok 17 type iKaihiFrom 日医B  [→ 「日医B」（3 字）]
+ok 18 vkey Tab  [フォーカス: iKaihiTo]
+ok 19 must expect-value iKaihiFrom.SelectedValue 13
+ok 20 must expect-text iKaihiFrom 日医B
+ok 21 type iKaihiFrom 99998  [→ 「99998」（5 字）]
+ok 22 vkey Tab  [フォーカス: iKaihiTo]
+ok 23 show-value iKaihiFrom.SelectedValue  [値: ]
+ok 24 show-text iKaihiFrom  [「」（0 字）]
+ok 25 type iKaihiFrom 3  [→ 「3」（1 字）]
+ok 26 vkey Tab  [フォーカス: iKaihiTo]
+ok 27 show-value iKaihiFrom.SelectedValue  [値: 41]
+ok 28 show-text iKaihiFrom  [「市医A」（3 字）]
+ok 29 set iKaihiFrom index:-1
+ok 30 type iTypeKaihiFrom 2  [→ 「2：医会等会費」（7 字）]
+ok 31 vkey Tab  [フォーカス: iTypeKaihiTo]
+ok 32 must expect-value iTypeKaihiFrom.SelectedIndex 2
+ok 33 type iTypeKaihiFrom 7  [→ 「2：医会等会費」（7 字）]
+ok 34 vkey Tab  [フォーカス: iTypeKaihiTo]
+ok 35 show-value iTypeKaihiFrom.SelectedIndex  [値: 2]
+ok 36 show-text iTypeKaihiFrom  [「2：医会等会費」（7 字）]
+ok 37 set iTypeKaihiFrom index:0
+ok 38 focus iTypeKaihiFrom  [フォーカス: iTypeKaihiFrom]
+ok 39 vkey F9 3 50  [フォーカス: ppc]
+ok 40 wait-long FormReportPreview2 180  [タイトル: 印刷プレビュー]
+ok 41 close
+ok 42 wait FormOutKaihiList2  [タイトル: 会費種別一覧表]
+ok 43 msgbox-none
+ok 44 key F12
+ok 45 wait FormMain2  [タイトル: 会員管理システム]
+ok 46 res  [USER 114, GDI 102, ハンドル 714, Private 101540 KB, 最大 Working 164388 KB, 管理 18579 KB]
+ok 47 repeat 20 click navKaiin | click btnRepKaihiList | wait FormOutKaihiList2 | key F12 | wait FormMain2  [20 回 49159ms]
+ok 48 res  [USER 112, GDI 104, ハンドル 687, Private 102512 KB, 最大 Working 164388 KB, 管理 18615 KB]
+ok 51 click navKaiin
+ok 52 open-time click:btnRepKaihiYoteiYear FormOutKaihiYoteiYear2  [521ms]
+ok 53 tab-order Shift+Tab 8  [iTaishoYM → iIryoTo → iIryoFrom → iZaisekiTo → iZaisekiFrom → iKaiinTo → iKaiinFrom → iTaishoYM → iIryoTo]
+ok 54 set iTaishoYM
+ok 55 key F9
+ok 56 expect-tooltip 空欄にする事はできません。  [表示: [入力必須項目] 空欄にする事はできません。]
+ok 57 must expect-focus iTaishoYM
+ok 58 msgbox-none
+ok 59 type iTaishoYM 2026/13  [→ 「2026/13」（7 字）]
+ok 60 vkey Tab  [フォーカス: iKaiinFrom]
+ok 61 show-value iTaishoYM.Value  [値: ]
+ok 62 type iTaishoYM 3026/11  [→ 「3026/11」（7 字）]
+ok 63 vkey Tab  [フォーカス: iKaiinFrom]
+ok 64 type iTaishoYM 2026/11  [→ 「2026/11」（7 字）]
+ok 65 vkey Tab  [フォーカス: iKaiinFrom]
+ok 66 expect-value iTaishoYM.Value 2026/11/01
+ok 67 key F9
+ok 68 wait-long FormReportPreview2 180  [タイトル: 印刷プレビュー]
+ok 69 show-value repInfo.MaxPage  [値: 14]
+ok 70 close
+ok 71 wait FormOutKaihiYoteiYear2  [タイトル: 年間会費徴収予定通知書]
+ok 72 type iIryoFrom 20002  [→ 「20002」（5 字）]
+ok 73 vkey Tab  [フォーカス: iIryoTo]
+ok 74 must expect-value iIryoFrom.SelectedValue 2
+ok 75 must expect-text iIryoFrom 20002
+ok 76 type iIryoFrom みほん  [→ 「みほん」（3 字）]
+ok 77 vkey Tab  [フォーカス: iIryoTo]
+ok 78 show-value iIryoFrom.SelectedValue  [値: 1]
+ok 79 show-text iIryoFrom  [「20001」（5 字）]
+ok 80 type iIryoFrom 99998  [→ 「99998」（5 字）]
+ok 81 vkey Tab  [フォーカス: iIryoTo]
+ok 82 show-value iIryoFrom.SelectedValue  [値: ]
+ok 83 show-text iIryoFrom  [「」（0 字）]
+ok 84 type iIryoFrom 020002  [→ 「020002」（6 字）]
+ok 85 vkey Tab  [フォーカス: iIryoTo]
+ok 86 show-value iIryoFrom.SelectedValue  [値: ]
+ok 87 set iIryoFrom index:-1
+ok 88 type iKaiinFrom 99998  [→ 「99998」（5 字）]
+ok 89 vkey Tab  [フォーカス: iKaiinTo]
+ok 90 show-value iKaiinFrom.SelectedValue  [値: ]
+ok 91 set iKaiinFrom index:-1
+ok 92 focus iTaishoYM  [フォーカス: iTaishoYM]
+ok 93 vkey F9 3 50  [フォーカス: ppc]
+ok 94 wait-long FormReportPreview2 180  [タイトル: 印刷プレビュー]
+ok 95 close
+ok 96 wait FormOutKaihiYoteiYear2  [タイトル: 年間会費徴収予定通知書]
+ok 97 msgbox-none
+ok 98 key F12
+ok 99 wait FormMain2  [タイトル: 会員管理システム]
+ok 100 res  [USER 112, GDI 108, ハンドル 692, Private 119048 KB, 最大 Working 220464 KB, 管理 18670 KB]
+ok 101 repeat 20 click navKaiin | click btnRepKaihiYoteiYear | wait FormOutKaihiYoteiYear2 | key F12 | wait FormMain2  [20 回 48589ms]
+ok 102 res  [USER 112, GDI 108, ハンドル 685, Private 117260 KB, 最大 Working 220464 KB, 管理 18670 KB]
+ALL PASSED

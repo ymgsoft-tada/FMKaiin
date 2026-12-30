@@ -1,0 +1,85 @@
+ok 6 login 1 mihon
+ok 7 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 8 click btnKaiin
+ok 9 wait-long FormKaiin2 60  [タイトル: 会員データ]
+ok 10 kbd  [キー配列 00000411]
+ok 11 key F2
+ok 12 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：追加]
+ok 13 type iName 見えない字  [→ 「見えない字」（5 字）]
+ok 14 type iNameFurigana ﾐｴﾅｲｼﾞ  [→ 「ﾐｴﾅｲｼﾞ」（6 字）]
+ok 15 type iNyukaiDate 2026/12/01  [→ 「2026/12/01」（10 字）]
+ok 16 type iIsekiTourokuNo 300099  [→ 「300099」（6 字）]
+ok 17 focus iIsekiTourokuNo  [フォーカス: iIsekiTourokuNo]
+ok 18 vkey End  [フォーカス: iIsekiTourokuNo]
+ok 19 vkey Ctrl+Shift+D6  [フォーカス: iIsekiTourokuNo]
+ok 20 show-text iIsekiTourokuNo  [「300099\x1E」（7 字）]
+NG 21 must expect-text iIsekiTourokuNo 300099 : ScenarioException: 期待: 300099 / 実際: 300099（止めずに続けた）
+ok 22 key F6
+ok 23 type iBankCD1 0005  [→ 「0005」（4 字）]
+ok 24 focus iBankCD1  [フォーカス: iBankCD1]
+ok 25 vkey End  [フォーカス: iBankCD1]
+ok 26 vkey Ctrl+Shift+D6  [フォーカス: iBankCD1]
+ok 27 show-text iBankCD1  [「0005\x1E」（5 字）]
+NG 28 must expect-text iBankCD1 0005 : ScenarioException: 期待: 0005 / 実際: 0005（止めずに続けた）
+ok 29 key F11
+ok 30 wait FormKaiin2  [タイトル: 会員データ]
+NG 31 must expect-sql 300099 SELECT Kaiin_IsekiTorokuNo FROM t_kaiin WHERE Kaiin_Name = '見えない字' : ScenarioException: 期待: 300099 / 実際: （止めずに続けた）
+NG 32 must expect-sql 5 SELECT Kaiin_BankCode1 FROM t_kaiin WHERE Kaiin_Name = '見えない字' : ScenarioException: 期待: 5 / 実際: （止めずに続けた）
+ok 33 select-row grid 0
+ok 34 key F3
+ok 35 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 36 must expect-text iCode 10001
+ok 37 key F6
+ok 38 type iShitenCD1 001  [→ 「001」（3 字）]
+ok 39 focus iShitenCD1  [フォーカス: iShitenCD1]
+ok 40 vkey End  [フォーカス: iShitenCD1]
+ok 41 vkey Ctrl+Shift+D6  [フォーカス: iShitenCD1]
+ok 42 show-text iShitenCD1  [「001\x1E」（4 字）]
+NG 43 must expect-text iShitenCD1 001 : ScenarioException: 期待: 001 / 実際: 001（止めずに続けた）
+ok 44 key F7
+ok 45 click btnIdoAdd
+ok 46 wait FormKaiin2_DlgEntry_Idoinfo  [タイトル: 会員情報：異動情報：追加]
+ok 47 type iIdoDate 2026/12/01  [→ 「2026/12/01」（10 字）]
+ok 48 set iIdoKbn index:5
+ok 49 type iIdoEtcMemo メモ  [→ 「メモ」（2 字）]
+ok 50 focus iIdoEtcMemo  [フォーカス: iIdoEtcMemo]
+ok 51 vkey End  [フォーカス: iIdoEtcMemo]
+ok 52 vkey Ctrl+Shift+D6  [フォーカス: iIdoEtcMemo]
+ok 53 show-text iIdoEtcMemo  [「メモ\x1E」（3 字）]
+NG 54 must expect-text iIdoEtcMemo メモ : ScenarioException: 期待: メモ / 実際: メモ（止めずに続けた）
+ok 55 key F11
+ok 56 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 57 key F11
+ok 58 wait FormKaiin2  [タイトル: 会員データ]
+NG 59 must expect-sql 1 SELECT Kaiin_BankShitenCode1 FROM t_kaiin WHERE CD_Kaiin = 10001 : ScenarioException: 期待: 1 / 実際: （止めずに続けた）
+NG 60 must expect-sql 1 SELECT COUNT(*) FROM t_kaiin_ido WHERE IdoDate = #2026/12/01# AND IdoJiyuDetail_EtcMemo = 'メモ' : ScenarioException: 期待: 1 / 実際: 0（止めずに続けた）
+NG 0 (err.log) : 実行中に、エラー ログへの書き込みがありました。
+▼ [Error Log System] is starting... time = 2026/12/30 11:31:30
+▼---------- [2026/12/30 11:31:43][ : 0] UpdateRowValue
+■■■ Exception
+   Source     = System.Data
+   Type       = System.ArgumentException
+   Message    = 入力文字列の形式が正しくありません。列 Kaiin_BankCode1 に <0005> を格納できませんでした。 必要な型は Int32 です。
+   StackTrace = 
+   場所 System.Data.DataColumn.set_Item(Int32 record, Object value)
+   場所 System.Data.DataRow.set_Item(DataColumn column, Object value)
+   場所 System.Data.DataRow.set_Item(String columnName, Object value)
+   場所 ComponentSUI.SDataRow.set_Item(String field, Object value)
+   場所 ComponentSUI.SControlDBItem.UpdateRowValue(ISRow row, Int32 index, Object value)
+■■■ Exception
+
+▼---------- [2026/12/30 11:32:11][ : 0] UpdateRowValue
+■■■ Exception
+   Source     = System.Data
+   Type       = System.ArgumentException
+   Message    = 入力文字列の形式が正しくありません。列 Kaiin_BankShitenCode1 に <001> を格納できませんでした。 必要な型は Int32 です。
+   StackTrace = 
+   場所 System.Data.DataColumn.set_Item(Int32 record, Object value)
+   場所 System.Data.DataRow.set_Item(DataColumn column, Object value)
+   場所 System.Data.DataRow.set_Item(String columnName, Object value)
+   場所 ComponentSUI.SDataRow.set_Item(String field, Object value)
+   場所 ComponentSUI.SControlDBItem.UpdateRowValue(ISRow row, Int32 index, Object value)
+■■■ Exception
+
+
+FAILED 9

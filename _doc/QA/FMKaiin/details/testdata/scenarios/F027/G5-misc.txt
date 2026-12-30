@@ -1,0 +1,46 @@
+# G5-misc F027・F029・F032・F033 の開く時間、Tab の順、Esc、開け閉めのくり返し（C3・C4・C6）
+#look 時間・順・資源の量を表示するだけ。前の回の forms/F027.md などと人が比べる
+#db qa-demo
+#timeout 900
+login 1 mihon
+wait-long FormMain2 120
+click navHikiotoshi
+open-time click:btnRepHikiotoshiKakunin FormOutHikiotoshiKakunin2
+show-focus
+set rdoFukusu checked:true
+focus rdoFukusu
+tab-order Tab 9
+tab-order Shift+Tab 9
+focus iTaishoYM
+tab-order Enter 7
+vkey Escape
+show-top
+res
+repeat 15 key F12 | wait FormMain2 | click btnRepHikiotoshiKakunin | wait FormOutHikiotoshiKakunin2
+res
+key F12
+wait FormMain2
+open-time click:btnRepChosyuMeisaiYear FormOutChosyuMeisaiYear2
+show-focus
+tab-order Tab 8
+tab-order Shift+Tab 8
+vkey Escape
+show-top
+key F12
+wait FormMain2
+open-time click:btnRepSeikyuMinyukin FormOutSeikyuMinyukin2
+tab-order Tab 6
+key F12
+wait FormMain2
+open-time click:btnXlsFurikomi FormOutExcelFurikomi2
+show-focus
+vkey Escape
+show-top
+res
+repeat 15 key F12 | wait FormMain2 | click btnXlsFurikomi | wait FormOutExcelFurikomi2
+res
+key F12
+wait FormMain2
+open-time click:btnXlsFurikomiIrai FormOutExcelFurikomiIrai2
+key F12
+wait FormMain2

@@ -1,0 +1,195 @@
+# RD-end-chain 直す前の版（fab58ba）で 2027/01 が月末日（2027/01/31）だけで保存された DB（qa-demo-end。FB-mkend-a で作ったもの）を、今の版で開き、作成・作り直し・個別再作成・編集・翌月の作成・FB データ・帳票まで続ける
+#look 直す前の版の残した行を、その月の行として扱うか、直す手段を作るかが決まっていない（QA-176 の「正しくは」）。値と DB の行を書き出し、照らしは担当が dump と出力で行う
+#qa QA-176
+#db qa-demo-end
+#timeout 2400
+login 1 mihon
+wait FormMain2
+dump-sql out\hiki-before.tsv SELECT ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai FROM t_hikiotoshi WHERE Hiki_DateYM >= #2026/12/01# ORDER BY ID_Hikiotoshi
+show-sql SELECT COUNT(*) & ' / ' & SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/31#
+show-sql SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/01#
+click navHikiotoshi
+click btnHikiotoshi
+wait FormHikiotoshi2
+# ---- 2027/01 を開く（月末日の行は見えるか）
+type iDateYM 2027/01
+press Tab
+wait FormHikiotoshi2
+show-value iDateYM.Value
+show-value iTotalCount.Value
+show-value iTotalCost.Value
+show-value lblCreateDate.Text
+capture RD-end-open
+# 日まで打てば月末日の行を開けるか
+type iDateYM 2027/01/31
+press Tab
+wait FormHikiotoshi2
+show-text iDateYM
+show-value iDateYM.Value
+show-value iTotalCount.Value
+show-value iTotalCost.Value
+# 個別再作成・編集は、行が無いので押せないはず
+try vkey F6
+try vkey F8
+sleep 500
+show-top
+# ---- 作成（行が無い月として作る）
+set iDateYM 2027/01/01
+wait FormHikiotoshi2
+key F5
+msgbox Yes
+msgbox OK
+wait FormHikiotoshi2
+show-value iTotalCount.Value
+show-value iTotalCost.Value
+show-sql SELECT COUNT(*) & ' / ' & SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/01#
+show-sql SELECT COUNT(*) & ' / ' & SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/31#
+capture RD-end-created
+# ---- 作り直し（既に存在します → 元には戻せません）
+key F5
+msgbox Yes
+msgbox Yes
+msgbox OK
+wait FormHikiotoshi2
+show-value iTotalCost.Value
+show-sql SELECT COUNT(*) & ' / ' & SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/01#
+show-sql SELECT COUNT(*) & ' / ' & SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/31#
+# ---- 編集の画面（10001。月末日の行が見えるか）
+select-row grid 0
+key F8
+wait FormHikiotoshi2_DlgEntry
+show-table dvHiki
+show-value iDateYM.Text
+capture RD-end-edit
+key F12
+wait FormHikiotoshi2
+# ---- 個別再作成（10001）
+select-row grid 0
+key F6
+msgbox Yes
+msgbox OK
+wait FormHikiotoshi2
+show-sql SELECT COUNT(*) & ' / ' & SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/31# AND ID_Kaiin IN (SELECT ID_Kaiin FROM t_kaiin WHERE CD_Kaiin=10001)
+show-sql SELECT COUNT(*) & ' / ' & SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/01# AND ID_Kaiin IN (SELECT ID_Kaiin FROM t_kaiin WHERE CD_Kaiin=10001)
+# ---- 翌月 2027/02
+type iDateYM 2027/02
+press Tab
+wait FormHikiotoshi2
+show-value iDateYM.Value
+key F5
+msgbox Yes
+msgbox OK
+wait FormHikiotoshi2
+show-value iTotalCount.Value
+show-value iTotalCost.Value
+show-sql SELECT COUNT(*) & ' / ' & SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/02/01#
+show-sql SELECT COUNT(*) FROM t_hikiotoshi WHERE DAY(Hiki_DateYM) <> 1
+key F12
+wait FormMain2
+dump-sql out\hiki-after.tsv SELECT ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai FROM t_hikiotoshi WHERE Hiki_DateYM >= #2026/12/01# ORDER BY ID_Hikiotoshi
+dump-sql out\kaiin.tsv SELECT ID_Kaiin, CD_Kaiin FROM t_kaiin ORDER BY ID_Kaiin
+# ---- FB データ（2027/01・2027/02）
+click btnCreateBankFile
+wait FormCreateBankFile2
+type iDateYM 2027/01
+press Tab
+type iDate 2027/01/25
+press Tab
+key F11
+filedialog out\fb-2027-01.TXT
+wait FormLogView2
+show-table Table
+click btnClose
+wait FormCreateBankFile2
+type iDateYM 2027/02
+press Tab
+type iDate 2027/02/25
+press Tab
+key F11
+filedialog out\fb-2027-02.TXT
+wait FormLogView2
+show-table Table
+click btnClose
+wait FormCreateBankFile2
+key F12
+wait FormMain2
+# ---- R017 引落口座別集計表: 単月 2027/01、複数月 2026/12〜2027/01、2027/01〜2027/02
+click btnRepHikiKozaShukei
+wait FormOutHikiotoshiKozaShukei2
+set rdoTangetsu checked:true
+type iTaishoYM 2027/01
+press Tab
+vkey F9
+wait-long FormReportPreview2 180
+click btnSave
+filedialog out\k-0101.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiKozaShukei2
+set rdoFukusu checked:true
+type iTaishoYM 2026/12
+press Tab
+type iTaishoYMTo 2027/01
+press Tab
+vkey F9
+wait-long FormReportPreview2 180
+click btnSave
+filedialog out\k-1201-0101.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiKozaShukei2
+type iTaishoYM 2027/01
+press Tab
+type iTaishoYMTo 2027/02
+press Tab
+vkey F9
+wait-long FormReportPreview2 180
+click btnSave
+filedialog out\k-0101-0201.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiKozaShukei2
+key F12
+wait FormMain2
+# ---- R016 年間会費徴収明細書 2027 年
+click btnRepChosyuMeisaiYear
+wait FormOutChosyuMeisaiYear2
+type iTaishoYear 2027
+press Tab
+vkey F9
+wait-long FormReportPreview2 180
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\y-2027.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutChosyuMeisaiYear2
+key F12
+wait FormMain2
+# ---- R028 徴収明細書（Excel）2027 年。010001・010002・010015
+click navKaiin
+click btnXlsNenkanChoshu
+wait FormOutExcelNenkanChoshu2
+type iYear 2027
+press Tab
+set rdoJisseki checked:true
+type iKaiinFrom 10001
+press Tab
+key F11
+filedialog out\meisai-2027-010001.xlsx
+sleep 2000
+wait FormOutExcelNenkanChoshu2
+type iKaiinFrom 10002
+press Tab
+key F11
+filedialog out\meisai-2027-010002.xlsx
+sleep 2000
+wait FormOutExcelNenkanChoshu2
+type iKaiinFrom 10015
+press Tab
+key F11
+filedialog out\meisai-2027-010015.xlsx
+sleep 2000
+wait FormOutExcelNenkanChoshu2
+key F12
+wait FormMain2

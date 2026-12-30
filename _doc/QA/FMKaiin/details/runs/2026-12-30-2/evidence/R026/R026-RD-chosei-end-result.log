@@ -1,0 +1,95 @@
+ok 6 sql UPDATE t_kaiin_chosei SET KCS_DateYM=#2027/02/28# WHERE KCS_Cost=6000 AND ID_Kaiin IN (SELECT ID_Kaiin FROM t_kaiin WHERE CD_Kaiin=10015)  [行数: 1]
+ok 7 show-sql SELECT COUNT(*) FROM t_kaiin_chosei WHERE KCS_DateYM=#2027/02/28#  [値: 1]
+ok 8 login 1 mihon
+ok 9 wait FormMain2  [タイトル: 会員管理システム]
+ok 11 click navHikiotoshi
+ok 12 click btnHikiotoshi
+ok 13 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 14 type iDateYM 2027/02  [→ 「2027/02」（7 字）]
+ok 15 press Tab
+ok 16 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 17 key F5
+ok 18 msgbox Yes  [メッセージ: [確認] 令和09年02月度の引落データを作成します。よろしいですか？]
+ok 19 msgbox OK  [メッセージ: [成功] 令和09年02月度の引落データを作成しました。]
+ok 20 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 21 show-value iTotalCount.Value  [値: 14]
+ok 22 show-value iTotalCost.Value  [値: 269716]
+ok 23 show-sql SELECT COUNT(*) & ' / ' & SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/02/01#  [値: 82 / 269716]
+ok 24 show-sql SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/02/01# AND ID_Kaiin IN (SELECT ID_Kaiin FROM t_kaiin WHERE CD_Kaiin=10015)  [値: 10700]
+ok 25 dump-sql out\hiki-10015-before.tsv SELECT ID_Kaihi, Hiki_Cost, Hiki_Shiharai FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/02/01# AND ID_Kaiin IN (SELECT ID_Kaiin FROM t_kaiin WHERE CD_Kaiin=10015) ORDER BY ID_Kaihi
+ok 26 key F12
+ok 27 wait FormMain2  [タイトル: 会員管理システム]
+ok 29 click navKaiin
+ok 30 click btnXlsShiminByoin
+ok 31 wait FormOutExcelShimingyoinKaihi2  [タイトル: Excel出力：市民病院会費請求]
+ok 32 type iYear 2026  [→ 「2026」（4 字）]
+ok 33 press Tab
+ok 34 set iPeriod index:2
+ok 35 set rdoShi checked:true
+ok 36 key F11
+ok 37 filedialog out\before-2026-3-Shi.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 38 sleep 1500
+ok 39 wait FormOutExcelShimingyoinKaihi2  [タイトル: Excel出力：市民病院会費請求]
+ok 40 key F12
+ok 41 wait FormMain2  [タイトル: 会員管理システム]
+ok 43 click btnKaiin
+ok 44 wait-long FormKaiin2 60  [タイトル: 会員データ]
+ok 45 type iSearch 10015  [→ 「10015」（5 字）]
+ok 46 select-row grid 0
+ok 47 vkey F9  [フォーカス: grid]
+ok 48 wait FormKaiin2_DlgChosei  [タイトル: 会員情報：会費予定額調整]
+    ID_Auto	ID_Kaiin	ID_Kaihi	KCS_DateYM	KCS_Cost	KCS_Memo	KCS_Shiharai	LastUpdate
+    8	15	43	2027/02/28	6000	市民病院の調整	9	2026/12/01 10:00:00
+    （1 行）
+ok 49 show-table dvGrid
+ok 50 show-text iDateYM  [「令和 09年02月」（9 字）]
+ok 51 show-value iDateYM.Value  [値: 2027/02/28]
+ok 52 capture RD-chosei-open
+ok 53 vkey F11  [フォーカス: grid]
+ok 54 wait FormKaiin2  [タイトル: 会員データ]
+ok 55 show-sql SELECT KCS_DateYM & ' / ' & KCS_Cost FROM t_kaiin_chosei WHERE KCS_Cost = 6000  [値: 2027/02/28 / 6000]
+ok 57 vkey F9  [フォーカス: grid]
+ok 58 wait FormKaiin2_DlgChosei  [タイトル: 会員情報：会費予定額調整]
+ok 59 select-row grid 0
+ok 60 call sgrid.SelectInput
+ok 61 focus iDateYM  [フォーカス: iDateYM]
+ok 62 type iDateYM 2027/02  [→ 「2027/02」（7 字）]
+ok 63 vkey Tab  [フォーカス: iKaihi]
+ok 64 show-text iDateYM  [「令和 09年02月」（9 字）]
+ok 65 show-value iDateYM.Value  [値: 2027/02/01]
+ok 66 vkey F11  [フォーカス: grid]
+ok 67 wait FormKaiin2  [タイトル: 会員データ]
+ok 68 show-sql SELECT KCS_DateYM & ' / ' & KCS_Cost FROM t_kaiin_chosei WHERE KCS_Cost = 6000  [値: 2027/02/01 / 6000]
+ok 69 vkey F12  [フォーカス: btnKaiin]
+ok 70 wait FormMain2  [タイトル: 会員管理システム]
+ok 72 click navHikiotoshi
+ok 73 click btnHikiotoshi
+ok 74 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 75 type iDateYM 2027/02  [→ 「2027/02」（7 字）]
+ok 76 press Tab
+ok 77 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 78 key F5
+ok 79 msgbox Yes  [メッセージ: [確認] 令和09年02月度の引落データは既に存在します。 / 作成済みのデータは全てクリアされますが、再作成しますか？]
+ok 80 msgbox Yes  [メッセージ: [確認] 再作成すると元には戻せません。本当によろしいですか？]
+ok 81 msgbox OK  [メッセージ: [成功] 令和09年02月度の引落データを作成しました。]
+ok 82 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 83 show-value iTotalCost.Value  [値: 271216]
+ok 84 show-sql SELECT COUNT(*) & ' / ' & SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/02/01#  [値: 82 / 271216]
+ok 85 show-sql SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/02/01# AND ID_Kaiin IN (SELECT ID_Kaiin FROM t_kaiin WHERE CD_Kaiin=10015)  [値: 12200]
+ok 86 dump-sql out\hiki-10015-after.tsv SELECT ID_Kaihi, Hiki_Cost, Hiki_Shiharai FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/02/01# AND ID_Kaiin IN (SELECT ID_Kaiin FROM t_kaiin WHERE CD_Kaiin=10015) ORDER BY ID_Kaihi
+ok 87 key F12
+ok 88 wait FormMain2  [タイトル: 会員管理システム]
+ok 90 click navKaiin
+ok 91 click btnXlsShiminByoin
+ok 92 wait FormOutExcelShimingyoinKaihi2  [タイトル: Excel出力：市民病院会費請求]
+ok 93 type iYear 2026  [→ 「2026」（4 字）]
+ok 94 press Tab
+ok 95 set iPeriod index:2
+ok 96 set rdoShi checked:true
+ok 97 key F11
+ok 98 filedialog out\after-2026-3-Shi.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 99 sleep 1500
+ok 100 wait FormOutExcelShimingyoinKaihi2  [タイトル: Excel出力：市民病院会費請求]
+ok 101 key F12
+ok 102 wait FormMain2  [タイトル: 会員管理システム]
+ALL PASSED

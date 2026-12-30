@@ -1,0 +1,84 @@
+ok 6 sql INSERT INTO t_tantosha (CD_Tanto, ID_Tanto, TNT_Name, TNT_Password, TNT_TypeShinryojo, TNT_Auth, TNT_Used, TNT_AvailableMyNo, LastUpdate) VALUES (999999, 99, '最大　九郎', 'max9', 0, 3, True, False, #2026/12/01#)  [行数: 1]
+ok 7 login 1 mihon
+ok 8 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 9 click navMaster
+ok 10 show-text btnMasterBasic  [「基本情報」（4 字）]
+ok 11 show-text btnMasterTantosha  [「担当者マスター」（7 字）]
+ok 12 show-text btnMasterBankCode  [「銀行マスター」（6 字）]
+ok 14 click btnMasterBasic
+ok 15 wait FormMasterBasic2  [タイトル: 基本情報]
+ok 16 key F5
+ok 17 wait FormMasterBasic2_Bank  [タイトル: 銀行情報]
+ok 18 key F2
+ok 19 wait FormMasterBasic2_Bank_DlgEntry  [タイトル: 銀行情報：追加]
+ok 20 type iBankCode 138  [→ 「138」（3 字）]
+ok 21 vkey Tab  [フォーカス: iShitenCode]
+ok 22 type iShitenCode 611  [→ 「611」（3 字）]
+ok 23 vkey Tab  [フォーカス: iKozaType]
+ok 24 type iKozaNo 9100002  [→ 「9100002」（7 字）]
+ok 25 type iCodeCompany 0000000002  [→ 「0000000002」（10 字）]
+ok 26 vkey Tab  [フォーカス: iBankCode]
+ok 27 key F11
+ok 28 show-top  [FormMasterBasic2_Bank 銀行情報]
+ok 29 wait FormMasterBasic2_Bank  [タイトル: 銀行情報]
+ok 30 show-sql SELECT COUNT(*) FROM t_bank WHERE BNK_Code = 138 AND BNK_CodeShiten = 611 AND BNK_KozaNo = '9100002'  [値: 2]
+ok 31 key F12
+ok 32 wait FormMasterBasic2  [タイトル: 基本情報]
+ok 34 type iName \s\s  [→ 「  」（2 字）]
+ok 35 vkey Tab  [フォーカス: iNameFurigana]
+ok 36 type iNameFurigana \s  [→ 「 」（1 字）]
+ok 37 vkey Tab  [フォーカス: iNameDaihyo]
+ok 38 key F11
+ok 39 show-top  [FormMain2 会員管理システム]
+ok 40 wait FormMain2  [タイトル: 会員管理システム]
+ok 41 show-sql SELECT '[' & BAS_Name & '][' & BAS_NameFurigana & ']' FROM t_basic  [値: [  ][ ]]
+ok 43 click btnMasterTantosha
+ok 44 wait FormMasterTantosha2  [タイトル: 担当者マスタ]
+ok 45 show-value dvTanto.Count  [値: 3]
+ok 46 select-row grid 1
+ok 47 focus grid  [フォーカス: grid]
+ok 48 vkey Enter  [フォーカス: iCode]
+ok 49 sleep 1000
+ok 50 show-top  [FormMasterTantosha2_DlgEntry 担当者マスタ：訂正]
+ok 51 wait FormMasterTantosha2_DlgEntry  [タイトル: 担当者マスタ：訂正]
+ok 52 show-text iCode  [「2」（1 字）]
+ok 54 show-focus  [フォーカス: iCode]
+ok 55 tab-order Tab 6  [iCode → iName → iAuth → iCode → iName → iAuth → iCode]
+ok 56 key F5
+ok 57 wait FormMasterTantosha2_DlgPwd  [タイトル: 担当者マスタ：パスワード変更]
+ok 59 type iPwd_Old mi\x1ehon2  [→ 「mi\x1Ehon2」（7 字）]
+ok 60 show-text iPwd_Old  [「mi\x1Ehon2」（7 字）]
+ok 61 type iPwd_New ab\x1ecd  [→ 「ab\x1Ecd」（5 字）]
+ok 62 show-text iPwd_New  [「ab\x1Ecd」（5 字）]
+ok 63 type iPwd_New2 ab\x1ecd  [→ 「ab\x1Ecd」（5 字）]
+ok 64 vkey Tab  [フォーカス: iPwd_Old]
+ok 65 key F11
+ok 66 show-top  [FormMasterTantosha2_DlgPwd 担当者マスタ：パスワード変更]
+ok 67 show-tooltip  [[認証エラー] 現在のパスワードが異なります。]
+ok 68 type iPwd_Old mihon2  [→ 「mihon2」（6 字）]
+ok 69 vkey Tab  [フォーカス: iPwd_New]
+ok 70 key F11
+ok 71 show-top  [SMsgBox [確認] パスワードを変更します。よろしいですか？]
+ok 72 msgbox Yes  [メッセージ: [確認] パスワードを変更します。よろしいですか？]
+ok 73 wait FormMasterTantosha2_DlgEntry  [タイトル: 担当者マスタ：訂正]
+ok 74 key F11
+ok 75 wait FormMasterTantosha2  [タイトル: 担当者マスタ]
+ok 76 show-sql SELECT '[' & TNT_Password & ']' & LEN(TNT_Password) FROM t_tantosha WHERE CD_Tanto = 2  [値: [abcd]5]
+ok 78 key F2
+ok 79 wait FormMasterTantosha2_DlgEntry  [タイトル: 担当者マスタ：追加]
+ok 80 show-text iCode  [「」（0 字）]
+ok 81 show-focus  [フォーカス: iCode]
+ok 82 capture G6-misc-nextcode
+ok 84 type iCode 7  [→ 「7」（1 字）]
+ok 85 vkey Tab  [フォーカス: iName]
+ok 86 type iName \s\s  [→ 「  」（2 字）]
+ok 87 vkey Tab  [フォーカス: iPwd]
+ok 88 type iPwd pw7  [→ 「pw7」（3 字）]
+ok 89 vkey Tab  [フォーカス: iAuth]
+ok 90 key F11
+ok 91 show-top  [FormMasterTantosha2 担当者マスタ]
+ok 92 wait FormMasterTantosha2  [タイトル: 担当者マスタ]
+ok 93 show-sql SELECT '[' & TNT_Name & ']' FROM t_tantosha WHERE CD_Tanto = 7  [値: [  ]]
+ok 94 key F12
+ok 95 wait FormMain2  [タイトル: 会員管理システム]
+ALL PASSED

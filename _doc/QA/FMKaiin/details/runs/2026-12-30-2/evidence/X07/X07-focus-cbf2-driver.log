@@ -1,0 +1,39 @@
+ok 5 login 1 mihon
+ok 6 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 7 click navHikiotoshi
+ok 8 click btnHikiotoshi
+ok 9 wait-long FormHikiotoshi2 60  [タイトル: 引落データ作成]
+ok 10 vkey Subtract  [フォーカス: iDateYM]
+ok 11 vkey K  [フォーカス: iDateYM]
+ok 12 vkey Oem1  [フォーカス: iDateYM]
+ok 13 key F6
+ok 14 msgbox Yes 再作成します  [メッセージ: [確認] 10001：見本　太郎の引落データを再作成します。 / 作成済みのデータは全てクリアされますが、よろしいですか？]
+ok 15 msgbox OK 再作成しました  [メッセージ: [成功] 10001：見本　太郎の引落データを再作成しました。]
+ok 16 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 17 type iDateYM ' OR '1'='1251-0000  [→ 「R11251-0000」（11 字）]
+ok 18 show-text iDateYM  [「R11251-0000」（11 字）]
+ok 19 vkey Ctrl+Tab  [フォーカス: iDateYM]
+ok 20 vkey Space  [フォーカス: iDateYM]
+ok 21 vkey Ctrl+Enter  [フォーカス: iDateYM]
+ok 22 show-top  [FormHikiotoshi2 引落データ作成]
+ok 23 vkey Ctrl+Tab  [フォーカス: iDateYM]
+ok 24 vkey Tab  [フォーカス: grid]
+ok 25 vkey Oem5  [フォーカス: grid]
+ok 26 vkey NumPad5  [フォーカス: grid]
+ok 27 vkey F3  [フォーカス: grid]
+ok 28 show-top  [FormHikiotoshi2 引落データ作成]
+ok 29 vkey Ctrl+Tab  [フォーカス: grid]
+ok 30 vkey Ctrl+Y  [フォーカス: grid]
+ok 31 vkey Ctrl+Shift+OemMinus  [フォーカス: grid]
+ok 32 vkey A  [フォーカス: grid]
+ok 33 show-focus  [フォーカス: grid]
+ok 34 show-top  [FormHikiotoshi2 引落データ作成]
+ok 35 close
+ok 36 show-top  [FormMain2 会員管理システム]
+ok 37 wait FormMain2  [タイトル: 会員管理システム]
+ok 38 click btnCreateBankFile
+ok 39 wait FormCreateBankFile2  [タイトル: FBデータ作成]
+ok 40 show-focus  [フォーカス: iDate]
+ok 41 vkey Shift+D1  [フォーカス: iDate]
+ok 42 show-focus  [フォーカス: iDate]
+ALL PASSED

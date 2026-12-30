@@ -1,0 +1,47 @@
+# G13-atena-preview 宛名ラベル（demo、12 面・会員宛ての既定）のプレビューが最大化で開くこと（QA-054 の直し）と、PDF の保存・上書きの確認・開いたままのファイルへの上書きの知らせ
+#   期待値: プレビューの WindowState が Maximized。上書きの確認の「いいえ」で元の PDF は変わらず、「はい」で保存できる。開いたままの PDF への上書きは知らせが出て、元の PDF が変わらない（前の回の R018 の D5）
+#qa QA-054
+#db qa-demo
+#timeout 900
+login 1 mihon
+wait-long FormMain2 300
+click navHikiotoshi
+click btnRepAtenaLabel
+wait-long FormOutAtenaLabel2 300
+key F9
+wait-long FormReportPreview2 900
+preview-ready 120
+must expect-value WindowState Maximized
+show-value Size
+capture prev-max
+click btnSave
+filedialog out\p1.pdf
+wait-long FormReportPreview2 300
+expect-file out\p1.pdf exists
+file-info out\p1.pdf
+copy out\p1.pdf out\p1-mae.pdf
+click btnSave
+filedialog-over out\p1.pdf No
+wait-long FormReportPreview2 300
+file-info out\p1.pdf
+click btnSave
+filedialog-over out\p1.pdf Yes
+sleep 1500
+wait-long FormReportPreview2 300
+msgbox-none
+file-info out\p1.pdf
+lock-read out\p1.pdf
+click btnSave
+filedialog-over out\p1.pdf Yes
+sleep 1500
+wait SMsgBox
+capture lock-msg
+show-top
+msgbox OK
+unlock
+file-info out\p1.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutAtenaLabel2
+key F12
+wait FormMain2

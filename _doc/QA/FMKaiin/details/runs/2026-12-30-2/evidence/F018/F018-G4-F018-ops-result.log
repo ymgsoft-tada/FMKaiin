@@ -1,0 +1,170 @@
+ok 10 login 1 mihon
+ok 11 wait FormMain2  [タイトル: 会員管理システム]
+ok 12 click navKaiin
+ok 13 open-time click:btnXlsShiminByoin FormOutExcelShimingyoinKaihi2  [511ms]
+ok 14 must expect-focus iYear
+ok 15 show-text iYear  [「R08」（3 字）]
+ok 16 show-value iYear.Value  [値: 2026/12/01]
+ok 17 must expect-value iPeriod.SelectedValue 1
+ok 18 must expect-value rdoKen.Checked true
+ok 19 must expect-value rdoShi.Checked false
+ok 20 show-combo iPeriod  [3 件 [Ⅰ期][Ⅱ期][Ⅲ期]]
+ok 21 tab-order Tab 4  [iYear → iPeriod → rdoKen → iYear → iPeriod]
+ok 22 tab-order Shift+Tab 4  [iPeriod → iYear → rdoKen → iPeriod → iYear]
+ok 23 tab-order Enter 4  [iYear → iPeriod → rdoKen → iYear → iPeriod]
+ok 24 capture F018-initial
+ok 25 layout F018-layout  [画面=FormOutExcelShimingyoinKaihi2 dpi=96 Size=448x277 Client=442x248 Min=0x0 State=Normal 位置=1312,701 画面の作業領域=3072x1680（全体 3072x1728） 気になる所=0]
+ok 27 type iYear  [→ 「」（0 字）]
+ok 28 vkey F11  [フォーカス: iYear]
+ok 29 expect-tooltip 空欄  [表示: [入力必須項目] 空欄にする事はできません。]
+ok 30 msgbox-none
+ok 31 must expect-focus iYear
+ok 33 type iYear 2026  [→ 「2026」（4 字）]
+ok 34 press Tab
+ok 35 show-value iYear.Value  [値: 2026/01/01]
+ok 36 must expect-value iYear.Value.Year 2026
+ok 37 type iYear ２０２５  [→ 「2025」（4 字）]
+ok 38 press Tab
+ok 39 must expect-value iYear.Value.Year 2025
+ok 40 type iYear R7  [→ 「R7」（2 字）]
+ok 41 press Tab
+ok 42 must expect-value iYear.Value.Year 2025
+ok 43 type iYear H31  [→ 「H31」（3 字）]
+ok 44 press Tab
+ok 45 must expect-value iYear.Value.Year 2019
+ok 46 type iYear abc  [→ 「R01」（3 字）]
+ok 47 press Tab
+ok 48 show-text iYear  [「令和 01年」（6 字）]
+ok 49 show-value iYear.Value  [値: 2019/01/01]
+ok 50 type iYear 26  [→ 「26」（2 字）]
+ok 51 press Tab
+ok 52 must expect-value iYear.Value.Year 2044
+ok 53 type iYear 2101  [→ 「2101」（4 字）]
+ok 54 press Tab
+ok 55 show-value iYear.Value  [値: 2100/12/31]
+ok 56 must expect-value iYear.Value.Year 2100
+ok 57 type iYear 1867  [→ 「1867」（4 字）]
+ok 58 press Tab
+ok 59 show-value iYear.Value  [値: 1868/01/01]
+ok 60 must expect-value iYear.Value.Year 1868
+ok 61 paste iYear \s2024\s  [→ 「2024」（4 字）]
+ok 62 press Tab
+ok 63 must expect-value iYear.Value.Year 2024
+ok 64 type iYear 2026/13  [→ 「2026/13」（7 字）]
+ok 65 press Tab
+ok 66 show-text iYear  [「令和 08年」（6 字）]
+ok 67 show-value iYear.Value  [値: 2026/01/01]
+ok 69 type iPeriod Ⅳ期  [→ 「Ⅰ期」（2 字）]
+ok 70 press Tab
+ok 71 show-value iPeriod.SelectedValue  [値: 1]
+ok 73 set iPeriod index:0
+ok 74 type iYear 2026  [→ 「2026」（4 字）]
+ok 75 press Tab
+ok 76 show-value iYear.Value  [値: 2026/01/01]
+ok 77 key F11
+ok 78 filedialog-show  [題「保存先を指定してください。」 名前「2026年度Ⅰ期_市民病院会費請求（県医）.xlsx」 [ComboBox 2026年度Ⅰ期_市民病院会費請求（県医）.xlsx][Edit 2026年度Ⅰ期_市民病院会費請求（県医）.xlsx][ComboBox Excelファイル (*.xlsx)][Button 保存(&S)][Button キャンセル][ToolbarWindow32 ナビゲーション ボタン][ToolbarWindow32 アップ バンド][ToolbarWindow32 アドレス: D:\win_redirect\desktop][ToolbarWindow32 アドレス バンド]]
+ok 79 filedialog out\normal-ken.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 80 sleep 2000
+ok 81 wait FormOutExcelShimingyoinKaihi2  [タイトル: Excel出力：市民病院会費請求]
+ok 82 set rdoShi checked:true
+ok 83 key F11
+ok 84 filedialog out\normal-shi.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 85 sleep 2000
+ok 86 wait FormOutExcelShimingyoinKaihi2  [タイトル: Excel出力：市民病院会費請求]
+ok 88 set rdoKen checked:true
+ok 89 type iYear 3026  [→ 「3026」（4 字）]
+ok 90 press Tab
+ok 91 show-value iYear.Value  [値: 2100/12/31]
+ok 92 type iYear 2026  [→ 「2026」（4 字）]
+ok 93 press Tab
+ok 94 show-value iYear.Value  [値: 2026/01/01]
+ok 95 must expect-value iYear.Value.Year 2026
+ok 96 key F11
+ok 97 filedialog out\typo-ken.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 98 sleep 2000
+ok 99 wait FormOutExcelShimingyoinKaihi2  [タイトル: Excel出力：市民病院会費請求]
+ok 100 set rdoShi checked:true
+ok 101 key F11
+ok 102 filedialog out\typo-shi.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 103 sleep 2000
+ok 104 wait FormOutExcelShimingyoinKaihi2  [タイトル: Excel出力：市民病院会費請求]
+ok 106 set rdoKen checked:true
+ok 107 set iPeriod index:1
+ok 108 key F11
+ok 109 filedialog out\p2.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 110 sleep 2000
+ok 111 wait FormOutExcelShimingyoinKaihi2  [タイトル: Excel出力：市民病院会費請求]
+ok 112 set iPeriod index:2
+ok 113 key F11
+ok 114 filedialog out\p3.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 115 sleep 2000
+ok 116 wait FormOutExcelShimingyoinKaihi2  [タイトル: Excel出力：市民病院会費請求]
+ok 117 must expect-file out\p2.xlsx exists
+ok 118 must expect-file out\p3.xlsx exists
+ok 120 type iYear 2010  [→ 「2010」（4 字）]
+ok 121 press Tab
+ok 122 vkey F11  [フォーカス: SMsgBoxButton]
+ok 123 msgbox OK 対象となるデータがありません  [メッセージ: [警告] 対象となるデータがありません。]
+ok 124 wait FormOutExcelShimingyoinKaihi2  [タイトル: Excel出力：市民病院会費請求]
+ok 125 type iYear 2026  [→ 「2026」（4 字）]
+ok 126 press Tab
+ok 127 set iPeriod index:0
+ok 129 vkey F11  [フォーカス: （フォーカスなし）]
+ok 130 filedialog cancel  [ダイアログ: 保存先を指定してください。]
+ok 131 sleep 800
+ok 132 msgbox-none
+ok 133 wait FormOutExcelShimingyoinKaihi2  [タイトル: Excel出力：市民病院会費請求]
+ok 134 vkey F11 2 200  [フォーカス: （フォーカスなし）]
+ok 135 filedialog cancel  [ダイアログ: 保存先を指定してください。]
+ok 136 sleep 1500
+ok 137 msgbox-none
+ok 138 wait FormOutExcelShimingyoinKaihi2  [タイトル: Excel出力：市民病院会費請求]
+ok 140 key F11
+ok 141 filedialog out\ext.xls  [ダイアログ: 保存先を指定してください。]
+ok 142 sleep 2000
+ok 143 wait FormOutExcelShimingyoinKaihi2  [タイトル: Excel出力：市民病院会費請求]
+ok 144 must expect-file out\ext.xlsx exists
+ok 145 must expect-file out\ext.xls missing
+ok 146 key F11
+ok 147 filedialog out\noext  [ダイアログ: 保存先を指定してください。]
+ok 148 sleep 2000
+ok 149 wait FormOutExcelShimingyoinKaihi2  [タイトル: Excel出力：市民病院会費請求]
+ok 150 must expect-file out\noext.xlsx exists
+ok 152 copy out\normal-ken.xlsx out\ow-target.xlsx
+ok 153 copy out\normal-ken.xlsx out\ow-before.xlsx
+ok 154 set rdoShi checked:true
+ok 155 key F11
+ok 156 filedialog-ow out\ow-target.xlsx No  [確認: 名前を付けて保存の確認: [Button はい(&Y)][Button いいえ(&N)] → 保存の画面は残った（取り消した）]
+ok 157 wait FormOutExcelShimingyoinKaihi2  [タイトル: Excel出力：市民病院会費請求]
+ok 158 copy out\ow-target.xlsx out\ow-no.xlsx
+ok 159 key F11
+ok 160 filedialog-ow out\ow-target.xlsx Yes  [確認: 名前を付けて保存の確認: [Button はい(&Y)][Button いいえ(&N)]]
+ok 161 sleep 2000
+ok 162 wait FormOutExcelShimingyoinKaihi2  [タイトル: Excel出力：市民病院会費請求]
+ok 163 copy out\ow-target.xlsx out\ow-yes.xlsx
+ok 165 set rdoKen checked:true
+ok 166 key F11
+ok 167 filedialog out\lk.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 168 sleep 2000
+ok 169 wait FormOutExcelShimingyoinKaihi2  [タイトル: Excel出力：市民病院会費請求]
+ok 170 copy out\lk.xlsx out\lk-before.xlsx
+ok 171 lock out\lk.xlsx  [つかんだ（ReadWrite、ほかに許すのは None）: D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\full2\work\G4\G4-F018-ops\G4-F018-ops\out\lk.xlsx]
+ok 172 key F11
+ok 173 filedialog-ow out\lk.xlsx Yes  [確認: 名前を付けて保存の確認: [Button はい(&Y)][Button いいえ(&N)]]
+ok 174 show-top  [SMsgBox [エラー] 何らかの理由で、Excelの作成に失敗しました。]
+ok 175 wait SMsgBox  [タイトル: エラー]
+ok 176 capture F018-lock-msg
+ok 177 msgbox OK  [メッセージ: [エラー] 何らかの理由で、Excelの作成に失敗しました。]
+ok 178 wait FormOutExcelShimingyoinKaihi2  [タイトル: Excel出力：市民病院会費請求]
+ok 179 unlock  [放した: D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\full2\work\G4\G4-F018-ops\G4-F018-ops\out\lk.xlsx]
+ok 180 copy out\lk.xlsx out\lk-after.xlsx
+ok 182 vkey Escape  [フォーカス: rdoKen]
+ok 183 sleep 500
+ok 184 wait FormOutExcelShimingyoinKaihi2  [タイトル: Excel出力：市民病院会費請求]
+ok 185 res  [USER 183, GDI 223, ハンドル 1433, Private 115276 KB, 最大 Working 178736 KB, 管理 19433 KB]
+ok 186 repeat 25 key F12 | wait FormMain2 | click btnXlsShiminByoin | wait FormOutExcelShimingyoinKaihi2  [25 回 52882ms]
+ok 187 res  [USER 180, GDI 225, ハンドル 1392, Private 111772 KB, 最大 Working 178736 KB, 管理 19432 KB]
+ok 188 key F12
+ok 189 wait FormMain2  [タイトル: 会員管理システム]
+見逃した 0 (err.log) : #errlog-ok「lk.xlsx' にアクセスできません」に当てはまる書き込み: ▼---------- [2026/12/30 11:53:12][ : 0] Execute
+ALL PASSED

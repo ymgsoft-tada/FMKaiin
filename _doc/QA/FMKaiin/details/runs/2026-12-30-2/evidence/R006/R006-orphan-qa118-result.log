@@ -1,0 +1,46 @@
+ok 6 sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (900001, 9999, 1, #2026/11/01#, 1234, 1, #2026/11/10#, 1)  [行数: 1]
+ok 7 sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Memo, KCS_Shiharai, LastUpdate) VALUES (1, 99999, #2026/05/01#, 777, 'qa', 1, #2026/04/10#)  [行数: 1]
+ok 8 sql UPDATE t_kaihi SET Kaihi_BankCode = 9999 WHERE CD_Kaihi = 12000  [行数: 1]
+ok 9 sql UPDATE t_kaihi SET Kaihi_BankKozaNo = NULL WHERE CD_Kaihi = 12010  [行数: 1]
+ok 10 sql UPDATE t_kaihi SET CD_Kaihi = 0 WHERE CD_Kaihi = 12020  [行数: 1]
+ok 11 sql UPDATE t_kaiin SET Kaiin_BankKozaNo1 = NULL WHERE ID_Kaiin = 2  [行数: 1]
+ok 12 sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (900002, 1, 99999, #2026/12/01#, 4321, 1, #2026/12/10#, 1)  [行数: 1]
+ok 13 login 1 mihon
+ok 14 wait FormMain2  [タイトル: 会員管理システム]
+ok 16 click navKaiin
+ok 17 click btnRepKaihiUchiwakeMonth
+ok 18 wait FormOutKaihiUchiwakeMonth2  [タイトル: 会費月別内訳]
+ok 21 set iTaishoYM 2026/12/01
+ok 22 set iKaiinFrom index:-1
+ok 23 set iKaiinTo index:-1
+ok 24 set iZaisekiFrom index:1
+ok 25 set iZaisekiTo index:2
+ok 26 set iUchiwakeFrom index:0
+ok 27 show-value iTaishoYM.Value  [値: 2026/12/01]
+ok 28 show-value iKaiinFrom.SelectedValue  [値: ]
+ok 29 show-value iKaiinTo.SelectedValue  [値: ]
+ok 30 show-value iZaisekiFrom.SelectedIndex  [値: 1]
+ok 31 show-value iZaisekiTo.SelectedIndex  [値: 2]
+ok 32 show-value iUchiwakeFrom.SelectedIndex  [値: 0]
+NG 33 key F9 : ApplicationException: 画面の処理の中で例外が起きました: System.NullReferenceException: オブジェクト参照がオブジェクト インスタンスに設定されていません。
+   場所 App.ReportKaihiUchiwakeMonth.CreateView(Object fromId, Object toId, Object fromZaiseki, Object toZaiseki, Object fromUchiwake)
+   場所 App.FormOutKaihiUchiwakeMonth2.preview()
+   場所 ComponentSUI.FunctionKeyBinder.Exec(Keys key)
+System.ApplicationException: 画面の処理の中で例外が起きました: System.NullReferenceException: オブジェクト参照がオブジェクト インスタンスに設定されていません。
+   場所 App.ReportKaihiUchiwakeMonth.CreateView(Object fromId, Object toId, Object fromZaiseki, Object toZaiseki, Object fromUchiwake)
+   場所 App.FormOutKaihiUchiwakeMonth2.preview()
+   場所 ComponentSUI.FunctionKeyBinder.Exec(Keys key) ---> System.Reflection.TargetInvocationException: 呼び出しのターゲットが例外をスローしました。 ---> System.NullReferenceException: オブジェクト参照がオブジェクト インスタンスに設定されていません。
+   場所 App.ReportKaihiUchiwakeMonth.CreateView(Object fromId, Object toId, Object fromZaiseki, Object toZaiseki, Object fromUchiwake)
+   場所 App.FormOutKaihiUchiwakeMonth2.preview()
+   場所 ComponentSUI.FunctionKeyBinder.Exec(Keys key)
+   --- 内部例外スタック トレースの終わり ---
+   場所 System.RuntimeMethodHandle.InvokeMethod(Object target, Object[] arguments, Signature sig, Boolean constructor)
+   場所 System.Reflection.RuntimeMethodInfo.UnsafeInvokeInternal(Object obj, Object[] parameters, Object[] arguments)
+   場所 System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+   場所 System.Reflection.MethodBase.Invoke(Object obj, Object[] parameters)
+   場所 UiDriver.<>c__DisplayClass37_0.<PressKey>b__2()
+   場所 UiDriver.<>c__DisplayClass113_0.<Post>b__0()
+   --- 内部例外スタック トレースの終わり ---
+   場所 UiDriver.ThrowAsyncError()
+   場所 UiDriver.Automate()
+FAILED 1

@@ -1,0 +1,189 @@
+# F018 市民病院会費請求の画面: 初めの状態・年の打ち方・期・県医と市医・保存の画面（取り消し・拡張子・上書き）・2 度押し・開かれているファイル・開閉のくり返し
+#   期待値: 年が空の F11 は空欄の知らせで止まる。和暦・全角の年は読める。年を打ち間違えて（3026）打ち直しても、普通に 2026 と打ったときと同じ値・同じ出力になる（QA-001 の正しくは。中身の比べは G4-F018-ops.check.py）
+#   期待値: 「いいえ」では変わらず、「はい」で上書きする。.xls と拡張子なしは .xlsx になる。開かれているファイルへは保存できず、知らせで止まり、元のファイルは変わらない（QA-086 の正しくは、わけの分かる知らせ。ここでは知らせが出ることと、元のまま残ることだけを見る）
+#   初めの期（QA-079）と、範囲の外の年・2 桁の年（QA-020）は仕様か決まっていないので、今の動き（Ⅰ期、端の日付・令和）を期待値にした。初めの年は今日で変わるので表示だけ
+#qa QA-001 QA-020 QA-079 QA-086
+#spec-open QA-020 QA-079
+#errlog-ok lk.xlsx' にアクセスできません
+#db qa-demo
+#timeout 1500
+login 1 mihon
+wait FormMain2
+click navKaiin
+open-time click:btnXlsShiminByoin FormOutExcelShimingyoinKaihi2
+must expect-focus iYear
+show-text iYear
+show-value iYear.Value
+must expect-value iPeriod.SelectedValue 1
+must expect-value rdoKen.Checked true
+must expect-value rdoShi.Checked false
+show-combo iPeriod
+tab-order Tab 4
+tab-order Shift+Tab 4
+tab-order Enter 4
+capture F018-initial
+layout F018-layout
+# ---- 年を空にして F11（A4）
+type iYear
+vkey F11
+expect-tooltip 空欄
+msgbox-none
+must expect-focus iYear
+# ---- 年の打ち方（A1・A2・A3・A5）
+type iYear 2026
+press Tab
+show-value iYear.Value
+must expect-value iYear.Value.Year 2026
+type iYear ２０２５
+press Tab
+must expect-value iYear.Value.Year 2025
+type iYear R7
+press Tab
+must expect-value iYear.Value.Year 2025
+type iYear H31
+press Tab
+must expect-value iYear.Value.Year 2019
+type iYear abc
+press Tab
+show-text iYear
+show-value iYear.Value
+type iYear 26
+press Tab
+must expect-value iYear.Value.Year 2044
+type iYear 2101
+press Tab
+show-value iYear.Value
+must expect-value iYear.Value.Year 2100
+type iYear 1867
+press Tab
+show-value iYear.Value
+must expect-value iYear.Value.Year 1868
+paste iYear \s2024\s
+press Tab
+must expect-value iYear.Value.Year 2024
+type iYear 2026/13
+press Tab
+show-text iYear
+show-value iYear.Value
+# ---- 期の欄（A8）
+type iPeriod Ⅳ期
+press Tab
+show-value iPeriod.SelectedValue
+# ---- 普通に 2026 で出す（県医・Ⅰ期）
+set iPeriod index:0
+type iYear 2026
+press Tab
+show-value iYear.Value
+key F11
+filedialog-show
+filedialog out\normal-ken.xlsx
+sleep 2000
+wait FormOutExcelShimingyoinKaihi2
+set rdoShi checked:true
+key F11
+filedialog out\normal-shi.xlsx
+sleep 2000
+wait FormOutExcelShimingyoinKaihi2
+# ---- 年を打ち間違えて（3026）打ち直して出す（QA-001）
+set rdoKen checked:true
+type iYear 3026
+press Tab
+show-value iYear.Value
+type iYear 2026
+press Tab
+show-value iYear.Value
+must expect-value iYear.Value.Year 2026
+key F11
+filedialog out\typo-ken.xlsx
+sleep 2000
+wait FormOutExcelShimingyoinKaihi2
+set rdoShi checked:true
+key F11
+filedialog out\typo-shi.xlsx
+sleep 2000
+wait FormOutExcelShimingyoinKaihi2
+# ---- 期を替えて出す（Ⅱ期・Ⅲ期）
+set rdoKen checked:true
+set iPeriod index:1
+key F11
+filedialog out\p2.xlsx
+sleep 2000
+wait FormOutExcelShimingyoinKaihi2
+set iPeriod index:2
+key F11
+filedialog out\p3.xlsx
+sleep 2000
+wait FormOutExcelShimingyoinKaihi2
+must expect-file out\p2.xlsx exists
+must expect-file out\p3.xlsx exists
+# ---- データの無い年度（B4）
+type iYear 2010
+press Tab
+vkey F11
+msgbox OK 対象となるデータがありません
+wait FormOutExcelShimingyoinKaihi2
+type iYear 2026
+press Tab
+set iPeriod index:0
+# ---- 取り消し・2 度押し
+vkey F11
+filedialog cancel
+sleep 800
+msgbox-none
+wait FormOutExcelShimingyoinKaihi2
+vkey F11 2 200
+filedialog cancel
+sleep 1500
+msgbox-none
+wait FormOutExcelShimingyoinKaihi2
+# ---- .xls と拡張子なし
+key F11
+filedialog out\ext.xls
+sleep 2000
+wait FormOutExcelShimingyoinKaihi2
+must expect-file out\ext.xlsx exists
+must expect-file out\ext.xls missing
+key F11
+filedialog out\noext
+sleep 2000
+wait FormOutExcelShimingyoinKaihi2
+must expect-file out\noext.xlsx exists
+# ---- 同じ名前: いいえ → 変わらない、はい → 上書き（県医の normal-ken を、市医で上書き）
+copy out\normal-ken.xlsx out\ow-target.xlsx
+copy out\normal-ken.xlsx out\ow-before.xlsx
+set rdoShi checked:true
+key F11
+filedialog-ow out\ow-target.xlsx No
+wait FormOutExcelShimingyoinKaihi2
+copy out\ow-target.xlsx out\ow-no.xlsx
+key F11
+filedialog-ow out\ow-target.xlsx Yes
+sleep 2000
+wait FormOutExcelShimingyoinKaihi2
+copy out\ow-target.xlsx out\ow-yes.xlsx
+# ---- 開かれているファイルへ（QA-086）
+set rdoKen checked:true
+key F11
+filedialog out\lk.xlsx
+sleep 2000
+wait FormOutExcelShimingyoinKaihi2
+copy out\lk.xlsx out\lk-before.xlsx
+lock out\lk.xlsx
+key F11
+filedialog-ow out\lk.xlsx Yes
+show-top
+wait SMsgBox
+capture F018-lock-msg
+msgbox OK
+wait FormOutExcelShimingyoinKaihi2
+unlock
+copy out\lk.xlsx out\lk-after.xlsx
+# ---- Esc では閉じない。開閉のくり返し（C6）
+vkey Escape
+sleep 500
+wait FormOutExcelShimingyoinKaihi2
+res
+repeat 25 key F12 | wait FormMain2 | click btnXlsShiminByoin | wait FormOutExcelShimingyoinKaihi2
+res
+key F12
+wait FormMain2

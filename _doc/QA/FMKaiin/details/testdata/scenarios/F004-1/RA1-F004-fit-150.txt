@@ -1,0 +1,87 @@
+# RA1-F004-fit-150 倍率 125% で、1600×900（作業領域 1600×840。画面との比が 1920×1080・150% と同じ）のディスプレイに見せて、会員データの入力（追加・訂正・コピー追加・再入会）を開く。縦と横にスクロールになるか、いちばん下の欄と帯まで届くか、打って登録できるか、帯の上の空き（QA-173）が起きるか（QA-054 の直し）
+#   形は G2 の G2-F004-fit-a（1920×1020 の版）。命令 fake-monitor・scroll-to は G2 が足したもの（testdata/tools/G2Commands.cs）
+#   大きさ・帯の位置・スクロールの位置と画像は残すだけで比べない（比べるのは、再入会の画面の題だけ）
+#qa QA-054 QA-173
+#dpi-aware
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait-long FormMain2 120
+click btnKaiin
+wait-long FormKaiin2 60
+fake-monitor 1600 900 840
+key F2
+wait-long FormKaiin2_DlgEntry 60
+show-value Size
+show-value ClientSize
+show-value Location
+show-value AutoScroll
+show-value AutoScrollMinSize
+show-value DisplayRectangle
+show-value VerticalScroll.Visible
+show-value HorizontalScroll.Visible
+show-value VerticalScroll.Value
+show-value funckey.Bounds
+capture RA1-F004-1-fit150-top
+focus iTorokuDate
+show-value VerticalScroll.Value
+show-value HorizontalScroll.Value
+show-value iTorokuDate.Bounds
+capture RA1-F004-1-fit150-bottom
+scroll-to 0 9999
+show-value funckey.Bounds
+show-value DisplayRectangle
+capture RA1-F004-1-fit150-end
+scroll-to 9999 9999
+show-value HorizontalScroll.Value
+show-value funckey.Bounds
+capture RA1-F004-1-fit150-end2
+key F6
+capture RA1-F004-1-fit150-tab2
+key F7
+capture RA1-F004-1-fit150-tab3
+key F5
+type iName 収まり
+type iNameFurigana ｵｻﾏﾘ
+type iNyukaiDate 2026/12/01
+vkey F11
+wait FormKaiin2
+show-sql SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_Name = '収まり'
+select-row grid 0
+key F3
+wait FormKaiin2_DlgEntry
+show-value Size
+show-value AutoScroll
+show-value AutoScrollMinSize
+show-value DisplayRectangle
+scroll-to 9999 9999
+show-value funckey.Bounds
+capture RA1-F004-2-fit150-end
+key F12
+sleep 500
+show-top
+wait FormKaiin2
+select-row grid 0
+key F5
+wait FormKaiin2_DlgEntry
+show-value Size
+show-value AutoScroll
+show-value DisplayRectangle
+key F12
+sleep 500
+show-top
+wait FormKaiin2
+set chkUnUsed checked:true
+select-row grid 7
+key F8
+wait FormKaiin2_DlgEntry
+expect-title 会員データ：追加(再入会)
+show-value Size
+show-value AutoScroll
+show-value DisplayRectangle
+key F12
+sleep 500
+show-top
+wait FormKaiin2
+key F12
+wait FormMain2

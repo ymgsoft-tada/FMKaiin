@@ -1,0 +1,141 @@
+# X01（2026-12-30-2、XA）: この版で変わった日付の欄（PeriodEdge）と、年の帳票の元号（QA-134 ほか）を、前の版（1.0.1）と並べる
+#look 値と出力を並べるだけ。正しい値は前の版の出力と、仕様（年・年月の欄は、打った年・月の始まり。会費年別内訳の対象年だけは年の終わり）。比べは両方の版の記録と PDF の突き合わせで行う
+#db qa-demo
+#timeout 1800
+login 1 mihon
+wait FormMain2
+click navKaiin
+click btnRepKaihiUchiwakeYear
+wait FormOutKaihiUchiwakeYear2
+sleep 700
+show-value iTaishoYear.Value
+show-text iTaishoYear
+key F9
+wait-long FormReportPreview2 900
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\uy-init.pdf
+wait-long FormReportPreview2 1800
+close
+wait FormOutKaihiUchiwakeYear2
+try type iTaishoYear 2207
+try vkey Tab
+try type iTaishoYear 2019
+try vkey Tab
+show-value iTaishoYear.Value
+show-text iTaishoYear
+key F9
+wait-long FormReportPreview2 900
+click btnSave
+filedialog out\uy-2019.pdf
+wait-long FormReportPreview2 1800
+close
+wait FormOutKaihiUchiwakeYear2
+try type iTaishoYear 1989
+try vkey Tab
+show-value iTaishoYear.Value
+show-text iTaishoYear
+key F9
+wait-long FormReportPreview2 900
+click btnSave
+filedialog out\uy-1989.pdf
+wait-long FormReportPreview2 1800
+close
+wait FormOutKaihiUchiwakeYear2
+key F12
+wait FormMain2
+click btnRepKaihiYoteiYear
+wait FormOutKaihiYoteiYear2
+sleep 700
+show-value iTaishoYM.Value
+try type iTaishoYM 2207/03
+try vkey Tab
+try type iTaishoYM 2026/12
+try vkey Tab
+show-value iTaishoYM.Value
+key F12
+wait FormMain2
+click btnRepKaihiUchiwakeMonth
+wait FormOutKaihiUchiwakeMonth2
+sleep 700
+show-value iTaishoYM.Value
+try type iTaishoYM 2207/03
+try vkey Tab
+try type iTaishoYM 2026/12
+try vkey Tab
+show-value iTaishoYM.Value
+key F12
+wait FormMain2
+click btnXlsNenkanChoshu
+wait FormOutExcelNenkanChoshu2
+sleep 700
+show-value iYear.Value
+try type iYear 2207
+try vkey Tab
+try type iYear 2026
+try vkey Tab
+show-value iYear.Value
+key F12
+wait FormMain2
+click btnXlsShiminByoin
+wait FormOutExcelShimingyoinKaihi2
+sleep 700
+show-value iYear.Value
+try type iYear 2019
+try vkey Tab
+show-value iYear.Value
+show-text iYear
+key F12
+wait FormMain2
+click navHikiotoshi
+click btnRepChosyuMeisaiYear
+wait FormOutChosyuMeisaiYear2
+sleep 700
+show-value iTaishoYear.Value
+show-text iTaishoYear
+try type iTaishoYear 2207
+try vkey Tab
+try type iTaishoYear 2026
+try vkey Tab
+show-value iTaishoYear.Value
+key F9
+wait-long FormReportPreview2 900
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\cy-2026.pdf
+wait-long FormReportPreview2 1800
+close
+wait FormOutChosyuMeisaiYear2
+try type iTaishoYear 2019
+try vkey Tab
+show-value iTaishoYear.Value
+show-text iTaishoYear
+# 2019 年の出力は、データのある負荷用で xa-era-load が出す
+key F12
+wait FormMain2
+click btnRepHikiMeisai
+wait FormOutHikiotoshiKaiinMeisai2
+sleep 700
+set rdoFukusu checked:true
+show-value iTaishoYM.Value
+show-value iTaishoYMTo.Value
+try type iTaishoYM 2207/10
+try vkey Tab
+try type iTaishoYM 2026/10
+try vkey Tab
+try type iTaishoYMTo 2207/12
+try vkey Tab
+try type iTaishoYMTo 2026/12
+try vkey Tab
+show-value iTaishoYM.Value
+show-value iTaishoYMTo.Value
+key F9
+wait-long FormReportPreview2 900
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\meisai-fuku.pdf
+wait-long FormReportPreview2 1800
+close
+wait FormOutHikiotoshiKaiinMeisai2
+key F12
+wait FormMain2

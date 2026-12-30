@@ -130,6 +130,32 @@ G11-xls-boundary	照らし: yotei 2026 002006 #### や誤りの値 :	QA-143		2c8
 G11-xls-boundary	照らし: yotei 2026 005001 明細（会費名・12 か月・合計・扱銀行） :	QA-002		8985f78a
 G11-xls-boundary	照らし: yotei 2026 005001 扱銀行の行 :	QA-002		1e67ff9d
 G11-xls-boundary	照らし: yotei 2026 999999 #### や誤りの値 :	QA-143		c252d83f
+G13-atena-nl20	照らし: nl20a.pdf ラベルに「二行目」が出る	QA-136		da39a3ee
+G13-atena-nl20	照らし: nl20b.pdf ラベルに「二行目」が出る	QA-136		da39a3ee
+G2-F004-qa005	must expect-text iIsekiTourokuNo 300099	QA-005		fcfe98e2
+G2-F004-qa005	must expect-text iBankCD1 0005	QA-005		9a526a5b
+G2-F004-qa005	must expect-sql 300099 SELECT Kaiin_IsekiTorokuNo FROM t_kaiin WHERE Kaiin_Name = '見えない字'	QA-005		e1780940
+G2-F004-qa005	must expect-sql 5 SELECT Kaiin_BankCode1 FROM t_kaiin WHERE Kaiin_Name = '見えない字'	QA-005		36ae107a
+G2-F004-qa005	must expect-text iShitenCD1 001	QA-005		3f97e320
+G2-F004-qa005	must expect-text iIdoEtcMemo メモ	QA-005		032e4aef
+G2-F004-qa005	must expect-sql 1 SELECT Kaiin_BankShitenCode1 FROM t_kaiin WHERE CD_Kaiin = 10001	QA-005		852db95a
+G2-F004-qa005	must expect-sql 1 SELECT COUNT(*) FROM t_kaiin_ido WHERE IdoDate = #2026/12/01# AND IdoJiyuDetail_EtcMemo = 'メモ'	QA-005		df23617f
+G2-F004-qa005	(err.log)	QA-005		6a240eae
+G4-F017-ops	must expect-value iKaiinFrom.Text	QA-077		db9f0d16
+G4-F021-qa083-later	must expect-sql 29150 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01# AND ID_Kaiin = 1	QA-083		d4b1ff21
+G4-F021-qa083-later	must expect-sql 0 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_Cost IN (11111, 22222)	QA-083		662cffb1
+G4-F021-qa083-later	must expect-value iTotalCost.Value 271466	QA-083		65092f33
+G5-xls-lock-F032	msgbox OK 使用されている	QA-086		c9974947
+G5-xls-lock-F033	msgbox OK 使用されている	QA-086		c9974947
+G5-xls-lock-F034	msgbox OK 使用されている	QA-086		c9974947
+G6-K41-t42-obs	照らし: FB データが同じ	QA-100		80a7bddb
+G6-K41-t42-obs	照らし: FB の結果のログが同じ	QA-100		8040057f
+G6-K41-t42-obs	照らし: r015 の PDF の文字が同じ	QA-100		c8a2355d
+G6-K41-t42-obs	照らし: r013 の PDF の文字が同じ	QA-100		5c9bad84
+G6-K41-t42-obs	照らし: r017 の PDF の文字が同じ	QA-100		5c9bad84
+G6-K41-t42-obs	照らし: r013 の表が同じ	QA-100		09a27870
+G6-K41-t42-obs	照らし: r017 の表が同じ	QA-100		09a27870
+G6-K41-t42-obs	照らし: 総合振込（R029）の sheet1.xml のセルが同じ	QA-100		90c67785
 R001-boundary	照らし: r004-0: 欄 ＝ DB（医療機関 1）	QA-114	組コード 0・開設主体が空に「00　１グループ」「国」が出る	9ce161dd
 R001-boundary	照らし: r004-2: 欄 ＝ DB（医療機関 30002）	QA-114	組コード 0・開設主体が空に「00　１グループ」「国」が出る	54698f53
 R001-boundary	照らし: r004-5: 欄 ＝ DB（医療機関 30011）	QA-114	組コード 0・開設主体が空に「00　１グループ」「国」が出る	ef010212
@@ -351,6 +377,8 @@ R036-boundary	照らし: FB 2026/12 字種 27 行め 名義	QA-159		13bbace9
 R036-boundary	照らし: FB 2026/12 字種 35 行め 名義	QA-159		2a2a63f8
 R036-boundary	照らし: FB 2026/12 字種 36 行め 名義	QA-159		5073e2f0
 R036-boundary	照らし: FB 2026/12 字種 43 行め 名義	QA-159		757a5007
+R036-boundary	照らし: FB 2026/12 期待値 会員 5001 の金額	QA-002		3f6c194c
+R036-boundary	照らし: FB 2026/12 期待値 合計	QA-002		9144083f
 R036-boundary	照らし: FB 2027/01 字種 3 行め 名義	QA-159		945fffbb
 R036-boundary	照らし: FB 2027/01 字種 16 行め 名義	QA-159		89cc2c1c
 R036-boundary	照らし: FB 2027/01 字種 20 行め 名義	QA-159		65e7ea6f
@@ -362,6 +390,8 @@ R036-boundary	照らし: FB 2027/01 字種 26 行め 名義	QA-159		13bbace9
 R036-boundary	照らし: FB 2027/01 字種 34 行め 名義	QA-159		2a2a63f8
 R036-boundary	照らし: FB 2027/01 字種 35 行め 名義	QA-159		5073e2f0
 R036-boundary	照らし: FB 2027/01 字種 42 行め 名義	QA-159		757a5007
+R036-boundary	照らし: FB 2027/01 期待値 会員 5001 の金額	QA-002		3f6c194c
+R036-boundary	照らし: FB 2027/01 期待値 合計	QA-002		df93bcb3
 R036-ctrl	must expect-text iKozaNo1 12345	QA-005	中に \x1E がある	12ffc6e9
 R036-ctrl	must expect-tooltip 日付	QA-003	引落日 2026/11/31	d4041637
 R036-ctrl	照らし: FB 2 行め 口座	QA-005	口座番号が「012\x1e345」	9676d260
@@ -412,6 +442,8 @@ X05-kedit-b	must expect-sql 見本　太郎 SELECT Kaiin_Name FROM t_kaiin WHERE
 X05-kikan	must expect-sql サンプル総合病院 SELECT IRK_Name FROM t_iryokikan WHERE IRK_Code = 20002	QA-083		c86e7fef
 X05-kikan	must expect-value dvIryokikanShinryo.Count 3	QA-083		504f61a9
 X05-kyu	must expect-sql 19 SELECT COUNT(*) FROM t_kaiin	QA-071		8533e04f
+X05-kyu-clear	must expect-sql 19 SELECT COUNT(*) FROM t_kaiin	QA-071		9121910c
+X05-kyu-clear	must expect-sql 101 SELECT COUNT(*) FROM t_kaiin_kaihi	QA-071		1d7214a2
 X05-rs-ro	(起動)	QA-045	「成功」と出て再起動した	9434290c
 X07-102	(err.log)	QA-010	引落データの個別の再作成（F6）の後に「CanUpdate 書き戻す先の行がありません。」	6a240eae
 X07-106	monkey 106 300 keys	QA-135	負荷用のデータで年間会費徴収明細書の F9。30 秒たっても画面が落ち着かない（遅いだけで、ほかのシナリオでは約 106 秒で出る）	1770d842

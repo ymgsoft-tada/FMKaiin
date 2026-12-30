@@ -1,0 +1,74 @@
+# G1-F003-msgbox 会員データの知らせの窓（SMsgBox）の、初めのフォーカス・Enter・Esc と、ファンクションキーの帯の並び
+# 期待値の根拠: AppMsgBox の DeleteSelectedRow は はい・いいえ で、初めのフォーカスは いいえ（MessageBoxDefaultButton.Button2）。UsedOtherTable は OK だけ
+#   SMsgBox は、Enter でフォーカスのあるボタンを押し、Esc で いいえ（OK だけなら閉じる）。会員は 19 人（expected/demo/kensu.csv）
+#   帯の並びと、ボタンの色・フォーカスの輪は、画像で見る（capture。合否には数えない）
+#db qa-demo
+#timeout 900
+login 1 mihon
+wait-long FormMain2 60
+click navKaiin
+click btnKaiin
+wait-long FormKaiin2 60
+capture G1-F003-funckey
+layout-check G1-F003
+# 使用中の知らせ（OK だけ）: Enter でも Esc でも閉じ、会員は残る
+type iSearch 10001
+expect-value dvKaiin.Count 1
+focus grid
+vkey F4
+wait SMsgBox
+show-top
+capture G1-F003-used
+vkey Enter
+wait FormKaiin2
+must msgbox-none
+focus grid
+vkey F4
+wait SMsgBox
+vkey Escape
+wait FormKaiin2
+must msgbox-none
+must expect-value dvKaiin.Count 1
+# 削除の確かめ: 初めのフォーカスは いいえ。Enter・Esc では消えない
+set chkUnUsed checked:true
+type iSearch 10008
+expect-value dvKaiin.Count 1
+focus grid
+vkey F4
+wait SMsgBox
+show-top
+capture G1-F003-del-first
+vkey Enter
+wait FormKaiin2
+must msgbox-none
+must expect-value dvKaiin.Count 1
+must expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 8
+focus grid
+vkey F4
+wait SMsgBox
+vkey Escape
+wait FormKaiin2
+must msgbox-none
+must expect-value dvKaiin.Count 1
+must expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 8
+# Tab で はい へ移して Enter なら消える
+focus grid
+vkey F4
+wait SMsgBox
+vkey Tab
+capture G1-F003-del-tab
+vkey Enter
+wait FormKaiin2
+sleep 1000
+must msgbox-none
+must expect-value dvKaiin.Count 0
+must expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 8
+# 在籍期間の画面の帯（F12 だけ）
+type iSearch 10001
+expect-value dvKaiin.Count 1
+key F6
+wait FormKaiin2_DlgHistory
+capture G1-F054-funckey
+layout-check G1-F054
+key F12
+wait FormKaiin2

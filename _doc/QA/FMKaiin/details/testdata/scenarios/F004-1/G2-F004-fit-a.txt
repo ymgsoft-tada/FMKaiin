@@ -1,0 +1,53 @@
+# G2-F004-fit-a 倍率 125% で、1920×1080（作業領域 1920×1020）のディスプレイに見せて、会員データの入力と異動情報の画面を開く。作業領域に収まらない画面が、縮めずにスクロールで見られるか（QA-054 の直し、FormFrame2.fitToWorkingArea）
+#   足した命令 fake-monitor（testdata/tools/G2Commands.cs）で、このプロセスの中だけディスプレイの大きさを変える
+#look 大きさ・帯（funckey）の位置・スクロールの有無と位置と画像を残す。正しい値は、台帳 QA-054 の「修正方針」（画面を作業領域に収まる大きさにして、スクロール バーで見る。帯も一緒にスクロールする）で、画像で見る
+#qa QA-054 QA-173
+#dpi-aware
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait-long FormMain2 120
+click btnKaiin
+wait-long FormKaiin2 60
+fake-monitor 1920 1080 1020
+key F2
+wait-long FormKaiin2_DlgEntry 60
+show-value Size
+show-value ClientSize
+show-value Location
+show-value AutoScroll
+show-value AutoScrollMinSize
+show-value VerticalScroll.Visible
+show-value HorizontalScroll.Visible
+show-value VerticalScroll.Value
+capture G2-F004-1-fit-a-top
+focus iTorokuDate
+show-value VerticalScroll.Value
+show-value HorizontalScroll.Value
+capture G2-F004-1-fit-a-bottom
+show-value funckey.Bounds
+show-value funckey.Visible
+show-value funckey.Dock
+show-value funckey.Parent.Name
+scroll-to 0 9999
+show-value funckey.Bounds
+capture G2-F004-1-fit-a-end
+scroll-to 9999 9999
+capture G2-F004-1-fit-a-end2
+type iName 収まり
+type iNameFurigana ｵｻﾏﾘ
+type iNyukaiDate 2026/12/01
+vkey F11
+wait FormKaiin2
+show-sql SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_Name = '収まり'
+select-row grid 0
+key F3
+wait FormKaiin2_DlgEntry
+show-value Size
+show-value AutoScroll
+key F7
+click btnIdoAdd
+wait FormKaiin2_DlgEntry_Idoinfo
+show-value Size
+show-value AutoScroll
+capture G2-F005-fit-a

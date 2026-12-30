@@ -1,0 +1,65 @@
+ok 5 login 1 mihon
+ok 6 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 7 click navKaiin
+ok 8 click btnRepKaihiUchiwakeYear
+ok 9 wait FormOutKaihiUchiwakeYear2  [タイトル: 年会費内訳書]
+ok 10 show-value iTaishoYear.Value  [値: 2026/12/31]
+ok 11 show-text iTaishoYear  [「R08」（3 字）]
+ok 12 must expect-value iTaishoYear.Value.Month 12
+ok 13 must expect-value iTaishoYear.Value.Day 31
+ok 14 must expect-value-sql iTaishoYear.Value.Year SELECT Year(Date())  [値: 2026]
+ok 15 key F9
+ok 16 wait-long FormReportPreview2 180  [タイトル: 印刷プレビュー]
+ok 17 show-value repInfo.MaxPage  [値: 14]
+ok 18 dump-table repInfo.View out\r007-open.tsv  [行数: 238]
+ok 19 close
+ok 20 wait FormOutKaihiUchiwakeYear2  [タイトル: 年会費内訳書]
+ok 21 type iTaishoYear 2026  [→ 「2026」（4 字）]
+ok 22 vkey Tab  [フォーカス: iKaiinFrom]
+ok 23 key F9
+ok 24 wait-long FormReportPreview2 180  [タイトル: 印刷プレビュー]
+ok 25 show-value repInfo.MaxPage  [値: 14]
+ok 26 dump-table repInfo.View out\r007-typed.tsv  [行数: 238]
+ok 27 close
+ok 28 wait FormOutKaihiUchiwakeYear2  [タイトル: 年会費内訳書]
+ok 29 key F12
+ok 30 wait FormMain2  [タイトル: 会員管理システム]
+ok 31 click btnRepKaihiUchiwakeMonth
+ok 32 wait FormOutKaihiUchiwakeMonth2  [タイトル: 会費月別内訳]
+ok 33 show-value iTaishoYM.Value  [値: 2026/12/01]
+ok 34 must expect-value iTaishoYM.Value.Day 1
+ok 35 key F9
+ok 36 wait-long FormReportPreview2 180  [タイトル: 印刷プレビュー]
+ok 37 show-value repInfo.MaxPage  [値: 14]
+ok 38 dump-table repInfo.View out\r006-open.tsv  [行数: 238]
+ok 39 close
+ok 40 wait FormOutKaihiUchiwakeMonth2  [タイトル: 会費月別内訳]
+ok 41 type iTaishoYM 2026/12  [→ 「2026/12」（7 字）]
+ok 42 vkey Tab  [フォーカス: iKaiinFrom]
+ok 43 key F9
+ok 44 wait-long FormReportPreview2 180  [タイトル: 印刷プレビュー]
+ok 45 dump-table repInfo.View out\r006-typed.tsv  [行数: 238]
+ok 46 close
+ok 47 wait FormOutKaihiUchiwakeMonth2  [タイトル: 会費月別内訳]
+ok 48 key F12
+ok 49 wait FormMain2  [タイトル: 会員管理システム]
+ok 50 click btnRepKaihiYoteiYear
+ok 51 wait FormOutKaihiYoteiYear2  [タイトル: 年間会費徴収予定通知書]
+ok 52 show-value iTaishoYM.Value  [値: 2026/12/01]
+ok 53 must expect-value iTaishoYM.Value.Day 1
+ok 54 key F9
+ok 55 wait-long FormReportPreview2 180  [タイトル: 印刷プレビュー]
+ok 56 show-value repInfo.MaxPage  [値: 14]
+ok 57 dump-table repInfo.View out\r010-open.tsv  [行数: 210]
+ok 58 close
+ok 59 wait FormOutKaihiYoteiYear2  [タイトル: 年間会費徴収予定通知書]
+ok 60 type iTaishoYM 2026/12  [→ 「2026/12」（7 字）]
+ok 61 vkey Tab  [フォーカス: iKaiinFrom]
+ok 62 key F9
+ok 63 wait-long FormReportPreview2 180  [タイトル: 印刷プレビュー]
+ok 64 dump-table repInfo.View out\r010-typed.tsv  [行数: 210]
+ok 65 close
+ok 66 wait FormOutKaihiYoteiYear2  [タイトル: 年間会費徴収予定通知書]
+ok 67 key F12
+ok 68 wait FormMain2  [タイトル: 会員管理システム]
+ALL PASSED

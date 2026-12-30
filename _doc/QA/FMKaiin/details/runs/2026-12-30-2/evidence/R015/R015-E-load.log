@@ -1,0 +1,29 @@
+# R015-R017-load の F9 からプレビューまで（wait-long の行）と、ページ数・メモリー
+# 行	命令の時間(ms)	開始からの時間(ms)	命令
+21	2479	13917	wait-long FormReportPreview2 180
+25	759	17242	wait-long FormReportPreview2 300
+37	2690	21818	wait-long FormReportPreview2 180
+41	754	24236	wait-long FormReportPreview2 300
+60	130011	158009	wait-long FormReportPreview2 180
+64	976	161868	wait-long FormReportPreview2 300
+78	132887	296903	wait-long FormReportPreview2 180
+82	1070	300318	wait-long FormReportPreview2 300
+96	863	304950	wait-long FormReportPreview2 180
+100	740	308234	wait-long FormReportPreview2 300
+109	757	310396	wait-long FormReportPreview2 180
+113	852	312819	wait-long FormReportPreview2 300
+122	1186	315382	wait-long FormReportPreview2 180
+126	740	318694	wait-long FormReportPreview2 300
+ok 9 res  [USER 135, GDI 103, ハンドル 696, Private 199816 KB, 最大 Working 231540 KB, 管理 115049 KB]
+ok 22 show-value repInfo.MaxPage  [値: 709]
+ok 28 res  [USER 216, GDI 232, ハンドル 1275, Private 246132 KB, 最大 Working 325592 KB, 管理 116247 KB]
+ok 38 show-value repInfo.MaxPage  [値: 709]
+ok 44 res  [USER 217, GDI 246, ハンドル 1286, Private 255592 KB, 最大 Working 346320 KB, 管理 116247 KB]
+ok 61 show-value repInfo.MaxPage  [値: 839]
+ok 67 res  [USER 218, GDI 238, ハンドル 1251, Private 240240 KB, 最大 Working 390644 KB, 管理 116518 KB]
+ok 79 show-value repInfo.MaxPage  [値: 864]
+ok 85 res  [USER 217, GDI 238, ハンドル 1254, Private 247076 KB, 最大 Working 404508 KB, 管理 116622 KB]
+ok 97 show-value repInfo.MaxPage  [値: 4]
+ok 110 show-value repInfo.MaxPage  [値: 4]
+ok 123 show-value repInfo.MaxPage  [値: 5]
+ok 129 res  [USER 210, GDI 244, ハンドル 1274, Private 265716 KB, 最大 Working 404508 KB, 管理 116334 KB]

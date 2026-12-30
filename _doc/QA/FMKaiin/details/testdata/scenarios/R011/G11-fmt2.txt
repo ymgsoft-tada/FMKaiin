@@ -1,0 +1,21 @@
+# G11-fmt2 R011 の引落年月の月の形（QA-129）を見るために、デモ用のデータの 2025/04～2025/05 の PDF を出す
+#look PDF を出すだけ。字は作業フォルダーの out の PDF を読んで見る（KEEP_WORK=1 で流す）
+#db qa-demo
+#timeout 900
+login 1 mihon
+wait-long FormMain2 120
+click navHikiotoshi
+click btnRepHikiMeisai
+wait FormOutHikiotoshiKaiinMeisai2
+set rdoFukusu checked:true
+set iTaishoYM 2025/04/01
+set iTaishoYMTo 2025/05/01
+key F9
+wait-long FormReportPreview2 300
+click btnSave
+filedialog out\r011-fmt2.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiKaiinMeisai2
+key F12
+wait FormMain2

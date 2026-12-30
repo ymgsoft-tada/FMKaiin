@@ -1,0 +1,47 @@
+# G11-fmt R011 の引落年月の月の形（QA-129）と、R012・R013 の医会コードの形（QA-131）を見るために、PDF を出す（境界用のデータ。医会コード 3・123・1234 の会費がある）
+#look PDF を出すだけ。字は作業フォルダーの out の PDF を読んで見る（KEEP_WORK=1 で流す）
+#db qa-boundary
+#timeout 900
+login 1 mihon
+wait-long FormMain2 120
+click navHikiotoshi
+click btnRepHikiMeisai
+wait FormOutHikiotoshiKaiinMeisai2
+set rdoFukusu checked:true
+set iTaishoYM 2026/04/01
+set iTaishoYMTo 2026/11/01
+key F9
+wait-long FormReportPreview2 300
+click btnSave
+filedialog out\r011-fmt.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiKaiinMeisai2
+key F12
+wait FormMain2
+click btnRepHikiIkaiMeisai
+wait FormOutHikiotoshiIkaiMeisai2
+set rdoTangetsu checked:true
+set iTaishoYM 2026/11/01
+key F9
+wait-long FormReportPreview2 300
+click btnSave
+filedialog out\r012-fmt.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiIkaiMeisai2
+key F12
+wait FormMain2
+click btnRepHikiIkaiShukei
+wait FormOutHikiotoshiIkaiShukei2
+set rdoTangetsu checked:true
+set iTaishoYM 2026/11/01
+key F9
+wait-long FormReportPreview2 300
+click btnSave
+filedialog out\r013-fmt.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiIkaiShukei2
+key F12
+wait FormMain2

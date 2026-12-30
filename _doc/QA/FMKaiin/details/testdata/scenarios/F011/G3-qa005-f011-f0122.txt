@@ -1,0 +1,51 @@
+# G3-qa005-f011-f0122 会員一覧表（F011）と医療機関一覧表（F012-2）の範囲の終わりの欄で、コードの後に Ctrl+Shift+6 を押して見えない字を入れ、F9 を押す（QA-005）
+#   期待値（QA-005 の正しくは）: 見えない字は入らないか、入ったら知らせて出力しない。ここでは帳票が出たら、その行数を見る
+#qa QA-005
+#look 見えない字の入り方と、出た帳票の行数を見るだけ（知らせの形が決まっていないため）
+#db qa-demo
+#timeout 900
+login 1 mihon
+wait-long FormMain2 120
+click navKaiin
+click btnRepKaiinList
+wait FormOutKaiinList2
+type iKaiinFrom 10002
+vkey Tab
+type iKaiinTo 10003
+vkey Ctrl+Shift+D6
+show-text iKaiinTo
+vkey Tab
+show-text iKaiinTo
+show-value iKaiinTo.SelectedValue
+vkey F9
+sleep 3000
+show-top
+try wait-long FormReportPreview2 60
+try dump-table repInfo.View out\f011.tsv
+try close
+sleep 1500
+show-top
+wait FormOutKaiinList2
+key F12
+wait FormMain2
+click btnRepIryoKikanList
+wait FormOutIryoKikan2
+type iIryoFrom 20002
+vkey Tab
+type iIryoTo 20003
+vkey Ctrl+Shift+D6
+show-text iIryoTo
+vkey Tab
+show-text iIryoTo
+show-value iIryoTo.SelectedValue
+vkey F9
+sleep 3000
+show-top
+try wait-long FormReportPreview2 60
+try dump-table repInfo.View out\f0122.tsv
+try close
+sleep 1500
+show-top
+wait FormOutIryoKikan2
+key F12
+wait FormMain2

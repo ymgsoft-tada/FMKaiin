@@ -1,0 +1,32 @@
+# G14-ixload 負荷用で、グループを選ばずに iFAX データを 2 回作る。2 回が同じ（D4）、すべての行が DB と合う（INV-52。ix.py）。かかる時間は timing.log
+#db qa-load
+#timeout 1200
+login 1 mihon
+wait-long FormMain2 120
+dump-sql out\kaihi.tsv SELECT * FROM t_kaihi
+dump-sql out\kaiin.tsv SELECT CD_Kaiin, ID_Kaiin, Kaiin_Name, Kaiin_TypeZaiseki, ID_Iryokikan, Kaiin_Fax, Kaiin_FaxSofusaki FROM t_kaiin
+dump-sql out\hiki.tsv SELECT * FROM t_hikiotoshi
+dump-sql out\ifax.tsv SELECT * FROM t_ifax
+dump-sql out\kk.tsv SELECT * FROM t_kaiin_kaihi
+dump-sql out\irk.tsv SELECT ID_Iryokikan, IRK_Name, IRK_Fax1 FROM t_iryokikan
+click navHikiotoshi
+click btnCreateIfaxFile
+wait FormCreateIfaxFile2
+tick
+key F11
+filedialog out\L1.txt
+wait-long FormLogView2 120
+tick
+dump-table Table out\L1.log.tsv
+show-table Table
+click btnClose
+wait FormCreateIfaxFile2
+tick
+key F11
+filedialog out\L2.txt
+wait-long FormLogView2 120
+tick
+click btnClose
+wait FormCreateIfaxFile2
+key F12
+wait FormMain2

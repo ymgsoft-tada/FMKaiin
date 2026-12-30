@@ -1,0 +1,5 @@
+ok 122 expect-file out\nof-202701-1.xlsx exists
+ok 123 set rdoKeni checked:true
+ok 124 key F11
+NG 125 filedialog out\nof-202701-2.xlsx : ScenarioException: ダイアログ「保存先を指定してください。」に、ファイル名の入力欄が見つかりません。
+FAILED 1

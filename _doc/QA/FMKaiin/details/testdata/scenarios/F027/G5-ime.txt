@@ -1,0 +1,102 @@
+# G5-ime F027〜F034 の欄で、IME の確定（ime-commit）を打鍵と比べる（A6）
+#   期待値: 日付・年月・年・数の欄は IME が使えない（ImeMode=Disable）ので、IME で確定させようとしても中身は変わらない（打った値のまま）。
+#   会員の欄と宛名ラベルの検索は、IME で確定した字でも打鍵と同じ候補・行に絞る（会員「藤沢」は 3、検索「見本」は 9 行。demo）
+#   2026-12-30-2 の回に G5 が書いた。初めは日付の欄にも IME で入ると見て書いたが、欄が IME を使わせない作りなので、期待値を直した
+#db qa-demo
+#timeout 900
+login 1 mihon
+wait-long FormMain2 120
+click navHikiotoshi
+# F027
+click btnRepHikiotoshiKakunin
+wait FormOutHikiotoshiKakunin2
+type iTaishoYM 2026/10
+vkey Tab
+ime-commit iTaishoYM ２０２６／１１
+vkey Tab
+must expect-value iTaishoYM.Value 2026/10/01
+ime-commit iKaiinFrom 藤沢
+must expect-text iKaiinFrom 藤沢
+vkey Tab
+must expect-value iKaiinFrom.SelectedValue 3
+type iKaiinTo 藤沢
+vkey Tab
+must expect-value iKaiinTo.SelectedValue 3
+key F12
+wait FormMain2
+# F028
+click btnRepSeikyuMinyukin
+wait FormOutSeikyuMinyukin2
+type iTaishoYM 2026/10
+vkey Tab
+ime-commit iTaishoYM ２０２６１１
+vkey Tab
+must expect-value iTaishoYM.Value 2026/10/01
+key F12
+wait FormMain2
+# F029
+click btnRepChosyuMeisaiYear
+wait FormOutChosyuMeisaiYear2
+type iTaishoYear 2025
+vkey Tab
+ime-commit iTaishoYear ２０１９
+vkey Tab
+must expect-value iTaishoYear.Value 2025/01/01
+key F12
+wait FormMain2
+# F030
+click btnRepHikiKozaShukei
+wait FormOutHikiotoshiKozaShukei2
+type iTaishoYM 2026/10
+vkey Tab
+ime-commit iTaishoYM ２０２６／１１
+vkey Tab
+must expect-value iTaishoYM.Value 2026/10/01
+key F12
+wait FormMain2
+# F031
+click btnRepAtenaLabel
+wait-long FormOutAtenaLabel2 120
+ime-commit iSearch 見本
+must expect-text iSearch 見本
+must expect-value grid.RowCount 9
+type iSearch 見本
+must expect-value grid.RowCount 9
+type numCopy 1
+ime-commit numCopy ２
+must expect-text numCopy 1
+key F12
+wait FormMain2
+# F032〜F034
+click btnXlsFurikomi
+wait FormOutExcelFurikomi2
+type iDateYM 2026/10
+vkey Tab
+ime-commit iDateYM ２０２６／１１
+vkey Tab
+must expect-value iDateYM.Value 2026/10/01
+type iDate 2026/11/16
+vkey Tab
+ime-commit iDate ２０２６／１２／１５
+vkey Tab
+must expect-value iDate.Value 2026/11/16
+key F12
+wait FormMain2
+click btnXlsFurikomiIrai
+wait FormOutExcelFurikomiIrai2
+type iDateYM 2026/10
+vkey Tab
+ime-commit iDateYM ２０２６／１１
+vkey Tab
+must expect-value iDateYM.Value 2026/10/01
+key F12
+wait FormMain2
+click btnXlsNofusho
+wait FormOutExcelNofusho2
+type iDateYM 2026/10
+vkey Tab
+ime-commit iDateYM ２０２６／１１
+vkey Tab
+must expect-value iDateYM.Value 2026/10/01
+key F12
+wait FormMain2

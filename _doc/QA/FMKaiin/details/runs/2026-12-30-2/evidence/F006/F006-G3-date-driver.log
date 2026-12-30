@@ -1,0 +1,76 @@
+ok 7 login 1 mihon
+ok 8 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 9 click navKaiin
+ok 10 click btnKaiin
+ok 11 wait-long FormKaiin2 60  [タイトル: 会員データ]
+ok 12 select-row grid 1
+ok 13 key F9
+ok 14 wait FormKaiin2_DlgChosei  [タイトル: 会員情報：会費予定額調整]
+ok 15 vkey F2  [フォーカス: iDateYM]
+ok 16 type iDateYM 2027/12  [→ 「2027/12」（7 字）]
+ok 17 vkey Tab  [フォーカス: iKaihi]
+ok 18 must expect-value iDateYM.Value 2027/12/01
+ok 19 focus iDateYM  [フォーカス: iDateYM]
+ok 20 type iDateYM 2028/02  [→ 「2028/02」（7 字）]
+ok 21 vkey Tab  [フォーカス: iKaihi]
+ok 22 must expect-value iDateYM.Value 2028/02/01
+ok 23 focus iDateYM  [フォーカス: iDateYM]
+ok 24 type iDateYM H31/04  [→ 「H31/04」（6 字）]
+ok 25 vkey Tab  [フォーカス: iKaihi]
+ok 26 must expect-value iDateYM.Value 2019/04/01
+ok 27 focus iDateYM  [フォーカス: iDateYM]
+ok 28 type iDateYM R1/05  [→ 「R1/05」（5 字）]
+ok 29 vkey Tab  [フォーカス: iKaihi]
+ok 30 must expect-value iDateYM.Value 2019/05/01
+ok 31 focus iDateYM  [フォーカス: iDateYM]
+ok 32 type iDateYM 2027/2/30  [→ 「2027/2/30」（9 字）]
+ok 33 vkey Tab  [フォーカス: iKaihi]
+ok 34 must expect-value iDateYM.Value 2027/02/01
+ok 35 focus iDateYM  [フォーカス: iDateYM]
+ok 36 type iDateYM 27/4  [→ 「27/4」（4 字）]
+ok 37 vkey Tab  [フォーカス: iKaihi]
+ok 38 show-text iDateYM  [「令和 27年04月」（9 字）]
+ok 39 show-value iDateYM.Value  [値: 2045/04/01]
+ok 40 focus iDateYM  [フォーカス: iDateYM]
+ok 41 type iDateYM 202704  [→ 「202704」（6 字）]
+ok 42 vkey Tab  [フォーカス: iKaihi]
+ok 43 show-text iDateYM  [「令和 09年04月」（9 字）]
+ok 44 show-value iDateYM.Value  [値: 2027/04/01]
+ok 45 focus iDateYM  [フォーカス: iDateYM]
+ok 46 type iDateYM 2027  [→ 「2027」（4 字）]
+ok 47 vkey Tab  [フォーカス: iKaihi]
+ok 48 show-text iDateYM  [「令和 09年04月」（9 字）]
+ok 49 show-value iDateYM.Value  [値: 2027/04/01]
+ok 51 focus iDateYM  [フォーカス: iDateYM]
+ok 52 type iDateYM  [→ 「」（0 字）]
+ok 53 vkey D3  [フォーカス: iDateYM]
+ok 54 vkey D0  [フォーカス: iDateYM]
+ok 55 vkey D2  [フォーカス: iDateYM]
+ok 56 vkey D7  [フォーカス: iDateYM]
+ok 57 vkey Divide  [フォーカス: iDateYM]
+ok 58 vkey D0  [フォーカス: iDateYM]
+ok 59 vkey D1  [フォーカス: iDateYM]
+ok 60 vkey Tab  [フォーカス: iKaihi]
+ok 61 show-text iDateYM  [「令和 82年12月」（9 字）]
+ok 62 show-value iDateYM.Value  [値: 2100/12/31]
+ok 63 focus iDateYM  [フォーカス: iDateYM]
+ok 64 type iDateYM  [→ 「」（0 字）]
+ok 65 vkey D2  [フォーカス: iDateYM]
+ok 66 vkey D0  [フォーカス: iDateYM]
+ok 67 vkey D2  [フォーカス: iDateYM]
+ok 68 vkey D7  [フォーカス: iDateYM]
+ok 69 vkey Divide  [フォーカス: iDateYM]
+ok 70 vkey D0  [フォーカス: iDateYM]
+ok 71 vkey D3  [フォーカス: iDateYM]
+ok 72 vkey Tab  [フォーカス: iKaihi]
+ok 73 show-text iDateYM  [「令和 09年03月」（9 字）]
+ok 74 must expect-value iDateYM.Value 2027/03/01
+ok 75 type iKaihi 12000  [→ 「12000」（5 字）]
+ok 76 vkey Tab  [フォーカス: iCost]
+ok 77 type iCost 1234  [→ 「1234」（4 字）]
+ok 78 vkey Tab  [フォーカス: iShiharai]
+ok 79 vkey F11  [フォーカス: grid]
+ok 80 wait FormKaiin2  [タイトル: 会員データ]
+ok 81 must expect-sql 1 SELECT COUNT(*) FROM t_kaiin_chosei WHERE ID_Kaiin = 2 AND KCS_DateYM = #2027/03/01# AND KCS_Cost = 1234
+ok 82 must expect-sql 0 SELECT COUNT(*) FROM t_kaiin_chosei WHERE Day(KCS_DateYM) <> 1
+ALL PASSED

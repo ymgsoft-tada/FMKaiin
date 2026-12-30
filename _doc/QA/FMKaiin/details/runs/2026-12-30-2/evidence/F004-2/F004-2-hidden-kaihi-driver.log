@@ -1,0 +1,29 @@
+ok 7 sql UPDATE t_kaihi SET Kaihi_SearchUsed = FALSE WHERE CD_Kaihi = 23000  [行数: 1]
+ok 8 login 1 mihon
+ok 9 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 10 click btnKaiin
+ok 11 wait-long FormKaiin2 60  [タイトル: 会員データ]
+ok 12 set iSearch 石川　移
+ok 13 select-row grid 0
+ok 14 key F3
+ok 15 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 16 expect-text iCode 10013
+ok 17 focus iGenmen  [フォーカス: iGenmen]
+ok 18 vkey Tab 7  [フォーカス: iTantoMainKamoku]
+ok 19 type iMail1 henkou@example.jp  [→ 「henkou@example.jp」（17 字）]
+ok 20 key F11
+ok 21 wait FormKaiin2  [タイトル: 会員データ]
+ok 22 key F12
+ok 23 wait FormMain2  [タイトル: 会員管理システム]
+ok 24 click navHikiotoshi
+ok 25 click btnHikiotoshi
+ok 26 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 27 type iDateYM 2027/01  [→ 「2027/01」（7 字）]
+ok 28 press Tab
+ok 29 key F5
+ok 30 msgbox Yes  [メッセージ: [確認] 令和09年01月度の引落データを作成します。よろしいですか？]
+ok 31 msgbox OK  [メッセージ: [成功] 令和09年01月度の引落データを作成しました。]
+ok 32 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+NG 33 must expect-sql 3 SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = 13 AND KaihiTypeIkai IN (1,2,3) AND ID_Kaihi > 0 : ScenarioException: 期待: 3 / 実際: 2（止めずに続けた）
+NG 34 must expect-sql 15933 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE ID_Kaiin = 13 AND Hiki_DateYM = #2027/01/01# : ScenarioException: 期待: 15933 / 実際: 12750（止めずに続けた）
+FAILED 2

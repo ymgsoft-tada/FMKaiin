@@ -1,0 +1,73 @@
+ok 7 sql UPDATE t_kaiin SET Kaiin_DateSotsugyo=#1990/03/31#, Kaiin_DateShuryo=#2100/12/31#, Kaiin_DateShutokuGakui=#1996/03/31# WHERE CD_Kaiin = 10001  [行数: 1]
+ok 8 login 1 mihon
+ok 9 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 10 click btnKaiin
+ok 11 wait-long FormKaiin2 60  [タイトル: 会員データ]
+ok 12 select-row grid 0
+ok 13 key F3
+ok 14 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 15 must expect-text iCode 10001
+ok 16 show-value iBirthday.Value  [値: 1965/04/12]
+ok 17 show-value iNyukaiDate.Value  [値: 1998/04/01]
+ok 18 must expect-value iSotsugyoNengetsu.Value 1990/03/31
+ok 19 type iSotsugyoNengetsu 1992/04  [→ 「1992/04」（7 字）]
+ok 20 press Tab
+ok 21 must expect-value iSotsugyoNengetsu.Value 1992/04/01
+ok 22 focus iShuryoNengetsu  [フォーカス: iShuryoNengetsu]
+ok 23 vkey End 1 30  [フォーカス: iShuryoNengetsu]
+ok 24 vkey Back 14 20  [フォーカス: iShuryoNengetsu]
+ok 25 vkey H 1 30  [フォーカス: iShuryoNengetsu]
+ok 26 vkey D6 1 30  [フォーカス: iShuryoNengetsu]
+ok 27 vkey Decimal 1 30  [フォーカス: iShuryoNengetsu]
+ok 28 vkey D2 1 30  [フォーカス: iShuryoNengetsu]
+ok 29 vkey Tab  [フォーカス: iGakuiNengetsu]
+ok 30 must expect-value iShuryoNengetsu.Value 1994/02/01
+ok 32 focus iSotsugyoNengetsu  [フォーカス: iSotsugyoNengetsu]
+ok 33 vkey End 1 30  [フォーカス: iSotsugyoNengetsu]
+ok 34 vkey Back 14 20  [フォーカス: iSotsugyoNengetsu]
+ok 35 vkey D2 1 30  [フォーカス: iSotsugyoNengetsu]
+ok 36 vkey D2 1 30  [フォーカス: iSotsugyoNengetsu]
+ok 37 vkey D0 1 30  [フォーカス: iSotsugyoNengetsu]
+ok 38 vkey D7 1 30  [フォーカス: iSotsugyoNengetsu]
+ok 39 vkey Divide 1 30  [フォーカス: iSotsugyoNengetsu]
+ok 40 vkey D0 1 30  [フォーカス: iSotsugyoNengetsu]
+ok 41 vkey D1 1 30  [フォーカス: iSotsugyoNengetsu]
+ok 42 vkey Tab  [フォーカス: iShusshinDaigakuin]
+ok 43 focus iSotsugyoNengetsu  [フォーカス: iSotsugyoNengetsu]
+ok 44 vkey End 1 30  [フォーカス: iSotsugyoNengetsu]
+ok 45 vkey Back 14 20  [フォーカス: iSotsugyoNengetsu]
+ok 46 vkey D1 1 30  [フォーカス: iSotsugyoNengetsu]
+ok 47 vkey D9 1 30  [フォーカス: iSotsugyoNengetsu]
+ok 48 vkey D9 1 30  [フォーカス: iSotsugyoNengetsu]
+ok 49 vkey D2 1 30  [フォーカス: iSotsugyoNengetsu]
+ok 50 vkey Divide 1 30  [フォーカス: iSotsugyoNengetsu]
+ok 51 vkey D0 1 30  [フォーカス: iSotsugyoNengetsu]
+ok 52 vkey D4 1 30  [フォーカス: iSotsugyoNengetsu]
+ok 53 vkey Tab  [フォーカス: iShusshinDaigakuin]
+ok 54 must expect-value iSotsugyoNengetsu.Value 1992/04/01
+ok 56 type iBirthday 1965/2/30  [→ 「1965/2/30」（9 字）]
+ok 57 press Tab
+ok 58 show-value iBirthday.Value  [値: 1965/04/12]
+ok 59 focus iBirthday  [フォーカス: iBirthday]
+ok 60 vkey End 1 30  [フォーカス: iBirthday]
+ok 61 vkey Back 14 20  [フォーカス: iBirthday]
+ok 62 vkey D1 1 30  [フォーカス: iBirthday]
+ok 63 vkey D9 1 30  [フォーカス: iBirthday]
+ok 64 vkey D6 1 30  [フォーカス: iBirthday]
+ok 65 vkey D5 1 30  [フォーカス: iBirthday]
+ok 66 vkey Divide 1 30  [フォーカス: iBirthday]
+ok 67 vkey D2 1 30  [フォーカス: iBirthday]
+ok 68 vkey Divide 1 30  [フォーカス: iBirthday]
+ok 69 vkey D3 1 30  [フォーカス: iBirthday]
+ok 70 vkey D0 1 30  [フォーカス: iBirthday]
+ok 71 vkey Tab  [フォーカス: iSex]
+ok 72 show-value iBirthday.Value  [値: 1965/04/12]
+ok 73 type iMail1 dates@example.jp  [→ 「dates@example.jp」（16 字）]
+ok 74 vkey F11  [フォーカス: grid]
+ok 75 wait FormKaiin2  [タイトル: 会員データ]
+ok 76 must expect-sql 1992/04/01 SELECT Kaiin_DateSotsugyo FROM t_kaiin WHERE CD_Kaiin = 10001
+ok 77 must expect-sql 1994/02/01 SELECT Kaiin_DateShuryo FROM t_kaiin WHERE CD_Kaiin = 10001
+ok 78 must expect-sql 1996/03/31 SELECT Kaiin_DateShutokuGakui FROM t_kaiin WHERE CD_Kaiin = 10001
+ok 79 must expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE CD_Kaiin = 10001 AND Kaiin_DateBirth IS NOT NULL
+ok 80 show-sql SELECT Kaiin_DateBirth FROM t_kaiin WHERE CD_Kaiin = 10001  [値: 1965/04/12]
+ALL PASSED

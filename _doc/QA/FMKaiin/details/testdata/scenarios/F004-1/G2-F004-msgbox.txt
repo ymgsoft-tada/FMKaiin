@@ -1,0 +1,26 @@
+# G2-F004-msgbox 会員データの追加で、破棄の確かめの窓と、ファンクションキーの帯を撮る（SMsgBox のボタンの色とフォーカスの輪、FunctionKeyBinder の並び）
+#look 色・輪・並びは画像で見る。比べる正しい値は、変更の説明（_Library 68c2903・274fda5）で、道具では読めない
+#db qa-demo
+#timeout 300
+login 1 mihon
+wait-long FormMain2 60
+click btnKaiin
+wait-long FormKaiin2 60
+key F2
+wait FormKaiin2_DlgEntry
+capture G2-F004-1-open
+type iName 確かめ
+vkey F12
+wait SMsgBox
+show-top
+show-focus
+capture G2-F004-1-msgbox-focus1
+vkey Tab
+show-focus
+capture G2-F004-1-msgbox-focus2
+msgbox No
+wait FormKaiin2_DlgEntry
+key F7
+click btnIdoAdd
+wait FormKaiin2_DlgEntry_Idoinfo
+capture G2-F005-open

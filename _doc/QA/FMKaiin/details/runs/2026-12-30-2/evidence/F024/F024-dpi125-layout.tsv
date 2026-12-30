@@ -1,0 +1,6 @@
+FORM	FormOutHikiotoshiKaiinMeisai2	DPI=120	Bounds={X=1554,Y=842,Width=731,Height=416}	Client={Width=725, Height=381}	State=Normal	Min={Width=0, Height=0}	Screen={X=0,Y=0,Width=3840,Height=2160}	Working={X=0,Y=0,Width=3840,Height=2100}	Fits1920x1080=True	Fits1920x1032=True
+OVER	FormOutHikiotoshiKaiinMeisai2/secBody/lblTaishoYMRange	iTaishoYMTo	{X=388,Y=69,Width=25,Height=30}	{X=412,Y=69,Width=200,Height=30}	Inter={X=412,Y=69,Width=1,Height=30}
+GRID	FormOutHikiotoshiKaiinMeisai2/secBody/iKaiinFrom	STableComboBox	Columns=3	TotalWidth=440	Client={Width=162, Height=18}
+OVER	FormOutHikiotoshiKaiinMeisai2/secBody/lblKaiinRange	iKaiinTo	{X=388,Y=108,Width=25,Height=30}	{X=412,Y=108,Width=200,Height=30}	Inter={X=412,Y=108,Width=1,Height=30}
+GRID	FormOutHikiotoshiKaiinMeisai2/secBody/iKaiinTo	STableComboBox	Columns=3	TotalWidth=440	Client={Width=162, Height=18}
+OVER	FormOutHikiotoshiKaiinMeisai2/secBody/lblCostRange	iCostTo	{X=388,Y=146,Width=25,Height=30}	{X=412,Y=146,Width=200,Height=30}	Inter={X=412,Y=146,Width=1,Height=30}

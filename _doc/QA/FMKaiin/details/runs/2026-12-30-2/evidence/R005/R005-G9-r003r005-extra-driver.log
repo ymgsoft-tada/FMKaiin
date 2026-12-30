@@ -1,0 +1,54 @@
+ok 7 login 1 mihon
+ok 8 wait FormMain2  [タイトル: 会員管理システム]
+ok 9 click navKaiin
+ok 10 click btnRepKaiinList
+ok 11 wait FormOutKaiinList2  [タイトル: 会員一覧表]
+ok 12 set rdoIkai checked:true
+ok 13 must expect-value opSign.Visible false
+ok 14 set chkZaiseki checked:true
+ok 15 set chkIdo checked:true
+ok 16 set chkTaikai checked:true
+ok 17 type iKaiinFrom 10003  [→ 「10003」（5 字）]
+ok 18 vkey Tab  [フォーカス: iKaiinTo]
+ok 19 type iKaiinTo 10006  [→ 「10006」（5 字）]
+ok 20 vkey Tab  [フォーカス: chkZaiseki]
+ok 21 tick  [9491ms]
+ok 22 key F9
+ok 23 wait-long FormReportPreview2 120  [タイトル: 印刷プレビュー]
+ok 24 tick  [1057ms]
+ok 25 show-value repInfo.MaxPage  [値: 1]
+ok 26 preview-ready 120  [ページ 1、画面に描いた 0 ms、前もって作る PDF（全ページ）を書き終えた 671 ms]
+ok 27 print-pdf repInfo out\g9-r003-print.pdf  [ページ数: 1、Run の戻り値: True、PDF 111574 バイト]
+ok 28 close
+ok 29 wait FormOutKaiinList2  [タイトル: 会員一覧表]
+ok 30 set chkZaiseki checked:false
+ok 31 set chkIdo checked:false
+ok 32 set chkTaikai checked:false
+ok 33 key F9
+ok 34 msgbox OK 条件に合う  [メッセージ: [] 条件に合う会員がいません。]
+ok 35 wait FormOutKaiinList2  [タイトル: 会員一覧表]
+ok 36 msgbox-none
+ok 37 key F12
+ok 38 wait FormMain2  [タイトル: 会員管理システム]
+ok 39 click btnRepIryoKikanList
+ok 40 wait FormOutIryoKikan2  [タイトル: 医療機関一覧表]
+ok 41 type iIryoFrom 20005  [→ 「20005」（5 字）]
+ok 42 vkey Tab  [フォーカス: iIryoTo]
+ok 43 type iIryoTo 20005  [→ 「20005」（5 字）]
+ok 44 vkey Tab  [フォーカス: iKumiCode]
+ok 45 set chkTaikaiNozoku checked:true
+ok 46 key F9
+ok 47 msgbox OK 条件に合う医療機関がありません。  [メッセージ: [] 条件に合う医療機関がありません。]
+ok 48 wait FormOutIryoKikan2  [タイトル: 医療機関一覧表]
+ok 49 msgbox-none
+ok 50 set chkTaikaiNozoku checked:false
+ok 51 key F9
+ok 52 wait-long FormReportPreview2 120  [タイトル: 印刷プレビュー]
+ok 53 must expect-value repInfo.MaxPage 1
+ok 54 preview-ready 120  [ページ 1、画面に描いた 0 ms、前もって作る PDF（全ページ）を書き終えた 0 ms]
+ok 55 print-pdf repInfo out\g9-r005-print.pdf  [ページ数: 1、Run の戻り値: True、PDF 49334 バイト]
+ok 56 close
+ok 57 wait FormOutIryoKikan2  [タイトル: 医療機関一覧表]
+ok 58 key F12
+ok 59 wait FormMain2  [タイトル: 会員管理システム]
+ALL PASSED

@@ -1,5 +1,5 @@
 # redo-RE-K36-kyu 負荷用での旧データ移行（F050）の C4（突合・移行の時間。会費は 1,100 行の医会会費のファイルも）と C6（開け閉め 30 回の前後の量）。K-36
-#   <作業フォルダー> の xlsx・csv は、流す前に作業フォルダーの data に置く（redo-RE-mk-kaihi-xlsx.py、F007/F007-gen.py）
+#   <データのフォルダー> の xlsx・csv は、流す前に作って置く（書き方は product-model.md の「残すシナリオと失敗の控え」。作る道具は redo-RE-mk-kaihi-xlsx.py、F007/F007-gen.py）
 # SU のパスワードは書かない。流す前に testdata/tools/fill-su-password.ps1 で埋めた写しを作る（testdata/README.md）
 #look 時間と量（res）を測るだけ。比べる上限の値が決まっていない
 #db qa-load
@@ -9,8 +9,8 @@ wait-long FormMain2 300
 click navMaster
 res
 open-time click:btnMasterKyuDataIko FormKyuDataIko2
-set iFileKaihi1 <作業フォルダー>\data\re-kaihi1.xlsx
-set iFileKaihi2 <作業フォルダー>\data\re-kaihi2-many.xlsx
+set iFileKaihi1 <データのフォルダー>\re-kaihi1.xlsx
+set iFileKaihi2 <データのフォルダー>\re-kaihi2-many.xlsx
 set iFileGunKoza
 set iFileGunIkai
 set iFileZokusei
@@ -30,8 +30,8 @@ click btnClose
 wait FormKyuDataIko2
 show-sql SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi BETWEEN 70001 AND 72000
 set tabMain index:1
-set iFileIryoKikan <作業フォルダー>\data\g12-kikan.csv
-set iFileYomikae <作業フォルダー>\data\g12-yomikae.csv
+set iFileIryoKikan <データのフォルダー>\g12-kikan.csv
+set iFileYomikae <データのフォルダー>\g12-yomikae.csv
 tick
 click btnIryoKikanCheck
 wait-long FormLogView2 900
@@ -46,9 +46,9 @@ tick
 click btnClose
 wait FormKyuDataIko2
 set tabMain index:2
-set iFileKaiinExcel <作業フォルダー>\data\g12-kaiin.csv
-set iFileKaiinText <作業フォルダー>\data\g12-kaiin-text.csv
-set iFileKaiinYomikae <作業フォルダー>\data\g12-yomikae.csv
+set iFileKaiinExcel <データのフォルダー>\g12-kaiin.csv
+set iFileKaiinText <データのフォルダー>\g12-kaiin-text.csv
+set iFileKaiinYomikae <データのフォルダー>\g12-yomikae.csv
 tick
 click btnKaiinCheck
 wait-long FormLogView2 900

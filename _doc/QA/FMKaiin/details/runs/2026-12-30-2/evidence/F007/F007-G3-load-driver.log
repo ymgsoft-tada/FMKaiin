@@ -1,0 +1,30 @@
+ok 6 login 1 mihon
+ok 7 wait-long FormMain2 180  [タイトル: 会員管理システム]
+ok 8 click navKaiin
+ok 9 open-time click:btnMamisImport FormMamisImport2  [429ms]
+ok 10 set iFile D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\full2\work\G3\tool\load\g3-load700.csv
+ok 11 open-time fkey:F11 FormMamisImport2_DlgConfirm  [230ms]
+ok 12 show-text lblSummary  [「CSVの会員数：700名　／　取込できる：700名　／　変更なし：0名　／　取込できない：0名」（47 字）]
+ok 13 must expect-text lblSummary CSVの会員数：700名*
+ok 14 show-sql SELECT COUNT(*) FROM t_mamis_log  [値: 120]
+ok 15 tick  [16120ms]
+ok 16 key F11
+ok 17 msgbox Yes  [メッセージ: [確認] 700名の会員情報をMAMISのデータで更新します。よろしいですか？]
+ok 18 wait-long FormMamisImport2_DlgLog 600  [タイトル: MAMISデータ取込：取込結果]
+ok 19 tick  [6397ms]
+ok 20 capture G3-F007-load-log
+ok 21 key F12
+ok 22 wait FormMamisImport2  [タイトル: MAMISデータ取込]
+ok 23 must expect-sql 700 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_Mail1 LIKE 'g3load%'
+ok 24 show-sql SELECT COUNT(*) FROM t_mamis_log  [値: 121]
+ok 25 open-time fkey:F9 FormMamisImport2_DlgLog  [50ms]
+ok 26 key F12
+ok 27 wait FormMamisImport2  [タイトル: MAMISデータ取込]
+ok 28 res  [USER 136, GDI 111, ハンドル 706, Private 210700 KB, 最大 Working 266276 KB, 管理 116521 KB]
+ok 29 repeat 15 key F8 | wait FormMamisImport2_DlgItems | key F12 | wait FormMamisImport2  [15 回 31779ms]
+ok 30 res  [USER 133, GDI 111, ハンドル 684, Private 202752 KB, 最大 Working 266276 KB, 管理 116521 KB]
+ok 31 repeat 15 key F9 | wait FormMamisImport2_DlgLog | key F12 | wait FormMamisImport2  [15 回 31774ms]
+ok 32 res  [USER 133, GDI 111, ハンドル 679, Private 203004 KB, 最大 Working 266276 KB, 管理 116521 KB]
+ok 33 key F12
+ok 34 wait FormMain2  [タイトル: 会員管理システム]
+ALL PASSED

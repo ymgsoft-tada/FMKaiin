@@ -1,0 +1,33 @@
+# G13-atena-nl20 宛名ラベルの 20 面 A（R019）・20 面 B（R020）でも、住所の改行の後が出るか（QA-136。前の回は 12 面だけで確かめ、20 面は見込みとした）（boundary）
+#   004002（ID_Kaiin 43。施設の無い施設宛てで、宛先は自宅の住所）の住所上段に CR LF を入れて、会員宛てで 20 面 A と 20 面 B の PDF を出す
+#   期待値: ラベルの住所に「二行目」も出る（台帳 QA-136 の「正しくは」）。照らすのは G13-atena-nl20.check.py
+#qa QA-136
+#db qa-boundary
+#timeout 600
+sql UPDATE t_kaiin SET Kaiin_Addr1 = '藤沢市改行' & Chr(13) & Chr(10) & '二行目' WHERE ID_Kaiin = 43
+login 1 mihon
+wait-long FormMain2 300
+click navHikiotoshi
+click btnRepAtenaLabel
+wait-long FormOutAtenaLabel2 300
+set rdoKaiin checked:true
+set cmbPaper index:1
+show-value cmbPaper.Text
+key F9
+wait-long FormReportPreview2 900
+click btnSave
+filedialog out\nl20a.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutAtenaLabel2
+set cmbPaper index:2
+show-value cmbPaper.Text
+key F9
+wait-long FormReportPreview2 900
+click btnSave
+filedialog out\nl20b.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutAtenaLabel2
+key F12
+wait FormMain2

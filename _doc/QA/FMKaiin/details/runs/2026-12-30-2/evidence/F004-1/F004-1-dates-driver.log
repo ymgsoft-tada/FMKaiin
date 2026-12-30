@@ -1,0 +1,174 @@
+ok 7 login 1 mihon
+ok 8 wait FormMain2  [タイトル: 会員管理システム]
+ok 9 click btnKaiin
+ok 10 wait FormKaiin2  [タイトル: 会員データ]
+ok 11 key F2
+ok 12 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：追加]
+ok 13 type iName 日付　検証  [→ 「日付　検証」（5 字）]
+ok 14 type iNameFurigana ﾋﾂﾞｹ ｹﾝｼｮｳ  [→ 「ﾋﾂﾞｹ ｹﾝｼｮｳ」（10 字）]
+ok 16 type iNyukaiDate 3026/04/01  [→ 「3026/04/01」（10 字）]
+ok 17 press Tab
+ok 18 show-value iNyukaiDate.Value  [値: 2100/12/31]
+ok 19 type iNyukaiDate 2026/04/01  [→ 「2026/04/01」（10 字）]
+ok 20 press Tab
+ok 21 must expect-value iNyukaiDate.Value 2026/04/01
+ok 23 focus iShinseiDate  [フォーカス: iShinseiDate]
+ok 24 vkey End 1 30  [フォーカス: iShinseiDate]
+ok 25 vkey Back 14 20  [フォーカス: iShinseiDate]
+ok 26 vkey D3 1 30  [フォーカス: iShinseiDate]
+ok 27 vkey D0 1 30  [フォーカス: iShinseiDate]
+ok 28 vkey D2 1 30  [フォーカス: iShinseiDate]
+ok 29 vkey D6 1 30  [フォーカス: iShinseiDate]
+ok 30 vkey Divide 1 30  [フォーカス: iShinseiDate]
+ok 31 vkey D0 1 30  [フォーカス: iShinseiDate]
+ok 32 vkey D3 1 30  [フォーカス: iShinseiDate]
+ok 33 vkey Divide 1 30  [フォーカス: iShinseiDate]
+ok 34 vkey D1 1 30  [フォーカス: iShinseiDate]
+ok 35 vkey D5 1 30  [フォーカス: iShinseiDate]
+ok 36 vkey Tab  [フォーカス: iCode]
+ok 37 show-value iShinseiDate.Value  [値: 2100/12/31]
+ok 38 focus iShinseiDate  [フォーカス: iShinseiDate]
+ok 39 vkey End 1 30  [フォーカス: iShinseiDate]
+ok 40 vkey Back 14 20  [フォーカス: iShinseiDate]
+ok 41 vkey D2 1 30  [フォーカス: iShinseiDate]
+ok 42 vkey D0 1 30  [フォーカス: iShinseiDate]
+ok 43 vkey D2 1 30  [フォーカス: iShinseiDate]
+ok 44 vkey D6 1 30  [フォーカス: iShinseiDate]
+ok 45 vkey Divide 1 30  [フォーカス: iShinseiDate]
+ok 46 vkey D0 1 30  [フォーカス: iShinseiDate]
+ok 47 vkey D3 1 30  [フォーカス: iShinseiDate]
+ok 48 vkey Divide 1 30  [フォーカス: iShinseiDate]
+ok 49 vkey D1 1 30  [フォーカス: iShinseiDate]
+ok 50 vkey D5 1 30  [フォーカス: iShinseiDate]
+ok 51 vkey Tab  [フォーカス: iCode]
+ok 52 must expect-value iShinseiDate.Value 2026/03/15
+ok 54 focus iShoninDate  [フォーカス: iShoninDate]
+ok 55 vkey End 1 30  [フォーカス: iShoninDate]
+ok 56 vkey Back 14 20  [フォーカス: iShoninDate]
+ok 57 vkey R 1 30  [フォーカス: iShoninDate]
+ok 58 vkey D8 1 30  [フォーカス: iShoninDate]
+ok 59 vkey Decimal 1 30  [フォーカス: iShoninDate]
+ok 60 vkey D3 1 30  [フォーカス: iShoninDate]
+ok 61 vkey Decimal 1 30  [フォーカス: iShoninDate]
+ok 62 vkey D2 1 30  [フォーカス: iShoninDate]
+ok 63 vkey D0 1 30  [フォーカス: iShoninDate]
+ok 64 vkey Tab  [フォーカス: iShinseiDate]
+ok 65 must expect-value iShoninDate.Value 2026/03/20
+ok 66 focus iBirthday  [フォーカス: iBirthday]
+ok 67 vkey End 1 30  [フォーカス: iBirthday]
+ok 68 vkey Back 14 20  [フォーカス: iBirthday]
+ok 69 vkey S 1 30  [フォーカス: iBirthday]
+ok 70 vkey D4 1 30  [フォーカス: iBirthday]
+ok 71 vkey D0 1 30  [フォーカス: iBirthday]
+ok 72 vkey Decimal 1 30  [フォーカス: iBirthday]
+ok 73 vkey D4 1 30  [フォーカス: iBirthday]
+ok 74 vkey Decimal 1 30  [フォーカス: iBirthday]
+ok 75 vkey D1 1 30  [フォーカス: iBirthday]
+ok 76 vkey D2 1 30  [フォーカス: iBirthday]
+ok 77 vkey Tab  [フォーカス: iSex]
+ok 78 must expect-value iBirthday.Value 1965/04/12
+ok 80 type iIsekiTorokuDate H31.5.1  [→ 「H31.5.1」（7 字）]
+ok 81 press Tab
+ok 82 must expect-value iIsekiTorokuDate.Value 2019/05/01
+ok 83 type iIsekiTorokuDate 平成2年5月1日  [→ 「平成2年5月1日」（8 字）]
+ok 84 press Tab
+ok 85 must expect-value iIsekiTorokuDate.Value 1990/05/01
+ok 87 type iBirthday 1965/2/30  [→ 「1965/2/30」（9 字）]
+ok 88 press Tab
+ok 89 must expect-value iBirthday.Value 1965/04/12
+ok 90 show-tooltip  [なし]
+ok 91 focus iBirthday  [フォーカス: iBirthday]
+ok 92 vkey End 1 30  [フォーカス: iBirthday]
+ok 93 vkey Back 14 20  [フォーカス: iBirthday]
+ok 94 vkey D1 1 30  [フォーカス: iBirthday]
+ok 95 vkey D9 1 30  [フォーカス: iBirthday]
+ok 96 vkey D6 1 30  [フォーカス: iBirthday]
+ok 97 vkey D5 1 30  [フォーカス: iBirthday]
+ok 98 vkey Divide 1 30  [フォーカス: iBirthday]
+ok 99 vkey D2 1 30  [フォーカス: iBirthday]
+ok 100 vkey Divide 1 30  [フォーカス: iBirthday]
+ok 101 vkey D3 1 30  [フォーカス: iBirthday]
+ok 102 vkey D0 1 30  [フォーカス: iBirthday]
+ok 103 vkey Tab  [フォーカス: iSex]
+ok 104 must expect-value iBirthday.Value 1965/04/12
+ok 106 type iBirthday S65.1.1  [→ 「S65.1.1」（7 字）]
+ok 107 press Tab
+ok 108 must expect-value iBirthday.Value 1965/04/12
+ok 110 type iIsekiTorokuDate 1990  [→ 「1990」（4 字）]
+ok 111 press Tab
+ok 112 must expect-value iIsekiTorokuDate.Value 1990/05/01
+ok 114 type iTorokuDate 3026/12/5  [→ 「3026/12/5」（9 字）]
+ok 115 press Tab
+ok 116 focus iTorokuDate  [フォーカス: iTorokuDate]
+ok 117 vkey End 1 30  [フォーカス: iTorokuDate]
+ok 118 vkey Back 14 20  [フォーカス: iTorokuDate]
+ok 119 vkey D1 1 30  [フォーカス: iTorokuDate]
+ok 120 vkey D2 1 30  [フォーカス: iTorokuDate]
+ok 121 vkey Divide 1 30  [フォーカス: iTorokuDate]
+ok 122 vkey D5 1 30  [フォーカス: iTorokuDate]
+ok 123 vkey Tab  [フォーカス: iNyukaiDate]
+ok 124 show-value iTorokuDate.Value  [値: 2026/12/05]
+ok 126 type iSotsugyoNengetsu 2207/01  [→ 「2207/01」（7 字）]
+ok 127 press Tab
+ok 128 show-value iSotsugyoNengetsu.Value  [値: 2100/12/31]
+ok 129 type iSotsugyoNengetsu 1990/03  [→ 「1990/03」（7 字）]
+ok 130 press Tab
+ok 131 must expect-value iSotsugyoNengetsu.Value 1990/03/01
+ok 133 focus iShuryoNengetsu  [フォーカス: iShuryoNengetsu]
+ok 134 vkey End 1 30  [フォーカス: iShuryoNengetsu]
+ok 135 vkey Back 14 20  [フォーカス: iShuryoNengetsu]
+ok 136 vkey D8 1 30  [フォーカス: iShuryoNengetsu]
+ok 137 vkey D8 1 30  [フォーカス: iShuryoNengetsu]
+ok 138 vkey Divide 1 30  [フォーカス: iShuryoNengetsu]
+ok 139 vkey D0 1 30  [フォーカス: iShuryoNengetsu]
+ok 140 vkey D1 1 30  [フォーカス: iShuryoNengetsu]
+ok 141 vkey Tab  [フォーカス: iGakuiNengetsu]
+ok 142 show-value iShuryoNengetsu.Value  [値: 2100/12/31]
+ok 143 focus iShuryoNengetsu  [フォーカス: iShuryoNengetsu]
+ok 144 vkey End 1 30  [フォーカス: iShuryoNengetsu]
+ok 145 vkey Back 14 20  [フォーカス: iShuryoNengetsu]
+ok 146 vkey H 1 30  [フォーカス: iShuryoNengetsu]
+ok 147 vkey D6 1 30  [フォーカス: iShuryoNengetsu]
+ok 148 vkey Decimal 1 30  [フォーカス: iShuryoNengetsu]
+ok 149 vkey D2 1 30  [フォーカス: iShuryoNengetsu]
+ok 150 vkey Tab  [フォーカス: iGakuiNengetsu]
+ok 151 must expect-value iShuryoNengetsu.Value 1994/02/01
+ok 153 type iGakuiNengetsu 1995年  [→ 「1995年」（5 字）]
+ok 154 press Tab
+ok 155 must expect-value iGakuiNengetsu.Value
+ok 157 type iGakuiNengetsu 2100/12  [→ 「2100/12」（7 字）]
+ok 158 press Tab
+ok 159 focus iGakuiNengetsu  [フォーカス: iGakuiNengetsu]
+ok 160 vkey End 1 30  [フォーカス: iGakuiNengetsu]
+ok 161 vkey Back 14 20  [フォーカス: iGakuiNengetsu]
+ok 162 vkey D3 1 30  [フォーカス: iGakuiNengetsu]
+ok 163 vkey Tab  [フォーカス: iKaiinKbn]
+ok 164 show-value iGakuiNengetsu.Value  [値: 2026/03/01]
+ok 165 focus iGakuiNengetsu  [フォーカス: iGakuiNengetsu]
+ok 166 vkey End 1 30  [フォーカス: iGakuiNengetsu]
+ok 167 vkey Back 14 20  [フォーカス: iGakuiNengetsu]
+ok 168 vkey D1 1 30  [フォーカス: iGakuiNengetsu]
+ok 169 vkey D9 1 30  [フォーカス: iGakuiNengetsu]
+ok 170 vkey D9 1 30  [フォーカス: iGakuiNengetsu]
+ok 171 vkey D5 1 30  [フォーカス: iGakuiNengetsu]
+ok 172 vkey Divide 1 30  [フォーカス: iGakuiNengetsu]
+ok 173 vkey D0 1 30  [フォーカス: iGakuiNengetsu]
+ok 174 vkey D3 1 30  [フォーカス: iGakuiNengetsu]
+ok 175 vkey Tab  [フォーカス: iKaiinKbn]
+ok 176 must expect-value iGakuiNengetsu.Value 1995/03/01
+ok 178 type iGakuiNengetsu H32.1  [→ 「H32.1」（5 字）]
+ok 179 press Tab
+ok 180 must expect-value iGakuiNengetsu.Value 1995/03/01
+ok 181 capture G2-F004-1-dates-before-f11
+ok 182 vkey F11  [フォーカス: grid]
+ok 183 wait FormKaiin2  [タイトル: 会員データ]
+ok 184 must expect-sql 2026/04/01 SELECT Kaiin_DateNyukai FROM t_kaiin WHERE Kaiin_Name = '日付　検証'
+ok 185 must expect-sql 2026/03/15 SELECT Kaiin_DateShinsei FROM t_kaiin WHERE Kaiin_Name = '日付　検証'
+ok 186 must expect-sql 2026/03/20 SELECT Kaiin_DateShonin FROM t_kaiin WHERE Kaiin_Name = '日付　検証'
+ok 187 must expect-sql 1965/04/12 SELECT Kaiin_DateBirth FROM t_kaiin WHERE Kaiin_Name = '日付　検証'
+ok 188 must expect-sql 1990/05/01 SELECT Kaiin_DateIsekiToroku FROM t_kaiin WHERE Kaiin_Name = '日付　検証'
+ok 189 must expect-sql 2026/12/05 SELECT Kaiin_DateToroku FROM t_kaiin WHERE Kaiin_Name = '日付　検証'
+ok 190 must expect-sql 1990/03/01 SELECT Kaiin_DateSotsugyo FROM t_kaiin WHERE Kaiin_Name = '日付　検証'
+ok 191 must expect-sql 1994/02/01 SELECT Kaiin_DateShuryo FROM t_kaiin WHERE Kaiin_Name = '日付　検証'
+ok 192 must expect-sql 1995/03/01 SELECT Kaiin_DateShutokuGakui FROM t_kaiin WHERE Kaiin_Name = '日付　検証'
+ALL PASSED

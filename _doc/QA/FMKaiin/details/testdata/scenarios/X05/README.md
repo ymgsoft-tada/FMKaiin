@@ -37,11 +37,12 @@
 | X05-kaihi・X05-kaihi2 | 会費の表に鍵 | `srun X05-kaihi2 "UPDATE t_kaihi SET LastUpdate = LastUpdate"` | |
 | X05-kikan | 標榜科目の表に鍵 | `srun X05-kikan "UPDATE t_iryokikan_shinryoka SET LastUpdate = LastUpdate"` | |
 | X05-kyu | 参加医会の表に CHECK 制約 | `srun X05-kyu` | X05-kyu-after（制約を外して、もう一度移行する） |
+| X05-kyu-clear | 参加医会の表に CHECK 制約（シナリオの中の `sql`）。「移行前に会員データをクリアする」を付けて移行する。CSV の場所は `<データのフォルダー>` で書いてある（先頭の説明） | `srun X05-kyu-clear` | |
 | X05-mkdbz・X05-mkdbz-load | なし（復旧に使う `mark.dbz`・`load.dbz` を作る） | `srun X05-mkdbz`。できた `out` の .dbz を `files` へ写す | |
 | X05-rs-ro | Data.db を読み取り専用（`attr`） | `srun X05-rs-ro` | |
 | X05-rs-deny | backup フォルダーへの書き込みを拒む（`deny`） | `srun X05-rs-deny` | |
 | X05-rs-kill | 復旧の途中で止める（`kill-on-size`） | `srun X05-rs-kill` | X05-after |
-| X05-bk-kill | データ保存の途中で止める（`kill-on-exists`） | `srun X05-bk-kill` | X05-bk-after |
+| X05-bk-kill | データ保存の途中で止める（`kill-on-size`。いつも書きかけの zip が残る大きさで止める。続きは、書きかけと 0 バイトの 2 つの形で復旧の失敗を見る） | `srun X05-bk-kill` | X05-bk-after |
 | X05-bk-lock | 保存先を別のプロセスがつかむ（`lock`） | `srun X05-bk-lock` | |
 | X05-pdf | 保存先の PDF を読むだけで開く（`lock-read`） | `srun X05-pdf` | |
 | X05-hk-kill1・X05-hk-kill2 | 引落データの再作成の途中で止める（`kill-after`・`kill-on-change`） | `srun X05-hk-kill1` | X05-hk-after |

@@ -1,0 +1,59 @@
+# G2-F004-4-dates 再入会で、入会年月日を範囲の外から打ち直し、引き継いだ年月だけの欄（前の値が月末日）を打ち直す（QA-001 の直し）
+# 期待値: 打ち直した値で保存される。年月だけの欄は、前の値の日に関係なく、その月の 1 日（台帳 QA-001 の「正しくは」）。触っていない欄は、引き継いだ値のまま
+#   退会した会員は、退会を含めた一覧の 8 行め（F004-4-demo と同じ会員）
+#qa QA-001
+#db qa-demo
+#timeout 600
+sql UPDATE t_kaiin SET Kaiin_DateSotsugyo=#1990/03/31#, Kaiin_DateShuryo=#2100/12/31#, Kaiin_DateShutokuGakui=#1996/03/31# WHERE Kaiin_DateTaikai IS NOT NULL
+login 1 mihon
+wait-long FormMain2 60
+click btnKaiin
+wait-long FormKaiin2 60
+set chkUnUsed checked:true
+select-row grid 7
+key F8
+wait FormKaiin2_DlgEntry
+expect-title 会員データ：追加(再入会)
+show-text iCode
+must expect-value iSotsugyoNengetsu.Value 1990/03/31
+must expect-value iShuryoNengetsu.Value 2100/12/31
+type iNyukaiDate 3026/12/01
+press Tab
+focus iNyukaiDate
+vkey End 1 30
+vkey Back 14 20
+vkey D2 1 30
+vkey D0 1 30
+vkey D2 1 30
+vkey D6 1 30
+vkey Divide 1 30
+vkey D1 1 30
+vkey D2 1 30
+vkey Divide 1 30
+vkey D0 1 30
+vkey D1 1 30
+vkey Tab
+must expect-value iNyukaiDate.Value 2026/12/01
+focus iSotsugyoNengetsu
+vkey End 1 30
+vkey Back 14 20
+vkey D2 1 30
+vkey D2 1 30
+vkey D0 1 30
+vkey D7 1 30
+vkey Divide 1 30
+vkey D0 1 30
+vkey D1 1 30
+vkey Tab
+type iSotsugyoNengetsu 1991/04
+press Tab
+must expect-value iSotsugyoNengetsu.Value 1991/04/01
+type iShuryoNengetsu 平成6年2月
+press Tab
+must expect-value iShuryoNengetsu.Value 1994/02/01
+vkey F11
+wait FormKaiin2
+must expect-sql 2026/12/01 SELECT Kaiin_DateNyukai FROM t_kaiin WHERE ID_Kaiin = (SELECT MAX(ID_Kaiin) FROM t_kaiin)
+must expect-sql 1991/04/01 SELECT Kaiin_DateSotsugyo FROM t_kaiin WHERE ID_Kaiin = (SELECT MAX(ID_Kaiin) FROM t_kaiin)
+must expect-sql 1994/02/01 SELECT Kaiin_DateShuryo FROM t_kaiin WHERE ID_Kaiin = (SELECT MAX(ID_Kaiin) FROM t_kaiin)
+must expect-sql 1996/03/31 SELECT Kaiin_DateShutokuGakui FROM t_kaiin WHERE ID_Kaiin = (SELECT MAX(ID_Kaiin) FROM t_kaiin)

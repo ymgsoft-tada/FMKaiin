@@ -1,0 +1,275 @@
+ok 7 login 1 mihon
+ok 8 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 9 click navMaster
+ok 10 click btnMasterBasic
+ok 11 wait FormMasterBasic2  [タイトル: 基本情報]
+ok 12 capture G6-F035-funckey
+ok 13 layout-check G6-F035  [FORM FormMasterBasic2 DPI=96 Bounds={X=1238,Y=566,Width=596,Height=548} Client={Width=590, Height=519} State=Normal Min={Width=0, Height=0} Screen={X=0,Y=0,Width=3072,Height=1728} Working={X=0,Y=0,Width=3072,Height=1680} Fits1920x1080=True Fits1920x1032=True CLIP=0 OVER=0 TEXT=0 COL=0]
+ok 15 type iName 取消の確かめ  [→ 「取消の確かめ」（6 字）]
+ok 16 vkey Tab  [フォーカス: iNameFurigana]
+ok 17 vkey F12  [フォーカス: SMsgBoxButton]
+ok 18 wait SMsgBox  [タイトル: 確認]
+ok 19 show-top  [SMsgBox [確認] 入力内容をキャンセルします。編集した内容は破棄されますがよろしいですか？]
+ok 20 capture G6-F035-cancel-first
+ok 21 vkey Enter  [フォーカス: iNameFurigana]
+ok 22 wait FormMasterBasic2  [タイトル: 基本情報]
+ok 23 must msgbox-none
+ok 24 must expect-text iName 取消の確かめ
+ok 25 vkey F12  [フォーカス: SMsgBoxButton]
+ok 26 wait SMsgBox  [タイトル: 確認]
+ok 27 vkey Escape  [フォーカス: iNameFurigana]
+ok 28 wait FormMasterBasic2  [タイトル: 基本情報]
+ok 29 must msgbox-none
+ok 30 must expect-text iName 取消の確かめ
+ok 31 vkey F12  [フォーカス: SMsgBoxButton]
+ok 32 wait SMsgBox  [タイトル: 確認]
+ok 33 vkey Tab  [フォーカス: SMsgBoxButton]
+ok 34 capture G6-F035-cancel-tab
+ok 35 vkey Enter  [フォーカス: btnMasterBasic]
+ok 36 wait FormMain2  [タイトル: 会員管理システム]
+ok 37 must msgbox-none
+ok 38 must expect-sql 0 SELECT COUNT(*) FROM t_basic WHERE BAS_Name = '取消の確かめ'
+ok 40 click btnMasterBasic
+ok 41 wait FormMasterBasic2  [タイトル: 基本情報]
+ok 42 key F5
+ok 43 wait FormMasterBasic2_Bank  [タイトル: 銀行情報]
+ok 44 capture G6-F036-funckey
+ok 45 layout-check G6-F036  [FORM FormMasterBasic2_Bank DPI=96 Bounds={X=1243,Y=668,Width=586,Height=343} Client={Width=580, Height=314} State=Normal Min={Width=0, Height=0} Screen={X=0,Y=0,Width=3072,Height=1728} Working={X=0,Y=0,Width=3072,Height=1680} Fits1920x1080=True Fits1920x1032=True CLIP=0 OVER=0 TEXT=0 COL=0]
+ok 46 select-row grid 1
+ok 47 focus grid  [フォーカス: grid]
+ok 48 vkey F4  [フォーカス: SMsgBoxButton]
+ok 49 wait SMsgBox  [タイトル: 警告]
+ok 50 show-top  [SMsgBox [警告] 既に他のデータで使用されているため、削除する事ができません。]
+ok 51 capture G6-F036-used
+ok 52 vkey Enter  [フォーカス: grid]
+ok 53 wait FormMasterBasic2_Bank  [タイトル: 銀行情報]
+ok 54 must msgbox-none
+ok 55 focus grid  [フォーカス: grid]
+ok 56 vkey F4  [フォーカス: SMsgBoxButton]
+ok 57 wait SMsgBox  [タイトル: 警告]
+ok 58 vkey Escape  [フォーカス: grid]
+ok 59 wait FormMasterBasic2_Bank  [タイトル: 銀行情報]
+ok 60 must msgbox-none
+ok 61 must expect-sql 1 SELECT COUNT(*) FROM t_bank WHERE ID_Bank = 1
+ok 62 select-row grid 0
+ok 63 focus grid  [フォーカス: grid]
+ok 64 vkey F4  [フォーカス: SMsgBoxButton]
+ok 65 wait SMsgBox  [タイトル: 確認]
+ok 66 show-top  [SMsgBox [確認] 138 : 横浜銀行　藤沢支店を削除しますか？]
+ok 67 capture G6-F036-del-first
+ok 68 vkey Enter  [フォーカス: grid]
+ok 69 wait FormMasterBasic2_Bank  [タイトル: 銀行情報]
+ok 70 must msgbox-none
+ok 71 must expect-sql 1 SELECT COUNT(*) FROM t_bank WHERE ID_Bank = 2
+ok 72 focus grid  [フォーカス: grid]
+ok 73 vkey F4  [フォーカス: SMsgBoxButton]
+ok 74 wait SMsgBox  [タイトル: 確認]
+ok 75 vkey Escape  [フォーカス: grid]
+ok 76 wait FormMasterBasic2_Bank  [タイトル: 銀行情報]
+ok 77 must msgbox-none
+ok 78 must expect-sql 1 SELECT COUNT(*) FROM t_bank WHERE ID_Bank = 2
+ok 79 focus grid  [フォーカス: grid]
+ok 80 vkey F4  [フォーカス: SMsgBoxButton]
+ok 81 wait SMsgBox  [タイトル: 確認]
+ok 82 vkey Tab  [フォーカス: SMsgBoxButton]
+ok 83 capture G6-F036-del-tab
+ok 84 vkey Enter  [フォーカス: grid]
+ok 85 wait FormMasterBasic2_Bank  [タイトル: 銀行情報]
+ok 86 sleep 1000
+ok 87 must msgbox-none
+ok 88 must expect-sql 0 SELECT COUNT(*) FROM t_bank WHERE ID_Bank = 2
+ok 89 must expect-sql 1 SELECT COUNT(*) FROM t_bank WHERE ID_Bank = 1
+ok 91 key F2
+ok 92 wait FormMasterBasic2_Bank_DlgEntry  [タイトル: 銀行情報：追加]
+ok 93 capture G6-F037-funckey
+ok 94 layout-check G6-F037  [FORM FormMasterBasic2_Bank_DlgEntry DPI=96 Bounds={X=1161,Y=642,Width=750,Height=394} Client={Width=744, Height=365} State=Normal Min={Width=0, Height=0} Screen={X=0,Y=0,Width=3072,Height=1728} Working={X=0,Y=0,Width=3072,Height=1680} Fits1920x1080=True Fits1920x1032=True CLIP=0 OVER=0 TEXT=0 COL=0]
+ok 95 type iBankCode 138  [→ 「138」（3 字）]
+ok 96 vkey Tab  [フォーカス: iShitenCode]
+ok 97 vkey F12  [フォーカス: SMsgBoxButton]
+ok 98 wait SMsgBox  [タイトル: 確認]
+ok 99 show-top  [SMsgBox [確認] 入力内容をキャンセルします。編集した内容は破棄されますがよろしいですか？]
+ok 100 vkey Enter  [フォーカス: iShitenCode]
+ok 101 wait FormMasterBasic2_Bank_DlgEntry  [タイトル: 銀行情報：追加]
+ok 102 must msgbox-none
+ok 103 must expect-text iBankCode 138
+ok 104 vkey F12  [フォーカス: SMsgBoxButton]
+ok 105 wait SMsgBox  [タイトル: 確認]
+ok 106 vkey Escape  [フォーカス: iShitenCode]
+ok 107 wait FormMasterBasic2_Bank_DlgEntry  [タイトル: 銀行情報：追加]
+ok 108 must msgbox-none
+ok 109 vkey F12  [フォーカス: SMsgBoxButton]
+ok 110 wait SMsgBox  [タイトル: 確認]
+ok 111 vkey Tab  [フォーカス: SMsgBoxButton]
+ok 112 vkey Enter  [フォーカス: grid]
+ok 113 wait FormMasterBasic2_Bank  [タイトル: 銀行情報]
+ok 114 must msgbox-none
+ok 115 must expect-sql 1 SELECT COUNT(*) FROM t_bank
+ok 116 key F12
+ok 117 wait FormMasterBasic2  [タイトル: 基本情報]
+ok 118 key F12
+ok 119 wait FormMain2  [タイトル: 会員管理システム]
+ok 121 click btnMasterTantosha
+ok 122 wait FormMasterTantosha2  [タイトル: 担当者マスタ]
+ok 123 capture G6-F038-funckey
+ok 124 layout-check G6-F038  [FORM FormMasterTantosha2 DPI=96 Bounds={X=1303,Y=634,Width=466,Height=411} Client={Width=460, Height=382} State=Normal Min={Width=0, Height=0} Screen={X=0,Y=0,Width=3072,Height=1728} Working={X=0,Y=0,Width=3072,Height=1680} Fits1920x1080=True Fits1920x1032=True CLIP=0 OVER=0 TEXT=0 COL=0]
+ok 125 select-row grid 0
+ok 126 focus grid  [フォーカス: grid]
+ok 127 vkey F4  [フォーカス: SMsgBoxButton]
+ok 128 wait SMsgBox  [タイトル: 警告]
+ok 129 show-top  [SMsgBox [警告] 既に他のデータで使用されているため、削除する事ができません。]
+ok 130 capture G6-F038-used
+ok 131 vkey Enter  [フォーカス: grid]
+ok 132 wait FormMasterTantosha2  [タイトル: 担当者マスタ]
+ok 133 must msgbox-none
+ok 134 select-row grid 1
+ok 135 focus grid  [フォーカス: grid]
+ok 136 vkey F4  [フォーカス: SMsgBoxButton]
+ok 137 wait SMsgBox  [タイトル: 確認]
+ok 138 show-top  [SMsgBox [確認] 2 : 見本　次郎を削除しますか？]
+ok 139 capture G6-F038-del-first
+ok 140 vkey Enter  [フォーカス: grid]
+ok 141 wait FormMasterTantosha2  [タイトル: 担当者マスタ]
+ok 142 must msgbox-none
+ok 143 must expect-sql 1 SELECT COUNT(*) FROM t_tantosha WHERE CD_Tanto = 2
+ok 144 focus grid  [フォーカス: grid]
+ok 145 vkey F4  [フォーカス: SMsgBoxButton]
+ok 146 wait SMsgBox  [タイトル: 確認]
+ok 147 vkey Escape  [フォーカス: grid]
+ok 148 wait FormMasterTantosha2  [タイトル: 担当者マスタ]
+ok 149 must msgbox-none
+ok 150 must expect-sql 1 SELECT COUNT(*) FROM t_tantosha WHERE CD_Tanto = 2
+ok 152 key F2
+ok 153 wait FormMasterTantosha2_DlgEntry  [タイトル: 担当者マスタ：追加]
+ok 154 capture G6-F039-1-funckey
+ok 155 layout-check G6-F039-1  [FORM FormMasterTantosha2_DlgEntry DPI=96 Bounds={X=1313,Y=672,Width=446,Height=334} Client={Width=440, Height=305} State=Normal Min={Width=0, Height=0} Screen={X=0,Y=0,Width=3072,Height=1728} Working={X=0,Y=0,Width=3072,Height=1680} Fits1920x1080=True Fits1920x1032=True CLIP=0 OVER=0 TEXT=0 COL=0]
+ok 156 key F12
+ok 157 wait FormMasterTantosha2  [タイトル: 担当者マスタ]
+ok 159 select-row grid 1
+ok 160 key F3
+ok 161 wait FormMasterTantosha2_DlgEntry  [タイトル: 担当者マスタ：訂正]
+ok 162 capture G6-F039-2-funckey
+ok 163 layout-check G6-F039-2  [FORM FormMasterTantosha2_DlgEntry DPI=96 Bounds={X=1313,Y=672,Width=446,Height=334} Client={Width=440, Height=305} State=Normal Min={Width=0, Height=0} Screen={X=0,Y=0,Width=3072,Height=1728} Working={X=0,Y=0,Width=3072,Height=1680} Fits1920x1080=True Fits1920x1032=True CLIP=0 OVER=0 TEXT=0 COL=0]
+ok 164 key F5
+ok 165 wait FormMasterTantosha2_DlgPwd  [タイトル: 担当者マスタ：パスワード変更]
+ok 166 capture G6-F040-funckey
+ok 167 layout-check G6-F040  [FORM FormMasterTantosha2_DlgPwd DPI=96 Bounds={X=1290,Y=687,Width=492,Height=303} Client={Width=486, Height=274} State=Normal Min={Width=0, Height=0} Screen={X=0,Y=0,Width=3072,Height=1728} Working={X=0,Y=0,Width=3072,Height=1680} Fits1920x1080=True Fits1920x1032=True CLIP=0 OVER=0 TEXT=0 COL=0]
+ok 168 type iPwd_Old mihon2  [→ 「mihon2」（6 字）]
+ok 169 type iPwd_New Kensa22  [→ 「Kensa22」（7 字）]
+ok 170 type iPwd_New2 Kensa22  [→ 「Kensa22」（7 字）]
+ok 171 vkey Tab  [フォーカス: iPwd_Old]
+ok 172 vkey F11  [フォーカス: SMsgBoxButton]
+ok 173 wait SMsgBox  [タイトル: 確認]
+ok 174 show-top  [SMsgBox [確認] パスワードを変更します。よろしいですか？]
+ok 175 capture G6-F040-confirm-first
+ok 176 vkey Enter  [フォーカス: iPwd_Old]
+ok 177 wait FormMasterTantosha2_DlgPwd  [タイトル: 担当者マスタ：パスワード変更]
+ok 178 must msgbox-none
+ok 179 vkey F11  [フォーカス: SMsgBoxButton]
+ok 180 wait SMsgBox  [タイトル: 確認]
+ok 181 vkey Escape  [フォーカス: iPwd_Old]
+ok 182 wait FormMasterTantosha2_DlgPwd  [タイトル: 担当者マスタ：パスワード変更]
+ok 183 must msgbox-none
+ok 184 vkey F11  [フォーカス: SMsgBoxButton]
+ok 185 wait SMsgBox  [タイトル: 確認]
+ok 186 vkey Tab  [フォーカス: SMsgBoxButton]
+ok 187 vkey Enter  [フォーカス: iCode]
+ok 188 wait FormMasterTantosha2_DlgEntry  [タイトル: 担当者マスタ：訂正]
+ok 189 must msgbox-none
+ok 191 vkey F12  [フォーカス: SMsgBoxButton]
+ok 192 wait SMsgBox  [タイトル: 確認]
+ok 193 show-top  [SMsgBox [確認] 入力内容をキャンセルします。編集した内容は破棄されますがよろしいですか？]
+ok 194 vkey Enter  [フォーカス: iCode]
+ok 195 wait FormMasterTantosha2_DlgEntry  [タイトル: 担当者マスタ：訂正]
+ok 196 must msgbox-none
+ok 197 vkey F12  [フォーカス: SMsgBoxButton]
+ok 198 wait SMsgBox  [タイトル: 確認]
+ok 199 vkey Escape  [フォーカス: iCode]
+ok 200 wait FormMasterTantosha2_DlgEntry  [タイトル: 担当者マスタ：訂正]
+ok 201 must msgbox-none
+ok 202 vkey F12  [フォーカス: SMsgBoxButton]
+ok 203 wait SMsgBox  [タイトル: 確認]
+ok 204 vkey Tab  [フォーカス: SMsgBoxButton]
+ok 205 vkey Enter  [フォーカス: grid]
+ok 206 wait FormMasterTantosha2  [タイトル: 担当者マスタ]
+ok 207 must msgbox-none
+ok 208 must expect-sql 1 SELECT COUNT(*) FROM t_tantosha WHERE CD_Tanto = 2 AND TNT_Password = 'mihon2'
+ok 209 key F12
+ok 210 wait FormMain2  [タイトル: 会員管理システム]
+ok 212 click btnMasterBankCode
+ok 213 wait FormMasterBankCode2  [タイトル: 銀行コードマスタ]
+ok 214 capture G6-F041-funckey
+ok 215 layout-check G6-F041  [FORM FormMasterBankCode2 DPI=96 Bounds={X=1175,Y=517,Width=722,Height=646} Client={Width=716, Height=617} State=Normal Min={Width=0, Height=0} Screen={X=0,Y=0,Width=3072,Height=1728} Working={X=0,Y=0,Width=3072,Height=1680} Fits1920x1080=True Fits1920x1032=True CLIP=0 OVER=0 TEXT=0 COL=0]
+ok 216 type iBank 0009  [→ 「0009」（4 字）]
+ok 217 type iShiten 1  [→ 「1」（1 字）]
+ok 218 expect-value dvBankCode.Count 1
+ok 219 select-row grid 0
+ok 220 focus grid  [フォーカス: grid]
+ok 221 vkey F4  [フォーカス: SMsgBoxButton]
+ok 222 wait SMsgBox  [タイトル: 確認]
+ok 223 show-top  [SMsgBox [確認] 銀行コード：9　支店コード:1を削除しますか？]
+ok 224 capture G6-F041-del-first
+ok 225 vkey Enter  [フォーカス: grid]
+ok 226 wait FormMasterBankCode2  [タイトル: 銀行コードマスタ]
+ok 227 must msgbox-none
+ok 228 must expect-sql 1 SELECT COUNT(*) FROM t_bank_code WHERE BCD_Code = 9 AND BCD_CodeShiten = 1
+ok 229 focus grid  [フォーカス: grid]
+ok 230 vkey F4  [フォーカス: SMsgBoxButton]
+ok 231 wait SMsgBox  [タイトル: 確認]
+ok 232 vkey Tab  [フォーカス: SMsgBoxButton]
+ok 233 vkey Enter  [フォーカス: SMsgBoxButton]
+ok 234 wait SMsgBox  [タイトル: 確認]
+ok 235 show-top  [SMsgBox [確認] 削除すると元には戻せません。本当によろしいですか？]
+ok 236 capture G6-F041-del2-first
+ok 237 vkey Enter  [フォーカス: grid]
+ok 238 wait FormMasterBankCode2  [タイトル: 銀行コードマスタ]
+ok 239 must msgbox-none
+ok 240 must expect-sql 1 SELECT COUNT(*) FROM t_bank_code WHERE BCD_Code = 9 AND BCD_CodeShiten = 1
+ok 241 focus grid  [フォーカス: grid]
+ok 242 vkey F4  [フォーカス: SMsgBoxButton]
+ok 243 wait SMsgBox  [タイトル: 確認]
+ok 244 vkey Tab  [フォーカス: SMsgBoxButton]
+ok 245 vkey Enter  [フォーカス: SMsgBoxButton]
+ok 246 wait SMsgBox  [タイトル: 確認]
+ok 247 vkey Escape  [フォーカス: grid]
+ok 248 wait FormMasterBankCode2  [タイトル: 銀行コードマスタ]
+ok 249 must msgbox-none
+ok 250 must expect-sql 1 SELECT COUNT(*) FROM t_bank_code WHERE BCD_Code = 9 AND BCD_CodeShiten = 1
+ok 251 focus grid  [フォーカス: grid]
+ok 252 vkey F4  [フォーカス: SMsgBoxButton]
+ok 253 wait SMsgBox  [タイトル: 確認]
+ok 254 vkey Tab  [フォーカス: SMsgBoxButton]
+ok 255 vkey Enter  [フォーカス: SMsgBoxButton]
+ok 256 wait SMsgBox  [タイトル: 確認]
+ok 257 vkey Tab  [フォーカス: SMsgBoxButton]
+ok 258 capture G6-F041-del2-tab
+ok 259 vkey Enter  [フォーカス: grid]
+ok 260 wait FormMasterBankCode2  [タイトル: 銀行コードマスタ]
+ok 261 sleep 1000
+ok 262 must msgbox-none
+ok 263 must expect-sql 0 SELECT COUNT(*) FROM t_bank_code WHERE BCD_Code = 9 AND BCD_CodeShiten = 1
+ok 265 key F2
+ok 266 wait FormMasterBankCode2_DlgEntry  [タイトル: 銀行コードマスタ：追加]
+ok 267 capture G6-F042-funckey
+ok 268 layout-check G6-F042  [FORM FormMasterBankCode2_DlgEntry DPI=96 Bounds={X=1161,Y=674,Width=750,Height=332} Client={Width=744, Height=303} State=Normal Min={Width=0, Height=0} Screen={X=0,Y=0,Width=3072,Height=1728} Working={X=0,Y=0,Width=3072,Height=1680} Fits1920x1080=True Fits1920x1032=True CLIP=0 OVER=0 TEXT=0 COL=0]
+ok 269 type iBankCode 9999  [→ 「9999」（4 字）]
+ok 270 vkey Tab  [フォーカス: iNameBank]
+ok 271 vkey F12  [フォーカス: SMsgBoxButton]
+ok 272 wait SMsgBox  [タイトル: 確認]
+ok 273 show-top  [SMsgBox [確認] 入力内容をキャンセルします。編集した内容は破棄されますがよろしいですか？]
+ok 274 vkey Enter  [フォーカス: iNameBank]
+ok 275 wait FormMasterBankCode2_DlgEntry  [タイトル: 銀行コードマスタ：追加]
+ok 276 must msgbox-none
+ok 277 vkey F12  [フォーカス: SMsgBoxButton]
+ok 278 wait SMsgBox  [タイトル: 確認]
+ok 279 vkey Escape  [フォーカス: iNameBank]
+ok 280 wait FormMasterBankCode2_DlgEntry  [タイトル: 銀行コードマスタ：追加]
+ok 281 must msgbox-none
+ok 282 vkey F12  [フォーカス: SMsgBoxButton]
+ok 283 wait SMsgBox  [タイトル: 確認]
+ok 284 vkey Tab  [フォーカス: SMsgBoxButton]
+ok 285 vkey Enter  [フォーカス: grid]
+ok 286 wait FormMasterBankCode2  [タイトル: 銀行コードマスタ]
+ok 287 must msgbox-none
+ok 288 key F12
+ok 289 wait FormMain2  [タイトル: 会員管理システム]
+ALL PASSED

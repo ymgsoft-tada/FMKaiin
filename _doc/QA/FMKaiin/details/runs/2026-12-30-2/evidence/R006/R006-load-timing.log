@@ -1,0 +1,135 @@
+# 行	命令の時間(ms)	開始からの時間(ms)	命令
+8	1078	1078	login 1 mihon
+9	6210	7289	wait FormMain2
+11	309	7598	click navKaiin
+12	310	7908	click btnRepKaihiUchiwakeMonth
+13	756	8664	wait FormOutKaihiUchiwakeMonth2
+16	2	8666	set iTaishoYM 2026/11/01
+17	9	8675	set iKaiinFrom index:-1
+18	8	8683	set iKaiinTo index:-1
+19	5	8688	set iZaisekiFrom index:1
+20	3	8691	set iZaisekiTo index:2
+21	2	8693	set iUchiwakeFrom index:0
+22	1	8694	show-value iTaishoYM.Value
+23	0	8694	show-value iKaiinFrom.SelectedValue
+24	0	8694	show-value iKaiinTo.SelectedValue
+25	1	8695	show-value iZaisekiFrom.SelectedIndex
+26	0	8695	show-value iZaisekiTo.SelectedIndex
+27	1	8696	show-value iUchiwakeFrom.SelectedIndex
+28	164	8860	res
+29	311	9172	key F9
+30	1543	10715	wait-long FormReportPreview2 300
+31	1	10716	show-value repInfo.MaxPage
+32	308	11024	click btnSave
+33	1613	12637	filedialog out\r006-l2611.pdf
+34	972	13609	wait-long FormReportPreview2 600
+35	310	13919	close
+36	131	14051	res
+37	736	14787	wait FormOutKaihiUchiwakeMonth2
+38	308	15095	key F12
+39	755	15850	wait FormMain2
+41	307	16157	click navKaiin
+42	309	16466	click btnRepKaihiUchiwakeYear
+43	755	17221	wait FormOutKaihiUchiwakeYear2
+46	1	17222	set iTaishoYear 2026/01/01
+47	3	17225	set iKaiinFrom index:-1
+48	5	17230	set iKaiinTo index:-1
+49	9	17239	set iZaisekiFrom index:1
+50	4	17243	set iZaisekiTo index:2
+51	4	17247	set iUchiwakeFrom index:0
+52	1	17248	show-value iTaishoYear.Value
+53	1	17249	show-value iKaiinFrom.SelectedValue
+54	1	17250	show-value iKaiinTo.SelectedValue
+55	1	17251	show-value iZaisekiFrom.SelectedIndex
+56	0	17251	show-value iZaisekiTo.SelectedIndex
+57	1	17252	show-value iUchiwakeFrom.SelectedIndex
+58	145	17397	res
+59	303	17700	key F9
+60	866	18566	wait-long FormReportPreview2 300
+61	0	18567	show-value repInfo.MaxPage
+62	320	18887	click btnSave
+63	1748	20635	filedialog out\r007-l2026.pdf
+64	743	21378	wait-long FormReportPreview2 600
+65	309	21687	close
+66	132	21819	res
+67	749	22568	wait FormOutKaihiUchiwakeYear2
+68	308	22876	key F12
+69	758	23634	wait FormMain2
+71	306	23940	click navKaiin
+72	310	24251	click btnRepKaihiList
+73	755	25006	wait FormOutKaihiList2
+76	3	25009	set iTypeKaihiFrom index:0
+77	4	25013	set iTypeKaihiTo index:0
+78	7	25020	set iKaihiFrom index:-1
+79	4	25024	set iKaihiTo index:-1
+80	7	25031	set iFlgBankList checked:false
+81	7	25038	set iFlgHidden checked:true
+82	0	25038	show-value iTypeKaihiFrom.SelectedIndex
+83	1	25039	show-value iTypeKaihiTo.SelectedIndex
+84	0	25039	show-value iKaihiFrom.SelectedValue
+85	0	25039	show-value iKaihiTo.SelectedValue
+86	0	25039	show-value iFlgBankList.Checked
+87	0	25039	show-value iFlgHidden.Checked
+88	121	25160	res
+89	311	25471	key F9
+90	759	26230	wait-long FormReportPreview2 300
+91	0	26230	show-value repInfo.MaxPage
+92	309	26539	click btnSave
+93	1486	28026	filedialog out\r008-l-hidden.pdf
+94	742	28768	wait-long FormReportPreview2 600
+95	307	29075	close
+96	120	29195	res
+97	749	29944	wait FormOutKaihiList2
+100	6	29950	set iTypeKaihiFrom index:0
+101	4	29954	set iTypeKaihiTo index:0
+102	5	29959	set iKaihiFrom index:-1
+103	3	29962	set iKaihiTo index:-1
+104	6	29968	set iFlgBankList checked:true
+105	3	29971	set iFlgHidden checked:true
+106	1	29972	show-value iTypeKaihiFrom.SelectedIndex
+107	1	29973	show-value iTypeKaihiTo.SelectedIndex
+108	0	29973	show-value iKaihiFrom.SelectedValue
+109	0	29973	show-value iKaihiTo.SelectedValue
+110	0	29973	show-value iFlgBankList.Checked
+111	1	29974	show-value iFlgHidden.Checked
+112	131	30105	res
+113	303	30408	key F9
+114	744	31152	wait-long FormReportPreview2 300
+115	0	31152	show-value repInfo.MaxPage
+116	307	31459	click btnSave
+117	1612	33072	filedialog out\r009-l-hidden.pdf
+118	756	33828	wait-long FormReportPreview2 600
+119	310	34138	close
+120	151	34289	res
+121	749	35038	wait FormOutKaihiList2
+122	307	35345	key F12
+123	755	36100	wait FormMain2
+125	306	36406	click navKaiin
+126	310	36716	click btnRepKaihiYoteiYear
+127	757	37473	wait FormOutKaihiYoteiYear2
+130	3	37476	set iTaishoYM 2026/01/01
+131	9	37485	set iKaiinFrom index:-1
+132	10	37495	set iKaiinTo index:-1
+133	12	37507	set iZaisekiFrom index:1
+134	10	37517	set iZaisekiTo index:2
+135	7	37524	set iIryoFrom index:-1
+136	6	37530	set iIryoTo index:-1
+137	7	37537	show-value iTaishoYM.Value
+138	5	37542	show-value iKaiinFrom.SelectedValue
+139	0	37542	show-value iKaiinTo.SelectedValue
+140	0	37542	show-value iZaisekiFrom.SelectedIndex
+141	1	37543	show-value iZaisekiTo.SelectedIndex
+142	0	37543	show-value iIryoFrom.SelectedValue
+143	1	37544	show-value iIryoTo.SelectedValue
+144	146	37690	res
+145	310	38000	key F9
+146	1253	39253	wait-long FormReportPreview2 300
+147	0	39253	show-value repInfo.MaxPage
+148	309	39562	click btnSave
+149	1672	41234	filedialog out\r010-l2601.pdf
+150	1069	42303	wait-long FormReportPreview2 600
+151	307	42610	close
+152	170	42780	res
+153	759	43539	wait FormOutKaihiYoteiYear2
+154	308	43847	key F12
+155	756	44603	wait FormMain2

@@ -1,0 +1,39 @@
+# X01（2026-12-30-2、XA）: 改元のあった年（2019）の、年間会費徴収明細書（R016）を、前の版（1.0.1）と並べる。年は「2019」と「H31」で打つ
+#   年会費内訳書（R007）の 2019 年分は、負荷用のデータで出せる会員の範囲が分かっていないので入れない（選んだ会員はどの版も「出力するデータがありません。」。デモ用で並べるのは xa-dates）
+#look 出力を並べるだけ。正しい値は、QA-134 の直し（どちらの打ち方でも同じ明細書、題は「令和01年分」）。比べは両方の版の PDF の突き合わせで行う
+#db qa-load
+#timeout 3600
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+click btnRepChosyuMeisaiYear
+wait FormOutChosyuMeisaiYear2
+sleep 700
+set iKaiinFrom index:5
+set iKaiinTo index:15
+try type iTaishoYear 2019
+try vkey Tab
+show-value iTaishoYear.Value
+show-text iTaishoYear
+key F9
+wait-long FormReportPreview2 1800
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\cy-2019.pdf
+wait-long FormReportPreview2 1800
+close
+wait FormOutChosyuMeisaiYear2
+try type iTaishoYear H31
+try vkey Tab
+show-value iTaishoYear.Value
+show-text iTaishoYear
+key F9
+wait-long FormReportPreview2 1800
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\cy-h31.pdf
+wait-long FormReportPreview2 1800
+close
+wait FormOutChosyuMeisaiYear2
+key F12
+wait FormMain2

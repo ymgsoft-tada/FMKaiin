@@ -1,0 +1,26 @@
+# G10-r007-fakenow アプリの中だけ今日を 2019/04/30 にずらし、年会費内訳書（F014）を開いて年を打たずに出す。題の元号を見る（QA-134 の残り）。PC の時計は変えない
+#   期待値: 欄の値は 2019/12/31、表示は「令和 01年」。題は欄の表示と同じ「令和01年分」（照らしは G10-r007-fakenow.check.py）
+#qa QA-134
+#db qa-demo
+#timeout 900
+wait FormLogin2
+fake-now 2019/04/30 10:00:00
+culture
+login 1 mihon
+wait-long FormMain2 120
+click navKaiin
+click btnRepKaihiUchiwakeYear
+wait FormOutKaihiUchiwakeYear2
+must expect-value iTaishoYear.Value 2019/12/31
+set iKaiinFrom index:0
+set iKaiinTo index:0
+show-text iTaishoYear
+key F9
+wait-long FormReportPreview2 300
+click btnSave
+filedialog out\open.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiUchiwakeYear2
+key F12
+wait FormMain2

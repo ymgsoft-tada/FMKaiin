@@ -76,5 +76,31 @@ def check(out, path, ym, mmdd, bank_id=None):
     for x in bad: print("  NG", x)
     if not bad: print("  ok すべての欄が DB と一致")
     return not bad
+def check_expected(path, csvpath, ym):
+    """FB のデータの件数と、会員ごとの金額を、期待値の CSV（testdata/expected/<組>/hikiotoshi_kaiin.csv。流した後の DB ではない）と比べる。
+    check() は流した後の DB と比べるので、アプリが作った引落データの行が誤っていても、FB がその行と合っていれば NG にならない（会員 5001、QA-002）。
+    期待値は、会員×口座（支払 1〜3）の合計が 0 円より多いものを 1 件とする（check() と同じ決まり）。FB の中では口座の番号が分からないので、
+    同じ会員の件は、金額の並びで比べる"""
+    bad = []
+    b, R = parse(path, bad)
+    bad = []  # 字の形の NG は check() が出すので、ここでは件数と金額だけを見る
+    exp = collections.defaultdict(list)
+    with open(csvpath, encoding="utf-8-sig", newline="") as f:
+        for r in csv.DictReader(f):
+            if r["月度"] != ym: continue
+            for col in ("口座①", "口座②", "口座③"):
+                if int(r[col]) > 0: exp[int(r["会員コード"])].append(int(r[col]))
+    got = collections.defaultdict(list)
+    for d in R[1:-2]:
+        if d is not None: got[int(d["顧客"])].append(int(d["金額"]))
+    for cd in sorted(set(got) | set(exp)):
+        g = sorted(got.get(cd, [])); e = sorted(exp.get(cd, []))
+        if g != e: bad.append(f"期待値 会員 {cd} の金額: 出力 {g} 期待 {e}")
+    tot = sum(sum(v) for v in got.values()); etot = sum(sum(v) for v in exp.values())
+    if tot != etot: bad.append(f"期待値 合計: 出力 {tot} 期待 {etot}")
+    print(f"{os.path.basename(path)}: 期待値の CSV と比べた {sum(len(v) for v in exp.values())} 件 {etot:,} 円")
+    for x in bad: print("  NG", x)
+    if not bad: print("  ok 件数と金額が期待値と一致")
+    return not bad
 if __name__ == "__main__":
     a = sys.argv; sys.exit(0 if check(a[1], a[2], a[3], a[4]) else 1)

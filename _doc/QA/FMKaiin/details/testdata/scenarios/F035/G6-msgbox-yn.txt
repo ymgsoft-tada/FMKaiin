@@ -1,0 +1,59 @@
+# G6-msgbox-yn 知らせの窓（SMsgBox）の「はい(Y)」「いいえ(N)」を、Y・N のキーで答える（銀行情報 F036 と担当者マスタ F038 の削除の確かめ、基本情報 F035 の取り消しの確かめ）
+#   期待値の根拠: ボタンの字に (Y)・(N) と出ている。押した後の DB と画面で、どちらのボタンが押されたかを見る
+#db qa-demo
+#timeout 900
+login 1 mihon
+wait-long FormMain2 120
+click navMaster
+click btnMasterBasic
+wait FormMasterBasic2
+type iName 取消のＹＮ
+vkey Tab
+vkey F12
+wait SMsgBox
+vkey N
+wait FormMasterBasic2
+must msgbox-none
+must expect-text iName 取消のＹＮ
+key F5
+wait FormMasterBasic2_Bank
+select-row grid 0
+focus grid
+vkey F4
+wait SMsgBox
+show-top
+vkey N
+wait FormMasterBasic2_Bank
+sleep 500
+must msgbox-none
+must expect-sql 1 SELECT COUNT(*) FROM t_bank WHERE ID_Bank = 2
+focus grid
+vkey F4
+wait SMsgBox
+vkey Y
+wait FormMasterBasic2_Bank
+sleep 1000
+must msgbox-none
+must expect-sql 0 SELECT COUNT(*) FROM t_bank WHERE ID_Bank = 2
+key F12
+wait FormMasterBasic2
+vkey F12
+wait SMsgBox
+vkey Y
+wait FormMain2
+must msgbox-none
+must expect-sql 0 SELECT COUNT(*) FROM t_basic WHERE BAS_Name = '取消のＹＮ'
+click btnMasterTantosha
+wait FormMasterTantosha2
+select-row grid 1
+focus grid
+vkey F4
+wait SMsgBox
+show-top
+vkey N
+wait FormMasterTantosha2
+sleep 500
+must msgbox-none
+must expect-sql 1 SELECT COUNT(*) FROM t_tantosha WHERE CD_Tanto = 2
+key F12
+wait FormMain2

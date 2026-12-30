@@ -1,0 +1,80 @@
+# G2-F004-2-dates 会員の訂正で、年月だけの欄を打ち直す。前の値の日（月末日など）を引き継がないか（QA-001 の直し、SDateBox.PeriodEdge）
+# 期待値: 打った年月の 1 日で保存される。前の値が月末日でも、範囲の端（2100/12/31）でも同じ（台帳 QA-001 の「正しくは」）。触っていない欄は、DB の値のまま（PeriodEdge は利用者の入力にだけ効く）
+#   無い日付は、前の値に戻る（値は変わらない）。知らせが出ないのは QA-003 で、ここでは比べない
+#qa QA-001 QA-003
+#db qa-demo
+#timeout 600
+sql UPDATE t_kaiin SET Kaiin_DateSotsugyo=#1990/03/31#, Kaiin_DateShuryo=#2100/12/31#, Kaiin_DateShutokuGakui=#1996/03/31# WHERE CD_Kaiin = 10001
+login 1 mihon
+wait-long FormMain2 60
+click btnKaiin
+wait-long FormKaiin2 60
+select-row grid 0
+key F3
+wait FormKaiin2_DlgEntry
+must expect-text iCode 10001
+show-value iBirthday.Value
+show-value iNyukaiDate.Value
+must expect-value iSotsugyoNengetsu.Value 1990/03/31
+type iSotsugyoNengetsu 1992/04
+press Tab
+must expect-value iSotsugyoNengetsu.Value 1992/04/01
+focus iShuryoNengetsu
+vkey End 1 30
+vkey Back 14 20
+vkey H 1 30
+vkey D6 1 30
+vkey Decimal 1 30
+vkey D2 1 30
+vkey Tab
+must expect-value iShuryoNengetsu.Value 1994/02/01
+# 範囲の外から打ち直す（キー）
+focus iSotsugyoNengetsu
+vkey End 1 30
+vkey Back 14 20
+vkey D2 1 30
+vkey D2 1 30
+vkey D0 1 30
+vkey D7 1 30
+vkey Divide 1 30
+vkey D0 1 30
+vkey D1 1 30
+vkey Tab
+focus iSotsugyoNengetsu
+vkey End 1 30
+vkey Back 14 20
+vkey D1 1 30
+vkey D9 1 30
+vkey D9 1 30
+vkey D2 1 30
+vkey Divide 1 30
+vkey D0 1 30
+vkey D4 1 30
+vkey Tab
+must expect-value iSotsugyoNengetsu.Value 1992/04/01
+# 無い日付は前の値のまま
+type iBirthday 1965/2/30
+press Tab
+show-value iBirthday.Value
+focus iBirthday
+vkey End 1 30
+vkey Back 14 20
+vkey D1 1 30
+vkey D9 1 30
+vkey D6 1 30
+vkey D5 1 30
+vkey Divide 1 30
+vkey D2 1 30
+vkey Divide 1 30
+vkey D3 1 30
+vkey D0 1 30
+vkey Tab
+show-value iBirthday.Value
+type iMail1 dates@example.jp
+vkey F11
+wait FormKaiin2
+must expect-sql 1992/04/01 SELECT Kaiin_DateSotsugyo FROM t_kaiin WHERE CD_Kaiin = 10001
+must expect-sql 1994/02/01 SELECT Kaiin_DateShuryo FROM t_kaiin WHERE CD_Kaiin = 10001
+must expect-sql 1996/03/31 SELECT Kaiin_DateShutokuGakui FROM t_kaiin WHERE CD_Kaiin = 10001
+must expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE CD_Kaiin = 10001 AND Kaiin_DateBirth IS NOT NULL
+show-sql SELECT Kaiin_DateBirth FROM t_kaiin WHERE CD_Kaiin = 10001

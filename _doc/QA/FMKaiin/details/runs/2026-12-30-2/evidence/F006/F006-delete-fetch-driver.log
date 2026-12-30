@@ -1,0 +1,34 @@
+ok 7 login 1 mihon
+ok 8 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 9 click navKaiin
+ok 10 click btnKaiin
+ok 11 wait-long FormKaiin2 60  [タイトル: 会員データ]
+ok 12 select-row grid 1
+ok 13 key F9
+ok 14 wait FormKaiin2_DlgChosei  [タイトル: 会員情報：会費予定額調整]
+ok 15 expect-text iKaiin 10002*
+ok 16 expect-value dvGrid.Count 1
+ok 17 vkey F2  [フォーカス: iDateYM]
+ok 18 show-focus  [フォーカス: iDateYM]
+ok 19 type iDateYM 2027/04  [→ 「2027/04」（7 字）]
+ok 20 press Tab
+ok 21 type iKaihi 12000  [→ 「12000」（5 字）]
+ok 22 press Tab
+ok 23 type iCost 4444  [→ 「4444」（4 字）]
+ok 24 show-focus  [フォーカス: iCost]
+ok 25 capture F006-T01-before-f4
+ok 26 vkey F4  [フォーカス: SMsgBoxButton]
+ok 27 msgbox Yes 削除  [メッセージ: [確認] 選択中の行を削除しますか？]
+ok 28 wait FormKaiin2_DlgChosei  [タイトル: 会員情報：会費予定額調整]
+ok 29 expect-value dvGrid.Count 1
+    ID_Auto	ID_Kaiin	ID_Kaihi	KCS_DateYM	KCS_Cost	KCS_Memo	KCS_Shiharai	LastUpdate
+    2	2	553	2026/05/01	4444	前月の払い過ぎ	1	2026/12/01 10:00:00
+    （1 行）
+ok 30 show-table dvGrid
+ok 31 capture F006-T01-after-f4
+ok 32 vkey F11  [フォーカス: grid]
+ok 33 wait FormKaiin2  [タイトル: 会員データ]
+ok 34 show-sql SELECT KCS_Cost FROM t_kaiin_chosei WHERE ID_Auto = 2  [値: 4444]
+ok 35 must expect-sql 1 SELECT COUNT(*) FROM t_kaiin_chosei WHERE ID_Kaiin = 2
+NG 36 must expect-sql -5250 SELECT KCS_Cost FROM t_kaiin_chosei WHERE ID_Auto = 2 : ScenarioException: 期待: -5250 / 実際: 4444（止めずに続けた）
+FAILED 1

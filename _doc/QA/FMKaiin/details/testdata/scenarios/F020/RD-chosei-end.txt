@@ -1,0 +1,102 @@
+# RD-chosei-end 直す前の版で会費予定額調整の年月が月末日（2027/02/28）のまま保存された行（R026-qa001 と同じ形を sql で作る）が、今の版の引落データ作成（2027/02）でどう扱われるか、会費予定額調整の画面で直せるか、直した後に引落データと R026 がどうなるか
+#look 直す前の版の残した行を、その月の行として扱うか、直す手段を作るかが決まっていない（QA-176 の「正しくは」）。値と DB の行を書き出すだけ。R026 の照らしは担当が r026lib で行う
+#qa QA-176
+#db qa-demo
+#timeout 1800
+sql UPDATE t_kaiin_chosei SET KCS_DateYM=#2027/02/28# WHERE KCS_Cost=6000 AND ID_Kaiin IN (SELECT ID_Kaiin FROM t_kaiin WHERE CD_Kaiin=10015)
+show-sql SELECT COUNT(*) FROM t_kaiin_chosei WHERE KCS_DateYM=#2027/02/28#
+login 1 mihon
+wait FormMain2
+# ---- 引落データ作成 2027/02（調整の月末日の行は効くか）
+click navHikiotoshi
+click btnHikiotoshi
+wait FormHikiotoshi2
+type iDateYM 2027/02
+press Tab
+wait FormHikiotoshi2
+key F5
+msgbox Yes
+msgbox OK
+wait FormHikiotoshi2
+show-value iTotalCount.Value
+show-value iTotalCost.Value
+show-sql SELECT COUNT(*) & ' / ' & SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/02/01#
+show-sql SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/02/01# AND ID_Kaiin IN (SELECT ID_Kaiin FROM t_kaiin WHERE CD_Kaiin=10015)
+dump-sql out\hiki-10015-before.tsv SELECT ID_Kaihi, Hiki_Cost, Hiki_Shiharai FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/02/01# AND ID_Kaiin IN (SELECT ID_Kaiin FROM t_kaiin WHERE CD_Kaiin=10015) ORDER BY ID_Kaihi
+key F12
+wait FormMain2
+# ---- R026 直す前
+click navKaiin
+click btnXlsShiminByoin
+wait FormOutExcelShimingyoinKaihi2
+type iYear 2026
+press Tab
+set iPeriod index:2
+set rdoShi checked:true
+key F11
+filedialog out\before-2026-3-Shi.xlsx
+sleep 1500
+wait FormOutExcelShimingyoinKaihi2
+key F12
+wait FormMain2
+# ---- 会費予定額調整の画面で、月末日の行を開く（1 回め: 何も変えずに登録）
+click btnKaiin
+wait-long FormKaiin2 60
+type iSearch 10015
+select-row grid 0
+vkey F9
+wait FormKaiin2_DlgChosei
+show-table dvGrid
+show-text iDateYM
+show-value iDateYM.Value
+capture RD-chosei-open
+vkey F11
+wait FormKaiin2
+show-sql SELECT KCS_DateYM & ' / ' & KCS_Cost FROM t_kaiin_chosei WHERE KCS_Cost = 6000
+# ---- 2 回め: 年月を打ち直して登録
+vkey F9
+wait FormKaiin2_DlgChosei
+select-row grid 0
+call sgrid.SelectInput
+focus iDateYM
+type iDateYM 2027/02
+vkey Tab
+show-text iDateYM
+show-value iDateYM.Value
+vkey F11
+wait FormKaiin2
+show-sql SELECT KCS_DateYM & ' / ' & KCS_Cost FROM t_kaiin_chosei WHERE KCS_Cost = 6000
+vkey F12
+wait FormMain2
+# ---- 引落データ 2027/02 の作り直し
+click navHikiotoshi
+click btnHikiotoshi
+wait FormHikiotoshi2
+type iDateYM 2027/02
+press Tab
+wait FormHikiotoshi2
+key F5
+msgbox Yes
+msgbox Yes
+msgbox OK
+wait FormHikiotoshi2
+show-value iTotalCost.Value
+show-sql SELECT COUNT(*) & ' / ' & SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/02/01#
+show-sql SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/02/01# AND ID_Kaiin IN (SELECT ID_Kaiin FROM t_kaiin WHERE CD_Kaiin=10015)
+dump-sql out\hiki-10015-after.tsv SELECT ID_Kaihi, Hiki_Cost, Hiki_Shiharai FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/02/01# AND ID_Kaiin IN (SELECT ID_Kaiin FROM t_kaiin WHERE CD_Kaiin=10015) ORDER BY ID_Kaihi
+key F12
+wait FormMain2
+# ---- R026 直した後
+click navKaiin
+click btnXlsShiminByoin
+wait FormOutExcelShimingyoinKaihi2
+type iYear 2026
+press Tab
+set iPeriod index:2
+set rdoShi checked:true
+key F11
+filedialog out\after-2026-3-Shi.xlsx
+sleep 1500
+wait FormOutExcelShimingyoinKaihi2
+key F12
+wait FormMain2

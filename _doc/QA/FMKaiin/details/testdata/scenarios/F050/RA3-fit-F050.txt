@@ -1,0 +1,44 @@
+# RA3-fit-F050 旧データ移行（F050。SU だけが開ける）を、倍率 125% で 1920×1080・125%（作業領域 1920×1020）と、1600×900（作業領域 1600×840。1920×1080・150% と画面との比が同じ）のディスプレイに見せて開く。作業領域に収まらないときにスクロールになるか（QA-054 の直し）
+#   命令 fake-monitor・scroll-to は G2 が足したもの（testdata/tools/G2Commands.cs）
+# SU のパスワードは書かない。流す前に testdata/tools/fill-su-password.ps1 で埋めた写しを作る（testdata/README.md）
+#look 大きさ・スクロールの範囲を書き出して撮るだけ
+#qa QA-054
+#dpi-aware
+#db qa-demo
+#timeout 600
+login 0 <SUのパスワード>
+wait-long FormMain2 120
+fake-monitor 1920 1080 1020
+click navMaster
+click btnMasterKyuDataIko
+wait FormKyuDataIko2
+try show-value Size
+try show-value ClientSize
+try show-value Location
+try show-value AutoScroll
+try show-value AutoScrollMinSize
+try show-value DisplayRectangle
+try show-value VerticalScroll.Visible
+try show-value HorizontalScroll.Visible
+capture RA3-125-F050
+scroll-to 0 9999
+try show-value DisplayRectangle
+close
+wait FormMain2
+fake-monitor 1600 900 840
+click navMaster
+click btnMasterKyuDataIko
+wait FormKyuDataIko2
+try show-value Size
+try show-value ClientSize
+try show-value Location
+try show-value AutoScroll
+try show-value AutoScrollMinSize
+try show-value DisplayRectangle
+try show-value VerticalScroll.Visible
+try show-value HorizontalScroll.Visible
+capture RA3-150-F050
+scroll-to 0 9999
+try show-value DisplayRectangle
+close
+wait FormMain2

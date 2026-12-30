@@ -1,0 +1,20 @@
+# FB-F050-drop 旧データ移行（F050）のファイルの欄（SFileSelect）へファイルを落としたときの処理を、マウスを使わずに呼ぶ（F050 の A6 要D&D。FH-drop を F050 の欄で流す形）
+#   <データのフォルダー> のファイルは、流す前に作って置く（書き方は product-model.md の「残すシナリオと失敗の控え」。作る道具は F007/F007-gen.py・F050/redo-RE-mk-kaihi-xlsx.py）
+#   期待値: 落としたパスが欄に入り、複数なら先頭だけが入る（FH-drop と同じ。notes/cannot-check.md の K-15）
+# SU のパスワードは書かない。流す前に testdata/tools/fill-su-password.ps1 で埋めた写しを作る
+#db qa-demo
+#timeout 600
+login 0 <SUのパスワード>
+wait-long FormMain2 120
+click navMaster
+click btnMasterKyuDataIko
+wait FormKyuDataIko2
+drop-info iFileKaihi1
+drop-files iFileKaihi1 <データのフォルダー>\re-kaihi1.xlsx
+must expect-text iFileKaihi1 <データのフォルダー>\re-kaihi1.xlsx
+drop-info iFileKaiinText
+drop-files iFileKaiinText <データのフォルダー>\g12-kaiin-text.csv|<データのフォルダー>\g12-kaiin.csv
+must expect-text iFileKaiinText <データのフォルダー>\g12-kaiin-text.csv
+drop-files iFileKaiinExcel <データのフォルダー>\g12-kaiin.csv
+must expect-text iFileKaiinExcel <データのフォルダー>\g12-kaiin.csv
+must msgbox-none

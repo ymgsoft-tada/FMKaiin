@@ -1,0 +1,139 @@
+# F020: 年を打ち間違えて直してから、作成・同じ画面での作り直し・開き直しての作り直し・翌月の作成を続け、その後の FB データと徴収明細書（Excel）が正しいか
+#   期待値（QA-001 の正しくは・INV-67）: 打ち直した年月の 1 日として扱う。作り直しても二重にならず、2027/01 は 83 行・276,466 円、2027/02 は 82 行・271,216 円（testdata/expected/demo の hikiotoshi_month.csv）
+#   期待値: FB データの件数と金額は hikiotoshi_month.csv の「FBの件数」「FBの金額」、徴収明細書の 2027 年 1 月・2 月の欄は hikiotoshi_kaiin.csv の同じ月度（1 回分）。照らすのは G4-F020-qa001-chain.check.py
+#qa QA-001
+#db qa-demo
+#timeout 1500
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+click btnHikiotoshi
+wait FormHikiotoshi2
+expect-sql 0 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM >= #2027/01/01#
+# ---- 2027/01: 3027/01 と打ち間違えて直し、作成
+type iDateYM 3027/01
+press Tab
+wait FormHikiotoshi2
+show-value iDateYM.Value
+type iDateYM 2027/01
+press Tab
+wait FormHikiotoshi2
+must expect-value iDateYM.Value 2027/01/01
+key F5
+msgbox Yes
+msgbox OK
+wait FormHikiotoshi2
+must expect-sql 83 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/01#
+must expect-sql 0 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM > #2027/01/01# AND Hiki_DateYM <= #2027/01/31#
+must expect-value iTotalCost.Value 276466
+# ---- 同じ画面で 2207/01 と打ち間違えて直し、作り直す
+type iDateYM 2207/01
+press Tab
+wait FormHikiotoshi2
+type iDateYM 2027/01
+press Tab
+wait FormHikiotoshi2
+must expect-value iDateYM.Value 2027/01/01
+key F5
+msgbox Yes
+msgbox Yes
+msgbox OK
+wait FormHikiotoshi2
+must expect-sql 83 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM >= #2027/01/01# AND Hiki_DateYM <= #2027/01/31#
+must expect-sql 276466 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM >= #2027/01/01# AND Hiki_DateYM <= #2027/01/31#
+must expect-value iTotalCost.Value 276466
+key F12
+wait FormMain2
+# ---- 開き直して、和暦の重ね打ち 88/01 で打ち間違えて直し、作り直す
+click btnHikiotoshi
+wait FormHikiotoshi2
+type iDateYM 88/01
+press Tab
+wait FormHikiotoshi2
+show-value iDateYM.Value
+type iDateYM 2027/01
+press Tab
+wait FormHikiotoshi2
+must expect-value iDateYM.Value 2027/01/01
+key F5
+msgbox Yes
+msgbox Yes
+msgbox OK
+wait FormHikiotoshi2
+must expect-sql 83 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM >= #2027/01/01# AND Hiki_DateYM <= #2027/01/31#
+must expect-sql 276466 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM >= #2027/01/01# AND Hiki_DateYM <= #2027/01/31#
+# ---- 翌月 2027/02 を、3027/02 と打ち間違えて直して作る
+type iDateYM 3027/02
+press Tab
+wait FormHikiotoshi2
+type iDateYM 2027/02
+press Tab
+wait FormHikiotoshi2
+must expect-value iDateYM.Value 2027/02/01
+key F5
+msgbox Yes
+msgbox OK
+wait FormHikiotoshi2
+must expect-sql 82 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM >= #2027/02/01# AND Hiki_DateYM <= #2027/02/28#
+must expect-sql 271216 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/02/01#
+must expect-value iTotalCost.Value 271216
+must expect-sql 0 SELECT COUNT(*) FROM t_hikiotoshi WHERE DAY(Hiki_DateYM) <> 1
+capture F020-qa001-feb
+key F12
+wait FormMain2
+dump-sql out\hiki-2027.tsv SELECT ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai FROM t_hikiotoshi WHERE Hiki_DateYM >= #2027/01/01# ORDER BY ID_Hikiotoshi
+# ---- FB データ（2027/01 と 2027/02。どちらも打ち間違えて直す）
+click btnCreateBankFile
+wait FormCreateBankFile2
+type iDateYM 3027/01
+press Tab
+type iDateYM 2027/01
+press Tab
+must expect-value iDateYM.Value 2027/01/01
+type iDate 2027/01/25
+press Tab
+key F11
+filedialog out\fb-2027-01.TXT
+wait FormLogView2
+show-table Table
+click btnClose
+wait FormCreateBankFile2
+type iDateYM 3027/02
+press Tab
+type iDateYM 2027/02
+press Tab
+must expect-value iDateYM.Value 2027/02/01
+type iDate 2027/02/25
+press Tab
+key F11
+filedialog out\fb-2027-02.TXT
+wait FormLogView2
+show-table Table
+click btnClose
+wait FormCreateBankFile2
+key F12
+wait FormMain2
+# ---- 徴収明細書（Excel）の 2027 年分。010001・010002
+click navKaiin
+click btnXlsNenkanChoshu
+wait FormOutExcelNenkanChoshu2
+type iYear 3027
+press Tab
+type iYear 2027
+press Tab
+must expect-value iYear.Value.Year 2027
+set rdoJisseki checked:true
+type iKaiinFrom 10001
+press Tab
+key F11
+filedialog out\meisai-2027-010001.xlsx
+sleep 2000
+wait FormOutExcelNenkanChoshu2
+type iKaiinFrom 10002
+press Tab
+key F11
+filedialog out\meisai-2027-010002.xlsx
+sleep 2000
+wait FormOutExcelNenkanChoshu2
+key F12
+wait FormMain2

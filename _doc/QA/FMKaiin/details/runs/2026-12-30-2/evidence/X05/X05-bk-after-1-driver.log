@@ -1,0 +1,34 @@
+ok 5 login 1 mihon
+ok 6 wait-long FormMain2 300  [タイトル: 会員管理システム]
+ok 7 file-info out\k.dbz  [20480 バイト、SHA-256 a0143909f16b]
+ok 8 click btnDataSave
+ok 9 filedialog out\k2.dbz  [ダイアログ: 保存先を指定してください。]
+ok 10 msgbox OK データを指定パスに保存しました。  [メッセージ: [成功] データを指定パスに保存しました。]
+ok 11 wait FormMain2  [タイトル: 会員管理システム]
+ok 12 expect-file out\k2.dbz exists
+ok 13 file-info out\k2.dbz  [15395738 バイト、SHA-256 a94e21234dc2]
+ok 14 click btnDataRestore
+ok 15 filedialog out\k.dbz  [ダイアログ: 復元するファイルを指定してください。]
+ok 16 capture restore-k
+ok 17 msgbox OK 失敗しました  [メッセージ: [エラー] 何らかの理由によりデータのデータ復元に失敗しました。]
+ok 18 wait FormMain2  [タイトル: 会員管理システム]
+ok 19 must msgbox-none
+ok 20 must expect-sql 1800 SELECT COUNT(*) FROM t_kaiin
+NG 0 (err.log) : 実行中に、エラー ログへの書き込みがありました。
+▼ [Error Log System] is starting... time = 2026/12/30 11:04:07
+▼---------- [2026/12/30 11:04:29][ : 0] Uncompress
+■■■ Exception
+   Source     = ICSharpCode.SharpZipLib
+   Type       = ICSharpCode.SharpZipLib.Zip.ZipException
+   Message    = Cannot find central directory
+   StackTrace = 
+   場所 ICSharpCode.SharpZipLib.Zip.ZipFile.ReadEntries()
+   場所 ICSharpCode.SharpZipLib.Zip.ZipFile..ctor(Stream stream, Boolean leaveOpen, StringCodec stringCodec)
+   場所 ICSharpCode.SharpZipLib.Zip.FastZip.ExtractZip(Stream inputStream, String targetDirectory, Overwrite overwrite, ConfirmOverwriteDelegate confirmDelegate, String fileFilter, String directoryFilter, Boolean restoreDateTime, Boolean isStreamOwner, Boolean allowParentTraversal)
+   場所 ICSharpCode.SharpZipLib.Zip.FastZip.ExtractZip(String zipFileName, String targetDirectory, String fileFilter)
+   場所 ComponentFile.SharpZip.Uncompress(String zipfile, String extractdir)
+■■■ Exception
+
+
+NG 0 (#errlog-ok) : 「復元するData.dbが見つかりません」に当てはまる書き込みが err.log にありませんでした（期待した失敗が起きていない）。
+FAILED 2

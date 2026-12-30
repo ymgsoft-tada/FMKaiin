@@ -1,0 +1,332 @@
+# RA1-fit-125 倍率 125% で 1920×1080（作業領域 1920×1020）のディスプレイ に見せて、会員登録の系の画面（在籍期間・異動情報・会費予定額調整・取込設定・取込確認・取込結果・取込履歴・会員情報〜年間会費徴収書類）を順に開く。作業領域に収まらない画面がスクロールになるか、いちばん下の欄と帯（funckey）まで届くか、帯の上に空きができるか（QA-054 の直し、QA-173）を書き出して撮る
+#   <データのフォルダー> のファイルは、流す前に作って置く（書き方は product-model.md の「残すシナリオと失敗の控え」。作る道具は F007/F007-gen.py）
+#   形は FB の fit/FB-fit-125。命令 fake-monitor・scroll-to は G2 が足したもの（testdata/tools/G2Commands.cs）
+#   取込確認は、取込（F11）まで進めて取込結果が出ることを見る。CSV は <データのフォルダー>\g12-main.csv
+#look 大きさ・スクロールの範囲・帯の位置を書き出して撮るだけ
+#qa QA-054 QA-173
+#dpi-aware
+#db qa-demo
+#timeout 900
+login 1 mihon
+wait-long FormMain2 120
+fake-monitor 1920 1080 1020
+click navKaiin
+click btnKaiin
+wait-long FormKaiin2 60
+select-row grid 0
+key F6
+wait FormKaiin2_DlgHistory
+try show-value Size
+try show-value ClientSize
+try show-value AutoScroll
+try show-value AutoScrollMinSize
+try show-value DisplayRectangle
+try show-value VerticalScroll.Visible
+try show-value HorizontalScroll.Visible
+try show-value funckey.Bounds
+capture RA1-fit-125-F054-top
+try scroll-to 0 9999
+try show-value funckey.Bounds
+capture RA1-fit-125-F054-end
+key F12
+wait FormKaiin2
+select-row grid 0
+key F3
+wait FormKaiin2_DlgEntry
+key F7
+click btnIdoAdd
+wait FormKaiin2_DlgEntry_Idoinfo
+try show-value Size
+try show-value ClientSize
+try show-value AutoScroll
+try show-value AutoScrollMinSize
+try show-value DisplayRectangle
+try show-value VerticalScroll.Visible
+try show-value HorizontalScroll.Visible
+try show-value funckey.Bounds
+capture RA1-fit-125-F005-top
+try scroll-to 0 9999
+try show-value funckey.Bounds
+capture RA1-fit-125-F005-end
+key F12
+wait FormKaiin2_DlgEntry
+key F12
+sleep 500
+show-top
+wait FormKaiin2
+select-row grid 0
+key F9
+wait FormKaiin2_DlgChosei
+try show-value Size
+try show-value ClientSize
+try show-value AutoScroll
+try show-value AutoScrollMinSize
+try show-value DisplayRectangle
+try show-value VerticalScroll.Visible
+try show-value HorizontalScroll.Visible
+try show-value funckey.Bounds
+capture RA1-fit-125-F006-top
+try scroll-to 0 9999
+try show-value funckey.Bounds
+capture RA1-fit-125-F006-end
+key F12
+sleep 500
+show-top
+wait FormKaiin2
+key F12
+wait FormMain2
+click navKaiin
+click btnMamisImport
+wait-long FormMamisImport2 60
+key F8
+wait FormMamisImport2_DlgItems
+try show-value Size
+try show-value ClientSize
+try show-value AutoScroll
+try show-value AutoScrollMinSize
+try show-value DisplayRectangle
+try show-value VerticalScroll.Visible
+try show-value HorizontalScroll.Visible
+try show-value funckey.Bounds
+capture RA1-fit-125-F009-top
+try scroll-to 0 9999
+try show-value funckey.Bounds
+capture RA1-fit-125-F009-end
+key F12
+sleep 500
+show-top
+wait FormMamisImport2
+set iFile <データのフォルダー>\g12-main.csv
+key F11
+wait-long FormMamisImport2_DlgConfirm 60
+try show-value Size
+try show-value ClientSize
+try show-value AutoScroll
+try show-value AutoScrollMinSize
+try show-value DisplayRectangle
+try show-value VerticalScroll.Visible
+try show-value HorizontalScroll.Visible
+try show-value funckey.Bounds
+capture RA1-fit-125-F008-top
+try show-value gridDetail.Bounds
+focus gridDetail
+try show-value VerticalScroll.Value
+try show-value HorizontalScroll.Value
+try show-value gridDetail.Bounds
+try show-value funckey.Bounds
+capture RA1-fit-125-F008-bottom
+try scroll-to 0 9999
+try show-value funckey.Bounds
+capture RA1-fit-125-F008-end
+try show-value gridDetail.Bounds
+key F11
+msgbox Yes
+wait-long FormMamisImport2_DlgLog 120
+try show-value Size
+try show-value ClientSize
+try show-value AutoScroll
+try show-value AutoScrollMinSize
+try show-value DisplayRectangle
+try show-value VerticalScroll.Visible
+try show-value HorizontalScroll.Visible
+try show-value funckey.Bounds
+capture RA1-fit-125-F055r-top
+focus gridDetail
+try show-value VerticalScroll.Value
+try show-value gridDetail.Bounds
+try scroll-to 0 9999
+try show-value funckey.Bounds
+capture RA1-fit-125-F055r-end
+key F12
+wait FormMamisImport2
+key F9
+wait FormMamisImport2_DlgLog
+try show-value Size
+try show-value ClientSize
+try show-value AutoScroll
+try show-value AutoScrollMinSize
+try show-value DisplayRectangle
+try show-value VerticalScroll.Visible
+try show-value HorizontalScroll.Visible
+try show-value funckey.Bounds
+capture RA1-fit-125-F055h-top
+focus gridDetail
+try show-value VerticalScroll.Value
+try show-value gridDetail.Bounds
+try scroll-to 0 9999
+try show-value funckey.Bounds
+capture RA1-fit-125-F055h-end
+key F12
+wait FormMamisImport2
+key F12
+wait FormMain2
+click navKaiin
+click btnRepKaiinJoho
+wait-long FormOutKaiinJoho2 60
+try show-value Size
+try show-value ClientSize
+try show-value AutoScroll
+try show-value AutoScrollMinSize
+try show-value DisplayRectangle
+try show-value VerticalScroll.Visible
+try show-value HorizontalScroll.Visible
+try show-value funckey.Bounds
+capture RA1-fit-125-F010-top
+try scroll-to 0 9999
+try show-value funckey.Bounds
+capture RA1-fit-125-F010-end
+key F12
+wait FormMain2
+click navKaiin
+click btnRepIryoKikanJoho
+wait-long FormOutIryoKikan2 60
+try show-value Size
+try show-value ClientSize
+try show-value AutoScroll
+try show-value AutoScrollMinSize
+try show-value DisplayRectangle
+try show-value VerticalScroll.Visible
+try show-value HorizontalScroll.Visible
+try show-value funckey.Bounds
+capture RA1-fit-125-F012-1-top
+try scroll-to 0 9999
+try show-value funckey.Bounds
+capture RA1-fit-125-F012-1-end
+key F12
+wait FormMain2
+click navKaiin
+click btnRepIryoKikanList
+wait-long FormOutIryoKikan2 60
+try show-value Size
+try show-value ClientSize
+try show-value AutoScroll
+try show-value AutoScrollMinSize
+try show-value DisplayRectangle
+try show-value VerticalScroll.Visible
+try show-value HorizontalScroll.Visible
+try show-value funckey.Bounds
+capture RA1-fit-125-F012-2-top
+try scroll-to 0 9999
+try show-value funckey.Bounds
+capture RA1-fit-125-F012-2-end
+key F12
+wait FormMain2
+click navKaiin
+click btnRepKaihiUchiwakeMonth
+wait-long FormOutKaihiUchiwakeMonth2 60
+try show-value Size
+try show-value ClientSize
+try show-value AutoScroll
+try show-value AutoScrollMinSize
+try show-value DisplayRectangle
+try show-value VerticalScroll.Visible
+try show-value HorizontalScroll.Visible
+try show-value funckey.Bounds
+capture RA1-fit-125-F013-top
+try scroll-to 0 9999
+try show-value funckey.Bounds
+capture RA1-fit-125-F013-end
+key F12
+wait FormMain2
+click navKaiin
+click btnRepKaihiUchiwakeYear
+wait-long FormOutKaihiUchiwakeYear2 60
+try show-value Size
+try show-value ClientSize
+try show-value AutoScroll
+try show-value AutoScrollMinSize
+try show-value DisplayRectangle
+try show-value VerticalScroll.Visible
+try show-value HorizontalScroll.Visible
+try show-value funckey.Bounds
+capture RA1-fit-125-F014-top
+try scroll-to 0 9999
+try show-value funckey.Bounds
+capture RA1-fit-125-F014-end
+key F12
+wait FormMain2
+click navKaiin
+click btnRepKaihiList
+wait-long FormOutKaihiList2 60
+try show-value Size
+try show-value ClientSize
+try show-value AutoScroll
+try show-value AutoScrollMinSize
+try show-value DisplayRectangle
+try show-value VerticalScroll.Visible
+try show-value HorizontalScroll.Visible
+try show-value funckey.Bounds
+capture RA1-fit-125-F015-top
+try scroll-to 0 9999
+try show-value funckey.Bounds
+capture RA1-fit-125-F015-end
+key F12
+wait FormMain2
+click navKaiin
+click btnRepKaihiYoteiYear
+wait-long FormOutKaihiYoteiYear2 60
+try show-value Size
+try show-value ClientSize
+try show-value AutoScroll
+try show-value AutoScrollMinSize
+try show-value DisplayRectangle
+try show-value VerticalScroll.Visible
+try show-value HorizontalScroll.Visible
+try show-value funckey.Bounds
+capture RA1-fit-125-F016-top
+try scroll-to 0 9999
+try show-value funckey.Bounds
+capture RA1-fit-125-F016-end
+key F12
+wait FormMain2
+click navKaiin
+click btnXlsKaihiShinsei
+wait-long FormOutExcelKaihiShinsei2 60
+try show-value Size
+try show-value ClientSize
+try show-value AutoScroll
+try show-value AutoScrollMinSize
+try show-value DisplayRectangle
+try show-value VerticalScroll.Visible
+try show-value HorizontalScroll.Visible
+try show-value funckey.Bounds
+capture RA1-fit-125-F017-top
+try scroll-to 0 9999
+try show-value funckey.Bounds
+capture RA1-fit-125-F017-end
+key F12
+wait FormMain2
+click navKaiin
+click btnXlsShiminByoin
+wait-long FormOutExcelShimingyoinKaihi2 60
+try show-value Size
+try show-value ClientSize
+try show-value AutoScroll
+try show-value AutoScrollMinSize
+try show-value DisplayRectangle
+try show-value VerticalScroll.Visible
+try show-value HorizontalScroll.Visible
+try show-value funckey.Bounds
+capture RA1-fit-125-F018-top
+try scroll-to 0 9999
+try show-value funckey.Bounds
+capture RA1-fit-125-F018-end
+key F12
+wait FormMain2
+click navKaiin
+click btnXlsNenkanChoshu
+wait-long FormOutExcelNenkanChoshu2 60
+try show-value Size
+try show-value ClientSize
+try show-value AutoScroll
+try show-value AutoScrollMinSize
+try show-value DisplayRectangle
+try show-value VerticalScroll.Visible
+try show-value HorizontalScroll.Visible
+try show-value funckey.Bounds
+capture RA1-fit-125-F019-top
+try scroll-to 0 9999
+try show-value funckey.Bounds
+capture RA1-fit-125-F019-end
+key F12
+wait FormMain2

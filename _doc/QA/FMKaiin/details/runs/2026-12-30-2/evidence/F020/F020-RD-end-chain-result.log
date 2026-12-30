@@ -1,0 +1,212 @@
+ok 6 login 1 mihon
+ok 7 wait FormMain2  [タイトル: 会員管理システム]
+ok 8 dump-sql out\hiki-before.tsv SELECT ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai FROM t_hikiotoshi WHERE Hiki_DateYM >= #2026/12/01# ORDER BY ID_Hikiotoshi
+ok 9 show-sql SELECT COUNT(*) & ' / ' & SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/31#  [値: 82 / 271966]
+ok 10 show-sql SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/01#  [値: 0]
+ok 11 click navHikiotoshi
+ok 12 click btnHikiotoshi
+ok 13 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 15 type iDateYM 2027/01  [→ 「2027/01」（7 字）]
+ok 16 press Tab
+ok 17 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 18 show-value iDateYM.Value  [値: 2027/01/01]
+ok 19 show-value iTotalCount.Value  [値: 0]
+ok 20 show-value iTotalCost.Value  [値: 0]
+ok 21 show-value lblCreateDate.Text  [値: ]
+ok 22 capture RD-end-open
+ok 24 type iDateYM 2027/01/31  [→ 「2027/01/31」（10 字）]
+ok 25 press Tab
+ok 26 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 27 show-text iDateYM  [「令和 09年01月」（9 字）]
+ok 28 show-value iDateYM.Value  [値: 2027/01/01]
+ok 29 show-value iTotalCount.Value  [値: 0]
+ok 30 show-value iTotalCost.Value  [値: 0]
+ok 32 try vkey F6  [OK フォーカス: grid]
+ok 33 try vkey F8  [OK フォーカス: grid]
+ok 34 sleep 500
+ok 35 show-top  [FormHikiotoshi2 引落データ作成]
+ok 37 set iDateYM 2027/01/01
+ok 38 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 39 key F5
+ok 40 msgbox Yes  [メッセージ: [確認] 令和09年01月度の引落データを作成します。よろしいですか？]
+ok 41 msgbox OK  [メッセージ: [成功] 令和09年01月度の引落データを作成しました。]
+ok 42 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 43 show-value iTotalCount.Value  [値: 14]
+ok 44 show-value iTotalCost.Value  [値: 276466]
+ok 45 show-sql SELECT COUNT(*) & ' / ' & SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/01#  [値: 83 / 276466]
+ok 46 show-sql SELECT COUNT(*) & ' / ' & SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/31#  [値: 82 / 271966]
+ok 47 capture RD-end-created
+ok 49 key F5
+ok 50 msgbox Yes  [メッセージ: [確認] 令和09年01月度の引落データは既に存在します。 / 作成済みのデータは全てクリアされますが、再作成しますか？]
+ok 51 msgbox Yes  [メッセージ: [確認] 再作成すると元には戻せません。本当によろしいですか？]
+ok 52 msgbox OK  [メッセージ: [成功] 令和09年01月度の引落データを作成しました。]
+ok 53 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 54 show-value iTotalCost.Value  [値: 276466]
+ok 55 show-sql SELECT COUNT(*) & ' / ' & SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/01#  [値: 83 / 276466]
+ok 56 show-sql SELECT COUNT(*) & ' / ' & SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/31#  [値: 82 / 271966]
+ok 58 select-row grid 0
+ok 59 key F8
+ok 60 wait FormHikiotoshi2_DlgEntry  [タイトル: 引落データ作成：引落データ編集]
+    ID_Auto	ID_Hikiotoshi	ID_Kaiin	ID_Kaihi	Hiki_DateYM	Hiki_Cost	Hiki_Memo	Hiki_Shiharai	LastUpdate	LastUpdateUser
+    1922	1839	1	1	2027/01/01	10500		1	2026/12/30 13:11:34	2
+    1923	1840	1	18	2027/01/01	8650		1	2026/12/30 13:11:34	2
+    1924	1841	1	41	2027/01/01	4500		1	2026/12/30 13:11:34	2
+    1925	1842	1	1025	2027/01/01	2000		1	2026/12/30 13:11:34	2
+    1926	1843	1	1022	2027/01/01	1000		1	2026/12/30 13:11:34	2
+    1927	1844	1	1023	2027/01/01	500		2	2026/12/30 13:11:34	2
+    1928	1845	1	1043	2027/01/01	2000		1	2026/12/30 13:11:34	2
+    （7 行）
+ok 61 show-table dvHiki
+ok 62 show-value iDateYM.Text  [値: 令和09年01月]
+ok 63 capture RD-end-edit
+ok 64 key F12
+ok 65 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 67 select-row grid 0
+ok 68 key F6
+ok 69 msgbox Yes  [メッセージ: [確認] 10001：見本　太郎の引落データを再作成します。 / 作成済みのデータは全てクリアされますが、よろしいですか？]
+ok 70 msgbox OK  [メッセージ: [成功] 10001：見本　太郎の引落データを再作成しました。]
+ok 71 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 72 show-sql SELECT COUNT(*) & ' / ' & SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/31# AND ID_Kaiin IN (SELECT ID_Kaiin FROM t_kaiin WHERE CD_Kaiin=10001)  [値: 7 / 29150]
+ok 73 show-sql SELECT COUNT(*) & ' / ' & SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/01# AND ID_Kaiin IN (SELECT ID_Kaiin FROM t_kaiin WHERE CD_Kaiin=10001)  [値: 7 / 29150]
+ok 75 type iDateYM 2027/02  [→ 「2027/02」（7 字）]
+ok 76 press Tab
+ok 77 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 78 show-value iDateYM.Value  [値: 2027/02/01]
+ok 79 key F5
+ok 80 msgbox Yes  [メッセージ: [確認] 令和09年02月度の引落データを作成します。よろしいですか？]
+ok 81 msgbox OK  [メッセージ: [成功] 令和09年02月度の引落データを作成しました。]
+ok 82 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 83 show-value iTotalCount.Value  [値: 14]
+ok 84 show-value iTotalCost.Value  [値: 271216]
+ok 85 show-sql SELECT COUNT(*) & ' / ' & SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/02/01#  [値: 82 / 271216]
+ok 86 show-sql SELECT COUNT(*) FROM t_hikiotoshi WHERE DAY(Hiki_DateYM) <> 1  [値: 82]
+ok 87 key F12
+ok 88 wait FormMain2  [タイトル: 会員管理システム]
+ok 89 dump-sql out\hiki-after.tsv SELECT ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai FROM t_hikiotoshi WHERE Hiki_DateYM >= #2026/12/01# ORDER BY ID_Hikiotoshi
+ok 90 dump-sql out\kaiin.tsv SELECT ID_Kaiin, CD_Kaiin FROM t_kaiin ORDER BY ID_Kaiin
+ok 92 click btnCreateBankFile
+ok 93 wait FormCreateBankFile2  [タイトル: FBデータ作成]
+ok 94 type iDateYM 2027/01  [→ 「2027/01」（7 字）]
+ok 95 press Tab
+ok 96 type iDate 2027/01/25  [→ 「2027/01/25」（10 字）]
+ok 97 press Tab
+ok 98 key F11
+ok 99 filedialog out\fb-2027-01.TXT  [ダイアログ: 保存先を指定してください。]
+ok 100 wait FormLogView2  [タイトル: 実行結果]
+    F_No	F_Type	F_Message
+    1	0	FBデータの作成処理を開始します。
+    2	0	ヘッダーレコードを作成しました。
+    3	0	口座引落以外の明細11件は対象外としました。
+    4	2	10011:長後　若葉（口座①）の引落金額が0円以下のため対象外としました。
+    5	0	引落金額が0円以下の1件は対象外としました。
+    6	0	15件の引落データレコードを作成しました。合計金額：235,066円
+    7	0	トレーラー・エンドレコードを作成しました。
+    8	0	FBデータファイルを作成します。
+    9	0	ファイルパス：D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\full2\work\RD\RD-end-chain\RD-end-chain\out\fb-2027-01.TXT
+    10	3	FBデータの作成が完了しました。
+    （10 行）
+ok 101 show-table Table
+ok 102 click btnClose
+ok 103 wait FormCreateBankFile2  [タイトル: FBデータ作成]
+ok 104 type iDateYM 2027/02  [→ 「2027/02」（7 字）]
+ok 105 press Tab
+ok 106 type iDate 2027/02/25  [→ 「2027/02/25」（10 字）]
+ok 107 press Tab
+ok 108 key F11
+ok 109 filedialog out\fb-2027-02.TXT  [ダイアログ: 保存先を指定してください。]
+ok 110 wait FormLogView2  [タイトル: 実行結果]
+    F_No	F_Type	F_Message
+    1	0	FBデータの作成処理を開始します。
+    2	0	ヘッダーレコードを作成しました。
+    3	0	口座引落以外の明細11件は対象外としました。
+    4	2	10011:長後　若葉（口座①）の引落金額が0円以下のため対象外としました。
+    5	0	引落金額が0円以下の1件は対象外としました。
+    6	0	15件の引落データレコードを作成しました。合計金額：228,316円
+    7	0	トレーラー・エンドレコードを作成しました。
+    8	0	FBデータファイルを作成します。
+    9	0	ファイルパス：D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\full2\work\RD\RD-end-chain\RD-end-chain\out\fb-2027-02.TXT
+    10	3	FBデータの作成が完了しました。
+    （10 行）
+ok 111 show-table Table
+ok 112 click btnClose
+ok 113 wait FormCreateBankFile2  [タイトル: FBデータ作成]
+ok 114 key F12
+ok 115 wait FormMain2  [タイトル: 会員管理システム]
+ok 117 click btnRepHikiKozaShukei
+ok 118 wait FormOutHikiotoshiKozaShukei2  [タイトル: 引落口座別集計表]
+ok 119 set rdoTangetsu checked:true
+ok 120 type iTaishoYM 2027/01  [→ 「2027/01」（7 字）]
+ok 121 press Tab
+ok 122 vkey F9  [フォーカス: ppc]
+ok 123 wait-long FormReportPreview2 180  [タイトル: 印刷プレビュー]
+ok 124 click btnSave
+ok 125 filedialog out\k-0101.pdf  [ダイアログ: 名前を付けて保存]
+ok 126 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 127 close
+ok 128 wait FormOutHikiotoshiKozaShukei2  [タイトル: 引落口座別集計表]
+ok 129 set rdoFukusu checked:true
+ok 130 type iTaishoYM 2026/12  [→ 「2026/12」（7 字）]
+ok 131 press Tab
+ok 132 type iTaishoYMTo 2027/01  [→ 「2027/01」（7 字）]
+ok 133 press Tab
+ok 134 vkey F9  [フォーカス: ppc]
+ok 135 wait-long FormReportPreview2 180  [タイトル: 印刷プレビュー]
+ok 136 click btnSave
+ok 137 filedialog out\k-1201-0101.pdf  [ダイアログ: 名前を付けて保存]
+ok 138 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 139 close
+ok 140 wait FormOutHikiotoshiKozaShukei2  [タイトル: 引落口座別集計表]
+ok 141 type iTaishoYM 2027/01  [→ 「2027/01」（7 字）]
+ok 142 press Tab
+ok 143 type iTaishoYMTo 2027/02  [→ 「2027/02」（7 字）]
+ok 144 press Tab
+ok 145 vkey F9  [フォーカス: ppc]
+ok 146 wait-long FormReportPreview2 180  [タイトル: 印刷プレビュー]
+ok 147 click btnSave
+ok 148 filedialog out\k-0101-0201.pdf  [ダイアログ: 名前を付けて保存]
+ok 149 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 150 close
+ok 151 wait FormOutHikiotoshiKozaShukei2  [タイトル: 引落口座別集計表]
+ok 152 key F12
+ok 153 wait FormMain2  [タイトル: 会員管理システム]
+ok 155 click btnRepChosyuMeisaiYear
+ok 156 wait FormOutChosyuMeisaiYear2  [タイトル: 年間会費徴収明細書]
+ok 157 type iTaishoYear 2027  [→ 「2027」（4 字）]
+ok 158 press Tab
+ok 159 vkey F9  [フォーカス: ppc]
+ok 160 wait-long FormReportPreview2 180  [タイトル: 印刷プレビュー]
+ok 161 show-value repInfo.MaxPage  [値: 19]
+ok 162 click btnSave
+ok 163 filedialog out\y-2027.pdf  [ダイアログ: 名前を付けて保存]
+ok 164 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 165 close
+ok 166 wait FormOutChosyuMeisaiYear2  [タイトル: 年間会費徴収明細書]
+ok 167 key F12
+ok 168 wait FormMain2  [タイトル: 会員管理システム]
+ok 170 click navKaiin
+ok 171 click btnXlsNenkanChoshu
+ok 172 wait FormOutExcelNenkanChoshu2  [タイトル: Excel出力：年間会費徴収書類]
+ok 173 type iYear 2027  [→ 「2027」（4 字）]
+ok 174 press Tab
+ok 175 set rdoJisseki checked:true
+ok 176 type iKaiinFrom 10001  [→ 「10001」（5 字）]
+ok 177 press Tab
+ok 178 key F11
+ok 179 filedialog out\meisai-2027-010001.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 180 sleep 2000
+ok 181 wait FormOutExcelNenkanChoshu2  [タイトル: Excel出力：年間会費徴収書類]
+ok 182 type iKaiinFrom 10002  [→ 「10002」（5 字）]
+ok 183 press Tab
+ok 184 key F11
+ok 185 filedialog out\meisai-2027-010002.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 186 sleep 2000
+ok 187 wait FormOutExcelNenkanChoshu2  [タイトル: Excel出力：年間会費徴収書類]
+ok 188 type iKaiinFrom 10015  [→ 「10015」（5 字）]
+ok 189 press Tab
+ok 190 key F11
+ok 191 filedialog out\meisai-2027-010015.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 192 sleep 2000
+ok 193 wait FormOutExcelNenkanChoshu2  [タイトル: Excel出力：年間会費徴収書類]
+ok 194 key F12
+ok 195 wait FormMain2  [タイトル: 会員管理システム]
+ALL PASSED

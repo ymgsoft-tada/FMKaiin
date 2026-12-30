@@ -1,0 +1,18 @@
+# G3-F007-empty MAMIS データ取込で、ファイルの欄が空のまま F11 を押す
+#   期待値: 取り込まずに、空欄であることを知らせ、取込の画面に留まる（確認画面は開かない）。知らせの出し方（窓か欄の横か）は決まっていないので比べない
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait-long FormMain2 120
+click navKaiin
+click btnMamisImport
+wait FormMamisImport2
+vkey F11
+sleep 1500
+show-top
+show-tooltip
+chk msgbox OK
+wait FormMamisImport2
+must expect-sql 2 SELECT COUNT(*) FROM t_mamis_log
+key F12
+wait FormMain2

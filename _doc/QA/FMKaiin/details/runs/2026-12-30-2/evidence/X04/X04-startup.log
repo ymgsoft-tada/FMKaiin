@@ -1,0 +1,129 @@
+NG   テンプレートの版 = AppConst.AppDBVersion  期待: 0.4.0 / 実際: 0.3.0
+ok   基本情報 1 行  [1]
+ok   会員 0 件  [0]
+ok   会員の会費 0 件  [0]
+ok   医療機関 0 件  [0]
+ok   引落 0 件  [0]
+ok   MAMIS の記録 0 件  [0]
+ok   0.2.0 の列 t_basic.BAS_MamisOffItems  [True]
+ok   0.3.0 の列 t_kaiin_kaihi.KaihiAtenaPrtNo  [True]
+info 担当者 1 人、会費 1145 件、銀行コード 29782 件
+J-06 : 失敗 1
+ok   起動前 Data.db なし  [False]
+info 起動 pid=4884 32 ビット(WOW64)=True 作業フォルダー=W\full2\work\XB\x04\startup1\A-05
+ok   ログイン画面が出る  [True]
+ok   起動後 Data.db あり  [True]
+ok   ログイン画面を閉じると終了する  [True]
+ok   コピーした DB の会員 0 件  [0]
+NG   コピーした DB の版  期待: 0.3.0 / 実際: 0.4.0
+A-05 : 失敗 1
+info 起動 pid=29004 32 ビット(WOW64)=True 作業フォルダー=W\full2\work\XB\x04\startup1\A-04
+ok   1 つ目のログイン画面が出る  [True]
+info 起動 pid=41516 32 ビット(WOW64)=True 作業フォルダー=W\full2\work\XB\x04\startup1\A-04
+ok   2 つ目は 15 秒以内に終了する  [True]
+ok   残っているのは 1 つ目だけ  [29004]
+NG   前面の画面は 1 つ目  期待: 29004 / 実際: 0
+ok   1 つ目の画面はログイン画面だけ  [1]
+A-04 : 失敗 1
+ok   準備: 版 0.1.0  [0.1.0]
+ok   準備: BAS_MamisOffItems なし  [False]
+ok   準備: KaihiAtenaPrtNo なし  [False]
+info 起動 pid=36760 32 ビット(WOW64)=True 作業フォルダー=W\full2\work\XB\x04\startup1\J-01
+info プロセス pid=36760
+info 画面 「」 pid=36760（dialog-1.png）
+info 画面 「」 pid=36760（dialog-2.png）
+info 画面 「しばらくお待ちください」 pid=36760（dialog-3.png）
+info ログイン画面 pid=36760
+ok   1 回目: ログイン画面が出る  [1]
+NG   1 回目: メッセージは出ない（更新中の画面を除く）  期待: True / 実際: False
+ok   1 回目: プロセスは 1 つ  [1]
+NG   1 回目の後: 版 0.3.0  期待: 0.3.0 / 実際: 0.4.0
+ok   1 回目の後: BAS_MamisOffItems あり  [True]
+ok   1 回目の後: KaihiAtenaPrtNo あり  [True]
+ok   1 回目の後: 会員の件数が同じ  [19]
+ok   1 回目の後: 会員の会費の件数が同じ  [101]
+ok   1 回目の後: 更新前のバックアップ（*_verup0.1.0.dbz）が 1 つ  [1]
+info backup の中: 20261230112544.dbz, 20261230112544_verup0.1.0.dbz
+ok   1 回目の後: backup.tmp が残っていない  [False]
+info 起動 pid=42072 32 ビット(WOW64)=True 作業フォルダー=W\full2\work\XB\x04\startup1\J-01
+info プロセス pid=42072
+info 画面 「」 pid=42072（dialog-1.png）
+info 画面 「」 pid=42072（dialog-2.png）
+info ログイン画面 pid=42072
+ok   2 回目: ログイン画面が出る  [1]
+NG   2 回目: ほかの画面は出ない  期待: 0 / 実際: 2
+NG   2 回目の後: 版 0.3.0  期待: 0.3.0 / 実際: 0.4.0
+ok   2 回目の後: 更新前のバックアップは増えない  [1]
+J-01 : 失敗 4
+info 起動 pid=36816 32 ビット(WOW64)=True 作業フォルダー=W\full2\work\XB\x04\startup1\J-02
+info プロセス pid=36816
+info 画面 「」 pid=36816（dialog-1.png）
+info 画面 「」 pid=36816（dialog-2.png）
+info ログイン画面 pid=36816
+info 画面 「エラー」 pid=36816（dialog-3.png）
+NG   メッセージは 1 回  期待: 1 / 実際: 3
+ok   プロセスは 1 つだけ（再起動しない）  [1]
+ok   ログイン画面は 1 回  [1]
+ok   観察の終わりに残っているプロセスは 0  [0]
+ok   Data.db の版は 9.9.9 のまま  [9.9.9]
+ok   Data.db の会員の件数が同じ  [19]
+J-02 : 失敗 1
+info 起動 pid=2636 32 ビット(WOW64)=True 作業フォルダー=W\full2\work\XB\x04\startup1\J-03a
+info プロセス pid=2636
+info 画面 「エラー」 pid=2636（dialog-1.png）
+info 画面 「」 pid=2636（dialog-2.png）
+info 画面 「」 pid=2636（dialog-3.png）
+info ログイン画面 pid=2636
+NG   メッセージは 1 回  期待: 1 / 実際: 3
+ok   プロセスは 1 つだけ（再起動しない）  [1]
+ok   ログイン画面は 1 回  [1]
+ok   観察の終わりに残っているプロセスは 0  [0]
+ok   Data.db は読み取り専用のまま  [True]
+ok   Data.db の中身が同じ（ハッシュ）  [5CE4E1D349F94E11193EF2928D126949368214CC17F1DB84503CCCA244C82774]
+ok   Data.db の会員の件数が同じ  [19]
+J-03a : 失敗 1
+info Data.db を排他で開いた
+info 起動 pid=30860 32 ビット(WOW64)=True 作業フォルダー=W\full2\work\XB\x04\startup1\J-03b
+info プロセス pid=30860
+info 画面 「エラー」 pid=30860（dialog-1.png）
+info 画面 「」 pid=30860（dialog-2.png）
+info 画面 「」 pid=30860（dialog-3.png）
+info ログイン画面 pid=30860
+NG   メッセージは 1 回  期待: 1 / 実際: 3
+ok   プロセスは 1 つだけ（再起動しない）  [1]
+ok   ログイン画面は 1 回  [1]
+ok   観察の終わりに残っているプロセスは 0  [0]
+ok   Data.db の会員の件数が同じ  [19]
+J-03b : 失敗 1
+info 壊した Data.db の大きさ 3694592 バイト
+info 起動 pid=52520 32 ビット(WOW64)=True 作業フォルダー=W\full2\work\XB\x04\startup1\J-03c
+info プロセス pid=52520
+info 画面 「エラー」 pid=52520（dialog-1.png）
+info 画面 「」 pid=52520（dialog-2.png）
+info 画面 「」 pid=52520（dialog-3.png）
+info ログイン画面 pid=52520
+NG   メッセージは 1 回  期待: 1 / 実際: 3
+ok   プロセスは 1 つだけ（再起動しない）  [1]
+ok   ログイン画面は 1 回  [1]
+ok   観察の終わりに残っているプロセスは 0  [0]
+ok   Data.db を置き換えない（大きさ）  [3694592]
+J-03c : 失敗 1
+info 起動 pid=25856 32 ビット(WOW64)=True 作業フォルダー=W\full2\work\XB\x04\startup1\X-cwd\cwd
+info プロセス pid=25856
+info 画面 「エラー」 pid=25856（dialog-1.png）
+info 画面 「」 pid=25856（dialog-2.png）
+info 画面 「」 pid=25856（dialog-3.png）
+info ログイン画面 pid=25856
+info 観察: プロセス 1、メッセージ 3、ログイン画面 1、残り 0
+info 作業フォルダーにできたもの: \err.log
+ok   実行ファイルの横の Data.db は変わらない（会員の件数）  [19]
+X-cwd : 合格
+info 起動 pid=43676 32 ビット(WOW64)=True 作業フォルダー=W\full2\work\XB\x04\startup1\X-nosys
+info プロセス pid=43676
+info 画面 「エラー」 pid=43676（dialog-1.png）
+info 画面 「」 pid=43676（dialog-2.png）
+info 画面 「」 pid=43676（dialog-3.png）
+info ログイン画面 pid=43676
+info 観察: プロセス 1、メッセージ 3、ログイン画面 1、残り 0
+info できたもの: err.log
+X-nosys : 合格

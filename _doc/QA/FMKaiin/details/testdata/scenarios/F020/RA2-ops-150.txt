@@ -1,0 +1,147 @@
+# RA2-ops-150 倍率 125% で 1600×900（作業領域 1600×840。画面との比が 1920×1080・150% と同じ） のディスプレイに見せて、スクロールになる画面（引落データ作成 F020・宛名ラベル F031）で、いちばん下の欄と帯まで focus と scroll-to で届くか、作成・出力ができるかを見る（形は G2 の G2-F004-fit-a の後ろ）。宛名ラベルから、実行結果（F053）・印刷プレビュー（F051）・余白設定（F052）も開いて大きさを見る
+#   命令 fake-monitor・scroll-to は G2 が足したもの（testdata/tools/G2Commands.cs）
+#   期待値: 作成（2027/01）は F020-ops と同じ 83 行・276,466 円。CSV と PDF ができる。大きさ・位置・スクロールは書き出して撮るだけ
+#qa QA-054 QA-173 QA-174
+#dpi-aware
+#db qa-demo
+#timeout 1500
+login 1 mihon
+wait-long FormMain2 120
+fake-monitor 1600 900 840
+# 引落データ作成（F020）
+click navHikiotoshi
+click btnHikiotoshi
+wait-long FormHikiotoshi2 60
+set iDateYM 2026/12/01
+wait FormHikiotoshi2
+try show-value Size
+try show-value Location
+try show-value ClientSize
+try show-value WindowState
+try show-value AutoScroll
+try show-value AutoScrollMinSize
+try show-value DisplayRectangle
+try show-value VerticalScroll.Visible
+try show-value HorizontalScroll.Visible
+try show-value funckey.Bounds
+capture RA2-ops-150-F020-top
+show-value VerticalScroll.Value
+focus iTotalCost
+show-focus
+show-value VerticalScroll.Value
+show-value AutoScrollPosition
+capture RA2-ops-150-F020-bottom
+scroll-to 0 9999
+show-value VerticalScroll.Value
+show-value funckey.Bounds
+capture RA2-ops-150-F020-end
+scroll-to 0 0
+focus iDateYM
+show-value VerticalScroll.Value
+set iDateYM 2027/01/01
+wait FormHikiotoshi2
+key F5
+msgbox Yes 令和09年01月度
+msgbox OK
+wait FormHikiotoshi2
+must expect-sql 83 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/01#
+must expect-value iTotalCost.Value 276466
+show-value VerticalScroll.Value
+show-value DisplayRectangle
+capture RA2-ops-150-F020-made
+scroll-to 0 9999
+show-value funckey.Bounds
+key F12
+wait FormMain2
+# 宛名ラベル（F031）
+click navHikiotoshi
+click btnRepAtenaLabel
+wait-long FormOutAtenaLabel2 300
+try show-value Size
+try show-value Location
+try show-value ClientSize
+try show-value WindowState
+try show-value AutoScroll
+try show-value AutoScrollMinSize
+try show-value DisplayRectangle
+try show-value VerticalScroll.Visible
+try show-value HorizontalScroll.Visible
+try show-value funckey.Bounds
+capture RA2-ops-150-F031-top
+focus numCopy
+show-focus
+show-value VerticalScroll.Value
+show-value HorizontalScroll.Value
+capture RA2-ops-150-F031-bottom
+scroll-to 9999 9999
+show-value VerticalScroll.Value
+show-value HorizontalScroll.Value
+show-value funckey.Bounds
+capture RA2-ops-150-F031-end
+type numCopy 1
+press Tab
+# CSV 出力 → 実行結果（F053）
+key F7
+filedialog out\ra2.csv
+wait-long FormLogView2 300
+try show-value Size
+try show-value Location
+try show-value ClientSize
+try show-value WindowState
+try show-value AutoScroll
+try show-value AutoScrollMinSize
+try show-value DisplayRectangle
+try show-value VerticalScroll.Visible
+try show-value HorizontalScroll.Visible
+try show-value funckey.Bounds
+capture RA2-ops-150-F053-top
+click btnClose
+wait FormOutAtenaLabel2
+expect-file out\ra2.csv exists
+# 印刷プレビュー（F051）→ 余白設定（F052）
+key F9
+wait-long FormReportPreview2 900
+preview-ready 300
+try show-value Size
+try show-value Location
+try show-value ClientSize
+try show-value WindowState
+try show-value AutoScroll
+try show-value AutoScrollMinSize
+try show-value DisplayRectangle
+try show-value VerticalScroll.Visible
+try show-value HorizontalScroll.Visible
+try show-value funckey.Bounds
+capture RA2-ops-150-F051-top
+try show-value secTool.Size
+try show-value ppc.Size
+window-state Normal
+show-value Size
+show-value Location
+capture RA2-ops-150-F051-normal
+window-state Maximized
+show-value Size
+click btnSetting
+wait FormOutBlankSetting2
+try show-value Size
+try show-value Location
+try show-value ClientSize
+try show-value WindowState
+try show-value AutoScroll
+try show-value AutoScrollMinSize
+try show-value DisplayRectangle
+try show-value VerticalScroll.Visible
+try show-value HorizontalScroll.Visible
+try show-value funckey.Bounds
+capture RA2-ops-150-F052-top
+click btnCancel
+wait FormReportPreview2
+show-value WindowState
+click btnSave
+filedialog out\ra2.pdf
+wait-file out\ra2.pdf 120
+file-info out\ra2.pdf
+close
+wait FormOutAtenaLabel2
+key F12
+wait FormMain2

@@ -38,13 +38,17 @@ function Get-ColName([int]$c)
 	return $s
 }
 
-$before = @(Get-Process -Name EXCEL -ErrorAction SilentlyContinue | ForEach-Object { $_.Id })
+# 起動した Excel のプロセスの番号を、窓から調べるための宣言
+Add-Type -Namespace QaXls -Name Win -MemberDefinition '[DllImport("user32.dll")] public static extern int GetWindowThreadProcessId(IntPtr hwnd, out int pid);'
+
 $xl = $null
+$xlPid = 0
 $wb = $null
 $exit = 0
 try
 {
 	$xl = New-Object -ComObject Excel.Application
+	[void][QaXls.Win]::GetWindowThreadProcessId([IntPtr]$xl.Hwnd, [ref]$xlPid)
 	$xl.Visible = $false
 	$xl.DisplayAlerts = $false
 	$xl.ScreenUpdating = $false
@@ -132,7 +136,11 @@ finally
 	[GC]::Collect()
 	[GC]::WaitForPendingFinalizers()
 	Start-Sleep -Milliseconds 500
-	# この処理で起動した Excel が残っていたら終わらせる
-	Get-Process -Name EXCEL -ErrorAction SilentlyContinue | Where-Object { $before -notcontains $_.Id } | Stop-Process -Force -ErrorAction SilentlyContinue
+	# この処理で起動した Excel が残っていたら終わらせる。止めるのは、控えた番号のプロセスだけにする
+	# （「始めたときに無かった Excel を全部」で止めると、同じ時に起動された、利用者やほかの検査の Excel まで止める）
+	if ($xlPid -ne 0)
+	{
+		Get-Process -Id $xlPid -ErrorAction SilentlyContinue | Where-Object { $_.ProcessName -eq 'EXCEL' } | Stop-Process -Force -ErrorAction SilentlyContinue
+	}
 }
 exit $exit

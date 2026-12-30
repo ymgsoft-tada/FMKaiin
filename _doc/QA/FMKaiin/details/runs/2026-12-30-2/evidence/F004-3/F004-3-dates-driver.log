@@ -1,0 +1,68 @@
+ok 6 login 1 mihon
+ok 7 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 8 click btnKaiin
+ok 9 wait-long FormKaiin2 60  [タイトル: 会員データ]
+ok 10 select-row grid 0
+ok 11 key F5
+ok 12 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：コピー追加]
+ok 13 expect-title 会員データ：コピー追加
+ok 14 type iName 写し日付  [→ 「写し日付」（4 字）]
+ok 15 type iNameFurigana ｳﾂｼﾋﾂﾞｹ  [→ 「ｳﾂｼﾋﾂﾞｹ」（7 字）]
+ok 16 focus iNyukaiDate  [フォーカス: iNyukaiDate]
+ok 17 vkey End 1 30  [フォーカス: iNyukaiDate]
+ok 18 vkey Back 14 20  [フォーカス: iNyukaiDate]
+ok 19 vkey D3 1 30  [フォーカス: iNyukaiDate]
+ok 20 vkey D0 1 30  [フォーカス: iNyukaiDate]
+ok 21 vkey D2 1 30  [フォーカス: iNyukaiDate]
+ok 22 vkey D6 1 30  [フォーカス: iNyukaiDate]
+ok 23 vkey Divide 1 30  [フォーカス: iNyukaiDate]
+ok 24 vkey D0 1 30  [フォーカス: iNyukaiDate]
+ok 25 vkey D4 1 30  [フォーカス: iNyukaiDate]
+ok 26 vkey Divide 1 30  [フォーカス: iNyukaiDate]
+ok 27 vkey D0 1 30  [フォーカス: iNyukaiDate]
+ok 28 vkey D1 1 30  [フォーカス: iNyukaiDate]
+ok 29 vkey Tab  [フォーカス: iShoninDate]
+ok 30 focus iNyukaiDate  [フォーカス: iNyukaiDate]
+ok 31 vkey End 1 30  [フォーカス: iNyukaiDate]
+ok 32 vkey Back 14 20  [フォーカス: iNyukaiDate]
+ok 33 vkey D2 1 30  [フォーカス: iNyukaiDate]
+ok 34 vkey D0 1 30  [フォーカス: iNyukaiDate]
+ok 35 vkey D2 1 30  [フォーカス: iNyukaiDate]
+ok 36 vkey D6 1 30  [フォーカス: iNyukaiDate]
+ok 37 vkey Divide 1 30  [フォーカス: iNyukaiDate]
+ok 38 vkey D0 1 30  [フォーカス: iNyukaiDate]
+ok 39 vkey D4 1 30  [フォーカス: iNyukaiDate]
+ok 40 vkey Divide 1 30  [フォーカス: iNyukaiDate]
+ok 41 vkey D0 1 30  [フォーカス: iNyukaiDate]
+ok 42 vkey D1 1 30  [フォーカス: iNyukaiDate]
+ok 43 vkey Tab  [フォーカス: iShoninDate]
+ok 44 must expect-value iNyukaiDate.Value 2026/04/01
+ok 45 type iSotsugyoNengetsu 2207/01  [→ 「2207/01」（7 字）]
+ok 46 press Tab
+ok 47 type iSotsugyoNengetsu 1990/03  [→ 「1990/03」（7 字）]
+ok 48 press Tab
+ok 49 must expect-value iSotsugyoNengetsu.Value 1990/03/01
+ok 50 focus iShuryoNengetsu  [フォーカス: iShuryoNengetsu]
+ok 51 vkey End 1 30  [フォーカス: iShuryoNengetsu]
+ok 52 vkey Back 14 20  [フォーカス: iShuryoNengetsu]
+ok 53 vkey D8 1 30  [フォーカス: iShuryoNengetsu]
+ok 54 vkey D8 1 30  [フォーカス: iShuryoNengetsu]
+ok 55 vkey Divide 1 30  [フォーカス: iShuryoNengetsu]
+ok 56 vkey D0 1 30  [フォーカス: iShuryoNengetsu]
+ok 57 vkey D1 1 30  [フォーカス: iShuryoNengetsu]
+ok 58 vkey Tab  [フォーカス: iGakuiNengetsu]
+ok 59 focus iShuryoNengetsu  [フォーカス: iShuryoNengetsu]
+ok 60 vkey End 1 30  [フォーカス: iShuryoNengetsu]
+ok 61 vkey Back 14 20  [フォーカス: iShuryoNengetsu]
+ok 62 vkey H 1 30  [フォーカス: iShuryoNengetsu]
+ok 63 vkey D6 1 30  [フォーカス: iShuryoNengetsu]
+ok 64 vkey Decimal 1 30  [フォーカス: iShuryoNengetsu]
+ok 65 vkey D2 1 30  [フォーカス: iShuryoNengetsu]
+ok 66 vkey Tab  [フォーカス: iGakuiNengetsu]
+ok 67 must expect-value iShuryoNengetsu.Value 1994/02/01
+ok 68 vkey F11  [フォーカス: grid]
+ok 69 wait FormKaiin2  [タイトル: 会員データ]
+ok 70 must expect-sql 2026/04/01 SELECT Kaiin_DateNyukai FROM t_kaiin WHERE Kaiin_Name = '写し日付'
+ok 71 must expect-sql 1990/03/01 SELECT Kaiin_DateSotsugyo FROM t_kaiin WHERE Kaiin_Name = '写し日付'
+ok 72 must expect-sql 1994/02/01 SELECT Kaiin_DateShuryo FROM t_kaiin WHERE Kaiin_Name = '写し日付'
+ALL PASSED

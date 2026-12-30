@@ -1,0 +1,19 @@
+# G14-csvload 負荷用の退会を含む全会員（1,800 人）の会員データの CSV。照らしは R034-boundary.check.py の写し（一覧の表と、行の数・並び・会員の表の 50 列）。かかる時間は timing.log（key F10 から wait FormLogView2 まで）
+#db qa-load
+#timeout 900
+login 1 mihon
+wait-long FormMain2 120
+click navKaiin
+click btnKaiin
+wait-long FormKaiin2 120
+set chkUnUsed checked:true
+show-value dvKaiin.Count
+dump-table dvKaiin out\kaiin-list.tsv
+tick
+key F10
+filedialog out\kaiin.csv
+wait-long FormLogView2 120
+tick
+click btnClose
+wait FormKaiin2
+expect-file out\kaiin.csv exists

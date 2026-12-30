@@ -1,0 +1,40 @@
+# FB-mkend-b （前の回の版 fab58ba で流す）QA-001 の操作で月末日の引落データを作り、画面を開き直して作り直して、二重（2027/01/31 と 2027/01/01）に残す。流した後の Data.db を、今の版の検査の DB に使う
+#   流し方: 前の回の版（fab58ba）を取り出してビルドし、環境変数 QA_SRC にそのビルドのフォルダーを書いて流す。流した後の作業フォルダーの Data.db を、QA_DB_DIR に qa-demo-dbl.db の名前で写す
+#look データを作るだけ（今の版で流すと、月末日の行はできない）
+#qa QA-176
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+click btnHikiotoshi
+wait FormHikiotoshi2
+type iDateYM 3027/01
+press Tab
+wait FormHikiotoshi2
+type iDateYM 2027/01
+press Tab
+wait FormHikiotoshi2
+key F5
+msgbox Yes
+msgbox OK
+wait FormHikiotoshi2
+show-sql SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/01#
+show-sql SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/31#
+show-sql SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/31#
+key F12
+wait FormMain2
+click btnHikiotoshi
+wait FormHikiotoshi2
+type iDateYM 2027/01
+press Tab
+wait FormHikiotoshi2
+key F5
+msgbox Yes
+msgbox OK
+wait FormHikiotoshi2
+show-sql SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/01#
+show-sql SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/31#
+show-sql SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM >= #2027/01/01# AND Hiki_DateYM <= #2027/01/31#
+key F12
+wait FormMain2

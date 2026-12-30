@@ -1,0 +1,332 @@
+# monkey 種 101、500 手、モード keys
+1	メニュー: btnRepKaihiUchiwakeMonth
+2	キー入力: NumPad5 F12（FormOutKaihiUchiwakeMonth2）
+3	メニュー: btnRepKaihiYoteiYear
+4	キー入力: Shift+D7（FormOutKaihiYoteiYear2）
+5	キー入力: Oemcomma D6 D1（FormOutKaihiYoteiYear2）
+6	入力: iTaishoYM ← 「/」 → 「/」
+7	キー入力: Tab（FormOutKaihiYoteiYear2）
+8	キー入力: Down Shift+Oem2（FormOutKaihiYoteiYear2）
+9	選択: iZaisekiFrom 選ぶ 3
+10	キー入力: D5 Ctrl+Enter（FormOutKaihiYoteiYear2）
+11	キー入力: Decimal F1 E Tab（FormOutKaihiYoteiYear2）
+12	キー入力: F9（FormOutKaihiYoteiYear2）
+13	キー入力: Escape（FormReportPreview2）
+14	入力: iZoom ← 「~a」 → 「138」
+15	キー入力: D2（FormReportPreview2）
+16	キー入力: Ctrl+Left Oem6（FormReportPreview2）
+17	キー入力: Oemcomma D4 Ctrl+Delete（FormReportPreview2）
+18	入力: iZoom ← 「&」 → 「4」
+19	キー入力: Home（FormReportPreview2）
+20	キー入力: Ctrl+S（FormReportPreview2）
+21	キー入力: Shift+D5 F4（FormReportPreview2）
+22	キー入力: Ctrl+End（FormReportPreview2）
+23	選択: iZoomList 選ぶ 3
+24	×: FormReportPreview2
+25	キー入力: D3（FormOutKaihiYoteiYear2）
+26	キー: F9（FormOutKaihiYoteiYear2）
+27	キー入力: Shift+Tab F2 Oemcomma（FormReportPreview2）
+28	キー入力: NumPad0（FormReportPreview2）
+29	×: FormReportPreview2
+30	入力: iKaiinTo ← 「𠮷野家」 → 「𠮷野家」
+31	キー入力: D3（FormOutKaihiYoteiYear2）
+32	キー入力: F1 Ctrl+D Decimal D3（FormOutKaihiYoteiYear2）
+33	キー入力: Escape（FormOutKaihiYoteiYear2）
+34	入力: iKaiinTo ← 「<>」 → 「<>」
+35	選択: iZaisekiTo 選ぶ 3
+36	キー入力: D5 F11（FormOutKaihiYoteiYear2）
+37	選択: iZaisekiFrom 選ぶ 3
+38	キー: F9（FormOutKaihiYoteiYear2）
+39	キー入力: F2 Shift+Tab Delete Tab（FormReportPreview2）
+40	選択: iZoomList 選ぶ 5
+41	キー入力: NumPad5 Add Decimal Ctrl+Tab（FormReportPreview2）
+42	入力: iPage ← 「\x1F」 → 「1\x1F」
+43	キー入力: D7 Ctrl+Home（FormReportPreview2）
+44	キー入力: Escape（FormReportPreview2）
+45	選択: iZoomList 選ぶ 2
+46	入力: iZoom ← 「/あいう」 → 「50」
+47	入力: iZoom ← 「-1髙﨑」 → 「1」
+48	キー入力: D7 Delete Ctrl+Y Shift+Oem2（FormReportPreview2）
+49	キー入力: Subtract D7（FormReportPreview2）
+50	キー入力: Ctrl+Left Ctrl+Shift+D6（FormReportPreview2）
+51	入力: iZoom ← 「0000/00/00\x09\x0D\x0A」 → 「0000」
+52	キー入力: Escape（FormReportPreview2）
+53	キー入力: PageDown Oem3（FormReportPreview2）
+54	キー入力: Home Tab Oem5（FormReportPreview2）
+55	キー入力: Ctrl+Delete Oem7 Enter(送らない) M（FormReportPreview2）
+56	キー入力: Oem102（FormReportPreview2）
+57	キー入力: F4 PageUp（FormReportPreview2）
+58	キー入力: F6 Decimal（FormReportPreview2）
+59	選択: iZoomList 選ぶ 2
+60	キー入力: Oem4 Ctrl+S PageUp（FormReportPreview2）
+61	選択: iZoomList 選ぶ 7
+62	キー入力: F1 F7（FormReportPreview2）
+63	キー入力: Space(送らない) Shift+D7 Ctrl+S（FormReportPreview2）
+64	キー入力: F12（FormReportPreview2）
+65	キー入力: OemPeriod Oem5 Shift+Oem102 B（FormReportPreview2）
+66	キー入力: Oem3 PageDown Ctrl+Enter(送らない) Ctrl+F（FormReportPreview2）
+67	×: FormReportPreview2
+68	キー入力: D0 Delete Ctrl+Shift+D6 F12（FormOutKaihiYoteiYear2）
+69	メニュー: btnXlsShiminByoin
+70	キー入力: Delete Ctrl+S Escape（FormOutExcelShimingyoinKaihi2）
+71	入力: iYear ← 「9999/12/31\x01\x01」 → 「9999/12/31」
+72	入力: iYear ← 「&」 → 「9999/12/31」
+73	×: FormOutExcelShimingyoinKaihi2
+74	メニュー: btnRepKaihiUchiwakeMonth
+75	キー入力: F11 End（FormOutKaihiUchiwakeMonth2）
+76	キー: F12（FormOutKaihiUchiwakeMonth2）
+77	メニュー: btnRepIryoKikanList
+78	選択: chkTaikaiNozoku クリック
+79	キー入力: D4 F3 Multiply Oemplus（FormOutIryoKikan2）
+80	キー入力: Oem2 F2（FormOutIryoKikan2）
+81	キー: F9（FormOutIryoKikan2）
+82	キー入力: Right（FormReportPreview2）
+83	×: FormReportPreview2
+84	キー入力: B Ctrl+Left（FormOutIryoKikan2）
+85	キー入力: Home Shift+D3 Oem7 PageDown（FormOutIryoKikan2）
+86	入力: iIryoFrom ← 「[251-0000R08.12.08」 → 「[251-0000R08.12.08」
+87	キー入力: Ctrl+Home F4（FormOutIryoKikan2）
+88	キー入力: Escape（FormOutIryoKikan2）
+89	キー入力: Enter Oem2（FormOutIryoKikan2）
+90	キー: F9（FormOutIryoKikan2）
+91	入力: iZoom ← 「`abc@example.jpa」 → 「195」
+92	キー入力: Delete End Escape（FormReportPreview2）
+93	キー入力: OemMinus End PageDown（FormReportPreview2）
+94	キー入力: Ctrl+Tab F6 Ctrl+S（FormReportPreview2）
+95	キー入力: F5 F5（FormReportPreview2）
+96	キー入力: F10 F7（FormReportPreview2）
+97	キー入力: Ctrl+F4 Q Ctrl+A D3（FormReportPreview2）
+98	キー入力: Escape（FormReportPreview2）
+99	×: FormReportPreview2
+100	キー入力: B Delete OemMinus（FormOutIryoKikan2）
+101	キー入力: Escape Shift+D3 NumPad5（FormOutIryoKikan2）
+102	入力: iKumiCode ← 「髙﨑\x092026-12-08」 → 「髙﨑2026-12-08」
+103	入力: iIryoFrom ← 「251-0000」 → 「251-0000」
+104	キー入力: Escape（FormOutIryoKikan2）
+105	キー入力: Escape（FormOutIryoKikan2）
+106	入力: iKumiCode ← 「&」 → 「&」
+107	キー入力: S Enter Tab Shift+D1（FormOutIryoKikan2）
+108	×: FormOutIryoKikan2
+109	メニュー: btnRepIryoKikanJoho
+110	キー入力: Ctrl+S Ctrl+Left D4（FormOutIryoKikan2）
+111	キー入力: F5 Ctrl+Z Ctrl+Shift+D6 D6（FormOutIryoKikan2）
+112	キー入力: F2（FormOutIryoKikan2）
+113	キー入力: Tab D1 Ctrl+Home F6（FormOutIryoKikan2）
+114	キー入力: Shift+OemMinus Ctrl+Shift+D2 Ctrl+Shift+D6 Ctrl+F4（FormOutIryoKikan2）
+115	キー入力: Oem3 OemMinus（FormOutIryoKikan2）
+116	キー入力: F7 M Oem1（FormOutIryoKikan2）
+117	×: FormOutIryoKikan2
+118	メニュー: navHikiotoshi
+119	メニュー: btnCreateIfaxFile
+120	キー入力: Escape（FormCreateIfaxFile2）
+121	×: FormCreateIfaxFile2
+122	メニュー: btnXlsFurikomiIrai
+123	キー入力: Ctrl+Tab Q Shift+OemMinus PageDown（FormOutExcelFurikomiIrai2）
+124	キー入力: Oem3 D1 PageDown（FormOutExcelFurikomiIrai2）
+125	キー入力: Oem4（FormOutExcelFurikomiIrai2）
+126	キー入力: D3（FormOutExcelFurikomiIrai2）
+127	×: FormOutExcelFurikomiIrai2
+128	メニュー: btnDataSave
+129	メニュー: btnXlsNofusho
+130	OS ダイアログ: 取り消し「保存先を指定してください。」
+131	入力: iDateYM ← 「`1e5」 → 「15」
+132	キー: F11（FormOutExcelNofusho2）
+133	キー入力: M（FormOutExcelNofusho2）
+134	OS ダイアログ: 取り消し「保存先を指定してください。」
+135	キー入力: Escape（FormOutExcelNofusho2）
+136	キー: F11（FormOutExcelNofusho2）
+137	キー入力: Escape Shift+D2 Oem5（FormOutExcelNofusho2）
+138	キー: F12（FormOutExcelNofusho2）
+139	メニュー: btnXlsNofusho
+140	キー入力: NumPad9 Back Ctrl+Left（FormOutExcelNofusho2）
+141	キー入力: NumPad5 Shift+D3 Ctrl+Delete Ctrl+P（FormOutExcelNofusho2）
+142	キー入力: OemMinus Multiply Ctrl+Tab D6（FormOutExcelNofusho2）
+143	選択: rdoNichii クリック
+144	入力: iDate ← 「~%」 → 「R05/07/17」
+145	キー入力: Oem3 Space Enter（FormOutExcelNofusho2）
+146	キー入力: Oem4 Q NumPad9 K（FormOutExcelNofusho2）
+147	キー入力: Escape（FormOutExcelNofusho2）
+148	×: FormOutExcelNofusho2
+149	メニュー: btnCreateBankFile
+150	キー入力: F11 A(送れない: フォーカスのあるウィンドウがありません。)（FormCreateBankFile2）
+151	キー入力: Escape（FormCreateBankFile2）
+152	キー入力: F8 Oem7（FormCreateBankFile2）
+153	キー入力: Up F6（FormCreateBankFile2）
+154	キー入力: Shift+Oem102 D5（SCalendarPopup）
+155	キー入力: Enter（FormCreateBankFile2）
+156	キー入力: F8（FormCreateBankFile2）
+157	キー入力: Escape（FormCreateBankFile2）
+158	キー入力: Oemplus Oem102 D4 D4（FormCreateBankFile2）
+159	入力: iDateYM ← 「\x0D\x0A見本　太郎」 → 「44」
+160	キー入力: Ctrl+End Ctrl+Z Back A（FormCreateBankFile2）
+161	キー入力: D7（FormCreateBankFile2）
+162	キー入力: D0 F6 D6（FormCreateBankFile2）
+163	キー入力: OemMinus PageUp Add Ctrl+Home（FormCreateBankFile2）
+164	キー: F12（FormCreateBankFile2）
+165	メニュー: btnDataSave
+166	メニュー: btnHikiotoshi
+167	OS ダイアログ: 取り消し「保存先を指定してください。」
+168	×: FormHikiotoshi2
+169	メニュー: btnRepChosyuMeisaiYear
+170	キー入力: B（FormOutChosyuMeisaiYear2）
+171	選択: iZaisekiTo 選ぶ 0
+172	キー入力: F3 Tab S（FormOutChosyuMeisaiYear2）
+173	キー: F9（FormOutChosyuMeisaiYear2）
+174	キー入力: F11（FormReportPreview2）
+175	キー入力: Down Oem7（FormReportPreview2）
+176	キー入力: Ctrl+Back Oem4 Delete Add（FormReportPreview2）
+177	キー入力: Escape（FormReportPreview2）
+178	キー入力: Oem4（FormReportPreview2）
+179	選択: iZoomList 選ぶ 5
+180	×: FormReportPreview2
+181	キー: F9（FormOutChosyuMeisaiYear2）
+182	キー入力: Escape（FormReportPreview2）
+183	キー入力: Left Enter(送らない)（FormReportPreview2）
+184	キー入力: Add Delete（FormReportPreview2）
+185	キー入力: Subtract Enter(送らない)（FormReportPreview2）
+186	キー入力: Left Shift+Tab Left Oem7（FormReportPreview2）
+187	キー入力: Ctrl+Z（FormReportPreview2）
+188	キー入力: B Multiply Oem5 OemPeriod（FormReportPreview2）
+189	×: FormReportPreview2
+190	入力: iIryoTo ← 「😀\x09」 → 「😀」
+191	キー: F9（FormOutChosyuMeisaiYear2）
+192	キー入力: D7 Tab F4（FormReportPreview2）
+193	×: FormReportPreview2
+194	キー入力: F11 Space D5 Left（FormOutChosyuMeisaiYear2）
+195	キー入力: Shift+Z Oem7 Shift+D7 E（FormOutChosyuMeisaiYear2）
+196	キー入力: Up（FormOutChosyuMeisaiYear2）
+197	キー入力: Ctrl+Y D2（STablePopup）
+198	キー入力: Shift+Oem2 Ctrl+S Ctrl+S Ctrl+Shift+D6（FormOutChosyuMeisaiYear2）
+199	キー入力: Shift+Oem102 PageDown Ctrl+Z OemPeriod（FormOutChosyuMeisaiYear2）
+200	選択: iZaisekiTo 選ぶ 3
+201	キー入力: Oem102（FormOutChosyuMeisaiYear2）
+202	入力: iKaiinFrom ← 「&~~&~~&~~&~~&~~&~~&~~&~~&~~&~~&~~&~~&~~&~~&~~&~~&~~&~~&~~&~~…（300 文字）」 → 「&~~&~~&~~&~~&~~&~~&~~&~~&~~&~~&~~&~~&~~&~~&~~&~~&~~&~~&~~&~~…（300 文字）」
+203	入力: iKaiinTo ← 「\x09_|」 → 「_|」
+204	キー入力: Shift+D1 Ctrl+D Up（FormOutChosyuMeisaiYear2）
+205	×: STablePopup
+206	キー: F12（FormOutChosyuMeisaiYear2）
+207	メニュー: btnXlsFurikomi
+208	キー入力: OemPeriod Shift+D7 D6（FormOutExcelFurikomi2）
+209	キー入力: NumPad5 Ctrl+D Delete（FormOutExcelFurikomi2）
+210	キー入力: Escape（FormOutExcelFurikomi2）
+211	キー: F12（FormOutExcelFurikomi2）
+212	メニュー: btnHikiotoshi
+213	入力: iDateYM ← 「0466-00-0000-99999999"」 → 「0466-00-0000-99999999」
+214	キー入力: Ctrl+Shift+OemMinus（FormHikiotoshi2）
+215	キー入力: Decimal（FormHikiotoshi2）
+216	キー入力: Left（FormHikiotoshi2）
+217	キー入力: D6 Shift+Oem102 A（FormHikiotoshi2）
+218	×: FormHikiotoshi2
+219	メニュー: btnCreateIfaxFile
+220	キー入力: Ctrl+P Ctrl+A PageDown F9（FormCreateIfaxFile2）
+221	×: STablePopup
+222	キー入力: F5 Oem2（FormCreateIfaxFile2）
+223	キー入力: F10 Ctrl+Home Delete A（FormCreateIfaxFile2）
+224	キー入力: F2 Oem6（FormCreateIfaxFile2）
+225	キー入力: Escape（FormCreateIfaxFile2）
+226	×: FormCreateIfaxFile2
+227	メニュー: btnRepHikiIkaiShukei
+228	入力: iTaishoYM ← 「999999999999999999991,000」 → 「999999999999999999991000」
+229	キー入力: F2（FormOutHikiotoshiIkaiShukei2）
+230	キー: F12（FormOutHikiotoshiIkaiShukei2）
+231	メニュー: btnDataSave
+232	待つ: OS のダイアログが出た
+233	OS ダイアログ: 取り消し「保存先を指定してください。」
+234	メニュー: btnCreateBankFile
+235	キー入力: Shift+Oem2 D4 A Decimal（FormCreateBankFile2）
+236	キー入力: Oemplus S F10 Oem5（FormCreateBankFile2）
+237	キー入力: NumPad9 Ctrl+Back Q Ctrl+F（FormCreateBankFile2）
+238	キー入力: Oem7 B Back Oem5（FormCreateBankFile2）
+239	入力: iBank ← 「`99999999999999999999あいう」 → 「`99999999999999999999あいう」
+240	キー入力: M PageDown Space Ctrl+Z（FormCreateBankFile2）
+241	キー入力: F8（STablePopup）
+242	キー入力: OemMinus Ctrl+Home PageUp Ctrl+Enter（STablePopup）
+243	キー入力: Ctrl+Back Divide Shift+D3 Ctrl+End（FormCreateBankFile2）
+244	キー入力: Ctrl+Delete（FormCreateBankFile2）
+245	キー入力: NumPad0 Oem5（FormCreateBankFile2）
+246	キー入力: Shift+Tab Space（FormCreateBankFile2）
+247	キー入力: Up Home（SCalendarPopup）
+248	×: SCalendarPopup
+249	キー入力: D4 Down F8（FormCreateBankFile2）
+250	キー入力: PageDown Ctrl+Enter（SCalendarPopup）
+251	入力: iDate ← 「髙﨑\x010000/00/00」 → 「0000/00/00」
+252	入力: iDateYM ← 「\x1F1e5-1」 → 「R09/12\x1F15-1」
+253	入力: iDateYM ← 「99999999999999999999251-0000」 → 「99999999999999999999251-0000」
+254	キー入力: D2 Oem3 Shift+D2（FormCreateBankFile2）
+255	入力: iDateYM ← 「9999/12/319999/12/319999/12/319999/12/319999/12/319999/12/31…（300 文字）」 → 「9999/12/319999/12/319999/12/319999/12/319999/12/319999/12/31…（300 文字）」
+256	キー入力: Z Shift+D7 Enter（FormCreateBankFile2）
+257	キー入力: Shift+Tab F1 F12（FormCreateBankFile2）
+258	メニュー: btnCreateIfaxFile
+259	キー入力: Enter（FormCreateIfaxFile2）
+260	キー入力: D0 Shift+D5（FormCreateIfaxFile2）
+261	キー入力: Oem2 S（FormCreateIfaxFile2）
+262	キー入力: Ctrl+Y Decimal（FormCreateIfaxFile2）
+263	キー入力: F3 Decimal（FormCreateIfaxFile2）
+264	キー入力: F10 Ctrl+P B NumPad0（FormCreateIfaxFile2）
+265	キー入力: Space Oem4 Tab F8（FormCreateIfaxFile2）
+266	入力: iIfax ← 「]0.51e5」 → 「]0.51e5」
+267	×: FormCreateIfaxFile2
+268	メニュー: btnRepHikiotoshiKakunin
+269	選択: iShiharaiTo 選ぶ -1
+270	選択: rdoFukusu クリック
+271	キー入力: Escape（FormOutHikiotoshiKakunin2）
+272	入力: iKaiinFrom ← 「-12026-12-08」 → 「-12026-12-08」
+273	キー入力: Ctrl+A M（FormOutHikiotoshiKakunin2）
+274	キー入力: Oem102 E Ctrl+D（FormOutHikiotoshiKakunin2）
+275	×: FormOutHikiotoshiKakunin2
+276	メニュー: btnRepSeikyuMinyukin
+277	キー入力: K Shift+D7 Oem3（FormOutSeikyuMinyukin2）
+278	キー: F9（FormOutSeikyuMinyukin2）
+279	選択: iZoomList 選ぶ 5
+280	×: FormReportPreview2
+281	キー入力: M F5（FormOutSeikyuMinyukin2）
+282	キー: F9（FormOutSeikyuMinyukin2）
+283	キー入力: F10 Oem4 Ctrl+Z D6（FormReportPreview2）
+284	×: FormReportPreview2
+285	キー入力: D6 Ctrl+Tab Ctrl+P（FormOutSeikyuMinyukin2）
+286	キー入力: Ctrl+Y Ctrl+End（FormOutSeikyuMinyukin2）
+287	キー: F9（FormOutSeikyuMinyukin2）
+288	×: FormReportPreview2
+289	キー入力: S F1（FormOutSeikyuMinyukin2）
+290	キー入力: Multiply D4（FormOutSeikyuMinyukin2）
+291	キー入力: End Ctrl+F4（FormOutSeikyuMinyukin2）
+292	選択: iShiharaiTo 選ぶ 1
+293	キー入力: Add OemPeriod F8 Right（FormOutSeikyuMinyukin2）
+294	キー入力: F3（FormOutSeikyuMinyukin2）
+295	選択: iShiharaiFrom 選ぶ -1
+296	キー入力: Ctrl+F（FormOutSeikyuMinyukin2）
+297	キー入力: D7 Ctrl+Enter（FormOutSeikyuMinyukin2）
+298	選択: iShiharaiTo 選ぶ 3
+299	キー入力: Ctrl+Delete Enter D1（FormOutSeikyuMinyukin2）
+300	キー入力: D9（FormOutSeikyuMinyukin2）
+301	キー入力: Add（FormOutSeikyuMinyukin2）
+302	キー入力: Ctrl+Left F1（FormOutSeikyuMinyukin2）
+303	キー入力: Q F11（FormOutSeikyuMinyukin2）
+304	キー入力: Ctrl+Shift+D2 F2 F2（FormOutSeikyuMinyukin2）
+305	×: FormOutSeikyuMinyukin2
+306	メニュー: btnXlsNofusho
+307	キー入力: NumPad0 Ctrl+Enter Ctrl+A D6（FormOutExcelNofusho2）
+308	キー入力: Enter（FormOutExcelNofusho2）
+309	キー入力: NumPad0 Left（FormOutExcelNofusho2）
+310	選択: rdoShii クリック
+311	入力: iDateYM ← 「0466-00-0000`0466-00-0000`0466-00-0000`0466-00-0000`0466-00-…（312 文字）」 → 「0466-00-00000466-00-00000466-00-00000466-00-00000466-00-0000…（288 文字）」
+312	入力: iDate ← 「|251-0000-1」 → 「251-0000-1」
+313	キー入力: A F3 D3 D9（FormOutExcelNofusho2）
+314	キー入力: Add Oem2 D9 F1（FormOutExcelNofusho2）
+315	キー入力: NumPad0（FormOutExcelNofusho2）
+316	キー入力: F1 D5（FormOutExcelNofusho2）
+317	入力: iDate ← 「''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''…（300 文字）」 → 「251-0000-139/905」
+318	×: FormOutExcelNofusho2
+319	メニュー: btnHikiotoshi
+320	キー入力: Subtract K（FormHikiotoshi2）
+321	キー入力: Oem1（FormHikiotoshi2）
+322	キー: F6（FormHikiotoshi2）
+323	メッセージ: Yes [確認] 10001：見本　太郎の引落データを再作成します。 / 作成済みのデータは全てクリアされますが、よろしいですか？
+324	メッセージ: OK [成功] 10001：見本　太郎の引落データを再作成しました。
+325	入力: iDateYM ← 「' OR '1'='1251-0000」 → 「R11251-0000」
+326	キー入力: Ctrl+Tab Space Ctrl+Enter（FormHikiotoshi2）
+327	キー入力: Ctrl+Tab Tab Oem5 NumPad5（FormHikiotoshi2）
+328	キー入力: F3（FormHikiotoshi2）
+329	キー入力: Ctrl+Tab Ctrl+Y Ctrl+Shift+OemMinus A（FormHikiotoshi2）
+330	×: FormHikiotoshi2
+331	メニュー: btnCreateBankFile

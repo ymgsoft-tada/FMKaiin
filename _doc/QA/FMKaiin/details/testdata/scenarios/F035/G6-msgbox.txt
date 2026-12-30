@@ -1,0 +1,289 @@
+# G6-msgbox F035〜F042 の知らせの窓（SMsgBox）を、キーで答える。初めのフォーカス・Enter・Esc・Tab の後の Enter と、ファンクションキーの帯を撮る
+# 期待値の根拠: AppMsgBox の Delete・Delete2・CancelClose・ConfirmChangePassword は はい・いいえ で、初めのフォーカスは いいえ（MessageBoxDefaultButton.Button2）。UsedOtherTable は OK だけ
+#   SMsgBox は、Enter でフォーカスのあるボタンを押し、Esc で いいえ（OK だけなら閉じる）。ボタンの色・フォーカスの輪・帯の並びは画像で見る（capture は合否に数えない）
+#   デモ用: 銀行情報は ID 1（2304-001、基本情報の振込元）と ID 2（0138-611、どこにも使われていない）。担当者は 1（ログイン中・MAMIS の履歴あり）と 2
+#db qa-demo
+#timeout 1500
+login 1 mihon
+wait-long FormMain2 120
+click navMaster
+click btnMasterBasic
+wait FormMasterBasic2
+capture G6-F035-funckey
+layout-check G6-F035
+# ---- F035 取り消しの確かめ（CancelClose）----
+type iName 取消の確かめ
+vkey Tab
+vkey F12
+wait SMsgBox
+show-top
+capture G6-F035-cancel-first
+vkey Enter
+wait FormMasterBasic2
+must msgbox-none
+must expect-text iName 取消の確かめ
+vkey F12
+wait SMsgBox
+vkey Escape
+wait FormMasterBasic2
+must msgbox-none
+must expect-text iName 取消の確かめ
+vkey F12
+wait SMsgBox
+vkey Tab
+capture G6-F035-cancel-tab
+vkey Enter
+wait FormMain2
+must msgbox-none
+must expect-sql 0 SELECT COUNT(*) FROM t_basic WHERE BAS_Name = '取消の確かめ'
+# ---- F036 使用中の知らせ（OK だけ）と、削除の確かめ ----
+click btnMasterBasic
+wait FormMasterBasic2
+key F5
+wait FormMasterBasic2_Bank
+capture G6-F036-funckey
+layout-check G6-F036
+select-row grid 1
+focus grid
+vkey F4
+wait SMsgBox
+show-top
+capture G6-F036-used
+vkey Enter
+wait FormMasterBasic2_Bank
+must msgbox-none
+focus grid
+vkey F4
+wait SMsgBox
+vkey Escape
+wait FormMasterBasic2_Bank
+must msgbox-none
+must expect-sql 1 SELECT COUNT(*) FROM t_bank WHERE ID_Bank = 1
+select-row grid 0
+focus grid
+vkey F4
+wait SMsgBox
+show-top
+capture G6-F036-del-first
+vkey Enter
+wait FormMasterBasic2_Bank
+must msgbox-none
+must expect-sql 1 SELECT COUNT(*) FROM t_bank WHERE ID_Bank = 2
+focus grid
+vkey F4
+wait SMsgBox
+vkey Escape
+wait FormMasterBasic2_Bank
+must msgbox-none
+must expect-sql 1 SELECT COUNT(*) FROM t_bank WHERE ID_Bank = 2
+focus grid
+vkey F4
+wait SMsgBox
+vkey Tab
+capture G6-F036-del-tab
+vkey Enter
+wait FormMasterBasic2_Bank
+sleep 1000
+must msgbox-none
+must expect-sql 0 SELECT COUNT(*) FROM t_bank WHERE ID_Bank = 2
+must expect-sql 1 SELECT COUNT(*) FROM t_bank WHERE ID_Bank = 1
+# ---- F037 取り消しの確かめ ----
+key F2
+wait FormMasterBasic2_Bank_DlgEntry
+capture G6-F037-funckey
+layout-check G6-F037
+type iBankCode 138
+vkey Tab
+vkey F12
+wait SMsgBox
+show-top
+vkey Enter
+wait FormMasterBasic2_Bank_DlgEntry
+must msgbox-none
+must expect-text iBankCode 138
+vkey F12
+wait SMsgBox
+vkey Escape
+wait FormMasterBasic2_Bank_DlgEntry
+must msgbox-none
+vkey F12
+wait SMsgBox
+vkey Tab
+vkey Enter
+wait FormMasterBasic2_Bank
+must msgbox-none
+must expect-sql 1 SELECT COUNT(*) FROM t_bank
+key F12
+wait FormMasterBasic2
+key F12
+wait FormMain2
+# ---- F038 使用中の知らせと、削除の確かめ ----
+click btnMasterTantosha
+wait FormMasterTantosha2
+capture G6-F038-funckey
+layout-check G6-F038
+select-row grid 0
+focus grid
+vkey F4
+wait SMsgBox
+show-top
+capture G6-F038-used
+vkey Enter
+wait FormMasterTantosha2
+must msgbox-none
+select-row grid 1
+focus grid
+vkey F4
+wait SMsgBox
+show-top
+capture G6-F038-del-first
+vkey Enter
+wait FormMasterTantosha2
+must msgbox-none
+must expect-sql 1 SELECT COUNT(*) FROM t_tantosha WHERE CD_Tanto = 2
+focus grid
+vkey F4
+wait SMsgBox
+vkey Escape
+wait FormMasterTantosha2
+must msgbox-none
+must expect-sql 1 SELECT COUNT(*) FROM t_tantosha WHERE CD_Tanto = 2
+# ---- F039-1 の帯 ----
+key F2
+wait FormMasterTantosha2_DlgEntry
+capture G6-F039-1-funckey
+layout-check G6-F039-1
+key F12
+wait FormMasterTantosha2
+# ---- F039-2・F040 パスワード変更の確かめ（ConfirmChangePassword）----
+select-row grid 1
+key F3
+wait FormMasterTantosha2_DlgEntry
+capture G6-F039-2-funckey
+layout-check G6-F039-2
+key F5
+wait FormMasterTantosha2_DlgPwd
+capture G6-F040-funckey
+layout-check G6-F040
+type iPwd_Old mihon2
+type iPwd_New Kensa22
+type iPwd_New2 Kensa22
+vkey Tab
+vkey F11
+wait SMsgBox
+show-top
+capture G6-F040-confirm-first
+vkey Enter
+wait FormMasterTantosha2_DlgPwd
+must msgbox-none
+vkey F11
+wait SMsgBox
+vkey Escape
+wait FormMasterTantosha2_DlgPwd
+must msgbox-none
+vkey F11
+wait SMsgBox
+vkey Tab
+vkey Enter
+wait FormMasterTantosha2_DlgEntry
+must msgbox-none
+# 訂正の取り消しの確かめ: Enter・Esc では残り、Tab の後の Enter で閉じる。パスワードは変わらない
+vkey F12
+wait SMsgBox
+show-top
+vkey Enter
+wait FormMasterTantosha2_DlgEntry
+must msgbox-none
+vkey F12
+wait SMsgBox
+vkey Escape
+wait FormMasterTantosha2_DlgEntry
+must msgbox-none
+vkey F12
+wait SMsgBox
+vkey Tab
+vkey Enter
+wait FormMasterTantosha2
+must msgbox-none
+must expect-sql 1 SELECT COUNT(*) FROM t_tantosha WHERE CD_Tanto = 2 AND TNT_Password = 'mihon2'
+key F12
+wait FormMain2
+# ---- F041 削除の確かめ 2 回（Delete・Delete2）----
+click btnMasterBankCode
+wait FormMasterBankCode2
+capture G6-F041-funckey
+layout-check G6-F041
+type iBank 0009
+type iShiten 1
+expect-value dvBankCode.Count 1
+select-row grid 0
+focus grid
+vkey F4
+wait SMsgBox
+show-top
+capture G6-F041-del-first
+vkey Enter
+wait FormMasterBankCode2
+must msgbox-none
+must expect-sql 1 SELECT COUNT(*) FROM t_bank_code WHERE BCD_Code = 9 AND BCD_CodeShiten = 1
+focus grid
+vkey F4
+wait SMsgBox
+vkey Tab
+vkey Enter
+wait SMsgBox
+show-top
+capture G6-F041-del2-first
+vkey Enter
+wait FormMasterBankCode2
+must msgbox-none
+must expect-sql 1 SELECT COUNT(*) FROM t_bank_code WHERE BCD_Code = 9 AND BCD_CodeShiten = 1
+focus grid
+vkey F4
+wait SMsgBox
+vkey Tab
+vkey Enter
+wait SMsgBox
+vkey Escape
+wait FormMasterBankCode2
+must msgbox-none
+must expect-sql 1 SELECT COUNT(*) FROM t_bank_code WHERE BCD_Code = 9 AND BCD_CodeShiten = 1
+focus grid
+vkey F4
+wait SMsgBox
+vkey Tab
+vkey Enter
+wait SMsgBox
+vkey Tab
+capture G6-F041-del2-tab
+vkey Enter
+wait FormMasterBankCode2
+sleep 1000
+must msgbox-none
+must expect-sql 0 SELECT COUNT(*) FROM t_bank_code WHERE BCD_Code = 9 AND BCD_CodeShiten = 1
+# ---- F042 取り消しの確かめ ----
+key F2
+wait FormMasterBankCode2_DlgEntry
+capture G6-F042-funckey
+layout-check G6-F042
+type iBankCode 9999
+vkey Tab
+vkey F12
+wait SMsgBox
+show-top
+vkey Enter
+wait FormMasterBankCode2_DlgEntry
+must msgbox-none
+vkey F12
+wait SMsgBox
+vkey Escape
+wait FormMasterBankCode2_DlgEntry
+must msgbox-none
+vkey F12
+wait SMsgBox
+vkey Tab
+vkey Enter
+wait FormMasterBankCode2
+must msgbox-none
+key F12
+wait FormMain2

@@ -1,0 +1,107 @@
+# RD-dbl-reps 直す前の版（fab58ba）で 2027/01 が二重（2027/01/01 の 83 行と 2027/01/31 の 82 行）に残った DB（qa-demo-dbl。FB-mkend-b で作ったもの）で、今の版の FB データ・R017・R016・R028 を出す
+#look 直す前の版の残した行を、その月の行として扱うか、直す手段を作るかが決まっていない（QA-176 の「正しくは」）。出力と DB の行を書き出し、照らしは担当が dump と出力で行う
+#qa QA-176
+#db qa-demo-dbl
+#timeout 1800
+login 1 mihon
+wait FormMain2
+dump-sql out\hiki-after.tsv SELECT ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai FROM t_hikiotoshi WHERE Hiki_DateYM >= #2026/12/01# ORDER BY ID_Hikiotoshi
+dump-sql out\kaiin.tsv SELECT ID_Kaiin, CD_Kaiin FROM t_kaiin ORDER BY ID_Kaiin
+show-sql SELECT COUNT(*) & ' / ' & SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/31#
+show-sql SELECT COUNT(*) & ' / ' & SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/01#
+click navHikiotoshi
+# ---- FB データ（2027/01）
+click btnCreateBankFile
+wait FormCreateBankFile2
+type iDateYM 2027/01
+press Tab
+type iDate 2027/01/25
+press Tab
+key F11
+filedialog out\fb-2027-01.TXT
+wait FormLogView2
+show-table Table
+click btnClose
+wait FormCreateBankFile2
+key F12
+wait FormMain2
+# ---- R017 引落口座別集計表: 単月 2027/01、複数月 2026/12〜2027/01、2027/01〜2027/02（2027/02 の行は無い）
+click btnRepHikiKozaShukei
+wait FormOutHikiotoshiKozaShukei2
+set rdoTangetsu checked:true
+type iTaishoYM 2027/01
+press Tab
+vkey F9
+wait-long FormReportPreview2 180
+click btnSave
+filedialog out\k-0101.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiKozaShukei2
+set rdoFukusu checked:true
+type iTaishoYM 2026/12
+press Tab
+type iTaishoYMTo 2027/01
+press Tab
+vkey F9
+wait-long FormReportPreview2 180
+click btnSave
+filedialog out\k-1201-0101.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiKozaShukei2
+type iTaishoYM 2027/01
+press Tab
+type iTaishoYMTo 2027/02
+press Tab
+vkey F9
+wait-long FormReportPreview2 180
+click btnSave
+filedialog out\k-0101-0201.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiKozaShukei2
+key F12
+wait FormMain2
+# ---- R016 年間会費徴収明細書 2027 年
+click btnRepChosyuMeisaiYear
+wait FormOutChosyuMeisaiYear2
+type iTaishoYear 2027
+press Tab
+vkey F9
+wait-long FormReportPreview2 180
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\y-2027.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutChosyuMeisaiYear2
+key F12
+wait FormMain2
+# ---- R028 徴収明細書（Excel）2027 年。010001・010002・010015
+click navKaiin
+click btnXlsNenkanChoshu
+wait FormOutExcelNenkanChoshu2
+type iYear 2027
+press Tab
+set rdoJisseki checked:true
+type iKaiinFrom 10001
+press Tab
+key F11
+filedialog out\meisai-2027-010001.xlsx
+sleep 2000
+wait FormOutExcelNenkanChoshu2
+type iKaiinFrom 10002
+press Tab
+key F11
+filedialog out\meisai-2027-010002.xlsx
+sleep 2000
+wait FormOutExcelNenkanChoshu2
+type iKaiinFrom 10015
+press Tab
+key F11
+filedialog out\meisai-2027-010015.xlsx
+sleep 2000
+wait FormOutExcelNenkanChoshu2
+key F12
+wait FormMain2

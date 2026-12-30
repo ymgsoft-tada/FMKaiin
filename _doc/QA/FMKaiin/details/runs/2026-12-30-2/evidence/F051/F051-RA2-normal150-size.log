@@ -1,0 +1,7 @@
+RA2-F051-normal-150: ok 19 window-state Normal
+RA2-F051-normal-150: ok 20 show-value Size  [値: {Width=1520, Height=998}]
+RA2-F051-normal-150: ok 21 show-value Location  [値: {X=80,Y=-158}]
+--
+RA2-ops-150: ok 118 window-state Normal
+RA2-ops-150: ok 119 show-value Size  [値: {Width=1520, Height=998}]
+RA2-ops-150: ok 120 show-value Location  [値: {X=40,Y=0}]

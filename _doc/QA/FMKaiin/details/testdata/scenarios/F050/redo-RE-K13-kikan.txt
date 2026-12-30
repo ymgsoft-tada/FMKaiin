@@ -1,6 +1,6 @@
 # redo-RE-K13-kikan 旧データ移行（F050）: 「移行前に医療機関データをクリアする」。消した後の DB と、会員の所属医療機関の ID が新しい医療機関と重なるか。K-13・K-34（ログ出力）
 #   期待値: 医療機関はファイルの 3 件になり、指す先の無い標榜科目は残らない。会員の所属（QA-107）は、決まるまでいまの動き（19 人のうち 15 人が新しい医療機関を指し、3 人は指す先が無い）を期待にする
-#   <作業フォルダー> の xlsx・csv は、流す前に作業フォルダーの data に置く（redo-RE-mk-kaihi-xlsx.py、F007/F007-gen.py）
+#   <データのフォルダー> の xlsx・csv は、流す前に作って置く（書き方は product-model.md の「残すシナリオと失敗の控え」。作る道具は redo-RE-mk-kaihi-xlsx.py、F007/F007-gen.py）
 # SU のパスワードは書かない。流す前に testdata/tools/fill-su-password.ps1 で埋めた写しを作る（testdata/README.md）
 #qa QA-107
 #spec-open QA-107
@@ -17,8 +17,8 @@ click navMaster
 click btnMasterKyuDataIko
 wait FormKyuDataIko2
 set tabMain index:1
-set iFileIryoKikan <作業フォルダー>\data\g12-kikan.csv
-set iFileYomikae <作業フォルダー>\data\g12-yomikae.csv
+set iFileIryoKikan <データのフォルダー>\g12-kikan.csv
+set iFileYomikae <データのフォルダー>\g12-yomikae.csv
 set chkClearIryoKikan checked:true
 click btnIryoKikanCheck
 wait-long FormLogView2 120

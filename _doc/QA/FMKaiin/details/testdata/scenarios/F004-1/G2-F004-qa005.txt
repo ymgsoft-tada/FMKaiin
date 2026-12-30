@@ -1,0 +1,60 @@
+# G2-F004-qa005 会員データの追加・訂正の数字の欄と、異動情報のメモに、Ctrl+Shift+6 で見えない字を入れて登録する（QA-005）
+# 期待値: 見えない字は欄に入らず、打った数字のまま保存される（台帳 QA-005 の「正しくは」）。err.log に書かれない
+#qa QA-005
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait-long FormMain2 60
+click btnKaiin
+wait-long FormKaiin2 60
+kbd
+key F2
+wait FormKaiin2_DlgEntry
+type iName 見えない字
+type iNameFurigana ﾐｴﾅｲｼﾞ
+type iNyukaiDate 2026/12/01
+type iIsekiTourokuNo 300099
+focus iIsekiTourokuNo
+vkey End
+vkey Ctrl+Shift+D6
+show-text iIsekiTourokuNo
+must expect-text iIsekiTourokuNo 300099
+key F6
+type iBankCD1 0005
+focus iBankCD1
+vkey End
+vkey Ctrl+Shift+D6
+show-text iBankCD1
+must expect-text iBankCD1 0005
+key F11
+wait FormKaiin2
+must expect-sql 300099 SELECT Kaiin_IsekiTorokuNo FROM t_kaiin WHERE Kaiin_Name = '見えない字'
+must expect-sql 5 SELECT Kaiin_BankCode1 FROM t_kaiin WHERE Kaiin_Name = '見えない字'
+select-row grid 0
+key F3
+wait FormKaiin2_DlgEntry
+must expect-text iCode 10001
+key F6
+type iShitenCD1 001
+focus iShitenCD1
+vkey End
+vkey Ctrl+Shift+D6
+show-text iShitenCD1
+must expect-text iShitenCD1 001
+key F7
+click btnIdoAdd
+wait FormKaiin2_DlgEntry_Idoinfo
+type iIdoDate 2026/12/01
+set iIdoKbn index:5
+type iIdoEtcMemo メモ
+focus iIdoEtcMemo
+vkey End
+vkey Ctrl+Shift+D6
+show-text iIdoEtcMemo
+must expect-text iIdoEtcMemo メモ
+key F11
+wait FormKaiin2_DlgEntry
+key F11
+wait FormKaiin2
+must expect-sql 1 SELECT Kaiin_BankShitenCode1 FROM t_kaiin WHERE CD_Kaiin = 10001
+must expect-sql 1 SELECT COUNT(*) FROM t_kaiin_ido WHERE IdoDate = #2026/12/01# AND IdoJiyuDetail_EtcMemo = 'メモ'

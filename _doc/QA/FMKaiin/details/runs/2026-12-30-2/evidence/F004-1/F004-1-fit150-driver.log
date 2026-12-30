@@ -1,0 +1,82 @@
+-- 倍率: 125%（DPI 120。高 DPI の宣言あり。#dpi-aware）
+ok 8 login 1 mihon
+ok 9 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 10 click btnKaiin
+ok 11 wait-long FormKaiin2 60  [タイトル: 会員データ]
+ok 12 fake-monitor 1600 900 840  [ディスプレイ 1600×900、作業領域 1600×840。いまの Screen.PrimaryScreen.WorkingArea: {X=0,Y=0,Width=1600,Height=840}、Screen.FromPoint(0,0).WorkingArea: {X=0,Y=0,Width=1600,Height=840}]
+ok 13 key F2
+ok 14 wait-long FormKaiin2_DlgEntry 60  [タイトル: 会員データ：追加]
+ok 15 show-value Size  [値: {Width=1600, Height=840}]
+ok 16 show-value ClientSize  [値: {Width=1573, Height=784}]
+ok 17 show-value Location  [値: {X=0,Y=0}]
+ok 18 show-value AutoScroll  [値: true]
+ok 19 show-value AutoScrollMinSize  [値: {Width=1702, Height=1212}]
+ok 20 show-value DisplayRectangle  [値: {X=0,Y=0,Width=1702,Height=1294}]
+ok 21 show-value VerticalScroll.Visible  [値: true]
+ok 22 show-value HorizontalScroll.Visible  [値: true]
+ok 23 show-value VerticalScroll.Value  [値: 0]
+ok 24 show-value funckey.Bounds  [値: {X=0,Y=1212,Width=1702,Height=82}]
+ok 25 capture RA1-F004-1-fit150-top
+ok 26 focus iTorokuDate  [フォーカス: iTorokuDate]
+ok 27 show-value VerticalScroll.Value  [値: 386]
+ok 28 show-value HorizontalScroll.Value  [値: 96]
+ok 29 show-value iTorokuDate.Bounds  [値: {X=1425,Y=1000,Width=232,Height=30}]
+ok 30 capture RA1-F004-1-fit150-bottom
+ok 31 scroll-to 0 9999  [位置: {X=0,Y=-510}、縦 510/1293、横 0/1701]
+ok 32 show-value funckey.Bounds  [値: {X=0,Y=702,Width=1702,Height=82}]
+ok 33 show-value DisplayRectangle  [値: {X=0,Y=-510,Width=1702,Height=1294}]
+ok 34 capture RA1-F004-1-fit150-end
+ok 35 scroll-to 9999 9999  [位置: {X=-129,Y=-510}、縦 510/1293、横 129/1701]
+ok 36 show-value HorizontalScroll.Value  [値: 129]
+ok 37 show-value funckey.Bounds  [値: {X=-129,Y=702,Width=1702,Height=82}]
+ok 38 capture RA1-F004-1-fit150-end2
+ok 39 key F6
+ok 40 capture RA1-F004-1-fit150-tab2
+ok 41 key F7
+ok 42 capture RA1-F004-1-fit150-tab3
+ok 43 key F5
+ok 44 type iName 収まり  [→ 「収まり」（3 字）]
+ok 45 type iNameFurigana ｵｻﾏﾘ  [→ 「ｵｻﾏﾘ」（4 字）]
+ok 46 type iNyukaiDate 2026/12/01  [→ 「2026/12/01」（10 字）]
+ok 47 vkey F11  [フォーカス: grid]
+ok 48 wait FormKaiin2  [タイトル: 会員データ]
+ok 49 show-sql SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_Name = '収まり'  [値: 1]
+ok 50 select-row grid 0
+ok 51 key F3
+ok 52 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 53 show-value Size  [値: {Width=1600, Height=840}]
+ok 54 show-value AutoScroll  [値: true]
+ok 55 show-value AutoScrollMinSize  [値: {Width=1702, Height=1212}]
+ok 56 show-value DisplayRectangle  [値: {X=0,Y=0,Width=1702,Height=1294}]
+ok 57 scroll-to 9999 9999  [位置: {X=-129,Y=-510}、縦 510/1293、横 129/1701]
+ok 58 show-value funckey.Bounds  [値: {X=-129,Y=702,Width=1702,Height=82}]
+ok 59 capture RA1-F004-2-fit150-end
+ok 60 key F12
+ok 61 sleep 500
+ok 62 show-top  [FormKaiin2 会員データ]
+ok 63 wait FormKaiin2  [タイトル: 会員データ]
+ok 64 select-row grid 0
+ok 65 key F5
+ok 66 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：コピー追加]
+ok 67 show-value Size  [値: {Width=1600, Height=840}]
+ok 68 show-value AutoScroll  [値: true]
+ok 69 show-value DisplayRectangle  [値: {X=0,Y=0,Width=1702,Height=1294}]
+ok 70 key F12
+ok 71 sleep 500
+ok 72 show-top  [FormKaiin2 会員データ]
+ok 73 wait FormKaiin2  [タイトル: 会員データ]
+ok 74 set chkUnUsed checked:true
+ok 75 select-row grid 7
+ok 76 key F8
+ok 77 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：追加(再入会)]
+ok 78 expect-title 会員データ：追加(再入会)
+ok 79 show-value Size  [値: {Width=1600, Height=840}]
+ok 80 show-value AutoScroll  [値: true]
+ok 81 show-value DisplayRectangle  [値: {X=0,Y=0,Width=1702,Height=1294}]
+ok 82 key F12
+ok 83 sleep 500
+ok 84 show-top  [FormKaiin2 会員データ]
+ok 85 wait FormKaiin2  [タイトル: 会員データ]
+ok 86 key F12
+ok 87 wait FormMain2  [タイトル: 会員管理システム]
+ALL PASSED

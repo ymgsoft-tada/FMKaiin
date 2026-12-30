@@ -1,0 +1,46 @@
+ok 6 login 1 mihon
+ok 7 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 8 check-db data\monkey\db-check.sql  [検査 29 件、問題なし（「増えない」の検査で、最初からある行: 443）]
+ok 9 check-db D:\client\ymg_net4.6\Ishikai\FMKaiin\_doc\QA\FMKaiin\details\testdata\scenarios\X07\X07-inv.sql  [検査 19 件、問題なし]
+ok 10 show-sql SELECT COUNT(*) FROM t_kaiin  [値: 19]
+ok 11 show-sql SELECT COUNT(*) FROM t_hikiotoshi  [値: 1756]
+ok 12 show-sql SELECT SUM(Hiki_Cost) FROM t_hikiotoshi  [値: 6222407]
+ok 13 res  [USER 115, GDI 98, ハンドル 694, Private 92408 KB, 最大 Working 125900 KB, 管理 18205 KB]
+--- monkey 種 101 の 332 手目で失敗。直前の手 ---
+  312	入力: iDate ← 「|251-0000-1」 → 「251-0000-1」
+  313	キー入力: A F3 D3 D9（FormOutExcelNofusho2）
+  314	キー入力: Add Oem2 D9 F1（FormOutExcelNofusho2）
+  315	キー入力: NumPad0（FormOutExcelNofusho2）
+  316	キー入力: F1 D5（FormOutExcelNofusho2）
+  317	入力: iDate ← 「''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''…（300 文字）」 → 「251-0000-139/905」
+  318	×: FormOutExcelNofusho2
+  319	メニュー: btnHikiotoshi
+  320	キー入力: Subtract K（FormHikiotoshi2）
+  321	キー入力: Oem1（FormHikiotoshi2）
+  322	キー: F6（FormHikiotoshi2）
+  323	メッセージ: Yes [確認] 10001：見本　太郎の引落データを再作成します。 / 作成済みのデータは全てクリアされますが、よろしいですか？
+  324	メッセージ: OK [成功] 10001：見本　太郎の引落データを再作成しました。
+  325	入力: iDateYM ← 「' OR '1'='1251-0000」 → 「R11251-0000」
+  326	キー入力: Ctrl+Tab Space Ctrl+Enter（FormHikiotoshi2）
+  327	キー入力: Ctrl+Tab Tab Oem5 NumPad5（FormHikiotoshi2）
+  328	キー入力: F3（FormHikiotoshi2）
+  329	キー入力: Ctrl+Tab Ctrl+Y Ctrl+Shift+OemMinus A（FormHikiotoshi2）
+  330	×: FormHikiotoshi2
+  331	メニュー: btnCreateBankFile
+NG 14 monkey 101 500 keys : ApplicationException: 画面の処理の中で例外が起きました: ScenarioException: フォーカスのあるウィンドウがありません。
+   場所 UiDriver.QaModifiedKey(Int32 key, Int64 scan, Boolean ctrl, Boolean shift, Boolean alt)
+   場所 UiDriver.<>c__DisplayClass154_0.<QaKeys>b__1()
+   場所 UiDriver.<>c__DisplayClass113_0.<Post>b__0()
+System.ApplicationException: 画面の処理の中で例外が起きました: ScenarioException: フォーカスのあるウィンドウがありません。
+   場所 UiDriver.QaModifiedKey(Int32 key, Int64 scan, Boolean ctrl, Boolean shift, Boolean alt)
+   場所 UiDriver.<>c__DisplayClass154_0.<QaKeys>b__1()
+   場所 UiDriver.<>c__DisplayClass113_0.<Post>b__0() ---> ScenarioException: フォーカスのあるウィンドウがありません。
+   場所 UiDriver.QaModifiedKey(Int32 key, Int64 scan, Boolean ctrl, Boolean shift, Boolean alt)
+   場所 UiDriver.<>c__DisplayClass154_0.<QaKeys>b__1()
+   場所 UiDriver.<>c__DisplayClass113_0.<Post>b__0()
+   --- 内部例外スタック トレースの終わり ---
+   場所 UiDriver.ThrowAsyncError()
+   場所 UiDriver.Monkey(String arg)
+   場所 UiDriver.Run(String cmd, String arg)
+   場所 UiDriver.Automate()
+FAILED 1

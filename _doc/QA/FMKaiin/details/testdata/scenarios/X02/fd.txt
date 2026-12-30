@@ -1,0 +1,16 @@
+# X02 の保存先の設定: 1.0.1 と今の版で Excel（.xls・.xlsx）を保存した後のフォルダーで、振込データ一覧の保存の画面の初めの値を見る
+#look 保存の画面の初めの値を表示するだけ（x02.sh の手順で、main の続きの段として流す。x02.sh が今の道具に合わないことは product-model.md の「この道具でできないこと」）
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+click btnXlsFurikomi
+wait FormOutExcelFurikomi2
+set iDateYM 2027/01/01
+set iDate 2027/01/27
+key F11
+sleep 1500
+filedialog-show
+filedialog cancel
+wait FormOutExcelFurikomi2
+key F12
+wait FormMain2

@@ -1,0 +1,71 @@
+# G10-default F013・F014・F016 の、開いたときの値のまま出した帳票が、年・年月を打って出したものと同じか（QA-134・QA-001 の直しの後）
+#   期待値: 開いたときの値は、F013・F016 が今月の 1 日、F014 が今年の 12 月 31 日。そのまま F9 で出した表と、打って出した表が同じ（表は out に書き出し、G10-default.check.py で比べる）
+#   打つ値（2026・2026/12）を開いたときの値と同じにするため、アプリの中だけ今日を 2026/12/15 にずらす（fake-now。PC の時計は変えない）
+#db qa-demo
+#timeout 1200
+wait FormLogin2
+fake-now 2026/12/15 10:00:00
+login 1 mihon
+wait-long FormMain2 120
+click navKaiin
+click btnRepKaihiUchiwakeYear
+wait FormOutKaihiUchiwakeYear2
+show-value iTaishoYear.Value
+show-text iTaishoYear
+must expect-value iTaishoYear.Value.Month 12
+must expect-value iTaishoYear.Value.Day 31
+must expect-value iTaishoYear.Value.Year 2026
+key F9
+wait-long FormReportPreview2 180
+show-value repInfo.MaxPage
+dump-table repInfo.View out\r007-open.tsv
+close
+wait FormOutKaihiUchiwakeYear2
+type iTaishoYear 2026
+vkey Tab
+key F9
+wait-long FormReportPreview2 180
+show-value repInfo.MaxPage
+dump-table repInfo.View out\r007-typed.tsv
+close
+wait FormOutKaihiUchiwakeYear2
+key F12
+wait FormMain2
+click btnRepKaihiUchiwakeMonth
+wait FormOutKaihiUchiwakeMonth2
+show-value iTaishoYM.Value
+must expect-value iTaishoYM.Value.Day 1
+key F9
+wait-long FormReportPreview2 180
+show-value repInfo.MaxPage
+dump-table repInfo.View out\r006-open.tsv
+close
+wait FormOutKaihiUchiwakeMonth2
+type iTaishoYM 2026/12
+vkey Tab
+key F9
+wait-long FormReportPreview2 180
+dump-table repInfo.View out\r006-typed.tsv
+close
+wait FormOutKaihiUchiwakeMonth2
+key F12
+wait FormMain2
+click btnRepKaihiYoteiYear
+wait FormOutKaihiYoteiYear2
+show-value iTaishoYM.Value
+must expect-value iTaishoYM.Value.Day 1
+key F9
+wait-long FormReportPreview2 180
+show-value repInfo.MaxPage
+dump-table repInfo.View out\r010-open.tsv
+close
+wait FormOutKaihiYoteiYear2
+type iTaishoYM 2026/12
+vkey Tab
+key F9
+wait-long FormReportPreview2 180
+dump-table repInfo.View out\r010-typed.tsv
+close
+wait FormOutKaihiYoteiYear2
+key F12
+wait FormMain2

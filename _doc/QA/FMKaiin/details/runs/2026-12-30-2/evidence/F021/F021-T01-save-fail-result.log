@@ -1,0 +1,51 @@
+ok 12 login 1 mihon
+ok 13 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 14 click navHikiotoshi
+ok 15 click btnHikiotoshi
+ok 16 wait-long FormHikiotoshi2 60  [タイトル: 引落データ作成]
+ok 17 set iDateYM 2025/04/01
+ok 18 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 19 select-row grid 0
+ok 20 key F8
+ok 21 wait FormHikiotoshi2_DlgEntry  [タイトル: 引落データ作成：引落データ編集]
+ok 22 key F2
+ok 23 type iKaihi 10611  [→ 「10611」（5 字）]
+ok 24 press Tab
+ok 25 type iCost 777  [→ 「777」（3 字）]
+ok 26 press Tab
+ok 27 key F11
+ok 28 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 29 expect-sql 1 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_Cost = 777
+ok 30 key F8
+ok 31 wait FormHikiotoshi2_DlgEntry  [タイトル: 引落データ作成：引落データ編集]
+    ID_Auto	ID_Hikiotoshi	ID_Kaiin	ID_Kaihi	Hiki_DateYM	Hiki_Cost	Hiki_Memo	Hiki_Shiharai	LastUpdate	LastUpdateUser
+    1	1	1	1	2025/04/01	10500		1	2025/04/10 10:00:00	2
+    2	2	1	18	2025/04/01	8650		1	2025/04/10 10:00:00	2
+    3	3	1	41	2025/04/01	4500		1	2025/04/10 10:00:00	2
+    4	4	1	1025	2025/04/01	2000		1	2025/04/10 10:00:00	2
+    5	5	1	1022	2025/04/01	1000		1	2025/04/10 10:00:00	2
+    6	6	1	1023	2025/04/01	500		2	2025/04/10 10:00:00	2
+    7	7	1	1043	2025/04/01	2000		1	2025/04/10 10:00:00	2
+    1757	1757	1	548	2025/04/01	777		1	2026/12/30 11:57:32	2
+    （8 行）
+ok 32 show-table dvHiki
+ok 33 select-row grid 0
+ok 34 call sgrid.SelectInput
+ok 35 type iCost 11111  [→ 「11111」（5 字）]
+ok 36 press Tab
+ok 37 select-row grid 7
+ok 38 call sgrid.SelectInput
+ok 39 show-value iCost.Value  [値: 777]
+ok 40 type iCost 22222  [→ 「22222」（5 字）]
+ok 41 press Tab
+ok 42 show-value iTotalCost.Value  [値: 51983]
+ok 43 capture lockon
+ok 44 sleep 3000
+ok 45 key F11
+ok 47 sleep 15000
+ok 48 show-top  [FormHikiotoshi2 引落データ作成]
+NG 49 must expect-sql 0 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_Cost IN (11111, 22222) : ScenarioException: 期待: 0 / 実際: 1（止めずに続けた）
+NG 50 msgbox OK : ScenarioException: 画面が開きませんでした: SMsgBox（いちばん手前の画面: FormHikiotoshi2）
+見逃した 0 (err.log) : #errlog-ok「の書き出しに失敗」に当てはまる書き込み: ▼---------- [2026/12/30 11:57:41][ : 0] Update
+見逃した 0 (err.log) : #errlog-ok「currently locked」に当てはまる書き込み: ▼---------- [2026/12/30 11:57:41][ : 0] Update
+FAILED 2

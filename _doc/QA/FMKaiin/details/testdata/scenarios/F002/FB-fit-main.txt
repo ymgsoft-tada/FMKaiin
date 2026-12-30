@@ -1,0 +1,24 @@
+# FB-fit-main ログインの前に fake-monitor を書いて、メインメニュー（F002）を、作業領域に収まらない大きさのディスプレイで開く（QA-054 の直し。M-03 の 150% の見込みの画面）
+#   倍率 125% で 1600×900（作業領域 1600×840）。画面との比が、1920×1080・150% と同じ
+#look 大きさ・スクロールの範囲を書き出して撮るだけ
+#qa QA-174
+#dpi-aware
+#db qa-demo
+#timeout 600
+wait FormLogin2
+fake-monitor 1600 900 840
+login 1 mihon
+wait-long FormMain2 120
+show-value Size
+show-value ClientSize
+show-value Location
+show-value AutoScroll
+show-value AutoScrollMinSize
+show-value DisplayRectangle
+show-value VerticalScroll.Visible
+show-value HorizontalScroll.Visible
+capture FB-fit-main-top
+scroll-to 0 9999
+capture FB-fit-main-end
+scroll-to 9999 9999
+capture FB-fit-main-end2

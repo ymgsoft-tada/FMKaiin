@@ -1,0 +1,39 @@
+# G14-fbload 負荷用で 2026/11 の FB データを 2 回作り、2 つが同じ中身か、1 バイトずつ DB と合うかを照らす（G14-fbload.check.py。fb.py）。かかる時間は timing.log
+#   期待値: 2 回が同じ（D4）。すべての欄が DB に合う（INV-10〜16）。名義の使えない字（QA-159）は負荷用でも出る見込みなので、その NG は数だけ見る
+#qa QA-159
+#db qa-load
+#timeout 1500
+login 1 mihon
+wait-long FormMain2 120
+click navHikiotoshi
+dump-sql out\bank.tsv SELECT * FROM t_bank_code
+dump-sql out\t_bank.tsv SELECT * FROM t_bank
+dump-sql out\kaihi.tsv SELECT * FROM t_kaihi
+dump-sql out\kaiin.tsv SELECT CD_Kaiin, ID_Kaiin, Kaiin_Name, Kaiin_TypeZaiseki, ID_Iryokikan, Kaiin_Fax, Kaiin_FaxSofusaki, Kaiin_BankCode1, Kaiin_BankShitenCode1, Kaiin_BankKozaType1, Kaiin_BankKozaNo1, Kaiin_BankKozaName1, Kaiin_BankCode2, Kaiin_BankShitenCode2, Kaiin_BankKozaType2, Kaiin_BankKozaNo2, Kaiin_BankKozaName2, Kaiin_BankCode3, Kaiin_BankShitenCode3, Kaiin_BankKozaType3, Kaiin_BankKozaNo3, Kaiin_BankKozaName3 FROM t_kaiin
+dump-sql out\hiki.tsv SELECT * FROM t_hikiotoshi
+dump-sql out\ifax.tsv SELECT * FROM t_ifax
+dump-sql out\kk.tsv SELECT * FROM t_kaiin_kaihi
+dump-sql out\irk.tsv SELECT ID_Iryokikan, IRK_Name, IRK_Fax1 FROM t_iryokikan
+click btnCreateBankFile
+wait FormCreateBankFile2
+type iDateYM 2026/11
+press Tab
+type iDate 2026/11/25
+press Tab
+tick
+key F11
+filedialog out\L1.TXT
+wait-long FormLogView2 120
+tick
+dump-table Table out\L1.log.tsv
+click btnClose
+wait FormCreateBankFile2
+tick
+key F11
+filedialog out\L2.TXT
+wait-long FormLogView2 120
+tick
+click btnClose
+wait FormCreateBankFile2
+key F12
+wait FormMain2

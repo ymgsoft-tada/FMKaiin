@@ -1,0 +1,448 @@
+# X02 段ごとの記録（2026-12-30-2、XA）。x02-xa.sh main qa-demo v101:a1 v110:a2 v110:a3 v110:up v110:a4 v110:up v110:a5 v101:a6 v101:a7 v101:up v101:a8 v110:a8（v110 は今の版 1151290）
+==== 1-v101-a1
+ok 5 login 1 mihon
+ok 6 wait FormMain2  [タイトル: 会員管理システム]
+ok 7 click btnKaiin
+ok 8 wait FormKaiin2  [タイトル: 会員データ]
+ok 9 select-row grid 1
+ok 10 key F3
+ok 11 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 12 set iMemo 旧の版で直した
+ok 13 set iAddr2 旧の版で直した
+ok 14 key F11
+ok 15 wait FormKaiin2  [タイトル: 会員データ]
+ok 16 key F12
+ok 17 wait FormMain2  [タイトル: 会員管理システム]
+ok 18 click navHikiotoshi
+ok 19 click btnHikiotoshi
+ok 20 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 21 set iDateYM 2027/01/01
+ok 22 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 23 key F5
+ok 24 msgbox Yes  [メッセージ: [確認] 令和09年01月度の引落データを作成します。よろしいですか？]
+ok 25 msgbox OK  [メッセージ: [成功] 令和09年01月度の引落データを作成しました。]
+ok 26 wait-long FormHikiotoshi2 900  [タイトル: 引落データ作成]
+ok 27 must expect-sql 83 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/01#
+ok 28 must expect-sql 276466 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/01#
+ok 29 dump-table dvGrid out\hiki-grid.tsv  [行数: 14]
+ok 30 key F12
+ok 31 wait FormMain2  [タイトル: 会員管理システム]
+ok 32 click btnCreateBankFile
+ok 33 wait FormCreateBankFile2  [タイトル: FBデータ作成]
+ok 34 set iDateYM 2027/01/01
+ok 35 set iDate 2027/01/27
+ok 36 key F11
+ok 37 filedialog out\fb101.txt  [ダイアログ: 保存先を指定してください。]
+ok 38 wait-long FormLogView2 600  [タイトル: 実行結果]
+ok 39 dump-table Table out\fb101.txt.log.tsv  [行数: 10]
+ok 40 click btnClose
+ok 41 wait FormCreateBankFile2  [タイトル: FBデータ作成]
+ok 42 key F12
+ok 43 wait FormMain2  [タイトル: 会員管理システム]
+ok 44 click btnXlsFurikomi
+ok 45 wait FormOutExcelFurikomi2  [タイトル: Excel出力：医師信用組合振込データ一覧]
+ok 46 set iDateYM 2027/01/01
+ok 47 set iDate 2027/01/27
+ok 48 key F11
+ok 49 filedialog out\furikomi101.xls  [ダイアログ: 保存先を指定してください。]
+ok 50 sleep 3000
+ok 51 wait-long FormOutExcelFurikomi2 600  [タイトル: Excel出力：医師信用組合振込データ一覧]
+ok 52 must expect-file out\furikomi101.xls exists
+ok 53 key F12
+ok 54 wait FormMain2  [タイトル: 会員管理システム]
+ok 55 click btnRepHikiotoshiKakunin
+ok 56 wait FormOutHikiotoshiKakunin2  [タイトル: 引落金額確認表]
+ok 57 set iTaishoYM 2026/12/01
+ok 58 key F9
+ok 59 wait-long FormReportPreview2 900  [タイトル: 印刷プレビュー]
+ok 60 click btnSave
+ok 61 filedialog out\m101-first.pdf  [ダイアログ: 名前を付けて保存]
+ok 62 wait-long FormReportPreview2 1800  [タイトル: 印刷プレビュー]
+ok 63 close
+ok 64 wait FormOutHikiotoshiKakunin2  [タイトル: 引落金額確認表]
+ok 65 key F12
+ok 66 wait FormMain2  [タイトル: 会員管理システム]
+ok 67 reg-on ..\hive.dat
+ok 68 reg-set blank_H 50
+ok 69 reg-set blank_V 50
+ok 70 reg-off
+ok 71 click btnRepHikiotoshiKakunin
+ok 72 wait FormOutHikiotoshiKakunin2  [タイトル: 引落金額確認表]
+ok 73 set iTaishoYM 2026/12/01
+ok 74 reg-on ..\hive.dat
+ok 75 key F9
+ok 76 wait-long FormReportPreview2 900  [タイトル: 印刷プレビュー]
+ok 77 click btnSetting
+ok 78 wait FormOutBlankSetting2  [タイトル: 余白設定]
+ok 79 show-value hScroll.Value  [値: 50]
+ok 80 show-value vScroll.Value  [値: 50]
+ok 81 set hScroll value:70
+ok 82 set vScroll value:30
+ok 83 click btnOK
+ok 84 wait FormReportPreview2  [タイトル: 印刷プレビュー]
+ok 85 reg-off
+ok 86 click btnSave
+ok 87 filedialog out\m101-set.pdf  [ダイアログ: 名前を付けて保存]
+ok 88 wait-long FormReportPreview2 1800  [タイトル: 印刷プレビュー]
+ok 89 close
+ok 90 wait FormOutHikiotoshiKakunin2  [タイトル: 引落金額確認表]
+ok 91 key F12
+ok 92 wait FormMain2  [タイトル: 会員管理システム]
+ok 93 click btnRepHikiotoshiKakunin
+ok 94 wait FormOutHikiotoshiKakunin2  [タイトル: 引落金額確認表]
+ok 95 set iTaishoYM 2026/12/01
+ok 96 reg-on ..\hive.dat
+ok 97 key F9
+ok 98 wait-long FormReportPreview2 900  [タイトル: 印刷プレビュー]
+ok 99 reg-off
+ok 100 click btnSave
+ok 101 filedialog out\m101-reopen.pdf  [ダイアログ: 名前を付けて保存]
+ok 102 wait-long FormReportPreview2 1800  [タイトル: 印刷プレビュー]
+ok 103 close
+ok 104 wait FormOutHikiotoshiKakunin2  [タイトル: 引落金額確認表]
+ok 105 key F12
+ok 106 wait FormMain2  [タイトル: 会員管理システム]
+ok 107 reg-on ..\hive.dat
+ok 108 reg-show  [blank_H=70 blank_V=30 ]
+ok 109 reg-off
+ok 110 click btnDataSave
+ok 111 filedialog out\v101.dbz  [ダイアログ: 保存先を指定してください。]
+ok 112 msgbox OK データを指定パスに保存しました。  [メッセージ: [成功] データを指定パスに保存しました。]
+ok 113 expect-file out\v101.dbz exists
+ok 114 wait FormMain2  [タイトル: 会員管理システム]
+ALL PASSED
+==== 2-v110-a2
+ok 7 login 1 mihon
+ok 8 wait FormMain2  [タイトル: 会員管理システム]
+ok 9 must expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_Addr2 = '旧の版で直した'
+ok 10 must expect-sql 83 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/01#
+ok 11 must expect-sql 276466 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/01#
+ok 12 click navHikiotoshi
+ok 13 click btnRepHikiotoshiKakunin
+ok 14 wait FormOutHikiotoshiKakunin2  [タイトル: 引落金額確認表]
+ok 15 set iTaishoYM 2026/12/01
+ok 16 key F9
+ok 17 wait-long FormReportPreview2 900  [タイトル: 印刷プレビュー]
+ok 18 show-value repInfo.OffsetXMm  [値: -4.953]
+ok 19 show-value repInfo.OffsetYMm  [値: -4.953]
+ok 20 click btnSave
+ok 21 filedialog out\m110-first.pdf  [ダイアログ: 名前を付けて保存]
+ok 22 wait-long FormReportPreview2 1800  [タイトル: 印刷プレビュー]
+ok 23 close
+ok 24 wait FormOutHikiotoshiKakunin2  [タイトル: 引落金額確認表]
+ok 25 key F12
+ok 26 wait FormMain2  [タイトル: 会員管理システム]
+ok 27 click btnRepHikiotoshiKakunin
+ok 28 wait FormOutHikiotoshiKakunin2  [タイトル: 引落金額確認表]
+ok 29 set iTaishoYM 2026/12/01
+ok 30 reg-on ..\hive.dat
+ok 31 key F9
+ok 32 wait-long FormReportPreview2 900  [タイトル: 印刷プレビュー]
+ok 33 must expect-value repInfo.OffsetXMm 1.9812
+ok 34 must expect-value repInfo.OffsetYMm -1.9812
+ok 35 reg-off
+ok 36 click btnSave
+ok 37 filedialog out\m110-reopen.pdf  [ダイアログ: 名前を付けて保存]
+ok 38 wait-long FormReportPreview2 1800  [タイトル: 印刷プレビュー]
+ok 39 close
+ok 40 wait FormOutHikiotoshiKakunin2  [タイトル: 引落金額確認表]
+ok 41 key F12
+ok 42 wait FormMain2  [タイトル: 会員管理システム]
+ok 43 click btnCreateBankFile
+ok 44 wait FormCreateBankFile2  [タイトル: FBデータ作成]
+ok 45 set iDateYM 2027/01/01
+ok 46 set iDate 2027/01/27
+ok 47 key F11
+ok 48 filedialog out\fb110.txt  [ダイアログ: 保存先を指定してください。]
+ok 49 wait-long FormLogView2 600  [タイトル: 実行結果]
+ok 50 dump-table Table out\fb110.txt.log.tsv  [行数: 10]
+ok 51 click btnClose
+ok 52 wait FormCreateBankFile2  [タイトル: FBデータ作成]
+ok 53 key F12
+ok 54 wait FormMain2  [タイトル: 会員管理システム]
+ok 55 click btnXlsFurikomi
+ok 56 wait FormOutExcelFurikomi2  [タイトル: Excel出力：医師信用組合振込データ一覧]
+ok 57 set iDateYM 2027/01/01
+ok 58 set iDate 2027/01/27
+ok 59 key F11
+ok 60 filedialog out\furikomi110.xlsx  [ダイアログ: 保存先を指定してください。]
+ok 61 sleep 3000
+ok 62 wait-long FormOutExcelFurikomi2 600  [タイトル: Excel出力：医師信用組合振込データ一覧]
+ok 63 expect-file out\furikomi110.xlsx exists
+ok 64 key F12
+ok 65 wait FormMain2  [タイトル: 会員管理システム]
+ALL PASSED
+==== 3-v110-a3
+ok 6 login 1 mihon
+ok 7 wait FormMain2  [タイトル: 会員管理システム]
+ok 8 click btnKaiin
+ok 9 wait FormKaiin2  [タイトル: 会員データ]
+ok 10 select-row grid 2
+ok 11 key F3
+ok 12 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 13 set iMemo 新の版で直した
+ok 14 set iAddr2 新の版で直した
+ok 15 key F11
+ok 16 wait FormKaiin2  [タイトル: 会員データ]
+ok 17 key F12
+ok 18 wait FormMain2  [タイトル: 会員管理システム]
+ok 19 click btnDataSave
+ok 20 filedialog out\v110a.dbz  [ダイアログ: 保存先を指定してください。]
+ok 21 msgbox OK データを指定パスに保存しました。  [メッセージ: [成功] データを指定パスに保存しました。]
+ok 22 expect-file out\v110a.dbz exists
+ok 23 wait FormMain2  [タイトル: 会員管理システム]
+ok 24 click btnDataRestore
+ok 25 filedialog out\v101.dbz  [ダイアログ: 復元するファイルを指定してください。]
+ok 26 msgbox OK データの復元に成功しました。  [メッセージ: [成功] データの復元に成功しました。アプリケーションを再起動します。]
+-- アプリが終了しました（#exit-ok。残りの命令を流し終えるのを待ちます）
+ok 27 sleep 4000
+ALL PASSED
+==== 4-v110-up
+ok 3 sleep 4000
+ok 4 show-top  [FormLogin2 藤沢市医師会 会員管理システム ＜ログイン＞]
+ALL PASSED
+==== 5-v110-a4
+ok 6 login 1 mihon
+ok 7 wait FormMain2  [タイトル: 会員管理システム]
+ok 8 must expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_Addr2 = '新の版で直した'
+ok 9 must expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_Addr2 = '旧の版で直した'
+ok 10 click btnDataSave
+ok 11 filedialog out\v110b.dbz  [ダイアログ: 保存先を指定してください。]
+ok 12 msgbox OK データを指定パスに保存しました。  [メッセージ: [成功] データを指定パスに保存しました。]
+ok 13 expect-file out\v110b.dbz exists
+ok 14 wait FormMain2  [タイトル: 会員管理システム]
+ok 15 click btnDataRestore
+ok 16 filedialog out\v110b.dbz  [ダイアログ: 復元するファイルを指定してください。]
+-- アプリが終了しました（#exit-ok。残りの命令を流し終えるのを待ちます）
+ok 17 msgbox OK データの復元に成功しました。  [メッセージ: [成功] データの復元に成功しました。アプリケーションを再起動します。]
+ok 18 sleep 4000
+ALL PASSED
+==== 6-v110-up
+ok 3 sleep 4000
+ok 4 show-top  [FormLogin2 藤沢市医師会 会員管理システム ＜ログイン＞]
+ALL PASSED
+==== 7-v110-a5
+ok 5 login 1 mihon
+ok 6 wait FormMain2  [タイトル: 会員管理システム]
+ok 7 must expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_Addr2 = '新の版で直した'
+ok 8 must expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_Addr2 = '旧の版で直した'
+ok 9 click btnKaiin
+ok 10 wait FormKaiin2  [タイトル: 会員データ]
+ok 11 select-row grid 3
+ok 12 key F3
+ok 13 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 14 set iMemo 新の版で直した２
+ok 15 set iAddr2 新の版で直した２
+ok 16 key F11
+ok 17 wait FormKaiin2  [タイトル: 会員データ]
+ok 18 key F12
+ok 19 wait FormMain2  [タイトル: 会員管理システム]
+ok 20 click navHikiotoshi
+ok 21 click btnRepHikiotoshiKakunin
+ok 22 wait FormOutHikiotoshiKakunin2  [タイトル: 引落金額確認表]
+ok 23 set iTaishoYM 2026/12/01
+ok 24 key F9
+ok 25 wait-long FormReportPreview2 900  [タイトル: 印刷プレビュー]
+ok 26 click btnSetting
+ok 27 wait FormOutBlankSetting2  [タイトル: 余白設定]
+ok 28 show-value hScroll.Value  [値: 31]
+ok 29 show-value vScroll.Value  [値: 31]
+ok 30 set hScroll value:60
+ok 31 set vScroll value:45
+ok 32 click btnOK
+ok 33 wait FormReportPreview2  [タイトル: 印刷プレビュー]
+ok 34 show-value repInfo.OffsetXMm  [値: 2.54]
+ok 35 show-value repInfo.OffsetYMm  [値: -1.27]
+ok 36 click btnSave
+ok 37 filedialog out\m110-set.pdf  [ダイアログ: 名前を付けて保存]
+ok 38 wait-long FormReportPreview2 1800  [タイトル: 印刷プレビュー]
+ok 39 close
+ok 40 wait FormOutHikiotoshiKakunin2  [タイトル: 引落金額確認表]
+ok 41 key F12
+ok 42 wait FormMain2  [タイトル: 会員管理システム]
+ok 43 click btnRepHikiotoshiKakunin
+ok 44 wait FormOutHikiotoshiKakunin2  [タイトル: 引落金額確認表]
+ok 45 set iTaishoYM 2026/12/01
+ok 46 key F9
+ok 47 wait-long FormReportPreview2 900  [タイトル: 印刷プレビュー]
+ok 48 show-value repInfo.OffsetXMm  [値: 2.54]
+ok 49 show-value repInfo.OffsetYMm  [値: -1.27]
+ok 50 click btnSave
+ok 51 filedialog out\m110-set2.pdf  [ダイアログ: 名前を付けて保存]
+ok 52 wait-long FormReportPreview2 1800  [タイトル: 印刷プレビュー]
+ok 53 close
+ok 54 wait FormOutHikiotoshiKakunin2  [タイトル: 引落金額確認表]
+ok 55 key F12
+ok 56 wait FormMain2  [タイトル: 会員管理システム]
+ok 57 click btnDataSave
+ok 58 filedialog out\v110c.dbz  [ダイアログ: 保存先を指定してください。]
+ok 59 msgbox OK データを指定パスに保存しました。  [メッセージ: [成功] データを指定パスに保存しました。]
+ok 60 expect-file out\v110c.dbz exists
+ok 61 wait FormMain2  [タイトル: 会員管理システム]
+ALL PASSED
+==== 8-v101-a6
+ok 4 login 1 mihon
+ok 5 wait FormMain2  [タイトル: 会員管理システム]
+ok 6 must expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_Addr2 = '新の版で直した２'
+ok 7 click navHikiotoshi
+ok 8 click btnRepHikiotoshiKakunin
+ok 9 wait FormOutHikiotoshiKakunin2  [タイトル: 引落金額確認表]
+ok 10 set iTaishoYM 2026/12/01
+ok 11 key F9
+ok 12 wait-long FormReportPreview2 900  [タイトル: 印刷プレビュー]
+ok 13 click btnSave
+ok 14 filedialog out\m101-first2.pdf  [ダイアログ: 名前を付けて保存]
+ok 15 wait-long FormReportPreview2 1800  [タイトル: 印刷プレビュー]
+ok 16 close
+ok 17 wait FormOutHikiotoshiKakunin2  [タイトル: 引落金額確認表]
+ok 18 key F12
+ok 19 wait FormMain2  [タイトル: 会員管理システム]
+ok 20 click btnRepHikiotoshiKakunin
+ok 21 wait FormOutHikiotoshiKakunin2  [タイトル: 引落金額確認表]
+ok 22 set iTaishoYM 2026/12/01
+ok 23 reg-on ..\hive.dat
+ok 24 key F9
+ok 25 wait-long FormReportPreview2 900  [タイトル: 印刷プレビュー]
+ok 26 click btnSetting
+ok 27 wait FormOutBlankSetting2  [タイトル: 余白設定]
+ok 28 show-value hScroll.Value  [値: 70]
+ok 29 show-value vScroll.Value  [値: 30]
+ok 30 click btnCancel
+ok 31 wait FormReportPreview2  [タイトル: 印刷プレビュー]
+ok 32 reg-off
+ok 33 click btnSave
+ok 34 filedialog out\m101-back.pdf  [ダイアログ: 名前を付けて保存]
+ok 35 wait-long FormReportPreview2 1800  [タイトル: 印刷プレビュー]
+ok 36 close
+ok 37 wait FormOutHikiotoshiKakunin2  [タイトル: 引落金額確認表]
+ok 38 key F12
+ok 39 wait FormMain2  [タイトル: 会員管理システム]
+ok 40 click btnCreateBankFile
+ok 41 wait FormCreateBankFile2  [タイトル: FBデータ作成]
+ok 42 set iDateYM 2027/01/01
+ok 43 set iDate 2027/01/27
+ok 44 key F11
+ok 45 filedialog out\fb101b.txt  [ダイアログ: 保存先を指定してください。]
+ok 46 wait-long FormLogView2 600  [タイトル: 実行結果]
+ok 47 dump-table Table out\fb101b.txt.log.tsv  [行数: 10]
+ok 48 click btnClose
+ok 49 wait FormCreateBankFile2  [タイトル: FBデータ作成]
+ok 50 key F12
+ok 51 wait FormMain2  [タイトル: 会員管理システム]
+ok 52 click btnXlsFurikomi
+ok 53 wait FormOutExcelFurikomi2  [タイトル: Excel出力：医師信用組合振込データ一覧]
+ok 54 set iDateYM 2027/01/01
+ok 55 set iDate 2027/01/27
+ok 56 key F11
+ok 57 filedialog out\furikomi101b.xls  [ダイアログ: 保存先を指定してください。]
+ok 58 sleep 3000
+ok 59 wait-long FormOutExcelFurikomi2 600  [タイトル: Excel出力：医師信用組合振込データ一覧]
+ok 60 must expect-file out\furikomi101b.xls exists
+ok 61 key F12
+ok 62 wait FormMain2  [タイトル: 会員管理システム]
+ALL PASSED
+==== 9-v101-a7
+ok 6 login 1 mihon
+ok 7 wait FormMain2  [タイトル: 会員管理システム]
+ok 8 click btnKaiin
+ok 9 wait FormKaiin2  [タイトル: 会員データ]
+ok 10 select-row grid 4
+ok 11 key F3
+ok 12 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 13 set iMemo 旧の版で直した２
+ok 14 set iAddr2 旧の版で直した２
+ok 15 key F11
+ok 16 wait FormKaiin2  [タイトル: 会員データ]
+ok 17 key F12
+ok 18 wait FormMain2  [タイトル: 会員管理システム]
+ok 19 must expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_Addr2 = '旧の版で直した２'
+ok 20 click btnDataRestore
+ok 21 filedialog out\v110c.dbz  [ダイアログ: 復元するファイルを指定してください。]
+ok 22 msgbox OK データの復元に成功しました。  [メッセージ: [成功] データの復元に成功しました。アプリケーションを再起動します。]
+-- アプリが終了しました（#exit-ok。残りの命令を流し終えるのを待ちます）
+ok 23 sleep 4000
+ALL PASSED
+==== 10-v101-up
+ok 3 sleep 4000
+ok 4 show-top  [FormLogin2 藤沢市医師会 会員管理システム ＜ログイン＞]
+ALL PASSED
+==== 11-v101-a8
+ok 4 login 1 mihon
+ok 5 wait FormMain2  [タイトル: 会員管理システム]
+ok 6 must expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_Addr2 = '新の版で直した２'
+ok 7 must expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_Addr2 = '旧の版で直した２'
+ok 8 must expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_Addr2 = '旧の版で直した'
+ok 9 must expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_Addr2 = '新の版で直した'
+ok 10 click btnKaiin
+ok 11 wait FormKaiin2  [タイトル: 会員データ]
+ok 12 key F12
+ok 13 wait FormMain2  [タイトル: 会員管理システム]
+ALL PASSED
+==== 12-v110-a8
+ok 4 login 1 mihon
+ok 5 wait FormMain2  [タイトル: 会員管理システム]
+ok 6 must expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_Addr2 = '新の版で直した２'
+ok 7 must expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_Addr2 = '旧の版で直した２'
+ok 8 must expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_Addr2 = '旧の版で直した'
+ok 9 must expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_Addr2 = '新の版で直した'
+ok 10 click btnKaiin
+ok 11 wait FormKaiin2  [タイトル: 会員データ]
+ok 12 key F12
+ok 13 wait FormMain2  [タイトル: 会員管理システム]
+ALL PASSED
+
+# DB の版の更新: 古い版のテンプレート（git の b44371a の 0.3.0、a6e852e の 0.0.0）を Data.db にして、verup（起動してログインの画面を待つ）を流した
+==== up030-101
+ok 3 sleep 8000
+ok 4 show-top  [FormLogin2 藤沢市医師会 会員管理システム ＜ログイン＞]
+ALL PASSED
+backup: _verup0.3.0.dbz .dbz 
+==== up030-now
+ok 3 sleep 8000
+ok 4 show-top  [FormLogin2 藤沢市医師会 会員管理システム ＜ログイン＞]
+ALL PASSED
+backup: .dbz _verup0.3.0.dbz 
+==== up000-101
+ok 3 sleep 8000
+ok 4 show-top  [FormLogin2 藤沢市医師会 会員管理システム ＜ログイン＞]
+ALL PASSED
+backup: .dbz _verup0.0.0.dbz 
+==== up000-now
+ok 3 sleep 8000
+ok 4 show-top  [FormLogin2 藤沢市医師会 会員管理システム ＜ログイン＞]
+ALL PASSED
+backup: _verup0.0.0.dbz .dbz 
+
+# 保存先の設定: main の続き（X02_CONT=12）で fd を今の版と 1.0.1 で流した
+==== 13-v110-fd
+ok 3 login 1 mihon
+ok 4 wait FormMain2  [タイトル: 会員管理システム]
+ok 5 click navHikiotoshi
+ok 6 click btnXlsFurikomi
+ok 7 wait FormOutExcelFurikomi2  [タイトル: Excel出力：医師信用組合振込データ一覧]
+ok 8 set iDateYM 2027/01/01
+ok 9 set iDate 2027/01/27
+ok 10 key F11
+ok 11 sleep 1500
+ok 12 filedialog-show  [題「保存先を指定してください。」 名前「2027(R09) 1月 総合振込.xlsx」 [ComboBox 2027(R09) 1月 総合振込.xlsx][Edit 2027(R09) 1月 総合振込.xlsx][NamespaceTreeControl Namespace Tree Control][SysTreeView32 ナビゲーション ウィンドウ][SHELLDLL_DefView ShellView][ComboBox Excelファイル (*.xlsx)][Button 保存(&S)][Button キャンセル][ToolbarWindow32 ナビゲーション ボタン][ToolbarWindow32 アップ バンド][ToolbarWindow32 アドレス: D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\full2\work\XA\x02\main\app\out][ToolbarWindow32 アドレス バンド]]
+ok 13 filedialog cancel  [ダイアログ: 保存先を指定してください。]
+ok 14 wait FormOutExcelFurikomi2  [タイトル: Excel出力：医師信用組合振込データ一覧]
+ok 15 key F12
+ok 16 wait FormMain2  [タイトル: 会員管理システム]
+ALL PASSED
+==== 14-v101-fd
+ok 3 login 1 mihon
+ok 4 wait FormMain2  [タイトル: 会員管理システム]
+ok 5 click navHikiotoshi
+ok 6 click btnXlsFurikomi
+ok 7 wait FormOutExcelFurikomi2  [タイトル: Excel出力：医師信用組合振込データ一覧]
+ok 8 set iDateYM 2027/01/01
+ok 9 set iDate 2027/01/27
+ok 10 key F11
+ok 11 sleep 1500
+ok 12 filedialog-show  [題「保存先を指定してください。」 名前「2027(R09) 1月 総合振込.xls」 [ComboBox 2027(R09) 1月 総合振込.xls][Edit 2027(R09) 1月 総合振込.xls][NamespaceTreeControl Namespace Tree Control][SysTreeView32 ナビゲーション ウィンドウ][SHELLDLL_DefView ShellView][ComboBox Excelファイル (*.xls)][Button 保存(&S)][Button キャンセル][ToolbarWindow32 ナビゲーション ボタン][ToolbarWindow32 アップ バンド][ToolbarWindow32 アドレス: D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\full2\work\XA\x02\main\app\out][ToolbarWindow32 アドレス バンド]]
+ok 13 filedialog cancel  [ダイアログ: 保存先を指定してください。]
+ok 14 wait FormOutExcelFurikomi2  [タイトル: Excel出力：医師信用組合振込データ一覧]
+ok 15 key F12
+ok 16 wait FormMain2  [タイトル: 会員管理システム]
+ALL PASSED

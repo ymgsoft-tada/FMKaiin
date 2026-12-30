@@ -1,0 +1,49 @@
+ok 6 sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9001, 9001, 37, 4, #2019/01/01#, 5500, '', 1, #2019/01/10#, 1)  [行数: 1]
+ok 7 sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9002, 9002, 37, 4, #2019/02/01#, 5500, '', 1, #2019/02/10#, 1)  [行数: 1]
+ok 8 sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9003, 9003, 37, 4, #2019/03/01#, 5500, '', 1, #2019/03/10#, 1)  [行数: 1]
+ok 9 sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9004, 9004, 37, 4, #2019/04/01#, 5500, '', 1, #2019/04/10#, 1)  [行数: 1]
+ok 10 sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9005, 9005, 37, 4, #2019/05/01#, 5500, '', 1, #2019/05/10#, 1)  [行数: 1]
+ok 11 sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9006, 9006, 37, 4, #2019/06/01#, 5500, '', 1, #2019/06/10#, 1)  [行数: 1]
+ok 12 sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9007, 9007, 37, 4, #2019/07/01#, 5500, '', 1, #2019/07/10#, 1)  [行数: 1]
+ok 13 sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9008, 9008, 37, 4, #2019/08/01#, 5500, '', 1, #2019/08/10#, 1)  [行数: 1]
+ok 14 sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9009, 9009, 37, 4, #2019/09/01#, 5500, '', 1, #2019/09/10#, 1)  [行数: 1]
+ok 15 sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9010, 9010, 37, 4, #2019/10/01#, 5500, '', 1, #2019/10/10#, 1)  [行数: 1]
+ok 16 sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9011, 9011, 37, 4, #2019/11/01#, 5500, '', 1, #2019/11/10#, 1)  [行数: 1]
+ok 17 sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9012, 9012, 37, 4, #2019/12/01#, 5500, '', 1, #2019/12/10#, 1)  [行数: 1]
+ok 18 sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9013, 9013, 38, 4, #2019/01/01#, 5500, '', 1, #2019/01/10#, 1)  [行数: 1]
+ok 19 sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9014, 9014, 38, 4, #2019/02/01#, 5500, '', 1, #2019/02/10#, 1)  [行数: 1]
+ok 20 sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9015, 9015, 38, 4, #2019/03/01#, 5500, '', 1, #2019/03/10#, 1)  [行数: 1]
+ok 21 sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9016, 9016, 38, 4, #2019/04/01#, 5500, '', 1, #2019/04/10#, 1)  [行数: 1]
+ok 22 sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9017, 9017, 38, 4, #2019/05/01#, 5500, '', 1, #2019/05/10#, 1)  [行数: 1]
+ok 23 sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9018, 9018, 38, 4, #2019/06/01#, 5500, '', 1, #2019/06/10#, 1)  [行数: 1]
+ok 24 sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9019, 9019, 38, 4, #2019/07/01#, 5500, '', 1, #2019/07/10#, 1)  [行数: 1]
+ok 25 sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9020, 9020, 38, 4, #2019/08/01#, 5500, '', 1, #2019/08/10#, 1)  [行数: 1]
+ok 26 sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9021, 9021, 38, 4, #2019/09/01#, 5500, '', 1, #2019/09/10#, 1)  [行数: 1]
+ok 27 sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9022, 9022, 38, 4, #2019/10/01#, 5500, '', 1, #2019/10/10#, 1)  [行数: 1]
+ok 28 sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9023, 9023, 38, 4, #2019/11/01#, 5500, '', 1, #2019/11/10#, 1)  [行数: 1]
+ok 29 sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9024, 9024, 38, 4, #2019/12/01#, 5500, '', 1, #2019/12/10#, 1)  [行数: 1]
+ok 30 wait FormLogin2  [タイトル: 藤沢市医師会 会員管理システム ＜ログイン＞]
+ok 31 fake-now 2019/04/30 10:00:00  [kernelbase.dll!GetSystemTimeAsFileTime kernel32.dll!GetSystemTimeAsFileTime kernelbase.dll!GetSystemTimePreciseAsFileTime kernel32.dll!GetSystemTimePreciseAsFileTime 2026/12/30 11:02:06 → 2019/04/30 10:00:00 / Today 2019/04/30]
+ok 32 culture  [ja-JP / 2019/04/30 10:00:00]
+ok 33 login 1 mihon
+ok 34 wait FormMain2  [タイトル: 会員管理システム]
+ok 35 click navHikiotoshi
+ok 36 click btnRepChosyuMeisaiYear
+ok 37 wait FormOutChosyuMeisaiYear2  [タイトル: 年間会費徴収明細書]
+ok 38 show-value iTaishoYear.Value  [値: 2019/04/30 10:00:05]
+ok 39 show-text iTaishoYear  [「R01」（3 字）]
+ok 40 set iKaiinFrom index:35
+ok 41 show-value iKaiinFrom.Text  [値: 入会2019/04/30]
+ok 42 set iKaiinTo index:36
+ok 43 show-value iKaiinTo.Text  [値: 入会2019/05/01]
+ok 44 key F9
+ok 45 wait-long FormReportPreview2 180  [タイトル: 印刷プレビュー]
+ok 46 show-value repInfo.MaxPage  [値: 2]
+ok 47 click btnSave
+ok 48 filedialog out\e-2019-open.pdf  [ダイアログ: 名前を付けて保存]
+ok 49 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 50 close
+ok 51 wait FormOutChosyuMeisaiYear2  [タイトル: 年間会費徴収明細書]
+ok 52 key F12
+ok 53 wait FormMain2  [タイトル: 会員管理システム]
+ALL PASSED

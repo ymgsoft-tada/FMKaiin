@@ -1,10 +1,11 @@
-# データ保存の途中で止める: 負荷用の DB を保存している途中で、保存先のファイルができたら止める
+# データ保存の途中で止める: 負荷用の DB を保存している途中で、保存先のファイルが 4,096 バイト以上になったら止める
+#   ファイルができた時（kill-on-exists）に止めると、気づいてから止まるまでの間で、残る k.dbz が 0 バイトのときと書きかけのときがある。大きさで止めれば、いつも書きかけの zip が残る
 #look 止めるだけ。止めた後の起動と保存は、続きの X05-bk-after で確かめる
 #db qa-load
 #timeout 300
 login 1 mihon
 wait-long FormMain2 300
-kill-on-exists out\k.dbz
+kill-on-size out\k.dbz 4096
 click btnDataSave
 filedialog out\k.dbz
 sleep 60000

@@ -1,0 +1,47 @@
+# G14-zero 総合振込・振込依頼書・会費納付書（日医・県医・市医）で、データの無い月（2025/01）を出す。知らせの窓を撮る
+#   期待値: どれも「対象となるデータがありません」と知らせ、保存の画面へ進まない（前の回の R029〜R033 の D1）。窓は、はい・OK のボタンが青で出る（SMsgBox の変更）の目視用
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+click btnXlsFurikomi
+wait FormOutExcelFurikomi2
+type iDateYM 2025/01
+vkey F11
+wait SMsgBox
+capture G14-zero-furi
+msgbox OK 対象となるデータがありません
+wait FormOutExcelFurikomi2
+key F12
+wait FormMain2
+click btnXlsFurikomiIrai
+wait FormOutExcelFurikomiIrai2
+type iDateYM 2025/01
+vkey F11
+wait SMsgBox
+capture G14-zero-irai
+msgbox OK 対象となるデータがありません
+wait FormOutExcelFurikomiIrai2
+key F12
+wait FormMain2
+click btnXlsNofusho
+wait FormOutExcelNofusho2
+type iDateYM 2025/01
+set rdoNichii checked:true
+vkey F11
+msgbox OK 対象となるデータがありません
+wait FormOutExcelNofusho2
+set rdoKeni checked:true
+vkey F11
+msgbox OK 対象となるデータがありません
+wait FormOutExcelNofusho2
+set rdoShii checked:true
+vkey F11
+wait SMsgBox
+capture G14-zero-nof3
+msgbox OK 対象となるデータがありません
+wait FormOutExcelNofusho2
+expect-file out\nothing.xlsx missing
+key F12
+wait FormMain2

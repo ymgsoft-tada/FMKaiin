@@ -1,0 +1,66 @@
+# G7-F048-k31add 医会会費マスタ（F047・F048）の追加とコピー追加の、保存の途中の失敗（K-31 の範囲の外だった分。2026-12-29 の redo-RD の「できなかったこと」）
+#   会費の表に CHECK 制約を足して、コード 77790・77791 の行を断らせる。後でふつうに 77792 を追加し、失敗した行が後から書き込まれないかを見る
+#   1 回めの結果: 追加は処理されない例外の画面、コピー追加は知らせなしに一覧へ戻る（2026-12-30-2 の G7）
+#   正しくは: 失敗したら知らせて、何も残さない（redo-K31-* と同じ）。失敗の形を先に見るため、見るだけにした
+#qa QA-083
+#look 保存の失敗の後に出る画面と、DB の残り方を見るだけ（正しい動きの期待値は redo-K31-* と同じ形で、形が分かってから書く）
+#errlog-ok validation rule 'RD_fail'
+#errlog-ok の書き出しに失敗
+#db qa-demo
+#timeout 900
+sql ALTER TABLE t_kaihi ADD CONSTRAINT RD_fail CHECK (CD_Kaihi <> 77790 AND CD_Kaihi <> 77791)
+login 1 mihon
+wait-long FormMain2 120
+click navMaster
+click btnMasterIkaiKaihi
+wait FormMasterKaihi2
+show-value dvKaihi.Count
+vkey F2
+wait FormMasterKaihi2_DlgEntry
+set iKbnKaihi index:1
+type iCode 77790
+type iName 失敗の会費
+type iShortName 失敗の会費
+set iKaihiZokusei index:41
+vkey F11
+sleep 2000
+show-top
+wait ThreadExceptionDialog
+capture G7-k31-add-crash
+close
+wait-long FormMasterKaihi2 60
+show-top
+capture G7-k31-add-after
+show-value dvKaihi.Count
+show-sql SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi = 77790
+# コピー追加
+type iCodeKaihi 12020
+select-row grid 0
+vkey F5
+wait FormMasterKaihi2_DlgEntry
+type iCode 77791
+vkey F11
+sleep 2000
+show-top
+wait-long FormMasterKaihi2 60
+show-top
+capture G7-k31-copy-after
+click btnClear
+show-value dvKaihi.Count
+show-sql SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi = 77791
+# ふつうの追加
+vkey F2
+wait FormMasterKaihi2_DlgEntry
+set iKbnKaihi index:1
+type iCode 77792
+type iName 後の会費
+type iShortName 後の会費
+set iKaihiZokusei index:41
+vkey F11
+sleep 2000
+show-top
+wait-long FormMasterKaihi2 60
+show-value dvKaihi.Count
+show-sql SELECT CD_Kaihi FROM t_kaihi WHERE CD_Kaihi IN (77790, 77791, 77792) ORDER BY CD_Kaihi
+key F12
+wait FormMain2

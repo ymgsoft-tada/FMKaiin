@@ -1,0 +1,187 @@
+# G7-msgkey 診療科・医療機関・医会会費のマスタ（F043〜F049）の知らせの窓（SMsgBox）を、キーで答える。画面とファンクションキーの帯を撮る
+# 期待値の根拠: AppMsgBox の DeleteSelectedRow（選択中の行を削除しますか？）・「{0}を削除しますか？」・入力内容をキャンセル は はい・いいえ で、
+#   初めのフォーカスは いいえ（MessageBoxDefaultButton.Button2）。UsedOtherTable は OK だけ
+#   SMsgBox は、Enter でフォーカスのあるボタンを押し、Esc は いいえ（OK だけなら閉じる）。Tab・Shift+Tab でボタンを移る
+#   ボタンの色・フォーカスの輪・帯の並びは、画像で見る（capture。合否には数えない）。Y・N の打鍵は show で見るだけ
+#db qa-demo
+#timeout 900
+login 1 mihon
+wait FormMain2
+click navMaster
+click btnMasterShinryoka
+wait FormMasterShinryoka2
+capture G7-F043-list
+type iCodeShinryoka 202
+select-row grid 0
+key F4
+wait SMsgBox
+show-top
+capture G7-F043-del-first
+vkey Enter
+wait FormMasterShinryoka2
+must msgbox-none
+must expect-sql 1 SELECT COUNT(*) FROM t_shinryoka WHERE SRK_Code = 202
+key F4
+wait SMsgBox
+vkey Escape
+wait FormMasterShinryoka2
+must msgbox-none
+must expect-sql 1 SELECT COUNT(*) FROM t_shinryoka WHERE SRK_Code = 202
+key F4
+wait SMsgBox
+vkey Shift+Tab
+capture G7-F043-del-yesfocus
+vkey Enter
+wait FormMasterShinryoka2
+must msgbox-none
+must expect-sql 0 SELECT COUNT(*) FROM t_shinryoka WHERE SRK_Code = 202
+# 使われている診療科（OK だけ）: Enter で閉じる
+type iCodeShinryoka 1
+select-row grid 0
+key F4
+wait SMsgBox
+show-top
+capture G7-F043-used
+vkey Enter
+wait FormMasterShinryoka2
+must msgbox-none
+must expect-sql 1 SELECT COUNT(*) FROM t_shinryoka WHERE SRK_Code = 1
+# 入力のキャンセルの確かめ（F044）
+key F2
+wait FormMasterShinryoka2_DlgEntry
+capture G7-F044-add
+type iCode 995
+key F12
+wait SMsgBox
+show-top
+capture G7-F044-cancel-first
+vkey Enter
+wait FormMasterShinryoka2_DlgEntry
+must msgbox-none
+must expect-text iCode 995
+key F12
+wait SMsgBox
+vkey Escape
+wait FormMasterShinryoka2_DlgEntry
+must msgbox-none
+must expect-text iCode 995
+key F12
+wait SMsgBox
+vkey Tab
+capture G7-F044-cancel-yesfocus
+vkey Enter
+wait FormMasterShinryoka2
+must msgbox-none
+must expect-sql 0 SELECT COUNT(*) FROM t_shinryoka WHERE SRK_Code = 995
+key F12
+wait FormMain2
+# 医療機関（F045・F046）: 「{0}を削除しますか？」に N・Y を打つ（見るだけ）、Enter
+click btnMasterIryoKikan
+wait FormMasterIryoKikan2
+capture G7-F045-list
+type iCodeIryo 20005
+select-row grid 0
+key F4
+wait SMsgBox
+show-top
+capture G7-F045-del-first
+vkey Enter
+wait FormMasterIryoKikan2
+must msgbox-none
+must expect-sql 1 SELECT COUNT(*) FROM t_iryokikan WHERE IRK_Code = 20005
+key F4
+wait SMsgBox
+vkey N
+sleep 700
+show-top
+try msgbox No
+wait FormMasterIryoKikan2
+show-sql SELECT COUNT(*) FROM t_iryokikan WHERE IRK_Code = 20005
+key F4
+wait SMsgBox
+vkey Y
+sleep 700
+show-top
+try msgbox No
+wait FormMasterIryoKikan2
+show-sql SELECT COUNT(*) FROM t_iryokikan WHERE IRK_Code = 20005
+click btnClear
+select-row grid 0
+key F3
+wait FormMasterIryoKikan2_DlgEntry
+capture G7-F046-edit
+type iShisetsuName 直した
+key F12
+wait SMsgBox
+capture G7-F046-cancel-first
+vkey Enter
+wait FormMasterIryoKikan2_DlgEntry
+must msgbox-none
+must expect-text iShisetsuName 直した
+key F12
+wait SMsgBox
+vkey Shift+Tab
+vkey Enter
+wait FormMasterIryoKikan2
+must msgbox-none
+key F2
+wait FormMasterIryoKikan2_DlgEntry
+capture G7-F046-add
+key F12
+sleep 700
+show-top
+try msgbox Yes
+wait FormMasterIryoKikan2
+key F12
+wait FormMain2
+# 医会会費（F047・F048・F049）
+click btnMasterIkaiKaihi
+wait FormMasterKaihi2
+capture G7-F047-list
+type iCodeKaihi 12020
+select-row grid 0
+key F4
+wait SMsgBox
+capture G7-F047-del-first
+vkey Enter
+wait FormMasterKaihi2
+must msgbox-none
+must expect-sql 1 SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi = 12020
+key F3
+wait FormMasterKaihi2_DlgEntry
+capture G7-F048-edit
+key F12
+wait FormMasterKaihi2
+key F5
+wait FormMasterKaihi2_DlgEntry
+capture G7-F048-copy
+key F12
+sleep 700
+show-top
+try msgbox Yes
+wait FormMasterKaihi2
+key F2
+wait FormMasterKaihi2_DlgEntry
+capture G7-F048-add
+type iBankCD 138
+type iShitenCD 611
+vkey F9
+wait FormSelectorBankCode2
+capture G7-F049
+key F12
+wait FormMasterKaihi2_DlgEntry
+key F12
+wait SMsgBox
+capture G7-F048-cancel-first
+vkey Escape
+wait FormMasterKaihi2_DlgEntry
+must msgbox-none
+must expect-text iBankCD 138
+key F12
+wait SMsgBox
+vkey Shift+Tab
+vkey Enter
+wait FormMasterKaihi2
+must msgbox-none
+key F12
+wait FormMain2

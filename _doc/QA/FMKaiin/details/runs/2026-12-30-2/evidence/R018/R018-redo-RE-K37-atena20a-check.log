@@ -1,0 +1,26 @@
+   [kaiin-20a] 抽出 700 行 / 出力 700 行
+ok [kaiin-20a] 件数の表示（抽出・出力・ページ）
+ok [kaiin-20a] ページ数
+ok [kaiin-20a] 位置のずれ ＝ QA-164 の量（差し引いて判定する）
+ok [kaiin-20a] 面ごとの 6 欄（並び・空き・繰返し・ページの境目）
+ok [kaiin-20a] 欄の外の字・はみ出し
+   [kaiin-20a] 7pt より小さい字: [('Shisetsu', 6.1)]
+ok [kaiin-20a] CSV の BOM
+ok [kaiin-20a] CSV の改行は CRLF だけ
+ok [kaiin-20a] CSV の行（見出し・並び・値・引用符）
+ok [kaiin-20a] CSV の最後は改行で終わる
+   [ikai-20a] 抽出 1904 行 / 出力 1904 行
+ok [ikai-20a] 件数の表示（抽出・出力・ページ）
+ok [ikai-20a] ページ数
+ok [ikai-20a] 位置のずれ ＝ QA-164 の量（差し引いて判定する）
+ok [ikai-20a] 面ごとの 6 欄（並び・空き・繰返し・ページの境目）
+ok [ikai-20a] 欄の外の字・はみ出し
+   [ikai-20a] 7pt より小さい字: [('Shisetsu', 6.1)]
+   [iryo-20a] 抽出 380 行 / 出力 380 行
+ok [iryo-20a] 件数の表示（抽出・出力・ページ）
+ok [iryo-20a] ページ数
+ok [iryo-20a] 位置のずれ ＝ QA-164 の量（差し引いて判定する）
+ok [iryo-20a] 面ごとの 6 欄（並び・空き・繰返し・ページの境目）
+ok [iryo-20a] 欄の外の字・はみ出し
+   [iryo-20a] 7pt より小さい字: [('Shisetsu', 5.6)]
+照合 ok 19 件、NG 0 件

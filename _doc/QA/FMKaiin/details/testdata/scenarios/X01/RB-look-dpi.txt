@@ -1,0 +1,74 @@
+# RB-look-dpi（2026-12-30-2、RB）: XA の xa-look に #dpi-aware を付けた写し。この PC の倍率で、1.0.1 と今の版の画面の大きさを並べる
+#   画面ごとに Size・ClientSize・AutoScroll を書き出して撮る。知らせの窓は wait SMsgBox の後に撮る（xa-look の sleep 1500 を替えた）
+#   1.0.1 は vkey F5 では窓が出ないので key F5 を使う
+#look 大きさを書き出して撮るだけ。比べは 2 つの版の値と絵を並べて見る
+#dpi-aware
+#db qa-demo
+#timeout 900
+login 1 mihon
+wait-long FormMain2 120
+try show-value Size
+try show-value ClientSize
+capture RB-dpi-main
+click btnKaiin
+wait-long FormKaiin2 60
+try show-value Size
+try show-value ClientSize
+try show-value AutoScroll
+capture RB-dpi-kaiin
+key F2
+wait-long FormKaiin2_DlgEntry 60
+try show-value Size
+try show-value ClientSize
+try show-value AutoScroll
+try show-value funckey.Bounds
+capture RB-dpi-kaiin-entry
+close
+try msgbox Yes
+wait FormKaiin2
+key F12
+wait FormMain2
+click navHikiotoshi
+click btnHikiotoshi
+wait-long FormHikiotoshi2 60
+try show-value Size
+try show-value ClientSize
+try show-value AutoScroll
+capture RB-dpi-hiki
+set iDateYM 2027/01/01
+key F5
+wait SMsgBox
+show-top
+try show-value Size
+capture RB-dpi-hiki-confirm
+msgbox No
+wait FormHikiotoshi2
+key F12
+wait FormMain2
+click btnRepHikiotoshiKakunin
+wait-long FormOutHikiotoshiKakunin2 60
+try show-value Size
+try show-value ClientSize
+try show-value AutoScroll
+capture RB-dpi-kakunin
+key F12
+wait FormMain2
+click navHikiotoshi
+click btnRepAtenaLabel
+wait-long FormOutAtenaLabel2 60
+try show-value Size
+try show-value ClientSize
+try show-value AutoScroll
+try show-value funckey.Bounds
+capture RB-dpi-atena
+key F12
+wait FormMain2
+click navMaster
+click btnMasterIkaiKaihi
+wait-long FormMasterKaihi2 60
+try show-value Size
+try show-value ClientSize
+try show-value AutoScroll
+capture RB-dpi-kaihi
+key F12
+wait FormMain2

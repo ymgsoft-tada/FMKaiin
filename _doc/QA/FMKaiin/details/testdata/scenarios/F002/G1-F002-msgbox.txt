@@ -1,0 +1,42 @@
+# G1-F002-msgbox メイン画面の知らせの窓（SMsgBox）の、初めのフォーカス・Enter・Esc
+# 期待値の根拠: AppMsgBox の ShutDown は はい・いいえ で、初めのフォーカスは はい（MessageBoxDefaultButton.Button1）。BackupSuccess は OK だけ
+#   SMsgBox は、Enter でフォーカスのあるボタンを押し、Esc で いいえ（OK だけなら閉じる）。Enter で はい ならアプリが終わる
+#   ボタンの色・フォーカスの輪は、画像で見る（capture。合否には数えない）
+#exit-ok
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait-long FormMain2 60
+capture G1-F002-main
+layout-check G1-F002
+# 保存の成功の知らせ（OK だけ）: Enter で閉じる
+click btnDataSave
+filedialog out\m.dbz
+wait SMsgBox
+show-top
+capture G1-F002-backup-ok
+vkey Enter
+wait FormMain2
+must msgbox-none
+must expect-file out\m.dbz exists
+# 終了の確かめ: Esc では いいえ（残る）
+click btnLogout
+wait SMsgBox
+show-top
+capture G1-F002-shutdown-first
+vkey Escape
+wait FormMain2
+must msgbox-none
+# Tab で いいえ へ移して Enter なら残る
+click btnLogout
+wait SMsgBox
+vkey Tab
+capture G1-F002-shutdown-tab
+vkey Enter
+wait FormMain2
+must msgbox-none
+# 初めのフォーカスのまま Enter なら はい で、アプリが終わる
+click btnLogout
+wait SMsgBox
+vkey Enter
+sleep 10000

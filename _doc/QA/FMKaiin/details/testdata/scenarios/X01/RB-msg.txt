@@ -1,0 +1,32 @@
+# RB-msg（2026-12-30-2、RB）: 知らせの窓（SMsgBox）を 3 つの版で撮る。XA の xa-look の知らせの所の写しで、sleep 1500 を wait SMsgBox に替えた
+#   確認の窓（はい・いいえ）は、出た時と、Tab でフォーカスを動かした後の 2 枚。続けて作成し、作成の知らせ（OK だけ）も撮る
+#   1.0.1 は vkey F5 では窓が出ないので key F5 を使う（どの版も key で流す）
+#look 絵を撮るだけ。比べは 3 つの版の絵を並べて見る（題の帯は道具の撮り方で古い形になる）
+#db qa-demo
+#timeout 900
+login 1 mihon
+wait-long FormMain2 120
+click navHikiotoshi
+click btnHikiotoshi
+wait-long FormHikiotoshi2 60
+set iDateYM 2027/01/01
+key F5
+wait SMsgBox
+show-top
+try show-value Size
+capture RB-msg-confirm
+vkey Tab
+capture RB-msg-confirm-tab
+msgbox No
+wait FormHikiotoshi2
+key F5
+wait SMsgBox
+msgbox Yes
+wait-long SMsgBox 300
+show-top
+try show-value Size
+capture RB-msg-done
+msgbox OK
+wait FormHikiotoshi2
+key F12
+wait FormMain2

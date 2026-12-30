@@ -1,0 +1,26 @@
+--- src5/Ishikai/FMKaiin/Test/UiDriver/QaCommands.cs	2026-12-30 09:00:15.780074300 +0900
++++ full2/work/XD/ttree/Test/UiDriver/QaCommands.cs	2026-12-30 12:16:40.649840100 +0900
+@@ -472,6 +472,14 @@
+ 		{
+ 			if (ctrl || shift || alt)
+ 			{
++				// XD の写し: フォーカスが無いときは、Post の外で投げる（monkey の「送れない」で受け止められるように）
++				QaGuiInfo finfo = new QaGuiInfo();
++				finfo.cbSize = Marshal.SizeOf(typeof(QaGuiInfo));
++				if (!GetGUIThreadInfo(thread, ref finfo) || finfo.hwndFocus == IntPtr.Zero)
++				{
++					if (i == 0) { throw new ScenarioException("フォーカスのあるウィンドウがありません。"); }
++					break;
++				}
+ 				Post(Top(), delegate () { QaModifiedKey((int)key, scan, ctrl, shift, alt); });
+ 			}
+ 			else
+@@ -496,7 +504,7 @@
+ 	private static void QaModifiedKey(int key, long scan, bool ctrl, bool shift, bool alt)
+ 	{
+ 		IntPtr hwnd = GetFocus();
+-		if (hwnd == IntPtr.Zero) { throw new ScenarioException("フォーカスのあるウィンドウがありません。"); }
++		if (hwnd == IntPtr.Zero) { return; } // XD の写し: 送る直前にフォーカスが外れたときは送らない（例外で monkey ごと止めない）
+ 		byte[] saved = new byte[256], state = new byte[256];
+ 		GetKeyboardState(saved);
+ 		state[0x11] = state[0xA2] = (byte)(ctrl ? 0x80 : 0);

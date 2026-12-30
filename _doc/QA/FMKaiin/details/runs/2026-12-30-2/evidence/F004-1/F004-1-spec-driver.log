@@ -1,0 +1,34 @@
+ok 7 sql UPDATE t_kaiin SET Kaiin_Name='同じ　人', Kaiin_DateBirth=#1965/04/12#, Kaiin_IsekiTorokuNo=3000001 WHERE CD_Kaiin = 10001  [行数: 1]
+ok 8 login 1 mihon
+ok 9 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 10 click btnKaiin
+ok 11 wait-long FormKaiin2 60  [タイトル: 会員データ]
+ok 12 key F2
+ok 13 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：追加]
+ok 14 type iName 同じ　人  [→ 「同じ　人」（4 字）]
+ok 15 type iNameFurigana ｵﾅｼﾞ ﾋﾄ  [→ 「ｵﾅｼﾞ ﾋﾄ」（7 字）]
+ok 16 type iNyukaiDate 2026/12/01  [→ 「2026/12/01」（10 字）]
+ok 17 type iBirthday 1965/04/12  [→ 「1965/04/12」（10 字）]
+ok 18 type iIsekiTourokuNo 3000001  [→ 「3000001」（7 字）]
+ok 19 type iPost1 251  [→ 「251」（3 字）]
+ok 20 type iTel1_2 1234  [→ 「1234」（4 字）]
+ok 21 type iMail1 not-a-mail  [→ 「not-a-mail」（10 字）]
+ok 22 key F11
+ok 23 wait FormKaiin2  [タイトル: 会員データ]
+ok 24 must expect-sql 2 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_Name = '同じ　人' AND Kaiin_DateBirth = #1965/04/12#
+ok 25 must expect-sql 2 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_IsekiTorokuNo = 3000001
+ok 26 show-sql SELECT Kaiin_Post FROM t_kaiin WHERE Kaiin_Mail1 = 'not-a-mail'  [値: 251-]
+ok 27 show-sql SELECT Kaiin_Tel1 FROM t_kaiin WHERE Kaiin_Mail1 = 'not-a-mail'  [値: -1234-]
+ok 28 must expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_Mail1 = 'not-a-mail'
+ok 29 key F2
+ok 30 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：追加]
+ok 31 type iName 当日　生まれ  [→ 「当日　生まれ」（6 字）]
+ok 32 type iNameFurigana ﾄｳｼﾞﾂ  [→ 「ﾄｳｼﾞﾂ」（5 字）]
+ok 33 type iNyukaiDate 2026/12/31  [→ 「2026/12/31」（10 字）]
+ok 34 type iBirthday 2026/12/30  [→ 「2026/12/30」（10 字）]
+ok 35 type iShinseiDate 2026/12/20  [→ 「2026/12/20」（10 字）]
+ok 36 type iShoninDate 2026/12/20  [→ 「2026/12/20」（10 字）]
+ok 37 key F11
+ok 38 wait FormKaiin2  [タイトル: 会員データ]
+ok 39 must expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_Name = '当日　生まれ' AND Kaiin_DateBirth = #2026/12/30# AND Kaiin_DateShonin = #2026/12/20#
+ALL PASSED

@@ -1,0 +1,14 @@
+ok 8 login 1 mihon
+ok 9 wait FormMain2  [タイトル: 会員管理システム]
+ok 10 click navKaiin
+ok 11 click btnRepKaiinList
+ok 12 wait FormOutKaiinList2  [タイトル: 会員一覧表]
+ok 13 type iKaiinFrom 10003  [→ 「10003」（5 字）]
+ok 14 vkey Tab  [フォーカス: iKaiinTo]
+ok 15 type iKaiinTo 999998  [→ 「999998」（6 字）]
+ok 16 vkey F9  [フォーカス: ppc]
+ok 17 sleep 1500
+ok 18 chk msgbox OK  [DIFF 画面が開きませんでした: SMsgBox（いちばん手前の画面: FormReportPreview2）]
+NG 19 must msgbox-none : ScenarioException: 期待: FormOutKaiinList2 / 実際: FormReportPreview2（止めずに続けた）
+NG 20 wait FormOutKaiinList2 : ScenarioException: 画面が開きませんでした: FormOutKaiinList2（いちばん手前の画面: FormReportPreview2）
+FAILED 2

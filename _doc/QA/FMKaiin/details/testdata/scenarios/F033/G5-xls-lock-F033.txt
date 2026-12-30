@@ -1,0 +1,28 @@
+# G5-xls-lock-F033 F033 の Excel を、ほかのプロセスが開いているファイルへ上書きする（QA-086）
+#   期待値（QA-086 の正しくは）: 開かれていて保存できないことを、わけの分かる知らせ（「…他で使用されている可能性があります」の類い）で伝える。最後の msgbox で、知らせの文に「使用されている」があるかを見る
+#   filedialog-show で、保存の画面の初めのファイル名を表示する（合否は見ない）。保存できなかった後のファイルの中身は file-info の前後を人が比べる
+#   保存の画面へは作業フォルダーからの相対のパス（out\…）を渡す。保存の画面を開くのは 1 回だけなので、そのときのカレントフォルダーは作業フォルダーのまま
+#qa QA-086
+#errlog-ok にアクセスできません
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+click btnXlsFurikomiIrai
+wait FormOutExcelFurikomiIrai2
+type iDateYM 2026/11
+press Tab
+put out\F033.xlsx before
+file-info out\F033.xlsx
+lock out\F033.xlsx
+key F11
+filedialog-show
+filedialog-ow out\F033.xlsx Yes
+sleep 1500
+show-top
+wait SMsgBox
+capture F033-lock-msg
+unlock
+file-info out\F033.xlsx
+msgbox OK 使用されている

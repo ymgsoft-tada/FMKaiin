@@ -1,0 +1,325 @@
+-- 倍率: 125%（DPI 120。高 DPI の宣言あり。#dpi-aware）
+ok 9 login 1 mihon
+ok 10 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 11 fake-monitor 1920 1080 1020  [ディスプレイ 1920×1080、作業領域 1920×1020。いまの Screen.PrimaryScreen.WorkingArea: {X=0,Y=0,Width=1920,Height=1020}、Screen.FromPoint(0,0).WorkingArea: {X=0,Y=0,Width=1920,Height=1020}]
+ok 12 click navKaiin
+ok 13 click btnKaiin
+ok 14 wait-long FormKaiin2 60  [タイトル: 会員データ]
+ok 15 select-row grid 0
+ok 16 key F6
+ok 17 wait FormKaiin2_DlgHistory  [タイトル: 会員情報：在籍期間]
+ok 18 try show-value Size  [OK 値: {Width=852, Height=553}]
+ok 19 try show-value ClientSize  [OK 値: {Width=846, Height=518}]
+ok 20 try show-value AutoScroll  [OK 値: false]
+ok 21 try show-value AutoScrollMinSize  [OK 値: {Width=0, Height=0}]
+ok 22 try show-value DisplayRectangle  [OK 値: {X=0,Y=0,Width=846,Height=518}]
+ok 23 try show-value VerticalScroll.Visible  [OK 値: false]
+ok 24 try show-value HorizontalScroll.Visible  [OK 値: false]
+ok 25 try show-value funckey.Bounds  [OK 値: {X=0,Y=436,Width=846,Height=82}]
+ok 26 capture RA1-fit-125-F054-top
+ok 27 try scroll-to 0 9999  [OK 位置: {X=0,Y=0}、縦 0/100、横 0/100]
+ok 28 try show-value funckey.Bounds  [OK 値: {X=0,Y=436,Width=846,Height=82}]
+ok 29 capture RA1-fit-125-F054-end
+ok 30 key F12
+ok 31 wait FormKaiin2  [タイトル: 会員データ]
+ok 32 select-row grid 0
+ok 33 key F3
+ok 34 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 35 key F7
+ok 36 click btnIdoAdd
+ok 37 wait FormKaiin2_DlgEntry_Idoinfo  [タイトル: 会員情報：異動情報：追加]
+ok 38 try show-value Size  [OK 値: {Width=631, Height=416}]
+ok 39 try show-value ClientSize  [OK 値: {Width=625, Height=381}]
+ok 40 try show-value AutoScroll  [OK 値: false]
+ok 41 try show-value AutoScrollMinSize  [OK 値: {Width=0, Height=0}]
+ok 42 try show-value DisplayRectangle  [OK 値: {X=0,Y=0,Width=625,Height=381}]
+ok 43 try show-value VerticalScroll.Visible  [OK 値: false]
+ok 44 try show-value HorizontalScroll.Visible  [OK 値: false]
+ok 45 try show-value funckey.Bounds  [OK 値: {X=0,Y=299,Width=625,Height=82}]
+ok 46 capture RA1-fit-125-F005-top
+ok 47 try scroll-to 0 9999  [OK 位置: {X=0,Y=0}、縦 0/100、横 0/100]
+ok 48 try show-value funckey.Bounds  [OK 値: {X=0,Y=299,Width=625,Height=82}]
+ok 49 capture RA1-fit-125-F005-end
+ok 50 key F12
+ok 51 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 52 key F12
+ok 53 sleep 500
+ok 54 show-top  [FormKaiin2 会員データ]
+ok 55 wait FormKaiin2  [タイトル: 会員データ]
+ok 56 select-row grid 0
+ok 57 key F9
+ok 58 wait FormKaiin2_DlgChosei  [タイトル: 会員情報：会費予定額調整]
+ok 59 try show-value Size  [OK 値: {Width=1056, Height=686}]
+ok 60 try show-value ClientSize  [OK 値: {Width=1050, Height=651}]
+ok 61 try show-value AutoScroll  [OK 値: false]
+ok 62 try show-value AutoScrollMinSize  [OK 値: {Width=0, Height=0}]
+ok 63 try show-value DisplayRectangle  [OK 値: {X=0,Y=0,Width=1050,Height=651}]
+ok 64 try show-value VerticalScroll.Visible  [OK 値: false]
+ok 65 try show-value HorizontalScroll.Visible  [OK 値: false]
+ok 66 try show-value funckey.Bounds  [OK 値: {X=0,Y=569,Width=1050,Height=82}]
+ok 67 capture RA1-fit-125-F006-top
+ok 68 try scroll-to 0 9999  [OK 位置: {X=0,Y=0}、縦 0/100、横 0/100]
+ok 69 try show-value funckey.Bounds  [OK 値: {X=0,Y=569,Width=1050,Height=82}]
+ok 70 capture RA1-fit-125-F006-end
+ok 71 key F12
+ok 72 sleep 500
+ok 73 show-top  [FormKaiin2 会員データ]
+ok 74 wait FormKaiin2  [タイトル: 会員データ]
+ok 75 key F12
+ok 76 wait FormMain2  [タイトル: 会員管理システム]
+ok 77 click navKaiin
+ok 78 click btnMamisImport
+ok 79 wait-long FormMamisImport2 60  [タイトル: MAMISデータ取込]
+ok 80 key F8
+ok 81 wait FormMamisImport2_DlgItems  [タイトル: MAMISデータ取込：取込設定]
+ok 82 try show-value Size  [OK 値: {Width=1044, Height=790}]
+ok 83 try show-value ClientSize  [OK 値: {Width=1038, Height=755}]
+ok 84 try show-value AutoScroll  [OK 値: false]
+ok 85 try show-value AutoScrollMinSize  [OK 値: {Width=0, Height=0}]
+ok 86 try show-value DisplayRectangle  [OK 値: {X=0,Y=0,Width=1038,Height=755}]
+ok 87 try show-value VerticalScroll.Visible  [OK 値: false]
+ok 88 try show-value HorizontalScroll.Visible  [OK 値: false]
+ok 89 try show-value funckey.Bounds  [OK 値: {X=0,Y=673,Width=1038,Height=82}]
+ok 90 capture RA1-fit-125-F009-top
+ok 91 try scroll-to 0 9999  [OK 位置: {X=0,Y=0}、縦 0/100、横 0/100]
+ok 92 try show-value funckey.Bounds  [OK 値: {X=0,Y=673,Width=1038,Height=82}]
+ok 93 capture RA1-fit-125-F009-end
+ok 94 key F12
+ok 95 sleep 500
+ok 96 show-top  [FormMamisImport2 MAMISデータ取込]
+ok 97 wait FormMamisImport2  [タイトル: MAMISデータ取込]
+ok 98 set iFile D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-main.csv
+ok 99 key F11
+ok 100 wait-long FormMamisImport2_DlgConfirm 60  [タイトル: MAMISデータ取込：取込確認]
+ok 101 try show-value Size  [OK 値: {Width=1381, Height=950}]
+ok 102 try show-value ClientSize  [OK 値: {Width=1375, Height=915}]
+ok 103 try show-value AutoScroll  [OK 値: false]
+ok 104 try show-value AutoScrollMinSize  [OK 値: {Width=0, Height=0}]
+ok 105 try show-value DisplayRectangle  [OK 値: {X=0,Y=0,Width=1375,Height=915}]
+ok 106 try show-value VerticalScroll.Visible  [OK 値: false]
+ok 107 try show-value HorizontalScroll.Visible  [OK 値: false]
+ok 108 try show-value funckey.Bounds  [OK 値: {X=0,Y=833,Width=1375,Height=82}]
+ok 109 capture RA1-fit-125-F008-top
+ok 110 try show-value gridDetail.Bounds  [OK 値: {X=20,Y=448,Width=1310,Height=275}]
+ok 111 focus gridDetail  [フォーカス: gridDetail]
+ok 112 try show-value VerticalScroll.Value  [OK 値: 0]
+ok 113 try show-value HorizontalScroll.Value  [OK 値: 0]
+ok 114 try show-value gridDetail.Bounds  [OK 値: {X=20,Y=448,Width=1310,Height=275}]
+ok 115 try show-value funckey.Bounds  [OK 値: {X=0,Y=833,Width=1375,Height=82}]
+ok 116 capture RA1-fit-125-F008-bottom
+ok 117 try scroll-to 0 9999  [OK 位置: {X=0,Y=0}、縦 0/100、横 0/100]
+ok 118 try show-value funckey.Bounds  [OK 値: {X=0,Y=833,Width=1375,Height=82}]
+ok 119 capture RA1-fit-125-F008-end
+ok 120 try show-value gridDetail.Bounds  [OK 値: {X=20,Y=448,Width=1310,Height=275}]
+ok 121 key F11
+ok 122 msgbox Yes  [メッセージ: [確認] 11名の会員情報をMAMISのデータで更新します。よろしいですか？]
+ok 123 wait-long FormMamisImport2_DlgLog 120  [タイトル: MAMISデータ取込：取込結果]
+ok 124 try show-value Size  [OK 値: {Width=1381, Height=945}]
+ok 125 try show-value ClientSize  [OK 値: {Width=1375, Height=910}]
+ok 126 try show-value AutoScroll  [OK 値: false]
+ok 127 try show-value AutoScrollMinSize  [OK 値: {Width=0, Height=0}]
+ok 128 try show-value DisplayRectangle  [OK 値: {X=0,Y=0,Width=1375,Height=910}]
+ok 129 try show-value VerticalScroll.Visible  [OK 値: false]
+ok 130 try show-value HorizontalScroll.Visible  [OK 値: false]
+ok 131 try show-value funckey.Bounds  [OK 値: {X=0,Y=828,Width=1375,Height=82}]
+ok 132 capture RA1-fit-125-F055r-top
+ok 133 focus gridDetail  [フォーカス: gridDetail]
+ok 134 try show-value VerticalScroll.Value  [OK 値: 0]
+ok 135 try show-value gridDetail.Bounds  [OK 値: {X=20,Y=310,Width=1310,Height=408}]
+ok 136 try scroll-to 0 9999  [OK 位置: {X=0,Y=0}、縦 0/100、横 0/100]
+ok 137 try show-value funckey.Bounds  [OK 値: {X=0,Y=828,Width=1375,Height=82}]
+ok 138 capture RA1-fit-125-F055r-end
+ok 139 key F12
+ok 140 wait FormMamisImport2  [タイトル: MAMISデータ取込]
+ok 141 key F9
+ok 142 wait FormMamisImport2_DlgLog  [タイトル: MAMISデータ取込：取込履歴]
+ok 143 try show-value Size  [OK 値: {Width=1381, Height=945}]
+ok 144 try show-value ClientSize  [OK 値: {Width=1375, Height=910}]
+ok 145 try show-value AutoScroll  [OK 値: false]
+ok 146 try show-value AutoScrollMinSize  [OK 値: {Width=0, Height=0}]
+ok 147 try show-value DisplayRectangle  [OK 値: {X=0,Y=0,Width=1375,Height=910}]
+ok 148 try show-value VerticalScroll.Visible  [OK 値: false]
+ok 149 try show-value HorizontalScroll.Visible  [OK 値: false]
+ok 150 try show-value funckey.Bounds  [OK 値: {X=0,Y=828,Width=1375,Height=82}]
+ok 151 capture RA1-fit-125-F055h-top
+ok 152 focus gridDetail  [フォーカス: gridDetail]
+ok 153 try show-value VerticalScroll.Value  [OK 値: 0]
+ok 154 try show-value gridDetail.Bounds  [OK 値: {X=20,Y=310,Width=1310,Height=408}]
+ok 155 try scroll-to 0 9999  [OK 位置: {X=0,Y=0}、縦 0/100、横 0/100]
+ok 156 try show-value funckey.Bounds  [OK 値: {X=0,Y=828,Width=1375,Height=82}]
+ok 157 capture RA1-fit-125-F055h-end
+ok 158 key F12
+ok 159 wait FormMamisImport2  [タイトル: MAMISデータ取込]
+ok 160 key F12
+ok 161 wait FormMain2  [タイトル: 会員管理システム]
+ok 162 click navKaiin
+ok 163 click btnRepKaiinJoho
+ok 164 wait-long FormOutKaiinJoho2 60  [タイトル: 会員情報]
+ok 165 try show-value Size  [OK 値: {Width=731, Height=377}]
+ok 166 try show-value ClientSize  [OK 値: {Width=725, Height=342}]
+ok 167 try show-value AutoScroll  [OK 値: false]
+ok 168 try show-value AutoScrollMinSize  [OK 値: {Width=0, Height=0}]
+ok 169 try show-value DisplayRectangle  [OK 値: {X=0,Y=0,Width=725,Height=342}]
+ok 170 try show-value VerticalScroll.Visible  [OK 値: false]
+ok 171 try show-value HorizontalScroll.Visible  [OK 値: false]
+ok 172 try show-value funckey.Bounds  [OK 値: {X=0,Y=260,Width=725,Height=82}]
+ok 173 capture RA1-fit-125-F010-top
+ok 174 try scroll-to 0 9999  [OK 位置: {X=0,Y=0}、縦 0/100、横 0/100]
+ok 175 try show-value funckey.Bounds  [OK 値: {X=0,Y=260,Width=725,Height=82}]
+ok 176 capture RA1-fit-125-F010-end
+ok 177 key F12
+ok 178 wait FormMain2  [タイトル: 会員管理システム]
+ok 179 click navKaiin
+ok 180 click btnRepIryoKikanJoho
+ok 181 wait-long FormOutIryoKikan2 60  [タイトル: 医療機関情報]
+ok 182 try show-value Size  [OK 値: {Width=731, Height=339}]
+ok 183 try show-value ClientSize  [OK 値: {Width=725, Height=304}]
+ok 184 try show-value AutoScroll  [OK 値: false]
+ok 185 try show-value AutoScrollMinSize  [OK 値: {Width=0, Height=0}]
+ok 186 try show-value DisplayRectangle  [OK 値: {X=0,Y=0,Width=725,Height=304}]
+ok 187 try show-value VerticalScroll.Visible  [OK 値: false]
+ok 188 try show-value HorizontalScroll.Visible  [OK 値: false]
+ok 189 try show-value funckey.Bounds  [OK 値: {X=0,Y=222,Width=725,Height=82}]
+ok 190 capture RA1-fit-125-F012-1-top
+ok 191 try scroll-to 0 9999  [OK 位置: {X=0,Y=0}、縦 0/100、横 0/100]
+ok 192 try show-value funckey.Bounds  [OK 値: {X=0,Y=222,Width=725,Height=82}]
+ok 193 capture RA1-fit-125-F012-1-end
+ok 194 key F12
+ok 195 wait FormMain2  [タイトル: 会員管理システム]
+ok 196 click navKaiin
+ok 197 click btnRepIryoKikanList
+ok 198 wait-long FormOutIryoKikan2 60  [タイトル: 医療機関一覧表]
+ok 199 try show-value Size  [OK 値: {Width=731, Height=377}]
+ok 200 try show-value ClientSize  [OK 値: {Width=725, Height=342}]
+ok 201 try show-value AutoScroll  [OK 値: false]
+ok 202 try show-value AutoScrollMinSize  [OK 値: {Width=0, Height=0}]
+ok 203 try show-value DisplayRectangle  [OK 値: {X=0,Y=0,Width=725,Height=342}]
+ok 204 try show-value VerticalScroll.Visible  [OK 値: false]
+ok 205 try show-value HorizontalScroll.Visible  [OK 値: false]
+ok 206 try show-value funckey.Bounds  [OK 値: {X=0,Y=260,Width=725,Height=82}]
+ok 207 capture RA1-fit-125-F012-2-top
+ok 208 try scroll-to 0 9999  [OK 位置: {X=0,Y=0}、縦 0/100、横 0/100]
+ok 209 try show-value funckey.Bounds  [OK 値: {X=0,Y=260,Width=725,Height=82}]
+ok 210 capture RA1-fit-125-F012-2-end
+ok 211 key F12
+ok 212 wait FormMain2  [タイトル: 会員管理システム]
+ok 213 click navKaiin
+ok 214 click btnRepKaihiUchiwakeMonth
+ok 215 wait-long FormOutKaihiUchiwakeMonth2 60  [タイトル: 会費月別内訳]
+ok 216 try show-value Size  [OK 値: {Width=731, Height=455}]
+ok 217 try show-value ClientSize  [OK 値: {Width=725, Height=420}]
+ok 218 try show-value AutoScroll  [OK 値: false]
+ok 219 try show-value AutoScrollMinSize  [OK 値: {Width=0, Height=0}]
+ok 220 try show-value DisplayRectangle  [OK 値: {X=0,Y=0,Width=725,Height=420}]
+ok 221 try show-value VerticalScroll.Visible  [OK 値: false]
+ok 222 try show-value HorizontalScroll.Visible  [OK 値: false]
+ok 223 try show-value funckey.Bounds  [OK 値: {X=0,Y=338,Width=725,Height=82}]
+ok 224 capture RA1-fit-125-F013-top
+ok 225 try scroll-to 0 9999  [OK 位置: {X=0,Y=0}、縦 0/100、横 0/100]
+ok 226 try show-value funckey.Bounds  [OK 値: {X=0,Y=338,Width=725,Height=82}]
+ok 227 capture RA1-fit-125-F013-end
+ok 228 key F12
+ok 229 wait FormMain2  [タイトル: 会員管理システム]
+ok 230 click navKaiin
+ok 231 click btnRepKaihiUchiwakeYear
+ok 232 wait-long FormOutKaihiUchiwakeYear2 60  [タイトル: 年会費内訳書]
+ok 233 try show-value Size  [OK 値: {Width=731, Height=455}]
+ok 234 try show-value ClientSize  [OK 値: {Width=725, Height=420}]
+ok 235 try show-value AutoScroll  [OK 値: false]
+ok 236 try show-value AutoScrollMinSize  [OK 値: {Width=0, Height=0}]
+ok 237 try show-value DisplayRectangle  [OK 値: {X=0,Y=0,Width=725,Height=420}]
+ok 238 try show-value VerticalScroll.Visible  [OK 値: false]
+ok 239 try show-value HorizontalScroll.Visible  [OK 値: false]
+ok 240 try show-value funckey.Bounds  [OK 値: {X=0,Y=338,Width=725,Height=82}]
+ok 241 capture RA1-fit-125-F014-top
+ok 242 try scroll-to 0 9999  [OK 位置: {X=0,Y=0}、縦 0/100、横 0/100]
+ok 243 try show-value funckey.Bounds  [OK 値: {X=0,Y=338,Width=725,Height=82}]
+ok 244 capture RA1-fit-125-F014-end
+ok 245 key F12
+ok 246 wait FormMain2  [タイトル: 会員管理システム]
+ok 247 click navKaiin
+ok 248 click btnRepKaihiList
+ok 249 wait-long FormOutKaihiList2 60  [タイトル: 会費種別一覧表]
+ok 250 try show-value Size  [OK 値: {Width=731, Height=416}]
+ok 251 try show-value ClientSize  [OK 値: {Width=725, Height=381}]
+ok 252 try show-value AutoScroll  [OK 値: false]
+ok 253 try show-value AutoScrollMinSize  [OK 値: {Width=0, Height=0}]
+ok 254 try show-value DisplayRectangle  [OK 値: {X=0,Y=0,Width=725,Height=381}]
+ok 255 try show-value VerticalScroll.Visible  [OK 値: false]
+ok 256 try show-value HorizontalScroll.Visible  [OK 値: false]
+ok 257 try show-value funckey.Bounds  [OK 値: {X=0,Y=299,Width=725,Height=82}]
+ok 258 capture RA1-fit-125-F015-top
+ok 259 try scroll-to 0 9999  [OK 位置: {X=0,Y=0}、縦 0/100、横 0/100]
+ok 260 try show-value funckey.Bounds  [OK 値: {X=0,Y=299,Width=725,Height=82}]
+ok 261 capture RA1-fit-125-F015-end
+ok 262 key F12
+ok 263 wait FormMain2  [タイトル: 会員管理システム]
+ok 264 click navKaiin
+ok 265 click btnRepKaihiYoteiYear
+ok 266 wait-long FormOutKaihiYoteiYear2 60  [タイトル: 年間会費徴収予定通知書]
+ok 267 try show-value Size  [OK 値: {Width=731, Height=416}]
+ok 268 try show-value ClientSize  [OK 値: {Width=725, Height=381}]
+ok 269 try show-value AutoScroll  [OK 値: false]
+ok 270 try show-value AutoScrollMinSize  [OK 値: {Width=0, Height=0}]
+ok 271 try show-value DisplayRectangle  [OK 値: {X=0,Y=0,Width=725,Height=381}]
+ok 272 try show-value VerticalScroll.Visible  [OK 値: false]
+ok 273 try show-value HorizontalScroll.Visible  [OK 値: false]
+ok 274 try show-value funckey.Bounds  [OK 値: {X=0,Y=299,Width=725,Height=82}]
+ok 275 capture RA1-fit-125-F016-top
+ok 276 try scroll-to 0 9999  [OK 位置: {X=0,Y=0}、縦 0/100、横 0/100]
+ok 277 try show-value funckey.Bounds  [OK 値: {X=0,Y=299,Width=725,Height=82}]
+ok 278 capture RA1-fit-125-F016-end
+ok 279 key F12
+ok 280 wait FormMain2  [タイトル: 会員管理システム]
+ok 281 click navKaiin
+ok 282 click btnXlsKaihiShinsei
+ok 283 wait-long FormOutExcelKaihiShinsei2 60  [タイトル: Excel出力：各種医会等申請書]
+ok 284 try show-value Size  [OK 値: {Width=581, Height=537}]
+ok 285 try show-value ClientSize  [OK 値: {Width=575, Height=502}]
+ok 286 try show-value AutoScroll  [OK 値: false]
+ok 287 try show-value AutoScrollMinSize  [OK 値: {Width=0, Height=0}]
+ok 288 try show-value DisplayRectangle  [OK 値: {X=0,Y=0,Width=575,Height=502}]
+ok 289 try show-value VerticalScroll.Visible  [OK 値: false]
+ok 290 try show-value HorizontalScroll.Visible  [OK 値: false]
+ok 291 try show-value funckey.Bounds  [OK 値: {X=0,Y=420,Width=575,Height=82}]
+ok 292 capture RA1-fit-125-F017-top
+ok 293 try scroll-to 0 9999  [OK 位置: {X=0,Y=0}、縦 0/100、横 0/100]
+ok 294 try show-value funckey.Bounds  [OK 値: {X=0,Y=420,Width=575,Height=82}]
+ok 295 capture RA1-fit-125-F017-end
+ok 296 key F12
+ok 297 wait FormMain2  [タイトル: 会員管理システム]
+ok 298 click navKaiin
+ok 299 click btnXlsShiminByoin
+ok 300 wait-long FormOutExcelShimingyoinKaihi2 60  [タイトル: Excel出力：市民病院会費請求]
+ok 301 try show-value Size  [OK 値: {Width=558, Height=345}]
+ok 302 try show-value ClientSize  [OK 値: {Width=552, Height=310}]
+ok 303 try show-value AutoScroll  [OK 値: false]
+ok 304 try show-value AutoScrollMinSize  [OK 値: {Width=0, Height=0}]
+ok 305 try show-value DisplayRectangle  [OK 値: {X=0,Y=0,Width=552,Height=310}]
+ok 306 try show-value VerticalScroll.Visible  [OK 値: false]
+ok 307 try show-value HorizontalScroll.Visible  [OK 値: false]
+ok 308 try show-value funckey.Bounds  [OK 値: {X=0,Y=228,Width=552,Height=82}]
+ok 309 capture RA1-fit-125-F018-top
+ok 310 try scroll-to 0 9999  [OK 位置: {X=0,Y=0}、縦 0/100、横 0/100]
+ok 311 try show-value funckey.Bounds  [OK 値: {X=0,Y=228,Width=552,Height=82}]
+ok 312 capture RA1-fit-125-F018-end
+ok 313 key F12
+ok 314 wait FormMain2  [タイトル: 会員管理システム]
+ok 315 click navKaiin
+ok 316 click btnXlsNenkanChoshu
+ok 317 wait-long FormOutExcelNenkanChoshu2 60  [タイトル: Excel出力：年間会費徴収書類]
+ok 318 try show-value Size  [OK 値: {Width=581, Height=460}]
+ok 319 try show-value ClientSize  [OK 値: {Width=575, Height=425}]
+ok 320 try show-value AutoScroll  [OK 値: false]
+ok 321 try show-value AutoScrollMinSize  [OK 値: {Width=0, Height=0}]
+ok 322 try show-value DisplayRectangle  [OK 値: {X=0,Y=0,Width=575,Height=425}]
+ok 323 try show-value VerticalScroll.Visible  [OK 値: false]
+ok 324 try show-value HorizontalScroll.Visible  [OK 値: false]
+ok 325 try show-value funckey.Bounds  [OK 値: {X=0,Y=343,Width=575,Height=82}]
+ok 326 capture RA1-fit-125-F019-top
+ok 327 try scroll-to 0 9999  [OK 位置: {X=0,Y=0}、縦 0/100、横 0/100]
+ok 328 try show-value funckey.Bounds  [OK 値: {X=0,Y=343,Width=575,Height=82}]
+ok 329 capture RA1-fit-125-F019-end
+ok 330 key F12
+ok 331 wait FormMain2  [タイトル: 会員管理システム]
+ALL PASSED

@@ -1,0 +1,42 @@
+# G8-F053-msg-dpi（倍率 125%） 実行結果（F053）の「ログ出力」の保存の失敗で出る知らせの窓（SMsgBox）を撮る。ボタンの色とフォーカスの印の変更の後の確かめ。倍率 100%
+#   期待値: 開かれているファイルへの保存は、理由を知らせて画面に戻る（forms/F053.md の A10）。保存の失敗をアプリがエラー ログに書くのは正しい動き
+#errlog-ok log-locked.csv
+#dpi-aware
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait-long FormMain2 60
+click navKaiin
+click btnKaiin
+wait-long FormKaiin2 60
+key F10
+filedialog out\k.csv
+wait-long FormLogView2 60
+must expect-value AutoScroll false
+show-value Size
+show-focus
+tab-order Tab 3
+capture G8-F053-open-dpi
+put out\log-locked.csv x
+lock out\log-locked.csv
+click btnLog
+filedialog-over out\log-locked.csv Yes
+wait SMsgBox
+show-top
+show-focus
+capture G8-F053-msg-dpi
+msgbox OK 開かれている可能性があります
+wait FormLogView2
+unlock
+click btnLog
+filedialog out\log-ok.csv
+wait-file out\log-ok.csv 30
+file-info out\log-ok.csv
+wait SMsgBox
+show-top
+capture G8-F053-msg-done-dpi
+msgbox OK 出力が完了しました
+wait FormLogView2
+must msgbox-none
+click btnClose
+wait FormKaiin2

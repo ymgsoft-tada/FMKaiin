@@ -1,0 +1,53 @@
+ok 8 wait FormLogin2  [タイトル: 藤沢市医師会 会員管理システム ＜ログイン＞]
+ok 9 fake-now 2019/04/30 10:00:00  [kernelbase.dll!GetSystemTimeAsFileTime kernel32.dll!GetSystemTimeAsFileTime kernelbase.dll!GetSystemTimePreciseAsFileTime kernel32.dll!GetSystemTimePreciseAsFileTime 2026/12/30 10:59:22 → 2019/04/30 10:00:00 / Today 2019/04/30]
+ok 10 culture  [ja-JP / 2019/04/30 10:00:00]
+ok 11 login 1 mihon
+ok 12 wait FormMain2  [タイトル: 会員管理システム]
+ok 13 click navKaiin
+ok 14 click btnRepKaihiUchiwakeYear
+ok 15 wait FormOutKaihiUchiwakeYear2  [タイトル: 年会費内訳書]
+ok 17 must expect-value iTaishoYear.Value.Month 12
+ok 18 must expect-value iTaishoYear.Value.Day 31
+ok 19 must expect-value iTaishoYear.Value.Year 2019
+ok 20 set iKaiinFrom index:0
+ok 21 set iKaiinTo index:0
+ok 22 show-value iTaishoYear.Value  [値: 2019/12/31]
+ok 23 show-text iTaishoYear  [「令和 01年」（6 字）]
+ok 24 key F9
+ok 25 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 26 click btnSave
+ok 27 filedialog out\open.pdf  [ダイアログ: 名前を付けて保存]
+ok 28 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 29 close
+ok 30 wait FormOutKaihiUchiwakeYear2  [タイトル: 年会費内訳書]
+ok 32 type iTaishoYear 2019  [→ 「2019」（4 字）]
+ok 33 press Tab
+ok 34 set iKaiinFrom index:0
+ok 35 set iKaiinTo index:0
+ok 36 must expect-value iTaishoYear.Value.Year 2019
+ok 37 must expect-value iTaishoYear.Value.Month 12
+ok 38 must expect-value iTaishoYear.Value.Day 31
+ok 39 show-text iTaishoYear  [「令和 01年」（6 字）]
+ok 40 key F9
+ok 41 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 42 click btnSave
+ok 43 filedialog out\t2019.pdf  [ダイアログ: 名前を付けて保存]
+ok 44 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 45 close
+ok 46 wait FormOutKaihiUchiwakeYear2  [タイトル: 年会費内訳書]
+ok 48 type iTaishoYear H31  [→ 「H31」（3 字）]
+ok 49 press Tab
+ok 50 set iKaiinFrom index:0
+ok 51 set iKaiinTo index:0
+ok 52 must expect-value iTaishoYear.Value.Year 2019
+ok 53 must expect-value iTaishoYear.Value.Month 12
+ok 54 must expect-value iTaishoYear.Value.Day 31
+ok 55 show-text iTaishoYear  [「令和 01年」（6 字）]
+ok 56 key F9
+ok 57 wait-long FormReportPreview2 300  [タイトル: 印刷プレビュー]
+ok 58 click btnSave
+ok 59 filedialog out\tH31.pdf  [ダイアログ: 名前を付けて保存]
+ok 60 wait-long FormReportPreview2 600  [タイトル: 印刷プレビュー]
+ok 61 close
+ok 62 wait FormOutKaihiUchiwakeYear2  [タイトル: 年会費内訳書]
+ALL PASSED

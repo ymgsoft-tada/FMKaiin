@@ -1,0 +1,21 @@
+# FB-F057-snap-hold 進行状況の画面（F057、FormBg_Progress）を、倍率 125% で、出ている間に撮る（F022 の C2。redo-RB-prog-dpi で捕まらなかったもの）
+#   足した命令 snap-form（testdata/tools/FbSnapCommands.cs）を、出す操作の前に書く。hold は、撮り終えるまで閉じるのを止める
+#look 配置を書き出して撮るだけ
+#dpi-aware
+#db qa-load
+#timeout 900
+login 1 mihon
+wait-long FormMain2 120
+click navHikiotoshi
+click btnCreateBankFile
+wait FormCreateBankFile2
+type iDateYM 2026/11
+press Tab
+type iDate 2026/11/25
+press Tab
+snap-form FormBg_Progress FB-F057-snap-hold hold
+key F11
+filedialog out\load.TXT
+snap-form-result 60
+wait-long FormLogView2 60
+capture FB-F057-snap-hold-after

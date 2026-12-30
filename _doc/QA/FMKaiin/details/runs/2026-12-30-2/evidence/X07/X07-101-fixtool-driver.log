@@ -1,0 +1,16 @@
+ok 6 login 1 mihon
+ok 7 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 8 check-db data\monkey\db-check.sql  [検査 29 件、問題なし（「増えない」の検査で、最初からある行: 443）]
+ok 9 check-db D:\client\ymg_net4.6\Ishikai\FMKaiin\_doc\QA\FMKaiin\details\testdata\scenarios\X07\X07-inv.sql  [検査 19 件、問題なし]
+ok 10 show-sql SELECT COUNT(*) FROM t_kaiin  [値: 19]
+ok 11 show-sql SELECT COUNT(*) FROM t_hikiotoshi  [値: 1756]
+ok 12 show-sql SELECT SUM(Hiki_Cost) FROM t_hikiotoshi  [値: 6222407]
+ok 13 res  [USER 114, GDI 98, ハンドル 695, Private 92564 KB, 最大 Working 125904 KB, 管理 18170 KB]
+ok 14 monkey 101 500 keys  [種 101、500 手（メニュー 47、キー入力 297、入力 48、選択 27、× 37、キー 28、待つ 5、OS ダイアログ 9、メッセージ 2）。記録: monkey-keys-101.log]
+ok 15 res  [USER 187, GDI 223, ハンドル 1359, Private 175516 KB, 最大 Working 289964 KB, 管理 21167 KB]
+ok 16 show-sql SELECT COUNT(*) FROM t_kaiin  [値: 19]
+ok 17 show-sql SELECT COUNT(*) FROM t_hikiotoshi  [値: 1756]
+ok 18 show-sql SELECT SUM(Hiki_Cost) FROM t_hikiotoshi  [値: 6222407]
+ok 19 must check-db data\monkey\db-check.sql  [検査 29 件、問題なし（「増えない」の検査で、最初からある行: 443）]
+ok 20 must check-db D:\client\ymg_net4.6\Ishikai\FMKaiin\_doc\QA\FMKaiin\details\testdata\scenarios\X07\X07-inv.sql  [検査 19 件、問題なし]
+ALL PASSED

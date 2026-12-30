@@ -1,0 +1,35 @@
+ok 8 login 1 mihon
+ok 9 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 10 click navKaiin
+ok 11 click btnKaiin
+ok 12 wait-long FormKaiin2 60  [タイトル: 会員データ]
+ok 13 select-row grid 1
+ok 14 key F9
+ok 15 wait FormKaiin2_DlgChosei  [タイトル: 会員情報：会費予定額調整]
+ok 16 vkey F2  [フォーカス: iDateYM]
+ok 17 type iDateYM 2027  [→ 「2027」（4 字）]
+ok 18 vkey Tab  [フォーカス: iKaihi]
+ok 19 show-text iDateYM  [「」（0 字）]
+ok 20 show-value iDateYM.Value  [値: ]
+ok 21 focus iDateYM  [フォーカス: iDateYM]
+ok 22 type iDateYM 2026/08  [→ 「2026/08」（7 字）]
+ok 23 vkey Tab  [フォーカス: iKaihi]
+ok 24 focus iDateYM  [フォーカス: iDateYM]
+ok 25 type iDateYM 2027  [→ 「2027」（4 字）]
+ok 26 vkey Tab  [フォーカス: iKaihi]
+ok 27 show-text iDateYM  [「令和 08年08月」（9 字）]
+ok 28 show-value iDateYM.Value  [値: 2026/08/01]
+ok 29 focus iDateYM  [フォーカス: iDateYM]
+ok 30 type iDateYM 3027/01  [→ 「3027/01」（7 字）]
+ok 31 vkey Tab  [フォーカス: iKaihi]
+ok 32 show-text iDateYM  [「令和 82年12月」（9 字）]
+ok 33 show-value iDateYM.Value  [値: 2100/12/31]
+ok 34 type iKaihi 12000  [→ 「12000」（5 字）]
+ok 35 vkey Tab  [フォーカス: iCost]
+ok 36 type iCost 4321  [→ 「4321」（4 字）]
+ok 37 vkey Tab  [フォーカス: iShiharai]
+ok 38 vkey F11  [フォーカス: grid]
+ok 39 wait FormKaiin2  [タイトル: 会員データ]
+ok 40 show-sql SELECT KCS_DateYM FROM t_kaiin_chosei WHERE ID_Kaiin = 2 AND KCS_Cost = 4321  [値: 2100/12/31]
+NG 41 must expect-sql 0 SELECT COUNT(*) FROM t_kaiin_chosei WHERE Day(KCS_DateYM) <> 1 : ScenarioException: 期待: 0 / 実際: 1（止めずに続けた）
+FAILED 1

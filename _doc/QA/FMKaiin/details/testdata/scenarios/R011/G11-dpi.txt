@@ -1,0 +1,32 @@
+# G11-dpi F024〜F026 を倍率 125% で開き、欄の配置を書き出して撮る（C2。FormFrame2 のスクロールの変更の後の確かめ。もとは F020/redo-RA-d-dpi の F024〜F026 の段）
+#look 欄の配置を書き出して画像を撮るだけ（書き出す命令は判定しない）。100% の G11-msg の画像と人が比べる
+#dpi-aware
+#db qa-demo
+#timeout 900
+login 1 mihon
+wait-long FormMain2 120
+click navHikiotoshi
+click btnRepHikiMeisai
+wait-long FormOutHikiotoshiKaiinMeisai2 60
+layout-check F024
+capture F024-dpi
+set iTaishoYM 2030/01/01
+key F9
+wait SMsgBox
+capture F024-dpi-msg
+msgbox OK 出力するデータがありません
+wait FormOutHikiotoshiKaiinMeisai2
+key F12
+wait FormMain2
+click btnRepHikiIkaiMeisai
+wait-long FormOutHikiotoshiIkaiMeisai2 60
+layout-check F025
+capture F025-dpi
+key F12
+wait FormMain2
+click btnRepHikiIkaiShukei
+wait-long FormOutHikiotoshiIkaiShukei2 60
+layout-check F026
+capture F026-dpi
+key F12
+wait FormMain2

@@ -1,0 +1,58 @@
+# G2-F004-dpi 倍率を上げた画面で、会員データの入力（追加・訂正・コピー追加・再入会）と異動情報の画面を開き、大きさ・作業領域に合わせる処理（QA-054 の直し、FormFrame2.fitToWorkingArea）の結果・配置・画像を残す
+#qa QA-054
+#look 大きさ・スクロールの有無・配置と画像を残すだけ。この PC の作業領域では、縮める処理が働く大きさにならない
+#dpi-aware
+#db qa-demo
+#timeout 900
+login 1 mihon
+wait-long FormMain2 120
+click btnKaiin
+wait-long FormKaiin2 60
+key F2
+wait-long FormKaiin2_DlgEntry 60
+show-value Size
+show-value ClientSize
+show-value AutoScroll
+show-value Location
+layout-check G2-F004-1
+capture G2-F004-1-dpi
+key F12
+sleep 500
+show-top
+wait FormKaiin2
+select-row grid 0
+key F3
+wait FormKaiin2_DlgEntry
+show-value Size
+show-value AutoScroll
+layout-check G2-F004-2
+capture G2-F004-2-dpi
+key F7
+click btnIdoAdd
+wait FormKaiin2_DlgEntry_Idoinfo
+show-value Size
+show-value AutoScroll
+layout-check G2-F005
+capture G2-F005-dpi
+key F12
+wait FormKaiin2_DlgEntry
+key F12
+sleep 500
+show-top
+wait FormKaiin2
+key F5
+wait FormKaiin2_DlgEntry
+show-value Size
+show-value AutoScroll
+capture G2-F004-3-dpi
+key F12
+sleep 500
+show-top
+wait FormKaiin2
+set chkUnUsed checked:true
+select-row grid 7
+key F8
+wait FormKaiin2_DlgEntry
+show-value Size
+show-value AutoScroll
+capture G2-F004-4-dpi

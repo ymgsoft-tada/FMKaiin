@@ -1,0 +1,59 @@
+# G9-r003r005-extra 会員一覧表（参加医会）R003 と医療機関一覧表 R005 の、R001-<組> で見ない所。デモ用
+#   期待値: 参加医会ではサインの欄が隠れる。在籍区分なしで R003 は「条件に合う」の知らせで止まる。
+#   R005 は、退会を除いて退会の医療機関 20005 だけの範囲で「条件に合う医療機関がありません。」で止まる。
+#   どちらもプレビューの印刷の処理（print-pdf）で PDF ができる（ページ数は check の代わりに目で見る）
+#db qa-demo
+#timeout 900
+login 1 mihon
+wait FormMain2
+click navKaiin
+click btnRepKaiinList
+wait FormOutKaiinList2
+set rdoIkai checked:true
+must expect-value opSign.Visible false
+set chkZaiseki checked:true
+set chkIdo checked:true
+set chkTaikai checked:true
+type iKaiinFrom 10003
+vkey Tab
+type iKaiinTo 10006
+vkey Tab
+tick
+key F9
+wait-long FormReportPreview2 120
+tick
+show-value repInfo.MaxPage
+preview-ready 120
+print-pdf repInfo out\g9-r003-print.pdf
+close
+wait FormOutKaiinList2
+set chkZaiseki checked:false
+set chkIdo checked:false
+set chkTaikai checked:false
+key F9
+msgbox OK 条件に合う
+wait FormOutKaiinList2
+msgbox-none
+key F12
+wait FormMain2
+click btnRepIryoKikanList
+wait FormOutIryoKikan2
+type iIryoFrom 20005
+vkey Tab
+type iIryoTo 20005
+vkey Tab
+set chkTaikaiNozoku checked:true
+key F9
+msgbox OK 条件に合う医療機関がありません。
+wait FormOutIryoKikan2
+msgbox-none
+set chkTaikaiNozoku checked:false
+key F9
+wait-long FormReportPreview2 120
+must expect-value repInfo.MaxPage 1
+preview-ready 120
+print-pdf repInfo out\g9-r005-print.pdf
+close
+wait FormOutIryoKikan2
+key F12
+wait FormMain2

@@ -1,0 +1,31 @@
+# RA2-F051-normal-150 倍率 125% で 1600×900（作業領域 1600×840。画面との比が 1920×1080・150% と同じ）のディスプレイに見せて、印刷プレビュー（F051）を最大化をやめた大きさにしたとき、作業領域に収まるか（RA2-ops-150 の宛名ラベルのプレビューで 1520×998 になり、高さが作業領域 840 を超えたことの起こし直し。別の帳票・会員情報で）
+#   命令 fake-monitor は G2 が足したもの（testdata/tools/G2Commands.cs）
+#   最大化の大きさは Windows が実際の画面から決めるので、fake-monitor では変わらない（runs/2026-12-30-2/notes/cannot-check.md の H02）
+#look 大きさと位置を書き出して撮るだけ
+#qa QA-174
+#dpi-aware
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait-long FormMain2 60
+fake-monitor 1600 900 840
+click btnRepKaiinJoho
+wait FormOutKaiinJoho2
+key F9
+wait-long FormReportPreview2 120
+preview-ready 120
+show-value WindowState
+show-value Size
+window-state Normal
+show-value Size
+show-value Location
+show-value ClientSize
+show-value ppc.Size
+show-text iZoom
+capture RA2-F051-normal-150
+window-state Maximized
+show-value Size
+close
+wait FormOutKaiinJoho2
+key F12
+wait FormMain2

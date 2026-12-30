@@ -1,0 +1,62 @@
+# X08-r007-at-20190501 今日を 2019/05/01 にずらして流す X08-r007-era の写し（担当 XB）。元の説明: 年会費内訳書（R007）の対象年: 開いたときの値と、帳票の題の元号
+#   期待値: 開いたときの値は今年の 12 月 31 日（年の欄を打ったときと同じ。月が 12、日が 31 で比べるので、年が変わっても通る）
+#   期待値: 帳票の題の元号と年は、出したときの欄の表示と同じ。開いたまま出しても、「2019」「H31」と打って出しても同じ（2019 年分は「令和01年分」）
+#   照らすのは X08-r007-era.check.py（PDF の 1 ページめの題と、result.log の show-text の欄の表示）
+#qa QA-134
+#db qa-demo
+#timeout 900
+wait FormLogin2
+fake-now 2019/05/01 10:00:00
+culture
+login 1 mihon
+wait FormMain2
+click navKaiin
+click btnRepKaihiUchiwakeYear
+wait FormOutKaihiUchiwakeYear2
+# (a) 開いたまま出す
+must expect-value iTaishoYear.Value.Month 12
+must expect-value iTaishoYear.Value.Day 31
+must expect-value iTaishoYear.Value.Year 2019
+set iKaiinFrom index:0
+set iKaiinTo index:0
+show-value iTaishoYear.Value
+show-text iTaishoYear
+key F9
+wait-long FormReportPreview2 300
+click btnSave
+filedialog out\open.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiUchiwakeYear2
+# (b) 「2019」と打って出す
+type iTaishoYear 2019
+press Tab
+set iKaiinFrom index:0
+set iKaiinTo index:0
+must expect-value iTaishoYear.Value.Year 2019
+must expect-value iTaishoYear.Value.Month 12
+must expect-value iTaishoYear.Value.Day 31
+show-text iTaishoYear
+key F9
+wait-long FormReportPreview2 300
+click btnSave
+filedialog out\t2019.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiUchiwakeYear2
+# (c) 「H31」と打って出す
+type iTaishoYear H31
+press Tab
+set iKaiinFrom index:0
+set iKaiinTo index:0
+must expect-value iTaishoYear.Value.Year 2019
+must expect-value iTaishoYear.Value.Month 12
+must expect-value iTaishoYear.Value.Day 31
+show-text iTaishoYear
+key F9
+wait-long FormReportPreview2 300
+click btnSave
+filedialog out\tH31.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiUchiwakeYear2

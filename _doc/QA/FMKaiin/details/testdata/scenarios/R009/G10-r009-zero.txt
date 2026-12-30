@@ -1,0 +1,37 @@
+# G10-r009-zero R009（口座つき）の 0 件と、口座なし R008 の 0 件の知らせ。会費 35111 を「表示しない」にして、その 1 件だけを選ぶ（redo-RE-K37-demo の R009 の所を写したもの）
+#   期待値: 非表示を含めないと「出力するデータがありません」で止まる（口座つき・口座なしとも）。非表示を含めると口座つきは 1 ページ
+#db qa-demo
+#timeout 900
+sql UPDATE t_kaihi SET Kaihi_SearchUsed = False WHERE CD_Kaihi = 35111
+login 1 mihon
+wait-long FormMain2 120
+click navKaiin
+click btnRepKaihiList
+wait FormOutKaihiList2
+set iFlgBankList checked:true
+set iFlgHidden checked:false
+type iKaihiFrom 35111
+vkey Tab
+type iKaihiTo 35111
+vkey Tab
+show-value iKaihiFrom.SelectedValue
+show-value iKaihiTo.SelectedValue
+key F9
+show-top
+msgbox OK 出力するデータがありません
+wait FormOutKaihiList2
+show-focus
+set iFlgBankList checked:false
+key F9
+msgbox OK 出力するデータがありません
+wait FormOutKaihiList2
+set iFlgBankList checked:true
+set iFlgHidden checked:true
+key F9
+wait-long FormReportPreview2 180
+expect-value repInfo.MaxPage 1
+dump-table repInfo.View out\g10-r009-35111.tsv
+close
+wait FormOutKaihiList2
+key F12
+wait FormMain2

@@ -1,0 +1,65 @@
+ok 7 login 1 ＊＊＊
+ok 8 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 9 click navKaiin
+ok 10 click btnKaiin
+ok 11 wait-long FormKaiin2 60  [タイトル: 会員データ]
+ok 12 capture G1-F003-funckey
+ok 13 layout-check G1-F003  [FORM FormKaiin2 DPI=96 Bounds={X=984,Y=507,Width=1104,Height=666} Client={Width=1098, Height=637} State=Normal Min={Width=0, Height=0} Screen={X=0,Y=0,Width=3072,Height=1728} Working={X=0,Y=0,Width=3072,Height=1680} Fits1920x1080=True Fits1920x1032=True CLIP=0 OVER=0 TEXT=0 COL=0]
+ok 15 type iSearch 10001  [→ 「10001」（5 字）]
+ok 16 expect-value dvKaiin.Count 1
+ok 17 focus grid  [フォーカス: grid]
+ok 18 vkey F4  [フォーカス: SMsgBoxButton]
+ok 19 wait SMsgBox  [タイトル: 警告]
+ok 20 show-top  [SMsgBox [警告] 既に他のデータで使用されているため、削除する事ができません。]
+ok 21 capture G1-F003-used
+ok 22 vkey Enter  [フォーカス: grid]
+ok 23 wait FormKaiin2  [タイトル: 会員データ]
+ok 24 must msgbox-none
+ok 25 focus grid  [フォーカス: grid]
+ok 26 vkey F4  [フォーカス: SMsgBoxButton]
+ok 27 wait SMsgBox  [タイトル: 警告]
+ok 28 vkey Escape  [フォーカス: grid]
+ok 29 wait FormKaiin2  [タイトル: 会員データ]
+ok 30 must msgbox-none
+ok 31 must expect-value dvKaiin.Count 1
+ok 33 set chkUnUsed checked:true
+ok 34 type iSearch 10008  [→ 「10008」（5 字）]
+ok 35 expect-value dvKaiin.Count 1
+ok 36 focus grid  [フォーカス: grid]
+ok 37 vkey F4  [フォーカス: SMsgBoxButton]
+ok 38 wait SMsgBox  [タイトル: 確認]
+ok 39 show-top  [SMsgBox [確認] 選択中の行を削除しますか？]
+ok 40 capture G1-F003-del-first
+ok 41 vkey Enter  [フォーカス: grid]
+ok 42 wait FormKaiin2  [タイトル: 会員データ]
+ok 43 must msgbox-none
+ok 44 must expect-value dvKaiin.Count 1
+ok 45 must expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 8
+ok 46 focus grid  [フォーカス: grid]
+ok 47 vkey F4  [フォーカス: SMsgBoxButton]
+ok 48 wait SMsgBox  [タイトル: 確認]
+ok 49 vkey Escape  [フォーカス: grid]
+ok 50 wait FormKaiin2  [タイトル: 会員データ]
+ok 51 must msgbox-none
+ok 52 must expect-value dvKaiin.Count 1
+ok 53 must expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 8
+ok 55 focus grid  [フォーカス: grid]
+ok 56 vkey F4  [フォーカス: SMsgBoxButton]
+ok 57 wait SMsgBox  [タイトル: 確認]
+ok 58 vkey Tab  [フォーカス: SMsgBoxButton]
+ok 59 capture G1-F003-del-tab
+ok 60 vkey Enter  [フォーカス: grid]
+ok 61 wait FormKaiin2  [タイトル: 会員データ]
+ok 62 sleep 1000
+ok 63 must msgbox-none
+ok 64 must expect-value dvKaiin.Count 0
+ok 65 must expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 8
+ok 67 type iSearch 10001  [→ 「10001」（5 字）]
+ok 68 expect-value dvKaiin.Count 1
+ok 69 key F6
+ok 70 wait FormKaiin2_DlgHistory  [タイトル: 会員情報：在籍期間]
+ok 71 capture G1-F054-funckey
+ok 72 layout-check G1-F054  [FORM FormKaiin2_DlgHistory DPI=96 Bounds={X=1194,Y=618,Width=683,Height=443} Client={Width=677, Height=414} State=Normal Min={Width=0, Height=0} Screen={X=0,Y=0,Width=3072,Height=1728} Working={X=0,Y=0,Width=3072,Height=1680} Fits1920x1080=True Fits1920x1032=True CLIP=0 OVER=0 TEXT=0 COL=0]
+ok 73 key F12
+ok 74 wait FormKaiin2  [タイトル: 会員データ]
+ALL PASSED

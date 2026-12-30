@@ -2,6 +2,7 @@
 #   期待値（QA-004 の正しくは）: 出力せずに、一覧に無いことを知らせる
 #   もとは F010-ops の中にあった。知らせが出ると流れが変わるので、F010-ops のほかの確かめを止めないよう分けた
 #   知らせの言い回しと出し方（欄の横か、窓か）は決まっていないので比べない。窓で出たときは chk msgbox OK で閉じる。帳票が出ないことは、いちばん手前が条件の画面のままであること（msgbox-none）で確かめる
+#   F9 の後は 8 秒待つ（負荷の高い間は、帳票が 1.5 秒では出ず、出なかったように見えて合格になったため。2026-12-30-2 の回の G3）
 #qa QA-004
 #db qa-demo
 #timeout 600
@@ -14,7 +15,7 @@ type iKaiinFrom 10003
 vkey Tab
 type iKaiinTo 999998
 vkey F9
-sleep 1500
+sleep 8000
 chk msgbox OK
 must msgbox-none
 wait FormOutKaiinList2

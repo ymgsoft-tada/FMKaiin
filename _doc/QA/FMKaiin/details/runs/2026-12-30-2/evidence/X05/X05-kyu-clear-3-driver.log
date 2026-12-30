@@ -1,0 +1,56 @@
+ok 11 sql ALTER TABLE t_kaiin_kaihi ADD CONSTRAINT X05_fail CHECK (ID_Auto < 112)  [行数: 0]
+ok 12 login 0 ＊＊＊
+ok 13 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 14 show-sql SELECT COUNT(*) FROM t_kaiin  [値: 19]
+ok 15 show-sql SELECT COUNT(*) FROM t_kaiin_kaihi  [値: 101]
+ok 16 show-sql SELECT COUNT(*) FROM t_hikiotoshi  [値: 1756]
+ok 17 click navMaster
+ok 18 click btnMasterKyuDataIko
+ok 19 wait FormKyuDataIko2  [タイトル: 旧データ移行]
+ok 20 set tabMain index:2
+ok 21 set iFileKaiinExcel D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-kaiin.csv
+ok 22 set iFileKaiinText D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-kaiin-text.csv
+ok 23 set iFileKaiinYomikae D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-yomikae.csv
+ok 24 set chkClearKaiin checked:true
+ok 25 click btnKaiinCheck
+ok 26 wait-long FormLogView2 120  [タイトル: 実行結果]
+    F_No	F_Type	F_Message
+    1	0	■ 会員
+    2	0	D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-kaiin.csvを読み込みました。データ行：3件
+    3	0	会員のテキストを読み込みました。3件
+    4	0	診療科目読み替え表を読み込みました。コード：1件／名称：0件
+    5	0	突合のみ実行します。データベースは更新しません。
+    6	0	移行では、登録済みの会員19件と、会員に紐づく会費・診療科・学会・異動情報、会費調整8件、引落データ1756件を削除してから取り込みます。
+    7	3	会員情報を突合しました。追加：3件／更新：0件／変更なし：0件
+    （7 行）
+ok 27 show-table Table
+ok 28 click btnClose
+ok 29 wait FormKyuDataIko2  [タイトル: 旧データ移行]
+ok 30 expect-sql 19 SELECT COUNT(*) FROM t_kaiin
+ok 31 click btnKaiinExec
+ok 32 msgbox Yes 全て削除してから  [メッセージ: [旧データ移行] 登録済みの会員と、会員に紐づくデータ（会費・診療科・学会・異動情報・会費調整・引落データ）を全て削除してから、移行を実行します。 / 元には戻せません。よろしいですか？]
+ok 33 show-top  [FormLogView2 実行結果]
+ok 34 wait-long FormLogView2 120  [タイトル: 実行結果]
+    F_No	F_Type	F_Message
+    1	0	■ 会員
+    2	0	D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-kaiin.csvを読み込みました。データ行：3件
+    3	0	会員のテキストを読み込みました。3件
+    4	0	診療科目読み替え表を読み込みました。コード：1件／名称：0件
+    5	0	登録済みの会員19件と、会員に紐づく会費・診療科・学会・異動情報を削除しました。
+    6	2	会費調整8件、引落データ1756件も削除しました。参加医会（医会等会費）は取込に含まれないため、再登録が必要です。
+    7	1	データベースの更新に失敗しました。
+    （7 行）
+ok 35 show-table Table
+ok 36 capture kyu-clear-exec
+ok 37 click btnClose
+ok 38 wait FormKyuDataIko2  [タイトル: 旧データ移行]
+ok 39 show-sql SELECT MIN(ID_Kaiin) FROM t_kaiin  [値: 1]
+ok 40 show-sql SELECT COUNT(*) FROM t_kaiin_kaihi  [値: 0]
+ok 41 show-sql SELECT COUNT(*) FROM t_hikiotoshi  [値: 1756]
+ok 42 show-sql SELECT COUNT(*) FROM t_kaiin_chosei  [値: 8]
+NG 43 must expect-sql 19 SELECT COUNT(*) FROM t_kaiin : ScenarioException: 期待: 19 / 実際: 3（止めずに続けた）
+NG 44 must expect-sql 101 SELECT COUNT(*) FROM t_kaiin_kaihi : ScenarioException: 期待: 101 / 実際: 0（止めずに続けた）
+ok 45 must expect-sql 1756 SELECT COUNT(*) FROM t_hikiotoshi
+見逃した 0 (err.log) : #errlog-ok「の書き出しに失敗」に当てはまる書き込み: ▼---------- [2026/12/30 11:24:22][ : 0] Update
+見逃した 0 (err.log) : #errlog-ok「validation rule 'X05_fail'」に当てはまる書き込み: ▼---------- [2026/12/30 11:24:22][ : 0] Update
+FAILED 2

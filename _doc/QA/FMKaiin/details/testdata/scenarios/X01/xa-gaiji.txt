@@ -1,0 +1,31 @@
+# X01（2026-12-30-2、XA）: X01-known の終わりの、外字の氏名の PDF（QA-028）だけを流す。X01-known は、その前の QA-008 の所で止まるので、ここまで届かない
+#   PDF の中身は比べない。比べは両方の版の PDF の突き合わせと、目で見て行う（シナリオが比べるのは、PDF ができたことだけ）
+#qa QA-028
+#db qa-demo
+#timeout 900
+login 1 mihon
+wait FormMain2
+click btnKaiin
+wait FormKaiin2
+select-row grid 0
+key F3
+wait FormKaiin2_DlgEntry
+set iName 𠮷田　髙﨑
+key F11
+wait FormKaiin2
+key F12
+wait FormMain2
+click navHikiotoshi
+click btnRepHikiotoshiKakunin
+wait FormOutHikiotoshiKakunin2
+set iTaishoYM 2026/12/01
+key F9
+wait-long FormReportPreview2 900
+click btnSave
+filedialog out\R-kisyu.pdf
+wait-long FormReportPreview2 1800
+close
+wait FormOutHikiotoshiKakunin2
+expect-file out\R-kisyu.pdf exists
+key F12
+wait FormMain2

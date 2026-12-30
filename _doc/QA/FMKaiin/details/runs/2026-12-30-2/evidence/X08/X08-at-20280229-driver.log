@@ -1,0 +1,139 @@
+ok 8 wait FormLogin2  [タイトル: 藤沢市医師会 会員管理システム ＜ログイン＞]
+ok 9 fake-now 2028/02/29 10:00:00  [kernelbase.dll!GetSystemTimeAsFileTime kernel32.dll!GetSystemTimeAsFileTime kernelbase.dll!GetSystemTimePreciseAsFileTime kernel32.dll!GetSystemTimePreciseAsFileTime 2026/12/30 11:15:50 → 2028/02/29 10:00:00 / Today 2028/02/29]
+ok 10 culture  [ja-JP / 2028/02/29 10:00:00]
+ok 11 login 1 mihon
+ok 12 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 13 click navHikiotoshi
+ok 14 click btnHikiotoshi
+ok 15 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 16 must expect-value iDateYM.Value 2028/02/01
+ok 17 show-text iDateYM  [「R10/02」（6 字）]
+ok 18 key F12
+ok 19 wait FormMain2  [タイトル: 会員管理システム]
+ok 20 click btnCreateBankFile
+ok 21 wait FormCreateBankFile2  [タイトル: FBデータ作成]
+ok 22 must expect-value iDateYM.Value 2028/02/01
+ok 23 must expect-value iDate.Value 2028/02/25
+ok 24 key F12
+ok 25 wait FormMain2  [タイトル: 会員管理システム]
+ok 26 click btnXlsFurikomi
+ok 27 wait FormOutExcelFurikomi2  [タイトル: Excel出力：医師信用組合振込データ一覧]
+ok 28 must expect-value iDateYM.Value 2028/02/01
+ok 29 must expect-value iDate.Value 2028/03/15
+ok 30 key F12
+ok 31 wait FormMain2  [タイトル: 会員管理システム]
+ok 32 click btnXlsFurikomiIrai
+ok 33 wait FormOutExcelFurikomiIrai2  [タイトル: Excel出力：振込依頼書]
+ok 34 must expect-value iDateYM.Value 2028/02/01
+ok 35 must expect-value iDate.Value 2028/03/15
+ok 36 key F12
+ok 37 wait FormMain2  [タイトル: 会員管理システム]
+ok 38 click btnXlsNofusho
+ok 39 wait FormOutExcelNofusho2  [タイトル: Excel出力：会費納付書]
+ok 40 must expect-value iDateYM.Value 2028/02/01
+ok 41 must expect-value iDate.Value 2028/03/15
+ok 42 key F12
+ok 43 wait FormMain2  [タイトル: 会員管理システム]
+ok 44 click btnRepChosyuMeisaiYear
+ok 45 wait FormOutChosyuMeisaiYear2  [タイトル: 年間会費徴収明細書]
+ok 46 show-value iTaishoYear.Value  [値: 2028/02/29 10:00:16]
+ok 47 show-text iTaishoYear  [「R10」（3 字）]
+ok 48 must expect-value iTaishoYear.Value.Year 2028
+ok 49 must expect-value iTaishoYear.Value.Month 2
+ok 50 must expect-value iTaishoYear.Value.Day 29
+ok 51 type iTaishoYear 2027  [→ 「2027」（4 字）]
+ok 52 press Tab
+ok 53 must expect-value iTaishoYear.Value.Year 2027
+ok 54 must expect-value iTaishoYear.Value.Month 1
+ok 55 must expect-value iTaishoYear.Value.Day 1
+ok 56 key F12
+ok 57 wait FormMain2  [タイトル: 会員管理システム]
+ok 58 click navHikiotoshi
+ok 59 click btnRepHikiotoshiKakunin
+ok 60 wait FormOutHikiotoshiKakunin2  [タイトル: 引落金額確認表]
+ok 61 must expect-value iTaishoYM.Value 2028/02/01
+ok 62 key F12
+ok 63 wait FormMain2  [タイトル: 会員管理システム]
+ok 64 click navHikiotoshi
+ok 65 click btnRepHikiMeisai
+ok 66 wait FormOutHikiotoshiKaiinMeisai2  [タイトル: 会員別引落明細表]
+ok 67 must expect-value iTaishoYM.Value 2028/02/01
+ok 68 key F12
+ok 69 wait FormMain2  [タイトル: 会員管理システム]
+ok 70 click navHikiotoshi
+ok 71 click btnRepHikiIkaiMeisai
+ok 72 wait FormOutHikiotoshiIkaiMeisai2  [タイトル: 所属医会別引落明細表]
+ok 73 must expect-value iTaishoYM.Value 2028/02/01
+ok 74 key F12
+ok 75 wait FormMain2  [タイトル: 会員管理システム]
+ok 76 click navHikiotoshi
+ok 77 click btnRepHikiIkaiShukei
+ok 78 wait FormOutHikiotoshiIkaiShukei2  [タイトル: 所属医会別引落集計表]
+ok 79 must expect-value iTaishoYM.Value 2028/02/01
+ok 80 key F12
+ok 81 wait FormMain2  [タイトル: 会員管理システム]
+ok 82 click navHikiotoshi
+ok 83 click btnRepHikiKozaShukei
+ok 84 wait FormOutHikiotoshiKozaShukei2  [タイトル: 引落口座別集計表]
+ok 85 must expect-value iTaishoYM.Value 2028/02/01
+ok 86 key F12
+ok 87 wait FormMain2  [タイトル: 会員管理システム]
+ok 88 click navHikiotoshi
+ok 89 click btnRepSeikyuMinyukin
+ok 90 wait FormOutSeikyuMinyukin2  [タイトル: 未入金者用請求書]
+ok 91 must expect-value iTaishoYM.Value 2028/02/01
+ok 92 key F12
+ok 93 wait FormMain2  [タイトル: 会員管理システム]
+ok 94 click navKaiin
+ok 95 click btnRepKaihiUchiwakeMonth
+ok 96 wait FormOutKaihiUchiwakeMonth2  [タイトル: 会費月別内訳]
+ok 97 must expect-value iTaishoYM.Value 2028/02/01
+ok 98 key F12
+ok 99 wait FormMain2  [タイトル: 会員管理システム]
+ok 100 click navKaiin
+ok 101 click btnRepKaihiYoteiYear
+ok 102 wait FormOutKaihiYoteiYear2  [タイトル: 年間会費徴収予定通知書]
+ok 103 must expect-value iTaishoYM.Value 2028/02/01
+ok 104 key F12
+ok 105 wait FormMain2  [タイトル: 会員管理システム]
+ok 106 click navKaiin
+ok 107 click btnXlsNenkanChoshu
+ok 108 wait FormOutExcelNenkanChoshu2  [タイトル: Excel出力：年間会費徴収書類]
+ok 109 must expect-value iYear.Value 2028/02/01
+ok 110 key F12
+ok 111 wait FormMain2  [タイトル: 会員管理システム]
+ok 112 click navKaiin
+ok 113 click btnRepKaihiUchiwakeYear
+ok 114 wait FormOutKaihiUchiwakeYear2  [タイトル: 年会費内訳書]
+ok 115 show-text iTaishoYear  [「R10」（3 字）]
+ok 116 must expect-value iTaishoYear.Value.Year 2028
+ok 117 must expect-value iTaishoYear.Value.Month 12
+ok 118 must expect-value iTaishoYear.Value.Day 31
+ok 119 type iTaishoYear 2027  [→ 「2027」（4 字）]
+ok 120 press Tab
+ok 121 must expect-value iTaishoYear.Value.Year 2027
+ok 122 must expect-value iTaishoYear.Value.Month 12
+ok 123 must expect-value iTaishoYear.Value.Day 31
+ok 124 key F12
+ok 125 wait FormMain2  [タイトル: 会員管理システム]
+ok 126 click btnXlsShiminByoin
+ok 127 wait FormOutExcelShimingyoinKaihi2  [タイトル: Excel出力：市民病院会費請求]
+ok 128 must expect-value iYear.Value 2028/02/01
+ok 129 show-text iYear  [「R10」（3 字）]
+ok 130 must expect-value iPeriod.SelectedValue 1
+ok 131 key F12
+ok 132 wait FormMain2  [タイトル: 会員管理システム]
+ok 133 click navHikiotoshi
+ok 134 click btnXlsFurikomi
+ok 135 wait FormOutExcelFurikomi2  [タイトル: Excel出力：医師信用組合振込データ一覧]
+ok 136 type iDateYM 2027/02  [→ 「2027/02」（7 字）]
+ok 137 press Tab
+ok 138 must expect-value iDateYM.Value 2027/02/01
+ok 139 must expect-value iDate.Value 2027/03/15
+ok 140 type iDateYM 1  [→ 「1」（1 字）]
+ok 141 press Tab
+ok 142 show-value iDateYM.Value  [値: 2028/01/01]
+ok 143 show-value iDate.Value  [値: 2028/02/15]
+ok 144 key F12
+ok 145 wait FormMain2  [タイトル: 会員管理システム]
+ALL PASSED

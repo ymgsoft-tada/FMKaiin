@@ -1,0 +1,48 @@
+t_kaiin 変更 1429 Kaiin_Addr1: 藤沢市見本町1-1-1 -> 神奈川県藤沢市見本町1-1-1 | Kaiin_Addr2: NULL -> みほん\r\nビル３階 | Kaiin_Tel1: 0466-00-0101 -> ０４６６－００－０９０１ | Kaiin_Mail1: member01@example.jp -> g12.a@example.jp | Kaiin_ShusshinKo: 見本医科大学 -> 𠮷野医科大学 | Kaiin_DateShinsei: NULL -> 2026/11/20 00:00:00 | LastUpdateUser: 1 -> 2 | LastUpdate: 2026/12/01 10:00:00 -> 2026/12/30 11:34:23
+t_kaiin 変更 1430 Kaiin_Mail1: member02@example.jp -> g12.b2@example.jp | Kaiin_DateShinsei: NULL -> 2026/11/20 00:00:00 | LastUpdateUser: 1 -> 2 | LastUpdate: 2026/12/01 10:00:00 -> 2026/12/30 11:34:23
+t_kaiin 変更 1431 Kaiin_Mail1: member03@example.jp -> g12.c2@example.jp | Kaiin_DateShinsei: NULL -> 2026/11/20 00:00:00 | LastUpdateUser: 1 -> 2 | LastUpdate: 2026/12/01 10:00:00 -> 2026/12/30 11:34:23
+t_kaiin 変更 1432 Kaiin_Tel2: NULL -> 090-1111-2222 | Kaiin_DateShinsei: NULL -> 2026/11/20 00:00:00 | LastUpdateUser: 1 -> 2 | LastUpdate: 2026/12/01 10:00:00 -> 2026/12/30 11:34:23
+t_kaiin 変更 1434 Kaiin_Mail1: member06@example.jp -> g12.f@example.jp | Kaiin_DateShinsei: NULL -> 2026/11/20 00:00:00 | LastUpdateUser: 1 -> 2 | LastUpdate: 2026/12/01 10:00:00 -> 2026/12/30 11:34:23
+t_kaiin 変更 1435 Kaiin_TypeZaiseki: 1 -> 3 | Kaiin_DateTaikai: NULL -> 2026/12/29 00:00:00 | Kaiin_TypeTaikaiJiyu: 0 -> 4 | Kaiin_TaikaiEtcmemo: NULL -> 検査用の理由 | Kaiin_DateShinsei: NULL -> 2026/11/20 00:00:00 | LastUpdateUser: 1 -> 2 | LastUpdate: 2026/12/01 10:00:00 -> 2026/12/30 11:34:23
+t_kaiin 変更 1438 Kaiin_Mail1: NULL -> g12.z@example.jp | Kaiin_DateShinsei: NULL -> 2026/11/20 00:00:00 | LastUpdate: 2026/12/01 10:00:00 -> 2026/12/30 11:34:23
+t_kaiin 変更 1439 Kaiin_DateSotsugyo: NULL -> 2025/03/01 00:00:00 | Kaiin_DateShinsei: 2026/03/20 00:00:00 -> 2026/11/20 00:00:00 | LastUpdate: 2026/12/01 10:00:00 -> 2026/12/30 11:34:23
+t_kaiin 変更 1440 Kaiin_Name: 六会　隠居 -> 六会　隠居ながいなまえながいなまえながいなまえ | Kaiin_Addr1: 藤沢市見本町12-1 -> 藤沢市見本町ああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああ | Kaiin_DateShinsei: NULL -> 2026/11/20 00:00:00 | LastUpdate: 2026/12/01 10:00:00 -> 2026/12/30 11:34:23
+t_kaiin 変更 1441 Kaiin_Mail1: NULL -> g12.m@example.jp | Kaiin_DateShinsei: NULL -> 2026/11/20 00:00:00 | LastUpdate: 2026/12/01 10:00:00 -> 2026/12/30 11:34:23
+t_kaiin 変更 1447 Kaiin_Mail1: NULL -> g12.o@example.jp | Kaiin_IsekiTorokuNo: 310019 -> 123456789 | Kaiin_DateShinsei: NULL -> 2026/11/20 00:00:00 | LastUpdate: 2026/12/01 10:00:00 -> 2026/12/30 11:34:23
+-- t_kaiin 11 行が違う
+t_mamis_log 追加 3 ID_Auto=3 ID_MamisLog=3 MLG_Date=2026/12/30 11:34:23 ID_Tanto=2 MLG_TantoName=見本　花子 MLG_FileName=g12-main.csv MLG_CntKaiin=12 MLG_CntItem=33 LastUpdate=2026/12/30 11:34:23
+-- t_mamis_log 1 行が違う
+t_mamis_log_detail 追加 5 ID_Auto=5 ID_MamisLog=3 MLD_No=1 ID_Kaiin=1 CD_Kaiin=10001 MLD_KaiinName=見本　太郎 MLD_ItemName=住所 MLD_Type=2 MLD_Before=藤沢市見本町1-1-1 MLD_After=神奈川県藤沢市見本町1-1-1 LastUpdate=2026/12/30 11:34:23
+t_mamis_log_detail 追加 6 ID_Auto=6 ID_MamisLog=3 MLD_No=2 ID_Kaiin=1 CD_Kaiin=10001 MLD_KaiinName=見本　太郎 MLD_ItemName=住所（建物名） MLD_Type=1 MLD_After=みほん\r\nビル３階 LastUpdate=2026/12/30 11:34:23
+t_mamis_log_detail 追加 7 ID_Auto=7 ID_MamisLog=3 MLD_No=3 ID_Kaiin=1 CD_Kaiin=10001 MLD_KaiinName=見本　太郎 MLD_ItemName=電話番号 MLD_Type=2 MLD_Before=0466-00-0101 MLD_After=０４６６－００－０９０１ LastUpdate=2026/12/30 11:34:23
+t_mamis_log_detail 追加 8 ID_Auto=8 ID_MamisLog=3 MLD_No=4 ID_Kaiin=1 CD_Kaiin=10001 MLD_KaiinName=見本　太郎 MLD_ItemName=メールアドレス MLD_Type=2 MLD_Before=member01@example.jp MLD_After=g12.a@example.jp LastUpdate=2026/12/30 11:34:23
+t_mamis_log_detail 追加 9 ID_Auto=9 ID_MamisLog=3 MLD_No=5 ID_Kaiin=1 CD_Kaiin=10001 MLD_KaiinName=見本　太郎 MLD_ItemName=出身校 MLD_Type=2 MLD_Before=見本医科大学 MLD_After=𠮷野医科大学 LastUpdate=2026/12/30 11:34:23
+t_mamis_log_detail 追加 10 ID_Auto=10 ID_MamisLog=3 MLD_No=6 ID_Kaiin=1 CD_Kaiin=10001 MLD_KaiinName=見本　太郎 MLD_ItemName=申請年月日 MLD_Type=1 MLD_After=2026/11/20 LastUpdate=2026/12/30 11:34:23
+t_mamis_log_detail 追加 11 ID_Auto=11 ID_MamisLog=3 MLD_No=7 ID_Kaiin=2 CD_Kaiin=10002 MLD_KaiinName=見本　花子 MLD_ItemName=メールアドレス MLD_Type=2 MLD_Before=member02@example.jp MLD_After=g12.b1@example.jp LastUpdate=2026/12/30 11:34:23
+t_mamis_log_detail 追加 12 ID_Auto=12 ID_MamisLog=3 MLD_No=8 ID_Kaiin=2 CD_Kaiin=10002 MLD_KaiinName=見本　花子 MLD_ItemName=申請年月日 MLD_Type=1 MLD_After=2026/11/20 LastUpdate=2026/12/30 11:34:23
+t_mamis_log_detail 追加 13 ID_Auto=13 ID_MamisLog=3 MLD_No=9 ID_Kaiin=2 CD_Kaiin=10002 MLD_KaiinName=見本　花子 MLD_ItemName=メールアドレス MLD_Type=2 MLD_Before=member02@example.jp MLD_After=g12.b2@example.jp LastUpdate=2026/12/30 11:34:23
+t_mamis_log_detail 追加 14 ID_Auto=14 ID_MamisLog=3 MLD_No=10 ID_Kaiin=2 CD_Kaiin=10002 MLD_KaiinName=見本　花子 MLD_ItemName=申請年月日 MLD_Type=1 MLD_After=2026/11/20 LastUpdate=2026/12/30 11:34:23
+t_mamis_log_detail 追加 15 ID_Auto=15 ID_MamisLog=3 MLD_No=11 ID_Kaiin=3 CD_Kaiin=10003 MLD_KaiinName=藤沢　一郎 MLD_ItemName=メールアドレス MLD_Type=2 MLD_Before=member03@example.jp MLD_After=g12.c2@example.jp LastUpdate=2026/12/30 11:34:23
+t_mamis_log_detail 追加 16 ID_Auto=16 ID_MamisLog=3 MLD_No=12 ID_Kaiin=3 CD_Kaiin=10003 MLD_KaiinName=藤沢　一郎 MLD_ItemName=申請年月日 MLD_Type=1 MLD_After=2026/11/20 LastUpdate=2026/12/30 11:34:23
+t_mamis_log_detail 追加 17 ID_Auto=17 ID_MamisLog=3 MLD_No=13 ID_Kaiin=4 CD_Kaiin=10004 MLD_KaiinName=湘南　美咲 MLD_ItemName=携帯電話番号 MLD_Type=1 MLD_After=090-1111-2222 LastUpdate=2026/12/30 11:34:23
+t_mamis_log_detail 追加 18 ID_Auto=18 ID_MamisLog=3 MLD_No=14 ID_Kaiin=4 CD_Kaiin=10004 MLD_KaiinName=湘南　美咲 MLD_ItemName=申請年月日 MLD_Type=1 MLD_After=2026/11/20 LastUpdate=2026/12/30 11:34:23
+t_mamis_log_detail 追加 19 ID_Auto=19 ID_MamisLog=3 MLD_No=15 ID_Kaiin=6 CD_Kaiin=10006 MLD_KaiinName=片瀬　陽子 MLD_ItemName=メールアドレス MLD_Type=2 MLD_Before=member06@example.jp MLD_After=g12.f@example.jp LastUpdate=2026/12/30 11:34:23
+t_mamis_log_detail 追加 20 ID_Auto=20 ID_MamisLog=3 MLD_No=16 ID_Kaiin=6 CD_Kaiin=10006 MLD_KaiinName=片瀬　陽子 MLD_ItemName=申請年月日 MLD_Type=1 MLD_After=2026/11/20 LastUpdate=2026/12/30 11:34:23
+t_mamis_log_detail 追加 21 ID_Auto=21 ID_MamisLog=3 MLD_No=17 ID_Kaiin=10 CD_Kaiin=10010 MLD_KaiinName=善行　清 MLD_ItemName=メールアドレス MLD_Type=1 MLD_After=g12.z@example.jp LastUpdate=2026/12/30 11:34:23
+t_mamis_log_detail 追加 22 ID_Auto=22 ID_MamisLog=3 MLD_No=18 ID_Kaiin=10 CD_Kaiin=10010 MLD_KaiinName=善行　清 MLD_ItemName=申請年月日 MLD_Type=1 MLD_After=2026/11/20 LastUpdate=2026/12/30 11:34:23
+t_mamis_log_detail 追加 23 ID_Auto=23 ID_MamisLog=3 MLD_No=19 ID_Kaiin=7 CD_Kaiin=10007 MLD_KaiinName=鵠沼　誠 MLD_ItemName=申請年月日 MLD_Type=1 MLD_After=2026/11/20 LastUpdate=2026/12/30 11:34:23
+t_mamis_log_detail 追加 24 ID_Auto=24 ID_MamisLog=3 MLD_No=20 ID_Kaiin=7 CD_Kaiin=10007 MLD_KaiinName=鵠沼　誠 MLD_ItemName=退会年月日 MLD_Type=1 MLD_After=2026/12/29 LastUpdate=2026/12/30 11:34:23
+t_mamis_log_detail 追加 25 ID_Auto=25 ID_MamisLog=3 MLD_No=21 ID_Kaiin=7 CD_Kaiin=10007 MLD_KaiinName=鵠沼　誠 MLD_ItemName=在籍区分 MLD_Type=2 MLD_Before=在籍 MLD_After=退会 LastUpdate=2026/12/30 11:34:23
+t_mamis_log_detail 追加 26 ID_Auto=26 ID_MamisLog=3 MLD_No=22 ID_Kaiin=7 CD_Kaiin=10007 MLD_KaiinName=鵠沼　誠 MLD_ItemName=退会事由 MLD_Type=1 MLD_After=その他 LastUpdate=2026/12/30 11:34:23
+t_mamis_log_detail 追加 27 ID_Auto=27 ID_MamisLog=3 MLD_No=23 ID_Kaiin=7 CD_Kaiin=10007 MLD_KaiinName=鵠沼　誠 MLD_ItemName=退会事由：その他の内容 MLD_Type=1 MLD_After=検査用の理由 LastUpdate=2026/12/30 11:34:23
+t_mamis_log_detail 追加 28 ID_Auto=28 ID_MamisLog=3 MLD_No=24 ID_Kaiin=11 CD_Kaiin=10011 MLD_KaiinName=長後　若葉 MLD_ItemName=卒業年月 MLD_Type=1 MLD_After=2025/03 LastUpdate=2026/12/30 11:34:23
+t_mamis_log_detail 追加 29 ID_Auto=29 ID_MamisLog=3 MLD_No=25 ID_Kaiin=11 CD_Kaiin=10011 MLD_KaiinName=長後　若葉 MLD_ItemName=申請年月日 MLD_Type=2 MLD_Before=2026/03/20 MLD_After=2026/11/20 LastUpdate=2026/12/30 11:34:23
+t_mamis_log_detail 追加 30 ID_Auto=30 ID_MamisLog=3 MLD_No=26 ID_Kaiin=12 CD_Kaiin=10012 MLD_KaiinName=六会　隠居 MLD_ItemName=氏名 MLD_Type=2 MLD_Before=六会　隠居 MLD_After=六会　隠居ながいなまえながいなまえながいなまえ LastUpdate=2026/12/30 11:34:23
+t_mamis_log_detail 追加 31 ID_Auto=31 ID_MamisLog=3 MLD_No=27 ID_Kaiin=12 CD_Kaiin=10012 MLD_KaiinName=六会　隠居 MLD_ItemName=住所 MLD_Type=2 MLD_Before=藤沢市見本町12-1 MLD_After=藤沢市見本町ああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああ LastUpdate=2026/12/30 11:34:23
+t_mamis_log_detail 追加 32 ID_Auto=32 ID_MamisLog=3 MLD_No=28 ID_Kaiin=12 CD_Kaiin=10012 MLD_KaiinName=六会　隠居 MLD_ItemName=申請年月日 MLD_Type=1 MLD_After=2026/11/20 LastUpdate=2026/12/30 11:34:23
+t_mamis_log_detail 追加 33 ID_Auto=33 ID_MamisLog=3 MLD_No=29 ID_Kaiin=13 CD_Kaiin=10013 MLD_KaiinName=石川　移 MLD_ItemName=メールアドレス MLD_Type=1 MLD_After=g12.m@example.jp LastUpdate=2026/12/30 11:34:23
+t_mamis_log_detail 追加 34 ID_Auto=34 ID_MamisLog=3 MLD_No=30 ID_Kaiin=13 CD_Kaiin=10013 MLD_KaiinName=石川　移 MLD_ItemName=申請年月日 MLD_Type=1 MLD_After=2026/11/20 LastUpdate=2026/12/30 11:34:23
+t_mamis_log_detail 追加 35 ID_Auto=35 ID_MamisLog=3 MLD_No=31 ID_Kaiin=19 CD_Kaiin=10019 MLD_KaiinName=大庭　他 MLD_ItemName=メールアドレス MLD_Type=1 MLD_After=g12.o@example.jp LastUpdate=2026/12/30 11:34:23
+t_mamis_log_detail 追加 36 ID_Auto=36 ID_MamisLog=3 MLD_No=32 ID_Kaiin=19 CD_Kaiin=10019 MLD_KaiinName=大庭　他 MLD_ItemName=医籍登録番号 MLD_Type=1 MLD_After=123456789 LastUpdate=2026/12/30 11:34:23
+t_mamis_log_detail 追加 37 ID_Auto=37 ID_MamisLog=3 MLD_No=33 ID_Kaiin=19 CD_Kaiin=10019 MLD_KaiinName=大庭　他 MLD_ItemName=申請年月日 MLD_Type=1 MLD_After=2026/11/20 LastUpdate=2026/12/30 11:34:23
+-- t_mamis_log_detail 33 行が違う

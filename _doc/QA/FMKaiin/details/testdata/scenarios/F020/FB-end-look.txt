@@ -1,0 +1,20 @@
+# FB-end-look 直す前の版（fab58ba）で月末日のまま保存された引落データの残る DB（qa-demo-end。FB-mkend-a・b で作ったもの）を、今の版で開けるかの確かめ
+#look 開いて、2027/01 の画面の値と DB の行数を書き出すだけ（続きの確かめは F020・R026・R028 の担当が書く）
+#qa QA-176
+#db qa-demo-end
+#timeout 600
+login 1 mihon
+wait FormMain2
+show-sql SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/31#
+show-sql SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/01#
+click navHikiotoshi
+click btnHikiotoshi
+wait FormHikiotoshi2
+type iDateYM 2027/01
+press Tab
+wait FormHikiotoshi2
+show-value iDateYM.Value
+show-value iTotalCost.Value
+capture FB-end-look-F020
+key F12
+wait FormMain2

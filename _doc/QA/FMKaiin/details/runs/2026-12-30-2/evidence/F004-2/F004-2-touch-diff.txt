@@ -1,0 +1,21 @@
+# G2-F004-2-touch-dump の前後の比べ（coldiff.py。1 列めの ID_Auto を鍵にした。LastUpdate は値を伏せて数だけ）
+## t_kaiin
+行 52 → 52  片方だけ []
+  ID_Iryokikan '0' → '' 2 行。鍵の例 ['1429', '1471']
+  ID_Ishikai_Idomae '0' → '' 9 行。鍵の例 ['1429', '1430', '1431', '1432', '1456', '1461']
+  ID_Ishikai_Idosaki '0' → '' 9 行。鍵の例 ['1429', '1430', '1431', '1432', '1456', '1461']
+  ID_Shinryoka_Main '0' → '' 1 行。鍵の例 ['1429']
+  ID_ShisetsuGyomu '0' → '' 1 行。鍵の例 ['1429']
+  LastUpdate '…' → '…' 9 行。鍵の例 ['1429', '1430', '1431', '1432', '1456', '1461']
+## t_kaiin_kaihi
+行 314 → 314  片方だけ []
+  KaihiShiharai '0' → '' 1 行。鍵の例 ['318']
+  LastUpdate '…' → '…' 1 行。鍵の例 ['318']
+## t_kaiin_shinryoka
+行 70 → 70  片方だけ []
+## t_kaiin_gakkai
+行 20 → 20  片方だけ []
+## t_kaiin_ido
+行 1 → 1  片方だけ []
+## t_kaiin_chosei
+行 14 → 14  片方だけ []

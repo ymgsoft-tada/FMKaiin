@@ -1,0 +1,88 @@
+ok 8 login 1 mihon
+ok 9 wait FormMain2  [タイトル: 会員管理システム]
+ok 10 click navHikiotoshi
+ok 11 click btnRepChosyuMeisaiYear
+ok 12 wait FormOutChosyuMeisaiYear2  [タイトル: 年間会費徴収明細書]
+ok 13 show-value iTaishoYear.Value  [値: 2026/12/30 12:01:05]
+ok 14 show-text iTaishoYear  [「R08」（3 字）]
+ok 16 type iTaishoYear 2019  [→ 「2019」（4 字）]
+ok 17 vkey Tab  [フォーカス: iKaiinFrom]
+ok 18 must expect-value iTaishoYear.Value 2019/01/01
+ok 19 must expect-text iTaishoYear 令和 01年
+ok 20 focus iTaishoYear  [フォーカス: iTaishoYear]
+ok 21 show-text iTaishoYear  [「R01」（3 字）]
+ok 23 type iTaishoYear H31  [→ 「H31」（3 字）]
+ok 24 vkey Tab  [フォーカス: iKaiinFrom]
+ok 25 must expect-value iTaishoYear.Value 2019/01/01
+ok 26 must expect-text iTaishoYear 令和 01年
+ok 28 type iTaishoYear R1  [→ 「R1」（2 字）]
+ok 29 vkey Tab  [フォーカス: iKaiinFrom]
+ok 30 must expect-value iTaishoYear.Value 2019/01/01
+ok 31 must expect-text iTaishoYear 令和 01年
+ok 33 type iTaishoYear 令和元年  [→ 「令和元年」（4 字）]
+ok 34 vkey Tab  [フォーカス: iKaiinFrom]
+ok 35 must expect-value iTaishoYear.Value 2019/01/01
+ok 37 type iTaishoYear 2018  [→ 「2018」（4 字）]
+ok 38 vkey Tab  [フォーカス: iKaiinFrom]
+ok 39 must expect-text iTaishoYear 平成 30年
+ok 40 type iTaishoYear 2020  [→ 「2020」（4 字）]
+ok 41 vkey Tab  [フォーカス: iKaiinFrom]
+ok 42 must expect-text iTaishoYear 令和 02年
+ok 44 type iTaishoYear 1989  [→ 「1989」（4 字）]
+ok 45 vkey Tab  [フォーカス: iKaiinFrom]
+ok 46 must expect-value iTaishoYear.Value 1989/01/01
+ok 47 must expect-text iTaishoYear 平成 01年
+ok 48 type iTaishoYear S64  [→ 「S64」（3 字）]
+ok 49 vkey Tab  [フォーカス: iKaiinFrom]
+ok 50 must expect-value iTaishoYear.Value 1989/01/01
+ok 51 must expect-text iTaishoYear 平成 01年
+ok 52 type iTaishoYear H1  [→ 「H1」（2 字）]
+ok 53 vkey Tab  [フォーカス: iKaiinFrom]
+ok 54 must expect-value iTaishoYear.Value 1989/01/01
+ok 55 type iTaishoYear 1988  [→ 「1988」（4 字）]
+ok 56 vkey Tab  [フォーカス: iKaiinFrom]
+ok 57 must expect-text iTaishoYear 昭和 63年
+ok 59 type iTaishoYear 2026  [→ 「2026」（4 字）]
+ok 60 vkey Tab  [フォーカス: iKaiinFrom]
+ok 61 type iTaishoYear S65  [→ 「S65」（3 字）]
+ok 62 vkey Tab  [フォーカス: iKaiinFrom]
+ok 63 show-value iTaishoYear.Value  [値: 2026/01/01]
+ok 64 show-text iTaishoYear  [「令和 08年」（6 字）]
+ok 65 type iTaishoYear H32  [→ 「H32」（3 字）]
+ok 66 vkey Tab  [フォーカス: iKaiinFrom]
+ok 67 show-value iTaishoYear.Value  [値: 2026/01/01]
+ok 68 show-text iTaishoYear  [「令和 08年」（6 字）]
+ok 70 type iTaishoYear  [→ 「」（0 字）]
+ok 71 focus iTaishoYear  [フォーカス: iTaishoYear]
+ok 72 vkey D2  [フォーカス: iTaishoYear]
+ok 73 vkey D0  [フォーカス: iTaishoYear]
+ok 74 vkey D1  [フォーカス: iTaishoYear]
+ok 75 vkey D9  [フォーカス: iTaishoYear]
+ok 76 vkey Tab  [フォーカス: iKaiinFrom]
+ok 77 must expect-value iTaishoYear.Value 2019/01/01
+ok 78 must expect-text iTaishoYear 令和 01年
+ok 80 type iTaishoYear  [→ 「」（0 字）]
+ok 81 focus iTaishoYear  [フォーカス: iTaishoYear]
+ok 82 vkey D3  [フォーカス: iTaishoYear]
+ok 83 vkey D0  [フォーカス: iTaishoYear]
+ok 84 vkey D2  [フォーカス: iTaishoYear]
+ok 85 vkey D6  [フォーカス: iTaishoYear]
+ok 86 vkey Tab  [フォーカス: iKaiinFrom]
+ok 87 show-value iTaishoYear.Value  [値: 2100/12/31]
+ok 88 show-text iTaishoYear  [「令和 82年」（6 字）]
+ok 89 type iTaishoYear  [→ 「」（0 字）]
+ok 90 focus iTaishoYear  [フォーカス: iTaishoYear]
+ok 91 vkey D2  [フォーカス: iTaishoYear]
+ok 92 vkey D0  [フォーカス: iTaishoYear]
+ok 93 vkey D2  [フォーカス: iTaishoYear]
+ok 94 vkey D6  [フォーカス: iTaishoYear]
+ok 95 vkey Tab  [フォーカス: iKaiinFrom]
+ok 96 must expect-value iTaishoYear.Value 2026/01/01
+ok 97 must expect-text iTaishoYear 令和 08年
+ok 99 type iTaishoYear 2019  [→ 「2019」（4 字）]
+ok 100 vkey Tab  [フォーカス: iKaiinFrom]
+ok 101 key F9
+ok 102 sleep 2000
+ok 103 show-top  [SMsgBox [警告] 出力するデータがありません。]
+ok 104 capture F029-2019-f9
+ALL PASSED

@@ -1,0 +1,32 @@
+# G7-F048-qa023 医会会費マスタの訂正（F048）: 略称が入っているときに、名称を打ち直すと略称がどうなるか（QA-023。前の回の手順: 名称を全部選んで打ち直す）
+#   読みは、ひらがなとカタカナの 2 とおりで渡す（type-read は読みを部品に渡してから打つ。漢字の変換は動かせない）
+#look QA-023 は要確認で、正しい略称が決まっていない。略称の中身を見るだけ
+#qa QA-023
+#db qa-demo
+#timeout 500
+login 1 mihon
+wait FormMain2
+click navMaster
+click btnMasterIkaiKaihi
+wait FormMasterKaihi2
+type iCodeKaihi 12020
+select-row grid 0
+key F3
+wait FormMasterKaihi2_DlgEntry
+show-text iShortName
+type-read iName ないかぶかい|内科部会
+show-text iName
+show-text iShortName
+key F12
+msgbox Yes
+wait FormMasterKaihi2
+key F3
+wait FormMasterKaihi2_DlgEntry
+show-text iShortName
+type-read iName ナイカブカイ|内科部会
+show-text iShortName
+key F12
+msgbox Yes
+wait FormMasterKaihi2
+key F12
+wait FormMain2

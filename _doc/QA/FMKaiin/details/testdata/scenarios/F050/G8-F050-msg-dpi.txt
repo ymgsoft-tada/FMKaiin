@@ -1,0 +1,50 @@
+# G8-F050-msg-dpi（倍率 125%） 旧データ移行（F050）の知らせの窓（SMsgBox）を撮る: 片方だけの集計表の誤り（OK だけ）、移行の確かめ（はい・いいえ）、クリア付きの確かめ。ボタンの色とフォーカスの印の変更の後の確かめ。倍率 100%
+#   <データのフォルダー> のファイルは、流す前に作って置く（書き方は product-model.md の「残すシナリオと失敗の控え」。作る道具は F007/F007-gen.py・F050/redo-RE-mk-kaihi-xlsx.py）
+#   期待値: いいえでは何も変わらない（forms/F050.md の B2・B6）。画面は作業領域に収まり、スクロールにならない
+# SU のパスワードは書かない。流す前に testdata/tools/fill-su-password.ps1 で埋めた写しを作る
+#dpi-aware
+#db qa-demo
+#timeout 900
+login 0 <SUのパスワード>
+wait-long FormMain2 120
+click navMaster
+click btnMasterKyuDataIko
+wait FormKyuDataIko2
+must expect-value AutoScroll false
+show-value Size
+capture G8-F050-open-dpi
+set iFileKaihi1 <データのフォルダー>\re-kaihi1b.xlsx
+set iFileKaihi2
+set iFileGunKoza <データのフォルダー>\g12-sk.csv
+set iFileGunIkai
+set iFileZokusei
+click btnKaihiCheck
+wait SMsgBox
+show-top
+show-focus
+capture G8-F050-msg-ok-dpi
+msgbox OK 両方を指定してください
+wait FormKyuDataIko2
+set iFileGunKoza
+click btnKaihiExec
+wait SMsgBox
+show-top
+show-focus
+capture G8-F050-msg-yesno-dpi
+msgbox No
+wait FormKyuDataIko2
+msgbox-none
+must expect-sql 0 SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi BETWEEN 99011 AND 99020
+set chkClearKaihi checked:true
+click btnKaihiExec
+wait SMsgBox
+show-top
+show-focus
+capture G8-F050-msg-clear-dpi
+msgbox No
+wait FormKyuDataIko2
+must expect-sql 1146 SELECT COUNT(*) FROM t_kaihi
+must expect-sql 0 SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi BETWEEN 99011 AND 99020
+set chkClearKaihi checked:false
+click btnClose
+wait FormMain2

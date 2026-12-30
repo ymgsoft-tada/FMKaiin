@@ -1,0 +1,54 @@
+ok 7 sql UPDATE t_kaiin SET Kaiin_DateSotsugyo=#1990/03/31#, Kaiin_DateShuryo=#2100/12/31#, Kaiin_DateShutokuGakui=#1996/03/31# WHERE Kaiin_DateTaikai IS NOT NULL  [行数: 5]
+ok 8 login 1 mihon
+ok 9 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 10 click btnKaiin
+ok 11 wait-long FormKaiin2 60  [タイトル: 会員データ]
+ok 12 set chkUnUsed checked:true
+ok 13 select-row grid 7
+ok 14 key F8
+ok 15 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：追加(再入会)]
+ok 16 expect-title 会員データ：追加(再入会)
+ok 17 show-text iCode  [「10020」（5 字）]
+ok 18 must expect-value iSotsugyoNengetsu.Value 1990/03/31
+ok 19 must expect-value iShuryoNengetsu.Value 2100/12/31
+ok 20 type iNyukaiDate 3026/12/01  [→ 「3026/12/01」（10 字）]
+ok 21 press Tab
+ok 22 focus iNyukaiDate  [フォーカス: iNyukaiDate]
+ok 23 vkey End 1 30  [フォーカス: iNyukaiDate]
+ok 24 vkey Back 14 20  [フォーカス: iNyukaiDate]
+ok 25 vkey D2 1 30  [フォーカス: iNyukaiDate]
+ok 26 vkey D0 1 30  [フォーカス: iNyukaiDate]
+ok 27 vkey D2 1 30  [フォーカス: iNyukaiDate]
+ok 28 vkey D6 1 30  [フォーカス: iNyukaiDate]
+ok 29 vkey Divide 1 30  [フォーカス: iNyukaiDate]
+ok 30 vkey D1 1 30  [フォーカス: iNyukaiDate]
+ok 31 vkey D2 1 30  [フォーカス: iNyukaiDate]
+ok 32 vkey Divide 1 30  [フォーカス: iNyukaiDate]
+ok 33 vkey D0 1 30  [フォーカス: iNyukaiDate]
+ok 34 vkey D1 1 30  [フォーカス: iNyukaiDate]
+ok 35 vkey Tab  [フォーカス: iShoninDate]
+ok 36 must expect-value iNyukaiDate.Value 2026/12/01
+ok 37 focus iSotsugyoNengetsu  [フォーカス: iSotsugyoNengetsu]
+ok 38 vkey End 1 30  [フォーカス: iSotsugyoNengetsu]
+ok 39 vkey Back 14 20  [フォーカス: iSotsugyoNengetsu]
+ok 40 vkey D2 1 30  [フォーカス: iSotsugyoNengetsu]
+ok 41 vkey D2 1 30  [フォーカス: iSotsugyoNengetsu]
+ok 42 vkey D0 1 30  [フォーカス: iSotsugyoNengetsu]
+ok 43 vkey D7 1 30  [フォーカス: iSotsugyoNengetsu]
+ok 44 vkey Divide 1 30  [フォーカス: iSotsugyoNengetsu]
+ok 45 vkey D0 1 30  [フォーカス: iSotsugyoNengetsu]
+ok 46 vkey D1 1 30  [フォーカス: iSotsugyoNengetsu]
+ok 47 vkey Tab  [フォーカス: iShusshinDaigakuin]
+ok 48 type iSotsugyoNengetsu 1991/04  [→ 「1991/04」（7 字）]
+ok 49 press Tab
+ok 50 must expect-value iSotsugyoNengetsu.Value 1991/04/01
+ok 51 type iShuryoNengetsu 平成6年2月  [→ 「平成6年2月」（6 字）]
+ok 52 press Tab
+ok 53 must expect-value iShuryoNengetsu.Value 1994/02/01
+ok 54 vkey F11  [フォーカス: grid]
+ok 55 wait FormKaiin2  [タイトル: 会員データ]
+ok 56 must expect-sql 2026/12/01 SELECT Kaiin_DateNyukai FROM t_kaiin WHERE ID_Kaiin = (SELECT MAX(ID_Kaiin) FROM t_kaiin)
+ok 57 must expect-sql 1991/04/01 SELECT Kaiin_DateSotsugyo FROM t_kaiin WHERE ID_Kaiin = (SELECT MAX(ID_Kaiin) FROM t_kaiin)
+ok 58 must expect-sql 1994/02/01 SELECT Kaiin_DateShuryo FROM t_kaiin WHERE ID_Kaiin = (SELECT MAX(ID_Kaiin) FROM t_kaiin)
+ok 59 must expect-sql 1996/03/31 SELECT Kaiin_DateShutokuGakui FROM t_kaiin WHERE ID_Kaiin = (SELECT MAX(ID_Kaiin) FROM t_kaiin)
+ALL PASSED

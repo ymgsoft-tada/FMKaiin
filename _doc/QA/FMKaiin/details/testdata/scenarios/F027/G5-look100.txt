@@ -1,0 +1,67 @@
+# G5-look100 F027〜F034 を倍率 100% で開き、欄の配置を書き出して撮る。F027・F032 は「データがありません」の知らせの窓も撮る（SMsgBox のボタンの色とフォーカスの印、ファンクションキーの帯の並び）
+#look 書き出して撮るだけ。合否は見ない
+#db qa-demo
+#timeout 900
+login 1 mihon
+wait-long FormMain2 120
+click navHikiotoshi
+click btnRepHikiotoshiKakunin
+wait-long FormOutHikiotoshiKakunin2 60
+layout-check F027
+capture F027
+set iTaishoYM 2030/01/01
+key F9
+wait SMsgBox
+capture F027-msg
+msgbox OK 出力するデータがありません
+wait FormOutHikiotoshiKakunin2
+key F12
+wait FormMain2
+click btnRepSeikyuMinyukin
+wait-long FormOutSeikyuMinyukin2 60
+layout-check F028
+capture F028
+key F12
+wait FormMain2
+click btnRepChosyuMeisaiYear
+wait-long FormOutChosyuMeisaiYear2 60
+layout-check F029
+capture F029
+key F12
+wait FormMain2
+click btnRepHikiKozaShukei
+wait-long FormOutHikiotoshiKozaShukei2 60
+layout-check F030
+capture F030
+key F12
+wait FormMain2
+click btnRepAtenaLabel
+wait-long FormOutAtenaLabel2 60
+layout-check F031
+capture F031
+key F12
+wait FormMain2
+click btnXlsFurikomi
+wait-long FormOutExcelFurikomi2 60
+layout-check F032
+capture F032
+set iDateYM 2030/01/01
+key F11
+wait SMsgBox
+capture F032-msg
+msgbox OK 対象となるデータがありません
+wait FormOutExcelFurikomi2
+key F12
+wait FormMain2
+click btnXlsFurikomiIrai
+wait-long FormOutExcelFurikomiIrai2 60
+layout-check F033
+capture F033
+key F12
+wait FormMain2
+click btnXlsNofusho
+wait-long FormOutExcelNofusho2 60
+layout-check F034
+capture F034
+key F12
+wait FormMain2

@@ -1,0 +1,34 @@
+# 倍率の確かめ（C2）: Excel 出力の画面 F017〜F019 と、その知らせの窓（SMsgBox）の配置を、製品の DPI の宣言を付けたドライバーで書き出す
+#look 欄の配置を書き出して画像を撮るだけ（layout は判定しない）。100% の結果（G4-F017-ops・G4-F018-ops の layout）と人が比べる
+#dpi-aware
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait FormMain2
+click navKaiin
+click btnXlsKaihiShinsei
+wait FormOutExcelKaihiShinsei2
+layout F017
+capture F017-dpi
+key F12
+wait FormMain2
+click btnXlsShiminByoin
+wait FormOutExcelShimingyoinKaihi2
+layout F018
+capture F018-dpi
+type iYear 2010
+press Tab
+vkey F11
+wait SMsgBox
+layout F018-msg
+capture F018-dpi-msg
+msgbox OK 対象となるデータがありません
+wait FormOutExcelShimingyoinKaihi2
+key F12
+wait FormMain2
+click btnXlsNenkanChoshu
+wait FormOutExcelNenkanChoshu2
+layout F019
+capture F019-dpi
+key F12
+wait FormMain2

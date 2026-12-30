@@ -1,0 +1,161 @@
+   [ikai-12] 抽出 38 行 / 出力 38 行
+ok [ikai-12] 件数の表示（抽出・出力・ページ）
+ok [ikai-12] ページ数
+ok [ikai-12] 位置のずれ ＝ QA-164 の量（差し引いて判定する）
+ok [ikai-12] 面ごとの 6 欄（並び・空き・繰返し・ページの境目）
+ok [ikai-12] 欄の外の字・はみ出し
+ok [ikai-12] CSV の BOM
+ok [ikai-12] CSV の改行は CRLF だけ
+ok [ikai-12] CSV の行（見出し・並び・値・引用符）
+ok [ikai-12] CSV の最後は改行で終わる
+   [ikai-20a] 抽出 38 行 / 出力 38 行
+ok [ikai-20a] 件数の表示（抽出・出力・ページ）
+ok [ikai-20a] ページ数
+ok [ikai-20a] 位置のずれ ＝ QA-164 の量（差し引いて判定する）
+ok [ikai-20a] 面ごとの 6 欄（並び・空き・繰返し・ページの境目）
+ok [ikai-20a] 欄の外の字・はみ出し
+   [ikai-20b] 抽出 38 行 / 出力 38 行
+ok [ikai-20b] 件数の表示（抽出・出力・ページ）
+ok [ikai-20b] ページ数
+ok [ikai-20b] 位置のずれ ＝ QA-164 の量（差し引いて判定する）
+ok [ikai-20b] 面ごとの 6 欄（並び・空き・繰返し・ページの境目）
+ok [ikai-20b] 欄の外の字・はみ出し
+   [kaiin-12] 抽出 14 行 / 出力 14 行
+ok [kaiin-12] 件数の表示（抽出・出力・ページ）
+ok [kaiin-12] ページ数
+ok [kaiin-12] 位置のずれ ＝ QA-164 の量（差し引いて判定する）
+ok [kaiin-12] 面ごとの 6 欄（並び・空き・繰返し・ページの境目）
+ok [kaiin-12] 欄の外の字・はみ出し
+ok [kaiin-12] CSV の BOM
+ok [kaiin-12] CSV の改行は CRLF だけ
+ok [kaiin-12] CSV の行（見出し・並び・値・引用符）
+ok [kaiin-12] CSV の最後は改行で終わる
+   [kaiin-20a] 抽出 14 行 / 出力 14 行
+ok [kaiin-20a] 件数の表示（抽出・出力・ページ）
+ok [kaiin-20a] ページ数
+ok [kaiin-20a] 位置のずれ ＝ QA-164 の量（差し引いて判定する）
+ok [kaiin-20a] 面ごとの 6 欄（並び・空き・繰返し・ページの境目）
+ok [kaiin-20a] 欄の外の字・はみ出し
+   [kaiin-20b] 抽出 14 行 / 出力 14 行
+ok [kaiin-20b] 件数の表示（抽出・出力・ページ）
+ok [kaiin-20b] ページ数
+ok [kaiin-20b] 位置のずれ ＝ QA-164 の量（差し引いて判定する）
+ok [kaiin-20b] 面ごとの 6 欄（並び・空き・繰返し・ページの境目）
+ok [kaiin-20b] 欄の外の字・はみ出し
+   [iryo-12] 抽出 5 行 / 出力 5 行
+ok [iryo-12] 件数の表示（抽出・出力・ページ）
+ok [iryo-12] ページ数
+ok [iryo-12] 位置のずれ ＝ QA-164 の量（差し引いて判定する）
+ok [iryo-12] 面ごとの 6 欄（並び・空き・繰返し・ページの境目）
+ok [iryo-12] 欄の外の字・はみ出し
+ok [iryo-12] CSV の BOM
+ok [iryo-12] CSV の改行は CRLF だけ
+ok [iryo-12] CSV の行（見出し・並び・値・引用符）
+ok [iryo-12] CSV の最後は改行で終わる
+   [iryo-20a] 抽出 5 行 / 出力 5 行
+ok [iryo-20a] 件数の表示（抽出・出力・ページ）
+ok [iryo-20a] ページ数
+ok [iryo-20a] 位置のずれ ＝ QA-164 の量（差し引いて判定する）
+ok [iryo-20a] 面ごとの 6 欄（並び・空き・繰返し・ページの境目）
+ok [iryo-20a] 欄の外の字・はみ出し
+   [iryo-20b] 抽出 5 行 / 出力 5 行
+ok [iryo-20b] 件数の表示（抽出・出力・ページ）
+ok [iryo-20b] ページ数
+ok [iryo-20b] 位置のずれ ＝ QA-164 の量（差し引いて判定する）
+ok [iryo-20b] 面ごとの 6 欄（並び・空き・繰返し・ページの境目）
+ok [iryo-20b] 欄の外の字・はみ出し
+   [kaiin-12-r6c2x3] 抽出 14 行 / 出力 14 行
+ok [kaiin-12-r6c2x3] 件数の表示（抽出・出力・ページ）
+ok [kaiin-12-r6c2x3] ページ数
+ok [kaiin-12-r6c2x3] 位置のずれ ＝ QA-164 の量（差し引いて判定する）
+ok [kaiin-12-r6c2x3] 面ごとの 6 欄（並び・空き・繰返し・ページの境目）
+ok [kaiin-12-r6c2x3] 欄の外の字・はみ出し
+   [kaiin-20b-r5c4x2] 抽出 14 行 / 出力 14 行
+ok [kaiin-20b-r5c4x2] 件数の表示（抽出・出力・ページ）
+ok [kaiin-20b-r5c4x2] ページ数
+ok [kaiin-20b-r5c4x2] 位置のずれ ＝ QA-164 の量（差し引いて判定する）
+ok [kaiin-20b-r5c4x2] 面ごとの 6 欄（並び・空き・繰返し・ページの境目）
+ok [kaiin-20b-r5c4x2] 欄の外の字・はみ出し
+   [kaiin-20a-r3c3] 抽出 14 行 / 出力 14 行
+ok [kaiin-20a-r3c3] 件数の表示（抽出・出力・ページ）
+ok [kaiin-20a-r3c3] ページ数
+ok [kaiin-20a-r3c3] 位置のずれ ＝ QA-164 の量（差し引いて判定する）
+ok [kaiin-20a-r3c3] 面ごとの 6 欄（並び・空き・繰返し・ページの境目）
+ok [kaiin-20a-r3c3] 欄の外の字・はみ出し
+   [kaiin-shisetsu-zaiseki] 抽出 13 行 / 出力 13 行
+ok [kaiin-shisetsu-zaiseki] 件数の表示（抽出・出力・ページ）
+ok [kaiin-shisetsu-zaiseki] ページ数
+ok [kaiin-shisetsu-zaiseki] 位置のずれ ＝ QA-164 の量（差し引いて判定する）
+ok [kaiin-shisetsu-zaiseki] 面ごとの 6 欄（並び・空き・繰返し・ページの境目）
+ok [kaiin-shisetsu-zaiseki] 欄の外の字・はみ出し
+ok [kaiin-shisetsu-zaiseki] CSV の BOM
+ok [kaiin-shisetsu-zaiseki] CSV の改行は CRLF だけ
+ok [kaiin-shisetsu-zaiseki] CSV の行（見出し・並び・値・引用符）
+ok [kaiin-shisetsu-zaiseki] CSV の最後は改行で終わる
+   [kaiin-ido] 抽出 1 行 / 出力 1 行
+ok [kaiin-ido] 件数の表示（抽出・出力・ページ）
+ok [kaiin-ido] ページ数
+ok [kaiin-ido] 位置のずれ ＝ QA-164 の量（差し引いて判定する）
+ok [kaiin-ido] 面ごとの 6 欄（並び・空き・繰返し・ページの境目）
+ok [kaiin-ido] 欄の外の字・はみ出し
+   [kaiin-range] 抽出 6 行 / 出力 6 行
+ok [kaiin-range] 件数の表示（抽出・出力・ページ）
+ok [kaiin-range] ページ数
+ok [kaiin-range] 位置のずれ ＝ QA-164 の量（差し引いて判定する）
+ok [kaiin-range] 面ごとの 6 欄（並び・空き・繰返し・ページの境目）
+ok [kaiin-range] 欄の外の字・はみ出し
+ok [kaiin-range] CSV の BOM
+ok [kaiin-range] CSV の改行は CRLF だけ
+ok [kaiin-range] CSV の行（見出し・並び・値・引用符）
+ok [kaiin-range] CSV の最後は改行で終わる
+   [kaiin-range-rev] 抽出 0 行 / 出力 0 行
+ok [kaiin-range-rev] 件数の表示（抽出・出力・ページ）
+ok [kaiin-range-rev] 0 件の CSV はできない
+   [iryo-all] 抽出 6 行 / 出力 6 行
+ok [iryo-all] 件数の表示（抽出・出力・ページ）
+ok [iryo-all] ページ数
+ok [iryo-all] 位置のずれ ＝ QA-164 の量（差し引いて判定する）
+ok [iryo-all] 面ごとの 6 欄（並び・空き・繰返し・ページの境目）
+ok [iryo-all] 欄の外の字・はみ出し
+ok [iryo-all] CSV の BOM
+ok [iryo-all] CSV の改行は CRLF だけ
+ok [iryo-all] CSV の行（見出し・並び・値・引用符）
+ok [iryo-all] CSV の最後は改行で終わる
+   [iryo-range] 抽出 3 行 / 出力 3 行
+ok [iryo-range] 件数の表示（抽出・出力・ページ）
+ok [iryo-range] ページ数
+ok [iryo-range] 位置のずれ ＝ QA-164 の量（差し引いて判定する）
+ok [iryo-range] 面ごとの 6 欄（並び・空き・繰返し・ページの境目）
+ok [iryo-range] 欄の外の字・はみ出し
+   [ikai-dupoff] 抽出 38 行 / 出力 14 行
+ok [ikai-dupoff] 件数の表示（抽出・出力・ページ）
+ok [ikai-dupoff] ページ数
+ok [ikai-dupoff] 位置のずれ ＝ QA-164 の量（差し引いて判定する）
+ok [ikai-dupoff] 面ごとの 6 欄（並び・空き・繰返し・ページの境目）
+ok [ikai-dupoff] 欄の外の字・はみ出し
+ok [ikai-dupoff] CSV の BOM
+ok [ikai-dupoff] CSV の改行は CRLF だけ
+ok [ikai-dupoff] CSV の行（見出し・並び・値・引用符）
+ok [ikai-dupoff] CSV の最後は改行で終わる
+   [ikai-search-off] 抽出 38 行 / 出力 26 行
+ok [ikai-search-off] 件数の表示（抽出・出力・ページ）
+ok [ikai-search-off] ページ数
+ok [ikai-search-off] 位置のずれ ＝ QA-164 の量（差し引いて判定する）
+ok [ikai-search-off] 面ごとの 6 欄（並び・空き・繰返し・ページの境目）
+ok [ikai-search-off] 欄の外の字・はみ出し
+ok [ikai-search-off] CSV の BOM
+ok [ikai-search-off] CSV の改行は CRLF だけ
+ok [ikai-search-off] CSV の行（見出し・並び・値・引用符）
+ok [ikai-search-off] CSV の最後は改行で終わる
+   [ikai-all] 抽出 0 行 / 出力 0 行
+ok [ikai-all] 件数の表示（抽出・出力・ページ）
+   [zero] 抽出 0 行 / 出力 0 行
+ok [zero] 件数の表示（抽出・出力・ページ）
+ok [zero] 0 件の CSV はできない
+   [kaiin-12-again] 抽出 14 行 / 出力 14 行
+ok [kaiin-12-again] 件数の表示（抽出・出力・ページ）
+ok [kaiin-12-again] ページ数
+ok [kaiin-12-again] 位置のずれ ＝ QA-164 の量（差し引いて判定する）
+ok [kaiin-12-again] 面ごとの 6 欄（並び・空き・繰返し・ページの境目）
+ok [kaiin-12-again] 欄の外の字・はみ出し
+照合 ok 137 件、NG 0 件

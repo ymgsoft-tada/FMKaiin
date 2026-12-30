@@ -1,0 +1,72 @@
+# G2-F004-3-dates コピー追加で、日付の欄を範囲の外から打ち直す（QA-001 の直し）
+# 期待値: 打ち直した値で保存される。年月だけの欄は、その月の 1 日（台帳 QA-001 の「正しくは」）
+#qa QA-001
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait-long FormMain2 60
+click btnKaiin
+wait-long FormKaiin2 60
+select-row grid 0
+key F5
+wait FormKaiin2_DlgEntry
+expect-title 会員データ：コピー追加
+type iName 写し日付
+type iNameFurigana ｳﾂｼﾋﾂﾞｹ
+focus iNyukaiDate
+vkey End 1 30
+vkey Back 14 20
+vkey D3 1 30
+vkey D0 1 30
+vkey D2 1 30
+vkey D6 1 30
+vkey Divide 1 30
+vkey D0 1 30
+vkey D4 1 30
+vkey Divide 1 30
+vkey D0 1 30
+vkey D1 1 30
+vkey Tab
+focus iNyukaiDate
+vkey End 1 30
+vkey Back 14 20
+vkey D2 1 30
+vkey D0 1 30
+vkey D2 1 30
+vkey D6 1 30
+vkey Divide 1 30
+vkey D0 1 30
+vkey D4 1 30
+vkey Divide 1 30
+vkey D0 1 30
+vkey D1 1 30
+vkey Tab
+must expect-value iNyukaiDate.Value 2026/04/01
+type iSotsugyoNengetsu 2207/01
+press Tab
+type iSotsugyoNengetsu 1990/03
+press Tab
+must expect-value iSotsugyoNengetsu.Value 1990/03/01
+focus iShuryoNengetsu
+vkey End 1 30
+vkey Back 14 20
+vkey D8 1 30
+vkey D8 1 30
+vkey Divide 1 30
+vkey D0 1 30
+vkey D1 1 30
+vkey Tab
+focus iShuryoNengetsu
+vkey End 1 30
+vkey Back 14 20
+vkey H 1 30
+vkey D6 1 30
+vkey Decimal 1 30
+vkey D2 1 30
+vkey Tab
+must expect-value iShuryoNengetsu.Value 1994/02/01
+vkey F11
+wait FormKaiin2
+must expect-sql 2026/04/01 SELECT Kaiin_DateNyukai FROM t_kaiin WHERE Kaiin_Name = '写し日付'
+must expect-sql 1990/03/01 SELECT Kaiin_DateSotsugyo FROM t_kaiin WHERE Kaiin_Name = '写し日付'
+must expect-sql 1994/02/01 SELECT Kaiin_DateShuryo FROM t_kaiin WHERE Kaiin_Name = '写し日付'

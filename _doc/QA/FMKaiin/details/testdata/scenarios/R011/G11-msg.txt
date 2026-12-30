@@ -1,0 +1,42 @@
+# G11-msg F024〜F026 で、引落データの無い月（2030/01）を F9 で出し、知らせの窓を撮る（SMsgBox のボタンの色とフォーカスの印の変更の後の確かめ）。画面とファンクションキーの帯も撮る
+#   期待値: 3 つとも「出力するデータがありません」の知らせで止まり、OK の後は条件の画面に戻る（Test/cases の F-03 の決定）
+#db qa-demo
+#timeout 900
+login 1 mihon
+wait-long FormMain2 120
+click navHikiotoshi
+click btnRepHikiMeisai
+wait-long FormOutHikiotoshiKaiinMeisai2 60
+capture F024-form
+set iTaishoYM 2030/01/01
+key F9
+wait SMsgBox
+show-top
+capture F024-msg
+msgbox OK 出力するデータがありません
+wait FormOutHikiotoshiKaiinMeisai2
+must expect-value iTaishoYM.Value 2030/01/01
+key F12
+wait FormMain2
+click btnRepHikiIkaiMeisai
+wait-long FormOutHikiotoshiIkaiMeisai2 60
+capture F025-form
+set iTaishoYM 2030/01/01
+key F9
+wait SMsgBox
+capture F025-msg
+msgbox OK 出力するデータがありません
+wait FormOutHikiotoshiIkaiMeisai2
+key F12
+wait FormMain2
+click btnRepHikiIkaiShukei
+wait-long FormOutHikiotoshiIkaiShukei2 60
+capture F026-form
+set iTaishoYM 2030/01/01
+key F9
+wait SMsgBox
+capture F026-msg
+msgbox OK 出力するデータがありません
+wait FormOutHikiotoshiIkaiShukei2
+key F12
+wait FormMain2
