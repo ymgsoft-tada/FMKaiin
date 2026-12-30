@@ -1,0 +1,139 @@
+# SHOT-13 帳票の代表（PDF）: 引落業務の帳票 R011〜R020。画像と出力の名前は、台帳（inventory.md）の番号にする
+#   流し方と、集めて一覧にする道具は tools/qa-gallery.js
+#look 代表の画像と出力を残すだけ。値は、ほかのシナリオが確かめる
+#db qa-demo
+#timeout 900
+
+login 1 mihon
+wait-long FormMain2 60
+click navHikiotoshi
+
+# R011 会員別引落明細表
+click btnRepHikiMeisai
+wait-long FormOutHikiotoshiKaiinMeisai2 60
+set iTaishoYM 2026/12/01
+key F9
+wait-long FormReportPreview2 60
+click btnSave
+filedialog out\R011.pdf
+wait-long FormReportPreview2 60
+close
+wait FormOutHikiotoshiKaiinMeisai2
+close
+wait FormMain2
+
+# R012 所属医会別引落明細表
+click btnRepHikiIkaiMeisai
+wait-long FormOutHikiotoshiIkaiMeisai2 60
+set iTaishoYM 2026/12/01
+key F9
+wait-long FormReportPreview2 60
+click btnSave
+filedialog out\R012.pdf
+wait-long FormReportPreview2 60
+close
+wait FormOutHikiotoshiIkaiMeisai2
+close
+wait FormMain2
+
+# R013 所属医会別引落集計表
+click btnRepHikiIkaiShukei
+wait-long FormOutHikiotoshiIkaiShukei2 60
+set iTaishoYM 2026/12/01
+key F9
+wait-long FormReportPreview2 60
+click btnSave
+filedialog out\R013.pdf
+wait-long FormReportPreview2 60
+close
+wait FormOutHikiotoshiIkaiShukei2
+close
+wait FormMain2
+
+# R014 引落金額確認表
+click btnRepHikiotoshiKakunin
+wait-long FormOutHikiotoshiKakunin2 60
+set rdoTangetsu checked:true
+set iTaishoYM 2026/12/01
+key F9
+wait-long FormReportPreview2 60
+click btnSave
+filedialog out\R014.pdf
+wait-long FormReportPreview2 60
+close
+wait FormOutHikiotoshiKakunin2
+close
+wait FormMain2
+
+# R015 未入金者用請求書
+click btnRepSeikyuMinyukin
+wait-long FormOutSeikyuMinyukin2 60
+set iTaishoYM 2026/12/01
+key F9
+wait-long FormReportPreview2 60
+click btnSave
+filedialog out\R015.pdf
+wait-long FormReportPreview2 60
+close
+wait FormOutSeikyuMinyukin2
+close
+wait FormMain2
+
+# R016 年間会費徴収明細書
+click btnRepChosyuMeisaiYear
+wait-long FormOutChosyuMeisaiYear2 60
+set iTaishoYear 2026/01/01
+key F9
+wait-long FormReportPreview2 60
+click btnSave
+filedialog out\R016.pdf
+wait-long FormReportPreview2 60
+close
+wait FormOutChosyuMeisaiYear2
+close
+wait FormMain2
+
+# R017 引落口座別集計表
+click btnRepHikiKozaShukei
+wait-long FormOutHikiotoshiKozaShukei2 60
+set iTaishoYM 2026/12/01
+key F9
+wait-long FormReportPreview2 60
+click btnSave
+filedialog out\R017.pdf
+wait-long FormReportPreview2 60
+close
+wait FormOutHikiotoshiKozaShukei2
+close
+wait FormMain2
+
+# R018〜R020 宛名ラベル（用紙ごと）
+click btnRepAtenaLabel
+wait-long FormOutAtenaLabel2 60
+set rdoKaiin checked:true
+set cmbPaper index:0
+key F9
+wait-long FormReportPreview2 60
+click btnSave
+filedialog out\R018.pdf
+wait-long FormReportPreview2 60
+close
+wait FormOutAtenaLabel2
+set cmbPaper index:1
+key F9
+wait-long FormReportPreview2 60
+click btnSave
+filedialog out\R019.pdf
+wait-long FormReportPreview2 60
+close
+wait FormOutAtenaLabel2
+set cmbPaper index:2
+key F9
+wait-long FormReportPreview2 60
+click btnSave
+filedialog out\R020.pdf
+wait-long FormReportPreview2 60
+close
+wait FormOutAtenaLabel2
+close
+wait FormMain2

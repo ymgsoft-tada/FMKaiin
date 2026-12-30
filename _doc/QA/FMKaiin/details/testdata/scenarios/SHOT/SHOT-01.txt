@@ -1,0 +1,111 @@
+# SHOT-01 画面の代表: ログイン、メイン、会員データ、MAMIS の取込。画像と出力の名前は、台帳（inventory.md）の番号にする
+#   流し方と、集めて一覧にする道具は tools/qa-gallery.js
+#look 代表の画像と出力を残すだけ。値は、ほかのシナリオが確かめる
+#db qa-demo
+#timeout 900
+
+# F001 ログイン
+wait-long FormLogin2 60
+sleep 500
+# 開発用のビルドは、管理者のコードとパスワードを入れた状態で開くので、デモ用の担当者に入れ直す
+set iCode 1
+set iPwd mihon
+sleep 300
+capture F001
+login 1 mihon
+
+# F002 メインメニュー
+wait-long FormMain2 60
+click navKaiin
+sleep 500
+capture F002
+
+# F003 会員データ
+click btnKaiin
+wait-long FormKaiin2 60
+select-row grid 0
+sleep 500
+capture F003
+
+# F004-1 追加（開いたときの空の画面）
+key F2
+wait FormKaiin2_DlgEntry
+sleep 500
+capture F004-1
+close
+wait FormKaiin2
+
+# F004-2 訂正。情報1〜3 は中身が違うので、分けて撮る。F005 は、訂正の画面の異動情報から開く
+select-row grid 0
+key F3
+wait FormKaiin2_DlgEntry
+sleep 500
+capture F004-2
+key F6
+sleep 500
+capture F004-2_情報2
+key F7
+sleep 500
+capture F004-2_情報3
+select-row grid_Ido 0
+click btnIdoEdit
+wait FormKaiin2_DlgEntry_Idoinfo
+sleep 500
+capture F005
+close
+wait FormKaiin2_DlgEntry
+close
+wait FormKaiin2
+
+# F004-3 コピー追加
+select-row grid 0
+key F5
+wait FormKaiin2_DlgEntry
+sleep 500
+capture F004-3
+close
+wait FormKaiin2
+
+# F006 会費予定額調整
+select-row grid 0
+key F9
+wait FormKaiin2_DlgChosei
+sleep 500
+capture F006
+close
+wait FormKaiin2
+
+# F004-4 追加（再入会）。退会の会員 10008
+set chkUnUsed checked:true
+type iSearch 10008
+select-row grid 0
+key F8
+wait FormKaiin2_DlgEntry
+sleep 500
+capture F004-4
+close
+wait FormKaiin2
+close
+wait FormMain2
+
+# F007 MAMISデータ取込、F009 取込設定、F008 取込確認（取り込まずに閉じる）
+click btnMamisImport
+wait FormMamisImport2
+key F8
+wait FormMamisImport2_DlgItems
+sleep 500
+capture F009
+close
+wait FormMamisImport2
+set iFile data\mamis\d02.csv
+sleep 500
+capture F007
+key F11
+wait-long FormMamisImport2_DlgConfirm 60
+select-row gridHead 0
+sleep 500
+capture F008
+close
+wait FormMamisImport2
+close
+wait FormMain2

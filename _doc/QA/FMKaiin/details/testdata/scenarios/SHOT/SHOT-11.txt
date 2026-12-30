@@ -1,0 +1,71 @@
+# SHOT-11 帳票の代表（PDF）: 会員と医療機関の帳票 R001〜R005。画像と出力の名前は、台帳（inventory.md）の番号にする
+#   流し方と、集めて一覧にする道具は tools/qa-gallery.js
+#look 代表の画像と出力を残すだけ。値は、ほかのシナリオが確かめる
+#db qa-demo
+#timeout 900
+
+login 1 mihon
+wait-long FormMain2 60
+click navKaiin
+
+# R001 会員情報
+click btnRepKaiinJoho
+wait-long FormOutKaiinJoho2 60
+key F9
+wait-long FormReportPreview2 60
+click btnSave
+filedialog out\R001.pdf
+wait-long FormReportPreview2 60
+close
+wait FormOutKaiinJoho2
+close
+wait FormMain2
+
+# R002・R003 会員一覧表
+click btnRepKaiinList
+wait-long FormOutKaiinList2 60
+set rdoBank checked:true
+key F9
+wait-long FormReportPreview2 60
+click btnSave
+filedialog out\R002.pdf
+wait-long FormReportPreview2 60
+close
+wait FormOutKaiinList2
+set rdoIkai checked:true
+key F9
+wait-long FormReportPreview2 60
+click btnSave
+filedialog out\R003.pdf
+wait-long FormReportPreview2 60
+close
+wait FormOutKaiinList2
+close
+wait FormMain2
+
+# R004 医療機関情報
+click btnRepIryoKikanJoho
+wait-long FormOutIryoKikan2 60
+set iIryo index:0
+key F9
+wait-long FormReportPreview2 60
+click btnSave
+filedialog out\R004.pdf
+wait-long FormReportPreview2 60
+close
+wait FormOutIryoKikan2
+close
+wait FormMain2
+
+# R005 医療機関一覧表
+click btnRepIryoKikanList
+wait-long FormOutIryoKikan2 60
+key F9
+wait-long FormReportPreview2 60
+click btnSave
+filedialog out\R005.pdf
+wait-long FormReportPreview2 60
+close
+wait FormOutIryoKikan2
+close
+wait FormMain2

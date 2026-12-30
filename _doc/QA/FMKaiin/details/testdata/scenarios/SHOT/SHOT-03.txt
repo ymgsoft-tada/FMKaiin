@@ -1,0 +1,124 @@
+# SHOT-03 画面の代表: マスター設定（旧データ移行のほか）。画像と出力の名前は、台帳（inventory.md）の番号にする
+#   流し方と、集めて一覧にする道具は tools/qa-gallery.js
+#look 代表の画像と出力を残すだけ。値は、ほかのシナリオが確かめる
+#db qa-demo
+#timeout 900
+
+login 1 mihon
+wait-long FormMain2 60
+click navMaster
+
+# F035 基本情報、F036 銀行情報（一覧）、F037 銀行情報（訂正）、F049 銀行コード選択
+click btnMasterBasic
+wait FormMasterBasic2
+sleep 500
+capture F035
+key F5
+wait FormMasterBasic2_Bank
+select-row grid 0
+sleep 500
+capture F036
+key F3
+wait FormMasterBasic2_Bank_DlgEntry
+sleep 500
+capture F037
+key F5
+wait-long FormSelectorBankCode2 60
+sleep 500
+capture F049
+close
+wait FormMasterBasic2_Bank_DlgEntry
+close
+wait FormMasterBasic2_Bank
+close
+wait FormMasterBasic2
+close
+wait FormMain2
+
+# F038 担当者マスタ、F039-1 追加、F039-2 訂正、F040 パスワード変更
+click btnMasterTantosha
+wait FormMasterTantosha2
+select-row grid 0
+sleep 500
+capture F038
+key F2
+wait FormMasterTantosha2_DlgEntry
+sleep 500
+capture F039-1
+close
+wait FormMasterTantosha2
+select-row grid 0
+key F3
+wait FormMasterTantosha2_DlgEntry
+sleep 500
+capture F039-2
+key F5
+wait FormMasterTantosha2_DlgPwd
+sleep 500
+capture F040
+close
+wait FormMasterTantosha2_DlgEntry
+close
+wait FormMasterTantosha2
+close
+wait FormMain2
+
+# F041・F042 銀行コードマスタ
+click btnMasterBankCode
+wait-long FormMasterBankCode2 60
+select-row grid 0
+sleep 500
+capture F041
+key F3
+wait FormMasterBankCode2_DlgEntry
+sleep 500
+capture F042
+close
+wait FormMasterBankCode2
+close
+wait FormMain2
+
+# F043・F044 診療科マスタ
+click btnMasterShinryoka
+wait-long FormMasterShinryoka2 60
+select-row grid 0
+sleep 500
+capture F043
+key F3
+wait FormMasterShinryoka2_DlgEntry
+sleep 500
+capture F044
+close
+wait FormMasterShinryoka2
+close
+wait FormMain2
+
+# F045・F046 医療機関マスタ
+click btnMasterIryoKikan
+wait-long FormMasterIryoKikan2 60
+select-row grid 0
+sleep 500
+capture F045
+key F3
+wait FormMasterIryoKikan2_DlgEntry
+sleep 500
+capture F046
+close
+wait FormMasterIryoKikan2
+close
+wait FormMain2
+
+# F047・F048 医会会費マスタ
+click btnMasterIkaiKaihi
+wait-long FormMasterKaihi2 60
+select-row grid 0
+sleep 500
+capture F047
+key F3
+wait FormMasterKaihi2_DlgEntry
+sleep 500
+capture F048
+close
+wait FormMasterKaihi2
+close
+wait FormMain2

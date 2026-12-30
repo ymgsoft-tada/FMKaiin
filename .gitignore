@@ -19,3 +19,7 @@ Test/baseline/
 # C1 での出力（PDF）は、開いて見るためのローカルの写し。Git には、同じ PDF と値の記録をまとめた zip を入れる
 # （作り方と、zip から PDF を戻す方法は、Test/baseline/C1/README.md）
 Test/baseline/C1/*.pdf
+
+# 品質検査で撮った、画面と帳票の代表。最新の回の分だけを手元に置く（作り方は _doc/QA/FMKaiin/details/testdata/tools/qa-gallery.js）
+_doc/QA/*/ScreenShot/
+_doc/QA/*/PDF/

@@ -1,0 +1,16 @@
+# SHOT-04 画面の代表: 旧データ移行（SU だけが開ける）。画像と出力の名前は、台帳（inventory.md）の番号にする
+#   流し方と、集めて一覧にする道具は tools/qa-gallery.js
+#look 代表の画像と出力を残すだけ。値は、ほかのシナリオが確かめる
+# SU のパスワードは書かない。流す前に tools/fill-su-password.ps1 で埋めた写しを作る（testdata/README.md）
+#db qa-demo
+#timeout 900
+
+login 0 <SUのパスワード>
+wait-long FormMain2 60
+click navMaster
+click btnMasterKyuDataIko
+wait FormKyuDataIko2
+sleep 500
+capture F050
+close
+wait FormMain2

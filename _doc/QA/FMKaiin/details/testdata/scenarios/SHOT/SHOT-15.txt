@@ -1,0 +1,94 @@
+# SHOT-15 帳票の代表: 引落業務の Excel R029〜R033 と、CSV・テキストの出力 R035〜R038。画像と出力の名前は、台帳（inventory.md）の番号にする
+#   流し方と、集めて一覧にする道具は tools/qa-gallery.js
+#look 代表の画像と出力を残すだけ。値は、ほかのシナリオが確かめる
+#db qa-demo
+#timeout 900
+
+login 1 mihon
+wait-long FormMain2 60
+click navHikiotoshi
+
+# R036 FBデータと、R038 実行結果のログ
+click btnCreateBankFile
+wait FormCreateBankFile2
+set iDateYM 2026/12/01
+set iDate 2026/12/25
+key F11
+filedialog out\R036.txt
+wait-long FormLogView2 60
+click btnLog
+filedialog out\R038.csv
+msgbox OK ログファイルの出力が完了しました
+wait FormLogView2
+click btnClose
+wait FormCreateBankFile2
+close
+wait FormMain2
+
+# R037 iFAXデータ
+click btnCreateIfaxFile
+wait FormCreateIfaxFile2
+key F11
+filedialog out\R037.txt
+wait-long FormLogView2 60
+click btnClose
+wait FormCreateIfaxFile2
+close
+wait FormMain2
+
+# R029 医師信用組合振込データ一覧、R030 振込依頼書
+click btnXlsFurikomi
+wait FormOutExcelFurikomi2
+type iDateYM 2026/12
+press Tab
+key F11
+filedialog out\R029.xlsx
+sleep 1500
+wait-long FormOutExcelFurikomi2 60
+close
+wait FormMain2
+click btnXlsFurikomiIrai
+wait FormOutExcelFurikomiIrai2
+type iDateYM 2026/12
+press Tab
+key F11
+filedialog out\R030.xlsx
+sleep 1500
+wait-long FormOutExcelFurikomiIrai2 60
+close
+wait FormMain2
+
+# R031〜R033 会費納付書
+click btnXlsNofusho
+wait FormOutExcelNofusho2
+type iDateYM 2026/12
+press Tab
+set rdoNichii checked:true
+key F11
+filedialog out\R031.xlsx
+sleep 1500
+wait-long FormOutExcelNofusho2 60
+set rdoKeni checked:true
+key F11
+filedialog out\R032.xlsx
+sleep 1500
+wait-long FormOutExcelNofusho2 60
+set rdoShii checked:true
+key F11
+filedialog out\R033.xlsx
+sleep 1500
+wait-long FormOutExcelNofusho2 60
+close
+wait FormMain2
+
+# R035 宛名ラベルの CSV
+click btnRepAtenaLabel
+wait-long FormOutAtenaLabel2 60
+set rdoKaiin checked:true
+key F7
+filedialog out\R035.csv
+wait-long FormLogView2 60
+click btnClose
+wait FormOutAtenaLabel2
+close
+wait FormMain2

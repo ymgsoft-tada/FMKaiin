@@ -1,0 +1,165 @@
+# SHOT-02 画面の代表: 引落業務と、印刷プレビュー・余白設定・実行結果。画像と出力の名前は、台帳（inventory.md）の番号にする
+#   流し方と、集めて一覧にする道具は tools/qa-gallery.js
+#look 代表の画像と出力を残すだけ。値は、ほかのシナリオが確かめる
+#db qa-demo
+#timeout 900
+
+login 1 mihon
+wait-long FormMain2 60
+click navHikiotoshi
+
+# F020 引落データ作成、F021 引落データ編集
+click btnHikiotoshi
+wait FormHikiotoshi2
+set iDateYM 2026/12/01
+wait FormHikiotoshi2
+sleep 500
+capture F020
+key F8
+wait FormHikiotoshi2_DlgEntry
+sleep 500
+capture F021
+close
+wait FormHikiotoshi2
+close
+wait FormMain2
+
+# F022 FBデータ作成と、F053 実行結果（FBデータを作った後の画面）
+click btnCreateBankFile
+wait FormCreateBankFile2
+set iDateYM 2026/12/01
+set iDate 2026/12/25
+sleep 500
+capture F022
+key F11
+filedialog out\FB.TXT
+wait-long FormLogView2 60
+sleep 500
+capture F053
+click btnClose
+wait FormCreateBankFile2
+close
+wait FormMain2
+
+# F023 iFAXデータ作成
+click btnCreateIfaxFile
+wait-long FormCreateIfaxFile2 60
+sleep 500
+capture F023
+close
+wait FormMain2
+
+# F024 会員別引落明細表
+click btnRepHikiMeisai
+wait-long FormOutHikiotoshiKaiinMeisai2 60
+set iTaishoYM 2026/12/01
+sleep 500
+capture F024
+close
+wait FormMain2
+
+# F025 所属医会別引落明細表
+click btnRepHikiIkaiMeisai
+wait-long FormOutHikiotoshiIkaiMeisai2 60
+set iTaishoYM 2026/12/01
+sleep 500
+capture F025
+close
+wait FormMain2
+
+# F026 所属医会別引落集計表
+click btnRepHikiIkaiShukei
+wait-long FormOutHikiotoshiIkaiShukei2 60
+set iTaishoYM 2026/12/01
+sleep 500
+capture F026
+close
+wait FormMain2
+
+# F027 引落金額確認表、F051 印刷プレビュー、F052 余白設定
+click btnRepHikiotoshiKakunin
+wait FormOutHikiotoshiKakunin2
+set rdoTangetsu checked:true
+set iTaishoYM 2026/12/01
+sleep 500
+capture F027
+key F9
+wait-long FormReportPreview2 120
+sleep 1500
+capture F051
+click btnSetting
+wait FormOutBlankSetting2
+sleep 500
+capture F052
+close
+wait FormReportPreview2
+close
+wait FormOutHikiotoshiKakunin2
+close
+wait FormMain2
+
+# F028 未入金者用請求書
+click btnRepSeikyuMinyukin
+wait-long FormOutSeikyuMinyukin2 60
+set iTaishoYM 2026/12/01
+sleep 500
+capture F028
+close
+wait FormMain2
+
+# F029 年間会費徴収明細書
+click btnRepChosyuMeisaiYear
+wait-long FormOutChosyuMeisaiYear2 60
+set iTaishoYear 2026/01/01
+sleep 500
+capture F029
+close
+wait FormMain2
+
+# F030 引落口座別集計表
+click btnRepHikiKozaShukei
+wait-long FormOutHikiotoshiKozaShukei2 60
+set iTaishoYM 2026/12/01
+sleep 500
+capture F030
+close
+wait FormMain2
+
+# F031 宛名ラベル
+click btnRepAtenaLabel
+wait-long FormOutAtenaLabel2 60
+set rdoKaiin checked:true
+sleep 500
+capture F031
+close
+wait FormMain2
+
+# F032 医師信用組合振込データ一覧
+click btnXlsFurikomi
+wait-long FormOutExcelFurikomi2 60
+type iDateYM 2026/12
+press Tab
+sleep 500
+capture F032
+close
+wait FormMain2
+
+# F033 振込依頼書
+click btnXlsFurikomiIrai
+wait-long FormOutExcelFurikomiIrai2 60
+type iDateYM 2026/12
+press Tab
+sleep 500
+capture F033
+close
+wait FormMain2
+
+# F034 会費納付書
+click btnXlsNofusho
+wait-long FormOutExcelNofusho2 60
+type iDateYM 2026/12
+press Tab
+sleep 500
+capture F034
+close
+wait FormMain2

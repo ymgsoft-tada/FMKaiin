@@ -1,0 +1,98 @@
+# SHOT-14 帳票の代表: 会員登録の Excel R021〜R028 と、会員データの CSV R034。画像と出力の名前は、台帳（inventory.md）の番号にする
+#   流し方と、集めて一覧にする道具は tools/qa-gallery.js
+#look 代表の画像と出力を残すだけ。値は、ほかのシナリオが確かめる
+#db qa-demo
+#timeout 900
+
+login 1 mihon
+wait-long FormMain2 60
+click navKaiin
+
+# R034 会員データの CSV
+click btnKaiin
+wait-long FormKaiin2 60
+key F10
+filedialog out\R034.csv
+wait-long FormLogView2 60
+click btnClose
+wait FormKaiin2
+close
+wait FormMain2
+
+# R021〜R025 各種医会等申請書（種類に合う会員で出す）
+click btnXlsKaihiShinsei
+wait FormOutExcelKaihiShinsei2
+type iKaiinFrom 10001
+press Tab
+set rdoNyukai checked:true
+key F11
+filedialog out\R021.xlsx
+sleep 1500
+wait-long FormOutExcelKaihiShinsei2 60
+type iKaiinFrom 10011
+press Tab
+set rdoNyukaiKenshui checked:true
+key F11
+filedialog out\R022.xlsx
+sleep 1500
+wait-long FormOutExcelKaihiShinsei2 60
+type iKaiinFrom 10001
+press Tab
+set rdoHenko checked:true
+key F11
+filedialog out\R023.xlsx
+sleep 1500
+wait-long FormOutExcelKaihiShinsei2 60
+type iKaiinFrom 10012
+press Tab
+set rdoHenkoKorei checked:true
+key F11
+filedialog out\R024.xlsx
+sleep 1500
+wait-long FormOutExcelKaihiShinsei2 60
+type iKaiinFrom 10019
+press Tab
+set rdoHenko4joC checked:true
+key F11
+filedialog out\R025.xlsx
+sleep 1500
+wait-long FormOutExcelKaihiShinsei2 60
+close
+wait FormMain2
+
+# R026 市民病院会費請求（県医・市医。ファイルは 1 つずつ）
+click btnXlsShiminByoin
+wait FormOutExcelShimingyoinKaihi2
+type iYear 2026
+press Tab
+set rdoKen checked:true
+key F11
+filedialog out\R026_県医.xlsx
+sleep 1500
+wait-long FormOutExcelShimingyoinKaihi2 60
+set rdoShi checked:true
+key F11
+filedialog out\R026_市医.xlsx
+sleep 1500
+wait-long FormOutExcelShimingyoinKaihi2 60
+close
+wait FormMain2
+
+# R027・R028 年間会費徴収書類
+click btnXlsNenkanChoshu
+wait FormOutExcelNenkanChoshu2
+type iYear 2026
+press Tab
+set iKaiinFrom index:0
+set rdoYotei checked:true
+key F11
+filedialog out\R027.xlsx
+sleep 1500
+wait-long FormOutExcelNenkanChoshu2 60
+set rdoJisseki checked:true
+key F11
+filedialog out\R028.xlsx
+sleep 1500
+wait-long FormOutExcelNenkanChoshu2 60
+close
+wait FormMain2
