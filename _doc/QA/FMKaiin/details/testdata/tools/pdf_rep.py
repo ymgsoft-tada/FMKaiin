@@ -46,6 +46,19 @@ def norm(s):
     return re.sub(r"\s+", "", s or "")
 
 
+# PDF では字として出ない字。台帳の QA-028（要確認。仕様か決まっていない）
+NOT_IN_PDF = "\U00020bb7"  # 「𠮷」
+
+
+def as_pdf(s):
+    """DB の字を、いまの PDF から読み取れる形にする（NOT_IN_PDF の字を抜く）。期待値の側に使う。
+
+    QA-028 が決まるまでは、いまの動きを期待値にする。字が PDF に出るようになれば、照らしは違いとして出す。
+    使う照らしのシナリオには #spec-open QA-028 を付ける。決まったら、この関数と印を直す。
+    """
+    return (s or "").translate({ord(c): None for c in NOT_IN_PDF})
+
+
 def num(s):
     t = norm(s).replace(",", "").replace("円", "").replace("件", "")
     if t == "":

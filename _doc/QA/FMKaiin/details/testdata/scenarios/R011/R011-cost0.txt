@@ -1,6 +1,7 @@
 # R011-cost0 金額の範囲の端に 0 を入れる（境界用のデータ。マイナスと 0 の行がある）。照らすのは R011-cost0.check.py
 #   期待値は正しい動き（r011_check.py の先頭）
 #qa QA-128 QA-119 QA-028
+#spec-open QA-028
 #db qa-boundary
 #timeout 900
 login 1 mihon

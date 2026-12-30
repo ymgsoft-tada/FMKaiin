@@ -1,6 +1,7 @@
 # R001-boundary 会員情報・会員一覧表・医療機関情報・医療機関一覧表を、boundary のデータで出す。照らすのは R001-boundary.check.py（部品は kaiin_rep.py）
 #   期待値は正しい動き（kaiin_rep.py の先頭）。DB の表は、流す前に dump-tables.sh で <UITEST_WORK>/_tables/boundary に書き出しておく
 #qa QA-028 QA-113 QA-114 QA-116
+#spec-open QA-028
 #db qa-boundary
 #timeout 3000
 login 1 mihon

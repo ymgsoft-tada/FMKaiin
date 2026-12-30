@@ -45,8 +45,11 @@ def kaiin_set(form, rep, pre, n):
 QA = {"demo": "QA-113", "boundary": "QA-028 QA-113 QA-114 QA-116"}  # 照らしで NG になる見込みの台帳の番号（先頭の #qa）
 w("# R001-%s 会員情報・会員一覧表・医療機関情報・医療機関一覧表を、%s のデータで出す。照らすのは R001-%s.check.py（部品は kaiin_rep.py）" % (ds, ds, ds),
   "#   期待値は正しい動き（kaiin_rep.py の先頭）。DB の表は、流す前に dump-tables.sh で <UITEST_WORK>/_tables/%s に書き出しておく" % ds)
+SPEC = {"boundary": "QA-028"}  # 要確認で、いまの動きを期待値にしている番号（#spec-open。kaiin_rep.py の as_pdf）
 if ds in QA:
     w("#qa " + QA[ds])
+if ds in SPEC:
+    w("#spec-open " + SPEC[ds])
 w("#db qa-%s" % ds, "#timeout 3000", "login 1 mihon", "wait FormMain2", "click navKaiin", "res")
 # 会員情報
 w("click btnRepKaiinJoho", "wait FormOutKaiinJoho2")

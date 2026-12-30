@@ -21,6 +21,7 @@ for p in (os.path.join(HERE, "..", "..", "tools"), HERE):
 import pdf_rep  # noqa: E402
 
 norm = pdf_rep.norm
+as_pdf = pdf_rep.as_pdf  # 期待値を、いまの PDF に出る形にする（QA-028）
 
 _layout = pdf_rep.layout
 
@@ -246,7 +247,7 @@ class Checker:
                         self.note(name + ": 縮めた支店名と口座区分が、読み取りで 1 つにつながったので分けた（目視では重ならない）: " + norm(v[0]))
                     act.append(s)
         self.check(name + ": 件数", len(exp), len(act))
-        self.check(name + ": 行の中身（会員コードの順）", [tuple(norm(x) for x in e) for e in exp], [tuple(norm(x) for x in a) for a in act])
+        self.check(name + ": 行の中身（会員コードの順）", [tuple(norm(as_pdf(x)) for x in e) for e in exp], [tuple(norm(x) for x in a) for a in act])
         self.check(name + ": ページ数 ＝ 件数を 15 で割った切り上げ", max(1, -(-len(exp) // 15)), len(pages))
         self.check(name + ": 各ページ 15 行（空の行を含む）", [15] * len(pages), [len(p.rows) for p in pages][:-1] + [15] if pages else [])
         self.outside(name, pages)
@@ -270,7 +271,7 @@ class Checker:
                 cur = lines[j][4]
                 k = next(x for x in self.db.select_kaiin(self.cond[name]) if str(i0(x["CD_Kaiin"])).rjust(6, "0") == cur)
                 lines[j][0], lines[j][1] = cur, k["Kaiin_Name"] or ""
-        exp = [tuple(norm(x) for x in l[:4]) for l in lines]
+        exp = [tuple(norm(as_pdf(x)) for x in l[:4]) for l in lines]
         act = []
         for p in pages:
             rows = [tuple(norm(r[f]) for f in ("FldCode", "FldName", "FldKaihiCode", "FldKaihiName")) for r in p.rows]
@@ -345,6 +346,7 @@ class Checker:
                 if f.startswith("_"):
                     continue
                 a = row.get(f, p.fields.get(f, ""))
+                v = as_pdf(v)
                 if f in GLUED and norm(a).startswith(GLUED[f]):
                     a = norm(a)[len(GLUED[f]):]  # 見出しの字と、すき間なく続いて 1 語で取れる（pdf_rep のできないこと）
                 if f in WRAPPED and norm(a) != norm(v) and sorted(norm(a)) == sorted(norm(v)):

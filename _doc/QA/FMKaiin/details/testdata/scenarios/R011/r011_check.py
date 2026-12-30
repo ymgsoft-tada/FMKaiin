@@ -46,12 +46,10 @@ def find_qajet():
 
 
 def name_diff(want, got):
-    """名前の比べ。同じなら None。PDF で「𠮷」が抜けるのは QA-028、「…」で切れるのは切れとして分けて返す。"""
-    w, g = pdf_rep.norm(want), pdf_rep.norm(got)
+    """名前の比べ。同じなら None。「…」で切れるのは切れとして分けて返す。期待値は、いまの PDF に出る形にして比べる（pdf_rep.as_pdf。QA-028）。"""
+    w, g = pdf_rep.norm(pdf_rep.as_pdf(want)), pdf_rep.norm(got)
     if w == g:
         return None
-    if w.replace("\U00020bb7", "") == g:
-        return "QA-028"
     if g.endswith("…") and w.startswith(g[:-1]):
         return "切れ"
     return "違う"
@@ -399,7 +397,7 @@ class Checker:
 
     def check_names(self, name):
         got = sorted(getattr(self, "names", {}).get(name, set()))
-        for kind in ("違う", "切れ", "QA-028"):
+        for kind in ("違う", "切れ"):
             self.check(name + ": 氏名・会費名がマスターと同じ（%s）" % kind, [], [g for g in got if g[2] == kind])
 
     # ---- 期待値の CSV（testdata/expected）
