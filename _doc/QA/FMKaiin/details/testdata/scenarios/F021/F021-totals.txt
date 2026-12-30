@@ -36,7 +36,8 @@ key F8
 wait FormHikiotoshi2_DlgEntry
 expect-text iKaiin 10002*
 key F2
-type iKaihi 12000
+# この会員の引落に無い会費（内科医会）。もとからある会費は、2 行めにできない（台帳 QA-015）
+type iKaihi 40400
 press Tab
 type iCost 500
 press Tab

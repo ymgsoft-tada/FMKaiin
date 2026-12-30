@@ -1,8 +1,9 @@
 # F006-hiki 会費予定額調整が、引落データに正しく効く（INV-01・INV-04・INV-07・INV-67）
-#qa QA-015
+#qa QA-015 QA-133
 # 足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
-#   会員 10001 の 2027/01: 日医A①（月額 10,500 円、口座①）に 5,000 円・現金 と 1,000 円・口座② の 2 件、会費設定に無い 39999 に 777 円
-#   正しい引落: 日医A① は 2 行で 5,000 円（現金）と 1,000 円（口座②）、39999 は 777 円（口座①）。会員の合計は、もとの 29,150 円 − 10,500 + 6,000 + 777 = 25,427 円
+#   会員 10001: 2027/01 の日医A①（月額 10,500 円、口座①）に 5,000 円・現金、会費設定に無い 39999 に 777 円。2027/02 の日医A① に 1,000 円・口座②
+#   同じ月分・同じ会費の 2 行めは、知らせて、入れた値を空にする（台帳 QA-015）。同じ会費でも、月分が違えば登録できる
+#   正しい引落（2027/01）: 日医A① は 5,000 円（現金）、39999 は 777 円（口座①）。会員の合計は、もとの 29,150 円 − 10,500 + 5,000 + 777 = 24,427 円
 #db qa-demo
 #timeout 900
 login 1 mihon
@@ -29,6 +30,16 @@ type iDateYM 2027/01
 press Tab
 type iKaihi 12000
 press Tab
+must expect-tooltip 同じ月分・同じ会費が、ほかの行に登録されています。
+must expect-focus iKaihi
+must expect-value iKaihi.Text
+select-row grid 2 0
+call sgrid.SelectInput
+type iDateYM 2027/02
+press Tab
+type iKaihi 12000
+press Tab
+must expect-focus iCost
 type iCost 1000
 press Tab
 set iShiharai index:1
@@ -44,7 +55,8 @@ show-table dvGrid
 key F11
 wait FormKaiin2
 show-sql SELECT COUNT(*) FROM t_kaiin_chosei WHERE ID_Kaiin = 1 AND KCS_DateYM = #2027/01/01#
-must expect-sql 3 SELECT COUNT(*) FROM t_kaiin_chosei WHERE ID_Kaiin = 1 AND KCS_DateYM = #2027/01/01#
+must expect-sql 2 SELECT COUNT(*) FROM t_kaiin_chosei WHERE ID_Kaiin = 1 AND KCS_DateYM = #2027/01/01#
+must expect-sql 1 SELECT COUNT(*) FROM t_kaiin_chosei WHERE ID_Kaiin = 1 AND KCS_DateYM = #2027/02/01# AND KCS_Cost = 1000 AND KCS_Shiharai = 2
 must expect-sql 0 SELECT COUNT(*) FROM t_kaiin_chosei WHERE KCS_Shiharai NOT IN (1, 2, 3, 9)
 must expect-sql 0 SELECT COUNT(*) FROM t_kaiin_chosei WHERE DAY(KCS_DateYM) <> 1
 key F12
@@ -60,8 +72,8 @@ msgbox OK
 wait FormHikiotoshi2
 show-sql SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE ID_Kaiin = 1 AND Hiki_DateYM = #2027/01/01#
 show-table dvHiki
-must expect-sql 25427 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE ID_Kaiin = 1 AND Hiki_DateYM = #2027/01/01#
+must expect-sql 24427 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE ID_Kaiin = 1 AND Hiki_DateYM = #2027/01/01#
 must expect-sql 1 SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaiin = 1 AND Hiki_DateYM = #2027/01/01# AND Hiki_Cost = 5000 AND Hiki_Shiharai = 9
-must expect-sql 1 SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaiin = 1 AND Hiki_DateYM = #2027/01/01# AND Hiki_Cost = 1000 AND Hiki_Shiharai = 2
+must expect-sql 0 SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaiin = 1 AND Hiki_DateYM = #2027/01/01# AND ID_Kaihi = 1 AND Hiki_Cost = 1000
 must expect-sql 1 SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaiin = 1 AND Hiki_DateYM = #2027/01/01# AND Hiki_Cost = 777 AND Hiki_Shiharai = 1
 must expect-sql 0 SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaiin = 1 AND Hiki_DateYM = #2027/01/01# AND Hiki_Cost = 10500

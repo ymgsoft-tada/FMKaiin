@@ -129,6 +129,14 @@ namespace App
 		/// 退会年月日が入力されています。在籍区分を「退会」にしてください。
 		/// </summary>
 		NeedZaisekiTaikai,
+		/// <summary>
+		/// 同じ会費が、ほかの行に登録されています。ほかの会費を指定してください。
+		/// </summary>
+		DuplicateKaihi,
+		/// <summary>
+		/// 同じ月分・同じ会費が、ほかの行に登録されています。ほかの月分か会費を指定してください。
+		/// </summary>
+		DuplicateKaihiYM,
 	}
 	
 	/// <summary>
@@ -202,6 +210,14 @@ namespace App
 				ToolTipIcon.Warning,
 				"入力値不正",
 				"退会年月日が入力されています。在籍区分を「退会」にしてください。"),
+			new AppToolTipData(
+				ToolTipIcon.Warning,
+				"重複しています。",
+				"同じ会費が、ほかの行に登録されています。ほかの会費を指定してください。"),
+			new AppToolTipData(
+				ToolTipIcon.Warning,
+				"重複しています。",
+				"同じ月分・同じ会費が、ほかの行に登録されています。ほかの月分か会費を指定してください。"),
 		};
 	}
 	

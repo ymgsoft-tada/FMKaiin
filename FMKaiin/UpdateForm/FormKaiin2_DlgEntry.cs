@@ -221,6 +221,11 @@ namespace App
         AppSFocusOrder focusOrder; //¶ 2026/12/07 CC
 
         /// <summary>
+        /// 会費の一覧（医師会・参加医会）で、ほかの行と同じ会費が入力されたので、空にしたか。登録の検査（<see cref="validateRow"/>）で使う
+        /// </summary>
+        bool clearedDuplicateKaihi; //¶ 2026/12/30 CC （QA-015）
+
+        /// <summary>
         /// 起動時のレコード状態
         /// </summary>
         DataRow srcrow = null;
@@ -620,7 +625,7 @@ namespace App
 
             // コントロールのDBバインド
             sctl_kaihiIshikai = new SControlDB(this, getDataRowKaihiIshikai);
-            sctl_kaihiIshikai.Add(new SControlDBCombo(t_kaiin_kaihi.FID_Kaihi, iIshikai)); // 医師会ID
+            sctl_kaihiIshikai.Add(new SControlDBCombo(t_kaiin_kaihi.FID_Kaihi, iIshikai) { UpdateRunEx = ishikaiUpdateRunEx }); // 医師会ID //¶ 2026/12/30 CC ほかの行と同じ会費は入れさせない（QA-015）
             sctl_kaihiIshikai.Add(new SControlDBCombo(t_kaiin_kaihi.FKaihiShiharai, iIshikaiShiharai)); // 支払方法
             sctl_kaihiIshikai.EndAdd(AppSControlRule.Rule);
 
@@ -878,7 +883,7 @@ namespace App
 
             // コントロールのDBバインド
             sctl_kaihi = new SControlDB(this, getDataRowKaihi);
-            sctl_kaihi.Add(new SControlDBCombo(t_kaiin_kaihi.FID_Kaihi, iSankaIkai));
+            sctl_kaihi.Add(new SControlDBCombo(t_kaiin_kaihi.FID_Kaihi, iSankaIkai) { UpdateRunEx = sankaIkaiUpdateRunEx }); //¶ 2026/12/30 CC ほかの行と同じ会費は入れさせない（QA-015）
             sctl_kaihi.Add(new SControlDBCombo(t_kaiin_kaihi.FKaihiShiharai, iShiharai));
             sctl_kaihi.EndAdd(AppSControlRule.Rule);
 
@@ -1467,6 +1472,93 @@ namespace App
             // コントロール値セット
             rowFetchKaihiIshikai();
         }
+
+        //¶ 2026/12/30 CC ここから 同じ会費の 2 行めを止める（QA-015）。
+        //¶ 2026/12/30 CC 支払方法は会費ごとに 1 つしか覚えないので（Kaiin.AddKaihi）、同じ会費が 2 行あると、引落データの支払方法がどちらか一方にまとまる
+        /// <summary>
+        /// 医師会の会費を行へ書き戻すとき: ほかの行と同じ会費なら、空にして知らせる
+        /// </summary>
+        object ishikaiUpdateRunEx(ISRow row, object data)
+        {
+            return clearDuplicateKaihi(dvKaiinKaihiIshikai, getDataRowKaihiIshikai(), sgrid_kaihiIshikai, grid_KaihiIshikai, 1, iIshikai, data);
+        }
+
+        /// <summary>
+        /// 参加医会の会費を行へ書き戻すとき: ほかの行と同じ会費なら、空にして知らせる
+        /// </summary>
+        object sankaIkaiUpdateRunEx(ISRow row, object data)
+        {
+            return clearDuplicateKaihi(dvKaiinKaihi, getDataRowKaihi(), sgrid_kaihi, grid_Kaihi, 0, iSankaIkai, data);
+        }
+
+        /// <summary>
+        /// 会費の一覧で、入力された会費がほかの行にもあれば、入力欄を空にして、その入力欄に誤りを表示する。
+        /// </summary>
+        /// <param name="dv">一覧の行（この会員の分だけに絞り込んだもの）</param>
+        /// <param name="current">入力している行</param>
+        /// <param name="sgrid">一覧</param>
+        /// <param name="grid">一覧のグリッド</param>
+        /// <param name="col">会費の列の番号</param>
+        /// <param name="input">会費の入力欄</param>
+        /// <param name="data">入力された会費の ID</param>
+        /// <returns>行に入れる値（重なっていれば null）</returns>
+        object clearDuplicateKaihi(DBView dv, DataRow current, SGridDB sgrid, SDataGrid grid, int col, STableComboBox input, object data)
+        {
+            int id = Cast.Int(data);
+
+            // 会費が変わっていないときは調べない（もとから 2 行あるデータの会費を、入力欄を通っただけで消さないため。登録のときに調べる）
+            if (current == null || id == 0 || id == Cast.Int(current[t_kaiin_kaihi.FID_Kaihi]))
+            {
+                return data;
+            }
+
+            bool duplicate = false;
+            for (int i = 0; i < dv.Count; i++)
+            {
+                if (dv[i].Row != current && Cast.Int(dv[i][t_kaiin_kaihi.FID_Kaihi]) == id)
+                {
+                    duplicate = true;
+                    break;
+                }
+            }
+            if (duplicate == false)
+            {
+                return data;
+            }
+
+            input.SelectByValue(null);
+            clearedDuplicateKaihi = true;
+
+            if (sgrid.IsInputActive == true)
+            {
+                // F11 など、入力欄にフォーカスがあるまま書き戻したとき
+                appToolTip.Show(input, AppToolTipIndex.DuplicateKaihi);
+            }
+            else
+            {
+                // フォーカスがほかへ移っている最中なので、移り終えてから、空にした欄へ戻して知らせる
+                // （ここで知らせると、入力欄はもう見えない位置にあり、ツールチップも見えない）
+                BeginInvoke(new MethodInvoker(delegate
+                {
+                    if (this.CanFocus == false)
+                    {
+                        return; // 画面を閉じた後など
+                    }
+                    for (int i = 0; i < dv.Count; i++)
+                    {
+                        if (dv[i].Row == current)
+                        {
+                            selectListInput(sgrid, grid, i, col);
+                            appToolTip.Show(input, AppToolTipIndex.DuplicateKaihi);
+                            break;
+                        }
+                    }
+                }));
+            }
+
+            return null;
+        }
+        //¶ 2026/12/30 CC ここまで
 
         // --医療機関情報関連--
         /// <summary>
@@ -2506,7 +2598,14 @@ namespace App
         bool validateRow()
         {
             // 最終フォーカスコントロールをRowへ反映
+            clearedDuplicateKaihi = false;
             updateFocusedInput();
+
+            //¶ 2026/12/30 CC 入力中の会費がほかの行と同じで、空にして知らせたところなので、登録しない（QA-015）
+            if (clearedDuplicateKaihi == true)
+            {
+                return false;
+            }
 
             // 医療機関-指定医のDB値セット(chkbox)
             updateIryoShiteii();
@@ -2681,14 +2780,22 @@ namespace App
 
             //¶ 2026/12/05 CC ここから 一覧の、名称が空の行の検査。
             //¶ 2026/12/05 CC 「追加」を押して何も選ばないまま登録すると、中身が空の行が保存されていた（引落データの編集画面 FormHikiotoshi2_DlgEntry と同じ検査）。
-            //¶ 2026/12/05 CC 医師会会費（日医・県医・市医）の一覧は、追加で行が増えないので調べない
-            if (checkBlankListRow(dvKaiinShinryo, t_kaiin_shinryoka.FID_Shinryoka, sgrid_shinryo, grid_Sinryo, iTantoKamoku) == false ||
-                checkBlankListRow(dvKaiinKaihi, t_kaiin_kaihi.FID_Kaihi, sgrid_kaihi, grid_Kaihi, iSankaIkai) == false ||
-                checkBlankListRow(dvKaiinGakkai, t_kaiin_gakkai.FID_Gakkai, sgrid_gakkai, grid_Gakkai, iSyozokuGakkai) == false)
+            //¶ 2026/12/30 CC 医師会会費（日医・県医・市医）の一覧も調べる。追加で行は増えないが、名称を空にできるため（QA-015・QA-006）。未入会は、未入会の会費を選んだ行なので、空ではない
+            if (checkBlankListRow(dvKaiinKaihiIshikai, t_kaiin_kaihi.FID_Kaihi, sgrid_kaihiIshikai, grid_KaihiIshikai, 1, iIshikai) == false ||
+                checkBlankListRow(dvKaiinShinryo, t_kaiin_shinryoka.FID_Shinryoka, sgrid_shinryo, grid_Sinryo, 0, iTantoKamoku) == false ||
+                checkBlankListRow(dvKaiinKaihi, t_kaiin_kaihi.FID_Kaihi, sgrid_kaihi, grid_Kaihi, 0, iSankaIkai) == false ||
+                checkBlankListRow(dvKaiinGakkai, t_kaiin_gakkai.FID_Gakkai, sgrid_gakkai, grid_Gakkai, 0, iSyozokuGakkai) == false)
             {
                 return false;
             }
             //¶ 2026/12/05 CC ここまで
+
+            //¶ 2026/12/30 CC 一覧に、同じ会費の行が無いことの検査。入力のときにも止めているので、ここで見つかるのは、もとから 2 行あるデータ（QA-015）
+            if (checkDuplicateKaihiRow(dvKaiinKaihiIshikai, sgrid_kaihiIshikai, grid_KaihiIshikai, 1, iIshikai) == false ||
+                checkDuplicateKaihiRow(dvKaiinKaihi, sgrid_kaihi, grid_Kaihi, 0, iSankaIkai) == false)
+            {
+                return false;
+            }
 
             return true;
         }
@@ -2702,8 +2809,9 @@ namespace App
         /// <param name="field">名称の ID の列名</param>
         /// <param name="sgrid">一覧</param>
         /// <param name="grid">一覧のグリッド</param>
+        /// <param name="col">名称の列の番号</param>
         /// <param name="input">名称の入力欄</param>
-        bool checkBlankListRow(DBView dv, string field, SGridDB sgrid, SDataGrid grid, Control input)
+        bool checkBlankListRow(DBView dv, string field, SGridDB sgrid, SDataGrid grid, int col, Control input) //¶ 2026/12/30 CC 医師会会費の一覧は、名称が先頭の列ではないので、列を渡す（QA-015）
         {
             for (int i = 0; i < dv.Count; i++)
             {
@@ -2713,21 +2821,7 @@ namespace App
                     continue;
                 }
 
-                // 一覧があるタブを表示してから、その行を入力状態にする（表示していないタブの中へは、フォーカスを移せない）
-                for (Control parent = grid.Parent; parent != null; parent = parent.Parent)
-                {
-                    TabPage page = parent as TabPage;
-                    if (page != null)
-                    {
-                        tabInfo.SelectedTab = page;
-                        break;
-                    }
-                }
-
-                sgrid.SetRow(i);
-                sgrid.Select();
-                grid.Col = 0;
-                sgrid.SelectInput();
+                selectListInput(sgrid, grid, i, col);
                 appToolTip.Show(input, AppToolTipIndex.CannotUseBlank);
                 return false;
             }
@@ -2735,6 +2829,58 @@ namespace App
             return true;
         }
         //¶ 2026/12/05 CC ここまで
+
+        //¶ 2026/12/30 CC ここから （QA-015）
+        /// <summary>
+        /// 会費の一覧に、同じ会費の行が無いことを確かめる。あれば、後ろの行を入力状態にし、入力欄に誤りを表示して false を返す
+        /// （もとからあるデータなので、値は空にしない）
+        /// </summary>
+        /// <param name="dv">一覧の行（この会員の分だけに絞り込んだもの）</param>
+        /// <param name="sgrid">一覧</param>
+        /// <param name="grid">一覧のグリッド</param>
+        /// <param name="col">会費の列の番号</param>
+        /// <param name="input">会費の入力欄</param>
+        bool checkDuplicateKaihiRow(DBView dv, SGridDB sgrid, SDataGrid grid, int col, Control input)
+        {
+            List<int> ids = new List<int>();
+
+            for (int i = 0; i < dv.Count; i++)
+            {
+                int id = Cast.Int(dv[i][t_kaiin_kaihi.FID_Kaihi]);
+                if (ids.Contains(id) == true)
+                {
+                    selectListInput(sgrid, grid, i, col);
+                    appToolTip.Show(input, AppToolTipIndex.DuplicateKaihi);
+                    return false;
+                }
+                ids.Add(id);
+            }
+
+            return true;
+        }
+
+        /// <summary>
+        /// 一覧の、指定した行・列のセルの入力を始める。一覧がタブの中にあれば、先にそのタブを表示する
+        /// （表示していないタブの中へは、フォーカスを移せない）
+        /// </summary>
+        void selectListInput(SGridDB sgrid, SDataGrid grid, int row, int col)
+        {
+            for (Control parent = grid.Parent; parent != null; parent = parent.Parent)
+            {
+                TabPage page = parent as TabPage;
+                if (page != null)
+                {
+                    tabInfo.SelectedTab = page;
+                    break;
+                }
+            }
+
+            sgrid.SetRow(row);
+            sgrid.Select();
+            grid.Col = col;
+            sgrid.SelectInput();
+        }
+        //¶ 2026/12/30 CC ここまで
 
         /// <summary>
         /// 入力の誤りを、その入力欄に表示する。入力欄が、表示していないタブのページにあるときは、先にそのページへ切り替える

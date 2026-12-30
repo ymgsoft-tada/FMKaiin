@@ -9,6 +9,7 @@ M-09 のシナリオを作る（引落データの作成 → 会員の会費調�
 - FB を作るたびに、結果の画面の表（合計金額）と、同じ月度の口座引落分（支払方法 1～3）の DB の合計を書き出す。
   DB の合計は、会員と支払方法ごとに足して、0 円を超えるものだけを合計する（FB は、0 円以下の会員・口座を対象外にする。E-10）。
   check.py が、result.log のこの 2 つと、FB ファイルのトレーラーの合計金額が一致するかを比べる。
+- 会費調整は、同じ会員・同じ月度・同じ会費の 2 行めを登録できない（台帳 QA-015）。すでに足した会員に当たったら、一覧の次の行の会員にする。
 - 架空データ（#db demo）は、退会していない会員が 7 人（一覧の行 0～6）。
 """
 import os
@@ -61,6 +62,7 @@ def generate(seed):
     out = []
     where = ['main']
     created = []
+    chosei_done = set()
     fb_no = [0]
 
     def w(*lines):
@@ -110,6 +112,9 @@ def generate(seed):
 
     def chosei(m):
         r = rnd.randrange(7)
+        while (r, m) in chosei_done:
+            r = (r + 1) % 7
+        chosei_done.add((r, m))
         cost = rnd.choice([-3000, -500, 500, 1200, 5000])
         w('', '# 会費調整の追加 ' + m + '（一覧の行 ' + str(r) + ' の会員、' + str(cost) + ' 円）')
         to_main()

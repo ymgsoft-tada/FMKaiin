@@ -32,6 +32,11 @@ namespace App
         SControlDB sctl;
 
         /// <summary>
+        /// ほかの行と同じ会費が入力されたので、空にしたか。登録の検査（<see cref="validateRow"/>）で使う
+        /// </summary>
+        bool clearedDuplicate; //¶ 2026/12/30 CC （QA-015）
+
+        /// <summary>
         /// コンストラクタ
         /// </summary>
         public FormHikiotoshi2_DlgEntry()
@@ -171,6 +176,7 @@ namespace App
         /// 参加医会を行へ書き戻すとき: 参加医会が変わっていれば、その会費の支払方法を入れる。
         /// 会員の設定にある会費は、その設定の支払方法。設定にない会費（日医調整金など）は、口座①（会費額調整の画面の初期値と同じ）。
         /// 入れた後も、支払方法の列で変えられる。
+        /// ほかの行と同じ会費なら、空にして知らせる（支払方法も空になる）。
         /// </summary>
         object cmbUpdateRunEx(ISRow row, object data)
         {
@@ -184,6 +190,15 @@ namespace App
                 if (Cast.Int(xrow.ID_Kaihi_Null) == Cast.Int(data))
                 {
                     return data;
+                }
+
+                //¶ 2026/12/30 CC ほかの行と同じ会費は入れさせない。空にして、この後は、参加医会を空にしたときと同じ処理をする（QA-015）
+                if (findSameRow(current, Cast.Int(data)) >= 0)
+                {
+                    data = null;
+                    iKaihi.SelectByValue(null);
+                    clearedDuplicate = true;
+                    showDuplicate(current);
                 }
 
                 xrow.Hiki_Shiharai = eShiharai.None;
@@ -206,6 +221,67 @@ namespace App
 
             return data;
         }
+
+        //¶ 2026/12/30 CC ここから 同じ会費の 2 行めを止める（QA-015）
+        /// <summary>
+        /// 同じ会費の行を、<paramref name="current"/> のほかから探す。会費が空なら、同じとはしない
+        /// </summary>
+        /// <returns>行の番号。無ければ -1</returns>
+        int findSameRow(DataRow current, int kaihi)
+        {
+            if (kaihi == 0)
+            {
+                return -1;
+            }
+
+            for (int i = 0; i < dvHiki.Count; i++)
+            {
+                t_hikiotoshi xrow = new t_hikiotoshi(dvHiki[i]);
+                if (xrow.Row != current && xrow.ID_Kaihi == kaihi)
+                {
+                    return i;
+                }
+            }
+
+            return -1;
+        }
+
+        /// <summary>
+        /// 空にした参加医会の入力欄に、会費が重なっていることを表示する
+        /// </summary>
+        /// <param name="target">入力していた行</param>
+        void showDuplicate(DataRow target)
+        {
+            if (sgrid.IsInputActive == true)
+            {
+                // F11 など、入力欄にフォーカスがあるまま書き戻したとき
+                appToolTip.Show(iKaihi, AppToolTipIndex.DuplicateKaihi);
+                return;
+            }
+
+            // フォーカスがほかへ移っている最中なので、移り終えてから、空にした欄へ戻して知らせる
+            // （ここで知らせると、入力欄はもう見えない位置にあり、ツールチップも見えない）
+            BeginInvoke(new MethodInvoker(delegate
+            {
+                if (this.CanFocus == false)
+                {
+                    return; // 画面を閉じた後など
+                }
+                for (int i = 0; i < dvHiki.Count; i++)
+                {
+                    if (dvHiki[i].Row == target)
+                    {
+                        sgrid.SetRow(i);
+                        sgrid.Select();
+                        grid.Col = 0;
+                        sgrid.SelectInput();
+                        appToolTip.Show(iKaihi, AppToolTipIndex.DuplicateKaihi);
+                        break;
+                    }
+                }
+            }));
+        }
+        //¶ 2026/12/30 CC ここまで
 
         /// <summary>
         /// 閉じる処理
@@ -388,7 +464,14 @@ namespace App
         bool validateRow()
         {
             // フォーカスがある入力欄の内容を、行へ書き戻す（ファンクション キーではフォーカスが動かないため）
+            clearedDuplicate = false;
             sctl.Update();
+
+            //¶ 2026/12/30 CC 入力中の会費がほかの行と同じで、空にして知らせたところなので、登録しない（QA-015）
+            if (clearedDuplicate == true)
+            {
+                return false;
+            }
 
             for (int i = 0; i < dvHiki.Count; i++)
             {
@@ -401,6 +484,18 @@ namespace App
                     grid.Col = 0;
                     sgrid.SelectInput();
                     appToolTip.Show(iKaihi, AppToolTipIndex.CannotUseBlank);
+                    return false;
+                }
+
+                //¶ 2026/12/30 CC 前の行と同じ会費。入力のときにも止めているので、ここで見つかるのは、もとから 2 行あるデータ。値は空にしない（QA-015）
+                int same = findSameRow(xrow.Row, xrow.ID_Kaihi);
+                if (same >= 0 && same < i)
+                {
+                    sgrid.SetRow(i);
+                    sgrid.Select();
+                    grid.Col = 0;
+                    sgrid.SelectInput();
+                    appToolTip.Show(iKaihi, AppToolTipIndex.DuplicateKaihi);
                     return false;
                 }
 

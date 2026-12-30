@@ -3,6 +3,7 @@ using System.Data;
 using System.Windows.Forms;
 using ComponentSUI;
 using ComponentDB;
+using ComponentIO;
 
 namespace App
 {
@@ -27,6 +28,11 @@ namespace App
 
         SGridDB sgrid;
         SControlDB sctl;
+
+        /// <summary>
+        /// ほかの行と月分・会費の両方が同じになったので、入力された値を空にしたか。登録の検査（<see cref="validateRow"/>）で使う
+        /// </summary>
+        bool clearedDuplicate; //¶ 2026/12/30 CC （QA-015）
 
         /// <summary>
         /// コンストラクタ
@@ -147,8 +153,8 @@ namespace App
             sgrid.EndAdd(dvGrid);
 
             sctl = new SControlDB(this, getDataRow);
-            sctl.Add(new SControlDBDate(t_kaiin_chosei.FKCS_DateYM, iDateYM));
-            sctl.Add(new SControlDBCombo(t_kaiin_chosei.FID_Kaihi, iKaihi));
+            sctl.Add(new SControlDBDate(t_kaiin_chosei.FKCS_DateYM, iDateYM) { UpdateRunEx = dateYMUpdateRunEx }); //¶ 2026/12/30 CC ほかの行と月分・会費の両方が同じになる入力をさせない（QA-015）
+            sctl.Add(new SControlDBCombo(t_kaiin_chosei.FID_Kaihi, iKaihi) { UpdateRunEx = kaihiUpdateRunEx }); //¶ 2026/12/30 CC 同上（QA-015）
             sctl.Add(new SControlDBCombo(t_kaiin_chosei.FKCS_Shiharai, iShiharai));
             sctl.Add(new SControlDBNumber(t_kaiin_chosei.FKCS_Cost, iCost));
             sctl.Add(new SControlDBText(t_kaiin_chosei.FKCS_Memo, iMemo));
@@ -208,6 +214,122 @@ namespace App
 
             return null;
         }
+
+        //¶ 2026/12/30 CC ここから 月分・会費の両方が同じ 2 行めを止める（QA-015）。同じ会費でも、月分が違えば正しい入力
+        /// <summary>
+        /// 月分を行へ書き戻すとき: ほかの行と、月分・会費の両方が同じになるなら、月分を空にして知らせる
+        /// </summary>
+        object dateYMUpdateRunEx(ISRow row, object data)
+        {
+            DataRow current = getDataRow();
+            if (current == null)
+            {
+                return data;
+            }
+
+            // 月分が変わっていないときは調べない（もとから 2 行あるデータの月分を、入力欄を通っただけで消さないため。登録のときに調べる）
+            t_kaiin_chosei xrow = new t_kaiin_chosei(current);
+            if (isSameMonth(iDateYM.Value, xrow.KCS_DateYM_Null) == true || findSameRow(current, iDateYM.Value, xrow.ID_Kaihi) < 0)
+            {
+                return data;
+            }
+
+            iDateYM.Value = null;
+            clearedDuplicate = true;
+            showDuplicate(current, 0, iDateYM);
+            return null;
+        }
+
+        /// <summary>
+        /// 会費を行へ書き戻すとき: ほかの行と、月分・会費の両方が同じになるなら、会費を空にして知らせる
+        /// </summary>
+        object kaihiUpdateRunEx(ISRow row, object data)
+        {
+            DataRow current = getDataRow();
+            if (current == null)
+            {
+                return data;
+            }
+
+            // 会費が変わっていないときは調べない（月分と同じ）
+            t_kaiin_chosei xrow = new t_kaiin_chosei(current);
+            if (Cast.Int(data) == xrow.ID_Kaihi || findSameRow(current, xrow.KCS_DateYM_Null, Cast.Int(data)) < 0)
+            {
+                return data;
+            }
+
+            iKaihi.SelectByValue(null);
+            clearedDuplicate = true;
+            showDuplicate(current, 1, iKaihi);
+            return null;
+        }
+
+        /// <summary>
+        /// 月分・会費の両方が同じ行を、<paramref name="current"/> のほかから探す。月分か会費が空なら、同じとはしない
+        /// </summary>
+        /// <returns>行の番号。無ければ -1</returns>
+        int findSameRow(DataRow current, DateTime? dateYM, int kaihi)
+        {
+            if (kaihi == 0)
+            {
+                return -1;
+            }
+
+            for (int i = 0; i < dvGrid.Count; i++)
+            {
+                t_kaiin_chosei xrow = new t_kaiin_chosei(dvGrid[i]);
+                if (xrow.Row != current && xrow.ID_Kaihi == kaihi && isSameMonth(xrow.KCS_DateYM_Null, dateYM) == true)
+                {
+                    return i;
+                }
+            }
+
+            return -1;
+        }
+
+        /// <summary>
+        /// 同じ年月か。どちらかが空なら false
+        /// </summary>
+        static bool isSameMonth(DateTime? a, DateTime? b)
+        {
+            return a != null && b != null && a.Value.Year == b.Value.Year && a.Value.Month == b.Value.Month;
+        }
+
+        /// <summary>
+        /// 空にした入力欄に、月分・会費が重なっていることを表示する
+        /// </summary>
+        /// <param name="target">入力していた行</param>
+        /// <param name="col">入力欄の列の番号</param>
+        /// <param name="input">入力欄</param>
+        void showDuplicate(DataRow target, int col, Control input)
+        {
+            if (sgrid.IsInputActive == true)
+            {
+                // F11 など、入力欄にフォーカスがあるまま書き戻したとき
+                appToolTip.Show(input, AppToolTipIndex.DuplicateKaihiYM);
+                return;
+            }
+
+            // フォーカスがほかへ移っている最中なので、移り終えてから、空にした欄へ戻して知らせる
+            // （ここで知らせると、入力欄はもう見えない位置にあり、ツールチップも見えない）
+            BeginInvoke(new MethodInvoker(delegate
+            {
+                if (this.CanFocus == false)
+                {
+                    return; // 画面を閉じた後など
+                }
+                for (int i = 0; i < dvGrid.Count; i++)
+                {
+                    if (dvGrid[i].Row == target)
+                    {
+                        selectInputAt(i, col);
+                        appToolTip.Show(input, AppToolTipIndex.DuplicateKaihiYM);
+                        break;
+                    }
+                }
+            }));
+        }
+        //¶ 2026/12/30 CC ここまで
 
         /// <summary>
         /// 指している行の内容を、入力欄にセットします（行が無ければ、入力欄を空にします）
@@ -314,7 +436,14 @@ namespace App
         bool validateRow()
         {
             // フォーカスがある入力欄の内容を、行へ書き戻す（ファンクション キーではフォーカスが動かないため）
+            clearedDuplicate = false;
             sctl.Update();
+
+            //¶ 2026/12/30 CC 入力中の値がほかの行と重なり、空にして知らせたところなので、登録しない（QA-015）
+            if (clearedDuplicate == true)
+            {
+                return false;
+            }
 
             for (int i = 0; i < dvGrid.Count; i++)
             {
@@ -331,6 +460,14 @@ namespace App
                 {
                     selectInputAt(i, 1);
                     appToolTip.Show(iKaihi, AppToolTipIndex.CannotUseBlank);
+                    return false;
+                }
+                //¶ 2026/12/30 CC 前の行と、月分・会費の両方が同じ。入力のときにも止めているので、ここで見つかるのは、もとから 2 行あるデータ。値は空にしない（QA-015）
+                else
+                if (isDuplicateRow(i) == true)
+                {
+                    selectInputAt(i, 1);
+                    appToolTip.Show(iKaihi, AppToolTipIndex.DuplicateKaihiYM);
                     return false;
                 }
                 else
@@ -351,6 +488,17 @@ namespace App
             }
 
             return true;
+        }
+
+        //¶ 2026/12/30 CC （QA-015）
+        /// <summary>
+        /// 指定した行より前に、月分・会費の両方が同じ行があるか
+        /// </summary>
+        bool isDuplicateRow(int row)
+        {
+            t_kaiin_chosei xrow = new t_kaiin_chosei(dvGrid[row]);
+            int same = findSameRow(xrow.Row, xrow.KCS_DateYM_Null, xrow.ID_Kaihi);
+            return same >= 0 && same < row;
         }
 
         /// <summary>

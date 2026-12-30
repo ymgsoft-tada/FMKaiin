@@ -95,11 +95,11 @@ wait FormKaiin2
 key F12
 wait FormMain2
 
-# 会費調整の追加 2026/12/01（一覧の行 3 の会員、5000 円）
+# 会費調整の追加 2026/12/01（一覧の行 4 の会員、5000 円）
 click navKaiin
 click btnKaiin
 wait FormKaiin2
-select-row grid 3
+select-row grid 4
 key F9
 wait FormKaiin2_DlgChosei
 key F2
