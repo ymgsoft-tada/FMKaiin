@@ -41,8 +41,9 @@ namespace App
         /// </summary>
         protected override void FormFrame_Shown(object sender, EventArgs e)
         {
-            // 対象年の初期値: 当日
-            iTaishoYear.Value = DateTime.Now;
+            // 対象年の初期値: 今年
+            //¶ 2026/12/29 CC 値は今年の 12 月 31 日にする（年を入力したときの値と同じ。iTaishoYear の PeriodEdge）。帳票の題は値の月日から元号を決めるので、今日の日付のままだと、改元のある年に、欄の表示と違う元号になる（QA-134）
+            iTaishoYear.Value = new DateTime(DateTime.Now.Year, 12, 31);
 
             // コンボの作成
             // 会員コード
