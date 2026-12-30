@@ -1,16 +1,17 @@
 # B-07 コピー追加（F5）: 写る項目・写らない項目。別の会員コードで登録される
 #
 # 対象は 会員 1（見本　太郎。一覧の行 0）。期待値の根拠（FormKaiin2.CopyAdd）
-#   選んだ会員の行を丸ごと写してから、次の項目だけ変える
+#   選んだ会員の行を丸ごと写してから、次の項目だけ変える。同じ病院の人など、所属が同じ会員を続けて登録するための機能なので、本人にしかない情報は写さない
 #     会員 ID = 最大 + 1（9）、グループ ID = 最大 + 1（9。元の会員とは別のグループ）、会員コード = 最大 + 1（10009）
 #     登録日 = 今日、氏名・フリガナ = 空（誤って同じ氏名で登録しないため。入力が必須）
-#   それ以外（性別・生年月日・医籍登録番号・入会年月日・会員区分・医療機関・口座など）は、そのまま写る
+#     本人の情報 = 空（FormKaiin2 の copyAddClearFields。生年月日・医籍登録番号・メール・住所・電話・学歴・指定口座など）
+#     在籍区分 = 在籍
+#   それ以外（性別・入会年月日・会員区分・医療機関・主たる診療科など）は、そのまま写る
 #   会員に紐づく行も写る: 会費（日医・県医・市医・内科医会の 4 行）、診療科目 1 行、所属学会（元は 0 行）、異動情報（元は 0 行）。新しい会員の ID に付け替える
 #   画面を開いた直後は、まだ DB に入っていない。キャンセルすると、写した行も捨てる（もう一度コピー追加しても、行が重ならない）
 #   登録すると、会員は 9 件、会費は 28 + 4 = 32 行、診療科目は 8 + 1 = 9 行。元の会員 1 は変わらない
 # 自信がない点
 #   iTorokuDate は「今日」。実行する日で変わるので、show-value と、DB の Date() との比較で確かめる
-#   元の会員にある医籍登録番号（300001）が、新しい会員にも写る（重複の検査は無い）。仕様上これでよいかは未確認
 #   性別の index（1 = 男性）
 #db demo
 login 1 mihon
@@ -35,17 +36,17 @@ key F5
 wait FormKaiin2_DlgEntry
 expect-title 会員データ：コピー追加
 
-# 写らない項目: コード・氏名・フリガナ・登録日
+# 写らない項目: コード・氏名・フリガナ・登録日と、本人の情報
 expect-text iCode 10009
 expect-text iName
 expect-text iNameFurigana
 show-value iTorokuDate.Value
+expect-text iBirthday
+expect-text iIsekiTourokuNo
+expect-text iMail1
+expect-text iAddr1
 # 写る項目
 expect-value iSex.SelectedIndex 1
-expect-value iBirthday.Value 1965/04/12
-expect-text iIsekiTourokuNo 300001
-expect-text iMail1 member01@example.jp
-expect-text iAddr1 藤沢市見本町1-1-1
 expect-value iKaiinKbn.SelectedIndex 2
 expect-value iZaiseki.SelectedIndex 0
 expect-value iNyukaiDate.Value 1998/04/01
@@ -54,11 +55,12 @@ expect-value iTantoMainKamoku.SelectedValue 1
 expect-value dvKaiinShinryo.Count 1
 expect-value dvKaiinKaihiIshikai.Count 3
 expect-value dvKaiinKaihi.Count 1
+# 指定口座は写らない
 key F6
-expect-text iBankCD1 138
-expect-text iShitenCD1 611
-expect-text iKozaNo1 1000001
-expect-text iKozaName1 ﾐﾎﾝ ﾀﾛｳ
+expect-text iBankCD1
+expect-text iShitenCD1
+expect-text iKozaNo1
+expect-text iKozaName1
 
 # 氏名が空のままでは登録できない（必須）
 key F11
@@ -81,13 +83,13 @@ expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 9 AND Kaiin_DateTorok
 expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 9 AND Kaiin_DateToroku = #1998/04/01#
 # 写った項目
 expect-sql 1 SELECT Kaiin_Sex FROM t_kaiin WHERE ID_Kaiin = 9
-expect-sql 1965/04/12 SELECT Kaiin_DateBirth FROM t_kaiin WHERE ID_Kaiin = 9
-expect-sql 300001 SELECT Kaiin_IsekiTorokuNo FROM t_kaiin WHERE ID_Kaiin = 9
 expect-sql 1998/04/01 SELECT Kaiin_DateNyukai FROM t_kaiin WHERE ID_Kaiin = 9
 expect-sql 2 SELECT Kaiin_TypeKaiin FROM t_kaiin WHERE ID_Kaiin = 9
 expect-sql 1 SELECT ID_Iryokikan FROM t_kaiin WHERE ID_Kaiin = 9
-expect-sql 138 SELECT Kaiin_BankCode1 FROM t_kaiin WHERE ID_Kaiin = 9
-expect-sql 1000001 SELECT Kaiin_BankKozaNo1 FROM t_kaiin WHERE ID_Kaiin = 9
+# 写らない項目（空のまま登録される）。元の会員 1 には値がある
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 1 AND Kaiin_DateBirth IS NOT NULL AND Kaiin_IsekiTorokuNo IS NOT NULL AND Kaiin_Mail1 IS NOT NULL AND Kaiin_Addr1 IS NOT NULL AND Kaiin_BankCode1 IS NOT NULL AND Kaiin_BankKozaNo1 IS NOT NULL
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 9 AND Kaiin_DateBirth IS NULL
+expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 9 AND (Kaiin_IsekiTorokuNo & '' <> '' OR Kaiin_Mail1 & '' <> '' OR Kaiin_Addr1 & '' <> '' OR Kaiin_BankCode1 & '' <> '' OR Kaiin_BankKozaNo1 & '' <> '')
 # 会員に紐づく行
 expect-sql 4 SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = 9
 expect-sql 32 SELECT COUNT(*) FROM t_kaiin_kaihi
