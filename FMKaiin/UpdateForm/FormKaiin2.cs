@@ -98,14 +98,18 @@ namespace App
             // 追加時の動作仕様のため、再表示時(Shown()時)のみソートする(GetReFillTable()の利用)
             dvKaiin = new DBView(AppGlobal.DB.GetReFillTable(TableProp.t_kaiin, $"ORDER BY {t_kaiin.FCD_Kaiin}"), this.BindingContext);
 
+            //¶ 2026/12/30 CC 見出しのクリックで並べ替える（昇順 → 降順 → オフ）。変わるのはグリッドの表示の順だけで、dvKaiin の並びは変わらない。
+            // 見えている文字の順では合わない列には、並べる値を指定する（HeadingSort は項目の値、SortValue は関数の返す値）
+            grid.AllowHeadingSort = true;
+
             sgrid = new SGridDB(grid, this);
-            sgrid.Add(new SGridDBText(t_kaiin.FCD_Kaiin, "コード", 80, SGridDBCellDisp.Right) { UnboundFetch = ubCode });
-            sgrid.Add(new SGridDBText(t_kaiin.FKaiin_Name, "氏　名", 140)); //¶ 2026/12/07 CC 幅を 200 から 140 にした（全角 8 文字が収まる幅）。空いた分は、所属医療機関の列が使う
+            sgrid.Add(new SGridDBText(t_kaiin.FCD_Kaiin, "コード", 80, SGridDBCellDisp.Right) { UnboundFetch = ubCode, HeadingSort = SDataGridHeadingSort.ByValue });
+            sgrid.Add(new SGridDBText(t_kaiin.FKaiin_Name, "氏　名", 140) { SortValue = sortNameKana }); //¶ 2026/12/07 CC 幅を 200 から 140 にした（全角 8 文字が収まる幅）。空いた分は、所属医療機関の列が使う
             sgrid.Add(new SGridDBText(t_kaiin.FKaiin_Sex, "性別", 60, SGridDBCellDisp.Center) { UnboundFetch = ubSex });
-            sgrid.Add(new SGridDBText(t_kaiin.FKaiin_DateBirth, "生年月日", 120, SGridDBCellDisp.Center) { UnboundFetch = ubDateBirth });
+            sgrid.Add(new SGridDBText(t_kaiin.FKaiin_DateBirth, "生年月日", 120, SGridDBCellDisp.Center) { UnboundFetch = ubDateBirth, HeadingSort = SDataGridHeadingSort.ByValue });
             sgrid.Add(new SGridDBText(t_kaiin.FKaiin_IsekiTorokuNo, "医籍登録番号", 110, SGridDBCellDisp.Right));
             sgrid.Add(new SGridDBText(t_kaiin.FKaiin_TypeZaiseki, "在籍区分", 80, SGridDBCellDisp.Center) { UnboundFetch = ubZaiseki });
-            sgrid.Add(new SGridDBText(t_kaiin.FKaiin_DateNyukai, "在籍期間", 100, SGridDBCellDisp.Right) { UnboundFetch = ubZaisekiKikan }); //¶ 2026/12/07 CC 在籍期間の合計（F10 の在籍期間表示の「在籍期間」と同じ値）
+            sgrid.Add(new SGridDBText(t_kaiin.FKaiin_DateNyukai, "在籍期間", 100, SGridDBCellDisp.Right) { UnboundFetch = ubZaisekiKikan, SortValue = sortZaisekiKikan }); //¶ 2026/12/07 CC 在籍期間の合計（F10 の在籍期間表示の「在籍期間」と同じ値）
             sgrid.Add(new SGridDBText(t_kaiin.FKaiin_TypeKaiin, "会員区分", 120, SGridDBCellDisp.Left) { UnboundFetch = ubKaiinKbn }); //¶ 2026/12/04 CC 残りの幅をすべて使う列から、幅 120 にした（最長の「藤沢市勤務会員」が収まる幅）
             sgrid.Add(new SGridDBText(t_kaiin.FID_Iryokikan, "所属医療機関", 0.0f) { UnboundFetch = ubIryoKikan }); //¶ 2026/12/04 CC 所属医療機関の名称。残りの幅をすべて使う
             //¶ 2026/12/15 CC 退会した会員の赤い文字は、行ごとの見た目（RowStyle）から、セルごとの見た目（CellStyle）に変えた。
@@ -277,6 +281,35 @@ namespace App
             }
 
             return "";
+        }
+
+        //¶ 2026/12/30 CC 追加
+        /// <summary>
+        /// 氏名の列を並べ替えるときの値（フリガナ）を返します。
+        /// </summary>
+        object sortNameKana(SGridDBColumn col, int row)
+        {
+            t_kaiin xrow = new t_kaiin(dvKaiin[row]);
+
+            return xrow.Kaiin_NameKana;
+        }
+
+        //¶ 2026/12/30 CC 追加
+        /// <summary>
+        /// 在籍期間の列を並べ替えるときの値（月数）を返します。
+        /// </summary>
+        object sortZaisekiKikan(SGridDBColumn col, int row)
+        {
+            t_kaiin xrow = new t_kaiin(dvKaiin[row]);
+
+            Kaiin kai = AppGlobal.Kaiins.Get(xrow.ID_Kaiin);
+
+            if (kai != null)
+            {
+                return kai.GetTotalMembershipMonths();
+            }
+
+            return null;
         }
 
         string ubKaiinKbn(SGridDBColumn col, int row)
