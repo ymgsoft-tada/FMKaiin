@@ -23,6 +23,7 @@
 //      環境変数 QA_SRC で、流すビルドのフォルダーも指定できる（前の版のビルドを、今の版の道具で流して比べるとき）
 //  12. 作業フォルダーの中にリンク（ジャンクション・シンボリックリンク）があるシナリオは、作業フォルダーを消さずに止める
 //      （消す道具によっては、リンクの先まで消える）。作業フォルダーを消す道具は qa-clean.js
+//  13. 利用者が FMKaiin.exe を開いていても流せる（元の run-ui.sh は止まる）。Test/startup-test.ps1 は、起動そのものを調べるので、開いていると止まる
 // 写しを直す先の行が見つからないときは、止まる。
 const fs = require('fs');
 const path = require('path');
@@ -335,8 +336,8 @@ sh = patch(sh, '      cp "$SRC/Data.db" "$WORK/Data.db"\n', '      echo "$id: QA
 sh = patch(sh, '    *)\n      echo "$id: #db の指定が誤っています',
   '    *)\n      if [ -n "$QA_DB_DIR" ] && [ -f "$QA_DB_DIR/$DB.db" ]; then\n        cp "$QA_DB_DIR/$DB.db" "$WORK/Data.db"\n      else\n      echo "$id: #db の指定が誤っています');
 sh = patch(sh, '（demo・copy・dummy）: $DB"\n      FAILED=1\n      continue\n', '（demo・dummy・QA_DB_DIR のファイル名）: $DB"\n      FAILED=1\n      continue\n      fi\n');
-// ほかの担当の検査の FMKaiin が動いていても待たない（利用者の FMKaiin のときだけ止める）
-sh = patch(sh, "if tasklist //FI \"IMAGENAME eq FMKaiin.exe\" | grep -qi \"FMKaiin.exe\"; then\n  echo \"FMKaiin.exe を実行中です。終了してからやり直してください。\" >&2\n  exit 2\nfi\n", "if tasklist //FI \"IMAGENAME eq FMKaiin.exe\" | grep -qi \"FMKaiin.exe\"; then\n  QA_RUNS=\"$(cygpath -w \"${QA_RUN_ROOT:-$(dirname \"$WORKROOT\")}\" | tr '[:upper:]' '[:lower:]')\"\n  QA_OTHER=\"$(powershell.exe -NoProfile -Command \"Get-Process FMKaiin -ErrorAction SilentlyContinue | ForEach-Object { \\$_.Path }\" | tr -d '\\r' | tr '[:upper:]' '[:lower:]' | grep -vF \"$QA_RUNS\" || true)\"\n  if [ -n \"$QA_OTHER\" ] || [ -z \"$QA_RUNS\" ]; then\n    echo \"FMKaiin.exe を実行中です。終了してからやり直してください。\" >&2\n    exit 2\n  fi\nfi\n");
+// FMKaiin.exe が動いていても流す。鍵・デスクトップ・作業フォルダー・DB が別なので、利用者の FMKaiin とも、ほかの担当の検査とも混ざらない
+sh = patch(sh, "if tasklist //FI \"IMAGENAME eq FMKaiin.exe\" | grep -qi \"FMKaiin.exe\"; then\n  echo \"FMKaiin.exe を実行中です。終了してからやり直してください。\" >&2\n  exit 2\nfi\n", "");
 const a = sh.indexOf('if tasklist //FI "IMAGENAME eq UiDriver.exe"');
 const b = sh.indexOf('\nfi\n', a);
 if (a < 0 || b < 0) { console.error('残りのプロセスを調べる部分が見つかりません'); process.exit(1); }

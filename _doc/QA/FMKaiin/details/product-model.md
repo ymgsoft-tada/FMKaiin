@@ -378,7 +378,7 @@ UITEST_WORK=<リポジトリの外の、担当ごとに別のフォルダー> sh
 - 自分で作った検査用のプログラムや、画面を開くスクリプト（`Test/startup-test.ps1` など）も、必ず `<UITEST_WORK>/_driver/QaHidden.exe <コマンド> [引数…]` から動かす
 - 結果は `<UITEST_WORK>/<ID>/result` に出る。シナリオの命令は `Test/scenarios/README.md` にある
 - アプリはログインのときに全部の表を読み込む。シナリオの `sql` は `login` より前に書く
-- `FMKaiin.exe` を直接起動している間は、道具が動かない
+- 利用者が `FMKaiin.exe` を開いていても流せる。`Test/startup-test.ps1` は、起動そのものを調べるので、開いていると止まる。検査する版をビルドするときは、出力先の `FMKaiin.exe` を閉じておく
 - Excel の出力の、紙の上の形（印刷範囲・ページ数・倍率）は、[xlsx-pages.ps1](testdata/tools/xlsx-pages.ps1) で見る。裏の Excel で開いて記録し、PDF にする。Excel を起動する道具は 2 つ（この道具と、照らしが使う `Test/xls-dump.ps1`）。どちらも、自分が起動した Excel だけを止める（Excel の決まりは decisions.md の D-22）。できた PDF は、[pdf-pages.py](testdata/tools/pdf-pages.py) でページごとの絵と字の数にして見る
 - 作業フォルダーの中にリンク（ジャンクション・シンボリックリンク）があるシナリオは、作業フォルダーを作り直さずに止まる（結果は「流せず」）。作業フォルダーを消すときは [qa-clean.js](testdata/tools/qa-clean.js) を使う。リンクをたどらずにリンクだけを外し、作業の根の外とリポジトリの中は消さずに止まる。使い方はファイルの先頭にある（decisions.md の D-21）
 - 人が読む文書を直すときの道具は 2 つ。[qa-human-fields.js](testdata/tools/qa-human-fields.js) は、直す前と後で人が書いた欄を比べる（D-23）。[qa-spread.js](testdata/tools/qa-spread.js) は、未解決の番号ごとに、当たる画面と帳票の数を数える（D-25）。使い方はどちらもファイルの先頭
