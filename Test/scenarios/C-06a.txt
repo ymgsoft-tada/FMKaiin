@@ -20,7 +20,7 @@ wait FormMain2
 click navMaster
 click btnMasterShinryoka
 wait FormMasterShinryoka2
-expect-title 診療科マスタ
+expect-title 診療科目マスター
 expect-value dvShinryoka.Count 108
 
 # 検索（コード・名称・クリア）
@@ -45,7 +45,7 @@ set iCodeShinryoka 800
 select-row grid 0
 key F3
 wait FormMasterShinryoka2_DlgEntry
-expect-title 診療科マスタ：訂正
+expect-title 診療科目マスター：訂正
 expect-text iCode 800
 expect-text iName その他
 set iName その他（検証）
@@ -58,7 +58,7 @@ click btnClear
 # 追加: 3 桁（700）、4 桁（1234・9999）
 key F2
 wait FormMasterShinryoka2_DlgEntry
-expect-title 診療科マスタ：追加
+expect-title 診療科目マスター：追加
 set iCode 700
 set iName 検証診療科三桁
 key F11

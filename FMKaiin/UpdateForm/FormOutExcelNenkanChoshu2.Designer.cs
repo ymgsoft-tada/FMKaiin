@@ -75,7 +75,7 @@ namespace App
             this.lblHeading.Size = new System.Drawing.Size(300, 30);
             this.lblHeading.TabIndex = 3;
             this.lblHeading.TabStop = false;
-            this.lblHeading.Text = "年間会費徴収書類";
+            this.lblHeading.Text = "年間会費予定通知・徴収明細書";
             // 
             // secBody
             // 
@@ -214,7 +214,7 @@ namespace App
             this.MinimizeBox = false;
             this.Name = "FormOutExcelNenkanChoshu2";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.Text = "Excel出力：年間会費徴収書類";
+            this.Text = "Excel出力：年間会費予定通知・徴収明細書";
             this.Controls.SetChildIndex(this.funckey, 0);
             this.Controls.SetChildIndex(this.icoHeading, 0);
             this.Controls.SetChildIndex(this.lblHeading, 0);

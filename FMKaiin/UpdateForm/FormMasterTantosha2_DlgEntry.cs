@@ -218,7 +218,9 @@ namespace App
 
             foreach (STextBox ctl in ctls)
             {
-                if (ctl.TextLength == 0)
+                //¶ 2026/12/30 CC 空白だけの入力も、空と同じに扱う（QA-008）。パスワードは、空白も文字として数える
+                string text = (ctl == iPwd) ? ctl.Text : ctl.Text.Trim();
+                if (text.Length == 0)
                 {
                     ctl.Select();
                     appToolTip.Show(ctl, AppToolTipIndex.CannotUseBlank);

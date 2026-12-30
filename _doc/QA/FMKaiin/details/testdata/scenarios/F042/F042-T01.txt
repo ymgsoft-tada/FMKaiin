@@ -11,7 +11,7 @@ wait FormMain2
 click navMaster
 click btnMasterBankCode
 wait FormMasterBankCode2
-expect-title 銀行コードマスタ
+expect-title 銀行マスター
 expect-value dvBankCode.Count 29782
 show-focus
 type iBank 0138
@@ -48,7 +48,7 @@ type iShiten 611
 select-row grid 0
 key F3
 wait FormMasterBankCode2_DlgEntry
-expect-title 銀行コードマスタ：訂正
+expect-title 銀行マスター：訂正
 show-text iBankCode
 show-text iShitenCode
 show-text iNameBank

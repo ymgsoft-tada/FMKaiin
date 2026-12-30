@@ -4,7 +4,7 @@
 #   40400 内科医会（ID 1025）: 区分 医会等会費（2）、略称 内科医会、属性 内科医会（7。会費属性のコンボは index:6）、検索表示 表示、会費群 4040、月額費用は 12 か月とも 2,000（合計 24,000）、
 #     銀行 2304 / 1（神奈川県医師信用組合 / 本店）、口座 普通・44429、名義 藤沢市内科医会、名義カナ ﾌｼﾞｻﾜｼﾅｲｶｲｶｲ、iFAX グループ ID 6（コード 45。index:5）
 #     支店名は「本店」で終わるので、「支店」を付けずに「本店」と表示する
-#   コピー追加（copyAdd）: 選んだ会費の内容を写して、コードだけ空にして開く（検索表示も、コピー元のまま）。タイトルは「医会会費マスタ：コピー追加」。コードを入れて登録すると、別の会費として追加される
+#   コピー追加（copyAdd）: 選んだ会費の内容を写して、コードだけ空にして開く（検索表示も、コピー元のまま）。タイトルは「医会会費マスター：コピー追加」。コードを入れて登録すると、別の会費として追加される
 #   訂正（rowEdit）: 重複の検査は、自分のコードのままなら通る。コードを他の会費のものにすると重複
 #   削除（rowDelete）: AppDb.CheckUsedOtherTable(t_kaihi, ID_Kaihi, 会費の ID, t_kaihi) は、ID_Kaihi 列を持つ他のテーブル（t_kaiin_kaihi・t_kaiin_chosei・t_hikiotoshi）に、その ID があるかを調べる
 #     あれば「既に他のデータで使用されているため、削除する事ができません。」。無ければ「選択中の行を削除しますか？」（はい / いいえ）
@@ -28,7 +28,7 @@ expect-value dvKaihi.Count 1
 select-row grid 0
 key F5
 wait FormMasterKaihi2_DlgEntry
-expect-title 医会会費マスタ：コピー追加
+expect-title 医会会費マスター：コピー追加
 expect-text iCode
 expect-text iName 内科医会
 expect-text iShortName 内科医会
@@ -64,7 +64,7 @@ set iCodeKaihi 40400
 select-row grid 0
 key F3
 wait FormMasterKaihi2_DlgEntry
-expect-title 医会会費マスタ：訂正
+expect-title 医会会費マスター：訂正
 expect-text iCode 40400
 expect-text iName 内科医会
 expect-text iShortName 内科医会

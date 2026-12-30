@@ -14,7 +14,7 @@ wait FormMain2
 click navMaster
 click btnMasterShinryoka
 wait FormMasterShinryoka2
-expect-title 診療科マスタ
+expect-title 診療科目マスター
 expect-value dvShinryoka.Count 108
 must expect-focus grid
 type iCodeShinryoka 1
@@ -52,7 +52,7 @@ must expect-value dvShinryoka.Count 107
 # 追加: 端の値
 key F2
 wait FormMasterShinryoka2_DlgEntry
-expect-title 診療科マスタ：追加
+expect-title 診療科目マスター：追加
 must expect-focus iCode
 type iCode 99999
 must expect-text iCode 9999
@@ -69,7 +69,7 @@ expect-sql 1 SELECT COUNT(*) FROM t_shinryoka WHERE SRK_Code = 998
 must expect-sql 32 SELECT LEN(SRK_Name) FROM t_shinryoka WHERE SRK_Code = 998
 key F3
 wait FormMasterShinryoka2_DlgEntry
-expect-title 診療科マスタ：訂正
+expect-title 診療科目マスター：訂正
 must expect-text iCode 998
 show-text iName
 key F12

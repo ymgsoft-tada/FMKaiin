@@ -10,7 +10,7 @@ wait FormMain2
 click navMaster
 click btnMasterIkaiKaihi
 wait FormMasterKaihi2
-expect-title 医会会費マスタ
+expect-title 医会会費マスター
 expect-value dvKaihi.Count 1146
 must expect-focus grid
 type iCodeKaihi 40200

@@ -80,7 +80,7 @@ namespace App
 			this.lblHeading.Size = new System.Drawing.Size(300, 30);
 			this.lblHeading.TabIndex = 3;
 			this.lblHeading.TabStop = false;
-			this.lblHeading.Text = "年間会費徴収予定通知書";
+			this.lblHeading.Text = "年間会費徴収予定表";
 			// 
 			// secBody
 			// 
@@ -285,7 +285,7 @@ namespace App
 			this.MinimizeBox = false;
 			this.Name = "FormOutKaihiYoteiYear2";
 			this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-			this.Text = "年間会費徴収予定通知書";
+			this.Text = "年間会費徴収予定表";
 			this.Controls.SetChildIndex(this.funckey, 0);
 			this.Controls.SetChildIndex(this.icoHeading, 0);
 			this.Controls.SetChildIndex(this.lblHeading, 0);

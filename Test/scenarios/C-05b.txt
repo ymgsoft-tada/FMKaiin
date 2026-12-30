@@ -25,7 +25,7 @@ expect-value dvBankCode.Count 29782
 # 追加: 必須を 1 つずつ満たしていく（最大桁の 9999 / 999）
 key F2
 wait FormMasterBankCode2_DlgEntry
-expect-title 銀行コードマスタ：追加
+expect-title 銀行マスター：追加
 set iBankCode
 key F11
 expect-tooltip 空欄にする事はできません。
@@ -105,7 +105,7 @@ set iShiten 998
 expect-value dvBankCode.Count 1
 key F3
 wait FormMasterBankCode2_DlgEntry
-expect-title 銀行コードマスタ：訂正
+expect-title 銀行マスター：訂正
 expect-text iBankCode 9999
 expect-text iShitenCode 998
 expect-text iNameBank 検証銀行

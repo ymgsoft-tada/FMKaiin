@@ -168,7 +168,7 @@ namespace App
             this.MinimizeBox = false;
             this.Name = "FormMasterShinryoka2";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.Text = "診療科マスタ";
+            this.Text = "診療科目マスター";
             this.Controls.SetChildIndex(this.funckey, 0);
             this.Controls.SetChildIndex(this.icoHeading, 0);
             this.Controls.SetChildIndex(this.lblHeading, 0);

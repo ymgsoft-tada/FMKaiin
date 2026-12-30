@@ -22,7 +22,7 @@ wait FormMain2
 click navMaster
 click btnMasterIryoKikan
 wait FormMasterIryoKikan2
-expect-title 医療機関マスタ
+expect-title 医療機関マスター
 expect-value dvKikan.Count 3
 
 # 検索: コード（前方一致）
@@ -61,7 +61,7 @@ expect-value dvKikan.Count 3
 # 追加
 key F2
 wait FormMasterIryoKikan2_DlgEntry
-expect-title 医療機関マスタ：追加
+expect-title 医療機関マスター：追加
 expect-text iCode 20004
 expect-text lblAddr 住所
 expect-value iByoshoUmu.SelectedIndex 0

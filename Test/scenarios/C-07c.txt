@@ -25,7 +25,7 @@ expect-value dvKikan.Count 3
 select-row grid 0
 key F3
 wait FormMasterIryoKikan2_DlgEntry
-expect-title 医療機関マスタ：訂正
+expect-title 医療機関マスター：訂正
 
 # もとの値
 expect-text iCode 20001

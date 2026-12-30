@@ -109,7 +109,7 @@ namespace App
             this.MinimizeBox = false;
             this.Name = "FormMasterTantosha2";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.Text = "担当者マスタ";
+            this.Text = "担当者マスター";
             this.Controls.SetChildIndex(this.funckey, 0);
             this.Controls.SetChildIndex(this.icoHeading, 0);
             this.Controls.SetChildIndex(this.lblHeading, 0);

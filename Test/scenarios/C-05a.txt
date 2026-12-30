@@ -16,7 +16,7 @@ wait FormMain2
 click navMaster
 click btnMasterBankCode
 wait FormMasterBankCode2
-expect-title 銀行コードマスタ
+expect-title 銀行マスター
 expect-value-sql dvBankCode.Count SELECT COUNT(*) FROM t_bank_code
 
 # 銀行コードで検索

@@ -176,7 +176,7 @@ namespace App
             this.MinimizeBox = false;
             this.Name = "FormMasterTantosha2_DlgPwd";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.Text = "担当者マスタ：パスワード変更";
+            this.Text = "担当者マスター：パスワード変更";
             this.Controls.SetChildIndex(this.funckey, 0);
             this.Controls.SetChildIndex(this.icoHeading, 0);
             this.Controls.SetChildIndex(this.lblHeading, 0);

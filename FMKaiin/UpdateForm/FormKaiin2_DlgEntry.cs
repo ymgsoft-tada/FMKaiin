@@ -581,8 +581,12 @@ namespace App
             // コンボボックス
             AppSCombo.SetComboBox(iIshikaiShiharai, enumKbn.DShiharai, (int)eShiharai.None); // 支払方法
 
+            //¶ 2026/12/30 CC 一覧に出す会費に、この会員が使っている「表示しない」の会費も入れる（QA-055）。
+            //¶ 2026/12/30 CC 開いた時点のものに決めておくので、別の会費に変えた後も、元の会費を選び直せる。参加医会の一覧（dvKaihi）でも使う
+            string listedKaihi = getListedKaihiFilter();
+
             dvIkai = new DBView(AppGlobal.Kaihis.DbView); // 念のためdvKaihiと合わせてFillから変更
-            dvIkai.RowFilterQuery($"{t_kaihi.FKaihi_SearchUsed} = TRUE AND {t_kaihi.FKaihi_KaihiType} = {(int)eTypeKaihi.Ishikai}"); // 会費区分1
+            dvIkai.RowFilterQuery($"{listedKaihi} AND {t_kaihi.FKaihi_KaihiType} = {(int)eTypeKaihi.Ishikai}"); // 会費区分1
             dvIkai.SortQuery($"{ t_kaihi.FCD_Kaihi}");
             AppSTableCombo.SetComboBox_Kaihi(iIshikai, dvIkai); // 医師会会員区分
 
@@ -844,7 +848,7 @@ namespace App
             AppSCombo.SetComboBox(iShiharai, enumKbn.DShiharai, (int)eShiharai.None); // 支払方法
 
             dvKaihi = new DBView(AppGlobal.Kaihis.DbView); // iサーチ内でテーブル外項目を利用するためFillから変更
-            dvKaihi.RowFilterQuery($"{t_kaihi.FKaihi_SearchUsed} = TRUE AND {t_kaihi.FKaihi_KaihiType} IN ({(int)eTypeKaihi.Ikai}, {(int)eTypeKaihi.Group})"); // 会費区分2,3
+            dvKaihi.RowFilterQuery($"{listedKaihi} AND {t_kaihi.FKaihi_KaihiType} IN ({(int)eTypeKaihi.Ikai}, {(int)eTypeKaihi.Group})"); // 会費区分2,3
             dvKaihi.SortQuery($"{t_kaihi.FCD_Kaihi}");
             AppSTableCombo.SetComboBox_Kaihi2(iSankaIkai, dvKaihi); // iSearch 参加医会
 
@@ -1368,6 +1372,36 @@ namespace App
             }
 
             return null;
+        }
+
+        //¶ 2026/12/30 CC 追加（QA-055）
+        /// <summary>
+        /// 会費の一覧（医師会・参加医会）に出す会費の条件を返します。「表示する」の会費と、この会員がいま使っている会費です。
+        /// </summary>
+        /// <remarks>
+        /// 使っている会費が一覧に無いと、入力欄（STableComboBox）はその会費を表せず、Tab で通っただけで会費が消える。
+        /// </remarks>
+        /// <returns>会費の表（t_kaihi）の条件。ほかの条件と AND でつなげるよう、かっこで囲んである</returns>
+        string getListedKaihiFilter()
+        {
+            t_kaiin tmprow = new t_kaiin(editrow);
+            List<int> usedIds = new List<int>();
+
+            // 医師会と参加医会の行は、同じ表（t_kaiin_kaihi）にある
+            foreach (DataRow row in dvKaiinKaihi.DataTable.Select($"{t_kaiin_kaihi.FID_Kaiin} = {tmprow.ID_Kaiin}"))
+            {
+                int id = Cast.Int(row[t_kaiin_kaihi.FID_Kaihi]); // 会費を選んでいない行は 0
+                if (id != 0 && usedIds.Contains(id) == false)
+                {
+                    usedIds.Add(id);
+                }
+            }
+
+            if (usedIds.Count == 0)
+            {
+                return $"({t_kaihi.FKaihi_SearchUsed} = TRUE)";
+            }
+            return $"({t_kaihi.FKaihi_SearchUsed} = TRUE OR {t_kaihi.FID_Kaihi} IN ({string.Join(", ", usedIds)}))";
         }
 
         /// <summary>
@@ -2508,7 +2542,7 @@ namespace App
                 }
                 else
                 {
-                    blank = ctl.Text.Length == 0;
+                    blank = ctl.Text.Trim().Length == 0; //¶ 2026/12/30 CC 空白だけの入力も、空と同じに扱う（QA-008）
                 }
 
                 if (blank == true)

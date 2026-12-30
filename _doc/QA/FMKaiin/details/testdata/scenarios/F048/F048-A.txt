@@ -41,7 +41,7 @@ must expect-sql 1 SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi = 99990 AND Kaihi_
 # 開き直し
 key F3
 wait FormMasterKaihi2_DlgEntry
-expect-title 医会会費マスタ：訂正
+expect-title 医会会費マスター：訂正
 must expect-text iCode 99990
 must expect-text iName 𠮷ああああああああああああああああああああああああああああ𠮷
 show-text iShortName

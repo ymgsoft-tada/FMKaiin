@@ -19,7 +19,7 @@ wait FormMain2
 click navMaster
 click btnMasterTantosha
 wait FormMasterTantosha2
-expect-title 担当者マスタ
+expect-title 担当者マスター
 expect-value dvTanto.Count 1
 expect-table-contains dvTanto 見本　花子
 expect-sql 2 SELECT COUNT(*) FROM t_tantosha
@@ -27,7 +27,7 @@ expect-sql 2 SELECT COUNT(*) FROM t_tantosha
 # 追加
 key F2
 wait FormMasterTantosha2_DlgEntry
-expect-title 担当者マスタ：追加
+expect-title 担当者マスター：追加
 expect-text iCode 2
 # 権限の初期値は一般（2026/12/15 に、管理者から変えた）
 expect-value iAuth.SelectedIndex 1
@@ -75,7 +75,7 @@ expect-sql 1 SELECT COUNT(*) FROM t_tantosha WHERE CD_Tanto = 0 AND TNT_Auth = 1
 # 訂正（追加した行が選ばれている）
 key F3
 wait FormMasterTantosha2_DlgEntry
-expect-title 担当者マスタ：訂正
+expect-title 担当者マスター：訂正
 expect-text iCode 2
 expect-text iName 検証　三郎
 expect-text iPwd kensho1

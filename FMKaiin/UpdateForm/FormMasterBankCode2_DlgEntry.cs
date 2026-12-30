@@ -222,7 +222,7 @@ namespace App
 
             foreach (STextBox ctl in ctls)
             {
-                if (ctl.TextLength == 0)
+                if (ctl.Text.Trim().Length == 0) //¶ 2026/12/30 CC 空白だけの入力も、空と同じに扱う（QA-008）
                 {
                     ctl.Select();
                     appToolTip.Show(ctl, AppToolTipIndex.CannotUseBlank);

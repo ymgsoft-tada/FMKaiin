@@ -27,7 +27,7 @@ wait FormMain2
 click navMaster
 click btnMasterIkaiKaihi
 wait FormMasterKaihi2
-expect-title 医会会費マスタ
+expect-title 医会会費マスター
 expect-value dvKaihi.Count 1145
 
 # 検索: 区分
@@ -68,7 +68,7 @@ expect-value dvKaihi.Count 1145
 # 追加
 key F2
 wait FormMasterKaihi2_DlgEntry
-expect-title 医会会費マスタ：追加
+expect-title 医会会費マスター：追加
 expect-value iSearchUsed.SelectedIndex 0
 # 必須を 1 つずつ満たしていく
 key F11

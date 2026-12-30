@@ -279,7 +279,7 @@ namespace App
 		/// </summary>
 		/// <remarks>
 		/// 字や欄の大きさ（DPI に合わせた拡大の率）は変えず、画面の枠だけを縮める。ファンクション キーの帯も画面の一部として一緒にスクロールする。
-		/// 縮める前の中の大きさを AutoScrollMinSize に入れておくので、Anchor や Dock で置いたコントロールは、縮めた枠に合わせて動かず、
+		/// 縮める前の中の大きさ（下・右の辺に付けた部品の分は除く）を AutoScrollMinSize に入れておくので、Anchor や Dock で置いたコントロールは、縮めた枠に合わせて動かず、
 		/// 元の位置のままスクロールする（AutoScrollMinSize を入れないと、下や右に寄せたコントロールが上や左へ詰まって重なる）。
 		/// フォーカスが移ると、Windows フォームがそのコントロールが見える所までスクロールする。
 		/// </remarks>
@@ -306,7 +306,9 @@ namespace App
 			}
 
 			// 中のコントロールの配置は、縮める前の大きさのままにする
-			this.AutoScrollMinSize = this.ClientSize;
+			//¶ 2026/12/30 CC 下・右の辺に付けた部品（ファンクション キーの帯）の大きさは除く（QA-173。理由は getDockedBottomRightSize）
+			Size docked = getDockedBottomRightSize();
+			this.AutoScrollMinSize = new Size(Math.Max(0, this.ClientSize.Width - docked.Width), Math.Max(0, this.ClientSize.Height - docked.Height));
 			this.AutoScroll = true;
 
 			// 縦だけはみ出すときは、縦のスクロール バーの分だけ幅を広げる（広げないと中の幅が足りなくなり、横のスクロール バーまで出る）。横も同じ
@@ -324,6 +326,41 @@ namespace App
 			y = Math.Max(area.Top,  Math.Min(y, area.Bottom - height));
 			this.StartPosition = FormStartPosition.Manual;
 			this.Location = new Point(x, y);
+		}
+
+		//¶ 2026/12/30 CC 追加（QA-173）
+		/// <summary>
+		/// 画面の下の辺に付けた（Dock が Bottom）見えている部品の高さの合計と、右の辺に付けた（Dock が Right）部品の幅の合計を返します。
+		/// </summary>
+		/// <remarks>
+		/// スクロールする画面（AutoScroll）は、中身の広さを、AutoScrollMinSize に、下・右の辺に付けた部品の大きさを足して決める
+		/// （上・左の辺に付けた部品と、Fill の部品は足さない）。
+		/// ファンクション キーの帯（FunctionKeyBar）は、既定で下の辺に付くので、足された分だけ中身が縦に伸び、帯が縮める前の位置より下へずれる。
+		/// そのため、fitToWorkingArea は、AutoScrollMinSize を、この大きさを除いて渡す。
+		/// </remarks>
+		Size getDockedBottomRightSize()
+		{
+			int width  = 0;
+			int height = 0;
+
+			foreach (Control control in this.Controls)
+			{
+				if (control.Visible == false)
+				{
+					continue;
+				}
+
+				if (control.Dock == DockStyle.Bottom)
+				{
+					height += control.Height;
+				}
+				else if (control.Dock == DockStyle.Right)
+				{
+					width += control.Width;
+				}
+			}
+
+			return new Size(width, height);
 		}
 
 		/// <summary>
