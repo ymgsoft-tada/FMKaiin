@@ -1,5 +1,10 @@
-# NG になる: QA-003・QA-004（記録を読んで判断する）
-# F028-F030-forms F028・F029・F030 の入力の検査（打鍵・貼り付け・読めない値・一覧に無い値・空・キー）。見るだけの命令が多いので、記録を読んで判断する
+# F028-F030-forms F028・F029・F030 の入力の検査（打鍵・貼り付け・読めない値・空・見えない字・キー）
+#   期待値: 空で F9 は必須の知らせで止まる。全角・和暦・6 桁・前後の空白の年月は、その月の 1 日として読む。年の打ち間違いから打ち直すと、月の 1 日になり帳票が出る（QA-001 の正しくは）。見えない字は欄に入らない（QA-005 の正しくは）。会員 10003 は藤沢　一郎（demo）
+#   範囲の外の年を端（令和 82 年 12 月）へ寄せること、2 桁の年を令和として読むこと（QA-020）は、仕様か決まっていないので今の表示を期待値にした
+#   開いたときの初めの値は今日の日付で変わるので表示だけ。読めない字（abc）で欄を離れたときの値、支払方法・在籍の欄に数字を打ったとき、Esc・Enter の動き、開け閉めの量は、決まりが無いので表示だけ
+#   読めない値・一覧に無い値で F9 を押す所（QA-003・QA-004）は、帳票が出ると流れが変わるので、F028-ym13・F028-kaiin・F029-year5・F029-iryo・F030-ym13 に分けた
+#qa QA-001 QA-005 QA-020
+#spec-open QA-020
 #db qa-demo
 #timeout 900
 login 1 mihon
@@ -13,81 +18,43 @@ show-text iTaishoYM
 # 空のまま F9
 type iTaishoYM
 vkey F9
-show-tooltip
-show-focus
+must expect-tooltip 空欄にする事はできません
+must expect-focus iTaishoYM
 # 全角・和暦・6 桁
 type iTaishoYM ２０２６／１１
 vkey Tab
-show-value iTaishoYM.Value
+must expect-value iTaishoYM.Value 2026/11/01
 type iTaishoYM R8.10
 vkey Tab
-show-value iTaishoYM.Value
+must expect-value iTaishoYM.Value 2026/10/01
 type iTaishoYM 202612
 vkey Tab
-show-value iTaishoYM.Value
+must expect-value iTaishoYM.Value 2026/12/01
 paste iTaishoYM \s2026/11\r\n
 vkey Tab
-show-value iTaishoYM.Value
+must expect-value iTaishoYM.Value 2026/11/01
 type iTaishoYM abc
 vkey Tab
 show-value iTaishoYM.Value
 show-text iTaishoYM
-# 無い月（QA-003）
-type iTaishoYM 2026/12
-vkey Tab
-type iTaishoYM 2026/13
-vkey F9
-show-top
-sleep 1500
-show-top
-chk wait FormReportPreview2
-show-value repInfo.MaxPage
-chk close
-wait FormOutSeikyuMinyukin2
-show-value iTaishoYM.Value
 # 年の打ち間違い（QA-001）
 type iTaishoYM 3026/12
 vkey Tab
-show-value iTaishoYM.Value
-show-text iTaishoYM
+must expect-text iTaishoYM 令和 82年12月
 type iTaishoYM 2026/12
 vkey Tab
-show-value iTaishoYM.Value
-show-text iTaishoYM
+must expect-value iTaishoYM.Value 2026/12/01
+must expect-text iTaishoYM 令和 08年12月
 vkey F9
-sleep 1500
-show-top
-chk msgbox OK
+wait-long FormReportPreview2 120
+close
 wait FormOutSeikyuMinyukin2
-key F12
-wait FormMain2
-click btnRepSeikyuMinyukin
-wait FormOutSeikyuMinyukin2
-# 一覧に無い会員（QA-004）
-type iTaishoYM 2026/12
-vkey Tab
-type iKaiinFrom 999999
-vkey Tab
-show-value iKaiinFrom.SelectedValue
-show-text iKaiinFrom
-type iKaiinFrom 010003
-vkey Tab
-show-value iKaiinFrom.SelectedValue
-show-text iKaiinFrom
+# 会員の欄
 type iKaiinFrom 10003
 vkey Tab
-show-value iKaiinFrom.SelectedValue
-show-text iKaiinFrom
-type iKaiinTo ありえない名前
-vkey F9
-sleep 1500
-show-top
-chk wait FormReportPreview2
-show-value repInfo.MaxPage
-chk close
-wait FormOutSeikyuMinyukin2
+must expect-value iKaiinFrom.SelectedValue 3
+must expect-text iKaiinFrom 藤沢　一郎
 set iKaiinFrom index:-1
-set iKaiinTo index:-1
 # 支払方法の欄に打つ
 focus iShiharaiFrom
 vkey D5
@@ -98,9 +65,9 @@ set iShiharaiFrom index:-1
 # 見えない字（QA-005）
 type iTaishoYM 2026/12
 vkey Ctrl+Shift+D6
-show-text iTaishoYM
+must expect-text iTaishoYM 2026/12
 vkey Tab
-show-value iTaishoYM.Value
+must expect-value iTaishoYM.Value 2026/12/01
 # Esc・Enter
 focus iTaishoYM
 vkey Enter
@@ -119,56 +86,36 @@ show-focus
 show-text iTaishoYear
 type iTaishoYear
 vkey F9
-show-tooltip
-show-focus
+must expect-tooltip 空欄にする事はできません
+must expect-focus iTaishoYear
 type iTaishoYear ２０２６
 vkey Tab
-show-value iTaishoYear.Value
+must expect-text iTaishoYear 令和 08年
 type iTaishoYear R7
 vkey Tab
-show-value iTaishoYear.Value
+must expect-text iTaishoYear 令和 07年
 type iTaishoYear 26
 vkey Tab
-show-value iTaishoYear.Value
-show-text iTaishoYear
+must expect-text iTaishoYear 令和 26年
 type iTaishoYear abc
 vkey Tab
-show-value iTaishoYear.Value
+show-text iTaishoYear
 type iTaishoYear 3026
 vkey Tab
-show-value iTaishoYear.Value
-show-text iTaishoYear
+must expect-text iTaishoYear 令和 82年
 type iTaishoYear 2026
 vkey Tab
-show-value iTaishoYear.Value
+must expect-text iTaishoYear 令和 08年
 key F12
 wait FormMain2
 click btnRepChosyuMeisaiYear
 wait FormOutChosyuMeisaiYear2
-type iTaishoYear 2025
-vkey Tab
-type iTaishoYear 20261
-vkey Tab
-show-value iTaishoYear.Value
-show-text iTaishoYear
-type iTaishoYear 20261
-vkey F9
-sleep 1500
-show-top
-chk wait FormReportPreview2
-show-value repInfo.MaxPage
-chk close
-wait FormOutChosyuMeisaiYear2
 type iTaishoYear 2026
 vkey Tab
-type iIryoFrom 99999
-vkey Tab
-show-value iIryoFrom.SelectedValue
-show-text iIryoFrom
 type iIryoFrom 20002
 vkey Tab
-show-value iIryoFrom.SelectedValue
-show-text iIryoFrom
+must expect-value iIryoFrom.SelectedValue 2
+must expect-text iIryoFrom 20002
 set iIryoFrom index:-1
 focus iZaisekiFrom
 vkey D3
@@ -176,9 +123,9 @@ show-value iZaisekiFrom.Text
 set iZaisekiFrom index:-1
 type iTaishoYear 2026
 vkey Ctrl+Shift+D6
-show-text iTaishoYear
+must expect-text iTaishoYear 2026
 vkey Tab
-show-value iTaishoYear.Value
+must expect-text iTaishoYear 令和 08年
 res
 repeat 15 key F12 | wait FormMain2 | click btnRepChosyuMeisaiYear | wait FormOutChosyuMeisaiYear2
 res
@@ -188,45 +135,31 @@ wait FormMain2
 # ===== F030
 open-time click:btnRepHikiKozaShukei FormOutHikiotoshiKozaShukei2
 show-focus
-expect-enabled iTaishoYMTo false
+must expect-enabled iTaishoYMTo false
 set rdoFukusu checked:true
 show-value iTaishoYMTo.Value
-expect-enabled iTaishoYMTo true
+must expect-enabled iTaishoYMTo true
 tab-order Tab 6
 type iTaishoYMTo
 vkey F9
-show-tooltip
-show-focus
+must expect-tooltip 空欄にする事はできません
+must expect-focus iTaishoYMTo
 type iTaishoYM
 vkey F9
-show-tooltip
-show-focus
+must expect-tooltip 空欄にする事はできません
+must expect-focus iTaishoYM
 set rdoTangetsu checked:true
-type iTaishoYM 2026/13
-vkey F9
-show-tooltip
-show-value iTaishoYM.Value
-type iTaishoYM 2026/12
-vkey Tab
-type iTaishoYM 2026/13
-vkey F9
-sleep 1500
-show-top
-chk wait FormReportPreview2
-chk show-value repInfo.MaxPage
-chk close
-wait FormOutHikiotoshiKozaShukei2
 type iTaishoYM ２０２６／１２
 vkey Tab
-show-value iTaishoYM.Value
+must expect-value iTaishoYM.Value 2026/12/01
 type iTaishoYM abc
 vkey Tab
 show-value iTaishoYM.Value
 type iTaishoYM 2026/12
 vkey Ctrl+Shift+D6
-show-text iTaishoYM
+must expect-text iTaishoYM 2026/12
 vkey Tab
-show-value iTaishoYM.Value
+must expect-value iTaishoYM.Value 2026/12/01
 res
 repeat 15 key F12 | wait FormMain2 | click btnRepHikiKozaShukei | wait FormOutHikiotoshiKozaShukei2
 res

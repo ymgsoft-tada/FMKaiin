@@ -1,4 +1,8 @@
 # FH-now このプロセスの中だけ今の日時をずらして、市民病院会費請求（F018）の初めの値を見る（QA-079・X08 の確かめ）。PC の時計は変えない
+#   期待値: 決まるまでいまの動き（期はいつもⅠ期、1〜3 月に開くと年は今日の年）を期待にする（QA-079）
+#   fake-now は、このプロセスの中だけ今の日時をずらす命令（tools/FhCommands.cs）。culture はカルチャーと今の日時を出す（tools/QaCommands.cs）
+#qa QA-079
+#spec-open QA-079
 #db qa-demo
 #timeout 900
 wait FormLogin2
@@ -10,14 +14,14 @@ wait-long FormMain2 120
 click navKaiin
 click btnXlsShiminByoin
 wait FormOutExcelShimingyoinKaihi2
-show-value iYear.Value
-show-text iYear
-show-text iPeriod
+must expect-value iYear.Value 2027/02/01
+must expect-text iYear R09
+must expect-text iPeriod Ⅰ期
 key F12
 wait FormMain2
 fake-now 2028/02/29 23:59:50
 culture
 click btnXlsShiminByoin
 wait FormOutExcelShimingyoinKaihi2
-show-value iYear.Value
-show-text iPeriod
+must expect-value iYear.Value 2028/02/01
+must expect-text iPeriod Ⅰ期

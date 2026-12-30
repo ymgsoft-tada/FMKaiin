@@ -1,6 +1,9 @@
-# 会費納付書: 年を打ち間違えて打ち直しても、普通に入れたときと同じものが出る（QA-001 の起き方。データは正しい）
-#   期待値: 2 つの出力が同じ。中身の比較は F034-ym.check.py
+# 会費納付書: 年を打ち間違えて打ち直しても、普通に入れたときと同じものが出る（QA-001 の起きた条件）
+#   期待値（QA-001 の正しくは）: 打ち直した月分は月の 1 日になり、2 つの出力が同じ。中身の比較は F034-ym.check.py
+#   範囲の外の年を端（令和 82 年 12 月）へ寄せること（QA-020）は、仕様か決まっていないので今の表示を期待値にした。処理日の値は表示だけ（出力の中で比べる）
 #   足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
+#qa QA-001 QA-020
+#spec-open QA-020
 #db qa-demo
 #timeout 600
 login 1 mihon
@@ -10,7 +13,7 @@ click btnXlsNofusho
 wait FormOutExcelNofusho2
 type iDateYM 2026/11
 press Tab
-show-value iDateYM.Value
+must expect-value iDateYM.Value 2026/11/01
 show-value iDate.Value
 set rdoNichii checked:true
 key F11
@@ -33,11 +36,11 @@ click btnXlsNofusho
 wait FormOutExcelNofusho2
 type iDateYM 3026/11
 press Tab
-show-text iDateYM
+must expect-text iDateYM 令和 82年12月
 show-value iDate.Value
 type iDateYM 2026/11
 press Tab
-show-value iDateYM.Value
+must expect-value iDateYM.Value 2026/11/01
 show-value iDate.Value
 set rdoNichii checked:true
 key F11

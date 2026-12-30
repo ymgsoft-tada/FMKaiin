@@ -1,5 +1,6 @@
-# 失敗する（QA-127）。期待は正しい動き
 # R011-load R011・R012・R013 を、負荷用のデータで出す。照らすのは R011-load.check.py。時間は result/timing.log
+#   期待値は正しい動き（r011_check.py の先頭）
+#qa QA-127 QA-119
 #db qa-load
 #timeout 3600
 login 1 mihon

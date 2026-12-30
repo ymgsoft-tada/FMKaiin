@@ -1,6 +1,9 @@
-# F007: 境目の値を入れた CSV（g12-main.csv）を取り込み、確認画面・取込結果・DB を見る。同じ CSV を 2 回目に読む
-#   QA-065（先頭の 0 だけが違う医籍登録番号の 2 行が、2 行とも取り込まれる）・QA-066（引用符で囲んだパス）・QA-067（空の行）は、show の結果で見る（expect で止めない）
+# F007: 境目の値を入れた CSV（g12-main.csv）を取り込み、確認画面・取込結果・DB を見る。同じ CSV を 2 回目に読む。最後に引用符で囲んだパスを渡す
+#   期待値: 医籍登録番号の先頭の 0 だけが違う 2 行は同じ人で、更新日時が新しい行を使う（QA-065・INV-80・INV-83）。区切りだけの空の行は読み飛ばす（QA-067）。引用符で囲んだパスも受け付ける（QA-066）
+#   画面の桁を超える値・改行・全角の電話番号はそのまま保存し（QA-069）、無い日付の入会年月日は読み飛ばす（QA-070）。どちらも仕様か決まっていないので、今の動きを期待値にした
 #   CSV のパスは、gen.py（F007/F007-gen.py）で作った W/scen/G12/data を指す。別の場所に作ったら書き換える
+#qa QA-065 QA-066 QA-067 QA-069 QA-070
+#spec-open QA-069 QA-070
 #db qa-demo
 #timeout 900
 sql UPDATE t_kaiin SET Kaiin_IsekiTorokuNo = NULL WHERE ID_Kaiin = 19
@@ -11,14 +14,11 @@ click btnMamisImport
 wait FormMamisImport2
 key F11
 expect-tooltip 空欄
-set iFile "D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-main.csv"
-key F11
-msgbox OK ファイルが存在しません。
-wait FormMamisImport2
 set iFile D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-main.csv
 key F11
 wait-long FormMamisImport2_DlgConfirm 60
-show-text lblSummary
+# CSV の人数は 14（16 行から、空の行と、先頭の 0 だけが違う 2 行めを除く。INV-80）
+must expect-text lblSummary CSVの会員数：14名*
 show-text lblSetting
 dump-table dvHead head1.tsv
 show-table dvHead
@@ -49,26 +49,31 @@ show-table dvDetail
 capture result1
 key F12
 wait FormMamisImport2
-show-sql SELECT COUNT(*) FROM t_mamis_log_detail
-show-sql SELECT Kaiin_Mail1 FROM t_kaiin WHERE ID_Kaiin = 2
-show-sql SELECT Kaiin_Mail1 FROM t_kaiin WHERE ID_Kaiin = 3
-show-sql SELECT Kaiin_IsekiTorokuNo FROM t_kaiin WHERE ID_Kaiin = 19
-show-sql SELECT LEN(Kaiin_Addr2) FROM t_kaiin WHERE ID_Kaiin = 1
-# 2 回目
+# 会員 10002 は、更新日時の新しい行（10:00、医籍登録番号 0300002）のメールアドレスになる（QA-065）
+must expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 2 AND Kaiin_Mail1 = 'g12.b1@example.jp'
+# 今の動き（QA-069）: 9 桁の医籍登録番号、改行の入った建物名、全角の電話番号、23 字の氏名が、そのまま入る
+must expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 19 AND LEN(Kaiin_IsekiTorokuNo) = 9
+must expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 1 AND LEN(Kaiin_Addr2) = 9
+must expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 1 AND Kaiin_Tel1 = '０４６６－００－０９０１'
+must expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 12 AND LEN(Kaiin_Name) = 23
+# 今の動き（QA-070）: 無い日付（2026/02/30）の入会年月日は読み飛ばし、前の値のまま。同じ行の卒業年月「2025/3」は 2025/03 で入る
+must expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 11 AND Kaiin_DateNyukai = #2026/04/01#
+must expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 11 AND Kaiin_DateSotsugyo = #2025/03/01#
+# 2 回目: 取り込んだ会員は「変更なし」か「対象外（退会）」になり、「取込可」の行は無い（INV-83）
 key F11
 wait-long FormMamisImport2_DlgConfirm 60
 show-text lblSummary
 dump-table dvHead head2.tsv
-show-table dvHead
+must expect-table-lacks dvHead 取込可
 select-row gridHead 1
 show-table dvDetail
 select-row gridHead 2
 show-table dvDetail
 key F12
 wait FormMamisImport2
+# 引用符で囲んだパス（エクスプローラーの「パスのコピー」の形）も受け付ける（QA-066）
+set iFile "D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-main.csv"
+key F11
+wait-long FormMamisImport2_DlgConfirm 60
 key F12
-wait FormMain2
-# 画面の桁を超えた値を、会員の画面で見る
-click btnKaiin
-wait-long FormKaiin2 60
-show-table dvKaiin
+wait FormMamisImport2

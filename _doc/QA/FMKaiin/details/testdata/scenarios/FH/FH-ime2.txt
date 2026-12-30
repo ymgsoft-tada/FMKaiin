@@ -1,4 +1,7 @@
 # FH-ime2 会員データの追加で、IME の確定（道具で起こす）が、フリガナの半角への直しと桁の制限を通るかを、打鍵（type）と比べる
+#   期待値: IME で確定した文字も、打鍵と同じに直る（フリガナは半角のカナになり、漢字は落ちる。氏名 15 字・フリガナ 30 字で止まる）。IME の使えない欄には入らない（notes/cannot-check.md の K-21）
+#   読みつきの確定でフリガナへ自動で入るか（H-11）は、正しい動きが決まっていないので見るだけ
+#   ime-commit は、キーを送らずに、欄の IME の文脈へ文字列を入れて確定させる命令（tools/FhCommands.cs）
 #db qa-demo
 #timeout 900
 login 1 mihon
@@ -8,31 +11,31 @@ click btnKaiin
 wait-long FormKaiin2 60
 key F2
 wait-long FormKaiin2_DlgEntry 60
-show-value iNameFurigana.ImeMode
-show-value iNameFurigana.MaxLength
-show-value iName.MaxLength
-show-value iMail1.ImeMode
+must expect-value iNameFurigana.ImeMode KatakanaHalf
+must expect-value iNameFurigana.MaxLength 30
+must expect-value iName.MaxLength 15
+must expect-value iMail1.ImeMode Disable
 # フリガナ: 全角のカタカナ・ひらがな・漢字
 ime-commit iNameFurigana ミホン　タロウかな漢字
-show-text iNameFurigana
+must expect-text iNameFurigana ﾐﾎﾝ ﾀﾛｳｶﾅ
 type iNameFurigana ミホン　タロウかな漢字
-show-text iNameFurigana
+must expect-text iNameFurigana ﾐﾎﾝ ﾀﾛｳｶﾅ
 # フリガナ: 上限を超える長さ
 type iNameFurigana
 ime-commit iNameFurigana {ア*100}
-show-text iNameFurigana
+must expect-text iNameFurigana ｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱｱ
 # 氏名: 読みつき（フリガナへの自動入力）と、上限を超える長さ
 type iNameFurigana
 ime-commit iName 見本　太郎|みほん　たろう
-show-text iName
+must expect-text iName 見本　太郎
 show-text iNameFurigana
 type iName
 type iNameFurigana
 type-read iName みほん　たろう|見本　太郎
-show-text iName
-show-text iNameFurigana
+must expect-text iName 見本　太郎
+must expect-text iNameFurigana ﾐﾎﾝ ﾀﾛｳ
 ime-commit iName {漢*100}
-show-text iName
+must expect-text iName 見本　太郎漢漢漢漢漢漢漢漢漢漢
 # IME が使えない欄
 ime-commit iMail1 あいう
-show-text iMail1
+must expect-text iMail1

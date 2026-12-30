@@ -1,7 +1,7 @@
-# NG になる: QA-001
-# G11-xls-qa001 引落データ作成で年を打ち間違えて直し、2027/01 が二重に残った後に、徴収明細書（R028）の 2027 年分を出す
-#   正しくは、2027 年分の 010001 は 1 月の 1 回分（口座① 28,650 円、口座② 500 円）。期待値は testdata/expected/demo/hikiotoshi_kaiin.csv の 2027/01
-#   照らすのは G11-xls-qa001.check.py
+# G11-xls-qa001 引落データ作成で 2027/01 の年を打ち間違えて直して作り、開き直して作り直した後に、徴収明細書（R028）の 2027 年分を出す
+#   期待値: 打ち直した年月は 1 日で保存され（台帳 QA-001 の「正しくは」）、作り直しは「既に存在します」の確かめになって、2027/01/31 の行はできない
+#   期待値: 2027 年分の 010001 は 1 月の 1 回分（口座① 28,650 円、口座② 500 円）。testdata/expected/demo/hikiotoshi_kaiin.csv の 2027/01。照らすのは G11-xls-qa001.check.py
+#qa QA-001
 #db qa-demo
 #timeout 900
 wait-long FormLogin2 300
@@ -34,9 +34,10 @@ set iDateYM 2027/01/01
 wait FormHikiotoshi2
 key F5
 msgbox Yes
+msgbox Yes
 msgbox OK
 wait FormHikiotoshi2
-show-sql SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/31#
+must expect-sql 0 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/31#
 show-sql SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/01#
 key F12
 wait FormMain2

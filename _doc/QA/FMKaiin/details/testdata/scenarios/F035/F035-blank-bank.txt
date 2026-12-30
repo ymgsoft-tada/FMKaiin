@@ -1,5 +1,7 @@
-# NG になる: QA-091
-# F035-blank-bank 振込元銀行に一覧に無い文字を打って空にすると、F11 で止まる（期待は正しい動き）。止まらずに登録すると、請求書（R015）で処理されない例外が出る
+# F035-blank-bank 振込元銀行に一覧に無い文字を打って空にしてから、F11 を押す
+#   期待値（QA-091 の正しくは）: 振込元銀行は必須で、F11 で止まる。DB の振込元は元のまま。止まらずに登録して画面が閉じたときは、次の wait で止まる
+#   知らせの文は台帳の「正しくは」に無いので比べない。空にする手順は、一覧に無い字を打つ道（QA-004 のいまの動き。F035.md の QA-091 と同じ起こし方）
+#qa QA-091
 #db qa-demo
 #timeout 900
 login 1 mihon
@@ -11,9 +13,9 @@ type iBank zzz
 vkey Tab
 expect-text iBank
 key F11
-expect-tooltip 空欄にする事はできません。
+must expect-sql 1 SELECT ID_Bank FROM t_basic
 wait FormMasterBasic2
 key F12
 msgbox Yes
 wait FormMain2
-expect-sql 1 SELECT ID_Bank FROM t_basic
+must expect-sql 1 SELECT ID_Bank FROM t_basic

@@ -1,5 +1,9 @@
+# X02 の段 6（1.0.1）: 1.1.0 で直した DB を、1.0.1 で開いて、引落金額確認表・FB データ・総合振込を出す
+#   期待値: 段 5 の訂正がそのまま読める（DB の全表の比べは、段ごとの Data.db の写しで別に行う）。余白の値は表示だけ
+#   x02.sh で、1 つのフォルダーの中で版を入れ替えながら a1〜a8 を順に流す（前の段の Data.db・out・hive.dat を使う）。1 本だけでは流せない
 login 1 mihon
 wait FormMain2
+must expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_Addr2 = '新の版で直した２'
 click navHikiotoshi
 click btnRepHikiotoshiKakunin
 wait FormOutHikiotoshiKakunin2
@@ -53,6 +57,6 @@ key F11
 filedialog out\furikomi101b.xls
 sleep 3000
 wait-long FormOutExcelFurikomi2 600
-expect-file out\furikomi101b.xls exists
+must expect-file out\furikomi101b.xls exists
 key F12
 wait FormMain2

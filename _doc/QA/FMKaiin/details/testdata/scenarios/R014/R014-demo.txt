@@ -10,8 +10,8 @@ wait FormHikiotoshi2
 set iDateYM 2027/01/01
 wait FormHikiotoshi2
 key F5
-msgbox Yes
-msgbox OK
+msgbox Yes 引落データを作成します
+msgbox OK 引落データを作成しました
 wait FormHikiotoshi2
 show-value iTotalCount.Value
 show-value iTotalCost.Value
@@ -444,7 +444,7 @@ set iKaiinTo index:-1
 set iShiharaiFrom index:-1
 set iShiharaiTo index:-1
 key F9
-msgbox OK
+msgbox OK 出力するデータがありません
 wait FormOutHikiotoshiKakunin2
 
 # d-nogenkin-kaiin
@@ -456,7 +456,7 @@ set iKaiinTo index:-1
 set iShiharaiFrom index:-1
 set iShiharaiTo index:-1
 key F9
-msgbox OK
+msgbox OK 出力するデータがありません
 wait FormOutHikiotoshiKakunin2
 key F12
 wait FormMain2

@@ -1,8 +1,12 @@
-# F021 QA-083（いまは NG）: 編集の登録が途中で失敗したとき、知らせが出て、半分だけ保存されず、失敗した編集が後の個別再作成で保存されない
-# 流す前に、別の sh で鍵の道具を待たせておく（作り方は QaJet.cs の先頭。F020/QaJet.cs を使う）。
+# F021: 編集の登録（10001 の 2025/04 の 2 行の金額を 11111・22222 に直す）が途中で失敗したとき
+#   期待値（QA-083 の正しくは）: 失敗を知らせ、半分だけ保存されない（11111・22222 の行は 0 件）
+# 流す前に、別の sh で鍵の道具を待たせておく（作り方は QaJet.cs の先頭。F020/QaJet.cs を使う）。鍵が無いと、登録が通って expect-sql の所で止まる
 #   QaJet lock <作業フォルダー>/F021-T01-save-fail/Data.db <パスワード> <同>/result/lockon.png <同>/result/lockoff.png \
 #     "UPDATE t_hikiotoshi SET LastUpdateUser = LastUpdateUser WHERE Hiki_Cost = 777" 300
 # 鍵をかけるのは、足した行（表の最後）だけ。同じ会員の 1 行めは離れた場所にあるので、鍵にかからない
+#qa QA-083
+#errlog-ok currently locked
+#errlog-ok の書き出しに失敗
 #db qa-demo
 #timeout 500
 login 1 mihon
@@ -42,7 +46,7 @@ key F11
 # 保存の失敗が知らされ、編集の画面に留まるか、元に戻る
 sleep 15000
 show-top
-expect-sql 0 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_Cost IN (11111, 22222)
+must expect-sql 0 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_Cost IN (11111, 22222)
 msgbox OK
 capture lockoff
 sleep 3000

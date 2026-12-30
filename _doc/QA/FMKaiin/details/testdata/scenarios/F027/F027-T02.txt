@@ -1,7 +1,11 @@
-# QA-003・QA-004（NG になる）: 会員の欄に一覧に無い文字や、読めない年月を打ってすぐ F9 を押すと、知らせなしに、条件を捨てて・前の値で帳票が出る
-#   期待値: 帳票を出さずに、その欄で止まる（または知らせる）。いまは印刷プレビューが開く
+# 引落金額確認表（F027）で、対象年月に読めない年月（2026/13）を打って、すぐ F9 を押す
+#   期待値（QA-003 の正しくは）: 帳票を出さずに、その欄で日付として読めないと知らせる
+#   知らせの言い回しと出し方（欄の横か、窓か）は決まっていないので比べない。窓で出たときは chk msgbox OK で閉じる。帳票が出ないことは、いちばん手前が条件の画面のままであること（msgbox-none）で確かめる
+#   もとは会員の欄の確かめ（QA-004）も入っていた。知らせで流れが変わるので F027-T02-kaiin に分けた
 #   足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
+#qa QA-003
 #db qa-demo
+#timeout 600
 login 1 mihon
 wait FormMain2
 click navHikiotoshi
@@ -11,13 +15,9 @@ type iTaishoYM 2026/11
 press Tab
 type iTaishoYM 2026/13
 vkey F9
-show-top
-wait FormReportPreview2
-sleep 1000
-capture F027-T02-month
-close
-wait FormOutHikiotoshiKakunin2
-type iKaiinFrom 010002
-vkey F9
-show-top
-wait FormOutHikiotoshiKakunin2
+sleep 1500
+chk msgbox OK
+must msgbox-none
+expect-focus iTaishoYM
+key F12
+wait FormMain2

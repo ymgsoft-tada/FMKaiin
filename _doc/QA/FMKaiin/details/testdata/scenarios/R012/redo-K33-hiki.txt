@@ -1,6 +1,7 @@
 # K-33 D5 同じ名前の PDF への上書き（R012・R013・R016・R017）。X09-m05-others の段を帳票ごとに流す。照らすのは redo-K33-hiki.check.py
 #   「いいえ」で保存し直さない・「はい」で上書き・読むだけで開かれているときは知らせてもとのファイルを変えない・放した後は保存できる
-#   足した命令（filedialog-over・lock-read・unlock・copy・file-info）は testdata/tools/proposed/QaCommands.cs のもの
+#   期待値: 上の 4 つ（「いいえ」で保存し直さない・「はい」で上書き・読むだけで開かれているときは知らせてもとのファイルを変えない・放した後は保存できる）が正しい動き（X09 の M-05）
+#   足した命令（filedialog-over・lock-read・unlock・copy・file-info）は tools/QaCommands.cs のもの（説明は tools/qa-commands.md）
 #db qa-demo
 #timeout 2400
 login 1 mihon

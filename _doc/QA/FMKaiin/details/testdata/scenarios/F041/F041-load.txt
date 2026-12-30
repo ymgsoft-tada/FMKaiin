@@ -1,5 +1,6 @@
 # F041-load F041～F047・F049 負荷用のデータで開く時間と、30 回の開け閉め（C4・C6）
 #   足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
+#look 開く時間と、開け閉めの後の資源の量を書き出すだけ（決まった上限が無いので比べない）
 #db qa-load
 #timeout 900
 login 1 mihon

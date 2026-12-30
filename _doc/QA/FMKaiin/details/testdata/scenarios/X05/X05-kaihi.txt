@@ -1,8 +1,11 @@
-# 医会会費マスタの訂正: 会費の表（t_kaihi）に鍵をかけて、内科医会（40400。会員 10001 などが入っている）の月額を直して登録する。その後、鍵を外して引落データ（2027/01）を作る
-# NG になる: QA-083（保存に失敗しても知らせが出ない。F11 の後の msgbox で止まる）
-#   期待値: 保存に失敗したことを知らせる。DB は変わらない
-# 鍵: UPDATE t_kaihi SET LastUpdate = LastUpdate（全行）。鍵なしで流すときは lockrun を使わない（capture の名前は同じでよい）
-# 鍵の合図は put で作る（capture は遅いことがある）
+# 医会会費マスタの訂正: 会費の表（t_kaihi）に鍵をかけて、内科医会（40400。会員 10001 などが入っている）の月額を直して登録する。その後、鍵を外して引落データ（2027/01）を作る。引落データは DB の月額で作られ、276,466 円（expected/demo/hikiotoshi_month.csv）
+#   期待値: 保存に失敗したことを知らせる（QA-083）。DB は変わらない（40400 の月額は 2000 のまま）
+#   鍵: UPDATE t_kaihi SET LastUpdate = LastUpdate（全行）。鍵の合図は put で作る（capture は遅いことがある）
+#   鍵は、別のプロセス（QaJet lock）が、put result\lockon.png でかけ、put result\lockoff.png で外す（README.md の lockrun）
+#   知らせの形は決まっていないので、知らせそのものは確かめない（メッセージで知らせたときは chk msgbox OK で閉じて進む）。閉じると一覧に戻る形で書いた
+#qa QA-083
+#errlog-ok の書き出しに失敗
+#errlog-ok currently locked
 #db qa-demo
 #timeout 900
 login 1 mihon
@@ -24,12 +27,12 @@ show-value oCostAll.Value
 put result\lockon.png on
 sleep 3000
 key F11
-msgbox OK
+sleep 2000
+must expect-sql 0 SELECT COUNT(*) FROM t_kaihi WHERE Kaihi_GetsugakuCost1 = 7777
+must expect-sql 2000 SELECT Kaihi_GetsugakuCost1 FROM t_kaihi WHERE CD_Kaihi = 40400
+chk msgbox OK
 wait-long FormMasterKaihi2 90
-show-top
 capture after-f11
-show-sql SELECT COUNT(*) FROM t_kaihi WHERE Kaihi_GetsugakuCost1 = 7777
-show-sql SELECT Kaihi_GetsugakuCost1 FROM t_kaihi WHERE CD_Kaihi = 40400
 put result\lockoff.png off
 sleep 3000
 key F12
@@ -43,6 +46,5 @@ key F5
 msgbox Yes
 msgbox OK 作成しました
 wait-long FormHikiotoshi2 120
-show-value iTotalCost.Value
-show-sql SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/01# AND Hiki_Cost = 7777
-show-sql SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/01#
+must expect-value iTotalCost.Value 276466
+must expect-sql 0 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/01# AND Hiki_Cost = 7777

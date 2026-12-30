@@ -13,7 +13,10 @@ for t in ('Yotei', 'Jisseki'):
         b = g11lib.xls_load(f)
         for sh in b.sheets:
             bad = sorted(a for a, x in sh.cells.items() if str(x.get('t', '')).startswith('#'))
-            print('NG' if bad else 'ok', t, c, sh.name, '「#」のセル', bad[:30])
+            if bad:
+                print('NG', t, c, sh.name, '「#」で出るセル 期待 [] / 実際', bad[:30])
+            else:
+                print('ok', t, c, sh.name, '「#」で出るセルは無い')
             ng += 1 if bad else 0
             if c == '5001':
                 rows = sorted({int(''.join(ch for ch in a if ch.isdigit())) for a, x in sh.cells.items() if '内科医会' in str(x.get('t', ''))})

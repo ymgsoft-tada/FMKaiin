@@ -56,8 +56,8 @@ else:
 
 L = ["# F031 宛名ラベルの画面から、R018〜R020（PDF）と R035（CSV）を出す（%s）。照らすのは %s.check.py（条件は %s.cases.json）" % (sett, name, name),
      "#db qa-%s" % sett, "#timeout %d" % (900 if sett != "load" else 3000), "wait-long FormLogin2 300"]
-L += [x for x in open(os.path.join(HERE, "dumps.inc"), encoding="utf-8").read().split("\n") if x]
-L += ["login 1 mihon", "wait-long FormMain2 300", "click navHikiotoshi", "res", "tick", "click btnRepAtenaLabel", "wait-long FormOutAtenaLabel2 300", "tick", "show-value lblCount.Text"]
+L += [x for x in open(os.path.join(HERE, "..", "R027", "dumps.inc"), encoding="utf-8").read().split("\n") if x]
+L += ["login 1 mihon", "wait-long FormMain2 300", "click navHikiotoshi", "res", "click btnRepAtenaLabel", "wait-long FormOutAtenaLabel2 300", "show-value lblCount.Text"]
 for c in C:
     L += ["# ---- " + c["id"], "set %s checked:true" % DEST[c["dest"]]]
     L += c["extra"]
@@ -70,8 +70,8 @@ for c in C:
         if c["empty"]:
             L += ["key F9", "msgbox OK 出力するデータがありません", "wait FormOutAtenaLabel2"]
         else:
-            L += ["tick", "key F9", "wait-long FormReportPreview2 900", "tick", "show-value repInfo.MaxPage", "click btnSave",
-                  "filedialog out\\%s.pdf" % c["id"], "wait-long FormReportPreview2 900", "tick", "close", "wait FormOutAtenaLabel2"]
+            L += ["key F9", "wait-long FormReportPreview2 900", "show-value repInfo.MaxPage", "click btnSave",
+                  "filedialog out\\%s.pdf" % c["id"], "wait-long FormReportPreview2 900", "close", "wait FormOutAtenaLabel2"]
     if c["csv"]:
         L += ["key F7", "filedialog out\\%s.csv" % c["id"], "wait-long FormLogView2 300", "dump-table Table out\\%s.csv.log.tsv" % c["id"], "click btnClose", "wait FormOutAtenaLabel2"]
 L += ["res", "key F12", "wait FormMain2", "res"]

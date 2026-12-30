@@ -1,5 +1,6 @@
-# QA-122 QA-122 この結果で NG になる（合計の欄で負の大きい金額が「…」で切れる）
 # R006-negsum 境界用のデータで、R008・R009 を出し直す（起こし直しの 2 回め）。照らすのは R006-negsum.check.py
+#   期待値: 合計の欄の負の大きい金額が、切れずに全部出る
+#qa QA-122
 #db qa-boundary
 #timeout 1200
 login 1 mihon

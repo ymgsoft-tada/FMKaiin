@@ -1,0 +1,27 @@
+# redo-RE-K34-ifax-ow iFAXデータ作成（F023）の実行結果の画面で、「ログ出力」の CSV を同じ名前へもう一度保存し、上書きの確認に「はい」で答える。K-34
+#   期待値: 上書きして、保存の知らせが出て、実行結果の画面に戻る
+#   もとは redo-RE-K34-ifax の後半
+#db qa-demo
+#timeout 900
+login 1 mihon
+wait-long FormMain2 90
+click navHikiotoshi
+click btnCreateIfaxFile
+wait FormCreateIfaxFile2
+key F11
+filedialog out\re-ifax.txt
+wait-long FormLogView2 120
+click btnLog
+filedialog out\re-ifax-log.csv
+msgbox OK
+wait FormLogView2
+expect-file out\re-ifax-log.csv exists
+click btnLog
+filedialog-over out\re-ifax-log.csv Yes
+msgbox OK
+wait FormLogView2
+expect-file out\re-ifax-log.csv exists
+click btnClose
+wait FormCreateIfaxFile2
+close
+wait FormMain2

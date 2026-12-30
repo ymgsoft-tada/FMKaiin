@@ -1,7 +1,9 @@
-# QA-118 QA-121 QA-123 QA-123 QA-124 QA-121 この不具合で NG になる。最後のブロックは QA-118 の例外で止まるので、それより前の PDF は R006-orphan.check.py を手で流して照らす。期待は正しい動き
-# R006-orphan マスターに無いもの・口座の欠けを、DB に直に入れて出す。照らすのは R006-orphan.check.py。作り方は mk_r006_orphan.py
+# R006-orphan マスターに無いもの・口座の欠けを、DB に直に入れて出す。照らすのは R006-orphan.check.py（部品は r006_check.py）。作り方は mk_r006_orphan.py
+#   期待値は正しい動き（r006_check.py の先頭）
 #   会員マスターに無い会員（ID 9999）の引落 2026/11、会費マスターに無い会費（ID 99999）の調整 2026/05 と引落 2026/12（会員 ID 1）
 #   会費 12000 の銀行を銀行マスターに無い 9999 に、12010 の口座番号を空に、12020 のコードを 0 に、会員 ID 2 の口座①の番号を空に
+#   会費マスターに無い会費の引落がある月（2026/12）の会費月別内訳は、R006-orphan-qa118 に分けた（F9 で止まると、この照らしが流れないため）
+#qa QA-121 QA-123 QA-124
 #db qa-demo
 #timeout 1200
 sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (900001, 9999, 1, #2026/11/01#, 1234, 1, #2026/11/10#, 1)
@@ -147,33 +149,5 @@ filedialog out\r009-o-t1.pdf
 wait-long FormReportPreview2 600
 close
 wait FormOutKaihiList2
-key F12
-wait FormMain2
-
-click navKaiin
-click btnRepKaihiUchiwakeMonth
-wait FormOutKaihiUchiwakeMonth2
-
-# r006-o2612
-set iTaishoYM 2026/12/01
-set iKaiinFrom index:-1
-set iKaiinTo index:-1
-set iZaisekiFrom index:1
-set iZaisekiTo index:2
-set iUchiwakeFrom index:0
-show-value iTaishoYM.Value
-show-value iKaiinFrom.SelectedValue
-show-value iKaiinTo.SelectedValue
-show-value iZaisekiFrom.SelectedIndex
-show-value iZaisekiTo.SelectedIndex
-show-value iUchiwakeFrom.SelectedIndex
-key F9
-wait-long FormReportPreview2 300
-show-value repInfo.MaxPage
-click btnSave
-filedialog out\r006-o2612.pdf
-wait-long FormReportPreview2 600
-close
-wait FormOutKaihiUchiwakeMonth2
 key F12
 wait FormMain2

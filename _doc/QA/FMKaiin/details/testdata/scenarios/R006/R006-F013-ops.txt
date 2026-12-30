@@ -1,4 +1,9 @@
-# R006-F013-ops F013・F014 の条件の画面の入力（F015・F016 は R006-F015-ops）。見るだけの命令が多いので、結果は result.log を読む
+# R006-F013-ops F013 会費月別内訳・F014 年会費内訳書の条件の画面の入力（F015・F016 は R006-F015-ops）
+#   期待値: 必須の欄を空にした F9 は「空欄にする事はできません。」で止まる。打ち方の違う年月・年は同じ値に読む。年を打ち間違えて直した後の F9 は、直した年月で帳票を出す（QA-001）。欄を離れずに F9 を押すと、打った値を使う。見えない字は欄に入らない（QA-005）。F9 の連打で、帳票は 1 つだけ出る
+#   無い日付（QA-003）と一覧に無い会員（QA-004）で F9 を押したときに出力しないことは、R006-F013-qa003・R006-F013-qa004 で確かめる。ここでは、そのときの欄の値を見るだけにする
+#   範囲の外の年月・年は端の値に、2 桁の年は令和になる、月だけは今年の月になる、を今の動きのまま期待値にした（QA-020・QA-172。決まっていない）。会員の欄に氏名だけが出ることも今の動きのまま（QA-027）
+#qa QA-001 QA-005
+#spec-open QA-020 QA-172 QA-027
 #db qa-demo
 #timeout 1500
 login 1 mihon
@@ -13,27 +18,30 @@ tab-order Enter 8
 # 必須
 set iTaishoYM
 key F9
-show-tooltip
-show-focus
+expect-tooltip 空欄にする事はできません。
+must expect-focus iTaishoYM
 msgbox-none
 # 年月の打ち方
 type iTaishoYM 202611
 vkey Tab
-show-value iTaishoYM.Value
+must expect-value iTaishoYM.Value 2026/11/01
 type iTaishoYM R8.11
 vkey Tab
-show-value iTaishoYM.Value
+must expect-value iTaishoYM.Value 2026/11/01
 type iTaishoYM ２０２６／１１
 vkey Tab
-show-value iTaishoYM.Value
+must expect-value iTaishoYM.Value 2026/11/01
+# 月だけ（QA-172）
 type iTaishoYM 11
 vkey Tab
-show-value iTaishoYM.Value
+must expect-value iTaishoYM.Value 2026/11/01
 type iTaishoYM 2026/2/30
 vkey Tab
 show-value iTaishoYM.Value
+# 無い月・読めない字（QA-003。知らせの形が決まっていないので、値を見るだけ）
 type iTaishoYM 2026/12
 vkey Tab
+must expect-value iTaishoYM.Value 2026/12/01
 type iTaishoYM 2026/13
 vkey Tab
 show-value iTaishoYM.Value
@@ -41,40 +49,34 @@ show-text iTaishoYM
 type iTaishoYM abc
 vkey Tab
 show-value iTaishoYM.Value
+# 範囲の外（QA-020）
 type iTaishoYM 1867/12
 vkey Tab
-show-value iTaishoYM.Value
+must expect-value iTaishoYM.Value 1868/01/01
 type iTaishoYM 2101/01
 vkey Tab
-show-value iTaishoYM.Value
+must expect-value iTaishoYM.Value 2100/12/31
 paste iTaishoYM 2026/11
 vkey Tab
-show-value iTaishoYM.Value
+must expect-value iTaishoYM.Value 2026/11/01
+# 見えない字（QA-005）
 type iTaishoYM 2026/12
 vkey Ctrl+Shift+D6
 vkey Tab
-show-value iTaishoYM.Value
-show-text iTaishoYM
+must expect-value iTaishoYM.Value 2026/12/01
+must expect-text iTaishoYM 令和 08年12月
 # QA-001: 年を打ち間違えて直す
 type iTaishoYM 3026/11
 vkey Tab
 type iTaishoYM 2026/11
 vkey Tab
-show-value iTaishoYM.Value
+expect-value iTaishoYM.Value 2026/11/01
 key F9
-show-top
-msgbox OK
-wait FormOutKaihiUchiwakeMonth2
-# QA-003: 2026/13 と打ち、欄を離れずに F9
-set iTaishoYM 2026/11/01
-type iTaishoYM 2026/13
-vkey F9
 wait-long FormReportPreview2 180
 show-value repInfo.MaxPage
 close
 wait FormOutKaihiUchiwakeMonth2
-show-value iTaishoYM.Value
-# 欄を離れずに F9（打った値を使うか）
+# 欄を離れずに F9（打った値を使う）
 set iTaishoYM 2026/12/01
 type iTaishoYM 2026/10
 vkey F9
@@ -82,20 +84,20 @@ wait-long FormReportPreview2 180
 show-value repInfo.View.Count
 close
 wait FormOutKaihiUchiwakeMonth2
-show-value iTaishoYM.Value
-# QA-004・会員の欄
+must expect-value iTaishoYM.Value 2026/10/01
+# 会員の欄（一覧に無い値は QA-004。値を見るだけ）
 set iTaishoYM 2026/12/01
 type iKaiinFrom 10003
 vkey Tab
-show-value iKaiinFrom.SelectedValue
-show-text iKaiinFrom
+must expect-value iKaiinFrom.SelectedValue 3
+must expect-text iKaiinFrom 藤沢　一郎
 type iKaiinFrom 010003
 vkey Tab
 show-value iKaiinFrom.SelectedValue
 type iKaiinFrom 見本
 vkey Tab
-show-value iKaiinFrom.SelectedValue
-show-text iKaiinFrom
+must expect-value iKaiinFrom.SelectedValue 1
+must expect-text iKaiinFrom 見本　太郎
 type iKaiinFrom ミホン
 vkey Tab
 show-value iKaiinFrom.SelectedValue
@@ -105,35 +107,29 @@ show-value iKaiinFrom.SelectedValue
 show-text iKaiinFrom
 paste iKaiinFrom 10004
 vkey Tab
-show-value iKaiinFrom.SelectedValue
+must expect-value iKaiinFrom.SelectedValue 4
+# 見えない字（QA-005）。会員 ID は、コード 1000N の会員が N
 type iKaiinFrom 10005
 vkey Ctrl+Shift+D6
 vkey Tab
-show-value iKaiinFrom.SelectedValue
+must expect-value iKaiinFrom.SelectedValue 5
 show-text iKaiinFrom
 set iKaiinFrom index:-1
-type iKaiinTo 99998
-vkey F9
-wait-long FormReportPreview2 180
-show-value repInfo.MaxPage
-close
-wait FormOutKaihiUchiwakeMonth2
-show-value iKaiinTo.SelectedValue
-# 在籍区分・月別会費内訳の打鍵
+# 在籍区分・月別会費内訳の打鍵（一覧に無い値は QA-004。値を見るだけ）
 type iZaisekiFrom 3
 vkey Tab
-show-value iZaisekiFrom.SelectedIndex
-show-text iZaisekiFrom
+must expect-value iZaisekiFrom.SelectedIndex 3
+must expect-text iZaisekiFrom 3：退会
 type iZaisekiFrom 退会
 vkey Tab
-show-value iZaisekiFrom.SelectedIndex
+must expect-value iZaisekiFrom.SelectedIndex 3
 type iZaisekiFrom 9
 vkey Tab
 show-value iZaisekiFrom.SelectedIndex
 show-text iZaisekiFrom
 type iUchiwakeFrom 必要
 vkey Tab
-show-value iUchiwakeFrom.SelectedIndex
+must expect-value iUchiwakeFrom.SelectedIndex 2
 type iUchiwakeFrom xyz
 vkey Tab
 show-value iUchiwakeFrom.SelectedIndex
@@ -154,14 +150,13 @@ focus iUchiwakeFrom
 vkey Tab
 vkey Left
 show-focus
-# F9 の連打
+# F9 の連打（帳票は 1 つだけ）
 focus iTaishoYM
 vkey F9 3 50
 wait-long FormReportPreview2 180
 close
 wait FormOutKaihiUchiwakeMonth2
 msgbox-none
-show-top
 # 取り消し
 key F9
 wait-long FormReportPreview2 180
@@ -184,62 +179,68 @@ open-time click:btnRepKaihiUchiwakeYear FormOutKaihiUchiwakeYear2
 tab-order Shift+Tab 8
 set iTaishoYear
 key F9
-show-tooltip
-show-focus
+expect-tooltip 空欄にする事はできません。
+must expect-focus iTaishoYear
 msgbox-none
 type iTaishoYear 2025
 vkey Tab
-show-value iTaishoYear.Value
-show-text iTaishoYear
+must expect-value iTaishoYear.Value 2025/12/31 23:59:59
+must expect-text iTaishoYear 令和 07年
 type iTaishoYear R7
 vkey Tab
-show-value iTaishoYear.Value
+must expect-value iTaishoYear.Value 2025/12/31 23:59:59
 type iTaishoYear H31
 vkey Tab
-show-value iTaishoYear.Value
+must expect-value iTaishoYear.Value 2019/12/31 23:59:59
 show-text iTaishoYear
+# 2 桁の年（QA-020）
 type iTaishoYear 8
 vkey Tab
-show-value iTaishoYear.Value
+must expect-value iTaishoYear.Value 2026/12/31 23:59:59
 type iTaishoYear ２０２４
 vkey Tab
-show-value iTaishoYear.Value
+must expect-value iTaishoYear.Value 2024/12/31 23:59:59
+# 読めない値（QA-003。値を見るだけ）
 type iTaishoYear 2026/13
 vkey Tab
 show-value iTaishoYear.Value
 type iTaishoYear abc
 vkey Tab
 show-value iTaishoYear.Value
+# 範囲の外（QA-020）
 type iTaishoYear 1867
 vkey Tab
-show-value iTaishoYear.Value
+must expect-value iTaishoYear.Value 1868/01/01
 type iTaishoYear 2101
 vkey Tab
-show-value iTaishoYear.Value
+must expect-value iTaishoYear.Value 2100/12/31 23:59:59
+# 年を打ち間違えて直す（QA-001）
 type iTaishoYear 3026
 vkey Tab
 type iTaishoYear 2026
 vkey Tab
-show-value iTaishoYear.Value
+must expect-value iTaishoYear.Value 2026/12/31 23:59:59
+# 欄を離れずに F9（打った値を使う）
 type iTaishoYear 2025
 vkey F9
 wait-long FormReportPreview2 180
 capture f014-noleave
 close
 wait FormOutKaihiUchiwakeYear2
-show-value iTaishoYear.Value
+must expect-value iTaishoYear.Value 2025/12/31 23:59:59
 type iKaiinFrom 10003
 vkey Tab
-show-value iKaiinFrom.SelectedValue
-show-text iKaiinFrom
+must expect-value iKaiinFrom.SelectedValue 3
+must expect-text iKaiinFrom 10003
 type iKaiinFrom 見本
 vkey Tab
-show-value iKaiinFrom.SelectedValue
-show-text iKaiinFrom
+must expect-value iKaiinFrom.SelectedValue 1
+must expect-text iKaiinFrom 10001
 type iKaiinFrom 99998
 vkey Tab
 show-value iKaiinFrom.SelectedValue
 set iKaiinFrom index:-1
+# F9 の連打（帳票は 1 つだけ）
 focus iTaishoYear
 vkey F9 3 50
 wait-long FormReportPreview2 180

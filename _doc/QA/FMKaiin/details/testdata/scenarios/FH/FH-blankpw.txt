@@ -1,4 +1,8 @@
 # FH-blankpw 空白 2 字のパスワードの担当者でログインできるか（F038 B5 の確かめ。ログイン画面は call iCode.Focus の後なら type が動く）
+#   期待値: パスワードは完全一致で調べる（notes/cannot-check.md の K-11）。空白 1 字・3 字では「パスワードが異なります」、2 字で入れる
+#   空白だけのパスワードを持てることは、決まるまでいまの動きを期待にする（QA-098）
+#qa QA-098
+#spec-open QA-098
 #db qa-demo
 #timeout 400
 sql UPDATE t_tantosha SET TNT_Password = '  ' WHERE CD_Tanto = 2
@@ -8,17 +12,15 @@ type iCode 2
 type iPwd \s
 show-text iPwd
 click btnLogin
-show-tooltip
+expect-tooltip パスワードが異なります
 wait FormLogin2
 call iCode.Focus
 type iPwd \s\s\s
-show-text iPwd
 click btnLogin
-show-tooltip
+expect-tooltip パスワードが異なります
 wait FormLogin2
 call iCode.Focus
 type iPwd \s\s
-show-text iPwd
 click btnLogin
 wait-long FormMain2 60
-show-text lblLoginUser
+must expect-text lblLoginUser ログイン：見本　次郎

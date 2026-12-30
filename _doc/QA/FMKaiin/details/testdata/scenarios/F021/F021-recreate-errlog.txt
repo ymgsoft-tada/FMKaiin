@@ -1,17 +1,20 @@
-# F021 引落データ編集: 金額を直した後、同じ画面のまま作り直すと、エラーログに「書き戻す先の行がありません。」が書かれる（QA-010）
-# 直るまでは NG になる。画面と金額は正しい
-#db demo
+# F021 引落データ編集: 2027/01 を作って金額を直した後、同じ画面のまま作り直す
+#   期待値: 作り直すと、直した金額は消えて会費設定どおりに戻る（2027/01 は 276,466 円。F020-ops・F020-kaitei と同じ）。エラーログに書かれない（QA-010 の正しくは。書かれると最後に err.log の NG が出る）
+#   もとは #db demo（テンプレートに架空データを入れる道具）だったが、この版のツリーには道具が無いので qa-demo にし、qa-demo に無い 2027/01 を作る形にした
+#qa QA-010
+#db qa-demo
 login 1 mihon
 wait FormMain2
 click navHikiotoshi
 click btnHikiotoshi
 wait FormHikiotoshi2
-set iDateYM 2026/12/01
+set iDateYM 2027/01/01
 wait FormHikiotoshi2
 key F5
 msgbox Yes 引落データを作成します
 msgbox OK 引落データを作成しました
 wait FormHikiotoshi2
+expect-value iTotalCost.Value 276466
 select-row grid 5
 key F8
 wait FormHikiotoshi2_DlgEntry
@@ -19,10 +22,11 @@ select-row grid 0
 set iCost 12700
 key F11
 wait FormHikiotoshi2
-show-sql SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01#
+show-sql SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/01#
 key F5
 msgbox Yes 既に存在します
 msgbox Yes 元には戻せません
 msgbox OK 引落データを作成しました
 wait FormHikiotoshi2
-show-sql SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01#
+must expect-sql 276466 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/01#
+must expect-value iTotalCost.Value 276466

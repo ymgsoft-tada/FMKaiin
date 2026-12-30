@@ -1,5 +1,7 @@
-# QA-145: 銀行・支店がマスターに無い振込先は、知らせるか、コードを出す。金額は落ちない
-#   足した命令は R036/R036-commands.cs。使い方はそのファイルの先頭
+# R029-kake 会費の振込先を、マスターに無い銀行・支店だけ未登録・銀行だけ未登録・口座の欄の未登録にして、2026/12 の総合振込を出す
+# 期待値: 金額と合計は落ちない（R029-kake.check.py。furi.py）。分かっている銀行名やコードは出す（QA-145 の「正しくは」。支店だけ未登録の 40300 は銀行名、マスターに無い 40200 は 7777）
+#   登録が足りない振込先を知らせること（QA-145）は、知らせの形が決まっていないので、ここでは確かめない
+#qa QA-145
 #db qa-demo
 #timeout 900
 sql UPDATE t_kaihi SET Kaihi_BankCode = NULL, Kaihi_BankCodeShiten = NULL, Kaihi_BankKozaType = NULL, Kaihi_BankKozaNo = NULL WHERE CD_Kaihi = 40100
@@ -13,6 +15,8 @@ sql UPDATE t_kaihi SET Kaihi_BankKozaNo = '0000000' WHERE CD_Kaihi = 40800
 sql UPDATE t_kaihi SET Kaihi_BankKozaNo = '0000123' WHERE CD_Kaihi = 40900
 sql UPDATE t_kaihi SET Kaihi_BankCode = 7777, Kaihi_BankCodeShiten = 777, Kaihi_BankKozaNameKana = '1' WHERE CD_Kaihi = 41000
 sql UPDATE t_hikiotoshi SET ID_Kaihi = 88888 WHERE Hiki_DateYM = #2026/12/01# AND ID_Kaihi IN (SELECT ID_Kaihi FROM t_kaihi WHERE CD_Kaihi = 41200)
+dump-sql out\kaihi.tsv SELECT CD_Kaihi, Kaihi_BankCode, Kaihi_BankCodeShiten, Kaihi_BankKozaNo FROM t_kaihi
+dump-sql out\bank.tsv SELECT BCD_Code, BCD_CodeShiten, BCD_Name FROM t_bank_code
 login 1 mihon
 wait-long FormMain2 90
 click navHikiotoshi
@@ -34,3 +38,4 @@ sleep 1500
 wait-long FormOutExcelFurikomi2 120
 tick
 file-info out\kake.xlsx
+expect-file out\kake.xlsx exists

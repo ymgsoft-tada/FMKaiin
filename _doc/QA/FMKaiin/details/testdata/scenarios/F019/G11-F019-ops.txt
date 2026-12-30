@@ -1,12 +1,16 @@
-# F019 年間会費徴収書類の画面: 初めの状態・年の打ち方・会員の選び方・退会者の扱い・保存の画面（取り消し・拡張子・上書き・開かれたファイル・読み取り専用）・2 度押し・開閉のくり返し
-#   足した命令（dialog-show・filedialog-ow・lock・attr・file-info・tick）は R036/R036-commands.cs
+# F019 年間会費徴収書類の画面: 初めの状態・年の打ち方・会員の選び方・退会者の扱い・保存の画面（取り消し・拡張子）・2 度押し・開閉のくり返し
+#   期待値: 初めの状態、必須の知らせ、登録のある会員の選び方、退会者はチェックを付けたときだけ選べ、外すと欄も空になる（QA-077）、データの無い年の知らせ、取り消し・拡張子の扱い
+#   範囲の外の年と 2 桁の年（QA-020）は仕様か決まっていないので、今の動き（端の日付・令和）を期待値にした。読めない年（QA-003）・一覧に無い会員（QA-004）・見えない字（QA-005）は表示だけ
+#   上書きと開かれたファイルへの保存は G11-F019-ow で確かめる
+#qa QA-003 QA-004 QA-005 QA-020 QA-077
+#spec-open QA-020
 #db qa-demo
 #timeout 1500
 login 1 mihon
 wait FormMain2
 click navKaiin
 open-time click:btnXlsNenkanChoshu FormOutExcelNenkanChoshu2
-show-focus
+expect-focus iYear
 show-text iYear
 expect-value iYear.Value 2026/12/01
 expect-value rdoYotei.Checked true
@@ -18,7 +22,7 @@ tab-order Shift+Tab 5
 capture F019-initial
 # ---- 会員を選ばずに F11
 vkey F11
-show-tooltip
+expect-tooltip 空欄
 msgbox-none
 # ---- 年の打ち方
 type iYear H31
@@ -33,29 +37,29 @@ press Tab
 expect-value iYear.Value.Year 2019
 type iYear １９９９
 press Tab
-show-value iYear.Value
+must expect-value iYear.Value.Year 1999
 type iYear abc
 press Tab
 show-value iYear.Value
 show-text iYear
 type iYear 26
 press Tab
-show-value iYear.Value
+must expect-value iYear.Value.Year 2044
 type iYear 3026
 press Tab
-show-value iYear.Value
+must expect-value iYear.Value 2100/12/31
 type iYear 2026
 press Tab
 expect-value iYear.Value.Year 2026
 show-value iYear.Value
 type iYear 1867
 press Tab
-show-value iYear.Value
+must expect-value iYear.Value 1868/01/01
 type iYear 2026
 press Tab
 paste iYear 2025\r\n
 press Tab
-show-value iYear.Value
+must expect-value iYear.Value.Year 2025
 type iYear 2026
 vkey Ctrl+Shift+D6
 show-text iYear
@@ -65,8 +69,8 @@ show-text iYear
 # 空のまま F11
 type iYear
 vkey F11
-show-tooltip
-show-focus
+expect-tooltip 空欄
+must expect-focus iYear
 type iYear 2026
 press Tab
 # ---- 会員の欄
@@ -79,19 +83,20 @@ show-tooltip
 msgbox-none
 type iKaiinFrom 見本　太郎
 press Tab
-show-value iKaiinFrom.SelectedValue
+must expect-value iKaiinFrom.SelectedValue 1
 type iKaiinFrom 10001
 press Tab
-show-value iKaiinFrom.SelectedValue
-# 退会者（010008）は、チェックを付けたときだけ選べる
+must expect-value iKaiinFrom.SelectedValue 1
+# 退会者（010008）は、チェックを付けたときだけ選べる。付けていなければ、8 番めは在籍の 010010
 set iKaiinFrom index:7
-show-value iKaiinFrom.SelectedValue
+must expect-value iKaiinFrom.SelectedValue 10
 set chkTaikai checked:true
 set iKaiinFrom index:7
 expect-value iKaiinFrom.SelectedValue 8
+# チェックを外すと、退会者の選択が外れ、欄の氏名も消える（QA-077）
 set chkTaikai checked:false
-show-value iKaiinFrom.SelectedValue
-show-text iKaiinFrom
+must expect-value iKaiinFrom.SelectedValue
+must expect-value iKaiinFrom.Text
 # 2026 年に入会期間も調整も無い退会者（010009 は 2015 年に退会）
 set chkTaikai checked:true
 set iKaiinFrom index:8
@@ -113,11 +118,10 @@ wait FormOutExcelNenkanChoshu2
 # 予定通知書は、2030 年でも会費設定から作れる
 set rdoYotei checked:true
 vkey F11
-dialog-show
 filedialog out\y2030.xlsx
 sleep 1500
 wait FormOutExcelNenkanChoshu2
-file-info out\y2030.xlsx
+expect-file out\y2030.xlsx exists
 type iYear 2026
 press Tab
 # ---- 保存の画面
@@ -131,7 +135,6 @@ expect-file out\cancel.xlsx missing
 vkey F11 2 200
 filedialog cancel
 sleep 1500
-show-top
 msgbox-none
 wait FormOutExcelNenkanChoshu2
 # .xls と拡張子なし
@@ -146,38 +149,9 @@ filedialog out\noext
 sleep 1500
 wait FormOutExcelNenkanChoshu2
 expect-file out\noext.xlsx exists
-# 同じ名前: いいえ → 変わらない、はい → 上書き
-key F11
-filedialog out\ow.xlsx
-sleep 1500
-wait FormOutExcelNenkanChoshu2
-file-info out\ow.xlsx
-set rdoJisseki checked:true
-key F11
-filedialog-ow out\ow.xlsx No
-wait FormOutExcelNenkanChoshu2
-file-info out\ow.xlsx
-key F11
-filedialog-ow out\ow.xlsx Yes
-sleep 1500
-wait FormOutExcelNenkanChoshu2
-file-info out\ow.xlsx
-# 開かれているファイルへ
-copy out\ow.xlsx out\ow-before.xlsx
-lock out\ow.xlsx
-set rdoYotei checked:true
-key F11
-filedialog-ow out\ow.xlsx Yes
-show-top
-msgbox OK
-wait FormOutExcelNenkanChoshu2
-unlock
-file-info out\ow.xlsx
-# 読み取り専用のファイルは、Windows の保存の画面が先に断るので、製品の保存まで届かない（前の回で確かめた）。保存の途中の失敗は X05 で確かめる
 # Esc
 vkey Escape
 sleep 500
-show-top
 wait FormOutExcelNenkanChoshu2
 res
 repeat 25 key F12 | wait FormMain2 | click btnXlsNenkanChoshu | wait FormOutExcelNenkanChoshu2

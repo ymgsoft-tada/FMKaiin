@@ -1,5 +1,7 @@
-# QA-004: 一覧に無いグループを打って F11 を押したら、その欄で知らせて、出力に進まない（probe の結果を見る。保存の画面が出たら NG）
-#   足した命令は R036/R036-commands.cs。使い方はそのファイルの先頭
+# F023 iFAXデータ作成: 一覧に無いグループを打って、すぐ F11 を押す
+#   期待値（QA-004 の正しくは）: 出力せずに、その欄で一覧に無いことを知らせる。保存の画面は出ない
+#   知らせの言い回しと出し方（欄の横か、窓か）は決まっていないので比べない。窓で出たときは chk msgbox OK で閉じる。保存の画面が出ないことは、フォーカスがその欄にあることで確かめる。出たときは chk filedialog cancel で閉じて先へ進む
+#qa QA-004
 #db qa-boundary
 #timeout 900
 login 1 mihon
@@ -8,5 +10,11 @@ click navHikiotoshi
 click btnCreateIfaxFile
 wait FormCreateIfaxFile2
 type iIfax xyz
-probe F11
-show-text iIfax
+vkey F11
+sleep 1500
+chk msgbox OK
+must expect-focus iIfax
+chk filedialog cancel
+wait FormCreateIfaxFile2
+close
+wait FormMain2

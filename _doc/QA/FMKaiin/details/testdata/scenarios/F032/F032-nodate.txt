@@ -1,5 +1,7 @@
-# QA-003: 無い年月・日付を打って F11 を押したら、前の値のまま進まずに、その欄で知らせる（probe で保存の画面が出たら NG）
-#   足した命令は R036/R036-commands.cs。使い方はそのファイルの先頭
+# F032 医師信用組合振込データ一覧で、無い年月・日付を打って、すぐ F11 を押す
+#   期待値（QA-003 の正しくは）: 保存へ進まずに、その欄で日付として読めないと知らせる
+#   知らせの文は台帳の「正しくは」に決まった言い回しが無いので比べず、知らせが出ていることだけを must expect-tooltip [ で見る（expect-tooltip は表示を「[見出し] 本文」の形で読むので、「[」はどの知らせにも合う）。保存の画面が出ないことは、フォーカスがその欄にあることで確かめる。出たときは chk filedialog cancel で閉じて先へ進む
+#qa QA-003
 #db qa-demo
 #timeout 600
 login 1 mihon
@@ -10,10 +12,22 @@ wait FormOutExcelFurikomi2
 type iDateYM 2026/11
 press Tab
 type iDateYM 2026/13
-probe F11
-show-text iDateYM
+vkey F11
+sleep 1000
+must expect-focus iDateYM
+must expect-tooltip [
+chk filedialog cancel
+wait FormOutExcelFurikomi2
+type iDateYM 2026/11
+press Tab
 type iDate 2026/12/18
 press Tab
 type iDate 2026/11/31
-probe F11
-show-text iDate
+vkey F11
+sleep 1000
+must expect-focus iDate
+must expect-tooltip [
+chk filedialog cancel
+wait FormOutExcelFurikomi2
+key F12
+wait FormMain2

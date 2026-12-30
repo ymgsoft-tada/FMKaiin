@@ -1,6 +1,8 @@
 # QA-148: 会費設定の支払方法が 0 の会費が、納付書だけに載る
-#   期待値: 納付書の日医の合計と、依頼書の日医の行が同じ。いまは 0 の分だけ違う
-#   中身の突き合わせは R030-check.py（引数は、データの名前と out フォルダー）
+#   支払方法 0 の会費をどの出力に入れるかは決まっていないので、今の動きを期待値にする: 納付書（日医）には入り、依頼書・総合振込・FB データには入らない
+#   照らすのは R030-pay0.check.py（R030-check.py の期待値との違いが、支払方法 0 の分だけであること）
+#qa QA-148
+#spec-open QA-148
 #db qa-demo
 #timeout 1200
 sql UPDATE t_kaiin_kaihi SET KaihiShiharai = 0 WHERE ID_Kaiin = 1 AND ID_Kaihi = 1

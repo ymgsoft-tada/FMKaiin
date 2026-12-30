@@ -1,4 +1,6 @@
 # RB-etc 倍率の確かめ（C2）: 印刷プレビュー（ページと倍率の一覧）・余白設定・実行結果・在籍期間・取込履歴 F051〜F055
+#   倍率を上げて流す（印 #dpi-aware）。layout-check は欄の配置を書き出す命令（tools/RbCommands.cs。判定はしない）
+#dpi-aware
 #db qa-demo
 #timeout 1200
 login 1 mihon

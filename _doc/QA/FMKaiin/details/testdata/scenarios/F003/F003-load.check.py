@@ -1,19 +1,21 @@
 # R034 の CSV（out\kaiin*.csv）を、出力の直前に書き出した一覧の表（out\kaiin*-list.tsv）と突き合わせる
-# 使い方: python r034check.py <作業フォルダー>
+# 使い方: python F003-load.check.py <作業フォルダー>
+# 違いは「NG <ファイル>: <確かめの名前> 期待 … / 実際 …」の形で出す（確かめの名前に、流すたびに変わる値を入れない）
 import csv, os, re, sys
 
 work = sys.argv[1]
 ok = 0
 ng = 0
 
-def report(cond, msg):
+def report(cond, msg, expected=None, actual=None):
     global ok, ng
+    detail = '' if expected is None else ' 期待 %s / 実際 %s' % (expected, actual)
     if cond:
         ok += 1
-        print('ok ' + msg)
+        print('ok ' + msg + detail)
     else:
         ng += 1
-        print('NG ' + msg)
+        print('NG ' + msg + detail)
 
 def read_tsv(path):
     # 行の終わりは LF だけ。備考の中の改行は CRLF のまま入っている
@@ -67,18 +69,19 @@ MAP = [
 ]
 
 def check(csvpath, tsvpath):
-    print('-- ' + os.path.basename(csvpath))
+    name = os.path.basename(csvpath)
+    print('-- ' + name)
     raw = open(csvpath, 'rb').read()
-    report(raw[:3] == b'\xef\xbb\xbf', 'UTF-8 の BOM が付いている')
-    report(raw.count(b'\n') == raw.count(b'\r\n'), '行の終わりがすべて CRLF')
+    report(raw[:3] == b'\xef\xbb\xbf', name + ': UTF-8 の BOM が付いている')
+    report(raw.count(b'\n') == raw.count(b'\r\n'), name + ': 行の終わりがすべて CRLF', raw.count(b'\n'), raw.count(b'\r\n'))
     csvrows = list(csv.reader(open(csvpath, encoding='utf-8-sig', newline='')))
     head = csvrows[0]
     body = csvrows[1:]
-    report(len(head) == 87, '見出しが 87 列（%d）' % len(head))
-    report(all(len(r) == len(head) for r in body), 'どの行も見出しと同じ列の数')
+    report(len(head) == 87, name + ': 見出しの列の数', 87, len(head))
+    report(all(len(r) == len(head) for r in body), name + ': どの行も見出しと同じ列の数', 0, sum(1 for r in body if len(r) != len(head)))
     lst = sorted(read_tsv(tsvpath), key=lambda r: int(r['CD_Kaiin']))
-    report(len(body) == len(lst), '行の数 %d ＝ 一覧の会員の数 %d（INV-51）' % (len(body), len(lst)))
-    report([r[0] for r in body] == [str(int(r['CD_Kaiin'])) for r in lst], '並びが会員コードの順で、一覧と同じ会員')
+    report(len(body) == len(lst), name + ': 行の数が一覧の会員の数と同じ（INV-51）', len(lst), len(body))
+    report([r[0] for r in body] == [str(int(r['CD_Kaiin'])) for r in lst], name + ': 並びが会員コードの順で、一覧と同じ会員')
     diff = 0
     for crow, drow in zip(body, lst):
         c = dict(zip(head, crow))
@@ -88,7 +91,7 @@ def check(csvpath, tsvpath):
                 diff += 1
                 if diff <= 20:
                     print('   違い: 会員 %s の %s: CSV=%r 期待=%r' % (c['会員CD'], col, c[col][:60], exp[:60]))
-    report(diff == 0, '会員の表から直接とる %d 列が、表の値と同じ（違い %d）' % (len(MAP), diff))
+    report(diff == 0, name + ': 会員の表から直接とる列が、表の値と同じ（違いの数）', 0, diff)
 
 # out の kaiin*.csv ごとに、同じ名前の -list.tsv と突き合わせる（kaiin.csv なら kaiin-list.tsv）
 out = os.path.join(work, 'out')
@@ -100,6 +103,6 @@ for name in sorted(os.listdir(out)):
 # 同じ条件で 2 回出したもの（kaiin.csv と kaiin-again.csv）は、中身が同じ
 again = os.path.join(out, 'kaiin-again.csv')
 if os.path.exists(again):
-    report(open(again, 'rb').read() == open(os.path.join(out, 'kaiin.csv'), 'rb').read(), '同じ条件で 2 回出した CSV が、バイトまで同じ（D4）')
+    report(open(again, 'rb').read() == open(os.path.join(out, 'kaiin.csv'), 'rb').read(), 'kaiin-again.csv: 同じ条件で 2 回出した CSV が、バイトまで同じ（D4）')
 print('検査 %d 件、NG %d 件' % (ok + ng, ng))
 sys.exit(1 if ng else 0)

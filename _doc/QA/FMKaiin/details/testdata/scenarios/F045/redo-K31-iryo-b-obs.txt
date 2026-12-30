@@ -1,5 +1,13 @@
 # K-31 医療機関マスタ（F045・F046）の追加と削除の、保存の途中の失敗。医療機関の表（t_iryokikan）だけを断らせる（見るだけの版）
+#   直る前の動き（保存の失敗の後に出る画面と、DB の残り方）を、画像と記録に残す版。正しい動きの確かめは redo-K31-iryo-b
+#   直る前の流れをたどるので、直ると途中で止まる。直った後は流さない（止まっても問題のしるしではない）
+#   put result\lockon.png・lockoff.png は、鍵をかける道具（scenarios/X05/README.md の lockrun の QaJet lock）へ、鍵をかける・外す合図のファイルを作る
+#qa QA-083
+#look 直る前の動きを画像と記録に残すだけ。比べる正しい値は持たない（正しい動きは redo-K31-iryo-b）
 # 追加: CHECK 制約で、コード 20007 の医療機関の行を断る。削除: 医療機関の表に鍵（UPDATE t_iryokikan SET LastUpdate = LastUpdate）
+#errlog-ok の書き出しに失敗
+#errlog-ok currently locked
+#errlog-ok validation rule 'RD_fail'
 #db qa-demo
 #timeout 900
 sql ALTER TABLE t_iryokikan ADD CONSTRAINT RD_fail CHECK (IRK_Code <> 20007)

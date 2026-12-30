@@ -1,6 +1,7 @@
-# NG になる: QA-143（7 桁の月額が ####。6 桁でも ####）、QA-002（005001 の内科医会の 2 行めの支払方法と、扱銀行の「9. 現金」）
 # redo-RE-K38-r027 境界用の会員 002005・005001 と、月額を 6 桁にした 102 の、2026 年の予定通知書（R027）と徴収明細書（R028）を出す。QA-143・QA-002 の起こし直し。K-38・K-37
-#   照らすのは redo-RE-K38-r027.check.py（裏の Excel で開いた表示の文字に「#」が無いか、005001 の扱銀行の欄）
+#   照らすのは redo-RE-K38-r027.check.py。期待値: 裏の Excel で開いた表示の文字に「#」で出るセルが無い（QA-143）
+#   005001 の扱銀行の欄（QA-002）は、ここでは表示するだけ。比べるのは G11-xls-boundary
+#qa QA-143 QA-002
 #db qa-boundary
 #timeout 1800
 sql UPDATE t_kaihi SET Kaihi_GetsugakuCost1 = 123456, Kaihi_GetsugakuCost2 = 123456, Kaihi_GetsugakuCost3 = 123456, Kaihi_GetsugakuCost4 = 123456, Kaihi_GetsugakuCost5 = 123456, Kaihi_GetsugakuCost6 = 123456, Kaihi_GetsugakuCost7 = 123456, Kaihi_GetsugakuCost8 = 123456, Kaihi_GetsugakuCost9 = 123456, Kaihi_GetsugakuCost10 = 123456, Kaihi_GetsugakuCost11 = 123456, Kaihi_GetsugakuCost12 = 123456 WHERE CD_Kaihi = 99993

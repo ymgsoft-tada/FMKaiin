@@ -1,6 +1,8 @@
 # F006-ops 会費予定額調整の操作の順番、捨てる前の確かめ、二度押し（デモ用。会員 10002 は調整 1 件）
 # 足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
-#   途中の「入力欄にフォーカスがあるまま、足した行を F4 で消す」で、QA-063 が起きる（期待値は置いていない。確かめるのは F006-delete-fetch）
+# 期待値: 何も変えないか同じ値を打ち直しただけなら、確かめは出ない。行を足すと確かめが出て、「いいえ」で残る。空の行のまま F11 は止まる。削除は「いいえ」で残り、「はい」で消える
+#   途中の「入力欄にフォーカスがあるまま、足した行を F4 で消す」（QA-063）と、最後の無い月での F11（QA-003）は見るだけ。確かめるのは F006-delete-fetch と F006-qa003
+#qa QA-003 QA-063
 #db qa-demo
 #timeout 900
 login 1 mihon
@@ -11,11 +13,11 @@ wait-long FormKaiin2 60
 select-row grid 1
 key F9
 wait FormKaiin2_DlgChosei
-expect-text iKaiin 10002*
+must expect-text iKaiin 10002*
 # 何も変えずに F12 では確かめが出ない
 key F12
 wait FormKaiin2
-msgbox-none
+must msgbox-none
 # 同じ値を打ち直して F12
 key F9
 wait FormKaiin2_DlgChosei
@@ -26,7 +28,7 @@ press Tab
 key F12
 show-top
 wait FormKaiin2
-msgbox-none
+must msgbox-none
 # 行を足すだけで F12 は確かめが出る。いいえで残る
 key F9
 wait FormKaiin2_DlgChosei
@@ -34,19 +36,19 @@ key F2
 key F12
 msgbox No 破棄
 wait FormKaiin2_DlgChosei
-expect-value dvGrid.Count 2
+must expect-value dvGrid.Count 2
 # 空の行のまま F11 は止まる
 key F11
-expect-tooltip 空欄
+must expect-tooltip 空欄
 show-focus
 # 削除の「いいえ」では残る。「はい」で消える
 select-row grid 1
 key F4
 msgbox No
-expect-value dvGrid.Count 2
+must expect-value dvGrid.Count 2
 key F4
 msgbox Yes
-expect-value dvGrid.Count 1
+must expect-value dvGrid.Count 1
 # 入力欄にフォーカスがあるまま、足した行を消しても、残った行の値は変わらない
 key F2
 type iDateYM 2027/04
@@ -56,7 +58,7 @@ press Tab
 type iCost 4444
 key F4
 msgbox Yes
-expect-value dvGrid.Count 1
+must expect-value dvGrid.Count 1
 show-table dvGrid
 # 月分に無い月を打って、そのまま F11（QA-003）
 select-row grid 0 0

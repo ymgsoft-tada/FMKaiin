@@ -1,4 +1,5 @@
 # redo-RE-K34-ifax iFAXデータ作成（F023）の後、実行結果の画面（FormLogView2）の「ログ出力」で CSV を保存する。K-34。中身は .check.py で画面の表と比べる
+#   同じ名前へ上書きする所は redo-RE-K34-ifax-ow で確かめる
 #db qa-demo
 #timeout 900
 login 1 mihon
@@ -12,16 +13,10 @@ wait-long FormLogView2 120
 dump-table Table out\re-ifax-log-screen.tsv
 show-table Table
 click btnLog
-filedialog-show
 filedialog out\re-ifax-log.csv
 msgbox OK
 wait FormLogView2
 expect-file out\re-ifax-log.csv exists
-# 同じ名前へもう一度。上書きの確認に答える
-click btnLog
-filedialog-over out\re-ifax-log.csv Yes
-msgbox OK
-wait FormLogView2
 click btnClose
 wait FormCreateIfaxFile2
 close

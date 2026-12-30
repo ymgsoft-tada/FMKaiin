@@ -15,7 +15,7 @@ def check(label, expected, actual):
         print("ok " + label)
     else:
         ng += 1
-        print("NG " + label + " : 期待 " + repr(expected) + " / 実際 " + repr(actual))
+        print("NG " + label + " 期待 " + repr(expected) + " / 実際 " + repr(actual))
 
 
 data = open(path, "rb").read()

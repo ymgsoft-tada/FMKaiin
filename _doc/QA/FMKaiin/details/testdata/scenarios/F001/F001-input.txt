@@ -1,10 +1,12 @@
 # F001-input ログイン画面の入力（空・誤り・桁・文字の種類・大文字小文字・繰り返しの誤り）
-# 期待値の根拠: FormLogin2.btnLogin_Click。担当者コードの欄は AppSControlRule の code（数字 6 桁）。パスワードの欄は規則なし
+# 期待値の根拠: FormLogin2.btnLogin_Click。担当者コードの欄は AppSControlRule の code（数字 6 桁。product-model.md の「桁」）。パスワードの欄は規則なし
+#qa QA-042
+#spec-open QA-042
 #db qa-demo
 #timeout 400
 sql UPDATE t_tantosha SET TNT_Auth = TNT_Auth WHERE CD_Tanto = 1
 wait FormLogin2
-show-value iCode.MaxLength
+must expect-value iCode.MaxLength 6
 show-value iPwd.MaxLength
 show-value iPwd.PasswordChar
 show-value iPwd.ImeMode
@@ -25,101 +27,101 @@ call iCode.Focus
 type iCode
 type iPwd
 click btnLogin
-expect-tooltip 空欄にする事はできません。
-expect-value ActiveControl.Name iCode
+must expect-tooltip 空欄にする事はできません。
+must expect-value ActiveControl.Name iCode
 wait FormLogin2
 
-# 空白だけのコード
+# 空白だけのコード（数字だけの欄なので、空白は入らず空になる）
 type iCode \s\s
-show-text iCode
+must expect-text iCode
 type iPwd x
 click btnLogin
-show-tooltip
-show-value ActiveControl.Name
+must expect-tooltip 空欄にする事はできません。
+must expect-value ActiveControl.Name iCode
 wait FormLogin2
 
-# コードの文字の種類と桁
+# コードの文字の種類と桁（数字 6 桁。数字でない字は入らず、全角の数字は半角になる）
 type iCode abc
-show-text iCode
+must expect-text iCode
 type iCode １２
-show-text iCode
+must expect-text iCode 12
 type iCode 1234567
-show-text iCode
+must expect-text iCode 123456
 paste iCode 12a345678
-show-text iCode
+must expect-text iCode 123456
 paste iCode \s1\s
-show-text iCode
+must expect-text iCode 1
 type iCode -1
-show-text iCode
+must expect-text iCode 1
 type iCode 1.5
-show-text iCode
+must expect-text iCode 15
 
 # 担当者が無い
 type iCode 999999
 paste iPwd mihon\r\n
 click btnLogin
-expect-tooltip 該当する担当者が見つかりません。
-expect-value ActiveControl.Name iCode
+must expect-tooltip 該当する担当者が見つかりません。
+must expect-value ActiveControl.Name iCode
 wait FormLogin2
 
 # パスワードが空
 type iCode 1
 type iPwd
 click btnLogin
-expect-tooltip 空欄にする事はできません。
-expect-value ActiveControl.Name iPwd
+must expect-tooltip 空欄にする事はできません。
+must expect-value ActiveControl.Name iPwd
 wait FormLogin2
 
-# 大文字小文字・前後の空白・全角
+# 大文字小文字・前後の空白・全角（どれも別のパスワード）
 type iPwd MIHON
 click btnLogin
-expect-tooltip パスワードが異なります。
-expect-value ActiveControl.Name iPwd
+must expect-tooltip パスワードが異なります。
+must expect-value ActiveControl.Name iPwd
 wait FormLogin2
 type iPwd Mihon
 click btnLogin
-expect-tooltip パスワードが異なります。
+must expect-tooltip パスワードが異なります。
 wait FormLogin2
 type iPwd mihon\s
 click btnLogin
-expect-tooltip パスワードが異なります。
+must expect-tooltip パスワードが異なります。
 wait FormLogin2
 type iPwd \smihon
 click btnLogin
-expect-tooltip パスワードが異なります。
+must expect-tooltip パスワードが異なります。
 wait FormLogin2
 type iPwd ｍｉｈｏｎ
 show-text iPwd
 click btnLogin
-expect-tooltip パスワードが異なります。
+must expect-tooltip パスワードが異なります。
 wait FormLogin2
 
 # 長すぎる値（保存先は 20 字）
 type iPwd {a*100}
 show-text iPwd
 click btnLogin
-expect-tooltip パスワードが異なります。
+must expect-tooltip パスワードが異なります。
 wait FormLogin2
 paste iPwd {b*300}
 show-text iPwd
 click btnLogin
-expect-tooltip パスワードが異なります。
+must expect-tooltip パスワードが異なります。
 wait FormLogin2
 paste iPwd x\r\nmihon
 show-text iPwd
 click btnLogin
-expect-tooltip パスワードが異なります。
+must expect-tooltip パスワードが異なります。
 wait FormLogin2
 
-# 何度も誤る（20 回）。その後も正しい値で入れるか
+# 何度も誤る（20 回）。その後も正しい値で入れるか（止めや待ちを入れるかは QA-042）
 repeat 20 type iPwd wrong | click btnLogin | expect-tooltip パスワードが異なります。
 wait FormLogin2
 show-text iPwd
-show-text iCode
+must expect-text iCode 1
 
-# 正しいコードに前の 0 を付ける
+# 正しいコードに前の 0 を付ける（コード 1 として入れる）
 type iCode 0001
-show-text iCode
+must expect-text iCode 0001
 paste iPwd mihon\r\n
 click btnLogin
 wait-long FormMain2 60

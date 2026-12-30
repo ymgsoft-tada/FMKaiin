@@ -1,4 +1,5 @@
 # F004-3-demo デモ用でのコピー追加と取り消し（実行の後に DB を比べる）
+# 期待値: 写した直後は氏名が空なので F11 で止まる。在籍区分は、もとの会員によらず「在籍」（F004-3 の写る・写らない項目の表。マニュアルと同じ）。取り消した写しは残らず、会員は 19 人に写し 6 人を足した 25 人（expected/demo/kensu.csv）
 #db qa-demo
 #timeout 600
 sql UPDATE t_kaiin SET Kaiin_Mail2='m2@example.jp', Kaiin_Memo='備考', Kaiin_Shiteii=1026, Kaiin_ShiteiiEtc='他', Kaiin_ShusshinIn='院', Kaiin_DateShuryo=#1995/03/01#, Kaiin_DateShutokuGakui=#1996/03/01#, Kaiin_DateShonin=#1998/03/20#, Kaiin_DateShinsei=#1998/03/01#, Kaiin_BankCode3=138, Kaiin_BankShitenCode3=611, Kaiin_BankKozaType3=1, Kaiin_BankKozaNo3='1234567', Kaiin_BankKozaName3='ﾐﾎﾝ' WHERE CD_Kaiin = 10014
@@ -13,12 +14,12 @@ wait FormKaiin2_DlgEntry
 expect-title 会員データ：コピー追加
 show-text lblModeInfo
 show-text iCode
-show-text iZaiseki
+must expect-text iZaiseki 在籍
 show-text iNyukaiDate
 show-text iShoninDate
 capture F004-3-demo-0
 key F11
-expect-tooltip 空欄
+must expect-tooltip 空欄
 type iName 写し1
 type iNameFurigana ｳﾂｼ1
 key F11
@@ -30,12 +31,12 @@ wait FormKaiin2_DlgEntry
 expect-title 会員データ：コピー追加
 show-text lblModeInfo
 show-text iCode
-show-text iZaiseki
+must expect-text iZaiseki 在籍
 show-text iNyukaiDate
 show-text iShoninDate
 capture F004-3-demo-1
 key F11
-expect-tooltip 空欄
+must expect-tooltip 空欄
 type iName 写し2
 type iNameFurigana ｳﾂｼ2
 key F11
@@ -47,12 +48,12 @@ wait FormKaiin2_DlgEntry
 expect-title 会員データ：コピー追加
 show-text lblModeInfo
 show-text iCode
-show-text iZaiseki
+must expect-text iZaiseki 在籍
 show-text iNyukaiDate
 show-text iShoninDate
 capture F004-3-demo-11
 key F11
-expect-tooltip 空欄
+must expect-tooltip 空欄
 type iName 写し3
 type iNameFurigana ｳﾂｼ3
 key F11
@@ -64,12 +65,12 @@ wait FormKaiin2_DlgEntry
 expect-title 会員データ：コピー追加
 show-text lblModeInfo
 show-text iCode
-show-text iZaiseki
+must expect-text iZaiseki 在籍
 show-text iNyukaiDate
 show-text iShoninDate
 capture F004-3-demo-12
 key F11
-expect-tooltip 空欄
+must expect-tooltip 空欄
 type iName 写し4
 type iNameFurigana ｳﾂｼ4
 key F11
@@ -81,12 +82,12 @@ wait FormKaiin2_DlgEntry
 expect-title 会員データ：コピー追加
 show-text lblModeInfo
 show-text iCode
-show-text iZaiseki
+must expect-text iZaiseki 在籍
 show-text iNyukaiDate
 show-text iShoninDate
 capture F004-3-demo-13
 key F11
-expect-tooltip 空欄
+must expect-tooltip 空欄
 type iName 写し5
 type iNameFurigana ｳﾂｼ5
 key F11
@@ -98,12 +99,12 @@ wait FormKaiin2_DlgEntry
 expect-title 会員データ：コピー追加
 show-text lblModeInfo
 show-text iCode
-show-text iZaiseki
+must expect-text iZaiseki 在籍
 show-text iNyukaiDate
 show-text iShoninDate
 capture F004-3-demo-16
 key F11
-expect-tooltip 空欄
+must expect-tooltip 空欄
 type iName 写し6
 type iNameFurigana ｳﾂｼ6
 key F11
@@ -133,3 +134,5 @@ wait FormKaiin2_DlgEntry
 type iMail1 after@example.jp
 key F11
 wait FormKaiin2
+must expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_Name = '捨てる'
+must expect-sql 25 SELECT COUNT(*) FROM t_kaiin

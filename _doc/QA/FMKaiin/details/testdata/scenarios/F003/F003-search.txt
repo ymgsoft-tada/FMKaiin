@@ -1,5 +1,10 @@
 # F003-search 会員データの検索欄（境界用。件数を見る）
+# 期待値: 初めは退会を除く 45 人、退会を含めて 52 人（expected/boundary/kensu.csv）。記号は、1 字なら先頭の一致なので 0 件、2 字以上ならその字を含む会員 102 だけが出る（FormKaiin2.changeFilter。QA-051）。数字だけなら会員コードで探す（FormKaiin2.changeFilter）
+#   無い日付は、その欄で知らせる（QA-003）。数字の欄に見えない字は入らない（QA-005）。医籍登録番号は数字 7 桁（product-model.md の「桁」）
+#   在籍期間の件数は、動かす日で変わるので見るだけにしている
 # 足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
+#qa QA-003 QA-005 QA-024 QA-051 QA-053
+#spec-open QA-024 QA-053
 #db qa-boundary
 #timeout 900
 login 1 mihon
@@ -7,77 +12,83 @@ wait-long FormMain2 60
 click navKaiin
 click btnKaiin
 wait-long FormKaiin2 60
-show-value dvKaiin.Count
+expect-value dvKaiin.Count 45
 show-focus
 tab-order Tab 10
 tab-order Shift+Tab 10
 # 検索（氏名・フリガナ・コード）
 type iSearch O'B
-show-value dvKaiin.Count
+must expect-value dvKaiin.Count 1
 type iSearch %
-show-value dvKaiin.Count
+must expect-value dvKaiin.Count 0
 type iSearch *
-show-value dvKaiin.Count
+must expect-value dvKaiin.Count 0
 type iSearch [
-show-value dvKaiin.Count
+must expect-value dvKaiin.Count 0
+type iSearch %*
+must expect-value dvKaiin.Count 1
+type iSearch *[
+must expect-value dvKaiin.Count 1
 type iSearch "J"
-show-value dvKaiin.Count
+must expect-value dvKaiin.Count 1
 type iSearch 102
-show-value dvKaiin.Count
+must expect-value dvKaiin.Count 1
 type iSearch １０２
-show-value dvKaiin.Count
+must expect-value dvKaiin.Count 1
 type iSearch 000102
-show-value dvKaiin.Count
+must expect-value dvKaiin.Count 1
 type iSearch 102.9
 show-value dvKaiin.Count
 type iSearch -102
-show-value dvKaiin.Count
+must expect-value dvKaiin.Count 0
 type iSearch 99999999999
-show-value dvKaiin.Count
+must expect-value dvKaiin.Count 0
 type iSearch ｵﾌﾞ
-show-value dvKaiin.Count
+must expect-value dvKaiin.Count 1
 type iSearch オブ
-show-value dvKaiin.Count
+must expect-value dvKaiin.Count 1
 type iSearch おぶ
-show-value dvKaiin.Count
+must expect-value dvKaiin.Count 1
 type iSearch 𠮷
-show-value dvKaiin.Count
+must expect-value dvKaiin.Count 1
 type iSearch 会
 show-value dvKaiin.Count
 type iSearch 会費
 show-value dvKaiin.Count
+# 前後に空白があると 0 件になるのは今の作り（QA-053、要確認）
 paste iSearch \s会費\s
-show-value dvKaiin.Count
+must expect-value dvKaiin.Count 0
 type iSearch {あ*200}
-show-value dvKaiin.Count
+must expect-value dvKaiin.Count 0
 type iSearch
-show-value dvKaiin.Count
+must expect-value dvKaiin.Count 45
 # 生年月日
 type iSearchBirthday 1970/05/05
 press Tab
 show-value dvKaiin.Count
 type iSearchBirthday 1970/2/30
 press Tab
+must expect-tooltip 日付
 show-text iSearchBirthday
 show-value dvKaiin.Count
 type iSearchBirthday 2000/02/29
 press Tab
 show-value dvKaiin.Count
 click btnClear
-show-value dvKaiin.Count
+must expect-value dvKaiin.Count 45
 # 医籍登録番号
 type iSearchIsekiTorokuNo abc
-show-text iSearchIsekiTorokuNo
+must expect-text iSearchIsekiTorokuNo
 type iSearchIsekiTorokuNo 310003
-show-value dvKaiin.Count
+must expect-value dvKaiin.Count 1
 type iSearchIsekiTorokuNo 12345678
-show-text iSearchIsekiTorokuNo
+must expect-text iSearchIsekiTorokuNo 1234567
 paste iSearchIsekiTorokuNo ３１０００３
-show-text iSearchIsekiTorokuNo
-show-value dvKaiin.Count
+must expect-text iSearchIsekiTorokuNo 310003
+must expect-value dvKaiin.Count 1
 vkey Ctrl+Shift+D6
-show-text iSearchIsekiTorokuNo
-show-value dvKaiin.Count
+must expect-text iSearchIsekiTorokuNo 310003
+must expect-value dvKaiin.Count 1
 click btnClear
 # 在籍期間
 type iSearchZaisekiFrom 20
@@ -85,13 +96,14 @@ press Tab
 show-value dvKaiin.Count
 type iSearchZaisekiTo 10
 press Tab
-show-value dvKaiin.Count
+must expect-value dvKaiin.Count 0
 type iSearchZaisekiFrom 1000
-show-text iSearchZaisekiFrom
+must expect-text iSearchZaisekiFrom 100
 type iSearchZaisekiFrom -1
-show-text iSearchZaisekiFrom
+must expect-text iSearchZaisekiFrom 1
+# 「.」が消えて 15 になるのは今の作り（QA-024 の仲間、要確認）
 type iSearchZaisekiFrom 1.5
-show-text iSearchZaisekiFrom
+must expect-text iSearchZaisekiFrom 15
 press Tab
 click btnClear
 type iSearchZaisekiTo 1
@@ -101,7 +113,6 @@ show-table dvKaiin
 set chkUnUsed checked:true
 show-value dvKaiin.Count
 type iSearch 該当なしの名前
-show-value dvKaiin.Count
 expect-value dvKaiin.Count 0
 key F3
 key F4
@@ -109,7 +120,7 @@ key F5
 key F6
 key F9
 key F10
-msgbox-none
+must msgbox-none
 capture F003-zero
 click btnClear
-show-value dvKaiin.Count
+must expect-value dvKaiin.Count 52

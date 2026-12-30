@@ -1,5 +1,4 @@
-# 負荷用の 2 か月
-#   足した命令は R036/R036-commands.cs。使い方はそのファイルの先頭
+# 負荷用の 2 か月の総合振込。照らすのは R029-load.check.py（furi.py。期待値は testdata/expected/load/furikomi.csv）
 #db qa-load
 #timeout 900
 login 1 mihon
@@ -23,6 +22,7 @@ sleep 1500
 wait-long FormOutExcelFurikomi2 120
 tick
 file-info out\l202611.xlsx
+expect-file out\l202611.xlsx exists
 res
 type iDateYM 2026/10
 press Tab
@@ -34,4 +34,5 @@ sleep 1500
 wait-long FormOutExcelFurikomi2 120
 tick
 file-info out\l202610.xlsx
+expect-file out\l202610.xlsx exists
 res

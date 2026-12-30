@@ -1,10 +1,10 @@
 # 止めた後の作業フォルダーで、もう一度起動する（QA_REUSE で使う）
-# X05-rs-kill の後に流すと NG になる: QA-169（起動で「データベースに正しくアクセスできません」と出る。login で止まる）
-#   期待値: 起動できるか、復旧の前のデータに戻す道を示す
+#   期待値: X05-rs-kill の後でも、前の DB か戻した DB のどちらかで起動して、メイン画面に知らせなしで入れる（QA-169 の「正しくは」）
+#qa QA-169
 #timeout 600
 login 1 mihon
 wait-long FormMain2 300
-show-top
+must msgbox-none
 capture main
 click btnKaiin
 wait-long FormKaiin2 120

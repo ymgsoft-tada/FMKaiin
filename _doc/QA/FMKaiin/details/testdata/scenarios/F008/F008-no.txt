@@ -10,11 +10,9 @@ wait FormMamisImport2
 set iFile D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-main.csv
 key F11
 wait-long FormMamisImport2_DlgConfirm 60
-show-focus
+expect-focus gridHead
 key F11
 msgbox No
-sleep 1000
-show-top
 wait FormMamisImport2_DlgConfirm
 key F12
 wait FormMamisImport2

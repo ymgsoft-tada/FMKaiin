@@ -1,19 +1,18 @@
 # F002-auth-9 権限によるメインメニューの違い（FormMain2.ApplyAuth・RegisterMenuActions）
+# 期待値: 権限が 1〜3 のどれでもない担当者は、一般と同じく、マスター設定とデータ復旧が隠れ、データ保存・遠隔サポート・ログアウトは見える（product-model.md の 1 章。一般より広くしない）
 #db qa-demo
 #timeout 600
 sql UPDATE t_tantosha SET TNT_Auth = 9 WHERE CD_Tanto = 1
 login 1 mihon
 wait-long FormMain2 60
-show-value lblLoginUser.Text
-show-value navMaster.Visible
-show-value btnDataSave.Visible
-show-value btnDataRestore.Visible
-show-value btnRemoteSupport.Visible
-show-value btnLogout.Visible
+must expect-text lblLoginUser ログイン：見本　花子
 show-value btnDataSave.Left
 show-value btnDataRestore.Left
 show-value btnRemoteSupport.Left
 show-value btnLogout.Left
 capture main
-expect-visible navMaster false
-expect-visible btnDataRestore false
+must expect-visible navMaster false
+must expect-visible btnDataRestore false
+must expect-visible btnDataSave true
+must expect-visible btnRemoteSupport true
+must expect-visible btnLogout true

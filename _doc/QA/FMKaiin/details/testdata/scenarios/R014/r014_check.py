@@ -38,7 +38,7 @@ class Checker:
             print("ok " + label)
         else:
             self.ng += 1
-            print("NG " + label + " : 期待 " + repr(expected)[:700] + " / 実際 " + repr(actual)[:700])
+            print("NG " + label + " 期待 " + repr(expected)[:700] + " / 実際 " + repr(actual)[:700])
 
     # ---- 実行の記録から、PDF ごとの条件を読む
     def conditions(self):
@@ -106,7 +106,8 @@ class Checker:
                     bad.append((no, i + 1, "ページの先頭の行に、会員コードが無い"))
                 if not re.fullmatch(r"-?\d{1,3}(,\d{3})*", v["CostTotal"]):
                     bad.append((no, i + 1, "金額の形", v["CostTotal"]))
-                if not (re.fullmatch(r"\d{4}", v["BankCode"]) and re.fullmatch(r"\d{3}", v["BankCodeShiten"]) and re.fullmatch(r"\d{7}", v["BankKozaNo"])):
+                # 登録の無い欄は空で出す（QA-009・QA-012 の正しくは）。登録のある欄は桁をそろえる
+                if not (re.fullmatch(r"(\d{4})?", v["BankCode"]) and re.fullmatch(r"(\d{3})?", v["BankCodeShiten"]) and re.fullmatch(r"(\d{7})?", v["BankKozaNo"])):
                     bad.append((no, i + 1, "口座の形", code, v["BankCode"], v["BankCodeShiten"], v["BankKozaNo"]))
                 rows.append((code, v["BankCode"], v["BankCodeShiten"], v["BankKozaType"], v["BankKozaNo"], v["BankKozaName"], pdf_rep.num(v["CostTotal"]), person))
         # 支払方法が未設定の行は、口座の欄がすべて空になる

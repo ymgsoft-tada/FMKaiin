@@ -1,4 +1,5 @@
 # F006-leak-add 会費予定額調整で足した行をキャンセルで捨て、別の会員の調整を登録すると、捨てた行も保存されるか
+# 期待値: 捨てた行は、別の会員の登録で保存されない。登録した会員の行だけができる
 # 足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
 #db qa-demo
 #timeout 400
@@ -47,5 +48,5 @@ key F11
 wait FormKaiin2
 show-sql SELECT COUNT(*) FROM t_kaiin_chosei WHERE ID_Kaiin = 2 AND KCS_DateYM = #2027/02/01#
 show-sql SELECT COUNT(*) FROM t_kaiin_chosei WHERE ID_Kaiin = 1 AND KCS_DateYM = #2027/02/01#
-expect-sql 1 SELECT COUNT(*) FROM t_kaiin_chosei WHERE ID_Kaiin = 2 AND KCS_DateYM = #2027/02/01#
-expect-sql 0 SELECT COUNT(*) FROM t_kaiin_chosei WHERE ID_Kaiin = 1 AND KCS_DateYM = #2027/02/01#
+must expect-sql 1 SELECT COUNT(*) FROM t_kaiin_chosei WHERE ID_Kaiin = 2 AND KCS_DateYM = #2027/02/01#
+must expect-sql 0 SELECT COUNT(*) FROM t_kaiin_chosei WHERE ID_Kaiin = 1 AND KCS_DateYM = #2027/02/01#

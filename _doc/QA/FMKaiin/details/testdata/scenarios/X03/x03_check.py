@@ -138,10 +138,10 @@ for m in range(1, LAST + 1):
     with contextlib.redirect_stdout(buf):
         fb.check(fbd, os.path.join(OUT, "fb-%s.txt" % t), ym, "%02d25" % m)
     bad = [x.strip()[3:] for x in buf.getvalue().splitlines() if x.startswith("  NG ")]
+    # 名義の使えない字（小書きのカナ）は、別の確かめに分ける。どちらも、期待は「違いが無い」
     small = [x for x in bad if re.search("使えない字 .[ｧｨｩｪｫｬｭｮｯ]", x)]
-    if small:
-        print("note FB %s: 名義の小書きのカナ %d 件（既知の QA-159）" % (ym, len(small)))
-    tag(m, lambda: ck("FB %s: 全部の欄が、その月の会員の口座と引落データに一致（fb.py。小書きのカナの QA-159 を除く）" % ym, [], [x for x in bad if x not in small]))
+    tag(m, lambda: ck("FB %s: 全部の欄が、その月の会員の口座と引落データに一致（fb.py。名義の小書きのカナは次の確かめ）" % ym, [], [x for x in bad if x not in small]))
+    tag(m, lambda: ck("FB %s: 口座名義に、FB データで使えない字（小書きのカナ）が無い（QA-159）" % ym, [], small))
     table.append([ym, len(rows), r014.month[ym]["全行"], r014.month[ym]["口座分"], (r014.month[ym]["FBの件数"], r014.month[ym]["FBの金額"])])
 
 # ---- 振込依頼書（INV-32・34）と納付書（INV-36・37・39）

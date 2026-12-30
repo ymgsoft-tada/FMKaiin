@@ -1,4 +1,5 @@
 # F004-1-load 負荷用の DB での開く・保存の速さ(timing.log)と、40 回開閉した資源の量(res)
+# 期待値: 一覧は退会を除く 700 人（expected/load/kensu.csv）。新しい会員コードは、いちばん大きいコードの次。2 人足すと 702 人。速さと資源の量は見るだけ
 # 足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
 #db qa-load
 #timeout 1800

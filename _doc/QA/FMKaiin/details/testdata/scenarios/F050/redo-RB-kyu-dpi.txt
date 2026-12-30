@@ -1,5 +1,8 @@
 # RB-kyu 倍率の確かめ（C2）: 旧データ移行 F050 の 4 つの札
+#   layout-check は欄の配置を書き出す命令（tools/RbCommands.cs。判定はしない）
 # SU のパスワードは書かない。流す前に testdata/tools/fill-su-password.ps1 で埋めた写しを作る（testdata/README.md）
+#look 画面の欄の配置を書き出し、画像に撮るだけ（layout-check は判定しない。100% と 125% を人が並べて見る）
+#dpi-aware
 #db qa-demo
 #timeout 900
 login 0 <SUのパスワード>

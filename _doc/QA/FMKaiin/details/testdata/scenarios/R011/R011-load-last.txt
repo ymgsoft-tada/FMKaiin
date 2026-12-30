@@ -1,4 +1,5 @@
 # R011-load-last 長い期間の最後のページ（大きい総合計の桁）を絵で見る。負荷用のデータ
+#look 最後のページの総合計の桁が欄に収まるかを絵で見る。値の照らしは R011-load.check.py にある
 #db qa-load
 #timeout 1800
 login 1 mihon

@@ -1,5 +1,7 @@
-# 境界用の 4 か月。1 バイトずつの照合は fb.py（名義の小書きは QA-159 で NG になる）
-#   足した命令は R036/R036-commands.cs。使い方はそのファイルの先頭
+# R036-boundary 境界用の 4 か月（2026/10〜2027/01）の FB データを作り、1 バイトずつ DB と照らす（R036-boundary.check.py。fb.py）
+# 期待値: すべての欄が会員の口座と引落データに一致し（INV-10〜16）、名義に使えない字が無い（QA-159）。合計 0 円以下の件を外すこと（QA-034）・口座①②が同じ実口座でも 2 件にすること（QA-040）は決まっていない
+#qa QA-159 QA-034 QA-040
+#spec-open QA-034 QA-040
 #db qa-boundary
 #timeout 1500
 login 1 mihon
@@ -45,7 +47,7 @@ filedialog out\b202610.TXT
 wait-long FormLogView2 120
 tick
 dump-table Table out\b202610.log.tsv
-chk show-table Table
+show-table Table
 click btnClose
 wait FormCreateBankFile2
 type iDateYM 2026/11
@@ -58,7 +60,7 @@ filedialog out\b202611.TXT
 wait-long FormLogView2 120
 tick
 dump-table Table out\b202611.log.tsv
-chk show-table Table
+show-table Table
 click btnClose
 wait FormCreateBankFile2
 type iDateYM 2026/12
@@ -71,7 +73,7 @@ filedialog out\b202612.TXT
 wait-long FormLogView2 120
 tick
 dump-table Table out\b202612.log.tsv
-chk show-table Table
+show-table Table
 click btnClose
 wait FormCreateBankFile2
 type iDateYM 2027/01
@@ -84,7 +86,7 @@ filedialog out\b202701.TXT
 wait-long FormLogView2 120
 tick
 dump-table Table out\b202701.log.tsv
-chk show-table Table
+show-table Table
 click btnClose
 wait FormCreateBankFile2
 key F12

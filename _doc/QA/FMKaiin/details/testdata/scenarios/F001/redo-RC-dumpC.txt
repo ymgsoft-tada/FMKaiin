@@ -1,4 +1,5 @@
 # RC-dumpC ログインと旧データ移行の画面の、入力欄の規則を書き出す
+#look 入力欄の規則を書き出すだけ（ime-fields は判定しない）
 # SU のパスワードは書かない。流す前に testdata/tools/fill-su-password.ps1 で埋めた写しを作る（testdata/README.md）
 #db qa-demo
 #timeout 600

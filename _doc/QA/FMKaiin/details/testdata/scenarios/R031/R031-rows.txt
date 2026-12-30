@@ -1,5 +1,8 @@
 # 納付書の明細がテンプレートの行数の前後（ちょうど・1 行多い・もっと多い）と、会費設定に無い会費の引落を直したもの
-#   期待値: 合計の式と印刷範囲が明細に合わせて広がる。会員数は R032・R033 も見る（QA-157）
+#   期待値: 合計の式と印刷範囲が明細に合わせて広がる。照らすのは R031-rows.check.py（nof.py）
+#   会費設定に無い会費の引落を直したときの会員数（QA-157。仕様か決まっていない）は、今の動き（2026/11 の市医の C は、直した会員も数えて 2 人）を期待値にしてある
+#qa QA-154 QA-157
+#spec-open QA-157
 #db qa-demo
 #timeout 1200
 sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi,ID_Kaiin,ID_Kaihi,Hiki_DateYM,Hiki_Cost,Hiki_Shiharai,LastUpdate,LastUpdateUser) VALUES (90001,1,560,#2026/11/01#,1000,1,#2026/12/01#,1)

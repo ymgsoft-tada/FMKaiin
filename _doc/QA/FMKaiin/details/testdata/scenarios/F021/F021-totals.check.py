@@ -6,7 +6,7 @@ work, ng = sys.argv[1], 0
 def ck(label, e, a):
     global ng
     ng += e != a
-    print("ok " + label if e == a else "NG %s : 期待 %r / 実際 %r" % (label, e, a))
+    print("ok " + label if e == a else "NG %s 期待 %r / 実際 %r" % (label, e, a))
 def tsv(n):
     x = [l.split("\t") for l in open(os.path.join(work, "out", n), encoding="utf-8").read().split("\n") if l]
     return [dict(zip(x[0], r)) for r in x[1:]]

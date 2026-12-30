@@ -1,4 +1,8 @@
 # F004-4-boundary 境界用での再入会。日付の前後と、引落データ
+# 期待値: 同じ会員グループの在籍期間は重ならない。前の退会日と同じ日の入会も重なりとして止める（product-model.md の「会員の検査」・INV-66）。再入会では退会の項目が空になる（product-model.md の 2 章）
+#   会員コード 999999 がいると新しいコードが空になる（QA-021）、退会した月のうちの再入会を登録できる（QA-032）、先の日付で再入会すると入会前の月にも新しい会員データの引落ができる（QA-031）のは今の作り（どれも要確認）
+#qa QA-021 QA-031 QA-032
+#spec-open QA-021 QA-031 QA-032
 #db qa-boundary
 #timeout 900
 sql UPDATE t_kaiin SET Kaiin_Memo = '備考の1行目' , Kaiin_TypeGenmen = 2, ID_Ishikai_Idomae = 5, Kaiin_Shiteii = 1026, Kaiin_ShiteiiEtc = '他', Kaiin_DateShonin=#2010/04/01#, Kaiin_DateShinsei=#2010/03/01#, ID_Ishikai_Idosaki=6, Kaiin_TypeTaikaiJiyu=3 WHERE CD_Kaiin = 3103
@@ -15,31 +19,31 @@ select-row grid 29
 key F8
 wait FormKaiin2_DlgEntry
 show-text lblModeInfo
-show-text iCode
+must expect-text iCode
 capture G1-rejoin-open
 key F11
-expect-tooltip 空欄
+must expect-tooltip 空欄
 type iCode 3103
 type iNyukaiDate 2026/12/01
 key F11
-show-tooltip
+must expect-tooltip 入力されたコードは既に使用されています。
 type iCode 8001
 type iNyukaiDate 2026/11/30
 key F11
-show-tooltip
+must expect-tooltip 前回の退会年月日（R08/11/30）より後の日付を指定してください。
 type iNyukaiDate 2026/11/29
 key F11
-show-tooltip
+must expect-tooltip 前回の退会年月日（R08/11/30）より後の日付を指定してください。
 type iNyukaiDate 2026/12/01
 key F7
-show-text iTaikaiDate
-show-text iTaikaiJiyu
-show-text iIshikaiIdosaki
+must expect-text iTaikaiDate
+must expect-text iTaikaiJiyu
+must expect-text iIshikaiIdosaki
 show-text iMemo
 show-value dvKaiinIdo.Count
 key F11
 wait FormKaiin2
-show-value dvKaiin.Count
+must expect-value dvKaiin.Count 53
 # 同じ退会の行から 2 度目
 select-row grid 29
 key F8
@@ -47,7 +51,7 @@ wait FormKaiin2_DlgEntry
 type iCode 8002
 type iNyukaiDate 2027/01/01
 key F11
-show-tooltip
+must expect-tooltip 同じ人の在籍中の会員データの入会年月日（R08/12/01）
 key F12
 msgbox Yes
 wait FormKaiin2
@@ -66,15 +70,15 @@ wait FormKaiin2_DlgEntry
 key F7
 type iTaikaiDate 2026/11/02
 key F11
-show-tooltip
+must expect-tooltip 再入会後の入会年月日（R08/11/02）より前の日付を指定してください。
 type iTaikaiDate 2026/12/31
 key F11
-show-tooltip
+must expect-tooltip 再入会後の入会年月日（R08/11/02）より前の日付を指定してください。
 # 旧を在籍に戻す
 type iTaikaiDate
 set iZaiseki index:0
 key F11
-show-tooltip
+must expect-tooltip 再入会後の入会年月日（R08/11/02）より前の日付を指定してください。
 key F12
 msgbox Yes
 wait FormKaiin2
@@ -103,3 +107,5 @@ key F5
 msgbox Yes
 msgbox OK
 wait FormHikiotoshi2
+must expect-sql 3 SELECT COUNT(*) FROM t_hikiotoshi AS h INNER JOIN t_kaiin AS k ON h.ID_Kaiin = k.ID_Kaiin WHERE k.CD_Kaiin = 8004 AND h.Hiki_DateYM = #2026/12/01#
+must expect-sql 12933 SELECT SUM(h.Hiki_Cost) FROM t_hikiotoshi AS h INNER JOIN t_kaiin AS k ON h.ID_Kaiin = k.ID_Kaiin WHERE k.CD_Kaiin = 8004 AND h.Hiki_DateYM = #2026/12/01#

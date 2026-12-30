@@ -1,17 +1,18 @@
-# F002-auth-unused 権限によるメインメニューの違い（FormMain2.ApplyAuth・RegisterMenuActions）
+# F002-auth-unused 使用中の印（TNT_Used）が False の一般の担当者の、メインメニュー（FormMain2.ApplyAuth・RegisterMenuActions）
+# 期待値: 権限は一般なので、マスター設定とデータ復旧が隠れ、データ保存・遠隔サポート・ログアウトは見える（product-model.md の 1 章）。印が False でもログインできるのは今の作り（印を変える画面は無い）
 #db qa-demo
 #timeout 600
 sql UPDATE t_tantosha SET TNT_Used = False WHERE CD_Tanto = 2
 login 2 mihon2
 wait-long FormMain2 60
-show-value lblLoginUser.Text
-show-value navMaster.Visible
-show-value btnDataSave.Visible
-show-value btnDataRestore.Visible
-show-value btnRemoteSupport.Visible
-show-value btnLogout.Visible
+must expect-text lblLoginUser ログイン：見本　次郎
 show-value btnDataSave.Left
 show-value btnDataRestore.Left
 show-value btnRemoteSupport.Left
 show-value btnLogout.Left
 capture main
+must expect-visible navMaster false
+must expect-visible btnDataRestore false
+must expect-visible btnDataSave true
+must expect-visible btnRemoteSupport true
+must expect-visible btnLogout true

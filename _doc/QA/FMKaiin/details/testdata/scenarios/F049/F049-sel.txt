@@ -1,4 +1,5 @@
 # F049-sel 銀行コード選択（医会会費マスタの追加の F9 から）: 初めの位置、検索、0 件、F2・F11・F12、Enter、マスターに無い銀行で開く
+#   期待値: forms/F049.md で正しいとした動き（カナ・ひらがな・漢字のどれでも同じ件数、全角の数字はコード、0 件で F11・Enter は何も起きない、マスターに無い銀行で開くと先頭の行を指す）
 #   足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
 #db qa-demo
 #timeout 600
@@ -14,38 +15,37 @@ type iShitenCD 611
 vkey F9
 wait FormSelectorBankCode2
 expect-title 銀行コード選択
-show-focus
+must expect-focus grid
 show-value dvBC.Count
 show-value grid.Row
-show-value dvBC.CurrentRow.Row.ItemArray.4
-show-value dvBC.CurrentRow.Row.ItemArray.7
+show-value dvBC.CurrentRow.Row.ItemArray
 tab-order Tab 4
 type iBank ﾖｺﾊﾏ
-show-value dvBC.Count
+must expect-value dvBC.Count 345
 type iBank よこはま
-show-value dvBC.Count
+must expect-value dvBC.Count 345
 type iBank 横浜
-show-value dvBC.Count
+must expect-value dvBC.Count 345
 type iBank ０１３８
 show-text iBank
-show-value dvBC.Count
+must expect-value dvBC.Count 203
 type iShiten ﾌｼﾞｻﾜ
-show-value dvBC.Count
+must expect-value dvBC.Count 2
 type iShiten 611
-show-value dvBC.Count
+must expect-value dvBC.Count 1
 type iShiten
 type iBank '
-show-value dvBC.Count
+must expect-value dvBC.Count 0
 type iBank [
-show-value dvBC.Count
+must expect-value dvBC.Count 0
 type iBank %
 show-value dvBC.Count
 type iBank 99999999999999999999
-show-text iBank
-show-value dvBC.Count
+must expect-text iBank 99999999999999999999
+must expect-value dvBC.Count 0
 type iShiten 99999999999999999999
-show-text iShiten
-show-value dvBC.Count
+must expect-text iShiten 99999999999999999999
+must expect-value dvBC.Count 0
 # 0 件で F11・Enter は何も起きない
 vkey F11
 wait FormSelectorBankCode2
@@ -55,37 +55,36 @@ wait FormSelectorBankCode2
 # F2 で条件を消す
 key F2
 show-value dvBC.Count
-show-focus
+must expect-focus iBank
 type iBank 2304
 type iShiten 1
-show-value dvBC.Count
+must expect-value dvBC.Count 1
 focus grid
 vkey Enter
 wait FormMasterKaihi2_DlgEntry
-expect-text iBankCD 2304
-expect-text iShitenCD 1
-show-text iShitenCD
-show-text iBankName
-show-text iShitenName
+must expect-text iBankCD 2304
+must expect-text iShitenCD 1
+must expect-text iBankName 神奈川県医師信用組合
+must expect-text iShitenName 本店
 show-focus
 # 取り消すと値が残る
 vkey F9
 wait FormSelectorBankCode2
-show-value dvBC.CurrentRow.Row.ItemArray.4
+show-value dvBC.CurrentRow.Row.ItemArray
 type iBank 9
 key F12
 wait FormMasterKaihi2_DlgEntry
-expect-text iBankCD 2304
+must expect-text iBankCD 2304
 # マスターに無い銀行で開く
 type iBankCD 9997
 type iShitenCD 1
 vkey F9
 wait FormSelectorBankCode2
-show-value grid.Row
+must expect-value grid.Row 0
 key F11
 wait FormMasterKaihi2_DlgEntry
-show-text iBankCD
-show-text iShitenCD
+must expect-text iBankCD 1
+must expect-text iShitenCD 1
 key F12
 msgbox Yes
 wait FormMasterKaihi2

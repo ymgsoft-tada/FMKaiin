@@ -21,8 +21,8 @@ sh x04-prepare.sh <検査する版のツリーの根> <作業フォルダー>
 |---|---|---|
 | [X04-rel.txt](X04-rel.txt) | ログイン画面の初期値（A-09）、主な画面、CSV・PDF・FB データ・Excel を 1 つずつ | `cd <P>; QA_APP=<作業フォルダー>/app UITEST_WORK=… QA_SCENARIOS=<S> sh Test/qa-run-ui-x04.sh X04-rel`。比べる Debug は、`QA_APP` に検査用ビルドの `bin/Debug` を渡して同じシナリオを流す |
 | [X04-compare.py](X04-compare.py) | 2 つの作業フォルダーの `out` を比べる。PDF は、作成日時と、帳票の「… 作成」の時刻を除いて、文字と絵を比べる | `<python> -I X04-compare.py <Release の作業フォルダー>/X04-rel <Debug の作業フォルダー>/X04-rel` |
-| [X04-nosys.txt](X04-nosys.txt) | system フォルダーが無いときの扱い（見るだけ） | `QA_APP=<作業フォルダー>/app-nosys` で流す。最後に err.log の NG が出るのは正しい |
-| [X04-cwd.txt](X04-cwd.txt) | 作業フォルダーが実行ファイルの横でないときの起動（見るだけ） | `X04_CWD=cwd QA_DRIVER_DIR=<作業フォルダー>/driver QA_APP=<作業フォルダー>/app` で流す。メッセージを閉じた後の「NG 0 (起動)」はアプリが終わった印 |
+| [X04-nosys.txt](X04-nosys.txt) | system フォルダーが無いときの扱い。いまの動き（QA-168、要確認）を期待にしてある | `QA_APP=<作業フォルダー>/app-nosys` で流す。いまの動きで err.log に書かれる失敗は、シナリオの `#errlog-ok` に書いてある |
+| [X04-cwd.txt](X04-cwd.txt) | 作業フォルダーが実行ファイルの横でないときの起動。いまの動き（QA-167、要確認）を期待にしてある | `X04_CWD=cwd QA_DRIVER_DIR=<作業フォルダー>/driver QA_APP=<作業フォルダー>/app` で流す。メッセージを閉じた後にアプリが終わるのは、いまの動き（シナリオの `#exit-ok`） |
 | `X04-startup.ps1`（準備で作る） | `Test/startup-test.ps1` の写し。Release の FMKaiin.exe をプロセスとして起動する（A-04・A-05・J-01～J-03、X-cwd・X-nosys） | `<UITEST_WORK>/_driver/QaHidden.exe` から 32 ビットの PowerShell で、`-Work`（新しいフォルダー）・`-Src <作業フォルダー>/app`・`-Tree <P>`・`-DemoDb <qa-demo.db>` を渡す。`-Case` で 1 つだけ流せる |
 | [X04-tpl-check.ps1](X04-tpl-check.ps1) | テンプレート DB の写しの、版と 0.4.0 の列の有無を読む | QaHidden から 32 ビットの PowerShell で、`-Db <Data.mdb の写し>`・`-AppConst <P>/FMKaiin/AppConst.cs` |
 

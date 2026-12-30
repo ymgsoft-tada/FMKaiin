@@ -1,4 +1,5 @@
 # データ復旧の途中で止める: デモ用の DB に、負荷用のバックアップ（load.dbz、約 65 MB）を戻している途中で、Data.db が 20 MB を超えたら止める
+#look 止めるだけ。止めた後の起動は、続きの X05-after で確かめる
 #db qa-demo
 #timeout 300
 login 1 mihon

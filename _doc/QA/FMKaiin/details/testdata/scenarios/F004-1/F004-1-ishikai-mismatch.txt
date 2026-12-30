@@ -1,4 +1,6 @@
-# F004-1-ishikai-mismatch 【NG になる: QA-007】日医の行に県医の会費を選んで F11。登録せずに画面に留まるのが正しい
+# F004-1-ishikai-mismatch 日医の行に県医の会費を選んで F11
+# 期待値: 登録せずに画面に留まる（台帳 QA-007）
+#qa QA-007
 # 足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
 #db qa-demo
 #timeout 300

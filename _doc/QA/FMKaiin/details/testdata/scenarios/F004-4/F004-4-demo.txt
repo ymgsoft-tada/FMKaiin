@@ -1,4 +1,8 @@
 # F004-4-demo デモ用での再入会・在籍期間・引落データ（実行の後に DB を比べる）
+# 期待値: 退会した会員 5 人を再入会でき、退会を含めた一覧は 19 人から 24 人になる（expected/demo/kensu.csv）。DB の全表の比べはシナリオの外で行う
+#   退会事由が「死亡」の会員 10018（一覧の 17 行め）も、知らせなしに再入会できるのは今の作り（QA-059、要確認）
+#qa QA-059
+#spec-open QA-059
 #db qa-demo
 #timeout 900
 sql UPDATE t_kaiin SET Kaiin_Memo='備考', Kaiin_Shiteii=1026, Kaiin_ShiteiiEtc='他', Kaiin_DateShonin=#2011/03/20#, Kaiin_DateShinsei=#2011/03/01# WHERE CD_Kaiin = 10014
@@ -85,7 +89,7 @@ key F11
 sleep 500
 show-top
 wait FormKaiin2
-show-value dvKaiin.Count
+must expect-value dvKaiin.Count 24
 dump-table dvKaiin list-d.tsv
 key F12
 wait FormMain2

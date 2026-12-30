@@ -1,0 +1,47 @@
+# R011-known-qa004 F024〜F026 で、会員・医会（開始）に一覧に無い「99998」を打ち、欄を離れずに F9 を押す。R011-known から分けたもの
+#   期待値: 帳票を出さずに、一覧に無いことを知らせる（QA-004 の正しくは）
+#   出力しないことを、F9 の後しばらく待っても、手前に画面もメッセージも出ないことで確かめる。知らせをメッセージで出す直し方になったときは、msgbox で受けるように書き直す
+#qa QA-004
+#db qa-demo
+#timeout 900
+login 1 mihon
+wait FormMain2
+
+click navHikiotoshi
+click btnRepHikiMeisai
+wait FormOutHikiotoshiKaiinMeisai2
+
+# r011-k-qa004
+set iTaishoYM 2026/12/01
+type iKaiinFrom 99998
+vkey F9
+sleep 30000
+msgbox-none
+key F12
+wait FormMain2
+
+click navHikiotoshi
+click btnRepHikiIkaiMeisai
+wait FormOutHikiotoshiIkaiMeisai2
+
+# r012-k-qa004
+set iTaishoYM 2026/12/01
+type iIkaiFrom 99998
+vkey F9
+sleep 30000
+msgbox-none
+key F12
+wait FormMain2
+
+click navHikiotoshi
+click btnRepHikiIkaiShukei
+wait FormOutHikiotoshiIkaiShukei2
+
+# r013-k-qa004
+set iTaishoYM 2026/12/01
+type iIkaiFrom 99998
+vkey F9
+sleep 30000
+msgbox-none
+key F12
+wait FormMain2

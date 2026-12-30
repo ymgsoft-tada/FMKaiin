@@ -1,0 +1,33 @@
+# F028 未入金者用請求書で、会員の欄に一覧に無いコード（999999・010003）と名前を打って、F9 を押す
+#   期待値（QA-004 の正しくは）: 出力せずに、その欄で一覧に無いことを知らせる
+#   知らせの言い回しと出し方（欄の横か、窓か）は決まっていないので比べない。窓で出たときは chk msgbox OK で閉じる。帳票が出ないことは、いちばん手前が条件の画面のままであること（msgbox-none）で確かめる
+#   打って欄を離れたときに、知らせるか空にするかは決まっていないので、そこは表示だけ
+#   もとは F028-F030-forms の中にあった
+#qa QA-004
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+click btnRepSeikyuMinyukin
+wait FormOutSeikyuMinyukin2
+type iTaishoYM 2026/12
+vkey Tab
+type iKaiinFrom 999999
+vkey Tab
+show-value iKaiinFrom.SelectedValue
+show-text iKaiinFrom
+type iKaiinFrom 010003
+vkey Tab
+show-value iKaiinFrom.SelectedValue
+show-text iKaiinFrom
+type iKaiinFrom 10003
+vkey Tab
+type iKaiinTo ありえない名前
+vkey F9
+sleep 1500
+chk msgbox OK
+must msgbox-none
+wait FormOutSeikyuMinyukin2
+key F12
+wait FormMain2

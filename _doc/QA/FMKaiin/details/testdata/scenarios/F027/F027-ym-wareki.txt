@@ -1,6 +1,10 @@
-# 和暦の表示で、どの打ち間違いから打ち直すと日が 1 日でなくなるか（QA-001 の起きる条件）。値を表示するだけで、合否は付けない
-#   正しい動き: 打ち直した後の値は、どれも月の 1 日
+# 和暦の表示で、年を打ち間違えてから打ち直したとき、日が月の 1 日になるか（QA-001 の起きた条件）
+#   期待値（QA-001 の正しくは）: 打ち直した後の値は、どれも月の 1 日
+#   範囲の外の年を範囲の端（令和 82 年 12 月）へ寄せること、年を省いたり 2 桁で打ったりしたときの読み方（QA-020）は、仕様か決まっていないので今の表示を期待値にした。寄せたときの日は表示だけ
+#   月だけ（「11」）で打ち直した所と、5 桁の年（「20226/11」）を打った所は、今日の日付で変わるおそれがあるので表示だけ
 #   足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
+#qa QA-001 QA-020
+#spec-open QA-020
 #db qa-demo
 #timeout 900
 login 1 mihon
@@ -10,110 +14,110 @@ click btnRepHikiotoshiKakunin
 wait FormOutHikiotoshiKakunin2
 type iTaishoYM 2062/11
 press Tab
-show-text iTaishoYM
-show-value iTaishoYM.Value
+must expect-text iTaishoYM 令和 44年11月
+must expect-value iTaishoYM.Value 2062/11/01
 type iTaishoYM 2026/11
 press Tab
-show-value iTaishoYM.Value
+must expect-value iTaishoYM.Value 2026/11/01
 key F12
 wait FormMain2
 click btnRepHikiotoshiKakunin
 wait FormOutHikiotoshiKakunin2
 type iTaishoYM 2099/11
 press Tab
-show-text iTaishoYM
-show-value iTaishoYM.Value
+must expect-text iTaishoYM 令和 81年11月
+must expect-value iTaishoYM.Value 2099/11/01
 type iTaishoYM 2026/11
 press Tab
-show-value iTaishoYM.Value
+must expect-value iTaishoYM.Value 2026/11/01
 key F12
 wait FormMain2
 click btnRepHikiotoshiKakunin
 wait FormOutHikiotoshiKakunin2
 type iTaishoYM 2100/11
 press Tab
-show-text iTaishoYM
-show-value iTaishoYM.Value
+must expect-text iTaishoYM 令和 82年11月
+must expect-value iTaishoYM.Value 2100/11/01
 type iTaishoYM 2026/11
 press Tab
-show-value iTaishoYM.Value
+must expect-value iTaishoYM.Value 2026/11/01
 key F12
 wait FormMain2
 click btnRepHikiotoshiKakunin
 wait FormOutHikiotoshiKakunin2
 type iTaishoYM 2101/11
 press Tab
-show-text iTaishoYM
+must expect-text iTaishoYM 令和 82年12月
 show-value iTaishoYM.Value
 type iTaishoYM 2026/11
 press Tab
-show-value iTaishoYM.Value
+must expect-value iTaishoYM.Value 2026/11/01
 key F12
 wait FormMain2
 click btnRepHikiotoshiKakunin
 wait FormOutHikiotoshiKakunin2
 type iTaishoYM 2126/11
 press Tab
-show-text iTaishoYM
+must expect-text iTaishoYM 令和 82年12月
 show-value iTaishoYM.Value
 type iTaishoYM 2026/11
 press Tab
-show-value iTaishoYM.Value
+must expect-value iTaishoYM.Value 2026/11/01
 key F12
 wait FormMain2
 click btnRepHikiotoshiKakunin
 wait FormOutHikiotoshiKakunin2
 type iTaishoYM 2206/11
 press Tab
-show-text iTaishoYM
+must expect-text iTaishoYM 令和 82年12月
 show-value iTaishoYM.Value
 type iTaishoYM 2026/11
 press Tab
-show-value iTaishoYM.Value
+must expect-value iTaishoYM.Value 2026/11/01
 key F12
 wait FormMain2
 click btnRepHikiotoshiKakunin
 wait FormOutHikiotoshiKakunin2
 type iTaishoYM 3026/11
 press Tab
-show-text iTaishoYM
+must expect-text iTaishoYM 令和 82年12月
 show-value iTaishoYM.Value
 type iTaishoYM 2026/11
 press Tab
-show-value iTaishoYM.Value
+must expect-value iTaishoYM.Value 2026/11/01
 key F12
 wait FormMain2
 click btnRepHikiotoshiKakunin
 wait FormOutHikiotoshiKakunin2
 type iTaishoYM 302611
 press Tab
-show-text iTaishoYM
+must expect-text iTaishoYM 令和 82年12月
 show-value iTaishoYM.Value
 type iTaishoYM 202611
 press Tab
-show-value iTaishoYM.Value
+must expect-value iTaishoYM.Value 2026/11/01
 key F12
 wait FormMain2
 click btnRepHikiotoshiKakunin
 wait FormOutHikiotoshiKakunin2
 type iTaishoYM 226/11
 press Tab
-show-text iTaishoYM
-show-value iTaishoYM.Value
+must expect-text iTaishoYM 1868年01月
+must expect-value iTaishoYM.Value 1868/01/01
 type iTaishoYM 2026/11
 press Tab
-show-value iTaishoYM.Value
+must expect-value iTaishoYM.Value 2026/11/01
 key F12
 wait FormMain2
 click btnRepHikiotoshiKakunin
 wait FormOutHikiotoshiKakunin2
 type iTaishoYM 1026/11
 press Tab
-show-text iTaishoYM
-show-value iTaishoYM.Value
+must expect-text iTaishoYM 1868年01月
+must expect-value iTaishoYM.Value 1868/01/01
 type iTaishoYM 2026/11
 press Tab
-show-value iTaishoYM.Value
+must expect-value iTaishoYM.Value 2026/11/01
 key F12
 wait FormMain2
 click btnRepHikiotoshiKakunin
@@ -124,102 +128,102 @@ show-text iTaishoYM
 show-value iTaishoYM.Value
 type iTaishoYM 2026/11
 press Tab
-show-value iTaishoYM.Value
+must expect-value iTaishoYM.Value 2026/11/01
 key F12
 wait FormMain2
 click btnRepHikiotoshiKakunin
 wait FormOutHikiotoshiKakunin2
 type iTaishoYM 88/11
 press Tab
-show-text iTaishoYM
+must expect-text iTaishoYM 令和 82年12月
 show-value iTaishoYM.Value
 type iTaishoYM 8/11
 press Tab
-show-value iTaishoYM.Value
+must expect-value iTaishoYM.Value 2026/11/01
 key F12
 wait FormMain2
 click btnRepHikiotoshiKakunin
 wait FormOutHikiotoshiKakunin2
 type iTaishoYM 82/11
 press Tab
-show-text iTaishoYM
-show-value iTaishoYM.Value
+must expect-text iTaishoYM 令和 82年11月
+must expect-value iTaishoYM.Value 2100/11/01
 type iTaishoYM 8/11
 press Tab
-show-value iTaishoYM.Value
+must expect-value iTaishoYM.Value 2026/11/01
 key F12
 wait FormMain2
 click btnRepHikiotoshiKakunin
 wait FormOutHikiotoshiKakunin2
 type iTaishoYM 83/11
 press Tab
-show-text iTaishoYM
+must expect-text iTaishoYM 令和 82年12月
 show-value iTaishoYM.Value
 type iTaishoYM 8/11
 press Tab
-show-value iTaishoYM.Value
+must expect-value iTaishoYM.Value 2026/11/01
 key F12
 wait FormMain2
 click btnRepHikiotoshiKakunin
 wait FormOutHikiotoshiKakunin2
 type iTaishoYM 8811
 press Tab
-show-text iTaishoYM
+must expect-text iTaishoYM 令和 82年12月
 show-value iTaishoYM.Value
 type iTaishoYM 0811
 press Tab
-show-value iTaishoYM.Value
+must expect-value iTaishoYM.Value 2026/11/01
 key F12
 wait FormMain2
 click btnRepHikiotoshiKakunin
 wait FormOutHikiotoshiKakunin2
 type iTaishoYM R88/11
 press Tab
-show-text iTaishoYM
+must expect-text iTaishoYM 令和 82年12月
 show-value iTaishoYM.Value
 type iTaishoYM R8/11
 press Tab
-show-value iTaishoYM.Value
+must expect-value iTaishoYM.Value 2026/11/01
 key F12
 wait FormMain2
 click btnRepHikiotoshiKakunin
 wait FormOutHikiotoshiKakunin2
 type iTaishoYM R088/11
 press Tab
-show-text iTaishoYM
+must expect-text iTaishoYM 令和 82年12月
 show-value iTaishoYM.Value
 type iTaishoYM R8/11
 press Tab
-show-value iTaishoYM.Value
+must expect-value iTaishoYM.Value 2026/11/01
 key F12
 wait FormMain2
 click btnRepHikiotoshiKakunin
 wait FormOutHikiotoshiKakunin2
 type iTaishoYM R108/11
 press Tab
-show-text iTaishoYM
+must expect-text iTaishoYM 令和 82年12月
 show-value iTaishoYM.Value
 type iTaishoYM R8/11
 press Tab
-show-value iTaishoYM.Value
+must expect-value iTaishoYM.Value 2026/11/01
 key F12
 wait FormMain2
 click btnRepHikiotoshiKakunin
 wait FormOutHikiotoshiKakunin2
 type iTaishoYM 26/11
 press Tab
-show-text iTaishoYM
-show-value iTaishoYM.Value
+must expect-text iTaishoYM 令和 26年11月
+must expect-value iTaishoYM.Value 2044/11/01
 type iTaishoYM 2026/11
 press Tab
-show-value iTaishoYM.Value
+must expect-value iTaishoYM.Value 2026/11/01
 key F12
 wait FormMain2
 click btnRepHikiotoshiKakunin
 wait FormOutHikiotoshiKakunin2
 type iTaishoYM 88/11
 press Tab
-show-text iTaishoYM
+must expect-text iTaishoYM 令和 82年12月
 show-value iTaishoYM.Value
 type iTaishoYM 11
 press Tab
@@ -230,32 +234,32 @@ click btnRepHikiotoshiKakunin
 wait FormOutHikiotoshiKakunin2
 type iTaishoYM 2106/11
 press Tab
-show-text iTaishoYM
+must expect-text iTaishoYM 令和 82年12月
 show-value iTaishoYM.Value
 type iTaishoYM 2026/11
 press Tab
-show-value iTaishoYM.Value
+must expect-value iTaishoYM.Value 2026/11/01
 key F12
 wait FormMain2
 click btnRepHikiotoshiKakunin
 wait FormOutHikiotoshiKakunin2
 type iTaishoYM 3026/11
 press Tab
-show-text iTaishoYM
+must expect-text iTaishoYM 令和 82年12月
 show-value iTaishoYM.Value
 type iTaishoYM 2026/12
 press Tab
-show-value iTaishoYM.Value
+must expect-value iTaishoYM.Value 2026/12/01
 key F12
 wait FormMain2
 click btnRepHikiotoshiKakunin
 wait FormOutHikiotoshiKakunin2
 type iTaishoYM 3026/11
 press Tab
-show-text iTaishoYM
+must expect-text iTaishoYM 令和 82年12月
 show-value iTaishoYM.Value
 type iTaishoYM 2027/02
 press Tab
-show-value iTaishoYM.Value
+must expect-value iTaishoYM.Value 2027/02/01
 key F12
 wait FormMain2

@@ -1,5 +1,14 @@
+# X02 の段 2（1.1.0）: 1.0.1 で作った DB を開き、引落金額確認表・FB データ・総合振込を出す
+#   期待値: 段 1 の訂正と 2027/01 の引落がそのまま読める（DB の全表の比べは、段ごとの Data.db の写しで別に行う）
+#   余白: 1.0.1 で 70/30 にした古い値（hive.dat）を、1.1.0 が引き継いで帳票の位置を動かす（いまの動き: 右へ 1.9812 mm、上へ 1.9812 mm）。初めの F9 の値は、この PC のレジストリの古い値で変わるので表示だけ
+#   x02.sh で、1 つのフォルダーの中で版を入れ替えながら a1〜a8 を順に流す（前の段の Data.db・out・hive.dat を使う）。1 本だけでは流せない
+#qa QA-164
+#spec-open QA-164
 login 1 mihon
 wait FormMain2
+must expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_Addr2 = '旧の版で直した'
+must expect-sql 83 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/01#
+must expect-sql 276466 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/01#
 click navHikiotoshi
 click btnRepHikiotoshiKakunin
 wait FormOutHikiotoshiKakunin2
@@ -21,8 +30,8 @@ set iTaishoYM 2026/12/01
 reg-on ..\hive.dat
 key F9
 wait-long FormReportPreview2 900
-show-value repInfo.OffsetXMm
-show-value repInfo.OffsetYMm
+must expect-value repInfo.OffsetXMm 1.9812
+must expect-value repInfo.OffsetYMm -1.9812
 reg-off
 click btnSave
 filedialog out\m110-reopen.pdf

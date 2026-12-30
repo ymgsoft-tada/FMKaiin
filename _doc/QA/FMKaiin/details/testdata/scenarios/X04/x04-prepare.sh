@@ -11,7 +11,7 @@
 #   app/          Release の出力（pdb を除く）+ system。インストーラーが入れるものと同じ組み合わせ（AppSetup.vdproj の一覧）
 #   app-nosys/    Release の出力だけ（system なし）
 #   src/Ishikai/FMKaiin/Test/qa-run-ui-x04.sh   qa-run-ui.sh の写し。QA_APP で起動するフォルダー、QA_DRIVER_DIR でドライバーのソースを替える
-#   driver/       QaUiDriver.cs と QaCommands.cs の写し。環境変数 X04_CWD があれば、起動の前にカレント フォルダーを変える
+#   driver/       QaUiDriver.cs と、足した命令（*Commands.cs）の写し。環境変数 X04_CWD があれば、起動の前にカレント フォルダーを変える
 #   X04-startup.ps1  Test/startup-test.ps1 の写し（-Src・-Tree・-DemoDb・-Work を渡す。X-cwd・X-nosys を足した）
 set -e
 TREE="$1"
@@ -52,6 +52,6 @@ set -e
 
 # 4. 道具の写し
 mkdir -p "$WORK/driver"
-cp "$P/Test/UiDriver/QaCommands.cs" "$WORK/driver/"
+cp "$P/Test/UiDriver/"*Commands.cs "$WORK/driver/"
 node "$(cygpath -m "$HERE/x04-tools.js")" "$(cygpath -m "$P")" "$(cygpath -m "$WORK")"
 echo "できました: $WORK（流し方は README.md）"

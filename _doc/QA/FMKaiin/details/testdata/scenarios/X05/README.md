@@ -4,25 +4,13 @@
 
 ## 準備
 
-1. 検査する版の `Test/qa-run-ui.sh` に [tool/X05-run-ui.patch](tool/X05-run-ui.patch) を当てて、`Test/qa-run-ui-x05.sh` を作る。足すのは次の 2 つだけ
-   - `QA_COMMANDS`: ドライバーに入れる `QaCommands.cs` を替える
+1. 検査する版の `Test/qa-run-ui.sh` に、[tool/X05-run-ui.patch](tool/X05-run-ui.patch) の `QA_REUSE` の所を足して、`Test/qa-run-ui-x05.sh` を作る
    - `QA_REUSE=<作業フォルダーの名前>`: 複製も DB の用意もせず、前のシナリオの作業フォルダーのまま流す（止めた後の起動を見るため）。結果は `result-<シナリオ>`、記録は `driver-<シナリオ>.log`
-2. [tools/proposed/QaCommands.cs](../../tools/proposed/QaCommands.cs) の写しに [tool/X05-kill.patch](tool/X05-kill.patch) を当てる。止める命令を足す（下の表）
-3. [F020/QaJet.cs](../F020/QaJet.cs) を csc でビルドして `QaJet.exe` を作る（鍵をかける道具。`lock` のほかに `dump` を使う）
-4. [tool/x.sh](tool/x.sh) の先頭に書いた環境変数を入れて、`. tool/x.sh` で読み込む。パスワードは `AppConst.cs` から読むので、どのファイルにも書かない
+   - 同じ差分の `QA_COMMANDS`（ドライバーに入れる `QaCommands.cs` を替える）は、もう要らない。止める命令（`kill-…`）と仕掛けの命令（`lock`・`attr`・`deny` など）は、道具の本体の [tools/QaCommands.cs](../../tools/QaCommands.cs) にある（説明は [qa-commands.md](../../tools/qa-commands.md)）
+2. [F020/QaJet.cs](../F020/QaJet.cs) を csc でビルドして `QaJet.exe` を作る（鍵をかける道具。`lock` のほかに `dump` を使う）
+3. [tool/x.sh](tool/x.sh) の先頭に書いた環境変数を入れて、`. tool/x.sh` で読み込む。パスワードは `AppConst.cs` から読むので、どのファイルにも書かない
 
 シナリオの中のファイルの場所（G12 の CSV、`files/mark.dbz`・`files/load.dbz`）は、この回の作業フォルダーの絶対パスのまま。流す前に置き換える。
-
-## 足した命令（X05-kill.patch）
-
-どれも、別のスレッドが 1 ミリ秒ごとに見て、条件が成り立ったら `X05-kill.txt` に書いてから、ドライバーのプロセス（アプリも同じプロセスの中）を止める。
-
-| 命令 | 止めるとき |
-|---|---|
-| `kill-after <ミリ秒>` | 命令から決まった時間がたった |
-| `kill-on-change <パス>` | ファイルの大きさか更新の時刻が変わった |
-| `kill-on-exists <パス>` | ファイルができた |
-| `kill-on-size <パス> <バイト>` | ファイルが決まった大きさを超えた |
 
 ## x.sh の関数
 
@@ -36,7 +24,7 @@
 
 ## シナリオ
 
-先頭に「NG になる」とあるものは、その番号の不具合で止まる。期待値は正しい動きを書いてある。止めた後に `QA_REUSE` で続けるものは「続き」の列に書いた。
+期待値は正しい動きを書いてある（関係する台帳の番号は、先頭の `#qa`。要確認でいまの動きを期待にしたものは `#spec-open`）。止めるだけのもの（`#look`）は、続きのシナリオで確かめる。止めた後に `QA_REUSE` で続けるものは「続き」の列に書いた。
 
 | シナリオ | 仕掛け | 流し方 | 続き |
 |---|---|---|---|
@@ -62,7 +50,7 @@
 
 ## 気をつけること
 
-- 保存の失敗を起こすシナリオでは、最後に `NG 0 (err.log)` が出る。アプリがエラー ログに書いた印で、期待どおり
+- 保存の失敗を起こすシナリオでは、アプリが失敗をエラー ログに書く。書くのが正しい動きなので、シナリオの先頭の `#errlog-ok` に、期待した失敗の文を書いてある（印の説明は [qa-commands.md](../../tools/qa-commands.md) の「シナリオの印」）
 - 仕掛けの属性と ACL（`attr`・`deny`）は、シナリオの終わりで外れないことがある。流した後に `attrib` と `icacls` で確かめ、残っていれば外す
 - 鍵（行の UPDATE）では、追加（INSERT）は断られない。追加の失敗は CHECK 制約で起こす
 - 止める命令を使うシナリオは、ドライバーのプロセスごと止めるので、`driver.log` は止めた所で終わる。合否は続きのシナリオと DB の比べで見る

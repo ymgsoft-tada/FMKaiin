@@ -1,6 +1,7 @@
-# F006-delete-fetch 【NG になる: QA-063】足した行の金額を打ってすぐ F4 でその行を消しても、残った行（会員 10002 の 2026/05、-5,250 円）は変わらないのが正しい
+# F006-delete-fetch 足した行の金額を打ってすぐ F4 でその行を消し、登録する
+# 期待値: 残った行（会員 10002 の 2026/05、ID_Auto 2、-5,250 円）は変わらない（台帳 QA-063）
 # 足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
-#   会員 10002 の調整（2026/05、ID_Auto 2、-5,250 円）は、変わらないのが正しい
+#qa QA-063
 #db qa-demo
 #timeout 600
 login 1 mihon
@@ -31,5 +32,5 @@ capture F006-T01-after-f4
 vkey F11
 wait FormKaiin2
 show-sql SELECT KCS_Cost FROM t_kaiin_chosei WHERE ID_Auto = 2
-show-sql SELECT COUNT(*) FROM t_kaiin_chosei WHERE ID_Kaiin = 2
-expect-sql -5250 SELECT KCS_Cost FROM t_kaiin_chosei WHERE ID_Auto = 2
+must expect-sql 1 SELECT COUNT(*) FROM t_kaiin_chosei WHERE ID_Kaiin = 2
+must expect-sql -5250 SELECT KCS_Cost FROM t_kaiin_chosei WHERE ID_Auto = 2

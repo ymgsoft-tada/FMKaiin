@@ -1,6 +1,9 @@
-# 西暦の表示で、どの打ち間違いから打ち直すと日が 1 日でなくなるか（QA-001 の起きる条件）。値を表示するだけで、合否は付けない
-#   正しい動き: 打ち直した後の値は、どれも月の 1 日
+# 西暦の表示で、年を打ち間違えてから打ち直したとき、日が月の 1 日になるか（QA-001 の起きた条件）
+#   期待値（QA-001 の正しくは）: 打ち直した後の値は、どれも月の 1 日
+#   範囲の外の年（2206・3026・R88）を範囲の端（2100 年 12 月）へ寄せること、2 桁の年（88・26）の読み方（QA-020）は、仕様か決まっていないので今の表示を期待値にした。寄せたときの日は表示だけ
 #   足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
+#qa QA-001 QA-020
+#spec-open QA-020
 #db qa-demo
 #timeout 900
 sql UPDATE t_basic SET BAS_DispSeireki = TRUE
@@ -11,65 +14,65 @@ click btnRepHikiotoshiKakunin
 wait FormOutHikiotoshiKakunin2
 type iTaishoYM 2062/11
 press Tab
-show-text iTaishoYM
-show-value iTaishoYM.Value
+must expect-text iTaishoYM 2062年11月
+must expect-value iTaishoYM.Value 2062/11/01
 type iTaishoYM 2026/11
 press Tab
-show-value iTaishoYM.Value
+must expect-value iTaishoYM.Value 2026/11/01
 key F12
 wait FormMain2
 click btnRepHikiotoshiKakunin
 wait FormOutHikiotoshiKakunin2
 type iTaishoYM 2206/11
 press Tab
-show-text iTaishoYM
+must expect-text iTaishoYM 2100年12月
 show-value iTaishoYM.Value
 type iTaishoYM 2026/11
 press Tab
-show-value iTaishoYM.Value
+must expect-value iTaishoYM.Value 2026/11/01
 key F12
 wait FormMain2
 click btnRepHikiotoshiKakunin
 wait FormOutHikiotoshiKakunin2
 type iTaishoYM 3026/11
 press Tab
-show-text iTaishoYM
+must expect-text iTaishoYM 2100年12月
 show-value iTaishoYM.Value
 type iTaishoYM 2026/11
 press Tab
-show-value iTaishoYM.Value
+must expect-value iTaishoYM.Value 2026/11/01
 key F12
 wait FormMain2
 click btnRepHikiotoshiKakunin
 wait FormOutHikiotoshiKakunin2
 type iTaishoYM 88/11
 press Tab
-show-text iTaishoYM
-show-value iTaishoYM.Value
+must expect-text iTaishoYM 1988年11月
+must expect-value iTaishoYM.Value 1988/11/01
 type iTaishoYM 26/11
 press Tab
-show-value iTaishoYM.Value
+must expect-value iTaishoYM.Value 2026/11/01
 key F12
 wait FormMain2
 click btnRepHikiotoshiKakunin
 wait FormOutHikiotoshiKakunin2
 type iTaishoYM 26/11
 press Tab
-show-text iTaishoYM
-show-value iTaishoYM.Value
+must expect-text iTaishoYM 2026年11月
+must expect-value iTaishoYM.Value 2026/11/01
 type iTaishoYM 2026/11
 press Tab
-show-value iTaishoYM.Value
+must expect-value iTaishoYM.Value 2026/11/01
 key F12
 wait FormMain2
 click btnRepHikiotoshiKakunin
 wait FormOutHikiotoshiKakunin2
 type iTaishoYM R88/11
 press Tab
-show-text iTaishoYM
+must expect-text iTaishoYM 2100年12月
 show-value iTaishoYM.Value
 type iTaishoYM 2026/11
 press Tab
-show-value iTaishoYM.Value
+must expect-value iTaishoYM.Value 2026/11/01
 key F12
 wait FormMain2

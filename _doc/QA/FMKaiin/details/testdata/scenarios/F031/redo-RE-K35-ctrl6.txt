@@ -1,6 +1,10 @@
-# redo-RE-K35-ctrl6 A7: Ctrl+Shift+6（見えない字 U+001E）を、F012-2・F014・F015・F016・F031 の画面で押す。QA-005 が起きるか（欄を離れると未選択・前の値になるか、その後 F9 で何が起きるか）。K-35
+# redo-RE-K35-ctrl6 A7: Ctrl+Shift+6（見えない字 U+001E）を、F012-2・F014・F015・F016・F031 の画面で押す。K-35
+#   期待値（QA-005 の正しくは）: 見えない字は欄に入らない。打った値のまま欄に残り、欄を離れると、打ったコードの行が選ばれる
+#   コードの行: 医療機関 20002 は ID 2、会員 10002 は ID 2（demo）。会費 12000 は t_kaihi から読む。宛名ラベルの検索 10002 は 3 行（2026-12-29 の回の K-35 の記録）
+#   F9 の後の帳票のページ数は、決まった値が無いので表示だけ。年・年月の欄は、初めの値が今日の日付で変わるので、値を打ってから押す
+#qa QA-005
 #db qa-demo
-#timeout 1200
+#timeout 3600
 login 1 mihon
 wait-long FormMain2 120
 kbd
@@ -10,10 +14,9 @@ click btnRepIryoKikanList
 wait FormOutIryoKikan2
 type iIryoFrom 20002
 vkey Ctrl+Shift+D6
-show-text iIryoFrom
+must expect-text iIryoFrom 20002
 vkey Tab
-show-value iIryoFrom.SelectedValue
-show-text iIryoFrom
+must expect-value iIryoFrom.SelectedValue 2
 vkey F9
 wait-long FormReportPreview2 180
 show-value repInfo.MaxPage
@@ -26,18 +29,14 @@ click btnRepKaihiUchiwakeYear
 wait FormOutKaihiUchiwakeYear2
 type iKaiinFrom 10002
 vkey Ctrl+Shift+D6
-show-text iKaiinFrom
+must expect-text iKaiinFrom 10002
 vkey Tab
-show-value iKaiinFrom.SelectedValue
-show-text iKaiinFrom
-show-text iTaishoYear
-focus iTaishoYear
-vkey End
+must expect-value iKaiinFrom.SelectedValue 2
+type iTaishoYear 2026
 vkey Ctrl+Shift+D6
-show-text iTaishoYear
+must expect-text iTaishoYear 2026
 vkey Tab
-show-text iTaishoYear
-show-value iTaishoYear.Value
+must expect-text iTaishoYear 令和 08年
 vkey F9
 wait-long FormReportPreview2 180
 show-value repInfo.MaxPage
@@ -50,10 +49,9 @@ click btnRepKaihiList
 wait FormOutKaihiList2
 type iKaihiFrom 12000
 vkey Ctrl+Shift+D6
-show-text iKaihiFrom
+must expect-text iKaihiFrom 12000
 vkey Tab
-show-value iKaihiFrom.SelectedValue
-show-text iKaihiFrom
+must expect-value-sql iKaihiFrom.SelectedValue SELECT ID_Kaihi FROM t_kaihi WHERE CD_Kaihi = 12000
 vkey F9
 wait-long FormReportPreview2 180
 show-value repInfo.MaxPage
@@ -66,24 +64,19 @@ click btnRepKaihiYoteiYear
 wait FormOutKaihiYoteiYear2
 type iKaiinFrom 10002
 vkey Ctrl+Shift+D6
-show-text iKaiinFrom
+must expect-text iKaiinFrom 10002
 vkey Tab
-show-value iKaiinFrom.SelectedValue
-show-text iKaiinFrom
+must expect-value iKaiinFrom.SelectedValue 2
 type iIryoFrom 20002
 vkey Ctrl+Shift+D6
-show-text iIryoFrom
+must expect-text iIryoFrom 20002
 vkey Tab
-show-value iIryoFrom.SelectedValue
-show-text iIryoFrom
-show-text iTaishoYM
-focus iTaishoYM
-vkey End
+must expect-value iIryoFrom.SelectedValue 2
+type iTaishoYM 2026/12
 vkey Ctrl+Shift+D6
-show-text iTaishoYM
+must expect-text iTaishoYM 2026/12
 vkey Tab
-show-text iTaishoYM
-show-value iTaishoYM.Value
+must expect-value iTaishoYM.Value 2026/12/01
 vkey F9
 wait-long FormReportPreview2 180
 show-value repInfo.MaxPage
@@ -97,14 +90,13 @@ click btnRepAtenaLabel
 wait-long FormOutAtenaLabel2 120
 type iKaiinFrom 10002
 vkey Ctrl+Shift+D6
-show-text iKaiinFrom
+must expect-text iKaiinFrom 10002
 vkey Tab
-show-value iKaiinFrom.SelectedValue
-show-text iKaiinFrom
+must expect-value iKaiinFrom.SelectedValue 2
 type iSearch 10002
 vkey Ctrl+Shift+D6
-show-text iSearch
-show-value grid.RowCount
+must expect-text iSearch 10002
+must expect-value grid.RowCount 3
 vkey F9
 wait-long FormReportPreview2 180
 show-value repInfo.MaxPage

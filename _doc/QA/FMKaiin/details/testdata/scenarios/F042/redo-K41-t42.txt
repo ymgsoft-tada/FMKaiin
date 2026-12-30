@@ -1,6 +1,10 @@
-# K-41 の後半: QA-100（使われている銀行コードを訂正で変える）の後の、FB データと帳票への影響
+# K-41 の後半: 使われている銀行コードを訂正で変えようとした後の、FB データと帳票への影響（QA-100）
 #   0138-611（会員 17 人の口座①）を 0138-999 に、2304-001（会費の振込先と基本情報の振込元）を 2304-998 に変える。前と後で同じ出力を取り、redo-K41-t42.check.py で比べる
 #   出力: FB データ（と結果のログ）、未入金者用請求書（R015。振込先は基本情報の銀行）、所属医会別引落集計表（R013）、引落口座別集計表（R017）、総合振込（R029）
+#   期待値（QA-100 の正しくは）: 使われている銀行・支店のコードは変えられない。そのため、訂正の前と後で出力は同じで、DB に 0138-999・2304-998 はできない
+#   流れは F042-T01 と同じく、正しい動き（訂正の F11 で止まり、訂正の画面が残る）で書いた。止まった後は F12 で取り消して一覧へ戻る。知らせの形は決まっていないので比べない
+#   いまの動き（F11 で一覧へ戻る）では、初めの F11 の後の wait で止まり、変えた後の出力はできない（照らしは、出力が無いことを NG として書く）
+#qa QA-100
 #db qa-demo
 #timeout 2400
 login 1 mihon
@@ -91,6 +95,10 @@ key F3
 wait FormMasterBankCode2_DlgEntry
 type iShitenCode 999
 key F11
+wait FormMasterBankCode2_DlgEntry
+must expect-sql 0 SELECT COUNT(*) FROM t_bank_code WHERE BCD_Code = 138 AND BCD_CodeShiten = 999
+key F12
+msgbox Yes
 wait FormMasterBankCode2
 type iBank 2304
 type iShiten 1
@@ -100,10 +108,14 @@ wait FormMasterBankCode2_DlgEntry
 show-text iShitenCode
 type iShitenCode 998
 key F11
+wait FormMasterBankCode2_DlgEntry
+must expect-sql 0 SELECT COUNT(*) FROM t_bank_code WHERE BCD_Code = 2304 AND BCD_CodeShiten = 998
+key F12
+msgbox Yes
 wait FormMasterBankCode2
 key F12
 wait FormMain2
-show-sql SELECT COUNT(*) FROM t_bank_code WHERE (BCD_Code = 138 AND BCD_CodeShiten = 999) OR (BCD_Code = 2304 AND BCD_CodeShiten = 998)
+must expect-sql 0 SELECT COUNT(*) FROM t_bank_code WHERE (BCD_Code = 138 AND BCD_CodeShiten = 999) OR (BCD_Code = 2304 AND BCD_CodeShiten = 998)
 show-sql SELECT COUNT(*) FROM t_kaihi WHERE Kaihi_BankCode = 2304 AND Kaihi_BankCodeShiten = 1
 show-sql SELECT COUNT(*) FROM t_bank WHERE BNK_Code = 2304 AND BNK_CodeShiten = 1
 # ---- 出力（post）----

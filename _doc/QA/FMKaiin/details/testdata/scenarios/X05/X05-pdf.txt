@@ -1,4 +1,5 @@
 # 印刷プレビューの PDF 保存: 同じ名前の PDF を、ほかのプロセスが読むだけで開いている（PDF の表示のアプリと同じ共有の形）ときに上書きする
+#   期待値: 「PDF を保存できませんでした。」と次にすることを知らせ、もとのファイルは変わらない（file-info で見る）。放してから保存すると成功する
 #db qa-demo
 #timeout 600
 login 1 mihon
@@ -16,14 +17,16 @@ copy out\p.pdf out\p-first.pdf
 lock-read out\p.pdf
 click btnSave
 filedialog-over out\p.pdf Yes
-show-top
 capture locked
-msgbox OK
+msgbox OK PDF を保存できませんでした。
 wait FormReportPreview2
+must msgbox-none
 unlock
 file-info out\p.pdf
 file-info out\p-first.pdf
 click btnSave
 filedialog-over out\p.pdf Yes
 wait-long FormReportPreview2 600
+must msgbox-none
+expect-file out\p.pdf exists
 file-info out\p.pdf

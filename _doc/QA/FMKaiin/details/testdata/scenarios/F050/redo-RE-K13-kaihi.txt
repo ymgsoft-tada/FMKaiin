@@ -1,5 +1,9 @@
 # redo-RE-K13-kaihi 旧データ移行（F050）の会費・医会会費の移行と「移行前に会費データをクリアする」。K-13・K-34（ログ出力）・K-37（改行とサロゲートの字の名称）
+#   期待値: notes/redo-RE.md の K-13 で正しいとした動き（区分・名称・月額が入り、ほかの会費は変わらない。突合では DB は変わらない。クリアの移行は同じ区分だけを消す）
+#   改行の入った会費名（QA-105）は、画面で登録できない値なので入らない。どう止めるか（行の誤りか、改行を外すか）は決まっていないので、入った後の名称だけを must で見る
+#   <作業フォルダー> の xlsx・csv は、流す前に作業フォルダーの data に置く（redo-RE-mk-kaihi-xlsx.py、F007/F007-gen.py）
 # SU のパスワードは書かない。流す前に testdata/tools/fill-su-password.ps1 で埋めた写しを作る（testdata/README.md）
+#qa QA-105
 #db qa-demo
 #timeout 1500
 login 0 <SUのパスワード>
@@ -33,12 +37,12 @@ click btnClose
 wait FormKyuDataIko2
 expect-file re-log-kaihi.csv exists
 dump-sql after1-kaihi.tsv SELECT ID_Kaihi, CD_Kaihi, Kaihi_KaihiType, Kaihi_Name, Kaihi_ShortName, Kaihi_GetsugakuCost1, Kaihi_GetsugakuCost6, Kaihi_GetsugakuCost7, Kaihi_GetsugakuCost12, Kaihi_Zokusei, Kaihi_SearchUsed, Kaihi_BankIfax FROM t_kaihi WHERE CD_Kaihi >= 99000 ORDER BY CD_Kaihi
-expect-sql 3 SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi BETWEEN 99001 AND 99003 AND Kaihi_KaihiType = 1
-expect-sql 2 SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi BETWEEN 99101 AND 99102 AND Kaihi_KaihiType = 2
-expect-sql 12000 SELECT Kaihi_GetsugakuCost1+Kaihi_GetsugakuCost2+Kaihi_GetsugakuCost3+Kaihi_GetsugakuCost4+Kaihi_GetsugakuCost5+Kaihi_GetsugakuCost6+Kaihi_GetsugakuCost7+Kaihi_GetsugakuCost8+Kaihi_GetsugakuCost9+Kaihi_GetsugakuCost10+Kaihi_GetsugakuCost11+Kaihi_GetsugakuCost12 FROM t_kaihi WHERE CD_Kaihi = 99001
+must expect-sql 3 SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi BETWEEN 99001 AND 99003 AND Kaihi_KaihiType = 1
+must expect-sql 2 SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi BETWEEN 99101 AND 99102 AND Kaihi_KaihiType = 2
+must expect-sql 12000 SELECT Kaihi_GetsugakuCost1+Kaihi_GetsugakuCost2+Kaihi_GetsugakuCost3+Kaihi_GetsugakuCost4+Kaihi_GetsugakuCost5+Kaihi_GetsugakuCost6+Kaihi_GetsugakuCost7+Kaihi_GetsugakuCost8+Kaihi_GetsugakuCost9+Kaihi_GetsugakuCost10+Kaihi_GetsugakuCost11+Kaihi_GetsugakuCost12 FROM t_kaihi WHERE CD_Kaihi = 99001
 show-sql SELECT LEN(Kaihi_Name) FROM t_kaihi WHERE CD_Kaihi = 99003
-show-sql SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi = 99003 AND INSTR(Kaihi_Name, CHR(10)) > 0
-show-sql SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi = 99003 AND INSTR(Kaihi_Name, CHR(13)) > 0
+must expect-sql 0 SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi = 99003 AND INSTR(Kaihi_Name, CHR(10)) > 0
+must expect-sql 0 SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi = 99003 AND INSTR(Kaihi_Name, CHR(13)) > 0
 show-sql SELECT COUNT(*) FROM t_kaihi WHERE Kaihi_KaihiType = 1
 show-sql SELECT COUNT(*) FROM t_kaihi WHERE Kaihi_KaihiType = 2
 # 2. 同じファイルをもう一度（変更なしになるはず）
@@ -46,6 +50,7 @@ click btnKaihiExec
 msgbox Yes
 wait-long FormLogView2 120
 show-table Table
+must expect-table-contains Table 変更なし
 click btnClose
 wait FormKyuDataIko2
 # 3. クリアを付けて突合（DB は変わらないはず）
@@ -58,7 +63,7 @@ show-table Table
 click btnClose
 wait FormKyuDataIko2
 show-sql SELECT COUNT(*) FROM t_kaihi WHERE Kaihi_KaihiType = 1
-expect-sql 0 SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi BETWEEN 99011 AND 99012
+must expect-sql 0 SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi BETWEEN 99011 AND 99012
 # 4. クリアを付けて、区分1 だけ移行
 click btnKaihiExec
 msgbox Yes 全て削除してから
@@ -67,9 +72,9 @@ show-table Table
 click btnClose
 wait FormKyuDataIko2
 dump-sql after2-kaihi.tsv SELECT ID_Kaihi, CD_Kaihi, Kaihi_KaihiType, Kaihi_Name FROM t_kaihi ORDER BY ID_Kaihi
-expect-sql 2 SELECT COUNT(*) FROM t_kaihi WHERE Kaihi_KaihiType = 1
-expect-sql 2 SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi BETWEEN 99011 AND 99012
-expect-sql 2 SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi BETWEEN 99101 AND 99102
+must expect-sql 2 SELECT COUNT(*) FROM t_kaihi WHERE Kaihi_KaihiType = 1
+must expect-sql 2 SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi BETWEEN 99011 AND 99012
+must expect-sql 2 SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi BETWEEN 99101 AND 99102
 show-sql SELECT COUNT(*) FROM t_kaihi WHERE Kaihi_KaihiType = 2
 show-sql SELECT MIN(ID_Kaihi) FROM t_kaihi WHERE Kaihi_KaihiType = 1
 show-sql SELECT MAX(ID_Kaihi) FROM t_kaihi WHERE Kaihi_KaihiType = 1

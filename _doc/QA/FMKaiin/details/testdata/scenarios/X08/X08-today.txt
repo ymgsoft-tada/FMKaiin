@@ -1,6 +1,9 @@
-# X08-today 今日（PC の日付）から決まる画面の初めの値を、画面ごとに読む
-#   expect は、どの日に流しても同じになる所だけ（月の 1 日・25 日・Ⅰ期・年の欄の年など）。今日によって変わる値は show で出し、
-#   cross/X08.md の表の式で照らす（2026/12/29 の回では、年末・25 日より後の日として読んだ）
+# 今日（PC の日付）から決まる画面の初めの値を、画面ごとに読む
+#   期待値: どの日に流しても同じになる所だけを比べる（年月の欄は月の 1 日、FB の引落日は 25 日、年会費内訳書の年の欄は今年の 12 月 31 日）
+#   今日によって変わるほかの値は show で出し、runs/2026-12-29/cross/X08.md の表の式で人が照らす
+#   市民病院会費の期の初めの値がいつもⅠ期なのは、いまの動きを期待にしてある（QA-079 は要確認）
+#qa QA-079 QA-134
+#spec-open QA-079
 #db qa-demo
 #timeout 900
 login 1 mihon
@@ -9,15 +12,15 @@ click navHikiotoshi
 click btnHikiotoshi
 wait FormHikiotoshi2
 show-value iDateYM.Value
-expect-value iDateYM.Value.Day 1
+must expect-value iDateYM.Value.Day 1
 key F12
 wait FormMain2
 click btnCreateBankFile
 wait FormCreateBankFile2
 show-value iDateYM.Value
 show-value iDate.Value
-expect-value iDateYM.Value.Day 1
-expect-value iDate.Value.Day 25
+must expect-value iDateYM.Value.Day 1
+must expect-value iDate.Value.Day 25
 key F12
 wait FormMain2
 click btnXlsFurikomi
@@ -25,7 +28,7 @@ wait FormOutExcelFurikomi2
 show-value iDateYM.Value
 show-value iDate.Value
 show-value iDate.Value.DayOfWeek
-expect-value iDateYM.Value.Day 1
+must expect-value iDateYM.Value.Day 1
 key F12
 wait FormMain2
 click btnXlsFurikomiIrai
@@ -33,7 +36,7 @@ wait FormOutExcelFurikomiIrai2
 show-value iDateYM.Value
 show-value iDate.Value
 show-value iDate.Value.DayOfWeek
-expect-value iDateYM.Value.Day 1
+must expect-value iDateYM.Value.Day 1
 key F12
 wait FormMain2
 click btnXlsNofusho
@@ -41,43 +44,43 @@ wait FormOutExcelNofusho2
 show-value iDateYM.Value
 show-value iDate.Value
 show-value iDate.Value.DayOfWeek
-expect-value iDateYM.Value.Day 1
+must expect-value iDateYM.Value.Day 1
 key F12
 wait FormMain2
 click btnRepHikiotoshiKakunin
 wait FormOutHikiotoshiKakunin2
 show-value iTaishoYM.Value
-expect-value iTaishoYM.Value.Day 1
+must expect-value iTaishoYM.Value.Day 1
 key F12
 wait FormMain2
 click btnRepHikiMeisai
 wait FormOutHikiotoshiKaiinMeisai2
 show-value iTaishoYM.Value
-expect-value iTaishoYM.Value.Day 1
+must expect-value iTaishoYM.Value.Day 1
 key F12
 wait FormMain2
 click btnRepHikiIkaiMeisai
 wait FormOutHikiotoshiIkaiMeisai2
 show-value iTaishoYM.Value
-expect-value iTaishoYM.Value.Day 1
+must expect-value iTaishoYM.Value.Day 1
 key F12
 wait FormMain2
 click btnRepHikiIkaiShukei
 wait FormOutHikiotoshiIkaiShukei2
 show-value iTaishoYM.Value
-expect-value iTaishoYM.Value.Day 1
+must expect-value iTaishoYM.Value.Day 1
 key F12
 wait FormMain2
 click btnRepHikiKozaShukei
 wait FormOutHikiotoshiKozaShukei2
 show-value iTaishoYM.Value
-expect-value iTaishoYM.Value.Day 1
+must expect-value iTaishoYM.Value.Day 1
 key F12
 wait FormMain2
 click btnRepSeikyuMinyukin
 wait FormOutSeikyuMinyukin2
 show-value iTaishoYM.Value
-expect-value iTaishoYM.Value.Day 1
+must expect-value iTaishoYM.Value.Day 1
 key F12
 wait FormMain2
 click btnRepChosyuMeisaiYear
@@ -89,31 +92,34 @@ click navKaiin
 click btnRepKaihiUchiwakeMonth
 wait FormOutKaihiUchiwakeMonth2
 show-value iTaishoYM.Value
-expect-value iTaishoYM.Value.Day 1
+must expect-value iTaishoYM.Value.Day 1
 key F12
 wait FormMain2
 click btnRepKaihiUchiwakeYear
 wait FormOutKaihiUchiwakeYear2
 show-value iTaishoYear.Value
+must expect-value iTaishoYear.Value.Month 12
+must expect-value iTaishoYear.Value.Day 31
+must expect-value-sql iTaishoYear.Value.Year SELECT Year(Date())
 key F12
 wait FormMain2
 click btnRepKaihiYoteiYear
 wait FormOutKaihiYoteiYear2
 show-value iTaishoYM.Value
-expect-value iTaishoYM.Value.Day 1
+must expect-value iTaishoYM.Value.Day 1
 key F12
 wait FormMain2
 click btnXlsNenkanChoshu
 wait FormOutExcelNenkanChoshu2
 show-value iYear.Value
-expect-value iYear.Value.Day 1
+must expect-value iYear.Value.Day 1
 key F12
 wait FormMain2
 click btnXlsShiminByoin
 wait FormOutExcelShimingyoinKaihi2
 show-value iYear.Value
 show-text iYear
-expect-value iYear.Value.Day 1
-expect-value iPeriod.SelectedValue 1
+must expect-value iYear.Value.Day 1
+must expect-value iPeriod.SelectedValue 1
 key F12
 wait FormMain2

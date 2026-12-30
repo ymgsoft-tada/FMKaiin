@@ -1,4 +1,7 @@
-# F010-ops（QA-004 が出る。見るだけ） 会員情報（F010）と会員一覧表（F011）の条件の画面の入力の試し（見るだけ）
+# F010-ops 会員情報（F010）と会員一覧表（F011）の条件の画面の入力の試し。初めの状態、会員コードの打ち方、チェックとサインのキー操作、連打、開け閉めの量
+#   期待値: 初めの状態（在籍・異動にチェック、サインなし、フォーカスは会員コード）、登録のあるコード・氏名・読み・全角の数字で選べること、キーでサインを選べること、連打でプレビューが 1 つだけ出ること
+#   一覧に無いコードや見えない字を打ったときの値（QA-004・QA-005）は、表示だけ。一覧に無いコードで F9 を押す所は、F010-unknown・F011-unknown に分けた
+#qa QA-004 QA-005
 #db qa-demo
 #timeout 1500
 login 1 mihon
@@ -6,11 +9,11 @@ wait FormMain2
 click navKaiin
 res
 open-time click:btnRepKaiinJoho FormOutKaiinJoho2
-show-focus
-show-value chkZaiseki.Checked
-show-value chkIdo.Checked
-show-value chkTaikai.Checked
-show-value opSign.Kind
+expect-focus iKaiinFrom
+must expect-value chkZaiseki.Checked true
+must expect-value chkIdo.Checked true
+must expect-value chkTaikai.Checked false
+must expect-value opSign.Kind None
 tab-order Tab 8
 tab-order Shift+Tab 8
 tab-order Enter 8
@@ -18,7 +21,7 @@ capture fk-f010-open
 # 会員コードの打鍵
 type iKaiinFrom 10003
 vkey Tab
-show-value iKaiinFrom.SelectedValue
+must expect-value iKaiinFrom.SelectedValue 3
 show-text iKaiinFrom
 type iKaiinFrom 010003
 vkey Tab
@@ -30,11 +33,11 @@ show-value iKaiinFrom.SelectedValue
 show-text iKaiinFrom
 type iKaiinFrom 見本
 vkey Tab
-show-value iKaiinFrom.SelectedValue
+must expect-value iKaiinFrom.SelectedValue 1
 show-text iKaiinFrom
 type iKaiinFrom ﾐﾎﾝ
 vkey Tab
-show-value iKaiinFrom.SelectedValue
+must expect-value iKaiinFrom.SelectedValue 1
 show-text iKaiinFrom
 type iKaiinFrom abc
 vkey Tab
@@ -42,7 +45,7 @@ show-value iKaiinFrom.SelectedValue
 show-text iKaiinFrom
 type iKaiinFrom １０００３
 vkey Tab
-show-value iKaiinFrom.SelectedValue
+must expect-value iKaiinFrom.SelectedValue 3
 show-text iKaiinFrom
 paste iKaiinFrom \s10003\s
 vkey Tab
@@ -50,7 +53,7 @@ show-value iKaiinFrom.SelectedValue
 show-text iKaiinFrom
 paste iKaiinFrom 10003\r\n
 vkey Tab
-show-value iKaiinFrom.SelectedValue
+must expect-value iKaiinFrom.SelectedValue 3
 show-text iKaiinFrom
 type iKaiinFrom 10003
 vkey Ctrl+Shift+D6
@@ -58,21 +61,11 @@ show-text iKaiinFrom
 vkey Tab
 show-value iKaiinFrom.SelectedValue
 show-text iKaiinFrom
-# 一覧に無いコードを打って、すぐ F9（QA-004）
+# 範囲を打って、すぐ F9
 type iKaiinFrom 10003
 vkey Tab
-type iKaiinTo 999998
-vkey F9
-show-top
-wait-long FormReportPreview2 120
-show-value repInfo.MaxPage
-close
-wait FormOutKaiinJoho2
-show-value iKaiinTo.SelectedValue
-show-text iKaiinTo
 type iKaiinTo 10006
 vkey F9
-show-top
 wait-long FormReportPreview2 120
 show-value repInfo.MaxPage
 close
@@ -80,16 +73,16 @@ wait FormOutKaiinJoho2
 # チェックのキー操作
 focus chkTaikai
 vkey Space
-show-value chkTaikai.Checked
+must expect-value chkTaikai.Checked true
 vkey Space
-show-value chkTaikai.Checked
+must expect-value chkTaikai.Checked false
 # サイン
 focus chkTaikai
 vkey Tab
 show-focus
 vkey Right
 show-focus
-show-value opSign.Kind
+must expect-value opSign.Kind Mae
 set iKaiinFrom index:0
 set iKaiinTo index:0
 key F9
@@ -104,7 +97,7 @@ focus chkTaikai
 vkey Tab
 vkey Right
 show-focus
-show-value opSign.Kind
+must expect-value opSign.Kind Ato
 key F9
 wait-long FormReportPreview2 120
 click btnSave
@@ -117,11 +110,9 @@ show-value opSign.Kind
 set iKaiinFrom index:-1
 set iKaiinTo index:-1
 vkey F9 2 50
-show-top
 wait-long FormReportPreview2 120
 close
 sleep 1500
-show-top
 wait FormOutKaiinJoho2
 msgbox-none
 vkey Escape
@@ -137,11 +128,10 @@ repeat 20 click btnRepKaiinJoho | wait FormOutKaiinJoho2 | key F12 | wait FormMa
 res
 # F011
 open-time click:btnRepKaiinList FormOutKaiinList2
-show-focus
-show-value rdoBank.Checked
-show-value rdoIkai.Checked
-show-value opSign.Kind
-show-value opSign.Visible
+expect-focus rdoBank
+must expect-value rdoBank.Checked true
+must expect-value rdoIkai.Checked false
+must expect-value opSign.Kind None
 tab-order Tab 10
 tab-order Shift+Tab 10
 capture fk-f011-open
@@ -162,9 +152,8 @@ show-value opSign.Kind
 show-value opSign.Visible
 type iKaiinFrom 10003
 vkey Tab
-type iKaiinTo 999998
+type iKaiinTo 10006
 vkey F9
-show-top
 wait-long FormReportPreview2 120
 show-value repInfo.MaxPage
 click btnSave

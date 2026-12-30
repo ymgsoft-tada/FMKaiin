@@ -1,7 +1,9 @@
 # データ復旧: 戻す先の Data.db に読み取り専用の印を付けてから、印の付いたバックアップ（mark.dbz）で復旧する
-# NG になる: QA-045（Data.db を書き換えられないのに「成功」と出る。最後の msgbox で止まる）
-#   期待値: 戻せなかったことを知らせる
-# 最後の msgbox の後、アプリは再起動のために終わる（ドライバーは「FMKaiin.exe が終了しました」で止まる）
+#   期待値: Data.db は書き換えられないので、印は入らない。戻せなかったことを知らせる（QA-045 の「正しくは」）。戻していないので「成功」として再起動せず、メイン画面に戻る
+#   知らせの形は決まっていないので、知らせそのものは確かめない（メッセージで知らせたときは chk msgbox OK で閉じて進む）
+#   仕掛け: attr で Data.db に読み取り専用の印を付ける（終わりに外す）。mark.dbz は X05-mkdbz で作る（場所はこの回の作業フォルダーの絶対パスのまま。README.md）
+#qa QA-045
+#errlog-ok パス 'Data.db' へのアクセスが拒否されました
 #db qa-demo
 #timeout 300
 login 1 mihon
@@ -10,6 +12,11 @@ copy Data.db out\before.db
 attr Data.db ro
 click btnDataRestore
 filedialog D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\X05\files\mark.dbz
-show-top
+sleep 2000
+must expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_Memo = 'X05復旧の印'
 capture after
-msgbox OK 失敗
+chk msgbox OK
+sleep 4000
+wait FormMain2
+must msgbox-none
+attr Data.db rw

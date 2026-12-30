@@ -1,6 +1,7 @@
 # K-32 読み取り専用のファイル・書けないフォルダーへの出力（PDF・Excel・CSV・FB）。保存の画面が出す確認と知らせの本文を読み、書いた順に答える（filedialog-chain は RD が足した命令）
 #   読み取り専用: 上書きの確認に「はい」、続く知らせに OK。書けないフォルダー: 「ドキュメントへ保存するか」に「いいえ」（「はい」は利用者のドキュメントに書くので押さない）
-# 仕掛け: 1 回ふつうに保存したファイルに読み取り専用の印（attr ro）、out\deny への書き込みを自分に禁じる（deny）。使った後に attr rw・allow で外す
+#   期待値: どの出力も、読み取り専用のファイルは消えずに残り、書けないフォルダーにはファイルができない（redo-RD.md の K-32）。もとのファイルの大きさと SHA-256 が変わらないことは file-info の行で見る
+#   仕掛け: 1 回ふつうに保存したファイルに読み取り専用の印（attr ro）、out\deny への書き込みを自分に禁じる（deny）。使った後に attr rw・allow で外す
 #db qa-demo
 #timeout 1500
 put out\deny\keep.txt keep
@@ -32,6 +33,8 @@ sleep 1500
 show-top
 wait FormReportPreview2
 file-info out\deny\k32.pdf
+must expect-file out\ro\k32.pdf exists
+must expect-file out\deny\k32.pdf missing
 close
 wait FormOutKaiinJoho2
 key F12
@@ -59,6 +62,8 @@ show-top
 wait FormKaiin2
 file-info out\ro\k32.csv
 file-info out\deny\k32.csv
+must expect-file out\ro\k32.csv exists
+must expect-file out\deny\k32.csv missing
 key F12
 wait FormMain2
 # ---- FB データ ----
@@ -88,6 +93,8 @@ show-top
 wait FormCreateBankFile2
 file-info out\ro\k32.TXT
 file-info out\deny\k32.TXT
+must expect-file out\ro\k32.TXT exists
+must expect-file out\deny\k32.TXT missing
 key F12
 wait FormMain2
 # ---- Excel（総合振込）----
@@ -114,6 +121,8 @@ show-top
 wait FormOutExcelFurikomi2
 file-info out\ro\k32.xlsx
 file-info out\deny\k32.xlsx
+must expect-file out\ro\k32.xlsx exists
+must expect-file out\deny\k32.xlsx missing
 key F12
 wait FormMain2
 attr out\ro\k32.pdf rw

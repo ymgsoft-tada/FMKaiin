@@ -1,6 +1,7 @@
-# G11-xls-2019 改元の年（2019）の年間の Excel。対象年を「2019」「H31」「R1」と打って、R016 の QA-134 と同じことが起きるかを見る
+# G11-xls-2019 改元の年（2019）の年間の Excel。対象年を「2019」「H31」「R1」と打っても、同じ中身になるか（R016 の QA-134 と同じ形）
 #   3301 は 2019/04/30、3302 は 2019/05/01 に入会。2019 年の 12 か月に 5,500 円の行を直接入れる（R016-2019 と同じ）
-#   正しくは、どの打ち方でも同じ中身。Excel は入会期間の外の月も引落の額を出す（AppExcelNenkanChoshu2 の注記）。照らすのは G11-xls-2019.check.py
+#   期待値: どの打ち方でも同じ中身。Excel は入会期間の外の月も引落の額を出す（AppExcelNenkanChoshu2 の注記）。照らすのは G11-xls-2019.check.py
+#qa QA-134
 #db qa-boundary
 #timeout 900
 sql INSERT INTO t_hikiotoshi (ID_Auto, ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (9001, 9001, 37, 4, #2019/01/01#, 5500, '', 1, #2019/01/10#, 1)

@@ -1,6 +1,10 @@
-# 会費予定額調整: 調整の表（t_kaiin_chosei）に鍵をかけて登録する。鍵: UPDATE t_kaiin_chosei SET LastUpdate = LastUpdate（全行）
-# NG になる: QA-083（保存に失敗しても知らせが出ない。F11 の後の msgbox で止まる）
-#   期待値: 保存に失敗したことを知らせる。DB は変わらない
+# 会費予定額調整: 調整の表（t_kaiin_chosei）に鍵をかけて、会員 10002 の調整の金額を -9999 にして登録する。鍵: UPDATE t_kaiin_chosei SET LastUpdate = LastUpdate（全行）
+#   期待値: 保存に失敗したことを知らせる（QA-083）。DB は変わらない（-9999 の調整は無い）
+#   鍵は、別のプロセス（QaJet lock）が、put result\lockon.png でかけ、put result\lockoff.png で外す（README.md の lockrun）
+#   知らせの形は決まっていないので、知らせそのものは確かめない（メッセージで知らせたときは chk msgbox OK で閉じて進む）。閉じると一覧に戻る形で書いた
+#qa QA-083
+#errlog-ok の書き出しに失敗
+#errlog-ok currently locked
 #db qa-demo
 #timeout 600
 login 1 mihon
@@ -20,13 +24,11 @@ press Tab
 put result\lockon.png on
 sleep 3000
 key F11
-msgbox OK
-show-top
-capture after-f11
+sleep 2000
+must expect-sql 0 SELECT COUNT(*) FROM t_kaiin_chosei WHERE KCS_Cost = -9999
+chk msgbox OK
 wait-long FormKaiin2 90
-show-top
-show-sql SELECT COUNT(*) FROM t_kaiin_chosei
-show-sql SELECT COUNT(*) FROM t_kaiin_chosei WHERE KCS_Cost = -9999
+capture after-f11
 put result\lockoff.png off
 sleep 3000
 key F9

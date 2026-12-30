@@ -104,6 +104,8 @@ write('g12-noquote.csv', one, quote=csv.QUOTE_MINIMAL)
 write('g12-headonly.csv', [])
 # 空の行が間に入る（本当の空行）
 write('g12-blankline.csv', ['', person('310013', '石川', '移', '1970/05/05', '男', **{'電子メールアドレス': 'g12.blank@example.jp'}), ''])
+# 会員 10010 のメールだけを変える（F008-T03-used: 取り込んだ会員を削除できるか）
+write('g12-used.csv', [person('300009', '善行', '清', '1960/03/15', '男', **{'電子メールアドレス': 'g12.used@example.jp'})])
 # 引用符が閉じていない行
 bad = person('310013', '石川', '移', '1970/05/05', '男')
 badline = ','.join('"%s"' % v for v in bad[:10]) + ',"閉じない' + ',""' * (len(HEADER) - 11)

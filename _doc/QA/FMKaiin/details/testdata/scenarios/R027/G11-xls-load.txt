@@ -1,5 +1,6 @@
 # R027・R028 年間の Excel を、会員ごと・年ごとに出す（load）。照らすのは G11-xls-load.check.py
 #   期待値は、シナリオの先頭で書き出した表から g11lib.py が計算する（同じ会費が 2 行の会員は、行ごとの支払方法が正しいとする。QA-002）
+#qa QA-002
 #db qa-load
 #timeout 1000
 wait-long FormLogin2 300

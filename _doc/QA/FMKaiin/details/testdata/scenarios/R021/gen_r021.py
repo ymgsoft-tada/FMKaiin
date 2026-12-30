@@ -25,16 +25,17 @@ TYPES = ["Nyukai", "NyukaiKenshui", "Henko", "HenkoKorei", "Henko4joC"]
 
 def demo():
     s = """# 各種医会等申請書（F017・R021〜R025）: デモ用の会員で 5 種類を出し、会員の欄・書類タイプ・保存の画面の扱い・開閉のくり返しを見る
-#   QA-139（グループ会費が 2 つある会員 10005 の変更の申請書）で、検査（R021-demo.check.py）が NG になる
-#   中身は R021-demo.check.py が、テンプレートと DB から照らす
-#   命令 filedialog-name・filedialog-over は、担当 G5 が足したもの（testdata/scenarios/F033/filedialog-commands.cs）
+#   中身は R021-demo.check.py が、テンプレートと DB から照らす（グループ会費が 2 つある会員 10005 の変更の申請書は、2 つとも出るのが正しい。QA-139）
+#   同じ名前への保存は、上書きの確認に「いいえ」で変わらず、「はい」で上書きする（照らしは over-no.xlsx と over.xlsx の中身）。保存の画面の初めの名前は結果の記録に出る
+#qa QA-139 QA-137 QA-138 QA-004
+#spec-open QA-137 QA-138
 #db qa-demo
 #timeout 1800
-""" + HEAD + """expect-focus iKaiinFrom
+""" + HEAD + """must expect-focus iKaiinFrom
 show-text iKaiinFrom
-expect-value rdoNyukai.Checked true
-expect-value chkTaikai.Checked false
-expect-value iKaiinFrom.RowCount 14
+must expect-value rdoNyukai.Checked true
+must expect-value chkTaikai.Checked false
+must expect-value iKaiinFrom.RowCount 14
 tab-order Tab 8
 tab-order Shift+Tab 8
 # 会員を選ばずに F11（A4）
@@ -122,12 +123,14 @@ key F11
 filedialog out\\over.xlsx
 sleep 1500
 wait FormOutExcelKaihiShinsei2
+copy out\\over.xlsx out\\over-mae.xlsx
 set rdoHenko checked:true
 key F11
 filedialog-over out\\over.xlsx No
 sleep 800
 wait FormOutExcelKaihiShinsei2
 msgbox-none
+copy out\\over.xlsx out\\over-no.xlsx
 key F11
 filedialog-over out\\over.xlsx Yes
 sleep 1500
@@ -160,6 +163,8 @@ wait FormMain2
 def boundary():
     s = """# 各種医会等申請書（R021〜R025）: 境界用の会員（記号・サロゲートペアの字・15 字の氏名・30 字の医療機関名・医療機関なし）で出す
 #   中身は R021-boundary.check.py が、テンプレートと DB から照らす。保存の画面の初めの名前は結果の記録に出る
+#qa QA-137 QA-138 QA-139 QA-140
+#spec-open QA-137 QA-138 QA-140
 #db qa-boundary
 #timeout 1200
 """ + HEAD

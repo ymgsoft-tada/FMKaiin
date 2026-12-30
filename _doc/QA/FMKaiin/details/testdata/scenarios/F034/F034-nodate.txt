@@ -1,0 +1,36 @@
+# 会費納付書（F034）で、無い月（2026/13）と無い日付（2026/2/30）を打って、すぐ F11 を押す
+#   期待値（QA-003 の正しくは）: 保存へ進まずに、その欄で日付として読めないと知らせる
+#   知らせの文は台帳の「正しくは」に決まった言い回しが無いので比べず、知らせが出ていることだけを must expect-tooltip [ で見る（expect-tooltip は表示を「[見出し] 本文」の形で読むので、「[」はどの知らせにも合う）。保存の画面が出ないことは、フォーカスがその欄にあることで確かめる。出たときは chk filedialog cancel で閉じて先へ進む
+#   もとは F034-ops の初めにあった
+#qa QA-003
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+click btnXlsNofusho
+wait FormOutExcelNofusho2
+type iDate 2026/12/15
+press Tab
+type iDateYM 2026/11
+press Tab
+type iDateYM 2026/13
+vkey F11
+sleep 1000
+must expect-focus iDateYM
+must expect-tooltip [
+chk filedialog cancel
+wait FormOutExcelNofusho2
+type iDateYM 2026/11
+press Tab
+type iDate 2026/12/20
+press Tab
+type iDate 2026/2/30
+vkey F11
+sleep 1000
+must expect-focus iDate
+must expect-tooltip [
+chk filedialog cancel
+wait FormOutExcelNofusho2
+key F12
+wait FormMain2

@@ -1,5 +1,6 @@
-# 失敗する（QA-127・QA-119・QA-119・QA-012・QA-119・QA-028）。期待は正しい動き
 # R011-boundary R011・R012・R013 を、境界用のデータで出す。照らすのは R011-boundary.check.py
+#   期待値は正しい動き（r011_check.py の先頭）
+#qa QA-127 QA-119 QA-012 QA-028
 #db qa-boundary
 #timeout 1500
 login 1 mihon

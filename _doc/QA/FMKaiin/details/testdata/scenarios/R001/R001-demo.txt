@@ -1,5 +1,6 @@
-# QA-113 で NG になる（画面の操作は通り、check.py が NG を出す）
-# R001-demo 会員情報・会員一覧表・医療機関情報・医療機関一覧表を、demo のデータで出す。照らすのは R001-demo.check.py
+# R001-demo 会員情報・会員一覧表・医療機関情報・医療機関一覧表を、demo のデータで出す。照らすのは R001-demo.check.py（部品は kaiin_rep.py）
+#   期待値は正しい動き（kaiin_rep.py の先頭）。DB の表は、流す前に dump-tables.sh で <UITEST_WORK>/_tables/demo に書き出しておく
+#qa QA-113
 #db qa-demo
 #timeout 3000
 login 1 mihon

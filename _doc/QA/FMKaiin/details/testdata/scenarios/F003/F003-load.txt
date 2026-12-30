@@ -1,4 +1,6 @@
 # F003-load 負荷用（会員 1,800 人）で、会員データを開く・探す・在籍期間で絞る・CSV を出す・調整を開くまでの時間
+# 期待値: 初めは退会を除く 700 人、退会を含めて 1,800 人（expected/load/kensu.csv）。調整の画面の行の数は、その会員の調整の数。CSV は、出す直前の一覧と同じ会員・同じ値（照らしは F003-load.check.py。INV-51）
+#   時間・資源の量と、在籍期間の件数（動かす日で変わる）は見るだけ
 # 足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
 #db qa-load
 #timeout 1500
@@ -8,7 +10,7 @@ login 1 mihon
 wait-long FormMain2 120
 click navKaiin
 open-time click:btnKaiin FormKaiin2
-show-value dvKaiin.Count
+must expect-value dvKaiin.Count 700
 type iSearch 山
 show-value dvKaiin.Count
 type iSearch
@@ -20,7 +22,7 @@ press Tab
 show-value dvKaiin.Count
 click btnClear
 set chkUnUsed checked:true
-show-value dvKaiin.Count
+must expect-value dvKaiin.Count 1800
 dump-table dvKaiin out\kaiin-list.tsv
 key F10
 filedialog out\kaiin.csv
@@ -36,7 +38,7 @@ type iSearch 999937
 expect-value dvKaiin.Count 1
 show-sql SELECT COUNT(*) FROM t_kaiin_chosei WHERE ID_Kaiin = 937
 open-time fkey:F9 FormKaiin2_DlgChosei
-show-value dvGrid.Count
+must expect-value-sql dvGrid.Count SELECT COUNT(*) FROM t_kaiin_chosei WHERE ID_Kaiin = 937
 key F12
 wait FormKaiin2
 type iSearch

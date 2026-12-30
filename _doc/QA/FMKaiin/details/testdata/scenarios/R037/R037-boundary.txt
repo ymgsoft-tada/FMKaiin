@@ -1,5 +1,9 @@
-# 境界用。グループごとの件数、上書き、鍵。鍵のときの err.log への書き込みは想定どおり
-#   足した命令は R036/R036-commands.cs。使い方はそのファイルの先頭
+# R037-boundary 境界用。グループを選ばない・選んだとき（index 0・5・41）・名前を打ったときの iFAX データ、同じ名前と開かれているファイルへの保存、画面を 25 回開き閉じしたときの量
+# 期待値: すべてのグループのファイルが DB の会員・会費設定に 1 行ずつ一致し、グループを選んだファイルは全体のうちのそのグループの行と同じ（INV-52。R037-boundary.check.py）。FAX 番号は数字だけにして入れる（QA-160 は決まっていない）
+#   同じ名前へは、上書きの確認に「いいえ」で変わらず、「はい」で上書きする。開かれているファイルへは作れないことを実行結果に出して、もとのファイルを変えない（前の回の R037 の D5。エラー ログへの書き込みも正しい動き）
+#errlog-ok 別のプロセスで使用されているため
+#qa QA-160
+#spec-open QA-160
 #db qa-boundary
 #timeout 1500
 login 1 mihon
@@ -24,10 +28,10 @@ filedialog out\all.txt
 wait-long FormLogView2 120
 tick
 dump-table Table out\all.log.tsv
-chk show-table Table
+show-table Table
 click btnClose
 wait FormCreateIfaxFile2
-chk set iIfax index:0
+set iIfax index:0
 show-text iIfax
 tick
 key F11
@@ -35,10 +39,10 @@ filedialog out\g0.txt
 wait-long FormLogView2 120
 tick
 dump-table Table out\g0.log.tsv
-chk show-table Table
+show-table Table
 click btnClose
 wait FormCreateIfaxFile2
-chk set iIfax index:5
+set iIfax index:5
 show-text iIfax
 tick
 key F11
@@ -46,10 +50,10 @@ filedialog out\g5.txt
 wait-long FormLogView2 120
 tick
 dump-table Table out\g5.log.tsv
-chk show-table Table
+show-table Table
 click btnClose
 wait FormCreateIfaxFile2
-chk set iIfax index:41
+set iIfax index:41
 show-text iIfax
 tick
 key F11
@@ -57,7 +61,7 @@ filedialog out\g41.txt
 wait-long FormLogView2 120
 tick
 dump-table Table out\g41.log.tsv
-chk show-table Table
+show-table Table
 click btnClose
 wait FormCreateIfaxFile2
 type iIfax xyz
@@ -66,7 +70,7 @@ vkey F11
 dialog-show
 filedialog out\typo.txt
 wait FormLogView2
-chk show-table Table
+show-table Table
 click btnClose
 wait FormCreateIfaxFile2
 show-text iIfax
@@ -75,7 +79,7 @@ show-text iIfax
 vkey F11
 filedialog out\naika.txt
 wait FormLogView2
-chk show-table Table
+show-table Table
 click btnClose
 wait FormCreateIfaxFile2
 show-text iIfax
@@ -92,19 +96,30 @@ key F11
 dialog-show
 filedialog cancel
 wait FormCreateIfaxFile2
+# 同じ名前: いいえ → 変わらない、はい → 上書きする（index 0 のグループで。中身は g0.txt と同じになる）
+set iIfax index:0
+copy out\typo.txt out\typo-mae.txt
 key F11
-filedialog-ow out\typo.txt No
+filedialog-over out\typo.txt No
 wait FormCreateIfaxFile2
+msgbox-none
+copy out\typo.txt out\typo-no.txt
 key F11
-filedialog-ow out\typo.txt Yes
+filedialog-over out\typo.txt Yes
 wait FormLogView2
+must expect-table-contains Table iFAXデータの作成が完了しました。
 click btnClose
 wait FormCreateIfaxFile2
+copy out\typo.txt out\typo-yes.txt
+# 開かれているファイルへ: 作れないことを実行結果に出して、もとのファイルを変えない（index 5 のグループで）
+set iIfax index:5
 lock out\typo.txt
 key F11
-filedialog-ow out\typo.txt Yes
+filedialog-over out\typo.txt Yes
 wait FormLogView2
-chk show-table Table
+dump-table Table out\lock.log.tsv
+must expect-table-lacks Table iFAXデータの作成が完了しました。
+capture locked
 click btnClose
 wait FormCreateIfaxFile2
 unlock

@@ -1,8 +1,13 @@
 # K-31 医療機関マスタ（F045・F046）の追加と削除の、保存の途中の失敗。医療機関の表（t_iryokikan）だけを断らせる
-# NG になる: QA-083（保存に失敗しても知らせが出ない。最初に失敗する保存の後の msgbox OK で止まる）。追加で処理されない例外の画面が出るものは QA-083
-#   期待値: 保存に失敗したら知らせる。表をまたぐ保存は全部か無しか。失敗した変更は、後のほかの保存で書き込まれず、その後のふつうの保存は成功する（最後の expect-sql）
-#   いまの動きを最後まで見る版は obs-K31-iryo-b（同じフォルダー）。流し方は scenarios/X05/README.md の srun。鍵の SQL: UPDATE t_iryokikan SET LastUpdate = LastUpdate
+#   期待値: 保存に失敗したら知らせる（鍵をかけている間の保存も、それぞれ知らせる）。表をまたぐ保存は全部か無しか。失敗した変更は、後のほかの保存で書き込まれず、その後のふつうの保存は成功する（最後の expect-sql）
+#   失敗の知らせの後に、入力の画面が閉じるか残るかは決まっていない。いまの流れは閉じて一覧に戻る形で書いた
+#   いまの動きを最後まで見る版は redo-K31-iryo-b-obs（同じフォルダー）。流し方は scenarios/X05/README.md の srun。鍵の SQL: UPDATE t_iryokikan SET LastUpdate = LastUpdate
+#   put result\lockon.png・lockoff.png は、鍵をかける道具（scenarios/X05/README.md の lockrun の QaJet lock）へ、鍵をかける・外す合図のファイルを作る
+#qa QA-083
 # 追加: CHECK 制約で、コード 20007 の医療機関の行を断る。削除: 医療機関の表に鍵（UPDATE t_iryokikan SET LastUpdate = LastUpdate）
+#errlog-ok の書き出しに失敗
+#errlog-ok currently locked
+#errlog-ok validation rule 'RD_fail'
 #db qa-demo
 #timeout 900
 sql ALTER TABLE t_iryokikan ADD CONSTRAINT RD_fail CHECK (IRK_Code <> 20007)
@@ -34,6 +39,7 @@ type iCodeIryo 20005
 select-row grid 0
 key F4
 msgbox Yes
+msgbox OK
 wait-long FormMasterIryoKikan2 90
 show-top
 capture del-after
@@ -66,8 +72,8 @@ show-sql SELECT COUNT(*) FROM t_iryokikan WHERE ID_Iryokikan = 5
 show-sql SELECT COUNT(*) FROM t_iryokikan WHERE ID_Iryokikan = 7
 show-sql SELECT COUNT(*) FROM t_iryokikan_shinryoka WHERE ID_Iryokikan = 5
 show-sql SELECT COUNT(*) FROM t_iryokikan_shinryoka WHERE ID_Iryokikan = 7
-expect-sql 0 SELECT COUNT(*) FROM t_iryokikan_shinryoka WHERE ID_Iryokikan = 7
-expect-sql 1 SELECT COUNT(*) FROM t_iryokikan WHERE ID_Iryokikan = 5
-expect-sql 1 SELECT COUNT(*) FROM t_iryokikan_shinryoka WHERE ID_Iryokikan = 5
+must expect-sql 0 SELECT COUNT(*) FROM t_iryokikan_shinryoka WHERE ID_Iryokikan = 7
+must expect-sql 1 SELECT COUNT(*) FROM t_iryokikan WHERE ID_Iryokikan = 5
+must expect-sql 1 SELECT COUNT(*) FROM t_iryokikan_shinryoka WHERE ID_Iryokikan = 5
 key F12
 wait FormMain2

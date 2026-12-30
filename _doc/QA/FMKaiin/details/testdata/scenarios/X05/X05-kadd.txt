@@ -1,4 +1,6 @@
 # 会員データの追加: 参加医会の表（t_kaiin_kaihi）に鍵をかけて登録する。鍵: UPDATE t_kaiin_kaihi SET LastUpdate = LastUpdate（全行）
+#   期待値: 行の鍵は追加を断らないので、会員（ID 20）と、医師会の会費の 3 行が保存される（会員は 19 人から 20 人。INV-64）
+#   鍵は、別のプロセス（QaJet lock）が、put result\lockon.png でかけ、put result\lockoff.png で外す（README.md の lockrun）
 #db qa-demo
 #timeout 600
 login 1 mihon
@@ -18,19 +20,16 @@ put result\lockon.png on
 sleep 3000
 key F11
 wait-long FormKaiin2 90
-show-top
 capture after-f11
-show-value dvKaiin.Count
-show-sql SELECT COUNT(*) FROM t_kaiin
-show-sql SELECT COUNT(*) FROM t_kaiin_kaihi
-show-sql SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = 20
+must expect-sql 20 SELECT COUNT(*) FROM t_kaiin
+must expect-sql 3 SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = 20
 put result\lockoff.png off
 sleep 3000
-# 鍵を外した後、追加した会員を開き直す（メモリーの参加医会）
+# 鍵を外した後、追加した会員を開き直す
 show-value dvKaiin.CurrentRow.Row.RowState
 key F3
 wait FormKaiin2_DlgEntry
 show-text iCode
-show-table dvKaiinKaihiIshikai
+must expect-value dvKaiinKaihiIshikai.Count 3
 close
 wait FormKaiin2

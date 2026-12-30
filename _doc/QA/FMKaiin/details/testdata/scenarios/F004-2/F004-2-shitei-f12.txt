@@ -1,4 +1,6 @@
-# F004-2-shitei-f12 【NG になる: QA-056】指定医のチェックだけを変えて F12。破棄の確かめが出るのが正しい
+# F004-2-shitei-f12 指定医のチェックだけを変えて F12
+# 期待値: 破棄の確かめが出て、「いいえ」で画面に残る（台帳 QA-056）
+#qa QA-056
 # 足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
 #db qa-demo
 #timeout 300
@@ -14,3 +16,5 @@ click iIryoShiteii1
 click iIryoShiteii2
 key F12
 msgbox No
+wait FormKaiin2_DlgEntry
+must msgbox-none

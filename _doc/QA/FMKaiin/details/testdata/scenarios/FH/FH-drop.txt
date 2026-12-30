@@ -1,4 +1,6 @@
 # FH-drop ファイルの欄（SFileSelect）へファイルを落としたときの処理を、マウスを使わずに呼ぶ（F007・F050 の A6 要D&D の確かめ）
+#   期待値: 落としたパスが欄に入り、複数なら先頭だけが入る。無いファイルは F11 で「ファイルが存在しません」（notes/cannot-check.md の K-15）
+#   drop-files は落としたときの受け口の処理を呼ぶ命令（tools/FhCommands.cs）、drop-info は受け付ける作りかを出す命令（tools/QaCommands.cs）。パスは試した人の場所（W/scen/FH/data。fh-load-mamis.csv は FH-mamis-load、fh-kaihi1.xlsx は FH-kyu-kaihi と同じ作り方）
 #db qa-demo
 #timeout 600
 login 1 mihon
@@ -8,12 +10,12 @@ click btnMamisImport
 wait FormMamisImport2
 drop-info iFile
 drop-files iFile D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\FH\data\fh-load-mamis.csv
-show-text iFile
+must expect-text iFile D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\FH\data\fh-load-mamis.csv
 drop-files iFile D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\FH\data\fh-kaihi1.xlsx|D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\FH\data\fh-load-mamis.csv
-show-text iFile
+must expect-text iFile D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\FH\data\fh-kaihi1.xlsx
 drop-files iFile D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\FH\data
-show-text iFile
+must expect-text iFile D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\FH\data
 drop-files iFile D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\FH\data\無いファイル.csv
-show-text iFile
+must expect-text iFile D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\FH\data\無いファイル.csv
 key F11
-show-top
+msgbox OK ファイルが存在しません

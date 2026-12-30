@@ -1,4 +1,6 @@
 # redo-RE-K13-kaiin 旧データ移行（F050）: 「移行前に会員データをクリアする」。会員に紐づく表が残らないか、MAMIS の記録の会員 ID が新しい会員と重ならないか。K-13・K-34（ログ出力）
+#   期待値: 会員と、会員に紐づく表がすべて消え、ファイルの 3 人が入る。指す先の無い行は残らない（notes/redo-RE.md の K-13）
+#   <作業フォルダー> の xlsx・csv は、流す前に作業フォルダーの data に置く（redo-RE-mk-kaihi-xlsx.py、F007/F007-gen.py）
 # SU のパスワードは書かない。流す前に testdata/tools/fill-su-password.ps1 で埋めた写しを作る（testdata/README.md）
 #db qa-demo
 #timeout 900
@@ -36,14 +38,14 @@ wait FormLogView2
 click btnClose
 wait FormKyuDataIko2
 expect-file re-log-kaiin.csv exists
-expect-sql 3 SELECT COUNT(*) FROM t_kaiin
+must expect-sql 3 SELECT COUNT(*) FROM t_kaiin
 dump-sql after-kaiin.tsv SELECT ID_Kaiin, ID_KaiinGroup, CD_Kaiin, Kaiin_TypeZaiseki, ID_Iryokikan FROM t_kaiin ORDER BY ID_Kaiin
-expect-sql 0 SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin NOT IN (SELECT ID_Kaiin FROM t_kaiin)
-expect-sql 0 SELECT COUNT(*) FROM t_kaiin_shinryoka WHERE ID_Kaiin NOT IN (SELECT ID_Kaiin FROM t_kaiin)
-expect-sql 0 SELECT COUNT(*) FROM t_kaiin_gakkai WHERE ID_Kaiin NOT IN (SELECT ID_Kaiin FROM t_kaiin)
-expect-sql 0 SELECT COUNT(*) FROM t_kaiin_ido WHERE ID_Kaiin NOT IN (SELECT ID_Kaiin FROM t_kaiin)
-expect-sql 0 SELECT COUNT(*) FROM t_kaiin_chosei
-expect-sql 0 SELECT COUNT(*) FROM t_hikiotoshi
+must expect-sql 0 SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin NOT IN (SELECT ID_Kaiin FROM t_kaiin)
+must expect-sql 0 SELECT COUNT(*) FROM t_kaiin_shinryoka WHERE ID_Kaiin NOT IN (SELECT ID_Kaiin FROM t_kaiin)
+must expect-sql 0 SELECT COUNT(*) FROM t_kaiin_gakkai WHERE ID_Kaiin NOT IN (SELECT ID_Kaiin FROM t_kaiin)
+must expect-sql 0 SELECT COUNT(*) FROM t_kaiin_ido WHERE ID_Kaiin NOT IN (SELECT ID_Kaiin FROM t_kaiin)
+must expect-sql 0 SELECT COUNT(*) FROM t_kaiin_chosei
+must expect-sql 0 SELECT COUNT(*) FROM t_hikiotoshi
 show-sql SELECT COUNT(*) FROM t_kaiin_kaihi
 show-sql SELECT COUNT(*) FROM t_mamis_log_detail
 show-sql SELECT COUNT(*) FROM t_mamis_log_detail WHERE ID_Kaiin IN (SELECT ID_Kaiin FROM t_kaiin)

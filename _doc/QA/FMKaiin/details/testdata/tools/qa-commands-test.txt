@@ -1,6 +1,7 @@
-# 足した命令（QaCommands.cs）が動くかの確かめ。命令を直したときに流す。使い方は qa-commands.md
+# 足した命令（QaCommands.cs と *Commands.cs）が動くかの確かめ。命令を直したときに流す。使い方は qa-commands.md
+# 途中で止める命令（kill-…）は、プロセスごと止めるので、ここでは流さない
 #db qa-demo
-#timeout 300
+#timeout 900
 login 1 mihon
 wait FormMain2
 kbd
@@ -17,11 +18,37 @@ expect-text iBiko あああ \nあ
 paste iBiko 貼り付け
 paste-add iBiko 後ろ
 expect-text iBiko 貼り付け後ろ
+paste-at iBiko 2 X
+expect-text iBiko 貼りX付け後ろ
+paste-at iBiko 2:1 Y
+must expect-text iBiko 貼りY付け後ろ
+# 比べる命令でないものに must は使えない（DIFF になる）
+chk must show-focus
+# IME（見えないデスクトップでも、IME の文脈に入れて確定する）
+ime-fields result\ime-fields.tsv
+expect-file result\ime-fields.tsv exists
+ime-open iBiko
+ime-spy iBiko
+ime-commit iBiko 漢字|かんじ
+ime-spy end
+ime-probe iBiko msg 字|じ
 type iBiko
 expect-text iBiko
 type-read iName ｼﾞﾄﾞｳ|自動
 expect-text iName 自動
 expect-text iShortName ｼﾞﾄﾞｳ
+# 画面の配置・欄の書き出し・マウス・ドロップ・チェック ボックス
+layout dlg
+expect-file result\dlg.layout.tsv exists
+layout-check dlg
+expect-file result\layout-dlg.tsv exists
+dump-form out\dlg-form.tsv
+expect-file out\dlg-form.tsv exists
+mouse-click iName
+put out\drop.txt あ
+drop-files iBiko out\drop.txt
+chk check-text 無い文字 true
+try expect-text iName 違う
 # キーとフォーカス
 focus iCode
 type iCode 123
@@ -30,8 +57,10 @@ expect-text iCode 12
 vkey Home
 vkey Delete 2 50
 expect-text iCode
+hang-watch start
 vkey Tab
 expect-focus iName
+hang-watch stop
 vkey Shift+Tab
 expect-focus iCode
 tab-order Tab 3
@@ -58,3 +87,97 @@ msgbox Yes
 wait FormMasterKaihi2
 dump-table dvKaihi out\kaihi.tsv
 expect-file out\kaihi.tsv exists
+dump-sql out\kaihi-count.tsv SELECT COUNT(*) AS n FROM t_kaihi
+expect-file out\kaihi-count.tsv exists
+# 保存の画面と上書きの確認（会員データの CSV 出力で）
+key F12
+wait FormMain2
+clip-mark
+click navKaiin
+click btnKaiin
+wait-long FormKaiin2 60
+key F10
+filedialog-show
+filedialog out\k.csv
+wait FormLogView2
+click btnClose
+wait FormKaiin2
+file-info out\k.csv
+key F10
+filedialog-over out\k.csv No
+wait FormKaiin2
+msgbox-none
+key F10
+filedialog-chain out\k.csv No
+wait FormKaiin2
+msgbox-none
+# つかんでいないときの unlock は DIFF になる
+chk unlock
+key F10
+# 同じ名前のファイルが無いときは、確認が出ないので DIFF になる（保存はされる）
+chk filedialog-over out\new-name.csv Yes
+wait FormLogView2
+click btnClose
+wait FormKaiin2
+expect-file out\new-name.csv exists
+tick
+key F12
+wait FormMain2
+# ファイルの仕掛け・印刷の画面・仮想のプリンター（引落金額確認表のプレビューで。CSV の出力は、開いたままのファイルに書けないとエラー ログに書くので使わない）
+click navHikiotoshi
+click btnRepHikiotoshiKakunin
+wait FormOutHikiotoshiKakunin2
+set rdoTangetsu checked:true
+set iTaishoYM 2026/12/01
+key F9
+wait-long FormReportPreview2 120
+click btnSave
+filedialog out\p.pdf
+wait-long FormReportPreview2 300
+preview-ready 120
+preview-walk
+copy out\p.pdf out\p-copy.pdf
+file-info out\p-copy.pdf
+rename out\p-copy.pdf out\p-copy2.pdf
+expect-file out\p-copy2.pdf exists
+chk rename out\p-copy2.pdf ..\outside.pdf
+lock-read out\p.pdf
+click btnSave
+filedialog-over out\p.pdf Yes
+msgbox OK PDF を保存できませんでした
+wait FormReportPreview2
+unlock
+lock out\p.pdf
+click btnSave
+filedialog-over out\p.pdf Yes
+msgbox OK PDF を保存できませんでした
+wait FormReportPreview2
+unlock
+click btnPrint
+printdialog-show
+printdialog-select Microsoft Print to PDF
+printdialog cancel
+wait FormReportPreview2
+msgbox-none
+print-pdf repInfo out\print.pdf
+expect-file out\print.pdf exists
+# 印刷の画面で範囲・部数を選んで「印刷」を押したことにする（この後の印刷の画面は、仕掛けが無いので取り消しで閉じる）
+printdlg-fake all 1 collate out\fake.pdf
+click btnPrint
+wait-file out\fake.pdf 120
+printdlg-seen
+wait FormReportPreview2
+close
+wait FormOutHikiotoshiKakunin2
+key F12
+wait FormMain2
+chk expect-clip-unchanged
+# このプロセスの中だけの、レジストリの向け替えと日時
+chk reg-show
+reg-on out\qa.hiv
+reg-set QaTest 1
+reg-show
+reg-off
+culture
+fake-now 2027/01/05 10:00:00
+culture

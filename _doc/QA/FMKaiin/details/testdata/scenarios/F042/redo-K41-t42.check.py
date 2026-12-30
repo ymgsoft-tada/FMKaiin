@@ -10,9 +10,10 @@ out = os.path.join(sys.argv[1], "out")
 bad = 0
 
 
-def say(ok, text):
+def say(ok, text, actual=""):
+    # NG は「NG <確かめの名前> 期待 … / 実際 …」の形。名前には、流すたびに変わる値を入れない
     global bad
-    print(("ok " if ok else "NG ") + text)
+    print("ok " + text if ok else "NG " + text + " 期待 そのとおり / 実際 違う" + ("（" + actual + "）" if actual else ""))
     if not ok:
         bad += 1
 
@@ -21,10 +22,18 @@ def rd(name):
     return open(os.path.join(out, name), "rb").read()
 
 
+# 出力が揃っていないとき（シナリオが途中で止まったとき）は、比べずに、無いファイルを NG として書く
+need = [p + n for p in ("pre-", "post-") for n in ("fb.TXT", "fblog.tsv", "r015.pdf", "r013.pdf", "r017.pdf", "r013.tsv", "r017.tsv", "r029.xlsx")]
+missing = [n for n in need if not os.path.exists(os.path.join(out, n))]
+for n in missing:
+    print("NG 出力 %s がある 期待 ある / 実際 無い" % n)
+if missing:
+    sys.exit(1)
+
 # FB データ
 a, b = rd("pre-fb.TXT").split(b"\r\n"), rd("post-fb.TXT").split(b"\r\n")
 diff = [(i, x, y) for i, (x, y) in enumerate(zip(a, b)) if x != y]
-say(len(a) == len(b) and not diff, f"FB データが同じ（行数 {len(a)} → {len(b)}、違う行 {len(diff)}）")
+say(len(a) == len(b) and not diff, "FB データが同じ", f"行数 {len(a)} → {len(b)}、違う行 {len(diff)}")
 for i, x, y in diff[:6]:
     print(f"  {i+1} 行め 前 {x.decode('cp932', 'replace')!r}")
     print(f"  {i+1} 行め 後 {y.decode('cp932', 'replace')!r}")
@@ -32,7 +41,7 @@ for i, x, y in diff[:6]:
 la = open(os.path.join(out, "pre-fblog.tsv"), encoding="utf-8").read().splitlines()
 lb = open(os.path.join(out, "post-fblog.tsv"), encoding="utf-8").read().splitlines()
 add = [x for x in lb if x not in la]
-say(not add, f"FB の結果のログが同じ（増えた行 {len(add)}）")
+say(not add, "FB の結果のログが同じ", f"増えた行 {len(add)}")
 for x in add[:8]:
     print("  " + x)
 # 請求書
@@ -42,14 +51,14 @@ for n in ("r015", "r013", "r017"):
     sa, sb = ta.split("\n"), tb.split("\n")
     gone = [x for x in sa if x not in sb]
     new = [x for x in sb if x not in sa]
-    say(ta == tb, f"{n} の PDF の文字が同じ（消えた行 {len(gone)}、増えた行 {len(new)}）")
+    say(ta == tb, f"{n} の PDF の文字が同じ", f"消えた行 {len(gone)}、増えた行 {len(new)}")
     print("  消えた:", gone[:12])
     print("  増えた:", new[:12])
 for n in ("r013", "r017"):
     ta = open(os.path.join(out, f"pre-{n}.tsv"), encoding="utf-8").read().splitlines()
     tb = open(os.path.join(out, f"post-{n}.tsv"), encoding="utf-8").read().splitlines()
     dd = [(x, y) for x, y in zip(ta, tb) if x != y]
-    say(len(ta) == len(tb) and not dd, f"{n} の表が同じ（違う行 {len(dd)}）")
+    say(len(ta) == len(tb) and not dd, f"{n} の表が同じ", f"違う行 {len(dd)}")
     for x, y in dd[:4]:
         print("  前", x[:240])
         print("  後", y[:240])

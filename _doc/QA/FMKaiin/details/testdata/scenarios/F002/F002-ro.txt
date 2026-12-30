@@ -1,5 +1,8 @@
-# QA-045 F002-ro データ復旧で、Data.db を書き換えられないとき（読み取り専用の印）。正しくは、失敗を知らせて再起動しない
-# 期待値の根拠: AppDb.RestoreFromZip は FileIO.Copy の結果を見ずに Success を返す（読んだだけ）。それを動かして確かめる
+# F002-ro データ復旧で、Data.db を書き換えられないとき（読み取り専用の印）
+# 期待値: 「何らかの理由によりデータのデータ復元に失敗しました」を出し、再起動しない（台帳 QA-045 の「正しくは」）。メイン画面に残る
+# 根拠の読み合わせ: AppDb.RestoreFromZip は FileIO.Copy の結果を見ずに Success を返す。それを動かして確かめる
+#qa QA-045
+#errlog-ok パス 'Data.db' へのアクセスが拒否されました
 #db qa-demo
 #timeout 600
 login 1 mihon
@@ -24,4 +27,5 @@ click btnDataRestore
 filedialog out\g.dbz
 msgbox OK 何らかの理由により
 wait FormMain2
+must expect-file temp_re missing
 attr Data.db rw

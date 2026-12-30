@@ -1,4 +1,7 @@
-# RB-master1 倍率の確かめ（C2）: 基本情報・銀行情報・担当者マスタ F035〜F040
+# RB-master1 倍率の確かめ（C2）: 基本情報・銀行情報・担当者マスタ F035〜F040 の、欄の配置を書き出す
+#   layout-check は欄の配置を書き出す命令（tools/RbCommands.cs。判定はしない）。結果の読み方は notes/redo-RB.md
+#look 欄の配置を書き出して画像を撮るだけ（書き出す命令は判定しない）。100% と 125% の結果を人が比べる
+#dpi-aware
 #db qa-demo
 #timeout 900
 login 1 mihon

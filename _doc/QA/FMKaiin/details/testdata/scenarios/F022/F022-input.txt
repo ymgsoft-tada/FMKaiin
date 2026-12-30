@@ -1,5 +1,9 @@
-# F022 の入力欄。無い日付・年月・一覧に無い銀行では出力に進まない
-#   足した命令は R036/R036-commands.cs。使い方はそのファイルの先頭
+# F022 FB データ作成の入力欄: 空・無い日付・年月・範囲の外・一覧に無い銀行・連打・開け閉めの量
+#   期待値: 空は必須の知らせで止まる。無い日付・年月は、その欄で日付として読めないと知らせて止まる（QA-003）。一覧に無い銀行は、一覧に無いと知らせて止まる（QA-004）。正しい値なら保存の画面が出る
+#   範囲の外の年月と 2 桁の年（QA-020）、過去の引落日を知らせないこと（QA-085）は、仕様か決まっていないので今の動きを期待値にした。開いたときの初めの値（QA-035）は、今日の日付で変わるので表示だけ
+#   知らせの言い回しと出し方（欄の横か、窓か）は決まっていないので比べない。窓で出たときは chk msgbox OK で閉じる。保存の画面が出ないことは、フォーカスがその欄にあることで確かめる。出たときは chk filedialog cancel で閉じて先へ進む
+#qa QA-003 QA-004 QA-020 QA-035 QA-085
+#spec-open QA-020 QA-085
 #db qa-demo
 #timeout 1500
 login 1 mihon
@@ -7,7 +11,7 @@ wait-long FormMain2 90
 click navHikiotoshi
 click btnCreateBankFile
 wait FormCreateBankFile2
-show-focus
+expect-focus iDate
 tab-order Tab 5
 tab-order Shift+Tab 5
 tab-order Enter 5
@@ -15,41 +19,61 @@ show-text iDateYM
 show-text iDate
 show-text iBank
 type iDateYM
-probe F11
+vkey F11
+expect-tooltip 空欄
+must expect-focus iDateYM
 type iDateYM 2026/13
-probe F11
+vkey F11
+sleep 1500
+chk msgbox OK
+must expect-focus iDateYM
+chk filedialog cancel
 show-text iDateYM
 type iDateYM 2026/11
-probe F11
+vkey F11
+filedialog cancel
+wait FormCreateBankFile2
 show-text iDateYM
 show-text iDate
 paste iDateYM ２０２６/１２
-probe F11
+vkey F11
+filedialog cancel
+wait FormCreateBankFile2
 show-text iDateYM
 type iDateYM 1800/01
 press Tab
-show-text iDateYM
+must expect-text iDateYM 1868年01月
 type iDateYM 9999/12
 press Tab
-show-text iDateYM
+must expect-text iDateYM 令和 82年12月
 type iDateYM 2026/12
 press Tab
-show-value iDateYM.Value
+must expect-value iDateYM.Value 2026/12/01
 type iDate
-probe F11
+vkey F11
+expect-tooltip 空欄
+must expect-focus iDate
 type iDate 2026/02/30
-probe F11
+vkey F11
+sleep 1500
+chk msgbox OK
+must expect-focus iDate
+chk filedialog cancel
 show-text iDate
 type iDate 2027/2/29
 press Tab
 show-text iDate
 type iDate 2028/2/29
 press Tab
-show-text iDate
+must expect-text iDate 令和 10年02月29日
 type iDate 2020/01/01
-probe F11
+vkey F11
+filedialog cancel
+wait FormCreateBankFile2
 type iDate 2026/12/27
-probe F11
+vkey F11
+filedialog cancel
+wait FormCreateBankFile2
 type iDate abc
 press Tab
 show-text iDate
@@ -58,36 +82,48 @@ press Tab
 show-text iDate
 type iDate 26/12/25
 press Tab
-show-text iDate
+must expect-text iDate 令和 26年12月25日
 type iDate R8.12.25
 press Tab
-show-text iDate
+must expect-text iDate 令和 08年12月25日
 paste iDate 2026/12/25\r\n
 press Tab
-show-text iDate
+must expect-text iDate 令和 08年12月25日
 type iBank
-probe F11
+vkey F11
+expect-tooltip 空欄
+must expect-focus iBank
 show-text iBank
 type iBank xyz
-probe F11
+vkey F11
+sleep 1500
+chk msgbox OK
+must expect-focus iBank
+chk filedialog cancel
 show-text iBank
 type iBank 横浜
-probe F11
-show-text iBank
+vkey F11
+filedialog cancel
+wait FormCreateBankFile2
+must expect-text iBank 横浜銀行 藤沢支店 9100002
 chk set iBank index:1
 show-text iBank
-probe F11
+vkey F11
+filedialog cancel
+wait FormCreateBankFile2
 capture f022
-probe F9
+vkey F9
+sleep 500
+msgbox-none
 vkey F11 2 50
 filedialog cancel
 sleep 1500
-show-top
+msgbox-none
 chk filedialog cancel
 press Tab
 vkey Escape
 sleep 700
-show-top
+msgbox-none
 key F12
 wait FormMain2
 res
@@ -103,9 +139,9 @@ wait FormLogView2
 click btnClose
 wait FormCreateBankFile2
 key F11
-dialog-show
 filedialog out\noext
 wait FormLogView2
+expect-file out\noext.TXT exists
 chk show-table Table
 click btnClose
 wait FormCreateBankFile2

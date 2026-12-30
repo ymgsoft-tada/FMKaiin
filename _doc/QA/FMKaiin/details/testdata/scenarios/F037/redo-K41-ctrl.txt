@@ -1,7 +1,9 @@
 # K-41 の前半: 基本情報の振込元口座（銀行情報の訂正）の口座番号・会社コードに、見えない字（Ctrl+Shift+6）を打って登録し、FB データのヘッダーと請求書（R015）に出るかを見る
 #   口座の並びは銀行コードの順（0138 の口座が 0 行め、基本情報の振込元 2304 が 1 行め）。中身は redo-K41-ctrl.check.py で読む
+#   期待値（QA-005 の正しくは）: 見えない字は欄に入らない。DB の口座番号は 6 字、会社コードは 9 字。FB データのヘッダーは数字だけで 120 バイト。請求書の口座番号は 7 桁（0 埋め。F035-reflect と同じ）
+#qa QA-005
 #db qa-demo
-#timeout 1200
+#timeout 2400
 login 1 mihon
 wait-long FormMain2 120
 click navMaster
@@ -15,17 +17,16 @@ wait FormMasterBasic2_Bank_DlgEntry
 expect-text iKozaNo 9100001
 type iKozaNo 123456
 vkey Ctrl+Shift+D6
-show-text iKozaNo
+must expect-text iKozaNo 123456
 vkey Tab
 type iCodeCompany 123456789
 vkey Ctrl+Shift+D6
-show-text iCodeCompany
+must expect-text iCodeCompany 123456789
 vkey Tab
 key F11
 wait FormMasterBasic2_Bank
-show-sql SELECT LEN(BNK_KozaNo) FROM t_bank WHERE ID_Bank = 1
-show-sql SELECT LEN(BNK_CodeCompany) FROM t_bank WHERE ID_Bank = 1
-dump-sql out\k41-bank.tsv SELECT ID_Bank, BNK_KozaNo, BNK_CodeCompany FROM t_bank
+must expect-sql 6 SELECT LEN(BNK_KozaNo) FROM t_bank WHERE ID_Bank = 1
+must expect-sql 9 SELECT LEN(BNK_CodeCompany) FROM t_bank WHERE ID_Bank = 1
 key F12
 wait FormMasterBasic2
 key F12

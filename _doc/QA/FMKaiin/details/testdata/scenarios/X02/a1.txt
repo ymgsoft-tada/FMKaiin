@@ -1,3 +1,7 @@
+# X02 の段 1（1.0.1）: 会員を訂正し、2027/01 の引落・FB データ・総合振込を作り、余白設定を 70/30 にして、データ保存（v101.dbz）する
+#   期待値: 2027/01 の引落は 83 行・276,466 円（expected/demo/hikiotoshi_month.csv）。保存のファイルができる
+#   x02.sh で、1 つのフォルダーの中で版を入れ替えながら a1〜a8 を順に流す（前の段の Data.db・out・hive.dat を使う）。1 本だけでは流せない
+#   reg-on・reg-set・reg-show は X01 で足した命令（tools/X01Commands.cs）。PC のレジストリを書き換えずに hive.dat へ向ける
 login 1 mihon
 wait FormMain2
 click btnKaiin
@@ -20,6 +24,8 @@ key F5
 msgbox Yes
 msgbox OK
 wait-long FormHikiotoshi2 900
+must expect-sql 83 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/01#
+must expect-sql 276466 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/01#
 dump-table dvGrid out\hiki-grid.tsv
 key F12
 wait FormMain2
@@ -43,7 +49,7 @@ key F11
 filedialog out\furikomi101.xls
 sleep 3000
 wait-long FormOutExcelFurikomi2 600
-expect-file out\furikomi101.xls exists
+must expect-file out\furikomi101.xls exists
 key F12
 wait FormMain2
 click btnRepHikiotoshiKakunin
@@ -103,5 +109,6 @@ reg-show
 reg-off
 click btnDataSave
 filedialog out\v101.dbz
-msgbox OK
+msgbox OK データを指定パスに保存しました。
+expect-file out\v101.dbz exists
 wait FormMain2

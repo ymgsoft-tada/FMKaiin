@@ -1,5 +1,5 @@
 # デモ用: 依頼書・納付書 3 種・総合振込・FB を、いくつかの月で出す
-#   期待値: すべて一致。中身の突き合わせは R030-check.py（引数は、データの名前と out フォルダー）。R031〜R033 もこれで見る
+#   期待値: すべて一致（testdata/expected/demo）。照らすのは R030-demo.check.py（R030-check.py を流す）。R031〜R033 もこれで見る
 #db qa-demo
 #timeout 1200
 login 1 mihon

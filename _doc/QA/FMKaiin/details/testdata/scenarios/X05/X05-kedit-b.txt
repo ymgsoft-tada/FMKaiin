@@ -1,6 +1,10 @@
-# 会員データの訂正: 参加医会の表（t_kaiin_kaihi）に鍵をかけて登録する。鍵: UPDATE t_kaiin_kaihi SET LastUpdate = LastUpdate（全行）
-# NG になる: QA-083（参加医会の表の保存が断られても、名前だけが保存される。下の expect-sql で止まる）
-#   期待値: 1 つの表の保存に失敗したら、ほかの表も保存しない。失敗を知らせる
+# 会員データの訂正: 参加医会の表（t_kaiin_kaihi）に鍵をかけて、名前と参加医会の支払いを直して登録する。鍵: UPDATE t_kaiin_kaihi SET LastUpdate = LastUpdate（全行）
+#   期待値: 1 つの表の保存に失敗したら、ほかの表も保存しない（名前は「見本　太郎」、参加医会の行 ID 14 の支払いは 1 のまま）。失敗を知らせる（QA-083）
+#   知らせの形は決まっていないので、知らせそのものは確かめない（メッセージで知らせたときは chk msgbox OK で閉じて進む）。閉じると一覧に戻る形で書いた
+#   鍵は、別のプロセス（QaJet lock）が、put result\lockon.png でかけ、put result\lockoff.png で外す（README.md の lockrun）
+#qa QA-083
+#errlog-ok の書き出しに失敗
+#errlog-ok currently locked
 #db qa-demo
 #timeout 600
 login 1 mihon
@@ -23,15 +27,15 @@ show-table dvKaiinKaihi
 put result\lockon.png on
 sleep 3000
 key F11
+sleep 2000
+must expect-sql 見本　太郎 SELECT Kaiin_Name FROM t_kaiin WHERE CD_Kaiin = 10001
+must expect-sql 1 SELECT KaihiShiharai FROM t_kaiin_kaihi WHERE ID_Auto = 14
+chk msgbox OK
 wait-long FormKaiin2 90
-show-top
 capture after-f11
-show-sql SELECT Kaiin_Name FROM t_kaiin WHERE CD_Kaiin = 10001
-show-sql SELECT KaihiShiharai FROM t_kaiin_kaihi WHERE ID_Auto = 14
-expect-sql 見本　太郎 SELECT Kaiin_Name FROM t_kaiin WHERE CD_Kaiin = 10001
 put result\lockoff.png off
 sleep 3000
-# 鍵を外した後、もう一度 10001 を開く（メモリーの参加医会）。取り消して、別の会員（10004）の参加医会を直して登録する
+# 鍵を外した後、もう一度 10001 を開く（画面に出る参加医会）。取り消して、別の会員（10004）の参加医会を直して登録する
 select-row grid 0
 key F3
 wait FormKaiin2_DlgEntry
@@ -51,6 +55,5 @@ press Tab
 set iShiharai index:3
 key F11
 wait-long FormKaiin2 60
-show-top
-show-sql SELECT KaihiShiharai FROM t_kaiin_kaihi WHERE ID_Auto = 14
+must expect-sql 1 SELECT KaihiShiharai FROM t_kaiin_kaihi WHERE ID_Auto = 14
 show-sql SELECT COUNT(*) FROM t_kaiin_kaihi WHERE KaihiShiharai = 3

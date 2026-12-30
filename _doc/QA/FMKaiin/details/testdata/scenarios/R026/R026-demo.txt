@@ -1,6 +1,9 @@
 # 市民病院会費請求（F018・R026）: デモ用で 2025・2026 年度の全部の期と医会を出し、入力の端・保存の画面の扱い・開閉のくり返しを見る
 #   期待値: 出したファイルの中身は R026-demo.check.py が expected/demo/shimin.csv と照らす
-#   命令 filedialog-name・filedialog-over は、担当 G5 が足したもの（testdata/scenarios/F033/filedialog-commands.cs）
+#   同じ名前への保存は、上書きの確認に「いいえ」で変わらず（demo-2026-1-Ken.xlsx の照らし）、「はい」で上書きする（over.xlsx が市医のシート）。保存の画面の初めの名前は結果の記録に出る
+#   期の欄の初めの値はⅠ期（QA-079。仕様か決まっていないので、今の動きを期待値にしてある）
+#qa QA-079
+#spec-open QA-079
 #db qa-demo
 #timeout 1500
 login 1 mihon
@@ -8,12 +11,12 @@ wait FormMain2
 click navKaiin
 click btnXlsShiminByoin
 wait FormOutExcelShimingyoinKaihi2
-expect-focus iYear
+must expect-focus iYear
 show-value iYear.Value
 show-text iYear
-expect-text iPeriod Ⅰ期
-expect-value rdoKen.Checked true
-expect-value rdoShi.Checked false
+must expect-text iPeriod Ⅰ期
+must expect-value rdoKen.Checked true
+must expect-value rdoShi.Checked false
 show-value iPeriod.DropDownStyle
 show-combo iPeriod
 tab-order Tab 6

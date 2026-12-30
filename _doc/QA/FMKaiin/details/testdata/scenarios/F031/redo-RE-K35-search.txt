@@ -1,42 +1,43 @@
 # redo-RE-K35-search 宛名ラベル（F031）の検索に、記号とサロゲートの字を入れる。会員 10002 の氏名を、検査用の写しで「𠮷野％_[試]'」に変えてから流す。K-35
+#   期待値: 今の動きを正しいものとする（D-02。宛名ラベルは今のアプリの状態が確定仕様）。検索は、打った字をそのまま含む行を出す（％ と % は別の字、* と % は字として扱う）。行の数と件数の表示は 2026-12-29 の回の K-35 の記録による
 #db qa-demo
 #timeout 900
 sql UPDATE t_kaiin SET Kaiin_Name = '𠮷野％_[試]''' WHERE CD_Kaiin = 10002
 login 1 mihon
 wait-long FormMain2 120
-show-sql SELECT Kaiin_Name FROM t_kaiin WHERE CD_Kaiin = 10002
+must expect-sql 𠮷野％_[試]' SELECT Kaiin_Name FROM t_kaiin WHERE CD_Kaiin = 10002
 click navHikiotoshi
 click btnRepAtenaLabel
 wait-long FormOutAtenaLabel2 120
-show-value grid.RowCount
+must expect-value grid.RowCount 38
 type iSearch 10002
-show-value grid.RowCount
+must expect-value grid.RowCount 3
 type iSearch 𠮷
-show-text iSearch
-show-value grid.RowCount
-expect-table-contains dvGrid 𠮷野
+must expect-text iSearch 𠮷
+must expect-value grid.RowCount 3
+must expect-table-contains dvGrid 𠮷野
 type iSearch \uD842\uDFB7野
-show-value grid.RowCount
+must expect-value grid.RowCount 3
 type iSearch ％
-show-value grid.RowCount
+must expect-value grid.RowCount 3
 type iSearch _
-show-value grid.RowCount
+must expect-value grid.RowCount 3
 type iSearch [試]
-show-value grid.RowCount
+must expect-value grid.RowCount 3
 type iSearch '
-show-value grid.RowCount
+must expect-value grid.RowCount 3
 type iSearch %
-show-value grid.RowCount
+must expect-value grid.RowCount 0
 type iSearch *
-show-value grid.RowCount
+must expect-value grid.RowCount 0
 paste iSearch 𠮷
-show-text iSearch
-show-value grid.RowCount
+must expect-text iSearch 𠮷
+must expect-value grid.RowCount 3
 # 検索で絞った後に、絞った行の出力を外し、出力の数が変わるか
 type iSearch 𠮷
-show-value lblCount.Text
+must expect-value lblCount.Text 抽出 38行　／　出力 38枚　／　4ページ　（絞り込みで 3行を表示中）　出力のうち同じ会員の2行目以降: 24行
 click btnOutOff
-show-value lblCount.Text
+must expect-value lblCount.Text 抽出 38行　／　出力 35枚　／　3ページ　（絞り込みで 3行を表示中）　出力のうち同じ会員の2行目以降: 22行
 click btnSearchClear
-show-value grid.RowCount
-show-value lblCount.Text
+must expect-value grid.RowCount 38
+must expect-value lblCount.Text 抽出 38行　／　出力 35枚　／　3ページ　出力のうち同じ会員の2行目以降: 22行

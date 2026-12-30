@@ -1,5 +1,6 @@
-# 失敗する（QA-009・QA-012・QA-119）。期待は正しい動き
 # R011-bank R013 の口座の欄。会費マスターの口座を書き換えたデモ用のデータ（40300 はマスターに無い銀行、40400 は口座番号なし、40500 は口座なし、40600・40700 は長い銀行名・支店名、40700 は名義 30 字、40800 は名義 32 字、40900 はマスターに無い支店）
+#   期待値は正しい動き（r011_check.py の先頭）
+#qa QA-009 QA-012 QA-119
 #db qa-demo
 sql UPDATE t_kaihi SET Kaihi_BankCode = 9998 WHERE CD_Kaihi = 40300
 sql UPDATE t_kaihi SET Kaihi_BankKozaNo = NULL WHERE CD_Kaihi = 40400

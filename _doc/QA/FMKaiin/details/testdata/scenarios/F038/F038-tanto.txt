@@ -1,5 +1,7 @@
-# F038-tanto 担当者マスタ（F038）・追加（F039-1）・訂正（F039-2）・パスワード変更（F040）の動き。いまの動きで通る
-# MAMIS を取り込んだことのある担当者は消せない（QA-038。仕様かは未定）。空白だけのパスワードも登録できる（QA-098。仕様かは未定）
+# F038-tanto 担当者マスタ（F038）・追加（F039-1）・訂正（F039-2）・パスワード変更（F040）の動き
+#   MAMIS を取り込んだことのある担当者を消せないこと（QA-038）と、空白だけのパスワードも登録できること（QA-098）は、仕様か決まっていないので今の動きを期待値にした
+#qa QA-038 QA-098
+#spec-open QA-038 QA-098
 #db qa-demo
 #timeout 1500
 sql INSERT INTO t_tantosha (CD_Tanto, ID_Tanto, TNT_Name, TNT_Password, TNT_TypeShinryojo, TNT_Auth, TNT_Used, TNT_AvailableMyNo, LastUpdate) VALUES (7, 90, '取込　七郎', 'mamis7', 0, 3, True, False, #2026/12/01#)

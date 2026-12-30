@@ -1,5 +1,11 @@
 # データ復旧: 復旧の前の自動の控え（backup フォルダー）を書けなくしてから、印の付いたバックアップ（mark.dbz）で復旧する
-# 書けなくする仕掛け: deny backup（自分に書き込みを禁じる）。流した後、シナリオの外で icacls で外す
+#   期待値: いまの動き（QA-170 は要確認）。「データベースの自動バックアップに失敗しました。」と出て、OK を押すと続けて復旧し、印の入った DB に戻って「成功」と出る
+#   書けなくする仕掛け: deny backup（自分に書き込みを禁じる）。終わりに allow で外す（残ったときは、シナリオの外で icacls で外す）。mark.dbz は X05-mkdbz で作る（README.md）
+#   成功の知らせの後、アプリが自分で再起動する（#exit-ok）
+#qa QA-170
+#spec-open QA-170
+#exit-ok
+#errlog-ok ] Compress
 #db qa-demo
 #timeout 300
 login 1 mihon
@@ -8,7 +14,9 @@ copy Data.db out\before.db
 deny backup
 click btnDataRestore
 filedialog D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\X05\files\mark.dbz
-show-top
-msgbox OK
-show-top
-msgbox OK
+msgbox OK 自動バックアップに失敗しました
+sleep 2000
+must expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_Memo = 'X05復旧の印'
+msgbox OK データの復元に成功しました。
+allow backup
+sleep 4000

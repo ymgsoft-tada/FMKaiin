@@ -1,6 +1,8 @@
-# F002-restart データ復旧の後、アプリが再起動し、次の起動の準備（最適化・自動の控え）まで進む
-# 再起動でアプリが終わるので、ドライバーは「シナリオが終わる前に FMKaiin.exe が終了しました」で止まる（期待どおり）。確かめるのは、シナリオの外で、復旧の後の Data.db が g.dbz の中身と全表同じこと
+# F002-restart データ復旧の後、アプリが再起動のために終わる
+# 期待値: 保存も復旧も成功を知らせる。保存したファイルができる。復旧の後の Data.db が g.dbz の中身と全表同じことは、シナリオの外で比べる
 # 再起動した FMKaiin.exe が次の起動の準備まで進むかは、この道具では確かめられない。ドライバーの中のアプリが二重起動の判定（Program.Main のミューテックス）をつかんだままなので、再起動した側はすぐ終わる
+#qa QA-048
+#exit-ok
 #db qa-demo
 #timeout 600
 login 1 mihon
@@ -9,6 +11,7 @@ click btnDataSave
 filedialog out\g.dbz
 msgbox OK データを指定パスに保存しました。
 wait FormMain2
+must expect-file out\g.dbz exists
 click btnKaiin
 wait FormKaiin2
 select-row grid 0

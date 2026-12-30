@@ -145,7 +145,7 @@ class Checker:
             print("ok " + label)
         else:
             self.ng += 1
-            print("NG " + label + " : 期待 " + repr(expected)[:1500] + " / 実際 " + repr(actual)[:1500])
+            print("NG " + label + " 期待 " + repr(expected)[:1500] + " / 実際 " + repr(actual)[:1500])
 
     def note(self, label, items):
         """合否に数えない控え（要確認や、既知の番号の動き）。"""

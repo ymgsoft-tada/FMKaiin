@@ -1,5 +1,7 @@
-# QA-154・QA-155: 調整金が 13 種類、1 種類に 19 人・7 人のときの、欄外の内訳
-#   期待値: 13 番目の内訳も、全員の氏名も印刷される。いまは欠ける
+# 会費納付書: 調整金が 13 種類、1 種類に 19 人・7 人のときの、欄外の内訳
+#   期待値: 13 番目の内訳も印刷範囲の中にある（台帳 QA-154 の「正しくは」）。合計の式と印刷範囲が明細に合わせて広がる。照らすのは R031-1-footnote.check.py（nof.py）
+#   全員の氏名が読めるか（QA-155。行の高さと折り返し）は、道具では確かめられないので目で見る
+#qa QA-154 QA-155
 #db qa-demo
 #timeout 1200
 sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi,ID_Kaiin,ID_Kaihi,Hiki_DateYM,Hiki_Cost,Hiki_Shiharai,LastUpdate,LastUpdateUser) VALUES (90001,1,756,#2026/11/01#,-3000,1,#2026/12/01#,1)

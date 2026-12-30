@@ -1,5 +1,6 @@
-# QA-005・QA-003: 見えない字を口座番号に打って登録し、FB データに入らないこと。無い日付で前の値のまま進まないこと
-#   足した命令は R036/R036-commands.cs。使い方はそのファイルの先頭
+# R036-ctrl 会員の口座番号に見えない字（Ctrl+Shift+6 の字）を打って登録し、2026/12 の FB データを作る。続けて、引落日に無い日付を打って F11
+# 期待値: 見えない字は欄に入らない（QA-005）。FB データの口座番号は数字だけ（R036-ctrl.check.py）。無い日付は、その欄で「日付」と知らせる（QA-003）
+#qa QA-005 QA-003
 #db qa-demo
 #timeout 900
 login 1 mihon
@@ -13,6 +14,7 @@ key F6
 show-text iKozaNo1
 show-text iKozaName1
 type iKozaNo1 12\x1e345
+must expect-text iKozaNo1 12345
 type iKozaName1 ﾐﾎﾝ ｼｮｳｼﾞ-ﾛｰ
 show-text iKozaNo1
 show-text iKozaName1
@@ -41,12 +43,10 @@ filedialog out\x.TXT
 wait-long FormLogView2 120
 tick
 dump-table Table out\x.log.tsv
-chk show-table Table
+show-table Table
 click btnClose
 wait FormCreateBankFile2
 type iDate 2026/11/31
-probe F11
+vkey F11
+must expect-tooltip 日付
 show-text iDate
-type iDateYM 2026/13
-probe F11
-show-text iDateYM

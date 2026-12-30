@@ -1,6 +1,8 @@
 # redo-RE-K37-demo データが無くて出せなかった組み合わせ（デモ用）。K-37
-#   R017: 銀行はあって口座番号が空の会費（12000 は NULL、12010 は空の文字）。帳票の表（repInfo.View）を書き出して見る
-#   R009: 口座つきでの 0 件（35111 を「表示しない」にして、その 1 件だけを、非表示の会費を含めずに出す）
+#   R017: 銀行はあって口座番号が空の会費（12000 は NULL、12010 は空の文字）。期待値: 口座番号は空で、「0000000」と出ない（台帳 QA-012 の「正しくは」）
+#   R009: 口座つきでの 0 件（35111 を「表示しない」にして、その 1 件だけを、非表示の会費を含めずに出す）。期待値: 「出力するデータがありません」。非表示を含めると 1 ページ
+#   前提の件数（デモ用のデータの、2026/12 の引落データ）を、初めに確かめる
+#qa QA-012
 #db qa-demo
 #timeout 1200
 sql UPDATE t_kaihi SET Kaihi_BankKozaNo = NULL WHERE CD_Kaihi = 12000
@@ -8,9 +10,9 @@ sql UPDATE t_kaihi SET Kaihi_BankKozaNo = '' WHERE CD_Kaihi = 12010
 sql UPDATE t_kaihi SET Kaihi_SearchUsed = False WHERE CD_Kaihi = 35111
 login 1 mihon
 wait-long FormMain2 120
-show-sql SELECT COUNT(*) FROM t_hikiotoshi AS h INNER JOIN t_kaihi AS k ON h.ID_Kaihi = k.ID_Kaihi WHERE k.CD_Kaihi IN (12000, 12010) AND h.Hiki_DateYM = #2026/12/01#
-show-sql SELECT COUNT(*) FROM t_hikiotoshi AS h INNER JOIN t_kaihi AS k ON h.ID_Kaihi = k.ID_Kaihi WHERE k.CD_Kaihi = 12000 AND h.Hiki_DateYM = #2026/12/01#
-show-sql SELECT COUNT(*) FROM t_hikiotoshi AS h INNER JOIN t_kaihi AS k ON h.ID_Kaihi = k.ID_Kaihi WHERE k.CD_Kaihi = 12010
+expect-sql 9 SELECT COUNT(*) FROM t_hikiotoshi AS h INNER JOIN t_kaihi AS k ON h.ID_Kaihi = k.ID_Kaihi WHERE k.CD_Kaihi IN (12000, 12010) AND h.Hiki_DateYM = #2026/12/01#
+expect-sql 8 SELECT COUNT(*) FROM t_hikiotoshi AS h INNER JOIN t_kaihi AS k ON h.ID_Kaihi = k.ID_Kaihi WHERE k.CD_Kaihi = 12000 AND h.Hiki_DateYM = #2026/12/01#
+expect-sql 21 SELECT COUNT(*) FROM t_hikiotoshi AS h INNER JOIN t_kaihi AS k ON h.ID_Kaihi = k.ID_Kaihi WHERE k.CD_Kaihi = 12010
 click navHikiotoshi
 click btnRepHikiKozaShukei
 wait FormOutHikiotoshiKozaShukei2
@@ -20,6 +22,7 @@ key F9
 wait-long FormReportPreview2 180
 show-value repInfo.MaxPage
 dump-table repInfo.View out\re-r017-1212.tsv
+must expect-table-lacks repInfo.View 0000000
 click btnSave
 filedialog out\re-r017-1212.pdf
 wait-long FormReportPreview2 300

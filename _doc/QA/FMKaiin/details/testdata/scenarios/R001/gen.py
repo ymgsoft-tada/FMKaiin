@@ -42,11 +42,12 @@ def kaiin_set(form, rep, pre, n):
     out_pdf(pre + "-none", rep, dict(z=[], frm=-1, to=-1), msg=True)
     w("wait " + form)
 
-NG = {"demo": "QA-113", "boundary": "QA-028・QA-113・QA-114・QA-116"}  # いまの版で NG になる指摘（check の側）
-if ds in NG:
-    w("# %s で NG になる（画面の操作は通り、check.py が NG を出す）" % NG[ds])
-w("# R001-%s 会員情報・会員一覧表・医療機関情報・医療機関一覧表を、%s のデータで出す。照らすのは R001-%s.check.py" % (ds, ds, ds),
-  "#db qa-%s" % ds, "#timeout 3000", "login 1 mihon", "wait FormMain2", "click navKaiin", "res")
+QA = {"demo": "QA-113", "boundary": "QA-028 QA-113 QA-114 QA-116"}  # 照らしで NG になる見込みの台帳の番号（先頭の #qa）
+w("# R001-%s 会員情報・会員一覧表・医療機関情報・医療機関一覧表を、%s のデータで出す。照らすのは R001-%s.check.py（部品は kaiin_rep.py）" % (ds, ds, ds),
+  "#   期待値は正しい動き（kaiin_rep.py の先頭）。DB の表は、流す前に dump-tables.sh で <UITEST_WORK>/_tables/%s に書き出しておく" % ds)
+if ds in QA:
+    w("#qa " + QA[ds])
+w("#db qa-%s" % ds, "#timeout 3000", "login 1 mihon", "wait FormMain2", "click navKaiin", "res")
 # 会員情報
 w("click btnRepKaiinJoho", "wait FormOutKaiinJoho2")
 kaiin_set("FormOutKaiinJoho2", "R001", "r001", 0)

@@ -1,5 +1,7 @@
-# 失敗する（QA-001・QA-003・QA-004）。期待は正しい動き
-# R011-known QA-001・QA-003・QA-004 が F024〜F026 でも起きるかを、1 回ずつ見る。照らすのは R011-known.check.py（QA-001 の PDF）
+# R011-known F024〜F026 で、年を打ち間違えて直してから出す（QA-001）。照らすのは R011-known.check.py（QA-001 の PDF）
+#   期待値: 直した年月の 1 日になり、2026/11 と 2026/12 の 2 か月分が出る。単月に戻した F9 でも帳票が出る。口座番号の無い口座は空で出る（QA-012。照らしは r011_check.py）
+#   QA-003・QA-004 は R011-known-qa003・R011-known-qa004 に分けた（出力しないことを確かめると、後ろが流れないため）
+#qa QA-001 QA-012
 #db qa-demo
 #timeout 900
 login 1 mihon
@@ -22,6 +24,7 @@ show-value iTaishoYMTo.Value
 show-value iKaiinFrom.SelectedValue
 show-value iKaiinTo.SelectedValue
 show-text iTaishoYM
+must expect-value iTaishoYM.Value 2026/11/01
 key F9
 wait-long FormReportPreview2 180
 show-value repInfo.MaxPage
@@ -33,37 +36,9 @@ close
 wait FormOutHikiotoshiKaiinMeisai2
 set rdoTangetsu checked:true
 key F9
-show-top
-msgbox OK
-wait FormOutHikiotoshiKaiinMeisai2
-key F12
-wait FormMain2
-
-click navHikiotoshi
-click btnRepHikiMeisai
-wait FormOutHikiotoshiKaiinMeisai2
-
-# r011-k-qa003
-set rdoTangetsu checked:true
-type iTaishoYM 2026/11
-vkey Tab
-type iTaishoYM 2026/13
-vkey F9
 wait-long FormReportPreview2 180
-show-value repInfo.MaxPage
 close
 wait FormOutHikiotoshiKaiinMeisai2
-show-value iTaishoYM.Value
-
-# r011-k-qa004
-set iTaishoYM 2026/12/01
-type iKaiinFrom 99998
-vkey F9
-wait-long FormReportPreview2 180
-show-value repInfo.MaxPage
-close
-wait FormOutHikiotoshiKaiinMeisai2
-show-value iKaiinFrom.SelectedValue
 key F12
 wait FormMain2
 
@@ -84,6 +59,7 @@ show-value iTaishoYMTo.Value
 show-value iIkaiFrom.SelectedValue
 show-value iIkaiTo.SelectedValue
 show-text iTaishoYM
+must expect-value iTaishoYM.Value 2026/11/01
 key F9
 wait-long FormReportPreview2 180
 show-value repInfo.MaxPage
@@ -95,37 +71,9 @@ close
 wait FormOutHikiotoshiIkaiMeisai2
 set rdoTangetsu checked:true
 key F9
-show-top
-msgbox OK
-wait FormOutHikiotoshiIkaiMeisai2
-key F12
-wait FormMain2
-
-click navHikiotoshi
-click btnRepHikiIkaiMeisai
-wait FormOutHikiotoshiIkaiMeisai2
-
-# r012-k-qa003
-set rdoTangetsu checked:true
-type iTaishoYM 2026/11
-vkey Tab
-type iTaishoYM 2026/13
-vkey F9
 wait-long FormReportPreview2 180
-show-value repInfo.MaxPage
 close
 wait FormOutHikiotoshiIkaiMeisai2
-show-value iTaishoYM.Value
-
-# r012-k-qa004
-set iTaishoYM 2026/12/01
-type iIkaiFrom 99998
-vkey F9
-wait-long FormReportPreview2 180
-show-value repInfo.MaxPage
-close
-wait FormOutHikiotoshiIkaiMeisai2
-show-value iIkaiFrom.SelectedValue
 key F12
 wait FormMain2
 
@@ -146,6 +94,7 @@ show-value iTaishoYMTo.Value
 show-value iIkaiFrom.SelectedValue
 show-value iIkaiTo.SelectedValue
 show-text iTaishoYM
+must expect-value iTaishoYM.Value 2026/11/01
 key F9
 wait-long FormReportPreview2 180
 show-value repInfo.MaxPage
@@ -157,36 +106,8 @@ close
 wait FormOutHikiotoshiIkaiShukei2
 set rdoTangetsu checked:true
 key F9
-show-top
-msgbox OK
-wait FormOutHikiotoshiIkaiShukei2
-key F12
-wait FormMain2
-
-click navHikiotoshi
-click btnRepHikiIkaiShukei
-wait FormOutHikiotoshiIkaiShukei2
-
-# r013-k-qa003
-set rdoTangetsu checked:true
-type iTaishoYM 2026/11
-vkey Tab
-type iTaishoYM 2026/13
-vkey F9
 wait-long FormReportPreview2 180
-show-value repInfo.MaxPage
 close
 wait FormOutHikiotoshiIkaiShukei2
-show-value iTaishoYM.Value
-
-# r013-k-qa004
-set iTaishoYM 2026/12/01
-type iIkaiFrom 99998
-vkey F9
-wait-long FormReportPreview2 180
-show-value repInfo.MaxPage
-close
-wait FormOutHikiotoshiIkaiShukei2
-show-value iIkaiFrom.SelectedValue
 key F12
 wait FormMain2

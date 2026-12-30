@@ -1,4 +1,4 @@
-# R015-R017-qa001 の出力を確かめる（正しい動きを期待値にしてある。いまの版では NG になる）。使い方: python R015-R017-qa001.check.py <作業フォルダー>
+# R015-R017-qa001 の出力を確かめる（期待値は正しい動き。台帳 QA-001 の「正しくは」と testdata/expected/demo）。使い方: python R015-R017-qa001.check.py <作業フォルダー>
 import os
 import sys
 
@@ -14,7 +14,7 @@ ng.check("F030 複数月の開始で年を打ち間違えて直した 2026/10～
 ng.check("F030 複数月の終了で年を打ち間違えて直した 2026/10～12 の総合計", month["2026/10"] + month["2026/11"] + month["2026/12"], total("q-k-to-typo"))
 ys = g.read_choshu(pdf("q-y-typo"))
 ng.check("F029 年を打ち間違えて直した 2026 年分: 年の表示", {"2026年分"}, {d.get("year") for d in ys})
-# 二重に残った 2027/01（QA-001）
+# 2027/01 を打ち間違えて作り、作り直した後（二重に数えない。QA-001）
 ng.check("R017 2027/01 単月（二重の後）", month["2027/01"], total("q-k-0101-double"))
 ng.check("R017 2027/01～02（二重の後。2027/01/31 の行を数えない）", month["2027/01"], total("q-k-0102-double"))
 ng.check("R017 2026/12～2027/01（二重の後）", month["2026/12"] + month["2027/01"], total("q-k-1201-double"))

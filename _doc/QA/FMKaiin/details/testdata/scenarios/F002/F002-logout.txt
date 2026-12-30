@@ -1,5 +1,6 @@
 # F002-logout ログアウト: 終了の確認に「いいえ」で残り、「はい」でアプリが終わる（ログイン画面には戻らない）
-# アプリが終わるので、ドライバーは「シナリオが終わる前に FMKaiin.exe が終了しました」で止まる（期待どおり）
+# 期待値: 「いいえ」ではメイン画面に残る。Esc では何も出ない。Alt+F4 ではログアウトと同じ確認が出る。「はい」ではアプリが終わる
+#exit-ok
 #db qa-demo
 #timeout 600
 login 1 mihon
@@ -9,9 +10,10 @@ msgbox No アプリケーションを終了します。よろしいですか？
 wait FormMain2
 focus btnKaiin
 vkey Escape
-show-top
+must msgbox-none
 vkey Alt+F4
-show-top
+msgbox No アプリケーションを終了します。よろしいですか？
+wait FormMain2
 click btnLogout
 msgbox Yes アプリケーションを終了します。よろしいですか？
 sleep 10000

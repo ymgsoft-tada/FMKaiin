@@ -1,5 +1,12 @@
+# X02 の段 8（1.0.1 と 1.1.0 の両方）: 段 7 の復旧の後に、もう一度開く
+#   期待値: 開ける。DB は v110c.dbz を保存した時点（段 5 の後）に戻り、段 7 の訂正は消える（INV-70）
+#   x02.sh で、1 つのフォルダーの中で版を入れ替えながら a1〜a8 を順に流す（前の段の Data.db・out・hive.dat を使う）。1 本だけでは流せない
 login 1 mihon
 wait FormMain2
+must expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_Addr2 = '新の版で直した２'
+must expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_Addr2 = '旧の版で直した２'
+must expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_Addr2 = '旧の版で直した'
+must expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_Addr2 = '新の版で直した'
 click btnKaiin
 wait FormKaiin2
 key F12

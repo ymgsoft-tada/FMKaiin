@@ -1,6 +1,14 @@
 # K-31 診療科マスタ（F043・F044）の保存の途中の失敗（見るだけの版）
+#   直る前の動き（保存の失敗の後に出る画面と、DB の残り方）を、画像と記録に残す版。正しい動きの確かめは redo-K31-shinryoka
+#   直る前の流れをたどるので、直ると途中で止まる。直った後は流さない（止まっても問題のしるしではない）
+#   put result\lockon.png・lockoff.png は、鍵をかける道具（scenarios/X05/README.md の lockrun の QaJet lock）へ、鍵をかける・外す合図のファイルを作る
+#qa QA-083
+#look 直る前の動きを画像と記録に残すだけ。比べる正しい値は持たない（正しい動きは redo-K31-shinryoka）
 # 追加は CHECK 制約（コード 998 を断る）、訂正と削除は診療科の表の鍵で断らせる。鍵: UPDATE t_shinryoka SET LastUpdate = LastUpdate
 #   202・201 はどこにも使われていない（F043-F044 のとおり。201 は使われていないことを削除の前の検査で見る）
+#errlog-ok の書き出しに失敗
+#errlog-ok currently locked
+#errlog-ok validation rule 'RD_fail'
 #db qa-demo
 #timeout 900
 sql ALTER TABLE t_shinryoka ADD CONSTRAINT RD_fail CHECK (SRK_Code <> 998)

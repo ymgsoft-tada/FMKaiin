@@ -1,3 +1,8 @@
+# X02 の段 3（1.1.0）: 会員を訂正してデータ保存（v110a.dbz）し、1.0.1 のバックアップ（v101.dbz）で復旧する
+#   期待値: 保存も復旧も成功の知らせが出る。保存のファイルができる
+#   x02.sh で、1 つのフォルダーの中で版を入れ替えながら a1〜a8 を順に流す（前の段の Data.db・out・hive.dat を使う）。1 本だけでは流せない
+#   復旧の後はアプリが自分で再起動する（#exit-ok）。復旧の中身は次の段の初めで確かめる
+#exit-ok
 login 1 mihon
 wait FormMain2
 click btnKaiin
@@ -13,9 +18,10 @@ key F12
 wait FormMain2
 click btnDataSave
 filedialog out\v110a.dbz
-msgbox OK
+msgbox OK データを指定パスに保存しました。
+expect-file out\v110a.dbz exists
 wait FormMain2
 click btnDataRestore
 filedialog out\v101.dbz
-msgbox OK
+msgbox OK データの復元に成功しました。
 sleep 4000

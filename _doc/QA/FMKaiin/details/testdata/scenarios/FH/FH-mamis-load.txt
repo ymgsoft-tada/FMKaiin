@@ -1,5 +1,6 @@
 # FH-mamis-load 負荷用（qa-load）で、会員 1,800 人ぶんの MAMIS の CSV（在籍 700 人のメールが変わる）を読み、照合し、取り込む速さを測る（F007・F008 の C4）
-#   CSV は gen-load-mamis.py で作る。時間は result/timing.log の、F11（照合）と msgbox Yes ～ wait-long（保存）の行を読む
+#   期待値: 在籍の 700 人が取り込めて、メールが変わる。同じ CSV をもう一度照合すると、700 人が「変更なし」になる（CSV の作りから決まる値）。時間は比べない
+#   CSV は、流す前に gen-load-mamis.py で W/scen/FH/data に作る（会員の tsv は、qa-load.db の t_kaiin の ID_Kaiin・Kaiin_Name・Kaiin_IsekiTorokuNo・Kaiin_DateBirth・Kaiin_Sex を、ID_Kaiin の順に QaJet dump で書き出したもの。1,800 行）。時間は result/timing.log の、F11（照合）と msgbox Yes ～ wait-long（保存）の行を読む
 #db qa-load
 #timeout 2400
 login 1 mihon
@@ -9,19 +10,19 @@ open-time click:btnMamisImport FormMamisImport2
 set iFile D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\FH\data\fh-load-mamis.csv
 res
 open-time fkey:F11 FormMamisImport2_DlgConfirm
-show-text lblSummary
+must expect-text lblSummary CSVの会員数：1769名　／　取込できる：700名　／　変更なし：0名　／　取込できない：1069名
 res
 key F11
 msgbox Yes
 wait-long FormMamisImport2_DlgLog 1200
 res
-show-sql SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_Mail1 LIKE 'fh.load%'
+must expect-sql 700 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_Mail1 LIKE 'fh.load%'
 show-sql SELECT COUNT(*) FROM t_mamis_log
 show-sql SELECT COUNT(*) FROM t_mamis_log_detail
 key F12
 wait FormMamisImport2
 open-time fkey:F11 FormMamisImport2_DlgConfirm
-show-text lblSummary
+must expect-text lblSummary CSVの会員数：1769名　／　取込できる：0名　／　変更なし：700名　／　取込できない：1069名
 key F12
 wait FormMamisImport2
 open-time fkey:F9 FormMamisImport2_DlgLog

@@ -1,0 +1,43 @@
+# R006-orphan-qa118 会費マスターに無い会費（ID 99999）の引落（2026/12、会員 ID 1）がある月の会費月別内訳（R006）を出す。R006-orphan の最後の段を分けたもの
+#   期待値: 処理されない例外にならず、プレビューが出る（QA-118）。DB の作りは R006-orphan と同じ。作り方は mk_r006_orphan.py
+#qa QA-118
+#db qa-demo
+#timeout 1200
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (900001, 9999, 1, #2026/11/01#, 1234, 1, #2026/11/10#, 1)
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Memo, KCS_Shiharai, LastUpdate) VALUES (1, 99999, #2026/05/01#, 777, 'qa', 1, #2026/04/10#)
+sql UPDATE t_kaihi SET Kaihi_BankCode = 9999 WHERE CD_Kaihi = 12000
+sql UPDATE t_kaihi SET Kaihi_BankKozaNo = NULL WHERE CD_Kaihi = 12010
+sql UPDATE t_kaihi SET CD_Kaihi = 0 WHERE CD_Kaihi = 12020
+sql UPDATE t_kaiin SET Kaiin_BankKozaNo1 = NULL WHERE ID_Kaiin = 2
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (900002, 1, 99999, #2026/12/01#, 4321, 1, #2026/12/10#, 1)
+login 1 mihon
+wait FormMain2
+
+click navKaiin
+click btnRepKaihiUchiwakeMonth
+wait FormOutKaihiUchiwakeMonth2
+
+# r006-o2612
+set iTaishoYM 2026/12/01
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+set iZaisekiFrom index:1
+set iZaisekiTo index:2
+set iUchiwakeFrom index:0
+show-value iTaishoYM.Value
+show-value iKaiinFrom.SelectedValue
+show-value iKaiinTo.SelectedValue
+show-value iZaisekiFrom.SelectedIndex
+show-value iZaisekiTo.SelectedIndex
+show-value iUchiwakeFrom.SelectedIndex
+key F9
+wait-long FormReportPreview2 300
+must msgbox-none
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r006-o2612.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiUchiwakeMonth2
+key F12
+wait FormMain2

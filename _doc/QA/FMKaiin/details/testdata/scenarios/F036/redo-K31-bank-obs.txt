@@ -1,6 +1,12 @@
 # K-31 銀行情報（F036・F037）の保存の途中の失敗（見るだけの版）
+#   put result\lockon.png・lockoff.png は、鍵をかける道具（scenarios/X05/README.md の lockrun の QaJet lock）へ、鍵をかける・外す合図のファイルを作る
 # 追加は CHECK 制約（口座番号 9999999 を断る）、訂正と削除は口座の表の鍵（UPDATE t_bank SET LastUpdate = LastUpdate）
 #   ID_Bank 1 は基本情報の振込元。2 と、足した 3 はどこにも使われていない
+#qa QA-083
+#look 保存の途中の失敗で、今の動きを最後まで見るだけ（比べる命令は書かない）。正しい動きの確かめは redo-K31-bank
+#errlog-ok の書き出しに失敗
+#errlog-ok currently locked
+#errlog-ok validation rule 'RD_fail'
 #db qa-demo
 #timeout 900
 sql INSERT INTO t_bank (ID_Bank, BNK_Code, BNK_Name, BNK_CodeShiten, BNK_NameShiten, BNK_NameFurigana, BNK_NameFuriganaShiten, BNK_CodeCompany, BNK_KozaType, BNK_KozaNo, LastUpdate) VALUES (3, 9, '三井住友', 8, '長野', 'ﾐﾂｲｽﾐﾄﾓ', 'ﾅｶﾞﾉ', '0000000003', 1, '9100003', #2026/12/01#)

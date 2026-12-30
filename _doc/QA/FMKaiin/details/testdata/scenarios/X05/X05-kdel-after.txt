@@ -1,7 +1,11 @@
-# X05-kdel の後の作業フォルダーで、もう一度起動して、引落データ（2027/01）を作る。残った参加医会の行（会員 ID 20）が混ざらないか（QA_REUSE で使う）
+# X05-kdel の後の作業フォルダーで、もう一度起動して、引落データ（2027/01）を作る（QA_REUSE で使う）
+#   期待値: 会員の無い参加医会の行は無い（INV-63）。引落データは、会員のある行だけで、月額計は全行の合計（INV-05）
+#   月額計の値は、削除が断られて会員 ID 20 が残るか（正しい動き）で変わるので、決め打ちにしない
+#qa QA-083
 #timeout 600
 login 1 mihon
 wait-long FormMain2 300
+must expect-sql 0 SELECT COUNT(*) FROM t_kaiin_kaihi kk WHERE NOT EXISTS (SELECT * FROM t_kaiin k WHERE k.ID_Kaiin = kk.ID_Kaiin)
 click navHikiotoshi
 click btnHikiotoshi
 wait-long FormHikiotoshi2 120
@@ -11,6 +15,6 @@ key F5
 msgbox Yes
 msgbox OK 作成しました
 wait-long FormHikiotoshi2 120
-expect-value iTotalCost.Value 276466
-show-sql SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaiin = 20
-show-sql SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = 20
+show-value iTotalCost.Value
+must expect-value-sql iTotalCost.Value SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/01#
+must expect-sql 0 SELECT COUNT(*) FROM t_hikiotoshi h WHERE NOT EXISTS (SELECT * FROM t_kaiin k WHERE k.ID_Kaiin = h.ID_Kaiin)

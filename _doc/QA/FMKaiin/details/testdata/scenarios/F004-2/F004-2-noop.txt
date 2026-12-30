@@ -1,4 +1,5 @@
 # F004-2-noop 全会員を開いて、何も変えずに F11。値が変わるのは更新日時と、未設定の ID の 0 → NULL だけ（実行の後に DB を比べる）
+# 期待値: 行の数はどの表も変わらない（expected/boundary/kensu.csv）。全表・全列の比べはシナリオの外で行う
 #db qa-boundary
 #timeout 1500
 login 1 mihon
@@ -267,3 +268,11 @@ key F3
 wait FormKaiin2_DlgEntry
 key F11
 wait FormKaiin2
+# 何も変えずに登録したので、行の数はどの表も変わらない（expected/boundary/kensu.csv）
+must expect-sql 52 SELECT COUNT(*) FROM t_kaiin
+must expect-sql 314 SELECT COUNT(*) FROM t_kaiin_kaihi
+must expect-sql 14 SELECT COUNT(*) FROM t_kaiin_chosei
+must expect-sql 1 SELECT COUNT(*) FROM t_kaiin_ido
+must expect-sql 70 SELECT COUNT(*) FROM t_kaiin_shinryoka
+must expect-sql 20 SELECT COUNT(*) FROM t_kaiin_gakkai
+must expect-sql 599 SELECT COUNT(*) FROM t_hikiotoshi

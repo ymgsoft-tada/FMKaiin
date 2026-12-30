@@ -1,5 +1,6 @@
 # F051-nav 印刷プレビュー: ページの移動、倍率、ボタンの使える・使えない、キー、画面の大きさ、開閉の繰り返し
-# 期待値の根拠: FormReportPreview2（updatePage・updateZoom・refreshPane・btnZoomIn_Click・btnZoomOut_Click）
+#   期待値の根拠: FormReportPreview2（updatePage・updateZoom・refreshPane・btnZoomIn_Click・btnZoomOut_Click）と forms/F051.md の A1〜A3・B2・C3（範囲の外は端へ直す。「abc」は前の値のまま。「-」と「.」は捨てる。Esc・F12 では閉じない）
+#   会員情報はデモ用で 14 ページ。ページ全体の倍率（138 など）は画面の大きさで変わるので比べない。Alt+F4 でも閉じない。FormFrame2 の画面は Alt+F4 を無効にしている（Patcher_CheckShortcutForKillingWindowsAction。わざとの動き）
 #db qa-demo
 #timeout 900
 login 1 mihon
@@ -7,108 +8,108 @@ wait-long FormMain2 60
 click btnRepKaiinJoho
 wait FormOutKaiinJoho2
 open-time fkey:F9 FormReportPreview2
-show-value repInfo.MaxPage
-show-text lblMaxPage
-show-text iPage
+must expect-value repInfo.MaxPage 14
+must expect-text lblMaxPage / 14
+must expect-text iPage 1
 show-text iZoom
-show-value iZoomList.Text
-show-value ppc.ZoomMode
-expect-value WindowState Maximized
-expect-enabled btnPageFirst false
-expect-enabled btnPagePrev false
-expect-enabled btnPageNext true
-expect-enabled btnPageLast true
-show-value ActiveControl.Name
+must expect-value iZoomList.Text ページ全体
+must expect-value ppc.ZoomMode WholePage
+must expect-value WindowState Maximized
+must expect-enabled btnPageFirst false
+must expect-enabled btnPagePrev false
+must expect-enabled btnPageNext true
+must expect-enabled btnPageLast true
+must expect-value ActiveControl.Name ppc
 capture F051-open
 
 # ボタンでの移動
 click btnPageNext
-expect-text iPage 2
-expect-enabled btnPagePrev true
+must expect-text iPage 2
+must expect-enabled btnPagePrev true
 click btnPageLast
-show-text iPage
-expect-enabled btnPageNext false
-expect-enabled btnPageLast false
+must expect-text iPage 14
+must expect-enabled btnPageNext false
+must expect-enabled btnPageLast false
 click btnPagePrev
 click btnPageFirst
-expect-text iPage 1
-expect-enabled btnPageFirst false
+must expect-text iPage 1
+must expect-enabled btnPageFirst false
 
 # ページ番号の欄: Enter・欄を離れる・読めない値・範囲の外
 type iPage 3
 vkey Enter
-expect-text iPage 3
+must expect-text iPage 3
 type iPage 0
 vkey Enter
-expect-text iPage 1
+must expect-text iPage 1
 type iPage 99999
 vkey Enter
-show-text iPage
+must expect-text iPage 14
 type iPage -2
 vkey Enter
-expect-text iPage 2
+must expect-text iPage 2
 type iPage abc
 vkey Enter
-expect-text iPage 2
+must expect-text iPage 2
 type iPage ５
 vkey Enter
-show-text iPage
+must expect-text iPage 5
 type iPage 2
 vkey Tab
-show-text iPage
+must expect-text iPage 2
 type iPage 4
 focus btnPageFirst
-show-text iPage
+must expect-text iPage 4
 type iPage {9*20}
 vkey Enter
-show-text iPage
+must expect-text iPage 14
 paste iPage 1\s2
 vkey Enter
-show-text iPage
+must expect-text iPage 1
 type iPage
 vkey Enter
-show-text iPage
+must expect-text iPage 1
 
 # 倍率
 type iZoom 150
 vkey Enter
-expect-text iZoom 150
-show-value iZoomList.Text
-show-value ppc.ZoomMode
+must expect-text iZoom 150
+must expect-value iZoomList.Text 150%
+must expect-value ppc.ZoomMode Custom
 type iZoom 5000
 vkey Enter
-expect-text iZoom 1000
+must expect-text iZoom 1000
 type iZoom 0
 vkey Enter
 show-text iZoom
-show-value ppc.ZoomMode
+must expect-value ppc.ZoomMode WholePage
 type iZoom -5
 vkey Enter
-show-text iZoom
+must expect-text iZoom 5
 type iZoom abc
 vkey Enter
-show-text iZoom
+must expect-text iZoom 5
 type iZoom 1
 vkey Enter
-show-text iZoom
+must expect-text iZoom 1
 type iZoom 50.5
 vkey Enter
-show-text iZoom
+must expect-text iZoom 505
 type iZoom {9*20}
 vkey Enter
-show-text iZoom
+must expect-text iZoom 1000
 type iZoom 100
 vkey Enter
 click btnZoomIn
-show-text iZoom
+must expect-text iZoom 125
 click btnZoomIn
-show-text iZoom
+must expect-text iZoom 150
 repeat 10 click btnZoomIn
-expect-text iZoom 1000
+must expect-text iZoom 1000
 repeat 12 click btnZoomOut
-show-text iZoom
+must expect-text iZoom 5
 click btnZoomOut
-show-text iZoom
+must expect-text iZoom 5
 show-combo iZoomList
 set iZoomList index:7
 show-text iZoom
@@ -127,15 +128,15 @@ show-text iZoom
 # キー
 show-focus
 vkey Escape
-show-top
+wait FormReportPreview2
 vkey PageDown
 show-text iPage
 vkey F12
-show-top
+wait FormReportPreview2
 vkey F9
 show-top
 vkey Alt+F4
-show-top
+wait FormReportPreview2
 
 close
 wait FormOutKaiinJoho2

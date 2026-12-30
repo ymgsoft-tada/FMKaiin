@@ -1,7 +1,11 @@
-# F004-1-required 必須・コードの重複・日付の読み取り。範囲外の日付は見るだけ(show)にしてある
+# F004-1-required 必須・コードの重複・日付の読み取り
+# 期待値: 必須の欄が空なら「空欄にする事はできません。」でその欄へ戻る。使われているコードは 0 を付けても重複として止める。無い日付は、その欄で知らせる（台帳 QA-003 の「正しくは」）
+#   範囲の外の日付は、範囲の端（1868/1/1〜2100/12/31）に直るのが今の作り。2 桁の年は令和になる（QA-020、要確認。product-model.md の 5 章）
+#qa QA-003 QA-020
+#spec-open QA-020
 # 足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
 #db qa-demo
-#timeout 600
+#timeout 900
 login 1 mihon
 wait-long FormMain2 60
 click btnKaiin
@@ -10,101 +14,104 @@ key F2
 wait-long FormKaiin2_DlgEntry 60
 # A4 必須を 1 つずつ
 key F11
-expect-tooltip 空欄にする事はできません。
-expect-focus iName
+must expect-tooltip 空欄にする事はできません。
+must expect-focus iName
 type iName 検証　太郎
 key F11
-expect-tooltip 空欄にする事はできません。
-expect-focus iNameFurigana
+must expect-tooltip 空欄にする事はできません。
+must expect-focus iNameFurigana
 type iNameFurigana ｹﾝｼｮｳ ﾀﾛｳ
 key F11
-expect-tooltip 空欄にする事はできません。
-expect-focus iNyukaiDate
+must expect-tooltip 空欄にする事はできません。
+must expect-focus iNyukaiDate
 capture req-nyukai
 type iNyukaiDate 2026/04/01
 type iCode
 key F11
-expect-tooltip 空欄にする事はできません。
-expect-focus iCode
+must expect-tooltip 空欄にする事はできません。
+must expect-focus iCode
 # 重複・0 埋めでの重複
 type iCode 10001
 key F11
-expect-tooltip 入力されたコードは既に使用されています。他のコードを指定してください。
-expect-focus iCode
+must expect-tooltip 入力されたコードは既に使用されています。他のコードを指定してください。
+must expect-focus iCode
 type iCode 010001
 key F11
-expect-tooltip 入力されたコードは既に使用されています。他のコードを指定してください。
+must expect-tooltip 入力されたコードは既に使用されています。他のコードを指定してください。
 type iCode 10020
 type iTorokuDate
 key F11
-expect-tooltip 空欄にする事はできません。
-expect-focus iTorokuDate
+must expect-tooltip 空欄にする事はできません。
+must expect-focus iTorokuDate
 # 不正な日付のまま F11(フォーカスは欄の中)
 type iTorokuDate 2026/2/30
 key F11
-show-tooltip
+must expect-tooltip 日付
 show-text iTorokuDate
 type iTorokuDate 2026/12/29
 # 選択の必須: 空にできるか
 focus iZaiseki
 vkey Delete
 vkey Back
-expect-text iZaiseki 在籍
+must expect-text iZaiseki 在籍
 key F7
 focus iBunshoSofu
 vkey Delete
-expect-text iBunshoSofu 施設
+must expect-text iBunshoSofu 施設
 focus iSex
 vkey Delete
-expect-text iSex 男性
+must expect-text iSex 男性
 # A10: 値が残っているか
-expect-text iName 検証　太郎
-expect-text iNyukaiDate 令和 08年04月01日
+must expect-text iName 検証　太郎
+must expect-text iNyukaiDate 令和 08年04月01日
 # 日付の形
 type iBirthday 2/30
 vkey Tab
+must expect-tooltip 日付
 show-text iBirthday
-show-tooltip
 type iBirthday S40/4/12
 vkey Tab
-expect-text iBirthday 昭和 40年04月12日
+must expect-text iBirthday 昭和 40年04月12日
 type iBirthday 19890107
 vkey Tab
-expect-text iBirthday 昭和 64年01月07日
+must expect-text iBirthday 昭和 64年01月07日
 type iBirthday H1/1/8
 vkey Tab
-expect-text iBirthday 平成 01年01月08日
+must expect-text iBirthday 平成 01年01月08日
 type iBirthday S64/1/8
 vkey Tab
-expect-text iBirthday 平成 01年01月08日
+must expect-text iBirthday 平成 01年01月08日
 type iBirthday 2000/2/29
 vkey Tab
-expect-text iBirthday 平成 12年02月29日
+must expect-text iBirthday 平成 12年02月29日
 type iBirthday 1900/2/29
 vkey Tab
+must expect-tooltip 日付
 show-text iBirthday
 type iBirthday 65/4/12
 vkey Tab
-show-text iBirthday
+must expect-text iBirthday 令和 65年04月12日
 type iBirthday 1700/1/1
 vkey Tab
-show-text iBirthday
+must expect-text iBirthday 1868年01月01日
 type iBirthday 9999/12/31
 vkey Tab
-show-text iBirthday
+must expect-text iBirthday 令和 82年12月31日
 type iBirthday abc
 vkey Tab
+must expect-tooltip 日付
 show-text iBirthday
 paste iBirthday 1965年4月12日
 vkey Tab
-expect-text iBirthday 昭和 40年04月12日
+must expect-text iBirthday 昭和 40年04月12日
 type iSotsugyoNengetsu 1990/13
 vkey Tab
+must expect-tooltip 日付
 show-text iSotsugyoNengetsu
 type iSotsugyoNengetsu 1990/3
 vkey Tab
-expect-text iSotsugyoNengetsu 平成 02年03月
-expect-value iSotsugyoNengetsu.Value 1990/03/01
+must expect-text iSotsugyoNengetsu 平成 02年03月
+must expect-value iSotsugyoNengetsu.Value 1990/03/01
 key F12
 msgbox Yes
 wait FormKaiin2

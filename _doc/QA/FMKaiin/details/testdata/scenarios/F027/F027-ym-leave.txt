@@ -1,6 +1,10 @@
-# 欄を離れたか、F9 を押したかで、起き方が変わるか（QA-001 の起きる条件）。知らせが出る所は、いまの動きに合わせてある
-#   正しい動き: 打ち直した後の値は、どれも月の 1 日。直したら (b) の 2 回めの F9 は帳票が出る
+# 対象年月を打ち直すとき、欄を離れたか、F9 を押したかで、値が変わらないか（QA-001 の起きた条件）
+#   期待値（QA-001 の正しくは）: 打ち直した後の値は、どれも月の 1 日。(b) の打ち直した後の F9 は帳票が出る
+#   範囲の外の年（3026・88）を打ったときに、範囲の端（令和 82 年 12 月）へ寄せること（QA-020）は、仕様か決まっていないので今の動きを期待値にした
+#   画面は和暦の表示。「8/11」は令和 8 年 11 月として読む
 #   足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
+#qa QA-001 QA-020
+#spec-open QA-020
 #db qa-demo
 #timeout 600
 login 1 mihon
@@ -12,7 +16,7 @@ wait FormOutHikiotoshiKakunin2
 type iTaishoYM 3026/11
 type iTaishoYM 2026/11
 press Tab
-show-value iTaishoYM.Value
+must expect-value iTaishoYM.Value 2026/11/01
 key F12
 wait FormMain2
 # (b) 欄を離れずに F9、知らせの後に直して F9
@@ -22,13 +26,13 @@ type iTaishoYM 3026/11
 vkey F9
 msgbox OK
 wait FormOutHikiotoshiKakunin2
-show-text iTaishoYM
+must expect-text iTaishoYM R82/12
 type iTaishoYM 2026/11
 vkey F9
-show-top
-msgbox OK
+wait-long FormReportPreview2 300
+close
 wait FormOutHikiotoshiKakunin2
-show-value iTaishoYM.Value
+must expect-value iTaishoYM.Value 2026/11/01
 key F12
 wait FormMain2
 # (c) Enter で離れる
@@ -36,13 +40,13 @@ click btnRepHikiotoshiKakunin
 wait FormOutHikiotoshiKakunin2
 type iTaishoYM 88/11
 press Enter
-show-text iTaishoYM
+must expect-text iTaishoYM 令和 82年12月
 type iTaishoYM 8/11
 press Enter
-show-value iTaishoYM.Value
+must expect-value iTaishoYM.Value 2026/11/01
 # (d) 直した後に、別の月へ変えても残る
 type iTaishoYM 8/10
 press Enter
-show-value iTaishoYM.Value
+must expect-value iTaishoYM.Value 2026/10/01
 key F12
 wait FormMain2

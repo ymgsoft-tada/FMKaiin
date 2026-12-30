@@ -1,0 +1,46 @@
+# F019 年間会費徴収書類の Excel を、同じ名前のファイルへ保存する（上書きの確かめに「いいえ」「はい」）。続けて、ほかのプロセスが開いているファイルへ上書きする
+#   期待値: 「いいえ」では変わらず、「はい」で上書きされる。開かれているファイルへは保存できないことを、わけの分かる知らせで伝える（QA-086 の正しくは）。ここでは知らせで止まることだけを見る
+#   ファイルの中身の比べは G11-F019-ow.check.py（「いいえ」の後は保存の前と同じ、「はい」の後は違う、開かれていて保存できなかった後は保存の前と同じ）
+#   読み取り専用のファイルは、Windows の保存の画面が先に断るので、製品の保存まで届かない（前の回で確かめた）。保存の途中の失敗は X05 で確かめる
+#   もとは G11-F019-ops の後半
+#qa QA-086
+#errlog-ok ow.xlsx' にアクセスできません
+#db qa-demo
+#timeout 900
+login 1 mihon
+wait FormMain2
+click navKaiin
+click btnXlsNenkanChoshu
+wait FormOutExcelNenkanChoshu2
+set iKaiinFrom index:0
+# 同じ名前: いいえ → 変わらない、はい → 上書き
+key F11
+filedialog out\ow.xlsx
+sleep 1500
+wait FormOutExcelNenkanChoshu2
+expect-file out\ow.xlsx exists
+file-info out\ow.xlsx
+copy out\ow.xlsx out\ow-1.xlsx
+set rdoJisseki checked:true
+key F11
+filedialog-ow out\ow.xlsx No
+wait FormOutExcelNenkanChoshu2
+file-info out\ow.xlsx
+copy out\ow.xlsx out\ow-no.xlsx
+key F11
+filedialog-ow out\ow.xlsx Yes
+sleep 1500
+wait FormOutExcelNenkanChoshu2
+file-info out\ow.xlsx
+# 開かれているファイルへ
+copy out\ow.xlsx out\ow-before.xlsx
+lock out\ow.xlsx
+set rdoYotei checked:true
+key F11
+filedialog-ow out\ow.xlsx Yes
+msgbox OK
+wait FormOutExcelNenkanChoshu2
+unlock
+file-info out\ow.xlsx
+key F12
+wait FormMain2

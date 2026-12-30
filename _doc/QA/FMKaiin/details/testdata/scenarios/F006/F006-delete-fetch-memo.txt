@@ -1,4 +1,6 @@
-# F006-delete-fetch-memo QA-063 の対照: 備考の欄にフォーカスがあるまま行を消しても、残った行の備考は変わらない
+# F006-delete-fetch-memo QA-063 の対照: 備考の欄にフォーカスがあるまま行を消す
+# 期待値: 消した行に打った備考は、残った行に入らない。捨てて閉じると、DB の調整は 2 件のまま（入れた 2027/06 の行の備考は「B」）
+#qa QA-063
 # 足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
 #db qa-demo
 #timeout 600
@@ -19,6 +21,8 @@ show-focus
 vkey F4
 msgbox Yes 削除
 wait FormKaiin2_DlgChosei
+must expect-value dvGrid.Count 1
+must expect-table-lacks dvGrid 消す行の備考
 show-table dvGrid
 select-row grid 0 0
 call sgrid.SelectInput
@@ -30,3 +34,5 @@ show-table dvGrid
 vkey F12
 msgbox Yes
 wait FormKaiin2
+must expect-sql 2 SELECT COUNT(*) FROM t_kaiin_chosei WHERE ID_Kaiin = 2
+must expect-sql B SELECT KCS_Memo FROM t_kaiin_chosei WHERE ID_Kaiin = 2 AND KCS_DateYM = #2027/06/01#

@@ -113,7 +113,7 @@ class Checker:
             print("ok " + label)
         else:
             self.ng += 1
-            print("NG " + label + " : 期待 " + repr(expected)[:900] + " / 実際 " + repr(actual)[:900])
+            print("NG " + label + " 期待 " + repr(expected)[:900] + " / 実際 " + repr(actual)[:900])
 
     # ---- 実行の記録から、PDF ごとの条件を読む
     def conditions(self):

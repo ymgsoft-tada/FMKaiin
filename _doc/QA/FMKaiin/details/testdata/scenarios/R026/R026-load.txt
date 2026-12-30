@@ -1,5 +1,5 @@
 # 市民病院会費請求（R026）: 負荷用。2026 年度Ⅰ期の県医・市医と、Ⅲ期の市医を出し、データを読んでから保存の画面が出るまでの時間を測る
-#   中身は R026-load.check.py が expected/load/shimin.csv と照らす
+#   中身は R026-load.check.py が expected/load/shimin.csv と照らす。時間は見るだけ（結果の timing.log。比べる値は無い）
 #db qa-load
 #timeout 1500
 login 1 mihon

@@ -1,6 +1,6 @@
-# F009 取込設定: チェックを外して保存すると、表示・確認画面・取込の中身が変わり、外した項目は DB も履歴も変わらない。F2 で全部を選ぶ
-#   QA-073（F12 で確かめなしに捨てる）は、F12 の後の show-top で見る（expect で止めない）
-#   check-text は G12 がドライバーの写しに足した命令。F009-patch-driver.js で QaUiDriver.cs の写しに足してから流す
+# F009 取込設定: チェックを外して保存すると、表示・確認画面・取込の中身が変わり、外した項目は DB も履歴も変わらない（INV-84）。F2 で全部を選ぶ。最後に、チェックを変えた後の F12
+#   期待値（QA-073 の正しくは）: 変更した後の F12 では、変更を破棄するかの確かめが出る。「はい」で閉じると、設定は変わらない
+#qa QA-073
 #   CSV のパスは、gen.py（F007/F007-gen.py）で作った W/scen/G12/data を指す。別の場所に作ったら書き換える
 #db qa-demo
 #timeout 900
@@ -16,31 +16,21 @@ show-focus
 capture items0
 # 常に取り込む項目は外せない
 chk check-text 医籍登録番号（常に取込） false
-# 外して F12（保存しない）
-check-text メールアドレス false
-key F12
-sleep 2000
-show-top
-wait FormMamisImport2
-expect-text lblSetting 23項目すべてを取り込みます
-expect-sql 1 SELECT COUNT(*) FROM t_basic WHERE BAS_MamisOffItems IS NULL
 # 外して F11
-key F8
-wait FormMamisImport2_DlgItems
 check-text メールアドレス false
 check-text 退会（年月日・事由・異動先医師会） false
 check-text 郵便番号・住所 false
 check-text 氏名・フリガナ false
 key F11
 wait FormMamisImport2
-show-text lblSetting
-show-text lblSettingOff
-show-sql SELECT BAS_MamisOffItems FROM t_basic
+must expect-text lblSetting 23項目中 19項目を取り込みます
+must expect-text lblSettingOff （取り込まない：氏名・フリガナ、郵便番号・住所、メールアドレス ほか1項目）
+must expect-sql 1 SELECT COUNT(*) FROM t_basic WHERE BAS_MamisOffItems = 'Name,Addr,Mail,Taikai'
 capture items1
 set iFile D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-main.csv
 key F11
 wait-long FormMamisImport2_DlgConfirm 60
-show-text lblSetting
+must expect-text lblSetting 取込項目：23項目中 19項目を取り込みます*
 show-text lblSummary
 show-table dvHead
 key F11
@@ -49,19 +39,19 @@ wait-long FormMamisImport2_DlgLog 120
 show-table dvDetail
 key F12
 wait FormMamisImport2
-expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_Mail1 LIKE 'g12.%'
-expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_TypeZaiseki = 3 AND ID_Kaiin = 7
-expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 1 AND Kaiin_Addr1 = '藤沢市見本町1-1-1'
-expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 12 AND Kaiin_Name = '六会　隠居'
-expect-sql 0 SELECT COUNT(*) FROM t_mamis_log_detail WHERE ID_MamisLog = 3 AND MLD_ItemName IN ('メールアドレス','住所','氏名','在籍区分','退会年月日')
+must expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_Mail1 LIKE 'g12.%'
+must expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_TypeZaiseki = 3 AND ID_Kaiin = 7
+must expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 1 AND Kaiin_Addr1 = '藤沢市見本町1-1-1'
+must expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 12 AND Kaiin_Name = '六会　隠居'
+must expect-sql 0 SELECT COUNT(*) FROM t_mamis_log_detail WHERE ID_MamisLog = 3 AND MLD_ItemName IN ('メールアドレス','住所','氏名','在籍区分','退会年月日')
 # F2 で全部を選んで保存
 key F8
 wait FormMamisImport2_DlgItems
 key F2
 key F11
 wait FormMamisImport2
-expect-text lblSetting 23項目すべてを取り込みます
-expect-sql 1 SELECT COUNT(*) FROM t_basic WHERE BAS_MamisOffItems IS NULL
+must expect-text lblSetting 23項目すべてを取り込みます
+must expect-sql 1 SELECT COUNT(*) FROM t_basic WHERE BAS_MamisOffItems IS NULL
 # 全部を外す
 key F8
 wait FormMamisImport2_DlgItems
@@ -89,9 +79,8 @@ check-text 退会（年月日・事由・異動先医師会） false
 capture items-alloff
 key F11
 wait FormMamisImport2
-show-text lblSetting
-show-text lblSettingOff
-show-sql SELECT BAS_MamisOffItems FROM t_basic
+must expect-text lblSetting 23項目中 2項目を取り込みます
+must expect-text lblSettingOff （取り込まない：氏名・フリガナ、旧氏名・フリガナ、性別 ほか18項目）
 key F11
 wait-long FormMamisImport2_DlgConfirm 60
 show-text lblSummary
@@ -101,3 +90,11 @@ sleep 1500
 msgbox-none
 key F12
 wait FormMamisImport2
+# チェックを変えて F12。変更を破棄するかの確かめが出て、「はい」で閉じると設定は変わらない（QA-073）
+key F8
+wait FormMamisImport2_DlgItems
+check-text 氏名・フリガナ true
+key F12
+msgbox Yes
+wait FormMamisImport2
+must expect-text lblSetting 23項目中 2項目を取り込みます

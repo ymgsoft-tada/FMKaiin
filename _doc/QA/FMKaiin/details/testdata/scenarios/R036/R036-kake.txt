@@ -1,5 +1,5 @@
-# 口座の欠けた会員がいるときは、どの会員の何が無いかを知らせて、ファイルを作らない
-#   足した命令は R036/R036-commands.cs。使い方はそのファイルの先頭
+# R036-kake 口座の欄（銀行・支店・区分・番号・名義）が欠けた会員と、居ない会員の引落データがある月で、FB データを作る
+# 期待値: 欠けた会員と居ない会員をそれぞれ知らせて、ファイルを作らない（product-model.md の「FB データ」）。同じ名前のファイルがあるときは、そのファイルを変えない（照らしは R036-kake.check.py）。10013 の支店 000 は銀行 185 の本店営業部としてマスターにあるので、知らせない
 #db qa-demo
 #timeout 900
 sql UPDATE t_kaiin SET Kaiin_BankCode1 = NULL WHERE CD_Kaiin = 10001
@@ -16,15 +16,32 @@ wait-long FormMain2 90
 click navHikiotoshi
 click btnCreateBankFile
 wait FormCreateBankFile2
-put out\e\ZENGIN.TXT mae
 type iDateYM 2026/12
 press Tab
 key F11
-filedialog-ow out\e\ZENGIN.TXT Yes
+filedialog out\e\ZENGIN.TXT
 wait FormLogView2
 dump-table Table out\e.log.tsv
-chk show-table Table
+must expect-table-contains Table 88888
+must expect-table-contains Table 10001:
+must expect-table-contains Table 10002:
+must expect-table-contains Table 10003:
+must expect-table-contains Table 10004:
+must expect-table-contains Table 10005:
+must expect-table-contains Table 10006:
+must expect-table-contains Table 10010:
+must expect-table-lacks Table 10013:
+must expect-table-lacks Table 作成が完了
 capture err
 click btnClose
 wait FormCreateBankFile2
-file-info out\e\ZENGIN.TXT
+must expect-file out\e\ZENGIN.TXT missing
+# 同じ名前のファイルがあるとき（上書きの確認に「はい」）: 作らないので、もとのファイルを変えない
+put out\e2\ZENGIN.TXT mae
+key F11
+filedialog-over out\e2\ZENGIN.TXT Yes
+wait FormLogView2
+must expect-table-lacks Table 作成が完了
+click btnClose
+wait FormCreateBankFile2
+file-info out\e2\ZENGIN.TXT

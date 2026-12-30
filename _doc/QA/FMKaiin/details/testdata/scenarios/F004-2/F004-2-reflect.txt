@@ -1,4 +1,5 @@
 # F004-2-reflect 訂正の後の引落データ・FB・会員情報（実行の後に出力を比べる）
+# 期待値: 訂正した氏名・口座・在籍区分・退会日が、そのまま DB に入る。FB と会員情報の出力の比べはシナリオの外で行う
 #db qa-demo
 #timeout 900
 login 1 mihon
@@ -50,6 +51,8 @@ msgbox Yes
 show-table dvKaiinKaihi
 key F11
 wait FormKaiin2
+must expect-sql 見本　改名 SELECT Kaiin_Name FROM t_kaiin WHERE CD_Kaiin = 10001
+must expect-sql 7654321 SELECT Kaiin_BankKozaNo1 FROM t_kaiin WHERE CD_Kaiin = 10001
 select-row grid 3
 key F3
 wait FormKaiin2_DlgEntry
@@ -60,6 +63,8 @@ type iTaikaiDate 2026/12/15
 set iTaikaiJiyu index:1
 key F11
 wait FormKaiin2
+must expect-sql 3 SELECT Kaiin_TypeZaiseki FROM t_kaiin WHERE CD_Kaiin = 10004
+must expect-sql 2026/12/15 SELECT Kaiin_DateTaikai FROM t_kaiin WHERE CD_Kaiin = 10004
 key F12
 wait FormMain2
 click navHikiotoshi

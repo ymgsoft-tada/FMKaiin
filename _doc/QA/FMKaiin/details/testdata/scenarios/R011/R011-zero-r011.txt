@@ -1,4 +1,5 @@
-# R011-zero-r011 R011 で、該当の無い条件。知らせで止まるのが正しい（Test/cases の F-03 の決定）
+# R011-zero-r011 R011 で、該当の無い条件を選んで F9 を押す
+#   期待値: 「出力するデータがありません」で止まる（Test/cases の F-03 の決定）
 #db qa-demo
 login 1 mihon
 wait FormMain2
@@ -14,6 +15,8 @@ type iKaiinFrom 10009
 vkey Tab
 type iKaiinTo 10009
 vkey Tab
+must expect-value-sql iKaiinFrom.SelectedValue SELECT ID_Kaiin FROM t_kaiin WHERE CD_Kaiin = 10009
+must expect-value-sql iKaiinTo.SelectedValue SELECT ID_Kaiin FROM t_kaiin WHERE CD_Kaiin = 10009
 set iCostFrom
 set iCostTo
 show-value rdoFukusu.Checked

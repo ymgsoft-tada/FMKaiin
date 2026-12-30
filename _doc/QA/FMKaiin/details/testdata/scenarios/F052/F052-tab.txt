@@ -1,5 +1,6 @@
-# QA-108 余白設定で、上下の量（vScroll）へ Tab で移れない。正しくは 左右 → 上下 → 初期値に戻す → OK → キャンセル の順に回る
-# 期待値の根拠: FormOutBlankSetting2 の部品の並び。ScrollBar の TabStop は既定で false（1.0.1 の FormOutBlankSetting も同じ）
+# F052-tab 余白設定で、Tab が 左右 → 上下 → 初期値に戻す → OK → キャンセル の順に回る（上下の量へ Tab で移れる）
+#   期待値の根拠: QA-108 の正しくは。FormOutBlankSetting2 の部品の並び。ScrollBar の TabStop は既定で false（1.0.1 の FormOutBlankSetting も同じ）
+#qa QA-108
 #db qa-demo
 #timeout 600
 login 1 mihon

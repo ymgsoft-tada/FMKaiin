@@ -1,5 +1,10 @@
-# 会費納付書: 初めの値・移動の順・月分と処理日の打鍵
-#   見方は F033-input と同じ
+# 会費納付書（F034）: 初めの値・移動の順・月分と処理日の打鍵（桁・種類・範囲・空欄・貼り付け）
+#   期待値: 読める年月は月の 1 日になる（QA-001 の正しくは）。月分を変えると、処理日はその翌月 15 日（土曜・日曜なら次の月曜。祝日は見ない）になる（product-model の「5. 時間の決まり」）。読める日付・和暦の境目（2019/4/30・5/1）・閏日（2028/2/29）はその日になる。見えない字は欄に入らない（QA-005 の正しくは）。空で F11 は必須の知らせで止まる
+#   範囲の外を端の値にすること、2 桁の年（26/11）を令和として読むこと（QA-020）は、仕様か決まっていないので今の動きを期待値にした
+#   初めの値（今日の日付で変わる）、年や月を省いた打ち方（2・12/20・20）、読めない値（2026/13・abc・-1・2027/2/29・2026/2/30）を打って欄を離れたときの値は、決まりが無いので表示だけ。読めない値で F11 を押したときは F034-nodate で見る
+#   見方と値は F033-input と同じ（2026-12-29 の回でも、2 つの画面の値は同じだった）
+#qa QA-001 QA-005 QA-020
+#spec-open QA-020
 #db qa-demo
 #timeout 1200
 login 1 mihon
@@ -56,72 +61,72 @@ type iDateYM 2026/10
 press Tab
 type iDateYM \uFF12\uFF10\uFF12\uFF16\uFF0F\uFF11\uFF11
 press Tab
-show-text iDateYM
-show-value iDateYM.Value
-show-value iDate.Value
+must expect-text iDateYM 令和 08年11月
+must expect-value iDateYM.Value 2026/11/01
+must expect-value iDate.Value 2026/12/15
 type iDateYM 2026/10
 press Tab
 type iDateYM 26/11
 press Tab
-show-text iDateYM
-show-value iDateYM.Value
-show-value iDate.Value
+must expect-text iDateYM 令和 26年11月
+must expect-value iDateYM.Value 2044/11/01
+must expect-value iDate.Value 2044/12/15
 type iDateYM 2026/10
 press Tab
 type iDateYM 8/11
 press Tab
-show-text iDateYM
-show-value iDateYM.Value
-show-value iDate.Value
+must expect-text iDateYM 令和 08年11月
+must expect-value iDateYM.Value 2026/11/01
+must expect-value iDate.Value 2026/12/15
 type iDateYM 2026/10
 press Tab
 type iDateYM R8.11
 press Tab
-show-text iDateYM
-show-value iDateYM.Value
-show-value iDate.Value
+must expect-text iDateYM 令和 08年11月
+must expect-value iDateYM.Value 2026/11/01
+must expect-value iDate.Value 2026/12/15
 type iDateYM 2026/10
 press Tab
 type iDateYM 202611
 press Tab
-show-text iDateYM
-show-value iDateYM.Value
-show-value iDate.Value
+must expect-text iDateYM 令和 08年11月
+must expect-value iDateYM.Value 2026/11/01
+must expect-value iDate.Value 2026/12/15
 type iDateYM 2026/10
 press Tab
 type iDateYM 1868/01
 press Tab
-show-text iDateYM
-show-value iDateYM.Value
-show-value iDate.Value
+must expect-text iDateYM 1868年01月
+must expect-value iDateYM.Value 1868/01/01
+must expect-value iDate.Value 1868/02/17
 type iDateYM 2026/10
 press Tab
 type iDateYM 1867/12
 press Tab
-show-text iDateYM
-show-value iDateYM.Value
-show-value iDate.Value
+must expect-text iDateYM 1868年01月
+must expect-value iDateYM.Value 1868/01/01
+must expect-value iDate.Value 1868/02/17
 type iDateYM 2026/10
 press Tab
 type iDateYM 2100/12
 press Tab
-show-text iDateYM
-show-value iDateYM.Value
-show-value iDate.Value
+must expect-text iDateYM 令和 82年12月
+must expect-value iDateYM.Value 2100/12/01
+must expect-value iDate.Value 2100/12/31
 type iDateYM 2026/10
 press Tab
 type iDateYM 2101/01
 press Tab
-show-text iDateYM
+must expect-text iDateYM 令和 82年12月
 show-value iDateYM.Value
-show-value iDate.Value
+must expect-value iDate.Value 2100/12/31
 type iDateYM 2026/10
 press Tab
 type iDateYM 2026/11\t
 press Tab
-show-text iDateYM
-show-value iDateYM.Value
-show-value iDate.Value
+must expect-text iDateYM 令和 08年11月
+must expect-value iDateYM.Value 2026/11/01
+must expect-value iDate.Value 2026/12/15
 type iDateYM 2026/11
 press Tab
 type iDate 2026/12/15
@@ -134,8 +139,8 @@ type iDate 2026/12/15
 press Tab
 type iDate 2028/2/29
 press Tab
-show-text iDate
-show-value iDate.Value
+must expect-text iDate 令和 10年02月29日
+must expect-value iDate.Value 2028/02/29
 type iDate 2026/12/15
 press Tab
 type iDate 2026/2/30
@@ -158,20 +163,20 @@ type iDate 2026/12/15
 press Tab
 type iDate 2019/4/30
 press Tab
-show-text iDate
-show-value iDate.Value
+must expect-text iDate 平成 31年04月30日
+must expect-value iDate.Value 2019/04/30
 type iDate 2026/12/15
 press Tab
 type iDate 2019/5/1
 press Tab
-show-text iDate
-show-value iDate.Value
+must expect-text iDate 令和 01年05月01日
+must expect-value iDate.Value 2019/05/01
 type iDate 2026/12/15
 press Tab
 type iDate 2101/1/1
 press Tab
-show-text iDate
-show-value iDate.Value
+must expect-text iDate 令和 82年12月31日
+must expect-value iDate.Value 2100/12/31
 type iDate 2026/12/15
 press Tab
 type iDate abc
@@ -182,32 +187,32 @@ type iDate 2026/12/15
 press Tab
 type iDate 2026/12/20\t
 press Tab
-show-text iDate
-show-value iDate.Value
+must expect-text iDate 令和 08年12月20日
+must expect-value iDate.Value 2026/12/20
 paste iDate \s2026/12/18\r\n
 press Tab
-show-text iDate
+must expect-text iDate 令和 08年12月18日
 paste iDateYM 2026/12\n2027/01
 press Tab
-show-text iDateYM
-show-value iDate.Value
+must expect-text iDateYM 令和 08年12月
+must expect-value iDate.Value 2027/01/15
 focus iDateYM
 vkey Ctrl+Shift+D6
-show-text iDateYM
+must expect-text iDateYM R08/12
 press Tab
-show-value iDateYM.Value
+must expect-value iDateYM.Value 2026/12/01
 type iDateYM
 vkey F11
-expect-tooltip 空欄にする事はできません
-expect-focus iDateYM
+must expect-tooltip 空欄にする事はできません
+must expect-focus iDateYM
 capture blank-ym
 type iDateYM 2026/11
 press Tab
 sleep 4000
 type iDate
 vkey F11
-expect-tooltip 空欄にする事はできません
-expect-focus iDate
+must expect-tooltip 空欄にする事はできません
+must expect-focus iDate
 type iDate 2026/12/15
 press Tab
 key F12

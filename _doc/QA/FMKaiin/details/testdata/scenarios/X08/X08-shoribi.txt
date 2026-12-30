@@ -1,5 +1,8 @@
-# X08-shoribi 月分を、月末・年末・年度末・うるう年・改元の月に打ったときの処理日（翌月 15 日。土日なら次の月曜）
-#   総合振込・振込依頼書・納付書の 3 画面で同じ表を流す。期待値は正しい動き（どの日に流しても同じ）
+# 月分を、月末・年末・年度末・うるう年・改元の月に打ったときの月分の値と処理日（翌月 15 日。土日なら次の月曜）。総合振込・振込依頼書・納付書の 3 画面で同じ表を流す
+#   期待値: 月分は打った月の 1 日（INV-67・QA-001）。処理日は上の決まりで、どの日に流しても同じ
+#   FB データの引落日と、月だけを打った年月は、いまの動きを期待にしてある（QA-085・QA-172 は要確認）。どちらも年や月を決め打ちにせず、日と、今日の年・月（SQL の Date()）で比べる
+#qa QA-085 QA-172
+#spec-open QA-085 QA-172
 #db qa-demo
 #timeout 900
 login 1 mihon
@@ -9,178 +12,182 @@ click btnXlsFurikomi
 wait FormOutExcelFurikomi2
 type iDateYM 2026/12
 press Tab
-show-value iDateYM.Value
-expect-value iDate.Value 2027/01/15
+must expect-value iDateYM.Value 2026/12/01
+must expect-value iDate.Value 2027/01/15
 type iDateYM 2027/01
 press Tab
-show-value iDateYM.Value
-expect-value iDate.Value 2027/02/15
+must expect-value iDateYM.Value 2027/01/01
+must expect-value iDate.Value 2027/02/15
 type iDateYM 2027/02
 press Tab
-show-value iDateYM.Value
-expect-value iDate.Value 2027/03/15
+must expect-value iDateYM.Value 2027/02/01
+must expect-value iDate.Value 2027/03/15
 type iDateYM 2027/03
 press Tab
-show-value iDateYM.Value
-expect-value iDate.Value 2027/04/15
+must expect-value iDateYM.Value 2027/03/01
+must expect-value iDate.Value 2027/04/15
 type iDateYM 2027/04
 press Tab
-show-value iDateYM.Value
-expect-value iDate.Value 2027/05/17
+must expect-value iDateYM.Value 2027/04/01
+must expect-value iDate.Value 2027/05/17
 type iDateYM 2027/07
 press Tab
-show-value iDateYM.Value
-expect-value iDate.Value 2027/08/16
+must expect-value iDateYM.Value 2027/07/01
+must expect-value iDate.Value 2027/08/16
 type iDateYM 2028/01
 press Tab
-show-value iDateYM.Value
-expect-value iDate.Value 2028/02/15
+must expect-value iDateYM.Value 2028/01/01
+must expect-value iDate.Value 2028/02/15
 type iDateYM 2028/02
 press Tab
-show-value iDateYM.Value
-expect-value iDate.Value 2028/03/15
+must expect-value iDateYM.Value 2028/02/01
+must expect-value iDate.Value 2028/03/15
 type iDateYM 2019/04
 press Tab
-show-value iDateYM.Value
-expect-value iDate.Value 2019/05/15
+must expect-value iDateYM.Value 2019/04/01
+must expect-value iDate.Value 2019/05/15
 type iDateYM 2019/05
 press Tab
-show-value iDateYM.Value
-expect-value iDate.Value 2019/06/17
+must expect-value iDateYM.Value 2019/05/01
+must expect-value iDate.Value 2019/06/17
 type iDateYM H31/4
 press Tab
-show-value iDateYM.Value
-expect-value iDate.Value 2019/05/15
+must expect-value iDateYM.Value 2019/04/01
+must expect-value iDate.Value 2019/05/15
 type iDateYM R1/5
 press Tab
-show-value iDateYM.Value
-expect-value iDate.Value 2019/06/17
+must expect-value iDateYM.Value 2019/05/01
+must expect-value iDate.Value 2019/06/17
 type iDateYM 2100/11
 press Tab
-show-value iDateYM.Value
-expect-value iDate.Value 2100/12/15
+must expect-value iDateYM.Value 2100/11/01
+must expect-value iDate.Value 2100/12/15
 key F12
 wait FormMain2
 click btnXlsFurikomiIrai
 wait FormOutExcelFurikomiIrai2
 type iDateYM 2026/12
 press Tab
-show-value iDateYM.Value
-expect-value iDate.Value 2027/01/15
+must expect-value iDateYM.Value 2026/12/01
+must expect-value iDate.Value 2027/01/15
 type iDateYM 2027/01
 press Tab
-show-value iDateYM.Value
-expect-value iDate.Value 2027/02/15
+must expect-value iDateYM.Value 2027/01/01
+must expect-value iDate.Value 2027/02/15
 type iDateYM 2027/02
 press Tab
-show-value iDateYM.Value
-expect-value iDate.Value 2027/03/15
+must expect-value iDateYM.Value 2027/02/01
+must expect-value iDate.Value 2027/03/15
 type iDateYM 2027/03
 press Tab
-show-value iDateYM.Value
-expect-value iDate.Value 2027/04/15
+must expect-value iDateYM.Value 2027/03/01
+must expect-value iDate.Value 2027/04/15
 type iDateYM 2027/04
 press Tab
-show-value iDateYM.Value
-expect-value iDate.Value 2027/05/17
+must expect-value iDateYM.Value 2027/04/01
+must expect-value iDate.Value 2027/05/17
 type iDateYM 2027/07
 press Tab
-show-value iDateYM.Value
-expect-value iDate.Value 2027/08/16
+must expect-value iDateYM.Value 2027/07/01
+must expect-value iDate.Value 2027/08/16
 type iDateYM 2028/01
 press Tab
-show-value iDateYM.Value
-expect-value iDate.Value 2028/02/15
+must expect-value iDateYM.Value 2028/01/01
+must expect-value iDate.Value 2028/02/15
 type iDateYM 2028/02
 press Tab
-show-value iDateYM.Value
-expect-value iDate.Value 2028/03/15
+must expect-value iDateYM.Value 2028/02/01
+must expect-value iDate.Value 2028/03/15
 type iDateYM 2019/04
 press Tab
-show-value iDateYM.Value
-expect-value iDate.Value 2019/05/15
+must expect-value iDateYM.Value 2019/04/01
+must expect-value iDate.Value 2019/05/15
 type iDateYM 2019/05
 press Tab
-show-value iDateYM.Value
-expect-value iDate.Value 2019/06/17
+must expect-value iDateYM.Value 2019/05/01
+must expect-value iDate.Value 2019/06/17
 type iDateYM H31/4
 press Tab
-show-value iDateYM.Value
-expect-value iDate.Value 2019/05/15
+must expect-value iDateYM.Value 2019/04/01
+must expect-value iDate.Value 2019/05/15
 type iDateYM R1/5
 press Tab
-show-value iDateYM.Value
-expect-value iDate.Value 2019/06/17
+must expect-value iDateYM.Value 2019/05/01
+must expect-value iDate.Value 2019/06/17
 type iDateYM 2100/11
 press Tab
-show-value iDateYM.Value
-expect-value iDate.Value 2100/12/15
+must expect-value iDateYM.Value 2100/11/01
+must expect-value iDate.Value 2100/12/15
 key F12
 wait FormMain2
 click btnXlsNofusho
 wait FormOutExcelNofusho2
 type iDateYM 2026/12
 press Tab
-show-value iDateYM.Value
-expect-value iDate.Value 2027/01/15
+must expect-value iDateYM.Value 2026/12/01
+must expect-value iDate.Value 2027/01/15
 type iDateYM 2027/01
 press Tab
-show-value iDateYM.Value
-expect-value iDate.Value 2027/02/15
+must expect-value iDateYM.Value 2027/01/01
+must expect-value iDate.Value 2027/02/15
 type iDateYM 2027/02
 press Tab
-show-value iDateYM.Value
-expect-value iDate.Value 2027/03/15
+must expect-value iDateYM.Value 2027/02/01
+must expect-value iDate.Value 2027/03/15
 type iDateYM 2027/03
 press Tab
-show-value iDateYM.Value
-expect-value iDate.Value 2027/04/15
+must expect-value iDateYM.Value 2027/03/01
+must expect-value iDate.Value 2027/04/15
 type iDateYM 2027/04
 press Tab
-show-value iDateYM.Value
-expect-value iDate.Value 2027/05/17
+must expect-value iDateYM.Value 2027/04/01
+must expect-value iDate.Value 2027/05/17
 type iDateYM 2027/07
 press Tab
-show-value iDateYM.Value
-expect-value iDate.Value 2027/08/16
+must expect-value iDateYM.Value 2027/07/01
+must expect-value iDate.Value 2027/08/16
 type iDateYM 2028/01
 press Tab
-show-value iDateYM.Value
-expect-value iDate.Value 2028/02/15
+must expect-value iDateYM.Value 2028/01/01
+must expect-value iDate.Value 2028/02/15
 type iDateYM 2028/02
 press Tab
-show-value iDateYM.Value
-expect-value iDate.Value 2028/03/15
+must expect-value iDateYM.Value 2028/02/01
+must expect-value iDate.Value 2028/03/15
 type iDateYM 2019/04
 press Tab
-show-value iDateYM.Value
-expect-value iDate.Value 2019/05/15
+must expect-value iDateYM.Value 2019/04/01
+must expect-value iDate.Value 2019/05/15
 type iDateYM 2019/05
 press Tab
-show-value iDateYM.Value
-expect-value iDate.Value 2019/06/17
+must expect-value iDateYM.Value 2019/05/01
+must expect-value iDate.Value 2019/06/17
 type iDateYM H31/4
 press Tab
-show-value iDateYM.Value
-expect-value iDate.Value 2019/05/15
+must expect-value iDateYM.Value 2019/04/01
+must expect-value iDate.Value 2019/05/15
 type iDateYM R1/5
 press Tab
-show-value iDateYM.Value
-expect-value iDate.Value 2019/06/17
+must expect-value iDateYM.Value 2019/05/01
+must expect-value iDate.Value 2019/06/17
 type iDateYM 2100/11
 press Tab
-show-value iDateYM.Value
-expect-value iDate.Value 2100/12/15
+must expect-value iDateYM.Value 2100/11/01
+must expect-value iDate.Value 2100/12/15
 key F12
 wait FormMain2
 # FBデータ: 月分を変えても引落日は変わらない（QA-085）。初めの引落日は今月 25 日で、土日でも直さない
 click btnCreateBankFile
 wait FormCreateBankFile2
 show-value iDate.Value
+must expect-value iDate.Value.Day 25
+must expect-value-sql iDate.Value.Month SELECT Month(Date())
 show-value iDate.Value.DayOfWeek
 type iDateYM 2027/01
 press Tab
 show-value iDate.Value
+must expect-value iDate.Value.Day 25
+must expect-value-sql iDate.Value.Month SELECT Month(Date())
 key F12
 wait FormMain2
 # 年月の欄に月だけを打つと、今年のその月になる（年末に「1」と打つと、今年の 1 月）
@@ -189,6 +196,8 @@ wait FormOutExcelFurikomi2
 type iDateYM 1
 press Tab
 show-value iDateYM.Value
-expect-value iDateYM.Value.Month 1
+must expect-value iDateYM.Value.Month 1
+must expect-value iDateYM.Value.Day 1
+must expect-value-sql iDateYM.Value.Year SELECT Year(Date())
 key F12
 wait FormMain2

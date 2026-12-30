@@ -1,0 +1,43 @@
+# F008: 削除の確かめまで進む会員（10010。引落データと調整を消してある）が、MAMIS でメールアドレスを取り込んだ後に、削除できるか（Q-08・product-model の ⑬）
+#   期待値は今の動き（QA-038 は仕様か決まっていない）: 取り込んだ後は「既に他のデータで使用されているため、削除する事ができません。」で止まる。削除できると決まったら、確かめの「選択中の行を削除しますか？」に直す
+#   もとは F008-T02-inv の後半。T02 の CSV（在籍期間の矛盾）の取込が止まっても確かめられるよう、メールだけを変える CSV（g12-used.csv）で取り込む形に分けた
+#   CSV のパスは、gen.py（F007/F007-gen.py）で作った W/scen/G12/data を指す。別の場所に作ったら書き換える
+#qa QA-038
+#spec-open QA-038
+#db qa-demo
+#timeout 900
+sql DELETE FROM t_hikiotoshi WHERE ID_Kaiin = 10
+sql DELETE FROM t_kaiin_chosei WHERE ID_Kaiin = 10
+login 1 mihon
+wait-long FormMain2 120
+click navKaiin
+# 取り込む前は、削除の確かめまで進む（いいえで止める）
+click btnKaiin
+wait-long FormKaiin2 60
+select-row grid 7
+expect-value grid.Row 7
+key F4
+msgbox No 選択中の行を削除しますか
+wait FormKaiin2
+key F12
+wait FormMain2
+click btnMamisImport
+wait FormMamisImport2
+set iFile D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-used.csv
+key F11
+wait-long FormMamisImport2_DlgConfirm 60
+key F11
+msgbox Yes
+wait-long FormMamisImport2_DlgLog 120
+key F12
+wait FormMamisImport2
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 10 AND Kaiin_Mail1 = 'g12.used@example.jp'
+key F12
+wait FormMain2
+click btnKaiin
+wait-long FormKaiin2 60
+select-row grid 7
+key F4
+msgbox OK 既に他のデータで使用されているため、削除する事ができません。
+wait FormKaiin2
+expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 10

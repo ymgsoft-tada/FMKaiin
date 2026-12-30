@@ -1,0 +1,16 @@
+# R036-ctrl-ym FB データ作成の対象年月に、無い月（2026/13）を打って F11（R036-ctrl から分けた）
+# 期待値: その欄で「日付」と知らせて、保存の画面へ進まない（QA-003 の「正しくは」）
+#qa QA-003
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait-long FormMain2 90
+click navHikiotoshi
+click btnCreateBankFile
+wait FormCreateBankFile2
+type iDateYM 2026/12
+press Tab
+type iDateYM 2026/13
+vkey F11
+must expect-tooltip 日付
+show-text iDateYM

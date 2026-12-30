@@ -1,4 +1,6 @@
 # データ保存を止めた後の作業フォルダーで、もう一度起動して保存する（QA_REUSE で使う）
+#   期待値: 起動できて、次の保存は成功する。途中で止めた 0 バイトの k.dbz で復旧すると、失敗を知らせ、データは変わらない（会員 1,800 人。expected/load/kensu.csv）
+#errlog-ok 復元するData.dbが見つかりません
 #timeout 600
 login 1 mihon
 wait-long FormMain2 300
@@ -7,9 +9,12 @@ click btnDataSave
 filedialog out\k2.dbz
 msgbox OK データを指定パスに保存しました。
 wait FormMain2
+expect-file out\k2.dbz exists
 file-info out\k2.dbz
 click btnDataRestore
 filedialog out\k.dbz
-show-top
 capture restore-k
-msgbox OK
+msgbox OK 失敗しました
+wait FormMain2
+must msgbox-none
+must expect-sql 1800 SELECT COUNT(*) FROM t_kaiin

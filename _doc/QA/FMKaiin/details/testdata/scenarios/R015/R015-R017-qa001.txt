@@ -1,8 +1,8 @@
-# NG になる: QA-001
-# R015-R017-qa001 QA-001（年を打ち間違えて直すと、日が月末日になる）が、F028・F029・F030 と R015・R016・R017 でどう出るか
-#   前半: 帳票の画面で年を打ち間違えて直す。後半: 引落データの作成で打ち間違えて 2027/01 が二重に残った後に、3 つの帳票を出す
-#   期待値（正しい動き）: demo の 2026/10〜12 はどれも 271,466 円（3 か月で 814,398 円）。2027/01 は 276,466 円で、二重に数えない
-#   照らすのは R015-R017-qa001.check.py。いまの版では、そこで NG になる（QA-001）
+# R015-R017-qa001 年を打ち間違えて直しても、F028・F029・F030 の帳票（R015・R016・R017）が打ち直した月の 1 日で出て、引落データの作成でも 2027/01 が二重に残らない
+#   前半: 帳票の画面で年を打ち間違えて直す。後半: 引落データの作成で 2027/01 を打ち間違えて作り、開き直して作り直した後に、3 つの帳票を出す
+#   期待値: 打ち直した値は月（年）の初めの日（台帳 QA-001 の「正しくは」）。2027/01 の作り直しは「既に存在します」の確かめになり、2027/01/31 の行はできない
+#   期待値: demo の 2026/10〜12 はどれも 271,466 円（3 か月で 814,398 円）。2027/01 は 276,466 円で、二重に数えない（testdata/expected/demo）。照らすのは R015-R017-qa001.check.py
+#qa QA-001
 #db qa-demo
 #timeout 900
 login 1 mihon
@@ -17,7 +17,7 @@ type iTaishoYM 3026/10
 press Tab
 type iTaishoYM 2026/10
 press Tab
-show-value iTaishoYM.Value
+must expect-value iTaishoYM.Value 2026/10/01
 type iTaishoYMTo 2026/12
 press Tab
 vkey F9
@@ -29,12 +29,11 @@ filedialog out\q-k-from-typo.pdf
 wait-long FormReportPreview2 300
 close
 wait FormOutHikiotoshiKozaShukei2
-# 単月に戻して出す（開始は月末日のまま）
+# 単月に戻して出す
 set rdoTangetsu checked:true
 vkey F9
-sleep 1500
-show-top
-chk msgbox OK
+wait-long FormReportPreview2 180
+close
 wait FormOutHikiotoshiKozaShukei2
 key F12
 wait FormMain2
@@ -49,7 +48,7 @@ type iTaishoYMTo 3026/12
 press Tab
 type iTaishoYMTo 2026/12
 press Tab
-show-value iTaishoYMTo.Value
+must expect-value iTaishoYMTo.Value 2026/12/01
 vkey F9
 wait-long FormReportPreview2 180
 show-value repInfo.MaxPage
@@ -68,11 +67,10 @@ type iTaishoYM 3026/12
 press Tab
 type iTaishoYM 2026/12
 press Tab
-show-value iTaishoYM.Value
+must expect-value iTaishoYM.Value 2026/12/01
 vkey F9
-sleep 1500
-show-top
-chk msgbox OK
+wait-long FormReportPreview2 180
+close
 wait FormOutSeikyuMinyukin2
 key F12
 wait FormMain2
@@ -84,7 +82,7 @@ type iTaishoYear 3026
 press Tab
 type iTaishoYear 2026
 press Tab
-show-value iTaishoYear.Value
+must expect-value iTaishoYear.Value 2026/01/01
 vkey F9
 wait-long FormReportPreview2 180
 show-value repInfo.MaxPage
@@ -117,9 +115,10 @@ set iDateYM 2027/01/01
 wait FormHikiotoshi2
 key F5
 msgbox Yes
+msgbox Yes
 msgbox OK
 wait FormHikiotoshi2
-show-sql SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/31#
+must expect-sql 0 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/31#
 show-sql SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/01#
 key F12
 wait FormMain2

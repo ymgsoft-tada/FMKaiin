@@ -1,5 +1,7 @@
 # redo-RE-K36-kyu 負荷用での旧データ移行（F050）の C4（突合・移行の時間。会費は 1,100 行の医会会費のファイルも）と C6（開け閉め 30 回の前後の量）。K-36
+#   <作業フォルダー> の xlsx・csv は、流す前に作業フォルダーの data に置く（redo-RE-mk-kaihi-xlsx.py、F007/F007-gen.py）
 # SU のパスワードは書かない。流す前に testdata/tools/fill-su-password.ps1 で埋めた写しを作る（testdata/README.md）
+#look 時間と量（res）を測るだけ。比べる上限の値が決まっていない
 #db qa-load
 #timeout 3600
 login 0 <SUのパスワード>

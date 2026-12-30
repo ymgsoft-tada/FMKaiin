@@ -1,4 +1,8 @@
-# R011-F024-ops F024 の条件の画面の入力。見るだけの命令が多いので、結果は result.log を読む
+# R011-F024-ops F024 の条件の画面の入力
+#   期待値: 必須の欄を空にした F9 は「空欄にする事はできません。」で止まる。打ち方の違う同じ値は同じ値に読む。見えない字は欄に入らない（QA-005）。欄を離れずに F9 を押すと、打った値を使う
+#   読めない値・一覧に無い値（QA-003・QA-004）と、桁を超える値などの決まっていないものは、値を見るだけ。月だけは今年の月になる、を今の動きのまま期待値にした（QA-172）
+#qa QA-005
+#spec-open QA-172
 #db qa-demo
 #timeout 900
 login 1 mihon
@@ -20,8 +24,8 @@ tab-order Enter 8
 # 必須
 set iTaishoYM
 key F9
-show-tooltip
-show-focus
+expect-tooltip 空欄にする事はできません。
+must expect-focus iTaishoYM
 msgbox-none
 set iTaishoYM 2026/12/01
 set rdoFukusu checked:true
@@ -29,8 +33,8 @@ show-value iTaishoYMTo.Value
 expect-enabled iTaishoYMTo true
 set iTaishoYMTo
 key F9
-show-tooltip
-show-focus
+expect-tooltip 空欄にする事はできません。
+must expect-focus iTaishoYMTo
 msgbox-none
 set rdoTangetsu checked:true
 set rdoFukusu checked:true
@@ -42,31 +46,31 @@ type iTaishoYM 2026/12
 vkey Tab
 type iTaishoYM 202611
 vkey Tab
-show-value iTaishoYM.Value
+must expect-value iTaishoYM.Value 2026/11/01
 show-text iTaishoYM
 type iTaishoYM 2026/12
 vkey Tab
 type iTaishoYM R8.11
 vkey Tab
-show-value iTaishoYM.Value
+must expect-value iTaishoYM.Value 2026/11/01
 show-text iTaishoYM
 type iTaishoYM 2026/12
 vkey Tab
 type iTaishoYM ２０２６／１１
 vkey Tab
-show-value iTaishoYM.Value
+must expect-value iTaishoYM.Value 2026/11/01
 show-text iTaishoYM
 type iTaishoYM 2026/12
 vkey Tab
 type iTaishoYM H31.4
 vkey Tab
-show-value iTaishoYM.Value
+must expect-value iTaishoYM.Value 2019/04/01
 show-text iTaishoYM
 type iTaishoYM 2026/12
 vkey Tab
 type iTaishoYM 11
 vkey Tab
-show-value iTaishoYM.Value
+must expect-value iTaishoYM.Value 2026/11/01
 show-text iTaishoYM
 type iTaishoYM 2026/12
 vkey Tab
@@ -91,7 +95,7 @@ show-text iTaishoYM
 set iKaiinFrom index:-1
 type iKaiinFrom 10003
 vkey Tab
-show-value iKaiinFrom.SelectedValue
+must expect-value-sql iKaiinFrom.SelectedValue SELECT ID_Kaiin FROM t_kaiin WHERE CD_Kaiin = 10003
 show-text iKaiinFrom
 set iKaiinFrom index:-1
 type iKaiinFrom 010003
@@ -121,13 +125,13 @@ show-text iKaiinFrom
 set iKaiinFrom index:-1
 paste iKaiinFrom 10003
 vkey Tab
-show-value iKaiinFrom.SelectedValue
+must expect-value-sql iKaiinFrom.SelectedValue SELECT ID_Kaiin FROM t_kaiin WHERE CD_Kaiin = 10003
 set iKaiinFrom index:-1
 
 # 金額
 type iCostFrom 1234567
 vkey Tab
-show-value iCostFrom.Value
+must expect-value iCostFrom.Value 1234567
 show-text iCostFrom
 type iCostFrom 12345678
 vkey Tab
@@ -135,7 +139,7 @@ show-value iCostFrom.Value
 show-text iCostFrom
 type iCostFrom -1234567
 vkey Tab
-show-value iCostFrom.Value
+must expect-value iCostFrom.Value -1234567
 show-text iCostFrom
 type iCostFrom -12345678
 vkey Tab
@@ -143,7 +147,7 @@ show-value iCostFrom.Value
 show-text iCostFrom
 type iCostFrom １２３
 vkey Tab
-show-value iCostFrom.Value
+must expect-value iCostFrom.Value 123
 show-text iCostFrom
 type iCostFrom 1.5
 vkey Tab
@@ -151,7 +155,7 @@ show-value iCostFrom.Value
 show-text iCostFrom
 type iCostFrom 1,000
 vkey Tab
-show-value iCostFrom.Value
+must expect-value iCostFrom.Value 1000
 show-text iCostFrom
 type iCostFrom abc
 vkey Tab
@@ -167,7 +171,7 @@ show-value iCostFrom.Value
 show-text iCostFrom
 type iCostFrom 0
 vkey Tab
-show-value iCostFrom.Value
+must expect-value iCostFrom.Value 0
 show-text iCostFrom
 type iCostFrom -0
 vkey Tab
@@ -187,7 +191,7 @@ show-value iCostFrom.Value
 show-text iCostFrom
 paste iCostFrom -5000
 vkey Tab
-show-value iCostFrom.Value
+must expect-value iCostFrom.Value -5000
 show-text iCostFrom
 paste iCostFrom 1000\r\n
 vkey Tab
@@ -195,9 +199,9 @@ show-value iCostFrom.Value
 show-text iCostFrom
 type iCostFrom 1000
 vkey Ctrl+Shift+D6
-show-text iCostFrom
+must expect-text iCostFrom 1000
 vkey Tab
-show-value iCostFrom.Value
+must expect-value iCostFrom.Value 1000
 show-text iCostFrom
 set iCostFrom
 set iCostTo
@@ -222,6 +226,7 @@ filedialog out\r011-f-noleave.pdf
 wait-long FormReportPreview2 300
 close
 wait FormOutHikiotoshiKaiinMeisai2
+must expect-value iTaishoYM.Value 2026/10/01
 
 # 保存の取り消し
 key F9

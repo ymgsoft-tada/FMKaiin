@@ -1,4 +1,8 @@
 # FH-ime IME の確定（ImmSetCompositionString → CPS_COMPLETE）を道具で起こし、桁・文字の種類の制限と、読みの自動入力を通るかを見る（A6 要IME の確かめ）
+#   期待値: IME で確定した文字も、打鍵（type）と同じ桁と文字の制限を通る。IME の使えない欄（ImeMode が Disable）には入らない（notes/cannot-check.md の K-21）
+#   施設カナは、正しくは半角カナになり漢字は入らない（QA-101）が、英字の扱いが決まっていないので、その欄の値は見るだけ。読みの自動入力（H-11）も、正しい動きが決まっていないので見るだけ
+#   ime-commit は、キーを送らずに、欄の IME の文脈へ文字列を入れて確定させる命令（tools/FhCommands.cs）
+#qa QA-101
 #db qa-demo
 #timeout 900
 login 1 mihon
@@ -9,19 +13,19 @@ wait FormMasterIryoKikan2
 key F2
 wait FormMasterIryoKikan2_DlgEntry
 kbd
-show-value iShisetsuName.MaxLength
+must expect-value iShisetsuName.MaxLength 30
 show-value iShisetsuName.ImeMode
 show-value iShisetsuKana.ImeMode
-show-value iCode.ImeMode
+must expect-value iCode.ImeMode Disable
 # 読みつきの確定 → フリガナの自動入力
 ime-commit iShisetsuName 見本医院|みほんいいん
-show-text iShisetsuName
+must expect-text iShisetsuName 見本医院
 show-text iShisetsuKana
 # 上限を超える長さ
 ime-commit iShisetsuName {医*200}
-show-text iShisetsuName
+must expect-text iShisetsuName 見本医院医医医医医医医医医医医医医医医医医医医医医医医医医医
 type iShisetsuName {医*200}
-show-text iShisetsuName
+must expect-text iShisetsuName 医医医医医医医医医医医医医医医医医医医医医医医医医医医医医医
 # フリガナの欄に、かな・漢字・英字
 type iShisetsuKana
 ime-commit iShisetsuKana かな漢字ｶﾅABCあ
@@ -30,8 +34,8 @@ type iShisetsuKana かな漢字ｶﾅABCあ
 show-text iShisetsuKana
 # IME が使えない欄（数字のコード）
 ime-commit iCode １２３あ
-show-text iCode
+must expect-text iCode 20007
 type iCode １２３あ
-show-text iCode
+must expect-text iCode 123
 ime-commit iPost1 １２３あ
-show-text iPost1
+must expect-text iPost1

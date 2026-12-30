@@ -16,8 +16,13 @@ rep('SRC="$ROOT/FMKaiin/bin/Debug"',
   '# X04: ドライバーのソースは QA_DRIVER_DIR で替えられる（既定は Test/UiDriver）\n' +
   '# X04: 起動する出力のフォルダーを QA_APP で指定する（配る形の Release の出力）。空なら止まる\n' +
   'SRC="${QA_APP:?QA_APP に、起動する出力のフォルダーを指定してください}"');
-rep('"$(cygpath -w "$HERE/UiDriver/QaUiDriver.cs")" "$(cygpath -w "$HERE/UiDriver/QaCommands.cs")"',
-  '"$(cygpath -w "${QA_DRIVER_DIR:-$HERE/UiDriver}/QaUiDriver.cs")" "$(cygpath -w "${QA_DRIVER_DIR:-$HERE/UiDriver}/QaCommands.cs")"');
+// ドライバーのソース（QaUiDriver.cs と、足した命令の *Commands.cs）を読む所を、すべて替える。コンパイルの行は、ふつうのドライバーと、
+// 印 #dpi-aware のドライバーの 2 か所にある
+{
+  const sources = /"\$\(cygpath -w "\$HERE\/UiDriver\/((?:QaUiDriver|[A-Za-z0-9]+Commands)\.cs)"\)"/g;
+  if (sources.test(s) === false) { console.error("見つからない: ドライバーのソースを読む所"); process.exit(1); }
+  s = s.replace(sources, (m, name) => '"$(cygpath -w "${QA_DRIVER_DIR:-$HERE/UiDriver}/' + name + '")"');
+}
 fs.writeFileSync(path.join(tree, "Test/qa-run-ui-x04.sh"), s);
 
 // 2. ドライバーの写し: X04_CWD があれば、結果のフォルダーなどを決めた後、アプリを起動する直前にカレント フォルダーを変える

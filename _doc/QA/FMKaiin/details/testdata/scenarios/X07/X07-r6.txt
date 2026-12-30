@@ -1,4 +1,5 @@
-# X07-r6 医療機関の追加で、何も打たずに F11（X07-r5 の対照）
+# 医療機関の追加で、何も打たずに F11 する（X07-r5 の対照）
+#   期待値: 入力必須の知らせで止まり、登録されない（医療機関の数は変わらない）。エラーのログに書かれない（ドライバーが見る）
 #db qa-demo
 #timeout 600
 login 1 mihon
@@ -6,6 +7,7 @@ wait-long FormMain2 60
 click navMaster
 click btnMasterIryoKikan
 wait FormMasterIryoKikan2
+show-sql SELECT COUNT(*) FROM t_iryokikan
 key F2
 wait FormMasterIryoKikan2_DlgEntry
 show-value iHyoboKamoku.Visible
@@ -13,5 +15,7 @@ show-value grid_Sinryo.Visible
 show-value dvIryokikanShinryo.Count
 key F11
 sleep 1500
-show-top
 show-tooltip
+wait FormMasterIryoKikan2_DlgEntry
+must msgbox-none
+must expect-sql 6 SELECT COUNT(*) FROM t_iryokikan

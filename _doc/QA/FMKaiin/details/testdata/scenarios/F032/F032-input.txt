@@ -1,16 +1,15 @@
-# F032 の入力欄と処理日の決め直し
-#   足した命令は R036/R036-commands.cs。使い方はそのファイルの先頭
+# F032 医師信用組合振込データ一覧の入力欄と、処理日の決め直し
+#   期待値: 月分を変えると、処理日はその翌月 15 日（土曜・日曜なら次の月曜。祝日は見ない）になる（product-model の「5. 時間の決まり」の「処理日」）。空で F11 は必須の知らせで止まる。無い日付・年月は、その欄で日付として読めないと知らせて止まる（QA-003 の正しくは）。正しい値なら保存の画面が出る。データの無い月（2025/01）は、対象となるデータが無いと知らせる（expected/demo/furikomi.csv は 2025/04 から）
+#   範囲の外の年月を端の値にすること（QA-020）は、仕様か決まっていないので今の動きを期待値にした。2100/12 の処理日は、翌月が範囲の外なので端の 2100/12/31 になる
+#   開いたときの初めの値は今日の日付で変わるので表示だけ。処理日を手で変えた後に同じ月分を打ち直したときの処理日、過去の処理日（2020/1/1）で止めるかどうか、Esc の動きは、決まりが無いので表示だけ
+#   知らせの文は台帳の「正しくは」に決まった言い回しが無いので比べず、知らせが出ていることだけを must expect-tooltip [ で見る（expect-tooltip は表示を「[見出し] 本文」の形で読むので、「[」はどの知らせにも合う）。保存の画面が出ないことは、フォーカスがその欄にあることで確かめ、出たときは chk filedialog cancel で閉じて先へ進む
+#qa QA-003 QA-020
+#spec-open QA-020
 #db qa-demo
 #timeout 1200
 login 1 mihon
 wait-long FormMain2 90
 click navHikiotoshi
-dump-sql out\kaihi.tsv SELECT * FROM t_kaihi
-dump-sql out\kaiin.tsv SELECT CD_Kaiin, ID_Kaiin, Kaiin_Name, Kaiin_TypeZaiseki, ID_Iryokikan, Kaiin_Fax, Kaiin_FaxSofusaki FROM t_kaiin
-dump-sql out\hiki.tsv SELECT * FROM t_hikiotoshi
-dump-sql out\ifax.tsv SELECT * FROM t_ifax
-dump-sql out\kk.tsv SELECT * FROM t_kaiin_kaihi
-dump-sql out\irk.tsv SELECT ID_Iryokikan, IRK_Name, IRK_Fax1 FROM t_iryokikan
 click btnXlsFurikomi
 wait FormOutExcelFurikomi2
 capture f032
@@ -22,45 +21,43 @@ show-text iDateYM
 show-text iDate
 type iDateYM 2026/12
 press Tab
-show-text iDate
-tick
+must expect-text iDate R09/01/15
 key F11
 filedialog out\d202612.xlsx
 sleep 1500
 wait-long FormOutExcelFurikomi2 120
-tick
-file-info out\d202612.xlsx
+expect-file out\d202612.xlsx exists
 type iDateYM 2026/11
 press Tab
-show-text iDate
-tick
+must expect-text iDate R08/12/15
 key F11
 filedialog out\d202611.xlsx
 sleep 1500
 wait-long FormOutExcelFurikomi2 120
-tick
-file-info out\d202611.xlsx
+expect-file out\d202611.xlsx exists
+# 処理日の決め直し
 type iDateYM 2026/04
 press Tab
-show-text iDate
+must expect-text iDate R08/05/15
 type iDateYM 2026/07
 press Tab
-show-text iDate
+must expect-text iDate R08/08/17
 type iDateYM 2027/03
 press Tab
-show-text iDate
+must expect-text iDate R09/04/15
 type iDateYM 2027/04
 press Tab
-show-text iDate
+must expect-text iDate R09/05/17
 type iDateYM 2028/01
 press Tab
-show-text iDate
+must expect-text iDate R10/02/15
 type iDateYM 2100/11
 press Tab
-show-text iDate
+must expect-text iDate R82/12/15
 type iDateYM 2100/12
 press Tab
-show-text iDate
+must expect-text iDate R82/12/31
+# 処理日を手で変えた後
 type iDateYM 2026/12
 press Tab
 type iDate 2027/01/20
@@ -70,36 +67,64 @@ press Tab
 show-text iDate
 type iDateYM 2026/11
 press Tab
-show-text iDate
+must expect-text iDate R08/12/15
+# 処理日: 空・無い日付・過去・先
 type iDate
-probe F11
+vkey F11
+sleep 1000
+must expect-tooltip 空欄にする事はできません
+must expect-focus iDate
+chk filedialog cancel
 type iDate 2026/2/30
-probe F11
-show-text iDate
+vkey F11
+sleep 1000
+must expect-focus iDate
+must expect-tooltip [
+chk filedialog cancel
 type iDate 2020/1/1
-probe F11
+vkey F11
+chk filedialog cancel
+wait FormOutExcelFurikomi2
 type iDate 2027/1/17
-probe F11
+vkey F11
+filedialog cancel
+wait FormOutExcelFurikomi2
+# 月分: 空・無い月
 type iDateYM
-probe F11
+vkey F11
+sleep 1000
+must expect-tooltip 空欄にする事はできません
+must expect-focus iDateYM
+chk filedialog cancel
 type iDateYM 2026/13
-probe F11
-show-text iDateYM
+vkey F11
+sleep 1000
+must expect-focus iDateYM
+must expect-tooltip [
+chk filedialog cancel
+# 正しい値
 type iDateYM 2026/11
 type iDate 2026/12/20
-probe F11
-show-text iDateYM
+vkey F11
+filedialog cancel
+wait FormOutExcelFurikomi2
+must expect-text iDateYM 令和 08年11月
+# 月分を打ってすぐ F11 でも、処理日は決め直される（2026/11/15 は日曜）
 type iDateYM 2026/10
 vkey F11
-dialog-show
 filedialog cancel
-show-text iDate
+wait FormOutExcelFurikomi2
+must expect-text iDate 令和 08年11月16日
+# データの無い月
 type iDateYM 2025/01
-probe F11
+vkey F11
+msgbox OK 対象となるデータがありません
+wait FormOutExcelFurikomi2
+# 範囲の外（QA-020）
 type iDateYM 1800/1
 press Tab
-show-text iDateYM
-show-text iDate
+must expect-text iDateYM 1868年01月
+must expect-text iDate 1868/02/17
 vkey Escape
 sleep 700
 show-top

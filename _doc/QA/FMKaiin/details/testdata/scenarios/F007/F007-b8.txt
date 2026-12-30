@@ -1,5 +1,8 @@
 # F007 B8: MAMIS で入った値（改行入りの建物名・全角の電話・画面の桁を超える氏名と住所・9 桁の医籍登録番号）を、会員の画面で開いて、何も変えずに登録する
+#   期待値は今の動き（QA-069 は仕様か決まっていない）: 知らせは出ずに登録でき、値は切れずにそのまま残る
 #   #db の g12-mamis-after は、F007-main を流した後の作業フォルダーの Data.db を、QA_DB_DIR に g12-mamis-after.db として写したもの
+#qa QA-069
+#spec-open QA-069
 #db g12-mamis-after
 #timeout 900
 login 1 mihon
@@ -11,11 +14,9 @@ select-row grid 0
 key F3
 wait FormKaiin2_DlgEntry
 expect-text iCode 10001
-show-text iAddr2
-show-text iTel1_1
-show-text iTel1_2
-show-text iTel1_3
-show-text iShusshinKou
+must expect-text iAddr2 みほん*
+must expect-text iTel1_3 ０４６６－００－０９０１
+must expect-text iShusshinKou 𠮷野医科大学
 capture b8-10001
 key F11
 wait FormKaiin2
@@ -27,16 +28,15 @@ show-text iName
 show-text iAddr1
 capture b8-10012
 key F11
-sleep 3000
-show-top
 wait FormKaiin2
 select-row grid 12
 key F3
 wait FormKaiin2_DlgEntry
 expect-text iCode 10019
-show-text iIsekiTourokuNo
+must expect-text iIsekiTourokuNo 123456789
 capture b8-10019
 key F11
-sleep 3000
-show-top
 wait FormKaiin2
+must expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 1 AND LEN(Kaiin_Addr2) = 9
+must expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 12 AND LEN(Kaiin_Name) = 23 AND LEN(Kaiin_Addr1) = 120
+must expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 19 AND LEN(Kaiin_IsekiTorokuNo) = 9

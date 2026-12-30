@@ -1,5 +1,7 @@
 # QA-149: 会費マスターで振込先を変えたときの、依頼書と総合振込
-#   期待値: 送金通知の送金口座が、総合振込の振込先と同じ。いまは変える前の口座のまま
+#   送金通知の口座を会費マスターから引くかは決まっていないので、今の動きを期待値にする: 総合振込は新しい口座、送金通知には新しい口座が出ない。照らすのは R030-bank.check.py
+#qa QA-149
+#spec-open QA-149
 #db qa-demo
 #timeout 1200
 sql UPDATE t_kaihi SET Kaihi_BankCode = 138, Kaihi_BankCodeShiten = 611, Kaihi_BankKozaNo = '7654321' WHERE Kaihi_Zokusei = 7

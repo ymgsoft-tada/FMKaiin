@@ -1,6 +1,7 @@
-# QA-122 QA-122 QA-124 QA-125 照らすと、この不具合で NG になる。期待は正しい動き
-# R006-boundary R006～R010 を、境界用のデータで出す。照らすのは R006-boundary.check.py
+# R006-boundary R006～R010 を、境界用のデータで出す。照らすのは R006-boundary.check.py（部品は r006_check.py）
+#   期待値は正しい動き（r006_check.py の先頭）
 # 作り方は gen_r006.py
+#qa QA-122 QA-124 QA-125
 # R006-boundary
 #db qa-boundary
 #timeout 2400

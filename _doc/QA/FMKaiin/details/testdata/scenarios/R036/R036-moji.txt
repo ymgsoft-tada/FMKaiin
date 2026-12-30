@@ -1,6 +1,6 @@
-# QA-159: 使えない字の名義では、ファイルを作らずに、どの会員かを知らせる
-# 期待値: 名義に使えない字が 1 つも無い（R036-moji.check.py）
-#   足した命令は R036/R036-commands.cs。使い方はそのファイルの先頭
+# R036-moji 口座名義に全銀協の形で使えない字（小書き・英小文字・漢字・ひらがな・𠮷・記号）がある会員で、2026/12 の FB データを作る
+# 期待値: 使えない字がある会員を知らせてファイルを作らないか、名義を使える字に直す。どちらでも、ファイルの名義に使えない字が無い（QA-159。R036-moji.check.py）
+#qa QA-159
 #db qa-demo
 #timeout 900
 sql UPDATE t_kaiin SET Kaiin_BankKozaName1 = 'ﾐﾎﾝ ｼｮｳｼﾞ' WHERE CD_Kaiin = 10001
@@ -39,6 +39,6 @@ filedialog out\c_moji.TXT
 wait-long FormLogView2 120
 tick
 dump-table Table out\c_moji.log.tsv
-chk show-table Table
+show-table Table
 click btnClose
 wait FormCreateBankFile2

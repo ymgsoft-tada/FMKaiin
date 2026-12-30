@@ -1,5 +1,6 @@
-# 失敗する（QA-013）。期待は正しい動き
-# R011-zero-r012 R012 で、該当の無い条件。知らせで止まるのが正しい（Test/cases の F-03 の決定）
+# R011-zero-r012 R012 で、該当の無い条件を選んで F9 を押す
+#   期待値: 「出力するデータがありません」で止まる（Test/cases の F-03 の決定。QA-013 の正しくは）
+#qa QA-013
 #db qa-demo
 login 1 mihon
 wait FormMain2
@@ -15,6 +16,8 @@ type iIkaiFrom 40410
 vkey Tab
 type iIkaiTo 40410
 vkey Tab
+must expect-value-sql iIkaiFrom.SelectedValue SELECT ID_Kaihi FROM t_kaihi WHERE CD_Kaihi = 40410
+must expect-value-sql iIkaiTo.SelectedValue SELECT ID_Kaihi FROM t_kaihi WHERE CD_Kaihi = 40410
 set iCostFrom
 set iCostTo
 show-value rdoFukusu.Checked

@@ -6,8 +6,8 @@
 #   X05_DB  写しの DB（qa-demo.db・qa-load.db）のフォルダー
 #   X05_PY  python.exe（共通の指示の仮想環境のもの）
 #   X05_JET QaJet.exe（scenarios/F020/QaJet.cs を csc でビルドしたもの）
-#   X05_QC  kill-* の命令を足した QaCommands.cs（tools/proposed/QaCommands.cs に X05-kill.patch を当てたもの）
-T=${X05_T:?X05_T}; S=${X05_S:?X05_S}; X=${X05_X:?X05_X}; DBD=${X05_DB:?X05_DB}; PY=${X05_PY:?X05_PY}; J=${X05_JET:?X05_JET}; QC=${X05_QC:?X05_QC}
+#   X05_QC  （なくてよい）ドライバーに入れる QaCommands.cs を替えるとき。kill-* の命令は、道具の本体の tools/QaCommands.cs にある
+T=${X05_T:?X05_T}; S=${X05_S:?X05_S}; X=${X05_X:?X05_X}; DBD=${X05_DB:?X05_DB}; PY=${X05_PY:?X05_PY}; J=${X05_JET:?X05_JET}; QC=${X05_QC:-}
 PW=$(grep AppDBPassword $T/FMKaiin/AppConst.cs | sed 's/.*"\(.*\)".*/\1/')
 PS32='C:\Windows\SysWOW64\WindowsPowerShell\v1.0\powershell.exe'
 PYQ=$(cygpath -w "$PY")

@@ -1,5 +1,10 @@
-# 境界用の 4 か月（60 行を超える）。合計の式が全部の行を含む。会員 5001 の QA-002 で、作り直した月は期待値と 2,000 円違う。最後に、鍵をかけたファイルへ上書きする（QA-086）
-#   足した命令は R036/R036-commands.cs。使い方はそのファイルの先頭
+# 境界用の 4 か月（60 行を超える）。合計の式が全部の行を含む。期待値は testdata/expected/boundary/furikomi.csv（会員 5001 の同じ会費の 2 行は、行ごとの支払方法が正しいとする。QA-002）
+#   照らすのは R029-boundary.check.py（furi.py）
+#   同じ名前への保存は、上書きの確認に「いいえ」で変わらず、「はい」で上書きする。開かれているファイルへは保存できないことを知らせ、もとのファイルを変えない（QA-086 の正しくは）
+#   知らせの文は決まっていないので、知らせが出ることと、その文が共通の「何らかの理由で、Excelの作成に失敗しました。」だけでないことを照らす
+#   開かれているファイルのときの、エラー ログへの書き込みは正しい動き（FB データ・iFAX データと同じ）
+#errlog-ok 別のプロセスで使用されているため
+#qa QA-002 QA-086
 #db qa-boundary
 #timeout 1500
 login 1 mihon
@@ -42,6 +47,7 @@ filedialog out\b202610.xlsx
 sleep 1500
 wait-long FormOutExcelFurikomi2 120
 tick
+expect-file out\b202610.xlsx exists
 file-info out\b202610.xlsx
 type iDateYM 2026/11
 press Tab
@@ -52,6 +58,7 @@ filedialog out\b202611.xlsx
 sleep 1500
 wait-long FormOutExcelFurikomi2 120
 tick
+expect-file out\b202611.xlsx exists
 file-info out\b202611.xlsx
 type iDateYM 2026/12
 press Tab
@@ -62,6 +69,7 @@ filedialog out\b202612.xlsx
 sleep 1500
 wait-long FormOutExcelFurikomi2 120
 tick
+expect-file out\b202612.xlsx exists
 file-info out\b202612.xlsx
 type iDateYM 2027/01
 press Tab
@@ -72,24 +80,30 @@ filedialog out\b202701.xlsx
 sleep 1500
 wait-long FormOutExcelFurikomi2 120
 tick
+expect-file out\b202701.xlsx exists
 file-info out\b202701.xlsx
+# 同じ名前への保存（照らしの furi.py の check が見るのは b2027xx.xlsx なので、写しの ow.xlsx で試す。照らしは R029-boundary.check.py）
+copy out\b202701.xlsx out\ow.xlsx
 key F11
 dialog-show
-filedialog-ow out\b202701.xlsx No
+filedialog-over out\ow.xlsx No
 wait FormOutExcelFurikomi2
-lock out\b202701.xlsx
+msgbox-none
+copy out\ow.xlsx out\ow-no.xlsx
+# 開かれているファイルへ
+lock out\ow.xlsx
 key F11
-filedialog-ow out\b202701.xlsx Yes
-show-top
-chk msgbox OK
+filedialog-over out\ow.xlsx Yes
+msgbox OK
 wait FormOutExcelFurikomi2
 unlock
-file-info out\b202701.xlsx
+copy out\ow.xlsx out\ow-lock.xlsx
 key F11
-filedialog-ow out\b202701.xlsx Yes
+filedialog-over out\ow.xlsx Yes
 sleep 1500
 wait FormOutExcelFurikomi2
-file-info out\b202701.xlsx
+msgbox-none
+file-info out\ow.xlsx
 res
 repeat 25 key F12 | wait FormMain2 | click btnXlsFurikomi | wait FormOutExcelFurikomi2
 res

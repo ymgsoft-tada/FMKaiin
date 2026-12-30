@@ -1,5 +1,7 @@
 # R038-boundary FB データ作成（2026/11）の結果の画面から、ログを CSV に出す
+#   期待値: ログの CSV の見出しは No,状況,内容で、どの行も 3 列（金額のカンマなども囲む。QA-161）。照合は同じ名前の .check.py（r038log.py）
 # 足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
+#qa QA-161
 #db qa-boundary
 #timeout 600
 login 1 mihon

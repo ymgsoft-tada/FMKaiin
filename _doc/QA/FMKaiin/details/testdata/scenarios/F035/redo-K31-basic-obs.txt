@@ -1,5 +1,10 @@
 # K-31 基本情報（F035）の保存の途中の失敗（見るだけの版）。基本情報の表に鍵（UPDATE t_basic SET LastUpdate = LastUpdate）
+#   put result\lockon.png・lockoff.png は、鍵をかける道具（scenarios/X05/README.md の lockrun の QaJet lock）へ、鍵をかける・外す合図のファイルを作る
 # 名称と電話番号を直して F11。その後、鍵を外して、基本情報を開き直す・請求書の画面で使われる値（AppGlobal.Basic）を見る
+#qa QA-083
+#look 保存の途中の失敗で、今の動きを最後まで見るだけ（比べる命令は書かない）。正しい動きの確かめは redo-K31-basic
+#errlog-ok の書き出しに失敗
+#errlog-ok currently locked
 #db qa-demo
 #timeout 900
 login 1 mihon

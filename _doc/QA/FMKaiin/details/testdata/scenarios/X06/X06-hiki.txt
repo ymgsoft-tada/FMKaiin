@@ -1,5 +1,5 @@
 # X06-hiki 引落データの一覧の開閉、編集画面の開閉、作り直し（負荷用）
-# 道具: X06 のドライバーの写し（filedialog-over を足した）。go.sh で流す
+#   期待値: 量は res の並びを人が見る。作り直しを 40 回くり返した後も、2026/11 は 4,066 行・35,405,048 円（INV-02、expected/load/hikiotoshi_month.csv）
 #db qa-load
 #timeout 3600
 login 1 mihon
@@ -40,3 +40,6 @@ repeat 10 key F6 | msgbox Yes | msgbox OK | wait-long FormHikiotoshi2 120
 res
 repeat 10 key F6 | msgbox Yes | msgbox OK | wait-long FormHikiotoshi2 120
 res
+must expect-value iTotalCost.Value 35405048
+must expect-sql 4066 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/11/01#
+must expect-sql 35405048 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/11/01#

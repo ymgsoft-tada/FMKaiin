@@ -1,26 +1,30 @@
+# 会員の追加で、氏名・フリガナが空白だけのときに、空と同じに扱って登録せずに止まるか（氏名だけ・フリガナだけ・両方の 3 通り）
+#   期待値: 「空欄にする事はできません。」が出て、画面に留まり、会員は 19 人のまま（QA-008 の「正しくは」、expected/demo/kensu.csv の会員）
+#   前の版（1.0.1）との比べにも使った（比べの記録は runs/2026-12-29/cross/X01.md）
+#qa QA-008
 #db qa-demo
 #timeout 600
-# QA-008 の前の版との比べ: 空白だけの氏名・フリガナ
 login 1 mihon
 wait FormMain2
 click btnKaiin
 wait FormKaiin2
+# (a) 氏名が全角の空白だけ
 key F2
 wait FormKaiin2_DlgEntry
 type iName \u3000\u3000
 type iNameFurigana ﾍﾝｺｳ
 type iNyukaiDate 2026/04/01
 vkey Tab
-try capture k008-a0
+capture k008-a0
 key F11
-sleep 1500
-show-top
-try show-focus
-try show-tooltip
-try capture k008-a
-try close
-try msgbox Yes
+must expect-tooltip 空欄にする事はできません。
+must expect-sql 19 SELECT COUNT(*) FROM t_kaiin
+wait FormKaiin2_DlgEntry
+capture k008-a
+key F12
+msgbox Yes
 wait FormKaiin2
+# (b) フリガナが半角の空白だけ
 key F2
 wait FormKaiin2_DlgEntry
 type iName 新規　次郎
@@ -28,25 +32,25 @@ type iNameFurigana \s\s
 type iNyukaiDate 2026/04/01
 vkey Tab
 key F11
-sleep 1500
-show-top
-try show-tooltip
-try close
-try msgbox Yes
+must expect-tooltip 空欄にする事はできません。
+must expect-sql 19 SELECT COUNT(*) FROM t_kaiin
+wait FormKaiin2_DlgEntry
+key F12
+msgbox Yes
 wait FormKaiin2
+# (c) 両方とも空白だけ
 key F2
 wait FormKaiin2_DlgEntry
 type iName \u3000\u3000
 type iNameFurigana \s\s
 set iNyukaiDate 2026/04/01
 key F11
-sleep 1500
-show-top
-try show-tooltip
-try capture k008-c
-try close
-try msgbox Yes
+must expect-tooltip 空欄にする事はできません。
+must expect-sql 19 SELECT COUNT(*) FROM t_kaiin
+wait FormKaiin2_DlgEntry
+capture k008-c
+key F12
+msgbox Yes
 wait FormKaiin2
-show-sql SELECT COUNT(*) FROM t_kaiin
 key F12
 wait FormMain2

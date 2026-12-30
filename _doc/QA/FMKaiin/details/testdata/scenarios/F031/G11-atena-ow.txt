@@ -1,0 +1,47 @@
+# F031 宛名ラベルの PDF と CSV を、同じ名前のファイルへもう一度保存する（上書きの確かめに「いいえ」「はい」）（demo）
+#   期待値: 同じ名前は上書きの確認が出る。「いいえ」では保存の画面が残り、ファイルは変わらない。「はい」で上書きされる（D-02。2026-12-29 の回の forms/F031.md の B6）
+#   filedialog-ow（filedialog-over と同じ）と file-info は tools/QaCommands.cs の命令
+#   もとは G11-atena-ops の後半
+#   「いいえ」でファイルが変わらないこと・「はい」で上書きされることは、保存の前後に写した out\ow-first.*・out\ow-no.pdf と比べる（照らしは G11-atena-ow.check.py。写しは更新の時刻を残す）
+#db qa-demo
+#timeout 900
+login 1 mihon
+wait-long FormMain2 300
+click navHikiotoshi
+click btnRepAtenaLabel
+wait-long FormOutAtenaLabel2 300
+# PDF
+key F9
+wait-long FormReportPreview2 900
+click btnSave
+filedialog out\ow.pdf
+wait-long FormReportPreview2 300
+expect-file out\ow.pdf exists
+copy out\ow.pdf out\ow-first.pdf
+file-info out\ow.pdf
+click btnSave
+filedialog-ow out\ow.pdf No
+wait-long FormReportPreview2 300
+copy out\ow.pdf out\ow-no.pdf
+click btnSave
+filedialog-ow out\ow.pdf Yes
+wait-long FormReportPreview2 300
+file-info out\ow.pdf
+close
+wait FormOutAtenaLabel2
+# CSV
+key F7
+filedialog out\ow.csv
+wait-long FormLogView2 300
+click btnClose
+wait FormOutAtenaLabel2
+expect-file out\ow.csv exists
+copy out\ow.csv out\ow-first.csv
+key F7
+filedialog-ow out\ow.csv Yes
+wait-long FormLogView2 300
+dump-table Table out\ow.csv.log.tsv
+click btnClose
+wait FormOutAtenaLabel2
+key F12
+wait FormMain2

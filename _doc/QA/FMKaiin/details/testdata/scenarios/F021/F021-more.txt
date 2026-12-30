@@ -1,4 +1,8 @@
 # F021: 見るだけで閉じる・打ちかけで閉じる・空の金額・会費の付け替え・見えない字・二度押し
+#   期待値: 見るだけなら確かめなしで閉じる。打ちかけで × では破棄の確かめが出て、「いいえ」なら打った字が残る。金額の欄に見えない字は入らない（QA-005 の正しくは）。登録の 3 度押しでも知らせは残らない
+#   金額が空のまま登録できること（QA-084）は仕様か決まっていないので、今の動き（空の行が 1 行できる）を期待値にした。付け替えたときの金額は表示だけ
+#qa QA-005 QA-084
+#spec-open QA-084
 #db qa-demo
 #timeout 500
 login 1 mihon
@@ -15,7 +19,6 @@ call sgrid.SelectInput
 tab-order Tab 30
 key F12
 sleep 700
-show-top
 wait FormHikiotoshi2
 # 打ちかけで ×
 key F8
@@ -25,7 +28,7 @@ type iMemo 打ちかけ
 close
 msgbox No 破棄
 wait FormHikiotoshi2_DlgEntry
-show-text iMemo
+must expect-text iMemo 打ちかけ
 close
 msgbox Yes 破棄
 wait FormHikiotoshi2
@@ -42,7 +45,7 @@ press Tab
 capture F021-blankcost
 key F11
 wait FormHikiotoshi2
-show-sql SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaihi = 548 AND Hiki_Cost IS NULL
+must expect-sql 1 SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaihi = 548 AND Hiki_Cost IS NULL
 show-sql SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaihi = 548 AND Hiki_Cost = 0
 # 会費の付け替え: 金額は前の会費のまま
 key F8
@@ -61,9 +64,9 @@ show-text iMemo
 focus iCost
 type iCost 333
 vkey Ctrl+Shift+D6
-show-text iCost
+must expect-text iCost 333
 press Tab
-show-value iCost.Value
+must expect-value iCost.Value 333
 show-value iTotalCost.Value
 # 追加の二度押しと、追加した行の削除
 vkey F2 2 50
@@ -79,7 +82,7 @@ show-value dvHiki.Count
 vkey F11 3 50
 wait FormHikiotoshi2
 sleep 500
-show-top
+msgbox-none
 show-sql SELECT Hiki_Memo FROM t_hikiotoshi WHERE ID_Auto = 1675
 show-sql SELECT Hiki_Cost FROM t_hikiotoshi WHERE ID_Auto = 1675
 show-value iTotalCost.Value

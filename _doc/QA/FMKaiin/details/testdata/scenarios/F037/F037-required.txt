@@ -1,6 +1,8 @@
-# F037-required 銀行情報の追加の必須と、捨てる前の確かめ（期待は正しい動き）
-# 空の欄で F11 を押すと、知らせが出て、その欄にフォーカスが戻る。
-# 変えてから F12 では確かめが出て、No なら残り、Yes なら閉じて何も足されない。訂正を変えずに F12 なら確かめなしで閉じる
+# F037-required 銀行情報の追加の必須と、捨てる前の確かめ
+#   期待値: 空の欄で F11 を押すと、知らせが出て、その欄にフォーカスが戻る。変えてから F12 では確かめが出て、No なら残り、Yes なら閉じて何も足されない。訂正を変えずに F12 なら確かめなしで閉じる
+#   存在しない支店コードのときの知らせとフォーカスの戻り先（QA-096）は、仕様か決まっていないので今の動きを期待値にした
+#qa QA-096
+#spec-open QA-096
 #db qa-demo
 #timeout 900
 login 1 mihon
@@ -20,12 +22,12 @@ vkey Tab
 key F11
 expect-tooltip [入力必須項目] 空欄にする事はできません。
 expect-focus iShitenCode
-# 存在しない支店コード。知らせとフォーカスの戻り先は QA-096 で要確認なので、見るだけにする
+# 存在しない支店コード（QA-096。今の動き）
 type iShitenCode 999
 vkey Tab
 key F11
-show-tooltip
-show-focus
+must expect-tooltip [入力必須項目] 空欄にする事はできません。
+must expect-focus iKozaType
 type iShitenCode 611
 vkey Tab
 key F11

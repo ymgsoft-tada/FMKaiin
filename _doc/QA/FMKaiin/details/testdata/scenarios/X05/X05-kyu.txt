@@ -1,8 +1,11 @@
 # 旧データ移行（会員）: 参加医会の表（t_kaiin_kaihi）への書き込みだけが失敗するようにして取り込む
 # SU のパスワードは書かない。流す前に testdata/tools/fill-su-password.ps1 で埋めた写しを作る（testdata/README.md）
-# NG になる: QA-071（「更新に失敗しました」と出るが、会員の表だけが更新されて残る。最後の expect-sql で止まる）
-#   期待値: 取込に失敗したら、会員データは 1 件も変わらない
+#   期待値: 取込に失敗したら、会員データは 1 件も変わらない（QA-071 の「正しくは」。会員は 19 人のまま、ID 20 以上の参加医会の行は無い）
+#   G12 の CSV の場所は、この回の作業フォルダーの絶対パスのまま（README.md）
 # 仕掛け: 写しの DB に、会員 ID 20 以上の参加医会の行を断る制約を足す。CSV は G12 の担当が作ったもの（F050-kaiin と同じ）
+#qa QA-071
+#errlog-ok の書き出しに失敗
+#errlog-ok validation rule 'X05_fail'
 #db qa-demo
 #timeout 900
 sql ALTER TABLE t_kaiin_kaihi ADD CONSTRAINT X05_fail CHECK (ID_Kaiin < 20)
@@ -29,7 +32,6 @@ show-table Table
 capture kyu-exec
 click btnClose
 wait FormKyuDataIko2
-show-sql SELECT COUNT(*) FROM t_kaiin
 show-sql SELECT COUNT(*) FROM t_kaiin_kaihi
-show-sql SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin >= 20
-expect-sql 19 SELECT COUNT(*) FROM t_kaiin
+must expect-sql 19 SELECT COUNT(*) FROM t_kaiin
+must expect-sql 0 SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin >= 20

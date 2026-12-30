@@ -1,6 +1,7 @@
+# 会員の一覧（F10）と宛名ラベル（F7。会員・医会・医療機関）の CSV を書き出し、ファイルができるかを見る
+#   期待値: 書き出しが終わって、ファイルがある。中身は、前の版（1.0.1）の出力と cmp.sh で比べる（比べの記録は runs/2026-12-29/cross/X01.md）
 #db qa-demo
 #timeout 900
-# 会員の CSV と宛名ラベルの CSV の、前の版との比べ
 login 1 mihon
 wait FormMain2
 click btnKaiin
@@ -8,6 +9,7 @@ wait FormKaiin2
 key F10
 filedialog out\kaiin.csv
 wait-long FormLogView2 600
+expect-file out\kaiin.csv exists
 dump-table Table out\kaiin.csv.log.tsv
 click btnClose
 wait FormKaiin2
@@ -20,18 +22,21 @@ set rdoKaiin checked:true
 key F7
 filedialog out\atena-rdoKaiin.csv
 wait-long FormLogView2 600
+expect-file out\atena-rdoKaiin.csv exists
 click btnClose
 wait FormOutAtenaLabel2
 set rdoIkai checked:true
 key F7
 filedialog out\atena-rdoIkai.csv
 wait-long FormLogView2 600
+expect-file out\atena-rdoIkai.csv exists
 click btnClose
 wait FormOutAtenaLabel2
 set rdoIryo checked:true
 key F7
 filedialog out\atena-rdoIryo.csv
 wait-long FormLogView2 600
+expect-file out\atena-rdoIryo.csv exists
 click btnClose
 wait FormOutAtenaLabel2
 key F12

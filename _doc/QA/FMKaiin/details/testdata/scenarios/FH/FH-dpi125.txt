@@ -1,4 +1,6 @@
 # FH-dpi ドライバーに製品と同じ DPI の宣言を付けたとき（FH-dpi125）と付けないとき（FH-dpi100）で、画面の大きさを比べる（C2 要倍率の確かめ）
+#look 画面の大きさを書き出し、画像に撮るだけ。大きさは PC の倍率と画面で変わり、決まった正しい値が無い
+#dpi-aware
 #db qa-demo
 #timeout 900
 wait FormLogin2

@@ -1,0 +1,23 @@
+# F012-2: 医療機関一覧表の条件で、医療機関コードの範囲の終わりに、一覧に無いコード（99999）を打って、すぐ F9 を押す
+#   期待値（QA-004 の正しくは）: 出力せずに、一覧に無いことを知らせる
+#   もとは F012-1/F012-1-ops の中にあった。知らせが出ると流れが変わるので、F012-1-ops のほかの確かめを止めないよう分けた
+#   知らせの言い回しと出し方（欄の横か、窓か）は決まっていないので比べない。窓で出たときは chk msgbox OK で閉じる。帳票が出ないことは、いちばん手前が条件の画面のままであること（msgbox-none）で確かめる
+#qa QA-004
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait FormMain2
+click navKaiin
+click btnRepIryoKikanList
+wait FormOutIryoKikan2
+expect-title 医療機関一覧表
+type iIryoFrom 20002
+vkey Tab
+type iIryoTo 99999
+vkey F9
+sleep 1500
+chk msgbox OK
+must msgbox-none
+wait FormOutIryoKikan2
+key F12
+wait FormMain2

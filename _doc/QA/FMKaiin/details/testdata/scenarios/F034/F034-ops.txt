@@ -1,5 +1,7 @@
-# 会費納付書: F033-ops と同じ操作
-#   命令 filedialog-over・filedialog-name は、担当 G5 が足したもの（F033 の結果のファイルに説明）
+# 会費納付書（F034）: 処理日の決め直し・0 件の月・2 度押し・拡張子・開閉のくり返し
+#   期待値: 月分を変えると、処理日はその翌月 15 日（土曜・日曜なら次の月曜）になる（product-model の「5. 時間の決まり」）。データの無い月（2030/01・1868/01・2100/12）は、対象となるデータが無いと知らせる（expected/demo/nofusho.csv は 2025/04 から 2027/03 まで）。「.xls」と打っても .xlsx で保存する（F033 の QA-088 の正しくはと同じ。2026-12-29 の回では、この画面は .xlsx にそろえていた）
+#   同じ月分を打ち直したときの処理日、過去の処理日（2020/01/01）で止めるかどうか、F11 の 2 度押しと Esc の後、拡張子の無い名前・「R8.5月」で保存したときの名前は、決まりが無いので表示だけか、保存の画面が出ることだけを見る
+#   無い月・無い日付で F11 を押す所（QA-003）は F034-nodate、同じ名前への上書きは F034-ow に分けた
 #db qa-demo
 #timeout 1200
 login 1 mihon
@@ -7,25 +9,6 @@ wait FormMain2
 click navHikiotoshi
 click btnXlsNofusho
 wait FormOutExcelNofusho2
-type iDate 2026/12/15
-press Tab
-type iDateYM 2026/11
-press Tab
-type iDateYM 2026/13
-vkey F11
-show-top
-filedialog-name
-filedialog cancel
-wait FormOutExcelNofusho2
-show-text iDateYM
-type iDate 2026/12/20
-press Tab
-type iDate 2026/2/30
-vkey F11
-filedialog cancel
-wait FormOutExcelNofusho2
-show-text iDate
-msgbox-none
 type iDate 2026/12/20
 press Tab
 type iDateYM 2026/11
@@ -33,19 +16,18 @@ press Tab
 show-value iDate.Value
 type iDateYM 2026/12
 press Tab
-show-value iDate.Value
+must expect-value iDate.Value 2027/01/15
 type iDate 2020/01/01
 vkey F11
-filedialog cancel
+chk filedialog cancel
 wait FormOutExcelNofusho2
 msgbox-none
 show-value iDate.Value
 type iDateYM 2025/12
 vkey F11
-filedialog-name
 filedialog cancel
 wait FormOutExcelNofusho2
-show-value iDate.Value
+must expect-value iDate.Value 2026/01/15
 type iDateYM 2030/01
 vkey F11
 msgbox OK 対象となるデータがありません
@@ -64,6 +46,7 @@ vkey F11 2 200
 filedialog cancel
 sleep 1500
 show-top
+show-focus
 wait FormOutExcelNofusho2
 msgbox-none
 vkey Escape
@@ -74,6 +57,8 @@ key F11
 filedialog out\ext.xls
 sleep 1500
 wait FormOutExcelNofusho2
+must expect-file out\ext.xlsx exists
+must expect-file out\ext.xls missing
 key F11
 filedialog out\noext
 sleep 1500
@@ -82,21 +67,6 @@ key F11
 filedialog out\R8.5月
 sleep 1500
 wait FormOutExcelNofusho2
-key F11
-filedialog out\over.xlsx
-sleep 1500
-wait FormOutExcelNofusho2
-set rdoShii checked:true
-key F11
-filedialog-over out\over.xlsx No
-sleep 800
-wait FormOutExcelNofusho2
-msgbox-none
-key F11
-filedialog-over out\over.xlsx Yes
-sleep 1500
-wait FormOutExcelNofusho2
-msgbox-none
 key F12
 wait FormMain2
 res

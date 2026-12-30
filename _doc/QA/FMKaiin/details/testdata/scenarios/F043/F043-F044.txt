@@ -1,6 +1,11 @@
-# F043-F044 診療科マスタ: 使われている診療科の削除、入力の端、重複、閉じる確かめ、二度押し（空白だけの名前とコード 0 は show-sql で数を見るだけ。QA-008・QA-026）
+# F043-F044 診療科マスタ: 使われている診療科の削除、絞り込み、入力の端、重複、閉じる確かめ、二度押し、空白だけの名称
+#   期待値: 使われている診療科は消せない。空白だけの名称は空と同じに「空欄」で止める（QA-008 の正しくは）。コード 0 は、決まるまでいまの動き（登録できる）を期待にする（QA-026）
+#   絞り込みと入力の端の値は、forms/F043.md・F044.md で正しいとした動き（コードは前方一致、名称は 30 字で止まる、など）
 #   足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
 #   コード 1（会員の担当・標榜）、13（医療機関の標榜だけ）、71（会員 10019 の主だけ。DB で入れた）、202（どこにも使われていない）
+#   空白だけの名称の確かめは、止まると後ろが流れないので、いちばん後ろに置いた
+#qa QA-008 QA-026
+#spec-open QA-026
 #db qa-demo
 #timeout 600
 sql UPDATE t_kaiin SET ID_Shinryoka_Main = 50 WHERE CD_Kaiin = 10019
@@ -11,14 +16,13 @@ click btnMasterShinryoka
 wait FormMasterShinryoka2
 expect-title 診療科マスタ
 expect-value dvShinryoka.Count 108
-show-focus
+must expect-focus grid
 type iCodeShinryoka 1
-show-value dvShinryoka.Count
+must expect-value dvShinryoka.Count 24
 type iCodeShinryoka 0001
-show-value dvShinryoka.Count
+must expect-value dvShinryoka.Count 0
 type iCodeShinryoka 1
 select-row grid 0
-show-value dvShinryoka.CurrentRow.Row.ItemArray
 key F4
 msgbox OK 使用されている
 type iCodeShinryoka 13
@@ -35,43 +39,42 @@ select-row grid 0
 key F4
 msgbox Yes
 wait FormMasterShinryoka2
-expect-sql 0 SELECT COUNT(*) FROM t_shinryoka WHERE SRK_Code = 202
+must expect-sql 0 SELECT COUNT(*) FROM t_shinryoka WHERE SRK_Code = 202
 type iCodeShinryoka
 type iNameShinryoka '
-show-value dvShinryoka.Count
+must expect-value dvShinryoka.Count 0
 type iNameShinryoka 内科
 show-value dvShinryoka.Count
 type iNameShinryoka ﾅｲｶ
 show-value dvShinryoka.Count
 click btnClear
-expect-value dvShinryoka.Count 107
+must expect-value dvShinryoka.Count 107
 # 追加: 端の値
 key F2
 wait FormMasterShinryoka2_DlgEntry
 expect-title 診療科マスタ：追加
-show-focus
-show-text iCode
+must expect-focus iCode
 type iCode 99999
-expect-text iCode 9999
+must expect-text iCode 9999
 type iCode ９９８
-expect-text iCode 998
+must expect-text iCode 998
 type iCode -1a.
-show-text iCode
+must expect-text iCode 1
 type iCode 998
 type iName 𠮷{あ*28}𠮷X
-show-text iName
+must expect-text iName 𠮷ああああああああああああああああああああああああああああ𠮷
 key F11
 wait FormMasterShinryoka2
 expect-sql 1 SELECT COUNT(*) FROM t_shinryoka WHERE SRK_Code = 998
-show-sql SELECT LEN(SRK_Name) FROM t_shinryoka WHERE SRK_Code = 998
+must expect-sql 32 SELECT LEN(SRK_Name) FROM t_shinryoka WHERE SRK_Code = 998
 key F3
 wait FormMasterShinryoka2_DlgEntry
 expect-title 診療科マスタ：訂正
-expect-text iCode 998
+must expect-text iCode 998
 show-text iName
 key F12
 wait FormMasterShinryoka2
-# 重複（先頭の 0）・空・空白だけ
+# 重複（先頭の 0）・空
 key F2
 wait FormMasterShinryoka2_DlgEntry
 type iName 重複
@@ -91,31 +94,30 @@ key F11
 expect-tooltip 空欄
 expect-focus iName
 wait FormMasterShinryoka2_DlgEntry
-type iName \s　\s
-key F11
+key F12
+msgbox Yes 入力内容をキャンセルします
 wait FormMasterShinryoka2
-show-sql SELECT COUNT(*) FROM t_shinryoka WHERE SRK_Code = 997
-# コード 0
+# コード 0（QA-026。決まるまでいまの動き: 登録できる）
 key F2
 wait FormMasterShinryoka2_DlgEntry
 type iCode 0
 type iName ゼロ
 key F11
 wait FormMasterShinryoka2
-show-sql SELECT COUNT(*) FROM t_shinryoka WHERE SRK_Code = 0
-# 使われている 内科（コード 1）のコードを 996 に変える
+must expect-sql 1 SELECT COUNT(*) FROM t_shinryoka WHERE SRK_Code = 0
+# 使われている 内科（コード 1）のコードを 996 に変える（参照は ID なので切れない）
 type iCodeShinryoka 1
 type iNameShinryoka 内科
 select-row grid 0
 show-value dvShinryoka.Count
 key F3
 wait FormMasterShinryoka2_DlgEntry
-show-text iCode
-show-text iName
+expect-text iCode 1
+expect-text iName 内科
 type iCode 996
 key F11
 wait FormMasterShinryoka2
-expect-sql 1 SELECT COUNT(*) FROM t_shinryoka WHERE SRK_Code = 996 AND ID_Shinryoka = 1
+must expect-sql 1 SELECT COUNT(*) FROM t_shinryoka WHERE SRK_Code = 996 AND ID_Shinryoka = 1
 # 閉じるときの確かめ
 key F2
 wait FormMasterShinryoka2_DlgEntry
@@ -127,11 +129,24 @@ type iCode 995
 close
 msgbox No 入力内容をキャンセルします
 wait FormMasterShinryoka2_DlgEntry
-expect-text iCode 995
+must expect-text iCode 995
 tab-order Tab 3
 type iName 二度押し
 vkey F11 2
 wait FormMasterShinryoka2
-expect-sql 1 SELECT COUNT(*) FROM t_shinryoka WHERE SRK_Code = 995
+must expect-sql 1 SELECT COUNT(*) FROM t_shinryoka WHERE SRK_Code = 995
+# 空白だけの名称（QA-008。正しくは「空欄」で止まり、登録されない）
+key F2
+wait FormMasterShinryoka2_DlgEntry
+type iCode 997
+type iName \s　\s
+key F11
+expect-tooltip 空欄
+expect-focus iName
+wait FormMasterShinryoka2_DlgEntry
+key F12
+msgbox Yes 入力内容をキャンセルします
+wait FormMasterShinryoka2
+expect-sql 0 SELECT COUNT(*) FROM t_shinryoka WHERE SRK_Code = 997
 key F12
 wait FormMain2

@@ -1,6 +1,7 @@
-# 失敗する（QA-127・QA-012）。期待は正しい動き
 # R011-demo R011・R012・R013 を、デモ用のデータで出す。照らすのは R011-demo.check.py
 # 作り方は gen_r011.py。命令は testdata/tools/qa-commands.md
+#   期待値は正しい動き（r011_check.py の先頭）
+#qa QA-127 QA-012
 #db qa-demo
 #timeout 1500
 login 1 mihon

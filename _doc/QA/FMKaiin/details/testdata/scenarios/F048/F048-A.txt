@@ -35,26 +35,26 @@ type iKozaNameKana {ｶ*30}
 capture max
 key F11
 wait FormMasterKaihi2
-expect-value dvKaihi.Count 1201
-expect-sql 1 SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi = 99990 AND Kaihi_KaihiType = 3 AND Kaihi_GunCode = 9999 AND Kaihi_SearchUsed = False AND Kaihi_Zokusei = 99 AND Kaihi_BankCode = 9999 AND Kaihi_BankCodeShiten = 999 AND Kaihi_BankKozaType = 2 AND Kaihi_BankKozaNo = '0000001'
-expect-sql 1 SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi = 99990 AND Kaihi_GetsugakuCost1 = 9999999 AND Kaihi_GetsugakuCost7 = 9999999 AND Kaihi_GetsugakuCost12 = 9999999 AND LEN(Kaihi_Name) = 32 AND LEN(Kaihi_BankKozaName) = 15 AND LEN(Kaihi_BankKozaNameKana) = 30
+must expect-value dvKaihi.Count 1201
+must expect-sql 1 SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi = 99990 AND Kaihi_KaihiType = 3 AND Kaihi_GunCode = 9999 AND Kaihi_SearchUsed = False AND Kaihi_Zokusei = 99 AND Kaihi_BankCode = 9999 AND Kaihi_BankCodeShiten = 999 AND Kaihi_BankKozaType = 2 AND Kaihi_BankKozaNo = '0000001'
+must expect-sql 1 SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi = 99990 AND Kaihi_GetsugakuCost1 = 9999999 AND Kaihi_GetsugakuCost7 = 9999999 AND Kaihi_GetsugakuCost12 = 9999999 AND LEN(Kaihi_Name) = 32 AND LEN(Kaihi_BankKozaName) = 15 AND LEN(Kaihi_BankKozaNameKana) = 30
 # 開き直し
 key F3
 wait FormMasterKaihi2_DlgEntry
 expect-title 医会会費マスタ：訂正
-expect-text iCode 99990
-expect-text iName 𠮷ああああああああああああああああああああああああああああ𠮷
+must expect-text iCode 99990
+must expect-text iName 𠮷ああああああああああああああああああああああああああああ𠮷
 show-text iShortName
 show-text iBiko
-expect-text iKozaNo 0000001
-expect-text iKozaNameKana ｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶ
-expect-value iKbnKaihi.SelectedIndex 2
-expect-value iKaihiZokusei.SelectedIndex 41
-expect-value iSearchUsed.SelectedIndex 1
-expect-value iKozaType.SelectedIndex 1
-expect-value oCostAll.Value 119999988
-expect-text iBankCD 9999
-expect-text iShitenCD 999
+must expect-text iKozaNo 0000001
+must expect-text iKozaNameKana ｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶ
+must expect-value iKbnKaihi.SelectedIndex 2
+must expect-value iKaihiZokusei.SelectedIndex 41
+must expect-value iSearchUsed.SelectedIndex 1
+must expect-value iKozaType.SelectedIndex 1
+must expect-value oCostAll.Value 119999988
+must expect-text iBankCD 9999
+must expect-text iShitenCD 999
 # 直していなければ確かめは出ない（Tab で全部の欄を通っても）
 tab-order Tab 28
 key F12

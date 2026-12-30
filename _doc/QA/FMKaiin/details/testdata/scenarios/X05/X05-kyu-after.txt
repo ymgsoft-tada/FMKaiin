@@ -1,6 +1,8 @@
 # X05-kyu の後の作業フォルダーで、制約を外してから、同じ CSV でもう一度移行する（QA_REUSE で使う）
 # SU のパスワードは書かない。流す前に testdata/tools/fill-su-password.ps1 で埋めた写しを作る（testdata/README.md）
-# 正しくは: 2 回めの移行で、追加された会員 20001・20002 にも参加医会の行ができる
+#   期待値: 2 回めの移行で、会員は 21 人になり、追加された会員 20001・20002 にも参加医会の行ができる
+#   G12 の CSV の場所は、この回の作業フォルダーの絶対パスのまま（README.md）
+#qa QA-071
 #timeout 900
 sql ALTER TABLE t_kaiin_kaihi DROP CONSTRAINT X05_fail
 show-sql SELECT COUNT(*) FROM t_kaiin
@@ -26,6 +28,6 @@ wait-long FormLogView2 60
 show-table Table
 click btnClose
 wait FormKyuDataIko2
-show-sql SELECT COUNT(*) FROM t_kaiin
-expect-sql 21 SELECT COUNT(*) FROM t_kaiin
+must expect-sql 21 SELECT COUNT(*) FROM t_kaiin
+must expect-sql 0 SELECT COUNT(*) FROM t_kaiin k WHERE k.ID_Kaiin >= 20 AND NOT EXISTS (SELECT * FROM t_kaiin_kaihi kk WHERE kk.ID_Kaiin = k.ID_Kaiin)
 show-sql SELECT ID_Kaiin, COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin >= 20 GROUP BY ID_Kaiin

@@ -1,50 +1,53 @@
 # F031 宛名ラベルの画面の入力（印字開始位置・枚数の範囲の外、空欄、用紙の切り替え、PDF の上書き、くり返しの開閉）（demo）
+#   期待値: 今の動きを正しいものとする（D-02。宛名ラベルは今のアプリの状態が確定仕様）。値は 2026-12-29 の回の記録（forms/F031.md）による
+#   範囲の外の数は端に直る。空で F9 は必須の知らせで止まる。用紙を変えると印字開始位置は 1 段 1 列に戻る。Esc では閉じずに検索の欄へ移る
+#   F9 の 2 度押しの後と、開け閉めの量は表示だけ。PDF と CSV の初めのファイル名は今日の日付で変わるので見ない
 #db qa-demo
 #timeout 900
 login 1 mihon
 wait-long FormMain2 300
 click navHikiotoshi
 open-time click:btnRepAtenaLabel FormOutAtenaLabel2
-show-focus
-show-value lblCount.Text
+must expect-focus rdoIkai
+must expect-value lblCount.Text 抽出 38行　／　出力 38枚　／　4ページ　出力のうち同じ会員の2行目以降: 24行
 tab-order Tab 12
 capture F031-initial
 # 12 面: 段は 1〜6、列は 1〜2、枚数は 1〜99。範囲の外は入力欄が受け付けない
 type numRow 7
 press Tab
-show-value numRow.Value
-show-text numRow
+must expect-value numRow.Value 6
+must expect-text numRow 6
 type numRow 0
 press Tab
-show-value numRow.Value
+must expect-value numRow.Value 1
 type numRow -1
 press Tab
-show-value numRow.Value
+must expect-value numRow.Value 1
 type numRow ６
 press Tab
-expect-value numRow.Value 6
+must expect-value numRow.Value 6
 type numCol 3
 press Tab
-show-value numCol.Value
+must expect-value numCol.Value 2
 type numCopy 100
 press Tab
-show-value numCopy.Value
+must expect-value numCopy.Value 10
 type numCopy 99
 press Tab
-expect-value numCopy.Value 99
+must expect-value numCopy.Value 99
 type numCopy 1
 press Tab
 type numRow abc
 press Tab
-show-value numRow.Value
+must expect-value numRow.Value 6
 paste numRow 2\r\n
 press Tab
-show-value numRow.Value
+must expect-value numRow.Value 2
 # 空欄のまま F9
 type numRow
 vkey F9
-show-tooltip
-show-focus
+must expect-tooltip 空欄にする事はできません
+must expect-focus numRow
 msgbox-none
 type numRow 6
 press Tab
@@ -52,56 +55,42 @@ type numCol 2
 press Tab
 # 用紙を変えると、開始位置は 1 行 1 列に戻り、範囲が変わる
 set cmbPaper index:1
-expect-value numRow.Value 1
-expect-value numCol.Value 1
+must expect-value numRow.Value 1
+must expect-value numCol.Value 1
 type numRow 6
 press Tab
-show-value numRow.Value
+must expect-value numRow.Value 5
 type numCol 5
 press Tab
-show-value numCol.Value
+must expect-value numCol.Value 4
 type numCol 4
 press Tab
-expect-value numCol.Value 4
+must expect-value numCol.Value 4
 set cmbPaper index:0
-expect-value numRow.Value 1
-expect-value numCol.Value 1
+must expect-value numRow.Value 1
+must expect-value numCol.Value 1
 # 枚数が空欄
 type numCopy
 vkey F9
-show-tooltip
+must expect-tooltip 空欄にする事はできません
 type numCopy 1
 press Tab
-# PDF の初めの名前と上書き
+# PDF と CSV の保存。同じ名前への上書きは G11-atena-ow に分けた
 key F9
 wait-long FormReportPreview2 900
 click btnSave
-dialog-show
 filedialog out\ow.pdf
 wait-long FormReportPreview2 300
-file-info out\ow.pdf
-click btnSave
-filedialog-ow out\ow.pdf No
-wait-long FormReportPreview2 300
-click btnSave
-filedialog-ow out\ow.pdf Yes
-wait-long FormReportPreview2 300
-file-info out\ow.pdf
+expect-file out\ow.pdf exists
 close
 wait FormOutAtenaLabel2
-# CSV の初めの名前と上書き
 key F7
-dialog-show
 filedialog out\ow.csv
-wait-long FormLogView2 300
-click btnClose
-wait FormOutAtenaLabel2
-key F7
-filedialog-ow out\ow.csv Yes
 wait-long FormLogView2 300
 dump-table Table out\ow.csv.log.tsv
 click btnClose
 wait FormOutAtenaLabel2
+expect-file out\ow.csv exists
 # F9 の 2 度押し
 vkey F9 2 200
 wait-long FormReportPreview2 900
@@ -113,7 +102,7 @@ show-top
 # Esc
 vkey Escape
 sleep 500
-show-top
+must expect-focus iSearch
 wait FormOutAtenaLabel2
 res
 repeat 25 key F12 | wait FormMain2 | click btnRepAtenaLabel | wait-long FormOutAtenaLabel2 300

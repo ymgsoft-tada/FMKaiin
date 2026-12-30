@@ -10,9 +10,10 @@ out = os.path.join(sys.argv[1], "out")
 bad = 0
 
 
-def say(ok, text):
+def say(ok, name, want, got):
+    """name は流すたびに変わる値を含めない。食い違ったときだけ、期待と実際を書く"""
     global bad
-    print(("ok " if ok else "NG ") + text)
+    print("ok " + name if ok else "NG %s 期待 %s / 実際 %s" % (name, want, got))
     if not ok:
         bad += 1
 
@@ -81,28 +82,29 @@ def inkdiff(pa, pb):
 
 
 # M-05
-say(raw("after-no.pdf") == raw("ref-1212.pdf"), "「いいえ」の後、ファイルは前のまま（バイトが同じ）")
-say(words("after-yes.pdf") == words("ref-1010.pdf"), "「はい」の後、中身は 10 月（ref-1010 と文字が同じ）")
-say(words("after-yes.pdf") != words("ref-1212.pdf"), "「はい」の後、中身は 12 月ではない")
-say(raw("after-lockread.pdf") == raw("after-yes.pdf"), "読むだけで開いたまま: ファイルは前のまま")
-say(raw("after-lock.pdf") == raw("after-yes.pdf"), "何も許さない形で開いたまま: ファイルは前のまま")
-say(words("after-unlock.pdf") == words("ref-1212.pdf"), "放した後の「はい」: 中身は 12 月に替わった")
+say(raw("after-no.pdf") == raw("ref-1212.pdf"), "「いいえ」の後、ファイルは前のまま（バイトが同じ）", "同じ", "違う")
+say(words("after-yes.pdf") == words("ref-1010.pdf"), "「はい」の後、中身は 10 月（ref-1010 と文字が同じ）", "同じ", "違う")
+say(words("after-yes.pdf") != words("ref-1212.pdf"), "「はい」の後、中身は 12 月ではない", "ref-1212 と違う", "同じ")
+say(raw("after-lockread.pdf") == raw("after-yes.pdf"), "読むだけで開いたまま: ファイルは前のまま", "前のまま", "替わった")
+say(raw("after-lock.pdf") == raw("after-yes.pdf"), "何も許さない形で開いたまま: ファイルは前のまま", "前のまま", "替わった")
+say(words("after-unlock.pdf") == words("ref-1212.pdf"), "放した後の「はい」: 中身は 12 月に替わった", "ref-1212 と同じ", "違う")
 for n in ("ref-1212.pdf", "ref-1010.pdf", "after-yes.pdf", "after-unlock.pdf"):
     d = fitz.open(os.path.join(out, n))
-    say(d.page_count > 0 and not d.is_repaired, n + " は壊れていない（" + str(d.page_count) + " ページ）")
+    say(d.page_count > 0 and not d.is_repaired, n + " は壊れていない", "1 ページ以上・直しなしで開ける", "%d ページ、直し %s" % (d.page_count, d.is_repaired))
     d.close()
 
 # M-04
 for month in ("1212", "1010"):
     pv, pr = "ref-" + month + ".pdf", "print-" + month + ".pdf"
     a, b = layout(pv), layout(pr)
-    say(len(a) == len(b), month + " ページ数: プレビューの保存 " + str(len(a)) + "、仮想のプリンター " + str(len(b)))
+    say(len(a) == len(b), month + " ページ数: 仮想のプリンター ＝ プレビューの保存", "%d ページ" % len(a), "%d ページ" % len(b))
     for i, (x, y) in enumerate(zip(a, b)):
         same = abs(x[0] - y[0]) < 1 and abs(x[1] - y[1]) < 1 and x[2] == y[2]
-        say(same, "%s p%d 用紙 保存 %.1fx%.1f 回転%d / 印刷 %.1fx%.1f 回転%d" % (month, i + 1, x[0], x[1], x[2], y[0], y[1], y[2]))
+        say(same, "%s p%d 用紙・向き: 仮想のプリンター ＝ 保存" % (month, i + 1), "%.1fx%.1f 回転%d" % x[:3], "%.1fx%.1f 回転%d" % y[:3])
         print("   端までの距離 mm（左・上・右・下） 保存 %.1f %.1f %.1f %.1f / 印刷 %.1f %.1f %.1f %.1f" % (x[3:] + y[3:]))
     for i, (u, v) in enumerate(zip(fitz.open(os.path.join(out, pv)), fitz.open(os.path.join(out, pr)))):
         onlya, onlyb, total = inkdiff(u, v)
-        say(onlya + onlyb < total * 0.02, "%s p%d 中身の絵（100dpi、1 画素のずれを許す）: 保存だけの黒 %d、印刷だけの黒 %d / 保存の黒 %d" % (month, i + 1, onlya, onlyb, total))
+        say(onlya + onlyb < total * 0.02, "%s p%d 中身の絵（100dpi、1 画素のずれを許す）: 片方だけの黒が、保存の黒の 2%% 未満" % (month, i + 1),
+            "%d 未満" % (total * 0.02), "保存だけ %d、印刷だけ %d / 保存の黒 %d" % (onlya, onlyb, total))
 
 sys.exit(1 if bad else 0)

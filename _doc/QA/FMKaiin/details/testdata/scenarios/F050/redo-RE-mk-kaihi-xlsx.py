@@ -2,6 +2,8 @@
 """FH: 旧データ移行（F050）の「会費（区分1）」の形の .xlsx を、架空の値で作る。Excel は使わない（zip を直に書く）。
   python mk-kaihi-xlsx.py <出力.xlsx> <会費区分 1|2> [先頭の会費コード（既定 99001）] [special（改行とサロゲートの字の名称の行を足す）|-] [足す行の数（負荷用）]
   RE: FH の写しに、先頭のコードと special を足した
+  redo-RE-K13-*・redo-RE-K36-kyu が使うファイルの引数（2026-12-29 の記録の読み込んだ行数・コードから）:
+    re-kaihi1.xlsx 1 99001 special ／ re-kaihi2.xlsx 2 99101 ／ re-kaihi1b.xlsx 1 99011 ／ re-kaihi2-many.xlsx 2 70001 - 1100
 形の根拠: AppExcelImportKaihi（表の上に「会費区分ｺｰﾄﾞ」、次の行に値。見出しは 会費ｺｰﾄﾞ・会費名称・１月～１２月・合計・iFAXｸﾞﾙｰﾌﾟ）。
 """
 import sys, zipfile

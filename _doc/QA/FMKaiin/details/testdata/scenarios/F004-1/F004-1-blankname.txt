@@ -1,4 +1,6 @@
-# F004-1-blankname 【NG になる: QA-008】氏名とフリガナが空白だけで F11。登録せずに画面に留まるのが正しい
+# F004-1-blankname 氏名とフリガナが空白だけで F11
+# 期待値: 登録せずに画面に留まる（台帳 QA-008。氏名とフリガナは必須。product-model.md の「必須・検査・消せる条件」）
+#qa QA-008
 # 足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
 #db qa-demo
 #timeout 300

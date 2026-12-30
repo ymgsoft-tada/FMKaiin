@@ -1,5 +1,5 @@
 # X06-out 出力と保存の画面: Excel と PDF の、上書き保存と取り消しを同じ回数（負荷用）
-# 道具: X06 のドライバーの写し（filedialog-over を足した）。go.sh で流す
+#   期待値: 量は res の並びを人が見る。Excel と PDF のファイルができる
 #db qa-load
 #timeout 7200
 login 1 mihon

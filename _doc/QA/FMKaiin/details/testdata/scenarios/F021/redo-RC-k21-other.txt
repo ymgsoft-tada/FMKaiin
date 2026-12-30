@@ -1,4 +1,6 @@
 # RC-k21-other K-21: 引落データ編集（F021）の備考、マスターの一覧の検索（F041・F043・F045・F047）、銀行コード選択（F049）、選ぶ欄（STableComboBox・SComboBox）、日付の欄、印刷プレビュー（F051）のページと倍率の欄、宛名ラベル（F031）の検索で、IME の確定（ime-commit）を打鍵（type）と比べる
+#   期待値: IME で確定した字も、打鍵と同じく欄の字数の制限の中で入る
+#   2026-12-29 の結果は notes/redo-RC.md
 #db qa-demo
 #timeout 1500
 login 1 mihon
@@ -17,9 +19,9 @@ call sgrid.SelectInput
 focus iMemo
 type iMemo
 ime-commit iMemo {引*21}
-expect-text iMemo 引引引引引引引引引引引引引引引引引引引引
+must expect-text iMemo 引引引引引引引引引引引引引引引引引引引引
 type iMemo {引*21}
-expect-text iMemo 引引引引引引引引引引引引引引引引引引引引
+must expect-text iMemo 引引引引引引引引引引引引引引引引引引引引
 type iMemo
 ime-commit iMemo 引落{引*30}
 press Tab
@@ -27,7 +29,7 @@ ime-commit iCost １２３
 show-value iCost.Value
 vkey F11
 wait FormHikiotoshi2
-expect-sql 1 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_Memo LIKE '引落引%' AND LEN(Hiki_Memo) = 20
+must expect-sql 1 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_Memo LIKE '引落引%' AND LEN(Hiki_Memo) = 20
 key F12
 wait FormMain2
 # ===== F031 宛名ラベルの検索（Hiragana・書式なし） =====

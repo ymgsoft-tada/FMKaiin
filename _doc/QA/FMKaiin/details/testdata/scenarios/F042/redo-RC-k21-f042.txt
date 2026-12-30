@@ -1,4 +1,6 @@
 # RC-k21-f042 K-21: 銀行コードマスタの追加（F042）で、IME の確定で入れた名前が DB にどう入るか
+#   ime-commit は、キーを送らずに、欄の IME の文脈へ文字列を入れて確定させる命令（tools/FhCommands.cs）
+#look IME の確定で入れた名前が DB にどう入るかを書き出すだけ（決まった値が無いので比べない）
 #db qa-demo
 #timeout 600
 login 1 mihon

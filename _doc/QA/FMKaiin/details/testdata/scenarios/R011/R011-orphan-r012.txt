@@ -1,5 +1,6 @@
-# 失敗する（QA-130）。期待は正しい動き
 # R011-orphan-r012 会員マスターに無い会員（ID 9999）と、会費マスターに無い会費（ID 99999）の引落データが 1 行ずつある月を出す
+#   期待値は正しい動き（r011_check.py の先頭）
+#qa QA-130
 #db qa-demo
 sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (900001, 9999, 1, #2026/12/01#, 1234, 1, #2026/12/10#, 1)
 sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (900002, 1, 99999, #2026/12/01#, 4321, 1, #2026/12/10#, 1)

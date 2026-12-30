@@ -1,7 +1,8 @@
-# NG になる: QA-099
-# F040-mask パスワード変更の 3 つの欄は、どれも伏せ字で出る（期待は正しい動き）
-# expect-value は末尾の「*」を「ここから先は何でもよい」と読むので、「*」1 字を期待にすると何でも合格になる。
-# 「**」と書いて「* で始まる」を確かめる（PasswordChar が * のときだけ合う）
+# F040-mask パスワード変更の 3 つの欄は、どれも伏せ字で出る
+#   期待値: 3 つの欄とも、打った字を伏せ字で出す（QA-099 は、現在のパスワードの欄だけが伏せ字にならない不具合として台帳にある）
+#   expect-value は末尾の「*」を「ここから先は何でもよい」と読むので、「*」1 字を期待にすると何でも合格になる。
+#   「**」と書いて「* で始まる」を確かめる（PasswordChar が * のときだけ合う）
+#qa QA-099
 #db qa-demo
 #timeout 900
 login 1 mihon
@@ -15,6 +16,6 @@ key F5
 wait FormMasterTantosha2_DlgPwd
 type iPwd_Old abc
 capture F040-old-typed
-expect-value iPwd_New.PasswordChar **
-expect-value iPwd_New2.PasswordChar **
-expect-value iPwd_Old.PasswordChar **
+must expect-value iPwd_New.PasswordChar **
+must expect-value iPwd_New2.PasswordChar **
+must expect-value iPwd_Old.PasswordChar **

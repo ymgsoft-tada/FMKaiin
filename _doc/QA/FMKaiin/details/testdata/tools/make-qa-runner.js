@@ -14,6 +14,7 @@
 //   6. ドライバーのプロセスの中だけ、音を鳴らす API を無効にする（Windows の音の設定は変えない）
 //   7. この PC 全体で同時に 2 本まで（環境変数 QA_LANES で変えられる）。何人で呼んでも、空くまで待つ。優先度と CPU の数も抑える
 //   8. 出力の検査（check.py）は、中で Excel を起動するので、同時に 1 つだけ
+//   9. 画像は、dwm.exe に描かせずに撮る（題の帯は Windows の古い形の絵になる）。環境変数 QA_CAPTURE_DWM=1 で、もとの撮り方に戻せる
 // 写しを直す先の行が見つからないときは、止まる。
 const fs = require('fs');
 const path = require('path');
@@ -159,6 +160,98 @@ cs = patch(cs, '\tprivate static void Automate()\n\t{\n', `	/// <summary>QA: 二
 	private static void Automate()
 	{
 		QaReleaseAppMutex();
+`);
+// 画像は、DWM（dwm.exe）に描かせずに、画面のスレッドに自分で描かせて撮る（PrintWindow のフラグを 2 から 0 にする）。
+// もとの撮り方（PW_RENDERFULLCONTENT）は、撮るたびに dwm.exe の返事を待つ。見えないデスクトップの検査が重なると dwm.exe が詰まり、
+// 1 枚に数十秒かかるうえ、利用者の見えているアプリ（dwm.exe の返事を待つもの）まで止まる。
+// 題の帯は Windows の古い形の絵になり、製品が付けた題の帯の色は写らない。画面の中身は同じ。
+// 題の帯の色を見たいときだけ、環境変数 QA_CAPTURE_DWM=1 で、もとの撮り方に戻せる（ほかの検査と同時に流さない）。
+cs = patch(cs, '\t/// <summary>画面を、タイトル バーと枠も含めて PNG に保存する。</summary>\n\tprivate static void Capture(Form form, string name)\n', `	//¶ QA: もとの撮り方（dwm.exe に描かせる）に戻す印。ふだんは使わない
+	private static readonly bool _qaCaptureDwm = Environment.GetEnvironmentVariable("QA_CAPTURE_DWM") == "1";
+
+	//¶ QA: 画面のスレッドが絵を描き終えるのを待つ時間の上限（ミリ秒）
+	private const int QaPrintTimeout = 5000;
+
+	/// <summary>
+	/// QA: 画面を、画面のスレッドに自分で描かせて（WM_PRINT）、g に写す。dwm.exe には頼まない。
+	/// 画面のスレッドが時間内に描き終えないときは、待つのをやめて false を返す（時間切れの後の画像で、終了が止まらないように）。
+	/// </summary>
+	private static bool QaPrint(Form form, IntPtr handle, Graphics g, Size size)
+	{
+		object gate = new object();
+		Bitmap drawn = null;
+		bool abandoned = false;
+		IAsyncResult ar = form.BeginInvoke((Action)delegate ()
+		{
+			Bitmap b = null;
+			try
+			{
+				b = new Bitmap(size.Width, size.Height, PixelFormat.Format32bppArgb);
+				using (Graphics bg = Graphics.FromImage(b))
+				{
+					IntPtr hdc = bg.GetHdc();
+					PrintWindow(handle, hdc, 0);
+					bg.ReleaseHdc(hdc);
+				}
+			}
+			catch (Exception)
+			{
+				// 描けなかったときは、画像なしにする（画面のスレッドに例外を出さない）
+				if (b != null)
+				{
+					b.Dispose();
+					b = null;
+				}
+			}
+			lock (gate)
+			{
+				if (abandoned == true)
+				{
+					if (b != null)
+					{
+						b.Dispose();
+					}
+				}
+				else
+				{
+					drawn = b;
+				}
+			}
+		});
+		ar.AsyncWaitHandle.WaitOne(QaPrintTimeout);
+		lock (gate)
+		{
+			// この後で描き終えた絵は、描いた側が捨てる
+			abandoned = true;
+			if (drawn == null)
+			{
+				return false;
+			}
+		}
+		using (drawn)
+		{
+			g.DrawImageUnscaled(drawn, 0, 0);
+		}
+		return true;
+	}
+
+	/// <summary>画面を、タイトル バーと枠も含めて PNG に保存する。</summary>
+	private static void Capture(Form form, string name)
+`);
+// 自分で描かせた絵には、目に見えない枠が無い（枠も古い形で描かれる）ので、切り出さない。dwm.exe にも聞かない
+cs = patch(cs, '\t\tif (DwmGetWindowAttribute(handle, 9 /* DWMWA_EXTENDED_FRAME_BOUNDS */, out frame, Marshal.SizeOf(typeof(RECT))) != 0)\n',
+  '\t\tif (_qaCaptureDwm == false || DwmGetWindowAttribute(handle, 9 /* DWMWA_EXTENDED_FRAME_BOUNDS */, out frame, Marshal.SizeOf(typeof(RECT))) != 0)\n');
+cs = patch(cs, '\t\t\t\tIntPtr hdc = g.GetHdc();\n\t\t\t\tPrintWindow(handle, hdc, 2 /* PW_RENDERFULLCONTENT */);\n\t\t\t\tg.ReleaseHdc(hdc);\n', `				if (_qaCaptureDwm == true)
+				{
+					IntPtr hdc = g.GetHdc();
+					PrintWindow(handle, hdc, 2 /* PW_RENDERFULLCONTENT */);
+					g.ReleaseHdc(hdc);
+				}
+				else if (QaPrint(form, handle, g, whole.Size) == false)
+				{
+					Write("（画像なし）" + name + " : 画面のスレッドが " + QaPrintTimeout + " ミリ秒の間に描き終えなかったので、撮っていません。");
+					return;
+				}
 `);
 fs.writeFileSync(path.join(root, 'Test/UiDriver/QaUiDriver.cs'), cs.split('\n').join(nl));
 

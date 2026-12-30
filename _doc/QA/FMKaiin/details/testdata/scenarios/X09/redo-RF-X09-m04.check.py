@@ -10,9 +10,10 @@ out = os.path.join(sys.argv[1], "out")
 bad = 0
 
 
-def say(ok, text):
+def say(ok, name, want, got):
+    """name は流すたびに変わる値を含めない。食い違ったときだけ、期待と実際を書く"""
     global bad
-    print(("ok " if ok else "NG ") + text)
+    print("ok " + name if ok else "NG %s 期待 %s / 実際 %s" % (name, want, got))
     if not ok:
         bad += 1
 
@@ -68,12 +69,12 @@ for name, want in cases:
         print("-- %s: %d ページ 用紙 %s" % (name, d.page_count, sizes))
         for i in range(d.page_count):
             okp, note = same(d[i], ref[i % 2])
-            say(okp, "%s の %d ページ目 = 保存の %d ページ目: %s" % (name, i + 1, i % 2 + 1, note))
+            say(okp, "%s の %d ページ目 ＝ 保存の %d ページ目" % (name, i + 1, i % 2 + 1), "絵が合う", note)
         continue
-    say(d.page_count == len(want), "%s: ページ数 %d（期待 %d） 用紙 %s" % (name, d.page_count, len(want), sizes))
+    say(d.page_count == len(want), "%s: ページ数" % name, "%d ページ" % len(want), "%d ページ 用紙 %s" % (d.page_count, sizes))
     # 全ページの絵を比べる（K-42: X09 が 3 ページに絞った比べの残り）
     for i in range(min(d.page_count, len(want))):
         okp, note = same(d[i], ref[want[i] - 1])
-        say(okp, "%s の %d ページ目 = 保存の %d ページ目: %s" % (name, i + 1, want[i], note))
-print("NG %d 件" % bad)
+        say(okp, "%s の %d ページ目 ＝ 保存の %d ページ目" % (name, i + 1, want[i]), "絵が合う", note)
+print("食い違い %d 件" % bad)
 sys.exit(1 if bad else 0)

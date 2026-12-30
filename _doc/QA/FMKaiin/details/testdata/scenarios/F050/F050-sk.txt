@@ -1,6 +1,10 @@
-# F050 参加医会・支払方法: 境目の支払方法・会員の重複・登録の無い会員・文字コードを突合で確かめ、支払方法 0 を移行して、引落データと FB を作る（QA-148 の確かめ）
+# F050 参加医会・支払方法: 境目の支払方法・会員の重複・登録の無い会員・文字コードを突合で確かめ、支払方法 0 を移行して、引落データと FB を作る
+#   期待値: forms/F050.md で正しいとした動き（支払方法「4」「-1」「１」「」は行の誤りで止まり、何も更新しない。「 1 」は 1 として通る。会員の重複・登録の無い会員は止まる。BOM なしの UTF-8 は見出しが無いと止まる。引用符つきのパスは受け付ける）
+#   支払方法 0 は、決まるまでいまの動き（移行でき、引落データに支払方法 0 の行ができ、FB データには入らない）を期待にする（QA-148）
 # SU のパスワードは書かない。流す前に testdata/tools/fill-su-password.ps1 で埋めた写しを作る（testdata/README.md）
 #   CSV のパスは、gen.py（F007/F007-gen.py）で作った W/scen/G12/data を指す。別の場所に作ったら書き換える
+#qa QA-148
+#spec-open QA-148
 #db qa-demo
 #timeout 1500
 login 0 <SUのパスワード>
@@ -8,7 +12,7 @@ wait-long FormMain2 120
 click navMaster
 click btnMasterKyuDataIko
 wait FormKyuDataIko2
-show-focus
+must expect-focus iFileKaihi1
 capture kyu0
 set tabMain index:3
 click btnSankaIkaiCheck
@@ -25,6 +29,8 @@ set iFileShiharai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52
 click btnSankaIkaiCheck
 wait-long FormLogView2 60
 show-table Table
+must expect-table-contains Table 支払方法「4」が正しくありません
+must expect-table-contains Table データベースは更新していません
 click btnClose
 wait FormKyuDataIko2
 set iFileSankaIkai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sk.csv
@@ -32,6 +38,8 @@ set iFileShiharai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52
 click btnSankaIkaiCheck
 wait-long FormLogView2 60
 show-table Table
+must expect-table-contains Table 支払方法「-1」が正しくありません
+must expect-table-contains Table データベースは更新していません
 click btnClose
 wait FormKyuDataIko2
 set iFileSankaIkai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sk.csv
@@ -39,6 +47,8 @@ set iFileShiharai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52
 click btnSankaIkaiCheck
 wait-long FormLogView2 60
 show-table Table
+must expect-table-contains Table 支払方法「１」が正しくありません
+must expect-table-contains Table データベースは更新していません
 click btnClose
 wait FormKyuDataIko2
 set iFileSankaIkai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sk.csv
@@ -46,6 +56,8 @@ set iFileShiharai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52
 click btnSankaIkaiCheck
 wait-long FormLogView2 60
 show-table Table
+must expect-table-contains Table 支払方法「」が正しくありません
+must expect-table-contains Table データベースは更新していません
 click btnClose
 wait FormKyuDataIko2
 set iFileSankaIkai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sk.csv
@@ -53,6 +65,8 @@ set iFileShiharai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52
 click btnSankaIkaiCheck
 wait-long FormLogView2 60
 show-table Table
+must expect-table-contains Table 突合のみ実行します
+must expect-table-contains Table 会費が変わる会員：1人
 click btnClose
 wait FormKyuDataIko2
 set iFileSankaIkai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sk-dup.csv
@@ -60,6 +74,8 @@ set iFileShiharai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52
 click btnSankaIkaiCheck
 wait-long FormLogView2 60
 show-table Table
+must expect-table-contains Table 会員コードが2行目と重複しています
+must expect-table-contains Table データベースは更新していません
 click btnClose
 wait FormKyuDataIko2
 set iFileSankaIkai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sk-nokaiin.csv
@@ -67,6 +83,8 @@ set iFileShiharai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52
 click btnSankaIkaiCheck
 wait-long FormLogView2 60
 show-table Table
+must expect-table-contains Table 会員が登録されていません
+must expect-table-contains Table データベースは更新していません
 click btnClose
 wait FormKyuDataIko2
 set iFileSankaIkai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sk-sjis.csv
@@ -74,6 +92,7 @@ set iFileShiharai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52
 click btnSankaIkaiCheck
 wait-long FormLogView2 60
 show-table Table
+must expect-table-contains Table 会員の会費：4件（空 2件／口座① 2件）
 click btnClose
 wait FormKyuDataIko2
 set iFileSankaIkai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sk-u8nobom.csv
@@ -81,6 +100,7 @@ set iFileShiharai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52
 click btnSankaIkaiCheck
 wait-long FormLogView2 60
 show-table Table
+must expect-table-contains Table 見出し「会員ｺｰﾄﾞ」がありません
 click btnClose
 wait FormKyuDataIko2
 set iFileSankaIkai "D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sk.csv"
@@ -88,26 +108,29 @@ set iFileShiharai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52
 click btnSankaIkaiCheck
 wait-long FormLogView2 60
 show-table Table
+must expect-table-contains Table 会員の会費：4件（空 2件／口座① 2件）
 click btnClose
 wait FormKyuDataIko2
-expect-sql 0 SELECT COUNT(*) FROM t_kaiin_kaihi WHERE KaihiShiharai = 0
+must expect-sql 0 SELECT COUNT(*) FROM t_kaiin_kaihi WHERE KaihiShiharai = 0
 click btnSankaIkaiExec
 msgbox No
 wait FormKyuDataIko2
-expect-sql 0 SELECT COUNT(*) FROM t_kaiin_kaihi WHERE KaihiShiharai = 0
+must expect-sql 0 SELECT COUNT(*) FROM t_kaiin_kaihi WHERE KaihiShiharai = 0
 click btnSankaIkaiExec
 msgbox Yes
 wait-long FormLogView2 60
 show-table Table
+must expect-table-contains Table 会費が変わる会員：1人
 capture sk-exec
 click btnClose
 wait FormKyuDataIko2
-show-sql SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = 2
-expect-sql 2 SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = 2 AND KaihiShiharai = 0
+must expect-sql 4 SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = 2
+must expect-sql 2 SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = 2 AND KaihiShiharai = 0
 click btnSankaIkaiExec
 msgbox Yes
 wait-long FormLogView2 60
 show-table Table
+must expect-table-contains Table 会費が変わる会員：0人／変更なし：1人
 click btnClose
 wait FormKyuDataIko2
 click btnClose
@@ -121,10 +144,10 @@ key F5
 msgbox Yes
 msgbox OK
 wait FormHikiotoshi2
-show-sql SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaiin = 2 AND Hiki_DateYM = #2027/01/01#
-show-sql SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaiin = 2 AND Hiki_DateYM = #2027/01/01# AND Hiki_Shiharai = 0
-show-sql SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE ID_Kaiin = 2 AND Hiki_DateYM = #2027/01/01# AND Hiki_Shiharai = 0
-show-sql SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE ID_Kaiin = 2 AND Hiki_DateYM = #2027/01/01# AND Hiki_Shiharai = 1
+must expect-sql 4 SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaiin = 2 AND Hiki_DateYM = #2027/01/01#
+must expect-sql 2 SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaiin = 2 AND Hiki_DateYM = #2027/01/01# AND Hiki_Shiharai = 0
+must expect-sql 10650 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE ID_Kaiin = 2 AND Hiki_DateYM = #2027/01/01# AND Hiki_Shiharai = 0
+must expect-sql 15000 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE ID_Kaiin = 2 AND Hiki_DateYM = #2027/01/01# AND Hiki_Shiharai = 1
 key F12
 wait FormMain2
 click btnCreateBankFile
@@ -135,6 +158,8 @@ key F11
 filedialog out\FB.TXT
 wait FormLogView2
 show-table Table
+must expect-table-contains Table 口座引落以外の明細13件は対象外としました
+must expect-table-contains Table 合計金額：223,416円
 click btnClose
 wait FormCreateBankFile2
 key F12

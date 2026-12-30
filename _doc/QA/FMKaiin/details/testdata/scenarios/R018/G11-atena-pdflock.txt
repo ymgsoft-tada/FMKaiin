@@ -1,4 +1,6 @@
-# R018 宛名ラベルの PDF を、別のプロセスが開いたままのファイルへ上書き保存する（demo）。知らせと、元のファイルが無事かを見る
+# G11-atena-pdflock 宛名ラベル（demo）のプレビューから PDF を保存し、別のプロセスが開いたままのそのファイルへ上書き保存する
+#   期待値: 上書きの確認に「はい」で答えると、保存できないことを知らせて、もとの PDF を変えない（前の回の R018 の D5 で OK とした動き。知らせの文は決めていないので、知らせが出ることだけを見る）
+#   PDF の中身は G11-atena-demo で照らす。照らすのは G11-atena-pdflock.check.py（もとの PDF が変わらないこと）
 #db qa-demo
 #timeout 600
 login 1 mihon
@@ -11,10 +13,12 @@ wait-long FormReportPreview2 900
 click btnSave
 filedialog out\lock.pdf
 wait-long FormReportPreview2 300
+expect-file out\lock.pdf exists
 file-info out\lock.pdf
+copy out\lock.pdf out\lock-mae.pdf
 lock out\lock.pdf
 click btnSave
-filedialog-ow out\lock.pdf Yes
+filedialog-over out\lock.pdf Yes
 sleep 1500
 show-top
 msgbox OK

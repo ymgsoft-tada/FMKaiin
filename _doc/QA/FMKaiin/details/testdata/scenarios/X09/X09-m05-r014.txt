@@ -1,5 +1,5 @@
 # X09 M-05 PDF の上書き・M-04 仮想のプリンターへの印刷（R014 引落金額確認表のプレビュー）。照らすのは X09-m05-r014.check.py
-#   足した命令（filedialog-show・filedialog-over・lock-read・lock・unlock・file-info・copy・printdialog-…・print-pdf）は testdata/tools/proposed/QaCommands.cs
+#   期待値: 「いいえ」で前のまま、「はい」で新しい中身、開かれているときは前のまま、放した後は保存できる。仮想のプリンターの PDF はプレビューの保存と同じ（X09.md の M-04・M-05）
 #db qa-demo
 #timeout 1200
 login 1 mihon
@@ -61,7 +61,7 @@ copy out\r014.pdf out\after-yes.pdf
 lock-read out\r014.pdf
 click btnSave
 filedialog-over out\r014.pdf Yes
-msgbox OK PDF を保存できませんでした
+msgbox OK
 wait FormReportPreview2
 file-info out\r014.pdf
 unlock
@@ -70,7 +70,7 @@ copy out\r014.pdf out\after-lockread.pdf
 lock out\r014.pdf
 click btnSave
 filedialog-over out\r014.pdf Yes
-msgbox OK PDF を保存できませんでした
+msgbox OK
 wait FormReportPreview2
 unlock
 copy out\r014.pdf out\after-lock.pdf

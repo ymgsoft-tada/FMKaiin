@@ -1,4 +1,7 @@
-# F020 QA-082（要確認）: 対象が 0 人になった、作成済みの月を作り直すと、行が消える。いまの動きを記録する
+# F020: 対象が 0 人になった（全員を退会にした）、作成済みの月 2026/12 を作り直す
+#   期待値は今の動き（QA-082 は仕様か決まっていない）: 作成済みの行が全部消え、「対象となるデータがありません。」とだけ出る
+#qa QA-082
+#spec-open QA-082
 #db qa-demo
 #timeout 300
 sql UPDATE t_kaiin SET Kaiin_TypeZaiseki = 3, Kaiin_DateTaikai = #2020/01/31#
@@ -10,11 +13,11 @@ click btnHikiotoshi
 wait-long FormHikiotoshi2 60
 set iDateYM 2026/12/01
 wait FormHikiotoshi2
-show-value iTotalCost.Value
+expect-value iTotalCost.Value 271466
 key F5
 msgbox Yes
 msgbox Yes
-msgbox OK
+msgbox OK 対象となるデータがありません
 wait FormHikiotoshi2
 show-value dvGrid.Count
-show-sql SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01#
+must expect-sql 0 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01#

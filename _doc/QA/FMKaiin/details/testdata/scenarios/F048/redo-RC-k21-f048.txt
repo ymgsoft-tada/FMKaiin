@@ -1,4 +1,6 @@
-# RC-k21-f048 K-21: 医会会費マスタの追加（F048）だけを流す（RC-k21-master の最後の段と同じ）
+# RC-k21-f048 K-21: 医会会費マスタの追加（F048）で、IME で確定した文字が、打鍵と同じ桁と文字の制限を通るか（RC-k21-master の最後の段と同じ）
+#   期待値: 桁は product-model.md の「桁」。数字の欄に全角の数字は入らない。口座名義カナは半角のカナになる（forms/F048.md の A6）
+#   ime-commit は、キーを送らずに、欄の IME の文脈へ文字列を入れて確定させる命令（tools/FhCommands.cs）
 #db qa-demo
 #timeout 600
 login 1 mihon
@@ -13,15 +15,15 @@ set iKbnKaihi index:2
 type iCode 99990
 type iName
 ime-commit iName {会*31}
-expect-text iName 会会会会会会会会会会会会会会会会会会会会会会会会会会会会会会
+must expect-text iName 会会会会会会会会会会会会会会会会会会会会会会会会会会会会会会
 type iShortName
 ime-commit iShortName {略*31}
-expect-text iShortName 略略略略略略略略略略略略略略略略略略略略略略略略略略略略略略
+must expect-text iShortName 略略略略略略略略略略略略略略略略略略略略略略略略略略略略略略
 type iBiko
 ime-commit iBiko {備*21}
-expect-text iBiko 備備備備備備備備備備備備備備備備備備備備
+must expect-text iBiko 備備備備備備備備備備備備備備備備備備備備
 ime-commit iCost1 １２３
-expect-text iCost1 
+must expect-text iCost1 
 ime-commit iKaihiGunCode １２
 show-text iKaihiGunCode
 type iKaihiGunCode 9999
@@ -31,15 +33,15 @@ set iKozaType index:1
 type iKozaNo 0000001
 type iKozaName
 ime-commit iKozaName 見本,名義{名*15}
-expect-text iKozaName 見本，名義名名名名名名名名名名
+must expect-text iKozaName 見本，名義名名名名名名名名名名
 type iKozaName 見本,名義{名*15}
-expect-text iKozaName 見本，名義名名名名名名名名名名
+must expect-text iKozaName 見本，名義名名名名名名名名名名
 type iKozaNameKana
 ime-commit iKozaNameKana めいぎ漢字{カ*30}
-expect-text iKozaNameKana ﾒｲｷﾞｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶ
+must expect-text iKozaNameKana ﾒｲｷﾞｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶ
 type iKozaNameKana めいぎ漢字{カ*30}
-expect-text iKozaNameKana ﾒｲｷﾞｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶ
+must expect-text iKozaNameKana ﾒｲｷﾞｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶｶ
 set iKaihiZokusei index:1
 key F11
 wait FormMasterKaihi2
-expect-sql 1 SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi = 99990 AND LEN(Kaihi_Name) = 30 AND LEN(Kaihi_ShortName) = 30 AND LEN(Kaihi_Biko) = 20 AND Kaihi_BankKozaName LIKE '見本，名義名%' AND LEN(Kaihi_BankKozaName) = 15 AND Kaihi_BankKozaNameKana LIKE 'ﾒｲｷﾞｶ%' AND LEN(Kaihi_BankKozaNameKana) = 30
+must expect-sql 1 SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi = 99990 AND LEN(Kaihi_Name) = 30 AND LEN(Kaihi_ShortName) = 30 AND LEN(Kaihi_Biko) = 20 AND Kaihi_BankKozaName LIKE '見本，名義名%' AND LEN(Kaihi_BankKozaName) = 15 AND Kaihi_BankKozaNameKana LIKE 'ﾒｲｷﾞｶ%' AND LEN(Kaihi_BankKozaNameKana) = 30

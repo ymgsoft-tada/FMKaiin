@@ -1,7 +1,8 @@
-# QA-134 と同じ原因で NG になる（期待は正しい動き: 同じ 2019 年分なら、出す日によらず同じ題）
-# X08-r007-era 年会費内訳書（R007）の題。対象年の欄は、初めの値が「今日」のまま月日を隠して持つ。
-#   「2019」は今日開いた画面に打つ（隠れた月日は今日のもの）。set で欄に「2019/04/30」「2019/05/01」を入れるのは、その日に画面を開いて年を打たずに出したときと同じ値を作るため
-#   照らすのは X08-r007-era.check.py（PDF の 1 ページめの題）
+# 年会費内訳書（R007）の対象年: 開いたときの値と、帳票の題の元号
+#   期待値: 開いたときの値は今年の 12 月 31 日（年の欄を打ったときと同じ。月が 12、日が 31 で比べるので、年が変わっても通る）
+#   期待値: 帳票の題の元号と年は、出したときの欄の表示と同じ。開いたまま出しても、「2019」「H31」と打って出しても同じ（2019 年分は「令和01年分」）
+#   照らすのは X08-r007-era.check.py（PDF の 1 ページめの題と、result.log の show-text の欄の表示）
+#qa QA-134
 #db qa-demo
 #timeout 900
 login 1 mihon
@@ -9,11 +10,29 @@ wait FormMain2
 click navKaiin
 click btnRepKaihiUchiwakeYear
 wait FormOutKaihiUchiwakeYear2
+# (a) 開いたまま出す
+must expect-value iTaishoYear.Value.Month 12
+must expect-value iTaishoYear.Value.Day 31
+must expect-value-sql iTaishoYear.Value.Year SELECT Year(Date())
+set iKaiinFrom index:0
+set iKaiinTo index:0
+show-value iTaishoYear.Value
+show-text iTaishoYear
+key F9
+wait-long FormReportPreview2 300
+click btnSave
+filedialog out\open.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiUchiwakeYear2
+# (b) 「2019」と打って出す
 type iTaishoYear 2019
 press Tab
 set iKaiinFrom index:0
 set iKaiinTo index:0
-show-value iTaishoYear.Value
+must expect-value iTaishoYear.Value.Year 2019
+must expect-value iTaishoYear.Value.Month 12
+must expect-value iTaishoYear.Value.Day 31
 show-text iTaishoYear
 key F9
 wait-long FormReportPreview2 300
@@ -22,27 +41,19 @@ filedialog out\t2019.pdf
 wait-long FormReportPreview2 600
 close
 wait FormOutKaihiUchiwakeYear2
-set iTaishoYear 2019/04/30
+# (c) 「H31」と打って出す
+type iTaishoYear H31
+press Tab
 set iKaiinFrom index:0
 set iKaiinTo index:0
-show-value iTaishoYear.Value
+must expect-value iTaishoYear.Value.Year 2019
+must expect-value iTaishoYear.Value.Month 12
+must expect-value iTaishoYear.Value.Day 31
 show-text iTaishoYear
 key F9
 wait-long FormReportPreview2 300
 click btnSave
-filedialog out\e0430.pdf
-wait-long FormReportPreview2 600
-close
-wait FormOutKaihiUchiwakeYear2
-set iTaishoYear 2019/05/01
-set iKaiinFrom index:0
-set iKaiinTo index:0
-show-value iTaishoYear.Value
-show-text iTaishoYear
-key F9
-wait-long FormReportPreview2 300
-click btnSave
-filedialog out\e0501.pdf
+filedialog out\tH31.pdf
 wait-long FormReportPreview2 600
 close
 wait FormOutKaihiUchiwakeYear2

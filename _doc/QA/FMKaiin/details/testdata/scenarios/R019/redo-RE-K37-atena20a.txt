@@ -1,4 +1,8 @@
 # F031 宛名ラベルの画面から、R018〜R020（PDF）と R035（CSV）を出す（load20a）。照らすのは redo-RE-K37-atena20a.check.py（条件は redo-RE-K37-atena20a.cases.json）
+#   期待値は、dump-sql で書き出した表から g11atena.py が組み立てる
+#   印字の位置のずれは、この PC に残る古い余白の値の分（QA-164）を期待値にしてある（chkatena.py の SHIFT）
+#qa QA-164
+#spec-open QA-164
 #db qa-load
 #timeout 3000
 wait-long FormLogin2 300

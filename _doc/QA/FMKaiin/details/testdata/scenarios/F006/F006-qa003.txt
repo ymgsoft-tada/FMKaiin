@@ -1,4 +1,6 @@
-# F006-qa003 【NG になる: QA-003】会費予定額調整の月分に無い月（2026/13）を打って F11 を押すと、知らせが出て止まるのが正しい。いまは知らせなしに閉じ、前の 2026/05 のまま残る
+# F006-qa003 会費予定額調整の月分に無い月（2026/13）を打って F11 を押す
+# 期待値: その欄で「日付として読めない」と知らせて、登録せずに画面に留まる（台帳 QA-003 の「正しくは」。この画面の誤りは、欄の横の知らせで出る）
+#qa QA-003
 # 足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
 #db qa-demo
 #timeout 600
@@ -15,5 +17,5 @@ select-row grid 0 0
 call sgrid.SelectInput
 type iDateYM 2026/13
 vkey F11
-msgbox OK
+must expect-tooltip 日付
 wait FormKaiin2_DlgChosei

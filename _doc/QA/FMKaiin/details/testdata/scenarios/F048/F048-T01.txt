@@ -1,7 +1,9 @@
-# QA-005（NG になる）: コードの欄で Ctrl+Shift+6 を押すと、見えない制御文字が入り、登録するとコードが空で保存される
-#   期待値: 制御文字は入らない。入ったときも、コードは 77777 で保存されるか、登録を止めて知らせる
+# F048 医会会費マスタの追加: コードの欄で Ctrl+Shift+6、支店コードの欄で Ctrl+Shift+- を押してから登録する
+#   期待値: 制御文字は入らない。入ったときも、コードは 77777・支店は 611 で保存されるか、登録を止めて知らせる（QA-005 の正しくは）
 #   足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
+#qa QA-005
 #db qa-demo
+#timeout 600
 login 1 mihon
 wait FormMain2
 click navMaster
@@ -12,17 +14,17 @@ wait FormMasterKaihi2_DlgEntry
 set iKbnKaihi index:1
 type iCode 77777
 vkey Ctrl+Shift+D6
-show-text iCode
+must expect-text iCode 77777
 type iName 制御文字の確かめ
 type iShortName 制御文字の確かめ
 set iKaihiZokusei index:41
 type iBankCD 138
 type iShitenCD 611
 vkey Ctrl+Shift+OemMinus
-show-text iShitenCD
+must expect-text iShitenCD 611
 capture F048-T01-before
 key F11
 wait FormMasterKaihi2
 capture F048-T01-list
-show-sql SELECT COUNT(*) FROM t_kaihi WHERE Kaihi_Name = '制御文字の確かめ' AND CD_Kaihi IS NULL AND Kaihi_BankCodeShiten IS NULL
+must expect-sql 0 SELECT COUNT(*) FROM t_kaihi WHERE Kaihi_Name = '制御文字の確かめ' AND CD_Kaihi IS NULL AND Kaihi_BankCodeShiten IS NULL
 expect-sql 1 SELECT COUNT(*) FROM t_kaihi WHERE Kaihi_Name = '制御文字の確かめ' AND CD_Kaihi = 77777 AND Kaihi_BankCodeShiten = 611

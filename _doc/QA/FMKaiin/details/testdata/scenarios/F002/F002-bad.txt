@@ -1,7 +1,15 @@
 # F002-bad データ復旧に、壊れた・違う・読めないファイルを渡す。どれも知らせて止まり、DB は変わらない
 # 期待値の根拠: AppDb.RestoreFromZip・checkRestoreFile、FormMain2.RestoreData。ファイルは make-bad-db.ps1・make-bad-dbz.py で作る
-# 失敗のたびにアプリがエラーログに書くので、最後にドライバーがエラーログで NG にする（期待どおり）。DB の比べはシナリオの外で行う
+# 期待値: どのファイルも失敗を知らせて止まり、作業用のフォルダー temp_re が残らず、DB は変わらない（会員 19 人。expected/demo/kensu.csv）
+#   全表・全列の比べはシナリオの外で行う
+#   ほかのプロセスが鍵をかけた .dbz は確かめない。共有を許さない鍵（lock）では、OS の開く画面が選ばせず、アプリまで届かない。読むことを許す鍵（lock-read）では、読めるので復旧が通る（2026-12-29 の F002 の記録の「道具や環境」）
 # <files> は、同じフォルダーの README.md の手順で作った、誤りのファイルのフォルダー。流す前に、そのフォルダーの絶対パスに書き換える
+#errlog-ok Cannot find central directory
+#errlog-ok 復元するData.dbが見つかりません
+#errlog-ok Unrecognized database format
+#errlog-ok 復元するData.dbを開けません
+#errlog-ok 会員管理システムのデータではありません
+#errlog-ok バージョンがシステムより新しいため
 #db qa-demo
 #timeout 1200
 copy <files>/notzip.dbz out\notzip.dbz
@@ -13,7 +21,6 @@ copy <files>/nodb.dbz out\nodb.dbz
 copy <files>/subdir.dbz out\subdir.dbz
 copy <files>/notkaiin.dbz out\notkaiin.dbz
 copy <files>/upper.dbz out\upper.dbz
-copy <files>/good.dbz out\good.dbz
 login 1 mihon
 wait-long FormMain2 60
 file-info Data.db
@@ -21,56 +28,49 @@ click btnDataRestore
 filedialog out\notzip.dbz
 msgbox OK 何らかの理由により
 wait FormMain2
-expect-file temp_re missing
+must expect-file temp_re missing
 click btnDataRestore
 filedialog out\empty.dbz
 msgbox OK 何らかの理由により
 wait FormMain2
-expect-file temp_re missing
+must expect-file temp_re missing
 click btnDataRestore
 filedialog out\cut.dbz
 msgbox OK 何らかの理由により
 wait FormMain2
-expect-file temp_re missing
+must expect-file temp_re missing
 click btnDataRestore
 filedialog out\garbagedb.dbz
 msgbox OK 何らかの理由により
 wait FormMain2
-expect-file temp_re missing
+must expect-file temp_re missing
 click btnDataRestore
 filedialog out\halfdb.dbz
 msgbox OK 何らかの理由により
 wait FormMain2
-expect-file temp_re missing
+must expect-file temp_re missing
 click btnDataRestore
 filedialog out\nodb.dbz
 msgbox OK 何らかの理由により
 wait FormMain2
-expect-file temp_re missing
+must expect-file temp_re missing
 click btnDataRestore
 filedialog out\subdir.dbz
 msgbox OK 何らかの理由により
 wait FormMain2
-expect-file temp_re missing
+must expect-file temp_re missing
 click btnDataRestore
 filedialog out\notkaiin.dbz
 msgbox OK 会員管理システムのデータではありません
 wait FormMain2
-expect-file temp_re missing
+must expect-file temp_re missing
 click btnDataRestore
 filedialog out\upper.dbz
 msgbox OK 9.9.9
 wait FormMain2
-expect-file temp_re missing
-lock out\good.dbz
-click btnDataRestore
-filedialog out\good.dbz
-msgbox OK 何らかの理由により
-wait FormMain2
-expect-file temp_re missing
-unlock
+must expect-file temp_re missing
 click btnDataRestore
 filedialog cancel
 wait FormMain2
 file-info Data.db
-show-sql SELECT COUNT(*) FROM t_kaiin
+must expect-sql 19 SELECT COUNT(*) FROM t_kaiin

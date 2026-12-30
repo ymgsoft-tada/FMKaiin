@@ -1,0 +1,22 @@
+# F028 未入金者用請求書で、対象年月を 2026/12 にした後に、無い月（2026/13）を打って、すぐ F9 を押す
+#   期待値（QA-003 の正しくは）: 帳票を出さずに、その欄で日付として読めないと知らせる
+#   知らせの言い回しと出し方（欄の横か、窓か）は決まっていないので比べない。窓で出たときは chk msgbox OK で閉じる。帳票が出ないことは、いちばん手前が条件の画面のままであること（msgbox-none）で確かめる
+#   もとは F028-F030-forms の中にあった
+#qa QA-003
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+click btnRepSeikyuMinyukin
+wait FormOutSeikyuMinyukin2
+type iTaishoYM 2026/12
+vkey Tab
+type iTaishoYM 2026/13
+vkey F9
+sleep 1500
+chk msgbox OK
+must msgbox-none
+expect-focus iTaishoYM
+key F12
+wait FormMain2

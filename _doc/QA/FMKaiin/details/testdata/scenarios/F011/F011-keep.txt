@@ -1,5 +1,6 @@
-# QA-074 で NG になる（いまの版では、プレビューを閉じたあとの「expect-value iKaiinTo.SelectedValue 2」で止まる。原因は F010 と同じ）
 # F011-keep 会員一覧表（F011）で、一度出したあとも会員コードの範囲が残り、同じ範囲でもう一度出せる
+#   期待値（QA-074 の正しくは）: 画面に見えている範囲のまま、2 回めも 1 ページだけ出る
+#qa QA-074
 #db qa-demo
 #timeout 600
 login 1 mihon

@@ -1,5 +1,7 @@
-# 上書きの はい・いいえ、鍵をかけた上書き、データの無い月。鍵のときの err.log への書き込みは想定どおり
-#   足した命令は R036/R036-commands.cs。使い方はそのファイルの先頭
+# R036-overwrite FB データを同じ名前のファイルへ保存し直す（上書きの確認に いいえ・はい）、開かれているファイルへ保存する、データの無い月で保存する。ログの CSV も作る
+# 期待値: 「いいえ」では変わらず、「はい」で上書きされる（中身は、同じ月を新しい名前で作ったものと同じ）。開かれているファイルとデータの無い月は、作れないことを実行結果に出して、もとのファイルを変えない
+#   開かれているファイルのときの、エラー ログへの書き込みは正しい動き（前の回の R036 の D5 で OK とした）。照らすのは R036-overwrite.check.py
+#errlog-ok 別のプロセスで使用されているため
 #db qa-boundary
 #timeout 1500
 login 1 mihon
@@ -10,56 +12,73 @@ wait FormCreateBankFile2
 type iDateYM 2026/11
 press Tab
 key F11
-filedialog out\b202701.TXT
+filedialog out\b202611.TXT
 wait FormLogView2
-chk click btnLog
-chk filedialog out\fb-log.csv
+must expect-table-contains Table FBデータの作成が完了しました。
+click btnLog
+filedialog out\fb-log.csv
 sleep 1500
 show-top
-chk msgbox OK
-chk wait FormLogView2
-chk click btnClose
+msgbox OK
+wait FormLogView2
+click btnClose
 wait FormCreateBankFile2
-file-info out\b202701.TXT
-key F11
-dialog-show
-filedialog-ow out\b202701.TXT No
-wait FormCreateBankFile2
+show-text iDateYM
+# 2026/10 を新しい名前で作る（上書きの「はい」の後の中身と比べる）
 type iDateYM 2026/10
 press Tab
 key F11
-filedialog-ow out\b202701.TXT Yes
+filedialog out\b202610.TXT
 wait FormLogView2
-chk show-table Table
+must expect-table-contains Table FBデータの作成が完了しました。
 click btnClose
 wait FormCreateBankFile2
-file-info out\b202701.TXT
+# 同じ名前: いいえ → 変わらない
+copy out\b202611.TXT out\ow-mae.TXT
+key F11
+dialog-show
+filedialog-over out\b202611.TXT No
+wait FormCreateBankFile2
+msgbox-none
+copy out\b202611.TXT out\ow-no.TXT
+# 同じ名前: はい → 2026/10 の中身で上書きする
+key F11
+filedialog-over out\b202611.TXT Yes
+wait FormLogView2
+must expect-table-contains Table FBデータの作成が完了しました。
+click btnClose
+wait FormCreateBankFile2
+file-info out\b202611.TXT
+# 開かれているファイルへ: 作れないことを実行結果に出して、もとのファイルを変えない
 put out\lock\ZENGIN.TXT mae
 lock out\lock\ZENGIN.TXT
 key F11
-filedialog-ow out\lock\ZENGIN.TXT Yes
+filedialog-over out\lock\ZENGIN.TXT Yes
 wait FormLogView2
-chk show-table Table
+dump-table Table out\lock.log.tsv
+must expect-table-lacks Table FBデータの作成が完了しました。
 capture locked
 click btnClose
 wait FormCreateBankFile2
 unlock
-file-info out\lock\ZENGIN.TXT
+copy out\lock\ZENGIN.TXT out\lock-after.TXT
+# 放した後は作れる
 key F11
-filedialog-ow out\lock\ZENGIN.TXT Yes
+filedialog-over out\lock\ZENGIN.TXT Yes
 wait FormLogView2
-chk expect-table-contains Table FBデータの作成が完了しました。
+must expect-table-contains Table FBデータの作成が完了しました。
 click btnClose
 wait FormCreateBankFile2
 file-info out\lock\ZENGIN.TXT
+# データの無い月: 作れないことを実行結果に出して、もとのファイルを変えない
 type iDateYM 2025/01
 press Tab
 key F11
-filedialog-ow out\lock\ZENGIN.TXT Yes
+filedialog-over out\lock\ZENGIN.TXT Yes
 wait FormLogView2
-chk show-table Table
+dump-table Table out\nodata.log.tsv
+must expect-table-lacks Table FBデータの作成が完了しました。
+capture nodata
 click btnClose
 wait FormCreateBankFile2
 file-info out\lock\ZENGIN.TXT
-type iDateYM 2026/11
-press Tab

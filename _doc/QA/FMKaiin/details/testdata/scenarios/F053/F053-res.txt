@@ -1,7 +1,8 @@
 # F053-res ハンドルの増え方を分ける: 保存の画面だけ（取り消し）を 20 回、実行結果の画面まで 20 回を 2 組（デモ用）
-# 足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
-#   命令 filedialog-over は scenarios/F033/filedialog-commands.cs のもの。ドライバーに足してから動かす
+#   足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
+#   filedialog-over は、同じ名前のファイルがあるパスを入れて、上書きの確認に答える命令（tools/QaCommands.cs）
 #   保存の画面を開いて取り消すだけでも、ハンドルは 1 回で約 25 増える（2026-12-29 の F053 の C6）。実行結果の画面まで開いたときと、増え方を比べる
+#look 量（res）を測って、人が増え方を比べるだけ。増えてよい上限が決まっていない
 #db qa-demo
 #timeout 1500
 login 1 mihon

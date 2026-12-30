@@ -1,5 +1,7 @@
-# X04-rel 配る形（Release の出力）で、ログイン・主な画面・PDF・Excel・FB データ・CSV を 1 つずつ出す
-# 同じシナリオを Debug の検査用ビルドでも流して、出力を比べる（流し方は README.md）
+# 配る形（Release の出力）で、ログイン・主な画面・PDF・Excel・FB データ・CSV を 1 つずつ出す
+#   期待値: 会員の一覧の初めの表示は 14 件（expected/demo/kensu.csv）。4 つの出力のファイルができる。中身は、同じシナリオを Debug の検査用ビルドで流して X04-compare.py で比べる（流し方は README.md）
+#   ログイン画面の初めの値は、Release と Debug で違う（A-09）ので表示だけ
+#   Release は qa-run-ui-x04.sh で流す（README.md）。比べる Debug の半分は、検査用ビルドで同じシナリオを流す
 #db qa-demo
 #timeout 1500
 
@@ -28,7 +30,7 @@ wait FormMain2
 click navKaiin
 click btnKaiin
 wait FormKaiin2
-show-value dvKaiin.Count
+must expect-value dvKaiin.Count 14
 capture X04-kaiin
 key F10
 filedialog out\kaiin.csv

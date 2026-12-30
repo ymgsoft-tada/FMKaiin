@@ -1,4 +1,6 @@
 # FH-bankf5 銀行情報の入力（F037）の F5 から銀行コード選択（F049）を開き、選んだ値を受け取るか。あわせて、IME の確定を道具で起こせるかを試す
+#   期待値: 選んだ銀行と支店のコードと名前を受け取り、F12 で取り消すと前の値が残る（notes/cannot-check.md の K-18）。件数は F049-sel と同じ
+#   ime-commit は、キーを送らずに、欄の IME の文脈へ文字列を入れて確定させる命令（tools/FhCommands.cs）
 #db qa-demo
 #timeout 900
 login 1 mihon
@@ -18,18 +20,18 @@ kbd
 show-value iBank.ImeMode
 ime-commit iBank よこはま
 show-text iBank
-show-value dvBC.Count
+must expect-value dvBC.Count 345
 type iBank 2304
 type iShiten 1
-show-value dvBC.Count
+must expect-value dvBC.Count 1
 focus grid
 vkey Enter
 wait FormMasterBasic2_Bank_DlgEntry
-expect-text iBankCode 2304
-expect-text iShitenCode 1
-show-text iNameBank
-show-text iNameShiten
-show-focus
+must expect-text iBankCode 2304
+must expect-text iShitenCode 1
+must expect-text iNameBank 神奈川県医師信用組合
+must expect-text iNameShiten 本店
+must expect-focus iBankCode
 vkey F5
 wait FormSelectorBankCode2
 key F12

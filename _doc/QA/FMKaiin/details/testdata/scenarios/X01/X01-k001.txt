@@ -1,6 +1,9 @@
+# 年を打ち間違えて(2207/01)直して(2027/01)から引落データを作ると、打ち直した年月の 1 日で作られるか。引落金額確認表の年月の欄でも同じ打ち直しをする
+#   期待値: 欄の値は 2027/01/01、作られる行は 83 行・276,466 円（QA-001 の「正しくは」と expected/demo/hikiotoshi_month.csv の 2027/01）
+#   前の版（1.0.1）との比べにも使う（go.sh。比べの記録は runs/2026-12-29/cross/X01.md）
+#qa QA-001
 #db qa-demo
 #timeout 900
-# QA-001 の前の版との比べ: 年を打ち間違えて(2207/01)直して(2027/01)から、引落データを作成する
 login 1 mihon
 wait FormMain2
 click navHikiotoshi
@@ -11,7 +14,7 @@ vkey Tab
 show-value iDateYM.Value
 type iDateYM 2027/01
 vkey Tab
-show-value iDateYM.Value
+must expect-value iDateYM.Value 2027/01/01
 show-text iDateYM
 capture k001-ym
 key F5
@@ -19,10 +22,9 @@ msgbox Yes
 msgbox OK
 wait-long FormHikiotoshi2 900
 capture k001-made
-show-sql SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/01#
-show-sql SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/01#
-show-sql SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/31#
-show-sql SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/31#
+must expect-sql 83 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/01#
+must expect-sql 276466 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/01#
+must expect-sql 0 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/31#
 key F12
 wait FormMain2
 # 年月日の欄は対象外。年月だけの欄: 引落金額確認表でも同じ打ち直しをする
@@ -32,6 +34,6 @@ type iTaishoYM 2207/01
 vkey Tab
 type iTaishoYM 2026/12
 vkey Tab
-show-value iTaishoYM.Value
+must expect-value iTaishoYM.Value 2026/12/01
 key F12
 wait FormMain2

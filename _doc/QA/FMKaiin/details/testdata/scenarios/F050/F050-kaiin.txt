@@ -1,7 +1,11 @@
-# F050 会員・医療機関・会費: 必須のファイル・対象外のファイル・誤りの行の扱いと、会員と医療機関の突合・移行。移行の前後の DB は F007-difftsv.py で全列を比べる
+# F050 会員・医療機関・会費: 必須のファイル・対象外のファイル・誤りの行の扱いと、会員と医療機関の突合・移行
+#   期待値: forms/F050.md で正しいとした動き（誤りが 1 つでもあれば何も更新しない。突合では DB は変わらない。同じファイルの 2 回めの移行は「変更なし」）
+#   名称の無い医療機関は、画面と同じく名称を必須にして止める（QA-105 の正しくは）。在籍区分「在籍」で今日より前の退会年月日がある会員は、誤りにして止める（QA-104 の正しくは）
+#   どちらも、直し方（行の誤りにするか、警告にするか）で後ろの流れが変わるので、移行の後の DB を must で見る
+#   移行の前後の DB は F007-difftsv.py で全列を比べる（このシナリオの外）
 # SU のパスワードは書かない。流す前に testdata/tools/fill-su-password.ps1 で埋めた写しを作る（testdata/README.md）
-#   QA-104（在籍のまま過去の退会年月日が入る。会員 20002）は、最後の show-table dvKaiin と DB の比べで見る（expect で止めない）
 #   CSV のパスは、gen.py（F007/F007-gen.py）で作った W/scen/G12/data を指す。別の場所に作ったら書き換える
+#qa QA-104 QA-105
 #db qa-demo
 #timeout 1500
 login 0 <SUのパスワード>
@@ -21,12 +25,14 @@ set iFileGunKoza
 click btnKaihiCheck
 wait-long FormLogView2 60
 show-table Table
+must expect-table-contains Table 取込対象のファイルではありません
 click btnClose
 wait FormKyuDataIko2
 click btnKaihiExec
 msgbox Yes
 wait-long FormLogView2 60
 show-table Table
+must expect-table-contains Table データベースは更新していません
 click btnClose
 wait FormKyuDataIko2
 set iFileKaihi1
@@ -42,15 +48,18 @@ set iFileYomikae D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c
 click btnIryoKikanCheck
 wait-long FormLogView2 60
 show-table Table
+must expect-table-contains Table 退会区分「休会」が正しくありません
+must expect-table-contains Table データベースは更新していません
 click btnClose
 wait FormKyuDataIko2
 set iFileIryoKikan D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-kikan.csv
 click btnIryoKikanCheck
 wait-long FormLogView2 60
 show-table Table
+must expect-table-contains Table 突合のみ実行します
 click btnClose
 wait FormKyuDataIko2
-expect-sql 6 SELECT COUNT(*) FROM t_iryokikan
+must expect-sql 6 SELECT COUNT(*) FROM t_iryokikan
 click btnIryoKikanExec
 msgbox Yes
 wait-long FormLogView2 60
@@ -58,6 +67,7 @@ show-table Table
 click btnClose
 wait FormKyuDataIko2
 show-sql SELECT COUNT(*) FROM t_iryokikan
+must expect-sql 0 SELECT COUNT(*) FROM t_iryokikan WHERE IRK_Name IS NULL OR IRK_Name = ''
 # 会員
 set tabMain index:2
 set iFileKaiinExcel
@@ -71,6 +81,8 @@ set iFileKaiinYomikae D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe
 click btnKaiinCheck
 wait-long FormLogView2 60
 show-table Table
+must expect-table-contains Table 医療機関マスターに登録されていません
+must expect-table-contains Table データベースは更新していません
 click btnClose
 wait FormKyuDataIko2
 set iFileKaiinExcel D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-kaiin-bad.csv
@@ -78,6 +90,8 @@ set iFileKaiinText D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a5
 click btnKaiinCheck
 wait-long FormLogView2 60
 show-table Table
+must expect-table-contains Table 会員コード「1000000」が正しくありません
+must expect-table-contains Table データベースは更新していません
 click btnClose
 wait FormKyuDataIko2
 set iFileKaiinExcel D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-kaiin.csv
@@ -85,9 +99,10 @@ set iFileKaiinText D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a5
 click btnKaiinCheck
 wait-long FormLogView2 60
 show-table Table
+must expect-table-contains Table 突合のみ実行します
 click btnClose
 wait FormKyuDataIko2
-expect-sql 19 SELECT COUNT(*) FROM t_kaiin
+must expect-sql 19 SELECT COUNT(*) FROM t_kaiin
 click btnKaiinExec
 msgbox Yes
 wait-long FormLogView2 60
@@ -96,16 +111,20 @@ capture kaiin-exec
 click btnClose
 wait FormKyuDataIko2
 show-sql SELECT COUNT(*) FROM t_kaiin
+must expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE CD_Kaiin = 20002 AND Kaiin_TypeZaiseki = 1 AND Kaiin_DateTaikai IS NOT NULL AND Kaiin_DateTaikai <= Date()
 click btnKaiinExec
 msgbox Yes
 wait-long FormLogView2 60
 show-table Table
+must expect-table-contains Table 変更なし：3件
 click btnClose
 wait FormKyuDataIko2
 click btnClose
 wait FormMain2
-# 移行した会員を会員の画面で開いて、何も変えずに登録する
+# 移行した会員が会員データの一覧に出る（forms/F050.md の B8）
 click navKaiin
 click btnKaiin
 wait-long FormKaiin2 60
 show-table dvKaiin
+must expect-table-contains dvKaiin 20001
+must expect-table-contains dvKaiin 20002

@@ -1,4 +1,6 @@
-# F004-2-hidden-kaihi 【NG になる: QA-055】「表示しない」にした県医の会費を持つ会員 10013 で、医師会の一覧を Tab で通ってから F11。会費は消えず、2027/01 の引落が 15,933 円のままなのが正しい
+# F004-2-hidden-kaihi 「表示しない」にした県医の会費を持つ会員 10013 で、医師会の一覧を Tab で通ってから F11
+# 期待値: 医師会の会費設定 3 行は消えず、2027/01 の引落は 15,933 円のまま（台帳 QA-055。金額は expected/demo/hikiotoshi_kaiin.csv）
+#qa QA-055
 # 足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
 #db qa-demo
 #timeout 300
@@ -28,6 +30,5 @@ key F5
 msgbox Yes
 msgbox OK
 wait FormHikiotoshi2
-chk expect-sql 15933 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE ID_Kaiin = 13 AND Hiki_DateYM = #2027/01/01#
-expect-sql 3 SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = 13 AND KaihiTypeIkai IN (1,2,3) AND ID_Kaihi > 0
-expect-sql 15933 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE ID_Kaiin = 13 AND Hiki_DateYM = #2027/01/01#
+must expect-sql 3 SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = 13 AND KaihiTypeIkai IN (1,2,3) AND ID_Kaihi > 0
+must expect-sql 15933 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE ID_Kaiin = 13 AND Hiki_DateYM = #2027/01/01#

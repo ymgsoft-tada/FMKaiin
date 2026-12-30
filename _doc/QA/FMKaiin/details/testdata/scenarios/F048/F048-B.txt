@@ -23,7 +23,7 @@ type iCode 70001
 close
 msgbox No 入力内容をキャンセルします
 wait FormMasterKaihi2_DlgEntry
-expect-text iCode 70001
+must expect-text iCode 70001
 # F11 の二度押し（登録できる状態）
 set iKbnKaihi index:1
 type iName 二度押し
@@ -31,13 +31,13 @@ type iShortName 二度押し
 set iKaihiZokusei index:41
 vkey F11 2
 wait FormMasterKaihi2
-expect-value dvKaihi.Count 1147
-expect-sql 1 SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi = 70001
-expect-sql 0 SELECT COUNT(*) FROM (SELECT ID_Kaihi FROM t_kaihi GROUP BY ID_Kaihi HAVING COUNT(*) > 1)
+must expect-value dvKaihi.Count 1147
+must expect-sql 1 SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi = 70001
+must expect-sql 0 SELECT COUNT(*) FROM (SELECT ID_Kaihi FROM t_kaihi GROUP BY ID_Kaihi HAVING COUNT(*) > 1)
 # コピー追加: 何も変えずに閉じる → 確かめなし。二度押し
 key F5
 wait FormMasterKaihi2_DlgEntry
-expect-text iCode
+must expect-text iCode
 expect-focus iKbnKaihi
 key F12
 wait FormMasterKaihi2
@@ -47,5 +47,5 @@ type iCode 70002
 vkey F11 2
 sleep 700
 wait FormMasterKaihi2
-expect-value dvKaihi.Count 1148
-expect-sql 1 SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi = 70002
+must expect-value dvKaihi.Count 1148
+must expect-sql 1 SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi = 70002

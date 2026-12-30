@@ -1,17 +1,11 @@
-# X05-kadd2 の後の作業フォルダーで、もう一度起動して、追加した会員を開く（QA_REUSE で使う）
+# X05-kadd2 の後の作業フォルダーで、もう一度起動して、会員の一覧と DB を見る（QA_REUSE で使う）
+#   期待値: 失敗した追加は残らない（一覧は 14 件、ID 20 の会員は無い）
+#qa QA-083
 #timeout 600
 login 1 mihon
 wait-long FormMain2 300
 click navKaiin
 click btnKaiin
 wait-long FormKaiin2 120
-show-value dvKaiin.Count
-show-sql SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = 20
-select-row grid 14
-key F3
-wait FormKaiin2_DlgEntry
-show-text iCode
-show-table dvKaiinKaihiIshikai
-capture reopen
-close
-wait FormKaiin2
+must expect-value dvKaiin.Count 14
+must expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 20

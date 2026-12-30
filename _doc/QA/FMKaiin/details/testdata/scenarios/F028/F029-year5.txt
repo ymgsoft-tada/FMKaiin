@@ -1,0 +1,22 @@
+# F029 年間会費徴収明細書で、対象年を 2025 にした後に、5 桁の年（20261）を打って、すぐ F9 を押す
+#   期待値（QA-003 の正しくは）: 帳票を出さずに、その欄で日付として読めないと知らせる
+#   知らせの言い回しと出し方（欄の横か、窓か）は決まっていないので比べない。窓で出たときは chk msgbox OK で閉じる。帳票が出ないことは、いちばん手前が条件の画面のままであること（msgbox-none）で確かめる
+#   もとは F028-F030-forms の中にあった
+#qa QA-003
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+click btnRepChosyuMeisaiYear
+wait FormOutChosyuMeisaiYear2
+type iTaishoYear 2025
+vkey Tab
+type iTaishoYear 20261
+vkey F9
+sleep 1500
+chk msgbox OK
+must msgbox-none
+expect-focus iTaishoYear
+key F12
+wait FormMain2

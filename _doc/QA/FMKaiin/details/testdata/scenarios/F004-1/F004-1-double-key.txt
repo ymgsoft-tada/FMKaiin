@@ -1,4 +1,5 @@
 # F004-1-double-key F2・F11 を 50 ミリ秒おきに 6 回押しても、画面は 1 つ・登録は 1 件
+# 期待値: 会員 10020 が 1 件だけでき、医師会の会費設定（日医・県医・市医）が 3 行（product-model.md の「取りうる値」）
 # 足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
 #db qa-demo
 #timeout 300

@@ -1,22 +1,20 @@
 # F002-auth-admin 権限によるメインメニューの違い（FormMain2.ApplyAuth・RegisterMenuActions）
+# 期待値: 管理者はメニューが全部見え、旧データ移行（SU だけのもの）だけが隠れる（product-model.md の 1 章）
 #db qa-demo
 #timeout 600
 login 1 mihon
 wait-long FormMain2 60
-show-value lblLoginUser.Text
-show-value navMaster.Visible
-show-value btnDataSave.Visible
-show-value btnDataRestore.Visible
-show-value btnRemoteSupport.Visible
-show-value btnLogout.Visible
+must expect-text lblLoginUser ログイン：見本　花子
 show-value btnDataSave.Left
 show-value btnDataRestore.Left
 show-value btnRemoteSupport.Left
 show-value btnLogout.Left
 capture main
-expect-visible navMaster true
-expect-visible btnDataRestore true
+must expect-visible navMaster true
+must expect-visible btnDataRestore true
+must expect-visible btnDataSave true
+must expect-visible btnRemoteSupport true
+must expect-visible btnLogout true
 click navMaster
-show-value btnMasterKyuDataIko.Visible
-expect-visible btnMasterKyuDataIko false
+must expect-visible btnMasterKyuDataIko false
 capture master

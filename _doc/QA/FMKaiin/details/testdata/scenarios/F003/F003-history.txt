@@ -1,6 +1,9 @@
-# F003-history 在籍期間の画面（F054）。再入会の会員 3202 は前の会員 3201 の期間と 2 行で出て、合計が合う（INV-69）。先の退会日がある 3105 は QA-052（要確認）
+# F003-history 在籍期間の画面（F054）。再入会の会員 3202 は前の会員 3201 の期間と 2 行で出て、合計が合う（INV-69）。先の退会日がある 3105 の数え方
+# 期待値: 3201 は退会済みなので「16年7ヶ月」で動かす日によらない。3105 は、退会予定日 2027/03/31 まで数えるのが今の作り（QA-052、要確認）
+#   在籍中の 3202 の期間と合計は、動かす日で変わるので見るだけにしている（合計の欄は先頭に空白が付くので expect-text では比べられない）
 # 足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
-#   日数は動かす日で変わるので、期間と合計は見るだけにしている（3201 は退会済みなので「16年7ヶ月」のまま。先頭に空白が付くので expect-text では比べられない）
+#qa QA-052
+#spec-open QA-052
 #db qa-boundary
 #timeout 600
 login 1 mihon
@@ -13,7 +16,8 @@ type iSearch 3201
 expect-value dvKaiin.Count 1
 key F6
 wait FormKaiin2_DlgHistory
-expect-value dvGrid.Count 1
+must expect-value dvGrid.Count 1
+must expect-table-contains dvGrid （16年7ヶ月）
 show-value iTotal.Text
 key F12
 wait FormKaiin2
@@ -21,7 +25,8 @@ type iSearch 3202
 expect-value dvKaiin.Count 1
 key F6
 wait FormKaiin2_DlgHistory
-expect-value dvGrid.Count 2
+must expect-value dvGrid.Count 2
+must expect-table-contains dvGrid （16年7ヶ月）
 show-table dvGrid
 show-value iTotal.Text
 key F12
@@ -30,6 +35,8 @@ type iSearch 3105
 expect-value dvKaiin.Count 1
 key F6
 wait FormKaiin2_DlgHistory
+must expect-value dvGrid.Count 1
+must expect-table-contains dvGrid 令和09年03月31日（17年0ヶ月）
 show-table dvGrid
 show-value iTotal.Text
 key F12

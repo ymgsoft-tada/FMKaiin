@@ -1,4 +1,5 @@
 # F006-ops2 会費予定額調整の二度押しと、Esc・Enter、0 件の会員（デモ用）
+# 期待値: 調整の無い会員 10003 で F4 を押しても何も出ない。Esc で一覧に戻り、一覧で Enter を押すと入力を始め、Enter で 月分 → 会費 → 金額 → 支払方法 → 備考 → 一覧 と進む。F11 を連打しても保存は 1 回。F2 を 6 回で 7 行（F006.md の C3・B2）
 # 足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
 #db qa-demo
 #timeout 900
@@ -11,44 +12,44 @@ select-row grid 2
 key F9
 wait FormKaiin2_DlgChosei
 expect-text iKaiin 10003*
-show-value dvGrid.Count
+must expect-value dvGrid.Count 0
 # 0 件で削除
 key F4
-msgbox-none
+must msgbox-none
 # Esc と Enter
 key F2
-show-focus
+must expect-focus iDateYM
 vkey Escape
-show-focus
+must expect-focus grid
 vkey Enter
-show-focus
+must expect-focus iDateYM
 type iDateYM 2027/05
 vkey Enter
-show-focus
+must expect-focus iKaihi
 type iKaihi 12000
 vkey Enter
 type iCost 3333
 vkey Enter
 vkey Enter
 vkey Enter
-show-focus
+must expect-focus grid
 # F11 を 50 ミリ秒おきに 3 回
 focus grid
 vkey F11 3 50
 sleep 1500
 show-top
 wait FormKaiin2
-expect-sql 1 SELECT COUNT(*) FROM t_kaiin_chosei WHERE ID_Kaiin = 3 AND KCS_Cost = 3333
+must expect-sql 1 SELECT COUNT(*) FROM t_kaiin_chosei WHERE ID_Kaiin = 3 AND KCS_Cost = 3333
 # F2 を 50 ミリ秒おきに 6 回、F12 で捨てる
 key F9
 wait FormKaiin2_DlgChosei
 focus grid
 vkey F2 6 50
-show-value dvGrid.Count
+must expect-value dvGrid.Count 7
 key F12
 msgbox Yes
 wait FormKaiin2
-expect-sql 1 SELECT COUNT(*) FROM t_kaiin_chosei WHERE ID_Kaiin = 3
+must expect-sql 1 SELECT COUNT(*) FROM t_kaiin_chosei WHERE ID_Kaiin = 3
 # 開いて閉じるのを 30 回
 res
 repeat 30 key F9 | wait FormKaiin2_DlgChosei | key F12 | wait FormKaiin2

@@ -1,5 +1,7 @@
-# 番号の形（数字だけにする）、番号の重なり、氏名の中の「,」「/」
-#   足した命令は R036/R036-commands.cs。使い方はそのファイルの先頭
+# R037-number FAX 番号の形（区切りだけ・桁の足りない・長すぎる）、同じ番号の会員、氏名の「,」「/」・Shift_JIS に無い字で iFAX データを作る
+# 期待値: 各行が DB の会員に一致する（R037-number.check.py。ix.py）。桁の足りない・長すぎる番号は数字だけにしてそのまま入る（QA-160 は決まっていない）。Shift_JIS に無い字は「?」になる
+#qa QA-160
+#spec-open QA-160
 #db qa-demo
 #timeout 900
 sql UPDATE t_kaiin SET Kaiin_FaxSofusaki = False, Kaiin_Fax = '-1234-' WHERE CD_Kaiin = 10001
@@ -30,6 +32,6 @@ filedialog out\num.txt
 wait-long FormLogView2 120
 tick
 dump-table Table out\num.log.tsv
-chk show-table Table
+show-table Table
 click btnClose
 wait FormCreateIfaxFile2

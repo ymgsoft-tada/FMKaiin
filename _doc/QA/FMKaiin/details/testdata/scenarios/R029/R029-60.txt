@@ -1,5 +1,6 @@
-# 60 行ちょうどと 61 行。QA-144: 60 行め以降も、連番の左の罫線がある（目で見る）
-#   足した命令は R036/R036-commands.cs。使い方はそのファイルの先頭
+# 総合振込の明細が 60 行ちょうどと 61 行のとき。照らすのは R029-60.check.py（furi.py）
+#   期待値: 合計の式が全部の行を含み、60 行め以降も連番の左の罫線がある（台帳 QA-144。罫線は xlsx の書式を読んで確かめる）
+#qa QA-144
 #db qa-boundary
 #timeout 900
 sql DELETE FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/10/01# AND ID_Kaihi IN (SELECT ID_Kaihi FROM t_kaihi WHERE CD_Kaihi BETWEEN 56021 AND 56031)
@@ -25,6 +26,7 @@ sleep 1500
 wait-long FormOutExcelFurikomi2 120
 tick
 file-info out\r60.xlsx
+expect-file out\r60.xlsx exists
 type iDateYM 2026/11
 press Tab
 show-text iDate
@@ -35,3 +37,4 @@ sleep 1500
 wait-long FormOutExcelFurikomi2 120
 tick
 file-info out\r61.xlsx
+expect-file out\r61.xlsx exists

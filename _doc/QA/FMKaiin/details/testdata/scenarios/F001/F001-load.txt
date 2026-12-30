@@ -1,4 +1,5 @@
 # F001-load 負荷用のデータで、ログインからメイン画面が出るまでの時間（結果の timing.log）
+#look 時間を測るだけ。決まった上限が無い
 #db qa-load
 #timeout 900
 login 1 mihon

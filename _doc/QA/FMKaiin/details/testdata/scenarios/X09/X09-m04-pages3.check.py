@@ -9,9 +9,10 @@ out = os.path.join(sys.argv[1], "out")
 bad = 0
 
 
-def say(ok, text):
+def say(ok, name, want, got):
+    """name は流すたびに変わる値を含めない。食い違ったときだけ、期待と実際を書く"""
     global bad
-    print(("ok " if ok else "NG ") + text)
+    print("ok " + name if ok else "NG %s 期待 %s / 実際 %s" % (name, want, got))
     if not ok:
         bad += 1
 
@@ -56,15 +57,18 @@ def inkdiff(pa, pb):
 
 
 s, p = fitz.open(os.path.join(out, "ref-pages.pdf")), fitz.open(os.path.join(out, "print-pages.pdf"))
-say(s.page_count == p.page_count, "ページ数: 保存 %d、仮想のプリンター %d" % (s.page_count, p.page_count))
+say(s.page_count == p.page_count, "ページ数: 仮想のプリンター ＝ 保存", "%d ページ" % s.page_count, "%d ページ" % p.page_count)
 mins = [99] * 4
 for i in range(min(s.page_count, p.page_count)):
     x, y = edges(s[i]), edges(p[i])
     ok = abs(x[0] - y[0]) < 1 and abs(x[1] - y[1]) < 1 and x[2] == y[2] and all(abs(x[k] - y[k]) < 0.5 for k in range(3, 7))
-    say(ok, "p%d 用紙 %.1fx%.1f 回転%d / %.1fx%.1f 回転%d、端 mm 保存 %.1f %.1f %.1f %.1f / 印刷 %.1f %.1f %.1f %.1f" % ((i + 1, x[0], x[1], x[2], y[0], y[1], y[2]) + x[3:] + y[3:]))
+    say(ok, "p%d 用紙・向き・端までの距離: 仮想のプリンター ＝ 保存" % (i + 1),
+        "%.1fx%.1f 回転%d 端 mm %.1f %.1f %.1f %.1f" % ((x[0], x[1], x[2]) + x[3:]),
+        "%.1fx%.1f 回転%d 端 mm %.1f %.1f %.1f %.1f" % ((y[0], y[1], y[2]) + y[3:]))
     mins = [min(m, v) for m, v in zip(mins, y[3:])]
 print("   仮想のプリンターの、いちばん近い端 mm（左・上・右・下） %.1f %.1f %.1f %.1f" % tuple(mins))
 for i in sorted({0, s.page_count // 2, s.page_count - 1}):
     oa, ob, t = inkdiff(s[i], p[i])
-    say(oa + ob < t * 0.02, "p%d 中身の絵: 保存だけの黒 %d、印刷だけの黒 %d / 保存の黒 %d" % (i + 1, oa, ob, t))
+    say(oa + ob < t * 0.02, "p%d 中身の絵: 片方だけの黒が、保存の黒の 2%% 未満" % (i + 1),
+        "%d 未満" % (t * 0.02), "保存だけ %d、印刷だけ %d / 保存の黒 %d" % (oa, ob, t))
 sys.exit(1 if bad else 0)

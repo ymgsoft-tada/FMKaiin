@@ -1,0 +1,31 @@
+# 振込依頼書（F033）の Excel を、同じ名前のファイルへもう一度保存する（上書きの確かめに「いいえ」「はい」）
+#   期待値: 同じ名前は上書きの確認が出る。「いいえ」でも「はい」でも、知らせは出ずに画面へ戻る
+#   filedialog-over は、同じ名前のファイルがあるパスを入れて、上書きの確認に答える命令（tools/QaCommands.cs）
+#   もとは F033-ops の後半
+#db qa-demo
+#timeout 900
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+click btnXlsFurikomiIrai
+wait FormOutExcelFurikomiIrai2
+type iDateYM 2026/11
+press Tab
+key F11
+filedialog out\over.xlsx
+sleep 1500
+wait FormOutExcelFurikomiIrai2
+expect-file out\over.xlsx exists
+set iDateYM 2026/12/01
+key F11
+filedialog-over out\over.xlsx No
+sleep 800
+wait FormOutExcelFurikomiIrai2
+msgbox-none
+key F11
+filedialog-over out\over.xlsx Yes
+sleep 1500
+wait FormOutExcelFurikomiIrai2
+msgbox-none
+key F12
+wait FormMain2

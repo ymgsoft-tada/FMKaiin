@@ -1,4 +1,6 @@
-# redo-RE-K13-clear2 旧データ移行（F050）: 医会会費（区分2）を「クリアする」で移行したとき、新しい会費の ID が、会員の会費などが指したままの古い ID と重なるか。K-13
+# redo-RE-K13-clear2 旧データ移行（F050）: 医会会費（区分2）を「クリアする」で移行したとき、新しい会費の ID が、会員の会費などが指したままの古い ID と重ならない。K-13
+#   期待値: 消した会費を指していた会員の会費が、新しい会費につながらない（つながると、知らせなしに別の会費になる。notes/redo-RE.md の K-13）
+#   <作業フォルダー> の xlsx・csv は、流す前に作業フォルダーの data に置く（redo-RE-mk-kaihi-xlsx.py、F007/F007-gen.py）
 # SU のパスワードは書かない。流す前に testdata/tools/fill-su-password.ps1 で埋めた写しを作る（testdata/README.md）
 #db qa-demo
 #timeout 900

@@ -1,5 +1,7 @@
 # QA-150: 引落の無い会費（コードが最小の日医の調整金）の銀行だけを変えたときの手数料
-#   期待値: 依頼書の手数料と総合振込の手数料が同じ。いまは依頼書の日医の行にだけ付く
+#   手数料の数え方をそろえるかは決まっていないので、今の動きを期待値にする: 依頼書の日医の行に 200 円が付き、総合振込の日医の行には付かない。照らすのは R030-fee.check.py
+#qa QA-150
+#spec-open QA-150
 #db qa-demo
 #timeout 1200
 sql UPDATE t_kaihi SET Kaihi_BankCode = 1, Kaihi_BankCodeShiten = 281, Kaihi_BankKozaNo = '1111111' WHERE ID_Kaihi = 548

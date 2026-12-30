@@ -1,6 +1,6 @@
 # redo-RF-X06-label K-42（X06 の残り）: 宛名ラベル（会員）のプレビューを、描き終わりを待って閉じる、を 150 回。Private が増え続けないか（負荷用）
 # redo-RF-X06-other で、50 回の間に Private が約 76 MB 上がったので、回数を増やして見直す
-# 道具: 担当 RF の写しのドライバー（preview-ready）。go.sh で流す
+#look 量を測るだけ。Private が増え続けないかは、res の並びを人が見る（決まった上限の値が無い）
 #db qa-load
 #timeout 5400
 login 1 mihon

@@ -1,4 +1,8 @@
 # F020: 欄を離れずにキーを押す・空・無い月・連打・全行を消した会員
+#   期待値: 欄を離れずに押したキーは、打った月度で動く。連打でも作成は 1 回（2027/01 は 83 行・276,466 円）。行を全部消した会員の行数は 0
+#   行を全部消した会員が一覧から消えること（QA-080）は仕様か決まっていないので、今の動き（14 人が 13 人になる）を期待値にした。無い月・読めない月（QA-003）は表示だけ
+#qa QA-003 QA-080
+#spec-open QA-080
 #db qa-demo
 #timeout 400
 login 1 mihon
@@ -11,8 +15,8 @@ wait FormHikiotoshi2
 # 月度を打って、欄を離れずにキーを押す
 type iDateYM 2027/02
 vkey F5
-msgbox No
-show-value iDateYM.Value
+msgbox No 令和09年02月度
+must expect-value iDateYM.Value 2027/02/01
 show-value dvGrid.Count
 set iDateYM 2026/12/01
 wait FormHikiotoshi2
@@ -20,15 +24,15 @@ type iDateYM 2026/11
 show-value iDateYM.Value
 vkey F8
 wait FormHikiotoshi2_DlgEntry
-show-text iDateYM
+must expect-text iDateYM 令和08年11月
 show-value iTotalCost.Value
 key F12
 wait FormHikiotoshi2
 type iDateYM 2026/10
 vkey F6
 msgbox No
-show-value iDateYM.Value
-show-value iTotalCost.Value
+must expect-value iDateYM.Value 2026/10/01
+must expect-value iTotalCost.Value 271466
 # 作成の後に再び空・0 件
 type iDateYM 2031/05
 vkey F8
@@ -65,13 +69,12 @@ set iDateYM 2027/01/01
 wait FormHikiotoshi2
 vkey F5 6 50
 sleep 500
-show-top
 msgbox Yes
 msgbox OK
 sleep 500
-show-top
+msgbox-none
 wait FormHikiotoshi2
-show-value iTotalCost.Value
+must expect-value iTotalCost.Value 276466
 expect-sql 83 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/01#
 set iDateYM 2026/12/01
 wait FormHikiotoshi2
@@ -81,14 +84,15 @@ key F8
 wait FormHikiotoshi2_DlgEntry
 expect-text iKaiin 10001*
 repeat 7 key F4 | msgbox Yes | sleep 200
-show-value dvHiki.Count
-show-value iTotalCost.Value
+must expect-value dvHiki.Count 0
+must expect-value iTotalCost.Value 0
 key F4
 sleep 300
 show-top
 capture F021-empty
 key F11
 wait FormHikiotoshi2
+must expect-value dvGrid.Count 13
 show-table dvGrid
 capture F020-lost
 dblclick grid

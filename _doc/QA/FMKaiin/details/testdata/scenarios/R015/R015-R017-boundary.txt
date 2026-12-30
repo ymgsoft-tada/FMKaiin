@@ -1,6 +1,6 @@
-# NG になる: QA-133・QA-125
 # R015-R017-boundary 境界用のデータで、R015・R016・R017 を PDF にする（改ページの境目、0 円・マイナス・大きい金額、同じ会費の 2 行、支払方法 0）
-# 照らすのは R015-R017-boundary.check.py
+# 照らすのは R015-R017-boundary.check.py（期待値は testdata/expected/boundary と、流した後の DB）
+#qa QA-133 QA-012 QA-125
 #db qa-boundary
 #timeout 1200
 login 1 mihon

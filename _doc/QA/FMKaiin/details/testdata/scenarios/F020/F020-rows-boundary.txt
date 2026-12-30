@@ -1,4 +1,6 @@
-# F020: 作成・作り直しをいくつもの月で行い、全行を check-rows.sh で確かめる
+# F020: 作成・作り直しをいくつもの月で行い、全行を check-rows.sh で確かめる（boundary）
+#   期待値: 画面の件数・月額計は DB と一致する。行ごとの値は check-rows.sh（流す道具の外）で、会費設定から計算した行と比べる。会員 5001 の行は QA-002 の正しくは（口座①と現金に 1 行ずつ）
+#qa QA-002
 #db qa-boundary
 #timeout 600
 login 1 mihon

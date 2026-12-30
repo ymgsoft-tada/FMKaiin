@@ -1,5 +1,6 @@
-# NG になる: QA-094
-# F036-delete-used 基本情報で振込元を選び直しただけ（登録していない）で F5 を開いても、登録済みの振込元は削除できない（期待は正しい動き）
+# F036-delete-used 基本情報で振込元を選び直しただけ（登録していない）で F5 を開き、登録済みの振込元を削除しようとする
+#   期待値（QA-094 の正しくは）: 登録済みの振込元は、基本情報の画面で選び直していても削除できない
+#qa QA-094
 #db qa-demo
 #timeout 900
 sql UPDATE t_basic SET ID_Bank = 2
@@ -18,7 +19,7 @@ select-row grid 0
 key F4
 msgbox OK 既に他のデータで使用されているため、削除する事ができません。
 wait FormMasterBasic2_Bank
-expect-sql 1 SELECT COUNT(*) FROM t_bank WHERE ID_Bank = 2
+must expect-sql 1 SELECT COUNT(*) FROM t_bank WHERE ID_Bank = 2
 key F12
 wait FormMasterBasic2
 key F12

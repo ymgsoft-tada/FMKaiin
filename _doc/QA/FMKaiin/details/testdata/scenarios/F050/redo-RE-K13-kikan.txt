@@ -1,5 +1,9 @@
 # redo-RE-K13-kikan 旧データ移行（F050）: 「移行前に医療機関データをクリアする」。消した後の DB と、会員の所属医療機関の ID が新しい医療機関と重なるか。K-13・K-34（ログ出力）
+#   期待値: 医療機関はファイルの 3 件になり、指す先の無い標榜科目は残らない。会員の所属（QA-107）は、決まるまでいまの動き（19 人のうち 15 人が新しい医療機関を指し、3 人は指す先が無い）を期待にする
+#   <作業フォルダー> の xlsx・csv は、流す前に作業フォルダーの data に置く（redo-RE-mk-kaihi-xlsx.py、F007/F007-gen.py）
 # SU のパスワードは書かない。流す前に testdata/tools/fill-su-password.ps1 で埋めた写しを作る（testdata/README.md）
+#qa QA-107
+#spec-open QA-107
 #db qa-demo
 #timeout 900
 login 0 <SUのパスワード>
@@ -33,12 +37,12 @@ wait FormLogView2
 click btnClose
 wait FormKyuDataIko2
 expect-file re-log-kikan.csv exists
-expect-sql 3 SELECT COUNT(*) FROM t_iryokikan
+must expect-sql 3 SELECT COUNT(*) FROM t_iryokikan
 show-sql SELECT COUNT(*) FROM t_iryokikan_shinryoka
-expect-sql 0 SELECT COUNT(*) FROM t_iryokikan_shinryoka WHERE ID_Iryokikan NOT IN (SELECT ID_Iryokikan FROM t_iryokikan)
+must expect-sql 0 SELECT COUNT(*) FROM t_iryokikan_shinryoka WHERE ID_Iryokikan NOT IN (SELECT ID_Iryokikan FROM t_iryokikan)
 dump-sql after-kikan.tsv SELECT ID_Iryokikan, IRK_Code, IRK_Name, IRK_TaikaiKbn FROM t_iryokikan ORDER BY ID_Iryokikan
 dump-sql after-kaiin-kikan.tsv SELECT c.CD_Kaiin, c.ID_Iryokikan, i.IRK_Code FROM t_kaiin AS c LEFT JOIN t_iryokikan AS i ON c.ID_Iryokikan = i.ID_Iryokikan ORDER BY c.CD_Kaiin
-show-sql SELECT COUNT(*) FROM t_kaiin WHERE ID_Iryokikan > 0 AND ID_Iryokikan NOT IN (SELECT ID_Iryokikan FROM t_iryokikan)
-show-sql SELECT COUNT(*) FROM t_kaiin WHERE ID_Iryokikan IN (SELECT ID_Iryokikan FROM t_iryokikan)
+must expect-sql 3 SELECT COUNT(*) FROM t_kaiin WHERE ID_Iryokikan > 0 AND ID_Iryokikan NOT IN (SELECT ID_Iryokikan FROM t_iryokikan)
+must expect-sql 15 SELECT COUNT(*) FROM t_kaiin WHERE ID_Iryokikan IN (SELECT ID_Iryokikan FROM t_iryokikan)
 click btnClose
 wait FormMain2

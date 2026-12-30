@@ -1,5 +1,6 @@
 # 境界用: 依頼書・納付書 3 種・総合振込・FB を出す
-#   期待値: 会員 5001（QA-002）の分のほかは一致。中身の突き合わせは R030-check.py（引数は、データの名前と out フォルダー）
+#   期待値: testdata/expected/boundary と一致（会員 5001 の同じ会費の 2 行は、行ごとの支払方法が正しいとする。QA-002）。照らすのは R030-boundary.check.py（R030-check.py を流す）
+#qa QA-002
 #db qa-boundary
 #timeout 1200
 login 1 mihon

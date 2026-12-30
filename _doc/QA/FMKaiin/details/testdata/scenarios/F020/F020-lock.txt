@@ -1,4 +1,8 @@
-# F020: 作成の途中で保存に失敗したとき、知らせが出て、DB も画面も元のまま残る。鍵は別の sh で QaJet lock を待たせておく（使い方は QaJet.cs の先頭。鍵の SQL は、12 月の最後の行を更新するもの。合図は lockon.png・lockoff.png）
+# F020: 作成の途中で保存に失敗したとき、知らせが出て、DB も画面も元のまま残る。鍵を外した後は作り直せる
+#   期待値: 失敗の知らせの後も、画面の月額計と DB は作る前のまま（demo の 2026/12 は 271,466 円。testdata/expected/demo）。個別再作成と、鍵を外した後の作り直しは通る
+#   鍵は別の sh で QaJet lock を待たせておく（使い方は QaJet.cs の先頭。鍵の SQL は、12 月の最後の行を更新するもの: UPDATE t_hikiotoshi SET LastUpdateUser = LastUpdateUser WHERE ID_Auto = (SELECT MAX(ID_Auto) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01#)。合図は lockon.png・lockoff.png）。鍵が無いと、作成が通って 3 つめの msgbox の所で違う知らせになる
+#errlog-ok currently locked
+#errlog-ok の書き出しに失敗
 #db qa-demo
 #timeout 600
 login 1 mihon
@@ -8,31 +12,32 @@ click btnHikiotoshi
 wait-long FormHikiotoshi2 60
 set iDateYM 2026/12/01
 wait FormHikiotoshi2
-show-value iTotalCost.Value
+expect-value iTotalCost.Value 271466
 capture lockon
 sleep 3000
 key F5
 msgbox Yes
 msgbox Yes
-msgbox OK
+msgbox OK 失敗しました
 wait FormHikiotoshi2
-show-value iTotalCost.Value
+must expect-value iTotalCost.Value 271466
+must expect-value-sql iTotalCost.Value SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01#
 show-value dvGrid.Count
 show-value dvHiki.Count
 capture F020-lock-failed
 select-row grid 14
 key F6
 msgbox Yes
-msgbox OK
+msgbox OK 再作成しました
 wait FormHikiotoshi2
-show-value iTotalCost.Value
+must expect-value iTotalCost.Value 271466
 capture lockoff
 sleep 3000
 show-sql SELECT COUNT(*) FROM t_hikiotoshi
-show-sql SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01#
+must expect-sql 271466 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01#
 key F5
 msgbox Yes
 msgbox Yes
 msgbox OK 作成しました
 wait FormHikiotoshi2
-show-value iTotalCost.Value
+must expect-value iTotalCost.Value 271466

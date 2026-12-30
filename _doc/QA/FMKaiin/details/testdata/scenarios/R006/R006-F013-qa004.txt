@@ -1,0 +1,16 @@
+# R006-F013-qa004 F013 会費月別内訳の会員（終了）に、一覧に無い「99998」を打ち、欄を離れずに F9 を押す。R006-F013-ops から分けたもの
+#   期待値: 帳票を出さずに、一覧に無いことを知らせる（QA-004 の正しくは）
+#   出力しないことを、F9 の後しばらく待っても、手前に帳票の画面が出ないことで確かめる。知らせをメッセージで出す直し方になったときは、msgbox で受けるように書き直す
+#qa QA-004
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait FormMain2
+click navKaiin
+click btnRepKaihiUchiwakeMonth
+wait FormOutKaihiUchiwakeMonth2
+set iTaishoYM 2026/12/01
+type iKaiinTo 99998
+vkey F9
+sleep 30000
+msgbox-none

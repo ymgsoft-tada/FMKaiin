@@ -1,5 +1,6 @@
 # redo-RE-K36-rejoin 負荷用での再入会（F004-4）の C4（開く・登録の時間）と C6（開け閉め 30 回の前後の量）。K-36
 #   会員 10001（退会）の退会日を、検査用の写しで 2026/10/31 にしてから流す
+# 期待値: 開け閉めを繰り返しても再入会の画面が開き、登録すると会員は 1,800 人から 1,801 人になる（expected/load/kensu.csv）。時間と資源の量は見るだけ
 #db qa-load
 #timeout 2400
 sql UPDATE t_kaiin SET Kaiin_DateTaikai = #2026/10/31# WHERE CD_Kaiin = 10001 AND Kaiin_TypeZaiseki = 3
@@ -28,7 +29,7 @@ tick
 key F11
 wait-long FormKaiin2 300
 tick
-show-sql SELECT COUNT(*) FROM t_kaiin
+must expect-sql 1801 SELECT COUNT(*) FROM t_kaiin
 res
 key F12
 wait FormMain2

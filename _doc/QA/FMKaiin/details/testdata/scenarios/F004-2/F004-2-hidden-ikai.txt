@@ -1,4 +1,6 @@
-# F004-2-hidden-ikai 【NG になる: QA-055】「表示しない」にした参加医会の行を Tab で通ってから F11。名称が空になって登録できなくなるのは誤り
+# F004-2-hidden-ikai 「表示しない」にした参加医会の行を Tab で通ってから F11
+# 期待値: 行の名称は消えず、そのまま登録できて一覧に戻る。会費設定の行も残る（台帳 QA-055）
+#qa QA-055
 # 足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
 #db qa-demo
 #timeout 300
@@ -19,3 +21,4 @@ press Tab
 press Tab
 key F11
 wait FormKaiin2
+must expect-sql 1 SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = 13 AND ID_Kaihi IN (SELECT ID_Kaihi FROM t_kaihi WHERE CD_Kaihi = 40900)

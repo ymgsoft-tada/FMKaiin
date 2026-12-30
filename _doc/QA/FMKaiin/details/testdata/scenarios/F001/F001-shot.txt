@@ -1,4 +1,5 @@
 # F001-shot ログイン画面の見た目（C2）
+#look 画像を撮って、窓の作りを書き出すだけ
 #db qa-demo
 wait FormLogin2
 capture F001-login

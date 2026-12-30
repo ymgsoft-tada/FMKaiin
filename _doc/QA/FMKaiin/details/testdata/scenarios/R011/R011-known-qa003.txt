@@ -1,0 +1,53 @@
+# R011-known-qa003 F024〜F026 で、対象年月に無い月「2026/13」を打ち、欄を離れずに F9 を押す。R011-known から分けたもの
+#   期待値: 帳票を出さずに、その欄で「日付として読めない」と知らせる（QA-003 の正しくは）
+#   出力しないことを、F9 の後しばらく待っても、手前に画面もメッセージも出ないことで確かめる。知らせをメッセージで出す直し方になったときは、msgbox で受けるように書き直す
+#qa QA-003
+#db qa-demo
+#timeout 900
+login 1 mihon
+wait FormMain2
+
+click navHikiotoshi
+click btnRepHikiMeisai
+wait FormOutHikiotoshiKaiinMeisai2
+
+# r011-k-qa003
+set rdoTangetsu checked:true
+type iTaishoYM 2026/11
+vkey Tab
+type iTaishoYM 2026/13
+vkey F9
+sleep 30000
+msgbox-none
+key F12
+wait FormMain2
+
+click navHikiotoshi
+click btnRepHikiIkaiMeisai
+wait FormOutHikiotoshiIkaiMeisai2
+
+# r012-k-qa003
+set rdoTangetsu checked:true
+type iTaishoYM 2026/11
+vkey Tab
+type iTaishoYM 2026/13
+vkey F9
+sleep 30000
+msgbox-none
+key F12
+wait FormMain2
+
+click navHikiotoshi
+click btnRepHikiIkaiShukei
+wait FormOutHikiotoshiIkaiShukei2
+
+# r013-k-qa003
+set rdoTangetsu checked:true
+type iTaishoYM 2026/11
+vkey Tab
+type iTaishoYM 2026/13
+vkey F9
+sleep 30000
+msgbox-none
+key F12
+wait FormMain2

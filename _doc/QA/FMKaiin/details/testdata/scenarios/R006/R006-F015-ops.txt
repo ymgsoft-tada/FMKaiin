@@ -1,4 +1,7 @@
-# R006-F015-ops F015・F016 の条件の画面の入力（F013・F014 は R006-F013-ops）。見るだけの命令が多いので、結果は result.log を読む
+# R006-F015-ops F015 会費種別一覧表・F016 年間会費徴収予定通知書の条件の画面の入力（F013・F014 は R006-F013-ops）
+#   期待値: コードか名称を打つと、その会費・医療機関を選ぶ。必須の欄を空にした F9 は「空欄にする事はできません。」で止まる。年を打ち間違えて直した年月は、その月の 1 日になる（QA-001）。F9 の連打で、帳票は 1 つだけ出る
+#   一覧に無い値（QA-004）と無い月（QA-003）は、知らせの形が決まっていないので、欄の値を見るだけにする。一覧に無い会費で F9 を押したときに出力しないことは、R006-F015-qa004 で確かめる
+#qa QA-001
 #db qa-demo
 #timeout 1500
 login 1 mihon
@@ -9,12 +12,12 @@ open-time click:btnRepKaihiList FormOutKaihiList2
 tab-order Shift+Tab 8
 type iKaihiFrom 12000
 vkey Tab
-show-value iKaihiFrom.SelectedValue
-show-text iKaihiFrom
+must expect-value iKaihiFrom.SelectedValue 1
+must expect-text iKaihiFrom 日医A①
 type iKaihiFrom 日医B
 vkey Tab
-show-value iKaihiFrom.SelectedValue
-show-text iKaihiFrom
+must expect-value iKaihiFrom.SelectedValue 13
+must expect-text iKaihiFrom 日医B
 type iKaihiFrom 99998
 vkey Tab
 show-value iKaihiFrom.SelectedValue
@@ -26,20 +29,12 @@ show-text iKaihiFrom
 set iKaihiFrom index:-1
 type iTypeKaihiFrom 2
 vkey Tab
-show-value iTypeKaihiFrom.SelectedIndex
+must expect-value iTypeKaihiFrom.SelectedIndex 2
 type iTypeKaihiFrom 7
 vkey Tab
 show-value iTypeKaihiFrom.SelectedIndex
 show-text iTypeKaihiFrom
 set iTypeKaihiFrom index:0
-type iKaihiTo 99998
-vkey F9
-wait-long FormReportPreview2 180
-show-value repInfo.MaxPage
-close
-wait FormOutKaihiList2
-show-value iKaihiTo.SelectedValue
-set iKaihiTo index:-1
 focus iTypeKaihiFrom
 vkey F9 3 50
 wait-long FormReportPreview2 180
@@ -58,8 +53,8 @@ open-time click:btnRepKaihiYoteiYear FormOutKaihiYoteiYear2
 tab-order Shift+Tab 8
 set iTaishoYM
 key F9
-show-tooltip
-show-focus
+expect-tooltip 空欄にする事はできません。
+must expect-focus iTaishoYM
 msgbox-none
 type iTaishoYM 2026/13
 vkey Tab
@@ -68,7 +63,7 @@ type iTaishoYM 3026/11
 vkey Tab
 type iTaishoYM 2026/11
 vkey Tab
-show-value iTaishoYM.Value
+expect-value iTaishoYM.Value 2026/11/01
 key F9
 wait-long FormReportPreview2 180
 show-value repInfo.MaxPage
@@ -76,8 +71,8 @@ close
 wait FormOutKaihiYoteiYear2
 type iIryoFrom 20002
 vkey Tab
-show-value iIryoFrom.SelectedValue
-show-text iIryoFrom
+must expect-value iIryoFrom.SelectedValue 2
+must expect-text iIryoFrom 20002
 type iIryoFrom みほん
 vkey Tab
 show-value iIryoFrom.SelectedValue

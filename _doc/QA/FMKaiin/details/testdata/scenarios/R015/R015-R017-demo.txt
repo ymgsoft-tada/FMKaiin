@@ -1,6 +1,6 @@
-# NG になる: QA-012
 # R015-R017-demo デモ用のデータで、未入金者用請求書（R015）・年間会費徴収明細書（R016）・引落口座別集計表（R017）を、出力条件ごとに PDF にする
-# 照らすのは R015-R017-demo.check.py（r015_lib.py を使う。PyMuPDF の入った Python で流す）
+# 照らすのは R015-R017-demo.check.py（r015_lib.py を使う。PyMuPDF の入った Python で流す。期待値は testdata/expected/demo と、流した後の DB）
+#qa QA-012
 #db qa-demo
 #timeout 1500
 login 1 mihon

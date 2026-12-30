@@ -1,5 +1,7 @@
-# F003-search-symbol 【NG になる: QA-051】検索の欄に、会員 102（氏名 O'Brien, "J" %*[）にある記号を 1 字ずつ打つと、どれも会員 102 の 1 件だけが出るのが正しい
+# F003-search-symbol 検索の欄に、会員 102（氏名 O'Brien, "J" %*[）にある記号を 1 字ずつ打つ
+# 期待値: 1 字のときは先頭の一致で探す作り（FormKaiin2.changeFilter）なので、記号 1 字は、その字で始まる会員がいない境界用では 0 件。2 字以上は部分の一致なので、その字を含む会員 102 の 1 件だけが出る（台帳 QA-051）。退会を含めて 52 人（expected/boundary/kensu.csv）
 # 足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
+#qa QA-051
 #db qa-boundary
 #timeout 600
 login 1 mihon
@@ -10,14 +12,18 @@ wait-long FormKaiin2 60
 set chkUnUsed checked:true
 expect-value dvKaiin.Count 52
 type iSearch O'B
-expect-value dvKaiin.Count 1
+must expect-value dvKaiin.Count 1
 type iSearch "J"
-expect-value dvKaiin.Count 1
+must expect-value dvKaiin.Count 1
 type iSearch _
-expect-value dvKaiin.Count 0
+must expect-value dvKaiin.Count 0
 type iSearch %
-expect-value dvKaiin.Count 1
+must expect-value dvKaiin.Count 0
 type iSearch *
-expect-value dvKaiin.Count 1
+must expect-value dvKaiin.Count 0
 type iSearch [
-expect-value dvKaiin.Count 1
+must expect-value dvKaiin.Count 0
+type iSearch %*
+must expect-value dvKaiin.Count 1
+type iSearch *[
+must expect-value dvKaiin.Count 1

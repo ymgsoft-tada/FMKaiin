@@ -1,4 +1,7 @@
-# F012-1-ops（QA-004 が出る。見るだけ） 医療機関情報（F012-1）と医療機関一覧表（F012-2）の条件の画面の入力の試し（見るだけ）
+# F012-1-ops 医療機関情報（F012-1）と医療機関一覧表（F012-2）の条件の画面の入力の試し。初めの状態、医療機関・組コードの打ち方、空のまま F9、連打、開け閉めの量
+#   期待値: 初めの状態（フォーカスは医療機関、サインなし、休止・廃止を除くにチェック）、空のまま F9 で必須の知らせ、登録のあるコード・名前・読みで選べること、連打でプレビューが 1 つだけ出ること、該当の無い条件で知らせが出ること
+#   一覧に無いコードや見えない字を打ったときの値（QA-004・QA-005）は、表示だけ。医療機関一覧表で一覧に無いコードのまま F9 を押す所は、F012-2-unknown-to・F012-2-unknown-kumi に分けた
+#qa QA-004 QA-005
 #db qa-demo
 #timeout 1500
 login 1 mihon
@@ -7,19 +10,19 @@ click navKaiin
 res
 open-time click:btnRepIryoKikanJoho FormOutIryoKikan2
 expect-title 医療機関情報
-show-value lblHeading.Text
-show-focus
+must expect-value lblHeading.Text 医療機関情報
+expect-focus iIryo
 show-text iIryo
-show-value opSign.Kind
+must expect-value opSign.Kind None
 tab-order Tab 6
 tab-order Shift+Tab 6
 capture fi-f0121-open
 key F9
-show-tooltip
-show-focus
+expect-tooltip 空欄
+must expect-focus iIryo
 type iIryo 20003
 vkey Tab
-show-value iIryo.SelectedValue
+must expect-value iIryo.SelectedValue 3
 show-text iIryo
 type iIryo 99999
 vkey Tab
@@ -27,7 +30,7 @@ show-value iIryo.SelectedValue
 show-text iIryo
 type iIryo みほん
 vkey Tab
-show-value iIryo.SelectedValue
+must expect-value iIryo.SelectedValue 1
 show-text iIryo
 type iIryo 20003
 vkey Ctrl+Shift+D6
@@ -41,18 +44,14 @@ type iIryo 20003
 vkey Tab
 type iIryo 99999
 vkey F9
-show-top
 sleep 1000
 show-tooltip
-show-top
 wait FormOutIryoKikan2
 set iIryo index:1
 vkey F9 2 50
-show-top
 wait-long FormReportPreview2 120
 close
 sleep 1500
-show-top
 wait FormOutIryoKikan2
 msgbox-none
 key F12
@@ -64,36 +63,32 @@ repeat 20 click btnRepIryoKikanJoho | wait FormOutIryoKikan2 | key F12 | wait Fo
 res
 open-time click:btnRepIryoKikanList FormOutIryoKikan2
 expect-title 医療機関一覧表
-show-focus
-show-value chkTaikaiNozoku.Checked
+expect-focus iIryoFrom
+must expect-value chkTaikaiNozoku.Checked true
 show-value opSign
 tab-order Tab 8
 tab-order Shift+Tab 8
 capture fi-f0122-open
 type iIryoFrom 20002
 vkey Tab
-show-value iIryoFrom.SelectedValue
-type iIryoTo 99999
+must expect-value iIryoFrom.SelectedValue 2
+type iIryoTo 20003
 vkey F9
-show-top
 wait-long FormReportPreview2 120
 show-value repInfo.MaxPage
-dump-table repInfo.View out\fi-to99999.tsv
+dump-table repInfo.View out\fi-to20003.tsv
 close
 wait FormOutIryoKikan2
 set iIryoFrom index:-1
 set iIryoTo index:-1
 type iKumiCode 11
 vkey Tab
-show-value iKumiCode.SelectedValue
-show-text iKumiCode
+must expect-value iKumiCode.SelectedValue 11
+must expect-text iKumiCode 市民病院
 type iKumiCode 市民病院
 vkey Tab
-show-value iKumiCode.SelectedValue
-show-text iKumiCode
-type iKumiCode 99
+must expect-value iKumiCode.SelectedValue 11
 vkey F9
-show-top
 wait-long FormReportPreview2 120
 show-value repInfo.MaxPage
 close
@@ -105,8 +100,7 @@ type iIryoTo 20005
 vkey Tab
 set chkTaikaiNozoku checked:true
 key F9
-show-top
-msgbox OK
+msgbox OK 条件に合う医療機関がありません。
 wait FormOutIryoKikan2
 show-focus
 key F12

@@ -11,11 +11,11 @@ rows = list(csv.reader(io.StringIO(txt)))
 print('ok screen rows', len(scr) - 1, 'csv rows', len(rows) - 1, 'csv header', rows[0])
 ng = 0
 if len(scr) != len(rows):
-    print('NG 行数が違う'); ng += 1
+    print('NG 行数 期待 %d / 実際 %d' % (len(scr) - 1, len(rows) - 1)); ng += 1
 msgs_s = [r[-1] for r in scr[1:]]
 msgs_c = [r[-1] for r in rows[1:]]
 for i, (a, b) in enumerate(zip(msgs_s, msgs_c)):
     if a != b:
-        print('NG', i + 1, repr(a), repr(b)); ng += 1
-print('ok 本文が同じ' if ng == 0 else 'NG %d' % ng)
+        print('NG 本文の行 期待 %r / 実際 %r（%d 行め）' % (a, b, i + 1)); ng += 1
+print('ok 本文が同じ' if ng == 0 else 'NG の数: %d' % ng)
 sys.exit(1 if ng else 0)

@@ -1,6 +1,7 @@
-# FBデータ: 年を打ち間違えて打ち直しても、普通に入れたときと同じものが出る（QA-001 の起き方。データは正しい）
-#   期待値: 2 つの出力が同じ。中身の比較は F022-ym.check.py
+# FB データ: 年を打ち間違えて（3026/11）打ち直しても、普通に入れたときと同じものが出る
+#   期待値（QA-001 の正しくは）: 打ち直した年月の 1 日として扱い、2 つの出力が同じ。中身の比較は F022-ym.check.py
 #   足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
+#qa QA-001
 #db qa-demo
 #timeout 600
 login 1 mihon
@@ -10,7 +11,7 @@ click btnCreateBankFile
 wait FormCreateBankFile2
 type iDateYM 2026/11
 press Tab
-show-value iDateYM.Value
+must expect-value iDateYM.Value 2026/11/01
 show-value iDate.Value
 type iDate 2026/11/25
 press Tab
@@ -30,7 +31,7 @@ show-text iDateYM
 show-value iDate.Value
 type iDateYM 2026/11
 press Tab
-show-value iDateYM.Value
+must expect-value iDateYM.Value 2026/11/01
 show-value iDate.Value
 type iDate 2026/11/25
 press Tab

@@ -1,6 +1,9 @@
 # F003-delete 会員データの削除（デモ用）。使用中は消せない。消すと、ぶら下がる行も消える
+# 期待値: 調整・引落で使っている会員は「使用」の知らせで止まる。使われていない会員は、確かめに「いいえ」で残り、「はい」で消え、ぶら下がる行も消える。会員は 19 人から 18 人になる（expected/demo/kensu.csv）
+#   会員 3（10003）は MAMIS の取込の履歴に載っている。引落データと調整を消しても、履歴だけで消せないのは今の作り（QA-038、要確認）
 # 足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
-#   会員 3（10003）は MAMIS の取込の履歴に載っている。引落データと調整を消して、履歴だけで消せなくなるかを見る（QA-038）
+#qa QA-038
+#spec-open QA-038
 #db qa-demo
 #timeout 900
 sql DELETE FROM t_hikiotoshi WHERE ID_Kaiin = 3
@@ -28,7 +31,7 @@ expect-value dvKaiin.Count 1
 key F4
 msgbox OK 使用
 wait FormKaiin2
-show-value dvKaiin.Count
+must expect-value dvKaiin.Count 1
 # どこにも使われていない退会の会員
 set chkUnUsed checked:true
 type iSearch 10008
@@ -42,17 +45,17 @@ vkey F4 2 50
 msgbox Yes 削除
 wait FormKaiin2
 sleep 1000
-msgbox-none
-expect-value dvKaiin.Count 0
+must msgbox-none
+must expect-value dvKaiin.Count 0
 type iSearch
-show-value dvKaiin.Count
+must expect-value dvKaiin.Count 18
 show-value dvKaiin.CurrentRow.Row.ItemArray
-expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 8
-expect-sql 0 SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = 8
-expect-sql 0 SELECT COUNT(*) FROM t_kaiin_shinryoka WHERE ID_Kaiin = 8
-expect-sql 0 SELECT COUNT(*) FROM t_kaiin_gakkai WHERE ID_Kaiin = 8
-expect-sql 0 SELECT COUNT(*) FROM t_kaiin_ido WHERE ID_Kaiin = 8
-expect-sql 18 SELECT COUNT(*) FROM t_kaiin
+must expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 8
+must expect-sql 0 SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = 8
+must expect-sql 0 SELECT COUNT(*) FROM t_kaiin_shinryoka WHERE ID_Kaiin = 8
+must expect-sql 0 SELECT COUNT(*) FROM t_kaiin_gakkai WHERE ID_Kaiin = 8
+must expect-sql 0 SELECT COUNT(*) FROM t_kaiin_ido WHERE ID_Kaiin = 8
+must expect-sql 18 SELECT COUNT(*) FROM t_kaiin
 key F12
 wait FormMain2
 click btnKaiin

@@ -1,0 +1,23 @@
+# 引落金額確認表（F027）で、会員の欄に一覧に無いコード（010002）を打って、すぐ F9 を押す
+#   期待値（QA-004 の正しくは）: 帳票を出さずに、その欄で一覧に無いことを知らせる
+#   知らせの言い回しと出し方（欄の横か、窓か）は決まっていないので比べない。窓で出たときは chk msgbox OK で閉じる。帳票が出ないことは、いちばん手前が条件の画面のままであること（msgbox-none）で確かめる
+#   もとは F027-T02 の後半
+#   足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
+#qa QA-004
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+click btnRepHikiotoshiKakunin
+wait FormOutHikiotoshiKakunin2
+type iTaishoYM 2026/11
+press Tab
+type iKaiinFrom 010002
+vkey F9
+sleep 1500
+chk msgbox OK
+must msgbox-none
+wait FormOutHikiotoshiKakunin2
+key F12
+wait FormMain2

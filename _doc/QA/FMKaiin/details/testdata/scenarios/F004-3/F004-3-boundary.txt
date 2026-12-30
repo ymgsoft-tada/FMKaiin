@@ -1,4 +1,8 @@
 # F004-3-boundary 境界用でのコピー追加と、翌月の引落データ（実行の後に DB を比べる）
+# 期待値: 写した会員の引落は、もとの会員の会費設定どおり。同じ会費を口座①と現金の 2 行で持つ 5001 の写し（写し3）は、口座① 2,000 円・現金 2,000 円（台帳 QA-002 の「正しくは」。もとの 5001 の期待値は expected/boundary/hikiotoshi_kaiin.csv）
+#   支払方法の無い会費を持つ 5002 の写し（写し1）に、支払方法 0・1,000 円の行ができるのは今の作り（QA-058、要確認）
+#qa QA-002 QA-018 QA-021 QA-058
+#spec-open QA-058
 #db qa-boundary
 #timeout 900
 sql DELETE FROM t_kaiin_kaihi WHERE ID_Kaiin IN (SELECT ID_Kaiin FROM t_kaiin WHERE CD_Kaiin = 999999)
@@ -104,3 +108,7 @@ key F5
 msgbox Yes
 msgbox OK
 wait FormHikiotoshi2
+must expect-sql 4000 SELECT SUM(h.Hiki_Cost) FROM t_hikiotoshi AS h INNER JOIN t_kaiin AS k ON h.ID_Kaiin = k.ID_Kaiin WHERE k.Kaiin_Name = '写し3' AND h.Hiki_DateYM = #2027/01/01#
+must expect-sql 2000 SELECT SUM(h.Hiki_Cost) FROM t_hikiotoshi AS h INNER JOIN t_kaiin AS k ON h.ID_Kaiin = k.ID_Kaiin WHERE k.Kaiin_Name = '写し3' AND h.Hiki_DateYM = #2027/01/01# AND h.Hiki_Shiharai = 1
+must expect-sql 2000 SELECT SUM(h.Hiki_Cost) FROM t_hikiotoshi AS h INNER JOIN t_kaiin AS k ON h.ID_Kaiin = k.ID_Kaiin WHERE k.Kaiin_Name = '写し3' AND h.Hiki_DateYM = #2027/01/01# AND h.Hiki_Shiharai = 9
+must expect-sql 1000 SELECT SUM(h.Hiki_Cost) FROM t_hikiotoshi AS h INNER JOIN t_kaiin AS k ON h.ID_Kaiin = k.ID_Kaiin WHERE k.Kaiin_Name = '写し1' AND h.Hiki_DateYM = #2027/01/01# AND h.Hiki_Shiharai = 0

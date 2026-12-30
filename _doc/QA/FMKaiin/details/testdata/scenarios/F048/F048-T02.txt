@@ -1,7 +1,9 @@
-# QA-008（NG になる）: 必須の名称・略称が、空白だけでも登録できる
-#   期待値: 「空欄にする事はできません。」と出て、登録されない
+# F048 医会会費マスタの追加: 必須の名称・略称を空白だけにして登録する
+#   期待値: 「空欄にする事はできません。」と出て、登録されない（QA-008 の正しくは）
 #   足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
+#qa QA-008
 #db qa-demo
+#timeout 600
 login 1 mihon
 wait FormMain2
 click navMaster

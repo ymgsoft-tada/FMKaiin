@@ -1,6 +1,6 @@
 # redo-RF-X09-m04 K-44（M-04）: R014 引落金額確認表のプレビューの「印刷」で、印刷の画面で選んだページの範囲・部数・「選択した部分」が、出力に効くか（負荷用、全会員、10 月、25 ページ）
-# 印刷の画面（PrintDlgExW）は printdlg-fake で、選んで「印刷」を押したことにする。出力は Microsoft Print to PDF で、保存先のファイルへ直に書く（紙は出ない。保存先を聞く画面も出ない）
-# 道具: 担当 RF の写しのドライバー。go.sh で流す。比べるのは redo-RF-X09-m04.check.py
+#   印刷の画面（PrintDlgExW）は printdlg-fake で、選んで「印刷」を押したことにする。出力は Microsoft Print to PDF で、保存先のファイルへ直に書く（紙は出ない。保存先を聞く画面も出ない）
+#   期待値: 出力のページ数が選んだ範囲どおりで、各ページの絵がプレビューの保存（ref.pdf）の該当ページと合う（redo-RF-X09-m04.check.py）
 #db qa-load
 #timeout 1800
 login 1 mihon

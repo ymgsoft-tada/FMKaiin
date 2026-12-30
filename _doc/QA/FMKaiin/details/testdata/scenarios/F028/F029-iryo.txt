@@ -1,0 +1,22 @@
+# F029 年間会費徴収明細書で、医療機関の欄に一覧に無いコード（99999）を打って、すぐ F9 を押す
+#   期待値（QA-004 の正しくは）: 出力せずに、その欄で一覧に無いことを知らせる
+#   知らせの言い回しと出し方（欄の横か、窓か）は決まっていないので比べない。窓で出たときは chk msgbox OK で閉じる。帳票が出ないことは、いちばん手前が条件の画面のままであること（msgbox-none）で確かめる
+#   もとは F028-F030-forms の中にあった（そこでは欄を離れるだけだった）
+#qa QA-004
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+click btnRepChosyuMeisaiYear
+wait FormOutChosyuMeisaiYear2
+type iTaishoYear 2026
+vkey Tab
+type iIryoFrom 99999
+vkey F9
+sleep 1500
+chk msgbox OK
+must msgbox-none
+wait FormOutChosyuMeisaiYear2
+key F12
+wait FormMain2

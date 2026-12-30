@@ -1,4 +1,5 @@
 # 引落データの再作成を止めた後の作業フォルダーで、もう一度起動して、同じ月を見て、作り直す（QA_REUSE で使う）
+#   期待値: 止める前と同じか、作り直しが全部終わった形のどちらか。どちらでも 2026/11 は 4,066 行・35,405,048 円（expected/load/hikiotoshi_month.csv）。作り直しても同じ
 #timeout 900
 login 1 mihon
 wait-long FormMain2 300
@@ -7,15 +8,14 @@ click btnHikiotoshi
 wait-long FormHikiotoshi2 120
 set iDateYM 2026/11/01
 wait-long FormHikiotoshi2 120
-show-value iTotalCost.Value
-show-value dvGrid.Count
-show-sql SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/11/01#
-show-sql SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/11/01#
+must expect-value iTotalCost.Value 35405048
+must expect-sql 4066 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/11/01#
+must expect-sql 35405048 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/11/01#
 key F5
 msgbox Yes
 msgbox Yes
 msgbox OK 作成しました
 wait-long FormHikiotoshi2 120
-show-value iTotalCost.Value
-show-sql SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/11/01#
-show-sql SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/11/01#
+must expect-value iTotalCost.Value 35405048
+must expect-sql 4066 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/11/01#
+must expect-sql 35405048 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/11/01#

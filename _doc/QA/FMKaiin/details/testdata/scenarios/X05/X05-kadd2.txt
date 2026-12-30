@@ -1,7 +1,10 @@
 # 会員データの追加: 参加医会の表（t_kaiin_kaihi）への書き込みだけが失敗するようにして登録する
-# NG になる: QA-083（参加医会の行が断られても、会員の行だけが保存される。下の expect-sql で止まる）
-#   期待値: 参加医会の行を保存できなければ、会員も追加しない。失敗を知らせる
-# 仕掛け: 写しの DB に、会員 ID 20 以上の参加医会の行を断る制約を足す（鍵では、追加の行は断られなかった）
+#   期待値: 参加医会の行を保存できなければ、会員も追加しない（ID 20 の会員も参加医会の行も 0 件）。失敗を知らせる（QA-083）
+#   知らせの形は決まっていないので、知らせそのものは確かめない（メッセージで知らせたときは chk msgbox OK で閉じて進む）。閉じると一覧に戻る形で書いた
+#   仕掛け: 写しの DB に、会員 ID 20 以上の参加医会の行を断る制約を足す（鍵では、追加の行は断られなかった）。シナリオの中の sql で足す
+#qa QA-083
+#errlog-ok の書き出しに失敗
+#errlog-ok validation rule 'X05_fail'
 #db qa-demo
 #timeout 600
 sql ALTER TABLE t_kaiin_kaihi ADD CONSTRAINT X05_fail CHECK (ID_Kaiin < 20)
@@ -19,17 +22,10 @@ type iNyukaiDate 2026/04/01
 press Tab
 show-table dvKaiinKaihiIshikai
 key F11
+sleep 2000
+must expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 20
+must expect-sql 0 SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = 20
+chk msgbox OK
 wait-long FormKaiin2 90
-show-top
 capture after-f11
-show-value dvKaiin.Count
-show-sql SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 20
-show-sql SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = 20
-expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 20
-# 追加した会員を開き直す（メモリーの医師会会費）
-key F3
-wait FormKaiin2_DlgEntry
-show-text iCode
-show-table dvKaiinKaihiIshikai
-close
-wait FormKaiin2
+must expect-value dvKaiin.Count 14

@@ -1,4 +1,6 @@
-# X07-r3 編集画面を開かずに、個別再作成（F6）だけ
+# 引落データの編集画面を開かずに、個別再作成（F6）だけをする（X07-r1 の対照）
+#   期待値: エラーのログに書かれない（ドライバーが見る。QA-010 の「正しくは」）。個別再作成の後も、会員 10001 の 2026/06 は 7 件・29,150 円のまま（INV-02）
+#qa QA-010
 #db qa-demo
 #timeout 600
 login 1 mihon
@@ -13,3 +15,5 @@ key F6
 msgbox Yes 再作成します
 msgbox OK 再作成しました
 wait FormHikiotoshi2
+must expect-sql 7 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/06/01# AND ID_Kaiin IN (SELECT ID_Kaiin FROM t_kaiin WHERE CD_Kaiin = 10001)
+must expect-sql 29150 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/06/01# AND ID_Kaiin IN (SELECT ID_Kaiin FROM t_kaiin WHERE CD_Kaiin = 10001)

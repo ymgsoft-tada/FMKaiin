@@ -1,5 +1,7 @@
-# QA-003: 無い年月・日付を打って F11 を押したら、前の値のまま進まずに、その欄で知らせる（probe で保存の画面が出たら NG）
-#   足した命令は R036/R036-commands.cs。使い方はそのファイルの先頭
+# F022: 無い年月（2026/13）・無い日付（2026/11/31）を打って F11 を押す
+#   期待値（QA-003 の正しくは）: 前の値のまま出力に進まず（保存の画面を出さず）、その欄で日付として読めないと知らせる。フォーカスはその欄に残る
+#   知らせの言い回しと出し方（欄の横か、窓か）は決まっていないので比べない。窓で出たときは chk msgbox OK で閉じる。保存の画面が出ないことは、フォーカスがその欄にあることで確かめる。出たときは chk filedialog cancel で閉じて先へ進む
+#qa QA-003
 #db qa-demo
 #timeout 600
 login 1 mihon
@@ -10,10 +12,18 @@ wait FormCreateBankFile2
 type iDateYM 2026/11
 press Tab
 type iDateYM 2026/13
-probe F11
+vkey F11
+sleep 1500
+chk msgbox OK
+must expect-focus iDateYM
+chk filedialog cancel
 show-text iDateYM
 type iDate 2026/12/18
 press Tab
 type iDate 2026/11/31
-probe F11
+vkey F11
+sleep 1500
+chk msgbox OK
+must expect-focus iDate
+chk filedialog cancel
 show-text iDate

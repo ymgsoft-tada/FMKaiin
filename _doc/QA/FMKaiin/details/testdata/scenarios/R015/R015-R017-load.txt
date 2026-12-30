@@ -1,5 +1,6 @@
-# NG になる: QA-133・QA-135
-# R015-R017-load 負荷用のデータで、R015・R016・R017 を PDF にし、時間（timing.log）とメモリー（res）を見る。照らすのは R015-R017-load.check.py
+# R015-R017-load 負荷用のデータで、R015・R016・R017 を PDF にし、時間（timing.log）とメモリー（res）を見る。照らすのは R015-R017-load.check.py（期待値は testdata/expected/load と、流した後の DB）
+#   時間とメモリーは見るだけ（比べる値が無い）
+#qa QA-133 QA-135
 #db qa-load
 #timeout 2400
 login 1 mihon

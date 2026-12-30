@@ -1,6 +1,7 @@
-# QA-124 照らすと、この不具合で NG になる。期待は正しい動き
 # R006-demo R006～R010 を、デモ用のデータで出す。照らすのは R006-demo.check.py（部品は r006_check.py）
+#   期待値は正しい動き（r006_check.py の先頭）
 # 作り方は gen_r006.py
+#qa QA-124
 # R006-demo
 #db qa-demo
 #timeout 2400

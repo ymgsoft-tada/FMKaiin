@@ -1,5 +1,7 @@
-# F051-keys 印刷プレビュー: 倍率の一覧をキーで選ぶ（実際のサイズ・ページ全体）。帳票の表示にフォーカスがあるときの Alt+F4・Esc
-# 期待値の根拠: FormReportPreview2.iZoomList_SelectionChangeCommitted・updateZoom。閉じるのは × と Alt+F4（ほかのキーは割り当てが無い）
+# F051-keys 印刷プレビュー: 倍率の一覧をキーで選ぶ（実際のサイズ・ページ全体）。帳票の表示にフォーカスがあるときの Esc
+#   期待値の根拠: FormReportPreview2.iZoomList_SelectionChangeCommitted・updateZoom。Esc・F12 には割り当てが無く、閉じない（forms/F051.md の C3）
+#   Alt+F4 でも閉じない。FormFrame2 の画面は Alt+F4 を無効にしている（Patcher_CheckShortcutForKillingWindowsAction。わざとの動き）
+#   ページ全体の倍率（138 など）は画面の大きさで変わるので比べない
 #db qa-demo
 #timeout 600
 login 1 mihon
@@ -9,25 +11,25 @@ wait FormOutKaiinJoho2
 key F9
 wait FormReportPreview2
 show-text iZoom
-show-value iZoomList.Text
+must expect-value iZoomList.Text ページ全体
 focus iZoomList
 vkey Up
-show-value iZoomList.Text
-show-value ppc.ZoomMode
-show-text iZoom
+must expect-value iZoomList.Text 実際のサイズ
+must expect-value ppc.ZoomMode ActualSize
+must expect-text iZoom 100
 vkey Up
-show-value iZoomList.Text
-show-value ppc.ZoomMode
-show-text iZoom
+must expect-value iZoomList.Text 50%
+must expect-value ppc.ZoomMode Custom
+must expect-text iZoom 50
 vkey Home
-show-value iZoomList.Text
-expect-text iZoom 400
+must expect-value iZoomList.Text 400%
+must expect-text iZoom 400
 vkey End
-show-value iZoomList.Text
-expect-value ppc.ZoomMode WholePage
+must expect-value iZoomList.Text ページ全体
+must expect-value ppc.ZoomMode WholePage
 focus ppc
-show-focus
+must expect-focus ppc
 vkey Escape
-show-top
+wait FormReportPreview2
 vkey Alt+F4
-show-top
+wait FormReportPreview2

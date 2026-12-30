@@ -1,4 +1,7 @@
 # RB-hiki 倍率の確かめ（C2）: 引落業務の出力条件の画面 F030〜F034。layout-check で配置を書き出し、画像を撮る
+#look 欄の配置を書き出して画像を撮るだけ（書き出す命令は判定しない）。100% と 125% の結果を人が比べる
+#   layout-check は欄の配置を書き出す命令（tools/RbCommands.cs。判定はしない）。結果の読み方は notes/redo-RB.md
+#dpi-aware
 #db qa-demo
 #timeout 900
 login 1 mihon

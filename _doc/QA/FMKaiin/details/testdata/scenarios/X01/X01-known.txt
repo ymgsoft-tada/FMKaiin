@@ -1,3 +1,8 @@
+# 前からある指摘の操作を 1 回ずつ流す: 年の打ち直し（引落データ作成）、無い年月と一覧に無い会員（引落金額確認表）、数字の欄の見えない字（医会会費マスタ）、空白だけの氏名（会員）、外字の氏名の PDF（引落金額確認表）
+#   期待値: 打ち直した年月は 1 日（QA-001）、見えない字は欄に入らない（QA-005）、空白だけの氏名は「空欄にする事はできません。」で止まる（QA-008）
+#   無い年月・一覧に無い会員（QA-003・QA-004）は、知らせの形が決まっていないので、欄の値と知らせを表示するだけ。外字（QA-028）は PDF を見る
+#   前の版（1.0.1）との比べにも使った（比べの記録は runs/2026-12-29/cross/X01.md）
+#qa QA-001 QA-003 QA-004 QA-005 QA-008 QA-028
 #db qa-demo
 #timeout 600
 login 1 mihon
@@ -10,24 +15,24 @@ vkey Tab
 show-value iDateYM.Value
 type iDateYM 2027/01
 vkey Tab
-show-value iDateYM.Value
+must expect-value iDateYM.Value 2027/01/01
 key F12
 wait FormMain2
 click btnRepHikiotoshiKakunin
 wait FormOutHikiotoshiKakunin2
 type iTaishoYM 2026/11
 vkey Tab
-show-value iTaishoYM.Value
+must expect-value iTaishoYM.Value 2026/11/01
 type iTaishoYM 2026/13
 vkey Tab
 show-value iTaishoYM.Value
 show-text iTaishoYM
-try show-tooltip
+show-tooltip
 type iKaiinFrom 999777
 vkey Tab
 show-value iKaiinFrom.SelectedValue
 show-text iKaiinFrom
-try show-tooltip
+show-tooltip
 key F12
 wait FormMain2
 click navMaster
@@ -37,9 +42,8 @@ key F2
 wait FormMasterKaihi2_DlgEntry
 type iCode 77777
 vkey Ctrl+Shift+D6
-show-text iCode
+must expect-text iCode 77777
 close
-try msgbox Yes
 wait FormMasterKaihi2
 key F12
 wait FormMain2
@@ -51,11 +55,12 @@ wait FormKaiin2_DlgEntry
 type iName \u3000\u3000
 type iNameFurigana \s\s
 set iNyukaiDate 2026/04/01
-vkey F11
-sleep 1500
-show-top
-try close
-try msgbox Yes
+key F11
+must expect-tooltip 空欄にする事はできません。
+must expect-sql 19 SELECT COUNT(*) FROM t_kaiin
+wait FormKaiin2_DlgEntry
+key F12
+msgbox Yes
 wait FormKaiin2
 select-row grid 0
 key F3
@@ -76,5 +81,6 @@ filedialog out\R-kisyu.pdf
 wait-long FormReportPreview2 1800
 close
 wait FormOutHikiotoshiKakunin2
+expect-file out\R-kisyu.pdf exists
 key F12
 wait FormMain2

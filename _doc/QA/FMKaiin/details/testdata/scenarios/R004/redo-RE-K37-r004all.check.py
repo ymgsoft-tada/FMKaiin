@@ -13,7 +13,7 @@ ng = 0; n = 0; cols = None
 for r in irk:
     code = r['IRK_Code']; p = os.path.join(out, 'r004-%s.tsv' % code)
     if not os.path.exists(p):
-        print('NG 帳票の表が無い', code); ng += 1; continue
+        print('NG 帳票の表がある', code, '期待 ある / 実際 無い'); ng += 1; continue
     v = rows(p); n += 1
     if cols is None:
         cols = list(v[0].keys()) if v else []
@@ -21,9 +21,10 @@ for r in irk:
     text = '\t'.join('\t'.join(x.values()) for x in v)
     for k in ('IRK_Code', 'IRK_Name'):
         if r[k] and r[k] not in text:
-            print('NG', code, k, repr(r[k])); ng += 1
+            print('NG', code, k, '期待', repr(r[k]), '/ 実際 帳票に無い'); ng += 1
 print('ok 照らした医療機関', n, '／DB', len(irk))
 if n != len(irk):
+    print('NG 照らした医療機関の数 期待', len(irk), '/ 実際', n)
     ng += 1
-print('NG %d' % ng if ng else 'ok すべて合う')
+print('まとめ NG の数 %d' % ng if ng else 'ok すべて合う')
 sys.exit(1 if ng else 0)

@@ -1,6 +1,7 @@
-# F007（いまは NG。QA-064）: DB の列の桁（255 字）を超える住所（300 字）を取り込む。
-#   正しくは: その会員を取り込まないか、知らせて止める。いまは知らせなしに 255 字で切れて保存され、履歴の「変更後」には 300 字が残る
+# F007: DB の列の桁（255 字）を超える住所（300 字）の会員 10005 と、ふつうの会員 10006 の CSV を取り込む
+#   期待値（QA-064 の正しくは）: 列に入らない値の会員は取り込まないか、知らせて止める。255 字に切れた住所は保存されず、履歴の「変更後」に保存していない 300 字は残らない
 #   CSV のパスは、gen.py（F007/F007-gen.py）で作った W/scen/G12/data を指す。別の場所に作ったら書き換える
+#qa QA-064
 #db qa-demo
 #timeout 900
 login 1 mihon
@@ -22,10 +23,9 @@ show-table dvDetail
 capture overflow-log
 key F12
 wait FormMamisImport2
-show-sql SELECT LEN(Kaiin_Addr1) FROM t_kaiin WHERE ID_Kaiin = 5
-show-sql SELECT LEN(MLD_After) FROM t_mamis_log_detail WHERE ID_Kaiin = 5 AND MLD_ItemName = '住所'
-show-sql SELECT Kaiin_Mail1 FROM t_kaiin WHERE ID_Kaiin = 6
-# 2 回目に読むと、切れた分が差分に出る
+must expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 5 AND LEN(Kaiin_Addr1) = 255
+must expect-sql 0 SELECT COUNT(*) FROM t_mamis_log_detail WHERE ID_Kaiin = 5 AND MLD_ItemName = '住所' AND LEN(MLD_After) > 255
+# 2 回目に読む（DB と CSV が違う会員を「変更なし」と出さないか、を画面で見る）
 key F11
 wait-long FormMamisImport2_DlgConfirm 60
 show-text lblSummary
@@ -33,4 +33,3 @@ select-row gridHead 1
 show-table dvDetail
 key F12
 wait FormMamisImport2
-expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 5 AND LEN(Kaiin_Addr1) = 255

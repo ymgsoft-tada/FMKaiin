@@ -1,4 +1,5 @@
 # RC-dumpA 会員登録のメニューの画面の、入力欄の規則を書き出す
+#look 入力欄の規則を書き出すだけ（ime-fields は判定しない）
 #db qa-demo
 #timeout 900
 login 1 mihon

@@ -1,5 +1,6 @@
 # R014-koza3 長い銀行名・支店名、桁いっぱいの氏名と名義。体裁は k3.pdf と print-k3-p1.png を絵で見る
 # 足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
+#look 長い名称が欄に収まるかを絵で見る。切れる所は QA-119 の対象で、どこまで出すのが正しいかの値が無い
 #db qa-demo
 #timeout 300
 show-sql SELECT TOP 1 BCD_FullName FROM t_bank_code WHERE LEN(BCD_FullName) = 25

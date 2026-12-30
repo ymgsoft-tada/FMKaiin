@@ -1,6 +1,9 @@
 # F002-bkerr データ保存: 上書きの確認、書けない保存先、拡張子、作業用フォルダーの残り
 # 期待値の根拠: FormMain2.BackupData、AppDb.ShowSaveFilePath・BackupToZip。書けないときは BackupFailed の知らせ
-# 失敗のときはアプリがエラーログに書くので、最後にドライバーがエラーログで NG にする（期待どおり）
+#qa QA-047 QA-171
+#errlog-ok lk.dbz' にアクセスできません
+# 期待値: 上書きの確認に「いいえ」ならファイルは変わらない。拡張子を打たなければ .dbz が付く。temp_bk の残りは保存の後に消える。書けない保存先は失敗を知らせ、ファイルを作らない。失敗の後も保存できる
+#   ファイルの中身が変わらないことは、F002-bkerr.check.py が、前に写したもの（out\*-before.dbz）とバイトで比べる（「いいえ」の後の b1.dbz は、続く「はい」で書き直されるので b1-no.dbz に写して比べる）
 #db qa-demo
 #timeout 1200
 login 1 mihon
@@ -10,11 +13,13 @@ filedialog out\b1.dbz
 msgbox OK データを指定パスに保存しました。
 wait FormMain2
 file-info out\b1.dbz
+copy out\b1.dbz out\b1-before.dbz
 # 上書きの確認に「いいえ」
 click btnDataSave
 filedialog-over out\b1.dbz No
 wait FormMain2
 file-info out\b1.dbz
+copy out\b1.dbz out\b1-no.dbz
 # 上書きの確認に「はい」
 click btnDataSave
 filedialog-over out\b1.dbz Yes
@@ -26,11 +31,11 @@ click btnDataSave
 filedialog out\noext
 msgbox OK データを指定パスに保存しました。
 wait FormMain2
-file-info out\noext
-file-info out\noext.dbz
+must expect-file out\noext missing
+must expect-file out\noext.dbz exists
 click btnDataSave
 filedialog out\other.zip
-msgbox OK データを指定パスに保存しました。
+msgbox OK
 wait FormMain2
 file-info out\other.zip
 file-info out\other.zip.dbz
@@ -40,9 +45,10 @@ click btnDataSave
 filedialog out\stale.dbz
 msgbox OK データを指定パスに保存しました。
 wait FormMain2
-file-info temp_bk\stale.txt
+must expect-file temp_bk\stale.txt missing
 # ほかのプロセスが開いたままのファイル（同じ名前）へ
 copy out\b1.dbz out\lk.dbz
+copy out\b1.dbz out\lk-before.dbz
 file-info out\lk.dbz
 lock out\lk.dbz
 click btnDataSave
@@ -61,6 +67,7 @@ unlock
 file-info out\lk.dbz
 # 読み取り専用のファイルへ
 copy out\b1.dbz out\ro.dbz
+copy out\b1.dbz out\ro-before.dbz
 attr out\ro.dbz ro
 click btnDataSave
 filedialog-try out\ro.dbz
@@ -76,10 +83,10 @@ show-top
 # 読み取り専用のファイルと、書き込みを禁じたフォルダーは、OS の保存の画面が先に止める（filedialog-try が OS の知らせを閉じて取り消す）。アプリの知らせまでは届かない
 wait FormMain2
 allow out\dn
-file-info out\dn\x.dbz
+must expect-file out\dn\x.dbz missing
 # 失敗の後も、保存できる
 click btnDataSave
 filedialog out\after.dbz
 msgbox OK データを指定パスに保存しました。
 wait FormMain2
-file-info out\after.dbz
+must expect-file out\after.dbz exists

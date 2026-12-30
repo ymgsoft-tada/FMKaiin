@@ -1,4 +1,8 @@
 # F005-main 異動情報の追加・訂正・削除・取り消しと、親を保存せずに閉じたとき
+# 期待値: メモの欄は 20 字まで（サロゲートペアは 1 字）。記号はそのまま残る。無い日付は、その欄で知らせる（台帳 QA-003 の「正しくは」）。親を保存せずに閉じると、DB の異動情報は変わらない
+#   何も入れない異動情報を登録できる（QA-060）、範囲の外の日付が端の日付になる（QA-020）のは今の作り（どちらも要確認）。一覧の並び（QA-062、要確認）は書き出すだけ
+#qa QA-003 QA-020 QA-060 QA-062
+#spec-open QA-020 QA-060
 #db qa-demo
 #timeout 900
 login 1 mihon
@@ -28,68 +32,69 @@ key F11
 sleep 500
 show-top
 wait FormKaiin2_DlgEntry
-show-value dvKaiinIdo.Count
+must expect-value dvKaiinIdo.Count 3
 capture F005-empty-list
 click btnIdoDel
 msgbox Yes
-show-value dvKaiinIdo.Count
+must expect-value dvKaiinIdo.Count 2
 # 桁・文字
 click btnIdoAdd
 wait FormKaiin2_DlgEntry_Idoinfo
 set iIdoKbn index:1
 show-combo iIdoIdo
 type iIdoIdoMemo {あ*25}
-show-text iIdoIdoMemo
+must expect-text iIdoIdoMemo ああああああああああああああああああああ
 paste iIdoIdoMemo {A*19}\uD842\uDFB7BC
-show-text iIdoIdoMemo
+must expect-text iIdoIdoMemo AAAAAAAAAAAAAAAAAAA𠮷
 tab-order Tab 5
 set iIdoKbn index:2
 show-combo iIdoKaiin
 type iIdoKaiinMemo {あ*25}
-show-text iIdoKaiinMemo
+must expect-text iIdoKaiinMemo ああああああああああああああああああああ
 paste iIdoKaiinMemo {A*19}\uD842\uDFB7BC
-show-text iIdoKaiinMemo
+must expect-text iIdoKaiinMemo AAAAAAAAAAAAAAAAAAA𠮷
 tab-order Tab 5
 set iIdoKbn index:3
 show-combo iIdoShozai
 type iIdoShozaiMemo {あ*25}
-show-text iIdoShozaiMemo
+must expect-text iIdoShozaiMemo ああああああああああああああああああああ
 paste iIdoShozaiMemo {A*19}\uD842\uDFB7BC
-show-text iIdoShozaiMemo
+must expect-text iIdoShozaiMemo AAAAAAAAAAAAAAAAAAA𠮷
 tab-order Tab 5
 set iIdoKbn index:4
 show-combo iIdoAddress
 type iIdoAddressMemo {あ*25}
-show-text iIdoAddressMemo
+must expect-text iIdoAddressMemo ああああああああああああああああああああ
 paste iIdoAddressMemo {A*19}\uD842\uDFB7BC
-show-text iIdoAddressMemo
+must expect-text iIdoAddressMemo AAAAAAAAAAAAAAAAAAA𠮷
 tab-order Tab 5
 set iIdoKbn index:5
 show-combo iIdoEtc
 type iIdoEtcMemo {あ*25}
-show-text iIdoEtcMemo
+must expect-text iIdoEtcMemo ああああああああああああああああああああ
 paste iIdoEtcMemo {A*19}\uD842\uDFB7BC
-show-text iIdoEtcMemo
+must expect-text iIdoEtcMemo AAAAAAAAAAAAAAAAAAA𠮷
 tab-order Tab 5
 type iIdoDate 2026/2/30
 vkey Tab
+must expect-tooltip 日付
 show-text iIdoDate
-show-tooltip
 type iIdoDate 1700/1/1
 vkey Tab
-show-text iIdoDate
+must expect-text iIdoDate 1868年01月01日
 type iIdoDate 2099/12/31
 vkey Tab
-show-text iIdoDate
+must expect-text iIdoDate 令和 81年12月31日
 set iIdoKbn index:1
 set iIdoIdo index:3
 set iIdoKbn index:3
 type iIdoShozaiMemo 'x,"y"%_[]
+must expect-text iIdoShozaiMemo 'x,"y"%_[]
 capture F005-filled
 key F12
 msgbox No
 wait FormKaiin2_DlgEntry_Idoinfo
-show-text iIdoShozaiMemo
+must expect-text iIdoShozaiMemo 'x,"y"%_[]
 key F11
 wait FormKaiin2_DlgEntry
 show-table dvKaiinIdo

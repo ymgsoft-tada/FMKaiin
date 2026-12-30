@@ -1,5 +1,6 @@
-# R014-zero 引落データのある月で、指定した会員の分だけが無いとき（会員 10009 は再入会前の会員データ）。0 件の知らせで止まるはず（Test/cases の F-03 の決定）
-# いまの版では NG になる: QA-013（0 件・0 円の帳票が出る）
+# R014-zero 引落データのある月で、指定した会員の分だけが無いとき（会員 10009 は再入会前の会員データ）
+#   期待値: 「出力するデータがありません」で止まる（Test/cases の F-03 の決定。QA-013 の正しくは）
+#qa QA-013
 #db qa-demo
 #timeout 900
 login 1 mihon
@@ -13,5 +14,5 @@ set iKaiinTo index:8
 expect-sql 0 SELECT COUNT(*) FROM t_hikiotoshi AS h INNER JOIN t_kaiin AS k ON h.ID_Kaiin = k.ID_Kaiin WHERE k.CD_Kaiin = 10009 AND h.Hiki_DateYM = #2026/12/01#
 key F9
 sleep 1500
-msgbox OK
+msgbox OK 出力するデータがありません
 wait FormOutHikiotoshiKakunin2

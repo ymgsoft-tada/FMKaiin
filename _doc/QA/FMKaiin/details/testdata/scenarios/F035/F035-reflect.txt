@@ -1,5 +1,7 @@
 # F035-reflect 基本情報の全部の欄と、新しく足した銀行情報を振込元にして登録し、請求書（R015）・医療機関一覧（R003 の画面から）・FB データ・総合振込に出るかを見る
-# 照らすのは F035-reflect.check.py。FB の委託者名と総合振込の依頼人は、基本情報から取らない（QA-092・QA-092）ので、変わらないことを確かめる
+#   照らすのは F035-reflect.check.py。FB の委託者名と総合振込の依頼人を基本情報から取らないこと（QA-092）は、仕様か決まっていないので今の動き（変わらないこと）を期待値にした
+#qa QA-092
+#spec-open QA-092
 #db qa-demo
 #timeout 1500
 login 1 mihon
@@ -54,10 +56,10 @@ expect-value iBank.SelectedValue 3
 key F11
 wait FormMain2
 expect-sql 3 SELECT ID_Bank FROM t_basic
-expect-sql 1 SELECT COUNT(*) FROM t_basic WHERE BAS_Name = '検証用の医師会' AND BAS_NameFurigana = 'ｹﾝｼｮｳﾖｳﾉｲｼｶｲ' AND BAS_NameDaihyo = '検証　代表' AND BAS_Addr2 = '検証ビル' AND BAS_HojinNo = '1234567890123' AND BAS_DispSeireki = True
-expect-sql 999-8888 SELECT BAS_Post FROM t_basic
-expect-sql 099-111-2222 SELECT BAS_Tel1 FROM t_basic
-expect-sql 099-333-4444 SELECT BAS_Fax FROM t_basic
+must expect-sql 1 SELECT COUNT(*) FROM t_basic WHERE BAS_Name = '検証用の医師会' AND BAS_NameFurigana = 'ｹﾝｼｮｳﾖｳﾉｲｼｶｲ' AND BAS_NameDaihyo = '検証　代表' AND BAS_Addr2 = '検証ビル' AND BAS_HojinNo = '1234567890123' AND BAS_DispSeireki = True
+must expect-sql 999-8888 SELECT BAS_Post FROM t_basic
+must expect-sql 099-111-2222 SELECT BAS_Tel1 FROM t_basic
+must expect-sql 099-333-4444 SELECT BAS_Fax FROM t_basic
 click navHikiotoshi
 click btnRepSeikyuMinyukin
 wait FormOutSeikyuMinyukin2

@@ -1,4 +1,5 @@
 # F006-leak-mix 会費予定額調整で、追加・金額の直し・削除をキャンセルで捨ててから、別の会員の調整を登録しても、捨てた変更は保存されない
+# 期待値: 捨てた追加・直し・削除はどれも保存されず、10003 の 1 件だけが増えて、調整は 8 件から 9 件になる（expected/demo/kensu.csv）
 # 足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
 #db qa-demo
 #timeout 400
@@ -59,8 +60,8 @@ key F11
 wait FormKaiin2
 show-sql SELECT COUNT(*) FROM t_kaiin_chosei
 show-sql SELECT KCS_Cost FROM t_kaiin_chosei WHERE ID_Auto = 2
-expect-sql 1 SELECT COUNT(*) FROM t_kaiin_chosei WHERE ID_Kaiin = 3 AND KCS_DateYM = #2027/02/01#
-expect-sql 0 SELECT COUNT(*) FROM t_kaiin_chosei WHERE ID_Kaiin = 1 AND KCS_DateYM = #2027/02/01#
-expect-sql 1 SELECT COUNT(*) FROM t_kaiin_chosei WHERE ID_Auto = 1
-expect-sql -5250 SELECT KCS_Cost FROM t_kaiin_chosei WHERE ID_Auto = 2
-expect-sql 9 SELECT COUNT(*) FROM t_kaiin_chosei
+must expect-sql 1 SELECT COUNT(*) FROM t_kaiin_chosei WHERE ID_Kaiin = 3 AND KCS_DateYM = #2027/02/01#
+must expect-sql 0 SELECT COUNT(*) FROM t_kaiin_chosei WHERE ID_Kaiin = 1 AND KCS_DateYM = #2027/02/01#
+must expect-sql 1 SELECT COUNT(*) FROM t_kaiin_chosei WHERE ID_Auto = 1
+must expect-sql -5250 SELECT KCS_Cost FROM t_kaiin_chosei WHERE ID_Auto = 2
+must expect-sql 9 SELECT COUNT(*) FROM t_kaiin_chosei

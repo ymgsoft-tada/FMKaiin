@@ -1,5 +1,6 @@
-# 失敗する（QA-013・QA-013）。期待は正しい動き
-# R011-zero2 R012・R013 で、該当の無い医会の範囲を選んで出す（QA-013・QA-013 の証拠。知らせで止まるのが正しい）
+# R011-zero2 R012・R013 で、該当の無い医会の範囲を選んで F9 を押す。1 本で 2 つの帳票を続けて確かめる（R011-zero-r012・r013 の初めの段と同じ条件）
+#   期待値: どちらも「出力するデータがありません」で止まる（QA-013 の正しくは）
+#qa QA-013
 #db qa-demo
 login 1 mihon
 wait FormMain2
@@ -15,6 +16,8 @@ type iIkaiFrom 40410
 vkey Tab
 type iIkaiTo 40410
 vkey Tab
+must expect-value-sql iIkaiFrom.SelectedValue SELECT ID_Kaihi FROM t_kaihi WHERE CD_Kaihi = 40410
+must expect-value-sql iIkaiTo.SelectedValue SELECT ID_Kaihi FROM t_kaihi WHERE CD_Kaihi = 40410
 set iCostFrom
 set iCostTo
 show-value rdoFukusu.Checked
@@ -25,14 +28,7 @@ show-value iIkaiTo.SelectedValue
 show-value iCostFrom.Value
 show-value iCostTo.Value
 key F9
-wait-long FormReportPreview2 180
-show-value repInfo.MaxPage
-sleep 1500
-capture r012-z2-kaihi
-click btnSave
-filedialog out\r012-z2-kaihi.pdf
-wait-long FormReportPreview2 300
-close
+msgbox OK 出力するデータがありません
 wait FormOutHikiotoshiIkaiMeisai2
 key F12
 wait FormMain2
@@ -48,20 +44,15 @@ type iIkaiFrom 40410
 vkey Tab
 type iIkaiTo 40410
 vkey Tab
+must expect-value-sql iIkaiFrom.SelectedValue SELECT ID_Kaihi FROM t_kaihi WHERE CD_Kaihi = 40410
+must expect-value-sql iIkaiTo.SelectedValue SELECT ID_Kaihi FROM t_kaihi WHERE CD_Kaihi = 40410
 show-value rdoFukusu.Checked
 show-value iTaishoYM.Value
 show-value iTaishoYMTo.Value
 show-value iIkaiFrom.SelectedValue
 show-value iIkaiTo.SelectedValue
 key F9
-wait-long FormReportPreview2 180
-show-value repInfo.MaxPage
-sleep 1500
-capture r013-z2-kaihi
-click btnSave
-filedialog out\r013-z2-kaihi.pdf
-wait-long FormReportPreview2 300
-close
+msgbox OK 出力するデータがありません
 wait FormOutHikiotoshiIkaiShukei2
 key F12
 wait FormMain2

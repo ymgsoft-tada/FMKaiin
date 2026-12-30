@@ -1,4 +1,6 @@
 # FH-kyu-kaihi 旧データ移行（F050）の会費（区分1）: コードから起こした形の架空の .xlsx が、突合で受け付けられるか（DB は変えない）
+#   期待値: 突合では DB は変わらない（forms/F050.md）。クリアのチェックは初めは外れている
+#   .xlsx は、流す前に mk-kaihi-xlsx.py で W/scen/FH/data に作る（python mk-kaihi-xlsx.py fh-kaihi1.xlsx 1）
 # SU のパスワードは書かない。流す前に testdata/tools/fill-su-password.ps1 で埋めた写しを作る（testdata/README.md）
 #db qa-demo
 #timeout 900
@@ -12,11 +14,12 @@ set iFileKaihi2
 set iFileGunKoza
 set iFileGunIkai
 set iFileZokusei
-show-value chkClearKaihi.Checked
+must expect-value chkClearKaihi.Checked false
 click btnKaihiCheck
 wait-long FormLogView2 60
 show-table Table
+must expect-table-contains Table 合計「9999」が月額の合計「3000」と一致しません
 click btnClose
 wait FormKyuDataIko2
 tab-order Tab 12
-show-sql SELECT COUNT(*) FROM t_kaihi
+must expect-sql 1146 SELECT COUNT(*) FROM t_kaihi

@@ -1,4 +1,8 @@
-# F021: 金額・備考・参加医会・支払方法の入力の制限を記録する（show が多いので、driver.log を読む）
+# F021: 金額・備考・参加医会・支払方法の入力の制限を記録する
+#   期待値: 金額は整数 7 桁で、マイナスも入る（product-model.md の 3 章の桁）。8 桁めは入らず、数字でない字は入らない。全角の数字・桁区切りは数字として入る
+#   「.」を打つと 1,000 倍になる所（QA-024）は仕様か決まっていないので、今の動き（1.5 → 10005）を期待値にした。ほかの欄の制限は表示だけ（driver.log を読む）
+#qa QA-024
+#spec-open QA-024
 #db qa-demo
 #timeout 400
 login 1 mihon
@@ -38,37 +42,37 @@ call sgrid.SelectInput
 type iCost 1234567
 show-text iCost
 press Tab
-show-value iCost.Value
+must expect-value iCost.Value 1234567
 show-value iTotalCost.Value
 type iCost 12345678
 show-text iCost
 press Tab
-show-value iCost.Value
+must expect-value iCost.Value 1234567
 show-value iTotalCost.Value
 type iCost -1234567
 show-text iCost
 press Tab
-show-value iCost.Value
+must expect-value iCost.Value -1234567
 show-value iTotalCost.Value
 type iCost -12345678
 show-text iCost
 press Tab
-show-value iCost.Value
+must expect-value iCost.Value -1234567
 show-value iTotalCost.Value
 type iCost ０１２３
 show-text iCost
 press Tab
-show-value iCost.Value
+must expect-value iCost.Value 123
 show-value iTotalCost.Value
 type iCost abc
 show-text iCost
 press Tab
-show-value iCost.Value
+must expect-value iCost.Value 123
 show-value iTotalCost.Value
 type iCost 1.5
 show-text iCost
 press Tab
-show-value iCost.Value
+must expect-value iCost.Value 10005
 show-value iTotalCost.Value
 type iCost 1\s2
 show-text iCost
@@ -98,7 +102,7 @@ show-value iTotalCost.Value
 type iCost 1,234
 show-text iCost
 press Tab
-show-value iCost.Value
+must expect-value iCost.Value 1234
 show-value iTotalCost.Value
 type iCost +5
 show-text iCost

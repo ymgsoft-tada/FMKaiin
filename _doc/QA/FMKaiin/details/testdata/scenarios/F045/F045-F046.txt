@@ -1,6 +1,11 @@
-# F045-F046 医療機関マスタ: 使われている医療機関の削除、追加・標榜科目・往復・削除（施設カナの文字と、標榜科目の空・重複の行は show で見るだけ。QA-101・QA-102）
+# F045-F046 医療機関マスタ: 使われている医療機関の削除、追加・標榜科目・往復・削除、施設カナの文字、標榜科目の空・重複の行
+#   期待値: 使われている医療機関は消せない。入力の端と往復は forms/F045.md・F046.md で正しいとした動き
+#   施設カナにひらがな・漢字がそのまま入らない（QA-101）。標榜科目に、科目の無い行や同じ科目の 2 行目が残らない（QA-102）。この 2 つは、止まらず後ろが流れるように、いちばん後ろに置いた
+#   FAX の一部だけ（QA-017）と、コード 99999 の次のコード（QA-021）は、決まるまでいまの動きを期待にする
 #   足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
 #   20001 は在籍の会員、20005（退会）は退会した会員 10008 だけ（DB で移した）。追加した行は消せて、標榜科目の行も消える
+#qa QA-101 QA-102 QA-017 QA-021
+#spec-open QA-017 QA-021
 #db qa-demo
 #timeout 600
 sql UPDATE t_kaiin SET ID_Iryokikan = 5 WHERE CD_Kaiin = 10008
@@ -11,7 +16,7 @@ click btnMasterIryoKikan
 wait FormMasterIryoKikan2
 expect-title 医療機関マスタ
 expect-value dvKikan.Count 6
-show-focus
+must expect-focus grid
 type iCodeIryo 20001
 expect-value dvKikan.Count 1
 select-row grid 0
@@ -23,7 +28,7 @@ key F4
 msgbox OK 使用されている
 type iCodeIryo
 type iNameIryo '
-show-value dvKikan.Count
+must expect-value dvKikan.Count 0
 type iNameIryo ﾐﾎﾝ
 show-value dvKikan.Count
 type iNameIryo みほん
@@ -32,65 +37,61 @@ click btnClear
 set iKbnTaikai index:2
 show-value dvKikan.Count
 click btnClear
-# 追加
+# 追加（初めの状態: コードは次の番号、病床有無「有」、退会区分「会員」、介護施設にチェック）
 key F2
 wait FormMasterIryoKikan2_DlgEntry
 expect-title 医療機関マスタ：追加
-show-focus
-show-text iCode
-show-value iByoshoUmu.SelectedIndex
-show-value iTaikaiKbn.SelectedIndex
-show-value chkKaigo.Checked
+must expect-focus iCode
+must expect-text iCode 20007
+must expect-value iByoshoUmu.SelectedIndex 0
+must expect-value iTaikaiKbn.SelectedIndex 0
+must expect-value chkKaigo.Checked true
 type iCode 99999
-type-read iShisetsuName かくにん|𠮷{あ*28}𠮷X
-show-text iShisetsuName
-show-text iShisetsuKana
-type iShisetsuKana かんじ漢字ｶﾅ
-show-text iShisetsuKana
+type iShisetsuName 𠮷{あ*28}𠮷X
+must expect-text iShisetsuName 𠮷ああああああああああああああああああああああああああああ𠮷
+type iShisetsuKana ｶｸﾆﾝ
 type iShisetsuTsusho {通*31}
-show-text iShisetsuTsusho
+must expect-text iShisetsuTsusho 通通通通通通通通通通通通通通通通通通通通通通通通通通通通通通
 type iShisetsuTsushoKana {ﾂ*31}
-show-text iShisetsuTsushoKana
+must expect-text iShisetsuTsushoKana ﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂ
 type iPost1 2510000
-show-text iPost1
+must expect-text iPost1 251
 type iPost2 0000
 type iAddr1 {住*31}
-show-text iAddr1
+must expect-text iAddr1 住住住住住住住住住住住住住住住住住住住住住住住住住住住住住住
 type iAddr2 {番*31}
-show-text iAddr2
+must expect-text iAddr2 番番番番番番番番番番番番番番番番番番番番番番番番番番番番番番
 type iTel1_1 0466999
-show-text iTel1_1
+must expect-text iTel1_1 04669
 type iTel1_2 12345
+must expect-text iTel1_2 1234
 type iTel1_3 67890
 type iTel2_1 0466
 set iByoshoUmu index:0
 type iKyokabyosho 99999
-show-text iKyokabyosho
+must expect-text iKyokabyosho 9999
 set chkEtc checked:true
 expect-enabled iHeisetsu true
 type iHeisetsu {併*41}
-show-text iHeisetsu
+must expect-text iHeisetsu 併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併
 set iTaikaiKbn index:1
-click btnKamokuAdd
-show-value dvIryokikanShinryo.Count
 set iHyoboKamoku index:3
 set iShinryoKamokuChk checked:true
 click btnKamokuAdd
-set iHyoboKamoku index:3
-click btnKamokuAdd
-show-value dvIryokikanShinryo.Count
+must expect-value dvIryokikanShinryo.Count 1
 capture G14-iryo-add
 key F11
 wait FormMasterIryoKikan2
-show-value dvKikan.Count
-show-sql SELECT COUNT(*) FROM t_iryokikan WHERE IRK_Code = 99999
-show-sql SELECT LEN(IRK_Name) & '/' & IRK_Kana & '/' & LEN(IRK_Tsusho) & '/' & LEN(IRK_TsushoKana) & '/' & IRK_Post & '/' & LEN(IRK_Addr1) & '/' & LEN(IRK_Addr2) & '/' & IRK_Tel1 & '/' & IRK_Fax1 & '/' & IRK_Kyoka & '/' & LEN(IRK_Memo) & '/' & IRK_TaikaiKbn FROM t_iryokikan WHERE IRK_Code = 99999
-show-sql SELECT COUNT(*) FROM t_iryokikan_shinryoka WHERE ID_Iryokikan = 7
-show-sql SELECT COUNT(*) FROM t_iryokikan_shinryoka WHERE ID_Iryokikan = 7 AND ID_Shinryoka IS NULL
-# 次のコード（99999 の次）
+must expect-value dvKikan.Count 7
+expect-sql 1 SELECT COUNT(*) FROM t_iryokikan WHERE IRK_Code = 99999
+must expect-sql 32/ｶｸﾆﾝ/30/30/251-0000/30/30/04669-1234-67890/9999/41/0 SELECT LEN(IRK_Name) & '/' & IRK_Kana & '/' & LEN(IRK_Tsusho) & '/' & LEN(IRK_TsushoKana) & '/' & IRK_Post & '/' & LEN(IRK_Addr1) & '/' & LEN(IRK_Addr2) & '/' & IRK_Tel1 & '/' & IRK_Kyoka & '/' & LEN(IRK_Memo) & '/' & IRK_TaikaiKbn FROM t_iryokikan WHERE IRK_Code = 99999
+# FAX の一部だけ（QA-017。決まるまでいまの動き: 「0466--」で保存される）
+must expect-sql 0466-- SELECT IRK_Fax1 FROM t_iryokikan WHERE IRK_Code = 99999
+must expect-sql 1 SELECT COUNT(*) FROM t_iryokikan_shinryoka AS s INNER JOIN t_iryokikan AS k ON s.ID_Iryokikan = k.ID_Iryokikan WHERE k.IRK_Code = 99999
+# 次のコード（QA-021。決まるまでいまの動き: 99999 の次は空になる）
 key F2
 wait FormMasterIryoKikan2_DlgEntry
-show-text iCode
+must expect-text iCode
 close
 wait FormMasterIryoKikan2
 # 開き直し
@@ -99,26 +100,47 @@ select-row grid 0
 key F3
 wait FormMasterIryoKikan2_DlgEntry
 expect-title 医療機関マスタ：訂正
-show-text iShisetsuName
-show-text iShisetsuKana
-show-text iTel1_1
-show-text iTel1_2
-show-text iTel1_3
-show-text iTel2_1
-show-value dvIryokikanShinryo.Count
+must expect-text iShisetsuName 𠮷ああああああああああああああああああああああああああああ𠮷
+must expect-text iShisetsuKana ｶｸﾆﾝ
+must expect-text iTel1_1 04669
+must expect-text iTel1_2 1234
+must expect-text iTel1_3 67890
+must expect-text iTel2_1 0466
+must expect-value dvIryokikanShinryo.Count 1
 capture G14-iryo-reopen
-# 病床「無」で許可病床が消える
+# 病床「無」で許可病床が消える。F12 で捨てると DB は変わらない
 set iByoshoUmu index:1
 expect-enabled iKyokabyosho false
 key F12
 msgbox Yes
 wait FormMasterIryoKikan2
-expect-sql 1 SELECT COUNT(*) FROM t_iryokikan WHERE IRK_Code = 99999 AND IRK_Kyoka IS NOT NULL
+must expect-sql 1 SELECT COUNT(*) FROM t_iryokikan WHERE IRK_Code = 99999 AND IRK_Kyoka IS NOT NULL
 # 消す（使われていない）。標榜科目の行も消える
 key F4
 msgbox Yes
 wait FormMasterIryoKikan2
-expect-sql 0 SELECT COUNT(*) FROM t_iryokikan WHERE IRK_Code = 99999
-expect-sql 0 SELECT COUNT(*) FROM t_iryokikan_shinryoka WHERE ID_Iryokikan = 7
+must expect-sql 0 SELECT COUNT(*) FROM t_iryokikan WHERE IRK_Code = 99999
+must expect-sql 0 SELECT COUNT(*) FROM t_iryokikan_shinryoka WHERE ID_Iryokikan = 7
+# 施設カナの文字（QA-101）と、標榜科目の空・重複の行（QA-102）
+key F2
+wait FormMasterIryoKikan2_DlgEntry
+type iCode 99998
+type-read iShisetsuName かくにん|確認
+show-text iShisetsuKana
+type iShisetsuKana かんじ漢字ｶﾅ
+show-text iShisetsuKana
+click btnKamokuAdd
+set iHyoboKamoku index:3
+set iShinryoKamokuChk checked:true
+click btnKamokuAdd
+set iHyoboKamoku index:3
+click btnKamokuAdd
+show-value dvIryokikanShinryo.Count
+key F11
+wait FormMasterIryoKikan2
+expect-sql 1 SELECT COUNT(*) FROM t_iryokikan WHERE IRK_Code = 99998
+must expect-sql 0 SELECT COUNT(*) FROM t_iryokikan WHERE IRK_Code = 99998 AND IRK_Kana = 'かんじ漢字ｶﾅ'
+must expect-sql 0 SELECT COUNT(*) FROM t_iryokikan_shinryoka AS s INNER JOIN t_iryokikan AS k ON s.ID_Iryokikan = k.ID_Iryokikan WHERE k.IRK_Code = 99998 AND s.ID_Shinryoka IS NULL
+must expect-sql 1 SELECT COUNT(*) FROM t_iryokikan_shinryoka AS s INNER JOIN t_iryokikan AS k ON s.ID_Iryokikan = k.ID_Iryokikan WHERE k.IRK_Code = 99998
 key F12
 wait FormMain2

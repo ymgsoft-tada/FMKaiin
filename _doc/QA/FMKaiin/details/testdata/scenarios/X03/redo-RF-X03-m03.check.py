@@ -16,10 +16,14 @@ out = os.path.join(work, "out")
 bad = 0
 
 
-def say(ok, text):
+def say(name, want, got):
+    """確かめの名前には、流すたびに変わる値を入れない。違えば「NG <名前> 期待 … / 実際 …」"""
     global bad
-    print(("ok " if ok else "NG ") + text)
-    bad += 0 if ok else 1
+    if want == got:
+        print("ok %s 期待 %s / 実際 %s" % (name, want, got))
+    else:
+        print("NG %s 期待 %s / 実際 %s" % (name, want, got))
+        bad += 1
 
 
 def rows(p):
@@ -33,16 +37,18 @@ for g in sorted(glob.glob(os.path.join(out, "grid-2027*.tsv"))):
     s = "{:,}".format(total)
     for rep in ("r011", "r012", "r013", "r017"):
         p = os.path.join(out, "%s-%s.pdf" % (rep, t))
+        name = "%s %s: 帳票に、その月の引落の総額が出る" % (rep, t)
         if not os.path.exists(p):
-            say(False, "%s-%s.pdf が無い" % (rep, t))
+            say(name, s, "(PDF が無い)")
             continue
         d = fitz.open(p)
         text = "".join(pg.get_text() for pg in d)
-        say(s in text, "%s %s: %d ページ、総額 %s が%s" % (rep, t, d.page_count, s, "ある" if s in text else "無い"))
+        print("-- %s %s: %d ページ" % (rep, t, d.page_count))
+        say(name, s, s if s in text else "(総額が無い)")
     p = os.path.join(out, "r015-%s.pdf" % t)
     print("-- r015 %s: %s" % (t, ("%d ページ" % fitz.open(p).page_count) if os.path.exists(p) else "出ていない（未入金が無い）"))
 for n in ("r010-2027.pdf", "nen-Yotei-2027.xlsx", "nen-Jisseki-2027.xlsx"):
-    say(os.path.exists(os.path.join(out, n)), n + " がある")
+    say(n + " がある", True, os.path.exists(os.path.join(out, n)))
 hk = rows(os.path.join(out, "final", "t_hikiotoshi.tsv"))
 kaiin = rows(os.path.join(out, "final", "t_kaiin.tsv"))
 idk = [r["ID_Kaiin"] for r in kaiin if r["CD_Kaiin"] == "10001"][0]
@@ -68,6 +74,7 @@ with zipfile.ZipFile(os.path.join(out, "nen-Jisseki-2027.xlsx")) as z:
             v = re.search(r"<v>([-0-9.]+)</v>", body)
             if v:
                 got += int(float(v.group(1)))
-say(want == got, "R028 会員 10001 の 2026 年分: 会員のシートすべての明細の欄の合計 %s、DB の t_hikiotoshi の合計 %s（%d 行）" % ("{:,}".format(got), "{:,}".format(want), len(fy)))
-print("NG %d 件" % bad)
+print("-- R028 会員 10001 の 2026 年分: DB の t_hikiotoshi %d 行" % len(fy))
+say("R028 会員 10001 の 2026 年分: 会員のシートすべての明細の欄の合計 ＝ DB の t_hikiotoshi の合計", "{:,}".format(want), "{:,}".format(got))
+print("食い違い %d 件" % bad)  # NG の行と見分けるため、NG で始めない
 sys.exit(1 if bad else 0)

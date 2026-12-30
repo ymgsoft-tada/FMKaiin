@@ -1,4 +1,5 @@
 # R027・R028 同じ会員・同じ年の Excel をくり返し出し、USER・GDI・ハンドル・メモリが増え続けないかを res で見る（demo）
+#look メモリーとハンドルの量を見るだけ（増えてよい量の、正しい値が決まっていない）
 #db qa-demo
 #timeout 1500
 login 1 mihon
@@ -15,14 +16,14 @@ filedialog out\leak.xlsx
 sleep 1500
 wait FormOutExcelNenkanChoshu2
 res
-repeat 20 key F11 | filedialog-ow out\leak.xlsx Yes | sleep 1000 | wait FormOutExcelNenkanChoshu2
+repeat 20 key F11 | filedialog-over out\leak.xlsx Yes | sleep 1000 | wait FormOutExcelNenkanChoshu2
 res
-repeat 20 key F11 | filedialog-ow out\leak.xlsx Yes | sleep 1000 | wait FormOutExcelNenkanChoshu2
+repeat 20 key F11 | filedialog-over out\leak.xlsx Yes | sleep 1000 | wait FormOutExcelNenkanChoshu2
 res
 set rdoJisseki checked:true
-repeat 20 key F11 | filedialog-ow out\leak.xlsx Yes | sleep 1000 | wait FormOutExcelNenkanChoshu2
+repeat 20 key F11 | filedialog-over out\leak.xlsx Yes | sleep 1000 | wait FormOutExcelNenkanChoshu2
 res
-repeat 20 key F11 | filedialog-ow out\leak.xlsx Yes | sleep 1000 | wait FormOutExcelNenkanChoshu2
+repeat 20 key F11 | filedialog-over out\leak.xlsx Yes | sleep 1000 | wait FormOutExcelNenkanChoshu2
 res
 key F12
 wait FormMain2

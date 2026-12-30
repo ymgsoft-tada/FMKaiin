@@ -1,6 +1,10 @@
 # 会員データの削除: 鍵の無いときに会員を 1 人追加し、参加医会の表（t_kaiin_kaihi）に鍵をかけてから、その会員を削除する
-# NG になる: QA-083（参加医会の行の削除が断られても、会員の行だけが消える。下の expect-sql で止まる）
-#   期待値: 参加医会の行を消せなければ、会員も消さない。失敗を知らせる
+#   期待値: 参加医会の行を消せなければ、会員も消さない（ID 20 の会員 1 件と参加医会の 3 行が残る。INV-63）。失敗を知らせる（QA-083）
+#   知らせの形は決まっていないので、知らせそのものは確かめない（メッセージで知らせたときは chk msgbox OK で閉じて進む）。閉じると一覧に戻る形で書いた
+#   鍵は、別のプロセス（QaJet lock）が、put result\lockon.png でかけ、put result\lockoff.png で外す（README.md の lockrun）
+#qa QA-083
+#errlog-ok の書き出しに失敗
+#errlog-ok currently locked
 #db qa-demo
 #timeout 600
 login 1 mihon
@@ -23,12 +27,12 @@ put result\lockon.png on
 sleep 3000
 key F4
 msgbox Yes
+sleep 2000
+must expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 20
+must expect-sql 3 SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = 20
+must expect-sql 0 SELECT COUNT(*) FROM t_kaiin_kaihi kk WHERE NOT EXISTS (SELECT * FROM t_kaiin k WHERE k.ID_Kaiin = kk.ID_Kaiin)
+chk msgbox OK
 wait-long FormKaiin2 90
-show-top
 capture after-del
-show-value dvKaiin.Count
-show-sql SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 20
-show-sql SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = 20
-expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 20
 put result\lockoff.png off
 sleep 3000

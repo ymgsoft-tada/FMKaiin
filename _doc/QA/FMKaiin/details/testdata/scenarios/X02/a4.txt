@@ -1,10 +1,18 @@
+# X02 の段 4（1.1.0）: 段 3 の復旧の後の DB を確かめ、データ保存（v110b.dbz）して、同じファイルで復旧する
+#   期待値: 段 3 の復旧で、DB は v101.dbz を保存した時点（段 1 の後）に戻る。段 3 の訂正は消え、段 1 の訂正は残る（INV-70）
+#   x02.sh で、1 つのフォルダーの中で版を入れ替えながら a1〜a8 を順に流す（前の段の Data.db・out・hive.dat を使う）。1 本だけでは流せない
+#   復旧の後はアプリが自分で再起動する（#exit-ok）。復旧の中身は次の段の初めで確かめる
+#exit-ok
 login 1 mihon
 wait FormMain2
+must expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_Addr2 = '新の版で直した'
+must expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_Addr2 = '旧の版で直した'
 click btnDataSave
 filedialog out\v110b.dbz
-msgbox OK
+msgbox OK データを指定パスに保存しました。
+expect-file out\v110b.dbz exists
 wait FormMain2
 click btnDataRestore
 filedialog out\v110b.dbz
-msgbox OK
+msgbox OK データの復元に成功しました。
 sleep 4000

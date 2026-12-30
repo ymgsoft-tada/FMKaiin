@@ -1,4 +1,5 @@
 # F004-2-load 負荷用での開く時間と、開閉を繰り返したときの資源の量。異動情報の画面も含む
+# 期待値: 開閉を繰り返した後も登録でき、退会を含めた一覧は 1,800 人（expected/load/kensu.csv）。時間と資源の量は見るだけ
 #db qa-load
 #timeout 1800
 login 1 mihon
@@ -40,5 +41,5 @@ key F11
 wait-long FormKaiin2 120
 set chkUnUsed checked:true
 sleep 1500
-show-value dvKaiin.Count
+must expect-value dvKaiin.Count 1800
 dump-table dvKaiin list-load.tsv

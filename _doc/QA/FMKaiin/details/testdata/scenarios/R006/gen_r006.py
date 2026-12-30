@@ -137,7 +137,7 @@ demo += [
 r2 = [("R007", dict(name="r007-d2026-zall", date="2026/01/01", z=(0, 0)))]
 
 open(os.path.join(OUT, "R006-demo.txt"), "w", encoding="utf-8", newline="\n").write(
-    "# QA-124 照らすと、この不具合で NG になる。期待は正しい動き\n# R006-demo R006～R010 を、デモ用のデータで出す。照らすのは R006-demo.check.py（部品は r006_check.py）\n# 作り方は gen_r006.py\n" +
+    "# R006-demo R006～R010 を、デモ用のデータで出す。照らすのは R006-demo.check.py（部品は r006_check.py）\n#   期待値は正しい動き（r006_check.py の先頭）\n# 作り方は gen_r006.py\n#qa QA-124\n" +
     scenario("R006-demo", "qa-demo", demo + r2, 2400))
 
 bnd = []
@@ -151,7 +151,7 @@ bnd += [("R008", dict(name="r008-b-hidden", hidden=True)), ("R009", dict(name="r
 for n, d in (("r010-b2601", "2026/01/01"), ("r010-b2610", "2026/10/01"), ("r010-b2701", "2027/01/01")):
     bnd.append(("R010", dict(name=n, date=d, z=(0, 0))))
 open(os.path.join(OUT, "R006-boundary.txt"), "w", encoding="utf-8", newline="\n").write(
-    "# QA-122 QA-122 QA-124 QA-125 照らすと、この不具合で NG になる。期待は正しい動き\n# R006-boundary R006～R010 を、境界用のデータで出す。照らすのは R006-boundary.check.py\n# 作り方は gen_r006.py\n" +
+    "# R006-boundary R006～R010 を、境界用のデータで出す。照らすのは R006-boundary.check.py（部品は r006_check.py）\n#   期待値は正しい動き（r006_check.py の先頭）\n# 作り方は gen_r006.py\n#qa QA-122 QA-124 QA-125\n" +
     scenario("R006-boundary", "qa-boundary", bnd, 2400))
 
 load = [("R006", dict(name="r006-l2611", date="2026/11/01")), ("R007", dict(name="r007-l2026", date="2026/01/01")),
@@ -160,4 +160,4 @@ load = [("R006", dict(name="r006-l2611", date="2026/11/01")), ("R007", dict(name
 txt = scenario("R006-load", "qa-load", load, 3600)
 txt = txt.replace("key F9\nwait-long", "res\nkey F9\nwait-long").replace("close\nwait", "close\nres\nwait")
 open(os.path.join(OUT, "R006-load.txt"), "w", encoding="utf-8", newline="\n").write(
-    "# QA-124 QA-125 照らすと、この不具合で NG になる。期待は正しい動き\n# R006-load R006～R010 を、負荷用のデータで出す。時間は result/timing.log、メモリは res の行。照らすのは R006-load.check.py\n# 作り方は gen_r006.py\n" + txt)
+    "# R006-load R006～R010 を、負荷用のデータで出す。時間は result/timing.log、メモリは res の行。照らすのは R006-load.check.py（部品は r006_check.py）\n#   期待値は正しい動き（r006_check.py の先頭）\n# 作り方は gen_r006.py\n#qa QA-124 QA-125\n" + txt)

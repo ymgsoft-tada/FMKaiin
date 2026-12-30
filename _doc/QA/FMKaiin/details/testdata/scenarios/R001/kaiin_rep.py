@@ -6,7 +6,7 @@
 - 期待値は、アプリのコードを呼ばずに、表から組み立てる。並びは会員コード・医療機関コードの順
 - PDF の読み取りは ../../tools/pdf_rep.py（PyMuPDF が要る）。qa-run-ui.sh から流すときは、QA_PYTHON に PyMuPDF の入った python.exe を指定する
 - シナリオは gen.py で作り直せる（R001-<組>.txt と .cond.json）。R001〜R005 の 5 つの帳票を 1 本で出す
-- 指摘の前提: 期待値は正しい動きで組み立てているので、いまの版では QA-113・QA-114・QA-116・QA-028 の所が NG になる
+- 指摘の前提: 期待値は正しい動きで組み立てている（関係する台帳の番号は、シナリオの #qa）
 """
 import csv
 import datetime as dt
@@ -49,6 +49,18 @@ SEX = {0: "", 1: "男性", 2: "女性"}
 SHRUNK = {"FldShusshinKo", "FldShusshinIn", "FldShitenName", "FldBankName"}
 WRAPPED = {"FldGakkai", "FldShinryoTanto"}  # 欄の中で折り返す欄
 GLUED = {"FldNichii": "日医", "FldKeni": "県医", "FldShii": "市医"}  # R001 の見出しと値が 1 語で取れる欄
+
+
+def split_koza(v):
+    """R002 の 1 行（コード・氏名・口座 3 つ分の 銀行・支店・区分・番号・名義）で、区分が空なのに支店名が「普通」「当座」で終わるときは、
+    支店名の後ろの区分を区分の欄へ戻す。長い支店名を縮めて出すと、右の区分の字と間が無くなり、読み取りで 1 つにつながる（目視では重ならない）。
+    r006_check.py の支店名と種別の扱いと同じ"""
+    v = list(v)
+    for i in range(2, len(v), 5):
+        kbn = [k for k in KOZA.values() if k and norm(v[i + 1]).endswith(k)]
+        if not norm(v[i + 2]) and kbn:
+            v[i + 1], v[i + 2] = norm(v[i + 1])[:-len(kbn[0])], kbn[0]
+    return tuple(v)
 
 
 def val(v):
@@ -169,9 +181,9 @@ class Checker:
             self.ng += 1
             if isinstance(expected, list) and isinstance(actual, list) and len(expected) == len(actual) and expected:
                 diff = [(i, e, a) for i, (e, a) in enumerate(zip(expected, actual)) if e != a]
-                print("NG " + label + " : 違う行 %d 件（0 始まりの番号, 期待, 実際）: " % len(diff) + repr(diff)[:1500])
+                print("NG " + label + " 期待 と実際で違う行 %d 件（0 始まりの番号, 期待, 実際）: " % len(diff) + repr(diff)[:1500])
             else:
-                print("NG " + label + " : 期待 " + repr(expected)[:900] + " / 実際 " + repr(actual)[:900])
+                print("NG " + label + " 期待 " + repr(expected)[:900] + " / 実際 " + repr(actual)[:900])
 
     def note(self, text):
         print("note " + text)
@@ -229,7 +241,10 @@ class Checker:
             for r in p.rows:
                 v = tuple(r[f] for f in ["FldCode", "FldName"] + [x + s for s in ("", "2", "3") for x in ("FldGinkouName", "FldShitenName", "FldKozaKbn", "FldKozaNo", "FldKozaName")])
                 if any(norm(x) for x in v):
-                    act.append(v)
+                    s = split_koza(v)
+                    if s != v:
+                        self.note(name + ": 縮めた支店名と口座区分が、読み取りで 1 つにつながったので分けた（目視では重ならない）: " + norm(v[0]))
+                    act.append(s)
         self.check(name + ": 件数", len(exp), len(act))
         self.check(name + ": 行の中身（会員コードの順）", [tuple(norm(x) for x in e) for e in exp], [tuple(norm(x) for x in a) for a in act])
         self.check(name + ": ページ数 ＝ 件数を 15 で割った切り上げ", max(1, -(-len(exp) // 15)), len(pages))
@@ -442,5 +457,5 @@ class Checker:
             self.check("%s と %s: %s" % (a, b, label), ta, tb)
 
     def finish(self):
-        print("NG の数: %d" % self.ng)
+        print("まとめ NG の数: %d" % self.ng)
         sys.exit(1 if self.ng else 0)

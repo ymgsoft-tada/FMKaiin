@@ -1,3 +1,8 @@
+# X02 の段 7（1.0.1）: 会員を訂正してから、1.1.0 のバックアップ（v110c.dbz）で復旧する
+#   期待値: 訂正が保存され、復旧の成功の知らせが出る
+#   x02.sh で、1 つのフォルダーの中で版を入れ替えながら a1〜a8 を順に流す（前の段の Data.db・out・hive.dat を使う）。1 本だけでは流せない
+#   復旧の後はアプリが自分で再起動する（#exit-ok）。復旧の中身は次の段の初めで確かめる
+#exit-ok
 login 1 mihon
 wait FormMain2
 click btnKaiin
@@ -11,7 +16,8 @@ key F11
 wait FormKaiin2
 key F12
 wait FormMain2
+must expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_Addr2 = '旧の版で直した２'
 click btnDataRestore
 filedialog out\v110c.dbz
-msgbox OK
+msgbox OK データの復元に成功しました。
 sleep 4000

@@ -1,4 +1,8 @@
 # データ保存: 同じ名前の保存先を、ほかのプロセスがつかんでいる（読み書きとも許さない）ときに上書きする。放してから、もう一度保存する
+#   期待値: 失敗を知らせ、もとのファイルは変わらない（file-info で見る）。知らせの文はいまの動き（「何らかの理由によりデータのバックアップに失敗しました。」。原因と次にすることを書くかは QA-171 で要確認）。放してから保存すると成功する
+#qa QA-171
+#spec-open QA-171
+#errlog-ok 別のプロセスで使用されているため
 #db qa-demo
 #timeout 300
 login 1 mihon
@@ -8,13 +12,14 @@ file-info out\b.dbz
 lock out\b.dbz
 click btnDataSave
 filedialog-over out\b.dbz Yes
-show-top
-msgbox OK
+msgbox OK 何らかの理由によりデータのバックアップに失敗しました。
 wait FormMain2
+must msgbox-none
 unlock
 file-info out\b.dbz
 click btnDataSave
 filedialog-over out\b.dbz Yes
 msgbox OK データを指定パスに保存しました。
 wait FormMain2
+expect-file out\b.dbz exists
 file-info out\b.dbz

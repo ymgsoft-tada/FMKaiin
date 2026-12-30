@@ -1,4 +1,8 @@
-# F021: 金額が空のまま登録した行があっても、明細表・集計表・確認表・FB・総合振込が落ちず、合計が変わらない
+# F021: 金額が空のまま登録した行（10001 に足した会費 10611 の行、10004 の 1 行めを空にした行）があっても、明細表・集計表・確認表・FB・総合振込が落ちず、合計が変わらない
+#   期待値は今の動き（QA-084 は仕様か決まっていない）: 金額が空のまま登録できる。照らしは F021-blank.check.py（空の行は 0 円として、ほかの合計は expected/demo のとおり）
+#   空のまま登録できないと決まったら、F11 の後の流れが変わるので直す
+#qa QA-084
+#spec-open QA-084
 #db qa-demo
 #timeout 900
 login 1 mihon
@@ -17,7 +21,7 @@ type iKaihi 10611
 press Tab
 key F11
 wait FormHikiotoshi2
-show-sql SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_Cost IS NULL
+must expect-sql 1 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_Cost IS NULL
 select-row grid 3
 key F8
 wait FormHikiotoshi2_DlgEntry
@@ -29,7 +33,7 @@ show-value iCost.Value
 show-value iTotalCost.Value
 key F11
 wait FormHikiotoshi2
-show-sql SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_Cost IS NULL
+must expect-sql 2 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_Cost IS NULL
 dump-table dvGrid out\grid.tsv
 show-value iTotalCost.Value
 key F12

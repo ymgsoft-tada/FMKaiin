@@ -1,6 +1,10 @@
 # 医療機関マスタの訂正: 標榜科目の表（t_iryokikan_shinryoka）に鍵をかけて、施設名を直し、標榜科目を 1 つ消して登録する。鍵: UPDATE t_iryokikan_shinryoka SET LastUpdate = LastUpdate（全行）
-# NG になる: QA-083（標榜科目の表の保存が断られても、施設名だけが保存される。下の expect-sql で止まる）
-#   期待値: 1 つの表の保存に失敗したら、ほかの表も保存しない。失敗を知らせる
+#   期待値: 1 つの表の保存に失敗したら、ほかの表も保存しない（施設名は「サンプル総合病院」、標榜科目は 3 つのまま）。失敗を知らせる（QA-083）
+#   知らせの形は決まっていないので、知らせそのものは確かめない（メッセージで知らせたときは chk msgbox OK で閉じて進む）。閉じると一覧に戻る形で書いた
+#   鍵は、別のプロセス（QaJet lock）が、put result\lockon.png でかけ、put result\lockoff.png で外す（README.md の lockrun）
+#qa QA-083
+#errlog-ok の書き出しに失敗
+#errlog-ok currently locked
 #db qa-demo
 #timeout 600
 login 1 mihon
@@ -22,20 +26,20 @@ show-value dvIryokikanShinryo.Count
 put result\lockon.png on
 sleep 3000
 key F11
+sleep 2000
+must expect-sql サンプル総合病院 SELECT IRK_Name FROM t_iryokikan WHERE IRK_Code = 20002
+must expect-sql 3 SELECT COUNT(*) FROM t_iryokikan_shinryoka WHERE ID_Iryokikan = 2
+chk msgbox OK
 wait-long FormMasterIryoKikan2 90
-show-top
 capture after-f11
-show-sql SELECT IRK_Name FROM t_iryokikan WHERE IRK_Code = 20002
-show-sql SELECT COUNT(*) FROM t_iryokikan_shinryoka WHERE ID_Iryokikan = 2
-expect-sql サンプル総合病院 SELECT IRK_Name FROM t_iryokikan WHERE IRK_Code = 20002
 put result\lockoff.png off
 sleep 3000
-# 鍵を外した後、同じ医療機関を開き直す（メモリーの標榜科目）
+# 鍵を外した後、同じ医療機関を開き直す。画面の標榜科目は DB と同じ 3 つ（INV-60）
 select-row grid 0
 key F3
 wait FormMasterIryoKikan2_DlgEntry
 show-text iShisetsuName
-show-value dvIryokikanShinryo.Count
+must expect-value dvIryokikanShinryo.Count 3
 key F12
 wait FormMasterIryoKikan2
-show-sql SELECT COUNT(*) FROM t_iryokikan_shinryoka WHERE ID_Iryokikan = 2
+must expect-sql 3 SELECT COUNT(*) FROM t_iryokikan_shinryoka WHERE ID_Iryokikan = 2

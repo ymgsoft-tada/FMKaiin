@@ -1,6 +1,8 @@
-# 会員の追加で、日まで打つ欄と年月だけの欄の、打ち間違いからの打ち直し（QA-001 の広がり）。値を表示するだけで、合否は付けない
-#   正しい動き: 年月だけの欄も、月の 1 日で保存される
+# F004-1-ym 会員の追加で、日まで打つ欄と年月だけの欄の、打ち間違いからの打ち直し（QA-001 の広がり）
+# 期待値: 打ち直した値で保存される。年月だけの欄も、月の 1 日で保存される（台帳 QA-001 の「正しくは」。INV-67 と同じ考え）
+#   範囲の外の日付を打ったときの欄の表示（QA-020、要確認）と、年を省いた日付（動かす年で変わる）は見るだけ
 #   足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
+#qa QA-001 QA-020
 #db qa-demo
 #timeout 600
 login 1 mihon
@@ -17,13 +19,13 @@ press Tab
 show-text iNyukaiDate
 type iNyukaiDate 2026/04/01
 press Tab
-show-value iNyukaiDate.Value
+must expect-value iNyukaiDate.Value 2026/04/01
 type iBirthday 2965/04/12
 press Tab
 show-text iBirthday
 type iBirthday 1965/04/12
 press Tab
-show-value iBirthday.Value
+must expect-value iBirthday.Value 1965/04/12
 type iTorokuDate 3026/12/5
 press Tab
 show-text iTorokuDate
@@ -37,18 +39,19 @@ show-text iSotsugyoNengetsu
 type iSotsugyoNengetsu 1990/03
 press Tab
 show-text iSotsugyoNengetsu
-show-value iSotsugyoNengetsu.Value
+must expect-value iSotsugyoNengetsu.Value 1990/03/01
 type iShuryoNengetsu 2994/02
 press Tab
 type iShuryoNengetsu 1994/02
 press Tab
-show-value iShuryoNengetsu.Value
+must expect-value iShuryoNengetsu.Value 1994/02/01
 type iGakuiNengetsu 1995/03
 press Tab
-show-value iGakuiNengetsu.Value
+must expect-value iGakuiNengetsu.Value 1995/03/01
 key F11
 wait FormKaiin2
-show-sql SELECT Kaiin_DateNyukai FROM t_kaiin WHERE Kaiin_Name = '検証　太郎'
-show-sql SELECT Kaiin_DateSotsugyo FROM t_kaiin WHERE Kaiin_Name = '検証　太郎'
-show-sql SELECT Kaiin_DateShuryo FROM t_kaiin WHERE Kaiin_Name = '検証　太郎'
-show-sql SELECT Kaiin_DateShutokuGakui FROM t_kaiin WHERE Kaiin_Name = '検証　太郎'
+must expect-sql 2026/04/01 SELECT Kaiin_DateNyukai FROM t_kaiin WHERE Kaiin_Name = '検証　太郎'
+must expect-sql 1965/04/12 SELECT Kaiin_DateBirth FROM t_kaiin WHERE Kaiin_Name = '検証　太郎'
+must expect-sql 1990/03/01 SELECT Kaiin_DateSotsugyo FROM t_kaiin WHERE Kaiin_Name = '検証　太郎'
+must expect-sql 1994/02/01 SELECT Kaiin_DateShuryo FROM t_kaiin WHERE Kaiin_Name = '検証　太郎'
+must expect-sql 1995/03/01 SELECT Kaiin_DateShutokuGakui FROM t_kaiin WHERE Kaiin_Name = '検証　太郎'

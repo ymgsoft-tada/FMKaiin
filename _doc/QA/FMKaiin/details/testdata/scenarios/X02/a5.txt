@@ -1,5 +1,11 @@
+# X02 の段 5（1.1.0）: 段 4 の復旧の後の DB を確かめ、会員を訂正し、余白設定を 60/45 にして、データ保存（v110c.dbz）する
+#   期待値: 段 4 の復旧（保存したばかりの v110b.dbz）で、DB は変わらない（INV-70）。保存のファイルができる
+#   余白の値は表示だけ（開き直しても同じ位置かは、記録を見て比べる）
+#   x02.sh で、1 つのフォルダーの中で版を入れ替えながら a1〜a8 を順に流す（前の段の Data.db・out・hive.dat を使う）。1 本だけでは流せない
 login 1 mihon
 wait FormMain2
+must expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_Addr2 = '新の版で直した'
+must expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_Addr2 = '旧の版で直した'
 click btnKaiin
 wait FormKaiin2
 select-row grid 3
@@ -50,5 +56,6 @@ key F12
 wait FormMain2
 click btnDataSave
 filedialog out\v110c.dbz
-msgbox OK
+msgbox OK データを指定パスに保存しました。
+expect-file out\v110c.dbz exists
 wait FormMain2
