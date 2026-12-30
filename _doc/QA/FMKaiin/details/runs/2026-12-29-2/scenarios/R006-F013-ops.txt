@@ -1,0 +1,256 @@
+# QA-001 を直した後（_Library fbce917）の期待値に直した写し。元は testdata/scenarios/R006/R006-F013-ops.txt。年を打ち間違えて直した後の F9 で、知らせでなく帳票が出る所を直した
+# R006-F013-ops F013・F014 の条件の画面の入力（F015・F016 は R006-F015-ops）。見るだけの命令が多いので、結果は result.log を読む
+#db qa-demo
+#timeout 1500
+login 1 mihon
+wait FormMain2
+
+# ===== F013 会費月別内訳
+res
+click navKaiin
+open-time click:btnRepKaihiUchiwakeMonth FormOutKaihiUchiwakeMonth2
+tab-order Shift+Tab 8
+tab-order Enter 8
+# 必須
+set iTaishoYM
+key F9
+show-tooltip
+show-focus
+msgbox-none
+# 年月の打ち方
+type iTaishoYM 202611
+vkey Tab
+show-value iTaishoYM.Value
+type iTaishoYM R8.11
+vkey Tab
+show-value iTaishoYM.Value
+type iTaishoYM ２０２６／１１
+vkey Tab
+show-value iTaishoYM.Value
+type iTaishoYM 11
+vkey Tab
+show-value iTaishoYM.Value
+type iTaishoYM 2026/2/30
+vkey Tab
+show-value iTaishoYM.Value
+type iTaishoYM 2026/12
+vkey Tab
+type iTaishoYM 2026/13
+vkey Tab
+show-value iTaishoYM.Value
+show-text iTaishoYM
+type iTaishoYM abc
+vkey Tab
+show-value iTaishoYM.Value
+type iTaishoYM 1867/12
+vkey Tab
+show-value iTaishoYM.Value
+type iTaishoYM 2101/01
+vkey Tab
+show-value iTaishoYM.Value
+paste iTaishoYM 2026/11
+vkey Tab
+show-value iTaishoYM.Value
+type iTaishoYM 2026/12
+vkey Ctrl+Shift+D6
+vkey Tab
+show-value iTaishoYM.Value
+show-text iTaishoYM
+# QA-001: 年を打ち間違えて直す
+type iTaishoYM 3026/11
+vkey Tab
+type iTaishoYM 2026/11
+vkey Tab
+show-value iTaishoYM.Value
+expect-value iTaishoYM.Value 2026/11/01
+key F9
+wait-long FormReportPreview2 180
+show-value repInfo.MaxPage
+close
+wait FormOutKaihiUchiwakeMonth2
+# QA-003: 2026/13 と打ち、欄を離れずに F9
+set iTaishoYM 2026/11/01
+type iTaishoYM 2026/13
+vkey F9
+wait-long FormReportPreview2 180
+show-value repInfo.MaxPage
+close
+wait FormOutKaihiUchiwakeMonth2
+show-value iTaishoYM.Value
+# 欄を離れずに F9（打った値を使うか）
+set iTaishoYM 2026/12/01
+type iTaishoYM 2026/10
+vkey F9
+wait-long FormReportPreview2 180
+show-value repInfo.View.Count
+close
+wait FormOutKaihiUchiwakeMonth2
+show-value iTaishoYM.Value
+# QA-004・会員の欄
+set iTaishoYM 2026/12/01
+type iKaiinFrom 10003
+vkey Tab
+show-value iKaiinFrom.SelectedValue
+show-text iKaiinFrom
+type iKaiinFrom 010003
+vkey Tab
+show-value iKaiinFrom.SelectedValue
+type iKaiinFrom 見本
+vkey Tab
+show-value iKaiinFrom.SelectedValue
+show-text iKaiinFrom
+type iKaiinFrom ミホン
+vkey Tab
+show-value iKaiinFrom.SelectedValue
+type iKaiinFrom 99998
+vkey Tab
+show-value iKaiinFrom.SelectedValue
+show-text iKaiinFrom
+paste iKaiinFrom 10004
+vkey Tab
+show-value iKaiinFrom.SelectedValue
+type iKaiinFrom 10005
+vkey Ctrl+Shift+D6
+vkey Tab
+show-value iKaiinFrom.SelectedValue
+show-text iKaiinFrom
+set iKaiinFrom index:-1
+type iKaiinTo 99998
+vkey F9
+wait-long FormReportPreview2 180
+show-value repInfo.MaxPage
+close
+wait FormOutKaihiUchiwakeMonth2
+show-value iKaiinTo.SelectedValue
+# 在籍区分・月別会費内訳の打鍵
+type iZaisekiFrom 3
+vkey Tab
+show-value iZaisekiFrom.SelectedIndex
+show-text iZaisekiFrom
+type iZaisekiFrom 退会
+vkey Tab
+show-value iZaisekiFrom.SelectedIndex
+type iZaisekiFrom 9
+vkey Tab
+show-value iZaisekiFrom.SelectedIndex
+show-text iZaisekiFrom
+type iUchiwakeFrom 必要
+vkey Tab
+show-value iUchiwakeFrom.SelectedIndex
+type iUchiwakeFrom xyz
+vkey Tab
+show-value iUchiwakeFrom.SelectedIndex
+show-text iUchiwakeFrom
+set iZaisekiFrom index:1
+set iUchiwakeFrom index:0
+# サイン
+focus iUchiwakeFrom
+vkey Tab
+vkey Right
+show-focus
+key F9
+wait-long FormReportPreview2 180
+capture f013-opsign
+close
+wait FormOutKaihiUchiwakeMonth2
+focus iUchiwakeFrom
+vkey Tab
+vkey Left
+show-focus
+# F9 の連打
+focus iTaishoYM
+vkey F9 3 50
+wait-long FormReportPreview2 180
+close
+wait FormOutKaihiUchiwakeMonth2
+msgbox-none
+show-top
+# 取り消し
+key F9
+wait-long FormReportPreview2 180
+click btnSave
+filedialog cancel
+wait FormReportPreview2
+close
+wait FormOutKaihiUchiwakeMonth2
+vkey Escape
+show-top
+key F12
+wait FormMain2
+res
+repeat 20 click navKaiin | click btnRepKaihiUchiwakeMonth | wait FormOutKaihiUchiwakeMonth2 | key F12 | wait FormMain2
+res
+
+# ===== F014 年会費内訳書
+click navKaiin
+open-time click:btnRepKaihiUchiwakeYear FormOutKaihiUchiwakeYear2
+tab-order Shift+Tab 8
+set iTaishoYear
+key F9
+show-tooltip
+show-focus
+msgbox-none
+type iTaishoYear 2025
+vkey Tab
+show-value iTaishoYear.Value
+show-text iTaishoYear
+type iTaishoYear R7
+vkey Tab
+show-value iTaishoYear.Value
+type iTaishoYear H31
+vkey Tab
+show-value iTaishoYear.Value
+show-text iTaishoYear
+type iTaishoYear 8
+vkey Tab
+show-value iTaishoYear.Value
+type iTaishoYear ２０２４
+vkey Tab
+show-value iTaishoYear.Value
+type iTaishoYear 2026/13
+vkey Tab
+show-value iTaishoYear.Value
+type iTaishoYear abc
+vkey Tab
+show-value iTaishoYear.Value
+type iTaishoYear 1867
+vkey Tab
+show-value iTaishoYear.Value
+type iTaishoYear 2101
+vkey Tab
+show-value iTaishoYear.Value
+type iTaishoYear 3026
+vkey Tab
+type iTaishoYear 2026
+vkey Tab
+show-value iTaishoYear.Value
+type iTaishoYear 2025
+vkey F9
+wait-long FormReportPreview2 180
+capture f014-noleave
+close
+wait FormOutKaihiUchiwakeYear2
+show-value iTaishoYear.Value
+type iKaiinFrom 10003
+vkey Tab
+show-value iKaiinFrom.SelectedValue
+show-text iKaiinFrom
+type iKaiinFrom 見本
+vkey Tab
+show-value iKaiinFrom.SelectedValue
+show-text iKaiinFrom
+type iKaiinFrom 99998
+vkey Tab
+show-value iKaiinFrom.SelectedValue
+set iKaiinFrom index:-1
+focus iTaishoYear
+vkey F9 3 50
+wait-long FormReportPreview2 180
+close
+wait FormOutKaihiUchiwakeYear2
+msgbox-none
+key F12
+wait FormMain2
+res
+repeat 20 click navKaiin | click btnRepKaihiUchiwakeYear | wait FormOutKaihiUchiwakeYear2 | key F12 | wait FormMain2
+res

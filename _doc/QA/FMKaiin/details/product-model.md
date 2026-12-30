@@ -369,12 +369,20 @@ UITEST_WORK=<リポジトリの外の、担当ごとに別のフォルダー> sh
 | `QA_PYTHON` | 出力の検査に使う Python の実行ファイル（Windows のパス） |
 | `QA_LANES` | この PC 全体で同時に流す数。既定は 2。利用者の許しなしに増やさない。途中で変えるときは [qa-load.sh](testdata/tools/qa-load.sh) を使う |
 | `QA_DB_DIR` | 自分の DB のフォルダー。シナリオに `#db 名前` と書くと `<名前>.db` を写して使う |
+| `QA_CAPTURE_DWM` | `1` にすると、画像をもとの撮り方（dwm.exe に描かせる）で撮る。題の帯の色を見たいときだけ使い、ほかの検査と重ねない |
 
 - アプリは、[QaHidden.cs](testdata/tools/QaHidden.cs) が作る、利用者に見えないデスクトップの中で動く。窓もフォーカスも利用者の画面には出ず、音も鳴らない。ドライバー（`UiDriver.exe`）を見えるデスクトップで直接動かすと、起動せずに止まる
 - 自分で作った検査用のプログラムや、画面を開くスクリプト（`Test/startup-test.ps1` など）も、必ず `<UITEST_WORK>/_driver/QaHidden.exe <コマンド> [引数…]` から動かす
 - 結果は `<UITEST_WORK>/<ID>/result` に出る。シナリオの命令は `Test/scenarios/README.md` にある
 - アプリはログインのときに全部の表を読み込む。シナリオの `sql` は `login` より前に書く
 - `FMKaiin.exe` を直接起動している間は、道具が動かない
+- 画像は、dwm.exe に描かせずに、画面に自分で描かせて撮る（`make-qa-runner.js` の「元との違い」の 9）。検査を重ねても、1 枚に時間がかからない。題の帯は Windows の古い形の絵になり、製品が付けた帯の色は写らない。色を見たいときだけ `QA_CAPTURE_DWM` を使う
+
+### 残すシナリオと失敗の控え
+
+- 残すシナリオは [testdata/scenarios](testdata/scenarios/) にある。期待値の向き・根拠・見るだけの扱いの決まりは、appqa スキルの `references/run.md` の「残すシナリオと、失敗の控え」にある。ここには写さない
+- FMKaiin での印: 要確認は `#spec-open`、見るだけは `#look`、関係する台帳の番号は `#qa`。互いに関係しない確かめは `must` で書く。書き方は [qa-commands.md](testdata/tools/qa-commands.md) の「シナリオの印」と「流し方」
+- 失敗の控えは [known-ng.tsv](testdata/scenarios/known-ng.tsv)。比べる道具は [qa-baseline.js](testdata/tools/qa-baseline.js)（`lint`・`compare`・`update`）。使い方と控えの形は、ファイルの先頭の説明にある
 
 ### この道具でできないこと
 
@@ -383,6 +391,11 @@ UITEST_WORK=<リポジトリの外の、担当ごとに別のフォルダー> sh
 - プリンターへの実際の印刷と、紙の上の位置
 - Excel を開く処理。検査用のビルドでは記録に替えているので、置き換えないビルドで別に確かめる
 - 二重起動の防止。道具が鍵を外しているので、`Test/startup-test.ps1` で確かめる
+- 短い間しか出ない画面。進行状況の画面（`FormBg_Progress`）は、待つ前に閉じて捕まえられない
+- 知らせが出たことを、形（`SMsgBox`・ツールチップ・例外の画面）を問わずに確かめる命令が無い
+- 自分は書きと読みを持ち、ほかには読むことだけを許す鍵の命令が無い（`lock` はほかに何も許さず、`lock-read` は自分も読むだけ）。鍵のかかったファイルでの復旧を確かめられない
+- `qa-run-ui.sh` は、ほかの担当の作業フォルダーで動く `FMKaiin.exe` も「実行中」と見て、そのシナリオを飛ばす
+- `scenarios/X05/tool/X05-run-ui.patch`（`QA_REUSE`）と `scenarios/X02/x02.sh` は、今の `qa-run-ui.sh` に合わない。続きのシナリオと、版を入れ替えるシナリオは、同じ手順の写しを作って流す
 
 ## 8. 分からない点
 

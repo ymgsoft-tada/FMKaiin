@@ -1,0 +1,49 @@
+# QA-134 の直し（FMKaiin b8dea8c）の確かめ: 年会費内訳書（R007）で、対象年に「2019」「H31」「R1」と打って出すと、題がどれも「令和01年分」になるか
+#   元は testdata/scenarios/X08/X08-r007-era.txt。あちらは初めの値（今日）を set で入れた形も見る。こちらは打った形だけ
+#   照らすのは R007-2019-typed.check.py（PDF の 1 ページめの題）
+#db qa-demo
+#timeout 900
+login 1 mihon
+wait FormMain2
+click navKaiin
+click btnRepKaihiUchiwakeYear
+wait FormOutKaihiUchiwakeYear2
+type iTaishoYear 2019
+press Tab
+set iKaiinFrom index:0
+set iKaiinTo index:0
+show-value iTaishoYear.Value
+show-text iTaishoYear
+key F9
+wait-long FormReportPreview2 300
+click btnSave
+filedialog out\t2019.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiUchiwakeYear2
+type iTaishoYear H31
+press Tab
+set iKaiinFrom index:0
+set iKaiinTo index:0
+show-value iTaishoYear.Value
+show-text iTaishoYear
+key F9
+wait-long FormReportPreview2 300
+click btnSave
+filedialog out\tH31.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiUchiwakeYear2
+type iTaishoYear R1
+press Tab
+set iKaiinFrom index:0
+set iKaiinTo index:0
+show-value iTaishoYear.Value
+show-text iTaishoYear
+key F9
+wait-long FormReportPreview2 300
+click btnSave
+filedialog out\tR1.pdf
+wait-long FormReportPreview2 600
+close
+wait FormOutKaihiUchiwakeYear2

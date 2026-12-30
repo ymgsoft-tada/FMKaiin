@@ -1,0 +1,20 @@
+ok 5 login 1 mihon
+ok 6 wait FormMain2  [タイトル: 会員管理システム]
+ok 7 click navHikiotoshi
+ok 8 click btnRepHikiotoshiKakunin
+ok 9 wait FormOutHikiotoshiKakunin2  [タイトル: 引落金額確認表]
+ok 10 set rdoFukusu checked:true
+ok 11 type iTaishoYM 3026/11  [→ 「3026/11」（7 字）]
+ok 12 press Tab
+ok 13 type iTaishoYM 2026/11  [→ 「2026/11」（7 字）]
+ok 14 press Tab
+ok 15 type iTaishoYMTo 2026/12  [→ 「2026/12」（7 字）]
+ok 16 vkey F9  [フォーカス: ppc]
+ok 17 wait FormReportPreview2  [タイトル: 印刷プレビュー]
+ok 18 sleep 1500
+ok 19 capture F027-T01-preview
+ok 20 expect-table-contains repInfo.View 542932
+ok 21 close
+ok 22 wait FormOutHikiotoshiKakunin2  [タイトル: 引落金額確認表]
+ok 23 expect-value iTaishoYM.Value 2026/11/01
+ALL PASSED

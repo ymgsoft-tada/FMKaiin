@@ -1,0 +1,193 @@
+# QA-001 を直した後（_Library fbce917）の期待値に直した写し。元は testdata/scenarios/R011/R011-known.txt。単月に戻して F9 を押すと、知らせでなく帳票が出る所を直した
+#   照らしは元のフォルダーの R011-known.check.py を、作業フォルダーを引数にして流す（このフォルダーに写すと、読む道具が見つからない）
+# R011-known QA-001・QA-003・QA-004 が F024〜F026 でも起きるかを、1 回ずつ見る。照らすのは R011-known.check.py（QA-001 の PDF）
+#db qa-demo
+#timeout 900
+login 1 mihon
+wait FormMain2
+
+click navHikiotoshi
+click btnRepHikiMeisai
+wait FormOutHikiotoshiKaiinMeisai2
+
+# r011-k-qa001
+set rdoFukusu checked:true
+type iTaishoYM 3026/11
+vkey Tab
+type iTaishoYM 2026/11
+vkey Tab
+set iTaishoYMTo 2026/12/01
+show-value rdoFukusu.Checked
+show-value iTaishoYM.Value
+show-value iTaishoYMTo.Value
+show-value iKaiinFrom.SelectedValue
+show-value iKaiinTo.SelectedValue
+show-text iTaishoYM
+key F9
+wait-long FormReportPreview2 180
+show-value repInfo.MaxPage
+capture r011-k-qa001
+click btnSave
+filedialog out\r011-k-qa001.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiKaiinMeisai2
+set rdoTangetsu checked:true
+key F9
+wait-long FormReportPreview2 180
+close
+wait FormOutHikiotoshiKaiinMeisai2
+key F12
+wait FormMain2
+
+click navHikiotoshi
+click btnRepHikiMeisai
+wait FormOutHikiotoshiKaiinMeisai2
+
+# r011-k-qa003
+set rdoTangetsu checked:true
+type iTaishoYM 2026/11
+vkey Tab
+type iTaishoYM 2026/13
+vkey F9
+wait-long FormReportPreview2 180
+show-value repInfo.MaxPage
+close
+wait FormOutHikiotoshiKaiinMeisai2
+show-value iTaishoYM.Value
+
+# r011-k-qa004
+set iTaishoYM 2026/12/01
+type iKaiinFrom 99998
+vkey F9
+wait-long FormReportPreview2 180
+show-value repInfo.MaxPage
+close
+wait FormOutHikiotoshiKaiinMeisai2
+show-value iKaiinFrom.SelectedValue
+key F12
+wait FormMain2
+
+click navHikiotoshi
+click btnRepHikiIkaiMeisai
+wait FormOutHikiotoshiIkaiMeisai2
+
+# r012-k-qa001
+set rdoFukusu checked:true
+type iTaishoYM 3026/11
+vkey Tab
+type iTaishoYM 2026/11
+vkey Tab
+set iTaishoYMTo 2026/12/01
+show-value rdoFukusu.Checked
+show-value iTaishoYM.Value
+show-value iTaishoYMTo.Value
+show-value iIkaiFrom.SelectedValue
+show-value iIkaiTo.SelectedValue
+show-text iTaishoYM
+key F9
+wait-long FormReportPreview2 180
+show-value repInfo.MaxPage
+capture r012-k-qa001
+click btnSave
+filedialog out\r012-k-qa001.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiIkaiMeisai2
+set rdoTangetsu checked:true
+key F9
+wait-long FormReportPreview2 180
+close
+wait FormOutHikiotoshiIkaiMeisai2
+key F12
+wait FormMain2
+
+click navHikiotoshi
+click btnRepHikiIkaiMeisai
+wait FormOutHikiotoshiIkaiMeisai2
+
+# r012-k-qa003
+set rdoTangetsu checked:true
+type iTaishoYM 2026/11
+vkey Tab
+type iTaishoYM 2026/13
+vkey F9
+wait-long FormReportPreview2 180
+show-value repInfo.MaxPage
+close
+wait FormOutHikiotoshiIkaiMeisai2
+show-value iTaishoYM.Value
+
+# r012-k-qa004
+set iTaishoYM 2026/12/01
+type iIkaiFrom 99998
+vkey F9
+wait-long FormReportPreview2 180
+show-value repInfo.MaxPage
+close
+wait FormOutHikiotoshiIkaiMeisai2
+show-value iIkaiFrom.SelectedValue
+key F12
+wait FormMain2
+
+click navHikiotoshi
+click btnRepHikiIkaiShukei
+wait FormOutHikiotoshiIkaiShukei2
+
+# r013-k-qa001
+set rdoFukusu checked:true
+type iTaishoYM 3026/11
+vkey Tab
+type iTaishoYM 2026/11
+vkey Tab
+set iTaishoYMTo 2026/12/01
+show-value rdoFukusu.Checked
+show-value iTaishoYM.Value
+show-value iTaishoYMTo.Value
+show-value iIkaiFrom.SelectedValue
+show-value iIkaiTo.SelectedValue
+show-text iTaishoYM
+key F9
+wait-long FormReportPreview2 180
+show-value repInfo.MaxPage
+capture r013-k-qa001
+click btnSave
+filedialog out\r013-k-qa001.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiIkaiShukei2
+set rdoTangetsu checked:true
+key F9
+wait-long FormReportPreview2 180
+close
+wait FormOutHikiotoshiIkaiShukei2
+key F12
+wait FormMain2
+
+click navHikiotoshi
+click btnRepHikiIkaiShukei
+wait FormOutHikiotoshiIkaiShukei2
+
+# r013-k-qa003
+set rdoTangetsu checked:true
+type iTaishoYM 2026/11
+vkey Tab
+type iTaishoYM 2026/13
+vkey F9
+wait-long FormReportPreview2 180
+show-value repInfo.MaxPage
+close
+wait FormOutHikiotoshiIkaiShukei2
+show-value iTaishoYM.Value
+
+# r013-k-qa004
+set iTaishoYM 2026/12/01
+type iIkaiFrom 99998
+vkey F9
+wait-long FormReportPreview2 180
+show-value repInfo.MaxPage
+close
+wait FormOutHikiotoshiIkaiShukei2
+show-value iIkaiFrom.SelectedValue
+key F12
+wait FormMain2

@@ -1,0 +1,49 @@
+# QA-001 を直した後の期待値に直した写し（元は testdata/scenarios/F027/F027-ym-leave.txt）。(b) の 2 回めの F9 で帳票が出ることを確かめる
+#   正しい動き: 打ち直した後の値は、どれも月の 1 日
+#   足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+# (a) 欄を離れずに直す
+click btnRepHikiotoshiKakunin
+wait FormOutHikiotoshiKakunin2
+type iTaishoYM 3026/11
+type iTaishoYM 2026/11
+press Tab
+show-value iTaishoYM.Value
+key F12
+wait FormMain2
+# (b) 欄を離れずに F9、知らせの後に直して F9
+click btnRepHikiotoshiKakunin
+wait FormOutHikiotoshiKakunin2
+type iTaishoYM 3026/11
+vkey F9
+msgbox OK
+wait FormOutHikiotoshiKakunin2
+show-text iTaishoYM
+type iTaishoYM 2026/11
+vkey F9
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiKakunin2
+expect-value iTaishoYM.Value 2026/11/01
+show-value iTaishoYM.Value
+key F12
+wait FormMain2
+# (c) Enter で離れる
+click btnRepHikiotoshiKakunin
+wait FormOutHikiotoshiKakunin2
+type iTaishoYM 88/11
+press Enter
+show-text iTaishoYM
+type iTaishoYM 8/11
+press Enter
+show-value iTaishoYM.Value
+# (d) 直した後に、別の月へ変えても残る
+type iTaishoYM 8/10
+press Enter
+show-value iTaishoYM.Value
+key F12
+wait FormMain2
