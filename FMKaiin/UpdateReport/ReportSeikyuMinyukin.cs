@@ -43,6 +43,9 @@ namespace App
 
 		SortedDictionary<int, Decimal?> dics_costTotal;
 
+		/// <summary>会費マスターに無い会費の行があるか（CreateView で調べる）</summary>
+		bool hasNoKaihi = false; //¶ 2026/12/31 CC 追加（QA-179）
+
 		/// <summary>
 		/// 引落管理クラス(明細1行)
 		/// </summary>
@@ -77,6 +80,8 @@ namespace App
 		/// </summary>
 		public void CreateView(object fromId = null, object toId = null, object fromShiharai = null, object toShiharai = null)
 		{
+			hasNoKaihi = false;
+
 			// 出力用テーブルの作成
 			DataTable dt = new DataTable();
 			dt.Columns.Add(F_Line, typeof(int));
@@ -177,8 +182,18 @@ namespace App
 							// 引落情報の格納
 							hd = new HikiotoshiData();
 							hd.Kaiin = kin;
-							hd.CodeKaihi = kh.CD;
-							hd.KaihiName = kh.XRow.Kaihi_Name_Null;
+							if (kh != null)
+							{
+								hd.CodeKaihi = kh.CD;
+								hd.KaihiName = kh.XRow.Kaihi_Name_Null;
+							}
+							else
+							{
+								//¶ 2026/12/31 CC 会費マスターに無い会費の引落。以前は、ここで例外になっていた（QA-179）。名前を「＊会費不明＊」にして、会員の最後に出す
+								hd.CodeKaihi = ReportCommon.NoKaihiCD;
+								hd.KaihiName = ReportCommon.NoKaihiName;
+								hasNoKaihi = true;
+							}
 							hd.Cost = tmprow.Hiki_Cost;
 
 							// 会員ごと引落リスト追加
@@ -210,7 +225,7 @@ namespace App
 						if (no < LINE_MAX_PAGE)
 						{
 							nrow = dt.NewRow();
-							nrow[F_CodeKaihi] = hd.CodeKaihi;
+							nrow[F_CodeKaihi] = hd.CodeKaihi == ReportCommon.NoKaihiCD ? "" : hd.CodeKaihi.ToString(); //¶ 2026/12/31 CC 会費マスターに無い会費は、コードを空欄にする
 							nrow[F_KaihiName] = hd.KaihiName;
 							nrow[F_Cost] = hd.Cost;
 							nrow[F_ID_Kaiin] = kin.ID;
@@ -317,6 +332,15 @@ namespace App
 				return false;
 			}
 
+			//¶ 2026/12/31 CC 会費マスターに無い会費の行があることを知らせる（QA-179）
+			ReportCommon.ShowNoKaihi(hasNoKaihi);
+
+			//¶ 2026/12/31 CC 振込元の銀行か支店が銀行コードマスタに無いときは、名称が印になることを知らせ、出力するかを聞く（QA-178）
+			if (confirmUnknownBank() == false)
+			{
+				return false;
+			}
+
 			//直接印刷
 			if(isDirect == true)
 			{
@@ -342,6 +366,28 @@ namespace App
 			}
 
 			return success;
+		}
+
+		/// <summary>
+		/// 振込元（基本情報）の銀行か支店が銀行コードマスタに無いときに、このまま出力するかを聞きます。
+		/// </summary>
+		/// <returns>出力してよければ true。銀行も支店も銀行コードマスタにあるときは、聞かずに true</returns>
+		bool confirmUnknownBank()
+		{
+			int bankCode = AppGlobal.BasicBank.XRow.BNK_Code;
+			int shitenCode = AppGlobal.BasicBank.XRow.BNK_CodeShiten;
+
+			// 銀行が無いときは支店も無いので、銀行の文言だけを出す
+			if (ReportCommon.GetBankName(bankCode, shitenCode) == ReportCommon.UnknownBankName)
+			{
+				return AppMsgBox.Show(AppMsgBoxIndex.ConfirmUnknownBasicBank) == System.Windows.Forms.DialogResult.Yes;
+			}
+			if (ReportCommon.GetShitenName(bankCode, shitenCode) == ReportCommon.UnknownShitenName)
+			{
+				return AppMsgBox.Show(AppMsgBoxIndex.ConfirmUnknownBasicShiten) == System.Windows.Forms.DialogResult.Yes;
+			}
+
+			return true;
 		}
 
 		private void Repinfo_EndPage(object sender, RepReportEventArgs e)
@@ -430,18 +476,11 @@ namespace App
 			setCost_zero(rep, CRep15_SeikyuMinyukin.FFldCostTotal, dics_costTotal[kin.CD]);
 
 			// 振込先銀行(基本情報より)
-			string bankname_shitenname = "";
-			string bankkozatype_No = "";
-			string bankkozaName = "";
-
-			t_bank_code bank;
-			bank = AppGlobal.BankCodeMg.GetBankCodeRow(AppGlobal.BasicBank.XRow.BNK_Code, AppGlobal.BasicBank.XRow.BNK_CodeShiten);
-			if (bank != null)
-			{
-				bankname_shitenname = $"{bank.BCD_FullName}　{bank.BCD_NameShiten}";
-				bankkozatype_No = $"{enumKbn.DTypeKoza[(int)AppGlobal.BasicBank.XRow.BNK_KozaType]}　{AppGlobal.BasicBank.XRow.BNK_KozaNo.PadLeft(7, '0')}";
-				bankkozaName = AppGlobal.Basic.BAS_Name;
-			}
+			//¶ 2026/12/31 CC 銀行コードマスタに無い銀行・支店は、名称に印を出し、口座番号と名義はいつも出す（QA-178）
+			t_bank bank = AppGlobal.BasicBank.XRow;
+			string bankname_shitenname = $"{ReportCommon.GetBankName(bank.BNK_Code, bank.BNK_CodeShiten)}　{ReportCommon.GetShitenName(bank.BNK_Code, bank.BNK_CodeShiten)}";
+			string bankkozatype_No = $"{enumKbn.DTypeKoza[(int)bank.BNK_KozaType]}　{bank.BNK_KozaNo.PadLeft(7, '0')}";
+			string bankkozaName = AppGlobal.Basic.BAS_Name;
 
 			RepTextField f;
 			// 銀行名+支店名(フォントサイズ調整)

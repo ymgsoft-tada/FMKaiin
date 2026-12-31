@@ -68,6 +68,12 @@ def val(v):
     return None if v == "NULL" else v
 
 
+def cut_by_rep(actual, expected):
+    """入りきらない文字の末尾を REP が切って「…」を付けたもの（標準の動き）か。残った字が、元の文字の頭と同じときだけ True。"""
+    a, e = norm(actual), norm(expected)
+    return len(a) > 1 and a.endswith("…") and len(a) <= len(e) and e.startswith(a[:-1])
+
+
 def i0(v):
     try:
         return int(float(v))
@@ -149,8 +155,14 @@ class Db:
             return ("", "", "", "", "")
         b = self.index("t_bank_code", "BCD_Code").get(i0(code), [])
         s = [r for r in b if i0(r["BCD_CodeShiten"]) == i0(shiten)]
-        return ("%04d　%s" % (i0(code), b[0]["BCD_FullName"] if b else ""), "%03d　%s" % (i0(shiten), s[0]["BCD_NameShiten"] if s else ""),
-                KOZA.get(i0(kbn), ""), (no or "").rjust(7, "0"), name or "")
+        # 銀行マスターに無いものには印を出す（QA-009）。銀行はあって支店が未登録（0）のときは、印を出さない
+        bank_name = b[0]["BCD_FullName"] if b else "＊銀行不明＊"
+        shiten_name = s[0]["BCD_NameShiten"] if s else ("" if b and i0(shiten) == 0 else "＊支店不明＊")
+        # 支店コード・口座番号が未登録のときは、0 で埋めずに空にする（QA-012）
+        shiten_code = "%03d" % i0(shiten) if s or i0(shiten) != 0 else ""
+        koza_no = (no or "").strip()
+        return ("%04d　%s" % (i0(code), bank_name), ("%s　%s" % (shiten_code, shiten_name)).strip("　"),
+                KOZA.get(i0(kbn), ""), koza_no.rjust(7, "0") if koza_no != "" else "", name or "")
 
     def banks(self, k):
         return [self.bank(k["Kaiin_BankCode%d" % n], k["Kaiin_BankShitenCode%d" % n], k["Kaiin_BankKozaType%d" % n], k["Kaiin_BankKozaNo%d" % n], k["Kaiin_BankKozaName%d" % n]) for n in (1, 2, 3)]
@@ -279,6 +291,12 @@ class Checker:
                 rows.pop()
             act.append(rows)
         flat = [r for pg in act for r in pg]
+        for i, (e, a) in enumerate(zip(exp, flat)):  # 末尾が「…」になった氏名と会費名称は、控えに書いて、元の文字と見なす
+            for j in (1, 3):
+                if cut_by_rep(a[j], e[j]):
+                    self.note(name + ": 末尾が「…」: " + a[j])
+                    a = a[:j] + (e[j],) + a[j + 1:]
+            flat[i] = a
         self.check(name + ": 行数", len(exp), len(flat))
         self.check(name + ": 行の中身（会員コードの順、会員の中は会費コードの順）", exp, flat)
         self.check(name + ": ページの区切り（70 行ずつ）", [min(70, len(exp) - i) for i in range(0, len(exp), 70)], [len(x) for x in act])
@@ -351,6 +369,9 @@ class Checker:
                     a = norm(a)[len(GLUED[f]):]  # 見出しの字と、すき間なく続いて 1 語で取れる（pdf_rep のできないこと）
                 if f in WRAPPED and norm(a) != norm(v) and sorted(norm(a)) == sorted(norm(v)):
                     a = v  # 折り返した 2 行めの字が、1 行めの途中の語の並びに入って取れる（画像では正しく折り返す）
+                if cut_by_rep(a, v):
+                    self.note(name + ": 末尾が「…」: %s %s" % (f, a[:60]))
+                    a = v
                 if norm(a) != norm(v):
                     bad.append((no, e["FldCode"], f, v[:60], a[:60]))
         self.check(name + ": 各ページの欄 ＝ DB（会員コードの順）", [], bad)

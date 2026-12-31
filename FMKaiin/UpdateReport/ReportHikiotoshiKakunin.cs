@@ -230,49 +230,20 @@ namespace App
 							dics_hiki[shiharai].Kaiin_Name = kin.XRow.Kaiin_Name; // 氏名
 
 							// 銀行情報
-							t_bank_code bank;
 							switch (shiharai)
 							{
 								case eShiharai.Koza1:
-									bank = AppGlobal.BankCodeMg.GetBankCodeRow(kin.XRow.Kaiin_BankCode1_Null, kin.XRow.Kaiin_BankShitenCode1_Null);
-									if (bank != null)
-									{
-										dics_hiki[shiharai].Kaiin_BankKozaNameKana = kin.XRow.Kaiin_BankKozaName1; // 口座名義
-										dics_hiki[shiharai].Kaiin_BankCode = Cast.String(kin.XRow.Kaiin_BankCode1).PadLeft(4, '0'); // 銀行コード
-										dics_hiki[shiharai].Kaiin_BankName = bank.BCD_FullName; // 銀行名
-										dics_hiki[shiharai].Kaiin_BankShitenCode = Cast.String(kin.XRow.Kaiin_BankShitenCode1).PadLeft(3, '0'); // 支店コード
-										dics_hiki[shiharai].Kaiin_BankShitenName = bank.BCD_NameShiten; // 支店名
-										dics_hiki[shiharai].Kaiin_BankKozaType = enumKbn.DTypeKoza[(int)kin.XRow.Kaiin_BankKozaType1]; // 口座区分 (名称か数値か)
-										dics_hiki[shiharai].Kaiin_BankKozaNo = kin.XRow.Kaiin_BankKozaNo1.PadLeft(7, '0'); // 口座番号
-									}
-									break;
-
 								case eShiharai.Koza2:
-									bank = AppGlobal.BankCodeMg.GetBankCodeRow(kin.XRow.Kaiin_BankCode2_Null, kin.XRow.Kaiin_BankShitenCode2_Null);
-									if (bank != null)
-									{
-										dics_hiki[shiharai].Kaiin_BankKozaNameKana = kin.XRow.Kaiin_BankKozaName2; // 口座名義
-										dics_hiki[shiharai].Kaiin_BankCode = Cast.String(kin.XRow.Kaiin_BankCode2).PadLeft(4, '0'); // 銀行コード
-										dics_hiki[shiharai].Kaiin_BankName = bank.BCD_FullName; // 銀行名
-										dics_hiki[shiharai].Kaiin_BankShitenCode = Cast.String(kin.XRow.Kaiin_BankShitenCode2).PadLeft(3, '0'); // 支店コード
-										dics_hiki[shiharai].Kaiin_BankShitenName = bank.BCD_NameShiten; // 支店名
-										dics_hiki[shiharai].Kaiin_BankKozaType = enumKbn.DTypeKoza[(int)kin.XRow.Kaiin_BankKozaType2]; // 口座区分 (名称か数値か)
-										dics_hiki[shiharai].Kaiin_BankKozaNo = kin.XRow.Kaiin_BankKozaNo2.PadLeft(7, '0'); // 口座番号
-									}
-									break;
-
 								case eShiharai.Koza3:
-									bank = AppGlobal.BankCodeMg.GetBankCodeRow(kin.XRow.Kaiin_BankCode3_Null, kin.XRow.Kaiin_BankShitenCode3_Null);
-									if (bank != null)
-									{
-										dics_hiki[shiharai].Kaiin_BankKozaNameKana = kin.XRow.Kaiin_BankKozaName3; // 口座名義
-										dics_hiki[shiharai].Kaiin_BankCode = Cast.String(kin.XRow.Kaiin_BankCode3).PadLeft(4, '0'); // 銀行コード
-										dics_hiki[shiharai].Kaiin_BankName = bank.BCD_FullName; // 銀行名
-										dics_hiki[shiharai].Kaiin_BankShitenCode = Cast.String(kin.XRow.Kaiin_BankShitenCode3).PadLeft(3, '0'); // 支店コード
-										dics_hiki[shiharai].Kaiin_BankShitenName = bank.BCD_NameShiten; // 支店名
-										dics_hiki[shiharai].Kaiin_BankKozaType = enumKbn.DTypeKoza[(int)kin.XRow.Kaiin_BankKozaType3]; // 口座区分 (名称か数値か)
-										dics_hiki[shiharai].Kaiin_BankKozaNo = kin.XRow.Kaiin_BankKozaNo3.PadLeft(7, '0'); // 口座番号
-									}
+									//¶ 2026/12/31 CC 銀行コードマスタに無い銀行・支店でも、登録のある値は出し、名称には印を出す（QA-009）
+									ReportCommon.KozaInfo koza = ReportCommon.GetKoza(kin.XRow, shiharai);
+									dics_hiki[shiharai].Kaiin_BankKozaNameKana = koza.KozaName; // 口座名義
+									dics_hiki[shiharai].Kaiin_BankCode = koza.BankCode; // 銀行コード
+									dics_hiki[shiharai].Kaiin_BankName = koza.BankName; // 銀行名
+									dics_hiki[shiharai].Kaiin_BankShitenCode = koza.ShitenCode; // 支店コード
+									dics_hiki[shiharai].Kaiin_BankShitenName = koza.ShitenName; // 支店名
+									dics_hiki[shiharai].Kaiin_BankKozaType = enumKbn.DTypeKoza[(int)koza.KozaType]; // 口座区分 (名称か数値か)
+									dics_hiki[shiharai].Kaiin_BankKozaNo = koza.KozaNo; // 口座番号
 									break;
 
 								case eShiharai.Genkin:

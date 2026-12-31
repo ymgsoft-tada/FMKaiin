@@ -309,7 +309,8 @@ namespace App
 
 								kd = new KaihiData();
 								kd.Kaiin = kin;
-								kd.KaihiName = kh == null ? "" : kh.XRow.Kaihi_Name_Null;
+								//¶ 2026/12/31 CC 会費マスターに無い会費の調整額は、会費名を空欄にせず、印を出す（QA-121）
+								kd.KaihiName = kh == null ? ReportCommon.NoKaihiName : kh.XRow.Kaihi_Name_Null;
 								kd.Cost = 0;
 								kd.BankIdx = (int)crow.KCS_Shiharai;
 								kd.Biko = "";
@@ -584,45 +585,33 @@ namespace App
 
 			for (int i = 0; i < dics_shiharaiKoza[kin.CD].Count; i++)
 			{
-				t_bank_code bank;
+				//¶ 2026/12/31 CC 銀行コードマスタに無い銀行・支店でも、登録のある値は出し、名称には印を出す（QA-009）
+				ReportCommon.KozaInfo koza = ReportCommon.GetKoza(kin.XRow, dics_shiharaiKoza[kin.CD][i]);
 
 				switch (dics_shiharaiKoza[kin.CD][i])
 				{
 					case eShiharai.Koza1:
-						bank = AppGlobal.BankCodeMg.GetBankCodeRow(kin.XRow.Kaiin_BankCode1_Null, kin.XRow.Kaiin_BankShitenCode1_Null);
-						if (bank != null)
-						{
-							//lblbank1 = "扱銀行 １．";
-							bankname1 = bank.BCD_FullName;
-							bankshitenname1 = bank.BCD_NameShiten;
-							bankkozatype1 = enumKbn.DTypeKoza[(int)kin.XRow.Kaiin_BankKozaType1];
-							bankkozano1 = kin.XRow.Kaiin_BankKozaNo1.PadLeft(7, '0');
-
-						}
+						//lblbank1 = "扱銀行 １．";
+						bankname1 = koza.BankName;
+						bankshitenname1 = koza.ShitenName;
+						bankkozatype1 = enumKbn.DTypeKoza[(int)koza.KozaType];
+						bankkozano1 = koza.KozaNo;
 						break;
 
 					case eShiharai.Koza2:
-						bank = AppGlobal.BankCodeMg.GetBankCodeRow(kin.XRow.Kaiin_BankCode2_Null, kin.XRow.Kaiin_BankShitenCode2_Null);
-						if (bank != null)
-						{
-							//lblbank2 = "扱銀行 ２．";
-							bankname2 = bank.BCD_FullName;
-							bankshitenname2 = bank.BCD_NameShiten;
-							bankkozatype2 = enumKbn.DTypeKoza[(int)kin.XRow.Kaiin_BankKozaType2];
-							bankkozano2 = kin.XRow.Kaiin_BankKozaNo2.PadLeft(7, '0');
-						}
+						//lblbank2 = "扱銀行 ２．";
+						bankname2 = koza.BankName;
+						bankshitenname2 = koza.ShitenName;
+						bankkozatype2 = enumKbn.DTypeKoza[(int)koza.KozaType];
+						bankkozano2 = koza.KozaNo;
 						break;
 
 					case eShiharai.Koza3:
-						bank = AppGlobal.BankCodeMg.GetBankCodeRow(kin.XRow.Kaiin_BankCode3_Null, kin.XRow.Kaiin_BankShitenCode3_Null);
-						if (bank != null)
-						{
-							//lblbank3 = "扱銀行 ３．";
-							bankname3 = bank.BCD_FullName;
-							bankshitenname3 = bank.BCD_NameShiten;
-							bankkozatype3 = enumKbn.DTypeKoza[(int)kin.XRow.Kaiin_BankKozaType3];
-							bankkozano3 = kin.XRow.Kaiin_BankKozaNo3.PadLeft(7, '0');
-						}
+						//lblbank3 = "扱銀行 ３．";
+						bankname3 = koza.BankName;
+						bankshitenname3 = koza.ShitenName;
+						bankkozatype3 = enumKbn.DTypeKoza[(int)koza.KozaType];
+						bankkozano3 = koza.KozaNo;
 						break;
 
 					case eShiharai.Genkin: // #6268

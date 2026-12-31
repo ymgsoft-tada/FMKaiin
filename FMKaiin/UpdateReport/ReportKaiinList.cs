@@ -169,14 +169,15 @@ namespace App
 			{
 				//¶ 2026/12/03 CC 銀行名・支店名は、銀行コードの管理（入力の画面と同じもの）から引く
 				BankCode bc = AppGlobal.BankCodeMg.GetBankCode(Cast.Int(bankCode));
-				bank = $"{Cast.String(bankCode).PadLeft(4, '0')}　{( bc == null ? "" : bc.Name )}".Trim();
+				//¶ 2026/12/31 CC 銀行コードマスタに無い銀行・支店は、名称に印を出す（QA-009）
+				bank = $"{Cast.String(bankCode).PadLeft(4, '0')}　{( bc == null ? ReportCommon.UnknownBankName : bc.Name )}".Trim();
 
-				t_bank_code si = AppGlobal.BankCodeMg.GetBankCodeRow(Cast.Int(bankCode), Cast.Int(shitenCode));
-				shiten = $"{Cast.String(shitenCode).PadLeft(3, '0')}　{( si == null ? "" : si.BCD_NameShiten )}".Trim();
+				shiten = $"{ReportCommon.GetShitenCodeText(Cast.Int(bankCode), Cast.Int(shitenCode))}　{ReportCommon.GetShitenName(Cast.Int(bankCode), Cast.Int(shitenCode))}".Trim();
 
 				int type = Cast.Int(kozaType);
 				kbn = enumKbn.DTypeKoza.ContainsKey(type) ? enumKbn.DTypeKoza[type] : "";
-				no = Cast.String(kozaNo).PadLeft(7, '0');
+				//¶ 2026/12/31 CC 口座番号が未登録のときは、0 で埋めずに空にする（QA-012）
+				no = ReportCommon.GetKozaNoText(Cast.String(kozaNo));
 				name = Cast.String(kozaName);
 			}
 

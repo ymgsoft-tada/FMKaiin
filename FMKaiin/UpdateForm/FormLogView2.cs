@@ -169,7 +169,16 @@ namespace App
             {
                 try
                 {
-                    grid.ExportToDelimitedFile(fd.FileName, ",", "", "", true, "shift_jis");
+                    //¶ 2026/12/31 CC 書き出す間だけ、値を CSV の形に直す（部品は、値をそのまま書き出す）。金額のカンマなどで、列が分かれていた（QA-161）
+                    grid.FetchCellText += csvCellText;
+                    try
+                    {
+                        grid.ExportToDelimitedFile(fd.FileName, ",", "", "", true, "shift_jis");
+                    }
+                    finally
+                    {
+                        grid.FetchCellText -= csvCellText;
+                    }
                     AppMsgBox.Show(this, AppMsgBoxIndex.SuccessExportLog);
                 }
                 catch (Exception ex)
@@ -177,6 +186,21 @@ namespace App
                     ErrLog.WriteException(ex);
                     AppMsgBox.Show(this, AppMsgBoxIndex.FailedExportLogReasonSave);
                 }
+            }
+        }
+
+        //¶ 2026/12/31 CC 追加（QA-161）
+        /// <summary>
+        /// セルの文字列を、CSV の 1 項目として書き出せる形にする（ログ出力の間だけ使う）。
+        /// カンマ・ダブルクォート・改行を含む場合は、ダブルクォートで囲む
+        /// </summary>
+        void csvCellText(object sender, SDataGridCellTextEventArgs e)
+        {
+            string text = e.Text ?? "";
+
+            if (text.IndexOfAny(new char[] { ',', '"', '\r', '\n' }) >= 0)
+            {
+                e.Text = "\"" + text.Replace("\"", "\"\"") + "\"";
             }
         }
 

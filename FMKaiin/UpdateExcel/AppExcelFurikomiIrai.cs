@@ -402,6 +402,7 @@ namespace App
 		void writeTsuchi(AppXlsx xlsx)
 		{
 			//¶ 2026/11/16 CC 振込金額は、この日付と振込依頼書の送金指定日を突き合わせる数式で引いている。同じ値を入れる
+			//¶ 2026/12/31 CC 処理日が前の月分の送金指定日と同じだと、振込依頼書に同じ日付の列が 2 つできる。テンプレートの数式は、いちばん右の列（後の月。ここで出す月分）を引く（QA-147）
 			//¶ 2026/11/17 CC 「yyyy年n月分」も同じ突き合わせで振込依頼書の見出しから引く数式なので、ここでは書かない
 			xlsx.SetDate(SheetTsuchi, RowTsuchiDate, ColTsuchiDate, shoribi);
 		}

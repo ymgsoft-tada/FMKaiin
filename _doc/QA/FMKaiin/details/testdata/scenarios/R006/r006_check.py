@@ -253,7 +253,7 @@ class Checker:
                 continue
             if hid not in extra:
                 h = self.kaihi.get(hid)
-                extra[hid] = [nz(h["Kaihi_Name"]) if h else "", [0] * 12, i0(r["KCS_Shiharai"]), "", False]
+                extra[hid] = [nz(h["Kaihi_Name"]) if h else "＊会費不明＊", [0] * 12, i0(r["KCS_Shiharai"]), "", False]
                 rows.append(extra[hid])
             extra[hid][1][int(r["KCS_DateYM"][5:7]) - 1] += int(float(r["KCS_Cost"]))
         return [tuple(x) for x in rows]
@@ -269,6 +269,14 @@ class Checker:
         return {"FldPost": "〒" + nz(k["Kaiin_Post"]), "FldAddr1": a1, "FldAddr2": a2, "FldNameKikan": kikan,
                 "FldName": nz(k["Kaiin_Name"]) + "　様", "FldCode": "%06d" % int(k["CD_Kaiin"])}
 
+    def bank_names(self, code, shiten):
+        """マスターに無い銀行・支店の名称（QA-009）。支店だけが無いときは銀行名と印、銀行が無いときは両方に印。未登録（空か 0）は空"""
+        code, shiten = i0(code), i0(shiten)
+        name = next((r["BCD_FullName"] for (c, s), r in sorted(self.bank.items()) if c == code), None)
+        if name is None and code:
+            return "＊銀行不明＊", "＊支店不明＊"
+        return name or "", "＊支店不明＊" if shiten else ""
+
     def banks(self, k, pays):
         want, qa009 = {}, []
         for n in (1, 2, 3):
@@ -279,7 +287,8 @@ class Checker:
                     no = nz(k["Kaiin_BankKozaNo%d" % n])
                     vals = [b["BCD_FullName"], b["BCD_NameShiten"], KOZA.get(i0(k["Kaiin_BankKozaType%d" % n]), ""), no.zfill(7) if no else ""]
                 elif nz(k["Kaiin_BankCode%d" % n]) or nz(k["Kaiin_BankKozaNo%d" % n]):
-                    qa009.append((int(k["CD_Kaiin"]), n))
+                    no = nz(k["Kaiin_BankKozaNo%d" % n])
+                    vals = [*self.bank_names(k["Kaiin_BankCode%d" % n], k["Kaiin_BankShitenCode%d" % n]), KOZA.get(i0(k["Kaiin_BankKozaType%d" % n]), ""), no.zfill(7) if no else ""]
             want.update({"FldBankName%d" % n: vals[0], "FldBankShitenName%d" % n: vals[1], "FldBankType%d" % n: vals[2], "FldBankNo%d" % n: vals[3]})
         want["FldBankName4"] = "現金" if 9 in pays else ""
         return want, qa009
@@ -321,9 +330,7 @@ class Checker:
                     (notes if nd != "違う" else bad).append((cd, no, kk, nd, f.get(kk, ""), v))
             for kk, v in bk.items():
                 if f.get(kk, "") != pdf_rep.norm(v):
-                    if v == "" and f.get(kk, "") == "0000000":
-                        notes.append((cd, no, kk, "QA-012"))
-                    elif kk.startswith("FldBankShitenName") and f.get(kk, "") == pdf_rep.norm(v) + f.get(kk.replace("ShitenName", "Type") + "_raw", pdf_rep.norm(bk.get(kk.replace("ShitenName", "Type"), ""))):
+                    if kk.startswith("FldBankShitenName") and f.get(kk, "") == pdf_rep.norm(v) + f.get(kk.replace("ShitenName", "Type") + "_raw", pdf_rep.norm(bk.get(kk.replace("ShitenName", "Type"), ""))):
                         # 長い支店名を縮めて出すと、右の種別の字と間が無くなり、読み取りで 1 つにつながる（目視では重ならない）
                         notes.append((cd, no, kk, "種別とつながって読める"))
                     elif kk.startswith("FldBankType") and f.get(kk, "") == "" and f.get(kk.replace("Type", "ShitenName"), "").endswith(pdf_rep.norm(v)) and v:
@@ -353,8 +360,9 @@ class Checker:
             want_codes.append(code)
             if code not in mem:
                 continue
-            hs.sort(key=lambda h: (int(self.kaihi[int(h["ID_Kaihi"])]["CD_Kaihi"]) if int(h["ID_Kaihi"]) in self.kaihi else -1))
-            want = [(pdf_rep.norm(nz(self.kaihi[int(h["ID_Kaihi"])]["Kaihi_Name"])) if int(h["ID_Kaihi"]) in self.kaihi else "?",
+            hs.sort(key=lambda h: (int(self.kaihi[int(h["ID_Kaihi"])]["CD_Kaihi"]) if int(h["ID_Kaihi"]) in self.kaihi else 10 ** 9))
+            # 会費マスターに無い会費は、名前を「＊会費不明＊」にして最後に出す（QA-118）
+            want = [(pdf_rep.norm(nz(self.kaihi[int(h["ID_Kaihi"])]["Kaihi_Name"])) if int(h["ID_Kaihi"]) in self.kaihi else pdf_rep.norm("＊会費不明＊"),
                      money(int(float(h["Hiki_Cost"]))), str(i0(h["Hiki_Shiharai"])), pdf_rep.norm(nz(self.kaihi.get(int(h["ID_Kaihi"]), {}).get("Kaihi_Biko", "")))) for h in hs]
             got = [(r["FldKaihiName"], r["FldCost"], r["FldBankIdx"], r["FldBiko"]) for r in mem[code]["rows"]]
             self.cmp_rows(name, code, want, got, bad, notes)
@@ -522,9 +530,11 @@ class Checker:
                                 pdf_rep.norm("%d %s" % (i0(h["Kaihi_BankKozaType"]), KOZA.get(i0(h["Kaihi_BankKozaType"]), ""))) if i0(h["Kaihi_BankKozaType"]) else "",
                                 nz(h["Kaihi_BankKozaNo"]).zfill(7) if nz(h["Kaihi_BankKozaNo"]) else "", pdf_rep.norm(nz(h["Kaihi_BankKozaNameKana"]))]
                     else:
-                        row += ["", "", "", "", ""]
-                        if nz(h["Kaihi_BankCode"]) or nz(h["Kaihi_BankKozaNo"]):
-                            self.notes.append((name, "QA-009", cd))
+                        bname, sname = self.bank_names(h["Kaihi_BankCode"], h["Kaihi_BankCodeShiten"])
+                        row += [pdf_rep.norm("%04d %s" % (i0(h["Kaihi_BankCode"]), bname)) if i0(h["Kaihi_BankCode"]) else "",
+                                pdf_rep.norm("%03d %s" % (i0(h["Kaihi_BankCodeShiten"]), sname)) if i0(h["Kaihi_BankCodeShiten"]) else pdf_rep.norm(sname),
+                                pdf_rep.norm("%d %s" % (i0(h["Kaihi_BankKozaType"]), KOZA.get(i0(h["Kaihi_BankKozaType"]), ""))) if i0(h["Kaihi_BankKozaType"]) else "",
+                                nz(h["Kaihi_BankKozaNo"]).zfill(7) if nz(h["Kaihi_BankKozaNo"]) else "", pdf_rep.norm(nz(h["Kaihi_BankKozaNameKana"]))]
                 want.append((cd, t, tuple(row)))
             n = len(g)
             if n:
@@ -561,7 +571,7 @@ class Checker:
                 if wt != gt or wr != gr:
                     if wt == gt and name_diff(wr[0], gr[0]) in ("切れ", "QA-028") and wr[1:] == gr[1:]:
                         cut.append(gr[0])
-                    elif rep == "R009" and wt == gt and wr[:15] == gr[:15] and all(name_diff(a, b) in (None, "切れ") or (a == "" and b == "0000000") or sorted(pdf_rep.norm(a)) == sorted(pdf_rep.norm(b)) for a, b in zip(wr[15:], gr[15:])):
+                    elif rep == "R009" and wt == gt and wr[:15] == gr[:15] and all(name_diff(a, b) in (None, "切れ") or sorted(pdf_rep.norm(a)) == sorted(pdf_rep.norm(b)) for a, b in zip(wr[15:], gr[15:])):
                         # 長い銀行名・支店名は 2 行に折り返して出る。読み取りでは字の並びが入れ替わるので、字の集まりで比べる
                         cut.append(gr[15:])
                     else:

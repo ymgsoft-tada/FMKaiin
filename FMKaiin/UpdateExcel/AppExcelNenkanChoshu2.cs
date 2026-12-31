@@ -156,6 +156,8 @@ namespace App
 		eType type;
 		List<Kaiin> kaiins;
 		Layout layout;
+		/// <summary>徴収明細書に、会費マスターに無い会費の行があるか</summary>
+		bool hasNoKaihi;
 
 		/// <summary>
 		/// コンストラクタ
@@ -245,6 +247,9 @@ namespace App
 			{
 				return eResult.NotFoundData;
 			}
+
+			//¶ 2026/12/31 CC 会費マスターに無い会費の引落データがあるときは、保存先を尋ねる前に知らせる（QA-180）
+			ReportCommon.ShowNoKaihi(hasNoKaihi);
 
 			XlsSheet template = book.Sheets[0];
 
@@ -340,7 +345,8 @@ namespace App
 		{
 			Kaihi k = AppGlobal.Kaihis.Get(id_kaihi);
 
-			return (k != null) ? Cast.String(k.XRow.Kaihi_Name_Null) : "";
+			//¶ 2026/12/31 CC 会費マスターに無い会費は、空欄にせず、名称に印を出す（QA-180）
+			return (k != null) ? Cast.String(k.XRow.Kaihi_Name_Null) : ReportCommon.NoKaihiName;
 		}
 
 		/// <summary>
@@ -479,6 +485,11 @@ namespace App
 				{
 					d = newDetail(hrow.ID_Kaihi, getKaihiName(hrow.ID_Kaihi), shiharai, period);
 					sd.Details.Add(d);
+
+					if (AppGlobal.Kaihis.Get(hrow.ID_Kaihi) == null)
+					{
+						hasNoKaihi = true;
+					}
 				}
 
 				//¶ 2026/11/16 CC 入会期間外の月でも、引落データがあれば金額を出す
@@ -526,12 +537,9 @@ namespace App
 					return koza;
 			}
 
-			t_bank_code bank = AppGlobal.BankCodeMg.GetBankCodeRow(cd, cd_shiten);
-			if (bank != null)
-			{
-				koza.BankName = Cast.String(bank.BCD_FullName);
-				koza.ShitenName = Cast.String(bank.BCD_NameShiten);
-			}
+			//¶ 2026/12/31 CC 銀行コードマスタに無い銀行・支店は、名称に印を出す（QA-009）
+			koza.BankName = ReportCommon.GetBankName(cd ?? 0, cd_shiten ?? 0);
+			koza.ShitenName = ReportCommon.GetShitenName(cd ?? 0, cd_shiten ?? 0);
 
 			if (enumKbn.DTypeKoza.ContainsKey(kozatype) == true)
 			{

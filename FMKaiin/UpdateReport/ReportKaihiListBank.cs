@@ -201,7 +201,6 @@ namespace App
 					for (int i = 0; i < dvKaihi.Count; i++)
 					{
 						KaihiData kd;
-						t_bank_code bank;
 
 						// 会費情報の格納
 						kd = new KaihiData();
@@ -226,17 +225,15 @@ namespace App
 									   krow.Kaihi_GetsugakuCost5 + krow.Kaihi_GetsugakuCost6 + krow.Kaihi_GetsugakuCost7 + krow.Kaihi_GetsugakuCost8 +
 									   krow.Kaihi_GetsugakuCost9 + krow.Kaihi_GetsugakuCost10 + krow.Kaihi_GetsugakuCost11 + krow.Kaihi_GetsugakuCost12;
 
-						bank = AppGlobal.BankCodeMg.GetBankCodeRow(krow.Kaihi_BankCode_Null, krow.Kaihi_BankCodeShiten_Null);
-						if (bank != null)
-						{
-							kd.BankCode = krow.Kaihi_BankCode;
-							kd.BankName = bank.BCD_FullName;
-							kd.BankCodeShiten = krow.Kaihi_BankCodeShiten;
-							kd.BankNameShiten = bank.BCD_NameShiten;
-							kd.BankKozaType = krow.Kaihi_BankKozaType;
-							kd.BankKozaNo = krow.Kaihi_BankKozaNo.PadLeft(7, '0');
-							kd.BankKozaName = krow.Kaihi_BankKozaNameKana_Null;
-						}
+						//¶ 2026/12/31 CC 銀行コードマスタに無い銀行・支店でも、登録のある値は出し、名称には印を出す（QA-009）
+						ReportCommon.KozaInfo koza = ReportCommon.GetKoza(krow);
+						kd.BankCode = krow.Kaihi_BankCode;
+						kd.BankName = koza.BankName;
+						kd.BankCodeShiten = krow.Kaihi_BankCodeShiten;
+						kd.BankNameShiten = koza.ShitenName;
+						kd.BankKozaType = koza.KozaType;
+						kd.BankKozaNo = koza.KozaNo;
+						kd.BankKozaName = koza.KozaName;
 
 						kd.BankIfax = krow.Kaihi_BankIfax;
 
@@ -264,6 +261,11 @@ namespace App
 							string kaihiNm = kd.CD_Kaihi == 0 ? null : $"{Cast.String(kd.CD_Kaihi).PadLeft(5, '0')} {kd.KaihiName}";
 							string bankNm = kd.BankCode == 0 ? null : $"{Cast.String(kd.BankCode).PadLeft(4, '0')} {kd.BankName}";
 							string bankshitenNm = kd.BankCodeShiten == 0 ? null : $"{Cast.String(kd.BankCodeShiten).PadLeft(3, '0')} {kd.BankNameShiten}";
+							//¶ 2026/12/31 CC 銀行が銀行コードマスタに無いときは、支店コードが未登録でも、支店名に印を出す（QA-009）
+							if (kd.BankCodeShiten == 0 && kd.BankNameShiten == ReportCommon.UnknownShitenName)
+							{
+								bankshitenNm = kd.BankNameShiten;
+							}
 							string bankkozatypeNm = kd.BankKozaType == eTypeKoza.None ? null : $"{(int)kd.BankKozaType} {enumKbn.DTypeKoza[(int)kd.BankKozaType]}";
 							string bankifax = kd.BankIfax == 0 ? null : Cast.String(kd.BankIfax).PadLeft(2, '0');
 

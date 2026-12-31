@@ -113,7 +113,7 @@ def check(c, work, path, code, typ, label=None):
     rgroup, wgroup = LAYOUT[typ][8], LAYOUT[typ][9]
     multi = len(groups) > 1 and wgroup
     if multi:
-        # グループ会費が 2 つ以上: 組グループの行の名称と額は、下で別に確かめる（QA-139 の「正しくは」は 2 つの形を許す）
+        # グループ会費が 2 つ以上: 組グループの行の名称と額は、下で別に確かめる（QA-139）
         e.pop(f"C{rgroup}", None); e.pop(f"D{rgroup}", None)
     T = xraw.load(os.path.join(work, "system", "excel", tpl))[0]
     sheets = xraw.load(path)
@@ -134,11 +134,13 @@ def check(c, work, path, code, typ, label=None):
     c.ck(f"{label} 印刷範囲がテンプレートと同じ", [p.split("!")[1] for p in pa(T)], [p.split("!")[1] for p in pa(O)])
     c.ck(f"{label} 結合がテンプレートと同じ", sorted(T["merges"]), sorted(O["merges"]))
     if multi:
-        # 正しくは、会員が払っている組グループの会費をすべて出す（合わせた額か、すべての名称。QA-139）
-        names = [d.m[cd]["name"] for cd in groups]
-        total = num(sum(d.m[cd]["cost"][0] for cd in groups))
-        gc, gd = ov.get(f"C{rgroup}"), ov.get(f"D{rgroup}")
-        ok = num(gd) == total or all(n in str(gc or "") for n in names)
-        c.ck(f"{label} 組グループの行に、グループ会費 {len(groups)} 件がすべて出る（合わせた額か、すべての名称）",
-             f"額 {total} か、名称 {'・'.join(names)}", f"額 {num(gd)} か、名称 {'・'.join(names)}" if ok else f"額 {num(gd)}、名称 {gc}")
+        # 2 つなら、名称と額を会費コードの順に 2 段で書く。3 つ以上なら「（1 つめの名称）　他」と、合わせた額（QA-139 の決まり）
+        gs = sorted(set(groups))
+        names = [d.m[cd]["name"] for cd in gs]; costs = [d.m[cd]["cost"][0] for cd in gs]
+        if len(gs) == 2:
+            want = ("\n".join(names), "\n".join(f"{int(x):,}" for x in costs))
+        else:
+            want = (names[0] + ("　他" if len(gs) > 2 else ""), num(sum(costs)))
+        got = (str(ov.get(f"C{rgroup}") or "").replace("\r", ""), ov.get(f"D{rgroup}"))
+        c.ck(f"{label} 組グループの行に、グループ会費 {len(gs)} 件がすべて出る", want, (got[0], num(got[1])))
     print("info", label, "書式に行の無い会費（○が付かない）", dropped, "グループ", groups)

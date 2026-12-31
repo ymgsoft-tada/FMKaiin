@@ -34,12 +34,24 @@ class Ctx:
                                                     " f.Kaihi_BankKozaNo, f.Kaihi_BankKozaNameKana, b.BCD_FullName, b.BCD_NameShiten FROM t_kaihi f LEFT JOIN t_bank_code b"
                                                     " ON (f.Kaihi_BankCode = b.BCD_Code AND f.Kaihi_BankCodeShiten = b.BCD_CodeShiten)")}
         self.kaiin = {int(r["CD_Kaiin"]): r for r in dbq(work, "kaiin", "SELECT k.CD_Kaiin, k.Kaiin_TypeZaiseki, k.Kaiin_DateNyukai, k.Kaiin_DateTaikai, i.IRK_Code,"
+                                                          " k.Kaiin_BankCode1, k.Kaiin_BankShitenCode1, k.Kaiin_BankCode2, k.Kaiin_BankShitenCode2, k.Kaiin_BankCode3, k.Kaiin_BankShitenCode3,"
                                                           " b1.BCD_FullName AS B1, b1.BCD_NameShiten AS S1, b2.BCD_FullName AS B2, b2.BCD_NameShiten AS S2, b3.BCD_FullName AS B3, b3.BCD_NameShiten AS S3"
                                                           " FROM (((t_kaiin k LEFT JOIN t_iryokikan i ON k.ID_Iryokikan = i.ID_Iryokikan)"
                                                           " LEFT JOIN t_bank_code b1 ON (k.Kaiin_BankCode1 = b1.BCD_Code AND k.Kaiin_BankShitenCode1 = b1.BCD_CodeShiten))"
                                                           " LEFT JOIN t_bank_code b2 ON (k.Kaiin_BankCode2 = b2.BCD_Code AND k.Kaiin_BankShitenCode2 = b2.BCD_CodeShiten))"
                                                           " LEFT JOIN t_bank_code b3 ON (k.Kaiin_BankCode3 = b3.BCD_Code AND k.Kaiin_BankShitenCode3 = b3.BCD_CodeShiten)")}
+        self.banks = {int(r["BCD_Code"]): r["BCD_FullName"] for r in dbq(work, "banks", "SELECT BCD_Code, BCD_FullName FROM t_bank_code")}
         self.cond = self.conditions()
+
+    def bank_names(self, k, n):
+        """会員の口座 n の銀行名・支店名。マスターに無いコードには印を出し、未登録は空（QA-009・QA-178）"""
+        if k["B%d" % n]:
+            return (k["B%d" % n], k["S%d" % n] or "")
+        code, shiten = int(k["Kaiin_BankCode%d" % n] or 0), int(k["Kaiin_BankShitenCode%d" % n] or 0)
+        if code == 0 and shiten == 0:
+            return ("", "")
+        name = self.banks.get(code) or ("＊銀行不明＊" if code else "")
+        return (name, "" if shiten == 0 and code in self.banks else "＊支店不明＊")
 
     def check(self, *a):
         self.ng.check(*a)
@@ -251,7 +263,7 @@ class Ctx:
             cw, cg = collections.Counter(w), collections.Counter(gr)
             if cw != cg:
                 diff.append((cd, s, {"DB だけ": sorted((cw - cg).elements(), key=str), "帳票だけ": sorted((cg - cw).elements(), key=str)}))
-            bank = {1: (k["B1"], k["S1"]), 2: (k["B2"], k["S2"]), 3: (k["B3"], k["S3"])}.get(s, ("", ""))
+            bank = self.bank_names(k, s) if s in (1, 2, 3) else ("", "")
             if gp["bank"] != {(bank[0] or "", bank[1] or "")}:
                 banks.append((cd, s, bank, gp["bank"]))
         self.check(name + ": 会費ごと・月ごとの金額 ＝ DB の引落データ（同じ会費・月の行は和。在籍期間の外の月は空欄）", [], diff)
@@ -300,13 +312,13 @@ class Ctx:
         etc = [i for i in order if int(kh[i]["Kaihi_GunCode"] or 0) <= 0]
 
         def line(i):
-            # 振込先の銀行が未登録の会費は、銀行コード・支店コードも空が正しい（いまの版は 0000・000 と出る。QA-012）
+            # 振込先の銀行が未登録の会費は、銀行コード・支店コードも空が正しい。口座番号だけが未登録のときも、口座番号は空が正しい（QA-012）
             k = kh[i]
             ok = bool(k["BCD_FullName"])
             return ("row", k["Kaihi_GunCode"] if int(k["Kaihi_GunCode"] or 0) > 0 else "", k["Kaihi_Name"],
                     k["Kaihi_BankCode"].zfill(4) if ok else "", k["BCD_FullName"] if ok else "",
                     k["Kaihi_BankCodeShiten"].zfill(3) if ok else "", k["BCD_NameShiten"] if ok else "",
-                    k["Kaihi_BankKozaNo"].zfill(7) if ok else "", k["Kaihi_BankKozaNameKana"] if ok else "", want[i])
+                    k["Kaihi_BankKozaNo"].strip().zfill(7) if ok and k["Kaihi_BankKozaNo"].strip() else "", k["Kaihi_BankKozaNameKana"] if ok else "", want[i])
         exp, g_ = [], None
         for i in gun:
             if g_ is not None and kh[i]["Kaihi_GunCode"] != g_:

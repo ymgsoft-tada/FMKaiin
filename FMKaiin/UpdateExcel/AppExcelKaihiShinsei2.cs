@@ -2,6 +2,7 @@
 using ComponentIO;
 using System;
 using System.Collections.Generic;
+using System.Drawing;
 
 namespace App
 {
@@ -34,6 +35,10 @@ namespace App
 		const int MonthCount = 12;
 		/// <summary>入会中の行に付ける印</summary>
 		const string Maru = "○";
+		/// <summary>組グループ会費の行に、2 段に分けて書ける会費の数。これより多いときは 1 行にまとめる</summary>
+		const int GroupLineMax = 2;
+		/// <summary>組グループ会費を 3 つ以上持つ会員の、名称の後に付ける語</summary>
+		const string GroupOther = "　他";
 
 		//¶ 2026/11/16 CC テンプレート上の位置（0始まり）。全書類タイプで共通のもの
 		//¶ 2026/12/23 CC テンプレートの最上段に医療機関名の行、左端に 1 列を足したので、行・列の位置を 1 つずつずらした
@@ -225,6 +230,11 @@ namespace App
 			},
 		};
 
+		//¶ 2026/12/31 CC 組グループ会費を 2 段で書くときのフォント（テンプレートの同じセルは 11 ポイント。行を増やさずに 2 段を入れるため、小さくする）
+		static readonly Font GroupFont = new Font("ＭＳ Ｐ明朝", 8);
+		/// <summary>組グループ会費を 2 段で書くときの行の高さ（1/20 ポイント単位。20.25 ポイント）</summary>
+		const int GroupRowHeight = 405;
+
 		Kaiin kaiin;
 		Layout layout;
 
@@ -342,6 +352,8 @@ namespace App
 				}
 			}
 
+			writeGroup(sheet);
+
 			return eResult.Success;
 		}
 
@@ -399,14 +411,101 @@ namespace App
 			if (layout.RowGroup >= 0 && Array.IndexOf(GroupZokuseis, zokusei) >= 0)
 			{
 				setCellValue(sheet, layout.RowGroup, ColMaru, Maru);
+			}
+		}
 
-				//¶ 2026/11/16 CC 変更の書式は、入会中のグループ会費（会員ごとに1つ）の名称と1月の月額を出す
-				if (layout.WriteGroup == true)
+		/// <summary>
+		/// 変更の書式の組グループ会費の行に、入会中のグループ会費の名称と1月の月額を書き込みます。
+		/// </summary>
+		/// <remarks>
+		/// 紙の下に余りが無いので、行は増やさない。1 つならそのまま、2 つなら同じセルの中に 2 段で、3 つ以上なら「～　他」と合計の金額を 1 行で書く。
+		/// </remarks>
+		/// <param name="sheet">シートオブジェクト</param>
+		void writeGroup(XlsSheet sheet)
+		{
+			if (layout.WriteGroup == false)
+			{
+				return;
+			}
+
+			//¶ 2026/12/31 CC グループ会費は 1 人で 2 つ以上持てる（例: 第5グループ会と互助会）。後の 1 つだけが出ていたので、全部を集めてから書く（QA-139）
+			List<Kaihi> groups = new List<Kaihi>();
+			foreach (Kaihi k in kaiin.Kaihis)
+			{
+				if (k.XRow.Kaihi_KaihiType != eTypeKaihi.Ikai || Array.IndexOf(GroupZokuseis, k.XRow.Kaihi_Zokusei) < 0)
 				{
-					setCellValue(sheet, layout.RowGroup, ColGroupName, Cast.String(k.XRow.Kaihi_Name_Null));
-					setCellValue(sheet, layout.RowGroup, ColCost, k.GetCost(1) ?? 0);
+					continue;
+				}
+
+				//¶ 2026/12/31 CC 同じ会費が 2 行登録されている古いデータでも、2 回数えない
+				if (groups.Exists(x => x.ID == k.ID) == false)
+				{
+					groups.Add(k);
 				}
 			}
+
+			if (groups.Count == 0)
+			{
+				return;
+			}
+
+			groups.Sort((a, b) => a.CD.CompareTo(b.CD));
+
+			if (groups.Count > 1 && groups.Count <= GroupLineMax)
+			{
+				List<string> names = new List<string>();
+				List<string> costs = new List<string>();
+				foreach (Kaihi k in groups)
+				{
+					names.Add(Cast.String(k.XRow.Kaihi_Name_Null));
+					costs.Add($"{k.GetCost(1) ?? 0:#,0}");
+				}
+
+				setCellValue(sheet, layout.RowGroup, ColGroupName, string.Join("\n", names));
+				setCellValue(sheet, layout.RowGroup, ColCost, string.Join("\n", costs));
+				sheet[layout.RowGroup, ColGroupName].Style = createGroupStyle(XlsAlignHorzEnum.Left);
+				sheet[layout.RowGroup, ColCost].Style = createGroupStyle(XlsAlignHorzEnum.Right);
+
+				//¶ 2026/12/31 CC 2 段めの下の端が罫線にかからないように、行を少し高くする。1 ページに収まるぎりぎりの長さなので、その分、すぐ下の空の行を低くする
+				int add = GroupRowHeight - sheet.Rows[layout.RowGroup].Height;
+				if (add > 0)
+				{
+					sheet.Rows[layout.RowGroup].Height += add;
+					sheet.Rows[layout.RowGroup + 1].Height -= add;
+				}
+				return;
+			}
+
+			decimal total = 0;
+			foreach (Kaihi k in groups)
+			{
+				total += k.GetCost(1) ?? 0;
+			}
+
+			string name = Cast.String(groups[0].XRow.Kaihi_Name_Null);
+			setCellValue(sheet, layout.RowGroup, ColGroupName, (groups.Count == 1) ? name : $"{name}{GroupOther}");
+			setCellValue(sheet, layout.RowGroup, ColCost, total);
+		}
+
+		/// <summary>
+		/// 組グループ会費を 2 段で書くセルの書式を作ります。
+		/// </summary>
+		/// <remarks>
+		/// ComponentExcel は、書式を入れるとセルの書式がまるごと入れ替わるので、テンプレートの同じセルの罫線（四方の細線）もここで作る。
+		/// テンプレートの組グループ会費の行の罫線とフォントを変えるときは、ここも合わせて変えること。
+		/// </remarks>
+		/// <param name="horz">横の配置</param>
+		/// <returns>書式</returns>
+		XlsStyle createGroupStyle(XlsAlignHorzEnum horz)
+		{
+			XlsStyle style = new XlsStyle(book);
+			style.Font = GroupFont;
+			style.AlignHorz = horz;
+			style.AlignVert = XlsAlignVertEnum.Center;
+			style.WordWrap = true;
+			style.SetBorderStyle(XlsLineStyleEnum.Thin);
+
+			return style;
 		}
 	}
 }

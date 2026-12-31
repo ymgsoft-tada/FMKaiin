@@ -48,6 +48,9 @@ namespace App
 		SortedDictionary<int, List<eShiharai>> dics_shiharaiKoza;
 		SortedDictionary<int, decimal?> dics_costTotal;
 
+		/// <summary>会費マスターに無い会費の行があるか（CreateView で調べる）</summary>
+		bool hasNoKaihi = false; //¶ 2026/12/31 CC 追加
+
 		/// <summary>
 		/// 引落管理クラス(明細1行)
 		/// </summary>
@@ -85,6 +88,8 @@ namespace App
 		/// </summary>
 		public void CreateView(object fromId = null, object toId = null, object fromZaiseki = null, object toZaiseki = null, object fromUchiwake = null)
 		{
+			hasNoKaihi = false;
+
 			// 出力用テーブルの作成
 			DataTable dt = new DataTable();
 			dt.Columns.Add(F_Line, typeof(int));
@@ -186,11 +191,22 @@ namespace App
 							// 引落情報の格納
 							hd = new HikiotoshiData();
 							hd.Kaiin = kin;
-							hd.CD_Kaihi = kh.CD;
-							hd.KaihiName = kh.XRow.Kaihi_Name_Null;
+							if (kh != null)
+							{
+								hd.CD_Kaihi = kh.CD;
+								hd.KaihiName = kh.XRow.Kaihi_Name_Null;
+								hd.Biko = kh.XRow.Kaihi_Biko_Null;
+							}
+							else
+							{
+								//¶ 2026/12/31 CC 会費マスターに無い会費の引落。以前は、ここで例外になっていた（QA-118）。名前を「＊会費不明＊」、備考を空にして、会員の最後に出す
+								hd.CD_Kaihi = ReportCommon.NoKaihiCD;
+								hd.KaihiName = ReportCommon.NoKaihiName;
+								hd.Biko = "";
+								hasNoKaihi = true;
+							}
 							hd.Cost = tmprow.Hiki_Cost;
 							hd.BankIdx = (int)tmprow.Hiki_Shiharai;
-							hd.Biko = kh.XRow.Kaihi_Biko_Null;
 
 							// 会員ごと会費リスト追加
 							dics[kin.CD].Add(hd);
@@ -331,6 +347,9 @@ namespace App
 				return false;
 			}
 
+			//¶ 2026/12/31 CC 会費マスターに無い会費の行があることを知らせる
+			ReportCommon.ShowNoKaihi(hasNoKaihi);
+
 			//直接印刷
 			if(isDirect == true)
 			{
@@ -460,45 +479,33 @@ namespace App
 
 			for (int i = 0; i < dics_shiharaiKoza[kin.CD].Count; i++)
 			{
-				t_bank_code bank;
+				//¶ 2026/12/31 CC 銀行コードマスタに無い銀行・支店でも、登録のある値は出し、名称には印を出す（QA-009）
+				ReportCommon.KozaInfo koza = ReportCommon.GetKoza(kin.XRow, dics_shiharaiKoza[kin.CD][i]);
 
 				switch (dics_shiharaiKoza[kin.CD][i])
 				{
 					case eShiharai.Koza1:
-						bank = AppGlobal.BankCodeMg.GetBankCodeRow(kin.XRow.Kaiin_BankCode1_Null, kin.XRow.Kaiin_BankShitenCode1_Null);
-						if (bank != null)
-						{
-							//lblbank1 = "扱銀行 １．";
-							bankname1 = bank.BCD_FullName;
-							bankshitenname1 = bank.BCD_NameShiten;
-							bankkozatype1 = enumKbn.DTypeKoza[(int)kin.XRow.Kaiin_BankKozaType1];
-							bankkozano1 = kin.XRow.Kaiin_BankKozaNo1.PadLeft(7, '0');
-
-						}
+						//lblbank1 = "扱銀行 １．";
+						bankname1 = koza.BankName;
+						bankshitenname1 = koza.ShitenName;
+						bankkozatype1 = enumKbn.DTypeKoza[(int)koza.KozaType];
+						bankkozano1 = koza.KozaNo;
 						break;
 
 					case eShiharai.Koza2:
-						bank = AppGlobal.BankCodeMg.GetBankCodeRow(kin.XRow.Kaiin_BankCode2_Null, kin.XRow.Kaiin_BankShitenCode2_Null);
-						if (bank != null)
-						{
-							//lblbank2 = "扱銀行 ２．";
-							bankname2 = bank.BCD_FullName;
-							bankshitenname2 = bank.BCD_NameShiten;
-							bankkozatype2 = enumKbn.DTypeKoza[(int)kin.XRow.Kaiin_BankKozaType2];
-							bankkozano2 = kin.XRow.Kaiin_BankKozaNo2.PadLeft(7, '0');
-						}
+						//lblbank2 = "扱銀行 ２．";
+						bankname2 = koza.BankName;
+						bankshitenname2 = koza.ShitenName;
+						bankkozatype2 = enumKbn.DTypeKoza[(int)koza.KozaType];
+						bankkozano2 = koza.KozaNo;
 						break;
 
 					case eShiharai.Koza3:
-						bank = AppGlobal.BankCodeMg.GetBankCodeRow(kin.XRow.Kaiin_BankCode3_Null, kin.XRow.Kaiin_BankShitenCode3_Null);
-						if (bank != null)
-						{
-							//lblbank3 = "扱銀行 ３．";
-							bankname3 = bank.BCD_FullName;
-							bankshitenname3 = bank.BCD_NameShiten;
-							bankkozatype3 = enumKbn.DTypeKoza[(int)kin.XRow.Kaiin_BankKozaType3];
-							bankkozano3 = kin.XRow.Kaiin_BankKozaNo3.PadLeft(7, '0');
-						}
+						//lblbank3 = "扱銀行 ３．";
+						bankname3 = koza.BankName;
+						bankshitenname3 = koza.ShitenName;
+						bankkozatype3 = enumKbn.DTypeKoza[(int)koza.KozaType];
+						bankkozano3 = koza.KozaNo;
 						break;
 
 					case eShiharai.Genkin: // #6268

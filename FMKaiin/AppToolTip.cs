@@ -70,10 +70,6 @@ namespace App
 		/// </summary>
 		None,
 		/// <summary>
-		/// {0}
-		/// </summary>
-		AnythingTips,
-		/// <summary>
 		/// 空欄にする事はできません。
 		/// </summary>
 		CannotUseBlank,
@@ -162,10 +158,6 @@ namespace App
 				ToolTipIcon.None,
 				"",
 				""),
-			new AppToolTipData(
-				ToolTipIcon.None,
-				"",
-				"{0}"),
 			new AppToolTipData(
 				ToolTipIcon.Warning,
 				"入力必須項目",

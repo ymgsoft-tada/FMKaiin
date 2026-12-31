@@ -55,6 +55,9 @@ namespace App
 		/// <summary>見出しに出す対象年月（CreateView で作る）</summary>
 		string taishoYMText = "";
 
+		/// <summary>会費マスターに無い会費の行があるか（CreateView で調べる）</summary>
+		bool hasNoKaihi = false; //¶ 2026/12/31 CC 追加（QA-179）
+
 		DBView dvHikiotoshi;
 
 		/// <summary>
@@ -97,6 +100,8 @@ namespace App
 		/// </summary>
 		public void CreateView(object fromId = null, object toId = null)
 		{
+			hasNoKaihi = false;
+
 			/// <summary>金額総合計</summary>
 			decimal costTotal = 0m;
 
@@ -161,7 +166,9 @@ namespace App
 
 				SortedDictionary<int, decimal> dics_costSubtotal = new SortedDictionary<int, decimal>(); // 会費群-小計
 
-				//¶ 2026/12/22 CC 引落のある会費を、会費群・会費コードの順に並べる（以前の並びと同じ。会費マスタに無い会費は、以前と同じく出さない）
+				//¶ 2026/12/22 CC 引落のある会費を、会費群・会費コードの順に並べる（以前の並びと同じ）
+				//¶ 2026/12/31 CC 会費マスターに無い会費は、1 つにまとめて最後に出す。以前は知らせなしに落としていて、合計が引落データと合わなかった（QA-179）
+				decimal noKaihiCost = 0m;
 				List<KeyValuePair<Kaihi, decimal>> sums = new List<KeyValuePair<Kaihi, decimal>>();
 				for (int j = 0; j < dvHikiotoshi.Count; j++)
 				{
@@ -170,6 +177,11 @@ namespace App
 					if (kihSum != null)
 					{
 						sums.Add(new KeyValuePair<Kaihi, decimal>(kihSum, Cast.Decimal(srow[F_SumCost])));
+					}
+					else
+					{
+						noKaihiCost += Cast.Decimal(srow[F_SumCost]);
+						hasNoKaihi = true;
 					}
 				}
 				sums = sums.OrderBy(x => x.Key.XRow.Kaihi_GunCode).ThenBy(x => x.Key.CD).ToList();
@@ -199,26 +211,14 @@ namespace App
 					hd.Kaihi_Name = kih.XRow.Kaihi_Name_Null;
 
 					// 銀行情報セット
-					t_bank_code bank;
-					bank = AppGlobal.BankCodeMg.GetBankCodeRow(kih.XRow.Kaihi_BankCode_Null, kih.XRow.Kaihi_BankCodeShiten_Null);
-					if (bank != null)
-					{
-						hd.Kaihi_BankCode = Cast.String(kih.XRow.Kaihi_BankCode_Null).PadLeft(4, '0');
-						hd.Kaihi_BankName = bank.BCD_FullName;
-						hd.Kaihi_BankShitenCode = Cast.String(kih.XRow.Kaihi_BankCodeShiten_Null).PadLeft(3, '0');
-						hd.Kaihi_BankShitenName = bank.BCD_NameShiten;
-						hd.Kaihi_BankKozaNo = kih.XRow.Kaihi_BankKozaNo.PadLeft(7, '0'); ;
-						hd.Kaihi_BankKozaNameKana = kih.XRow.Kaihi_BankKozaNameKana_Null;
-					}
-					else // 初期値をセット
-					{
-						hd.Kaihi_BankCode = "0000";
-						hd.Kaihi_BankName = "";
-						hd.Kaihi_BankShitenCode = "000";
-						hd.Kaihi_BankShitenName = "";
-						hd.Kaihi_BankKozaNo = "";
-						hd.Kaihi_BankKozaNameKana = "";
-					}
+					//¶ 2026/12/31 CC 銀行コードマスタに無い銀行・支店でも、登録のある値は出し、名称には印を出す（QA-009）。未登録のコードは空のまま出す（QA-012）
+					ReportCommon.KozaInfo koza = ReportCommon.GetKoza(kih.XRow);
+					hd.Kaihi_BankCode = koza.BankCode;
+					hd.Kaihi_BankName = koza.BankName;
+					hd.Kaihi_BankShitenCode = koza.ShitenCode;
+					hd.Kaihi_BankShitenName = koza.ShitenName;
+					hd.Kaihi_BankKozaNo = koza.KozaNo;
+					hd.Kaihi_BankKozaNameKana = koza.KozaName;
 
 					if (kih.XRow.Kaihi_GunCode > 0)
 					{
@@ -399,6 +399,39 @@ namespace App
 				}
 				//--ここまで--
 
+				//¶ 2026/12/31 CC 会費マスターに無い会費の行（QA-179）。会費群と銀行・口座は空欄。1 行だけなので、小計は付けない
+				if (hasNoKaihi == true)
+				{
+					DataRow nrowNoKaihi = dt.NewRow();
+					nrowNoKaihi[F_KaihiGun] = "";
+					nrowNoKaihi[F_Kaihi_Name] = ReportCommon.NoKaihiName;
+					nrowNoKaihi[F_Kaihi_BankCode] = "";
+					nrowNoKaihi[F_Kaihi_BankName] = "";
+					nrowNoKaihi[F_Kaihi_BankShitenCode] = "";
+					nrowNoKaihi[F_Kaihi_BankShitenName] = "";
+					nrowNoKaihi[F_Kaihi_BankKozaNo] = "";
+					nrowNoKaihi[F_Kaihi_BankKozaNameKana] = "";
+					nrowNoKaihi[F_costHiki] = noKaihiCost;
+
+					nrowNoKaihi[F_ID_Kaihi] = ReportCommon.NoKaihiID; // 空にすると、空行とみなされて金額が出ない
+					nrowNoKaihi[F_Line] = line;
+					nrowNoKaihi[F_Page] = page;
+
+					dv.Add(nrowNoKaihi);
+					line++;
+
+					no++;
+					if (no >= LINE_MAX_PAGE)
+					{
+						page++; // 改ページ
+						line = 0;
+						no = 0;
+					}
+
+					// 総合計へ加算
+					costTotal += noKaihiCost;
+				}
+
 				// 総合計行をAdd フッタ表示から明細行表示へ変更 #6250
 				DataRow nrowTotal = null;
 				nrowTotal = dt.NewRow();
@@ -504,6 +537,9 @@ namespace App
 				AppMsgBox.Show(AppMsgBoxIndex.NoPrintData);
 				return false;
 			}
+
+			//¶ 2026/12/31 CC 会費マスターに無い会費の行があることを知らせる（QA-179）
+			ReportCommon.ShowNoKaihi(hasNoKaihi);
 
 			//直接印刷
 			if(isDirect == true)

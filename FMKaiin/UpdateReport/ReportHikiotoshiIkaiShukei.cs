@@ -58,6 +58,9 @@ namespace App
 
 		DBView dvHikiotoshi;
 
+		/// <summary>会費マスターに無い会費の行があるか（CreateView で調べる）</summary>
+		bool hasNoKaihi = false; //¶ 2026/12/31 CC 追加
+
 		/// <summary>
 		/// 引落管理クラス(明細1行)
 		/// </summary>
@@ -99,6 +102,8 @@ namespace App
 		/// </summary>
 		public void CreateView(object fromId = null, object toId = null)
 		{
+			hasNoKaihi = false;
+
 			/// <summary>金額総合計</summary>
 			decimal costTotal = 0m;
 
@@ -171,6 +176,7 @@ namespace App
 				// 医会別に集計の準備
 				// Dictionary<医会CD, List引落（月ごと）>
 				SortedDictionary<int, List<HikiotoshiData>> dics = new SortedDictionary<int, List<HikiotoshiData>>();
+				SortedDictionary<DateTime, decimal> noKaihiCosts = new SortedDictionary<DateTime, decimal>(); //¶ 2026/12/31 CC 会費マスターに無い会費の、年月ごとの合計
 
 				// --医会 × 年月の合計のループ--
 				for (int j = 0; j < dvHikiotoshi.Count; j++)
@@ -181,6 +187,18 @@ namespace App
 					Kaihi kih = AppGlobal.Kaihis.Get(Cast.Int(srow[t_hikiotoshi.FID_Kaihi]));
 					if (kih == null)
 					{
+						//¶ 2026/12/31 CC 会費マスターに無い会費の引落は、「＊会費不明＊」として最後にまとめて出す。
+						//¶ 2026/12/31 CC 以前は知らせなしに落としていて、合計が引落データと合わなかった（QA-130）。
+						// 医会を指定して絞っているときは、指定した医会だけにする
+						if (fromKaihi == null && toKaihi == null)
+						{
+							DateTime noKaihiYM = Convert.ToDateTime(srow[t_hikiotoshi.FHiki_DateYM]);
+							if (noKaihiCosts.ContainsKey(noKaihiYM) == false)
+							{
+								noKaihiCosts.Add(noKaihiYM, 0m);
+							}
+							noKaihiCosts[noKaihiYM] += Cast.Decimal(srow[F_SumCost]);
+						}
 						continue;
 					}
 
@@ -201,26 +219,14 @@ namespace App
 					hd.Kaihi_Name = kih.XRow.Kaihi_Name_Null;
 
 					// 銀行情報
-					t_bank_code bank;
-					bank = AppGlobal.BankCodeMg.GetBankCodeRow(kih.XRow.Kaihi_BankCode_Null, kih.XRow.Kaihi_BankCodeShiten_Null);
-					if (bank != null)
-					{
-						hd.Kaihi_BankCode = Cast.String(kih.XRow.Kaihi_BankCode_Null).PadLeft(4, '0');
-						hd.Kaihi_BankName = bank.BCD_FullName;
-						hd.Kaihi_BankShitenCode = Cast.String(kih.XRow.Kaihi_BankCodeShiten_Null).PadLeft(3, '0');
-						hd.Kaihi_BankShitenName = bank.BCD_NameShiten;
-						hd.Kaihi_BankKozaNo = kih.XRow.Kaihi_BankKozaNo.PadLeft(7, '0');
-						hd.Kaihi_BankKozaNameKana = kih.XRow.Kaihi_BankKozaNameKana_Null;
-					}
-					else // 初期値をセット
-					{
-						hd.Kaihi_BankCode = "0000";
-						hd.Kaihi_BankName = "";
-						hd.Kaihi_BankShitenCode = "000";
-						hd.Kaihi_BankShitenName = "";
-						hd.Kaihi_BankKozaNo = "";
-						hd.Kaihi_BankKozaNameKana = "";
-					}
+					//¶ 2026/12/31 CC 銀行コードマスタに無い銀行・支店でも、登録のある値は出し、名称には印を出す（QA-009）。未登録のコードは空のまま出す（QA-012）
+					ReportCommon.KozaInfo koza = ReportCommon.GetKoza(kih.XRow);
+					hd.Kaihi_BankCode = koza.BankCode;
+					hd.Kaihi_BankName = koza.BankName;
+					hd.Kaihi_BankShitenCode = koza.ShitenCode;
+					hd.Kaihi_BankShitenName = koza.ShitenName;
+					hd.Kaihi_BankKozaNo = koza.KozaNo;
+					hd.Kaihi_BankKozaNameKana = koza.KozaName;
 
 					// 引落年月・引落金額（その医会の、その月の合計）
 					hd.DateYM = Convert.ToDateTime(srow[t_hikiotoshi.FHiki_DateYM]);
@@ -238,6 +244,26 @@ namespace App
 					costTotal += hd.costHiki;
 				}
 
+				//¶ 2026/12/31 CC 会費マスターに無い会費を、最後の医会として足す（会費が違っても、年月ごとに 1 行にまとめる。銀行・口座は空欄）
+				if (noKaihiCosts.Count > 0)
+				{
+					List<HikiotoshiData> noKaihiList = new List<HikiotoshiData>();
+					foreach (var kvp in noKaihiCosts)
+					{
+						HikiotoshiData hd = new HikiotoshiData();
+						hd.CD_Kaihi = "";
+						hd.Kaihi_Name = ReportCommon.NoKaihiName;
+						hd.DateYM = kvp.Key;
+						hd.DateYMHiki = AppSDate.GetYearMonthSeireki(kvp.Key);
+						hd.costHiki = kvp.Value;
+						noKaihiList.Add(hd);
+
+						costTotal += hd.costHiki;
+					}
+					dics.Add(ReportCommon.NoKaihiCD, noKaihiList);
+					hasNoKaihi = true;
+				}
+
 				int page = 1;
 				int line = 0;
 				int no = 0;
@@ -246,6 +272,7 @@ namespace App
 				foreach (var kvp in dics) // 医会会費-Dic
 				{
 					Kaihi kih = AppGlobal.Kaihis.GetCode(kvp.Key);
+					int kaihiID = kih == null ? ReportCommon.NoKaihiID : kih.ID; //¶ 2026/12/31 CC 会費マスターに無い会費
 
 					//¶ 2026/12/22 CC 医会の中は、年月の順
 					List<HikiotoshiData> list = kvp.Value.OrderBy(x => x.DateYM).ToList();
@@ -287,7 +314,7 @@ namespace App
 							nrow[F_DateYMHiki] = hd.DateYMHiki;
 							nrow[F_costHiki] = hd.costHiki;
 
-							nrow[F_ID_Kaihi] = kih.ID; // 医会会費ID
+							nrow[F_ID_Kaihi] = kaihiID; // 医会会費ID
 							nrow[F_Line] = line;
 							nrow[F_Page] = page;
 
@@ -410,6 +437,9 @@ namespace App
 				AppMsgBox.Show(AppMsgBoxIndex.NoPrintData);
 				return false;
 			}
+
+			//¶ 2026/12/31 CC 会費マスターに無い会費の行があることを知らせる
+			ReportCommon.ShowNoKaihi(hasNoKaihi);
 
 			//直接印刷
 			if(isDirect == true)

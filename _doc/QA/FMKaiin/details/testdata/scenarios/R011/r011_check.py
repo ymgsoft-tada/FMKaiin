@@ -15,6 +15,8 @@ iKaiinFrom.SelectedValue などと、repInfo.MaxPage）。
   ・対象年月: 単月は開始の月だけ。複数月は開始～終了の月（逆なら入れ替える）
   ・会員・医会の範囲: コードで比べる（逆なら入れ替える）。片側だけなら片側だけで絞る
   ・金額の範囲: 引落データの 1 行ごとの金額で絞る。空の欄は絞らない。0 も値として扱う
+  ・会費マスターに無い会費: コードを空、名前を「＊会費不明＊」にして最後に並べ、合計に入れる（QA-118・QA-130）。
+    会員マスターに無い会員も最後に並べる。範囲を指定したときは、どちらも出さない
 """
 import csv
 import os
@@ -32,6 +34,8 @@ PW = "ymg884"  # AppConst.AppDBPassword
 FORMS = {"FormOutHikiotoshiKaiinMeisai2": "R011", "FormOutHikiotoshiIkaiMeisai2": "R012", "FormOutHikiotoshiIkaiShukei2": "R013"}
 REPS = {"R011": "11_HikiotoshiKaiinMeisai", "R012": "12_HikiotoshiIkaiMeisai", "R013": "13_HikiotoshiIkaiShukei"}
 TITLES = {"R011": "会員別引落明細表", "R012": "所属医会別引落明細表", "R013": "所属医会別引落集計表"}
+NO_MASTER = 10 ** 9  # マスターに無い会員・会費の、照らしの中でのコード（最後に並ぶ値）
+NO_KAIHI_NAME = "＊会費不明＊"
 LINES = {"R011": 73, "R012": 50, "R013": 32}
 
 
@@ -101,8 +105,8 @@ class Checker:
             k, h = self.kaiin.get(int(r["ID_Kaiin"])), self.kaihi.get(int(r["ID_Kaihi"]))
             self.hiki.append({
                 "id_kaiin": int(r["ID_Kaiin"]), "id_kaihi": int(r["ID_Kaihi"]),
-                "kaiin": int(k["CD_Kaiin"]) if k else -1, "name": k["Kaiin_Name"] if k else "",
-                "kaihi": int(h["CD_Kaihi"]) if h else -1, "kname": h["Kaihi_Name"] if h else "",
+                "kaiin": int(k["CD_Kaiin"]) if k else NO_MASTER, "name": k["Kaiin_Name"] if k else "",
+                "kaihi": int(h["CD_Kaihi"]) if h else NO_MASTER, "kname": h["Kaihi_Name"] if h else "",
                 "ym": r["Hiki_DateYM"][:7], "day": r["Hiki_DateYM"][8:10], "cost": int(float(r["Hiki_Cost"]))})
 
     def check(self, label, expected, actual):
@@ -151,6 +155,8 @@ class Checker:
         f, t = [int(x) if x is not None else None for x in (f, t)]
         if f is not None and t is not None and f > t:
             f, t = t, f
+        if f is not None or t is not None:
+            rows = [h for h in rows if h[key] != NO_MASTER]
         rows = [h for h in rows if (f is None or (h[key] is not None and h[key] >= f)) and (t is None or (h[key] is not None and h[key] <= t))]
         cf, ct = [int(c[k]) if c.get(k, "") not in ("", None) else None for k in ("iCostFrom.Value", "iCostTo.Value")]
         if cf is not None and ct is not None and cf > ct:
@@ -211,6 +217,8 @@ class Checker:
                     code, seen_code = int(v["FldCodeKaiin"]), True
                     if v["FldNameKaiin"] == "" and kind not in ("【月計】", "【会員計】", "【総合計】"):
                         bad.append((no, i + 1, "会員コードはあるが氏名が無い"))
+                elif v["FldNameKaiin"]:
+                    code, seen_code = NO_MASTER, True  # 会員マスターに無い会員は、コードが空
                 if v["FldHikiotoshiDate"]:
                     ym, seen_ym = v["FldHikiotoshiDate"], True
                 if kind == "【月計】":
@@ -232,14 +240,15 @@ class Checker:
                         bad.append((no, i + 1, "ページの中で、会員コードより先に明細がある", code))
                     if not seen_ym:
                         bad.append((no, i + 1, "ページの中で、引落年月より先に明細がある", code))
-                    if not re.fullmatch(r"-?\d{1,3}(,\d{3})*", v["FldCost"]) or not re.fullmatch(r"\d{5}", v["FldCodeIkai"]):
+                    if not re.fullmatch(r"-?\d{1,3}(,\d{3})*", v["FldCost"]) or not re.fullmatch(r"\d{5}|", v["FldCodeIkai"]):
                         bad.append((no, i + 1, "金額か会費コードの形", v["FldCost"], v["FldCodeIkai"]))
                     cost = pdf_rep.num(v["FldCost"])
+                    kcd = int(v["FldCodeIkai"]) if v["FldCodeIkai"] else NO_MASTER  # 会費マスターに無い会費は、コードが空
                     m = re.fullmatch(r"(\d{4})年(\d{1,2})月", ym or "")
-                    det.append((code, "%s/%02d" % (m.group(1), int(m.group(2))) if m else ym, int(v["FldCodeIkai"] or 0), cost))
-                    nd = name_diff(self.cd2kname.get(int(v["FldCodeIkai"] or 0), ""), v["FldNameIkai"])
+                    det.append((code, "%s/%02d" % (m.group(1), int(m.group(2))) if m else ym, kcd, cost))
+                    nd = name_diff(self.cd2kname.get(kcd, ""), v["FldNameIkai"])
                     if nd:
-                        names.add(("会費名", int(v["FldCodeIkai"] or 0), nd, v["FldNameIkai"]))
+                        names.add(("会費名", kcd, nd, v["FldNameIkai"]))
                     for k in sums:
                         sums[k] += cost or 0
                     if v["FldNameKaiin"]:
@@ -258,11 +267,16 @@ class Checker:
 
     @property
     def cd2name(self):
-        return {int(k["CD_Kaiin"]): k["Kaiin_Name"] for k in self.kaiin.values()}
+        # 会員マスターに無い会員は、ID を名前に出す（シナリオで入れるのは 1 人だけ）
+        d = {NO_MASTER: "（会員マスタなし ID:%d）" % h["id_kaiin"] for h in self.hiki if h["kaiin"] == NO_MASTER}
+        d.update({int(k["CD_Kaiin"]): k["Kaiin_Name"] for k in self.kaiin.values()})
+        return d
 
     @property
     def cd2kname(self):
-        return {int(k["CD_Kaihi"]): k["Kaihi_Name"] for k in self.kaihi.values()}
+        d = {int(k["CD_Kaihi"]): k["Kaihi_Name"] for k in self.kaihi.values()}
+        d[NO_MASTER] = NO_KAIHI_NAME
+        return d
 
     # ---- R012 所属医会別引落明細表
     def read_R012(self, name, pages, want):
@@ -288,18 +302,19 @@ class Checker:
                     continue
                 if tot is not None:
                     bad.append((no, i + 1, "総合計の後ろに行がある"))
-                if v["FldIkaiCode"]:
-                    if group and int(v["FldIkaiCode"]) != kcd:
+                if v["FldIkaiCode"] or v["FldIkaiName"]:
+                    cd = int(v["FldIkaiCode"]) if v["FldIkaiCode"] else NO_MASTER  # 会費マスターに無い会費は、コードが空
+                    if group and cd != kcd:
                         bad.append((no, i + 1, "合計の無いまま医会が変わった", kcd))
-                    kcd = int(v["FldIkaiCode"])
+                    kcd = cd
                     nd = name_diff(self.cd2kname.get(kcd, ""), v["FldIkaiName"])
                     if nd:
                         self.names.setdefault(name, set()).add(("会費名", kcd, nd, v["FldIkaiName"]))
                 elif first:
                     bad.append((no, i + 1, "ページの先頭の明細に、医会コードが無い"))
-                if v["FldKaiinCode"]:
-                    kin = int(v["FldKaiinCode"])
-                    if not re.fullmatch(r"\d{6}", v["FldKaiinCode"]):
+                if v["FldKaiinCode"] or v["FldKaiinName"]:
+                    kin = int(v["FldKaiinCode"]) if v["FldKaiinCode"] else NO_MASTER
+                    if not re.fullmatch(r"\d{6}|", v["FldKaiinCode"]):
                         bad.append((no, i + 1, "会員コードの形", v["FldKaiinCode"]))
                     nd = name_diff(self.cd2name.get(kin, ""), v["FldKaiinName"])
                     if nd:
@@ -326,12 +341,16 @@ class Checker:
 
     # ---- R013 所属医会別引落集計表
     def bank_text(self, kcd):
+        if kcd == NO_MASTER:
+            return ""
         h = [k for k in self.kaihi.values() if int(k["CD_Kaihi"]) == kcd][0]
         n = lambda s: "" if s in (None, "NULL") else s
         b = self.bank.get((int(n(h["Kaihi_BankCode"]) or -1), int(n(h["Kaihi_BankCodeShiten"]) or -1)))
         if b is None:
-            # 正しくは: 登録のある番号は出し、引けない名称だけ空にする（QA-009 と同じ考え）
-            parts = [n(h["Kaihi_BankCode"]).zfill(4) if n(h["Kaihi_BankCode"]) else "", "", n(h["Kaihi_BankCodeShiten"]).zfill(3) if n(h["Kaihi_BankCodeShiten"]) else "", "",
+            # 正しくは: 登録のある番号は出し、引けない名称には印を出す（QA-009）。支店だけが無いときは、銀行名と支店の印
+            name = next((r["BCD_FullName"] for (c, s), r in sorted(self.bank.items()) if c == int(n(h["Kaihi_BankCode"]) or -1)), "＊銀行不明＊" if n(h["Kaihi_BankCode"]) else "")
+            shiten = "＊支店不明＊" if n(h["Kaihi_BankCodeShiten"]) or name == "＊銀行不明＊" else ""
+            parts = [n(h["Kaihi_BankCode"]).zfill(4) if n(h["Kaihi_BankCode"]) else "", name, n(h["Kaihi_BankCodeShiten"]).zfill(3) if n(h["Kaihi_BankCodeShiten"]) else "", shiten,
                      n(h["Kaihi_BankKozaNo"]).zfill(7) if n(h["Kaihi_BankKozaNo"]) else "", n(h["Kaihi_BankKozaNameKana"])]
         else:
             parts = [n(h["Kaihi_BankCode"]).zfill(4), b["BCD_FullName"], n(h["Kaihi_BankCodeShiten"]).zfill(3), b["BCD_NameShiten"],
@@ -353,8 +372,8 @@ class Checker:
                     continue
                 if tot is not None:
                     bad.append((no, i + 1, "総合計の後ろに行がある"))
-                if v["FldIkaiCode"]:
-                    kcd = int(v["FldIkaiCode"])
+                if v["FldIkaiCode"] or v["FldIkaiName"]:
+                    kcd = int(v["FldIkaiCode"]) if v["FldIkaiCode"] else NO_MASTER  # 会費マスターに無い会費は、コードが空
                     nd = name_diff(self.cd2kname.get(kcd, ""), v["FldIkaiName"])
                     if nd:
                         self.names.setdefault(name, set()).add(("会費名", kcd, nd, v["FldIkaiName"]))
@@ -377,7 +396,7 @@ class Checker:
                     continue
                 if bt:
                     banks.setdefault(kcd, set()).add(bt)
-                elif v["FldIkaiCode"]:
+                elif v["FldIkaiCode"] or v["FldIkaiName"]:
                     banks.setdefault(kcd, set()).add("")
                 det.append((kcd, "%s/%02d" % (m.group(1), int(m.group(2))), pdf_rep.num(v["FldCostTotal"])))
         self.check(name + ": 医会の合計 ＝ 明細の和。見出しの欄がページごとに出る", [], bad)

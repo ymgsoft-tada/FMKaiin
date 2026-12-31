@@ -33,6 +33,13 @@ namespace App
 		private int MAX_LINE = 1;
 		private string FldKamoku = "F_Kamoku";
 
+		//¶ 2026/12/31 CC 2 行以上入る欄の文字を縮めるときの、大きさの刻みと下限（ポイント）（QA-111）
+		private const double FitFontStep = 0.25;
+		private const double FitFontMin = 5;
+
+		/// <summary>設計したフォントの大きさ（縮めた欄を、次のページで元の大きさに戻すために使う）</summary>
+		private Dictionary<string, double> designFontSizes = new Dictionary<string, double>();
+
 		/// <summary>
 		/// 
 		/// </summary>
@@ -164,8 +171,14 @@ namespace App
 			setFieldValue(rep, CRepIryoKikan.FF_Fax, xrow[t_iryokikan.FIRK_Fax1]);
 
 			//開設主体
-			dvKaisetsuShutai.FindRow(xrow[t_iryokikan.FIRK_KaisetsuShutai]);
-			setFieldValue(rep, CRepIryoKikan.FF_Kaisetsu, dvKaisetsuShutai.CurrentRow[t_kaisetsushutai.FKST_Name]);
+			//¶ 2026/12/31 CC 未設定（空か 0）、または開設主体マスターに無いときは空欄にする（QA-114）
+			//¶ 2026/12/31 CC （FindRow は見つからないと先頭の行へ移るので、戻り値を見ないと先頭の「国」が出ていた）
+			string kaisetsu = "";
+			if (dvKaisetsuShutai.FindRow(xrow[t_iryokikan.FIRK_KaisetsuShutai]) == true)
+			{
+				kaisetsu = $"{dvKaisetsuShutai.CurrentRow[t_kaisetsushutai.FKST_Name]}";
+			}
+			setFieldValue(rep, CRepIryoKikan.FF_Kaisetsu, kaisetsu);
 
 			//病床有無
 			string umu = Cast.Bool(xrow[t_iryokikan.FIRK_ByoshoUmu])?"有":"無";
@@ -184,8 +197,13 @@ namespace App
 			}
 			
 			//組ｺｰﾄﾞ
-			dvKumi.FindRow(xrow[t_iryokikan.FIRK_KumiCode]);
-			setFieldValue(rep, CRepIryoKikan.FF_Kumimei, $"{Cast.String(xrow[t_iryokikan.FIRK_KumiCode]).PadLeft(2, '0')}　{dvKumi.CurrentRow[t_kumicd.FKMC_Name]}");
+			//¶ 2026/12/31 CC 開設主体と同じく、未設定（空か 0）、または組コードマスターに無いときは空欄にする（QA-114）
+			string kumimei = "";
+			if (dvKumi.FindRow(xrow[t_iryokikan.FIRK_KumiCode]) == true)
+			{
+				kumimei = $"{Cast.String(xrow[t_iryokikan.FIRK_KumiCode]).PadLeft(2, '0')}　{dvKumi.CurrentRow[t_kumicd.FKMC_Name]}";
+			}
+			setFieldValue(rep, CRepIryoKikan.FF_Kumimei, kumimei);
 
 			//退会区分
 			string taikai = "";
@@ -278,50 +296,79 @@ namespace App
 			return (RepTextField)rep.Fields[name];
 		}
 
+		//¶ 2026/12/31 CC 帳票の部品と同じ測り方に変えた。使うのは、2 行以上入る欄だけ（QA-111）
 		/// <summary>
-		/// [作成者 CC]
-		/// フィールドの文字が、設計したフォントの大きさのままでは、欄に収まらないかどうかを調べる。
-		/// 折り返さない欄（WordWrap が false）は幅で、折り返す欄は、折り返した後の高さで判定する。
+		/// 欄の幅で改行した文字が、いまのフォントの大きさでは、欄の高さに収まらないかどうかを調べる。
 		/// </summary>
-		bool isOverflow(RepTextField fld)
+		bool isOverflow(RepTextField fld, string text)
 		{
-			string text = fld.Text;
-			if (string.IsNullOrEmpty(text) == true)
+			//¶ 2026/12/31 CC 欄の内側の大きさ（twip）を、ポイントに直す（1 ポイント = 20 twip）
+			double width = ( fld.Width - fld.MarginLeft - fld.MarginRight ) / 20.0;
+			double height = ( fld.Height - fld.MarginTop - fld.MarginBottom ) / 20.0;
+
+			RepFontMetrics metrics = RepFontMetrics.Get(fld.Font.DrawName, fld.Font.Bold, fld.Font.Italic);
+			int lines = RepLineBreaker.Split(text, metrics, width / fld.Font.Size).Count;
+
+			return ( lines * metrics.LineHeight * fld.Font.Size > height );
+		}
+
+		//¶ 2026/12/31 CC 追加（QA-111）
+		/// <summary>
+		/// 2 行以上入る欄で、改行しても収まらない文字を、フォントを小さくして収める。下限の大きさでも収まらなければ、省いて「…」を付ける。
+		/// 1 行しか入らない欄は、何もしない（帳票の部品が、横に縮めるか、末尾を「…」にする。RepTextField.ShrinkTextToFit）。
+		/// </summary>
+		void fitText(RepTextField fld)
+		{
+			//¶ 2026/12/31 CC フォントの大きさは前のページの値を持ち越すので、設計した大きさに戻す
+			if (designFontSizes.ContainsKey(fld.Name) == false)
 			{
-				return false;
+				designFontSizes.Add(fld.Name, fld.Font.Size);
+			}
+			fld.Font.Size = designFontSizes[fld.Name];
+
+			//¶ 2026/12/31 CC 改行しない欄と、2 行が入らない高さの欄は、帳票の部品に任せる
+			if (fld.WordWrap == false || isOverflow(fld, "1\n2") == true)
+			{
+				return;
 			}
 
-			//¶ 2026/12/03 CC 欄の内側の大きさ（twip）を、ポイントに直す（1 ポイント = 20 twip）
-			float width = (float)( ( fld.Width - fld.MarginLeft - fld.MarginRight ) / 20.0 );
-			float height = (float)( ( fld.Height - fld.MarginTop - fld.MarginBottom ) / 20.0 );
-			if (width <= 0 || height <= 0)
+			while (isOverflow(fld, fld.Text) == true && fld.Font.Size - FitFontStep >= FitFontMin)
 			{
-				return false;
+				fld.Font.Size -= FitFontStep;
 			}
 
-			//¶ 2026/12/03 CC 測った大きさと、実際の印字の差を見込んで、少し余裕を取る
-			const float Allowance = 1.05f;
-
-			using (System.Drawing.Bitmap bmp = new System.Drawing.Bitmap(1, 1))
-			using (System.Drawing.Graphics g = System.Drawing.Graphics.FromImage(bmp))
-			using (System.Drawing.Font font = new System.Drawing.Font(fld.Font.DrawName, (float)fld.Font.Size, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point))
-			using (System.Drawing.StringFormat format = new System.Drawing.StringFormat(System.Drawing.StringFormat.GenericTypographic))
+			if (isOverflow(fld, fld.Text) == true)
 			{
-				g.PageUnit = System.Drawing.GraphicsUnit.Point;
-				format.FormatFlags |= System.Drawing.StringFormatFlags.MeasureTrailingSpaces;
+				fld.Text = omitTail(fld, fld.Text);
+			}
+		}
 
-				if (fld.WordWrap == false)
+		//¶ 2026/12/31 CC 追加（QA-111）
+		/// <summary>
+		/// 欄に収まる所まで末尾を省いて、「…」を付ける。
+		/// </summary>
+		string omitTail(RepTextField fld, string text)
+		{
+			//¶ 2026/12/31 CC 字の途中（サロゲートの組など）で切らないように、文字要素の区切りで切る
+			int[] starts = System.Globalization.StringInfo.ParseCombiningCharacters(text);
+
+			//¶ 2026/12/31 CC 残す文字要素の数を、収まる数（fit）と収まらない数（over）の間を半分ずつ狭めて求める
+			int fit = 0;
+			int over = starts.Length;
+			while (over - fit > 1)
+			{
+				int mid = ( fit + over ) / 2;
+				if (isOverflow(fld, text.Substring(0, starts[mid]) + "…") == true)
 				{
-					format.FormatFlags |= System.Drawing.StringFormatFlags.NoWrap;
-					System.Drawing.SizeF size = g.MeasureString(text, font, new System.Drawing.PointF(0, 0), format);
-					return ( size.Width * Allowance > width );
+					over = mid;
 				}
 				else
 				{
-					System.Drawing.SizeF size = g.MeasureString(text, font, new System.Drawing.SizeF(width / Allowance, 100000f), format);
-					return ( size.Height * Allowance > height );
+					fit = mid;
 				}
 			}
+
+			return text.Substring(0, starts[fit]).TrimEnd() + "…";
 		}
 
 		/// <summary>
@@ -338,9 +385,9 @@ namespace App
 			{
 				fld.Text = Cast.String(value);
 
-				//¶ 2026/12/03 CC 文字が欄に収まらないときだけ、文字を縮める（会員情報の帳票と同じ処理）。
-				//¶ 2026/12/03 CC RepTextFitMode.AutoFontSize は、収まる文字も欄いっぱいまで拡大するので、収まるときは None に戻す
-				fld.TextFitMode = isOverflow(fld) ? RepTextFitMode.AutoFontSize : RepTextFitMode.None;
+				//¶ 2026/12/31 CC 欄に収まらない文字は、帳票の部品の動き（改行・横に縮める・末尾を「…」にする）に任せ、
+				//¶ 2026/12/31 CC 足りない分（2 行以上入る欄で、改行しても収まらないとき）だけ、ここで補う（QA-111）
+				fitText(fld);
 			}
 			else
 			{

@@ -89,10 +89,6 @@ namespace App
 		/// </summary>
 		None,
 		/// <summary>
-		/// {0}
-		/// </summary>
-		AnythingMessage,
-		/// <summary>
 		/// ファイルが存在しません。
 		/// </summary>
 		NotExistFile,
@@ -364,6 +360,22 @@ namespace App
 		/// 取り込む項目がないため、会員情報は更新していません。
 		/// </summary>
 		NoMamisImportItem,
+		/// <summary>
+		/// 基本情報の振込元の銀行が、銀行マスターにありません。\r\n請求書の銀行名・支店名は「＊銀行不明＊」「＊支店不明＊」になります。\r\nこのまま出力しますか？
+		/// </summary>
+		ConfirmUnknownBasicBank,
+		/// <summary>
+		/// 基本情報の振込元の支店が、銀行マスターにありません。\r\n請求書の支店名は「＊支店不明＊」になります。\r\nこのまま出力しますか？
+		/// </summary>
+		ConfirmUnknownBasicShiten,
+		/// <summary>
+		/// 会費マスターに無い会費の引落データがあります。\r\n会費名は「＊会費不明＊」になります。金額は合計に入ります。
+		/// </summary>
+		NotFoundHikiotoshiKaihi,
+		/// <summary>
+		/// 会費マスターに無い会費の引落データがあります。\r\nどの納付書の会費か分からないため、納付書には入りません。
+		/// </summary>
+		NotFoundHikiotoshiKaihiNofusho,
 	};
 	
 	/// <summary>
@@ -379,12 +391,6 @@ namespace App
 				MessageBoxDefaultButton.Button1,
 				"",
 				""),
-			new AppMsgBoxData(
-				MessageBoxButtons.OK,
-				MessageBoxIcon.Information,
-				MessageBoxDefaultButton.Button1,
-				"",
-				"{0}"),
 			new AppMsgBoxData(
 				MessageBoxButtons.OK,
 				MessageBoxIcon.Error,
@@ -793,6 +799,30 @@ namespace App
 				MessageBoxDefaultButton.Button1,
 				"確認",
 				"取り込む項目がないため、会員情報は更新していません。"),
+			new AppMsgBoxData(
+				MessageBoxButtons.YesNo,
+				MessageBoxIcon.Warning,
+				MessageBoxDefaultButton.Button2,
+				"警告",
+				"基本情報の振込元の銀行が、銀行マスターにありません。\r\n請求書の銀行名・支店名は「＊銀行不明＊」「＊支店不明＊」になります。\r\nこのまま出力しますか？"),
+			new AppMsgBoxData(
+				MessageBoxButtons.YesNo,
+				MessageBoxIcon.Warning,
+				MessageBoxDefaultButton.Button2,
+				"警告",
+				"基本情報の振込元の支店が、銀行マスターにありません。\r\n請求書の支店名は「＊支店不明＊」になります。\r\nこのまま出力しますか？"),
+			new AppMsgBoxData(
+				MessageBoxButtons.OK,
+				MessageBoxIcon.Warning,
+				MessageBoxDefaultButton.Button1,
+				"警告",
+				"会費マスターに無い会費の引落データがあります。\r\n会費名は「＊会費不明＊」になります。金額は合計に入ります。"),
+			new AppMsgBoxData(
+				MessageBoxButtons.OK,
+				MessageBoxIcon.Warning,
+				MessageBoxDefaultButton.Button1,
+				"警告",
+				"会費マスターに無い会費の引落データがあります。\r\nどの納付書の会費か分からないため、納付書には入りません。"),
 		};
 	}
 	

@@ -51,6 +51,9 @@ namespace App
 
 		DBView dvHikiotoshi;
 
+		/// <summary>会費マスターに無い会費の行があるか（CreateView で調べる）</summary>
+		bool hasNoKaihi = false; //¶ 2026/12/31 CC 追加
+
 		/// <summary>
 		/// 引落管理クラス(明細1行)
 		/// </summary>
@@ -92,6 +95,8 @@ namespace App
 		/// </summary>
 		public void CreateView(object fromId = null, object toId = null, object fromCost = null, object toCost = null)
 		{
+			hasNoKaihi = false;
+
 			/// <summary>総件数</summary>
 			int rowCount = 0;
 			/// <summary>金額総合計</summary>
@@ -149,8 +154,9 @@ namespace App
 				toCt = ct;
 			}
 
-			if (fromCt != 0) where_hikiotoshi += $" AND {TableProp.t_hikiotoshi}.{t_hikiotoshi.FHiki_Cost} >= {fromCt}";
-			if (toCt != 0) where_hikiotoshi += $" AND {TableProp.t_hikiotoshi}.{t_hikiotoshi.FHiki_Cost} <= {toCt}";
+			//¶ 2026/12/31 CC 空欄のときだけ絞らない。0 も値として扱う（以前は、0 を空欄と同じにしていた。QA-128）
+			if (fromCost != null) where_hikiotoshi += $" AND {TableProp.t_hikiotoshi}.{t_hikiotoshi.FHiki_Cost} >= {fromCt}";
+			if (toCost != null) where_hikiotoshi += $" AND {TableProp.t_hikiotoshi}.{t_hikiotoshi.FHiki_Cost} <= {toCt}";
 
 			dvHikiotoshi = new DBView(AppGlobal.DB.FillQuery($"SELECT * FROM {TableProp.t_hikiotoshi} WHERE {where_hikiotoshi}"));
 			dvHikiotoshi.SortQuery($"{t_hikiotoshi.FID_Kaihi}, {t_hikiotoshi.FID_Kaiin}");
@@ -182,28 +188,39 @@ namespace App
 
 					// 医会会費情報取得
 					Kaihi kih = AppGlobal.Kaihis.Get(tmprow.ID_Kaihi);
+
+					//¶ 2026/12/31 CC 会費マスターに無い会費の引落は、「＊会費不明＊」として最後にまとめて出す。
+					//¶ 2026/12/31 CC 以前は知らせなしに落としていて、件数と合計が引落データと合わなかった（QA-130）
 					if (kih == null)
 					{
-						continue;
+						// 医会を指定して絞っているときは、指定した医会だけにする
+						if (fromKaihi != null || toKaihi != null)
+						{
+							continue;
+						}
+						hasNoKaihi = true;
 					}
-
-					// 条件の医会の範囲外
-					if (fromKaihi != null && kih.CD < fromKaihi.CD)
+					else
 					{
-						continue;
+						// 条件の医会の範囲外
+						if (fromKaihi != null && kih.CD < fromKaihi.CD)
+						{
+							continue;
+						}
+						if (toKaihi != null && kih.CD > toKaihi.CD)
+						{
+							continue;
+						}
 					}
-					if (toKaihi != null && kih.CD > toKaihi.CD)
-					{
-						continue;
-					}
+					int kaihiCD = kih == null ? ReportCommon.NoKaihiCD : kih.CD;
 
 					// 会員情報の取得
 					Kaiin kin = AppGlobal.Kaiins.Get(tmprow.ID_Kaiin);
 
 					// 情報の格納
 					HikiotoshiData hd = new HikiotoshiData();
-					hd.CD_Kaihi = Cast.String(kih.CD);
-					hd.Kaihi_Name = kih.XRow.Kaihi_Name_Null;
+					hd.CD_Kaihi = kih == null ? "" : Cast.String(kih.CD);
+					hd.Kaihi_Name = kih == null ? ReportCommon.NoKaihiName : kih.XRow.Kaihi_Name_Null;
 					if (kin != null)
 					{
 						hd.CD_Kaiin = kin.CodeString;
@@ -224,11 +241,11 @@ namespace App
 					hd.DateYM = tmprow.Hiki_DateYM;
 
 					// 医会ごと引落リスト追加
-					if (dics.ContainsKey(kih.CD) == false)
+					if (dics.ContainsKey(kaihiCD) == false)
 					{
-						dics.Add(kih.CD, new List<HikiotoshiData>());
+						dics.Add(kaihiCD, new List<HikiotoshiData>());
 					}
-					dics[kih.CD].Add(hd);
+					dics[kaihiCD].Add(hd);
 				}
 
 				//¶ 2026/12/22 CC 医会ごとに、会員コード → 年月の順に並べて、合計行を足す
@@ -267,6 +284,7 @@ namespace App
 				foreach (var kvp in dics) // 医会会費-Dic
 				{
 					Kaihi kih = AppGlobal.Kaihis.GetCode(kvp.Key);
+					int kaihiID = kih == null ? ReportCommon.NoKaihiID : kih.ID; //¶ 2026/12/31 CC 会費マスターに無い会費
 
 					for (int i = 0; i < kvp.Value.Count; i++)
 					{
@@ -276,9 +294,9 @@ namespace App
 						if (no < LINE_MAX_PAGE)
 						{
 							nrow = dt.NewRow();
-							bool sameKaihi = (preId == kih.ID); //¶ 2026/12/22 CC 前の行と同じ医会か
+							bool sameKaihi = (preId == kaihiID); //¶ 2026/12/22 CC 前の行と同じ医会か
 
-							if (preId == kih.ID && line > 0)
+							if (preId == kaihiID && line > 0)
 							{
 								// 前行と同じID かつ ページ先頭行以外
 								// 同じ集計キーの場合、2行目以降は空欄の仕様
@@ -304,14 +322,14 @@ namespace App
 							nrow[F_DateYMHiki] = hd.DateYMHiki;
 							nrow[F_costHiki] = hd.costHiki;
 
-							nrow[F_ID_Kaihi] = kih.ID; // 医会会費ID
+							nrow[F_ID_Kaihi] = kaihiID; // 医会会費ID
 							nrow[F_Line] = line;
 							nrow[F_Page] = page;
 
 							dv.Add(nrow);
 							line++;
 
-							preId = kih.ID; // 直近で処理したIDを保持
+							preId = kaihiID; // 直近で処理したIDを保持
 							preKaiinID = hd.IsTotal == true ? -1 : hd.ID_Kaiin; //¶ 2026/12/22 CC 直近で処理した会員（合計行は会員なし）
 						}
 
@@ -427,6 +445,9 @@ namespace App
 				AppMsgBox.Show(AppMsgBoxIndex.NoPrintData);
 				return false;
 			}
+
+			//¶ 2026/12/31 CC 会費マスターに無い会費の行があることを知らせる
+			ReportCommon.ShowNoKaihi(hasNoKaihi);
 
 			//直接印刷
 			if(isDirect == true)

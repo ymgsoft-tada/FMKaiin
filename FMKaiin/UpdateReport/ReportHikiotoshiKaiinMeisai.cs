@@ -64,6 +64,9 @@ namespace App
 
 		DBView dvHikiotoshi;
 
+		/// <summary>会費マスターに無い会費の行があるか（CreateView で調べる）</summary>
+		bool hasNoKaihi = false; //¶ 2026/12/31 CC 追加
+
 		/// <summary>
 		/// コンストラクタ
 		/// </summary>
@@ -80,6 +83,8 @@ namespace App
 		/// </summary>
 		public void CreateView(object fromId = null, object toId = null, object fromCost = null, object toCost = null)
 		{
+			hasNoKaihi = false;
+
 			// 出力用テーブルの作成
 			DataTable dt = new DataTable();
 			dt.Columns.Add(F_ID_Kaiin, typeof(int));
@@ -133,9 +138,10 @@ namespace App
 				toCt = ct;
 			}
 
-			if (fromCt != 0)
+			//¶ 2026/12/31 CC 空欄のときだけ絞らない。0 も値として扱う（以前は、0 を空欄と同じにしていた。QA-128）
+			if (fromCost != null)
 				where_hikiotoshi += $" AND {TableProp.t_hikiotoshi}.{t_hikiotoshi.FHiki_Cost} >= {fromCt}";
-			if (toCt != 0)
+			if (toCost != null)
 				where_hikiotoshi += $" AND {TableProp.t_hikiotoshi}.{t_hikiotoshi.FHiki_Cost} <= {toCt}";
 
 			// 条件:会費マスタ
@@ -164,6 +170,7 @@ namespace App
 			decimal monthcost = 0;
 			decimal totalCost = 0;
 			int line = 0;
+			int namePage = -1; //¶ 2026/12/31 CC 会員コードと氏名を最後に出したページ（0～）
 			decimal allTotal = 0;
 
 			//¶ 2026/12/22 CC 会員の範囲（コード）で絞り、会員コード → 会費コードの順に並べる（以前は会員 ID → 会費 ID の順）
@@ -185,6 +192,12 @@ namespace App
 						continue;
 					}
 				}
+				else
+				if (fromKkaiin != null || toKaiin != null)
+				{
+					//¶ 2026/12/31 CC 会員マスタに無い会員の引落は、会員を指定して絞っているときは出さない（コードが分からず、範囲に入るか決められない）
+					continue;
+				}
 
 				hikiRows.Add(hrow);
 			}
@@ -205,11 +218,16 @@ namespace App
 					Kaiin kn = AppGlobal.Kaiins.Get(Cast.Int(xrow[t_hikiotoshi.FID_Kaiin]));
 					Kaihi kih = AppGlobal.Kaihis.Get(Cast.Int(xrow[t_hikiotoshi.FID_Kaihi]));
 
+					//¶ 2026/12/31 CC 会員マスタに無い会員の引落。以前は、ここで例外になっていた（QA-118）。
+					//¶ 2026/12/31 CC 行を落とすと合計が引落データと合わなくなるので、氏名の欄に ID を出す（所属医会別引落明細表と同じ）
+					int kaiinID = Cast.Int(xrow[t_hikiotoshi.FID_Kaiin]);
+					int kaiinCD = kn == null ? 0 : kn.CD; // 0 は空欄になる
+					string kaiinName = kn == null ? $"（会員マスタなし ID:{kaiinID}）" : kn.XRow.Kaiin_Name;
 
 					//¶ 2026/12/23 CC 【月計】は、会員が変わったときと、同じ会員で年月が変わったときに足す
 					//¶ 2026/12/23 CC （以前は、複数月で会員が変わっても月が同じだと【月計】が出ず、金額が次の会員へ持ち越されていた。月だけを比べていたので、年も比べる）
 					DateTime ym = Cast.DateTime(xrow[t_hikiotoshi.FHiki_DateYM]);
-					bool kaiinChanged = id_kaiin != 0 && id_kaiin != kn.ID;
+					bool kaiinChanged = id_kaiin != 0 && id_kaiin != kaiinID;
 					bool monthChanged = id_kaiin != 0 && (ym.Year != ymPrev.Year || ym.Month != ymPrev.Month);
 
 					if(kaiinChanged == true || monthChanged == true)
@@ -217,7 +235,7 @@ namespace App
 						DataRow trow = dv.NewRow();
 
 						trow[F_ID_Kaiin] = id_kaiin;
-						trow[F_CD_Kaiin] = kn.CD;
+						trow[F_CD_Kaiin] = kaiinCD;
 
 						trow[F_Ikai_Name] = "【月計】";
 
@@ -238,7 +256,7 @@ namespace App
 						DataRow trow2 = dv.NewRow();
 
 						trow2[F_ID_Kaiin] = id_kaiin;
-						trow2[F_CD_Kaiin] = kn.CD;
+						trow2[F_CD_Kaiin] = kaiinCD;
 
 						trow2[F_Ikai_Name] = "【会員計】";
 
@@ -255,9 +273,9 @@ namespace App
 						dv.Add(trow2);
 					}
 
-					nrow[F_ID_Kaiin] = kn.ID;
-					nrow[F_CD_Kaiin] = kn.CD;
-					nrow[F_Kaiin_Name] = kn.XRow.Kaiin_Name;
+					nrow[F_ID_Kaiin] = kaiinID;
+					nrow[F_CD_Kaiin] = kaiinCD;
+					nrow[F_Kaiin_Name] = kaiinName;
 
 					nrow[F_DateYMHiki] = xrow[t_hikiotoshi.FHiki_DateYM];
 					nrow[F_Date] = xrow[t_hikiotoshi.FHiki_DateYM];
@@ -266,31 +284,35 @@ namespace App
 					totalCost += Cast.Decimal(xrow[t_hikiotoshi.FHiki_Cost]);
 					allTotal += Cast.Decimal(xrow[t_hikiotoshi.FHiki_Cost]);
 
-					nrow[F_CD_Ikai] = kih.CD;
-					nrow[F_Ikai_Name] = kih.XRow.Kaihi_Name_Null;
+					if (kih != null)
+					{
+						nrow[F_CD_Ikai] = kih.CD;
+						nrow[F_Ikai_Name] = kih.XRow.Kaihi_Name_Null;
+					}
+					else
+					{
+						//¶ 2026/12/31 CC 会費マスターに無い会費の引落。以前は、ここで例外になっていた（QA-118）。会費のコードは空欄、名前は「＊会費不明＊」にする
+						nrow[F_Ikai_Name] = ReportCommon.NoKaihiName;
+						hasNoKaihi = true;
+					}
 					nrow[F_RowType] = 0;
 					line++;
 					nrow[F_Line] = line;
 
-					if (id_kaiin == kn.ID)
+					//¶ 2026/12/31 CC ページの最初の明細には、会員コードと氏名を出す。以前は、ページの先頭の行が明細のときだけだったので、
+					//¶ 2026/12/31 CC 【月計】【会員計】で始まるページは、続く明細に会員が出なかった（QA-127）
+					int page = (line - 1) / LINE_MAX_PAGE;
+					if (id_kaiin == kaiinID && page == namePage)
 					{
 						nrow[F_CD_Kaiin] = 0;
 						nrow[F_Kaiin_Name] = "";
 						nrow[F_DateYMHiki] = "";
-						nrow[F_Date] = xrow[t_hikiotoshi.FHiki_DateYM];
-
-						//次頁の先頭は名前を表示する。(計行は表示しない)
-						if ((line-1) % (LINE_MAX_PAGE) == 0)
-						{
-							nrow[F_Kaiin_Name] = kn.XRow.Kaiin_Name;
-							nrow[F_CD_Kaiin] = kn.CD;
-							nrow[F_DateYMHiki] = xrow[t_hikiotoshi.FHiki_DateYM];
-						}
 					}
+					namePage = page;
 
 					dv.Add(nrow);
 
-					id_kaiin = kn.ID;
+					id_kaiin = kaiinID;
 					ymPrev = ym;
 				}
 			}
@@ -414,6 +436,9 @@ namespace App
 				AppMsgBox.Show(AppMsgBoxIndex.NoPrintData);
 				return false;
 			}
+
+			//¶ 2026/12/31 CC 会費マスターに無い会費の行があることを知らせる
+			ReportCommon.ShowNoKaihi(hasNoKaihi);
 
 			//直接印刷
 			if (isDirect == true)

@@ -50,6 +50,16 @@ namespace App
 		/// <summary>テンプレートに用意してある脚注の行数</summary>
 		const int FootCount = 12;
 
+		//¶ 2026/12/31 CC 脚注の氏名が多いときの折り返し（QA-155）。セルを結合してあると Excel は行の高さを合わせないので、行数を見積もって高さを決める
+		/// <summary>脚注 1 段に入る全角の文字数（3シートのうち、いちばん少ない市医の約 48 文字より、少し小さくしてある。テンプレートの列の幅とフォントを変えるときは、ここも変える）</summary>
+		const int FootLineChars = 46;
+		/// <summary>脚注 1 段の高さ（1/20 ポイント単位）</summary>
+		const int FootLineHeight = 14 * 20;
+		/// <summary>脚注 1 行（セル）に書く氏名の数。Excel の行の高さは 409.5 ポイントまでなので、これより多いときは次の行に続ける</summary>
+		const int FootNameMax = 60;
+		/// <summary>脚注を伸ばしたときに、縦を1ページに縮めて収める高さの上限（1/20 ポイント単位。倍率にしておよそ 55%。字は 6 ポイント前後）</summary>
+		const int OnePageHeightMax = 1330 * 20;
+
 		/// <summary>未入会の会費コードの下4桁</summary>
 		const int CodeMinyukai = 9999;
 
@@ -94,6 +104,8 @@ namespace App
 			public bool HasData;
 			/// <summary>対象の医会の引落データがあるか</summary>
 			public bool HasIkaiData;
+			/// <summary>会費マスターに無い会費の引落データがあるか（医会を問わない）</summary>
+			public bool HasNoKaihi; //¶ 2026/12/31 CC 追加（QA-179）
 			/// <summary>会員区分ごとの集計（キーは会費ID）</summary>
 			public Dictionary<int, Kubun> Kubuns = new Dictionary<int, Kubun>();
 			/// <summary>調整金の集計</summary>
@@ -218,6 +230,13 @@ namespace App
 		protected override eResult writeBook()
 		{
 			Monthly cur = aggregate(ym);
+
+			//¶ 2026/12/31 CC 会費マスターに無い会費は、どの医会の納付書に入れるか決められないので、入らないことを知らせる（QA-179）。対象のデータが無くて止まるときも、わけが分かるように先に知らせる
+			if (cur.HasNoKaihi == true)
+			{
+				AppMsgBox.Show(AppMsgBoxIndex.NotFoundHikiotoshiKaihiNofusho);
+			}
+
 			if (cur.HasIkaiData == false)
 			{
 				return eResult.NotFoundData;
@@ -272,7 +291,12 @@ namespace App
 
 				//¶ 2026/11/16 CC 支払方法は問わない（現金も含める）
 				Kaihi kaihi = AppGlobal.Kaihis.Get(hrow.ID_Kaihi);
-				if (kaihi == null || kaihi.XRow.Kaihi_Zokusei != zokusei)
+				if (kaihi == null)
+				{
+					ret.HasNoKaihi = true; //¶ 2026/12/31 CC 会費マスターに無い会費（QA-179）
+					continue;
+				}
+				if (kaihi.XRow.Kaihi_Zokusei != zokusei)
 				{
 					continue;
 				}
@@ -537,23 +561,85 @@ namespace App
 
 			// 脚注（調整金の内訳）
 			int rowFoot = rowTotal + getFootOffset();
-			for (int i = 0; i < choseis.Count; i++)
+			int footCount = FootCount;
+			bool isFootExtended = false;
+			List<string> foots = new List<string>();
+			foreach (Chosei c in choseis)
 			{
-				setCellValue(sheet, rowFoot + i, ColName, getFootText(choseis[i]));
+				foots.AddRange(getFootTexts(c));
+			}
+
+			if (foots.Count > footCount)
+			{
+				//¶ 2026/12/31 CC テンプレートの行数を超えた分は、最後の 1 つ前の行を複製して足す（最後の行は、外枠の下の罫線を持つため）。印刷範囲も一緒に伸びる（QA-154）
+				int add = foots.Count - footCount;
+				insertCopyRows(sheet, rowFoot + footCount - 2, add);
+				footCount += add;
+				isFootExtended = true;
+			}
+
+			for (int i = 0; i < foots.Count; i++)
+			{
+				setCellValue(sheet, rowFoot + i, ColName, foots[i]);
+
+				//¶ 2026/12/31 CC 折り返した分が見えるように、行の高さを伸ばす。テンプレートの高さに収まる行は、そのままにする
+				int height = getFootLines(foots[i]) * FootLineHeight;
+				if (height > sheet.Rows[rowFoot + i].Height)
+				{
+					sheet.Rows[rowFoot + i].Height = height;
+					isFootExtended = true;
+				}
 			}
 
 			//¶ 2026/11/16 CC 脚注の行は多めに用意してある。現行の行数を超える分は、使わなければ非表示にする
 			//¶ 2026/11/16 CC 最後の行は外枠の下の罫線を持つので、常に表示したままにする
-			for (int i = Math.Max(choseis.Count, getFootVisible() - 1); i < FootCount - 1; i++)
+			for (int i = Math.Max(foots.Count, getFootVisible() - 1); i < footCount - 1; i++)
 			{
 				sheet.Rows[rowFoot + i].Visible = false;
+			}
+
+			if (isFootExtended == true)
+			{
+				setPagesDown(sheet, rowFoot + footCount - 1);
+			}
+		}
+
+		/// <summary>
+		/// 脚注を伸ばして縦に長くなったシートを、2ページ以上に分けて印刷する設定にします。
+		/// </summary>
+		/// <remarks>
+		/// 日医と市医のテンプレートは、縦横とも1ページに縮めて収める設定なので、長くなるほど字が小さくなる。読めない大きさになるときだけ、縦の指定をやめる。
+		/// 県医のテンプレートは倍率を決めてあり、はじめから長ければ2ページめへ続くので、何もしない。
+		/// </remarks>
+		/// <param name="sheet">シートオブジェクト</param>
+		/// <param name="rowLast">印刷範囲の最後の行（0始まり）</param>
+		void setPagesDown(XlsSheet sheet, int rowLast)
+		{
+			if (sheet.PrintSettings.FitPagesDown == 0)
+			{
+				return;
+			}
+
+			int height = 0;
+			for (int row = 0; row <= rowLast; row++)
+			{
+				if (sheet.Rows[row].Visible == true)
+				{
+					height += Math.Max(sheet.Rows[row].Height, 0);
+				}
+			}
+
+			if (height > OnePageHeightMax)
+			{
+				sheet.PrintSettings.FitPagesDown = 0;
 			}
 		}
 
 		/// <summary>
 		/// 調整金の脚注（調整金①：2,500円×1名分（○○先生））を取得します。
 		/// </summary>
-		string getFootText(Chosei c)
+		/// <returns>脚注。1 つがシートの 1 行になる。氏名が多いとき（<see cref="FootNameMax"/> を超えるとき）だけ、2 つ以上になる</returns>
+		List<string> getFootTexts(Chosei c)
 		{
 			List<Kaiin> kaiins = new List<Kaiin>();
 			int unknown = 0;
@@ -584,7 +670,33 @@ namespace App
 				names.Add($"会員情報なし{unknown}名");
 			}
 
-			return $"　{c.Label}：{c.Cost:#,0}円×{c.KaiinIDs.Count}名分（{string.Join("、", names)}）";
+			List<string> texts = new List<string>();
+			for (int i = 0; i < names.Count; i += FootNameMax)
+			{
+				bool isLast = (i + FootNameMax >= names.Count);
+				string head = (i == 0) ? $"{c.Label}：{c.Cost:#,0}円×{c.KaiinIDs.Count}名分（" : "";
+				texts.Add($"　{head}{string.Join("、", names.GetRange(i, Math.Min(FootNameMax, names.Count - i)))}{((isLast == true) ? "）" : "、")}");
+			}
+
+			return texts;
+		}
+
+		/// <summary>
+		/// 脚注を折り返したときの段数を見積もります。
+		/// </summary>
+		/// <remarks>
+		/// 全角を 1 文字、半角を 0.5 文字として数える。実際のフォントはプロポーショナルで、読点やかっこの幅はこれより狭い。1 段の文字数も少なめに見ているので、実際の段数より多くなることはあっても、足りなくなることはない。
+		/// </remarks>
+		/// <param name="text">脚注</param>
+		int getFootLines(string text)
+		{
+			double width = 0;
+			foreach (char ch in text)
+			{
+				width += (ch < 0x80 || (ch >= '｡' && ch <= 'ﾟ')) ? 0.5 : 1;
+			}
+
+			return (int)Math.Ceiling(width / FootLineChars);
 		}
 	}
 }

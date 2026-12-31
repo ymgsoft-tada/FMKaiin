@@ -118,6 +118,181 @@ namespace App
 			rep.Fields.Add(text);
 		}
 
+		//¶ 2026/12/31 CC ここから GetKoza・createKoza まで追加（QA-009・QA-178）
+		/// <summary>銀行コードマスタに無い銀行の、銀行名の代わりに出す文字</summary>
+		public const string UnknownBankName = "＊銀行不明＊";
+		/// <summary>銀行コードマスタに無い支店の、支店名の代わりに出す文字</summary>
+		public const string UnknownShitenName = "＊支店不明＊";
+
+		/// <summary>
+		/// 帳票に出す銀行名を取得します。登録されている銀行が銀行コードマスタに無いときは <see cref="UnknownBankName"/>、銀行コードが未登録（0）のときは空文字。
+		/// 銀行に渡すもの（FB データ、総合振込）には使わないこと。余計な文字があると、受け付けられないおそれがあるため。
+		/// </summary>
+		/// <param name="bankCode">銀行コード</param>
+		/// <param name="shitenCode">支店コード</param>
+		public static string GetBankName(int bankCode, int shitenCode)
+		{
+			t_bank_code shiten = AppGlobal.BankCodeMg.GetBankCodeRow(bankCode, shitenCode);
+			if (shiten != null)
+			{
+				return shiten.BCD_FullName;
+			}
+
+			BankCode bank = AppGlobal.BankCodeMg.GetBankCode(bankCode);
+			if (bank != null)
+			{
+				return bank.Name;
+			}
+
+			return (bankCode == 0) ? "" : UnknownBankName;
+		}
+
+		/// <summary>
+		/// 帳票に出す支店名を取得します。登録されている支店か、その銀行が銀行コードマスタに無いときは <see cref="UnknownShitenName"/>、支店コードが未登録（0）のときは空文字。
+		/// 銀行に渡すもの（FB データ、総合振込）には使わないこと。余計な文字があると、受け付けられないおそれがあるため。
+		/// </summary>
+		/// <param name="bankCode">銀行コード</param>
+		/// <param name="shitenCode">支店コード</param>
+		public static string GetShitenName(int bankCode, int shitenCode)
+		{
+			t_bank_code shiten = AppGlobal.BankCodeMg.GetBankCodeRow(bankCode, shitenCode);
+			if (shiten != null)
+			{
+				return shiten.BCD_NameShiten;
+			}
+
+			// 登録されている銀行が銀行コードマスタに無いときは、支店コードが未登録でも、支店を不明とする
+			bool unknownBank = (bankCode != 0 && AppGlobal.BankCodeMg.GetBankCode(bankCode) == null);
+
+			return (shitenCode == 0 && unknownBank == false) ? "" : UnknownShitenName;
+		}
+
+		/// <summary>
+		/// 帳票に出す口座の値。登録の無い値は、空文字（口座区分は None）
+		/// </summary>
+		public class KozaInfo
+		{
+			/// <summary>銀行コード（4 桁）</summary>
+			public string BankCode { get; internal set; } = "";
+			/// <summary>銀行名（<see cref="GetBankName"/> の値）</summary>
+			public string BankName { get; internal set; } = "";
+			/// <summary>支店コード（3 桁）</summary>
+			public string ShitenCode { get; internal set; } = "";
+			/// <summary>支店名（<see cref="GetShitenName"/> の値）</summary>
+			public string ShitenName { get; internal set; } = "";
+			/// <summary>口座区分</summary>
+			public eTypeKoza KozaType { get; internal set; } = eTypeKoza.None;
+			/// <summary>口座番号（7 桁）</summary>
+			public string KozaNo { get; internal set; } = "";
+			/// <summary>口座名義</summary>
+			public string KozaName { get; internal set; } = "";
+		}
+
+		/// <summary>
+		/// 会員の指定口座のうち、支払方法に当たる口座の値を取得します。口座引落でない支払方法は、すべて登録なしで返します。
+		/// </summary>
+		/// <param name="xrow">会員</param>
+		/// <param name="shiharai">支払方法</param>
+		public static KozaInfo GetKoza(t_kaiin xrow, eShiharai shiharai)
+		{
+			switch (shiharai)
+			{
+				case eShiharai.Koza1:
+					return createKoza(xrow.Kaiin_BankCode1, xrow.Kaiin_BankShitenCode1, xrow.Kaiin_BankKozaType1, xrow.Kaiin_BankKozaNo1, xrow.Kaiin_BankKozaName1);
+
+				case eShiharai.Koza2:
+					return createKoza(xrow.Kaiin_BankCode2, xrow.Kaiin_BankShitenCode2, xrow.Kaiin_BankKozaType2, xrow.Kaiin_BankKozaNo2, xrow.Kaiin_BankKozaName2);
+
+				case eShiharai.Koza3:
+					return createKoza(xrow.Kaiin_BankCode3, xrow.Kaiin_BankShitenCode3, xrow.Kaiin_BankKozaType3, xrow.Kaiin_BankKozaNo3, xrow.Kaiin_BankKozaName3);
+			}
+
+			return new KozaInfo();
+		}
+
+		/// <summary>
+		/// 会費（医会）の振込先の口座の値を取得します。口座名義はカナです。
+		/// </summary>
+		/// <param name="xrow">会費</param>
+		public static KozaInfo GetKoza(t_kaihi xrow)
+		{
+			return createKoza(xrow.Kaihi_BankCode, xrow.Kaihi_BankCodeShiten, xrow.Kaihi_BankKozaType, xrow.Kaihi_BankKozaNo, xrow.Kaihi_BankKozaNameKana);
+		}
+
+		/// <summary>
+		/// 登録されている値から、帳票に出す口座の値を作ります。
+		/// 銀行コードマスタに無い銀行・支店は、名称の代わりに印（<see cref="UnknownBankName"/>・<see cref="UnknownShitenName"/>）を出し、登録のある値はそのまま出します。
+		/// </summary>
+		static KozaInfo createKoza(int bankCode, int shitenCode, eTypeKoza kozaType, string kozaNo, string kozaName)
+		{
+			KozaInfo koza = new KozaInfo();
+
+			// 未入力のコードは、NULL のほかに 0 でも入っている。口座区分だけが残っていても、口座の登録は無いものとする
+			if (bankCode == 0 && shitenCode == 0 && kozaNo == "" && kozaName == "")
+			{
+				return koza;
+			}
+
+			if (bankCode != 0)
+			{
+				koza.BankCode = bankCode.ToString().PadLeft(4, '0');
+			}
+			koza.ShitenCode = GetShitenCodeText(bankCode, shitenCode);
+
+			koza.BankName = GetBankName(bankCode, shitenCode);
+			koza.ShitenName = GetShitenName(bankCode, shitenCode);
+
+			koza.KozaType = kozaType;
+			koza.KozaNo = GetKozaNoText(kozaNo);
+			koza.KozaName = kozaName;
+
+			return koza;
+		}
+
+		/// <summary>
+		/// 帳票に出す支店コード（3 桁）。未登録のときは空にする（QA-012）
+		/// </summary>
+		public static string GetShitenCodeText(int bankCode, int shitenCode)
+		{
+			// 支店コードの 000 は、その銀行の支店として銀行コードマスタにあるときだけ、登録ありとする
+			if (shitenCode == 0 && AppGlobal.BankCodeMg.GetBankCodeRow(bankCode, shitenCode) == null)
+			{
+				return "";
+			}
+			return shitenCode.ToString().PadLeft(3, '0');
+		}
+
+		/// <summary>
+		/// 帳票に出す口座番号（7 桁）。未登録のときは空にする（QA-012）
+		/// </summary>
+		public static string GetKozaNoText(string kozaNo)
+		{
+			string no = kozaNo.Trim();
+
+			return no == "" ? "" : no.PadLeft(7, '0');
+		}
+
+		//¶ 2026/12/31 CC 追加（QA-118・QA-130・QA-179）
+		// 会費マスターに無い会費の引落データ。旧データ移行で会費をクリアすると残る。落とすと合計が引落データと合わなくなるので、帳票に出して知らせる
+		/// <summary>会費マスターに無い会費の、並べ替え用の会費コード（最後に並べる）</summary>
+		public const int NoKaihiCD = int.MaxValue;
+		/// <summary>会費マスターに無い会費をまとめた行の、会費 ID の代わりの値（会費マスターの ID とは重ならない）</summary>
+		public const int NoKaihiID = -1;
+		/// <summary>会費マスターに無い会費の行に出す会費名（会費コードの欄は空にする）</summary>
+		public const string NoKaihiName = "＊会費不明＊";
+
+		/// <summary>
+		/// 会費マスターに無い会費の引落データを帳票に出すことを知らせます。帳票を出す前（プレビューを開く前）に 1 回だけ呼びます。
+		/// </summary>
+		/// <param name="exists">帳票に、会費マスターに無い会費の行があるか。無いときは何もしない</param>
+		public static void ShowNoKaihi(bool exists)
+		{
+			if (exists == true)
+			{
+				AppMsgBox.Show(AppMsgBoxIndex.NotFoundHikiotoshiKaihi);
+			}
+		}
+
 		/// <summary>
 		/// ページ番号の文字列（ページ/総ページ数）を返します。全体が 1 ページのときは空文字。
 		/// </summary>

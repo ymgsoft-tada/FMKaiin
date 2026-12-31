@@ -210,9 +210,11 @@ ORPHAN = [
 ]
 for rep in ("R011", "R012", "R013"):
     t = rep.lower()
+    body = block(rep, t + "-o1212", "2026/12")
+    body.insert(body.index("key F9") + 1, "msgbox OK 会費マスターに無い会費の引落データがあります")
     with open(os.path.join(HERE, "R011-orphan-%s.txt" % t), "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(["# R011-orphan-%s 会員マスターに無い会員（ID 9999）と、会費マスターに無い会費（ID 99999）の引落データが 1 行ずつある月を出す" % t,
-                           *qa_head("R011-orphan-" + t), "#db qa-demo"] + ORPHAN + ["login 1 mihon", "wait FormMain2"] + open_form(rep) + block(rep, t + "-o1212", "2026/12") + close_form()) + "\n")
+                           *qa_head("R011-orphan-" + t), "#db qa-demo"] + ORPHAN + ["login 1 mihon", "wait FormMain2"] + open_form(rep) + body + close_form()) + "\n")
 print("ok2")
 
 

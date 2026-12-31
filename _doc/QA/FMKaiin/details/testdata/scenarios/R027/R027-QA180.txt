@@ -1,0 +1,40 @@
+# R027-QA180 会費マスターに無い会費（ID 99999）の引落データがある会員の、年間会費予定通知・徴収明細書（Excel）を出す。照らすのは R027-QA180.check.py
+#   期待値: 徴収明細書は、保存先を尋ねる前に 1 回だけ知らせ、会費名が「＊会費不明＊」の行になって合計に入る。無い会費の引落データの無い会員では、知らせが出ない（QA-180）
+#   予定通知書は、無い会費の調整額の行も「＊会費不明＊」になる（引落データではないので、知らせは出ない）
+#qa QA-180
+#db qa-demo
+#timeout 900
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (900002, 1, 99999, #2026/12/01#, 4321, 1, #2026/12/10#, 1)
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Memo, KCS_Shiharai, LastUpdate) VALUES (1, 99999, #2026/05/01#, 777, 'qa', 1, #2026/04/10#)
+login 1 mihon
+wait FormMain2
+click navKaiin
+click btnXlsNenkanChoshu
+wait FormOutExcelNenkanChoshu2
+type iYear 2026
+press Tab
+expect-value iYear.Value.Year 2026
+set rdoJisseki checked:true
+# 無い会費の引落データの無い会員（知らせは出ない）
+set iKaiinFrom index:1
+expect-value iKaiinFrom.SelectedValue 2
+key F11
+filedialog out\meisai-2.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+expect-file out\meisai-2.xlsx exists
+# 無い会費の引落データのある会員
+set iKaiinFrom index:0
+expect-value iKaiinFrom.SelectedValue 1
+key F11
+msgbox OK 会費マスターに無い会費の引落データがあります
+filedialog out\meisai-1.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+expect-file out\meisai-1.xlsx exists
+set rdoYotei checked:true
+key F11
+filedialog out\yotei-1.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+expect-file out\yotei-1.xlsx exists

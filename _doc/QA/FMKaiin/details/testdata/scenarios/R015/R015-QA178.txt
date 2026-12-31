@@ -19,7 +19,9 @@ set iKaiinFrom index:-1
 set iKaiinTo index:-1
 set iShiharaiFrom index:-1
 set iShiharaiTo index:-1
+# 振込元の支店が無いことを知らせ、このまま出力するかを聞く
 key F9
+msgbox Yes 支店が、銀行マスターにありません
 wait-long FormReportPreview2 180
 click btnSave
 filedialog out\seikyu.pdf

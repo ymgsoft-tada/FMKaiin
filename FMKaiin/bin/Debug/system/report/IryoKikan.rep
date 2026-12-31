@@ -1726,7 +1726,6 @@
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
         <Align>LeftMiddle</Align>
-        <WordWrap>false</WordWrap>
         <Font>
           <Name>ＭＳ ゴシック</Name>
           <Size>8.25</Size>
@@ -1762,7 +1761,6 @@
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
         <Align>LeftMiddle</Align>
-        <WordWrap>false</WordWrap>
         <Font>
           <Name>ＭＳ ゴシック</Name>
           <Size>8.25</Size>
@@ -1923,7 +1921,6 @@
         <MarginRight>50</MarginRight>
         <MarginBottom>30</MarginBottom>
         <Align>LeftMiddle</Align>
-        <WordWrap>false</WordWrap>
         <Font>
           <Name>ＭＳ ゴシック</Name>
           <Size>9.75</Size>

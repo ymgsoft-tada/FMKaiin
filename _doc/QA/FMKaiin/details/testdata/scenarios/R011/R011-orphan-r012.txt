@@ -26,6 +26,7 @@ show-value iIkaiTo.SelectedValue
 show-value iCostFrom.Value
 show-value iCostTo.Value
 key F9
+msgbox OK 会費マスターに無い会費の引落データがあります
 wait-long FormReportPreview2 180
 show-value repInfo.MaxPage
 click btnSave
