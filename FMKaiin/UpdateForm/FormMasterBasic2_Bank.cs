@@ -110,11 +110,12 @@ namespace App
             return enumKbn.DTypeKoza[(int)xrow.BNK_KozaType];
         }
 
-        /// <summary>画面を閉じるときに、基本情報の共通データを読み直す。</summary>
+        /// <summary>画面を閉じるときに、銀行情報の共通データを読み直す。</summary>
         protected override void FormFrame_FormClosing(object sender, FormClosingEventArgs e)
         {
             // ShownでRefillしているので終了時に共通クラスを初期化し直す。
-            AppGlobal.InitBasic();
+            //¶ 2026/12/31 CC InitBasic は、呼び出し元の基本情報の画面に入力中の値を取り消すので、銀行情報だけを読み直す（QA-089）
+            AppGlobal.InitBanks();
 
             base.FormFrame_FormClosing(sender, e);
         }
@@ -203,7 +204,10 @@ namespace App
             {
                 t_bank xrow = new t_bank(dvBank.CurrentRow);
 
-                if (AppGlobal.DB.CheckUsedOtherTable(TableProp.t_bank, t_bank.FID_Bank, xrow.ID_Bank, TableProp.t_bank) == true)
+                //¶ 2026/12/31 CC 基本情報に登録済みの振込元（BasicBank）も調べる。CheckUsedOtherTable は、基本情報の画面で選び直した、登録前の値を見るので、
+                //¶ 2026/12/31 CC 別の振込元に選び直してからこの画面を開くと、登録済みの振込元を削除できていた（QA-094）
+                if (AppGlobal.DB.CheckUsedOtherTable(TableProp.t_bank, t_bank.FID_Bank, xrow.ID_Bank, TableProp.t_bank) == true ||
+                    (AppGlobal.BasicBank != null && AppGlobal.BasicBank.ID == xrow.ID_Bank))
                 {
                     AppMsgBox.Show(this, AppMsgBoxIndex.UsedOtherTable);
                     return;

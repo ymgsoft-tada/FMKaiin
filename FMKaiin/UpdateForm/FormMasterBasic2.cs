@@ -69,6 +69,13 @@ namespace App
                         e.Cancel = true;
                     }
                 }
+
+                //¶ 2026/12/31 CC 登録せずに閉じるときは、行に書き込んだ値を元に戻す。AppGlobal.Basic は同じ行を指しているので、
+                //¶ 2026/12/31 CC 戻さないと、取り消した値が帳票と FB データ作成の画面に出る（QA-090）
+                if (e.Cancel == false)
+                {
+                    AppGlobal.InitBasic();
+                }
             }
 
             base.FormFrame_FormClosing(sender, e);
@@ -151,6 +158,10 @@ namespace App
         /// </summary>
         void showBank()
         {
+            //¶ 2026/12/31 CC フォーカスがある入力欄の内容を、行へ書き戻しておく。戻ったときに行の値で選択し直すので、
+            //¶ 2026/12/31 CC 書き戻さないと、選び直した直後の振込元が元に戻る（QA-089）
+            sctl.Update();
+
             FormMasterBasic2_Bank frm = new FormMasterBasic2_Bank();
             frm.ShowDialog();
             frm.Dispose();

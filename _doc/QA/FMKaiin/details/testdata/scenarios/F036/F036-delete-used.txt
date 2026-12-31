@@ -20,8 +20,4 @@ key F4
 msgbox OK 既に他のデータで使用されているため、削除する事ができません。
 wait FormMasterBasic2_Bank
 must expect-sql 1 SELECT COUNT(*) FROM t_bank WHERE ID_Bank = 2
-key F12
-wait FormMasterBasic2
-key F12
-msgbox Yes
-wait FormMain2
+# 基本情報へ戻った後は見ない（銀行情報を閉じると選び直しが消えるのは QA-089）

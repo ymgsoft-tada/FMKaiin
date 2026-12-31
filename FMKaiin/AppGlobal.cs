@@ -4,6 +4,7 @@ using ComponentIO;
 using ComponentRegistry;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Text;
 
@@ -100,14 +101,25 @@ namespace App
 
 			Basic = new t_basic(dv[0]);
 
-			Banks = new AppBank();
-			Banks.Init();
-			BasicBank = Banks.Get(Basic.ID_Bank);
+			InitBanks(); //¶ 2026/12/31 CC 銀行情報だけを読み直せるように分けた（QA-089）
 
 			//¶　2026/12/15 fj Obsolateクラスなのでコメント
 //			AppDate.SetDispSeireki(Basic.BAS_DispSeireki);
 			//¶ 2026/12/15 CC S 系の画面用の AppSDate は、設定を別に持つので、同じ値を設定する
 			AppSDate.SetDispSeireki(Basic.BAS_DispSeireki);
+		}
+
+		//¶ 2026/12/31 CC （QA-089）
+		/// <summary>
+		/// 銀行情報の初期化（振込元銀行を含む）。
+		/// 基本情報の表は読み直さないので、基本情報の画面に入力中の値は消えない（<see cref="InitBasic"/> を呼ぶと、登録前の入力が取り消される）
+		/// </summary>
+		public static void InitBanks()
+		{
+			Banks = new AppBank();
+			Banks.Init();
+			// 振込元銀行は、登録済みの値から決める（基本情報の画面で選び直した、登録前の値は使わない）
+			BasicBank = Banks.Get(Cast.Int(Basic.Row[t_basic.FID_Bank, DataRowVersion.Original]));
 		}
 
 		/// <summary>
