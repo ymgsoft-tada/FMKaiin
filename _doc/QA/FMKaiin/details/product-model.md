@@ -384,6 +384,10 @@ UITEST_WORK=<リポジトリの外の、担当ごとに別のフォルダー> sh
 - 人が読む文書を直すときの道具は 2 つ。[qa-human-fields.js](testdata/tools/qa-human-fields.js) は、直す前と後で人が書いた欄を比べる（D-23）。[qa-spread.js](testdata/tools/qa-spread.js) は、未解決の番号ごとに、当たる画面と帳票の数を数える（D-25）。使い方はどちらもファイルの先頭
 - 画像は、dwm.exe に描かせずに、画面に自分で描かせて撮る（`make-qa-runner.js` の「元との違い」の 9）。検査を重ねても、1 枚に時間がかからない。題の帯は Windows の古い形の絵になり、製品が付けた帯の色は写らない。色を見たいときだけ `QA_CAPTURE_DWM` を使う
 
+### 直すための作業場所
+
+不具合を直すときは、[fix-ws.js](testdata/tools/fix-ws.js) で、リポジトリの外に写しを作り、その中で直してビルドし、検査する。上の「検査用の環境」の用意も、この道具がまとめて行う。命令と使い方は、ファイルの先頭にある。直す手順は、appfix スキルにある。
+
 ### 残すシナリオと失敗の控え
 
 - 残すシナリオは [testdata/scenarios](testdata/scenarios/) にある。期待値の向き・根拠・見るだけの扱いの決まりは、appqa スキルの `references/run.md` の「残すシナリオと、失敗の控え」にある。ここには写さない
