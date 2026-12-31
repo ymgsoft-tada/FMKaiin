@@ -484,6 +484,14 @@ namespace App
                 }
             }
 
+            //¶ 2027/01/01 CC コード 0 は使えない番号とする。0000 のような入力も 0 として止める（QA-026）
+            if (Cast.Int(iCode.Text) == 0)
+            {
+                iCode.Select();
+                appToolTip.Show(iCode, AppToolTipIndex.CannotUseCodeZero);
+                return false;
+            }
+
             // 重複チェック
             Kaihi obj = AppGlobal.Kaihis.GetCode(iCode.Text);
 

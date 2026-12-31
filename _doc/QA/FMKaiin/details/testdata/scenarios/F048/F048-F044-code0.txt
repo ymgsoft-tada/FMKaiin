@@ -1,0 +1,135 @@
+# F048-F044-code0 コード 0（QA-026）: 医会会費マスターのコピー追加・訂正と、診療科目マスターの訂正
+#   期待値: 0 は知らせを出して止める。すでに 0 の行も、コードを直すまでは登録できず、直せば登録できる。キャンセルでは閉じられる
+#   追加の 0 は、G7-F048-x（会費）と F043-F044（診療科）で確かめる
+#   先に DB で、会費 12020 と診療科 202（どこにも使われていない）のコードを 0 に変えておく
+#   足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
+#qa QA-026
+#db qa-demo
+#timeout 500
+sql UPDATE t_kaihi SET CD_Kaihi = 0 WHERE CD_Kaihi = 12020
+sql UPDATE t_shinryoka SET SRK_Code = 0 WHERE SRK_Code = 202
+login 1 mihon
+wait FormMain2
+click navMaster
+click btnMasterIkaiKaihi
+wait FormMasterKaihi2
+# 会費: コピー追加
+type iCodeKaihi 12000
+must expect-value dvKaihi.Count 1
+select-row grid 0
+key F5
+wait FormMasterKaihi2_DlgEntry
+expect-title 医会会費マスター：コピー追加
+must expect-text iCode
+type iName コピーのゼロ
+key F11
+expect-tooltip 空欄
+expect-focus iCode
+wait FormMasterKaihi2_DlgEntry
+type iCode 0
+focus iName
+vkey F11
+expect-tooltip コードに 0 は使用できません
+expect-focus iCode
+wait FormMasterKaihi2_DlgEntry
+type iCode 00000
+key F11
+expect-tooltip コードに 0 は使用できません
+wait FormMasterKaihi2_DlgEntry
+type iCode 12000
+key F11
+expect-tooltip 既に使用されています
+expect-focus iCode
+wait FormMasterKaihi2_DlgEntry
+must expect-sql 0 SELECT COUNT(*) FROM t_kaihi WHERE Kaihi_Name = 'コピーのゼロ'
+type iCode 1
+key F11
+wait FormMasterKaihi2
+must expect-sql 1 SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi = 1 AND Kaihi_Name = 'コピーのゼロ'
+# 会費: 0 の行の訂正。何も直さずに閉じられる
+type iCodeKaihi 0
+must expect-value dvKaihi.Count 1
+select-row grid 0
+key F3
+wait FormMasterKaihi2_DlgEntry
+expect-title 医会会費マスター：訂正
+expect-text iCode 0
+key F12
+wait FormMasterKaihi2
+# 会費: 0 のままでは登録できず、入力を捨てて閉じられる
+key F3
+wait FormMasterKaihi2_DlgEntry
+type iBiko ゼロの行
+key F11
+expect-tooltip コードに 0 は使用できません
+expect-focus iCode
+wait FormMasterKaihi2_DlgEntry
+key F12
+msgbox Yes 入力内容をキャンセルします
+wait FormMasterKaihi2
+must expect-sql 0 SELECT COUNT(*) FROM t_kaihi WHERE Kaihi_Biko = 'ゼロの行'
+# 会費: コードを直せば登録できる
+key F3
+wait FormMasterKaihi2_DlgEntry
+type iBiko ゼロの行
+type iCode 12020
+key F11
+wait FormMasterKaihi2
+must expect-sql 1 SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi = 12020 AND Kaihi_Biko = 'ゼロの行'
+must expect-sql 0 SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi = 0
+# 会費: 今までのコードの訂正は、そのまま登録できる
+type iCodeKaihi 12010
+select-row grid 0
+key F3
+wait FormMasterKaihi2_DlgEntry
+type iBiko 今までの行
+key F11
+wait FormMasterKaihi2
+must expect-sql 1 SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi = 12010 AND Kaihi_Biko = '今までの行'
+key F12
+wait FormMain2
+click navMaster
+click btnMasterShinryoka
+wait FormMasterShinryoka2
+# 診療科: 0 の行の訂正。何も直さずに閉じられる
+type iCodeShinryoka 0
+must expect-value dvShinryoka.Count 1
+select-row grid 0
+key F3
+wait FormMasterShinryoka2_DlgEntry
+expect-title 診療科目マスター：訂正
+expect-text iCode 0
+key F12
+wait FormMasterShinryoka2
+# 診療科: 0 のままでは登録できず、入力を捨てて閉じられる
+key F3
+wait FormMasterShinryoka2_DlgEntry
+type iName ゼロの行
+key F11
+expect-tooltip コードに 0 は使用できません
+expect-focus iCode
+wait FormMasterShinryoka2_DlgEntry
+key F12
+msgbox Yes 入力内容をキャンセルします
+wait FormMasterShinryoka2
+must expect-sql 0 SELECT COUNT(*) FROM t_shinryoka WHERE SRK_Name = 'ゼロの行'
+# 診療科: コードを直せば登録できる
+key F3
+wait FormMasterShinryoka2_DlgEntry
+type iName ゼロの行
+type iCode 202
+key F11
+wait FormMasterShinryoka2
+must expect-sql 1 SELECT COUNT(*) FROM t_shinryoka WHERE SRK_Code = 202 AND SRK_Name = 'ゼロの行'
+must expect-sql 0 SELECT COUNT(*) FROM t_shinryoka WHERE SRK_Code = 0
+# 診療科: 今までのコードの訂正は、そのまま登録できる
+type iCodeShinryoka 13
+select-row grid 0
+key F3
+wait FormMasterShinryoka2_DlgEntry
+type iName 今までの行
+key F11
+wait FormMasterShinryoka2
+must expect-sql 1 SELECT COUNT(*) FROM t_shinryoka WHERE SRK_Code = 13 AND SRK_Name = '今までの行'
+key F12
+wait FormMain2

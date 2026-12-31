@@ -1,11 +1,10 @@
 # F043-F044 診療科マスタ: 使われている診療科の削除、絞り込み、入力の端、重複、閉じる確かめ、二度押し、空白だけの名称
-#   期待値: 使われている診療科は消せない。空白だけの名称は空と同じに「空欄」で止める（QA-008 の正しくは）。コード 0 は、決まるまでいまの動き（登録できる）を期待にする（QA-026）
+#   期待値: 使われている診療科は消せない。空白だけの名称は空と同じに「空欄」で止める（QA-008 の正しくは）。コード 0 は、0000 と打っても知らせを出して止める（QA-026 の正しくは）
 #   絞り込みと入力の端の値は、forms/F043.md・F044.md で正しいとした動き（コードは前方一致、名称は 30 字で止まる、など）
 #   足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
 #   コード 1（会員の担当・標榜）、13（医療機関の標榜だけ）、71（会員 10019 の主だけ。DB で入れた）、202（どこにも使われていない）
 #   空白だけの名称の確かめは、止まると後ろが流れないので、いちばん後ろに置いた
 #qa QA-008 QA-026
-#spec-open QA-026
 #db qa-demo
 #timeout 600
 sql UPDATE t_kaiin SET ID_Shinryoka_Main = 50 WHERE CD_Kaiin = 10019
@@ -97,14 +96,26 @@ wait FormMasterShinryoka2_DlgEntry
 key F12
 msgbox Yes 入力内容をキャンセルします
 wait FormMasterShinryoka2
-# コード 0（QA-026。決まるまでいまの動き: 登録できる）
+# コード 0（QA-026。0 でも 0000 でも止まり、1 以上に直すと登録できる）
 key F2
 wait FormMasterShinryoka2_DlgEntry
 type iCode 0
 type iName ゼロ
 key F11
+expect-tooltip コードに 0 は使用できません
+expect-focus iCode
+wait FormMasterShinryoka2_DlgEntry
+type iCode 0000
+focus iName
+vkey F11
+expect-tooltip コードに 0 は使用できません
+expect-focus iCode
+wait FormMasterShinryoka2_DlgEntry
+must expect-sql 0 SELECT COUNT(*) FROM t_shinryoka WHERE SRK_Code = 0 OR SRK_Name = 'ゼロ'
+type iCode 994
+key F11
 wait FormMasterShinryoka2
-must expect-sql 1 SELECT COUNT(*) FROM t_shinryoka WHERE SRK_Code = 0
+must expect-sql 1 SELECT COUNT(*) FROM t_shinryoka WHERE SRK_Code = 994 AND SRK_Name = 'ゼロ'
 # 使われている 内科（コード 1）のコードを 996 に変える（参照は ID なので切れない）
 type iCodeShinryoka 1
 type iNameShinryoka 内科

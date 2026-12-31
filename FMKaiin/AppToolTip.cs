@@ -149,6 +149,10 @@ namespace App
 		/// {0}以{1}の日付を指定してください。
 		/// </summary>
 		InvalidDateOrderSameDay,
+		/// <summary>
+		/// コードに 0 は使用できません。1 以上の数値を入力してください。
+		/// </summary>
+		CannotUseCodeZero,
 	}
 	
 	/// <summary>
@@ -242,6 +246,10 @@ namespace App
 				ToolTipIcon.Warning,
 				"入力値不正",
 				"{0}以{1}の日付を指定してください。"),
+			new AppToolTipData(
+				ToolTipIcon.Warning,
+				"入力値不正",
+				"コードに 0 は使用できません。1 以上の数値を入力してください。"),
 		};
 	}
 	

@@ -1,9 +1,10 @@
 # G7-F048-x 医会会費マスタの追加・訂正（F048）: 月額の「.」（QA-024）、コード 0（QA-026）、マスターに無い銀行だけ（QA-018）、
 #   範囲の外の月額の貼り付け、名称を直したときの略称（QA-023）、使用中の会費の区分を変える（QA-025）
-#   要確認のもの（QA-018・QA-024・QA-026）は、いまの動き（前の回の forms/F048.md）を期待値にした。QA-023・QA-025 は show で見る
+#   コード 0 は、知らせを出して止める（QA-026 の正しくは）。月額と銀行の確かめは、コードを 99980 に直して登録した行で見る
+#   要確認のもの（QA-018・QA-024）は、いまの動き（前の回の forms/F048.md）を期待値にした。QA-023・QA-025 は show で見る
 #   足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
 #qa QA-018 QA-023 QA-024 QA-025 QA-026
-#spec-open QA-018 QA-024 QA-026
+#spec-open QA-018 QA-024
 #db qa-demo
 #timeout 700
 login 1 mihon
@@ -36,9 +37,15 @@ type iBankCD 9997
 press Tab
 show-text iBankName
 key F11
+expect-tooltip コードに 0 は使用できません
+expect-focus iCode
+wait FormMasterKaihi2_DlgEntry
+must expect-sql 0 SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi = 0 OR CD_Kaihi = 99980
+type iCode 99980
+key F11
 wait FormMasterKaihi2
-must expect-sql 1 SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi = 0 AND Kaihi_GetsugakuCost1 = 5000 AND Kaihi_GetsugakuCost2 = 10005 AND Kaihi_BankCode = 9997 AND Kaihi_BankCodeShiten IS NULL
-show-sql SELECT Kaihi_GetsugakuCost3 & '/' & Kaihi_GetsugakuCost4 FROM t_kaihi WHERE CD_Kaihi = 0
+must expect-sql 1 SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi = 99980 AND Kaihi_GetsugakuCost1 = 5000 AND Kaihi_GetsugakuCost2 = 10005 AND Kaihi_BankCode = 9997 AND Kaihi_BankCodeShiten IS NULL
+show-sql SELECT Kaihi_GetsugakuCost3 & '/' & Kaihi_GetsugakuCost4 FROM t_kaihi WHERE CD_Kaihi = 99980
 # 名称を直したときの略称（QA-023）
 type iCodeKaihi 12020
 select-row grid 0
