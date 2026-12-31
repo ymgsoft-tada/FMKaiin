@@ -18,6 +18,7 @@
 //
 // 出力（標準出力。Markdown）:
 //   1. 「直すと多くの画面が直るもの」の表（不具合だけ。当たる数の多い順。同じ数なら重大度の重い順、番号の順）
+//      「修正の記録」の列は空で出す。チェックリストの同じ番号の行から、状態と日付だけを写す
 //   2. 番号ごとの数の一覧（不具合と要確認。「対象」の欄の頭に出す「画面 n・帳票 m」のもと）
 'use strict';
 const fs = require('fs');
@@ -108,13 +109,13 @@ console.log('## 直すと多くの画面が直るもの');
 console.log('');
 console.log(`NG は、画面 ${ngForms}・帳票 ${ngReports}。未解決の不具合は ${defects.length} 件（1 件ごとの結果に出てくるもの）。`);
 console.log('');
-console.log('| 順 | 番号 | 重大度 | 当たる画面 | 当たる帳票 | ここまで直すと OK になる数（画面・帳票） | 何が起きるか |');
-console.log('|---|---|---|---|---|---|---|');
+console.log('| 順 | 番号 | 重大度 | 当たる画面 | 当たる帳票 | ここまで直すと OK になる数（画面・帳票） | 何が起きるか | 修正の記録 |');
+console.log('|---|---|---|---|---|---|---|---|');
 defects.slice(0, topN).forEach((i, n) => {
   const done = new Set(defects.slice(0, n + 1));
   const ok = ng.filter(it => it.defects.length && it.defects.every(x => done.has(x)));
   const okForms = ok.filter(it => it.label === '画面').length;
-  console.log(`| ${n + 1} | ${i} | ${issues.get(i).sev} | ${count.get(i).画面} | ${count.get(i).帳票} | ${okForms}・${ok.length - okForms} | ${issues.get(i).title} |`);
+  console.log(`| ${n + 1} | ${i} | ${issues.get(i).sev} | ${count.get(i).画面} | ${count.get(i).帳票} | ${okForms}・${ok.length - okForms} | ${issues.get(i).title} | |`);
 });
 if (noDefect.length) {
   console.log('');
