@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>チェックリストの回答</title>
+<!--
+  チェックリスト.md を表で出し、「修正方針」の答えと、見つけた不具合の行を書き込む画面。Edge か Chrome で開く。
+  - チェックリスト.md には書かない。書き込みは details/queue に 1 件 1 ファイルで置き、/appfix refresh が チェックリスト.md へ移して消す。
+    何人かが同時に書いても、git で競合しないようにするため。2 人が同じ番号に違う答えを書いたときは、画面に両方を出して選んでもらう
+  - /appfix も、修正の記録などを同じ所に置く。それも重ねて出し、「反映待ち」と付ける
+  - 画面には、チェックリスト.md に書き込みを重ねて出す。追加した行は、仮の番号（NEW-日時-guid）で、表のいちばん下に出る
+  - 行は「通し」ではなく番号で探す。列は見出しの名前で探す
+  - 画像を相対パスで出すので、チェックリスト.md と同じフォルダーに置く
+  - 元は appqa スキルの assets にある。直すときは、元を直してから、各アプリのフォルダーへ写す（アプリだけのことは書かない）
+-->
+<style>
+:root { color-scheme: light; --line: #d5d9de; --accent: #0b6bcb; }
+* { box-sizing: border-box; }
+body { margin: 0; height: 100dvh; display: flex; flex-direction: column; font: 14px/1.65 "Yu Gothic UI", "Meiryo", sans-serif; color: #222; background: #fff; }
+button { font: inherit; padding: 3px 12px; border: 1px solid #b4bac2; border-radius: 4px; background: #fff; color: inherit; cursor: pointer; }
+button:hover:not(:disabled) { background: #eef4fb; }
+button:disabled { color: #999; cursor: default; }
+button.primary:not(:disabled) { background: var(--accent); border-color: var(--accent); color: #fff; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+header { flex: none; padding: 8px 12px; border-bottom: 1px solid var(--line); background: #f6f7f9; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.bar + .bar { margin-top: 6px; }
+.bar label { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; }
+.sep { width: 1px; height: 20px; background: var(--line); }
+#status { white-space: pre-wrap; }
+#status.error { color: #c00000; font-weight: bold; }
+
+#wrap { flex: 1; min-height: 0; overflow: auto; }
+#empty { padding: 48px 24px; text-align: center; color: #555; }
+table { width: 100%; min-width: 1240px; table-layout: fixed; border-collapse: separate; border-spacing: 0; }
+th, td { padding: 6px 8px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+thead th { position: sticky; top: 0; z-index: 1; background: #e9edf2; }
+tbody th { font-weight: normal; }
+td img { max-width: 100%; height: auto; }
+code { padding: 0 3px; border-radius: 3px; background: #eef0f3; font-family: Consolas, "Yu Gothic UI", monospace; }
+tr.dirty > .edit { background: #fff7dc; }
+tr.hit > * { background: #e3f0ff; }
+
+/* 列の幅。ここに無い列（修正の記録と、増えた列）は、残りを等分する */
+.c-通し { width: 44px; } .c-番号 { width: 80px; } .c-重大度 { width: 62px; }
+.c-対象 { width: 10%; } .c-何が起きるか { width: 22%; } .c-どうするか { width: 18%; }
+.c-勧め { width: 9%; } .c-修正方針 { width: 18%; }
+
+.edit textarea { display: block; width: 100%; min-height: 3.6em; padding: 4px 6px; font: inherit; border: 1px solid #98a1ab; border-radius: 4px; background: #fff; resize: vertical; field-sizing: content; }
+.picks { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 4px; }
+.picks button { padding: 1px 9px; }
+.picks button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.picks .comment-button { margin-left: auto; }
+.picks .comment-button[aria-pressed="true"] { background: #d00000; border-color: #d00000; }
+.edit textarea.comment { color: #d00000; }
+.small { margin-top: 4px; padding: 0 9px; }
+tbody th .small { padding: 0 4px; font-size: 12px; white-space: nowrap; }
+tr:not(.dirty) .undo, tr.added .undo { display: none; }
+tr.removed textarea { color: #777; text-decoration: line-through; background: #eee; }
+.mark { margin-top: 4px; color: #6a4a00; font-size: 12px; }
+.choice { margin-top: 6px; padding-left: 8px; border-left: 3px solid #c00000; }
+.conflict { margin-top: 6px; padding: 6px 8px; border: 1px solid #c00000; border-radius: 4px; background: #fff; white-space: pre-wrap; }
+.conflict button { margin: 4px 6px 0 0; }
+
+/* チェックリスト.md の中の色の指定と同じもの */
+.s1 { color: #d00000; font-weight: bold; }
+.s2 { color: #b85a00; }
+.s3 { color: #1a8a3a; }
+.r-fix { color: #b85a00; font-weight: bold; }
+.r-chk { color: #0077b3; font-weight: bold; }
+.r-ng { color: #d00000; font-weight: bold; }
+.r-ok { color: #1a8a3a; font-weight: bold; }
+.r-dec { color: #707070; font-weight: bold; }
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <button id="openLast" type="button" hidden>前回のフォルダーを開く</button>
+    <button id="open" type="button">フォルダーを開く…</button>
+    <button id="reload" type="button" disabled>読み直す</button>
+    <button id="save" type="button" class="primary" disabled>保存 (Ctrl+S)</button>
+    <span class="sep"></span>
+    <button id="add" type="button" disabled>行を追加</button>
+    <span id="status" role="status"></span>
+  </div>
+  <div class="bar" id="filters" hidden>
+    <label><input type="radio" name="state" value="todo" checked>未回答 <span data-count="todo"></span></label>
+    <label><input type="radio" name="state" value="answered">回答済み（直し終わっていない） <span data-count="answered"></span></label>
+    <label><input type="radio" name="state" value="done">OK・決定済み <span data-count="done"></span></label>
+    <label><input type="radio" name="state" value="new">追加した行（番号を待っている） <span data-count="new"></span></label>
+    <label><input type="radio" name="state" value="dirty">未保存 <span data-count="dirty"></span></label>
+    <label><input type="radio" name="state" value="all">すべて <span data-count="all"></span></label>
+    <span class="sep"></span>
+    <span class="bar" id="severities"></span>
+    <span class="sep"></span>
+    <span id="shown"></span>
+  </div>
+</header>
+<div id="wrap" tabindex="0" role="region" aria-label="チェックリストの表">
+  <div id="empty">「フォルダーを開く…」を押して、このファイルのあるフォルダー（チェックリスト.md のある所）を選んでください。<br>答えは「修正方針」の欄に書きます。見つけた不具合は「行を追加」で足せます。</div>
+</div>
+
+<script>
+'use strict';
+
+const CHECKLIST_NAME = 'チェックリスト.md';
+const QUEUE_PATH = ['details', 'queue'];
+
+const COL_ID = '番号';
+const COL_SEVERITY = '重大度';
+const COL_TARGET = '対象';
+const COL_HAPPENS = '何が起きるか';
+const COL_OPTIONS = 'どうするか';
+const COL_RECOMMEND = '勧め';
+const COL_ANSWER = '修正方針';
+const COL_RECORD = '修正の記録';
+const BASE_PREFIX = '元の';               // 書き込みのファイルにだけある列の頭。書いたときに チェックリスト.md に入っていた中身
+const COL_BASE = BASE_PREFIX + COL_ANSWER;
+const REQUIRED = [COL_ID, COL_SEVERITY, COL_TARGET, COL_HAPPENS, COL_OPTIONS, COL_RECOMMEND, COL_ANSWER, COL_RECORD];
+
+// この画面が作る、書き込みのファイルの列。/appfix の scripts/queue.js も、この形で読む。
+// queue.js が作るファイルには、「修正方針」のほかの欄（修正の記録など）を変えるものと、列の多い追加の行もある
+const ANSWER_COLUMNS = [COL_ID, COL_ANSWER, COL_BASE];
+const NEW_COLUMNS = [COL_ID, COL_TARGET, COL_HAPPENS, COL_ANSWER];
+
+// 追加した行だけで書ける欄と、欄に薄く出す説明（「修正方針」は、どの行でも書ける）
+const NEW_HINTS = {
+  [COL_TARGET]: '画面や帳票の名前（分かれば）',
+  [COL_HAPPENS]: 'どの画面で、何をしたら、どうなったか。本当はどうなってほしいか',
+};
+
+// 追加した行の仮の番号。日時と guid で作り、何人が同時に足しても重ならないようにする。
+// 正式な番号（QA-…）は、済みの文書と問題の台帳も見て /appfix が付ける
+const NEW_PREFIX = 'NEW-';
+
+function createNewId() {
+  const d = new Date();
+  const two = n => String(n).padStart(2, '0');
+  return `${NEW_PREFIX}${d.getFullYear()}${two(d.getMonth() + 1)}${two(d.getDate())}-${two(d.getHours())}${two(d.getMinutes())}-${crypto.randomUUID()}`;
+}
+
+// 画面に出す短い名前
+const newLabel = id => id.replace(/^NEW-\d{4}(\d\d)(\d\d)-(\d\d)(\d\d)-.*$/, '追加 $1/$2 $3:$4');
+
+// ---------------------------------------------------------------- 表の読み書き
+
+// 表の 1 行を、セルの文字に分ける。「\|」は区切りではない
+const splitRow = line => line.split(/(?<!\\)\|/).slice(1, -1);
+
+// 指定の見出しを持つ表を探して読む。無ければ null。tail = 表の後ろの文
+function parseTable(text, required) {
+  let columns = null;
+  let tail = '';
+  const rows = [];
+  const lines = text.split(/\r?\n/);
+  for (const [i, line] of lines.entries()) {
+    if (!line.startsWith('|')) {
+      if (!columns) continue;
+      tail = lines.slice(i).join('\n');
+      break;
+    }
+    const cells = splitRow(line);
+    if (!columns) {
+      const names = cells.map(c => c.trim());
+      if (required.every(n => names.includes(n))) columns = names;
+      continue;
+    }
+    if (cells.every(c => /^\s*:?-+:?\s*$/.test(c))) continue;
+    if (cells.length !== columns.length) {
+      throw new Error(`列の数が見出しと合わない行があります（見出し ${columns.length}・この行 ${cells.length}）: ${line.slice(0, 60)}…`);
+    }
+    rows.push(Object.fromEntries(columns.map((name, i) => [name, cells[i]])));
+  }
+  return columns && { columns, rows, tail };
+}
+
+const normalize = value => value.replace(/\r\n?/g, '\n').trim();
+const decodeCell = raw => normalize(raw.replace(/<br\s*\/?>/gi, '\n').replace(/\\\|/g, '|'));
+const encodeCell = value => ` ${normalize(value).replace(/\|/g, '\\|').replace(/\n/g, '<br>')} `;
+const sameCell = (a, b) => decodeCell(a) === decodeCell(b);
+
+function parseChecklist(text) {
+  const table = parseTable(text, REQUIRED);
+  if (!table) throw new Error(`${CHECKLIST_NAME} に、「${COL_ANSWER}」の列を持つ表が見つかりません。`);
+  const rows = new Map();
+  for (const raws of table.rows) {
+    const id = raws[COL_ID].match(/[A-Z]+-\d+/)?.[0];
+    if (!id) throw new Error(`番号を読めない行があります: ${raws[COL_HAPPENS].slice(0, 60)}…`);
+    if (rows.has(id)) throw new Error(`同じ番号の行が 2 つあります: ${id}`);
+    rows.set(id, raws);
+  }
+  return { columns: table.columns, rows };
+}
+
+// 書き込みのファイルの名前。追加は「仮の番号.md」、答えは「番号-guid.md」。
+// 答えにも guid を付けるのは、2 人が同じ番号に答えたときに git で競合させず、画面で両方を見て選べるようにするため
+const newFileName = id => id.startsWith(NEW_PREFIX) ? `${id}.md` : `${id}-${crypto.randomUUID()}.md`;
+
+// 書き込みのファイルを読む。読めないときは problem にわけを入れる
+function parseQueueFile(name, text) {
+  const stem = name.replace(/\.md$/, '');
+  const id = stem.startsWith(NEW_PREFIX) ? stem : stem.match(/^[A-Z]+-\d+/)?.[0] ?? stem;
+  if (/^(<{7}|={7}|>{7})/m.test(text)) return { id, name, problem: '2 人の書き込みがぶつかり、git の競合が残っています' };
+  try {
+    const isAdded = id.startsWith(NEW_PREFIX);
+    const table = parseTable(text, isAdded ? NEW_COLUMNS : [COL_ID]);
+    const column = isAdded ? null : table?.columns.find(c => table.columns.includes(BASE_PREFIX + c));
+    if (table?.rows.length === 1 && table.rows[0][COL_ID].trim() === id && (isAdded || column)) {
+      return { id, name, column, columns: table.columns, raws: table.rows[0], tail: table.tail };
+    }
+  } catch { /* 下の「読めない」にする */ }
+  return { id, name, problem: '書き込みとして読めません' };
+}
+
+// 同じ番号のファイルを 1 つにまとめる。{ id, names, columns, raws, tail, choices, problem, changes }
+//   names    答えか追加のファイル。この画面が書き直すのは、このファイルだけ
+//   changes  「修正方針」のほかの欄を変えるもの（/appfix が書く）。{ 欄の名前: [セル] }。画面では見るだけ
+//   choices  同じ番号に違う答えがあるときの、その答えのセル。無ければ null
+function groupQueue(files) {
+  const queue = new Map();
+  for (const file of files.toSorted((a, b) => a.name < b.name ? -1 : 1)) {
+    const entry = queue.get(file.id) ?? { id: file.id, names: [], raws: null, choices: null, problem: null, changes: {} };
+    queue.set(file.id, entry);
+    if (file.column && file.column !== COL_ANSWER) {
+      const cells = entry.changes[file.column] ??= [];
+      if (!cells.some(raw => sameCell(raw, file.raws[file.column]))) cells.push(file.raws[file.column]);
+      continue;
+    }
+    entry.names.push(file.name);
+    if (file.problem) {
+      entry.problem ??= `${QUEUE_PATH.join('/')}/${file.name}: ${file.problem}`;
+    } else if (!entry.raws) {
+      Object.assign(entry, { raws: file.raws, columns: file.columns, tail: file.tail });
+    } else {
+      const answers = entry.choices ?? [entry.raws[COL_ANSWER]];
+      if (!answers.some(a => sameCell(a, file.raws[COL_ANSWER]))) entry.choices = [...answers, file.raws[COL_ANSWER]];
+    }
+  }
+  return queue;
+}
+
+// tail = 表の後ろの文（/appfix が見つけた不具合の、台帳に書くこと）
+function formatQueueFile(columns, raws, tail = '') {
+  return [
+    '<!-- チェックリスト.md への書き込み。/appfix refresh が移すと、このファイルは消える -->',
+    '',
+    `| ${columns.join(' | ')} |`,
+    `|${columns.map(() => '---|').join('')}`,
+    `|${columns.map(name => raws[name]).join('|')}|`,
+    '',
+  ].join('\n') + tail;
+}
+
+// コメント（ほかの人への問いなど）は、答えの全体を赤の span で囲んで書く
+const COMMENT_OPEN = '<span class="s1">';
+const COMMENT_CLOSE = '</span>';
+
+// 全体が 1 つの span で囲まれているときだけ、コメントとして読む。一部だけの色付けは、文字のまま扱う
+function splitComment(value) {
+  if (value.startsWith(COMMENT_OPEN) && value.endsWith(COMMENT_CLOSE)) {
+    const text = value.slice(COMMENT_OPEN.length, -COMMENT_CLOSE.length);
+    if (text && text === text.trim() && !/<\/?span/i.test(text)) return { comment: true, text };
+  }
+  return { comment: false, text: value };
+}
+
+// ---------------------------------------------------------------- フォルダーの読み書き
+
+async function readText(file) {
+  const bytes = await (await file.getFile()).arrayBuffer();
+  try {
+    return new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+  } catch {
+    throw new Error(`${file.name} は、UTF-8 で書かれたファイルではないので、読めません。`);
+  }
+}
+
+// 書き込みのフォルダー。create が false で、まだ無ければ null
+async function openQueue(folder, create) {
+  try {
+    let dir = folder;
+    for (const name of QUEUE_PATH) dir = await dir.getDirectoryHandle(name, { create });
+    return dir;
+  } catch (e) {
+    if (e.name === 'NotFoundError' && !create) return null;
+    throw e;
+  }
+}
+
+// { columns, rows, queue, signature }  rows = チェックリスト.md の行、queue = 番号ごとの書き込み、signature = 変わったかを見るための全部の文字
+async function readFolder(folder) {
+  let file;
+  try {
+    file = await folder.getFileHandle(CHECKLIST_NAME);
+  } catch (e) {
+    if (e.name !== 'NotFoundError') throw e;
+    throw new Error(`「${folder.name}」に ${CHECKLIST_NAME} がありません。${CHECKLIST_NAME} のあるフォルダーを選んでください。`);
+  }
+  const text = await readText(file);
+  const files = [];
+  const texts = [];
+  const dir = await openQueue(folder, false);
+  if (dir) {
+    for await (const [name, entry] of dir.entries()) {
+      if (entry.kind !== 'file' || !name.endsWith('.md')) continue;
+      const content = await readText(entry);
+      files.push(parseQueueFile(name, content));
+      texts.push(`${name}\n${content}`);
+    }
+  }
+  return { ...parseChecklist(text), queue: groupQueue(files), signature: [text, ...texts.sort()].join('\0') };
+}
+
+async function writeQueueFile(dir, name, text) {
+  const file = await dir.getFileHandle(name, { create: true });
+  const out = await file.createWritable();
+  await out.write(new TextEncoder().encode(text));
+  await out.close();
+  if (await readText(file) !== text) throw new Error(`${name} に書いた中身を読み直したら、違っていました。ファイルを確かめてください。`);
+}
+
+async function removeQueueFiles(dir, names) {
+  for (const name of names) {
+    try {
+      await dir.removeEntry(name);
+    } catch (e) {
+      if (e.name !== 'NotFoundError') throw e;
+    }
+  }
+}
+
+// ---------------------------------------------------------------- 前回のフォルダー（ブラウザーの IndexedDB に覚える）
+
+// 手元の HTML は、どれも同じ保存場所を使うので、この HTML のパスごとに分けて覚える
+const LAST_KEY = location.pathname;
+
+function lastFolderStore(mode, action) {
+  return new Promise((resolve, reject) => {
+    const opening = indexedDB.open('checklist-folder', 1);
+    opening.onupgradeneeded = () => opening.result.createObjectStore('lastFolder');
+    opening.onerror = () => reject(opening.error);
+    opening.onsuccess = () => {
+      const db = opening.result;
+      const tx = db.transaction('lastFolder', mode);
+      let request;
+      tx.oncomplete = () => { db.close(); resolve(request.result); };
+      tx.onabort = () => { db.close(); reject(tx.error); };
+      try {
+        request = action(tx.objectStore('lastFolder'));
+      } catch (e) {
+        reject(e);
+        tx.abort();
+      }
+    };
+  });
+}
+
+const loadLastFolder = () => lastFolderStore('readonly', store => store.get(LAST_KEY));
+const saveLastFolder = value => lastFolderStore('readwrite', store => store.put(value, LAST_KEY));
+
+// ---------------------------------------------------------------- セルの表示
+
+function el(name, props = {}, ...children) {
+  const node = Object.assign(document.createElement(name), props);
+  node.append(...children);
+  return node;
+}
+
+// チェックリストで使っている書き方だけを画面の部品にする。知らない書き方は、文字のまま出す
+const INLINE = /`([^`]+)`|(\*\*)|\[([^\]]*)\]\(([^)\s]*)\)|(<br\s*\/?>)|<span class="([\w-]+)">|(<\/(?:span|s|a)>)|(<a id="[^"]*">)|<img src="([^"]*)"(?: width="?(\d+)"?)?\s*\/?>/g;
+
+function renderInline(raw) {
+  const root = document.createDocumentFragment();
+  const stack = [root];
+  const add = node => stack.at(-1).append(node);
+  const push = node => { add(node); stack.push(node); };
+  const text = raw.trim().replace(/\\\|/g, '|');
+  let last = 0;
+  for (const m of text.matchAll(INLINE)) {
+    add(text.slice(last, m.index));
+    last = m.index + m[0].length;
+    const [, code, bold, linkText, href, br, spanClass, close, , src, width] = m;
+    if (code !== undefined) add(el('code', { textContent: code }));
+    else if (bold) { if (stack.at(-1).nodeName === 'STRONG') stack.pop(); else push(el('strong')); }
+    else if (href !== undefined) add(renderLink(linkText, href));
+    else if (br) add(el('br'));
+    else if (spanClass) push(el('span', { className: spanClass }));
+    else if (close) { if (stack.at(-1).nodeName === 'SPAN') stack.pop(); }
+    else if (src !== undefined) {
+      const img = el('img', { src, alt: '画像（押すと大きく開く）', loading: 'lazy' });
+      if (width) img.width = Number(width);
+      add(el('a', { href: src, target: '_blank' }, img));
+    }
+  }
+  add(text.slice(last));
+  return root;
+}
+
+function renderLink(linkText, href) {
+  const label = renderInline(linkText);
+  if (href.startsWith('#')) {
+    const a = el('a', { href }, label);
+    a.addEventListener('click', e => { e.preventDefault(); jumpTo(href.slice(1)); });
+    return a;
+  }
+  if (/^[a-z][\w+.-]*:/i.test(href) && !/^https?:/i.test(href)) return label;
+  return el('a', { href, target: '_blank' }, label);
+}
+
+// ---------------------------------------------------------------- 画面
+
+const $ = id => document.getElementById(id);
+let folder = null;      // 開いているフォルダー
+let loaded = null;      // 画面に出ている中身のもと（readFolder の結果）
+let busy = false;
+let lastFolder = null;  // 前回開いたフォルダー
+
+// 表の行。{ id, severity, record, tr, fields, answer, picks, commentButton, mark, conflict, listed, queued, problem, stale, added, removed }
+//   fields   書き込める欄。{ name, base, area, comment }  base = 開いたときの中身。追加した行は 3 つ、ほかは「修正方針」だけ
+//   answer   fields のうちの「修正方針」
+//   listed   チェックリスト.md に入っている答え（書き込みのほうが新しければ、base とは違う）。追加した行には無い
+//   queued   書き込みのファイルがある
+//   problem  書き込みのファイルを読めないわけ。その行には書けない
+//   stale    書き込みの後に チェックリスト.md の答えが変わったか、同じ番号に違う答えがある。'open' = どちらを使うか決まっていない、'settled' = 決めたが保存していない
+//   added    追加したが、まだ保存していない　　removed  取り消したが、まだ保存していない
+let items = [];
+
+const isNew = item => item.id.startsWith(NEW_PREFIX);
+
+// 欄の中身を、md に書く形（改行は \n のまま）で取り出す・入れる
+function valueOf(field) {
+  const text = normalize(field.area.value);
+  return field.comment && text ? COMMENT_OPEN + text + COMMENT_CLOSE : text;
+}
+
+function setValue(field, value) {
+  const { comment, text } = field.name === COL_ANSWER ? splitComment(value) : { comment: false, text: value };
+  field.comment = comment;
+  field.area.value = text;
+}
+
+// 欄に「<br>」と打った答えも改行として比べるため、書き込む形にしてから比べる
+const isFieldDirty = field => !sameCell(encodeCell(valueOf(field)), field.base);
+const isDirty = item => item.removed || !!item.stale || item.fields.some(isFieldDirty);
+const dirtyItems = () => items.filter(isDirty);
+const fieldOf = (item, name) => item.fields.find(f => f.name === name);
+
+function stateOf(item) {
+  if (isNew(item)) return 'new';
+  if (/^(OK|決定済み)/.test(item.record)) return 'done';
+  return valueOf(item.answer) ? 'answered' : 'todo';
+}
+
+function setStatus(message, isError = false) {
+  $('status').textContent = message;
+  $('status').classList.toggle('error', isError);
+}
+
+function buildTable(data) {
+  const head = el('tr');
+  for (const name of data.columns) head.append(el('th', { scope: 'col', className: `c-${name}`, textContent: name }));
+  items = [...data.rows].map(([id, raws]) => {
+    const queued = data.queue.get(id);
+    const item = buildRow(data.columns, id, queued?.raws ? { ...raws, [COL_ANSWER]: queued.raws[COL_ANSWER] } : raws, queued?.changes);
+    item.listed = raws[COL_ANSWER];
+    item.queued = !!queued?.names.length;
+    item.problem = queued?.problem ?? null;
+    if (queued?.choices || (queued?.raws && !sameCell(queued.raws[COL_BASE], item.listed) && !sameCell(queued.raws[COL_ANSWER], item.listed))) item.stale = 'open';
+    return item;
+  });
+  for (const { id, raws } of [...data.queue.values()].sort((a, b) => a.id < b.id ? -1 : 1)) {
+    if (!id.startsWith(NEW_PREFIX) || !raws) continue;
+    const item = buildRow(data.columns, id, newRowRaws(data.columns, id, raws));
+    item.queued = true;
+    items.push(item);
+  }
+  $('wrap').replaceChildren(el('table', {}, el('thead', {}, head), el('tbody', {}, ...items.map(i => i.tr))));
+}
+
+function newRowRaws(columns, id, raws = {}) {
+  return { ...Object.fromEntries(columns.map(name => [name, encodeCell('')])), ...raws, [COL_ID]: ` ${id} ` };
+}
+
+// changes = まだ チェックリスト.md に移っていない、ほかの欄の中身（groupQueue を見る）
+function buildRow(columns, id, listedRaws, changes = {}) {
+  const raws = { ...listedRaws, ...Object.fromEntries(Object.entries(changes).map(([name, cells]) => [name, cells[0]])) };
+  const plain = name => renderInline(raws[name]).textContent.trim();
+  const item = {
+    id, severity: plain(COL_SEVERITY), record: plain(COL_RECORD), tr: el('tr'), fields: [], conflict: null,
+    listed: null, queued: false, problem: null, stale: null, added: false, removed: false,
+  };
+  for (const name of columns) {
+    let cell;
+    if (name === COL_ANSWER) cell = buildAnswer(item, raws);
+    else if (name === COL_ID) cell = buildId(item, raws[name]);
+    else if (isNew(item) && NEW_HINTS[name]) cell = el('td', { className: 'edit' }, addField(item, name, raws[name], NEW_HINTS[name]).area);
+    else if (changes[name]) cell = el('td', {}, ...changes[name].flatMap(raw => [renderInline(raw), createMark()]));
+    else cell = el('td', {}, renderInline(raws[name]));
+    item.tr.append(cell);
+  }
+  return item;
+}
+
+const createMark = () => el('div', { className: 'mark', textContent: '反映待ち', title: '保存してある。/appfix refresh が チェックリスト.md へ移すと消える' });
+
+function addField(item, name, base, placeholder = '') {
+  const field = { name, base, area: el('textarea', { spellcheck: false, placeholder }), comment: false };
+  setValue(field, decodeCell(base));
+  field.area.setAttribute('aria-label', `${item.id} の${name}`);
+  field.area.addEventListener('input', () => refresh(item));
+  item.fields.push(field);
+  return field;
+}
+
+function buildId(item, raw) {
+  const cell = el('th', { scope: 'row' }, isNew(item) ? newLabel(item.id) : renderInline(raw));
+  if (isNew(item)) {
+    item.removeButton = el('button', { type: 'button', className: 'small' });
+    item.removeButton.addEventListener('click', () => toggleRemoved(item));
+    cell.append(item.removeButton);
+  }
+  return cell;
+}
+
+function buildAnswer(item, raws) {
+  item.answer = addField(item, COL_ANSWER, raws[COL_ANSWER]);
+
+  // 「どうするか」の (1)(2)(3) をボタンにする。「勧め」の先頭の番号には印を付ける
+  const recommended = raws[COL_RECOMMEND].trim().match(/^\((\d+)\)/)?.[1];
+  item.picks = [...raws[COL_OPTIONS].matchAll(/(?:^\s*|<br\s*\/?>\s*)\((\d+)\)/g)].map(([, no]) => {
+    const button = el('button', { type: 'button', textContent: no === recommended ? `(${no}) 勧め` : `(${no})` });
+    button.dataset.no = no;
+    button.addEventListener('click', () => pick(item, no));
+    return button;
+  });
+
+  item.commentButton = el('button', { type: 'button', className: 'comment-button', textContent: 'コメント', title: '保存のときに、答えの全体を赤い字の指定で囲む' });
+  item.commentButton.addEventListener('click', () => toggleComment(item));
+
+  const undo = el('button', { type: 'button', className: 'small undo', textContent: '元に戻す' });
+  undo.addEventListener('click', () => {
+    for (const field of item.fields) setValue(field, decodeCell(field.base));
+    item.removed = false;
+    refresh(item);
+    item.answer.area.focus();
+  });
+  item.mark = createMark();
+  return el('td', { className: 'edit' }, el('div', { className: 'picks' }, ...item.picks, item.commentButton), item.answer.area, undo, item.mark);
+}
+
+// 答えの先頭に並んだ番号。「(1)(3)」のほか、手で打った「(1) と (3)」「(1)、(3)」も並びとして読む
+const LEADING_NOS = /^\s*\(\d+\)(?:\s*[と、・,]?\s*\(\d+\))*/;
+
+function pickedNos(item) {
+  const head = item.answer.area.value.match(LEADING_NOS)?.[0] ?? '';
+  return new Set([...head.matchAll(/\d+/g)].map(m => m[0]));
+}
+
+// 押した番号を、先頭の番号の並びに足す（もうあれば外す）。後ろに書いた文は残す
+function pick(item, no) {
+  const { area } = item.answer;
+  const nos = pickedNos(item);
+  let rest = area.value.replace(LEADING_NOS, '');
+  if (nos.size === 0 && rest.trim()) rest = ` ${rest.trimStart()}`;
+  if (!nos.delete(no)) nos.add(no);
+  if (nos.size === 0) rest = rest.replace(/^[\s。、]+/, '');
+  area.value = [...nos].sort((a, b) => a - b).map(n => `(${n})`).join('') + rest;
+  refresh(item);
+}
+
+function toggleComment(item) {
+  const { answer } = item;
+  // 付けるとき、囲みを手で打ってあれば、二重に囲まないように外してから付ける
+  if (!answer.comment) answer.area.value = splitComment(normalize(answer.area.value)).text;
+  answer.comment = !answer.comment;
+  refresh(item);
+  answer.area.focus();
+}
+
+function refreshRow(item) {
+  const locked = item.removed || !!item.problem;
+  item.answer.area.classList.toggle('comment', item.answer.comment);
+  item.commentButton.setAttribute('aria-pressed', String(item.answer.comment));
+  item.tr.classList.toggle('dirty', isDirty(item));
+  item.tr.classList.toggle('added', item.added);
+  item.tr.classList.toggle('removed', item.removed);
+  item.mark.hidden = !item.queued || isNew(item) || !!item.problem;
+  for (const field of item.fields) field.area.readOnly = locked;
+  for (const button of [...item.picks, item.commentButton]) button.disabled = locked;
+  if (item.removeButton) item.removeButton.textContent = item.removed ? 'やめる' : '取り消す';
+  const nos = pickedNos(item);
+  for (const button of item.picks) button.setAttribute('aria-pressed', String(nos.has(button.dataset.no)));
+}
+
+function refreshCounts() {
+  const counts = { todo: 0, answered: 0, done: 0, new: 0, dirty: 0, all: items.length };
+  for (const item of items) {
+    counts[stateOf(item)]++;
+    if (isDirty(item)) counts.dirty++;
+  }
+  for (const node of document.querySelectorAll('[data-count]')) node.textContent = counts[node.dataset.count];
+  $('save').disabled = busy || counts.dirty === 0;
+  $('reload').disabled = busy || !folder;
+  $('add').disabled = busy || !folder;
+  $('open').disabled = busy;
+  $('openLast').disabled = busy;
+  document.title = (counts.dirty ? '● ' : '') + 'チェックリストの回答';
+}
+
+function refresh(item) {
+  refreshRow(item);
+  refreshCounts();
+}
+
+function buildSeverities() {
+  const off = new Set([...$('severities').querySelectorAll('input:not(:checked)')].map(i => i.value));
+  const names = [...new Set(items.map(i => i.severity))];
+  $('severities').replaceChildren(...names.map(name =>
+    el('label', {}, el('input', { type: 'checkbox', value: name, checked: !off.has(name) }), name || '（重大度なし）')));
+}
+
+// 絞り込みは、選び直したときと読み込んだときだけ行う（答えを書いている行が、途中で消えないように）。
+// 保存していない行と、知らせの出ている行は、絞り込みに関係なくいつも出す
+function applyFilter() {
+  const state = document.querySelector('input[name="state"]:checked').value;
+  const severities = new Set([...$('severities').querySelectorAll('input:checked')].map(i => i.value));
+  for (const item of items) {
+    const match = state === 'all' || (state === 'dirty' ? isDirty(item) : stateOf(item) === state);
+    item.tr.hidden = !item.added && !item.conflict && !isDirty(item) && !(match && severities.has(item.severity));
+  }
+  showShown();
+}
+
+function showShown() {
+  $('shown').textContent = `${items.filter(i => !i.tr.hidden).length} 行を表示`;
+}
+
+function jumpTo(id) {
+  const item = items.find(i => i.id === id);
+  if (!item) { setStatus(`${id} は、この表にありません（済みの文書へ移した行かもしれません）。`); return; }
+  item.tr.hidden = false;
+  showShown();
+  item.tr.scrollIntoView({ block: 'center' });
+  item.tr.classList.add('hit');
+  setTimeout(() => item.tr.classList.remove('hit'), 2000);
+}
+
+// ---------------------------------------------------------------- 行の追加と取り消し
+
+// values = { 欄の名前: 中身 }
+function appendNewRow(id, values = {}) {
+  const item = buildRow(loaded.columns, id, newRowRaws(loaded.columns, id));
+  item.added = true;
+  for (const field of item.fields) setValue(field, values[field.name] ?? '');
+  items.push(item);
+  $('wrap').querySelector('tbody').append(item.tr);
+  refreshRow(item);
+  return item;
+}
+
+function addRow() {
+  const item = appendNewRow(createNewId());
+  buildSeverities();
+  refreshCounts();
+  showShown();
+  item.tr.scrollIntoView({ block: 'center' });
+  fieldOf(item, COL_HAPPENS).area.focus();
+}
+
+function dropRow(item) {
+  item.tr.remove();
+  items = items.filter(i => i !== item);
+}
+
+// 保存していない行はすぐ消す。保存した行は印だけ付け、次の保存でファイルを消す
+function toggleRemoved(item) {
+  if (item.added) {
+    if (isDirty(item) && !confirm('この行は、まだ保存していません。書いた中身を捨てますか？')) return;
+    dropRow(item);
+    refreshCounts();
+    showShown();
+    return;
+  }
+  item.removed = !item.removed;
+  refresh(item);
+}
+
+// ---------------------------------------------------------------- 行に出す知らせ（食い違いなど）
+
+function clearConflict(item) {
+  item.conflict?.remove();
+  item.conflict = null;
+}
+
+function showBox(item, ...contents) {
+  clearConflict(item);
+  item.conflict = el('div', { className: 'conflict' }, ...contents);
+  item.answer.area.parentElement.append(item.conflict);
+  item.tr.hidden = false;
+}
+
+function showProblem(item) {
+  showBox(item, `${item.problem}。ファイルを直してから、「読み直す」を押してください。直すまで、この行には書けません。`);
+}
+
+function showLost(item) {
+  showBox(item, isNew(item)
+    ? 'この行の書き込みが、フォルダーにありません。/appfix refresh が、正式な番号（QA-…）の行に移したのかもしれません。書いた中身を控えて「元に戻す」を押してから、読み直してください。'
+    : `この番号の行が、${CHECKLIST_NAME} にありません。済みの文書へ移ったのかもしれません。書いた中身を控えて「元に戻す」を押してから、読み直してください。`);
+}
+
+// 開いた後か、書き込みの後に、同じ欄が変わっていた。now = いまの書き込みか md の中身、listed = いまの md の答え
+function showConflict(item, now, listed, choices) {
+  const changed = item.fields.filter(f => !sameCell(f.base, now[f.name]));
+  // theirs = 画面の中身の代わりに使う中身。null なら、画面の中身をそのまま使う
+  const settle = theirs => {
+    for (const field of item.fields) {
+      field.base = now[field.name];
+      if (theirs) setValue(field, decodeCell(theirs[field.name]));
+    }
+    item.listed = listed;
+    if (choices || !changed.length) item.stale = 'settled';
+    if (theirs) item.removed = false;
+    clearConflict(item);
+    refresh(item);
+  };
+  const button = (label, theirs) => {
+    const node = el('button', { type: 'button', textContent: label });
+    node.addEventListener('click', () => settle(theirs));
+    return node;
+  };
+  if (choices) {
+    const mine = encodeCell(valueOf(item.answer));
+    showBox(item, `この番号に、違う答えが ${choices.length} つあります。使うほうを選んでから、保存してください。\n`,
+      ...choices.flatMap(raw => [el('div', { className: 'choice' }, decodeCell(raw) || '（空）'), button('この答えを使う', { [COL_ANSWER]: raw })]),
+      ...(choices.some(raw => sameCell(raw, mine)) ? [] : [el('div', { className: 'choice' }, 'いま上の欄に書いてある答え'), button('この画面の中身を使う', null)]));
+    return;
+  }
+  // 書き込みが前のままなら、変わったのは md の答え
+  const theirs = changed.length ? now : { [COL_ANSWER]: listed };
+  const names = changed.length ? changed.map(f => f.name) : [COL_ANSWER];
+  showBox(item, 'ほかの所で、この行の中身が変わりました。どちらを使うか選んでから、保存してください。\n',
+    ...names.map(name => `変わった「${name}」: ${decodeCell(theirs[name]) || '（空）'}\n`),
+    button('変わったほうを使う', theirs), button(item.removed ? 'それでも取り消す' : 'この画面の中身を使う', null));
+}
+
+// ---------------------------------------------------------------- 開く・読み直す・保存
+
+async function run(action) {
+  if (busy) return;
+  busy = true;
+  refreshCounts();
+  try {
+    await action();
+  } catch (e) {
+    if (e.name !== 'AbortError') setStatus(e.message, true);
+  } finally {
+    busy = false;
+    refreshCounts();
+  }
+}
+
+const canDiscard = () => !dirtyItems().length || confirm('保存していない中身があります。捨てて、開き直しますか？');
+
+async function openFolder() {
+  if (!canDiscard()) return;
+  await load(await showDirectoryPicker({ id: 'checklist-folder', mode: 'readwrite' }));
+}
+
+async function openLastFolder() {
+  if (!canDiscard()) return;
+  if (await lastFolder.requestPermission({ mode: 'readwrite' }) !== 'granted') {
+    throw new Error('フォルダーの読み書きが許可されなかったので、開いていません。');
+  }
+  await load(lastFolder);
+}
+
+async function load(picked) {
+  const data = await readFolder(picked);
+  folder = picked;
+  show(data);
+  const problem = describeProblems(data);
+  let message = `「${folder.name}」を開きました。${describeQueue(data)}`;
+  try {
+    await saveLastFolder(picked);
+    setLastFolder(picked);
+  } catch (e) {
+    message += `次回のための記録はできませんでした（${e.message}）。`;
+  }
+  setStatus(problem + message, !!problem);
+}
+
+function describeQueue(data) {
+  const entries = [...data.queue.values()];
+  const added = entries.filter(q => q.id.startsWith(NEW_PREFIX)).length;
+  const answers = entries.filter(q => q.names.length).length - added;
+  const changes = entries.filter(q => Object.keys(q.changes).length).length;
+  return entries.length ? `反映待ち: 答え ${answers} 件・追加 ${added} 件・/appfix の記録など ${changes} 件。` : '';
+}
+
+// 画面の行に出せない書き込みを、知らせる
+function describeProblems(data) {
+  return [...data.queue.values()]
+    .filter(q => !data.rows.has(q.id) && !(q.id.startsWith(NEW_PREFIX) && q.raws))
+    .map(q => `${q.problem ?? `${QUEUE_PATH.join('/')} の ${q.id}: この番号の行が ${CHECKLIST_NAME} にありません`}。`)
+    .join('');
+}
+
+function setLastFolder(value) {
+  lastFolder = value;
+  $('openLast').hidden = !value;
+}
+
+// いまのフォルダーの中身で、画面の欄に当たるもの。行が無ければ null
+function currentRaws(data, item) {
+  const queued = data.queue.get(item.id)?.raws;
+  if (isNew(item)) return queued ?? null;
+  return data.rows.has(item.id) ? { [COL_ANSWER]: (queued ?? data.rows.get(item.id))[COL_ANSWER] } : null;
+}
+
+async function reloadFolder() {
+  const data = await readFolder(folder);
+  // 取り消した行がもう無ければ、することは残っていない。欄を変えていない食い違いは、読み直した後にもう一度調べる
+  const edited = items.filter(i => (i.removed && currentRaws(data, i)) || (!i.removed && i.fields.some(isFieldDirty)));
+  const lost = edited.filter(i => !i.added && !currentRaws(data, i));
+  if (lost.length) {
+    lost.forEach(showLost);
+    throw new Error(`保存していない中身のある行が、フォルダーにありません: ${lost.map(i => i.id).join('、')}。中身を控えて「元に戻す」を押してから、読み直してください。`);
+  }
+  show(data, edited);
+  const problem = describeProblems(data);
+  setStatus(`${problem}読み直しました。${edited.length ? '保存していない中身は、残してあります。' : ''}${describeQueue(data)}`, !!problem);
+}
+
+// edited = 読み直す前の画面の行のうち、保存していない中身のあるもの
+function show(data, edited = []) {
+  loaded = data;
+  buildTable(data);
+  const conflicts = items.filter(i => i.stale).map(i => [i, currentRaws(data, i)]);
+  for (const old of edited) {
+    const values = Object.fromEntries(old.fields.map(f => [f.name, valueOf(f)]));
+    if (old.added) {
+      appendNewRow(old.id, values);
+      continue;
+    }
+    const item = items.find(i => i.id === old.id);
+    const now = currentRaws(data, item);
+    item.removed = old.removed;
+    for (const field of item.fields) setValue(field, values[field.name]);
+    if (!item.stale && isDirty(item) && !old.fields.every(f => sameCell(f.base, now[f.name]))) {
+      for (const field of item.fields) field.base = fieldOf(old, field.name).base;
+      conflicts.push([item, now]);
+    }
+  }
+  buildSeverities();
+  $('filters').hidden = false;
+  items.forEach(refreshRow);
+  for (const [item, now] of conflicts) showConflict(item, now, item.listed, data.queue.get(item.id)?.choices);
+  items.filter(i => i.problem).forEach(showProblem);
+  applyFilter();
+}
+
+async function saveAll() {
+  const targets = dirtyItems();
+  if (!targets.length) return;
+  if (await folder.requestPermission({ mode: 'readwrite' }) !== 'granted') {
+    throw new Error('書き込みが許可されなかったので、保存していません。');
+  }
+
+  // 書く直前に読み直し、開いた後に変わった行には書かない
+  const data = await readFolder(folder);
+  const changedElsewhere = data.signature !== loaded.signature;
+  const queue = await openQueue(folder, true);
+  const blank = [];
+  let saved = 0;
+  let conflicts = 0;
+
+  for (const item of targets) {
+    if (isNew(item) && !item.removed && !valueOf(fieldOf(item, COL_HAPPENS))) {
+      blank.push(item);
+      continue;
+    }
+    const mine = Object.fromEntries(item.fields.map(f => [f.name, isFieldDirty(f) ? encodeCell(valueOf(f)) : f.base]));
+    const listed = data.rows.get(item.id)?.[COL_ANSWER] ?? null;
+    const entry = data.queue.get(item.id);
+    if (!item.added) {
+      const now = currentRaws(data, item);
+      if (!now && item.removed) {
+        dropRow(item);
+        saved++;
+        continue;
+      }
+      if (!now || item.stale === 'open' || entry?.problem) {
+        if (!now) showLost(item);
+        conflicts++;
+        continue;
+      }
+      // 書き込みが /appfix で md へ移っただけなら、md の答えは変わっても、欄の中身は変わっていない
+      const unchanged = item.fields.every(f => sameCell(f.base, now[f.name]))
+        && (isNew(item) || sameCell(listed, item.listed) || sameCell(listed, item.answer.base))
+        && (!entry?.choices || item.stale === 'settled');
+      if (!unchanged) {
+        showConflict(item, now, listed, entry?.choices);
+        conflicts++;
+        continue;
+      }
+    }
+    await saveItem(queue, item, mine, listed, entry);
+    saved++;
+  }
+  if (!changedElsewhere) loaded = await readFolder(folder);
+
+  const messages = [];
+  if (saved) messages.push(`${saved} 件を保存しました（${new Date().toLocaleTimeString('ja-JP')}）。`);
+  if (blank.length) messages.push(`「${COL_HAPPENS}」が空の行（${blank.length} 件）は、保存していません。`);
+  if (conflicts) messages.push(`${conflicts} 件は、ほかの所で変わっていたので保存していません。赤い枠の行を見てください。`);
+  if (changedElsewhere) messages.push('開いた後に、フォルダーの中身が変わっています。「読み直す」で新しくなります。');
+  setStatus(messages.join(' '), conflicts > 0 || blank.length > 0);
+  showShown();
+}
+
+// entry = この行の、いまの書き込み。初めのファイルに書き、残り（選ばれなかった答え）は消す
+async function saveItem(queue, item, raws, listed, entry) {
+  const names = entry?.names ?? [];
+  if (item.removed) {
+    await removeQueueFiles(queue, names);
+    dropRow(item);
+    return;
+  }
+  // md の答えと同じに戻したときは、移すものが無い
+  item.queued = isNew(item) || !sameCell(raws[COL_ANSWER], listed);
+  if (item.queued) {
+    // 追加の行は、この画面で書けない列と後ろの文（/appfix が書いたもの）も、そのまま残す
+    const content = { ...(isNew(item) ? entry?.raws : null), ...raws, [COL_ID]: ` ${item.id} `, [COL_BASE]: listed };
+    const columns = isNew(item) ? entry?.columns ?? NEW_COLUMNS : ANSWER_COLUMNS;
+    await writeQueueFile(queue, names[0] ?? newFileName(item.id), formatQueueFile(columns, content, isNew(item) ? entry?.tail : ''));
+  }
+  await removeQueueFiles(queue, item.queued ? names.slice(1) : names);
+  for (const field of item.fields) field.base = raws[field.name];
+  item.listed = listed;
+  item.added = false;
+  item.stale = null;
+  clearConflict(item);
+  refreshRow(item);
+}
+
+$('open').addEventListener('click', () => run(openFolder));
+$('openLast').addEventListener('click', () => run(openLastFolder));
+$('add').addEventListener('click', addRow);
+$('reload').addEventListener('click', () => run(reloadFolder));
+$('save').addEventListener('click', () => run(saveAll));
+$('filters').addEventListener('change', applyFilter);
+addEventListener('keydown', e => {
+  if (e.ctrlKey && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 's') {
+    e.preventDefault();
+    if (folder) run(saveAll);
+  }
+});
+addEventListener('beforeunload', e => { if (dirtyItems().length) e.preventDefault(); });
+
+if (!('showDirectoryPicker' in window)) {
+  $('open').disabled = true;
+  setStatus('このブラウザーでは、ファイルに書き込めません。Edge か Chrome で開いてください。', true);
+} else {
+  // 読めないときは、ボタンを出さないだけにする（「フォルダーを開く…」で選べる）
+  loadLastFolder().then(value => { if (value && !lastFolder) setLastFolder(value); }, () => {});
+}
+</script>
+</body>
+</html>

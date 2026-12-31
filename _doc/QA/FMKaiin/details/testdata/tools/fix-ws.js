@@ -25,7 +25,7 @@
 //       本物へ移すファイルを並べる。--do を付けると、控えを <根>/before-<組>-<回> に取ってから移す。
 //       先に --do なしで流し、「追加」に置き忘れが無いかを 1 つずつ見る。
 //       次のものは移さずに示す: 写しの後で本物が変わったもの、検査用に書き換えてあるもの、改行か BOM が変わったもの、
-//       git が無視するもの、comset と scomset の片方だけになるもの。
+//       git が無視するもの、comset と scomset の片方だけになるもの、チェックリストなどの記録の文書（RECORDS）。
 //       移し先の 1 つにでも書けないとき（Excel で開いているなど）は、1 つも移さずに止まる。直してから、もう一度流せる。
 // 片付けは qa-clean.js で行う。
 // 終了コード: 0 = できた、1 = 失敗か、手で合わせるものが残っている、2 = 使い方の誤り。
@@ -39,6 +39,9 @@ const REPOS = [APP, '_Library', '_LibTools'];
 const REAL = path.resolve(__dirname, '../../../../../../../..');      // Ishikai・_Library・_LibTools のある所
 const QA = APP + '/_doc/QA/FMKaiin/';
 const SKIP = [QA + 'details/runs/', QA + 'ScreenShot/', QA + 'PDF/'];  // 検査の記録と証拠。大きく、流すのに要らない
+// 直す作業では書かない文書。チェックリストへの記録は、appfix の scripts/queue.js で本物の details/queue に置く
+const RECORDS = ['チェックリスト.md', 'チェックリスト（済み）.md', 'details/issues.md', 'details/decisions.md', 'details/queue/'].map(p => QA + p);
+const isRecord = rel => RECORDS.some(p => p.endsWith('/') ? rel.startsWith(p) : rel === p);
 const MSBUILD = process.env.MSBUILD ? toWin(process.env.MSBUILD) : 'C:/Program Files/Microsoft Visual Studio/2022/Community/MSBuild/Current/Bin/MSBuild.exe';
 const CSC = process.env.CSC ? toWin(process.env.CSC) : path.join(path.dirname(MSBUILD), 'Roslyn/csc.exe');
 const PS32 = 'C:/Windows/SysWOW64/WindowsPowerShell/v1.0/powershell.exe';
@@ -284,7 +287,8 @@ function plan(base, lane) {
     c.done = c.kind === '削除' ? !fs.existsSync(real) : hash(real) === hash(mine);
     c.why = '';
     if (c.done) continue;
-    if (c.kind === '追加') c.why = skip.has(c.rel) ? 'git が無視するファイル。要らなければ、写しから消す' : fs.existsSync(real) && hash(real) !== base.taken[c.rel] ? '本物に同じ名前のファイルがある' : '';
+    if (isRecord(c.rel)) c.why = '直す作業では書かない文書。写しを元に戻し、書くことは親に報告する';
+    else if (c.kind === '追加') c.why = skip.has(c.rel) ? 'git が無視するファイル。要らなければ、写しから消す' : fs.existsSync(real) && hash(real) !== base.taken[c.rel] ? '本物に同じ名前のファイルがある' : '';
     else if (hash(real) !== b.real && hash(real) !== base.taken[c.rel]) c.why = '写しの後で、本物が変わった';
     else if (c.kind === '削除') c.why = '本物から消すには、利用者の了解が要る';
     else if (b.real !== b.copy) c.why = '検査用に書き換えてある。直した所だけを手で移す';
