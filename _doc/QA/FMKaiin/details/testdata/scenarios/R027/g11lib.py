@@ -116,7 +116,12 @@ class Db:
     def koza(self, k, n):
         b = self.bank.get((str(num(k["Kaiin_BankCode%d" % n])) if k["Kaiin_BankCode%d" % n] != "" else "", str(num(k["Kaiin_BankShitenCode%d" % n])) if k["Kaiin_BankShitenCode%d" % n] != "" else ""))
         kt = {1: "普通", 2: "当座"}.get(num(k["Kaiin_BankKozaType%d" % n]), "")
-        return (b["BCD_FullName"] if b else "", b["BCD_NameShiten"] if b else "", kt, k["Kaiin_BankKozaNo%d" % n])
+        # 登録されている銀行・支店がマスターに無いときは、印が出る（QA-009）。銀行がマスターに無ければ、支店は未登録でも不明
+        cd, cs = num(k["Kaiin_BankCode%d" % n]), num(k["Kaiin_BankShitenCode%d" % n])
+        known = next((r["BCD_FullName"] for (c, _), r in self.bank.items() if c == str(cd)), None)
+        name = b["BCD_FullName"] if b else known or ("＊銀行不明＊" if cd else "")
+        shiten = b["BCD_NameShiten"] if b else "＊支店不明＊" if cs or (cd and known is None) else ""
+        return (name, shiten, kt, k["Kaiin_BankKozaNo%d" % n])
 
     def yotei(self, k, year):
         """予定通知書の明細 [(会費 ID, 名称, 支払方法, [12 か月。None は空欄])]。無ければ None"""

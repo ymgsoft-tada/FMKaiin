@@ -1,0 +1,71 @@
+# R027-QA143-width 大きい金額のシートだけ列が広がり、ほかのシートはひな形のままかを見る（予定通知書 R027・徴収明細書 R028）。QA-143。照らすのは R027-QA143-width.check.py
+#   会員 5001 の徴収明細書は、5 桁までの口座①・6 桁の口座②・11 桁の合計で明細が 30 行の口座③・5 桁までの現金の 4 シート（2 シートめからは複製）。会員 2005 は、大きい額の口座①と、入るいちばん大きい額（99,999・-9,999）の口座②
+#   会員 103 の予定通知書は、7 桁の調整額（12 か月）の行が 30 行以上。会員 5001 の予定通知書は 5 桁まで
+#   期待値: 「#」で出るセルが無い。広がるのは大きい額のシートだけで、月の 12 列は同じ幅。どのシートも 1 ページに収める設定と印刷範囲がある
+#qa QA-143
+#db qa-boundary
+#timeout 1200
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai, LastUpdate, LastUpdateUser) SELECT TOP 1 910000 + h.ID_Kaihi, k.ID_Kaiin, h.ID_Kaihi, #2026/05/01#, 123456, 2, #2026/11/10#, 1 FROM t_kaihi AS h, t_kaiin AS k WHERE k.CD_Kaiin = 5001 ORDER BY h.ID_Kaihi
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai, LastUpdate, LastUpdateUser) SELECT TOP 30 920000 + h.ID_Kaihi, k.ID_Kaiin, h.ID_Kaihi, #2026/05/01#, 999999999, 3, #2026/11/10#, 1 FROM t_kaihi AS h, t_kaiin AS k WHERE k.CD_Kaiin = 5001 ORDER BY h.ID_Kaihi
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai, LastUpdate, LastUpdateUser) SELECT TOP 1 930000 + h.ID_Kaihi, k.ID_Kaiin, h.ID_Kaihi, #2026/06/01#, -9999999, 3, #2026/11/10#, 1 FROM t_kaihi AS h, t_kaiin AS k WHERE k.CD_Kaiin = 5001 ORDER BY h.ID_Kaihi
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai, LastUpdate, LastUpdateUser) SELECT TOP 1 940000 + h.ID_Kaihi, k.ID_Kaiin, h.ID_Kaihi, #2026/05/01#, 99999, 2, #2026/11/10#, 1 FROM t_kaihi AS h, t_kaiin AS k WHERE k.CD_Kaiin = 2005 ORDER BY h.ID_Kaihi
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai, LastUpdate, LastUpdateUser) SELECT TOP 1 950000 + h.ID_Kaihi, k.ID_Kaiin, h.ID_Kaihi, #2026/06/01#, -9999, 2, #2026/11/10#, 1 FROM t_kaihi AS h, t_kaiin AS k WHERE k.CD_Kaiin = 2005 ORDER BY h.ID_Kaihi
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Memo, KCS_Shiharai, LastUpdate) SELECT TOP 30 k.ID_Kaiin, h.ID_Kaihi, #2026/01/01#, 9999999, 'qa', 1, #2026/04/10# FROM t_kaihi AS h, t_kaiin AS k WHERE k.CD_Kaiin = 103 ORDER BY h.ID_Kaihi
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Memo, KCS_Shiharai, LastUpdate) SELECT TOP 30 k.ID_Kaiin, h.ID_Kaihi, #2026/02/01#, 9999999, 'qa', 1, #2026/04/10# FROM t_kaihi AS h, t_kaiin AS k WHERE k.CD_Kaiin = 103 ORDER BY h.ID_Kaihi
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Memo, KCS_Shiharai, LastUpdate) SELECT TOP 30 k.ID_Kaiin, h.ID_Kaihi, #2026/03/01#, 9999999, 'qa', 1, #2026/04/10# FROM t_kaihi AS h, t_kaiin AS k WHERE k.CD_Kaiin = 103 ORDER BY h.ID_Kaihi
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Memo, KCS_Shiharai, LastUpdate) SELECT TOP 30 k.ID_Kaiin, h.ID_Kaihi, #2026/04/01#, 9999999, 'qa', 1, #2026/04/10# FROM t_kaihi AS h, t_kaiin AS k WHERE k.CD_Kaiin = 103 ORDER BY h.ID_Kaihi
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Memo, KCS_Shiharai, LastUpdate) SELECT TOP 30 k.ID_Kaiin, h.ID_Kaihi, #2026/05/01#, 9999999, 'qa', 1, #2026/04/10# FROM t_kaihi AS h, t_kaiin AS k WHERE k.CD_Kaiin = 103 ORDER BY h.ID_Kaihi
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Memo, KCS_Shiharai, LastUpdate) SELECT TOP 30 k.ID_Kaiin, h.ID_Kaihi, #2026/06/01#, 9999999, 'qa', 1, #2026/04/10# FROM t_kaihi AS h, t_kaiin AS k WHERE k.CD_Kaiin = 103 ORDER BY h.ID_Kaihi
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Memo, KCS_Shiharai, LastUpdate) SELECT TOP 30 k.ID_Kaiin, h.ID_Kaihi, #2026/07/01#, 9999999, 'qa', 1, #2026/04/10# FROM t_kaihi AS h, t_kaiin AS k WHERE k.CD_Kaiin = 103 ORDER BY h.ID_Kaihi
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Memo, KCS_Shiharai, LastUpdate) SELECT TOP 30 k.ID_Kaiin, h.ID_Kaihi, #2026/08/01#, 9999999, 'qa', 1, #2026/04/10# FROM t_kaihi AS h, t_kaiin AS k WHERE k.CD_Kaiin = 103 ORDER BY h.ID_Kaihi
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Memo, KCS_Shiharai, LastUpdate) SELECT TOP 30 k.ID_Kaiin, h.ID_Kaihi, #2026/09/01#, 9999999, 'qa', 1, #2026/04/10# FROM t_kaihi AS h, t_kaiin AS k WHERE k.CD_Kaiin = 103 ORDER BY h.ID_Kaihi
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Memo, KCS_Shiharai, LastUpdate) SELECT TOP 30 k.ID_Kaiin, h.ID_Kaihi, #2026/10/01#, 9999999, 'qa', 1, #2026/04/10# FROM t_kaihi AS h, t_kaiin AS k WHERE k.CD_Kaiin = 103 ORDER BY h.ID_Kaihi
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Memo, KCS_Shiharai, LastUpdate) SELECT TOP 30 k.ID_Kaiin, h.ID_Kaihi, #2026/11/01#, 9999999, 'qa', 1, #2026/04/10# FROM t_kaihi AS h, t_kaiin AS k WHERE k.CD_Kaiin = 103 ORDER BY h.ID_Kaihi
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Memo, KCS_Shiharai, LastUpdate) SELECT TOP 30 k.ID_Kaiin, h.ID_Kaihi, #2026/12/01#, 9999999, 'qa', 1, #2026/04/10# FROM t_kaihi AS h, t_kaiin AS k WHERE k.CD_Kaiin = 103 ORDER BY h.ID_Kaihi
+login 1 mihon
+wait-long FormMain2 300
+click navKaiin
+click btnXlsNenkanChoshu
+wait FormOutExcelNenkanChoshu2
+set chkTaikai checked:true
+type iYear 2026
+press Tab
+expect-value iYear.Value.Year 2026
+set rdoJisseki checked:true
+type iKaiinFrom 5001
+press Tab
+show-text iKaiinFrom
+key F11
+filedialog out\meisai-5001.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+expect-file out\meisai-5001.xlsx exists
+set rdoJisseki checked:true
+type iKaiinFrom 2005
+press Tab
+show-text iKaiinFrom
+key F11
+filedialog out\meisai-2005.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+expect-file out\meisai-2005.xlsx exists
+set rdoYotei checked:true
+type iKaiinFrom 103
+press Tab
+show-text iKaiinFrom
+key F11
+filedialog out\yotei-103.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+expect-file out\yotei-103.xlsx exists
+set rdoYotei checked:true
+type iKaiinFrom 5001
+press Tab
+show-text iKaiinFrom
+key F11
+filedialog out\yotei-5001.xlsx
+sleep 800
+wait-long FormOutExcelNenkanChoshu2 300
+expect-file out\yotei-5001.xlsx exists
+key F12
+wait FormMain2

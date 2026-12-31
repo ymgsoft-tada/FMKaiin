@@ -1,0 +1,86 @@
+# 各種医会等申請書: 宛名（氏名の後の「先生」）が、紙の上で最後まで出る（QA-177）。照らすのは R024-QA177.check.py（裏の Excel で PDF にして、紙の上の宛名を見る）
+#   999999 は、画面で入れられるいちばん長い 15 字の氏名。102 は短い氏名。4004 は、画面では入れられない 30 字の氏名（取込などで入ったとき）で、変更の書式と出方を比べる
+#   変更の書式（宛名のセルを初めから結合していない）は、比べる元として出す
+#qa QA-177
+#db qa-boundary
+#timeout 900
+sql UPDATE t_kaiin SET Kaiin_Name = '会員氏名三十文字例例例例例例例例例例例例例例例例例例例例例終' WHERE CD_Kaiin = 4004
+login 1 mihon
+wait FormMain2
+click navKaiin
+click btnXlsKaihiShinsei
+wait FormOutExcelKaihiShinsei2
+type iKaiinFrom 999999
+press Tab
+set rdoNyukai checked:true
+key F11
+filedialog out\bnd-999999-Nyukai.xlsx
+sleep 1500
+wait FormOutExcelKaihiShinsei2
+msgbox-none
+type iKaiinFrom 999999
+press Tab
+set rdoHenkoKorei checked:true
+key F11
+filedialog out\bnd-999999-HenkoKorei.xlsx
+sleep 1500
+wait FormOutExcelKaihiShinsei2
+msgbox-none
+type iKaiinFrom 999999
+press Tab
+set rdoHenko checked:true
+key F11
+filedialog out\bnd-999999-Henko.xlsx
+sleep 1500
+wait FormOutExcelKaihiShinsei2
+msgbox-none
+type iKaiinFrom 102
+press Tab
+set rdoNyukai checked:true
+key F11
+filedialog out\bnd-102-Nyukai.xlsx
+sleep 1500
+wait FormOutExcelKaihiShinsei2
+msgbox-none
+type iKaiinFrom 102
+press Tab
+set rdoHenkoKorei checked:true
+key F11
+filedialog out\bnd-102-HenkoKorei.xlsx
+sleep 1500
+wait FormOutExcelKaihiShinsei2
+msgbox-none
+type iKaiinFrom 102
+press Tab
+set rdoHenko checked:true
+key F11
+filedialog out\bnd-102-Henko.xlsx
+sleep 1500
+wait FormOutExcelKaihiShinsei2
+msgbox-none
+type iKaiinFrom 4004
+press Tab
+set rdoNyukai checked:true
+key F11
+filedialog out\bnd-4004-Nyukai.xlsx
+sleep 1500
+wait FormOutExcelKaihiShinsei2
+msgbox-none
+type iKaiinFrom 4004
+press Tab
+set rdoHenkoKorei checked:true
+key F11
+filedialog out\bnd-4004-HenkoKorei.xlsx
+sleep 1500
+wait FormOutExcelKaihiShinsei2
+msgbox-none
+type iKaiinFrom 4004
+press Tab
+set rdoHenko checked:true
+key F11
+filedialog out\bnd-4004-Henko.xlsx
+sleep 1500
+wait FormOutExcelKaihiShinsei2
+msgbox-none
+key F12
+wait FormMain2

@@ -50,6 +50,14 @@ namespace App
 		/// <summary>合計の列</summary>
 		const int ColTotal = 13;
 
+		//¶ 2027/01/01 CC 金額の列の幅（QA-143）。字数は、テンプレートの金額の書式で表示したときのもの（getAmountLength）
+		/// <summary>テンプレートの月の列に入る字数（「99,999 」「(9,999)」）</summary>
+		const int FitLengthMonth = 7;
+		/// <summary>テンプレートの合計の列に入る字数（「9,999,999 」「(999,999)」）</summary>
+		const int FitLengthTotal = 10;
+		/// <summary>金額の1字の幅（twips）。金額のフォント（12ポイント）の数字1字は8ドットで、1ドットは15twips</summary>
+		const int AmountCharWidth = 8 * 15;
+
 		/// <summary>
 		/// 書類タイプごとのテンプレート上の位置（0始まり）
 		/// </summary>
@@ -651,6 +659,9 @@ namespace App
 			}
 			setCellFormula(sheet, rowTotal, ColTotal, $"SUM({getCellName(rowFirst, ColTotal)}:{getCellName(rowLast, ColTotal)})");
 
+			//¶ 2027/01/01 CC 大きい金額が「####」にならないように、入らないシートだけ列を広げる（QA-143）
+			widenAmountColumns(sheet, sd.Details);
+
 			// 年間金額
 			setCellFormula(sheet, layout.RowNenkan + extra, layout.ColNenkan, getCellName(rowTotal, ColTotal));
 
@@ -686,6 +697,76 @@ namespace App
 			}
 
 			return extra;
+		}
+
+		/// <summary>
+		/// 金額がテンプレートの列の幅に入らないとき、月の列（12列とも同じ幅）と合計の列を、入る幅に広げます。
+		/// </summary>
+		/// <remarks>
+		/// テンプレートは1ページに収める設定なので、列を広げると、その分だけ紙全体の字が小さくなる。
+		/// ほかの会員の書類まで小さくしないように、テンプレートは広げず、金額が入らないシートだけを広げる。
+		/// 年間金額の欄は、月か合計の列を2列つなげた欄なので、2つの列に金額が入る幅なら必ず入る。
+		/// </remarks>
+		/// <param name="sheet">シートオブジェクト</param>
+		/// <param name="details">明細</param>
+		void widenAmountColumns(XlsSheet sheet, List<Detail> details)
+		{
+			decimal[] monthTotals = new decimal[MonthCount];
+			decimal total = 0;
+			int lengthMonth = 0;
+			int lengthTotal = 0;
+
+			foreach (Detail d in details)
+			{
+				decimal rowTotal = 0;
+
+				for (int m = 0; m < MonthCount; m++)
+				{
+					decimal cost = d.Costs[m] ?? 0;
+
+					monthTotals[m] += cost;
+					rowTotal += cost;
+					lengthMonth = Math.Max(lengthMonth, getAmountLength(cost));
+				}
+
+				total += rowTotal;
+				lengthTotal = Math.Max(lengthTotal, getAmountLength(rowTotal));
+			}
+
+			foreach (decimal monthTotal in monthTotals)
+			{
+				lengthMonth = Math.Max(lengthMonth, getAmountLength(monthTotal));
+			}
+			lengthTotal = Math.Max(lengthTotal, getAmountLength(total));
+
+			if (lengthMonth > FitLengthMonth)
+			{
+				for (int m = 0; m < MonthCount; m++)
+				{
+					sheet.Columns[ColMonth + m].Width = getAmountWidth(lengthMonth);
+				}
+			}
+
+			if (lengthTotal > FitLengthTotal)
+			{
+				sheet.Columns[ColTotal].Width = getAmountWidth(lengthTotal);
+			}
+		}
+
+		/// <summary>
+		/// 金額を、テンプレートの書式（桁区切り。負の額はかっこで囲み、0以上の額は右にかっこ1つ分を空ける）で表示したときの字数を取得します。
+		/// </summary>
+		int getAmountLength(decimal amount)
+		{
+			return amount.ToString("#,##0 ;(#,##0)").Length;
+		}
+
+		/// <summary>
+		/// 金額の字数が入る列の幅（twips）を取得します。セルの左右の余白の分として、1字分を足します。
+		/// </summary>
+		int getAmountWidth(int length)
+		{
+			return (length + 1) * AmountCharWidth;
 		}
 	}
 }

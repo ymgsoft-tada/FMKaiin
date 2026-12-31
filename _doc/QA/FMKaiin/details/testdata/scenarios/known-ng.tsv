@@ -82,15 +82,8 @@ F048-T01	expect-sql 1 SELECT COUNT(*) FROM t_kaihi WHERE Kaihi_Name = '制御文
 F048-T01	(err.log)	QA-005	UpdateRowValue が 77777・611 を数に直せずに書いた例外（QA-005 のわけのとおり）	6a240eae
 F048-T02	expect-sql 0 SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi = 77701	QA-008		fbf22b79
 G11-atena-csv	照らし: 宛名ラベルに、住所の改行の後の「二行目」も出る（QA-136） :	QA-136	CSV の側の確かめは合格	7d316542
-G11-xls-boundary	照らし: meisai 2026 002005 支払1 #### や誤りの値 :	QA-143		db7cbeb4
-G11-xls-boundary	照らし: meisai 2026 002006 支払1 #### や誤りの値 :	QA-143		18ae1ffc
-G11-xls-boundary	照らし: meisai 2026 002006 支払2 #### や誤りの値 :	QA-143		765e4212
-G11-xls-boundary	照らし: meisai 2026 999999 支払1 #### や誤りの値 :	QA-143		597967d9
-G11-xls-boundary	照らし: yotei 2026 002005 #### や誤りの値 :	QA-143		1f6b7be0
-G11-xls-boundary	照らし: yotei 2026 002006 #### や誤りの値 :	QA-143		2c83b5f2
 G11-xls-boundary	照らし: yotei 2026 005001 明細（会費名・12 か月・合計・扱銀行） :	QA-002	決定済み（修正せず）	8985f78a
 G11-xls-boundary	照らし: yotei 2026 005001 扱銀行の行 :	QA-002	決定済み（修正せず）	1e67ff9d
-G11-xls-boundary	照らし: yotei 2026 999999 #### や誤りの値 :	QA-143		c252d83f
 G13-atena-nl20	照らし: nl20a.pdf ラベルに「二行目」が出る	QA-136		da39a3ee
 G13-atena-nl20	照らし: nl20b.pdf ラベルに「二行目」が出る	QA-136		da39a3ee
 G2-F004-qa005	must expect-text iIsekiTourokuNo 300099	QA-005		fcfe98e2
@@ -307,9 +300,3 @@ redo-RE-K35-ctrl6	must expect-value-sql iKaihiFrom.SelectedValue SELECT ID_Kaihi
 redo-RE-K35-ctrl6	must expect-text iTaishoYM 2026/12	QA-005		9c572c3d
 redo-RE-K35-ctrl6	must expect-text iSearch 10002	QA-005	宛名ラベルの検索の欄	88809734
 redo-RE-K35-ctrl6	must expect-value grid.RowCount 3	QA-005	実際 0（検索の欄に見えない字が残る）	60c061a7
-redo-RE-K37-bnd	照らし: re-yotei-2026-000102.xlsx 「#」で出るセル	QA-143		43065cb8
-redo-RE-K37-bnd	照らし: re-meisai-2026-000102.xlsx 「#」で出るセル	QA-143	6 桁の月額	f0ccef4a
-redo-RE-K38-r027	照らし: Yotei 2005 002005 「#」で出るセル	QA-143		065afa05
-redo-RE-K38-r027	照らし: Yotei 102 000102 「#」で出るセル	QA-143		43065cb8
-redo-RE-K38-r027	照らし: Jisseki 2005 002005_1 「#」で出るセル	QA-143		e182e98c
-redo-RE-K38-r027	照らし: Jisseki 102 000102_1 「#」で出るセル	QA-143		f0ccef4a
