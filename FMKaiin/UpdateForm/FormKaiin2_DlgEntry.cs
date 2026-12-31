@@ -624,16 +624,15 @@ namespace App
             sgrid_kaihiIshikai.EndAdd(dvKaiinKaihiIshikai);
 
             // コントロールのDBバインド
-            sctl_kaihiIshikai = new SControlDB(this, getDataRowKaihiIshikai);
+            //¶ 2026/12/31 CC 行を返す関数ではなく、一覧を渡す。入力中に行が消えるなどして、指している行が変わったとき、打った値を別の行へ書き戻さない（QA-063）。
+            //¶ 2026/12/31 CC 行が変わったときに入力欄を読み直すのも、SControlDB が行う
+            sctl_kaihiIshikai = new SControlDB(this, sgrid_kaihiIshikai);
             sctl_kaihiIshikai.Add(new SControlDBCombo(t_kaiin_kaihi.FID_Kaihi, iIshikai) { UpdateRunEx = ishikaiUpdateRunEx }); // 医師会ID //¶ 2026/12/30 CC ほかの行と同じ会費は入れさせない（QA-015）
             sctl_kaihiIshikai.Add(new SControlDBCombo(t_kaiin_kaihi.FKaihiShiharai, iIshikaiShiharai)); // 支払方法
             sctl_kaihiIshikai.EndAdd(AppSControlRule.Rule);
 
-            //¶ 2026/12/15 CC 行が変わったら、入力欄を読み直す（登録が無く、2行目以降でも1行目の値のままだった）
-            dvKaiinKaihiIshikai.RowFetchDemand += dvKaiinKaihiIshikai_RowFetchDemand;
-
             changeFilterKaihiIshikai(); // 表示中会員の情報のみへフィルタ
-            rowFetchKaihiIshikai(); // コントロール値セット(グリッド初期表示値)
+            sctl_kaihiIshikai.FetchRow(); // コントロール値セット(グリッド初期表示値) //¶ 2026/12/31 CC 絞り込みで、指している行が入れ替わったので、読み直す（QA-063）
 
             // --タブ1--
             sctl.Add(new SControlDBCombo(t_kaiin.FID_Shinryoka_Main, iTantoMainKamoku)); // 診療科目(主)
@@ -802,7 +801,7 @@ namespace App
             sgrid_shinryo.EndAdd(dvKaiinShinryo);
 
             // コントロールのDBバインド
-            sctl_shinryo = new SControlDB(this, getDataRowShinryo);
+            sctl_shinryo = new SControlDB(this, sgrid_shinryo); //¶ 2026/12/31 CC 一覧を渡す（QA-063）
             sctl_shinryo.Add(new SControlDBCombo(t_kaiin_shinryoka.FID_Shinryoka, iTantoKamoku));
             sctl_shinryo.EndAdd(AppSControlRule.Rule);
 
@@ -812,7 +811,7 @@ namespace App
             dvKaiinShinryo.RowFetchDemand += dvKaiinShinryo_RowFetchDemand;
 
             changeFilterShinryoka(); // 表示中会員の情報のみへフィルタ
-            rowFetchShinryo(); // コントロール値セット(グリッド初期表示値)
+            sctl_shinryo.FetchRow(); // コントロール値セット(グリッド初期表示値) //¶ 2026/12/31 CC 絞り込みで、指している行が入れ替わったので、読み直す（QA-063）
 
             //-----所属学会Grid準備-----
             // ■コントロール設定
@@ -835,7 +834,7 @@ namespace App
             sgrid_gakkai.EndAdd(dvKaiinGakkai);
 
             // コントロールのDBバインド
-            sctl_gakkai = new SControlDB(this, getDataRowGakkai);
+            sctl_gakkai = new SControlDB(this, sgrid_gakkai); //¶ 2026/12/31 CC 一覧を渡す（QA-063）
             sctl_gakkai.Add(new SControlDBCombo(t_kaiin_gakkai.FID_Gakkai, iSyozokuGakkai));
             sctl_gakkai.EndAdd(AppSControlRule.Rule);
 
@@ -845,7 +844,7 @@ namespace App
             dvKaiinGakkai.RowFetchDemand += dvKaiinGakkai_RowFetchDemand;
 
             changeFilterGakkai(); // 表示中会員の情報のみへフィルタ
-            rowFetchGakkai(); // コントロール値セット(グリッド初期表示値)
+            sctl_gakkai.FetchRow(); // コントロール値セット(グリッド初期表示値) //¶ 2026/12/31 CC 絞り込みで、指している行が入れ替わったので、読み直す（QA-063）
 
             //-----参加医会Grid準備-----
             // ■コントロール設定
@@ -882,7 +881,7 @@ namespace App
             sgrid_kaihi.EndAdd(dvKaiinKaihi);
 
             // コントロールのDBバインド
-            sctl_kaihi = new SControlDB(this, getDataRowKaihi);
+            sctl_kaihi = new SControlDB(this, sgrid_kaihi); //¶ 2026/12/31 CC 一覧を渡す（QA-063）
             sctl_kaihi.Add(new SControlDBCombo(t_kaiin_kaihi.FID_Kaihi, iSankaIkai) { UpdateRunEx = sankaIkaiUpdateRunEx }); //¶ 2026/12/30 CC ほかの行と同じ会費は入れさせない（QA-015）
             sctl_kaihi.Add(new SControlDBCombo(t_kaiin_kaihi.FKaihiShiharai, iShiharai));
             sctl_kaihi.EndAdd(AppSControlRule.Rule);
@@ -893,7 +892,7 @@ namespace App
             dvKaiinKaihi.RowFetchDemand += dvKaiinKaihi_RowFetchDemand;
 
             changeFilterKaihi(); // 表示中会員の情報のみへフィルタ
-            rowFetchKaihi(); // コントロール値セット(グリッド初期表示値)
+            sctl_kaihi.FetchRow(); // コントロール値セット(グリッド初期表示値) //¶ 2026/12/31 CC 絞り込みで、指している行が入れ替わったので、読み直す（QA-063）
 
             //-----異動情報Grid準備-----
             // ■Grid設定
@@ -1441,38 +1440,6 @@ namespace App
             dvKaiinKaihiIshikai.RowFilterQuery(filter);
         }
 
-        /// <summary>
-        /// Gridカレント行の内容を各コントロールにセットします(医師会会員grid)
-        /// </summary>
-        void rowFetchKaihiIshikai()
-        {
-            if (sctl_kaihiIshikai == null)
-            {
-                //				Debug.WriteLine("SControlDBが設定されていません。");
-                return;
-            }
-
-            if (dvKaiinKaihiIshikai.CurrentRow == null)
-            {
-                // 現在行がないので、コントロールの内容をクリアする。
-                sctl_kaihiIshikai.ClearAll();
-            }
-            else
-            {
-                // 現在行を取得
-                sctl_kaihiIshikai.FetchAll();
-            }
-        }
-
-        /// <summary>
-        /// 変更要求処理(医師会会員Grid)
-        /// </summary>
-        void dvKaiinKaihiIshikai_RowFetchDemand(object sender, EventArgs e)
-        {
-            // コントロール値セット
-            rowFetchKaihiIshikai();
-        }
-
         //¶ 2026/12/30 CC ここから 同じ会費の 2 行めを止める（QA-015）。
         //¶ 2026/12/30 CC 支払方法は会費ごとに 1 つしか覚えないので（Kaiin.AddKaihi）、同じ会費が 2 行あると、引落データの支払方法がどちらか一方にまとまる
         /// <summary>
@@ -1815,20 +1782,6 @@ namespace App
         }
 
         /// <summary>
-        /// 診療科目gridの現在行を返します。
-        /// </summary>
-        /// <returns>現在行</returns>
-        DataRow getDataRowShinryo()
-        {
-            if (dvKaiinShinryo.CurrentRow != null && dvKaiinShinryo.Count > 0)
-            {
-                return dvKaiinShinryo.CurrentRow.Row;
-            }
-
-            return null;
-        }
-
-        /// <summary>
         /// フィルタ変更(t_kaiin_shinryoka)
         /// </summary>
         void changeFilterShinryoka()
@@ -1843,31 +1796,6 @@ namespace App
 
             // 適用
             dvKaiinShinryo.RowFilterQuery(filter);
-        }
-
-        /// <summary>
-        /// Gridカレント行の内容を各コントロールにセットします(担当診療Grid)
-        /// </summary>
-        void rowFetchShinryo()
-        {
-            if (sctl_shinryo == null)
-            {
-//				Debug.WriteLine("SControlDBが設定されていません。");
-                return;
-            }
-
-            if (dvKaiinShinryo.CurrentRow == null)
-            {
-                // 現在行がないので、コントロールの内容をクリアする。
-                sctl_shinryo.ClearAll();
-            }
-            else
-            {
-                // 現在行を取得
-                sctl_shinryo.FetchAll();
-            }
-
-            //setEnableFunctionButton();
         }
 
         /// <summary>
@@ -1937,9 +1865,6 @@ namespace App
         {
             // 再フィルタ
             changeFilterShinryoka();
-
-            // コントロール値セット
-            rowFetchShinryo();
         }
 
         // --学会Grid--
@@ -1962,20 +1887,6 @@ namespace App
         }
 
         /// <summary>
-        /// 所属学会gridの現在行を返します。
-        /// </summary>
-        /// <returns>現在行</returns>
-        DataRow getDataRowGakkai()
-        {
-            if (dvKaiinGakkai.CurrentRow != null && dvKaiinGakkai.Count > 0)
-            {
-                return dvKaiinGakkai.CurrentRow.Row;
-            }
-
-            return null;
-        }
-
-        /// <summary>
         /// フィルタ変更(t_kaiin_gakkai)
         /// </summary>
         void changeFilterGakkai()
@@ -1990,31 +1901,6 @@ namespace App
 
             // 適用
             dvKaiinGakkai.RowFilterQuery(filter);
-        }
-
-        /// <summary>
-        /// Gridカレント行の内容を各コントロールにセットします(所属学会Grid)
-        /// </summary>
-        void rowFetchGakkai()
-        {
-            if (sctl_gakkai == null)
-            {
-//				Debug.WriteLine("SControlDBが設定されていません。");
-                return;
-            }
-
-            if (dvKaiinGakkai.CurrentRow == null)
-            {
-                // 現在行がないので、コントロールの内容をクリアする。
-                sctl_gakkai.ClearAll();
-            }
-            else
-            {
-                // 現在行を取得
-                sctl_gakkai.FetchAll();
-            }
-
-            //setEnableFunctionButton();
         }
 
         /// <summary>
@@ -2084,9 +1970,6 @@ namespace App
         {
             // 再フィルタ
             changeFilterGakkai();
-
-            // コントロール値セット
-            rowFetchGakkai();
         }
 
         // --参加医会Grid--
@@ -2155,31 +2038,6 @@ namespace App
 
             // 適用
             dvKaiinKaihi.RowFilterQuery(filter);
-        }
-
-        /// <summary>
-        /// Gridカレント行の内容を各コントロールにセットします(参加医会Grid)
-        /// </summary>
-        void rowFetchKaihi()
-        {
-            if (sctl_kaihi == null)
-            {
-//				Debug.WriteLine("SControlDBが設定されていません。");
-                return;
-            }
-
-            if (dvKaiinKaihi.CurrentRow == null)
-            {
-                // 現在行がないので、コントロールの内容をクリアする。
-                sctl_kaihi.ClearAll();
-            }
-            else
-            {
-                // 現在行を取得
-                sctl_kaihi.FetchAll();
-            }
-
-            //setEnableFunctionButton();
         }
 
         /// <summary>
@@ -2253,9 +2111,6 @@ namespace App
         {
             // 再フィルタ
             changeFilterKaihi();
-
-            // コントロール値セット
-            rowFetchKaihi();
         }
 
         // --異動情報Grid--

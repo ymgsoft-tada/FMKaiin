@@ -331,7 +331,9 @@ namespace App
             sgrid_shinryo.EndAdd(dvIryokikanShinryo);
 
             // コントロールのDBバインド
-            sctl_shinryo = new SControlDB(this, getDataRowShinryo);
+            //¶ 2026/12/31 CC 行を返す関数ではなく、一覧を渡す。入力中に行が消えるなどして、指している行が変わったとき、打った値を別の行へ書き戻さない（QA-063）。
+            //¶ 2026/12/31 CC 行が変わったときに入力欄を読み直すのも、SControlDB が行う
+            sctl_shinryo = new SControlDB(this, sgrid_shinryo);
             sctl_shinryo.Add(new SControlDBCombo(t_iryokikan_shinryoka.FID_Shinryoka, iHyoboKamoku));
             sctl_shinryo.Add(new SControlDBCheckBox(t_iryokikan_shinryoka.FChk_Shinryoka, iShinryoKamokuChk));
             sctl_shinryo.EndAdd(AppSControlRule.Rule);
@@ -345,7 +347,7 @@ namespace App
             dvIryokikanShinryo.RowFetchDemand += dvIryokikanShinryo_RowFetchDemand;
 
             changeFilterShinryoka(); // 表示中会員の情報のみへフィルタ
-            rowFetchShinryo(); // コントロール値セット(グリッド初期表示値)
+            sctl_shinryo.FetchRow(); // コントロール値セット(グリッド初期表示値) //¶ 2026/12/31 CC 絞り込みで、指している行が入れ替わったので、読み直す（QA-063）
 
             //¶ 2026/12/07 CC ここから Enter・Tab でフォーカスを移す順番。一覧は、行の最初と最後の入力列の番号を渡す
             AppSFocusOrder order = new AppSFocusOrder(this);
@@ -424,20 +426,6 @@ namespace App
         }
 
         /// <summary>
-        /// 診療科目gridの現在行を返します。
-        /// </summary>
-        /// <returns>現在行</returns>
-        DataRow getDataRowShinryo()
-        {
-            if (dvIryokikanShinryo.CurrentRow != null && dvIryokikanShinryo.Count > 0)
-            {
-                return dvIryokikanShinryo.CurrentRow.Row;
-            }
-
-            return null;
-        }
-
-        /// <summary>
         /// フィルタ変更(t_iryokikan_shinryoka)
         /// </summary>
         void changeFilterShinryoka()
@@ -452,28 +440,6 @@ namespace App
 
             // 適用
             dvIryokikanShinryo.RowFilterQuery(filter);
-        }
-
-        /// <summary>
-        /// Gridカレント行の内容を各コントロールにセットします(標榜診療科目Grid)
-        /// </summary>
-        void rowFetchShinryo()
-        {
-            if (sctl_shinryo == null)
-            {
-                return;
-            }
-
-            if (dvIryokikanShinryo.CurrentRow == null)
-            {
-                // 現在行がないので、コントロールの内容をクリアする。
-                sctl_shinryo.ClearAll();
-            }
-            else
-            {
-                // 現在行を取得
-                sctl_shinryo.FetchAll();
-            }
         }
 
         /// <summary>
@@ -578,9 +544,6 @@ namespace App
         {
             // 再フィルタ
             changeFilterShinryoka();
-
-            // コントロール値セット
-            rowFetchShinryo();
         }
 
         /// <summary>

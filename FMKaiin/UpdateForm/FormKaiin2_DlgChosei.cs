@@ -152,7 +152,9 @@ namespace App
             });
             sgrid.EndAdd(dvGrid);
 
-            sctl = new SControlDB(this, getDataRow);
+            //¶ 2026/12/31 CC 行を返す関数ではなく、一覧を渡す。入力中に行が消えるなどして、指している行が変わったとき、打った値を別の行へ書き戻さない（QA-063）。
+            //¶ 2026/12/31 CC 行が変わったときに入力欄を読み直すのも、SControlDB が行う
+            sctl = new SControlDB(this, sgrid);
             sctl.Add(new SControlDBDate(t_kaiin_chosei.FKCS_DateYM, iDateYM) { UpdateRunEx = dateYMUpdateRunEx }); //¶ 2026/12/30 CC ほかの行と月分・会費の両方が同じになる入力をさせない（QA-015）
             sctl.Add(new SControlDBCombo(t_kaiin_chosei.FID_Kaihi, iKaihi) { UpdateRunEx = kaihiUpdateRunEx }); //¶ 2026/12/30 CC 同上（QA-015）
             sctl.Add(new SControlDBCombo(t_kaiin_chosei.FKCS_Shiharai, iShiharai));
@@ -160,19 +162,9 @@ namespace App
             sctl.Add(new SControlDBText(t_kaiin_chosei.FKCS_Memo, iMemo));
             sctl.EndAdd(AppSControlRule.Rule);
 
-            rowFetch();
-
-            // イベント登録
-            grid.RowColChange += grid_RowColChange;
-
             grid.Select();
 
             base.FormFrame_Shown(sender, e);
-        }
-
-        private void grid_RowColChange(object sender, SDataGridRowColChangeEventArgs e)
-        {
-            rowFetch();
         }
 
         /// <summary>
@@ -331,26 +323,6 @@ namespace App
         }
         //¶ 2026/12/30 CC ここまで
 
-        /// <summary>
-        /// 指している行の内容を、入力欄にセットします（行が無ければ、入力欄を空にします）
-        /// </summary>
-        void rowFetch()
-        {
-            if (sctl == null)
-            {
-                return;
-            }
-
-            if (dvGrid.Count == 0 || dvGrid.CurrentRow == null)
-            {
-                sctl.ClearAll();
-            }
-            else
-            {
-                sctl.FetchAll();
-            }
-        }
-
         /// <summary>画面を破棄するときに、一覧のビューを解放する。</summary>
         protected override void FormFrame_Disposed(object sender, EventArgs e)
         {
@@ -363,7 +335,7 @@ namespace App
         }
 
         /// <summary>
-        /// 入力欄とやり取りする行（グリッドで指している行）
+        /// 入力している行（グリッドで指している行）。行へ書き戻すときの検査（QA-015）で使う
         /// </summary>
         DataRow getDataRow()
         {
@@ -402,7 +374,6 @@ namespace App
             sgrid.SetRow(dvGrid.Count - 1);
             sgrid.Select();
             grid.Col = 0;
-            rowFetch();
             sgrid.SelectInput();
         }
 
@@ -418,15 +389,10 @@ namespace App
 
             if (AppMsgBox.Show(this, AppMsgBoxIndex.DeleteSelectedRow) == DialogResult.Yes)
             {
-                dvGrid.Delete();
-
-                //¶ 2026/12/04 CC 先に、入力欄を、新しく指している行の内容にする（引落データの編集画面と同じ作り。
-                //¶ 2026/12/04 CC 入力欄にフォーカスがあるまま消すと、下の Select でフォーカスが外れるときに、入力欄に残っている「消した行の値」が、次の行へ書き戻される）
-                rowFetch();
+                dvGrid.Delete(); //¶ 2026/12/31 CC 入力欄を、新しく指している行の内容にするのは、SControlDB が行う（QA-063）
 
                 // 入力状態になっているかもしれないので、グリッドへフォーカスを移す
                 sgrid.Select();
-                rowFetch();
             }
         }
 

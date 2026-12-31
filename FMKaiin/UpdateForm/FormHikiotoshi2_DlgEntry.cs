@@ -151,7 +151,9 @@ namespace App
             });
             sgrid.EndAdd(dvHiki);
 
-            sctl = new SControlDB(this, getDataRow);
+            //¶ 2026/12/31 CC 行を返す関数ではなく、一覧を渡す。入力中に行が消えるなどして、指している行が変わったとき、打った値を別の行へ書き戻さない（QA-063）。
+            //¶ 2026/12/31 CC 行が変わったときに入力欄を読み直すのも、SControlDB が行う
+            sctl = new SControlDB(this, sgrid);
             SControlDBCombo cmb = new SControlDBCombo(t_hikiotoshi.FID_Kaihi, iKaihi);
             cmb.UpdateRunEx = cmbUpdateRunEx;
             sctl.Add(cmb);
@@ -160,11 +162,9 @@ namespace App
             sctl.Add(new SControlDBText(t_hikiotoshi.FHiki_Memo, iMemo));
             sctl.EndAdd(AppSControlRule.Rule);
 
-            rowFetch();
             calcTotal();
 
             // イベント登録
-            grid.RowColChange += grid_RowColChange;
             iCost.ValueChanged += iCost_ValueChanged;
 
             grid.Select();
@@ -322,11 +322,6 @@ namespace App
             calcTotal();
         }
 
-        private void grid_RowColChange(object sender, SDataGridRowColChangeEventArgs e)
-        {
-            rowFetch();
-        }
-
         /// <summary>
         /// 引落金額の合計の更新
         /// </summary>
@@ -342,22 +337,7 @@ namespace App
         }
 
         /// <summary>
-        /// 指している行の内容を、入力欄にセットします（行が無ければ、入力欄を空にします）
-        /// </summary>
-        void rowFetch()
-        {
-            if (dvHiki.CurrentRow == null)
-            {
-                sctl.ClearAll();
-            }
-            else
-            {
-                sctl.FetchAll();
-            }
-        }
-
-        /// <summary>
-        /// 入力欄とやり取りする行（グリッドで指している行）
+        /// 入力している行（グリッドで指している行）。参加医会を行へ書き戻すときの処理で使う
         /// </summary>
         DataRow getDataRow()
         {
@@ -445,15 +425,10 @@ namespace App
 
             if (AppMsgBox.Show(this, AppMsgBoxIndex.DeleteSelectedRow) == DialogResult.Yes)
             {
-                dvHiki.Delete();
-
-                //¶ 2026/12/04 CC 先に、入力欄を、新しく指している行の内容にする。
-                //¶ 2026/12/04 CC 入力欄にフォーカスがあるまま消すと、下の Select でフォーカスが外れるときに、入力欄に残っている「消した行の値」が、次の行へ書き戻されていた
-                rowFetch();
+                dvHiki.Delete(); //¶ 2026/12/31 CC 入力欄を、新しく指している行の内容にするのは、SControlDB が行う（QA-063）
 
                 // 入力状態になっているかもしれないので、グリッドへフォーカスを移す
                 sgrid.Select();
-                rowFetch();
                 calcTotal();
             }
         }
