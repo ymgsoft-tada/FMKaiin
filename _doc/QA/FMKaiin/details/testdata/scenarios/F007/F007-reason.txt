@@ -1,0 +1,59 @@
+# F007: 読み込めないファイルの知らせが、理由ごとに分かれる（QA-068）
+#   期待値
+#     ほかのアプリケーションが共有なしで開いているファイル: 使用中と知らせる。中身のことは言わない
+#     見出しは正しく、途中の行の引用符が閉じていない CSV: 中身が壊れていると知らせる
+#     見出しの行も読めない（1 行目の引用符が閉じていない）ファイル: 申請情報CSVではないと知らせる
+#     どの知らせの後も、同じ画面のまま、正しい CSV を読み直して取り込める
+#   CSV は、作業フォルダーに複製される data\mamis（中身はすべて架空）と、シナリオの中で作るもの
+#qa QA-068
+#errlog-ok out\locked.csv' にアクセスできません
+#errlog-ok 行 3 を解析できません
+#errlog-ok 行 1 を解析できません
+#db demo
+#timeout 600
+login 1 mihon
+wait-long FormMain2 120
+click btnMamisImport
+wait FormMamisImport2
+# 使用中
+put out\locked.csv \s
+copy data\mamis\d02.csv out\locked.csv
+lock out\locked.csv
+set iFile out\locked.csv
+vkey F11
+msgbox OK ほかのアプリケーションで使用中
+wait FormMamisImport2
+unlock
+# 使用中でなくなれば、同じファイルを読める
+vkey F11
+wait-long FormMamisImport2_DlgConfirm 60
+must expect-text lblSummary CSVの会員数：3名*
+key F12
+wait FormMamisImport2
+# 途中の行の引用符が閉じていない
+put out\broken.csv 申請区分,医籍登録番号,氏名_姓,氏名_名,生年月日,性別,主たる診療科コード,所属施設の名称,入会年月日,退会_第3階層_退会日,更新日時,申請日時\r\n03,300001,"見本","太郎",1965/04/12,,,,,,,\r\n03,300002,"見"本","花子",1972/09/03,,,,,,,\r\n
+set iFile out\broken.csv
+vkey F11
+msgbox OK 中身が壊れている
+wait FormMamisImport2
+# 見出しの行も読めない
+put out\badhead.csv "申請"区分,医籍登録番号\r\n03,300001\r\n
+set iFile out\badhead.csv
+vkey F11
+msgbox OK MAMISの申請情報CSVではありません
+wait FormMamisImport2
+must expect-sql 0 SELECT COUNT(*) FROM t_mamis_log
+# 正しいファイルを選び直して取り込む
+set iFile data\mamis\d02.csv
+vkey F11
+wait-long FormMamisImport2_DlgConfirm 60
+must expect-text lblSummary CSVの会員数：3名*
+key F11
+msgbox Yes
+wait-long FormMamisImport2_DlgLog 120
+key F12
+wait FormMamisImport2
+must expect-sql 1 SELECT COUNT(*) FROM t_mamis_log
+must expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 1 AND Kaiin_Mail1 = 'taro.mihon@example.jp'
+key F12
+wait FormMain2

@@ -119,6 +119,10 @@ namespace App
                 case AppExcel2.eResult.NotFoundData:
                     AppMsgBox.Show(this, AppMsgBoxIndex.NotFoundDataExport);
                     break;
+                case AppExcel2.eResult.CannotFileSave:
+                    //¶ 2026/12/31 CC 保存先のファイルが開かれている場合など。確かめることと保存先を知らせる（PDF の保存と同じ）
+                    AppMsgBox.Show(this, AppMsgBoxIndex.FailedSaveExcelFile, xls.FilePath);
+                    break;
                 default:
                     AppMsgBox.Show(this, AppMsgBoxIndex.FailedExcelFile);
                     break;

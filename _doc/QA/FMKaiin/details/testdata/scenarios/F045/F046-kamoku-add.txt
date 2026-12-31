@@ -1,0 +1,72 @@
+# F046-kamoku-add 医療機関マスタの追加: 標榜科目に空の行があると、登録で止まる。直せば登録できる。同じ科目の 2 行は、そのまま登録できる
+#   期待値: 台帳 QA-102。止めるのは空の行だけと決まった。動きは、会員データの入力画面の一覧と同じ
+#   科目の一覧は診療科コード順: index:3 = ID 4、index:4 = ID 5
+#qa QA-102
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait-long FormMain2 60
+click navMaster
+click btnMasterIryoKikan
+wait FormMasterIryoKikan2
+# 1 標榜科目が 0 行でも、登録できる
+key F2
+wait FormMasterIryoKikan2_DlgEntry
+type iCode 99990
+type iShisetsuName 科目なしの確認
+key F11
+wait FormMasterIryoKikan2
+must expect-sql 1 SELECT COUNT(*) FROM t_iryokikan WHERE IRK_Code = 99990
+# 2 2 行めが空なら、その行で止まる
+key F2
+wait FormMasterIryoKikan2_DlgEntry
+type iCode 99991
+type iShisetsuName 空の行の確認
+click btnKamokuAdd
+set iHyoboKamoku index:3
+click btnKamokuAdd
+focus iCode
+key F11
+must expect-tooltip 空欄にする事はできません
+capture blank
+wait FormMasterIryoKikan2_DlgEntry
+must expect-focus iHyoboKamoku
+must expect-value grid_Sinryo.Row 1
+must expect-sql 0 SELECT COUNT(*) FROM t_iryokikan WHERE IRK_Code = 99991
+# 3 行が 2 つとも空なら、上の行で止まる
+select-row grid_Sinryo 0 0
+click btnKamokuDel
+msgbox Yes
+wait FormMasterIryoKikan2_DlgEntry
+click btnKamokuAdd
+must expect-value dvIryokikanShinryo.Count 2
+key F11
+must expect-tooltip 空欄にする事はできません
+wait FormMasterIryoKikan2_DlgEntry
+must expect-focus iHyoboKamoku
+must expect-value grid_Sinryo.Row 0
+# 4 直せば、そのまま登録できる（2 行めは、欄にとどまったまま F11。書き戻した後の値で調べる）
+set iHyoboKamoku index:3
+select-row grid_Sinryo 1 0
+call sgrid_shinryo.SelectInput
+set iHyoboKamoku index:4
+vkey F11
+wait FormMasterIryoKikan2
+must expect-sql 1 SELECT COUNT(*) FROM t_iryokikan WHERE IRK_Code = 99991
+must expect-sql 2 SELECT COUNT(*) FROM t_iryokikan_shinryoka AS s INNER JOIN t_iryokikan AS k ON s.ID_Iryokikan = k.ID_Iryokikan WHERE k.IRK_Code = 99991
+must expect-sql 4/5 SELECT MIN(s.ID_Shinryoka) & '/' & MAX(s.ID_Shinryoka) FROM t_iryokikan_shinryoka AS s INNER JOIN t_iryokikan AS k ON s.ID_Iryokikan = k.ID_Iryokikan WHERE k.IRK_Code = 99991
+# 5 同じ科目の 2 行は、知らせずに登録できる
+key F2
+wait FormMasterIryoKikan2_DlgEntry
+type iCode 99992
+type iShisetsuName 同じ科目の確認
+click btnKamokuAdd
+set iHyoboKamoku index:3
+click btnKamokuAdd
+set iHyoboKamoku index:3
+press Tab
+sleep 300
+must expect-no-tooltip
+key F11
+wait FormMasterIryoKikan2
+must expect-sql 2 SELECT COUNT(*) FROM t_iryokikan_shinryoka AS s INNER JOIN t_iryokikan AS k ON s.ID_Iryokikan = k.ID_Iryokikan WHERE k.IRK_Code = 99992 AND s.ID_Shinryoka = 4

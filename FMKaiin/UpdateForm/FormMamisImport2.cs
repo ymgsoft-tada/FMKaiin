@@ -88,6 +88,12 @@ namespace App
                 case AppMamisImport.eResult.NotMamisFile:
                     AppMsgBox.Show(this, AppMsgBoxIndex.NotMamisImportFile);
                     return;
+                case AppMamisImport.eResult.FileInUse: //¶ 2026/12/31 CC 追加（QA-068）
+                    AppMsgBox.Show(this, AppMsgBoxIndex.MamisImportFileInUse);
+                    return;
+                case AppMamisImport.eResult.BrokenFile: //¶ 2026/12/31 CC 追加（QA-068）
+                    AppMsgBox.Show(this, AppMsgBoxIndex.BrokenMamisImportFile);
+                    return;
                 case AppMamisImport.eResult.OpenFileFailed:
                     AppMsgBox.Show(this, AppMsgBoxIndex.CannotOpenMamisImportFile);
                     return;

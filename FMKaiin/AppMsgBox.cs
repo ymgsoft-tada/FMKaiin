@@ -297,7 +297,7 @@ namespace App
 		/// </summary>
 		NotFoundIryoKikan,
 		/// <summary>
-		/// 対象外のファイルか、他で使用中の為ファイルをオープンできません。
+		/// ファイルを読み込めませんでした。\r\nファイルがあるか、ファイルを開く権限があるかを確かめてから、やり直してください。
 		/// </summary>
 		CannotOpenMamisImportFile,
 		/// <summary>
@@ -376,6 +376,18 @@ namespace App
 		/// 会費マスターに無い会費の引落データがあります。\r\nどの納付書の会費か分からないため、納付書には入りません。
 		/// </summary>
 		NotFoundHikiotoshiKaihiNofusho,
+		/// <summary>
+		/// ファイルがほかのアプリケーションで使用中のため、読み込めません。\r\nファイルを閉じてから、やり直してください。
+		/// </summary>
+		MamisImportFileInUse,
+		/// <summary>
+		/// ファイルの中身が壊れているため、読み込めません。\r\nMAMISから出力し直したファイルを指定してください。
+		/// </summary>
+		BrokenMamisImportFile,
+		/// <summary>
+		/// Excelを保存できませんでした。保存先のファイルを開いていないか、保存先に書き込めるかを確かめてください。\r\n{0}
+		/// </summary>
+		FailedSaveExcelFile,
 	};
 	
 	/// <summary>
@@ -708,7 +720,7 @@ namespace App
 				MessageBoxIcon.Warning,
 				MessageBoxDefaultButton.Button1,
 				"警告",
-				"対象外のファイルか、他で使用中の為ファイルをオープンできません。"),
+				"ファイルを読み込めませんでした。\r\nファイルがあるか、ファイルを開く権限があるかを確かめてから、やり直してください。"),
 			new AppMsgBoxData(
 				MessageBoxButtons.OK,
 				MessageBoxIcon.Warning,
@@ -823,6 +835,24 @@ namespace App
 				MessageBoxDefaultButton.Button1,
 				"警告",
 				"会費マスターに無い会費の引落データがあります。\r\nどの納付書の会費か分からないため、納付書には入りません。"),
+			new AppMsgBoxData(
+				MessageBoxButtons.OK,
+				MessageBoxIcon.Warning,
+				MessageBoxDefaultButton.Button1,
+				"警告",
+				"ファイルがほかのアプリケーションで使用中のため、読み込めません。\r\nファイルを閉じてから、やり直してください。"),
+			new AppMsgBoxData(
+				MessageBoxButtons.OK,
+				MessageBoxIcon.Warning,
+				MessageBoxDefaultButton.Button1,
+				"警告",
+				"ファイルの中身が壊れているため、読み込めません。\r\nMAMISから出力し直したファイルを指定してください。"),
+			new AppMsgBoxData(
+				MessageBoxButtons.OK,
+				MessageBoxIcon.Warning,
+				MessageBoxDefaultButton.Button1,
+				"警告",
+				"Excelを保存できませんでした。保存先のファイルを開いていないか、保存先に書き込めるかを確かめてください。\r\n{0}"),
 		};
 	}
 	

@@ -47,6 +47,12 @@ namespace App
         /// </summary>
         Dictionary<SCheckBox, AppMamisImport.ItemGroup> chks = new Dictionary<SCheckBox, AppMamisImport.ItemGroup>();
 
+        //¶ 2026/12/31 CC 追加（QA-073）
+        /// <summary>
+        /// 画面を表示したときの、取り込まない項目のキー（閉じるときに、変更があったかを調べる）
+        /// </summary>
+        List<string> shownOffKeys = null;
+
         /// <summary>
         /// コンストラクタ
         /// </summary>
@@ -78,6 +84,8 @@ namespace App
                     pair.Key.Checked = (offs.Contains(pair.Value.Key) == false);
                 }
             }
+
+            shownOffKeys = getOffKeys(); //¶ 2026/12/31 CC 追加（QA-073）
 
             base.FormFrame_Shown(sender, e);
         }
@@ -180,6 +188,26 @@ namespace App
             funcKeys.On(FuncMamisImport_DlgItems.Cancel, formClose);
         }
 
+        //¶ 2026/12/31 CC 追加。ほかの登録の画面と同じく、変更があったときだけ、破棄の確認を出す（QA-073）
+        /// <summary>
+        /// 閉じる処理
+        /// </summary>
+        protected override void FormFrame_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            if (formCloseReason != FormCloseReason.Save)
+            {
+                if (shownOffKeys != null && shownOffKeys.SequenceEqual(getOffKeys()) == false)
+                {
+                    if (AppMsgBox.Show(this, AppMsgBoxIndex.CancelClose) == DialogResult.No)
+                    {
+                        e.Cancel = true;
+                    }
+                }
+            }
+
+            base.FormFrame_FormClosing(sender, e);
+        }
+
         /// <summary>
         /// 全て選択（初期状態に戻す）
         /// </summary>
@@ -191,12 +219,12 @@ namespace App
             }
         }
 
+        //¶ 2026/12/31 CC 閉じるときの変更の有無の確かめでも使うので、saveClose から分けた（QA-073）
         /// <summary>
-        /// 登録
+        /// チェックの付いていない項目（取り込まない項目）のキーを取得します。常に取り込む項目は含みません。
         /// </summary>
-        void saveClose()
+        List<string> getOffKeys()
         {
-            //¶ 2026/12/03 CC 保存するのは「取り込まない項目」。全てのチェックを外しても、常に取り込む項目は残る
             List<string> offs = new List<string>();
 
             foreach (KeyValuePair<SCheckBox, AppMamisImport.ItemGroup> pair in chks)
@@ -207,7 +235,16 @@ namespace App
                 }
             }
 
-            if (AppMamisImport.SaveOffKeys(offs) == false)
+            return offs;
+        }
+
+        /// <summary>
+        /// 登録
+        /// </summary>
+        void saveClose()
+        {
+            //¶ 2026/12/03 CC 保存するのは「取り込まない項目」。全てのチェックを外しても、常に取り込む項目は残る
+            if (AppMamisImport.SaveOffKeys(getOffKeys()) == false)
             {
                 AppMsgBox.Show(this, AppMsgBoxIndex.FailedSaveMamisImportItems);
                 return;

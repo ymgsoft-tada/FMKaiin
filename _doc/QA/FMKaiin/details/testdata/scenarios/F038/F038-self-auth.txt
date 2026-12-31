@@ -1,0 +1,74 @@
+# F038-self-auth 自分の権限を一般に下げて戻ると、メイン画面が、一般の担当者でログインしたときと同じ表示になる。マスター設定の中身は開いたままにならない。上げて戻ると、管理者の表示に戻る
+#   期待値: F002-auth-ippan・F002-auth-admin と同じ表示（QA-097 の「正しくは」）
+#   コード 1（見本　花子）が、ログインする管理者。管理者を 2 人にして、自分を一般にできるようにする
+#   権限を上げる操作は、一般には入口が無いので画面ではできない。隠れたメニューを call で出して起こす
+#qa QA-097
+#db qa-demo
+#timeout 900
+sql UPDATE t_tantosha SET TNT_Auth = 2 WHERE CD_Tanto = 2
+login 1 mihon
+wait-long FormMain2 60
+click navMaster
+click btnMasterTantosha
+wait FormMasterTantosha2
+select-row grid 0
+key F3
+wait FormMasterTantosha2_DlgEntry
+expect-text iCode 1
+set iAuth index:1
+key F11
+wait FormMasterTantosha2
+expect-sql 1 SELECT COUNT(*) FROM t_tantosha WHERE CD_Tanto = 1 AND TNT_Auth = 3
+key F12
+wait FormMain2
+capture down
+must expect-visible navMaster false
+must expect-visible btnMasterTantosha false
+must expect-visible btnDataRestore false
+must expect-value btnRemoteSupport.Left 169
+must expect-value btnLogout.Left 326
+must expect-value lblHeading.Text 会員登録
+must expect-visible btnKaiin true
+must expect-value navKaiin.Selected true
+must expect-value navMaster.Selected false
+must expect-focus btnKaiin
+must expect-value lblLoginUser.Text ログイン：見本　花子
+# 残った画面は使える
+click btnKaiin
+wait-long FormKaiin2 60
+key F12
+wait FormMain2
+click navHikiotoshi
+must expect-visible btnHikiotoshi true
+# 一般のまま、もう一度戻っても、ボタンの位置がずれない
+call navMaster.Show
+click navMaster
+click btnMasterTantosha
+wait FormMasterTantosha2
+key F12
+wait FormMain2
+must expect-visible navMaster false
+must expect-value btnRemoteSupport.Left 169
+must expect-value btnLogout.Left 326
+# 権限を上げて戻る
+call navMaster.Show
+click navMaster
+click btnMasterTantosha
+wait FormMasterTantosha2
+select-row grid 0
+key F3
+wait FormMasterTantosha2_DlgEntry
+expect-text iCode 1
+set iAuth index:0
+key F11
+wait FormMasterTantosha2
+key F12
+wait FormMain2
+capture up
+must expect-visible navMaster true
+must expect-visible btnMasterTantosha true
+must expect-visible btnMasterKyuDataIko false
+must expect-visible btnDataRestore true
+must expect-value btnRemoteSupport.Left 312
+must expect-value btnLogout.Left 469
+must expect-value lblHeading.Text マスター設定

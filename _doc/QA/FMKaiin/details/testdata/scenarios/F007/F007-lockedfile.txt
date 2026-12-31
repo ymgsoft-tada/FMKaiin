@@ -15,7 +15,7 @@ wait FormMamisImport2
 lock D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-locked.csv
 set iFile D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-locked.csv
 key F11
-msgbox OK 他で使用中
+msgbox OK ほかのアプリケーションで使用中
 wait FormMamisImport2
 unlock
 key F12

@@ -44,7 +44,7 @@ namespace App
 		protected XlsBook book;
 
 		/// <summary>
-		/// 保存したファイルパス
+		/// 保存先のファイルパス。保存に失敗したとき（CannotFileSave）も、選んだ保存先が入る
 		/// </summary>
 		public string FilePath { get; private set; }
 
@@ -125,11 +125,13 @@ namespace App
 				}
 
 				//¶ 2026/11/14 CC 対象データがあると分かってから保存先を尋ねる
-				string path = showSaveFilePath();
+				string path = ShowSaveFilePath(SavePath, DefaultFileName);
 				if (path == null)
 				{
 					return eResult.Cancel;
 				}
+
+				FilePath = path;
 
 				try
 				{
@@ -147,8 +149,6 @@ namespace App
 					ErrLog.WriteException(ex);
 					return eResult.CannotFileSave;
 				}
-
-				FilePath = path;
 
 				//¶ 2026/11/14 CC 次回の初期フォルダ用に保存先を保持する
 				SavePath = path;
@@ -172,16 +172,19 @@ namespace App
 		}
 
 		/// <summary>
-		/// 保存先のファイルパスを取得します。
+		/// 保存先を尋ねて、保存先のファイルパスを取得します。拡張子は .xlsx にそろえます。
+		/// このクラスを継承しない Excel 出力（<see cref="AppExcelFurikomiIrai"/>）も使います。
 		/// </summary>
+		/// <param name="lastPath">前回の保存先。はじめに表示するフォルダに使う。無ければ空</param>
+		/// <param name="defaultFileName">はじめに表示するファイル名</param>
 		/// <returns>キャンセル時はnull</returns>
-		string showSaveFilePath()
+		public static string ShowSaveFilePath(string lastPath, string defaultFileName)
 		{
 			// はじめに表示されるフォルダ
 			string inipath = Environment.GetFolderPath(Environment.SpecialFolder.Desktop);
 
 			//¶ 2026/11/14 CC ファイル名は条件で毎回変わるため、前回の保存先からはフォルダだけを使う
-			string savepath = Cast.String(SavePath).Trim();
+			string savepath = Cast.String(lastPath).Trim();
 			if (savepath != "")
 			{
 				try
@@ -201,7 +204,7 @@ namespace App
 			using (SaveFileDialog fd = new SaveFileDialog())
 			{
 				fd.InitialDirectory = inipath;
-				fd.FileName = DefaultFileName;
+				fd.FileName = defaultFileName;
 				fd.Filter = XLS_EXT;
 				fd.FilterIndex = 0;
 				fd.Title = "保存先を指定してください。";

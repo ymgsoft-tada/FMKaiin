@@ -1,0 +1,34 @@
+# F038-self-su SU の担当者が、ほかの担当者を直して戻っても、メイン画面の表示（旧データ移行を含む）が変わらない
+#   期待値: F002-auth-su と同じ表示。SU は担当者マスタの一覧に出ないので、自分は直せない
+#   F002-auth-su と同じく、コード 1 を SU にしてログインする
+#qa QA-097
+#db qa-demo
+#timeout 900
+sql UPDATE t_tantosha SET TNT_Auth = 1 WHERE CD_Tanto = 1
+login 1 mihon
+wait-long FormMain2 60
+click navMaster
+must expect-visible btnMasterKyuDataIko true
+click btnMasterTantosha
+wait FormMasterTantosha2
+expect-value dvTanto.Count 1
+select-row grid 0
+key F3
+wait FormMasterTantosha2_DlgEntry
+expect-text iCode 2
+type iName 改名　次郎
+vkey Tab
+set iAuth index:0
+key F11
+wait FormMasterTantosha2
+key F12
+wait FormMain2
+capture su
+must expect-sql 1 SELECT COUNT(*) FROM t_tantosha WHERE CD_Tanto = 2 AND TNT_Name = '改名　次郎' AND TNT_Auth = 2
+must expect-value lblLoginUser.Text ログイン：見本　花子
+must expect-visible navMaster true
+must expect-visible btnMasterTantosha true
+must expect-visible btnMasterKyuDataIko true
+must expect-visible btnDataRestore true
+must expect-value btnRemoteSupport.Left 312
+must expect-value btnLogout.Left 469

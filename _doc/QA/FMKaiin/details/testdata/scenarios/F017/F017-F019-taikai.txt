@@ -1,0 +1,174 @@
+# 「退会者を含める」を付け外ししたときの会員の欄（F017・F019。QA-077）
+#   期待値: 退会者を選んでチェックを外すと、選択も欄の氏名も消え、F11 は空欄の知らせで止まる。在籍中の会員は、付けても外しても選択と氏名が残る
+#   打っている途中は、一覧がチェックの上に重なってマウスでは押せないので、Tab で移って Space で押す（欄を離れたときに、打った会員に決まる）
+#   期待値: 会員を打っている途中でチェックを押しても、上と同じ決まりになる。何も選んでいないときの付け外しでは、何も変わらない
+#qa QA-077
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait FormMain2
+click navKaiin
+# ==== FormOutExcelKaihiShinsei2
+click btnXlsKaihiShinsei
+wait FormOutExcelKaihiShinsei2
+# ---- 開いたまま（何も選んでいない）と、そのままの付け外し
+must expect-value iKaiinFrom.SelectedValue
+must expect-value iKaiinFrom.Text
+must expect-value iKaiinFrom.RowCount 14
+mouse-click chkTaikai
+must expect-value chkTaikai.Checked true
+must expect-value iKaiinFrom.RowCount 19
+must expect-value iKaiinFrom.Text
+mouse-click chkTaikai
+must expect-value chkTaikai.Checked false
+must expect-value iKaiinFrom.SelectedValue
+must expect-value iKaiinFrom.Text
+expect-no-tooltip
+# ---- 在籍中の会員は、付けても外しても残る
+type iKaiinFrom 10001
+press Tab
+must expect-value iKaiinFrom.Text 見本　太郎
+mouse-click chkTaikai
+must expect-value iKaiinFrom.SelectedValue 1
+must expect-value iKaiinFrom.Text 見本　太郎
+mouse-click chkTaikai
+must expect-value chkTaikai.Checked false
+must expect-value iKaiinFrom.SelectedValue 1
+must expect-value iKaiinFrom.Text 見本　太郎
+# ---- 在籍中の会員を打っている途中で押す
+type iKaiinFrom 10002
+vkey Tab
+must expect-focus chkTaikai
+vkey Space
+must expect-value chkTaikai.Checked true
+must expect-value iKaiinFrom.SelectedValue 2
+type iKaiinFrom 10001
+vkey Tab
+must expect-focus chkTaikai
+vkey Space
+must expect-value chkTaikai.Checked false
+must expect-value iKaiinFrom.SelectedValue 1
+must expect-value iKaiinFrom.Text 見本　太郎
+# ---- 退会者を選んで外す
+mouse-click chkTaikai
+type iKaiinFrom 10008
+press Tab
+must expect-value iKaiinFrom.SelectedValue 8
+show-text iKaiinFrom
+mouse-click chkTaikai
+must expect-value chkTaikai.Checked false
+must expect-value iKaiinFrom.SelectedValue
+must expect-value iKaiinFrom.Text
+capture taikai-FormOutExcelKaihiShinsei2
+vkey F11
+must expect-tooltip 空欄にする事はできません。
+must msgbox-none
+must expect-focus iKaiinFrom
+# ---- 退会者を打っている途中で外す（知らせが重なってマウスでは押せないので、キーで付ける）
+focus chkTaikai
+vkey Space
+must expect-value chkTaikai.Checked true
+type iKaiinFrom 10008
+vkey Tab
+must expect-focus chkTaikai
+vkey Space
+must expect-value chkTaikai.Checked false
+must expect-value iKaiinFrom.SelectedValue
+must expect-value iKaiinFrom.Text
+# ---- 当てはまらない文字を打っている途中で押す
+type iKaiinFrom 99999
+vkey Tab
+must expect-focus chkTaikai
+vkey Space
+must expect-value chkTaikai.Checked true
+must expect-value iKaiinFrom.SelectedValue
+must expect-value iKaiinFrom.Text
+# ---- 空にした後も、選び直せる
+mouse-click chkTaikai
+type iKaiinFrom 10001
+press Tab
+must expect-value iKaiinFrom.SelectedValue 1
+key F12
+wait FormMain2
+# ==== FormOutExcelNenkanChoshu2
+click btnXlsNenkanChoshu
+wait FormOutExcelNenkanChoshu2
+# ---- 開いたまま（何も選んでいない）と、そのままの付け外し
+must expect-value iKaiinFrom.SelectedValue
+must expect-value iKaiinFrom.Text
+must expect-value iKaiinFrom.RowCount 14
+mouse-click chkTaikai
+must expect-value chkTaikai.Checked true
+must expect-value iKaiinFrom.RowCount 19
+must expect-value iKaiinFrom.Text
+mouse-click chkTaikai
+must expect-value chkTaikai.Checked false
+must expect-value iKaiinFrom.SelectedValue
+must expect-value iKaiinFrom.Text
+expect-no-tooltip
+# ---- 在籍中の会員は、付けても外しても残る
+type iKaiinFrom 10001
+press Tab
+must expect-value iKaiinFrom.Text 見本　太郎
+mouse-click chkTaikai
+must expect-value iKaiinFrom.SelectedValue 1
+must expect-value iKaiinFrom.Text 見本　太郎
+mouse-click chkTaikai
+must expect-value chkTaikai.Checked false
+must expect-value iKaiinFrom.SelectedValue 1
+must expect-value iKaiinFrom.Text 見本　太郎
+# ---- 在籍中の会員を打っている途中で押す
+type iKaiinFrom 10002
+vkey Tab
+must expect-focus chkTaikai
+vkey Space
+must expect-value chkTaikai.Checked true
+must expect-value iKaiinFrom.SelectedValue 2
+type iKaiinFrom 10001
+vkey Tab
+must expect-focus chkTaikai
+vkey Space
+must expect-value chkTaikai.Checked false
+must expect-value iKaiinFrom.SelectedValue 1
+must expect-value iKaiinFrom.Text 見本　太郎
+# ---- 退会者を選んで外す
+mouse-click chkTaikai
+type iKaiinFrom 10008
+press Tab
+must expect-value iKaiinFrom.SelectedValue 8
+show-text iKaiinFrom
+mouse-click chkTaikai
+must expect-value chkTaikai.Checked false
+must expect-value iKaiinFrom.SelectedValue
+must expect-value iKaiinFrom.Text
+capture taikai-FormOutExcelNenkanChoshu2
+vkey F11
+must expect-tooltip 空欄にする事はできません。
+must msgbox-none
+must expect-focus iKaiinFrom
+# ---- 退会者を打っている途中で外す（知らせが重なってマウスでは押せないので、キーで付ける）
+focus chkTaikai
+vkey Space
+must expect-value chkTaikai.Checked true
+type iKaiinFrom 10008
+vkey Tab
+must expect-focus chkTaikai
+vkey Space
+must expect-value chkTaikai.Checked false
+must expect-value iKaiinFrom.SelectedValue
+must expect-value iKaiinFrom.Text
+# ---- 当てはまらない文字を打っている途中で押す
+type iKaiinFrom 99999
+vkey Tab
+must expect-focus chkTaikai
+vkey Space
+must expect-value chkTaikai.Checked true
+must expect-value iKaiinFrom.SelectedValue
+must expect-value iKaiinFrom.Text
+# ---- 空にした後も、選び直せる
+mouse-click chkTaikai
+type iKaiinFrom 10001
+press Tab
+must expect-value iKaiinFrom.SelectedValue 1
+key F12
+wait FormMain2

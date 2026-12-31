@@ -1,0 +1,35 @@
+# R004-QA182 標榜科目に科目が空の行がある医療機関を、医療機関情報（R004）と医療機関一覧表（R005）に出す
+#   照らすのは R004-QA182.check.py。20001 の標榜科目を、循環器内科（ID 3）と空の 2 行にする。どちらも「診療科目」に○。画面では作れなくなった（QA-102）ので、DB に直接入れる
+#   正しくは、帳票に出るのは循環器内科だけ。直す前は、空の行がマスターの先頭の科目（内科）で出る
+#qa QA-182
+#db qa-demo
+#timeout 300
+sql DELETE FROM t_iryokikan_shinryoka WHERE ID_Iryokikan = 1
+sql INSERT INTO t_iryokikan_shinryoka (ID_Iryokikan, ID_Shinryoka, Chk_Shinryoka) VALUES (1, 3, True)
+sql INSERT INTO t_iryokikan_shinryoka (ID_Iryokikan, ID_Shinryoka, Chk_Shinryoka) VALUES (1, NULL, True)
+login 1 mihon
+wait FormMain2
+click navKaiin
+click btnRepIryoKikanJoho
+wait FormOutIryoKikan2
+set iIryo index:0
+key F9
+wait-long FormReportPreview2 120
+sleep 1000
+click btnSave
+filedialog out\joho.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutIryoKikan2
+close
+wait FormMain2
+click btnRepIryoKikanList
+wait FormOutIryoKikan2
+key F9
+wait-long FormReportPreview2 120
+sleep 1000
+click btnSave
+filedialog out\list.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutIryoKikan2

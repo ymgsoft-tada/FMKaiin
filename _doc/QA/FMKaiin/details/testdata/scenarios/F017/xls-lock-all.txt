@@ -1,0 +1,212 @@
+# Excel の出力の 6 画面で、開かれているファイルへ保存したとき（QA-086）
+#   期待値: 確かめることと保存先の分かる知らせが 1 回だけ出て、元のファイルは変わらない。ファイルを閉じた後は、そのまま F11 で保存できる
+#   期待値: 開かれているのではない失敗（同じ名前のフォルダーがある）でも、「開かれています」と決めつけない同じ文が出る（PDF の保存と同じ扱い）
+#   つかむ形は、画面ごとに、読むことも許さない形（lock）と、読むことだけを許す形（lock-read）を交ぜる。中身の比べは同じ名前の .check.py
+#errlog-ok にアクセスできません
+#errlog-ok へのアクセスが拒否されました
+#errlog-ok はファイルではなくディレクトリです
+#qa QA-086
+#db qa-demo
+#timeout 1500
+login 1 mihon
+wait FormMain2
+click navKaiin
+# ==== F017
+click btnXlsKaihiShinsei
+wait FormOutExcelKaihiShinsei2
+type iKaiinFrom 10001
+press Tab
+put out\F017.xlsx before
+lock out\F017.xlsx
+key F11
+filedialog-ow out\F017.xlsx Yes
+sleep 1500
+wait SMsgBox
+capture F017-lock-msg
+msgbox OK 保存先のファイルを開いていないか、保存先に書き込めるかを確かめてください。
+sleep 500
+wait FormOutExcelKaihiShinsei2
+must msgbox-none
+unlock
+copy out\F017.xlsx out\F017-after.xlsx
+key F11
+filedialog-ow out\F017.xlsx Yes
+sleep 2000
+wait FormOutExcelKaihiShinsei2
+must msgbox-none
+# 開かれているのではない失敗: 直した後の名前（.xls → .xlsx）と同じ名前のフォルダーがある
+put out\F017d.xlsx\a.txt a
+key F11
+filedialog out\F017d.xls
+sleep 1500
+msgbox OK F017d.xlsx
+wait FormOutExcelKaihiShinsei2
+must msgbox-none
+key F12
+wait FormMain2
+# ==== F018
+click btnXlsShiminByoin
+wait FormOutExcelShimingyoinKaihi2
+type iYear 2026
+press Tab
+put out\F018.xlsx before
+lock-read out\F018.xlsx
+key F11
+filedialog-ow out\F018.xlsx Yes
+sleep 1500
+wait SMsgBox
+capture F018-lock-msg
+msgbox OK 保存先のファイルを開いていないか、保存先に書き込めるかを確かめてください。
+sleep 500
+wait FormOutExcelShimingyoinKaihi2
+must msgbox-none
+unlock
+copy out\F018.xlsx out\F018-after.xlsx
+key F11
+filedialog-ow out\F018.xlsx Yes
+sleep 2000
+wait FormOutExcelShimingyoinKaihi2
+must msgbox-none
+# 開かれているのではない失敗: 直した後の名前（.xls → .xlsx）と同じ名前のフォルダーがある
+put out\F018d.xlsx\a.txt a
+key F11
+filedialog out\F018d.xls
+sleep 1500
+msgbox OK F018d.xlsx
+wait FormOutExcelShimingyoinKaihi2
+must msgbox-none
+key F12
+wait FormMain2
+# ==== F019
+click btnXlsNenkanChoshu
+wait FormOutExcelNenkanChoshu2
+type iKaiinFrom 10001
+press Tab
+put out\F019.xlsx before
+lock out\F019.xlsx
+key F11
+filedialog-ow out\F019.xlsx Yes
+sleep 1500
+wait SMsgBox
+capture F019-lock-msg
+msgbox OK 保存先のファイルを開いていないか、保存先に書き込めるかを確かめてください。
+sleep 500
+wait FormOutExcelNenkanChoshu2
+must msgbox-none
+unlock
+copy out\F019.xlsx out\F019-after.xlsx
+key F11
+filedialog-ow out\F019.xlsx Yes
+sleep 2000
+wait FormOutExcelNenkanChoshu2
+must msgbox-none
+# 開かれているのではない失敗: 直した後の名前（.xls → .xlsx）と同じ名前のフォルダーがある
+put out\F019d.xlsx\a.txt a
+key F11
+filedialog out\F019d.xls
+sleep 1500
+msgbox OK F019d.xlsx
+wait FormOutExcelNenkanChoshu2
+must msgbox-none
+key F12
+wait FormMain2
+click navHikiotoshi
+# ==== F032
+click btnXlsFurikomi
+wait FormOutExcelFurikomi2
+type iDateYM 2026/11
+press Tab
+put out\F032.xlsx before
+lock-read out\F032.xlsx
+key F11
+filedialog-ow out\F032.xlsx Yes
+sleep 1500
+wait SMsgBox
+capture F032-lock-msg
+msgbox OK 保存先のファイルを開いていないか、保存先に書き込めるかを確かめてください。
+sleep 500
+wait FormOutExcelFurikomi2
+must msgbox-none
+unlock
+copy out\F032.xlsx out\F032-after.xlsx
+key F11
+filedialog-ow out\F032.xlsx Yes
+sleep 2000
+wait FormOutExcelFurikomi2
+must msgbox-none
+# 開かれているのではない失敗: 直した後の名前（.xls → .xlsx）と同じ名前のフォルダーがある
+put out\F032d.xlsx\a.txt a
+key F11
+filedialog out\F032d.xls
+sleep 1500
+msgbox OK F032d.xlsx
+wait FormOutExcelFurikomi2
+must msgbox-none
+key F12
+wait FormMain2
+# ==== F033
+click btnXlsFurikomiIrai
+wait FormOutExcelFurikomiIrai2
+type iDateYM 2026/11
+press Tab
+put out\F033.xlsx before
+lock out\F033.xlsx
+key F11
+filedialog-ow out\F033.xlsx Yes
+sleep 1500
+wait SMsgBox
+capture F033-lock-msg
+msgbox OK 保存先のファイルを開いていないか、保存先に書き込めるかを確かめてください。
+sleep 500
+wait FormOutExcelFurikomiIrai2
+must msgbox-none
+unlock
+copy out\F033.xlsx out\F033-after.xlsx
+key F11
+filedialog-ow out\F033.xlsx Yes
+sleep 2000
+wait FormOutExcelFurikomiIrai2
+must msgbox-none
+# 開かれているのではない失敗: 直した後の名前（.xls → .xlsx）と同じ名前のフォルダーがある
+put out\F033d.xlsx\a.txt a
+key F11
+filedialog out\F033d.xls
+sleep 1500
+msgbox OK F033d.xlsx
+wait FormOutExcelFurikomiIrai2
+must msgbox-none
+key F12
+wait FormMain2
+# ==== F034
+click btnXlsNofusho
+wait FormOutExcelNofusho2
+type iDateYM 2026/11
+press Tab
+put out\F034.xlsx before
+lock-read out\F034.xlsx
+key F11
+filedialog-ow out\F034.xlsx Yes
+sleep 1500
+wait SMsgBox
+capture F034-lock-msg
+msgbox OK 保存先のファイルを開いていないか、保存先に書き込めるかを確かめてください。
+sleep 500
+wait FormOutExcelNofusho2
+must msgbox-none
+unlock
+copy out\F034.xlsx out\F034-after.xlsx
+key F11
+filedialog-ow out\F034.xlsx Yes
+sleep 2000
+wait FormOutExcelNofusho2
+must msgbox-none
+# 開かれているのではない失敗: 直した後の名前（.xls → .xlsx）と同じ名前のフォルダーがある
+put out\F034d.xlsx\a.txt a
+key F11
+filedialog out\F034d.xls
+sleep 1500
+msgbox OK F034d.xlsx
+wait FormOutExcelNofusho2
+must msgbox-none
+key F12
+wait FormMain2

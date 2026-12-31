@@ -21,9 +21,7 @@ F007-main	must expect-text lblSummary CSVの会員数：14名*	QA-065・QA-067		
 F007-main	must expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 2 AND Kaiin_Mail1 = 'g12.b1@example.jp'	QA-065		df23617f
 F007-main	must expect-table-lacks dvHead 取込可	QA-065		5fe4e2f4
 F007-main	wait-long FormMamisImport2_DlgConfirm 60	QA-066	引用符で囲んだパスで「ファイルが存在しません。」	d7bc5f87
-F007-probe	(err.log)	QA-068	壊れた引用符の CSV で MalformedLineException が err.log に書かれる	6a240eae
 F008-T01-lock	must expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 1 AND Kaiin_Post = '251-0000'	QA-071	取込の失敗の知らせの後、郵便番号が 251-0099 に変わっている	df23617f
-F009-items	msgbox Yes	QA-073	チェックを変えた後の F12 で、変更を破棄するかの確かめが出ない。2 回とも同じ	e82617cf
 F010-unknown	must msgbox-none	QA-004	決定済み（修正せず）。帳票が出た	c0182c8b
 F010-unknown	wait FormOutKaiinJoho2	QA-004	決定済み（修正せず）。帳票が出た	912bd994
 F011-unknown	must msgbox-none	QA-004	決定済み（修正せず）。帳票が出た	233066dc
@@ -60,8 +58,6 @@ F033-input	must expect-text iDateYM R08/12	QA-005		d1312771
 F033-nodate	must expect-focus iDateYM	QA-003		b8dc8dcc
 F033-nodate	must expect-tooltip [	QA-003	2 か所	44c4d40f
 F033-nodate	must expect-focus iDate	QA-003		ca4e67ce
-F033-ops	must expect-file out\ext.xlsx exists	QA-088		66764d87
-F033-ops	must expect-file out\ext.xls missing	QA-088		efb5c667
 F034-input	must expect-text iDateYM R08/12	QA-005		d1312771
 F034-nodate	must expect-focus iDateYM	QA-003		b8dc8dcc
 F034-nodate	must expect-tooltip [	QA-003	2 か所	44c4d40f
@@ -71,7 +67,6 @@ F035-cancel	照らし: 取り消した名称	QA-090	請求書に出ている	3ef
 F035-cancel	照らし: 登録済みの名称	QA-090	請求書に出ていない	f56e3518
 F035-f5	must expect-sql 1 SELECT COUNT(*) FROM t_basic WHERE BAS_Name = '検証Ｆ５医師会'	QA-089		df23617f
 F036-delete-used	msgbox OK 既に他のデータで使用されているため、削除する事ができません。	QA-094	実際は削除の確かめ（[確認] 138 : 横浜銀行　藤沢支店を削除しますか？）が出る。ここで止まる	9c5b2d10
-F038-self	expect-value lblLoginUser.Text ログイン：改名　花子	QA-097	実際 ログイン：見本　花子。ここで止まる	81a909c5
 F040-mask	must expect-value iPwd_Old.PasswordChar **	QA-099		017b09f5
 F042-F044-F046-QA005	must expect-text iCode 994	QA-005		1b1a3289
 F042-F044-F046-QA005	must expect-sql 1 SELECT COUNT(*) FROM t_shinryoka WHERE SRK_Code = 994	QA-005		df23617f
@@ -83,8 +78,6 @@ F042-F044-F046-QA005	must expect-tooltip 空欄にする事はできません	QA
 F042-F044-F046-QA005	key F12	QA-008	画面が閉じたので、ここで止まる	361cdcac
 F042-F044-F046-QA005	(err.log)	QA-005	UpdateRowValue で SRK_Code に見えない字の入った値を入れられない	6a240eae
 F043-F044	expect-tooltip 空欄	QA-008	空白だけの名称で登録され、画面が閉じる（操作の対象の画面が無くなる）	361cdcac
-F045-F046	must expect-sql 0 SELECT COUNT(*) FROM t_iryokikan_shinryoka AS s INNER JOIN t_iryokikan AS k ON s.ID_Iryokikan = k.ID_Iryokikan WHERE k.IRK_Code = 99998 AND s.ID_Shinryoka IS NULL	QA-102		33197bf3
-F045-F046	must expect-sql 1 SELECT COUNT(*) FROM t_iryokikan_shinryoka AS s INNER JOIN t_iryokikan AS k ON s.ID_Iryokikan = k.ID_Iryokikan WHERE k.IRK_Code = 99998	QA-102	期待 1 / 実際 3	5bdc081c
 F046-T03	expect-tooltip 空欄	QA-008	空白だけの施設名で登録され、画面が閉じる	361cdcac
 F048-T01	must expect-text iCode 77777	QA-005	見えない字が入る（表示は同じに見える）	7907485f
 F048-T01	must expect-text iShitenCD 611	QA-005		c9a26f21
@@ -94,7 +87,6 @@ F048-T01	(err.log)	QA-005	UpdateRowValue が 77777・611 を数に直せずに�
 F048-T02	expect-sql 0 SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi = 77701	QA-008		fbf22b79
 F050-kaiin	must expect-sql 0 SELECT COUNT(*) FROM t_iryokikan WHERE IRK_Name IS NULL OR IRK_Name = ''	QA-105		33197bf3
 F052-tab	expect-focus vScroll	QA-108	Tab で上下の量へ移れない（btnClear へ飛ぶ）	c5451dae
-G11-F019-ops	must expect-value iKaiinFrom.Text	QA-077		db9f0d16
 G11-atena-csv	照らし: 宛名ラベルに、住所の改行の後の「二行目」も出る（QA-136） :	QA-136	CSV の側の確かめは合格	7d316542
 G11-xls-boundary	照らし: meisai 2026 002005 支払1 #### や誤りの値 :	QA-143		db7cbeb4
 G11-xls-boundary	照らし: meisai 2026 002006 支払1 #### や誤りの値 :	QA-143		18ae1ffc
@@ -116,13 +108,9 @@ G2-F004-qa005	must expect-text iIdoEtcMemo メモ	QA-005		032e4aef
 G2-F004-qa005	must expect-sql 1 SELECT Kaiin_BankShitenCode1 FROM t_kaiin WHERE CD_Kaiin = 10001	QA-005		852db95a
 G2-F004-qa005	must expect-sql 1 SELECT COUNT(*) FROM t_kaiin_ido WHERE IdoDate = #2026/12/01# AND IdoJiyuDetail_EtcMemo = 'メモ'	QA-005		df23617f
 G2-F004-qa005	(err.log)	QA-005		6a240eae
-G4-F017-ops	must expect-value iKaiinFrom.Text	QA-077		db9f0d16
 G4-F021-qa083-later	must expect-sql 29150 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01# AND ID_Kaiin = 1	QA-083		d4b1ff21
 G4-F021-qa083-later	must expect-sql 0 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_Cost IN (11111, 22222)	QA-083		662cffb1
 G4-F021-qa083-later	must expect-value iTotalCost.Value 271466	QA-083		65092f33
-G5-xls-lock-F032	msgbox OK 使用されている	QA-086		c9974947
-G5-xls-lock-F033	msgbox OK 使用されている	QA-086		c9974947
-G5-xls-lock-F034	msgbox OK 使用されている	QA-086		c9974947
 R001-boundary	照らし: r004-16: 欄 ＝ DB（医療機関 99999）	QA-113	医療機関 99999 の併設施設	3dbee733
 R001-boundary	照らし: r005-def: 件数	QA-116	住所の折り返しで、読み取りの行が 1 つ増える	75245fa6
 R001-boundary	照らし: r005-def: 行の中身（医療機関コードの順）	QA-116	住所の折り返しで、読み取りの行が 1 つ増える	0a4f57ff
@@ -135,6 +123,8 @@ R001-boundary	照らし: r005-kumi0: 行の中身（医療機関コードの順�
 R001-boundary	照らし: r005-again: 件数	QA-116	住所の折り返しで、読み取りの行が 1 つ増える	75245fa6
 R001-boundary	照らし: r005-again: 行の中身（医療機関コードの順）	QA-116	住所の折り返しで、読み取りの行が 1 つ増える	0a4f57ff
 R001-demo	照らし: r004-5: 欄 ＝ DB（医療機関 20006）	QA-113	医療機関 20006 の併設施設	de8850aa
+R004-QA182	照らし: 医療機関情報の診療科目は、循環器内科だけ（QA-182）	QA-182	科目が空の行が、マスターの先頭の科目（内科）で出る	f1b6db7b
+R004-QA182	照らし: 医療機関一覧表の診療科目に、01 が足されていない（QA-182）	QA-182	科目が空の行が、マスターの先頭の科目（内科）で出る	854c48a2
 R004-iryo	照らし: 医療機関 20002 の 併設施設（QA-113）	QA-113	実際「訪問看護」	e5b73db5
 R004-iryo	照らし: 医療機関 20003 の 併設施設（QA-113）	QA-113	実際「名称だけ」	694c084d
 R004-iryo	照らし: 医療機関 20004 の 併設施設（QA-113）	QA-113	実際は空	cc6b2bf8
@@ -224,7 +214,6 @@ R015-R017-load	照らし: ly-2026: 会費ごと・月ごとの金額 ＝ DB の�
 R029-60	照らし: r60 連番の左の罫線が無い行	QA-144		8a190cf7
 R029-60	照らし: r61 連番の左の罫線が無い行	QA-144		6bacfc30
 R029-boundary	照らし: 期待値 CSV と行・金額・手数料	QA-002	決定済み（修正せず）。2 件（b202612・b202701）。違いは会費属性 7・口座 9000029 の行で 2,000 円多い（会員 5001 の内科医会の現金分）	2ee03f44
-R029-boundary	照らし: 開かれているファイルへの保存の知らせが、理由の分かる文（QA-086）	QA-086	「何らかの理由で、Excelの作成に失敗しました。」だけが出る	9944e007
 R029-kake	照らし: 支店だけ未登録の振込先に銀行名（会費 40300）	QA-145	銀行名・支店名とも空	5ef78047
 R029-kake	照らし: マスターに無い銀行の振込先に銀行コード（会費 40200）	QA-145	銀行名・支店名とも空	d7bdd57f
 R030-boundary	照らし: 2026/12 行ごと	QA-002	決定済み（修正せず）。どれも 2,000 円の差（会員 5001）	a7a7a3f5

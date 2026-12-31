@@ -647,6 +647,23 @@ namespace App
                 return false;
             }
 
+            //¶ 2026/12/31 CC 標榜科目に、科目が空の行が無いことの検査（QA-102）。動きは、会員データの入力画面の一覧と同じ
+            for (int i = 0; i < dvIryokikanShinryo.Count; i++)
+            {
+                t_iryokikan_shinryoka xrow = new t_iryokikan_shinryoka(dvIryokikanShinryo[i]);
+
+                // 未入力は、NULL のほか、0（数値の列の既定値）のこともある
+                if (xrow.ID_Shinryoka == 0)
+                {
+                    sgrid_shinryo.SetRow(i);
+                    sgrid_shinryo.Select();
+                    grid_Sinryo.Col = 0;
+                    sgrid_shinryo.SelectInput();
+                    appToolTip.Show(iHyoboKamoku, AppToolTipIndex.CannotUseBlank);
+                    return false;
+                }
+            }
+
             return true;
         }
     }

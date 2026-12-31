@@ -50,10 +50,12 @@ namespace App
 
         /// <summary>
         /// 「退会者を含める」のチェックに合わせて、会員の一覧を絞り込む。
-        /// 選んでいる会員が一覧から外れたときは、未選択に戻る（<see cref="STableComboBox.RowFilter"/> の動き）。
+        /// 選んでいる会員が一覧から外れたときは、未選択に戻し、会員の欄も空にする。
         /// </summary>
         void setKaiinFilter()
         {
+            bool selected = (iKaiinFrom.SelectedRow != null);
+
             if (chkTaikai.Checked == true)
             {
                 iKaiinFrom.RowFilter = "";
@@ -61,6 +63,12 @@ namespace App
             else
             {
                 iKaiinFrom.RowFilter = DBQuery.GetSql($"{t_kaiin.FKaiin_TypeZaiseki} <> {(int)eTypeZaiseki.Taikai}"); // 在籍区分:退会以外
+            }
+
+            //¶ 2026/12/31 CC 絞り込みで選択が外れても、入力欄の氏名は残る（STableComboBox.RowFilter の動き）。選んだままに見えないように、欄も空にする
+            if (selected == true && iKaiinFrom.SelectedRow == null)
+            {
+                iKaiinFrom.SelectedValue = null;
             }
         }
 
@@ -130,6 +138,10 @@ namespace App
                     break;
                 case AppExcel2.eResult.NotFoundData:
                     AppMsgBox.Show(this, AppMsgBoxIndex.NotFoundDataExport);
+                    break;
+                case AppExcel2.eResult.CannotFileSave:
+                    //¶ 2026/12/31 CC 保存先のファイルが開かれている場合など。確かめることと保存先を知らせる（PDF の保存と同じ）
+                    AppMsgBox.Show(this, AppMsgBoxIndex.FailedSaveExcelFile, xls.FilePath);
                     break;
                 default:
                     AppMsgBox.Show(this, AppMsgBoxIndex.FailedExcelFile);

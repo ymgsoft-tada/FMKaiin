@@ -1,0 +1,86 @@
+# F038-self-keep ログイン中の自分を登録で直していないときは、担当者マスタから戻っても、メイン画面のログイン名とメニューが変わらない。直した後の更新者の記録は、同じ担当者のまま
+#   期待値: 変わるのは、自分を直して登録したときだけ（QA-097 の「正しくは」の裏）。管理者のメニューの位置は F002-auth-admin と同じ
+#   コード 1（見本　花子。ID は 2）が、ログインする管理者。コード 2（見本　次郎）は一般
+#qa QA-097
+#db qa-demo
+#timeout 900
+sql UPDATE t_tantosha SET TNT_Auth = 2 WHERE CD_Tanto = 2
+sql UPDATE t_kaiin SET LastUpdateUser = 99
+login 1 mihon
+wait-long FormMain2 60
+click navMaster
+# 1 直さずに戻る
+click btnMasterTantosha
+wait FormMasterTantosha2
+key F12
+wait FormMain2
+must expect-value lblLoginUser.Text ログイン：見本　花子
+must expect-visible btnMasterTantosha true
+# 2 自分の氏名と権限を変えてから、F12 で取り消して戻る
+click btnMasterTantosha
+wait FormMasterTantosha2
+select-row grid 0
+key F3
+wait FormMasterTantosha2_DlgEntry
+expect-text iCode 1
+type iName 取消　花子
+vkey Tab
+set iAuth index:1
+key F12
+msgbox Yes 入力内容をキャンセルします
+wait FormMasterTantosha2
+key F12
+wait FormMain2
+must expect-value lblLoginUser.Text ログイン：見本　花子
+must expect-visible navMaster true
+must expect-visible btnMasterTantosha true
+must expect-sql 1 SELECT COUNT(*) FROM t_tantosha WHERE CD_Tanto = 1 AND TNT_Name = '見本　花子' AND TNT_Auth = 2
+# 3 ほかの担当者の氏名と権限だけを直して戻る
+click btnMasterTantosha
+wait FormMasterTantosha2
+select-row grid 1
+key F3
+wait FormMasterTantosha2_DlgEntry
+expect-text iCode 2
+type iName 改名　次郎
+vkey Tab
+set iAuth index:1
+key F11
+wait FormMasterTantosha2
+key F12
+wait FormMain2
+must expect-sql 1 SELECT COUNT(*) FROM t_tantosha WHERE CD_Tanto = 2 AND TNT_Name = '改名　次郎' AND TNT_Auth = 3
+must expect-value lblLoginUser.Text ログイン：見本　花子
+must expect-visible navMaster true
+must expect-visible btnMasterTantosha true
+must expect-visible btnMasterKyuDataIko false
+must expect-visible btnDataRestore true
+must expect-value btnRemoteSupport.Left 312
+must expect-value btnLogout.Left 469
+must expect-value lblHeading.Text マスター設定
+# 4 自分の氏名を直した後に会員を直すと、更新者は同じ担当者の ID のまま
+click btnMasterTantosha
+wait FormMasterTantosha2
+select-row grid 0
+key F3
+wait FormMasterTantosha2_DlgEntry
+expect-text iCode 1
+type iName 改名　花子
+vkey Tab
+key F11
+wait FormMasterTantosha2
+key F12
+wait FormMain2
+click navKaiin
+click btnKaiin
+wait-long FormKaiin2 60
+key F3
+wait FormKaiin2_DlgEntry
+type iName 更新　検証
+vkey Tab
+key F11
+wait FormKaiin2
+must expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_Name = '更新　検証' AND LastUpdateUser = 2
+must expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE LastUpdateUser <> 99
+key F12
+wait FormMain2

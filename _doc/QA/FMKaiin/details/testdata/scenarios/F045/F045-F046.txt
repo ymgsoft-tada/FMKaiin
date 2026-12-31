@@ -1,6 +1,6 @@
 # F045-F046 医療機関マスタ: 使われている医療機関の削除、追加・標榜科目・往復・削除、施設カナの文字、標榜科目の空・重複の行
 #   期待値: 使われている医療機関は消せない。入力の端と往復は forms/F045.md・F046.md で正しいとした動き
-#   施設カナにひらがな・漢字がそのまま入らない（QA-101）。標榜科目に、科目の無い行や同じ科目の 2 行目が残らない（QA-102）。この 2 つは、止まらず後ろが流れるように、いちばん後ろに置いた
+#   施設カナにひらがな・漢字がそのまま入らない（QA-101）。標榜科目に、科目の無い行が残らない。同じ科目の 2 行目は登録できる（QA-102 は、空の行だけを止めることに決まった）。この 2 つは、止まらず後ろが流れるように、いちばん後ろに置いた
 #   FAX の一部だけ（QA-017）と、コード 99999 の次のコード（QA-021）は、決まるまでいまの動きを期待にする
 #   足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
 #   20001 は在籍の会員、20005（退会）は退会した会員 10008 だけ（DB で移した）。追加した行は消せて、標榜科目の行も消える
@@ -75,9 +75,9 @@ expect-enabled iHeisetsu true
 type iHeisetsu {併*41}
 must expect-text iHeisetsu 併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併
 set iTaikaiKbn index:1
+click btnKamokuAdd
 set iHyoboKamoku index:3
 set iShinryoKamokuChk checked:true
-click btnKamokuAdd
 must expect-value dvIryokikanShinryo.Count 1
 capture G14-iryo-add
 key F11
@@ -135,12 +135,20 @@ set iShinryoKamokuChk checked:true
 click btnKamokuAdd
 set iHyoboKamoku index:3
 click btnKamokuAdd
-show-value dvIryokikanShinryo.Count
+# 登録は、空の行（3 行め）で止まる。空の行を消すと、同じ科目の 2 行はそのまま登録できる
+must expect-value dvIryokikanShinryo.Count 3
+key F11
+must expect-tooltip 空欄にする事はできません
+wait FormMasterIryoKikan2_DlgEntry
+must expect-value grid_Sinryo.Row 2
+click btnKamokuDel
+msgbox Yes
+wait FormMasterIryoKikan2_DlgEntry
 key F11
 wait FormMasterIryoKikan2
 expect-sql 1 SELECT COUNT(*) FROM t_iryokikan WHERE IRK_Code = 99998
 must expect-sql 0 SELECT COUNT(*) FROM t_iryokikan WHERE IRK_Code = 99998 AND IRK_Kana = 'かんじ漢字ｶﾅ'
 must expect-sql 0 SELECT COUNT(*) FROM t_iryokikan_shinryoka AS s INNER JOIN t_iryokikan AS k ON s.ID_Iryokikan = k.ID_Iryokikan WHERE k.IRK_Code = 99998 AND s.ID_Shinryoka IS NULL
-must expect-sql 1 SELECT COUNT(*) FROM t_iryokikan_shinryoka AS s INNER JOIN t_iryokikan AS k ON s.ID_Iryokikan = k.ID_Iryokikan WHERE k.IRK_Code = 99998
+must expect-sql 2 SELECT COUNT(*) FROM t_iryokikan_shinryoka AS s INNER JOIN t_iryokikan AS k ON s.ID_Iryokikan = k.ID_Iryokikan WHERE k.IRK_Code = 99998 AND s.ID_Shinryoka = 4
 key F12
 wait FormMain2

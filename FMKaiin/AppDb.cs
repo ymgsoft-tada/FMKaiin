@@ -446,7 +446,7 @@ namespace App
 			fd.RestoreDirectory = true;
 			
 			//¶ 2026/12/31 CC データ復旧で選べるのは .dbz だけなので、ほかの拡張子（.zip など）を打たれたときは .dbz に直す（QA-047）。
-			//¶ 直した先に同じ名前のファイルがあるときは、上書きの確認を出すため、直した名前でもう一度尋ねる（AppExcel2.showSaveFilePath と同じ）
+			//¶ 直した先に同じ名前のファイルがあるときは、上書きの確認を出すため、直した名前でもう一度尋ねる（AppExcel2.ShowSaveFilePath と同じ）
 			while (fd.ShowDialog() == DialogResult.OK)
 			{
 				string path = toBackupFilePath(fd.FileName);

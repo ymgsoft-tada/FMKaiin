@@ -47,13 +47,16 @@ namespace App
         private readonly MenuPage[] _pages;
         private MenuPage _currentPage;
 
+        //¶ 2026/12/31 CC （QA-097）
+        /// <summary>「データ復旧」を隠すために、その右のボタンを左へ詰めている幅。詰めていないときは 0。</summary>
+        private int _toolbarShift = 0;
+
         /// <summary>メイン画面を作る。</summary>
         public FormMain2()
         {
             InitializeComponent();
             ApplyFontFallback();
 
-            lblLoginUser.Text = "ログイン：" + (AppGlobal.LoginUser != null ? AppGlobal.LoginUser.Name : string.Empty);
             lblVersion.Text = "Version" + AppConst.AppVersion;
 
             _pages = new[]
@@ -71,7 +74,7 @@ namespace App
 
             RegisterToolbarActions();
             RegisterMenuActions();
-            ApplyAuth(); //¶ 2026/12/15 CC 権限による表示の切り替え
+            ApplyLoginUser(); //¶ 2026/12/31 CC ログイン名と、権限による表示の切り替え（QA-097）
 
             // 起動直後に Enter キーで先頭のメニューを実行できるよう、最初のページの先頭のボタンにフォーカスを置く
             ActiveControl = btnKaiin;
@@ -207,27 +210,33 @@ namespace App
 
             // マスター設定
             OpenOnClick(btnMasterBasic, () => new FormMasterBasic2());
-            OpenOnClick(btnMasterTantosha, () => new FormMasterTantosha2());
+            //¶ 2026/12/31 CC ログイン中の担当者の氏名・権限を直したときのために、閉じた後で、ログイン名とメニューの表示を合わせ直す（QA-097）
+            OpenOnClick(btnMasterTantosha, () => new FormMasterTantosha2(), ApplyLoginUser);
             OpenOnClick(btnMasterBankCode, () => new FormMasterBankCode2());
             OpenOnClick(btnMasterShinryoka, () => new FormMasterShinryoka2());
             OpenOnClick(btnMasterIryoKikan, () => new FormMasterIryoKikan2());
             OpenOnClick(btnMasterIkaiKaihi, () => new FormMasterKaihi2());
 
-            //¶ 2026/12/01 CC 旧データ移行は、SUでログインしたときだけ表示する（会費の口座の確認に銀行コードを使う）
-            btnMasterKyuDataIko.Visible = (AppGlobal.LoginUser != null && AppGlobal.LoginUser.XRow.TNT_Auth == eAuth.SU);
+            //¶ 2026/12/31 CC 表示するかどうかは、ApplyAuth で決める（QA-097）
             OpenOnClick(btnMasterKyuDataIko, () => new FormKyuDataIko2());
         }
 
         /// <summary>
         /// <paramref name="button"/> を押したときに、<paramref name="createForm"/> が作る画面をモーダルで開くようにする。
+        /// <paramref name="closed"/> を渡すと、その画面を閉じた後に呼ぶ。
         /// </summary>
-        private void OpenOnClick(Button button, Func<Form> createForm)
+        private void OpenOnClick(Button button, Func<Form> createForm, Action closed = null)
         {
             button.Click += delegate
             {
                 using (Form form = createForm())
                 {
                     form.ShowDialog();
+                }
+
+                if (closed != null)
+                {
+                    closed();
                 }
             };
         }
@@ -246,27 +255,50 @@ namespace App
             btnLogout.Click += delegate { Close(); };
         }
 
+        //¶ 2026/12/31 CC （QA-097）
+        /// <summary>
+        /// ログイン名とメニューの表示を、ログイン中の担当者（<see cref="AppGlobal.LoginUser"/>）のいまの内容に合わせる。
+        /// 画面を作るときと、担当者マスタを閉じたときに呼ぶ。
+        /// </summary>
+        private void ApplyLoginUser()
+        {
+            lblLoginUser.Text = "ログイン：" + (AppGlobal.LoginUser != null ? AppGlobal.LoginUser.Name : string.Empty);
+            ApplyAuth();
+        }
+
         //¶ 2026/12/15 CC ここから 権限による表示の切り替え
         /// <summary>
-        /// ログインした担当者の権限に合わせて、使えない機能を隠す。
+        /// ログインした担当者の権限に合わせて、使えない機能を隠し、使える機能を表示する。何度呼んでもよい。
         /// 一般の担当者には、左メニューの「マスター設定」と、ツールバーの「データ復旧」を表示しない
         /// （データ復旧は、担当者とマスターを含む全データを置き換えるため）。
         /// マスターの画面を開く入口はこのメニューだけなので、各マスターの画面では権限を調べていない。
         /// </summary>
         private void ApplyAuth()
         {
-            if (AppGlobal.LoginUser != null && AppGlobal.LoginUser.CanUseMaster == true)
+            bool canUseMaster = (AppGlobal.LoginUser != null && AppGlobal.LoginUser.CanUseMaster == true);
+
+            //¶ 2026/12/31 CC マスター設定を開いたまま使えなくなったときは、ログインした直後と同じページに戻す（QA-097）
+            if (canUseMaster == false && _currentPage.Panel == pnlPageMaster)
             {
-                return;
+                SelectPage(_pages[0]);
+                ActiveControl = btnKaiin;
             }
 
-            navMaster.Visible = false;
+            navMaster.Visible = canUseMaster;
 
-            // データ復旧を隠した分、その右のボタンを左へ詰める
-            int shift = btnRemoteSupport.Left - btnDataRestore.Left;
-            btnDataRestore.Visible = false;
-            btnRemoteSupport.Left -= shift;
-            btnLogout.Left -= shift;
+            //¶ 2026/12/01 CC 旧データ移行は、SUでログインしたときだけ表示する（会費の口座の確認に銀行コードを使う）
+            btnMasterKyuDataIko.Visible = (AppGlobal.LoginUser != null && AppGlobal.LoginUser.XRow.TNT_Auth == eAuth.SU);
+
+            // データ復旧を隠した分、その右のボタンを左へ詰める（表示するときは、元の位置に戻す）
+            int shift = 0;
+            if (canUseMaster == false)
+            {
+                shift = btnRemoteSupport.Left + _toolbarShift - btnDataRestore.Left;
+            }
+            btnDataRestore.Visible = canUseMaster;
+            btnRemoteSupport.Left += _toolbarShift - shift;
+            btnLogout.Left += _toolbarShift - shift;
+            _toolbarShift = shift;
         }
         //¶ 2026/12/15 CC ここまで
 

@@ -47,7 +47,6 @@ namespace App
 			this.iIryoFrom = new ComponentSUI.STableComboBox();
 			this.lblIryoRange = new ComponentSUI.SLabel();
 			this.iIryoTo = new ComponentSUI.STableComboBox();
-			this.sLabel1 = new ComponentSUI.SLabel();
 			this.secBody.SuspendLayout();
 			this.SuspendLayout();
 			// 
@@ -87,7 +86,6 @@ namespace App
 			this.secBody.BackColor = System.Drawing.Color.Transparent;
 			this.secBody.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
 			this.secBody.BorderGradientColor = System.Drawing.Color.FromArgb(((int)(((byte)(150)))), ((int)(((byte)(196)))), ((int)(((byte)(208)))), ((int)(((byte)(222)))));
-			this.secBody.Controls.Add(this.sLabel1);
 			this.secBody.Controls.Add(this.lblTaishoYM);
 			this.secBody.Controls.Add(this.iTaishoYM);
 			this.secBody.Controls.Add(this.lblKaiin);
@@ -255,19 +253,6 @@ namespace App
 			this.iIryoTo.Size = new System.Drawing.Size(160, 24);
 			this.iIryoTo.TabIndex = 6;
 			// 
-			// sLabel1
-			// 
-			this.sLabel1.BackColor = System.Drawing.Color.Transparent;
-			this.sLabel1.Font = new System.Drawing.Font("BIZ UDPゴシック", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
-			this.sLabel1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(38)))), ((int)(((byte)(62)))));
-			this.sLabel1.Location = new System.Drawing.Point(301, 24);
-			this.sLabel1.Name = "sLabel1";
-			this.sLabel1.Size = new System.Drawing.Size(20, 24);
-			this.sLabel1.TabIndex = 138;
-			this.sLabel1.TabStop = false;
-			this.sLabel1.Text = "～";
-			this.sLabel1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-			// 
 			// FormOutKaihiYoteiYear2
 			// 
 			this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
@@ -315,6 +300,5 @@ namespace App
         private ComponentSUI.STableComboBox iIryoFrom;
         private ComponentSUI.SLabel lblIryoRange;
         private ComponentSUI.STableComboBox iIryoTo;
-		private ComponentSUI.SLabel sLabel1;
 	}
 }

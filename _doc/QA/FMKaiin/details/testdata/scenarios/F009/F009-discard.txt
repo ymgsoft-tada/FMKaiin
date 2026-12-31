@@ -1,0 +1,93 @@
+# F009 取込設定: 変更した後に登録せずに閉じると、破棄の確かめが出る。変更が無ければ出ない（QA-073）
+#   期待値（ほかの登録の画面と同じ）
+#     変えていないときと、変えて元に戻したときは、確かめなしで閉じる
+#     F12 でも右上の × でも、変えた後なら確かめが出る。「いいえ」で画面に残り、チェックはそのまま。「はい」で閉じ、設定は変わらない
+#     F2（全て選択）で変わったときも確かめが出る。F2 を押しても変わらないときは出ない。F11（登録）では出ない
+#     Esc では閉じない
+#   「いいえ」の後のチェックは、続けて F11 で登録し、保存された項目で確かめる
+#qa QA-073
+#db demo
+#timeout 600
+sql UPDATE t_basic SET BAS_MamisOffItems = 'Mail'
+login 1 mihon
+wait-long FormMain2 120
+click btnMamisImport
+wait FormMamisImport2
+# 変えずに閉じる（F12・×）
+key F8
+wait FormMamisImport2_DlgItems
+vkey F12
+wait FormMamisImport2
+key F8
+wait FormMamisImport2_DlgItems
+close
+wait FormMamisImport2
+# 変えて元に戻す
+key F8
+wait FormMamisImport2_DlgItems
+check-text 電話番号 false
+check-text メールアドレス true
+check-text 電話番号 true
+check-text メールアドレス false
+vkey F12
+wait FormMamisImport2
+# 変えて Esc（閉じない）、F12 → いいえ、× → いいえ、F12 → はい
+key F8
+wait FormMamisImport2_DlgItems
+check-text 電話番号 false
+vkey Escape
+must msgbox-none
+vkey F12
+msgbox No 入力内容をキャンセルします。編集した内容は破棄されますがよろしいですか？
+wait FormMamisImport2_DlgItems
+close
+msgbox No 入力内容をキャンセルします。編集した内容は破棄されますがよろしいですか？
+wait FormMamisImport2_DlgItems
+capture after-no
+vkey F12
+msgbox Yes 入力内容をキャンセルします。編集した内容は破棄されますがよろしいですか？
+wait FormMamisImport2
+must expect-text lblSettingOff （取り込まない：メールアドレス）
+must expect-sql 1 SELECT COUNT(*) FROM t_basic WHERE BAS_MamisOffItems = 'Mail'
+# × → はい
+key F8
+wait FormMamisImport2_DlgItems
+check-text 電話番号 false
+close
+msgbox Yes 入力内容をキャンセルします。
+wait FormMamisImport2
+must expect-sql 1 SELECT COUNT(*) FROM t_basic WHERE BAS_MamisOffItems = 'Mail'
+# いいえ → そのまま F11 で登録（確かめは出ない）
+key F8
+wait FormMamisImport2_DlgItems
+check-text 電話番号 false
+vkey F12
+msgbox No 入力内容をキャンセルします。
+wait FormMamisImport2_DlgItems
+vkey F11
+wait FormMamisImport2
+must expect-text lblSetting 23項目中 21項目を取り込みます
+must expect-text lblSettingOff （取り込まない：電話番号、メールアドレス）
+must expect-sql 1 SELECT COUNT(*) FROM t_basic WHERE BAS_MamisOffItems = 'Tel,Mail'
+# F2 で変わった後の F12
+key F8
+wait FormMamisImport2_DlgItems
+vkey F2
+vkey F12
+msgbox Yes 入力内容をキャンセルします。
+wait FormMamisImport2
+must expect-sql 1 SELECT COUNT(*) FROM t_basic WHERE BAS_MamisOffItems = 'Tel,Mail'
+# F2 → F11 は確かめなしで保存。その後の F2 は何も変えないので、F12 で確かめは出ない
+key F8
+wait FormMamisImport2_DlgItems
+vkey F2
+vkey F11
+wait FormMamisImport2
+must expect-sql 1 SELECT COUNT(*) FROM t_basic WHERE BAS_MamisOffItems IS NULL
+key F8
+wait FormMamisImport2_DlgItems
+vkey F2
+vkey F12
+wait FormMamisImport2
+key F12
+wait FormMain2

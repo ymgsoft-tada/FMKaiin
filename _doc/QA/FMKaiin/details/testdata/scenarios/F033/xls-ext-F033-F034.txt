@@ -1,0 +1,181 @@
+# 振込依頼書（F033）の保存の画面で打つ名前の拡張子（QA-088）。会費納付書（F034）で同じことをして、同じ結果になることも見る
+#   期待値: 「.xls」「.XLS」は .xlsx に直り、.xls のファイルはできない。「.xlsx」はそのまま。拡張子なしと、途中に点のある名前には .xlsx が付く
+#   期待値: 直した名前のファイルがすでにあれば、直した名前でもう一度尋ね、上書きの確認が出る。「いいえ」と取り消しでは元のファイルが変わらず、「はい」で上書きする。そのファイルが開かれていれば、確かめることの分かる知らせが出る（QA-086）
+#   初めのファイル名とフォルダーは filedialog-show で表示する。中身と、保存した後に開くファイル（qa-open.log）は、同じ名前の .check.py で見る
+#errlog-ok にアクセスできません
+#qa QA-088 QA-086
+#db qa-demo
+#timeout 1200
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+# ==== F033
+put out\F033\dir.txt x
+click btnXlsFurikomiIrai
+wait FormOutExcelFurikomiIrai2
+type iDateYM 2026/11
+press Tab
+key F11
+filedialog-show
+filedialog cancel
+wait FormOutExcelFurikomiIrai2
+key F11
+filedialog out\F033\ext.xls
+sleep 1500
+wait FormOutExcelFurikomiIrai2
+must msgbox-none
+must expect-file out\F033\ext.xlsx exists
+must expect-file out\F033\ext.xls missing
+key F11
+filedialog out\F033\big.XLS
+sleep 1500
+wait FormOutExcelFurikomiIrai2
+must msgbox-none
+must expect-file out\F033\big.xlsx exists
+must expect-file out\F033\big.xls missing
+key F11
+filedialog out\F033\x.xlsx
+sleep 1500
+wait FormOutExcelFurikomiIrai2
+must msgbox-none
+must expect-file out\F033\x.xlsx exists
+must expect-file out\F033\x.xlsx.xlsx missing
+key F11
+filedialog out\F033\noext
+sleep 1500
+wait FormOutExcelFurikomiIrai2
+must msgbox-none
+must expect-file out\F033\noext.xlsx exists
+must expect-file out\F033\noext missing
+key F11
+filedialog out\F033\名前2026.12
+sleep 1500
+wait FormOutExcelFurikomiIrai2
+must msgbox-none
+must expect-file out\F033\名前2026.12.xlsx exists
+must expect-file out\F033\名前2026.12 missing
+# 直した名前のファイルがすでにある
+put out\F033\ext.xlsx before
+key F11
+filedialog out\F033\ext.xls
+sleep 1000
+filedialog-show
+filedialog-ow out\F033\ext.xlsx No
+wait FormOutExcelFurikomiIrai2
+must msgbox-none
+copy out\F033\ext.xlsx out\F033\ext-no.xlsx
+key F11
+filedialog out\F033\ext.xls
+sleep 1000
+filedialog cancel
+wait FormOutExcelFurikomiIrai2
+must msgbox-none
+copy out\F033\ext.xlsx out\F033\ext-cancel.xlsx
+# 開かれているとき
+lock out\F033\ext.xlsx
+key F11
+filedialog out\F033\ext.xls
+sleep 1000
+filedialog-ow out\F033\ext.xlsx Yes
+sleep 1000
+msgbox OK 保存先のファイルを開いていないか、保存先に書き込めるかを確かめてください。
+wait FormOutExcelFurikomiIrai2
+must msgbox-none
+unlock
+copy out\F033\ext.xlsx out\F033\ext-lock.xlsx
+# 「はい」で上書き
+key F11
+filedialog out\F033\ext.xls
+sleep 1000
+filedialog-ow out\F033\ext.xlsx Yes
+sleep 1500
+wait FormOutExcelFurikomiIrai2
+must msgbox-none
+must expect-file out\F033\ext.xls missing
+key F12
+wait FormMain2
+# ==== F034
+put out\F034\dir.txt x
+click btnXlsNofusho
+wait FormOutExcelNofusho2
+type iDateYM 2026/11
+press Tab
+key F11
+filedialog-show
+filedialog cancel
+wait FormOutExcelNofusho2
+key F11
+filedialog out\F034\ext.xls
+sleep 1500
+wait FormOutExcelNofusho2
+must msgbox-none
+must expect-file out\F034\ext.xlsx exists
+must expect-file out\F034\ext.xls missing
+key F11
+filedialog out\F034\big.XLS
+sleep 1500
+wait FormOutExcelNofusho2
+must msgbox-none
+must expect-file out\F034\big.xlsx exists
+must expect-file out\F034\big.xls missing
+key F11
+filedialog out\F034\x.xlsx
+sleep 1500
+wait FormOutExcelNofusho2
+must msgbox-none
+must expect-file out\F034\x.xlsx exists
+must expect-file out\F034\x.xlsx.xlsx missing
+key F11
+filedialog out\F034\noext
+sleep 1500
+wait FormOutExcelNofusho2
+must msgbox-none
+must expect-file out\F034\noext.xlsx exists
+must expect-file out\F034\noext missing
+key F11
+filedialog out\F034\名前2026.12
+sleep 1500
+wait FormOutExcelNofusho2
+must msgbox-none
+must expect-file out\F034\名前2026.12.xlsx exists
+must expect-file out\F034\名前2026.12 missing
+# 直した名前のファイルがすでにある
+put out\F034\ext.xlsx before
+key F11
+filedialog out\F034\ext.xls
+sleep 1000
+filedialog-show
+filedialog-ow out\F034\ext.xlsx No
+wait FormOutExcelNofusho2
+must msgbox-none
+copy out\F034\ext.xlsx out\F034\ext-no.xlsx
+key F11
+filedialog out\F034\ext.xls
+sleep 1000
+filedialog cancel
+wait FormOutExcelNofusho2
+must msgbox-none
+copy out\F034\ext.xlsx out\F034\ext-cancel.xlsx
+# 開かれているとき
+lock out\F034\ext.xlsx
+key F11
+filedialog out\F034\ext.xls
+sleep 1000
+filedialog-ow out\F034\ext.xlsx Yes
+sleep 1000
+msgbox OK 保存先のファイルを開いていないか、保存先に書き込めるかを確かめてください。
+wait FormOutExcelNofusho2
+must msgbox-none
+unlock
+copy out\F034\ext.xlsx out\F034\ext-lock.xlsx
+# 「はい」で上書き
+key F11
+filedialog out\F034\ext.xls
+sleep 1000
+filedialog-ow out\F034\ext.xlsx Yes
+sleep 1500
+wait FormOutExcelNofusho2
+must msgbox-none
+must expect-file out\F034\ext.xls missing
+key F12
+wait FormMain2

@@ -4,7 +4,6 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using System.IO;
-using System.Windows.Forms;
 
 namespace App
 {
@@ -19,8 +18,6 @@ namespace App
 	{
 		/// <summary>テンプレートファイル名</summary>
 		const string TemplateFile = "FurikomiIrai.xlsx";
-		/// <summary>保存用拡張子</summary>
-		const string XLSX_EXT = "Excelファイル|*.xlsx";
 
 		/// <summary>振込依頼書のシート名</summary>
 		const string SheetIrai = "振込依頼書";
@@ -88,7 +85,7 @@ namespace App
 		DateTime shoribi;
 
 		/// <summary>
-		/// 保存したファイルパス
+		/// 保存先のファイルパス。保存に失敗したとき（CannotFileSave）も、選んだ保存先が入る
 		/// </summary>
 		public string FilePath { get; private set; }
 
@@ -149,11 +146,17 @@ namespace App
 					return AppExcel2.eResult.NotFoundData;
 				}
 
-				string path = showSaveFilePath();
+				//¶ 2026/11/16 CC ファイル名は年で変わるため、前回の保存先からはフォルダだけを使う
+				//¶ 2026/12/31 CC 保存先の決め方（拡張子を .xlsx にそろえる・上書きの確認）は、ほかの Excel 出力と同じ
+				string path = AppExcel2.ShowSaveFilePath(
+					Properties.Settings.Default.ExcelFurikomiIraiSavePath,
+					$"{AppSDate.GetYearWareki(ym, true)}会費振込依頼書（医師信組）.xlsx");
 				if (path == null)
 				{
 					return AppExcel2.eResult.Cancel;
 				}
+
+				FilePath = path;
 
 				//¶ 2026/11/16 CC 書き込みの途中で失敗しても保存先に壊れたファイルを残さないように、一時ファイルで作ってからコピーする
 				temp = Path.GetTempFileName();
@@ -183,8 +186,6 @@ namespace App
 					ErrLog.WriteException(ex);
 					return AppExcel2.eResult.CannotFileSave;
 				}
-
-				FilePath = path;
 
 				//¶ 2026/11/16 CC 次回の初期フォルダ用に保存先を保持する
 				Properties.Settings.Default.ExcelFurikomiIraiSavePath = path;
@@ -405,51 +406,6 @@ namespace App
 			//¶ 2026/12/31 CC 処理日が前の月分の送金指定日と同じだと、振込依頼書に同じ日付の列が 2 つできる。テンプレートの数式は、いちばん右の列（後の月。ここで出す月分）を引く（QA-147）
 			//¶ 2026/11/17 CC 「yyyy年n月分」も同じ突き合わせで振込依頼書の見出しから引く数式なので、ここでは書かない
 			xlsx.SetDate(SheetTsuchi, RowTsuchiDate, ColTsuchiDate, shoribi);
-		}
-
-		/// <summary>
-		/// 保存先のファイルパスを取得します。
-		/// </summary>
-		/// <returns>キャンセル時はnull</returns>
-		string showSaveFilePath()
-		{
-			//¶ 2026/11/16 CC はじめに表示されるフォルダ
-			string inipath = Environment.GetFolderPath(Environment.SpecialFolder.Desktop);
-
-			//¶ 2026/11/16 CC ファイル名は年で変わるため、前回の保存先からはフォルダだけを使う
-			string savepath = Cast.String(Properties.Settings.Default.ExcelFurikomiIraiSavePath).Trim();
-			if (savepath != "")
-			{
-				try
-				{
-					string dir = Path.GetDirectoryName(savepath);
-					if (Cast.String(dir) != "" && Directory.Exists(dir) == true)
-					{
-						inipath = dir;
-					}
-				}
-				catch (ArgumentException)
-				{
-					//¶ 2026/11/16 CC 保持していたパスが不正な場合はデスクトップを使う
-				}
-			}
-
-			using (SaveFileDialog fd = new SaveFileDialog())
-			{
-				fd.InitialDirectory = inipath;
-				fd.FileName = $"{AppSDate.GetYearWareki(ym, true)}会費振込依頼書（医師信組）.xlsx";
-				fd.Filter = XLSX_EXT;
-				fd.FilterIndex = 0;
-				fd.Title = "保存先を指定してください。";
-				fd.RestoreDirectory = true;
-
-				if (fd.ShowDialog() == DialogResult.OK)
-				{
-					return fd.FileName;
-				}
-			}
-
-			return null;
 		}
 	}
 }

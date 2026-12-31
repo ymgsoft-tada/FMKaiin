@@ -27,8 +27,12 @@ namespace App
 			None,
 			/// <summary>成功</summary>
 			Success,
-			/// <summary>ファイルオープン失敗</summary>
+			/// <summary>ファイルオープン失敗（使用中・中身の破損ではないもの。権限が無い、読む前に消えたなど）</summary>
 			OpenFileFailed,
+			/// <summary>ファイルがほかのアプリケーションで使用中</summary>
+			FileInUse, //¶ 2026/12/31 CC 追加（QA-068）
+			/// <summary>ファイルの中身が壊れている（引用符が閉じていないなど）</summary>
+			BrokenFile, //¶ 2026/12/31 CC 追加（QA-068）
 			/// <summary>MAMISの申請情報CSVではない</summary>
 			NotMamisFile,
 			/// <summary>データなし</summary>
@@ -584,9 +588,46 @@ namespace App
 			catch (Exception ex)
 			{
 				ErrLog.WriteException(ex);
+
+				//¶ 2026/12/31 CC 理由ごとに知らせを分ける（QA-068）
+				eResult result = getLoadFailure(ex, dtSrc.Columns.Count > 0);
 				dtSrc = null;
-				return eResult.OpenFileFailed;
+				return result;
 			}
+		}
+
+		//¶ 2026/12/31 CC 追加（QA-068）
+		/// <summary>Windows のエラー番号：ほかのプロセスがファイルを開いている</summary>
+		const int ERROR_SHARING_VIOLATION = 32;
+		/// <summary>Windows のエラー番号：ほかのプロセスがファイルの一部をロックしている</summary>
+		const int ERROR_LOCK_VIOLATION = 33;
+
+		/// <summary>
+		/// CSVファイルの読み込みで起きた例外から、読み込めなかった理由を判定します。
+		/// </summary>
+		/// <param name="ex">読み込みで起きた例外</param>
+		/// <param name="headerRead">見出しの行を読み終えているか</param>
+		/// <returns>理由がはっきりしないもの（権限が無い、読む前に消えたなど）は OpenFileFailed</returns>
+		static eResult getLoadFailure(Exception ex, bool headerRead)
+		{
+			if (ex is MalformedLineException)
+			{
+				// 見出しも読めないファイルは、MAMISのCSVが壊れたものか、別の種類のファイルかを区別できないので、申請情報CSVではないとみなす
+				return (headerRead == true) ? eResult.BrokenFile : eResult.NotMamisFile;
+			}
+
+			if (ex is IOException)
+			{
+				// HResult の下位 16 ビットが、Windows のエラー番号
+				int code = ex.HResult & 0xFFFF;
+
+				if (code == ERROR_SHARING_VIOLATION || code == ERROR_LOCK_VIOLATION)
+				{
+					return eResult.FileInUse;
+				}
+			}
+
+			return eResult.OpenFileFailed;
 		}
 
 		/// <summary>
