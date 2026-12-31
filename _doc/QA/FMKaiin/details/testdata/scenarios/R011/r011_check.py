@@ -244,7 +244,7 @@ class Checker:
                         bad.append((no, i + 1, "金額か会費コードの形", v["FldCost"], v["FldCodeIkai"]))
                     cost = pdf_rep.num(v["FldCost"])
                     kcd = int(v["FldCodeIkai"]) if v["FldCodeIkai"] else NO_MASTER  # 会費マスターに無い会費は、コードが空
-                    m = re.fullmatch(r"(\d{4})年(\d{1,2})月", ym or "")
+                    m = re.fullmatch(r"(\d{4})年(\d{2})月", ym or "")  # 月は 2 桁（QA-129）
                     det.append((code, "%s/%02d" % (m.group(1), int(m.group(2))) if m else ym, kcd, cost))
                     nd = name_diff(self.cd2kname.get(kcd, ""), v["FldNameIkai"])
                     if nd:

@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Drawing;
 using ComponentPrint;
 
@@ -313,6 +314,49 @@ namespace App
 			}
 
 			return $"{page}/{maxPage}";
+		}
+
+		//¶ 2027/01/01 CC 追加（QA-125）
+		/// <summary>
+		/// 金額のように、途中で折り返したり「…」で切れたりすると読み違える文字を、字を小さくして、欄の中で 1 行に収める。
+		/// 2 行が入る高さの欄で使う（1 行しか入らない高さの欄は、帳票の部品が横に縮める。RepTextField.ShrinkTextToFit）。
+		/// 欄の設計した字の大きさを覚えておくので、帳票クラスごとに 1 つ作って使い続ける。
+		/// </summary>
+		public class OneLineFitter
+		{
+			/// <summary>欄ごとの、設計した字の大きさ</summary>
+			readonly Dictionary<string, double> designSizes = new Dictionary<string, double>();
+
+			/// <summary>
+			/// 欄に入っている文字に合わせて、字の大きさを決める。設計した大きさで 1 行に入る文字は、その大きさのまま。
+			/// 欄に文字を入れるたびに呼ぶこと（字の大きさは、前の行・前のページの値が残るため）。
+			/// </summary>
+			/// <param name="fld">フィールド</param>
+			public void Fit(RepTextField fld)
+			{
+				if (fld == null)
+				{
+					return;
+				}
+
+				if (designSizes.TryGetValue(fld.Name, out double size) == false)
+				{
+					size = fld.Font.Size;
+					designSizes.Add(fld.Name, size);
+				}
+
+				// 欄の内側の幅を、ポイントに直す（1 ポイント = 20 twip）。文字の幅は、字の大きさを 1 とした割合
+				double width = (fld.Width - fld.MarginLeft - fld.MarginRight) / 20.0;
+				double textWidth = RepFontMetrics.Get(fld.Font.DrawName, fld.Font.Bold, fld.Font.Italic).MeasureWidth(fld.Text);
+
+				if (textWidth > width / size)
+				{
+					// 欄の幅ちょうどにすると、計算の誤差で折り返すことがあるので、わずかに小さくする。
+					// 切れたり割れたりして読み違えるよりよいので、下限は設けない
+					size = (width - 0.01) / textWidth;
+				}
+				fld.Font.Size = size;
+			}
 		}
 	}
 }

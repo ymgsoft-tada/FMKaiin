@@ -359,6 +359,46 @@
         </Text>
       </TextField>
       <TextField>
+        <Name>FldAdd1</Name>
+        <Section>Detail</Section>
+        <Left>6535</Left>
+        <Top>95</Top>
+        <Width>3409</Width>
+        <Height>165</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <WordWrap>false</WordWrap>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>8.25</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">住所の上の段</Value>
+        </Text>
+      </TextField>
+      <TextField>
+        <Name>FldAdd2</Name>
+        <Section>Detail</Section>
+        <Left>6535</Left>
+        <Top>260</Top>
+        <Width>3409</Width>
+        <Height>165</Height>
+        <MarginLeft>50</MarginLeft>
+        <MarginRight>50</MarginRight>
+        <Align>LeftMiddle</Align>
+        <WordWrap>false</WordWrap>
+        <Font>
+          <Name>ＭＳ ゴシック</Name>
+          <Size>8.25</Size>
+          <GdiCharSet>128</GdiCharSet>
+        </Font>
+        <Text>
+          <Value sys="string">住所の下の段</Value>
+        </Text>
+      </TextField>
+      <TextField>
         <Name>FldTel</Name>
         <Section>Detail</Section>
         <Left>9944</Left>

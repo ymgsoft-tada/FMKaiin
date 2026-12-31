@@ -1,0 +1,176 @@
+# F050 DB の列の長さ（255 字）を超える値（QA-184）: 会費・医療機関・会員の 3 つのタブとも、突合と移行のどちらでも行の誤りになり、移行しても DB が変わらないこと。ちょうど 255 字の値は、最後の字まで入ること。登録に使わない列は、長くても止めないこと
+#   期待値: チェックリストの QA-184 の方針（突合と移行で、エラーにして止める）。字数は登録する値で数える（氏名は姓と名をつないだ値、異動の記述は選択などをつないだ値、電話番号は先頭の 0 を付けた値）
+#   画面の字数を超えるだけで切れない値は止めない（QA-069 で決める）
+#   知らせに長い値を出していないことと、誤りのファイルで DB が 1 行も変わらないことは、F050-nagai.check.py で見る
+#   <データのフォルダー> の csv は F050-nagai-gen.py と F007/F007-gen.py（g12-yomikae.csv）、xlsx は redo-RE-mk-kaihi-xlsx.py で、流す前に作る（引数は、それぞれの先頭）
+# SU のパスワードは書かない。流す前に testdata/tools/fill-su-password.ps1 で埋めた写しを作る（testdata/README.md）
+#qa QA-184
+#db qa-demo
+#timeout 1500
+login 0 <SUのパスワード>
+wait-long FormMain2 120
+dump-sql pre-kaihi.tsv SELECT * FROM t_kaihi ORDER BY ID_Kaihi
+dump-sql pre-kikan.tsv SELECT * FROM t_iryokikan ORDER BY ID_Iryokikan
+dump-sql pre-kaiin.tsv SELECT * FROM t_kaiin ORDER BY ID_Kaiin
+dump-sql pre-ido.tsv SELECT * FROM t_kaiin_ido ORDER BY ID_Auto
+click navMaster
+click btnMasterKyuDataIko
+wait FormKyuDataIko2
+# 1. 会費: 超える値で突合 → 移行
+set iFileKaihi1 <データのフォルダー>\nagai-kaihi-long.xlsx
+set iFileKaihi2
+set iFileGunKoza
+set iFileGunIkai
+set iFileZokusei
+click btnKaihiCheck
+wait-long FormLogView2 120
+dump-table Table long-kaihi-check.tsv
+must expect-table-contains Table （99203）：会費名称が256字で、登録できる255字を超えています。
+must expect-table-contains Table （99203）：口座名義が256字で、登録できる255字を超えています。
+must expect-table-contains Table （99204）：口座名義が300字で、登録できる255字を超えています。
+must expect-table-contains Table （99205）：口座番号「999999999999999999999999999999…」が正しくありません。（数字7桁まで）
+# 口座の無い会費の口座名義は、登録に使わない
+must expect-table-lacks Table （99206）
+must expect-table-contains Table 3件の行にエラーがあります
+must expect-table-contains Table データベースは更新していません
+click btnClose
+wait FormKyuDataIko2
+click btnKaihiExec
+msgbox Yes
+wait-long FormLogView2 120
+dump-table Table long-kaihi-exec.tsv
+must expect-table-contains Table （99203）：会費名称が256字で、登録できる255字を超えています。
+must expect-table-contains Table データベースは更新していません
+click btnClose
+wait FormKyuDataIko2
+must expect-sql 0 SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi BETWEEN 99201 AND 99206
+# 2. 医療機関
+set tabMain index:1
+set iFileIryoKikan <データのフォルダー>\nagai-kikan-long.csv
+set iFileYomikae <データのフォルダー>\g12-yomikae.csv
+click btnIryoKikanCheck
+wait-long FormLogView2 120
+dump-table Table long-kikan-check.tsv
+capture long-kikan-check
+must expect-table-contains Table （20020）：施設正式名が256字で、登録できる255字を超えています。
+must expect-table-contains Table （20020）：施設ｶﾅが256字
+must expect-table-contains Table （20020）：郵便番号が256字
+must expect-table-contains Table （20020）：住所１が256字
+must expect-table-contains Table （20020）：住所２が256字
+must expect-table-contains Table （20024）：TELが256字
+must expect-table-contains Table （20024）：FAXが256字
+must expect-table-contains Table （20024）：施設漢字通称が256字
+must expect-table-contains Table （20024）：施設通称ｶﾅが256字
+must expect-table-contains Table （20024）：併設施設名が256字
+must expect-table-contains Table （20021）：施設正式名が300字
+must expect-table-contains Table （20021）：施設正式名「名[改行]長長長長長長長長長長長長長長長長長長長長長長長長長長長長…」が正しくありません
+# 登録しない行に「登録します」と出さない。名称を写す通称は、二重に知らせない
+must expect-table-lacks Table ハイフンなしで登録します
+must expect-table-lacks Table （20021）：施設漢字通称
+must expect-table-contains Table 3件の行にエラーがあります
+must expect-table-contains Table データベースは更新していません
+click btnClose
+wait FormKyuDataIko2
+click btnIryoKikanExec
+msgbox Yes
+wait-long FormLogView2 120
+dump-table Table long-kikan-exec.tsv
+must expect-table-contains Table （20020）：施設正式名が256字で、登録できる255字を超えています。
+must expect-table-contains Table データベースは更新していません
+click btnClose
+wait FormKyuDataIko2
+must expect-sql 6 SELECT COUNT(*) FROM t_iryokikan
+# 3. 会員
+set tabMain index:2
+set iFileKaiinExcel <データのフォルダー>\nagai-kaiin-long.csv
+set iFileKaiinText <データのフォルダー>\nagai-kaiin-text.csv
+set iFileKaiinYomikae <データのフォルダー>\g12-yomikae.csv
+click btnKaiinCheck
+wait-long FormLogView2 120
+dump-table Table long-kaiin-check.tsv
+capture long-kaiin-check
+must expect-table-contains Table （20030）：氏名（姓漢字・名漢字）が256字で、登録できる255字を超えています。
+must expect-table-contains Table （20030）：氏名のカナ（姓ｶﾅ・名ｶﾅ）が256字
+must expect-table-contains Table （20030）：旧姓（旧姓漢字・旧名漢字）が256字
+must expect-table-contains Table （20030）：旧姓のカナ（旧姓ｶﾅ・旧名ｶﾅ）が256字
+must expect-table-contains Table （20030）：本人郵便が256字
+must expect-table-contains Table （20035）：本人住所１が256字
+must expect-table-contains Table （20035）：本人住所２が256字
+must expect-table-contains Table （20035）：本人ﾒｱﾄﾞが256字
+must expect-table-contains Table （20035）：本人電話番号が256字
+must expect-table-contains Table （20035）：本人FAXが256字
+must expect-table-contains Table （20036）：出身校が256字
+must expect-table-contains Table （20036）：その他理由が256字
+must expect-table-contains Table （20036）：口座番号が256字
+must expect-table-contains Table （20036）：口座名義が256字
+must expect-table-contains Table （20036）：口座番号#2が256字
+must expect-table-contains Table （20036）：口座名義#2が256字
+must expect-table-contains Table （20037）：異動の「施設異動」に登録する記述が256字
+must expect-table-contains Table （20037）：異動の「会員区分変更」に登録する記述が256字
+must expect-table-contains Table （20037）：異動の「施設所在地変更」に登録する記述が256字
+must expect-table-contains Table （20037）：異動の「現住所変更」に登録する記述が256字
+must expect-table-contains Table （20037）：異動の「その他」に登録する記述が256字
+must expect-table-contains Table （20031）：本人電話番号が256字
+must expect-table-contains Table （20034）：異動の「その他」に登録する記述が256字
+must expect-table-lacks Table ハイフンなしで登録します
+must expect-table-contains Table 6件の行にエラーがあります
+must expect-table-contains Table データベースは更新していません
+click btnClose
+wait FormKyuDataIko2
+click btnKaiinExec
+msgbox Yes
+wait-long FormLogView2 120
+dump-table Table long-kaiin-exec.tsv
+must expect-table-contains Table （20030）：氏名（姓漢字・名漢字）が256字で、登録できる255字を超えています。
+must expect-table-contains Table データベースは更新していません
+click btnClose
+wait FormKyuDataIko2
+must expect-sql 19 SELECT COUNT(*) FROM t_kaiin
+dump-sql after-kaihi.tsv SELECT * FROM t_kaihi ORDER BY ID_Kaihi
+dump-sql after-kikan.tsv SELECT * FROM t_iryokikan ORDER BY ID_Iryokikan
+dump-sql after-kaiin.tsv SELECT * FROM t_kaiin ORDER BY ID_Kaiin
+dump-sql after-ido.tsv SELECT * FROM t_kaiin_ido ORDER BY ID_Auto
+# 4. ちょうど 255 字の値は、止めずに、最後の字まで入る。登録に使わない列は、長くても止めない
+set tabMain index:0
+set iFileKaihi1 <データのフォルダー>\nagai-kaihi-max.xlsx
+click btnKaihiExec
+msgbox Yes
+wait-long FormLogView2 120
+dump-table Table max-kaihi-exec.tsv
+must expect-table-lacks Table 超えています
+must expect-table-contains Table 追加：4件
+click btnClose
+wait FormKyuDataIko2
+must expect-sql 1 SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi = 99213 AND LEN(Kaihi_Name) = 255 AND RIGHT(Kaihi_Name, 1) = '終' AND LEN(Kaihi_ShortName) = 255 AND LEN(Kaihi_BankKozaNameKana) = 255 AND RIGHT(Kaihi_BankKozaNameKana, 1) = 'ﾝ' AND LEN(Kaihi_BankKozaName) = 255
+must expect-sql 1 SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi = 99216 AND Kaihi_BankKozaNameKana IS NULL
+set tabMain index:1
+set iFileIryoKikan <データのフォルダー>\nagai-kikan-max.csv
+click btnIryoKikanExec
+msgbox Yes
+wait-long FormLogView2 120
+dump-table Table max-kikan-exec.tsv
+must expect-table-lacks Table 超えています
+must expect-table-contains Table 追加：3件
+click btnClose
+wait FormKyuDataIko2
+must expect-sql 1 SELECT COUNT(*) FROM t_iryokikan WHERE IRK_Code = 20022 AND LEN(IRK_Name) = 255 AND RIGHT(IRK_Name, 1) = '終' AND RIGHT(IRK_Kana, 1) = '終' AND RIGHT(IRK_Post, 1) = '終' AND RIGHT(IRK_Addr1, 1) = '終' AND RIGHT(IRK_Addr2, 1) = '終'
+must expect-sql 1 SELECT COUNT(*) FROM t_iryokikan WHERE IRK_Code = 20025 AND LEN(IRK_Tel1) = 255 AND RIGHT(IRK_Fax1, 1) = '終' AND RIGHT(IRK_Tsusho, 1) = '終' AND RIGHT(IRK_TsushoKana, 1) = '終' AND RIGHT(IRK_Memo, 1) = '終'
+must expect-sql 1 SELECT COUNT(*) FROM t_iryokikan WHERE IRK_Code = 20023 AND LEN(IRK_Name) = 255 AND LEN(IRK_Tsusho) = 255 AND RIGHT(IRK_Tsusho, 1) = '終' AND RIGHT(IRK_TsushoKana, 1) = '終' AND RIGHT(IRK_Addr1, 1) = '終'
+set tabMain index:2
+set iFileKaiinExcel <データのフォルダー>\nagai-kaiin-max.csv
+click btnKaiinExec
+msgbox Yes
+wait-long FormLogView2 120
+dump-table Table max-kaiin-exec.tsv
+must expect-table-lacks Table 超えています
+must expect-table-contains Table 追加：5件
+click btnClose
+wait FormKyuDataIko2
+must expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE CD_Kaiin = 20032 AND LEN(Kaiin_Name) = 255 AND RIGHT(Kaiin_Name, 1) = '終' AND RIGHT(Kaiin_NameKana, 1) = '終' AND RIGHT(Kaiin_NameOld, 1) = '終' AND RIGHT(Kaiin_NameKanaOld, 1) = '終' AND RIGHT(Kaiin_Post, 1) = '終'
+must expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE CD_Kaiin = 20038 AND LEN(Kaiin_Tel1) = 255 AND RIGHT(Kaiin_Addr1, 1) = '終' AND RIGHT(Kaiin_Addr2, 1) = '終' AND RIGHT(Kaiin_Mail1, 1) = '終' AND RIGHT(Kaiin_Fax, 1) = '終'
+must expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE CD_Kaiin = 20039 AND RIGHT(Kaiin_ShusshinKo, 1) = '終' AND RIGHT(Kaiin_TaikaiEtcmemo, 1) = '終' AND RIGHT(Kaiin_BankKozaNo1, 1) = '終' AND RIGHT(Kaiin_BankKozaName1, 1) = '終' AND RIGHT(Kaiin_BankKozaNo2, 1) = '終' AND RIGHT(Kaiin_BankKozaName2, 1) = '終'
+must expect-sql 5 SELECT COUNT(*) FROM t_kaiin_ido WHERE ID_Kaiin IN (SELECT ID_Kaiin FROM t_kaiin WHERE CD_Kaiin = 20040) AND LEN(IdoJiyuDetail_IdoMemo & IdoJiyuDetail_KaiinMemo & IdoJiyuDetail_ShozaiMemo & IdoJiyuDetail_AddressMemo & IdoJiyuDetail_EtcMemo) = 255 AND RIGHT(IdoJiyuDetail_IdoMemo & IdoJiyuDetail_KaiinMemo & IdoJiyuDetail_ShozaiMemo & IdoJiyuDetail_AddressMemo & IdoJiyuDetail_EtcMemo, 1) = '終'
+must expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE CD_Kaiin = 20033 AND Kaiin_TaikaiEtcmemo IS NULL AND Kaiin_BankKozaNo1 IS NULL
+must expect-sql 0 SELECT COUNT(*) FROM t_kaiin_ido WHERE ID_Kaiin IN (SELECT ID_Kaiin FROM t_kaiin WHERE CD_Kaiin = 20033)
+click btnClose
+wait FormMain2

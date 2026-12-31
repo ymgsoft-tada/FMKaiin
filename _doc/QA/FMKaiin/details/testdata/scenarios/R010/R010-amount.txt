@@ -1,0 +1,151 @@
+# R010-amount 年間会費徴収予定通知書（R010）と年間会費徴収明細書（R016）で、桁の多い金額が 1 行に収まるか。0 の月の【合計】が出るか
+# 2020 年の会費調整と引落データを、境界用の会員 3 人に入れて、両方の帳票に出す（2020 年は、もとのデータに無い）
+#   2002: 1 つの行に 0・5〜7 桁・マイナスが混ざる（前の欄・前の行の字の大きさが残らないか）
+#   2003: 13 件の会費に 9,999,999 と -9,999,999（列の合計が 9 桁、年の合計が 10 桁。2 ページ）
+#   2004: ふつうの金額だけ（前の会員の字の大きさが残らないか）
+# 期待値: どの金額も 1 行に収まり、切れない。設計した大きさで入る金額は、字の大きさが変わらない。照らすのは R010-amount.check.py
+#qa QA-124 QA-125
+#db qa-boundary
+#timeout 900
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Memo, KCS_Shiharai, LastUpdate) SELECT 19, ID_Kaihi, #2020/01/01#, 9999999, 'qa', 1, #2020/01/10# FROM t_kaihi WHERE ID_Kaihi BETWEEN 1 AND 1
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Memo, KCS_Shiharai, LastUpdate) SELECT 19, ID_Kaihi, #2020/02/01#, -9999999, 'qa', 1, #2020/01/10# FROM t_kaihi WHERE ID_Kaihi BETWEEN 1 AND 1
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Memo, KCS_Shiharai, LastUpdate) SELECT 19, ID_Kaihi, #2020/03/01#, 999999, 'qa', 1, #2020/01/10# FROM t_kaihi WHERE ID_Kaihi BETWEEN 1 AND 1
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Memo, KCS_Shiharai, LastUpdate) SELECT 19, ID_Kaihi, #2020/04/01#, -999999, 'qa', 1, #2020/01/10# FROM t_kaihi WHERE ID_Kaihi BETWEEN 1 AND 1
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Memo, KCS_Shiharai, LastUpdate) SELECT 19, ID_Kaihi, #2020/05/01#, 99999, 'qa', 1, #2020/01/10# FROM t_kaihi WHERE ID_Kaihi BETWEEN 1 AND 1
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Memo, KCS_Shiharai, LastUpdate) SELECT 19, ID_Kaihi, #2020/06/01#, -99999, 'qa', 1, #2020/01/10# FROM t_kaihi WHERE ID_Kaihi BETWEEN 1 AND 1
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Memo, KCS_Shiharai, LastUpdate) SELECT 19, ID_Kaihi, #2020/07/01#, 1000, 'qa', 1, #2020/01/10# FROM t_kaihi WHERE ID_Kaihi BETWEEN 1 AND 1
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Memo, KCS_Shiharai, LastUpdate) SELECT 19, ID_Kaihi, #2020/08/01#, 0, 'qa', 1, #2020/01/10# FROM t_kaihi WHERE ID_Kaihi BETWEEN 1 AND 1
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Memo, KCS_Shiharai, LastUpdate) SELECT 19, ID_Kaihi, #2020/09/01#, 100000, 'qa', 1, #2020/01/10# FROM t_kaihi WHERE ID_Kaihi BETWEEN 1 AND 1
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Memo, KCS_Shiharai, LastUpdate) SELECT 19, ID_Kaihi, #2020/10/01#, 9999999, 'qa', 1, #2020/01/10# FROM t_kaihi WHERE ID_Kaihi BETWEEN 1 AND 1
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Memo, KCS_Shiharai, LastUpdate) SELECT 19, ID_Kaihi, #2020/11/01#, -9999999, 'qa', 1, #2020/01/10# FROM t_kaihi WHERE ID_Kaihi BETWEEN 1 AND 1
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Memo, KCS_Shiharai, LastUpdate) SELECT 19, ID_Kaihi, #2020/12/01#, 9999999, 'qa', 1, #2020/01/10# FROM t_kaihi WHERE ID_Kaihi BETWEEN 1 AND 1
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Memo, KCS_Shiharai, LastUpdate) SELECT 19, ID_Kaihi, #2020/01/01#, 9999999, 'qa', 1, #2020/01/10# FROM t_kaihi WHERE ID_Kaihi BETWEEN 2 AND 2
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Memo, KCS_Shiharai, LastUpdate) SELECT 19, ID_Kaihi, #2020/02/01#, -9999999, 'qa', 1, #2020/01/10# FROM t_kaihi WHERE ID_Kaihi BETWEEN 2 AND 2
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Memo, KCS_Shiharai, LastUpdate) SELECT 19, ID_Kaihi, #2020/03/01#, 1, 'qa', 1, #2020/01/10# FROM t_kaihi WHERE ID_Kaihi BETWEEN 2 AND 2
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Memo, KCS_Shiharai, LastUpdate) SELECT 19, ID_Kaihi, #2020/01/01#, -9999999, 'qa', 1, #2020/01/10# FROM t_kaihi WHERE ID_Kaihi BETWEEN 3 AND 3
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Memo, KCS_Shiharai, LastUpdate) SELECT 19, ID_Kaihi, #2020/02/01#, -9999999, 'qa', 1, #2020/01/10# FROM t_kaihi WHERE ID_Kaihi BETWEEN 3 AND 3
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Memo, KCS_Shiharai, LastUpdate) SELECT 19, ID_Kaihi, #2020/03/01#, -9999999, 'qa', 1, #2020/01/10# FROM t_kaihi WHERE ID_Kaihi BETWEEN 3 AND 3
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Memo, KCS_Shiharai, LastUpdate) SELECT 19, ID_Kaihi, #2020/04/01#, -9999999, 'qa', 1, #2020/01/10# FROM t_kaihi WHERE ID_Kaihi BETWEEN 3 AND 3
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Memo, KCS_Shiharai, LastUpdate) SELECT 19, ID_Kaihi, #2020/05/01#, -9999999, 'qa', 1, #2020/01/10# FROM t_kaihi WHERE ID_Kaihi BETWEEN 3 AND 3
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Memo, KCS_Shiharai, LastUpdate) SELECT 19, ID_Kaihi, #2020/06/01#, -9999999, 'qa', 1, #2020/01/10# FROM t_kaihi WHERE ID_Kaihi BETWEEN 3 AND 3
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Memo, KCS_Shiharai, LastUpdate) SELECT 19, ID_Kaihi, #2020/07/01#, -9999999, 'qa', 1, #2020/01/10# FROM t_kaihi WHERE ID_Kaihi BETWEEN 3 AND 3
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Memo, KCS_Shiharai, LastUpdate) SELECT 19, ID_Kaihi, #2020/08/01#, -9999999, 'qa', 1, #2020/01/10# FROM t_kaihi WHERE ID_Kaihi BETWEEN 3 AND 3
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Memo, KCS_Shiharai, LastUpdate) SELECT 19, ID_Kaihi, #2020/09/01#, -9999999, 'qa', 1, #2020/01/10# FROM t_kaihi WHERE ID_Kaihi BETWEEN 3 AND 3
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Memo, KCS_Shiharai, LastUpdate) SELECT 19, ID_Kaihi, #2020/10/01#, -9999999, 'qa', 1, #2020/01/10# FROM t_kaihi WHERE ID_Kaihi BETWEEN 3 AND 3
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Memo, KCS_Shiharai, LastUpdate) SELECT 19, ID_Kaihi, #2020/11/01#, -9999999, 'qa', 1, #2020/01/10# FROM t_kaihi WHERE ID_Kaihi BETWEEN 3 AND 3
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Memo, KCS_Shiharai, LastUpdate) SELECT 19, ID_Kaihi, #2020/12/01#, -9999999, 'qa', 1, #2020/01/10# FROM t_kaihi WHERE ID_Kaihi BETWEEN 3 AND 3
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Memo, KCS_Shiharai, LastUpdate) SELECT 19, ID_Kaihi, #2020/12/01#, 500, 'qa', 1, #2020/01/10# FROM t_kaihi WHERE ID_Kaihi BETWEEN 4 AND 4
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Memo, KCS_Shiharai, LastUpdate) SELECT 20, ID_Kaihi, #2020/01/01#, 9999999, 'qa', 1, #2020/01/10# FROM t_kaihi WHERE ID_Kaihi BETWEEN 1 AND 13
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Memo, KCS_Shiharai, LastUpdate) SELECT 20, ID_Kaihi, #2020/02/01#, -9999999, 'qa', 1, #2020/01/10# FROM t_kaihi WHERE ID_Kaihi BETWEEN 1 AND 13
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Memo, KCS_Shiharai, LastUpdate) SELECT 20, ID_Kaihi, #2020/03/01#, 9999999, 'qa', 1, #2020/01/10# FROM t_kaihi WHERE ID_Kaihi BETWEEN 1 AND 13
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Memo, KCS_Shiharai, LastUpdate) SELECT 20, ID_Kaihi, #2020/04/01#, 9999999, 'qa', 1, #2020/01/10# FROM t_kaihi WHERE ID_Kaihi BETWEEN 1 AND 13
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Memo, KCS_Shiharai, LastUpdate) SELECT 20, ID_Kaihi, #2020/05/01#, 9999999, 'qa', 1, #2020/01/10# FROM t_kaihi WHERE ID_Kaihi BETWEEN 1 AND 13
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Memo, KCS_Shiharai, LastUpdate) SELECT 20, ID_Kaihi, #2020/06/01#, 9999999, 'qa', 1, #2020/01/10# FROM t_kaihi WHERE ID_Kaihi BETWEEN 1 AND 13
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Memo, KCS_Shiharai, LastUpdate) SELECT 20, ID_Kaihi, #2020/07/01#, 9999999, 'qa', 1, #2020/01/10# FROM t_kaihi WHERE ID_Kaihi BETWEEN 1 AND 13
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Memo, KCS_Shiharai, LastUpdate) SELECT 20, ID_Kaihi, #2020/08/01#, 9999999, 'qa', 1, #2020/01/10# FROM t_kaihi WHERE ID_Kaihi BETWEEN 1 AND 13
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Memo, KCS_Shiharai, LastUpdate) SELECT 20, ID_Kaihi, #2020/09/01#, 9999999, 'qa', 1, #2020/01/10# FROM t_kaihi WHERE ID_Kaihi BETWEEN 1 AND 13
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Memo, KCS_Shiharai, LastUpdate) SELECT 20, ID_Kaihi, #2020/10/01#, 9999999, 'qa', 1, #2020/01/10# FROM t_kaihi WHERE ID_Kaihi BETWEEN 1 AND 13
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Memo, KCS_Shiharai, LastUpdate) SELECT 20, ID_Kaihi, #2020/11/01#, 9999999, 'qa', 1, #2020/01/10# FROM t_kaihi WHERE ID_Kaihi BETWEEN 1 AND 13
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Memo, KCS_Shiharai, LastUpdate) SELECT 20, ID_Kaihi, #2020/12/01#, 9999999, 'qa', 1, #2020/01/10# FROM t_kaihi WHERE ID_Kaihi BETWEEN 1 AND 13
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Memo, KCS_Shiharai, LastUpdate) SELECT 21, ID_Kaihi, #2020/01/01#, 5500, 'qa', 1, #2020/01/10# FROM t_kaihi WHERE ID_Kaihi BETWEEN 1 AND 1
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Memo, KCS_Shiharai, LastUpdate) SELECT 21, ID_Kaihi, #2020/02/01#, 5500, 'qa', 1, #2020/01/10# FROM t_kaihi WHERE ID_Kaihi BETWEEN 1 AND 1
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Memo, KCS_Shiharai, LastUpdate) SELECT 21, ID_Kaihi, #2020/03/01#, 5500, 'qa', 1, #2020/01/10# FROM t_kaihi WHERE ID_Kaihi BETWEEN 1 AND 1
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Memo, KCS_Shiharai, LastUpdate) SELECT 21, ID_Kaihi, #2020/04/01#, 5500, 'qa', 1, #2020/01/10# FROM t_kaihi WHERE ID_Kaihi BETWEEN 1 AND 1
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Memo, KCS_Shiharai, LastUpdate) SELECT 21, ID_Kaihi, #2020/05/01#, 5500, 'qa', 1, #2020/01/10# FROM t_kaihi WHERE ID_Kaihi BETWEEN 1 AND 1
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Memo, KCS_Shiharai, LastUpdate) SELECT 21, ID_Kaihi, #2020/06/01#, 5500, 'qa', 1, #2020/01/10# FROM t_kaihi WHERE ID_Kaihi BETWEEN 1 AND 1
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Memo, KCS_Shiharai, LastUpdate) SELECT 21, ID_Kaihi, #2020/07/01#, 5500, 'qa', 1, #2020/01/10# FROM t_kaihi WHERE ID_Kaihi BETWEEN 1 AND 1
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Memo, KCS_Shiharai, LastUpdate) SELECT 21, ID_Kaihi, #2020/08/01#, 5500, 'qa', 1, #2020/01/10# FROM t_kaihi WHERE ID_Kaihi BETWEEN 1 AND 1
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Memo, KCS_Shiharai, LastUpdate) SELECT 21, ID_Kaihi, #2020/09/01#, 5500, 'qa', 1, #2020/01/10# FROM t_kaihi WHERE ID_Kaihi BETWEEN 1 AND 1
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Memo, KCS_Shiharai, LastUpdate) SELECT 21, ID_Kaihi, #2020/10/01#, 5500, 'qa', 1, #2020/01/10# FROM t_kaihi WHERE ID_Kaihi BETWEEN 1 AND 1
+sql INSERT INTO t_kaiin_chosei (ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Memo, KCS_Shiharai, LastUpdate) SELECT 21, ID_Kaihi, #2020/11/01#, 5500, 'qa', 1, #2020/01/10# FROM t_kaihi WHERE ID_Kaihi BETWEEN 1 AND 1
+# 引落データは、会費調整と同じ金額にする
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Memo, Hiki_Shiharai, LastUpdate, LastUpdateUser) SELECT 90000 + ID_Auto, ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, '', 1, KCS_DateYM, 1 FROM t_kaiin_chosei WHERE KCS_DateYM BETWEEN #2020/01/01# AND #2020/12/31#
+login 1 mihon
+wait FormMain2
+
+click navKaiin
+click btnRepKaihiYoteiYear
+wait FormOutKaihiYoteiYear2
+
+# r010-a2001
+set iTaishoYM 2020/01/01
+set iKaiinFrom index:17
+show-sql SELECT MAX(CD_Kaiin) FROM (SELECT TOP 18 CD_Kaiin FROM t_kaiin ORDER BY CD_Kaiin)
+show-value iKaiinFrom.Text
+set iKaiinTo index:19
+show-sql SELECT MAX(CD_Kaiin) FROM (SELECT TOP 20 CD_Kaiin FROM t_kaiin ORDER BY CD_Kaiin)
+show-value iKaiinTo.Text
+set iZaisekiFrom index:0
+set iZaisekiTo index:0
+set iIryoFrom index:-1
+set iIryoTo index:-1
+show-value iTaishoYM.Value
+show-value iKaiinFrom.SelectedValue
+show-value iKaiinTo.SelectedValue
+show-value iZaisekiFrom.SelectedIndex
+show-value iZaisekiTo.SelectedIndex
+show-value iIryoFrom.SelectedValue
+show-value iIryoTo.SelectedValue
+key F9
+wait-long FormReportPreview2 180
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r010-a2001.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutKaihiYoteiYear2
+
+# r010-a2004
+set iTaishoYM 2020/04/01
+set iKaiinFrom index:17
+show-sql SELECT MAX(CD_Kaiin) FROM (SELECT TOP 18 CD_Kaiin FROM t_kaiin ORDER BY CD_Kaiin)
+show-value iKaiinFrom.Text
+set iKaiinTo index:19
+show-sql SELECT MAX(CD_Kaiin) FROM (SELECT TOP 20 CD_Kaiin FROM t_kaiin ORDER BY CD_Kaiin)
+show-value iKaiinTo.Text
+set iZaisekiFrom index:0
+set iZaisekiTo index:0
+set iIryoFrom index:-1
+set iIryoTo index:-1
+show-value iTaishoYM.Value
+show-value iKaiinFrom.SelectedValue
+show-value iKaiinTo.SelectedValue
+show-value iZaisekiFrom.SelectedIndex
+show-value iZaisekiTo.SelectedIndex
+show-value iIryoFrom.SelectedValue
+show-value iIryoTo.SelectedValue
+key F9
+wait-long FormReportPreview2 180
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r010-a2004.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutKaihiYoteiYear2
+key F12
+wait FormMain2
+
+click navHikiotoshi
+click btnRepChosyuMeisaiYear
+wait FormOutChosyuMeisaiYear2
+
+# r016-a2020
+set iTaishoYear 2020/01/01
+set iKaiinFrom index:17
+show-sql SELECT MAX(CD_Kaiin) FROM (SELECT TOP 18 CD_Kaiin FROM t_kaiin ORDER BY CD_Kaiin)
+show-value iKaiinFrom.Text
+set iKaiinTo index:19
+show-sql SELECT MAX(CD_Kaiin) FROM (SELECT TOP 20 CD_Kaiin FROM t_kaiin ORDER BY CD_Kaiin)
+show-value iKaiinTo.Text
+set iZaisekiFrom index:-1
+set iZaisekiTo index:-1
+set iIryoFrom index:-1
+set iIryoTo index:-1
+key F9
+wait-long FormReportPreview2 180
+show-value repInfo.MaxPage
+click btnSave
+filedialog out\r016-a2020.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutChosyuMeisaiYear2

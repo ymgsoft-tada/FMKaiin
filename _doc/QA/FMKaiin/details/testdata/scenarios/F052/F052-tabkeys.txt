@@ -1,0 +1,81 @@
+# F052-tabkeys 余白設定: Tab・Shift+Tab が 5 つの部品を一回りし、Tab で移った上下の量を、矢印・PageUp・PageDown・Home・End で変えて OK で保存できる（QA-108）
+#   期待値の根拠: QA-108 の正しくは。端は 0 と 100、矢印は 1、PageUp・PageDown は 10。量は (値 − 50) × 0.254 mm
+#   マウスは使わず、フォーカスも道具で移さない。OK を押すので user.config に値が残る。同じ作業フォルダーで流し直しても、値は Home・End で決め直すので合否は変わらない
+#qa QA-108
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait-long FormMain2 60
+click btnRepKaiinList
+wait FormOutKaiinList2
+key F9
+wait FormReportPreview2
+click btnSetting
+wait FormOutBlankSetting2
+must expect-focus hScroll
+
+# 一回りする
+vkey Tab
+must expect-focus vScroll
+vkey Tab
+must expect-focus btnClear
+vkey Tab
+must expect-focus btnOK
+vkey Tab
+must expect-focus btnCancel
+vkey Tab
+must expect-focus hScroll
+
+# 逆に一回りする
+vkey Shift+Tab
+must expect-focus btnCancel
+vkey Shift+Tab
+must expect-focus btnOK
+vkey Shift+Tab
+must expect-focus btnClear
+vkey Shift+Tab
+must expect-focus vScroll
+vkey Shift+Tab
+must expect-focus hScroll
+
+# 左右の量は 25、上下の量は 89 にする
+vkey Home
+must expect-value hScroll.Value 0
+vkey PageDown 3
+vkey Left 5
+must expect-value hScroll.Value 25
+vkey Tab
+must expect-focus vScroll
+vkey Home
+must expect-value vScroll.Value 0
+vkey Down 2
+must expect-value vScroll.Value 2
+vkey End
+must expect-value vScroll.Value 100
+vkey Up
+must expect-value vScroll.Value 99
+vkey PageUp
+must expect-value vScroll.Value 89
+must expect-focus vScroll
+must expect-value hScroll.Value 25
+must expect-text lblV 縦　9.9mm
+capture F052-tabkeys
+
+# OK まで Tab で移って、キーで押す
+vkey Tab 2
+must expect-focus btnOK
+vkey Space
+wait FormReportPreview2
+must expect-value repInfo.OffsetXMm -6.35
+must expect-value repInfo.OffsetYMm 9.906
+
+# 開き直すと、保存した値で、フォーカスは左右の量
+click btnSetting
+wait FormOutBlankSetting2
+must expect-focus hScroll
+must expect-value hScroll.Value 25
+must expect-value vScroll.Value 89
+vkey Tab 4
+must expect-focus btnCancel
+vkey Space
+wait FormReportPreview2

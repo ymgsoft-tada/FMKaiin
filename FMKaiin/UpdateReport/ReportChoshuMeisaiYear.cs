@@ -46,6 +46,10 @@ namespace App
 		string[] repCostsField;
 		string[] repCostsColTotalField;
 
+		//¶ 2027/01/01 CC 追加（QA-125）
+		/// <summary>金額を、欄の中で 1 行に収める</summary>
+		readonly ReportCommon.OneLineFitter costFitter = new ReportCommon.OneLineFitter();
+
 		/// <summary>会員ごと最大ページ数</summary>
 		//Dictionary<int, int> maxpages;
 		Dictionary<ShukeiKey, int> maxpages;
@@ -674,7 +678,7 @@ namespace App
 				cost = $"{Cast.Decimal(val).ToString("#,###")}";
 			}
 
-			setFieldValue(rep, fldname, cost);
+			setCostText(rep, fldname, cost);
 		}
 
 		/// <summary>
@@ -692,7 +696,20 @@ namespace App
 				cost = $"{Cast.Decimal(val).ToString("#,##0")}";
 			}
 
+			setCostText(rep, fldname, cost);
+		}
+
+		//¶ 2027/01/01 CC 追加（QA-125）
+		/// <summary>
+		/// 金額の欄に文字を入れ、1 行に収まらなければ、字を小さくする
+		/// </summary>
+		/// <param name="rep"></param>
+		/// <param name="fldname"></param>
+		/// <param name="cost">表示する金額</param>
+		void setCostText(RepReport rep, string fldname, string cost)
+		{
 			setFieldValue(rep, fldname, cost);
+			costFitter.Fit(getField(rep, fldname));
 		}
 
 		/// <summary>

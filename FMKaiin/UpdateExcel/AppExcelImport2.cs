@@ -73,6 +73,12 @@ namespace App
 		/// <summary>変更内容（項目ごとの変更前後）をログへ出す件数の上限</summary>
 		const int DIFF_LOG_MAX = 500;
 
+		/// <summary>正しくない値をログへそのまま出す字数の上限。超える値は、先頭だけを出す</summary>
+		const int LOG_VALUE_MAX = 100;
+
+		/// <summary>上限を超える値の、ログへ出す先頭の字数</summary>
+		const int LOG_VALUE_HEAD = 30;
+
 		/// <summary>変更内容をログへ出した件数</summary>
 		int cntDiffLog = 0;
 
@@ -570,12 +576,53 @@ namespace App
 
 				if (Regex.IsMatch(val, @"\p{Cc}") == true)
 				{
-					Log.Apend(LogTable.eStatus.Error, $"{who}：{col}「{toLogString(val)}」が正しくありません。（改行・タブなどの制御文字は登録できません）");
+					Log.Apend(LogTable.eStatus.Error, $"{who}：{col}「{toShortLogString(val)}」が正しくありません。（改行・タブなどの制御文字は登録できません）");
 					ok = false;
 				}
 			}
 
 			return ok;
+		}
+
+		//¶ 2027/01/01 CC 旧データ移行で、長すぎて登録できない値を知らせる（QA-184）
+		/// <summary>
+		/// 登録する値が、登録先の列に入る長さかを確かめます。超えていれば、エラーをログへ出します。
+		/// 超えたまま登録すると、知らせなしに後ろが切れます。
+		/// 見出しをつないだ値や、整形した値もあるので、dtSrcの値ではなく、登録する値で調べます。
+		/// 値が空の列へ写す値（通称・略称・口座名義）は、写す先も同じ長さの列なので、写す元だけを調べます。
+		/// </summary>
+		/// <param name="def">登録先のテーブルの定義（t_kaiin.GetTable() など）。DBから読んだテーブルには、列の長さが入っていない</param>
+		/// <param name="fld">登録先のフィールド名</param>
+		/// <param name="value">登録する値</param>
+		/// <param name="who">ログの先頭に付ける、行を表す文字（「3行目（12345）」など）</param>
+		/// <param name="label">項目の表示名（見出し名）</param>
+		/// <returns>エラーなし：true</returns>
+		protected bool checkLength(DataTable def, string fld, string value, string who, string label)
+		{
+			int max = def.Columns[fld].MaxLength; // 長さの決まりがない列は-1
+
+			if (max <= 0 || value.Length <= max)
+			{
+				return true;
+			}
+
+			// 長い値でログが埋まらないよう、値は出さない
+			Log.Apend(LogTable.eStatus.Error, $"{who}：{label}が{value.Length}字で、登録できる{max}字を超えています。");
+
+			return false;
+		}
+
+		/// <summary>
+		/// 正しくない値を、ログ表示用の文字列にします。長い値は、先頭だけにします。
+		/// </summary>
+		protected string toShortLogString(string value)
+		{
+			if (value.Length <= LOG_VALUE_MAX)
+			{
+				return toLogString(value);
+			}
+
+			return toLogString(value.Substring(0, LOG_VALUE_HEAD)) + "…";
 		}
 
 		/// <summary>

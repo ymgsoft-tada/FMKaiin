@@ -26,6 +26,10 @@ namespace App
 
 		private int MAX_LINE = 15;
 
+		//¶ 2027/01/01 CC 住所のフォントの大きさと、段ごとに縮めるときの下限（ポイント）（QA-116）
+		private const double AddFontSize = 8.25;
+		private const double AddFontMin = 5;
+
 		/// <summary>
 		/// 
 		/// </summary>
@@ -131,17 +135,7 @@ namespace App
 			setFieldValue(rep, CRepIryoKikanList.FFldPost, xrow[t_iryokikan.FIRK_Post]);
 
 			//住所
-			RepTextField f = (RepTextField)rep.Fields[CRepIryoKikanList.FFldAdd];
-			if (Cast.String(xrow[t_iryokikan.FIRK_Addr1]).Length + Cast.String(xrow[t_iryokikan.FIRK_Addr2]).Length > 60)
-			{				
-				f.Font.Size = 6;
-			}
-			else
-			{
-				f.Font.Size = (float)8.25;
-			}
-
-			setFieldValue(rep, CRepIryoKikanList.FFldAdd, Cast.String(xrow[t_iryokikan.FIRK_Addr1]) +Environment.NewLine+ Cast.String(xrow[t_iryokikan.FIRK_Addr2]));
+			setAddress(rep, Cast.String(xrow[t_iryokikan.FIRK_Addr1]), Cast.String(xrow[t_iryokikan.FIRK_Addr2]));
 
 			setFieldValue(rep, CRepIryoKikanList.FFldTel, Cast.String(xrow[t_iryokikan.FIRK_Tel1]).Replace("-",""));
 
@@ -223,6 +217,44 @@ namespace App
 				return int.MaxValue;
 			}
 			return Cast.Int(dvKamoku.CurrentRow[t_shinryoka.FSRK_Code]);
+		}
+
+		//¶ 2027/01/01 CC 追加（QA-116）
+		/// <summary>
+		/// 住所を出す。上下の 2 段があるときは、1 行の欄 2 つ（FldAdd1・FldAdd2）に分けて、幅に入らない段だけを縮める。
+		/// 上の段だけのときは、2 段分の高さの欄（FldAdd）の縦の中央に出し、幅に入らなければ折り返す。
+		/// </summary>
+		/// <remarks>
+		/// 以前は、2 段を改行でつないで FldAdd に出していたので、幅を超えた段が折り返し、下の段の終わりが欄の下で切れていた。
+		/// FldAdd1・FldAdd2 の縦の位置は、FldAdd に 2 行を出したときの、1 行目と 2 行目の位置に合わせてある。
+		/// </remarks>
+		void setAddress(RepReport rep, string addr1, string addr2)
+		{
+			bool isTwo = ( addr2 != "" );
+
+			setFieldValue(rep, CRepIryoKikanList.FFldAdd, isTwo ? "" : addr1);
+			setFieldValue(rep, CRepIryoKikanList.FFldAdd1, isTwo ? addr1 : "");
+			setFieldValue(rep, CRepIryoKikanList.FFldAdd2, addr2);
+
+			//フォントの大きさは前の行の値を持ち越すので、どの欄も、行ごとに決め直す
+			getField(rep, CRepIryoKikanList.FFldAdd).Font.Size = ( addr1.Length > 60 ) ? 6 : AddFontSize;
+			fitAddressFont(getField(rep, CRepIryoKikanList.FFldAdd1));
+			fitAddressFont(getField(rep, CRepIryoKikanList.FFldAdd2));
+		}
+
+		//¶ 2027/01/01 CC 追加（QA-116）
+		/// <summary>
+		/// 1 行の欄の文字が幅に入らないときだけ、フォントを小さくして収める。
+		/// 下限の大きさでも入らない分は、帳票の部品が、横に縮めるか、末尾を「…」にする（RepTextField.ShrinkTextToFit）。
+		/// </summary>
+		void fitAddressFont(RepTextField fld)
+		{
+			//欄の内側の幅（twip）を、ポイントに直す（1 ポイント = 20 twip）
+			double width = ( fld.Width - fld.MarginLeft - fld.MarginRight ) / 20.0;
+			//フォントの大きさを 1 としたときの、文字の幅
+			double textWidth = RepFontMetrics.Get(fld.Font.DrawName, fld.Font.Bold, fld.Font.Italic).MeasureWidth(fld.Text.TrimEnd());
+
+			fld.Font.Size = ( textWidth * AddFontSize <= width ) ? AddFontSize : Math.Max(AddFontMin, width / textWidth);
 		}
 
 		/// <summary>

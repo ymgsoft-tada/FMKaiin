@@ -101,6 +101,7 @@
             this.hScroll.Name = "hScroll";
             this.hScroll.Size = new System.Drawing.Size(200, 17);
             this.hScroll.TabIndex = 0;
+            this.hScroll.TabStop = true;
             //
             // vScroll
             //
@@ -109,6 +110,7 @@
             this.vScroll.Name = "vScroll";
             this.vScroll.Size = new System.Drawing.Size(17, 200);
             this.vScroll.TabIndex = 1;
+            this.vScroll.TabStop = true;
             //
             // picPaper
             //

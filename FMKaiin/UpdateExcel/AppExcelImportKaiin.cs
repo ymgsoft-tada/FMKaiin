@@ -437,6 +437,9 @@ namespace App
 			int cnt_error = 0;
 			int cnt_idoNoFlag = 0;
 			Dictionary<int, int> codes = new Dictionary<int, int>(); // 会員コード → Excelの行番号
+			//¶ 2027/01/01 CC 列の長さを調べるための定義（QA-184）
+			DataTable def = t_kaiin.GetTable();
+			DataTable defIdo = t_kaiin_ido.GetTable();
 
 			foreach (DataRow src in dtSrc.Rows)
 			{
@@ -480,6 +483,12 @@ namespace App
 				{
 					error($"{who}：氏名のカナが入力されていません。");
 				}
+
+				//¶ 2027/01/01 CC 長すぎて、登録のときに後ろが切れる値を知らせる（QA-184）。氏名は、つないだ値で調べる
+				rowOk &= checkLength(def, t_kaiin.FKaiin_Name, rec.Name, who, $"氏名（{COL_NameSei}・{COL_NameMei}）");
+				rowOk &= checkLength(def, t_kaiin.FKaiin_NameKana, rec.NameKana, who, $"氏名のカナ（{COL_KanaSei}・{COL_KanaMei}）");
+				rowOk &= checkLength(def, t_kaiin.FKaiin_NameOld, rec.NameOld, who, $"旧姓（{COL_OldNameSei}・{COL_OldNameMei}）");
+				rowOk &= checkLength(def, t_kaiin.FKaiin_NameKanaOld, rec.NameKanaOld, who, $"旧姓のカナ（{COL_OldKanaSei}・{COL_OldKanaMei}）");
 
 				// 性別
 				switch (getValue(src, COL_Sex))
@@ -536,8 +545,19 @@ namespace App
 					COL_NameSei, COL_NameMei, COL_KanaSei, COL_KanaMei, COL_OldNameSei, COL_OldNameMei, COL_OldKanaSei, COL_OldKanaMei,
 					COL_Post, COL_Addr1, COL_Addr2, COL_Mail, COL_Tel, COL_Fax, COL_ShusshinKo, COL_TaikaiEtcMemo);
 
+				//¶ 2027/01/01 CC （QA-184）
+				rowOk &= checkLength(def, t_kaiin.FKaiin_Post, rec.Post, who, COL_Post);
+				rowOk &= checkLength(def, t_kaiin.FKaiin_Addr1, rec.Addr1, who, COL_Addr1);
+				rowOk &= checkLength(def, t_kaiin.FKaiin_Addr2, rec.Addr2, who, COL_Addr2);
+				rowOk &= checkLength(def, t_kaiin.FKaiin_Mail1, rec.Mail, who, COL_Mail);
+
 				bool warn;
 				string tel = formatTel(getValue(src, COL_Tel), out warn);
+				if (checkLength(def, isMobileTel(tel) ? t_kaiin.FKaiin_Tel2 : t_kaiin.FKaiin_Tel1, tel, who, COL_Tel) == false) //¶ 2027/01/01 CC （QA-184）
+				{
+					rowOk = false;
+				}
+				else
 				if (warn == true)
 				{
 					Log.Apend(LogTable.eStatus.Warning, $"{who}：本人電話番号「{tel}」は区切り位置を判定できないため、ハイフンなしで登録します。");
@@ -553,6 +573,11 @@ namespace App
 				}
 
 				rec.Fax = formatTel(getValue(src, COL_Fax), out warn);
+				if (checkLength(def, t_kaiin.FKaiin_Fax, rec.Fax, who, COL_Fax) == false) //¶ 2027/01/01 CC （QA-184）
+				{
+					rowOk = false;
+				}
+				else
 				if (warn == true)
 				{
 					Log.Apend(LogTable.eStatus.Warning, $"{who}：本人FAX「{rec.Fax}」は区切り位置を判定できないため、ハイフンなしで登録します。");
@@ -561,6 +586,7 @@ namespace App
 				// 医籍・学歴
 				rec.IsekiNo = getInt(src, COL_IsekiNo, who, true);
 				rec.ShusshinKo = getValue(src, COL_ShusshinKo);
+				rowOk &= checkLength(def, t_kaiin.FKaiin_ShusshinKo, rec.ShusshinKo, who, COL_ShusshinKo); //¶ 2027/01/01 CC （QA-184）
 
 				// 会員区分（Excelの値は区分のコードと同じ）
 				int? typeKaiin = getInt(src, COL_TypeKaiin, who, false);
@@ -594,6 +620,10 @@ namespace App
 				bool genkin2;
 				rec.Bank1 = getBank(src, COL_BankCode1, COL_BankShiten1, COL_BankType1, COL_BankNo1, COL_BankName1, who, out genkin1);
 				rec.Bank2 = getBank(src, COL_BankCode2, COL_BankShiten2, COL_BankType2, COL_BankNo2, COL_BankName2, who, out genkin2);
+				rowOk &= checkLength(def, t_kaiin.FKaiin_BankKozaNo1, rec.Bank1.KozaNo, who, COL_BankNo1); //¶ 2027/01/01 CC （QA-184）
+				rowOk &= checkLength(def, t_kaiin.FKaiin_BankKozaName1, rec.Bank1.KozaName, who, COL_BankName1);
+				rowOk &= checkLength(def, t_kaiin.FKaiin_BankKozaNo2, rec.Bank2.KozaNo, who, COL_BankNo2);
+				rowOk &= checkLength(def, t_kaiin.FKaiin_BankKozaName2, rec.Bank2.KozaName, who, COL_BankName2);
 
 				// 医師会会費（日医・県医・市医）
 				//¶ 2026/11/14 CC 支払方法はExcelにない。銀行コード1が現金（9999）なら現金、それ以外は口座①とする（ユーザー了承）
@@ -742,6 +772,7 @@ namespace App
 				else if (isOn(src, COL_TaikaiEtc) == true) rec.TaikaiJiyu = (int)eTypeTaikaiJiyu.Etc;
 
 				rec.TaikaiEtcMemo = getValue(src, COL_TaikaiEtcMemo);
+				rowOk &= checkLength(def, t_kaiin.FKaiin_TaikaiEtcmemo, rec.TaikaiEtcMemo, who, COL_TaikaiEtcMemo); //¶ 2027/01/01 CC （QA-184）。この下で移動先をつなぐのは、TAIKAI_EtcMemoLength に収まるときだけ
 
 				rec.IshikaiIdosakiID = findIshikai(getValue(src, COL_TaikaiIdosaki));
 				if (getValue(src, COL_TaikaiIdosaki) != "" && rec.IshikaiIdosakiID == null)
@@ -784,6 +815,16 @@ namespace App
 				{
 					//¶ 2026/12/31 CC 登録に使う列だけを調べる（QA-105）
 					rowOk &= checkControlChar(src, who, idocols.ToArray());
+
+					//¶ 2027/01/01 CC 記述は、選択肢にない文言などをつないだ値で調べる（QA-184）
+					foreach (IdoInfo ido in rec.Idos)
+					{
+						rowOk &= checkLength(defIdo, t_kaiin_ido.FIdoJiyuDetail_IdoMemo, ido.IdoMemo, who, $"異動の「{COL_IdoShisetsu}」に登録する記述");
+						rowOk &= checkLength(defIdo, t_kaiin_ido.FIdoJiyuDetail_KaiinMemo, ido.KaiinMemo, who, $"異動の「{COL_IdoKaiin}」に登録する記述");
+						rowOk &= checkLength(defIdo, t_kaiin_ido.FIdoJiyuDetail_ShozaiMemo, ido.ShozaiMemo, who, $"異動の「{COL_IdoShozai}」に登録する記述");
+						rowOk &= checkLength(defIdo, t_kaiin_ido.FIdoJiyuDetail_AddressMemo, ido.AddressMemo, who, $"異動の「{COL_IdoAddress}」に登録する記述");
+						rowOk &= checkLength(defIdo, t_kaiin_ido.FIdoJiyuDetail_EtcMemo, ido.EtcMemo, who, $"異動の「{COL_IdoEtc}」に登録する記述");
+					}
 				}
 
 				if (rowOk == true)

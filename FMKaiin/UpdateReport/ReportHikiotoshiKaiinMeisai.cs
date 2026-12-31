@@ -541,7 +541,8 @@ namespace App
 			DateTime date = Cast.DateTime(row[F_DateYMHiki]);
 			if(date != DateTime.MinValue)
 			{
-				setFieldValue(rep, CRep11_HikiotoshiKaiinMeisai.FFldHikiotoshiDate, $"{date.Year}年{date.Month}月");
+				//¶ 2027/01/01 CC 月を 2 桁にした（見出しと、ほかの引落の帳票と同じ書式。QA-129）
+				setFieldValue(rep, CRep11_HikiotoshiKaiinMeisai.FFldHikiotoshiDate, AppSDate.GetYearMonthSeireki(date));
 				yd = $"{date.Year}年{date.Month}月";
 			}
 			else

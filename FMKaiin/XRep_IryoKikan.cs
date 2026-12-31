@@ -61,6 +61,16 @@ namespace App
 		public const string FFldAdd = "FldAdd";
 
 		/// <summary>
+		/// フィールド[FldAdd1]。
+		/// </summary>
+		public const string FFldAdd1 = "FldAdd1";
+
+		/// <summary>
+		/// フィールド[FldAdd2]。
+		/// </summary>
+		public const string FFldAdd2 = "FldAdd2";
+
+		/// <summary>
 		/// フィールド[FldTel]。
 		/// </summary>
 		public const string FFldTel = "FldTel";

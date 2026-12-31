@@ -1,0 +1,62 @@
+# R005-addr 医療機関一覧表の住所: 段ごとに縮めて、終わりが切れない。入る段の大きさと位置は変わらない（QA-116）
+#   期待値の根拠: QA-116 の方針。2 段あるときは、どちらも 1 行で、幅に入らない段だけが 8.25 ポイントより小さい。上の段だけのときは、縦の中央に出て、幅に入らなければ折り返す
+#   照らすのは R005-addr.check.py（字の大きさと位置を PDF から読む）。医療機関は 16 件にして、2 ページめの最初の行も見る
+#   20001: 上 23 字・下 22 字。上下とも幅を超える（計 45 字）
+#   20002: 上 9 字・下 6 字。どちらも入る。前の行で縮めた大きさが残らない
+#   20003: 上 30 字・下 6 字。上の段だけ長い（画面の上限の 30 字）
+#   20004: 上 9 字・下 30 字。下の段だけ長い
+#   20005: 上 40 字・下 40 字。計 80 字（画面を通らないデータ）
+#   20006: 上 30 字・下 0 字。上の段だけで、幅を超える
+#   20007: 上 9 字・下 0 字。上の段だけで、入る
+#   20008: 上 0 字・下 6 字。下の段だけ
+#   20009: 上 20 字・下 20 字。ちょうど入る 20 字ずつ
+#   20010: 上 21 字・下 20 字。1 字だけ超える
+#   20011: 上 65 字・下 0 字。上の段だけで 60 字を超える
+#   20012: 上 0 字・下 0 字。住所なし
+#   20013: 上 20 字・下 40 字。半角まじり。下の段は半角 40 字
+#   20014: 上 25 字・下 15 字。上だけ超える（計 40 字）
+#   20015: 上 30 字・下 30 字。ページの最後の行。上下とも 30 字
+#   20016: 上 10 字・下 7 字。次のページの最初の行
+#qa QA-116
+#db qa-demo
+#timeout 600
+sql UPDATE t_iryokikan SET IRK_Addr1 = '上一二三四五六七八九十一二三四五六七八九十一終', IRK_Addr2 = '下一二三四五六七八九十一二三四五六七八九十終' WHERE IRK_Code = 20001
+sql UPDATE t_iryokikan SET IRK_Addr1 = '藤沢市見本町1-1', IRK_Addr2 = '見本ビル2階' WHERE IRK_Code = 20002
+sql UPDATE t_iryokikan SET IRK_Addr1 = '上一二三四五六七八九十一二三四五六七八九十一二三四五六七八終', IRK_Addr2 = '見本ビル3階' WHERE IRK_Code = 20003
+sql UPDATE t_iryokikan SET IRK_Addr1 = '藤沢市見本町4-1', IRK_Addr2 = '下一二三四五六七八九十一二三四五六七八九十一二三四五六七八終' WHERE IRK_Code = 20004
+sql UPDATE t_iryokikan SET IRK_Addr1 = '上一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八終', IRK_Addr2 = '下一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八終' WHERE IRK_Code = 20005
+sql UPDATE t_iryokikan SET IRK_Addr1 = '上一二三四五六七八九十一二三四五六七八九十一二三四五六七八終', IRK_Addr2 = NULL WHERE IRK_Code = 20006
+sql INSERT INTO t_iryokikan (ID_Iryokikan, IRK_Code, IRK_Name, IRK_TaikaiKbn, IRK_KumiCode) VALUES (1007, 20007, '見本医院7', True, 1)
+sql UPDATE t_iryokikan SET IRK_Addr1 = '藤沢市見本町7-1', IRK_Addr2 = NULL WHERE IRK_Code = 20007
+sql INSERT INTO t_iryokikan (ID_Iryokikan, IRK_Code, IRK_Name, IRK_TaikaiKbn, IRK_KumiCode) VALUES (1008, 20008, '見本医院8', True, 1)
+sql UPDATE t_iryokikan SET IRK_Addr1 = NULL, IRK_Addr2 = '見本ビル8階' WHERE IRK_Code = 20008
+sql INSERT INTO t_iryokikan (ID_Iryokikan, IRK_Code, IRK_Name, IRK_TaikaiKbn, IRK_KumiCode) VALUES (1009, 20009, '見本医院9', True, 1)
+sql UPDATE t_iryokikan SET IRK_Addr1 = '上一二三四五六七八九十一二三四五六七八終', IRK_Addr2 = '下一二三四五六七八九十一二三四五六七八終' WHERE IRK_Code = 20009
+sql INSERT INTO t_iryokikan (ID_Iryokikan, IRK_Code, IRK_Name, IRK_TaikaiKbn, IRK_KumiCode) VALUES (1010, 20010, '見本医院10', True, 1)
+sql UPDATE t_iryokikan SET IRK_Addr1 = '上一二三四五六七八九十一二三四五六七八九終', IRK_Addr2 = '下一二三四五六七八九十一二三四五六七八終' WHERE IRK_Code = 20010
+sql INSERT INTO t_iryokikan (ID_Iryokikan, IRK_Code, IRK_Name, IRK_TaikaiKbn, IRK_KumiCode) VALUES (1011, 20011, '見本医院11', True, 1)
+sql UPDATE t_iryokikan SET IRK_Addr1 = '上一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三終', IRK_Addr2 = NULL WHERE IRK_Code = 20011
+sql INSERT INTO t_iryokikan (ID_Iryokikan, IRK_Code, IRK_Name, IRK_TaikaiKbn, IRK_KumiCode) VALUES (1012, 20012, '見本医院12', True, 1)
+sql UPDATE t_iryokikan SET IRK_Addr1 = NULL, IRK_Addr2 = NULL WHERE IRK_Code = 20012
+sql INSERT INTO t_iryokikan (ID_Iryokikan, IRK_Code, IRK_Name, IRK_TaikaiKbn, IRK_KumiCode) VALUES (1013, 20013, '見本医院13', True, 1)
+sql UPDATE t_iryokikan SET IRK_Addr1 = '藤沢市ﾐﾎﾝ町1-2-3ABCマンション', IRK_Addr2 = 'abcdefghijklmnopqrstuvwxyz-0123456789 1F' WHERE IRK_Code = 20013
+sql INSERT INTO t_iryokikan (ID_Iryokikan, IRK_Code, IRK_Name, IRK_TaikaiKbn, IRK_KumiCode) VALUES (1014, 20014, '見本医院14', True, 1)
+sql UPDATE t_iryokikan SET IRK_Addr1 = '上一二三四五六七八九十一二三四五六七八九十一二三終', IRK_Addr2 = '下一二三四五六七八九十一二三終' WHERE IRK_Code = 20014
+sql INSERT INTO t_iryokikan (ID_Iryokikan, IRK_Code, IRK_Name, IRK_TaikaiKbn, IRK_KumiCode) VALUES (1015, 20015, '見本医院15', True, 1)
+sql UPDATE t_iryokikan SET IRK_Addr1 = '上一二三四五六七八九十一二三四五六七八九十一二三四五六七八終', IRK_Addr2 = '下一二三四五六七八九十一二三四五六七八九十一二三四五六七八終' WHERE IRK_Code = 20015
+sql INSERT INTO t_iryokikan (ID_Iryokikan, IRK_Code, IRK_Name, IRK_TaikaiKbn, IRK_KumiCode) VALUES (1016, 20016, '見本医院16', True, 1)
+sql UPDATE t_iryokikan SET IRK_Addr1 = '藤沢市見本町16-1', IRK_Addr2 = '見本ビル16階' WHERE IRK_Code = 20016
+login 1 mihon
+wait-long FormMain2 60
+click navKaiin
+click btnRepIryoKikanList
+wait FormOutIryoKikan2
+set chkTaikaiNozoku checked:false
+key F9
+wait-long FormReportPreview2 120
+must expect-value repInfo.MaxPage 2
+click btnSave
+filedialog out\r005-addr.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutIryoKikan2

@@ -56,7 +56,7 @@ namespace App
 		class KaihiData
 		{
 			public eTypeKaihi KaihiType;
-			public int CD_Kaihi;
+			public int? CD_Kaihi; //¶ 2027/01/01 CC 0 も会費コードなので、未設定（null）と分ける（QA-123）
 			public string KaihiName;
 			public decimal? Cost1;
 			public decimal? Cost2;
@@ -190,7 +190,7 @@ namespace App
 						t_kaihi krow = new t_kaihi(dvKaihi[i].Row);
 
 						kd.KaihiType = krow.Kaihi_KaihiType;
-						kd.CD_Kaihi = krow.CD_Kaihi;
+						kd.CD_Kaihi = krow.CD_Kaihi_Null;
 						kd.KaihiName = krow.Kaihi_Name_Null;
 						kd.Cost1 = krow.Kaihi_GetsugakuCost1_Null;
 						kd.Cost2 = krow.Kaihi_GetsugakuCost2_Null;
@@ -231,12 +231,13 @@ namespace App
 
 						if (no < LINE_MAX_PAGE)
 						{
-							string kaihiNm = kd.CD_Kaihi == 0 ? null : $"{Cast.String(kd.CD_Kaihi).PadLeft(5, '0')} {kd.KaihiName}";
+							//¶ 2027/01/01 CC 会費コード 0 の会費も、コードと名前を出す（以前は、0 を未設定とみなして空にしていた。QA-123）。コードが未設定のときは、名前だけを出す
+							string kaihiNm = kd.CD_Kaihi == null ? kd.KaihiName : $"{Cast.String(kd.CD_Kaihi).PadLeft(5, '0')} {kd.KaihiName}";
 							string bankifax = kd.BankIfax == 0 ? null : Cast.String(kd.BankIfax).PadLeft(2, '0');
 
 							nrow = dt.NewRow();
 							nrow[F_KaihiType] = kd.KaihiType;
-							nrow[F_CD_Kaihi] = kd.CD_Kaihi;
+							nrow[F_CD_Kaihi] = (object)kd.CD_Kaihi ?? DBNull.Value;
 							nrow[F_KaihiName] = kaihiNm;
 							nrow[F_Cost1] = kd.Cost1;
 							nrow[F_Cost2] = kd.Cost2;

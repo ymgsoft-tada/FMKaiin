@@ -211,6 +211,7 @@ namespace App
 			int cnt_error = 0;
 			int cnt_yobi = 0; //¶ 2026/12/31 CC コードだけの予備行の件数（QA-105）
 			Dictionary<int, int> codes = new Dictionary<int, int>(); // 会費コード → Excelの行番号
+			DataTable def = t_kaihi.GetTable(); //¶ 2027/01/01 CC 列の長さを調べるための定義（QA-184）
 
 			foreach (DataRow src in dtSrc.Rows)
 			{
@@ -241,6 +242,7 @@ namespace App
 
 				rec.Name = getValue(src, COL_Name);
 				ok &= checkControlChar(src, who, COL_Name); //¶ 2026/12/31 CC 画面では入力できない文字を知らせる（QA-105）
+				ok &= checkLength(def, t_kaihi.FKaihi_Name, rec.Name, who, COL_Name); //¶ 2027/01/01 CC 長すぎて、登録のときに後ろが切れる値を知らせる（QA-184）
 
 				// 月額
 				decimal sum = 0;
@@ -344,12 +346,13 @@ namespace App
 					rec.KozaNo = getValue(src, COL_KozaNo);
 					if (Regex.IsMatch(rec.KozaNo, "^[0-9]{1,7}$") == false)
 					{
-						Log.Apend(LogTable.eStatus.Error, $"{who}：口座番号「{rec.KozaNo}」が正しくありません。（数字7桁まで）");
+						Log.Apend(LogTable.eStatus.Error, $"{who}：口座番号「{toShortLogString(rec.KozaNo)}」が正しくありません。（数字7桁まで）");
 						ok = false;
 					}
 
 					rec.KozaName = getValue(src, COL_KozaName);
 					ok &= checkControlChar(src, who, COL_KozaName); //¶ 2026/12/31 CC （QA-105）
+					ok &= checkLength(def, t_kaihi.FKaihi_BankKozaNameKana, rec.KozaName, who, COL_KozaName); //¶ 2027/01/01 CC （QA-184）
 
 					// 銀行コードマスターにない銀行・支店は、登録はするが警告する
 					long key = (long)rec.BankCode * 1000 + rec.ShitenCode;

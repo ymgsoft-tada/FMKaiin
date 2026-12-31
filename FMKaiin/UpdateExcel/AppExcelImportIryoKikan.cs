@@ -210,6 +210,8 @@ namespace App
 				return false;
 			}
 
+			DataTable def = t_iryokikan.GetTable(); //¶ 2027/01/01 CC 列の長さを調べるための定義（QA-184）
+
 			foreach (DataRow src in dtSrc.Rows)
 			{
 				int rowno = getRowNo(src);
@@ -251,14 +253,31 @@ namespace App
 				}
 				ok &= checkControlChar(src, who, COL_Name, COL_Kana, COL_Post, COL_Addr1, COL_Addr2, colTel, COL_Fax, COL_HeisetsuName);
 
+				//¶ 2027/01/01 CC 長すぎて、登録のときに後ろが切れる値を知らせる（QA-184）
+				ok &= checkLength(def, t_iryokikan.FIRK_Name, rec.Name, who, COL_Name);
+				ok &= checkLength(def, t_iryokikan.FIRK_Kana, rec.Kana, who, COL_Kana);
+				ok &= checkLength(def, t_iryokikan.FIRK_Post, rec.Post, who, COL_Post);
+				ok &= checkLength(def, t_iryokikan.FIRK_Addr1, rec.Addr1, who, COL_Addr1);
+				ok &= checkLength(def, t_iryokikan.FIRK_Addr2, rec.Addr2, who, COL_Addr2);
+
 				// TEL・FAX
 				bool warn;
 				rec.Tel = formatTel(getValue(src, colTel), out warn);
+				if (checkLength(def, t_iryokikan.FIRK_Tel1, rec.Tel, who, colTel) == false) //¶ 2027/01/01 CC （QA-184）
+				{
+					ok = false;
+				}
+				else
 				if (warn == true)
 				{
 					Log.Apend(LogTable.eStatus.Warning, $"{who}：TEL「{rec.Tel}」は区切り位置を判定できないため、ハイフンなしで登録します。");
 				}
 				rec.Fax = formatTel(getValue(src, COL_Fax), out warn);
+				if (checkLength(def, t_iryokikan.FIRK_Fax1, rec.Fax, who, COL_Fax) == false) //¶ 2027/01/01 CC （QA-184）
+				{
+					ok = false;
+				}
+				else
 				if (warn == true)
 				{
 					Log.Apend(LogTable.eStatus.Warning, $"{who}：FAX「{rec.Fax}」は区切り位置を判定できないため、ハイフンなしで登録します。");
@@ -308,6 +327,8 @@ namespace App
 				if (hasTsusho == true)
 				{
 					ok &= checkControlChar(src, who, COL_Tsusho, COL_TsushoKana); //¶ 2026/12/31 CC （QA-105）
+					ok &= checkLength(def, t_iryokikan.FIRK_Tsusho, getValue(src, COL_Tsusho), who, COL_Tsusho); //¶ 2027/01/01 CC （QA-184）
+					ok &= checkLength(def, t_iryokikan.FIRK_TsushoKana, getValue(src, COL_TsushoKana), who, COL_TsushoKana);
 
 					// 通称・通称カナが空の場合は、正式名・カナを入れる
 					rec.Tsusho = getValue(src, COL_Tsusho);
@@ -407,6 +428,7 @@ namespace App
 
 				//¶ 2026/12/02 CC 併設施設名は、会員画面の「併設の施設-その他名称」と同じ IRK_Memo へ登録する（ユーザー了承）
 				rec.HeisetsuName = getValue(src, COL_HeisetsuName);
+				ok &= checkLength(def, t_iryokikan.FIRK_Memo, rec.HeisetsuName, who, COL_HeisetsuName); //¶ 2027/01/01 CC （QA-184）
 
 				// 診療科目（コード → 診療科）。0は未設定
 				List<int> srkids = new List<int>();
