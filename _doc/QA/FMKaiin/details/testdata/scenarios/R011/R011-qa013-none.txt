@@ -1,0 +1,208 @@
+# R011-qa013-none R012・R013 で、指定した医会に該当が無い条件を選んで F9 を押す
+#   期待値: 「出力するデータがありません」が 1 回だけ出て止まる（QA-013 の正しくは）。ほかの知らせは出ない
+#qa QA-013
+#db qa-demo
+#timeout 900
+# 2028/01: 1 行だけ。2028/02: 足すと 0 円になる 2 行。2028/03: 会費マスターに無い会費（ID 99999）だけ。2028/04: 会員マスターに無い会員（ID 9999）だけ。2028/05: 0 円の 1 行だけ。2028/06: 引落データなし
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai, LastUpdate, LastUpdateUser) SELECT 900001, k.ID_Kaiin, h.ID_Kaihi, #2028/01/01#, 1234, 1, #2028/01/10#, 1 FROM t_kaiin AS k, t_kaihi AS h WHERE k.CD_Kaiin = 10001 AND h.CD_Kaihi = 40400
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai, LastUpdate, LastUpdateUser) SELECT 900002, k.ID_Kaiin, h.ID_Kaihi, #2028/02/01#, 500, 1, #2028/02/10#, 1 FROM t_kaiin AS k, t_kaihi AS h WHERE k.CD_Kaiin = 10001 AND h.CD_Kaihi = 40400
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai, LastUpdate, LastUpdateUser) SELECT 900003, k.ID_Kaiin, h.ID_Kaihi, #2028/02/01#, -500, 1, #2028/02/10#, 1 FROM t_kaiin AS k, t_kaihi AS h WHERE k.CD_Kaiin = 10001 AND h.CD_Kaihi = 40400
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai, LastUpdate, LastUpdateUser) SELECT 900004, k.ID_Kaiin, 99999, #2028/03/01#, 4321, 1, #2028/03/10#, 1 FROM t_kaiin AS k WHERE k.CD_Kaiin = 10001
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai, LastUpdate, LastUpdateUser) SELECT 900005, 9999, h.ID_Kaihi, #2028/04/01#, 1234, 1, #2028/04/10#, 1 FROM t_kaihi AS h WHERE h.CD_Kaihi = 40400
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai, LastUpdate, LastUpdateUser) SELECT 900006, k.ID_Kaiin, h.ID_Kaihi, #2028/05/01#, 0, 1, #2028/05/10#, 1 FROM t_kaiin AS k, t_kaihi AS h WHERE k.CD_Kaiin = 10001 AND h.CD_Kaihi = 40400
+login 1 mihon
+wait FormMain2
+
+click navHikiotoshi
+click btnRepHikiIkaiMeisai
+wait FormOutHikiotoshiIkaiMeisai2
+
+# r012-n-range 指定した医会だけに引落が無い月
+set rdoTangetsu checked:true
+set iTaishoYM 2028/01/01
+type iIkaiFrom 40500
+vkey Tab
+must expect-value-sql iIkaiFrom.SelectedValue SELECT ID_Kaihi FROM t_kaihi WHERE CD_Kaihi = 40500
+type iIkaiTo 40700
+vkey Tab
+must expect-value-sql iIkaiTo.SelectedValue SELECT ID_Kaihi FROM t_kaihi WHERE CD_Kaihi = 40700
+key F9
+msgbox OK 出力するデータがありません
+wait FormOutHikiotoshiIkaiMeisai2
+msgbox-none
+
+# r012-n-rev 開始と終了が逆
+set rdoTangetsu checked:true
+set iTaishoYM 2028/01/01
+type iIkaiFrom 40700
+vkey Tab
+must expect-value-sql iIkaiFrom.SelectedValue SELECT ID_Kaihi FROM t_kaihi WHERE CD_Kaihi = 40700
+type iIkaiTo 40500
+vkey Tab
+must expect-value-sql iIkaiTo.SelectedValue SELECT ID_Kaihi FROM t_kaihi WHERE CD_Kaihi = 40500
+key F9
+msgbox OK 出力するデータがありません
+wait FormOutHikiotoshiIkaiMeisai2
+msgbox-none
+
+# r012-n-from 開始だけ
+set rdoTangetsu checked:true
+set iTaishoYM 2028/01/01
+type iIkaiFrom 40500
+vkey Tab
+must expect-value-sql iIkaiFrom.SelectedValue SELECT ID_Kaihi FROM t_kaihi WHERE CD_Kaihi = 40500
+set iIkaiTo index:-1
+key F9
+msgbox OK 出力するデータがありません
+wait FormOutHikiotoshiIkaiMeisai2
+msgbox-none
+
+# r012-n-to 終了だけ
+set rdoTangetsu checked:true
+set iTaishoYM 2028/01/01
+set iIkaiFrom index:-1
+type iIkaiTo 31001
+vkey Tab
+must expect-value-sql iIkaiTo.SelectedValue SELECT ID_Kaihi FROM t_kaihi WHERE CD_Kaihi = 31001
+key F9
+msgbox OK 出力するデータがありません
+wait FormOutHikiotoshiIkaiMeisai2
+msgbox-none
+
+# r012-n-multi 複数月
+set rdoFukusu checked:true
+set iTaishoYM 2026/10/01
+set iTaishoYMTo 2026/12/01
+type iIkaiFrom 40410
+vkey Tab
+must expect-value-sql iIkaiFrom.SelectedValue SELECT ID_Kaihi FROM t_kaihi WHERE CD_Kaihi = 40410
+type iIkaiTo 40410
+vkey Tab
+must expect-value-sql iIkaiTo.SelectedValue SELECT ID_Kaihi FROM t_kaihi WHERE CD_Kaihi = 40410
+key F9
+msgbox OK 出力するデータがありません
+wait FormOutHikiotoshiIkaiMeisai2
+msgbox-none
+
+# r012-n-nokaihi 会費マスターに無い会費の引落だけの月で、医会を指定する。会費の知らせは出ない
+set rdoTangetsu checked:true
+set iTaishoYM 2028/03/01
+type iIkaiFrom 40400
+vkey Tab
+must expect-value-sql iIkaiFrom.SelectedValue SELECT ID_Kaihi FROM t_kaihi WHERE CD_Kaihi = 40400
+type iIkaiTo 40400
+vkey Tab
+must expect-value-sql iIkaiTo.SelectedValue SELECT ID_Kaihi FROM t_kaihi WHERE CD_Kaihi = 40400
+key F9
+msgbox OK 出力するデータがありません
+wait FormOutHikiotoshiIkaiMeisai2
+msgbox-none
+
+# r012-n-month 引落データの無い月
+set rdoTangetsu checked:true
+set iTaishoYM 2028/06/01
+set iIkaiFrom index:-1
+set iIkaiTo index:-1
+key F9
+msgbox OK 出力するデータがありません
+wait FormOutHikiotoshiIkaiMeisai2
+msgbox-none
+key F12
+wait FormMain2
+
+click navHikiotoshi
+click btnRepHikiIkaiShukei
+wait FormOutHikiotoshiIkaiShukei2
+
+# r013-n-range 指定した医会だけに引落が無い月
+set rdoTangetsu checked:true
+set iTaishoYM 2028/01/01
+type iIkaiFrom 40500
+vkey Tab
+must expect-value-sql iIkaiFrom.SelectedValue SELECT ID_Kaihi FROM t_kaihi WHERE CD_Kaihi = 40500
+type iIkaiTo 40700
+vkey Tab
+must expect-value-sql iIkaiTo.SelectedValue SELECT ID_Kaihi FROM t_kaihi WHERE CD_Kaihi = 40700
+key F9
+msgbox OK 出力するデータがありません
+wait FormOutHikiotoshiIkaiShukei2
+msgbox-none
+
+# r013-n-rev 開始と終了が逆
+set rdoTangetsu checked:true
+set iTaishoYM 2028/01/01
+type iIkaiFrom 40700
+vkey Tab
+must expect-value-sql iIkaiFrom.SelectedValue SELECT ID_Kaihi FROM t_kaihi WHERE CD_Kaihi = 40700
+type iIkaiTo 40500
+vkey Tab
+must expect-value-sql iIkaiTo.SelectedValue SELECT ID_Kaihi FROM t_kaihi WHERE CD_Kaihi = 40500
+key F9
+msgbox OK 出力するデータがありません
+wait FormOutHikiotoshiIkaiShukei2
+msgbox-none
+
+# r013-n-from 開始だけ
+set rdoTangetsu checked:true
+set iTaishoYM 2028/01/01
+type iIkaiFrom 40500
+vkey Tab
+must expect-value-sql iIkaiFrom.SelectedValue SELECT ID_Kaihi FROM t_kaihi WHERE CD_Kaihi = 40500
+set iIkaiTo index:-1
+key F9
+msgbox OK 出力するデータがありません
+wait FormOutHikiotoshiIkaiShukei2
+msgbox-none
+
+# r013-n-to 終了だけ
+set rdoTangetsu checked:true
+set iTaishoYM 2028/01/01
+set iIkaiFrom index:-1
+type iIkaiTo 31001
+vkey Tab
+must expect-value-sql iIkaiTo.SelectedValue SELECT ID_Kaihi FROM t_kaihi WHERE CD_Kaihi = 31001
+key F9
+msgbox OK 出力するデータがありません
+wait FormOutHikiotoshiIkaiShukei2
+msgbox-none
+
+# r013-n-multi 複数月
+set rdoFukusu checked:true
+set iTaishoYM 2026/10/01
+set iTaishoYMTo 2026/12/01
+type iIkaiFrom 40410
+vkey Tab
+must expect-value-sql iIkaiFrom.SelectedValue SELECT ID_Kaihi FROM t_kaihi WHERE CD_Kaihi = 40410
+type iIkaiTo 40410
+vkey Tab
+must expect-value-sql iIkaiTo.SelectedValue SELECT ID_Kaihi FROM t_kaihi WHERE CD_Kaihi = 40410
+key F9
+msgbox OK 出力するデータがありません
+wait FormOutHikiotoshiIkaiShukei2
+msgbox-none
+
+# r013-n-nokaihi 会費マスターに無い会費の引落だけの月で、医会を指定する。会費の知らせは出ない
+set rdoTangetsu checked:true
+set iTaishoYM 2028/03/01
+type iIkaiFrom 40400
+vkey Tab
+must expect-value-sql iIkaiFrom.SelectedValue SELECT ID_Kaihi FROM t_kaihi WHERE CD_Kaihi = 40400
+type iIkaiTo 40400
+vkey Tab
+must expect-value-sql iIkaiTo.SelectedValue SELECT ID_Kaihi FROM t_kaihi WHERE CD_Kaihi = 40400
+key F9
+msgbox OK 出力するデータがありません
+wait FormOutHikiotoshiIkaiShukei2
+msgbox-none
+
+# r013-n-month 引落データの無い月
+set rdoTangetsu checked:true
+set iTaishoYM 2028/06/01
+set iIkaiFrom index:-1
+set iIkaiTo index:-1
+key F9
+msgbox OK 出力するデータがありません
+wait FormOutHikiotoshiIkaiShukei2
+msgbox-none
+key F12
+wait FormMain2

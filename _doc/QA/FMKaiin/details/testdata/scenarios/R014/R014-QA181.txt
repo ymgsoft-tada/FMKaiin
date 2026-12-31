@@ -1,0 +1,29 @@
+# R014-QA181 引落金額確認表で、会員マスターに無い会員の引落データがある月を出す
+#   期待値（正しい動き）: 会員マスターに無い会員の引落も、件数と合計に入る（所属医会別引落明細表・会員別引落明細表と同じ）
+#qa QA-181
+#db qa-demo
+#timeout 300
+# 2028/01: 会員 10001 の 1,234 円と、会員マスターに無い会員（ID 9999）の 5,678 円
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai, LastUpdate, LastUpdateUser) SELECT 900001, k.ID_Kaiin, h.ID_Kaihi, #2028/01/01#, 1234, 1, #2028/01/10#, 1 FROM t_kaiin AS k, t_kaihi AS h WHERE k.CD_Kaiin = 10001 AND h.CD_Kaihi = 40400
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai, LastUpdate, LastUpdateUser) SELECT 900005, 9999, h.ID_Kaihi, #2028/01/01#, 5678, 1, #2028/04/10#, 1 FROM t_kaihi AS h WHERE h.CD_Kaihi = 40400
+login 1 mihon
+wait FormMain2
+
+click navHikiotoshi
+click btnRepHikiotoshiKakunin
+wait FormOutHikiotoshiKakunin2
+
+set rdoTangetsu checked:true
+set iTaishoYM 2028/01/01
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+must expect-sql 2 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2028/01/01#
+key F9
+wait-long FormReportPreview2 180
+dump-table repInfo.View out\r014-qa181.tsv
+must expect-table-contains repInfo.View 2件
+close
+wait FormOutHikiotoshiKakunin2
+msgbox-none
+key F12
+wait FormMain2

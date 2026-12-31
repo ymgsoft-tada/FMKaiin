@@ -1,0 +1,60 @@
+# F004-1-order 会員の追加で、日付の前後の知らせの文が、検査の境（同じ日が通るか）と合う
+# 期待値: 同じ日が通る検査は「以前」「以降」、同じ日が通らない検査は「より前」「より後」と知らせる（台帳 QA-011 の「正しくは」）
+#   本日より後の日付には 2099/01/01 を使う。最後の、当日の生年月日が通ることは、流した日が 2026/12/31 のときだけの確かめ（後の日に流すと、過去の生年月日の登録になる）
+#qa QA-011
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait-long FormMain2 60
+click btnKaiin
+wait-long FormKaiin2 60
+key F2
+wait FormKaiin2_DlgEntry
+type iName 前後　検証
+type iNameFurigana ｾﾞﾝｺﾞ ｹﾝｼｮｳ
+type iNyukaiDate 2026/12/01
+# 生年月日と本日（同じ日は通る）
+type iBirthday 2099/01/01
+key F11
+must expect-tooltip 本日以前の日付を指定してください。
+must expect-focus iBirthday
+# 入会年月日と生年月日（同じ日は通らない）
+type iBirthday 2026/12/01
+key F11
+must expect-tooltip 生年月日より後の日付を指定してください。
+must expect-focus iNyukaiDate
+# 医籍登録年月日と生年月日（同じ日は通らない）
+type iBirthday 1965/04/12
+type iIsekiTorokuDate 1965/04/12
+key F11
+must expect-tooltip 生年月日より後の日付を指定してください。
+must expect-focus iIsekiTorokuDate
+type iIsekiTorokuDate 1965/04/13
+# 承認日と申請年月日（同じ日は通る）
+type iShinseiDate 2026/12/20
+type iShoninDate 2026/12/19
+key F11
+must expect-tooltip 申請年月日以降の日付を指定してください。
+must expect-focus iShoninDate
+type iShoninDate 2026/12/20
+# 退会年月日と入会年月日（同じ日は通る）
+key F7
+set iZaiseki index:2
+type iTaikaiDate 2026/11/30
+key F11
+must expect-tooltip 入会年月日以降の日付を指定してください。
+must expect-focus iTaikaiDate
+type iTaikaiDate 2026/12/01
+key F11
+wait FormKaiin2
+must expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_Name = '前後　検証' AND Kaiin_DateIsekiToroku = #1965/04/13# AND Kaiin_DateShinsei = #2026/12/20# AND Kaiin_DateShonin = #2026/12/20# AND Kaiin_DateNyukai = #2026/12/01# AND Kaiin_DateTaikai = #2026/12/01#
+# 当日の生年月日は通る
+key F2
+wait FormKaiin2_DlgEntry
+type iName 当日　検証
+type iNameFurigana ﾄｳｼﾞﾂ ｹﾝｼｮｳ
+type iNyukaiDate 2027/01/01
+type iBirthday 2026/12/31
+key F11
+wait FormKaiin2
+must expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_Name = '当日　検証' AND Kaiin_DateBirth = #2026/12/31#

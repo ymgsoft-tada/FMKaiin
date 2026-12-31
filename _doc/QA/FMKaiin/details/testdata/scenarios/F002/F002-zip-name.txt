@@ -1,0 +1,65 @@
+# F002-zip-name データ保存で打つファイル名の拡張子と、.dbz に直した名前のファイルがすでにあるときの上書きの確認
+# 期待値: できるのは必ず .dbz のファイル（台帳 QA-047 の「正しくは」）。.dbz に直した名前のファイルがあれば、直した名前を入れて保存の画面をもう一度出し、上書きの確認を通る。「いいえ」ならファイルは変わらない。名前の途中の「.」から後ろは切らない
+#   「いいえ」の後でファイルが変わらないこと、「はい」の後で保存し直されることは、F002-zip-name.check.py が、前に写したもの（out\*-before.dbz）と比べる
+#qa QA-047
+#db qa-demo
+#timeout 900
+login 1 mihon
+wait-long FormMain2 60
+# 名前の途中に「.」がある
+click btnDataSave
+filedialog out\データ2026.12.31
+msgbox OK データを指定パスに保存しました。
+wait FormMain2
+must expect-file out\データ2026.12.31.dbz exists
+must expect-file out\データ2026.12.31 missing
+must expect-file out\データ2026.12.dbz missing
+# 拡張子を打たない名前も、.dbz を付けた名前で上書きの確認が出る
+click btnDataSave
+filedialog-over out\データ2026.12.31 No
+wait FormMain2
+# ほかの拡張子は、名前の一部として残す
+click btnDataSave
+filedialog out\memo.txt
+msgbox OK データを指定パスに保存しました。
+wait FormMain2
+must expect-file out\memo.txt missing
+must expect-file out\memo.txt.dbz exists
+# 大文字の .ZIP と .DBZ
+click btnDataSave
+filedialog out\upper.ZIP
+msgbox OK データを指定パスに保存しました。
+wait FormMain2
+must expect-file out\upper.dbz exists
+must expect-file out\upper.ZIP missing
+must expect-file out\upper.ZIP.dbz missing
+click btnDataSave
+filedialog out\big.DBZ
+msgbox OK データを指定パスに保存しました。
+wait FormMain2
+must expect-file out\big.DBZ exists
+must expect-file out\big.DBZ.dbz missing
+# .zip と打ち、直した名前の .dbz がすでにある
+put out\other.dbz 前の控え
+copy out\other.dbz out\other-before.dbz
+click btnDataSave
+filedialog out\other.zip
+filedialog-show
+filedialog-over out\other.dbz No
+wait FormMain2
+copy out\other.dbz out\other-no.dbz
+must expect-file out\other.zip missing
+click btnDataSave
+filedialog out\other.zip
+filedialog-over out\other.dbz Yes
+msgbox OK データを指定パスに保存しました。
+wait FormMain2
+must expect-file out\other.zip missing
+# 出し直した画面で、別の名前に変える
+click btnDataSave
+filedialog out\other.zip
+filedialog out\another.zip
+msgbox OK データを指定パスに保存しました。
+wait FormMain2
+must expect-file out\another.dbz exists
+must expect-file out\another.zip missing

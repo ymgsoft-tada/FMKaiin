@@ -274,6 +274,14 @@ namespace App
 					dics[cd] = list;
 				}
 
+				//¶ 2026/12/31 CC 医会で絞った後が 0 件なら、合計行も空行も足さずに空のビューを返す（ReportExec で「出力するデータがありません。」を出す。会員別引落明細表と同じ）。
+				//¶ 2026/12/31 CC 以前は、絞る前の件数だけを見ていたので、0 件・0 円の帳票が出ていた（QA-013）
+				if (dics.Count == 0)
+				{
+					OutView = new DBView(dt);
+					return;
+				}
+
 				int page = 1;
 				int line = 0;
 				int no = 0;

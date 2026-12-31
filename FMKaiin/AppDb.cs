@@ -445,13 +445,50 @@ namespace App
 			fd.Title = "保存先を指定してください。";
 			fd.RestoreDirectory = true;
 			
-			// ダイアログを表示
-			if (fd.ShowDialog() == DialogResult.OK)
+			//¶ 2026/12/31 CC データ復旧で選べるのは .dbz だけなので、ほかの拡張子（.zip など）を打たれたときは .dbz に直す（QA-047）。
+			//¶ 直した先に同じ名前のファイルがあるときは、上書きの確認を出すため、直した名前でもう一度尋ねる（AppExcel2.showSaveFilePath と同じ）
+			while (fd.ShowDialog() == DialogResult.OK)
 			{
-				filepath = fd.FileName;
+				string path = toBackupFilePath(fd.FileName);
+				if (path == fd.FileName || File.Exists(path) == false)
+				{
+					filepath = path;
+					break;
+				}
+
+				fd.InitialDirectory = Path.GetDirectoryName(path);
+				fd.FileName = Path.GetFileName(path);
 			}
 
 			return filepath;
+		}
+
+		/// <summary>
+		/// 保存先のパスの拡張子を、バックアップファイルの拡張子（.dbz）にそろえます。
+		/// </summary>
+		/// <remarks>
+		/// .dbz ならそのまま返し、.zip なら .dbz に置き換えます。
+		/// それ以外は、末尾に .dbz を足します（ファイル名の途中の「.」から後ろを、拡張子と取り違えて削らないため）。
+		/// </remarks>
+		/// <param name="path">保存の画面で指定されたパス</param>
+		/// <returns>拡張子が .dbz のパス</returns>
+		static string toBackupFilePath(string path)
+		{
+			const string BackupExt = "." + AppConst.BackUpFileExt;
+			const string ZipExt = ".zip";
+
+			string ext = Path.GetExtension(path);
+			if (string.Equals(ext, BackupExt, StringComparison.OrdinalIgnoreCase) == true)
+			{
+				return path;
+			}
+
+			if (string.Equals(ext, ZipExt, StringComparison.OrdinalIgnoreCase) == true)
+			{
+				return Path.ChangeExtension(path, BackupExt);
+			}
+
+			return path + BackupExt;
 		}
 
 		/// <summary>

@@ -1,0 +1,329 @@
+# R011-qa013-keep R012・R013 で、該当のある条件を選んで F9 を押す
+#   期待値: 該当が 1 件でもあれば、合計が 0 円でも帳票が出る（QA-013 を直した後も変わらない所）
+#qa QA-013
+#db qa-demo
+#timeout 900
+# 2028/01: 1 行だけ。2028/02: 足すと 0 円になる 2 行。2028/03: 会費マスターに無い会費（ID 99999）だけ。2028/04: 会員マスターに無い会員（ID 9999）だけ。2028/05: 0 円の 1 行だけ。2028/06: 引落データなし
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai, LastUpdate, LastUpdateUser) SELECT 900001, k.ID_Kaiin, h.ID_Kaihi, #2028/01/01#, 1234, 1, #2028/01/10#, 1 FROM t_kaiin AS k, t_kaihi AS h WHERE k.CD_Kaiin = 10001 AND h.CD_Kaihi = 40400
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai, LastUpdate, LastUpdateUser) SELECT 900002, k.ID_Kaiin, h.ID_Kaihi, #2028/02/01#, 500, 1, #2028/02/10#, 1 FROM t_kaiin AS k, t_kaihi AS h WHERE k.CD_Kaiin = 10001 AND h.CD_Kaihi = 40400
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai, LastUpdate, LastUpdateUser) SELECT 900003, k.ID_Kaiin, h.ID_Kaihi, #2028/02/01#, -500, 1, #2028/02/10#, 1 FROM t_kaiin AS k, t_kaihi AS h WHERE k.CD_Kaiin = 10001 AND h.CD_Kaihi = 40400
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai, LastUpdate, LastUpdateUser) SELECT 900004, k.ID_Kaiin, 99999, #2028/03/01#, 4321, 1, #2028/03/10#, 1 FROM t_kaiin AS k WHERE k.CD_Kaiin = 10001
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai, LastUpdate, LastUpdateUser) SELECT 900005, 9999, h.ID_Kaihi, #2028/04/01#, 1234, 1, #2028/04/10#, 1 FROM t_kaihi AS h WHERE h.CD_Kaihi = 40400
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai, LastUpdate, LastUpdateUser) SELECT 900006, k.ID_Kaiin, h.ID_Kaihi, #2028/05/01#, 0, 1, #2028/05/10#, 1 FROM t_kaiin AS k, t_kaihi AS h WHERE k.CD_Kaiin = 10001 AND h.CD_Kaihi = 40400
+login 1 mihon
+wait FormMain2
+
+click navHikiotoshi
+click btnRepHikiIkaiMeisai
+wait FormOutHikiotoshiIkaiMeisai2
+
+# r012-k-one 該当が 1 件だけ
+set rdoTangetsu checked:true
+set iTaishoYM 2028/01/01
+type iIkaiFrom 40400
+vkey Tab
+must expect-value-sql iIkaiFrom.SelectedValue SELECT ID_Kaihi FROM t_kaihi WHERE CD_Kaihi = 40400
+type iIkaiTo 40400
+vkey Tab
+must expect-value-sql iIkaiTo.SelectedValue SELECT ID_Kaihi FROM t_kaihi WHERE CD_Kaihi = 40400
+key F9
+wait-long FormReportPreview2 180
+must expect-table-contains repInfo.View 1234
+must expect-table-contains repInfo.View 1件
+must expect-value repInfo.View.Count 50
+dump-table repInfo.View out\r012-k-one.tsv
+click btnSave
+filedialog out\r012-k-one.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiIkaiMeisai2
+msgbox-none
+
+# r012-k-sum0 足すと 0 円
+set rdoTangetsu checked:true
+set iTaishoYM 2028/02/01
+type iIkaiFrom 40400
+vkey Tab
+must expect-value-sql iIkaiFrom.SelectedValue SELECT ID_Kaihi FROM t_kaihi WHERE CD_Kaihi = 40400
+type iIkaiTo 40400
+vkey Tab
+must expect-value-sql iIkaiTo.SelectedValue SELECT ID_Kaihi FROM t_kaihi WHERE CD_Kaihi = 40400
+key F9
+wait-long FormReportPreview2 180
+must expect-table-contains repInfo.View 2件
+must expect-table-contains repInfo.View 内科医会
+dump-table repInfo.View out\r012-k-sum0.tsv
+click btnSave
+filedialog out\r012-k-sum0.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiIkaiMeisai2
+msgbox-none
+
+# r012-k-nokaihi 会費マスターに無い会費の引落だけの月
+set rdoTangetsu checked:true
+set iTaishoYM 2028/03/01
+set iIkaiFrom index:-1
+set iIkaiTo index:-1
+key F9
+msgbox OK 会費マスターに無い会費の引落データがあります
+wait-long FormReportPreview2 180
+must expect-table-contains repInfo.View ＊会費不明＊
+must expect-table-contains repInfo.View 4321
+dump-table repInfo.View out\r012-k-nokaihi.tsv
+click btnSave
+filedialog out\r012-k-nokaihi.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiIkaiMeisai2
+msgbox-none
+
+# r012-k-nokaiin 会員マスターに無い会員の引落だけの月
+set rdoTangetsu checked:true
+set iTaishoYM 2028/04/01
+set iIkaiFrom index:-1
+set iIkaiTo index:-1
+key F9
+wait-long FormReportPreview2 180
+must expect-table-contains repInfo.View 1234
+dump-table repInfo.View out\r012-k-nokaiin.tsv
+click btnSave
+filedialog out\r012-k-nokaiin.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiIkaiMeisai2
+msgbox-none
+
+# r012-k-cost0 0 円の 1 件だけ
+set rdoTangetsu checked:true
+set iTaishoYM 2028/05/01
+type iIkaiFrom 40400
+vkey Tab
+must expect-value-sql iIkaiFrom.SelectedValue SELECT ID_Kaihi FROM t_kaihi WHERE CD_Kaihi = 40400
+type iIkaiTo 40400
+vkey Tab
+must expect-value-sql iIkaiTo.SelectedValue SELECT ID_Kaihi FROM t_kaihi WHERE CD_Kaihi = 40400
+key F9
+wait-long FormReportPreview2 180
+must expect-table-contains repInfo.View 1件
+must expect-value repInfo.View.Count 50
+dump-table repInfo.View out\r012-k-cost0.tsv
+click btnSave
+filedialog out\r012-k-cost0.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiIkaiMeisai2
+msgbox-none
+
+# r012-k-all ふつうの月
+set rdoTangetsu checked:true
+set iTaishoYM 2026/12/01
+set iIkaiFrom index:-1
+set iIkaiTo index:-1
+key F9
+wait-long FormReportPreview2 180
+dump-table repInfo.View out\r012-k-all.tsv
+click btnSave
+filedialog out\r012-k-all.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiIkaiMeisai2
+msgbox-none
+
+# r012-k-range 医会の範囲
+set rdoTangetsu checked:true
+set iTaishoYM 2026/12/01
+type iIkaiFrom 40400
+vkey Tab
+must expect-value-sql iIkaiFrom.SelectedValue SELECT ID_Kaihi FROM t_kaihi WHERE CD_Kaihi = 40400
+type iIkaiTo 40700
+vkey Tab
+must expect-value-sql iIkaiTo.SelectedValue SELECT ID_Kaihi FROM t_kaihi WHERE CD_Kaihi = 40700
+key F9
+wait-long FormReportPreview2 180
+dump-table repInfo.View out\r012-k-range.tsv
+click btnSave
+filedialog out\r012-k-range.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiIkaiMeisai2
+msgbox-none
+
+# r012-k-multi 複数月と医会の範囲
+set rdoFukusu checked:true
+set iTaishoYM 2026/10/01
+set iTaishoYMTo 2026/12/01
+type iIkaiFrom 40400
+vkey Tab
+must expect-value-sql iIkaiFrom.SelectedValue SELECT ID_Kaihi FROM t_kaihi WHERE CD_Kaihi = 40400
+type iIkaiTo 40700
+vkey Tab
+must expect-value-sql iIkaiTo.SelectedValue SELECT ID_Kaihi FROM t_kaihi WHERE CD_Kaihi = 40700
+key F9
+wait-long FormReportPreview2 180
+dump-table repInfo.View out\r012-k-multi.tsv
+click btnSave
+filedialog out\r012-k-multi.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiIkaiMeisai2
+msgbox-none
+key F12
+wait FormMain2
+
+click navHikiotoshi
+click btnRepHikiIkaiShukei
+wait FormOutHikiotoshiIkaiShukei2
+
+# r013-k-one 該当が 1 件だけ
+set rdoTangetsu checked:true
+set iTaishoYM 2028/01/01
+type iIkaiFrom 40400
+vkey Tab
+must expect-value-sql iIkaiFrom.SelectedValue SELECT ID_Kaihi FROM t_kaihi WHERE CD_Kaihi = 40400
+type iIkaiTo 40400
+vkey Tab
+must expect-value-sql iIkaiTo.SelectedValue SELECT ID_Kaihi FROM t_kaihi WHERE CD_Kaihi = 40400
+key F9
+wait-long FormReportPreview2 180
+must expect-table-contains repInfo.View 1234
+must expect-table-contains repInfo.View 内科医会
+must expect-value repInfo.View.Count 32
+dump-table repInfo.View out\r013-k-one.tsv
+click btnSave
+filedialog out\r013-k-one.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiIkaiShukei2
+msgbox-none
+
+# r013-k-sum0 足すと 0 円
+set rdoTangetsu checked:true
+set iTaishoYM 2028/02/01
+type iIkaiFrom 40400
+vkey Tab
+must expect-value-sql iIkaiFrom.SelectedValue SELECT ID_Kaihi FROM t_kaihi WHERE CD_Kaihi = 40400
+type iIkaiTo 40400
+vkey Tab
+must expect-value-sql iIkaiTo.SelectedValue SELECT ID_Kaihi FROM t_kaihi WHERE CD_Kaihi = 40400
+key F9
+wait-long FormReportPreview2 180
+must expect-table-contains repInfo.View 内科医会
+dump-table repInfo.View out\r013-k-sum0.tsv
+click btnSave
+filedialog out\r013-k-sum0.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiIkaiShukei2
+msgbox-none
+
+# r013-k-nokaihi 会費マスターに無い会費の引落だけの月
+set rdoTangetsu checked:true
+set iTaishoYM 2028/03/01
+set iIkaiFrom index:-1
+set iIkaiTo index:-1
+key F9
+msgbox OK 会費マスターに無い会費の引落データがあります
+wait-long FormReportPreview2 180
+must expect-table-contains repInfo.View ＊会費不明＊
+must expect-table-contains repInfo.View 4321
+dump-table repInfo.View out\r013-k-nokaihi.tsv
+click btnSave
+filedialog out\r013-k-nokaihi.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiIkaiShukei2
+msgbox-none
+
+# r013-k-nokaiin 会員マスターに無い会員の引落だけの月
+set rdoTangetsu checked:true
+set iTaishoYM 2028/04/01
+set iIkaiFrom index:-1
+set iIkaiTo index:-1
+key F9
+wait-long FormReportPreview2 180
+must expect-table-contains repInfo.View 1234
+dump-table repInfo.View out\r013-k-nokaiin.tsv
+click btnSave
+filedialog out\r013-k-nokaiin.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiIkaiShukei2
+msgbox-none
+
+# r013-k-cost0 0 円の 1 件だけ
+set rdoTangetsu checked:true
+set iTaishoYM 2028/05/01
+type iIkaiFrom 40400
+vkey Tab
+must expect-value-sql iIkaiFrom.SelectedValue SELECT ID_Kaihi FROM t_kaihi WHERE CD_Kaihi = 40400
+type iIkaiTo 40400
+vkey Tab
+must expect-value-sql iIkaiTo.SelectedValue SELECT ID_Kaihi FROM t_kaihi WHERE CD_Kaihi = 40400
+key F9
+wait-long FormReportPreview2 180
+must expect-table-contains repInfo.View 内科医会
+must expect-value repInfo.View.Count 32
+dump-table repInfo.View out\r013-k-cost0.tsv
+click btnSave
+filedialog out\r013-k-cost0.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiIkaiShukei2
+msgbox-none
+
+# r013-k-all ふつうの月
+set rdoTangetsu checked:true
+set iTaishoYM 2026/12/01
+set iIkaiFrom index:-1
+set iIkaiTo index:-1
+key F9
+wait-long FormReportPreview2 180
+dump-table repInfo.View out\r013-k-all.tsv
+click btnSave
+filedialog out\r013-k-all.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiIkaiShukei2
+msgbox-none
+
+# r013-k-range 医会の範囲
+set rdoTangetsu checked:true
+set iTaishoYM 2026/12/01
+type iIkaiFrom 40400
+vkey Tab
+must expect-value-sql iIkaiFrom.SelectedValue SELECT ID_Kaihi FROM t_kaihi WHERE CD_Kaihi = 40400
+type iIkaiTo 40700
+vkey Tab
+must expect-value-sql iIkaiTo.SelectedValue SELECT ID_Kaihi FROM t_kaihi WHERE CD_Kaihi = 40700
+key F9
+wait-long FormReportPreview2 180
+dump-table repInfo.View out\r013-k-range.tsv
+click btnSave
+filedialog out\r013-k-range.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiIkaiShukei2
+msgbox-none
+
+# r013-k-multi 複数月と医会の範囲
+set rdoFukusu checked:true
+set iTaishoYM 2026/10/01
+set iTaishoYMTo 2026/12/01
+type iIkaiFrom 40400
+vkey Tab
+must expect-value-sql iIkaiFrom.SelectedValue SELECT ID_Kaihi FROM t_kaihi WHERE CD_Kaihi = 40400
+type iIkaiTo 40700
+vkey Tab
+must expect-value-sql iIkaiTo.SelectedValue SELECT ID_Kaihi FROM t_kaihi WHERE CD_Kaihi = 40700
+key F9
+wait-long FormReportPreview2 180
+dump-table repInfo.View out\r013-k-multi.tsv
+click btnSave
+filedialog out\r013-k-multi.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiIkaiShukei2
+msgbox-none
+key F12
+wait FormMain2

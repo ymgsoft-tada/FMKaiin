@@ -1,0 +1,34 @@
+# F046-grid-writeback 医療機関マスタの追加: 標榜科目の一覧に重ねた入力欄の値が、行へ書き戻されて DB に入る
+#   期待値: 1 行目は、科目を選んで「診療科目」にチェックを付け、次の行を足す（入力欄からフォーカスが出るときに書き戻される）。
+#   2 行目は、科目を選び、入力欄にフォーカスを置いたまま F11 で登録する（登録の前に書き戻される）。2 行とも選んだ科目（ID 4 と 5）が入り、チェックは 1 行目（ID 4）だけ
+#   QA-010 で「行が無ければ書き戻さない」を足したので、行があるときの書き戻しが変わっていないことを見る。err.log にも書かれない
+#   足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
+#qa QA-010
+#db qa-demo
+#timeout 300
+login 1 mihon
+wait-long FormMain2 60
+click navMaster
+click btnMasterIryoKikan
+wait FormMasterIryoKikan2
+key F2
+wait FormMasterIryoKikan2_DlgEntry
+type iCode 99997
+type iShisetsuName 書き戻しの確認
+type iShisetsuKana ｶｷﾓﾄﾞｼ
+click btnKamokuAdd
+set iHyoboKamoku index:3
+must expect-value iHyoboKamoku.SelectedValue 4
+set iShinryoKamokuChk checked:true
+click btnKamokuAdd
+must expect-value dvIryokikanShinryo.Count 2
+set iHyoboKamoku index:4
+must expect-value iHyoboKamoku.SelectedValue 5
+key F11
+wait FormMasterIryoKikan2
+must expect-sql 1 SELECT COUNT(*) FROM t_iryokikan WHERE IRK_Code = 99997
+must expect-sql 2 SELECT COUNT(*) FROM t_iryokikan_shinryoka AS s INNER JOIN t_iryokikan AS k ON s.ID_Iryokikan = k.ID_Iryokikan WHERE k.IRK_Code = 99997
+must expect-sql 2 SELECT COUNT(*) FROM t_iryokikan_shinryoka AS s INNER JOIN t_iryokikan AS k ON s.ID_Iryokikan = k.ID_Iryokikan WHERE k.IRK_Code = 99997 AND s.ID_Shinryoka IS NOT NULL
+must expect-sql 4/5 SELECT MIN(s.ID_Shinryoka) & '/' & MAX(s.ID_Shinryoka) FROM t_iryokikan_shinryoka AS s INNER JOIN t_iryokikan AS k ON s.ID_Iryokikan = k.ID_Iryokikan WHERE k.IRK_Code = 99997
+must expect-sql 4 SELECT s.ID_Shinryoka FROM t_iryokikan_shinryoka AS s INNER JOIN t_iryokikan AS k ON s.ID_Iryokikan = k.ID_Iryokikan WHERE k.IRK_Code = 99997 AND s.Chk_Shinryoka = True
+must expect-sql 1 SELECT COUNT(*) FROM t_iryokikan_shinryoka AS s INNER JOIN t_iryokikan AS k ON s.ID_Iryokikan = k.ID_Iryokikan WHERE k.IRK_Code = 99997 AND s.Chk_Shinryoka = True

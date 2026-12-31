@@ -2604,9 +2604,10 @@ namespace App
             DateTime? shinsei = iShinseiDate.Value;
             DateTime? shonin = iShoninDate.Value;
 
+            //¶ 2026/12/31 CC 知らせの文を検査に合わせる。同じ日が通る検査は InvalidDateOrderSameDay（以前・以降）、同じ日が通らない検査は InvalidDateOrder（より前・より後）を使う（QA-011）
             if (birth != null && birth.Value.Date > DateTime.Today)
             {
-                showInputError(iBirthday, AppToolTipIndex.InvalidDateOrder, "本日", "前");
+                showInputError(iBirthday, AppToolTipIndex.InvalidDateOrderSameDay, "本日", "前");
                 return false;
             }
             if (nyukai != null && birth != null && nyukai.Value.Date <= birth.Value.Date)
@@ -2621,12 +2622,12 @@ namespace App
             }
             if (shonin != null && shinsei != null && shonin.Value.Date < shinsei.Value.Date)
             {
-                showInputError(iShoninDate, AppToolTipIndex.InvalidDateOrder, "申請年月日", "後");
+                showInputError(iShoninDate, AppToolTipIndex.InvalidDateOrderSameDay, "申請年月日", "降");
                 return false;
             }
             if (taikai != null && nyukai != null && taikai.Value.Date < nyukai.Value.Date)
             {
-                showInputError(iTaikaiDate, AppToolTipIndex.InvalidDateOrder, "入会年月日", "後");
+                showInputError(iTaikaiDate, AppToolTipIndex.InvalidDateOrderSameDay, "入会年月日", "降");
                 return false;
             }
             //¶ 2026/12/04 CC ここまで

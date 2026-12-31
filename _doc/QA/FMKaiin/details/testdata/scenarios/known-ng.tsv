@@ -1,14 +1,10 @@
 シナリオ	失敗する所	番号	メモ	中身の印
-F002-zip	must expect-file out\other.zip missing	QA-047	「.zip」と打つと other.zip ができる	efb5c667
-F003-search	must expect-value dvKaiin.Count 0	QA-051	「%」の 1 字で、全員（45 件）が出る	c688415b
 F003-search	must expect-tooltip 日付	QA-003	誕生日 1970/2/30 で、欄の横の知らせが出ない	d4041637
 F003-search	must expect-text iSearchIsekiTorokuNo 310003	QA-005	見た目は 310003 だが、見えない字（0x1E）が入っている	c6b58143
 F003-search	must expect-value dvKaiin.Count 1	QA-005	Ctrl+Shift+6 を含む医籍登録番号の検索で、絞り込みが外れて 45 件が出る	824ebc69
-F003-search-symbol	must expect-value dvKaiin.Count 0	QA-051	「%」の 1 字で、全員（52 件）が出る	a0ec0f44
 F004-1-badcode	expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE CD_Kaiin = 10020	QA-004	決定済み（修正せず）。実際 1。一覧に無い医療機関コードのまま登録された。ここで止まる	fbf22b79
 F004-1-baddate	expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE CD_Kaiin = 10020	QA-003	実際 1。無い日付のまま登録された。ここで止まる	fbf22b79
 F004-1-blankname	expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE CD_Kaiin = 10020	QA-008	実際 1。空白だけの氏名で登録された。ここで止まる	fbf22b79
-F004-1-cancel-errlog	(err.log)	QA-010	CanUpdate「書き戻す先の行がありません。」	6a240eae
 F004-1-ishikai-blank	expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE CD_Kaiin = 10020	QA-006	実際 1。名称が空の医師会会費の行のまま登録された。ここで止まる	fbf22b79
 F004-1-required	must expect-tooltip 日付	QA-003	5 か所（登録日 2026/2/30 で F11、誕生日 2/30・1900/2/29・abc、卒業年月 1990/13）で欄の横の知らせが出ない	6d5ef4ef
 F004-2-hidden-ikai	wait FormKaiin2	QA-055	Tab で通ると参加医会の行の名称が空になり、F11 で登録できず入力の画面に残る。2 回とも同じ。ここで止まる	6319eadb
@@ -36,10 +32,8 @@ F012-2-unknown-kumi	must msgbox-none	QA-004	決定済み（修正せず）。帳
 F012-2-unknown-kumi	wait FormOutIryoKikan2	QA-004	決定済み（修正せず）。帳票が出た	bc710a5b
 F012-2-unknown-to	must msgbox-none	QA-004	決定済み（修正せず）。帳票が出た	30d98f62
 F012-2-unknown-to	wait FormOutIryoKikan2	QA-004	決定済み（修正せず）。帳票が出た	bc710a5b
-F020-remake	(err.log)	QA-010	編集の後の個別再作成でエラーログに書かれる	6a240eae
 F021-T01-save-fail	must expect-sql 0 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_Cost IN (11111, 22222)	QA-083	11,111 円の行だけが保存される。2 回とも同じ	33197bf3
 F021-T01-save-fail	msgbox OK	QA-083	保存の失敗の知らせが出ず、編集の画面が閉じる。2 回とも同じ	bfc9288c
-F021-recreate-errlog	(err.log)	QA-010	作り直しの後に「書き戻す先の行がありません。」が err.log に書かれる	6a240eae
 F022-nodate	must expect-focus iDateYM	QA-003	保存の画面が出た（フォーカスなし）	b8dc8dcc
 F022-nodate	must expect-focus iDate	QA-003	保存の画面が出た（フォーカスなし）	ca4e67ce
 F023-unknown-group	must expect-focus iIfax	QA-004	決定済み（修正せず）。保存の画面が出た（フォーカスなし）	7088b465
@@ -91,7 +85,6 @@ F042-F044-F046-QA005	(err.log)	QA-005	UpdateRowValue で SRK_Code に見えな�
 F043-F044	expect-tooltip 空欄	QA-008	空白だけの名称で登録され、画面が閉じる（操作の対象の画面が無くなる）	361cdcac
 F045-F046	must expect-sql 0 SELECT COUNT(*) FROM t_iryokikan_shinryoka AS s INNER JOIN t_iryokikan AS k ON s.ID_Iryokikan = k.ID_Iryokikan WHERE k.IRK_Code = 99998 AND s.ID_Shinryoka IS NULL	QA-102		33197bf3
 F045-F046	must expect-sql 1 SELECT COUNT(*) FROM t_iryokikan_shinryoka AS s INNER JOIN t_iryokikan AS k ON s.ID_Iryokikan = k.ID_Iryokikan WHERE k.IRK_Code = 99998	QA-102	期待 1 / 実際 3	5bdc081c
-F045-F046	(err.log)	QA-010	「CanUpdate 書き戻す先の行がありません。」が 2 回。診断（医療機関マスタの追加で診療科目を 1 行足して F11）でも出た。台帳の QA-010 と同じ文だが、QA-010 の対象に F046 は入っていない	6a240eae
 F046-T03	expect-tooltip 空欄	QA-008	空白だけの施設名で登録され、画面が閉じる	361cdcac
 F048-T01	must expect-text iCode 77777	QA-005	見えない字が入る（表示は同じに見える）	7907485f
 F048-T01	must expect-text iShitenCD 611	QA-005		c9a26f21
@@ -211,9 +204,7 @@ R011-load	照らし: r012-l1111: 氏名・会費名がマスターと同じ（�
 R011-load	照らし: r012-l1011: 氏名・会費名がマスターと同じ（切れ）	QA-119	長い会費名・氏名が「…」で切れる	7863ff18
 R011-load	照らし: r013-l1111: 氏名・会費名がマスターと同じ（切れ）	QA-119	長い会費名・氏名が「…」で切れる	cb7982c9
 R011-load	照らし: r013-l1011: 氏名・会費名がマスターと同じ（切れ）	QA-119	長い会費名・氏名が「…」で切れる	cb7982c9
-R011-zero-r012	msgbox OK 出力するデータがありません	QA-013	0 件の帳票が出る	b79b49dd
-R011-zero-r013	msgbox OK 出力するデータがありません	QA-013	0 件の帳票が出る	b79b49dd
-R011-zero2	msgbox OK 出力するデータがありません	QA-013	0 件の帳票が出る。R013 の段は確かめていない	b79b49dd
+R014-QA181	must expect-table-contains repInfo.View 2件	QA-181	会員マスターに無い会員の引落が、件数と合計に入らない	18a1779f
 R014-boundary	照らし: b-1212: 会員ごと・支払方法ごとの金額（期待値 47 人）	QA-002	決定済み（修正せず）。会員 5001 が口座①に 4,000 円、現金が無い	4f29d2ab
 R014-boundary	照らし: b-0101: 会員ごと・支払方法ごとの金額（期待値 45 人）	QA-002	決定済み（修正せず）。会員 5001	4f29d2ab
 R014-boundary	照らし: b-1212-koza: 会員ごと・支払方法ごとの金額（期待値 47 人）	QA-002	決定済み（修正せず）。会員 5001	ebcc161a
@@ -226,7 +217,6 @@ R014-boundary	照らし: FB 2026/12: 期待値の件数と金額	QA-002	決定�
 R014-boundary	照らし: 総合振込 2026/12: 属性ごとの金額・手数料が期待値と同じ	QA-002	決定済み（修正せず）。属性 7 が 2,000 円多い	85d3f004
 R014-boundary	照らし: FB 2027/01: 期待値の件数と金額	QA-002	決定済み（修正せず）。2,000 円多い	b8b340a8
 R014-boundary	照らし: 総合振込 2027/01: 属性ごとの金額・手数料が期待値と同じ	QA-002	決定済み（修正せず）。属性 7 が 2,000 円多い	cc2d9f26
-R014-zero	msgbox OK 出力するデータがありません	QA-013	0 件の帳票が出る	b79b49dd
 R015-R017-boundary	照らし: by-2026: 組ごとに、行の和・列の和・総額・ページ番号が合う（INV-42） :	QA-133	決定済み（修正せず）。同じ会費・同じ月の 2 行で、行の合計・【合計】が 2 行分	0408a5f5
 R015-R017-boundary	照らし: by-2026: 会費ごと・月ごとの金額 ＝ DB の引落データ（同じ会費・月の行は和。在籍期間の外の月は空欄） :	QA-133	決定済み（修正せず）	877e354d
 R015-R017-load	照らし: ly-2026: 組ごとに、行の和・列の和・総額・ページ番号が合う（INV-42） :	QA-133	決定済み（修正せず）	2c49a3c8
@@ -332,13 +322,7 @@ X05-kikan	must expect-value dvIryokikanShinryo.Count 3	QA-083		504f61a9
 X05-kyu	must expect-sql 19 SELECT COUNT(*) FROM t_kaiin	QA-071		8533e04f
 X05-kyu-clear	must expect-sql 19 SELECT COUNT(*) FROM t_kaiin	QA-071		9121910c
 X05-kyu-clear	must expect-sql 101 SELECT COUNT(*) FROM t_kaiin_kaihi	QA-071		1d7214a2
-X07-102	(err.log)	QA-010	引落データの個別の再作成（F6）の後に「CanUpdate 書き戻す先の行がありません。」	6a240eae
 X07-106	monkey 106 300 keys	QA-135	負荷用のデータで年間会費徴収明細書の F9。30 秒たっても画面が落ち着かない（遅いだけで、ほかのシナリオでは約 106 秒で出る）	1770d842
-X07-108	(err.log)	QA-005 QA-010	UpdateRowValue で BCD_Code に見えない字（0x1F）の入った値「<\x1f>」を入れられない（QA-005）。続けて CanUpdate「書き戻す先の行がありません。」（QA-010）。DB の不変条件は崩れていない	6a240eae
-X07-r1	(err.log)	QA-010	CanUpdate「書き戻す先の行がありません。」	6a240eae
-X07-r1b	(err.log)	QA-010	同上	6a240eae
-X07-r4	(err.log)	QA-010	同上	6a240eae
-X07-r5	(err.log)	QA-010	同上（issues.md の F046 の「QA-010 の疑い」の行）	6a240eae
 redo-K31-bank	msgbox OK	QA-083	CHECK で断られる追加の F11 の後（1 つめの msgbox OK）。知らせなし	dbff27cb
 redo-K31-bank	(#errlog-ok)	QA-083	「currently locked」の書き込みが無い。msgbox OK で止まって鍵の段まで進まないため	d148c0c2
 redo-K31-bankcode	msgbox OK	QA-083	追加の F11 の後、知らせなし	adaece4f

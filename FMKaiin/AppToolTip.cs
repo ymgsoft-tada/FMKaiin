@@ -145,6 +145,10 @@ namespace App
 		/// 既に他のデータで使用されているため、銀行コード・支店コードを変更する事ができません。
 		/// </summary>
 		UsedBankCode,
+		/// <summary>
+		/// {0}以{1}の日付を指定してください。
+		/// </summary>
+		InvalidDateOrderSameDay,
 	}
 	
 	/// <summary>
@@ -234,6 +238,10 @@ namespace App
 				ToolTipIcon.Warning,
 				"変更できません",
 				"既に他のデータで使用されているため、銀行コード・支店コードを変更する事ができません。"),
+			new AppToolTipData(
+				ToolTipIcon.Warning,
+				"入力値不正",
+				"{0}以{1}の日付を指定してください。"),
 		};
 	}
 	
