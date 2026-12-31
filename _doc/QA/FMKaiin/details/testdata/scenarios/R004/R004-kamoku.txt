@@ -1,0 +1,126 @@
+# R004-kamoku 医療機関情報（R004）と医療機関一覧表（R005）の診療科目に、マスターにある科目だけが、コードの順に、すき間なく出るか（QA-182）
+#   20001: 正しい科目だけ（登録順はコードの順と違う。1 つは「診療科目」に○なし）  20002: 標榜科目なし  20003: 正しい科目が 7 つ（5 つを超える）  20004: 正しい科目が 12（10 を超える）
+#   20005: 正しい科目 8 つの間に、科目が空の行と、マスターに無い科目（ID 99999）の行  20006: 正しい科目 10 の前と間に、同じ 2 種類の行
+#   画面では作れなくなった（QA-102）ので、DB に直接入れる。照らすのは R004-kamoku.check.py（期待値は、DB の表から作る）
+#qa QA-182
+#db qa-demo
+#timeout 600
+sql DELETE FROM t_iryokikan_shinryoka WHERE ID_Iryokikan IN (1, 2, 3, 4, 5, 6)
+sql INSERT INTO t_iryokikan_shinryoka (ID_Iryokikan, ID_Shinryoka, Chk_Shinryoka) VALUES (1, 4, True)
+sql INSERT INTO t_iryokikan_shinryoka (ID_Iryokikan, ID_Shinryoka, Chk_Shinryoka) VALUES (1, 1, False)
+sql INSERT INTO t_iryokikan_shinryoka (ID_Iryokikan, ID_Shinryoka, Chk_Shinryoka) VALUES (1, 3, True)
+sql INSERT INTO t_iryokikan_shinryoka (ID_Iryokikan, ID_Shinryoka, Chk_Shinryoka) VALUES (3, 7, True)
+sql INSERT INTO t_iryokikan_shinryoka (ID_Iryokikan, ID_Shinryoka, Chk_Shinryoka) VALUES (3, 6, True)
+sql INSERT INTO t_iryokikan_shinryoka (ID_Iryokikan, ID_Shinryoka, Chk_Shinryoka) VALUES (3, 5, True)
+sql INSERT INTO t_iryokikan_shinryoka (ID_Iryokikan, ID_Shinryoka, Chk_Shinryoka) VALUES (3, 4, True)
+sql INSERT INTO t_iryokikan_shinryoka (ID_Iryokikan, ID_Shinryoka, Chk_Shinryoka) VALUES (3, 3, True)
+sql INSERT INTO t_iryokikan_shinryoka (ID_Iryokikan, ID_Shinryoka, Chk_Shinryoka) VALUES (3, 2, True)
+sql INSERT INTO t_iryokikan_shinryoka (ID_Iryokikan, ID_Shinryoka, Chk_Shinryoka) VALUES (3, 1, True)
+sql INSERT INTO t_iryokikan_shinryoka (ID_Iryokikan, ID_Shinryoka, Chk_Shinryoka) VALUES (4, 12, True)
+sql INSERT INTO t_iryokikan_shinryoka (ID_Iryokikan, ID_Shinryoka, Chk_Shinryoka) VALUES (4, 11, True)
+sql INSERT INTO t_iryokikan_shinryoka (ID_Iryokikan, ID_Shinryoka, Chk_Shinryoka) VALUES (4, 10, True)
+sql INSERT INTO t_iryokikan_shinryoka (ID_Iryokikan, ID_Shinryoka, Chk_Shinryoka) VALUES (4, 9, True)
+sql INSERT INTO t_iryokikan_shinryoka (ID_Iryokikan, ID_Shinryoka, Chk_Shinryoka) VALUES (4, 8, True)
+sql INSERT INTO t_iryokikan_shinryoka (ID_Iryokikan, ID_Shinryoka, Chk_Shinryoka) VALUES (4, 7, True)
+sql INSERT INTO t_iryokikan_shinryoka (ID_Iryokikan, ID_Shinryoka, Chk_Shinryoka) VALUES (4, 6, True)
+sql INSERT INTO t_iryokikan_shinryoka (ID_Iryokikan, ID_Shinryoka, Chk_Shinryoka) VALUES (4, 5, True)
+sql INSERT INTO t_iryokikan_shinryoka (ID_Iryokikan, ID_Shinryoka, Chk_Shinryoka) VALUES (4, 4, True)
+sql INSERT INTO t_iryokikan_shinryoka (ID_Iryokikan, ID_Shinryoka, Chk_Shinryoka) VALUES (4, 3, True)
+sql INSERT INTO t_iryokikan_shinryoka (ID_Iryokikan, ID_Shinryoka, Chk_Shinryoka) VALUES (4, 2, True)
+sql INSERT INTO t_iryokikan_shinryoka (ID_Iryokikan, ID_Shinryoka, Chk_Shinryoka) VALUES (4, 1, True)
+sql INSERT INTO t_iryokikan_shinryoka (ID_Iryokikan, ID_Shinryoka, Chk_Shinryoka) VALUES (5, NULL, True)
+sql INSERT INTO t_iryokikan_shinryoka (ID_Iryokikan, ID_Shinryoka, Chk_Shinryoka) VALUES (5, 8, True)
+sql INSERT INTO t_iryokikan_shinryoka (ID_Iryokikan, ID_Shinryoka, Chk_Shinryoka) VALUES (5, 7, True)
+sql INSERT INTO t_iryokikan_shinryoka (ID_Iryokikan, ID_Shinryoka, Chk_Shinryoka) VALUES (5, NULL, True)
+sql INSERT INTO t_iryokikan_shinryoka (ID_Iryokikan, ID_Shinryoka, Chk_Shinryoka) VALUES (5, 6, True)
+sql INSERT INTO t_iryokikan_shinryoka (ID_Iryokikan, ID_Shinryoka, Chk_Shinryoka) VALUES (5, 5, True)
+sql INSERT INTO t_iryokikan_shinryoka (ID_Iryokikan, ID_Shinryoka, Chk_Shinryoka) VALUES (5, 99999, True)
+sql INSERT INTO t_iryokikan_shinryoka (ID_Iryokikan, ID_Shinryoka, Chk_Shinryoka) VALUES (5, 4, True)
+sql INSERT INTO t_iryokikan_shinryoka (ID_Iryokikan, ID_Shinryoka, Chk_Shinryoka) VALUES (5, 3, True)
+sql INSERT INTO t_iryokikan_shinryoka (ID_Iryokikan, ID_Shinryoka, Chk_Shinryoka) VALUES (5, 2, True)
+sql INSERT INTO t_iryokikan_shinryoka (ID_Iryokikan, ID_Shinryoka, Chk_Shinryoka) VALUES (5, NULL, True)
+sql INSERT INTO t_iryokikan_shinryoka (ID_Iryokikan, ID_Shinryoka, Chk_Shinryoka) VALUES (5, 1, True)
+sql INSERT INTO t_iryokikan_shinryoka (ID_Iryokikan, ID_Shinryoka, Chk_Shinryoka) VALUES (6, NULL, True)
+sql INSERT INTO t_iryokikan_shinryoka (ID_Iryokikan, ID_Shinryoka, Chk_Shinryoka) VALUES (6, 99999, True)
+sql INSERT INTO t_iryokikan_shinryoka (ID_Iryokikan, ID_Shinryoka, Chk_Shinryoka) VALUES (6, 10, True)
+sql INSERT INTO t_iryokikan_shinryoka (ID_Iryokikan, ID_Shinryoka, Chk_Shinryoka) VALUES (6, 9, True)
+sql INSERT INTO t_iryokikan_shinryoka (ID_Iryokikan, ID_Shinryoka, Chk_Shinryoka) VALUES (6, NULL, True)
+sql INSERT INTO t_iryokikan_shinryoka (ID_Iryokikan, ID_Shinryoka, Chk_Shinryoka) VALUES (6, 8, True)
+sql INSERT INTO t_iryokikan_shinryoka (ID_Iryokikan, ID_Shinryoka, Chk_Shinryoka) VALUES (6, 7, True)
+sql INSERT INTO t_iryokikan_shinryoka (ID_Iryokikan, ID_Shinryoka, Chk_Shinryoka) VALUES (6, 6, True)
+sql INSERT INTO t_iryokikan_shinryoka (ID_Iryokikan, ID_Shinryoka, Chk_Shinryoka) VALUES (6, 5, True)
+sql INSERT INTO t_iryokikan_shinryoka (ID_Iryokikan, ID_Shinryoka, Chk_Shinryoka) VALUES (6, 99999, True)
+sql INSERT INTO t_iryokikan_shinryoka (ID_Iryokikan, ID_Shinryoka, Chk_Shinryoka) VALUES (6, 4, True)
+sql INSERT INTO t_iryokikan_shinryoka (ID_Iryokikan, ID_Shinryoka, Chk_Shinryoka) VALUES (6, 3, True)
+sql INSERT INTO t_iryokikan_shinryoka (ID_Iryokikan, ID_Shinryoka, Chk_Shinryoka) VALUES (6, 2, True)
+sql INSERT INTO t_iryokikan_shinryoka (ID_Iryokikan, ID_Shinryoka, Chk_Shinryoka) VALUES (6, 1, True)
+login 1 mihon
+wait FormMain2
+dump-sql out\irk.tsv SELECT ID_Iryokikan, IRK_Code FROM t_iryokikan
+dump-sql out\link.tsv SELECT ID_Iryokikan, ID_Shinryoka, Chk_Shinryoka FROM t_iryokikan_shinryoka
+dump-sql out\master.tsv SELECT ID_Shinryoka, SRK_Code, SRK_Name FROM t_shinryoka
+click navKaiin
+click btnRepIryoKikanJoho
+wait FormOutIryoKikan2
+set iIryo index:0
+key F9
+wait-long FormReportPreview2 120
+click btnSave
+filedialog out\kamoku-joho-0.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutIryoKikan2
+set iIryo index:1
+key F9
+wait-long FormReportPreview2 120
+click btnSave
+filedialog out\kamoku-joho-1.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutIryoKikan2
+set iIryo index:2
+key F9
+wait-long FormReportPreview2 120
+click btnSave
+filedialog out\kamoku-joho-2.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutIryoKikan2
+set iIryo index:3
+key F9
+wait-long FormReportPreview2 120
+click btnSave
+filedialog out\kamoku-joho-3.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutIryoKikan2
+set iIryo index:4
+key F9
+wait-long FormReportPreview2 120
+click btnSave
+filedialog out\kamoku-joho-4.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutIryoKikan2
+set iIryo index:5
+key F9
+wait-long FormReportPreview2 120
+click btnSave
+filedialog out\kamoku-joho-5.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutIryoKikan2
+key F12
+wait FormMain2
+click btnRepIryoKikanList
+wait FormOutIryoKikan2
+set chkTaikaiNozoku checked:false
+key F9
+wait-long FormReportPreview2 120
+sleep 1000
+capture kamoku-list
+click btnSave
+filedialog out\kamoku-list.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutIryoKikan2

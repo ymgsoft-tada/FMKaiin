@@ -569,6 +569,12 @@ namespace App
 							continue;
 						}
 
+						//¶ 2026/12/31 CC 区切りだけの行（すべての列が空か空白）は、会員の行として数えない（QA-067）
+						if (flds.All(x => string.IsNullOrWhiteSpace(x)) == true)
+						{
+							continue;
+						}
+
 						DataRow nrow = dtSrc.NewRow();
 						for (int i = 0; i < flds.Length && i < dtSrc.Columns.Count; i++)
 						{
@@ -757,6 +763,14 @@ namespace App
 			{
 				string iseki = get(src, COL_IsekiNo);
 				string key = (iseki != "") ? iseki : $"#{dtSrc.Rows.IndexOf(src)}";
+
+				//¶ 2026/12/31 CC 会員との照合（matchKaiin）と同じく、番号は数として比べる。先頭の 0 だけが違う行も、同じ人の行としてまとめる（QA-065）。
+				//¶ 2026/12/31 CC 照合に使えない番号（英字・0 など）は、すべて 0 になって別の人とまとまってしまうので、文字のまま比べる
+				int isekiNum = Cast.Int(iseki);
+				if (isekiNum > 0)
+				{
+					key = isekiNum.ToString();
+				}
 
 				if (latest.ContainsKey(key) == false)
 				{

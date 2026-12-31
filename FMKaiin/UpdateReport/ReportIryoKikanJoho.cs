@@ -227,7 +227,10 @@ namespace App
 			if (Cast.String(xrow[t_iryokikan.FID_Iryokikan]) != "")
 			{
 				//¶ 2026/12/22 CC 診療科コードの順に出す（以前は登録順）
+				//¶ 2026/12/31 CC 科目が空の行と、診療科マスタに無い科目の行は出さない（QA-182）
+				//¶ 2026/12/31 CC （FindRow は見つからないと先頭の行へ移るので、戻り値を見ないと先頭の科目が出ていた）
 				DataRowView[] rows = dvIryokikan_shinryoka.DataView.FindRows(Cast.String(xrow[t_iryokikan.FID_Iryokikan]))
+					.Where(x => dvKamoku.FindRow(x[t_shinryoka.FID_Shinryoka]) == true)
 					.OrderBy(x => shinryokaCode(x[t_shinryoka.FID_Shinryoka])).ToArray();
 
 				for (int i = 0 ; i <= 9 ; i++)

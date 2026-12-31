@@ -4,7 +4,7 @@
 #   どちらも、移行の後の DB を must で見る
 #   移行の前後の DB は F007-difftsv.py で全列を比べる（このシナリオの外）
 # SU のパスワードは書かない。流す前に testdata/tools/fill-su-password.ps1 で埋めた写しを作る（testdata/README.md）
-#   CSV のパスは、gen.py（F007/F007-gen.py）で作った W/scen/G12/data を指す。別の場所に作ったら書き換える
+#   <データのフォルダー> の csv は、流す前に作って置く（書き方は product-model.md の「残すシナリオと失敗の控え」。作る道具は F007/F007-gen.py）
 #qa QA-104 QA-105
 #db qa-demo
 #timeout 1500
@@ -16,8 +16,8 @@ wait FormKyuDataIko2
 # 会費: 何も指定しない・片方だけの会費群・対象外のファイル
 click btnKaihiCheck
 expect-tooltip 空欄
-set iFileKaihi1 D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sk.csv
-set iFileGunKoza D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sk.csv
+set iFileKaihi1 <データのフォルダー>\g12-sk.csv
+set iFileGunKoza <データのフォルダー>\g12-sk.csv
 click btnKaihiCheck
 msgbox OK 両方を指定してください
 wait FormKyuDataIko2
@@ -43,8 +43,8 @@ set iFileIryoKikan
 set iFileYomikae
 click btnIryoKikanCheck
 expect-tooltip 空欄
-set iFileIryoKikan D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-kikan-bad.csv
-set iFileYomikae D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-yomikae.csv
+set iFileIryoKikan <データのフォルダー>\g12-kikan-bad.csv
+set iFileYomikae <データのフォルダー>\g12-yomikae.csv
 click btnIryoKikanCheck
 wait-long FormLogView2 60
 show-table Table
@@ -52,7 +52,18 @@ must expect-table-contains Table 退会区分「休会」が正しくありま�
 must expect-table-contains Table データベースは更新していません
 click btnClose
 wait FormKyuDataIko2
-set iFileIryoKikan D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-kikan.csv
+# 名称の無い医療機関のあるファイルは、移行しても 1 行も入らない（QA-105）。誤りの出方は F050-ng で細かく見る
+set iFileIryoKikan <データのフォルダー>\g12-kikan-ng.csv
+click btnIryoKikanExec
+msgbox Yes
+wait-long FormLogView2 60
+show-table Table
+must expect-table-contains Table （20010）：施設正式名が入力されていません
+must expect-table-contains Table データベースは更新していません
+click btnClose
+wait FormKyuDataIko2
+must expect-sql 6 SELECT COUNT(*) FROM t_iryokikan
+set iFileIryoKikan <データのフォルダー>\g12-kikan.csv
 click btnIryoKikanCheck
 wait-long FormLogView2 60
 show-table Table
@@ -75,9 +86,9 @@ set iFileKaiinText
 set iFileKaiinYomikae
 click btnKaiinCheck
 expect-tooltip 空欄
-set iFileKaiinExcel D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-kaiin.csv
-set iFileKaiinText D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-kaiin-text-blank.csv
-set iFileKaiinYomikae D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-yomikae.csv
+set iFileKaiinExcel <データのフォルダー>\g12-kaiin.csv
+set iFileKaiinText <データのフォルダー>\g12-kaiin-text-blank.csv
+set iFileKaiinYomikae <データのフォルダー>\g12-yomikae.csv
 click btnKaiinCheck
 wait-long FormLogView2 60
 show-table Table
@@ -85,8 +96,8 @@ must expect-table-contains Table 医療機関マスターに登録されてい�
 must expect-table-contains Table データベースは更新していません
 click btnClose
 wait FormKyuDataIko2
-set iFileKaiinExcel D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-kaiin-bad.csv
-set iFileKaiinText D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-kaiin-text-bad.csv
+set iFileKaiinExcel <データのフォルダー>\g12-kaiin-bad.csv
+set iFileKaiinText <データのフォルダー>\g12-kaiin-text-bad.csv
 click btnKaiinCheck
 wait-long FormLogView2 60
 show-table Table
@@ -94,8 +105,8 @@ must expect-table-contains Table 会員コード「1000000」が正しくあり�
 must expect-table-contains Table データベースは更新していません
 click btnClose
 wait FormKyuDataIko2
-set iFileKaiinExcel D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-kaiin.csv
-set iFileKaiinText D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-kaiin-text.csv
+set iFileKaiinExcel <データのフォルダー>\g12-kaiin.csv
+set iFileKaiinText <データのフォルダー>\g12-kaiin-text.csv
 click btnKaiinCheck
 wait-long FormLogView2 60
 show-table Table

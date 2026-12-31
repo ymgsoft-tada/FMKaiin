@@ -1,0 +1,143 @@
+# F050 画面では登録できない値（QA-105）: 名称の無い医療機関、改行・タブの入った値で、突合と移行のどちらも行の誤りになり、移行しても DB が変わらないこと。コードだけの予備の会費は、止めずに入れること
+#   期待値: チェックリストの QA-105 の方針（移行でも、画面と同じ必須と文字の決まりで知らせる）。画面の決まりは、FormMasterIryoKikan2_DlgEntry・FormMasterKaihi2_DlgEntry・FormKaiin2_DlgEntry の登録時の検査と、1 行の入力欄が制御文字を受け付けないこと
+#   名称の無い会費は誤り。ただし、名称も月額も口座も無い行（コードだけの予備行）は、正しい旧データにあるので止めず、件数を知らせて入れる（AppExcelImportKaihi）
+#   誤りの件数は、誤りの数ではなく行の数。どのファイルにも、誤りが 2 つ以上ある行を入れてある
+#   <データのフォルダー> の xlsx・csv は、流す前に作って置く（書き方は product-model.md の「残すシナリオと失敗の控え」。作る道具は redo-RE-mk-kaihi-xlsx.py、F007/F007-gen.py）
+# SU のパスワードは書かない。流す前に testdata/tools/fill-su-password.ps1 で埋めた写しを作る（testdata/README.md）
+#qa QA-105
+#db qa-demo
+#timeout 1500
+login 0 <SUのパスワード>
+wait-long FormMain2 120
+dump-sql pre-kaihi.tsv SELECT * FROM t_kaihi ORDER BY ID_Kaihi
+dump-sql pre-kikan.tsv SELECT * FROM t_iryokikan ORDER BY ID_Iryokikan
+dump-sql pre-kaiin.tsv SELECT * FROM t_kaiin ORDER BY ID_Kaiin
+click navMaster
+click btnMasterKyuDataIko
+wait FormKyuDataIko2
+# 1. 会費: 突合 → 移行
+set iFileKaihi1 <データのフォルダー>\re-kaihi1-ng.xlsx
+set iFileKaihi2
+set iFileGunKoza
+set iFileGunIkai
+set iFileZokusei
+click btnKaihiCheck
+wait-long FormLogView2 120
+dump-table Table ng-kaihi-check.tsv
+must expect-table-contains Table （99003）：会費名称「改行の[改行]会費」が正しくありません
+must expect-table-contains Table （99004）：口座名義「ｶｲ[改行]ｷﾞｮｳ」が正しくありません
+must expect-table-contains Table （99004）：会費名称が入力されていません
+must expect-table-contains Table （99005）：会費コードが8行目と重複しています
+# 誤りがあれば何も登録しないので、予備行を登録するという知らせは出ない
+must expect-table-lacks Table 予備行
+must expect-table-contains Table 3件の行にエラーがあります
+must expect-table-contains Table データベースは更新していません
+click btnClose
+wait FormKyuDataIko2
+click btnKaihiExec
+msgbox Yes
+wait-long FormLogView2 120
+dump-table Table ng-kaihi-exec.tsv
+must expect-table-contains Table （99003）：会費名称「改行の[改行]会費」が正しくありません
+must expect-table-contains Table データベースは更新していません
+click btnClose
+wait FormKyuDataIko2
+must expect-sql 0 SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi BETWEEN 99001 AND 99005
+# 2. 医療機関: 突合 → 移行
+set tabMain index:1
+set iFileIryoKikan <データのフォルダー>\g12-kikan-ng.csv
+set iFileYomikae <データのフォルダー>\g12-yomikae.csv
+click btnIryoKikanCheck
+wait-long FormLogView2 120
+dump-table Table ng-kikan-check.tsv
+capture ng-kikan-check
+must expect-table-contains Table （20010）：施設正式名が入力されていません
+must expect-table-contains Table （20012）：施設正式名「改行の[改行]医院」が正しくありません
+must expect-table-contains Table （20012）：住所１「タブの[タブ]住所」が正しくありません
+must expect-table-contains Table 2件の行にエラーがあります
+must expect-table-contains Table データベースは更新していません
+click btnClose
+wait FormKyuDataIko2
+click btnIryoKikanExec
+msgbox Yes
+wait-long FormLogView2 120
+dump-table Table ng-kikan-exec.tsv
+must expect-table-contains Table （20010）：施設正式名が入力されていません
+must expect-table-contains Table データベースは更新していません
+click btnClose
+wait FormKyuDataIko2
+must expect-sql 6 SELECT COUNT(*) FROM t_iryokikan
+must expect-sql 0 SELECT COUNT(*) FROM t_iryokikan WHERE IRK_Addr1 = '藤沢市見本町20-99'
+# 3. 会員: 突合 → 移行
+set tabMain index:2
+set iFileKaiinExcel <データのフォルダー>\g12-kaiin-ng.csv
+set iFileKaiinText <データのフォルダー>\g12-kaiin-text-ng.csv
+set iFileKaiinYomikae <データのフォルダー>\g12-yomikae.csv
+click btnKaiinCheck
+wait-long FormLogView2 120
+dump-table Table ng-kaiin-check.tsv
+must expect-table-contains Table （20003）：姓漢字「改[改行]行」が正しくありません
+must expect-table-contains Table （20003）：本人住所１「藤沢市[改行]見本町」が正しくありません
+must expect-table-contains Table （20003）：口座番号「10[タブ]02」が正しくありません
+must expect-table-contains Table （20003）：口座名義「ｶｲ[制御文字]ｷﾞｮｳ」が正しくありません
+must expect-table-contains Table （20003）：移動先「架空の[改行]市」が正しくありません
+must expect-table-contains Table （20003）：施設異動#3「記述の[改行]改行」が正しくありません
+must expect-table-contains Table （20003）：会員区分変更#3「記述の[改行]改行」が正しくありません
+must expect-table-contains Table （20003）：施設所在地変更#3「記述の[改行]改行」が正しくありません
+must expect-table-contains Table （20003）：現住所変更#3「記述の[改行]改行」が正しくありません
+must expect-table-contains Table （20003）：その他#3「記述の[改行]改行」が正しくありません
+must expect-table-contains Table （20005）：その他#2「選択の[改行]改行」が正しくありません
+must expect-table-contains Table 2件の行にエラーがあります
+must expect-table-contains Table データベースは更新していません
+click btnClose
+wait FormKyuDataIko2
+click btnKaiinExec
+msgbox Yes
+wait-long FormLogView2 120
+dump-table Table ng-kaiin-exec.tsv
+must expect-table-contains Table データベースは更新していません
+click btnClose
+wait FormKyuDataIko2
+must expect-sql 19 SELECT COUNT(*) FROM t_kaiin
+must expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_Addr1 = '藤沢市見本町2-2-99'
+dump-sql after-kaihi.tsv SELECT * FROM t_kaihi ORDER BY ID_Kaihi
+dump-sql after-kikan.tsv SELECT * FROM t_iryokikan ORDER BY ID_Iryokikan
+dump-sql after-kaiin.tsv SELECT * FROM t_kaiin ORDER BY ID_Kaiin
+# 4. 会員: 登録に使わない異動の列（チェックの無い種類、異動年月日の無い会員）の改行では、止まらない。異動は、チェックのある 1 件だけが入る
+set iFileKaiinExcel <データのフォルダー>\g12-kaiin-ido.csv
+set iFileKaiinText <データのフォルダー>\g12-kaiin-text-ido.csv
+click btnKaiinExec
+msgbox Yes
+wait-long FormLogView2 120
+dump-table Table ido-kaiin-exec.tsv
+must expect-table-lacks Table が正しくありません
+must expect-table-contains Table 追加：2件
+click btnClose
+wait FormKyuDataIko2
+must expect-sql 1 SELECT COUNT(*) FROM t_kaiin_ido WHERE ID_Kaiin IN (SELECT ID_Kaiin FROM t_kaiin WHERE CD_Kaiin IN (20004, 20006))
+must expect-sql 0 SELECT COUNT(*) FROM t_kaiin_ido WHERE INSTR(IdoJiyuDetail_IdoMemo, CHR(10)) > 0
+# 5. コードだけの予備の会費は、件数を知らせて入る（検索には出さない）
+set tabMain index:0
+set iFileKaihi1 <データのフォルダー>\re-kaihi1-noname.xlsx
+# 参照するファイル（会費属性）の誤りで止まるときも、予備行を登録するという知らせは出ない
+set iFileZokusei <データのフォルダー>\g12-yomikae.csv
+click btnKaihiCheck
+wait-long FormLogView2 120
+dump-table Table zokusei-kaihi-check.tsv
+must expect-table-contains Table 会費属性のファイルを読み込めません
+must expect-table-lacks Table 予備行
+click btnClose
+wait FormKyuDataIko2
+set iFileZokusei
+click btnKaihiExec
+msgbox Yes
+wait-long FormLogView2 120
+dump-table Table noname-kaihi-exec.tsv
+must expect-table-contains Table 名称・月額・口座のない会費（コードだけの予備行）が1件あります
+must expect-table-lacks Table 会費名称が入力されていません
+must expect-table-contains Table 追加：3件
+click btnClose
+wait FormKyuDataIko2
+must expect-sql 1 SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi = 99023 AND Kaihi_Name IS NULL AND Kaihi_SearchUsed = False
+click btnClose
+wait FormMain2

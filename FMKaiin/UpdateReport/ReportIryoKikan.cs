@@ -180,8 +180,11 @@ namespace App
 			if(Cast.String(xrow[t_iryokikan.FID_Iryokikan]) != "")
 			{
 				//¶ 2026/12/22 CC チェックの付いた診療科を、診療科コードの順に出す（以前は、登録順の先頭 10 行のうちチェックの付いたもの）
+				//¶ 2026/12/31 CC 科目が空の行と、診療科マスタに無い科目の行は出さない（QA-182）
+				//¶ 2026/12/31 CC （FindRow は見つからないと先頭の行へ移るので、戻り値を見ないと先頭の科目が出ていた）
 				DataRowView[] rows = dvIryokikan_shinryoka.DataView.FindRows(Cast.String(xrow[t_iryokikan.FID_Iryokikan]))
 					.Where(x => Cast.Bool(x[t_iryokikan_shinryoka.FChk_Shinryoka]) == true)
+					.Where(x => dvKamoku.FindRow(x[t_shinryoka.FID_Shinryoka]) == true)
 					.OrderBy(x => shinryokaCode(x[t_shinryoka.FID_Shinryoka])).ToArray();
 
 				for (int i = 0 ; i <= 9 ; i++)

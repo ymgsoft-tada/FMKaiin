@@ -209,6 +209,7 @@ namespace App
 			HashSet<long> warned = new HashSet<long>();
 
 			int cnt_error = 0;
+			int cnt_yobi = 0; //¶ 2026/12/31 CC コードだけの予備行の件数（QA-105）
 			Dictionary<int, int> codes = new Dictionary<int, int>(); // 会費コード → Excelの行番号
 
 			foreach (DataRow src in dtSrc.Rows)
@@ -239,6 +240,7 @@ namespace App
 				}
 
 				rec.Name = getValue(src, COL_Name);
+				ok &= checkControlChar(src, who, COL_Name); //¶ 2026/12/31 CC 画面では入力できない文字を知らせる（QA-105）
 
 				// 月額
 				decimal sum = 0;
@@ -347,6 +349,7 @@ namespace App
 					}
 
 					rec.KozaName = getValue(src, COL_KozaName);
+					ok &= checkControlChar(src, who, COL_KozaName); //¶ 2026/12/31 CC （QA-105）
 
 					// 銀行コードマスターにない銀行・支店は、登録はするが警告する
 					long key = (long)rec.BankCode * 1000 + rec.ShitenCode;
@@ -357,9 +360,23 @@ namespace App
 					}
 				}
 
+				//¶ 2026/12/31 CC 会費マスタの画面と同じく、名称を必須にする（QA-105）。
+				//¶ 2026/12/31 CC ただし、旧データには、名称も月額も口座もない行（コードだけの予備行）が数百件ある。使われない行なので止めずに、件数だけを知らせる
+				bool yobi = isEmpty(rec.Name) == true && rec.HasBank == false && Array.TrueForAll(rec.Months, m => m == null || m.Value == 0);
+				if (isEmpty(rec.Name) == true && yobi == false)
+				{
+					Log.Apend(LogTable.eStatus.Error, $"{who}：{COL_Name}が入力されていません。");
+					ok = false;
+				}
+
 				if (ok == true)
 				{
 					rows.Add(rec);
+
+					if (yobi == true)
+					{
+						cnt_yobi++;
+					}
 				}
 				else
 				{
@@ -376,7 +393,18 @@ namespace App
 			bool ok_zokusei = loadZokusei();
 			bool ok_gun = loadGun();
 
-			return (cnt_error == 0 && ok_zokusei == true && ok_gun == true);
+			if (cnt_error > 0 || ok_zokusei == false || ok_gun == false)
+			{
+				return false;
+			}
+
+			//¶ 2026/12/31 CC エラーがあれば何も登録しないので、エラーのないときだけ知らせる（QA-105）
+			if (cnt_yobi > 0)
+			{
+				Log.Apend(LogTable.eStatus.None, $"名称・月額・口座のない会費（コードだけの予備行）が{cnt_yobi}件あります。名称なしのまま登録します。");
+			}
+
+			return true;
 		}
 
 		/// <summary>

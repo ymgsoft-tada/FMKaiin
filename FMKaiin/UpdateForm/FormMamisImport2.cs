@@ -61,7 +61,8 @@ namespace App
         /// </summary>
         void doExec()
         {
-            string path = Cast.String(iFile.Text).Trim();
+            //¶ 2026/12/31 CC エクスプローラーの「パスのコピー」で貼り付けた場合の「"」を取り除く（旧データ移行の画面と同じ。QA-066）
+            string path = Cast.String(iFile.Text).Trim().Trim('"').Trim();
 
             if (path == "")
             {

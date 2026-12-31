@@ -550,6 +550,34 @@ namespace App
 			}
 		}
 
+		//¶ 2026/12/31 CC 旧データ移行で、画面では入力できない文字が入った値を知らせる（QA-105）
+		/// <summary>
+		/// 登録する文字列の列に、改行・タブなどの制御文字が無いことを確かめます。あれば、列ごとにエラーをログへ出します。
+		/// 画面の1行の入力欄では、制御文字は入力できません（複数行の備考の欄だけは、改行とタブを入力できます）。
+		/// 文字を落として登録すると元のファイルと食い違うため、直してもらいます。
+		/// </summary>
+		/// <param name="row">dtSrcの行</param>
+		/// <param name="who">ログの先頭に付ける、行を表す文字（「3行目（12345）」など）</param>
+		/// <param name="cols">見出し名</param>
+		/// <returns>エラーなし：true</returns>
+		protected bool checkControlChar(DataRow row, string who, params string[] cols)
+		{
+			bool ok = true;
+
+			foreach (string col in cols)
+			{
+				string val = getValue(row, col);
+
+				if (Regex.IsMatch(val, @"\p{Cc}") == true)
+				{
+					Log.Apend(LogTable.eStatus.Error, $"{who}：{col}「{toLogString(val)}」が正しくありません。（改行・タブなどの制御文字は登録できません）");
+					ok = false;
+				}
+			}
+
+			return ok;
+		}
+
 		/// <summary>
 		/// ログ表示用の文字列にします。
 		/// </summary>
@@ -565,7 +593,11 @@ namespace App
 				return ((decimal)value).ToString("0.##");
 			}
 
-			return value.ToString();
+			//¶ 2026/12/31 CC ログの1件が複数の行に分かれないよう、改行などの制御文字は、位置の分かる印に替える（QA-105）
+			string str = Regex.Replace(value.ToString(), @"\r\n|\r|\n", "[改行]");
+			str = str.Replace("\t", "[タブ]");
+
+			return Regex.Replace(str, @"\p{Cc}", "[制御文字]");
 		}
 
 		/// <summary>

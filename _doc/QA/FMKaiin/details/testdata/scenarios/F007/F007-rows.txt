@@ -1,0 +1,59 @@
+# F007: 同じ人の行のまとめ（g12-same.csv）と、空の行の読み飛ばし（g12-gaps.csv・g12-allblank.csv）
+#   期待値: 医籍登録番号の先頭の 0 だけが違う行は 1 人にまとめ、更新日時が新しい行を使う（QA-065・INV-83）。番号が空・0・英字・大きすぎる行は、別の人としてまとめない
+#   区切りか空白だけの行は、どこにあっても数えず、その後の行も読む。一部の列にだけ値のある行は数える。空の行だけなら「取込できる会員データがありません」（QA-067）
+#   CSV は、流す前に F007-gen.py で作り、<データのフォルダー> をそのフォルダーの絶対パスに置き換える
+#qa QA-065 QA-067
+#db qa-demo
+#timeout 900
+sql UPDATE t_kaiin SET Kaiin_IsekiTorokuNo = NULL WHERE ID_Kaiin = 19
+login 1 mihon
+wait-long FormMain2 120
+click navKaiin
+click btnMamisImport
+wait FormMamisImport2
+set iFile <データのフォルダー>\g12-gaps.csv
+key F11
+wait-long FormMamisImport2_DlgConfirm 60
+show-text lblSummary
+show-table dvHead
+# 会員 2・3 と、メールアドレスだけの行、見出しより後ろの列にだけ値のある行
+must expect-text lblSummary CSVの会員数：4名*
+must expect-table-contains dvHead 藤沢
+key F12
+wait FormMamisImport2
+set iFile <データのフォルダー>\g12-same.csv
+key F11
+wait-long FormMamisImport2_DlgConfirm 60
+show-text lblSummary
+show-table dvHead
+# 10 行のうち、同じ人は会員 2 の 2 行だけ
+must expect-text lblSummary CSVの会員数：9名　／　取込できる：2名*
+must expect-table-contains dvHead 空番一
+must expect-table-contains dvHead 空番二
+must expect-table-contains dvHead 零番
+must expect-table-contains dvHead 英字一
+must expect-table-contains dvHead 英字二
+must expect-table-contains dvHead 大数一
+must expect-table-contains dvHead 大数二
+key F11
+msgbox Yes
+wait-long FormMamisImport2_DlgLog 120
+key F12
+wait FormMamisImport2
+must expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 2 AND Kaiin_Mail1 = 'g12.new@example.jp' AND Kaiin_IsekiTorokuNo = 300002
+must expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 19 AND Kaiin_Mail1 = 'g12.zero@example.jp'
+# 2 回目は、すべて「変更なし」か「会員なし」になる
+key F11
+wait-long FormMamisImport2_DlgConfirm 60
+show-text lblSummary
+show-table dvHead
+must expect-table-lacks dvHead 取込可
+key F12
+wait FormMamisImport2
+set iFile <データのフォルダー>\g12-allblank.csv
+key F11
+msgbox OK 取込できる会員データがありません
+wait FormMamisImport2
+must expect-sql 3 SELECT COUNT(*) FROM t_mamis_log
+key F12
+wait FormMain2

@@ -17,10 +17,6 @@ F006-delete-fetch	must expect-sql -5250 SELECT KCS_Cost FROM t_kaiin_chosei WHER
 F006-input	must expect-tooltip 日付	QA-003	月分 2027/13 で、欄の横の知らせが出ない（「空欄にする事はできません。」が出ている）	79ce3067
 F006-qa003	must expect-tooltip 日付	QA-003	2026/13 のまま知らせなしに登録されて画面が閉じた。2 回とも同じ	ba0c3e32
 F006-qa003	wait FormKaiin2_DlgChosei	QA-003	画面が閉じたので、ここで止まる	7131dc03
-F007-main	must expect-text lblSummary CSVの会員数：14名*	QA-065・QA-067		65f97d39
-F007-main	must expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 2 AND Kaiin_Mail1 = 'g12.b1@example.jp'	QA-065		df23617f
-F007-main	must expect-table-lacks dvHead 取込可	QA-065		5fe4e2f4
-F007-main	wait-long FormMamisImport2_DlgConfirm 60	QA-066	引用符で囲んだパスで「ファイルが存在しません。」	d7bc5f87
 F008-T01-lock	must expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 1 AND Kaiin_Post = '251-0000'	QA-071	取込の失敗の知らせの後、郵便番号が 251-0099 に変わっている	df23617f
 F010-unknown	must msgbox-none	QA-004	決定済み（修正せず）。帳票が出た	c0182c8b
 F010-unknown	wait FormOutKaiinJoho2	QA-004	決定済み（修正せず）。帳票が出た	912bd994
@@ -85,7 +81,6 @@ F048-T01	must expect-sql 0 SELECT COUNT(*) FROM t_kaihi WHERE Kaihi_Name = '制�
 F048-T01	expect-sql 1 SELECT COUNT(*) FROM t_kaihi WHERE Kaihi_Name = '制御文字の確かめ' AND CD_Kaihi = 77777 AND Kaihi_BankCodeShiten = 611	QA-005	コード・支店が空で登録される	fc560e29
 F048-T01	(err.log)	QA-005	UpdateRowValue が 77777・611 を数に直せずに書いた例外（QA-005 のわけのとおり）	6a240eae
 F048-T02	expect-sql 0 SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi = 77701	QA-008		fbf22b79
-F050-kaiin	must expect-sql 0 SELECT COUNT(*) FROM t_iryokikan WHERE IRK_Name IS NULL OR IRK_Name = ''	QA-105		33197bf3
 F052-tab	expect-focus vScroll	QA-108	Tab で上下の量へ移れない（btnClear へ飛ぶ）	c5451dae
 G11-atena-csv	照らし: 宛名ラベルに、住所の改行の後の「二行目」も出る（QA-136） :	QA-136	CSV の側の確かめは合格	7d316542
 G11-xls-boundary	照らし: meisai 2026 002005 支払1 #### や誤りの値 :	QA-143		db7cbeb4
@@ -123,8 +118,6 @@ R001-boundary	照らし: r005-kumi0: 行の中身（医療機関コードの順�
 R001-boundary	照らし: r005-again: 件数	QA-116	住所の折り返しで、読み取りの行が 1 つ増える	75245fa6
 R001-boundary	照らし: r005-again: 行の中身（医療機関コードの順）	QA-116	住所の折り返しで、読み取りの行が 1 つ増える	0a4f57ff
 R001-demo	照らし: r004-5: 欄 ＝ DB（医療機関 20006）	QA-113	医療機関 20006 の併設施設	de8850aa
-R004-QA182	照らし: 医療機関情報の診療科目は、循環器内科だけ（QA-182）	QA-182	科目が空の行が、マスターの先頭の科目（内科）で出る	f1b6db7b
-R004-QA182	照らし: 医療機関一覧表の診療科目に、01 が足されていない（QA-182）	QA-182	科目が空の行が、マスターの先頭の科目（内科）で出る	854c48a2
 R004-iryo	照らし: 医療機関 20002 の 併設施設（QA-113）	QA-113	実際「訪問看護」	e5b73db5
 R004-iryo	照らし: 医療機関 20003 の 併設施設（QA-113）	QA-113	実際「名称だけ」	694c084d
 R004-iryo	照らし: 医療機関 20004 の 併設施設（QA-113）	QA-113	実際は空	cc6b2bf8
@@ -334,7 +327,6 @@ redo-K41-ctrl	照らし: 委託者コード（5〜14 バイトめ）が数字だ
 redo-K41-ctrl	照らし: 口座番号（97〜103 バイトめ）が数字だけ	QA-005		9d69f2ee
 redo-K41-ctrl	照らし: 請求書の口座番号が 7 桁（0 埋め）で出る	QA-005		4075ba9f
 redo-RB-prog-dpi	wait-long FormBg_Progress 30	道具	製品の誤りではない。進行状況の画面が wait の前に閉じて捕まらない（いちばん手前は FormLogView2）。2 回とも同じ。#look のシナリオなので、控えに持つかは親が決める	1151a375
-redo-RE-K13-kaihi	must expect-sql 0 SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi = 99003 AND INSTR(Kaihi_Name, CHR(10)) > 0	QA-105		33197bf3
 redo-RE-K35-ctrl6	must expect-text iIryoFrom 20002	QA-005	F012-2。見た目は 20002 だが見えない字が入る（2 か所）	a79c0e6c
 redo-RE-K35-ctrl6	must expect-value iIryoFrom.SelectedValue 2	QA-005	欄を離れると空になる（2 か所）	f22261db
 redo-RE-K35-ctrl6	must expect-text iKaiinFrom 10002	QA-005	F014・F016・F031（3 か所）	664aca9a

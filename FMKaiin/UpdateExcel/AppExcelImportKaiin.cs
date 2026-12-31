@@ -531,6 +531,11 @@ namespace App
 				rec.Addr2 = getValue(src, COL_Addr2);
 				rec.Mail = getValue(src, COL_Mail);
 
+				//¶ 2026/12/31 CC 文字列で登録する列に、画面では入力できない文字があれば知らせる（QA-105）。口座・移動先・異動の記述は、登録するときだけ、それぞれの読み取りの中で調べる
+				rowOk &= checkControlChar(src, who,
+					COL_NameSei, COL_NameMei, COL_KanaSei, COL_KanaMei, COL_OldNameSei, COL_OldNameMei, COL_OldKanaSei, COL_OldKanaMei,
+					COL_Post, COL_Addr1, COL_Addr2, COL_Mail, COL_Tel, COL_Fax, COL_ShusshinKo, COL_TaikaiEtcMemo);
+
 				bool warn;
 				string tel = formatTel(getValue(src, COL_Tel), out warn);
 				if (warn == true)
@@ -744,6 +749,11 @@ namespace App
 					//¶ 2026/12/02 CC マスターに当たらない移動先は、文字のまま「退会事由その他」へ入れる（ユーザー指示。この欄は常に入力できる仕様になる予定）
 					string memo = joinMemo(rec.TaikaiEtcMemo, getValue(src, COL_TaikaiIdosaki));
 
+					if (checkControlChar(src, who, COL_TaikaiIdosaki) == false) //¶ 2026/12/31 CC （QA-105）
+					{
+						rowOk = false;
+					}
+					else
 					if (memo.Length > TAIKAI_EtcMemoLength)
 					{
 						Log.Apend(LogTable.eStatus.Warning, $"{who}：移動先「{getValue(src, COL_TaikaiIdosaki)}」が医師会マスターにありません。退会事由その他が{TAIKAI_EtcMemoLength}文字を超えるため、異動先医師会は未設定で登録します。");
@@ -757,7 +767,7 @@ namespace App
 				}
 
 				// 異動情報
-				readIdo(src, rec);
+				List<string> idocols = readIdo(src, rec);
 
 				if (rec.Idos.Count > 0 && rec.DateIdo == null)
 				{
@@ -768,6 +778,12 @@ namespace App
 				if (rec.Idos.Count == 0 && rec.DateIdo != null)
 				{
 					cnt_idoNoFlag++;
+				}
+				else
+				if (rec.Idos.Count > 0)
+				{
+					//¶ 2026/12/31 CC 登録に使う列だけを調べる（QA-105）
+					rowOk &= checkControlChar(src, who, idocols.ToArray());
 				}
 
 				if (rowOk == true)
@@ -901,6 +917,7 @@ namespace App
 			}
 
 			bank.KozaName = getValue(src, colName);
+			rowOk &= checkControlChar(src, who, colName); //¶ 2026/12/31 CC （QA-105）
 
 			if (code == null)
 			{
@@ -918,6 +935,7 @@ namespace App
 
 			//¶ 2026/12/02 CC 口座番号は0埋めせず、Excelの値のまま登録する。0埋めは出力側で行う方針に統一（ユーザー指示。以前は7桁に0埋めしていた）
 			bank.KozaNo = getValue(src, colNo);
+			rowOk &= checkControlChar(src, who, colNo); //¶ 2026/12/31 CC （QA-105）
 
 			return bank;
 		}
@@ -1225,8 +1243,10 @@ namespace App
 		/// 異動のチェックから異動情報を作ります。チェック1つにつき1件。
 		/// 選択肢にない文言は「その他」とし、記述欄へ入れます。
 		/// </summary>
-		void readIdo(DataRow src, ImportRow rec)
+		/// <returns>読み取った選択・記述の列の名前（チェックのある種類の分だけ）</returns>
+		List<string> readIdo(DataRow src, ImportRow rec)
 		{
+			List<string> cols = new List<string>(); //¶ 2026/12/31 CC （QA-105）
 			IdoInfo ido;
 
 			// 施設開業 → 医師会の異動・施設開業・施設異動
@@ -1244,6 +1264,7 @@ namespace App
 			{
 				string sel = getValue(src, COL_IdoShisetsuSel);
 				string memo = getValue(src, COL_IdoShisetsuMemo);
+				cols.AddRange(new string[] { COL_IdoShisetsuSel, COL_IdoShisetsuMemo });
 
 				ido = new IdoInfo();
 				ido.JiyuKbn = (int)eTypeIdoJiyu.Ido;
@@ -1269,6 +1290,7 @@ namespace App
 			{
 				string sel = getValue(src, COL_IdoKaiinSel);
 				string memo = getValue(src, COL_IdoKaiinMemo);
+				cols.AddRange(new string[] { COL_IdoKaiinSel, COL_IdoKaiinMemo });
 
 				ido = new IdoInfo();
 				ido.JiyuKbn = (int)eTypeIdoJiyu.Kaiin;
@@ -1302,6 +1324,7 @@ namespace App
 			{
 				string sel = getValue(src, COL_IdoShozaiSel);
 				string memo = getValue(src, COL_IdoShozaiMemo);
+				cols.AddRange(new string[] { COL_IdoShozaiSel, COL_IdoShozaiMemo });
 
 				ido = new IdoInfo();
 				ido.JiyuKbn = (int)eTypeIdoJiyu.Shozai;
@@ -1325,6 +1348,7 @@ namespace App
 			{
 				string sel = getValue(src, COL_IdoAddressSel);
 				string memo = getValue(src, COL_IdoAddressMemo);
+				cols.AddRange(new string[] { COL_IdoAddressSel, COL_IdoAddressMemo });
 
 				ido = new IdoInfo();
 				ido.JiyuKbn = (int)eTypeIdoJiyu.Address;
@@ -1351,6 +1375,7 @@ namespace App
 			{
 				string sel = getValue(src, COL_IdoEtcSel);
 				string memo = getValue(src, COL_IdoEtcMemo);
+				cols.AddRange(new string[] { COL_IdoEtcSel, COL_IdoEtcMemo });
 
 				ido = new IdoInfo();
 				ido.JiyuKbn = (int)eTypeIdoJiyu.Etc;
@@ -1376,6 +1401,8 @@ namespace App
 				ido.EtcMemo = memo;
 				rec.Idos.Add(ido);
 			}
+
+			return cols;
 		}
 
 		/// <summary>

@@ -1,0 +1,46 @@
+# F007: 取込ファイルの欄の、引用符つきのパス（エクスプローラーの「パスのコピー」の形）
+#   期待値: 前後の引用符を除いて読み、取込履歴のファイル名にも残さない。引用符だけなら空欄と同じ知らせ。無いファイルは、引用符があっても「ファイルが存在しません」（QA-066）
+#   CSV は、流す前に F007-gen.py で作り、<データのフォルダー> をそのフォルダーの絶対パスに置き換える
+#qa QA-066
+#db qa-demo
+#timeout 900
+login 1 mihon
+wait-long FormMain2 120
+click navKaiin
+click btnMamisImport
+wait FormMamisImport2
+# 引用符なし
+set iFile <データのフォルダー>\g12-used.csv
+key F11
+wait-long FormMamisImport2_DlgConfirm 60
+key F12
+wait FormMamisImport2
+set iFile "<データのフォルダー>\no-such-file.csv"
+key F11
+msgbox OK ファイルが存在しません
+wait FormMamisImport2
+# 引用符つきで、履歴に残るところまで取り込む
+set iFile "<データのフォルダー>\g12-used.csv"
+key F11
+wait-long FormMamisImport2_DlgConfirm 60
+key F11
+msgbox Yes
+wait-long FormMamisImport2_DlgLog 120
+show-table dvHead
+key F12
+wait FormMamisImport2
+must expect-sql 1 SELECT COUNT(*) FROM t_mamis_log WHERE MLG_FileName = 'g12-used.csv'
+must expect-sql 3 SELECT COUNT(*) FROM t_mamis_log
+# 引用符だけ
+set iFile ""
+key F11
+expect-tooltip 空欄
+msgbox-none
+sleep 6000
+set iFile "
+key F11
+expect-tooltip 空欄
+msgbox-none
+must expect-sql 3 SELECT COUNT(*) FROM t_mamis_log
+key F12
+wait FormMain2

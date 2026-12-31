@@ -243,6 +243,14 @@ namespace App
 				rec.Addr1 = getValue(src, COL_Addr1);
 				rec.Addr2 = getValue(src, COL_Addr2);
 
+				//¶ 2026/12/31 CC 医療機関マスタの画面と同じく、施設名を必須にする。文字列で登録する列は、画面では入力できない文字も知らせる（QA-105）
+				if (isEmpty(rec.Name) == true)
+				{
+					Log.Apend(LogTable.eStatus.Error, $"{who}：{COL_Name}が入力されていません。");
+					ok = false;
+				}
+				ok &= checkControlChar(src, who, COL_Name, COL_Kana, COL_Post, COL_Addr1, COL_Addr2, colTel, COL_Fax, COL_HeisetsuName);
+
 				// TEL・FAX
 				bool warn;
 				rec.Tel = formatTel(getValue(src, colTel), out warn);
@@ -299,6 +307,8 @@ namespace App
 				//¶ 2026/12/02 CC 以下、テキスト出力にだけある項目
 				if (hasTsusho == true)
 				{
+					ok &= checkControlChar(src, who, COL_Tsusho, COL_TsushoKana); //¶ 2026/12/31 CC （QA-105）
+
 					// 通称・通称カナが空の場合は、正式名・カナを入れる
 					rec.Tsusho = getValue(src, COL_Tsusho);
 					if (rec.Tsusho == "")
