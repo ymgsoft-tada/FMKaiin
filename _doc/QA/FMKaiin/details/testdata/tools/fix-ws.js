@@ -4,21 +4,29 @@
 // 使い方（Git Bash）: node fix-ws.js <命令> <作業の根> …
 //   init <根>
 //       本物の今の中身から <根>/old（直す前）を作り、ビルドし、検査の道具・DB（<根>/db）・Python（<根>/py）を用意する。
-//       写すのは git が管理しているファイルと packages だけなので、開発用の Data.db と backup（実データ）は入らない。
+//       写すのは、git が無視していないファイルと packages だけ。開発用の Data.db と backup（実データ）は、無視されているので入らない。
+//       Python の部品（pymupdf）は、ネットワークから取る。途中で失敗したら、根を消してからやり直す。
 //   lane <根> <組> [<組> …]
 //       組ごとに、直す用の写し <根>/<組>/new と、シナリオを置く <根>/<組>/sc を作る。直す前の old は、全部の組で共有する。
 //   build <根> <組>
 //       <組>/new をビルドする。記録は <組>/build.log。
+//   tools <根> <組>
+//       組の写しで検査の命令（*Commands.cs など）か Test/UiDriver/UiDriver.cs を直した後に、検査の道具を作り直す。
 //   run <根> <組> <old|new> [-p <同時の数>] <シナリオのフォルダー>:<ID> […]
-//       検査を並べて流す（同時の数は、書かなければ 4）。結果は <組>/log-<old|new>/<ID>.txt と <組>/w-<old|new>/<ID>。
+//       検査を並べて流す（同時の数は、書かなければ 4。10 まで）。結果は <組>/log-<old|new>/<ID>.txt と <組>/w-<old|new>/<ID>。
 //       PC 全体の上限は、これとは別に qa-load.sh の値が効く。
 //   changed <根> [<組> …]
-//       組ごとに変えたファイルを並べる。2 つ以上の組が変えたファイルと、写しの後で本物が変わったファイルも示す。
+//       組ごとに変えたファイルを並べる。2 つ以上の組が変えたファイルと、写しの後で本物が変わったファイルも示す
+//       （組が触っていないファイルも。確かめた組み合わせと、本物にできる組み合わせが違ってくるため）。
 //   merge <根> <先の組> <元の組> [<元の組> …]
-//       元の組が変えたファイルを、先の組へ写す。重なったファイルは写さずに示すので、手で合わせる。
+//       元の組が変えたファイルを、先の組へ写す。両方が変えたファイルは、同じ所を変えていなければ合わせる。
+//       合わせられないファイルは、先の組を変えずに示すので、手で合わせる。直し直した組を、もう一度合わせてもよい。
 //   take <根> <組> [--do]
-//       本物へ移すファイルを並べる。--do を付けると、控えを <根>/before-<組> に取ってから移す。
-//       写しの後で本物が変わったファイルと、検査用に書き換えてあるファイルは、移さずに示す。
+//       本物へ移すファイルを並べる。--do を付けると、控えを <根>/before-<組>-<回> に取ってから移す。
+//       先に --do なしで流し、「追加」に置き忘れが無いかを 1 つずつ見る。
+//       次のものは移さずに示す: 写しの後で本物が変わったもの、検査用に書き換えてあるもの、改行か BOM が変わったもの、
+//       git が無視するもの、comset と scomset の片方だけになるもの。
+//       移し先の 1 つにでも書けないとき（Excel で開いているなど）は、1 つも移さずに止まる。直してから、もう一度流せる。
 // 片付けは qa-clean.js で行う。
 // 終了コード: 0 = できた、1 = 失敗か、手で合わせるものが残っている、2 = 使い方の誤り。
 const fs = require('fs');
@@ -65,7 +73,9 @@ if ((root + path.sep).toLowerCase().startsWith((REAL + path.sep).toLowerCase()))
 
 function readBase() {
   if (!fs.existsSync(at(MARK))) stop('先に init を流してください: ' + root, 2);
-  return JSON.parse(fs.readFileSync(at(MARK), 'utf8'));
+  const base = JSON.parse(fs.readFileSync(at(MARK), 'utf8'));
+  base.taken = base.taken || {};                                        // take で本物へ移した中身。その後で本物が変わったかを見分ける
+  return base;
 }
 function checkLane(lane) {
   if (!lane || /^[A-Za-z0-9_-]+$/.test(lane) === false || ['old', 'db', 'py', 'bin'].includes(lane) || lane.startsWith('before-')) stop('組の名前に使えません: ' + lane, 2);
@@ -80,7 +90,6 @@ function isMade(rel) {
   return /(^|\/)(obj|packages|\.vs)\//.test(rel)
     || (/\/bin\//.test(rel) && !rel.startsWith(APP + '/FMKaiin/bin/Debug/system/') && !rel.startsWith('_LibTools/bin/'))
     || /\/Properties\/AssemblyInfo\.cs$/.test(rel)                       // ビルドのたびに版の数が変わる
-    || /\/Test\/(qa-run-ui\.sh$|UiDriver\/)/.test(rel)
     || /\/__pycache__\//.test(rel);
 }
 function walk(top, rel, out) {
@@ -114,6 +123,10 @@ function build(tree, log) {
   return r.status === 0;
 }
 
+function makeTools(app, from) {
+  for (const js of ['make-qa-runner.js', 'add-qa-commands.js']) must(js, sh(process.execPath, [path.join(from, js), app]));
+}
+
 function init() {
   if (fs.existsSync(root) && fs.readdirSync(root).length > 0) stop('空のフォルダーを指定してください: ' + root, 2);
   const real = {};
@@ -126,6 +139,10 @@ function init() {
       real[rel] = hash(path.join(REAL, rel));
     }
   }
+  for (const repo of REPOS) {
+    const r = must('git ls-files ', sh('git', ['-C', path.join(REAL, repo), '-c', 'core.quotepath=false', 'ls-files', '-o', '--exclude-standard']));
+    r.stdout.split('\n').filter(Boolean).forEach(f => console.log('git に入っていないファイルも写した: ' + repo + '/' + f));
+  }
   copyTree(path.join(REAL, APP, 'packages'), at('old', APP, 'packages'));
   if (fs.existsSync(at('old', APP, 'FMKaiin/bin/Debug/Data.db'))) stop('開発用の Data.db が写っています。使わずに消してください: ' + at('old'));
   console.log('写した: ' + Object.keys(real).length + ' ファイル');
@@ -135,9 +152,10 @@ function init() {
   const app = at('old', APP);
   if (!build(at('old'), at('build-old.log'))) process.exit(1);
   // 以降の道具は、写しの中のものではなく、この道具と同じ所にあるものを使う
-  must('検査用のビルド', sh('sh', [path.join(__dirname, 'make-qa-build.sh').replace(/\\/g, '/'), app.replace(/\\/g, '/')]));
+  const shell = must('sh の場所', sh('sh', ['-c', 'cygpath -w /usr/bin/sh'])).stdout.trim();
+  must('検査用のビルド', hidden('build', 2, shell, [path.join(__dirname, 'make-qa-build.sh').replace(/\\/g, '/'), app.replace(/\\/g, '/')]));
   fs.rmSync(path.join(app, 'FMKaiin/bin/Debug-product'), { recursive: true, force: true });
-  for (const js of ['make-qa-runner.js', 'add-qa-commands.js']) must(js, sh(process.execPath, [path.join(__dirname, js), app]));
+  makeTools(app, __dirname);
 
   for (const set of ['demo', 'boundary']) {
     must('DB（' + set + '）の作成', hidden('build', 2, PS32, ['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-File', path.join(__dirname, '../make-qa-db.ps1'),
@@ -148,7 +166,8 @@ function init() {
 
   const files = {};
   for (const rel of Object.keys(real)) if (!isMade(rel)) files[rel] = { real: real[rel], copy: hash(at('old', rel)) };
-  fs.writeFileSync(at(MARK), JSON.stringify({ made: new Date().toISOString(), files }));
+  const tools = walk(at('old'), '', []).filter(rel => !files[rel]);      // 検査の道具が作ったファイル
+  fs.writeFileSync(at(MARK), JSON.stringify({ made: new Date().toISOString(), files, tools }));
   console.log('用意できた: ' + root);
 }
 
@@ -171,7 +190,7 @@ function run(list) {
   if (version !== 'old' && version !== 'new') usage();
   let parallel = 4;
   if (list[0] === '-p') { parallel = Number(list[1]); list.splice(0, 2); }
-  if (!(parallel >= 1) || list.length === 0) usage();
+  if (!(parallel >= 1 && parallel <= 10) || list.length === 0) usage();
   const jobs = list.map(s => {
     const i = s.lastIndexOf(':');
     const job = { dir: path.resolve(toWin(s.slice(0, i))), id: s.slice(i + 1) };
@@ -218,84 +237,163 @@ function run(list) {
 /** 組が変えたファイル。kind は 変更・追加・削除 */
 function changes(base, lane) {
   needLane(lane);
-  const top = at(lane, 'new'), result = [];
+  const top = at(lane, 'new'), result = [], tools = new Set(base.tools);
   const now = new Set(walk(top, '', []));
   for (const rel of now) {
     const b = base.files[rel];
-    if (!b) result.push({ rel, kind: '追加' });
-    else if (hash(path.join(top, rel)) !== b.copy) result.push({ rel, kind: '変更' });
+    if (b) { if (hash(path.join(top, rel)) !== b.copy) result.push({ rel, kind: '変更' }); }
+    else if (!tools.has(rel)) result.push({ rel, kind: '追加' });
   }
   for (const rel of Object.keys(base.files)) if (!now.has(rel)) result.push({ rel, kind: '削除' });
   return result.sort((a, b) => a.rel < b.rel ? -1 : 1);
 }
-/** そのまま本物へ写せない理由。写せるときは空 */
-function blocked(base, change) {
-  const b = base.files[change.rel], real = path.join(REAL, change.rel);
-  if (change.kind === '追加') return fs.existsSync(real) ? '本物に同じ名前のファイルがある' : '';
-  if (hash(real) !== b.real) return '写しの後で、本物が変わった';
-  if (change.kind === '削除') return '本物から消すには、利用者の了解が要る';
-  return b.real !== b.copy ? '検査用に書き換えてある。直した所だけを手で移す' : '';
+/** 改行と BOM の形。文字のファイルでなければ空 */
+function textForm(file) {
+  let buf;
+  try { buf = fs.readFileSync(file); } catch (e) { return ''; }
+  if (buf.includes(0)) return '';
+  const s = buf.toString('latin1');
+  const all = s.split('\n').length - 1, crlf = s.split('\r\n').length - 1;
+  return (s.startsWith('\xEF\xBB\xBF') ? 'BOM ' : '') + (all === 0 ? '改行なし' : crlf === all ? 'CRLF' : crlf === 0 ? 'LF' : '混在');
+}
+/** git が無視するファイル。git status に出ないので、移すと気づけない */
+function ignored(list) {
+  const result = new Set();
+  for (const repo of REPOS) {
+    const mine = list.filter(rel => rel.startsWith(repo + '/'));
+    if (mine.length === 0) continue;
+    const r = sh('git', ['-C', path.join(REAL, repo), 'check-ignore', '--no-index', '-z', '--stdin'], { input: mine.map(rel => rel.slice(repo.length + 1)).join('\0') });
+    if (r.status > 1) stop('git check-ignore に失敗しました: ' + r.stderr);
+    r.stdout.split('\0').filter(Boolean).forEach(f => result.add(repo + '/' + f));
+  }
+  return result;
+}
+const COMSET = '_Library/_All/comset/comset/', SCOMSET = '_Library/_All/scomset/scomset/';
+function pair(rel) {
+  if (rel.startsWith(COMSET)) return SCOMSET + rel.slice(COMSET.length);
+  if (rel.startsWith(SCOMSET)) return COMSET + rel.slice(SCOMSET.length);
+  return '';
+}
+/** 組が変えたファイルを、本物へどう移すかを付けて返す。why は移せない理由、done は移し済み */
+function plan(base, lane) {
+  const list = changes(base, lane), byRel = {};
+  const skip = ignored(list.filter(c => c.kind === '追加').map(c => c.rel));
+  for (const c of list) {
+    byRel[c.rel] = c;
+    const b = base.files[c.rel], real = path.join(REAL, c.rel), mine = at(lane, 'new', c.rel);
+    c.done = c.kind === '削除' ? !fs.existsSync(real) : hash(real) === hash(mine);
+    c.why = '';
+    if (c.done) continue;
+    if (c.kind === '追加') c.why = skip.has(c.rel) ? 'git が無視するファイル。要らなければ、写しから消す' : fs.existsSync(real) && hash(real) !== base.taken[c.rel] ? '本物に同じ名前のファイルがある' : '';
+    else if (hash(real) !== b.real && hash(real) !== base.taken[c.rel]) c.why = '写しの後で、本物が変わった';
+    else if (c.kind === '削除') c.why = '本物から消すには、利用者の了解が要る';
+    else if (b.real !== b.copy) c.why = '検査用に書き換えてある。直した所だけを手で移す';
+    else if (textForm(real) !== textForm(mine)) c.why = '改行か BOM が変わった（' + textForm(real) + ' → ' + textForm(mine) + '）。元に戻す';
+  }
+  // comset と scomset の同じファイルは、同じ中身だったものを、片方だけ変えない
+  for (const c of list) {
+    const other = pair(c.rel);
+    if (!other || c.done || c.why) continue;
+    const b = base.files[c.rel], o = base.files[other];
+    if (b && o && b.copy === o.copy && hash(at(lane, 'new', c.rel)) !== hash(at(lane, 'new', other))) c.why = 'comset と scomset の中身が違う。comset を直して、scomset へ写す';
+    else if (byRel[other] && byRel[other].why) c.why = '対になるファイルを移せない: ' + other;
+  }
+  return list;
+}
+/** 写しの後で本物が変わったファイルのうち、組が移したものではないもの */
+function drifted(base, names) {
+  return Object.keys(base.files).filter(rel => {
+    const h = hash(path.join(REAL, rel));
+    return h !== base.files[rel].real && h !== base.taken[rel] && !names.some(n => hash(at(n, 'new', rel)) === h);
+  });
+}
+function laneNames() { return fs.readdirSync(root).filter(n => fs.existsSync(at(n, 'new')) && !n.startsWith('before-')); }
+function showDrift(base) {
+  const list = drifted(base, laneNames());
+  if (list.length) console.log('== 写しの後で本物が変わったファイル（' + list.length + '）。この組み合わせでは確かめていない');
+  list.forEach(rel => console.log(rel));
 }
 
 function changed(names) {
   const base = readBase();
-  if (names.length === 0) names = fs.readdirSync(root).filter(n => fs.existsSync(at(n, 'new')) && !n.startsWith('before-'));
+  if (names.length === 0) names = laneNames();
   const owners = {};
   for (const n of names) {
-    const list = changes(base, n);
+    const list = plan(base, n);
     console.log('== ' + n + '（' + list.length + '）');
     for (const c of list) {
-      const why = blocked(base, c);
-      console.log(c.kind + '  ' + c.rel + (why ? '  ← ' + why : ''));
+      console.log(c.kind + '  ' + c.rel + (c.done ? '  ← 本物へ移し済み' : c.why ? '  ← ' + c.why : ''));
       (owners[c.rel] = owners[c.rel] || []).push(n);
     }
   }
   const shared = Object.keys(owners).filter(r => owners[r].length > 1);
-  if (shared.length) console.log('== 2 つ以上の組が変えたファイル（手で合わせる）');
+  if (shared.length) console.log('== 2 つ以上の組が変えたファイル');
   shared.forEach(r => console.log(r + '  ← ' + owners[r].join('・')));
+  showDrift(base);
 }
 
 function merge(names) {
   const base = readBase();
   const to = names.shift();
   if (names.length === 0) usage();
-  const owners = {};
-  for (const n of [to].concat(names)) for (const c of changes(base, n)) (owners[c.rel] = owners[c.rel] || []).push({ lane: n, kind: c.kind });
   let left = 0;
-  for (const rel of Object.keys(owners).sort()) {
-    const o = owners[rel];
-    if (o.length === 1 && o[0].lane === to) continue;
-    const same = new Set(o.map(x => hash(at(x.lane, 'new', rel)))).size === 1;
-    if (same && o.some(x => x.lane === to)) continue;
-    if ((o.length > 1 && !same) || o[0].kind === '削除') {
-      left++;
-      console.log('手で合わせる  ' + rel + '  ← ' + o.map(x => x.lane + '（' + x.kind + '）').join('・'));
-      continue;
-    }
-    copyFile(at(o[0].lane, 'new', rel), at(to, 'new', rel));
-    console.log('写した        ' + rel + '  ← ' + o[0].lane);
+  const hand = (c, from) => { left++; console.log('手で合わせる  ' + c.rel + '  ← ' + from + '（' + c.kind + '）'); };
+  needLane(to);
+  for (const from of names) for (const c of changes(base, from)) {
+    const mine = at(from, 'new', c.rel), dest = at(to, 'new', c.rel);
+    const last = at(to, 'merged', from, c.rel);                         // 前に合わせたときの、元の組の中身
+    if (c.kind === '削除') { if (fs.existsSync(dest)) hand(c, from); continue; }
+    if (hash(mine) === hash(last)) continue;                             // 前に合わせた後、変わっていない
+    const origin = fs.existsSync(last) ? last : at('old', c.rel);
+    if (hash(dest) === hash(mine)) { copyFile(mine, last); continue; }
+    if (hash(dest) === hash(origin)) { copyFile(mine, dest); copyFile(mine, last); console.log('写した        ' + c.rel + '  ← ' + from); continue; }
+    if (!textForm(mine) || !textForm(dest) || !fs.existsSync(origin)) { hand(c, from); continue; }
+    const r = spawnSync('git', ['merge-file', '-p', dest, origin, mine], { windowsHide: true, maxBuffer: 1 << 28 });
+    if (r.status !== 0) { hand(c, from); continue; }                    // 0 でなければ、同じ所を変えている
+    fs.writeFileSync(dest, r.stdout);
+    copyFile(mine, last);
+    console.log('合わせた      ' + c.rel + '  ← ' + from + '（どちらの直しも入っているかを見る）');
   }
-  console.log('手で合わせるもの: ' + left + ' 件');
+  console.log('手で合わせるもの: ' + left + ' 件' + (left ? '。合わせた後は、元の組の中身を <先の組>/merged/<元の組> に写すと、次から数えない' : ''));
   process.exitCode = left ? 1 : 0;
 }
 
 function take(names) {
   const base = readBase();
   const lane = names[0], go = names[1] === '--do';
-  const list = changes(base, lane);
-  const ready = list.filter(c => !blocked(base, c)), left = list.filter(c => blocked(base, c));
-  const before = at('before-' + lane);
-  if (go && fs.existsSync(before)) stop('前の控えがあります。中を確かめてからやり直してください: ' + before, 2);
-  if (go) {
+  const list = plan(base, lane);
+  const ready = list.filter(c => !c.done && !c.why), left = list.filter(c => c.why), done = list.filter(c => c.done);
+  let moved = 0, before = '';
+  if (go && ready.length) {
+    const locked = ready.filter(c => fs.existsSync(path.join(REAL, c.rel))).filter(c => {
+      try { fs.closeSync(fs.openSync(path.join(REAL, c.rel), 'r+')); return false; } catch (e) { return true; }
+    });
+    if (locked.length) stop('書けないファイルがあるので、1 つも移していません（ほかのアプリが開いているか、読み取り専用）:\n' + locked.map(c => c.rel).join('\n'));
+    let n = 1;
+    while (fs.existsSync(at('before-' + lane + '-' + n))) n++;
+    before = at('before-' + lane + '-' + n);
     fs.mkdirSync(before);
-    for (const c of ready) if (c.kind === '変更') copyFile(path.join(REAL, c.rel), path.join(before, c.rel));
-    for (const c of ready) copyFile(at(lane, 'new', c.rel), path.join(REAL, c.rel));
-    const bad = ready.filter(c => hash(path.join(REAL, c.rel)) !== hash(at(lane, 'new', c.rel)));
-    if (bad.length) stop('移した後の中身が合いません: ' + bad.map(c => c.rel).join('、'));
+    for (const c of ready) if (fs.existsSync(path.join(REAL, c.rel))) copyFile(path.join(REAL, c.rel), path.join(before, c.rel));
+    try {
+      for (const c of ready) {
+        copyFile(at(lane, 'new', c.rel), path.join(REAL, c.rel));
+        if (hash(path.join(REAL, c.rel)) !== hash(at(lane, 'new', c.rel))) throw new Error('移した後の中身が合いません: ' + c.rel);
+        base.taken[c.rel] = hash(path.join(REAL, c.rel));
+        moved++;
+      }
+    } catch (e) {
+      console.error('途中で止まりました: ' + e.message + '\n移したもの:\n' + ready.slice(0, moved).map(c => c.rel).join('\n')
+        + '\nまだのもの:\n' + ready.slice(moved).map(c => c.rel).join('\n') + '\n控え: ' + before + '\n理由を取り除いて、もう一度流せば、続きから移します');
+      process.exitCode = 1;
+    }
+    fs.writeFileSync(at(MARK), JSON.stringify(base));
+    if (moved < ready.length) return;
   }
-  ready.forEach(c => console.log((go ? '移した  ' : '移せる  ') + c.kind + '  ' + c.rel));
-  left.forEach(c => console.log('手で移す  ' + c.kind + '  ' + c.rel + '  ← ' + blocked(base, c)));
-  console.log((go ? '移した ' : '移せる ') + ready.length + ' 件、手で移す ' + left.length + ' 件' + (go ? '。控え: ' + before : '。移すときは --do を付ける'));
+  done.forEach(c => console.log('移し済み  ' + c.kind + '  ' + c.rel));
+  ready.forEach(c => console.log((go ? '移した    ' : '移せる    ') + c.kind + '  ' + c.rel));
+  left.forEach(c => console.log('手で移す  ' + c.kind + '  ' + c.rel + '  ← ' + c.why));
+  console.log((go ? '移した ' : '移せる ') + ready.length + ' 件、移し済み ' + done.length + ' 件、手で移す ' + left.length + ' 件' + (go ? (before ? '。控え: ' + before : '') : '。移すときは --do を付ける'));
+  showDrift(base);
   process.exitCode = left.length ? 1 : 0;
 }
 
@@ -303,6 +401,7 @@ switch (command) {
   case 'init': init(); break;
   case 'lane': lanes(args); break;
   case 'build': needLane(args[0]); readBase(); process.exitCode = build(at(args[0], 'new'), at(args[0], 'build.log')) ? 0 : 1; break;
+  case 'tools': needLane(args[0]); readBase(); makeTools(at(args[0], 'new', APP), at(args[0], 'new', QA, 'details/testdata/tools')); console.log('検査の道具を作り直した: ' + args[0]); break;
   case 'run': readBase(); run(args); break;
   case 'changed': changed(args); break;
   case 'merge': merge(args); break;
