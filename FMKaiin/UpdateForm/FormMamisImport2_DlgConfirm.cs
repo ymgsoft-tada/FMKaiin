@@ -208,6 +208,7 @@ namespace App
                 case AppMamisImport.eStatus.Same: style.ForeColor = Color.Gray; break;
                 case AppMamisImport.eStatus.NotFound:
                 case AppMamisImport.eStatus.Taikai: //¶ 2026/12/19 CC 追加（対象外（退会）。取込できないので、同じ赤にする）
+                case AppMamisImport.eStatus.DateConflict: //¶ 2026/12/31 CC 追加（取込不可（日付の矛盾）。QA-072）
                 case AppMamisImport.eStatus.OkNameChange: //¶ 2026/12/19 CC 追加（氏名が変わる。取り込めるが、実行の前に必ず目に留まるように赤にする）
                 case AppMamisImport.eStatus.Mismatch: style.ForeColor = Color.Red; break;
             }
@@ -234,7 +235,14 @@ namespace App
                 return;
             }
 
-            if (AppMsgBox.Show(this, AppMsgBoxIndex.ExecMamisImport, Import.TargetCount) == DialogResult.Yes)
+            //¶ 2026/12/31 CC 確認の人数は、実際に更新する会員の数にする（長すぎて取り込めない変更だけの会員は、更新しない。QA-064）
+            if (Import.UpdateCount == 0)
+            {
+                AppMsgBox.Show(this, AppMsgBoxIndex.NoMamisImportItem);
+                return;
+            }
+
+            if (AppMsgBox.Show(this, AppMsgBoxIndex.ExecMamisImport, Import.UpdateCount) == DialogResult.Yes)
             {
                 formCloseReason = FormCloseReason.Exec;
                 this.Close();

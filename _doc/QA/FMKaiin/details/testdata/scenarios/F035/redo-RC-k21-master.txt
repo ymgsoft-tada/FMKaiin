@@ -144,7 +144,7 @@ ime-commit iShisetsuTsusho {通*31}
 must expect-text iShisetsuTsusho 通通通通通通通通通通通通通通通通通通通通通通通通通通通通通通
 type iShisetsuTsushoKana
 ime-commit iShisetsuTsushoKana {ツ*31}
-must expect-text iShisetsuTsushoKana ツツツツツツツツツツツツツツツツツツツツツツツツツツツツツツ
+must expect-text iShisetsuTsushoKana ﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂ
 type iAddr1
 ime-commit iAddr1 見本町1-2-3
 must expect-text iAddr1 見本町1－2－3
@@ -163,7 +163,7 @@ show-value iHeisetsu.TextLength
 key F11
 wait FormMasterIryoKikan2
 show-sql SELECT LEN(IRK_Name) & '/' & IRK_Kana & '/' & LEN(IRK_Tsusho) & '/' & LEN(IRK_TsushoKana) & '/' & IRK_Addr1 & '/' & LEN(IRK_Addr2) & '/' & LEN(IRK_Memo) FROM t_iryokikan WHERE IRK_Code = 99999
-must expect-sql 1 SELECT COUNT(*) FROM t_iryokikan WHERE IRK_Code = 99999 AND LEN(IRK_Name) = 30 AND LEN(IRK_Tsusho) = 30 AND LEN(IRK_TsushoKana) = 30 AND IRK_Addr1 = '見本町1－2－3' AND LEN(IRK_Addr2) = 30
+must expect-sql 1 SELECT COUNT(*) FROM t_iryokikan WHERE IRK_Code = 99999 AND LEN(IRK_Name) = 30 AND LEN(IRK_Tsusho) = 30 AND LEN(IRK_TsushoKana) = 31 AND IRK_Addr1 = '見本町1－2－3' AND LEN(IRK_Addr2) = 30
 must expect-sql 0 SELECT COUNT(*) FROM t_iryokikan WHERE IRK_Code = 99999 AND IRK_Kana = 'かな漢字ｶﾅ'
 key F12
 wait FormMain2

@@ -221,9 +221,19 @@ namespace App
         AppSFocusOrder focusOrder; //¶ 2026/12/07 CC
 
         /// <summary>
+        /// 指定医のチェックを行から読み込んでいる最中か。この間は、チェックが変わっても行へ書き込まない
+        /// </summary>
+        bool fetchingIryoShiteii; //¶ 2026/12/31 CC （QA-056・057）
+
+        /// <summary>
         /// 会費の一覧（医師会・参加医会）で、ほかの行と同じ会費が入力されたので、空にしたか。登録の検査（<see cref="validateRow"/>）で使う
         /// </summary>
         bool clearedDuplicateKaihi; //¶ 2026/12/30 CC （QA-015）
+
+        /// <summary>
+        /// 医師会の会費の一覧に出す会費の条件。行の医会区分（日医・県医・市医）ごとに、画面を表示したときに決めておく（<see cref="getIshikaiKaihiFilter"/>）
+        /// </summary>
+        readonly Dictionary<eTypeIkai, string> ishikaiKaihiFilters = new Dictionary<eTypeIkai, string>(); //¶ 2026/12/31 CC （QA-007）
 
         /// <summary>
         /// 起動時のレコード状態
@@ -595,6 +605,12 @@ namespace App
             dvIkai.SortQuery($"{ t_kaihi.FCD_Kaihi}");
             AppSTableCombo.SetComboBox_Kaihi(iIshikai, dvIkai); // 医師会会員区分
 
+            //¶ 2026/12/31 CC 一覧に出す会費を、行の日医・県医・市医で絞る（QA-007）。行を読み込むとき（ishikaiFetchRunEx）に、その行の条件へ切り替える
+            foreach (eTypeIkai ikai in new eTypeIkai[] { eTypeIkai.Nichii, eTypeIkai.Keni, eTypeIkai.Shii })
+            {
+                ishikaiKaihiFilters[ikai] = getIshikaiKaihiFilter(ikai, dvIkai.RowFilter);
+            }
+
             // ■Grid設定
             // 列ごとに、セルに重ねて入力するコントロール（InputControl）と、入力欄を移る順番（InputTabIndex）を指定する
             sgrid_kaihiIshikai = new SGridDB(grid_KaihiIshikai, this);
@@ -627,7 +643,11 @@ namespace App
             //¶ 2026/12/31 CC 行を返す関数ではなく、一覧を渡す。入力中に行が消えるなどして、指している行が変わったとき、打った値を別の行へ書き戻さない（QA-063）。
             //¶ 2026/12/31 CC 行が変わったときに入力欄を読み直すのも、SControlDB が行う
             sctl_kaihiIshikai = new SControlDB(this, sgrid_kaihiIshikai);
-            sctl_kaihiIshikai.Add(new SControlDBCombo(t_kaiin_kaihi.FID_Kaihi, iIshikai) { UpdateRunEx = ishikaiUpdateRunEx }); // 医師会ID //¶ 2026/12/30 CC ほかの行と同じ会費は入れさせない（QA-015）
+            sctl_kaihiIshikai.Add(new SControlDBCombo(t_kaiin_kaihi.FID_Kaihi, iIshikai)
+            {
+                FetchRunEx = ishikaiFetchRunEx,   //¶ 2026/12/31 CC 一覧に出す会費を、行の日医・県医・市医で絞る（QA-007）
+                UpdateRunEx = ishikaiUpdateRunEx, //¶ 2026/12/30 CC ほかの行と同じ会費は入れさせない（QA-015）
+            }); // 医師会ID
             sctl_kaihiIshikai.Add(new SControlDBCombo(t_kaiin_kaihi.FKaihiShiharai, iIshikaiShiharai)); // 支払方法
             sctl_kaihiIshikai.EndAdd(AppSControlRule.Rule);
 
@@ -697,6 +717,13 @@ namespace App
             iBankName3.Enabled = false; // 銀行名
             iShitenName3.Enabled = false; // 支店名
 
+            //¶ 2026/12/31 CC 指定医が空の会員は、チェックなし（0）にそろえておく。チェックを付けて元に戻したときに、空と 0 の違いで「変更あり」にならないようにするため（QA-056）。
+            //¶ 2026/12/31 CC 登録すると 0 が入るのは、これまでと同じ
+            if (Row[t_kaiin.FKaiin_Shiteii] == DBNull.Value)
+            {
+                Row[t_kaiin.FKaiin_Shiteii] = 0;
+            }
+
             // コントロールへDB値セット (中に指定医chkboxセット有)
             rowFetch();
 
@@ -728,7 +755,10 @@ namespace App
                 txt.Leave += bankCD_Leave;
             }
             iTaikaiJiyu.SelectedIndexChanged += iTaikaiJiyu_SelectedIndexChanged; // 退会事由cmb
-            iIryoShiteii10.CheckedChanged += iIryoShiteii10_CheckedChanged; // 医療-指定医その他chk
+            foreach (SCheckBox chk in getIryoShiteiiChecks())
+            {
+                chk.CheckedChanged += iIryoShiteii_CheckedChanged; // 医療-指定医chk //¶ 2026/12/31 CC 「その他」だけだったのを、10 個すべてにした（QA-056・057）
+            }
 
             // 医療機関情報準備
             // 医療機関情報バインド（表示するだけ。入力は、医療機関マスタで行う）
@@ -1408,6 +1438,52 @@ namespace App
             return $"({t_kaihi.FKaihi_SearchUsed} = TRUE OR {t_kaihi.FID_Kaihi} IN ({string.Join(", ", usedIds)}))";
         }
 
+        //¶ 2026/12/31 CC ここから 追加（QA-007）
+        /// <summary>
+        /// 医師会の会費の一覧に出す会費の条件を、行の医会区分（日医・県医・市医）で絞って返します。
+        /// </summary>
+        /// <remarks>
+        /// 会費の側の区分は、会費属性（Kaihi_Zokusei）で見る。ほかの 2 つの医師会の会費だけを外すので、
+        /// 会費属性が日医・県医・市医のどれでもない医師会会費は、どの行でも選べる。
+        /// 画面を開いた時点でその区分の行に登録されていた会費は、区分が違っていても出す（出さないと、Tab で通っただけで会費が消える。<see cref="getListedKaihiFilter"/>）。
+        /// </remarks>
+        /// <param name="ikai">行の医会区分</param>
+        /// <param name="listed">絞る前の条件（医師会会費の一覧に出す会費）</param>
+        /// <returns>会費の表（t_kaihi）の条件</returns>
+        string getIshikaiKaihiFilter(eTypeIkai ikai, string listed)
+        {
+            // ほかの 2 つの医師会の会費属性
+            List<int> others = new List<int>();
+            if (ikai != eTypeIkai.Nichii) others.Add((int)eKaihiZokusei.Nichii);
+            if (ikai != eTypeIkai.Keni) others.Add((int)eKaihiZokusei.Keni);
+            if (ikai != eTypeIkai.Shii) others.Add((int)eKaihiZokusei.Shii);
+
+            string filter = $"({listed} AND ISNULL({t_kaihi.FKaihi_Zokusei}, 0) NOT IN ({string.Join(", ", others)}))";
+
+            t_kaiin tmprow = new t_kaiin(editrow);
+            foreach (DataRow row in dvKaiinKaihiIshikai.DataTable.Select($"{t_kaiin_kaihi.FID_Kaiin} = {tmprow.ID_Kaiin} AND {t_kaiin_kaihi.FKaihiTypeIkai} = {(int)ikai}"))
+            {
+                filter += $" OR {t_kaihi.FID_Kaihi} = {Cast.Int(row[t_kaiin_kaihi.FID_Kaihi])}"; // 会費を選んでいない行は 0（どの会費にも当たらない）
+            }
+
+            return filter;
+        }
+
+        /// <summary>
+        /// 医師会の会費を行から読み込むとき: 値を入力欄に入れる前に、一覧に出す会費を、その行の日医・県医・市医のものへ切り替える
+        /// </summary>
+        object ishikaiFetchRunEx(ISRow row, object data)
+        {
+            string filter;
+            if (ishikaiKaihiFilters.TryGetValue((eTypeIkai)Cast.Int(row[t_kaiin_kaihi.FKaihiTypeIkai]), out filter) == true && iIshikai.RowFilter != filter)
+            {
+                iIshikai.RowFilter = filter;
+            }
+
+            return data;
+        }
+        //¶ 2026/12/31 CC ここまで
+
         /// <summary>
         /// 医師会会員gridの現在行を返します。
         /// </summary>
@@ -1589,28 +1665,31 @@ namespace App
         }
 
         /// <summary>
+        /// 指定医のチェックボックスを返します。
+        /// </summary>
+        SCheckBox[] getIryoShiteiiChecks() //¶ 2026/12/31 CC 読み込みと書き込みで別々に並べていたのを、1 か所にした
+        {
+            return new SCheckBox[]
+            {
+                iIryoShiteii1, iIryoShiteii2, iIryoShiteii3, iIryoShiteii4, iIryoShiteii5,
+                iIryoShiteii6, iIryoShiteii7, iIryoShiteii8, iIryoShiteii9, iIryoShiteii10,
+            };
+        }
+
+        /// <summary>
         /// 指定医情報をチェックボックスにセットします。
         /// </summary>
         void fetchIryoShiteii()
         {
             int si = Cast.Int(this.Row[t_kaiin.FKaiin_Shiteii]);
 
-            // チェックのコントロール配列
-
-            List<SCheckBox> shiteiis = new List<SCheckBox>()
-            {
-                iIryoShiteii1, iIryoShiteii2, iIryoShiteii3, iIryoShiteii4, iIryoShiteii5,
-                iIryoShiteii6, iIryoShiteii7, iIryoShiteii8, iIryoShiteii9, iIryoShiteii10,
-            };
-
             // コントロールごとに処理
-            foreach (SCheckBox chk in shiteiis)
+            fetchingIryoShiteii = true;
+            foreach (SCheckBox chk in getIryoShiteiiChecks())
             {
-                if ((si & (int)chk.Tag) != 0)
-                {
-                    chk.Checked = true;
-                }
+                chk.Checked = (si & (int)chk.Tag) != 0; //¶ 2026/12/31 CC 付けるだけでなく、外しもする（QA-057）
             }
+            fetchingIryoShiteii = false;
 
             // その他チェックありの場合、入力欄を活性
             enabled_ShiteiiCtl();
@@ -1623,15 +1702,8 @@ namespace App
         {
             int shiteii = 0;
 
-            // チェックのコントロール配列
-            List<SCheckBox> shiteiis = new List<SCheckBox>()
-            {
-                iIryoShiteii1, iIryoShiteii2, iIryoShiteii3, iIryoShiteii4, iIryoShiteii5,
-                iIryoShiteii6, iIryoShiteii7, iIryoShiteii8, iIryoShiteii9, iIryoShiteii10,
-            };
-
             // コントロールごとに処理
-            foreach (SCheckBox chk in shiteiis)
+            foreach (SCheckBox chk in getIryoShiteiiChecks())
             {
                 if (chk.Checked == true)
                 {
@@ -1661,11 +1733,18 @@ namespace App
         }
 
         /// <summary>
-        /// 医療機関-指定医:その他 チェック変更
+        /// 医療機関-指定医 チェック変更。すぐに行へ書き込む
         /// </summary>
-        void iIryoShiteii10_CheckedChanged(object sender, EventArgs e)
+        //¶ 2026/12/31 CC 登録のときだけ行へ書いていたので、チェックだけを変えて閉じると確認が出ず（QA-056）、銀行を選ぶと、行に残っていた前のチェックに戻っていた（QA-057）
+        void iIryoShiteii_CheckedChanged(object sender, EventArgs e)
         {
+            if (fetchingIryoShiteii == true)
+            {
+                return;
+            }
+
             enabled_ShiteiiCtl();
+            updateIryoShiteii();
         }
 
         /// <summary>
@@ -2553,6 +2632,7 @@ namespace App
             //¶ 2026/12/04 CC ここまで
 
             //¶ 2026/12/19 CC ここから 同じ人（同じ会員グループ）の別の会員データと、在籍期間が重なっていないかの検査。
+            //¶ 2026/12/31 CC 同じ条件の検査が、MAMIS の取込（AppMamisImport.checkZaisekiKikan）にもある。片方を変えるときは、もう片方も変える（QA-072）
             //¶ 2026/12/19 CC 在籍期間の合計（Kaiin.GetTotalMembershipMonths）は期間を単純に足すので、重なった分が二重に数えられる。
             //¶ 2026/12/19 CC 再入会の登録だけでなく、訂正で入会年月日・退会年月日を動かしたときも調べる。
             //¶ 2026/12/19 CC 相手の退会年月日が空のときは、在籍中の相手なら「終わりなし」の期間として比べる（在籍期間の合計では、今日までを数える）。

@@ -466,6 +466,13 @@ namespace App
 
 			dbversion = "";
 
+			//¶ 2026/12/31 CC 前の復旧が途中で止まったときの Data.db が残っていると、それで復元してしまうので、先に空にする。空にできなければ復元しない（QA-046）
+			if (deleteTempRestoreFolder() == false)
+			{
+				ErrLog.WriteLine("復元用のテンポラリフォルダを空にできないため、復元できません。");
+				return eRestoreResult.Failed;
+			}
+
 			try
 			{
 				DirectoryIO.Make(AppConst.TempRestoreFolder);
@@ -486,7 +493,11 @@ namespace App
 								// 念の為、現在のデータを自動保存しておく。
 								AppGlobal.DB.Backup();
 
-								FileIO.Copy(tmpfile, AppConst.DBPath);
+								//¶ 2026/12/31 CC 書き換えられなかったとき（読み取り専用、ほかのプログラムが開いているなど）は、失敗として扱う（QA-045）
+								if (FileIO.Copy(tmpfile, AppConst.DBPath) == false)
+								{
+									ret = eRestoreResult.Failed;
+								}
 							}
 						}
 						else
@@ -495,17 +506,44 @@ namespace App
 							// 解凍先にdbファイルがない。
 						}
 					}
-
-					DirectoryIO.Delete(AppConst.TempRestoreFolder);
 				}
 
 			}
 			catch(Exception ex)
 			{
 				ErrLog.WriteException(ex);
+				ret = eRestoreResult.Failed;
+			}
+			finally
+			{
+				//¶ 2026/12/31 CC 例外が出たときも消す（消せなくても、復元の結果は変えない）（QA-046）
+				deleteTempRestoreFolder();
 			}
 
 			return ret;
+		}
+
+		/// <summary>
+		/// リストア用テンポラリフォルダを、中身ごと消します。フォルダが無いときは何もしません。
+		/// </summary>
+		/// <returns>true..消した（または、無かった）、false..消せなかった（ほかのプログラムが使っているなど）</returns>
+		bool deleteTempRestoreFolder()
+		{
+			//¶ 2026/12/31 CC 解凍では、読み取り専用の属性も元に戻る。付いたままだとフォルダを消せず、次の復旧からずっと失敗するので、先に外す（QA-046）
+			if (DirectoryIO.Exists(AppConst.TempRestoreFolder) == true)
+			{
+				string[] files = DirectoryIO.GetFiles(AppConst.TempRestoreFolder);
+
+				if (files != null)
+				{
+					foreach (string file in files)
+					{
+						FileIO.ResetFileAttributes(file, FileAttributes.ReadOnly);
+					}
+				}
+			}
+
+			return DirectoryIO.Delete(AppConst.TempRestoreFolder);
 		}
 
 		/// <summary>
@@ -665,6 +703,41 @@ namespace App
 							}
 						}
 					}
+				}
+			}
+
+			return false;
+		}
+
+		/// <summary>
+		/// 銀行コードと支店コードの組が、基本情報の銀行・会費・会員の口座のどれかで使われていれば true。
+		/// </summary>
+		/// <remarks>
+		/// 銀行コードは ID でなくコードの値で参照されるので、<see cref="CheckUsedOtherTable"/> では調べられない。
+		/// メモリー上のテーブルではなく、データベースを直接調べる。
+		/// </remarks>
+		public bool CheckUsedBankCode(int code, int shiten)
+		{
+			//¶ 2026/12/07 CC 追加
+			//¶ 2026/12/31 CC 銀行コードマスタの訂正でも使うので、一覧の画面（FormMasterBankCode2）から移した（QA-100）
+			// テーブル名、銀行コードの項目、支店コードの項目
+			string[][] targets =
+			{
+				new string[] { TableProp.t_bank,  t_bank.FBNK_Code,          t_bank.FBNK_CodeShiten },
+				new string[] { TableProp.t_kaihi, t_kaihi.FKaihi_BankCode,   t_kaihi.FKaihi_BankCodeShiten },
+				new string[] { TableProp.t_kaiin, t_kaiin.FKaiin_BankCode1,  t_kaiin.FKaiin_BankShitenCode1 },
+				new string[] { TableProp.t_kaiin, t_kaiin.FKaiin_BankCode2,  t_kaiin.FKaiin_BankShitenCode2 },
+				new string[] { TableProp.t_kaiin, t_kaiin.FKaiin_BankCode3,  t_kaiin.FKaiin_BankShitenCode3 },
+			};
+
+			foreach (string[] target in targets)
+			{
+				DataTable dt = FillQuery(
+					$"SELECT TOP 1 {target[1]} FROM {target[0]} WHERE {target[1]} = {code} AND {target[2]} = {shiten}");
+
+				if (dt != null && dt.Rows.Count > 0)
+				{
+					return true;
 				}
 			}
 

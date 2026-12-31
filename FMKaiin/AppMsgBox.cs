@@ -292,6 +292,78 @@ namespace App
 		/// 管理者が1人もいなくなるため、{0}を一般に変更、または削除することはできません。
 		/// </summary>
 		CannotRemoveLastAdmin,
+		/// <summary>
+		/// 条件に合う会員がいません。
+		/// </summary>
+		NotFoundKaiin,
+		/// <summary>
+		/// 条件に合う医療機関がありません。
+		/// </summary>
+		NotFoundIryoKikan,
+		/// <summary>
+		/// 対象外のファイルか、他で使用中の為ファイルをオープンできません。
+		/// </summary>
+		CannotOpenMamisImportFile,
+		/// <summary>
+		/// 取込設定を保存できませんでした。
+		/// </summary>
+		FailedSaveMamisImportItems,
+		/// <summary>
+		/// 会費マスターに {0} が登録されていないため、医師会の会費を設定できません。会費マスターに登録してから、やり直してください。
+		/// </summary>
+		NotRegisteredMinyukaiKaihi,
+		/// <summary>
+		/// ファイルが見つかりません。\r\n{0}
+		/// </summary>
+		NotExistKyuDataFile,
+		/// <summary>
+		/// 引落口座別集計表と所属医会別引落集計表は、両方を指定してください。\r\n（会費群を規則だけで設定する場合は、両方を空欄にします）
+		/// </summary>
+		NeedBothKyuDataShukei,
+		/// <summary>
+		/// 会費・医会会費の移行を実行します。よろしいですか？
+		/// </summary>
+		ExecKyuDataKaihi,
+		/// <summary>
+		/// 指定したファイルと同じ会費区分の会費データを全て削除してから、移行を実行します。\r\n会費のIDが振り直しになるため、登録済みの会員の会費・会費調整・引落データとの対応が失われます。\r\n元には戻せません。よろしいですか？
+		/// </summary>
+		ExecKyuDataKaihiClear,
+		/// <summary>
+		/// 医療機関の移行を実行します。よろしいですか？
+		/// </summary>
+		ExecKyuDataIryoKikan,
+		/// <summary>
+		/// 登録済みの医療機関と医療機関の診療科を全て削除してから、移行を実行します。\r\n医療機関のIDが振り直しになるため、登録済みの会員の所属医療機関との対応が失われます。\r\n元には戻せません。よろしいですか？
+		/// </summary>
+		ExecKyuDataIryoKikanClear,
+		/// <summary>
+		/// 会員の移行を実行します。よろしいですか？
+		/// </summary>
+		ExecKyuDataKaiin,
+		/// <summary>
+		/// 登録済みの会員と、会員に紐づくデータ（会費・診療科・学会・異動情報・会費調整・引落データ）を全て削除してから、移行を実行します。\r\n元には戻せません。よろしいですか？
+		/// </summary>
+		ExecKyuDataKaiinClear,
+		/// <summary>
+		/// 参加医会・支払方法の移行を実行します。\r\n参加医会のExcelにある会員の会費（医師会会費・医会会費）を、Excelの内容に入れ替えます。よろしいですか？
+		/// </summary>
+		ExecKyuDataSankaIkai,
+		/// <summary>
+		/// 余白設定を保存できませんでした。\r\nいま開いているプレビューと印刷には反映されますが、次に開いたときは元に戻ります。
+		/// </summary>
+		FailedSaveReportMargin,
+		/// <summary>
+		/// {0}
+		/// </summary>
+		FailedSavePDF,
+		/// <summary>
+		/// 基本情報の振込元銀行が登録されていないため、請求書を出力できません。\r\n基本情報で振込元銀行を登録してから、やり直してください。
+		/// </summary>
+		NotRegisteredBasicBank,
+		/// <summary>
+		/// 取り込む項目がないため、会員情報は更新していません。
+		/// </summary>
+		NoMamisImportItem,
 	};
 	
 	/// <summary>
@@ -613,6 +685,114 @@ namespace App
 				MessageBoxDefaultButton.Button1,
 				"警告",
 				"管理者が1人もいなくなるため、{0}を一般に変更、または削除することはできません。"),
+			new AppMsgBoxData(
+				MessageBoxButtons.OK,
+				MessageBoxIcon.Information,
+				MessageBoxDefaultButton.Button1,
+				"確認",
+				"条件に合う会員がいません。"),
+			new AppMsgBoxData(
+				MessageBoxButtons.OK,
+				MessageBoxIcon.Information,
+				MessageBoxDefaultButton.Button1,
+				"確認",
+				"条件に合う医療機関がありません。"),
+			new AppMsgBoxData(
+				MessageBoxButtons.OK,
+				MessageBoxIcon.Warning,
+				MessageBoxDefaultButton.Button1,
+				"警告",
+				"対象外のファイルか、他で使用中の為ファイルをオープンできません。"),
+			new AppMsgBoxData(
+				MessageBoxButtons.OK,
+				MessageBoxIcon.Warning,
+				MessageBoxDefaultButton.Button1,
+				"警告",
+				"取込設定を保存できませんでした。"),
+			new AppMsgBoxData(
+				MessageBoxButtons.OK,
+				MessageBoxIcon.Warning,
+				MessageBoxDefaultButton.Button1,
+				"警告",
+				"会費マスターに {0} が登録されていないため、医師会の会費を設定できません。会費マスターに登録してから、やり直してください。"),
+			new AppMsgBoxData(
+				MessageBoxButtons.OK,
+				MessageBoxIcon.Warning,
+				MessageBoxDefaultButton.Button1,
+				"警告",
+				"ファイルが見つかりません。\r\n{0}"),
+			new AppMsgBoxData(
+				MessageBoxButtons.OK,
+				MessageBoxIcon.Warning,
+				MessageBoxDefaultButton.Button1,
+				"警告",
+				"引落口座別集計表と所属医会別引落集計表は、両方を指定してください。\r\n（会費群を規則だけで設定する場合は、両方を空欄にします）"),
+			new AppMsgBoxData(
+				MessageBoxButtons.YesNo,
+				MessageBoxIcon.Question,
+				MessageBoxDefaultButton.Button1,
+				"確認",
+				"会費・医会会費の移行を実行します。よろしいですか？"),
+			new AppMsgBoxData(
+				MessageBoxButtons.YesNo,
+				MessageBoxIcon.Warning,
+				MessageBoxDefaultButton.Button1,
+				"警告",
+				"指定したファイルと同じ会費区分の会費データを全て削除してから、移行を実行します。\r\n会費のIDが振り直しになるため、登録済みの会員の会費・会費調整・引落データとの対応が失われます。\r\n元には戻せません。よろしいですか？"),
+			new AppMsgBoxData(
+				MessageBoxButtons.YesNo,
+				MessageBoxIcon.Question,
+				MessageBoxDefaultButton.Button1,
+				"確認",
+				"医療機関の移行を実行します。よろしいですか？"),
+			new AppMsgBoxData(
+				MessageBoxButtons.YesNo,
+				MessageBoxIcon.Warning,
+				MessageBoxDefaultButton.Button1,
+				"警告",
+				"登録済みの医療機関と医療機関の診療科を全て削除してから、移行を実行します。\r\n医療機関のIDが振り直しになるため、登録済みの会員の所属医療機関との対応が失われます。\r\n元には戻せません。よろしいですか？"),
+			new AppMsgBoxData(
+				MessageBoxButtons.YesNo,
+				MessageBoxIcon.Question,
+				MessageBoxDefaultButton.Button1,
+				"確認",
+				"会員の移行を実行します。よろしいですか？"),
+			new AppMsgBoxData(
+				MessageBoxButtons.YesNo,
+				MessageBoxIcon.Warning,
+				MessageBoxDefaultButton.Button1,
+				"警告",
+				"登録済みの会員と、会員に紐づくデータ（会費・診療科・学会・異動情報・会費調整・引落データ）を全て削除してから、移行を実行します。\r\n元には戻せません。よろしいですか？"),
+			new AppMsgBoxData(
+				MessageBoxButtons.YesNo,
+				MessageBoxIcon.Question,
+				MessageBoxDefaultButton.Button1,
+				"確認",
+				"参加医会・支払方法の移行を実行します。\r\n参加医会のExcelにある会員の会費（医師会会費・医会会費）を、Excelの内容に入れ替えます。よろしいですか？"),
+			new AppMsgBoxData(
+				MessageBoxButtons.OK,
+				MessageBoxIcon.Warning,
+				MessageBoxDefaultButton.Button1,
+				"警告",
+				"余白設定を保存できませんでした。\r\nいま開いているプレビューと印刷には反映されますが、次に開いたときは元に戻ります。"),
+			new AppMsgBoxData(
+				MessageBoxButtons.OK,
+				MessageBoxIcon.Warning,
+				MessageBoxDefaultButton.Button1,
+				"警告",
+				"{0}"),
+			new AppMsgBoxData(
+				MessageBoxButtons.OK,
+				MessageBoxIcon.Warning,
+				MessageBoxDefaultButton.Button1,
+				"警告",
+				"基本情報の振込元銀行が登録されていないため、請求書を出力できません。\r\n基本情報で振込元銀行を登録してから、やり直してください。"),
+			new AppMsgBoxData(
+				MessageBoxButtons.OK,
+				MessageBoxIcon.Information,
+				MessageBoxDefaultButton.Button1,
+				"確認",
+				"取り込む項目がないため、会員情報は更新していません。"),
 		};
 	}
 	

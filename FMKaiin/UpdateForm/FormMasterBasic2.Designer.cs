@@ -434,6 +434,7 @@ namespace App
             this.lblBank.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(86)))), ((int)(((byte)(134)))));
             this.lblBank.Location = new System.Drawing.Point(26, 331);
             this.lblBank.Name = "lblBank";
+            this.lblBank.Required = true;
             this.lblBank.Size = new System.Drawing.Size(118, 24);
             this.lblBank.TabIndex = 114;
             this.lblBank.TabStop = false;
@@ -443,6 +444,7 @@ namespace App
             // 
             this.iBank.Location = new System.Drawing.Point(150, 331);
             this.iBank.Name = "iBank";
+            this.iBank.PlaceholderText = "選択必須";
             this.iBank.Size = new System.Drawing.Size(350, 24);
             this.iBank.TabIndex = 15;
             // 

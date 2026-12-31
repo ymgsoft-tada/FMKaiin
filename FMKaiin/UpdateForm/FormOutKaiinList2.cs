@@ -99,7 +99,7 @@ namespace App
         /// <param name="cdFrom">会員コードの範囲（から）。null なら絞り込まない</param>
         /// <param name="cdTo">会員コードの範囲（まで）。null なら絞り込まない</param>
         /// <param name="zaisekis">出力する在籍区分</param>
-        /// <returns>条件に合う行だけを写したテーブル</returns>
+        /// <returns>条件に合う行だけのテーブル</returns>
         internal static DataTable SelectKaiin(int? cdFrom, int? cdTo, List<int> zaisekis)
         {
             //¶ 2026/12/03 CC 逆順に指定されたら入れ替える
@@ -121,15 +121,10 @@ namespace App
                 filter += $" AND {t_kaiin.FCD_Kaiin} <= {cdTo.Value}";
             }
 
-            //¶ 2026/12/03 CC 一覧の画面と同じく、読み込み直した会員の表から取る（ほかの画面での変更を反映するため）
-            DataTable src = AppGlobal.DB.GetReFillTable(TableProp.t_kaiin, $"ORDER BY {t_kaiin.FCD_Kaiin}");
-            DataTable dst = src.Clone();
-            foreach (DataRow row in src.Select(filter, t_kaiin.FCD_Kaiin))
-            {
-                dst.ImportRow(row);
-            }
-
-            return dst;
+            //¶ 2026/12/03 CC データベースから読み直して取る（ほかの画面での変更を反映するため）
+            //¶ 2026/12/31 CC 共有の表（GetReFillTable）は読み直さず、別の表に読む。共有の表は、会員コードの範囲の欄が一覧に使っているので、
+            //¶ 2026/12/31 CC 読み直すと、欄に文字を残したまま選択が外れ、次に出すときに範囲が効かなくなる（QA-074）
+            return AppGlobal.DB.FillQuery($"SELECT * FROM {TableProp.t_kaiin} WHERE {filter} ORDER BY {t_kaiin.FCD_Kaiin}");
         }
 
         /// <summary>
@@ -154,7 +149,7 @@ namespace App
             DataTable kaiins = SelectKaiin(GetKaiinCode(iKaiinFrom), GetKaiinCode(iKaiinTo), zaisekis);
             if (kaiins.Rows.Count == 0)
             {
-                AppMsgBox.Show(this, AppMsgBoxIndex.AnythingMessage, "条件に合う会員がいません。");
+                AppMsgBox.Show(this, AppMsgBoxIndex.NotFoundKaiin);
                 return;
             }
 

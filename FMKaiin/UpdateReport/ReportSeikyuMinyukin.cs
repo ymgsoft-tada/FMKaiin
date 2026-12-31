@@ -310,6 +310,13 @@ namespace App
 				return false;
 			}
 
+			//¶ 2026/12/31 CC 振込先に出す銀行が無い（基本情報の振込元銀行が空か、銀行情報に無い）ときは、知らせて止める。以前は、ページを作る途中で例外になっていた（QA-091）
+			if (AppGlobal.BasicBank == null)
+			{
+				AppMsgBox.Show(AppMsgBoxIndex.NotRegisteredBasicBank);
+				return false;
+			}
+
 			//直接印刷
 			if(isDirect == true)
 			{

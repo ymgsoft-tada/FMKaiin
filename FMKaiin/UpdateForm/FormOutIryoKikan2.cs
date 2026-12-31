@@ -199,7 +199,7 @@ namespace App
 
             if (dst.Rows.Count == 0)
             {
-                AppMsgBox.Show(this, AppMsgBoxIndex.AnythingMessage, "条件に合う医療機関がありません。");
+                AppMsgBox.Show(this, AppMsgBoxIndex.NotFoundIryoKikan);
                 return;
             }
 

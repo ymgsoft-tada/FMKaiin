@@ -89,7 +89,7 @@ namespace App
                     AppMsgBox.Show(this, AppMsgBoxIndex.NotMamisImportFile);
                     return;
                 case AppMamisImport.eResult.OpenFileFailed:
-                    AppMsgBox.Show(this, AppMsgBoxIndex.AnythingMessage, "対象外のファイルか、他で使用中の為ファイルをオープンできません。");
+                    AppMsgBox.Show(this, AppMsgBoxIndex.CannotOpenMamisImportFile);
                     return;
                 default:
                     AppMsgBox.Show(this, AppMsgBoxIndex.FailedMamisImport);
@@ -110,10 +110,16 @@ namespace App
             }
 
             // 取込処理
-            if (imp.Update() != AppMamisImport.eResult.Success)
+            switch (imp.Update())
             {
-                AppMsgBox.Show(this, AppMsgBoxIndex.FailedMamisImport);
-                return;
+                case AppMamisImport.eResult.Success:
+                    break;
+                case AppMamisImport.eResult.NoItem: //¶ 2026/12/31 CC 追加（QA-064）
+                    AppMsgBox.Show(this, AppMsgBoxIndex.NoMamisImportItem);
+                    return;
+                default:
+                    AppMsgBox.Show(this, AppMsgBoxIndex.FailedMamisImport);
+                    return;
             }
 
             // 取込結果

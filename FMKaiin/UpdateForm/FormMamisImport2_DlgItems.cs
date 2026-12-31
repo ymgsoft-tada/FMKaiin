@@ -209,7 +209,7 @@ namespace App
 
             if (AppMamisImport.SaveOffKeys(offs) == false)
             {
-                AppMsgBox.Show(this, AppMsgBoxIndex.AnythingMessage, "取込設定を保存できませんでした。");
+                AppMsgBox.Show(this, AppMsgBoxIndex.FailedSaveMamisImportItems);
                 return;
             }
 

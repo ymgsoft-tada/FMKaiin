@@ -89,7 +89,7 @@ namespace App
                 FormOutKaiinList2.GetKaiinCode(iKaiinFrom), FormOutKaiinList2.GetKaiinCode(iKaiinTo), zaisekis);
             if (kaiins.Rows.Count == 0)
             {
-                AppMsgBox.Show(this, AppMsgBoxIndex.AnythingMessage, "条件に合う会員がいません。");
+                AppMsgBox.Show(this, AppMsgBoxIndex.NotFoundKaiin);
                 return;
             }
 

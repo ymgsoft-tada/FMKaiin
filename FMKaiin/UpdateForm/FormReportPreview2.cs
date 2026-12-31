@@ -145,6 +145,13 @@ namespace App
             btnZoomIn.Click += btnZoomIn_Click;
             btnZoomOut.Click += btnZoomOut_Click;
 
+            //¶ 2026/12/31 CC 帳票の上でのホイール。端からさらに回すと前・次のページ、Ctrl を押しながら回すと拡大・縮小。
+            //¶ どれも、ツール バーのボタンと同じ処理を呼ぶ（いつ頼むかは、RepPreviewControl が決める）
+            ppc.PreviousPageRequested += btnPagePrev_Click;
+            ppc.NextPageRequested += btnPageNext_Click;
+            ppc.ZoomInRequested += btnZoomIn_Click;
+            ppc.ZoomOutRequested += btnZoomOut_Click;
+
             // last call
             base.FormFrame_Shown(sender, e);
         }
@@ -369,7 +376,7 @@ namespace App
                 if (saved == false)
                 {
                     //¶ 2026/12/16 CC 保存できなかったことを伝える。黙っていると、次に開いたときに元へ戻った理由が分からない（理由はエラーログにある）
-                    SMsgBox.Show(this, "余白設定を保存できませんでした。\nいま開いているプレビューと印刷には反映されますが、次に開いたときは元に戻ります。", this.Text, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    AppMsgBox.Show(this, AppMsgBoxIndex.FailedSaveReportMargin);
                 }
             }
 
@@ -474,7 +481,7 @@ namespace App
             if (failure != null)
             {
                 // 保存先に書けない、など。理由の文は、利用者にそのまま見せられる
-                SMsgBox.Show(this, failure.Message, this.Text, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                AppMsgBox.Show(this, AppMsgBoxIndex.FailedSavePDF, failure.Message);
                 return false;
             }
             if (error != null)

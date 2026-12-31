@@ -1,0 +1,37 @@
+# R015-QA178 振込元と会員の口座の支店が銀行マスターに無いとき、未入金者用請求書と年間会費徴収明細書を出す
+#qa QA-178
+#look PDF の文字を読んで比べる
+#db qa-demo
+#timeout 600
+show-sql SELECT BAS_Name FROM t_basic
+show-sql SELECT BNK_Code, BNK_CodeShiten, BNK_KozaType, BNK_KozaNo FROM t_bank
+show-sql SELECT CD_Kaiin, Kaiin_BankCode1, Kaiin_BankShitenCode1 FROM t_kaiin WHERE CD_Kaiin IN (10002, 10003, 10005)
+sql UPDATE t_bank SET BNK_CodeShiten = 998
+sql UPDATE t_kaiin SET Kaiin_BankShitenCode1 = 998 WHERE CD_Kaiin = 10003
+sql UPDATE t_kaiin SET Kaiin_BankCode1 = 9998, Kaiin_BankShitenCode1 = 998 WHERE CD_Kaiin = 10005
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+click btnRepSeikyuMinyukin
+wait FormOutSeikyuMinyukin2
+set iTaishoYM 2026/12/01
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+set iShiharaiFrom index:-1
+set iShiharaiTo index:-1
+key F9
+wait-long FormReportPreview2 180
+click btnSave
+filedialog out\seikyu.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutSeikyuMinyukin2
+key F12
+wait FormMain2
+click btnRepChosyuMeisaiYear
+wait FormOutChosyuMeisaiYear2
+key F9
+wait-long FormReportPreview2 180
+click btnSave
+filedialog out\meisai.pdf
+wait-long FormReportPreview2 300

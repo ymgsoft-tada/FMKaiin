@@ -1263,7 +1263,7 @@ namespace App
             if (shii == null) missing.Add("39999（市医未入会）");
             if (missing.Count > 0)
             {
-                AppMsgBox.Show(this, AppMsgBoxIndex.AnythingMessage, $"会費マスターに {string.Join("、", missing)} が登録されていないため、医師会の会費を設定できません。会費マスターに登録してから、やり直してください。");
+                AppMsgBox.Show(this, AppMsgBoxIndex.NotRegisteredMinyukaiKaihi, string.Join("、", missing));
                 return false;
             }
 

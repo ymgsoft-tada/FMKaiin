@@ -246,15 +246,22 @@ namespace App
 
             // ---- t_iryokikan ----
             rule.Add(SControlDBControlRule.Number(5, 0), t_iryokikan.FIRK_Code);
-            rule.Add(SControlDBControlRule.Text(30), t_iryokikan.FIRK_Name);
-            rule.Add(SControlDBControlRule.Text(30), t_iryokikan.FIRK_Kana);
-            rule.Add(SControlDBControlRule.Text(30), t_iryokikan.FIRK_Tsusho);
+            //¶ 2026/12/31 CC 施設カナ・施設通称カナを、会員のフリガナと同じ半角カナの欄にした。文字数は、ほかの名称とカナと同じく、名称の 2 倍（QA-101）
+            // 名称とカナの組なので、カナの項目（FIRK_Kana・FIRK_TsushoKana）には登録しない。施設の名称には半角の記号も使うので、名称の文字の種類は制限しない
+            SControlDBControlRule shisetsu = SControlDBControlRule.Ruby(30, 60);
+            shisetsu.Parts[0].Format = "";
+            rule.Add(shisetsu, t_iryokikan.FIRK_Name);
+            rule.Add(shisetsu, t_iryokikan.FIRK_Tsusho);
 
             rule.Add(post, t_iryokikan.FIRK_Post);
             rule.Add(SControlDBControlRule.Text(30), t_iryokikan.FIRK_Addr2); //¶ 2026/12/11 CC 40 文字から 30 文字に変更（AppDbRule に合わせる）
             rule.Add(Phone(), t_iryokikan.FIRK_Tel1);
             rule.Add(Phone(), t_iryokikan.FIRK_Fax1);
             rule.Add(SControlDBControlRule.Number(4, 0), t_iryokikan.FIRK_Kyoka);
+            //¶ 2026/12/31 CC 併設施設（その他）の文字数を、DB の列の長さに合わせた。超えた分が、知らせなしに切れて保存されていた。DB と同じ数え方（「𠮷」などは 2 文字）で数える（QA-103）
+            SControlDBControlRule heisetsu = SControlDBControlRule.Text(255);
+            heisetsu.Parts[0].MaxLengthUnit = SLengthUnit.Char;
+            rule.Add(heisetsu, t_iryokikan.FIRK_Memo);
 
             // ---- t_shinryoka ----
             rule.Add(SControlDBControlRule.Number(4, 0), t_shinryoka.FSRK_Code); //¶ 2026/12/03 CC AppDbRule に合わせて 4 桁にした（3桁のコードがあるため）

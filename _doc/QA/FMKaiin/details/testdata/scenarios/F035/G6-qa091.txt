@@ -1,33 +1,68 @@
-# G6-qa091 振込元銀行を空にして登録した後に、FB データ作成を開き、未入金者用請求書（R015）を実際のキーの道（vkey F9）で出す（QA-091・QA-004）
-#   前の回は、F11 で登録され、請求書の F9 で処理されない例外の画面が出た。F035-blank-bank は F11 の後で止まるので、その先をここで見る
-#look 例外の画面が出るかを見るだけ
-#qa QA-091 QA-004
+# G6-qa091 振込元が空のデータ。請求書は知らせて止まり、FB データの画面も落ちない。基本情報で選び直すと請求書が出る
+#qa QA-091
 #db qa-demo
 #timeout 900
+sql UPDATE t_basic SET ID_Bank = NULL
 login 1 mihon
 wait-long FormMain2 120
-click navMaster
-click btnMasterBasic
-wait FormMasterBasic2
-type iBank zzz
-vkey Tab
-show-text iBank
-key F11
-wait FormMain2
-show-sql SELECT '[' & ID_Bank & ']' FROM t_basic
 click navHikiotoshi
-click btnCreateBankFile
-wait FormCreateBankFile2
-show-value iBank.SelectedValue
-show-text iBank
-key F12
-wait FormMain2
 click btnRepSeikyuMinyukin
 wait FormOutSeikyuMinyukin2
 set iTaishoYM 2026/12/01
 set iKaiinFrom index:0
 set iKaiinTo index:0
 vkey F9
-sleep 4000
+sleep 1500
 show-top
-capture G6-qa091-after-f9
+capture seikyu-msg
+msgbox OK 基本情報の振込元銀行が登録されていないため、請求書を出力できません。
+wait FormOutSeikyuMinyukin2
+vkey F9
+msgbox OK 基本情報の振込元銀行が登録されていないため、請求書を出力できません。
+wait FormOutSeikyuMinyukin2
+msgbox-none
+sleep 500
+key F9
+msgbox OK 基本情報の振込元銀行が登録されていないため、請求書を出力できません。
+wait FormOutSeikyuMinyukin2
+key F12
+wait FormMain2
+click btnCreateBankFile
+wait FormCreateBankFile2
+expect-text iBank
+key F11
+expect-tooltip 空欄にする事はできません。
+key F12
+wait FormMain2
+click navMaster
+click btnMasterBasic
+wait FormMasterBasic2
+expect-text iBank
+key F12
+wait FormMain2
+click navMaster
+click btnMasterBasic
+wait FormMasterBasic2
+key F11
+expect-tooltip 空欄にする事はできません。
+expect-focus iBank
+expect-text iBank
+set iBank index:1
+key F11
+wait FormMain2
+expect-sql 1 SELECT ID_Bank FROM t_basic
+click navHikiotoshi
+click btnRepSeikyuMinyukin
+wait FormOutSeikyuMinyukin2
+set iTaishoYM 2026/12/01
+set iKaiinFrom index:0
+set iKaiinTo index:0
+key F9
+wait-long FormReportPreview2 180
+click btnSave
+filedialog out\null.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutSeikyuMinyukin2
+key F12
+wait FormMain2

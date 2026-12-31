@@ -183,12 +183,13 @@ namespace App
             t_basic xrow = new t_basic(dvBasic[0]);
 
             // 空白チェック
-            STextBox[] ctls =
+            //¶ 2026/12/31 CC 振込元銀行を必須にした。空のまま登録すると、未入金者用請求書を出せない（QA-091）
+            Control[] ctls =
             {
-                iName, iNameFurigana
+                iName, iNameFurigana, iBank
             };
 
-            foreach (STextBox ctl in ctls)
+            foreach (Control ctl in ctls)
             {
                 if (ctl.Text.Trim().Length == 0) //¶ 2026/12/30 CC 空白だけの入力も、空と同じに扱う（QA-008）
                 {

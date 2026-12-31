@@ -145,6 +145,10 @@ namespace App
 		/// 入力された値は日付として読めないので、空に戻しました。
 		/// </summary>
 		DateUnreadableCleared,
+		/// <summary>
+		/// 既に他のデータで使用されているため、銀行コード・支店コードを変更する事ができません。
+		/// </summary>
+		UsedBankCode,
 	}
 	
 	/// <summary>
@@ -234,6 +238,10 @@ namespace App
 				ToolTipIcon.Warning,
 				"日付として読めません",
 				"入力された値は日付として読めないので、空に戻しました。"),
+			new AppToolTipData(
+				ToolTipIcon.Warning,
+				"変更できません",
+				"既に他のデータで使用されているため、銀行コード・支店コードを変更する事ができません。"),
 		};
 	}
 	

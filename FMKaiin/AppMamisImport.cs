@@ -33,6 +33,8 @@ namespace App
 			NotMamisFile,
 			/// <summary>データなし</summary>
 			NoData,
+			/// <summary>取り込む項目なし（取込可の会員はいるが、変更がすべて長すぎて取り込めない）</summary>
+			NoItem, //¶ 2026/12/31 CC 追加（QA-064）
 			/// <summary>DB更新失敗</summary>
 			UpdateFailed,
 			/// <summary>予期せぬエラー</summary>
@@ -58,6 +60,8 @@ namespace App
 			Taikai, //¶ 2026/12/19 CC 追加
 			/// <summary>取込可（医籍登録番号と生年月日が一致し、氏名が変わる）</summary>
 			OkNameChange, //¶ 2026/12/19 CC 追加
+			/// <summary>取込不可（取り込むと、入会年月日・退会年月日が矛盾する）</summary>
+			DateConflict, //¶ 2026/12/31 CC 追加（QA-072）
 		}
 
 		/// <summary>
@@ -106,6 +110,10 @@ namespace App
 			public string Shinsei;
 			/// <summary>更新日時（MAMIS）</summary>
 			public string UpdateDate;
+			/// <summary>取り込む入会年月日（MAMISに無いとき・取込設定で外しているときはnull）</summary>
+			public DateTime? DateNyukai; //¶ 2026/12/31 CC 追加（QA-072）
+			/// <summary>取り込む退会年月日（MAMISに無いとき・取込設定で外しているときはnull）</summary>
+			public DateTime? DateTaikai; //¶ 2026/12/31 CC 追加（QA-072）
 			/// <summary>取込項目</summary>
 			public List<Item> Items = new List<Item>();
 			/// <summary>注意・取り込めない理由</summary>
@@ -131,6 +139,7 @@ namespace App
 						case eStatus.Mismatch:	return "不一致";
 						case eStatus.Taikai:	return "対象外（退会）"; //¶ 2026/12/19 CC 追加
 						case eStatus.OkNameChange:	return "取込可（氏名変更）"; //¶ 2026/12/19 CC 追加
+						case eStatus.DateConflict:	return "取込不可（日付の矛盾）"; //¶ 2026/12/31 CC 追加（QA-072）
 					}
 					return "";
 				}
@@ -247,12 +256,19 @@ namespace App
 			get { return (Persons == null) ? 0 : Persons.Count(x => x.IsTarget == true); }
 		}
 
+		/// <summary>更新する会員数（取込対象のうち、取り込む項目がある会員。長すぎて取り込めない変更だけの会員は数えない）</summary>
+		public int UpdateCount
+		{
+			get { return (Persons == null) ? 0 : Persons.Count(x => x.IsTarget == true && x.Items.Count > 0); }
+		}
+
 		DataTable dtSrc;
 		eResult execResult;
 
 		// 照合・変換用
 		Dictionary<int, List<DataRow>> dicIseki;
 		Dictionary<string, List<DataRow>> dicName;
+		Dictionary<int, List<DataRow>> dicGroup; //¶ 2026/12/31 CC 会員グループ（同じ人の会員データ）ごとの行（QA-072）
 		Dictionary<int, List<int>> dicShinryo;
 		Dictionary<int, List<int>> dicGakkai;
 		Dictionary<string, int> dicKikanName;
@@ -580,6 +596,7 @@ namespace App
 		{
 			dicIseki = new Dictionary<int, List<DataRow>>();
 			dicName = new Dictionary<string, List<DataRow>>();
+			dicGroup = new Dictionary<int, List<DataRow>>();
 
 			foreach (DataRow row in AppGlobal.DB.GetFillTable(TableProp.t_kaiin).Rows)
 			{
@@ -601,6 +618,16 @@ namespace App
 						dicName.Add(key, new List<DataRow>());
 					}
 					dicName[key].Add(row);
+				}
+
+				int group = Cast.Int(row[t_kaiin.FID_KaiinGroup]);
+				if (group > 0)
+				{
+					if (dicGroup.ContainsKey(group) == false)
+					{
+						dicGroup.Add(group, new List<DataRow>());
+					}
+					dicGroup[group].Add(row);
 				}
 			}
 
@@ -723,9 +750,16 @@ namespace App
 
 					createItems(src, row, p);
 
-					if (p.Items.Count == 0)
+					bool tooLong = removeTooLongItems(src, row, p); //¶ 2026/12/31 CC （QA-064）
+
+					//¶ 2026/12/31 CC 長すぎて取り込めない変更だけの会員は、「変更なし」にせず、「取込可（注意）」のまま理由を出す（ユーザー指示。QA-064）
+					if (p.Items.Count == 0 && tooLong == false)
 					{
 						p.Status = eStatus.Same;
+					}
+					else
+					{
+						checkZaisekiKikan(row, p); //¶ 2026/12/31 CC （QA-072）
 					}
 				}
 
@@ -795,7 +829,7 @@ namespace App
 					if (isOn(getItemKey("氏名")) == true)
 					{
 						p.Status = eStatus.OkNameChange;
-						p.Notes.Add($"氏名が変わります（登録 {Cast.String(row[t_kaiin.FKaiin_Name])} → MAMIS {get(src, COL_Sei)}　{get(src, COL_Mei)}）");
+						p.Notes.Add(getNameChangeNote(src, row));
 					}
 					else
 					{
@@ -862,6 +896,14 @@ namespace App
 			p.Status = eStatus.NotFound;
 			p.Notes.Add("医籍登録番号、または氏名・性別・生年月日が一致する会員が登録されていません");
 			return null;
+		}
+
+		/// <summary>
+		/// 氏名が変わる会員に付ける注意の文を取得します。
+		/// </summary>
+		string getNameChangeNote(DataRow src, DataRow row)
+		{
+			return $"氏名が変わります（登録 {Cast.String(row[t_kaiin.FKaiin_Name])} → MAMIS {get(src, COL_Sei)}　{get(src, COL_Mei)}）";
 		}
 
 		/// <summary>
@@ -954,7 +996,9 @@ namespace App
 			addText(p, row, t_kaiin.FKaiin_ShusshinIn, "出身校（大学院）", get(src, COL_Daigakuin));
 			addDate(p, row, t_kaiin.FKaiin_DateShuryo, "修了年月", parseDate(get(src, COL_Shuryo)), true);
 			addDate(p, row, t_kaiin.FKaiin_DateShutokuGakui, "学位取得年月", parseDate(get(src, COL_Gakui)), true);
-			addDate(p, row, t_kaiin.FKaiin_DateNyukai, "入会年月日", parseDate(get(src, COL_Nyukai)), false);
+			DateTime? nyukai = parseDate(get(src, COL_Nyukai));
+			addDate(p, row, t_kaiin.FKaiin_DateNyukai, "入会年月日", nyukai, false);
+			p.DateNyukai = (isOn(getItemKey("入会年月日")) == true) ? nyukai : null; //¶ 2026/12/31 CC 在籍期間の検査に使う（QA-072）
 			//¶ 2026/12/04 CC 申請日時は時刻つき（「2026/11/01 09:00:00」の形）で来る。申請年月日は日付の項目なので、日付だけにして比べ、日付だけを登録する。
 			//¶ 2026/12/04 CC 時刻を残したままだと、登録済みの値（日付だけ）と食い違い、取り込んだ後も、毎回「申請年月日」が差分に出ていた
 			DateTime? shinsei = parseDate(get(src, COL_ShinseiDate));
@@ -1111,6 +1155,7 @@ namespace App
 
 			DateTime? taikaiDate = parseDate(get(src, COL_TaikaiDate3));
 			addDate(p, row, t_kaiin.FKaiin_DateTaikai, "退会年月日", taikaiDate, false);
+			p.DateTaikai = (isOn(KEY_Taikai) == true) ? taikaiDate : null; //¶ 2026/12/31 CC 在籍期間の検査に使う（QA-072）
 
 			//¶ 2026/12/07 CC ここから 在籍区分を「退会」にする。
 			//¶ 2026/12/07 CC 在籍中かどうかは在籍区分で判定する（退会以外が在籍中。2026/12/07 に確定）ので、
@@ -1179,6 +1224,116 @@ namespace App
 			}
 		}
 		#endregion
+
+		//¶ 2026/12/31 CC ここから 追加（QA-064・QA-072）
+		#region *** 取込項目の検査 ***
+		/// <summary>
+		/// DBの列に入らない長さの項目を、取込項目から外して、注意を付けます。
+		/// 外さないと、保存のときに、知らせなしに後ろが切れます。
+		/// </summary>
+		/// <returns>外した項目がある場合：true</returns>
+		bool removeTooLongItems(DataRow src, DataRow row, Person p)
+		{
+			DataTable def = t_kaiin.GetTable(); // 列の定義。画面で使っている表には、列の長さが入っていない
+
+			List<Item> longs = p.Items.Where(x => x.Field != null && x.Value is string && def.Columns[x.Field].MaxLength > 0 && ((string)x.Value).Length > def.Columns[x.Field].MaxLength).ToList();
+
+			foreach (Item item in longs)
+			{
+				string key = getItemKey(item.Name);
+				string offName = item.Name;
+
+				// 取込設定で1つにまとめている項目（郵便番号・住所など）は、片方だけ更新すると食い違うので、一緒に外す。
+				// 退会だけは、外すと退会した会員が在籍のまま残り、会費が引き落とされ続けるので、長すぎる項目だけを外す
+				if (key != null && key != KEY_Taikai)
+				{
+					offName = ItemGroups.First(x => x.Key == key).Name;
+					p.Items.RemoveAll(x => getItemKey(x.Name) == key);
+				}
+				else
+				{
+					p.Items.Remove(item);
+				}
+
+				addWarning(p, key, $"{item.Name}が{((string)item.Value).Length}字で、登録できる{def.Columns[item.Field].MaxLength}字を超えているため、{offName}は取り込みません");
+			}
+
+			// 氏名を外したときは、「取込可（氏名変更）」にしない
+			if (longs.Count > 0 && p.Status == eStatus.OkNameChange && p.Items.Any(x => x.Field == t_kaiin.FKaiin_Name) == false)
+			{
+				p.Status = eStatus.Ok;
+				p.Notes.Remove(getNameChangeNote(src, row));
+			}
+
+			return longs.Count > 0;
+		}
+
+		/// <summary>
+		/// 取り込んだ後の在籍期間（入会年月日・退会年月日）が矛盾する会員を、「取込不可（日付の矛盾）」にします。
+		/// 日付以外の項目も信頼できないとみなし、会員ごと取り込みません（ユーザー指示）。
+		/// 何を矛盾とするかは、会員データの画面の検査（FormKaiin2_DlgEntry.validateRow）と同じです。片方を変えるときは、もう片方も変えてください。
+		/// ただし、MAMIS に入会年月日が無い会員は、在籍期間の重なりを調べません（画面は、いつも調べます）。
+		/// </summary>
+		void checkZaisekiKikan(DataRow row, Person p)
+		{
+			// MAMIS に日付が無い（取込設定で外した）会員は、登録済みの日付が矛盾していても止めない
+			if (p.DateNyukai == null && p.DateTaikai == null)
+			{
+				return;
+			}
+
+			DateTime? nyukai = getDate((object)p.DateNyukai ?? row[t_kaiin.FKaiin_DateNyukai]);
+			DateTime? taikai = getDate((object)p.DateTaikai ?? row[t_kaiin.FKaiin_DateTaikai]);
+
+			List<string> notes = new List<string>();
+
+			// 退会年月日が、入会年月日より前（同じ日は可）
+			if (nyukai != null && taikai != null && taikai.Value < nyukai.Value)
+			{
+				notes.Add($"退会年月日（{formatDate(taikai, false)}）が、入会年月日（{formatDate(nyukai, false)}）より前のため、取り込みません");
+			}
+
+			// 入会年月日が、同じ人の別の会員データ（再入会の前など）の在籍期間と重なる（退会年月日と同じ日の入会も、重なりとする）
+			int group = Cast.Int(row[t_kaiin.FID_KaiinGroup]);
+			if (p.DateNyukai != null && dicGroup.ContainsKey(group) == true)
+			{
+				DateTime to = taikai ?? DateTime.MaxValue.Date;
+
+				foreach (DataRow other in dicGroup[group])
+				{
+					DateTime? otherNyukai = getDate(other[t_kaiin.FKaiin_DateNyukai]);
+					DateTime? otherTaikai = getDate(other[t_kaiin.FKaiin_DateTaikai]);
+
+					if (Cast.Int(other[t_kaiin.FID_Kaiin]) == p.KaiinID || otherNyukai == null)
+					{
+						continue;
+					}
+					// 退会したのに退会年月日が空の会員データは、期間が分からないので比べない
+					if (otherTaikai == null && Cast.Int(other[t_kaiin.FKaiin_TypeZaiseki]) == (int)eTypeZaiseki.Taikai)
+					{
+						continue;
+					}
+					if (nyukai.Value > (otherTaikai ?? DateTime.MaxValue.Date) || otherNyukai.Value > to)
+					{
+						continue; // 重なっていない
+					}
+
+					string code = Cast.Int(other[t_kaiin.FCD_Kaiin]).ToString().PadLeft(6, '0');
+					notes.Add($"入会年月日（{formatDate(nyukai, false)}）が、同じ人の別の会員データ（会員コード {code}）の在籍期間（{formatDate(otherNyukai, false)}～{formatDate(otherTaikai, false)}）と重なるため、取り込みません");
+				}
+			}
+
+			if (notes.Count > 0)
+			{
+				// 1 項目も取り込まないので、取込項目と、項目ごとの注意は消して、取り込まない理由だけを出す
+				p.Status = eStatus.DateConflict;
+				p.Warning = false;
+				p.Items.Clear();
+				p.Notes = notes;
+			}
+		}
+		#endregion
+		//¶ 2026/12/31 CC ここまで
 
 		#region *** 取込項目の追加 ***
 		void addItem(Person p, Item item)
@@ -1523,6 +1678,12 @@ namespace App
 		{
 			execResult = eResult.Error;
 			LogID = 0;
+
+			//¶ 2026/12/31 CC 取込可の会員が、長すぎて取り込めない変更だけのとき。更新も取込履歴の保存もしない（QA-064）
+			if (Persons.Any(x => x.IsTarget == true && x.Items.Count > 0) == false)
+			{
+				return eResult.NoItem;
+			}
 
 			FormBg_Progress prog = new FormBg_Progress();
 			prog.TitleText = "しばらくお待ちください。";

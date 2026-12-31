@@ -208,7 +208,7 @@ namespace App
         /// <param name="path">指定されているパス</param>
         void showFileNotFound(SFileSelect ctl, string path)
         {
-            SMsgBox.Show(this, $"ファイルが見つかりません。\r\n{path}", this.Text, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            AppMsgBox.Show(this, AppMsgBoxIndex.NotExistKyuDataFile, path);
             ctl.Select();
         }
 
@@ -276,26 +276,20 @@ namespace App
             // 会費群の実績ファイルは組で指定する
             if ((getPath(iFileGunKoza) == "") != (getPath(iFileGunIkai) == ""))
             {
-                SMsgBox.Show(this, "引落口座別集計表と所属医会別引落集計表は、両方を指定してください。\r\n（会費群を規則だけで設定する場合は、両方を空欄にします）",
-                    this.Text, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                AppMsgBox.Show(this, AppMsgBoxIndex.NeedBothKyuDataShukei);
                 return;
             }
 
             if (checkonly == false)
             {
-                //¶ 2026/12/01 CC SU専用の移行画面のため、確認メッセージはAppMsgBoxに定義せず直接表示する（マスター取込と同じ扱い）
-                string msg = "会費・医会会費の移行を実行します。よろしいですか？";
-                MessageBoxIcon icon = MessageBoxIcon.Question;
+                AppMsgBoxIndex confirm = AppMsgBoxIndex.ExecKyuDataKaihi;
 
                 if (chkClearKaihi.Checked == true)
                 {
-                    msg = "指定したファイルと同じ会費区分の会費データを全て削除してから、移行を実行します。\r\n"
-                        + "会費のIDが振り直しになるため、登録済みの会員の会費・会費調整・引落データとの対応が失われます。\r\n"
-                        + "元には戻せません。よろしいですか？";
-                    icon = MessageBoxIcon.Warning;
+                    confirm = AppMsgBoxIndex.ExecKyuDataKaihiClear;
                 }
 
-                if (SMsgBox.Show(this, msg, this.Text, MessageBoxButtons.YesNo, icon) != DialogResult.Yes)
+                if (AppMsgBox.Show(this, confirm) != DialogResult.Yes)
                 {
                     return;
                 }
@@ -403,18 +397,14 @@ namespace App
 
             if (checkonly == false)
             {
-                string msg = "医療機関の移行を実行します。よろしいですか？";
-                MessageBoxIcon icon = MessageBoxIcon.Question;
+                AppMsgBoxIndex confirm = AppMsgBoxIndex.ExecKyuDataIryoKikan;
 
                 if (chkClearIryoKikan.Checked == true)
                 {
-                    msg = "登録済みの医療機関と医療機関の診療科を全て削除してから、移行を実行します。\r\n"
-                        + "医療機関のIDが振り直しになるため、登録済みの会員の所属医療機関との対応が失われます。\r\n"
-                        + "元には戻せません。よろしいですか？";
-                    icon = MessageBoxIcon.Warning;
+                    confirm = AppMsgBoxIndex.ExecKyuDataIryoKikanClear;
                 }
 
-                if (SMsgBox.Show(this, msg, this.Text, MessageBoxButtons.YesNo, icon) != DialogResult.Yes)
+                if (AppMsgBox.Show(this, confirm) != DialogResult.Yes)
                 {
                     return;
                 }
@@ -470,17 +460,14 @@ namespace App
 
             if (checkonly == false)
             {
-                string msg = "会員の移行を実行します。よろしいですか？";
-                MessageBoxIcon icon = MessageBoxIcon.Question;
+                AppMsgBoxIndex confirm = AppMsgBoxIndex.ExecKyuDataKaiin;
 
                 if (chkClearKaiin.Checked == true)
                 {
-                    msg = "登録済みの会員と、会員に紐づくデータ（会費・診療科・学会・異動情報・会費調整・引落データ）を全て削除してから、移行を実行します。\r\n"
-                        + "元には戻せません。よろしいですか？";
-                    icon = MessageBoxIcon.Warning;
+                    confirm = AppMsgBoxIndex.ExecKyuDataKaiinClear;
                 }
 
-                if (SMsgBox.Show(this, msg, this.Text, MessageBoxButtons.YesNo, icon) != DialogResult.Yes)
+                if (AppMsgBox.Show(this, confirm) != DialogResult.Yes)
                 {
                     return;
                 }
@@ -538,10 +525,7 @@ namespace App
 
             if (checkonly == false)
             {
-                string msg = "参加医会・支払方法の移行を実行します。\r\n"
-                    + "参加医会のExcelにある会員の会費（医師会会費・医会会費）を、Excelの内容に入れ替えます。よろしいですか？";
-
-                if (SMsgBox.Show(this, msg, this.Text, MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                if (AppMsgBox.Show(this, AppMsgBoxIndex.ExecKyuDataSankaIkai) != DialogResult.Yes)
                 {
                     return;
                 }

@@ -88,7 +88,7 @@ namespace App
 		public const string BackUpFileExt = "dbz";
 		/// <summary>バックアップ用テンポラリフォルダ</summary>
 		public const string TempBackupFolder = "temp_bk";
-		/// <summary>リストア用テンポラリフォルダ</summary>
+		/// <summary>リストア用テンポラリフォルダ。復元の前後に中身ごと消すので、ほかの用途に使わないこと</summary>
 		public const string TempRestoreFolder = "temp_re";
 		/// <summary>DB拡張子</summary>
 		public const string DBExt = "db";

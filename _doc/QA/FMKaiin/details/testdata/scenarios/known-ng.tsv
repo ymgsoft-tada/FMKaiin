@@ -1,7 +1,4 @@
 シナリオ	失敗する所	番号	メモ	中身の印
-F002-ro	msgbox OK 何らかの理由により	QA-045	実際は「[成功] データの復元に成功しました。アプリケーションを再起動します。」	6ad9ad49
-F002-stale	msgbox OK 何らかの理由により	QA-046	実際は「[成功] データの復元に成功しました。アプリケーションを再起動します。」	6ad9ad49
-F002-stale	(#errlog-ok)	QA-046	復旧が通るので、期待した「復元するData.dbが見つかりません」の書き込みが無い。上の NG の続き	b1b741be
 F002-zip	must expect-file out\other.zip missing	QA-047	「.zip」と打つと other.zip ができる	efb5c667
 F003-search	must expect-value dvKaiin.Count 0	QA-051	「%」の 1 字で、全員（45 件）が出る	c688415b
 F003-search	must expect-tooltip 日付	QA-003	誕生日 1970/2/30 で、欄の横の知らせが出ない	d4041637
@@ -13,13 +10,10 @@ F004-1-baddate	expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE CD_Kaiin = 10020	
 F004-1-blankname	expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE CD_Kaiin = 10020	QA-008	実際 1。空白だけの氏名で登録された。ここで止まる	fbf22b79
 F004-1-cancel-errlog	(err.log)	QA-010	CanUpdate「書き戻す先の行がありません。」	6a240eae
 F004-1-ishikai-blank	expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE CD_Kaiin = 10020	QA-006	実際 1。名称が空の医師会会費の行のまま登録された。ここで止まる	fbf22b79
-F004-1-ishikai-mismatch	expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE CD_Kaiin = 10020	QA-007	実際 1。日医の行に県医の会費のまま登録された。ここで止まる	fbf22b79
 F004-1-required	must expect-tooltip 日付	QA-003	5 か所（登録日 2026/2/30 で F11、誕生日 2/30・1900/2/29・abc、卒業年月 1990/13）で欄の横の知らせが出ない	6d5ef4ef
 F004-2-hidden-ikai	wait FormKaiin2	QA-055	Tab で通ると参加医会の行の名称が空になり、F11 で登録できず入力の画面に残る。2 回とも同じ。ここで止まる	6319eadb
 F004-2-hidden-kaihi	must expect-sql 3 SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = 13 AND KaihiTypeIkai IN (1,2,3) AND ID_Kaihi > 0	QA-055	実際 2。県医の会費の行が消えた	504f61a9
 F004-2-hidden-kaihi	must expect-sql 15933 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE ID_Kaiin = 13 AND Hiki_DateYM = #2027/01/01#	QA-055	実際 12750	eb201f84
-F004-2-shitei-bank	expect-sql 0 SELECT Kaiin_Shiteii FROM t_kaiin WHERE CD_Kaiin = 10001	QA-057	実際 1026。チェックが元に戻って登録された。ここで止まる	e37b5eff
-F004-2-shitei-f12	msgbox No	QA-056	破棄の確かめが出ずに一覧に戻った。2 回とも同じ。ここで止まる	acb02ec1
 F004-3-boundary	must expect-sql 2000 SELECT SUM(h.Hiki_Cost) FROM t_hikiotoshi AS h INNER JOIN t_kaiin AS k ON h.ID_Kaiin = k.ID_Kaiin WHERE k.Kaiin_Name = '写し3' AND h.Hiki_DateYM = #2027/01/01# AND h.Hiki_Shiharai = 1	QA-002	実際 4000。口座と現金の 2 行が口座①にまとまった	7398d666
 F004-3-boundary	must expect-sql 2000 SELECT SUM(h.Hiki_Cost) FROM t_hikiotoshi AS h INNER JOIN t_kaiin AS k ON h.ID_Kaiin = k.ID_Kaiin WHERE k.Kaiin_Name = '写し3' AND h.Hiki_DateYM = #2027/01/01# AND h.Hiki_Shiharai = 9	QA-002	実際は行なし（現金が 0 円）	192406f2
 F005-main	must expect-tooltip 日付	QA-003	異動日 2026/2/30 で、欄の横の知らせが出ない	d4041637
@@ -27,21 +21,15 @@ F006-delete-fetch	must expect-sql -5250 SELECT KCS_Cost FROM t_kaiin_chosei WHER
 F006-input	must expect-tooltip 日付	QA-003	月分 2027/13 で、欄の横の知らせが出ない（「空欄にする事はできません。」が出ている）	79ce3067
 F006-qa003	must expect-tooltip 日付	QA-003	2026/13 のまま知らせなしに登録されて画面が閉じた。2 回とも同じ	ba0c3e32
 F006-qa003	wait FormKaiin2_DlgChosei	QA-003	画面が閉じたので、ここで止まる	7131dc03
-F007-T01-overflow	must expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 5 AND LEN(Kaiin_Addr1) = 255	QA-064		33197bf3
-F007-T01-overflow	must expect-sql 0 SELECT COUNT(*) FROM t_mamis_log_detail WHERE ID_Kaiin = 5 AND MLD_ItemName = '住所' AND LEN(MLD_After) > 255	QA-064		33197bf3
 F007-main	must expect-text lblSummary CSVの会員数：14名*	QA-065・QA-067		65f97d39
 F007-main	must expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 2 AND Kaiin_Mail1 = 'g12.b1@example.jp'	QA-065		df23617f
 F007-main	must expect-table-lacks dvHead 取込可	QA-065		5fe4e2f4
 F007-main	wait-long FormMamisImport2_DlgConfirm 60	QA-066	引用符で囲んだパスで「ファイルが存在しません。」	d7bc5f87
 F007-probe	(err.log)	QA-068	壊れた引用符の CSV で MalformedLineException が err.log に書かれる	6a240eae
 F008-T01-lock	must expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 1 AND Kaiin_Post = '251-0000'	QA-071	取込の失敗の知らせの後、郵便番号が 251-0099 に変わっている	df23617f
-F008-T02-inv	must expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 10 AND Kaiin_DateNyukai = #2010/04/01#	QA-072		33197bf3
-F008-T02-inv	must expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 16 AND Kaiin_DateTaikai < Kaiin_DateNyukai	QA-072		33197bf3
 F009-items	msgbox Yes	QA-073	チェックを変えた後の F12 で、変更を破棄するかの確かめが出ない。2 回とも同じ	e82617cf
-F010-keep	expect-value iKaiinTo.SelectedValue 2	QA-074		b89e5a1e
 F010-unknown	must msgbox-none	QA-004	帳票が出た	c0182c8b
 F010-unknown	wait FormOutKaiinJoho2	QA-004	帳票が出た	912bd994
-F011-keep	expect-value iKaiinTo.SelectedValue 2	QA-074		b89e5a1e
 F011-unknown	must msgbox-none	QA-004	帳票が出た	233066dc
 F011-unknown	wait FormOutKaiinList2	QA-004	帳票が出た	8d31a6aa
 F012-2-unknown-kumi	must msgbox-none	QA-004	帳票が出た	30d98f62
@@ -84,8 +72,6 @@ F034-input	must expect-text iDateYM R08/12	QA-005		d1312771
 F034-nodate	must expect-focus iDateYM	QA-003		b8dc8dcc
 F034-nodate	must expect-tooltip [	QA-003	2 か所	44c4d40f
 F034-nodate	must expect-focus iDate	QA-003		ca4e67ce
-F035-blank-bank	must expect-sql 1 SELECT ID_Bank FROM t_basic	QA-091	実際は空（振込元が空で登録された）	852db95a
-F035-blank-bank	wait FormMasterBasic2	QA-091	F11 で画面が閉じる。ここで止まる。2 回とも同じ	abf3e9e3
 F035-cancel	must expect-value iBank.SelectedValue 2	QA-090	実際 1（取り消した選び直し）	80be83c8
 F035-cancel	照らし: 取り消した名称	QA-090	請求書に出ている	3efac01c
 F035-cancel	照らし: 登録済みの名称	QA-090	請求書に出ていない	f56e3518
@@ -102,13 +88,10 @@ F042-F044-F046-QA005	must expect-sql 0 SELECT COUNT(*) FROM t_iryokikan WHERE IR
 F042-F044-F046-QA005	must expect-tooltip 空欄にする事はできません	QA-008	空白だけの名前で登録されて画面が閉じる	ba0c3e32
 F042-F044-F046-QA005	key F12	QA-008	画面が閉じたので、ここで止まる	361cdcac
 F042-F044-F046-QA005	(err.log)	QA-005	UpdateRowValue で SRK_Code に見えない字の入った値を入れられない	6a240eae
-F042-T01	wait FormMasterBankCode2_DlgEntry	QA-100	使われている支店コードの訂正の F11 で画面が閉じる。2 回とも同じ	a0211312
 F043-F044	expect-tooltip 空欄	QA-008	空白だけの名称で登録され、画面が閉じる（操作の対象の画面が無くなる）	361cdcac
-F045-F046	must expect-sql 0 SELECT COUNT(*) FROM t_iryokikan WHERE IRK_Code = 99998 AND IRK_Kana = 'かんじ漢字ｶﾅ'	QA-101	施設カナにひらがな・漢字が入る	33197bf3
 F045-F046	must expect-sql 0 SELECT COUNT(*) FROM t_iryokikan_shinryoka AS s INNER JOIN t_iryokikan AS k ON s.ID_Iryokikan = k.ID_Iryokikan WHERE k.IRK_Code = 99998 AND s.ID_Shinryoka IS NULL	QA-102		33197bf3
 F045-F046	must expect-sql 1 SELECT COUNT(*) FROM t_iryokikan_shinryoka AS s INNER JOIN t_iryokikan AS k ON s.ID_Iryokikan = k.ID_Iryokikan WHERE k.IRK_Code = 99998	QA-102	期待 1 / 実際 3	5bdc081c
 F045-F046	(err.log)	QA-010	「CanUpdate 書き戻す先の行がありません。」が 2 回。診断（医療機関マスタの追加で診療科目を 1 行足して F11）でも出た。台帳の QA-010 と同じ文だが、QA-010 の対象に F046 は入っていない	6a240eae
-F046-T03	must expect-sql 0 SELECT COUNT(*) FROM t_iryokikan WHERE IRK_Name = '長い併設' AND LEN(IRK_Memo) < 300	QA-103		33197bf3
 F046-T03	expect-tooltip 空欄	QA-008	空白だけの施設名で登録され、画面が閉じる	361cdcac
 F048-T01	must expect-text iCode 77777	QA-005	見えない字が入る（表示は同じに見える）	7907485f
 F048-T01	must expect-text iShitenCD 611	QA-005		c9a26f21
@@ -117,7 +100,6 @@ F048-T01	expect-sql 1 SELECT COUNT(*) FROM t_kaihi WHERE Kaihi_Name = '制御文
 F048-T01	(err.log)	QA-005	UpdateRowValue が 77777・611 を数に直せずに書いた例外（QA-005 のわけのとおり）	6a240eae
 F048-T02	expect-sql 0 SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi = 77701	QA-008		fbf22b79
 F050-kaiin	must expect-sql 0 SELECT COUNT(*) FROM t_iryokikan WHERE IRK_Name IS NULL OR IRK_Name = ''	QA-105		33197bf3
-F050-kaiin	must expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE CD_Kaiin = 20002 AND Kaiin_TypeZaiseki = 1 AND Kaiin_DateTaikai IS NOT NULL AND Kaiin_DateTaikai <= Date()	QA-104		33197bf3
 F052-tab	expect-focus vScroll	QA-108	Tab で上下の量へ移れない（btnClear へ飛ぶ）	c5451dae
 G11-F019-ops	must expect-value iKaiinFrom.Text	QA-077		db9f0d16
 G11-atena-csv	照らし: 宛名ラベルに、住所の改行の後の「二行目」も出る（QA-136） :	QA-136	CSV の側の確かめは合格	7d316542
@@ -148,14 +130,6 @@ G4-F021-qa083-later	must expect-value iTotalCost.Value 271466	QA-083		65092f33
 G5-xls-lock-F032	msgbox OK 使用されている	QA-086		c9974947
 G5-xls-lock-F033	msgbox OK 使用されている	QA-086		c9974947
 G5-xls-lock-F034	msgbox OK 使用されている	QA-086		c9974947
-G6-K41-t42-obs	照らし: FB データが同じ	QA-100		80a7bddb
-G6-K41-t42-obs	照らし: FB の結果のログが同じ	QA-100		8040057f
-G6-K41-t42-obs	照らし: r015 の PDF の文字が同じ	QA-100		c8a2355d
-G6-K41-t42-obs	照らし: r013 の PDF の文字が同じ	QA-100		5c9bad84
-G6-K41-t42-obs	照らし: r017 の PDF の文字が同じ	QA-100		5c9bad84
-G6-K41-t42-obs	照らし: r013 の表が同じ	QA-100		09a27870
-G6-K41-t42-obs	照らし: r017 の表が同じ	QA-100		09a27870
-G6-K41-t42-obs	照らし: 総合振込（R029）の sheet1.xml のセルが同じ	QA-100		90c67785
 R001-boundary	照らし: r004-0: 欄 ＝ DB（医療機関 1）	QA-114	組コード 0・開設主体が空に「00　１グループ」「国」が出る	9ce161dd
 R001-boundary	照らし: r004-2: 欄 ＝ DB（医療機関 30002）	QA-114	組コード 0・開設主体が空に「00　１グループ」「国」が出る	54698f53
 R001-boundary	照らし: r004-5: 欄 ＝ DB（医療機関 30011）	QA-114	組コード 0・開設主体が空に「00　１グループ」「国」が出る	ef010212
@@ -444,7 +418,6 @@ X05-kikan	must expect-value dvIryokikanShinryo.Count 3	QA-083		504f61a9
 X05-kyu	must expect-sql 19 SELECT COUNT(*) FROM t_kaiin	QA-071		8533e04f
 X05-kyu-clear	must expect-sql 19 SELECT COUNT(*) FROM t_kaiin	QA-071		9121910c
 X05-kyu-clear	must expect-sql 101 SELECT COUNT(*) FROM t_kaiin_kaihi	QA-071		1d7214a2
-X05-rs-ro	(起動)	QA-045	「成功」と出て再起動した	9434290c
 X07-102	(err.log)	QA-010	引落データの個別の再作成（F6）の後に「CanUpdate 書き戻す先の行がありません。」	6a240eae
 X07-106	monkey 106 300 keys	QA-135	負荷用のデータで年間会費徴収明細書の F9。30 秒たっても画面が落ち着かない（遅いだけで、ほかのシナリオでは約 106 秒で出る）	1770d842
 X07-108	(err.log)	QA-005 QA-010	UpdateRowValue で BCD_Code に見えない字（0x1F）の入った値「<\x1f>」を入れられない（QA-005）。続けて CanUpdate「書き戻す先の行がありません。」（QA-010）。DB の不変条件は崩れていない	6a240eae
@@ -473,9 +446,7 @@ redo-K41-ctrl	照らし: ヘッダーに見えない字（0x1E）が無い	QA-00
 redo-K41-ctrl	照らし: 委託者コード（5〜14 バイトめ）が数字だけ	QA-005		f98807db
 redo-K41-ctrl	照らし: 口座番号（97〜103 バイトめ）が数字だけ	QA-005		9d69f2ee
 redo-K41-ctrl	照らし: 請求書の口座番号が 7 桁（0 埋め）で出る	QA-005		4075ba9f
-redo-K41-t42	wait FormMasterBankCode2_DlgEntry	QA-100	同上。2 回とも同じ	a0211312
 redo-RB-prog-dpi	wait-long FormBg_Progress 30	道具	製品の誤りではない。進行状況の画面が wait の前に閉じて捕まらない（いちばん手前は FormLogView2）。2 回とも同じ。#look のシナリオなので、控えに持つかは親が決める	1151a375
-redo-RC-k21-master	must expect-sql 0 SELECT COUNT(*) FROM t_iryokikan WHERE IRK_Code = 99999 AND IRK_Kana = 'かな漢字ｶﾅ'	QA-101		33197bf3
 redo-RE-K13-kaihi	must expect-sql 0 SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi = 99003 AND INSTR(Kaihi_Name, CHR(10)) > 0	QA-105		33197bf3
 redo-RE-K35-ctrl6	must expect-text iIryoFrom 20002	QA-005	F012-2。見た目は 20002 だが見えない字が入る（2 か所）	a79c0e6c
 redo-RE-K35-ctrl6	must expect-value iIryoFrom.SelectedValue 2	QA-005	欄を離れると空になる（2 か所）	f22261db

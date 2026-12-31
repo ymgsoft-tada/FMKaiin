@@ -517,6 +517,14 @@ namespace App
 					error($"{who}：入会年月日が入力されていません。");
 				}
 
+				//¶ 2026/12/31 CC 在籍区分と退会年月日の食い違いを知らせる（QA-104）。条件は、会員データの画面の登録時の検査（FormKaiin2_DlgEntry の NeedZaisekiTaikai）と同じ。
+				//¶ 2026/12/31 CC 退会年月日が明日以降のときは、退会の予定なので知らせない。移行は止めないので、エラーではなく警告にする。在籍区分が正しくない行は、上でエラーにしているので除く
+				if (rec.Zaiseki != (int)eTypeZaiseki.None && rec.Zaiseki != (int)eTypeZaiseki.Taikai &&
+					rec.DateTaikai != null && rec.DateTaikai.Value.Date <= DateTime.Today)
+				{
+					Log.Apend(LogTable.eStatus.Warning, $"{who}：退会年月日が「{rec.DateTaikai.Value:yyyy/MM/dd}」ですが、在籍区分「{getValue(src, COL_Zaiseki)}」のまま登録します。「退会」にしてください。");
+				}
+
 				// 本人の連絡先
 				rec.Post = formatPost(getValue(src, COL_Post));
 				rec.Addr1 = getValue(src, COL_Addr1);

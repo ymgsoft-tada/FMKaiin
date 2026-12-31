@@ -1,7 +1,7 @@
 # F050 会員・医療機関・会費: 必須のファイル・対象外のファイル・誤りの行の扱いと、会員と医療機関の突合・移行
 #   期待値: forms/F050.md で正しいとした動き（誤りが 1 つでもあれば何も更新しない。突合では DB は変わらない。同じファイルの 2 回めの移行は「変更なし」）
-#   名称の無い医療機関は、画面と同じく名称を必須にして止める（QA-105 の正しくは）。在籍区分「在籍」で今日より前の退会年月日がある会員は、誤りにして止める（QA-104 の正しくは）
-#   どちらも、直し方（行の誤りにするか、警告にするか）で後ろの流れが変わるので、移行の後の DB を must で見る
+#   名称の無い医療機関は、画面と同じく名称を必須にして止める（QA-105 の正しくは）。在籍区分「在籍」で今日より前の退会年月日がある会員（20002）は、突合と移行の結果に警告を出し、移行は止めない（QA-104）
+#   どちらも、移行の後の DB を must で見る
 #   移行の前後の DB は F007-difftsv.py で全列を比べる（このシナリオの外）
 # SU のパスワードは書かない。流す前に testdata/tools/fill-su-password.ps1 で埋めた写しを作る（testdata/README.md）
 #   CSV のパスは、gen.py（F007/F007-gen.py）で作った W/scen/G12/data を指す。別の場所に作ったら書き換える
@@ -100,6 +100,7 @@ click btnKaiinCheck
 wait-long FormLogView2 60
 show-table Table
 must expect-table-contains Table 突合のみ実行します
+must expect-table-contains Table （20002）：退会年月日が
 click btnClose
 wait FormKyuDataIko2
 must expect-sql 19 SELECT COUNT(*) FROM t_kaiin
@@ -111,7 +112,7 @@ capture kaiin-exec
 click btnClose
 wait FormKyuDataIko2
 show-sql SELECT COUNT(*) FROM t_kaiin
-must expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE CD_Kaiin = 20002 AND Kaiin_TypeZaiseki = 1 AND Kaiin_DateTaikai IS NOT NULL AND Kaiin_DateTaikai <= Date()
+must expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE CD_Kaiin = 20002 AND Kaiin_TypeZaiseki = 1 AND Kaiin_DateTaikai IS NOT NULL AND Kaiin_DateTaikai <= Date()
 click btnKaiinExec
 msgbox Yes
 wait-long FormLogView2 60

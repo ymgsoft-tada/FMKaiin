@@ -53,7 +53,7 @@ type iShisetsuKana ｶｸﾆﾝ
 type iShisetsuTsusho {通*31}
 must expect-text iShisetsuTsusho 通通通通通通通通通通通通通通通通通通通通通通通通通通通通通通
 type iShisetsuTsushoKana {ﾂ*31}
-must expect-text iShisetsuTsushoKana ﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂ
+must expect-text iShisetsuTsushoKana ﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂﾂ
 type iPost1 2510000
 must expect-text iPost1 251
 type iPost2 0000
@@ -84,7 +84,7 @@ key F11
 wait FormMasterIryoKikan2
 must expect-value dvKikan.Count 7
 expect-sql 1 SELECT COUNT(*) FROM t_iryokikan WHERE IRK_Code = 99999
-must expect-sql 32/ｶｸﾆﾝ/30/30/251-0000/30/30/04669-1234-67890/9999/41/0 SELECT LEN(IRK_Name) & '/' & IRK_Kana & '/' & LEN(IRK_Tsusho) & '/' & LEN(IRK_TsushoKana) & '/' & IRK_Post & '/' & LEN(IRK_Addr1) & '/' & LEN(IRK_Addr2) & '/' & IRK_Tel1 & '/' & IRK_Kyoka & '/' & LEN(IRK_Memo) & '/' & IRK_TaikaiKbn FROM t_iryokikan WHERE IRK_Code = 99999
+must expect-sql 32/ｶｸﾆﾝ/30/31/251-0000/30/30/04669-1234-67890/9999/41/0 SELECT LEN(IRK_Name) & '/' & IRK_Kana & '/' & LEN(IRK_Tsusho) & '/' & LEN(IRK_TsushoKana) & '/' & IRK_Post & '/' & LEN(IRK_Addr1) & '/' & LEN(IRK_Addr2) & '/' & IRK_Tel1 & '/' & IRK_Kyoka & '/' & LEN(IRK_Memo) & '/' & IRK_TaikaiKbn FROM t_iryokikan WHERE IRK_Code = 99999
 # FAX の一部だけ（QA-017。決まるまでいまの動き: 「0466--」で保存される）
 must expect-sql 0466-- SELECT IRK_Fax1 FROM t_iryokikan WHERE IRK_Code = 99999
 must expect-sql 1 SELECT COUNT(*) FROM t_iryokikan_shinryoka AS s INNER JOIN t_iryokikan AS k ON s.ID_Iryokikan = k.ID_Iryokikan WHERE k.IRK_Code = 99999

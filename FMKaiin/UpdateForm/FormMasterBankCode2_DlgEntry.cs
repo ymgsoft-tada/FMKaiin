@@ -245,6 +245,27 @@ namespace App
                 }
             }
 
+            //¶ 2026/12/31 CC 使用中の銀行・支店は、削除と同じく、訂正でコードを変えられないようにした（変えると、そのコードを使う口座が帳票で空になる）（QA-100）
+            // 使用中かどうかは、画面を開いたときのコードで調べる。コードを変えていなければ、名称などの訂正は止めない
+            if (Mode == eMode.Edit)
+            {
+                t_bank_code src = new t_bank_code(srcrow);
+                t_bank_code edit = new t_bank_code(editrow);
+
+                bool changedBank = (edit.BCD_Code != src.BCD_Code);
+                bool changedShiten = (edit.BCD_CodeShiten != src.BCD_CodeShiten);
+
+                if ((changedBank == true || changedShiten == true) &&
+                    AppGlobal.DB.CheckUsedBankCode(src.BCD_Code, src.BCD_CodeShiten) == true)
+                {
+                    STextBox ctl = (changedBank == true) ? iBankCode : iShitenCode;
+
+                    ctl.Select();
+                    appToolTip.Show(ctl, AppToolTipIndex.UsedBankCode);
+                    return false;
+                }
+            }
+
             return true;
         }
 

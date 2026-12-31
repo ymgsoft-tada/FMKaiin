@@ -1,5 +1,5 @@
 # F046 医療機関マスタの追加・訂正: 併設施設その他に 300 字を貼り付けて登録する、標榜科目の削除の取り消し、空白だけの施設名
-#   期待値: 255 字を超える値は、知らせなしに切れて保存されない（入らないか、登録を止めて知らせる。QA-103）。どちらで直すかは決まっていない。ここでは「切れた値が保存されていない」を見る
+#   期待値: 255 字を超える値は、知らせなしに切れて保存されない（QA-103）。255 字までしか入らない形に直したので、欄に入った字数と DB の字数が同じ（255 字）であることを見る
 #   標榜科目を消して F12 で取り消すと、DB の行は残る（forms/F046.md の B6）。空白だけの施設名は空と同じに「空欄」で止める（QA-008 の正しくは）。止まると後ろが流れないので、いちばん後ろに置いた
 #   足した命令の一覧と動かし方は、testdata/tools/qa-commands.md
 #qa QA-103 QA-008
@@ -16,12 +16,12 @@ show-text iCode
 type iShisetsuName 長い併設
 set chkEtc checked:true
 paste iHeisetsu {併*300}
-show-text iHeisetsu
+must expect-text iHeisetsu 併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併併
 key F11
 wait FormMasterIryoKikan2
 show-value dvKikan.Count
 show-sql SELECT COUNT(*) FROM t_iryokikan WHERE IRK_Name = '長い併設'
-must expect-sql 0 SELECT COUNT(*) FROM t_iryokikan WHERE IRK_Name = '長い併設' AND LEN(IRK_Memo) < 300
+must expect-sql 1 SELECT COUNT(*) FROM t_iryokikan WHERE IRK_Name = '長い併設' AND LEN(IRK_Memo) = 255
 # 訂正: 標榜科目を消して取り消す
 type iCodeIryo 20002
 select-row grid 0
