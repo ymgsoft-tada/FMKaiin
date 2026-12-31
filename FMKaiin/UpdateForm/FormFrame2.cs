@@ -20,7 +20,8 @@ namespace App
 	/// <remarks>
 	/// [作成者 K.Tada] の FormFrame をもとに作った。
 	/// </remarks>
-	public partial class FormFrame2 : Form
+	//¶ 2026/12/31 CC 日付の欄（SDateBox）が、読めない日付を元の値へ戻したときの知らせを受ける（ISDateInputRevertedReceiver。QA-003）
+	public partial class FormFrame2 : Form, ISDateInputRevertedReceiver
 	{
 		#region *** API ***
 		/// <summary>
@@ -120,6 +121,14 @@ namespace App
 		/// 画面の DPI に合わせた拡大（scaleForDeviceDpi）を実行済みか
 		/// </summary>
 		bool scaledForDeviceDpi = false;
+		//¶ 2026/12/31 CC 追加（QA-003）
+		/// <summary>
+		/// 日付の欄が、読めない日付を元の値へ戻したときの知らせ（OnDateInputReverted）に使うツールチップ。
+		/// 画面の知らせ（appToolTip）とは別に持つ。appToolTip は、次の知らせを出すときに前の知らせを消すので、同じものを使うと、
+		/// 日付の知らせと、同じ操作で出た画面の知らせ（空欄・重複など）の、先に出たほうが消える。
+		/// 同じ欄を指す知らせは、後から出したほうだけが残る（SToolTip の決まり）。
+		/// </summary>
+		AppToolTip appDateToolTip = null;
 		#endregion
 
 		#region *** Property ***
@@ -454,6 +463,8 @@ namespace App
 
 			// ツールチップの初期化
 			appToolTip = new AppToolTip(this);
+			//¶ 2026/12/31 CC 日付の欄の知らせの分（QA-003）
+			appDateToolTip = new AppToolTip(this);
 
 			//■ 継承先の固定位置で表示
 			if (startPositionFixed == true)
@@ -620,6 +631,33 @@ namespace App
 			{
 				FormCommon.EnterFocusKeyPress(sender, e);
 			}
+		}
+
+		//¶ 2026/12/31 CC 追加（QA-003）。前は、知らせなしに元の値へ戻り、そのまま登録や出力が進んでいた
+		/// <summary>
+		/// 画面の中の日付の欄（SDateBox）が、入力された字を日付として読めずに、入力する前の値へ戻したときに呼ばれます。
+		/// その欄のすぐ下に、戻したことを知らせます。
+		/// </summary>
+		/// <remarks>
+		/// 欄が自分の親をたどって知らせてくるので、画面ごと・欄ごとにイベントをつながなくても、タブの中の欄や、一覧のセルに重ねた欄の分も届く。
+		/// ファンクション キーは、ここで知らせを受けると、その 1 回は処理を実行しない（FunctionKeyBinder.Exec）。もう一度押すと、戻した値で進む。
+		/// 画面が自分の文で知らせたいときは、その欄の InputReverted イベントで Handled を true にする（ここへは届かなくなる）。
+		/// </remarks>
+		void ISDateInputRevertedReceiver.OnDateInputReverted(SDateBox box, SDateBoxInputRevertedEventArgs e)
+		{
+			// カレンダーを開くための確定では、知らせない（同じ場所にカレンダーが開いて重なる。日付は、そのままカレンダーで選べる）
+			if (e.OpensCalendar == true)
+			{
+				return;
+			}
+
+			// ツールチップは Load で作る
+			if (appDateToolTip == null)
+			{
+				return;
+			}
+
+			appDateToolTip.Show(box, e.RevertedToEmpty == true ? AppToolTipIndex.DateUnreadableCleared : AppToolTipIndex.DateUnreadableReverted);
 		}
 		#endregion
 

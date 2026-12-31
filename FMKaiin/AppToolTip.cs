@@ -137,6 +137,14 @@ namespace App
 		/// 同じ月分・同じ会費が、ほかの行に登録されています。ほかの月分か会費を指定してください。
 		/// </summary>
 		DuplicateKaihiYM,
+		/// <summary>
+		/// 入力された値は日付として読めないので、元の日付に戻しました。
+		/// </summary>
+		DateUnreadableReverted,
+		/// <summary>
+		/// 入力された値は日付として読めないので、空に戻しました。
+		/// </summary>
+		DateUnreadableCleared,
 	}
 	
 	/// <summary>
@@ -218,6 +226,14 @@ namespace App
 				ToolTipIcon.Warning,
 				"重複しています。",
 				"同じ月分・同じ会費が、ほかの行に登録されています。ほかの月分か会費を指定してください。"),
+			new AppToolTipData(
+				ToolTipIcon.Warning,
+				"日付として読めません",
+				"入力された値は日付として読めないので、元の日付に戻しました。"),
+			new AppToolTipData(
+				ToolTipIcon.Warning,
+				"日付として読めません",
+				"入力された値は日付として読めないので、空に戻しました。"),
 		};
 	}
 	

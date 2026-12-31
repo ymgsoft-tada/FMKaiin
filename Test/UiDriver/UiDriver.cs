@@ -1190,13 +1190,8 @@ internal static class UiDriver
 			shown = null;
 			Ui(form, delegate ()
 			{
-				object app = Field(form, "appToolTip");
-				object tip = (app != null) ? Field(app, "toolTip") : null;
-				Form popup = (tip != null) ? Field(tip, "_popup") as Form : null;
-				if (popup != null && popup.IsDisposed == false && popup.Visible == true)
-				{
-					shown = "[" + Convert.ToString(Field(popup, "_caption")) + "] " + Convert.ToString(Field(popup, "_text"));
-				}
+				//¶ 2026/12/31 CC 日付の欄の知らせ（appDateToolTip）も見る。2 つ出ているときは、両方をつなげる（QA-003）
+				shown = ToolTipText(form);
 			});
 
 			if (shown != null && shown.IndexOf(text, StringComparison.Ordinal) >= 0)
@@ -1207,6 +1202,38 @@ internal static class UiDriver
 		}
 
 		throw new ScenarioException("エラー表示に「" + text + "」がありません。表示中: " + (shown ?? "なし"));
+	}
+
+	//¶ 2026/12/31 CC 追加（QA-003）
+	/// <summary>
+	/// 画面が出している入力エラーの表示（SToolTipPopup）を集める。画面の知らせ（appToolTip）と、日付の欄の知らせ（appDateToolTip）の 2 つがある。
+	/// 画面のスレッドで呼ぶこと。
+	/// </summary>
+	private static List<Form> ToolTipPopups(Form form)
+	{
+		List<Form> popups = new List<Form>();
+		foreach (string name in new string[] { "appToolTip", "appDateToolTip" })
+		{
+			object app = FieldOrNull(form, name);
+			object tip = (app != null) ? Field(app, "toolTip") : null;
+			Form popup = (tip != null) ? Field(tip, "_popup") as Form : null;
+			if (popup != null && popup.IsDisposed == false && popup.Visible == true)
+			{
+				popups.Add(popup);
+			}
+		}
+		return popups;
+	}
+
+	/// <summary>出ている入力エラーの表示の、見出しと本文。2 つ出ていれば「 ／ 」でつなげる。出ていなければ null。画面のスレッドで呼ぶこと。</summary>
+	private static string ToolTipText(Form form)
+	{
+		string shown = null;
+		foreach (Form popup in ToolTipPopups(form))
+		{
+			shown = (shown != null ? shown + " ／ " : "") + "[" + Convert.ToString(Field(popup, "_caption")) + "] " + Convert.ToString(Field(popup, "_text"));
+		}
+		return shown;
 	}
 
 	/// <summary>このプロセスが出している、OS 標準のダイアログ（クラス #32770）を探す。無ければ IntPtr.Zero。</summary>

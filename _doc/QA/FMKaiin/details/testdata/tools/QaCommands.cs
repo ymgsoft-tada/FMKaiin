@@ -605,13 +605,7 @@ internal static partial class UiDriver
 		Thread.Sleep(200);
 		Ui(form, delegate ()
 		{
-			object app = FieldOrNull(form, "appToolTip");
-			object tip = app != null ? FieldOrNull(app, "toolTip") : null;
-			Form popup = tip != null ? FieldOrNull(tip, "_popup") as Form : null;
-			if (popup != null && popup.IsDisposed == false && popup.Visible == true)
-			{
-				shown = "[" + Convert.ToString(Field(popup, "_caption")) + "] " + Convert.ToString(Field(popup, "_text"));
-			}
+			shown = ToolTipText(form) ?? "なし";
 		});
 		return shown;
 	}
