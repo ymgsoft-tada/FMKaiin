@@ -9,6 +9,7 @@
   - チェックリスト.md には書かない。書き込みは details/queue に 1 件 1 ファイルで置き、/appfix refresh が チェックリスト.md へ移して消す。
     何人かが同時に書いても、git で競合しないようにするため。2 人が同じ番号に違う答えを書いたときは、画面に両方を出して選んでもらう
   - /appfix も、修正の記録などを同じ所に置く。それも重ねて出し、「反映待ち」と付ける
+  - 修正の記録が OK・決定済みの行には、人が「OK確定」か「差戻」の印を付けられる。印は、修正の記録の先頭に書く。/appfix refresh が、OK確定の行を済みの文書へ移す
   - 画面には、チェックリスト.md に書き込みを重ねて出す。追加した行は、仮の番号（NEW-日時-guid）で、表のいちばん下に出る
   - 行は「通し」ではなく番号で探す。列は見出しの名前で探す
   - 画像を相対パスで出すので、チェックリスト.md と同じフォルダーに置く
@@ -55,6 +56,10 @@ tr.hit > * { background: #e3f0ff; }
 .picks .comment-button { margin-left: auto; }
 .picks .comment-button[aria-pressed="true"] { background: #d00000; border-color: #d00000; }
 .edit textarea.comment { color: #d00000; }
+.review { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.review button { padding: 1px 9px; }
+.review button[aria-pressed="true"] { background: #1a8a3a; border-color: #1a8a3a; color: #fff; }
+.review button[data-word="差戻"][aria-pressed="true"] { background: #d00000; border-color: #d00000; }
 .small { margin-top: 4px; padding: 0 9px; }
 tbody th .small { padding: 0 4px; font-size: 12px; white-space: nowrap; }
 tr:not(.dirty) .undo, tr.added .undo { display: none; }
@@ -89,6 +94,7 @@ tr.removed textarea { color: #777; text-decoration: line-through; background: #e
   <div class="bar" id="filters" hidden>
     <label><input type="radio" name="state" value="todo" checked>未回答 <span data-count="todo"></span></label>
     <label><input type="radio" name="state" value="answered">回答済み（直し終わっていない） <span data-count="answered"></span></label>
+    <label><input type="radio" name="state" value="comment">コメントのみ <span data-count="comment"></span></label>
     <label><input type="radio" name="state" value="done">OK・決定済み <span data-count="done"></span></label>
     <label><input type="radio" name="state" value="new">追加した行（番号を待っている） <span data-count="new"></span></label>
     <label><input type="radio" name="state" value="dirty">未保存 <span data-count="dirty"></span></label>
@@ -100,7 +106,7 @@ tr.removed textarea { color: #777; text-decoration: line-through; background: #e
   </div>
 </header>
 <div id="wrap" tabindex="0" role="region" aria-label="チェックリストの表">
-  <div id="empty">「フォルダーを開く…」を押して、このファイルのあるフォルダー（チェックリスト.md のある所）を選んでください。<br>答えは「修正方針」の欄に書きます。見つけた不具合は「行を追加」で足せます。</div>
+  <div id="empty">「フォルダーを開く…」を押して、このファイルのあるフォルダー（チェックリスト.md のある所）を選んでください。<br>答えは「修正方針」の欄に書きます。修正の記録が OK・決定済みの行は、「OK確定」か「差戻」を押します。見つけた不具合は「行を追加」で足せます。</div>
 </div>
 
 <script>
@@ -124,6 +130,7 @@ const REQUIRED = [COL_ID, COL_SEVERITY, COL_TARGET, COL_HAPPENS, COL_OPTIONS, CO
 // この画面が作る、書き込みのファイルの列。/appfix の scripts/queue.js も、この形で読む。
 // queue.js が作るファイルには、「修正方針」のほかの欄（修正の記録など）を変えるものと、列の多い追加の行もある
 const ANSWER_COLUMNS = [COL_ID, COL_ANSWER, COL_BASE];
+const RECORD_COLUMNS = [COL_ID, COL_RECORD, BASE_PREFIX + COL_RECORD];
 const NEW_COLUMNS = [COL_ID, COL_TARGET, COL_HAPPENS, COL_ANSWER];
 
 // 追加した行だけで書ける欄と、欄に薄く出す説明（「修正方針」は、どの行でも書ける）
@@ -136,9 +143,10 @@ const NEW_HINTS = {
 // 正式な番号（QA-…）は、済みの文書と問題の台帳も見て /appfix が付ける
 const NEW_PREFIX = 'NEW-';
 
+const two = n => String(n).padStart(2, '0');
+
 function createNewId() {
   const d = new Date();
-  const two = n => String(n).padStart(2, '0');
   return `${NEW_PREFIX}${d.getFullYear()}${two(d.getMonth() + 1)}${two(d.getDate())}-${two(d.getHours())}${two(d.getMinutes())}-${crypto.randomUUID()}`;
 }
 
@@ -217,16 +225,18 @@ function parseQueueFile(name, text) {
 
 // 同じ番号のファイルを 1 つにまとめる。{ id, names, columns, raws, tail, choices, problem, changes }
 //   names    答えか追加のファイル。この画面が書き直すのは、このファイルだけ
-//   changes  「修正方針」のほかの欄を変えるもの（/appfix が書く）。{ 欄の名前: [セル] }。画面では見るだけ
+//   changes  「修正方針」のほかの欄を変えるもの（/appfix の記録と、人の付けた印）。{ 欄の名前: [セル] }
+//   records  changes のうち、「修正の記録」のファイル。[{ name, raws }]。印を付けるときは、ここに書き直す
 //   choices  同じ番号に違う答えがあるときの、その答えのセル。無ければ null
 function groupQueue(files) {
   const queue = new Map();
   for (const file of files.toSorted((a, b) => a.name < b.name ? -1 : 1)) {
-    const entry = queue.get(file.id) ?? { id: file.id, names: [], raws: null, choices: null, problem: null, changes: {} };
+    const entry = queue.get(file.id) ?? { id: file.id, names: [], raws: null, choices: null, problem: null, changes: {}, records: [] };
     queue.set(file.id, entry);
     if (file.column && file.column !== COL_ANSWER) {
       const cells = entry.changes[file.column] ??= [];
       if (!cells.some(raw => sameCell(raw, file.raws[file.column]))) cells.push(file.raws[file.column]);
+      if (file.column === COL_RECORD) entry.records.push({ name: file.name, raws: file.raws });
       continue;
     }
     entry.names.push(file.name);
@@ -265,6 +275,32 @@ function splitComment(value) {
     if (text && text === text.trim() && !/<\/?span/i.test(text)) return { comment: true, text };
   }
   return { comment: false, text: value };
+}
+
+// 修正の記録が OK・決定済みの行に、人が付ける印。記録の先頭に「印 日付」を書き、元の記録は、状態の語の色を外して次の行に残す。
+//   <span class="r-ok">OK</span> 2027-01-01（修正1回）。…
+//   → <span class="r-ng">差戻</span> 2027-01-02<br>OK 2027-01-01（修正1回）。…
+// /appfix の scripts/queue.js も、この形で読む
+const REVIEWS = {
+  'OK確定': { className: 'r-ok', title: '直ったこと、または直さないことを認める。/appfix refresh が、行を済みの文書へ移す' },
+  '差戻': { className: 'r-ng', title: '直す対象に戻す。わけか、変えた方針は「修正方針」に書く' },
+};
+// 印を付けられる記録の、状態の語
+const REVIEWABLE = [
+  { word: 'OK', head: '<span class="r-ok">OK</span>' },
+  { word: '決定済み（修正せず）', head: '<span class="r-dec">決定済み（修正せず）</span>' },
+];
+const REVIEW_HEAD = new RegExp(`^<span class="r-\\w+">(${Object.keys(REVIEWS).join('|')})</span> \\d{4}-\\d\\d-\\d\\d<br>(${REVIEWABLE.map(s => s.word).join('|')})`);
+
+const reviewOf = raw => raw.trim().match(REVIEW_HEAD)?.[1] ?? null;
+const withoutReview = raw => ` ${raw.trim().replace(REVIEW_HEAD, (_, review, word) => REVIEWABLE.find(s => s.word === word).head)} `;
+const reviewableOf = raw => REVIEWABLE.find(s => withoutReview(raw).trim().startsWith(s.head));
+
+function withReview(raw, review) {
+  const d = new Date();
+  const date = `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`;
+  const { word, head } = reviewableOf(raw);
+  return ` <span class="${REVIEWS[review].className}">${review}</span> ${date}<br>${word}${withoutReview(raw).trim().slice(head.length)} `;
 }
 
 // ---------------------------------------------------------------- フォルダーの読み書き
@@ -418,7 +454,9 @@ let loaded = null;      // 画面に出ている中身のもと（readFolder の
 let busy = false;
 let lastFolder = null;  // 前回開いたフォルダー
 
-// 表の行。{ id, severity, record, tr, fields, answer, picks, commentButton, mark, conflict, listed, queued, problem, stale, added, removed }
+// 表の行。{ id, severity, record, tr, fields, answer, picks, commentButton, mark, review, conflict, listed, queued, problem, stale, added, removed }
+//   record   修正の記録の、画面に出ている文字
+//   review   OK確定・差戻の印を付ける所（buildRecord を見る）。追加した行には無い
 //   fields   書き込める欄。{ name, base, area, comment }  base = 開いたときの中身。追加した行は 3 つ、ほかは「修正方針」だけ
 //   answer   fields のうちの「修正方針」
 //   listed   チェックリスト.md に入っている答え（書き込みのほうが新しければ、base とは違う）。追加した行には無い
@@ -444,7 +482,9 @@ function setValue(field, value) {
 
 // 欄に「<br>」と打った答えも改行として比べるため、書き込む形にしてから比べる
 const isFieldDirty = field => !sameCell(encodeCell(valueOf(field)), field.base);
-const isDirty = item => item.removed || !!item.stale || item.fields.some(isFieldDirty);
+const isAnswerDirty = item => item.removed || !!item.stale || item.fields.some(isFieldDirty);
+const isReviewDirty = item => !!item.review && !sameCell(item.review.raw, item.review.base);
+const isDirty = item => isAnswerDirty(item) || isReviewDirty(item);
 const dirtyItems = () => items.filter(isDirty);
 const fieldOf = (item, name) => item.fields.find(f => f.name === name);
 
@@ -453,6 +493,8 @@ function stateOf(item) {
   if (/^(OK|決定済み)/.test(item.record)) return 'done';
   return valueOf(item.answer) ? 'answered' : 'todo';
 }
+
+const isComment = item => item.answer.comment && !!valueOf(item.answer);
 
 function setStatus(message, isError = false) {
   $('status').textContent = message;
@@ -489,7 +531,7 @@ function buildRow(columns, id, listedRaws, changes = {}) {
   const raws = { ...listedRaws, ...Object.fromEntries(Object.entries(changes).map(([name, cells]) => [name, cells[0]])) };
   const plain = name => renderInline(raws[name]).textContent.trim();
   const item = {
-    id, severity: plain(COL_SEVERITY), record: plain(COL_RECORD), tr: el('tr'), fields: [], conflict: null,
+    id, severity: plain(COL_SEVERITY), record: plain(COL_RECORD), tr: el('tr'), fields: [], review: null, conflict: null,
     listed: null, queued: false, problem: null, stale: null, added: false, removed: false,
   };
   for (const name of columns) {
@@ -497,6 +539,7 @@ function buildRow(columns, id, listedRaws, changes = {}) {
     if (name === COL_ANSWER) cell = buildAnswer(item, raws);
     else if (name === COL_ID) cell = buildId(item, raws[name]);
     else if (isNew(item) && NEW_HINTS[name]) cell = el('td', { className: 'edit' }, addField(item, name, raws[name], NEW_HINTS[name]).area);
+    else if (name === COL_RECORD && !isNew(item)) cell = buildRecord(item, changes[name] ?? [], raws[name]);
     else if (changes[name]) cell = el('td', {}, ...changes[name].flatMap(raw => [renderInline(raw), createMark()]));
     else cell = el('td', {}, renderInline(raws[name]));
     item.tr.append(cell);
@@ -513,6 +556,51 @@ function addField(item, name, base, placeholder = '') {
   field.area.addEventListener('input', () => refresh(item));
   item.fields.push(field);
   return field;
+}
+
+// cells = まだ チェックリスト.md に移っていない記録。違う中身が 2 つ以上あれば、並べて出すだけにする（印は付けられない）
+// item.review = { base, raw, queued, text, mark, note, buttons }  base = 開いたときの記録、raw = 印を付け外しした今の記録、note = 知らせ
+function buildRecord(item, cells, raw) {
+  if (cells.length > 1) return el('td', {}, ...cells.flatMap(c => [renderInline(c), createMark()]));
+  const buttons = Object.entries(REVIEWS).map(([word, { title }]) => {
+    const button = el('button', { type: 'button', textContent: word, title });
+    button.dataset.word = word;
+    button.addEventListener('click', () => toggleReview(item, word));
+    return button;
+  });
+  item.review = {
+    base: raw, raw, queued: cells.length > 0, buttons,
+    text: el('div'), mark: createMark(), note: el('div', { className: 'mark' }),
+  };
+  const { text, mark, note } = item.review;
+  setReview(item, raw);
+  return el('td', { className: 'edit' }, text, mark, el('div', { className: 'review' }, ...buttons), note);
+}
+
+function setReview(item, raw, note = '') {
+  const { review } = item;
+  const word = reviewOf(raw);
+  review.raw = raw;
+  review.text.replaceChildren(renderInline(raw));
+  item.record = review.text.textContent.trim();
+  review.note.textContent = note || (word === '差戻' ? '直っていない所か、変えた方針を「修正方針」に書いてください。' : '');
+  for (const button of review.buttons) {
+    button.hidden = !reviewableOf(raw);
+    button.setAttribute('aria-pressed', String(button.dataset.word === word));
+  }
+}
+
+// 押した印を付ける。もう付いていれば外す
+function toggleReview(item, word) {
+  const { raw } = item.review;
+  setReview(item, reviewOf(raw) === word ? withoutReview(raw) : withReview(raw, word));
+  refresh(item);
+}
+
+// ほかの所で記録が変わっていたら、前の記録を見て付けた印なので、外して見直してもらう
+function resetReview(item, raw) {
+  item.review.base = raw;
+  setReview(item, raw, 'ほかの所で記録が変わったので、付けた印を外しました。記録を見て、もう一度押してください。');
 }
 
 function buildId(item, raw) {
@@ -543,6 +631,7 @@ function buildAnswer(item, raws) {
   const undo = el('button', { type: 'button', className: 'small undo', textContent: '元に戻す' });
   undo.addEventListener('click', () => {
     for (const field of item.fields) setValue(field, decodeCell(field.base));
+    if (item.review) setReview(item, item.review.base);
     item.removed = false;
     refresh(item);
     item.answer.area.focus();
@@ -589,16 +678,18 @@ function refreshRow(item) {
   item.tr.classList.toggle('removed', item.removed);
   item.mark.hidden = !item.queued || isNew(item) || !!item.problem;
   for (const field of item.fields) field.area.readOnly = locked;
-  for (const button of [...item.picks, item.commentButton]) button.disabled = locked;
+  for (const button of [...item.picks, item.commentButton, ...item.review?.buttons ?? []]) button.disabled = locked;
+  if (item.review) item.review.mark.hidden = !item.review.queued;
   if (item.removeButton) item.removeButton.textContent = item.removed ? 'やめる' : '取り消す';
   const nos = pickedNos(item);
   for (const button of item.picks) button.setAttribute('aria-pressed', String(nos.has(button.dataset.no)));
 }
 
 function refreshCounts() {
-  const counts = { todo: 0, answered: 0, done: 0, new: 0, dirty: 0, all: items.length };
+  const counts = { todo: 0, answered: 0, comment: 0, done: 0, new: 0, dirty: 0, all: items.length };
   for (const item of items) {
     counts[stateOf(item)]++;
+    if (isComment(item)) counts.comment++;
     if (isDirty(item)) counts.dirty++;
   }
   for (const node of document.querySelectorAll('[data-count]')) node.textContent = counts[node.dataset.count];
@@ -626,10 +717,10 @@ function buildSeverities() {
 // 保存していない行と、知らせの出ている行は、絞り込みに関係なくいつも出す
 function applyFilter() {
   const state = document.querySelector('input[name="state"]:checked').value;
+  const matches = { all: () => true, dirty: isDirty, comment: isComment }[state] ?? (item => stateOf(item) === state);
   const severities = new Set([...$('severities').querySelectorAll('input:checked')].map(i => i.value));
   for (const item of items) {
-    const match = state === 'all' || (state === 'dirty' ? isDirty(item) : stateOf(item) === state);
-    item.tr.hidden = !item.added && !item.conflict && !isDirty(item) && !(match && severities.has(item.severity));
+    item.tr.hidden = !item.added && !item.conflict && !isDirty(item) && !(matches(item) && severities.has(item.severity));
   }
   showShown();
 }
@@ -797,8 +888,9 @@ function describeQueue(data) {
   const entries = [...data.queue.values()];
   const added = entries.filter(q => q.id.startsWith(NEW_PREFIX)).length;
   const answers = entries.filter(q => q.names.length).length - added;
-  const changes = entries.filter(q => Object.keys(q.changes).length).length;
-  return entries.length ? `反映待ち: 答え ${answers} 件・追加 ${added} 件・/appfix の記録など ${changes} 件。` : '';
+  const reviews = entries.filter(q => q.records.some(r => reviewOf(r.raws[COL_RECORD]))).length;
+  const changes = entries.filter(q => Object.entries(q.changes).some(([name, cells]) => name !== COL_RECORD || !cells.every(reviewOf))).length;
+  return entries.length ? `反映待ち: 答え ${answers} 件・OK確定と差戻 ${reviews} 件・追加 ${added} 件・/appfix の記録など ${changes} 件。` : '';
 }
 
 // 画面の行に出せない書き込みを、知らせる
@@ -824,7 +916,7 @@ function currentRaws(data, item) {
 async function reloadFolder() {
   const data = await readFolder(folder);
   // 取り消した行がもう無ければ、することは残っていない。欄を変えていない食い違いは、読み直した後にもう一度調べる
-  const edited = items.filter(i => (i.removed && currentRaws(data, i)) || (!i.removed && i.fields.some(isFieldDirty)));
+  const edited = items.filter(i => (i.removed && currentRaws(data, i)) || (!i.removed && (i.fields.some(isFieldDirty) || isReviewDirty(i))));
   const lost = edited.filter(i => !i.added && !currentRaws(data, i));
   if (lost.length) {
     lost.forEach(showLost);
@@ -847,10 +939,15 @@ function show(data, edited = []) {
       continue;
     }
     const item = items.find(i => i.id === old.id);
+    if (isReviewDirty(old) && item.review) {
+      if (sameCell(item.review.base, old.review.base)) setReview(item, old.review.raw);
+      else resetReview(item, item.review.base);
+    }
+    if (!old.removed && !old.fields.some(isFieldDirty)) continue;
     const now = currentRaws(data, item);
     item.removed = old.removed;
     for (const field of item.fields) setValue(field, values[field.name]);
-    if (!item.stale && isDirty(item) && !old.fields.every(f => sameCell(f.base, now[f.name]))) {
+    if (!item.stale && isAnswerDirty(item) && !old.fields.every(f => sameCell(f.base, now[f.name]))) {
       for (const field of item.fields) field.base = fieldOf(old, field.name).base;
       conflicts.push([item, now]);
     }
@@ -883,32 +980,43 @@ async function saveAll() {
       blank.push(item);
       continue;
     }
-    const mine = Object.fromEntries(item.fields.map(f => [f.name, isFieldDirty(f) ? encodeCell(valueOf(f)) : f.base]));
     const listed = data.rows.get(item.id)?.[COL_ANSWER] ?? null;
     const entry = data.queue.get(item.id);
-    if (!item.added) {
-      const now = currentRaws(data, item);
-      if (!now && item.removed) {
-        dropRow(item);
-        saved++;
-        continue;
-      }
-      if (!now || item.stale === 'open' || entry?.problem) {
-        if (!now) showLost(item);
-        conflicts++;
-        continue;
-      }
-      // 書き込みが /appfix で md へ移っただけなら、md の答えは変わっても、欄の中身は変わっていない
-      const unchanged = item.fields.every(f => sameCell(f.base, now[f.name]))
-        && (isNew(item) || sameCell(listed, item.listed) || sameCell(listed, item.answer.base))
-        && (!entry?.choices || item.stale === 'settled');
-      if (!unchanged) {
-        showConflict(item, now, listed, entry?.choices);
-        conflicts++;
-        continue;
-      }
+    if (!isNew(item) && listed === null) {
+      showLost(item);
+      conflicts++;
+      continue;
     }
-    await saveItem(queue, item, mine, listed, entry);
+    if (isAnswerDirty(item)) {
+      const mine = Object.fromEntries(item.fields.map(f => [f.name, isFieldDirty(f) ? encodeCell(valueOf(f)) : f.base]));
+      if (!item.added) {
+        const now = currentRaws(data, item);
+        if (!now && item.removed) {
+          dropRow(item);
+          saved++;
+          continue;
+        }
+        if (!now || item.stale === 'open' || entry?.problem) {
+          if (!now) showLost(item);
+          conflicts++;
+          continue;
+        }
+        // 書き込みが /appfix で md へ移っただけなら、md の答えは変わっても、欄の中身は変わっていない
+        const unchanged = item.fields.every(f => sameCell(f.base, now[f.name]))
+          && (isNew(item) || sameCell(listed, item.listed) || sameCell(listed, item.answer.base))
+          && (!entry?.choices || item.stale === 'settled');
+        if (!unchanged) {
+          showConflict(item, now, listed, entry?.choices);
+          conflicts++;
+          continue;
+        }
+      }
+      await saveItem(queue, item, mine, listed, entry);
+    }
+    if (isReviewDirty(item) && !await saveReview(queue, item, data.rows.get(item.id)[COL_RECORD], entry?.records ?? [])) {
+      conflicts++;
+      continue;
+    }
     saved++;
   }
   if (!changedElsewhere) loaded = await readFolder(folder);
@@ -916,7 +1024,7 @@ async function saveAll() {
   const messages = [];
   if (saved) messages.push(`${saved} 件を保存しました（${new Date().toLocaleTimeString('ja-JP')}）。`);
   if (blank.length) messages.push(`「${COL_HAPPENS}」が空の行（${blank.length} 件）は、保存していません。`);
-  if (conflicts) messages.push(`${conflicts} 件は、ほかの所で変わっていたので保存していません。赤い枠の行を見てください。`);
+  if (conflicts) messages.push(`${conflicts} 件は、ほかの所で変わっていたので保存していません。赤い枠か、記録の下の知らせを見てください。`);
   if (changedElsewhere) messages.push('開いた後に、フォルダーの中身が変わっています。「読み直す」で新しくなります。');
   setStatus(messages.join(' '), conflicts > 0 || blank.length > 0);
   showShown();
@@ -945,6 +1053,28 @@ async function saveItem(queue, item, raws, listed, entry) {
   item.stale = null;
   clearConflict(item);
   refreshRow(item);
+}
+
+// 印を書き込む。listed = いまの md の記録、files = いまの記録の書き込み。見ていた記録と違っていたら、書かずに false
+// /appfix の記録がまだ移っていなければ、そのファイルを書き直す（元の記録は、そのまま引き継ぐ）
+async function saveReview(queue, item, listed, files) {
+  const { review } = item;
+  const now = files[0]?.raws[COL_RECORD] ?? listed;
+  if (!files.every(f => sameCell(f.raws[COL_RECORD], now)) || !sameCell(now, review.base)) {
+    resetReview(item, now);
+    refreshRow(item);
+    return false;
+  }
+  const names = files.map(f => f.name);
+  review.queued = !sameCell(review.raw, listed);
+  if (review.queued) {
+    const content = { [COL_ID]: ` ${item.id} `, [COL_RECORD]: review.raw, [BASE_PREFIX + COL_RECORD]: files[0]?.raws[BASE_PREFIX + COL_RECORD] ?? listed };
+    await writeQueueFile(queue, names[0] ?? `${item.id}-record-${crypto.randomUUID()}.md`, formatQueueFile(RECORD_COLUMNS, content));
+  }
+  await removeQueueFiles(queue, review.queued ? names.slice(1) : names);
+  review.base = review.raw;
+  refreshRow(item);
+  return true;
 }
 
 $('open').addEventListener('click', () => run(openFolder));
