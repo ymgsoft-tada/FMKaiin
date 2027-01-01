@@ -388,9 +388,12 @@ UITEST_WORK=<リポジトリの外の、担当ごとに別のフォルダー> sh
 
 不具合を直すときは、[fix-ws.js](testdata/tools/fix-ws.js) で、リポジトリの外に写しを作り、その中で直してビルドし、検査する。上の「検査用の環境」の用意も、この道具がまとめて行う。命令と使い方は、ファイルの先頭にある。直す手順は、appfix スキルにある。
 
+- 合わせた後の点検は、[qa-baseline.js](testdata/tools/qa-baseline.js) の `lint` と `fixes`。シナリオの命令の説明は [qa-commands.md](testdata/tools/qa-commands.md)
+- 利用者への知らせは、`AppMsgBox`・`AppToolTip`（中身は S 系）だけで出す。`AnythingMessage`・`AnythingTips` は使わない。文言は `_doc/AppMsgBox.xlsx`・`_doc/AppToolTip.xlsx` と、それから作られる .cs の両方の終わりに、同じ並びで足す。並べて直すときは、担当は .cs にだけ足して中身を報告し、xlsx には親が一度に足す
+
 ### 残すシナリオと失敗の控え
 
-- 残すシナリオは [testdata/scenarios](testdata/scenarios/) にある。期待値の向き・根拠・見るだけの扱いの決まりは、appqa スキルの `references/run.md` の「残すシナリオと、失敗の控え」にある。ここには写さない
+- 残すシナリオは [testdata/scenarios](testdata/scenarios/) にある。期待値の向き・根拠・見るだけの扱いの決まりは、検査のスキルの共通の決まり（スキルのフォルダーの `qa-common/run.md`）の「残すシナリオと、失敗の控え」にある。ここには写さない
 - FMKaiin での印: 要確認は `#spec-open`、見るだけは `#look`、関係する台帳の番号は `#qa`。互いに関係しない確かめは `must` で書く。書き方は [qa-commands.md](testdata/tools/qa-commands.md) の「シナリオの印」と「流し方」
 - 流す前に用意の要るシナリオがある（DB の表の書き出し、読ませるファイルの作成、SU のパスワード）。[fix-ws.js](testdata/tools/fix-ws.js) の `run` が、シナリオの目印と印を読んで用意する。目印・印と、ファイルごとの作り方は [qa-prep.js](testdata/tools/qa-prep.js) の先頭と表にある。鍵をかけるもの、前のシナリオの続きで流すもの、前の版の DB が要るものは用意せず、「流せず」とわけを出す。手で埋めるときの SU のパスワードの埋め方は [testdata/README.md](testdata/README.md)
 - シナリオが読むファイルのうち、流す前に道具で作るもの（取込の CSV・xlsx など）は、`<データのフォルダー>\名前` と書く。作業フォルダーの絶対パスは書かない（ほかの人の所や、作業フォルダーを消した後に流せない）。作業フォルダーからの相対パスでは指さない（保存・開くの画面を一度使うと、カレントフォルダーが変わる）
