@@ -1,0 +1,15 @@
+{
+ "files": {
+  "README.md": "233f4f5339f68248c98ca97855debe98b79f20fa",
+  "core/QaHidden.cs": "6c5c0c57df25bbec7c832e61117c6e7142f7605c",
+  "core/pdf-pages.py": "1934f9d4d585673dbd65f5b9184f2cf3f3cd2681",
+  "core/qa-clean.js": "e4db3a5a2c15dc8943884a4bd606f8f10cf8dd18",
+  "core/qa-human-fields.js": "3267f3b27c496a67b036fdec51d881e310759926",
+  "core/qa-load.sh": "9f092c484a2be372bfeaadab9d68f83da7f99585",
+  "core/qa-spread.js": "33625851205b391c73e44593c6bb166d01242726",
+  "core/xlsx-pages.ps1": "da7cbef4b6af6587cefa2c139d63cce71bde0291",
+  "qa-tools.js": "6f6024ce8447e83abb65c1377464961728a8baef",
+  "selftest/DeskName.cs": "f069bac18e336b9e0238168c73f273805a507413",
+  "selftest/core-test.js": "863b29eb3699dfc926cba605b0698472096667d0"
+ }
+}

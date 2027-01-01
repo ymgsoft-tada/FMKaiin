@@ -37,7 +37,7 @@ internal static class RfK46
 		if (args.Length < 4) { Console.WriteLine("使い方: RfK46.exe <ひな形> <作業の親> <シナリオ> <回数> [見る秒数]"); return 2; }
 		StringBuilder dn = new StringBuilder(256);
 		int needed;
-		if (GetUserObjectInformationW(GetThreadDesktop(GetCurrentThreadId()), 2, dn, 512, out needed) == false || dn.ToString().StartsWith("FMKaiinQa_", StringComparison.Ordinal) == false)
+		if (GetUserObjectInformationW(GetThreadDesktop(GetCurrentThreadId()), 2, dn, 512, out needed) == false || dn.ToString().StartsWith("QaHidden_", StringComparison.Ordinal) == false)
 		{
 			Console.WriteLine("見えないデスクトップではないので、動かしません（" + dn + "）。QaHidden.exe から起こしてください。");
 			return 2;

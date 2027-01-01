@@ -60,7 +60,7 @@ cs = patch(cs, '\t[STAThread]\n\tprivate static int Main(string[] args)\n', `	[D
 		StringBuilder name = new StringBuilder(256);
 		int needed;
 		if (GetUserObjectInformationW(GetThreadDesktop(GetCurrentThreadId()), 2, name, 512, out needed) == false
-			|| name.ToString().StartsWith("FMKaiinQa_", StringComparison.Ordinal) == false)
+			|| name.ToString().StartsWith("QaHidden_", StringComparison.Ordinal) == false)
 		{
 			Console.WriteLine("NG 0 (QA) : 見えないデスクトップではないので、動かしません（" + name + "）。QaHidden.exe から実行してください。");
 			return false;
@@ -343,5 +343,5 @@ const b = sh.indexOf('\nfi\n', a);
 if (a < 0 || b < 0) { console.error('残りのプロセスを調べる部分が見つかりません'); process.exit(1); }
 sh = sh.slice(0, a) + sh.slice(b + 4);
 fs.writeFileSync(path.join(root, 'Test/qa-run-ui.sh'), sh);
-fs.copyFileSync(path.join(__dirname, 'QaHidden.cs'), path.join(root, 'Test/UiDriver/QaHidden.cs'));
+fs.copyFileSync(require('./qa-common.js').file('core/QaHidden.cs'), path.join(root, 'Test/UiDriver/QaHidden.cs'));
 console.log('作りました: Test/qa-run-ui.sh, Test/UiDriver/QaUiDriver.cs');

@@ -37,6 +37,7 @@ const path = require('path');
 const crypto = require('crypto');
 const { spawn, spawnSync } = require('child_process');
 const prep = require('./qa-prep.js');
+const common = require('./qa-common.js');
 
 const APP = 'Ishikai/FMKaiin';
 const REPOS = [APP, '_Library', '_LibTools'];
@@ -155,7 +156,7 @@ function init() {
   console.log('写した: ' + Object.keys(real).length + ' ファイル');
 
   fs.mkdirSync(at('bin'), { recursive: true });
-  must('QaHidden.cs のコンパイル', sh(CSC, ['-nologo', '-langversion:7.3', '-target:exe', '-out:' + at('bin/QaHidden.exe'), path.join(__dirname, 'QaHidden.cs')]));
+  must('QaHidden.cs のコンパイル', sh(CSC, ['-nologo', '-langversion:7.3', '-target:exe', '-out:' + at('bin/QaHidden.exe'), common.file('core/QaHidden.cs')]));
   const app = at('old', APP);
   if (!build(at('old'), at('build-old.log'))) process.exit(1);
   // 以降の道具は、写しの中のものではなく、この道具と同じ所にあるものを使う
