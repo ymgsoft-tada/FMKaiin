@@ -15,9 +15,9 @@ click navMaster
 click btnMasterKyuDataIko
 wait FormKyuDataIko2
 set tabMain index:2
-set iFileKaiinExcel D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-kaiin.csv
-set iFileKaiinText D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-kaiin-text.csv
-set iFileKaiinYomikae D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-yomikae.csv
+set iFileKaiinExcel <データのフォルダー>\g12-kaiin.csv
+set iFileKaiinText <データのフォルダー>\g12-kaiin-text.csv
+set iFileKaiinYomikae <データのフォルダー>\g12-yomikae.csv
 click btnKaiinCheck
 wait-long FormLogView2 60
 show-table Table

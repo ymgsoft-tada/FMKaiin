@@ -10,7 +10,7 @@
 2. [F020/QaJet.cs](../F020/QaJet.cs) を csc でビルドして `QaJet.exe` を作る（鍵をかける道具。`lock` のほかに `dump` を使う）
 3. [tool/x.sh](tool/x.sh) の先頭に書いた環境変数を入れて、`. tool/x.sh` で読み込む。パスワードは `AppConst.cs` から読むので、どのファイルにも書かない
 
-シナリオの中のファイルの場所（G12 の CSV、`files/mark.dbz`・`files/load.dbz`）は、この回の作業フォルダーの絶対パスのまま。流す前に置き換える。
+シナリオの中のファイルの場所（G12 の CSV、`files/mark.dbz`・`files/load.dbz`）は、目印（`<データのフォルダー>`・`<files>`）で書いてある。鍵の要らないシナリオは [fix-ws.js](../../tools/fix-ws.js) の `run` で流せて、用意も道具が行う。鍵の要るもの（`lockrun`）と `QA_REUSE` で続けるものは、下の関数で流す。目印は手で置き換える。
 
 ## x.sh の関数
 

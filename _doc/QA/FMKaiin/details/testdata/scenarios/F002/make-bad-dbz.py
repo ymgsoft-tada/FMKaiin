@@ -1,11 +1,11 @@
-# make-bad-dbz.py <ファイルのフォルダー> <正しい DB>
+# make-bad-dbz.py <ファイルのフォルダー> <正しい DB> <作業の根>
 # データ復旧の誤りを試すための .dbz を作る。フォルダーには make-bad-db.ps1 の upper.db・notkaiin.db があること。
 import os, sys, zipfile, random
-if len(sys.argv) < 3 or not sys.argv[1] or not sys.argv[2]:
+if len(sys.argv) < 4 or not all(sys.argv[1:4]):
     print('NG 引数が空'); sys.exit(2)
 d, good = sys.argv[1], sys.argv[2]
-# 書き出してよいフォルダーの根。使う人の作業フォルダー（リポジトリの外）に書き換える
-W = r'<作業フォルダー>'
+# 書き出してよいのは、作業の根（リポジトリの外）の中だけ
+W = os.path.join(os.path.abspath(sys.argv[3]), '')
 if not os.path.abspath(d).lower().startswith(W.lower()):
     print('NG 作業フォルダーの外'); sys.exit(2)
 def z(name, entries):

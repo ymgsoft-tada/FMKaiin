@@ -5,10 +5,9 @@ sys.path.insert(0, HERE)
 import xraw
 
 def _exp_dir():
-    for d in (os.path.join(HERE, "..", "..", "expected"),
-              r"d:\client\ymg_net4.6\Ishikai\FMKaiin\_doc\QA\FMKaiin\details\testdata\expected"):
-        if os.path.isdir(d):
-            return os.path.normpath(d)
+    d = os.path.normpath(os.path.join(HERE, "..", "..", "expected"))
+    if os.path.isdir(d):
+        return d
     raise RuntimeError("expected が見つからない")
 
 PERIOD = {1: ("Ⅰ期", [4, 5, 6, 7]), 2: ("Ⅱ期", [8, 9, 10, 11]), 3: ("Ⅲ期", [12, 1, 2, 3])}

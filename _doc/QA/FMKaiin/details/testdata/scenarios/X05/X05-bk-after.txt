@@ -3,6 +3,7 @@
 #   err.log の文は 2 つ: 書きかけの zip は解凍の例外（Cannot find central directory）、0 バイトは「復元するData.dbが見つかりません」（AppDb.RestoreFromZip）。#errlog-ok は「または」を書けないので、どちらも毎回起こす
 #errlog-ok Cannot find central directory
 #errlog-ok 復元するData.dbが見つかりません
+#need reuse X05-bk-kill
 #timeout 600
 login 1 mihon
 wait-long FormMain2 300

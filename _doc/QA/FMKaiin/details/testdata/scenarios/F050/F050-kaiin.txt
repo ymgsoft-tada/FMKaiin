@@ -5,6 +5,7 @@
 #   移行の前後の DB は F007-difftsv.py で全列を比べる（このシナリオの外）
 # SU のパスワードは書かない。流す前に testdata/tools/fill-su-password.ps1 で埋めた写しを作る（testdata/README.md）
 #   <データのフォルダー> の csv は、流す前に作って置く（書き方は product-model.md の「残すシナリオと失敗の控え」。作る道具は F007/F007-gen.py）
+#today-ok 退会年月日（2026/06/30）が今日以前であることを見る。この日より後なら、いつ流しても同じ
 #qa QA-104 QA-105
 #db qa-demo
 #timeout 1500

@@ -4,7 +4,7 @@ const path = require("path");
 const here = __dirname;
 const a = process.argv.slice(2);
 if (a.length === 0 || a.length % 3 !== 0) { console.error("引数: <種> <手数> <db> ..."); process.exit(2); }
-const inv = path.join(here, "X07-inv.sql").replace(/\//g, "\\");
+const inv = "<シナリオのフォルダー>\\X07-inv.sql";   // 流す前に tools/qa-prep.js が置き換える
 for (let i = 0; i < a.length; i += 3) {
   const [seed, steps, db] = a.slice(i, i + 3);
   const body = `# X07-${seed} でたらめな入力（種 ${seed}、${steps} 手、${db}）。monkey の keys モード

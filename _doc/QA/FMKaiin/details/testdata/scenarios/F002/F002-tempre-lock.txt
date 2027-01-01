@@ -1,6 +1,6 @@
 # F002-tempre-lock F002 の QA-046 の直しで、作業用のフォルダー temp_re に前の復旧の残り（Data.db）があり、ほかのプロセスがそれをつかんでいて空にできないときに、正しい .dbz（mark.dbz。会員 10001 のメモに印）で復旧する
 #   期待値（QA-046 の直し。AppDb.RestoreFromZip の初めの deleteTempRestoreFolder）: 空にできないので復旧しない。失敗を知らせてメイン画面に残り、DB は変わらない（印は入らない）
-#   <files> は、同じフォルダーの README.md の手順で作ったフォルダー（F002-stale と同じ）。流す前に、そのフォルダーの絶対パスに書き換える。
+#   <files> は、同じフォルダーの README.md の手順で作ったフォルダー（F002-stale と同じ）。fix-ws.js の run は、流す前に作って置き換える。
 #   mark.dbz は X05-mkdbz で作ったもの（X05/README.md）を <files> に置く。stale-s2.db は F002-stale と同じもの（つかんで temp_re を空にできなくするためだけに置くので、中身は問わない）
 #qa QA-046
 #errlog-ok 復元用のテンポラリフォルダを空にできないため

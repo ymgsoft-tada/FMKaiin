@@ -392,10 +392,12 @@ UITEST_WORK=<リポジトリの外の、担当ごとに別のフォルダー> sh
 
 - 残すシナリオは [testdata/scenarios](testdata/scenarios/) にある。期待値の向き・根拠・見るだけの扱いの決まりは、appqa スキルの `references/run.md` の「残すシナリオと、失敗の控え」にある。ここには写さない
 - FMKaiin での印: 要確認は `#spec-open`、見るだけは `#look`、関係する台帳の番号は `#qa`。互いに関係しない確かめは `must` で書く。書き方は [qa-commands.md](testdata/tools/qa-commands.md) の「シナリオの印」と「流し方」
-- 流す前に用意の要るシナリオがある（DB の表の書き出し、読ませるファイルの作成、SU のパスワード）。要る用意と道具は、そのシナリオの先頭に書く。SU のパスワードの埋め方は [testdata/README.md](testdata/README.md)
-- シナリオが読むファイルのうち、流す前に道具で作るもの（取込の CSV・xlsx など）は、`<データのフォルダー>\名前` と書く。流す前に、リポジトリの外のフォルダーに作り、`<データのフォルダー>` をそのフォルダーの絶対パスに置き換えた写しを流す。作業フォルダーからの相対パスでは指さない（保存・開くの画面を一度使うと、カレントフォルダーが変わる）
-- 今日の日付で結果が変わるシナリオ（年月・年の欄の初めの値、年を省いた日付、在籍期間、「当日」の境）は、`login` の前に `fake-now` を書き、流す日に依らない形にする
-- 失敗の控えは [known-ng.tsv](testdata/scenarios/known-ng.tsv)。比べる道具は [qa-baseline.js](testdata/tools/qa-baseline.js)（`lint`・`compare`・`update`）。使い方と控えの形は、ファイルの先頭の説明にある
+- 流す前に用意の要るシナリオがある（DB の表の書き出し、読ませるファイルの作成、SU のパスワード）。[fix-ws.js](testdata/tools/fix-ws.js) の `run` が、シナリオの目印と印を読んで用意する。目印・印と、ファイルごとの作り方は [qa-prep.js](testdata/tools/qa-prep.js) の先頭と表にある。鍵をかけるもの、前のシナリオの続きで流すもの、前の版の DB が要るものは用意せず、「流せず」とわけを出す。手で埋めるときの SU のパスワードの埋め方は [testdata/README.md](testdata/README.md)
+- シナリオが読むファイルのうち、流す前に道具で作るもの（取込の CSV・xlsx など）は、`<データのフォルダー>\名前` と書く。作業フォルダーの絶対パスは書かない（ほかの人の所や、作業フォルダーを消した後に流せない）。作業フォルダーからの相対パスでは指さない（保存・開くの画面を一度使うと、カレントフォルダーが変わる）
+- 今日の日付で結果が変わるシナリオ（年月・年の欄の初めの値、年を省いた日付、在籍期間、「当日」の境）は、`login` の前に `fake-now` を書き、流す日に依らない形にする。頼っていないかは、`run` に `--today` を付けて、別の日付で流して見る
+- 失敗の控えは [known-ng.tsv](testdata/scenarios/known-ng.tsv)。比べる道具は [qa-baseline.js](testdata/tools/qa-baseline.js)（`lint`・`uncovered`・`compare`・`update`・`fixes`）。使い方と控えの形は、ファイルの先頭の説明にある
+- 直した不具合ごとの「直した動きと、見張る検査」は `testdata/fixes/` の `QA-番号.tsv`。形は [qa-baseline.js](testdata/tools/qa-baseline.js) の先頭、書く決まりは appfix スキルにある。見る命令は `fixes`
+- `diff` の回の範囲の案は [qa-scope.js](testdata/tools/qa-scope.js) で作る
 
 ### この道具でできないこと
 

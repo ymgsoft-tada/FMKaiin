@@ -2,7 +2,7 @@
 #   期待値: チェックリストの QA-184 の方針（突合と移行で、エラーにして止める）。字数は登録する値で数える（氏名は姓と名をつないだ値、異動の記述は選択などをつないだ値、電話番号は先頭の 0 を付けた値）
 #   画面の字数を超えるだけで切れない値は止めない（QA-069 で決める）
 #   知らせに長い値を出していないことと、誤りのファイルで DB が 1 行も変わらないことは、F050-nagai.check.py で見る
-#   <データのフォルダー> の csv は F050-nagai-gen.py と F007/F007-gen.py（g12-yomikae.csv）、xlsx は redo-RE-mk-kaihi-xlsx.py で、流す前に作る（引数は、それぞれの先頭）
+#   <データのフォルダー> の csv は F050-nagai-gen.py と F007/F007-gen.py（g12-yomikae.csv）、xlsx は redo-RE-mk-kaihi-xlsx.py で、流す前に作る（引数は tools/qa-prep.js）
 # SU のパスワードは書かない。流す前に testdata/tools/fill-su-password.ps1 で埋めた写しを作る（testdata/README.md）
 #qa QA-184
 #db qa-demo

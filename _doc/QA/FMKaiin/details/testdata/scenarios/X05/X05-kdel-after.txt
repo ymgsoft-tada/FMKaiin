@@ -2,6 +2,7 @@
 #   期待値: 会員の無い参加医会の行は無い（INV-63）。引落データは、会員のある行だけで、月額計は全行の合計（INV-05）
 #   月額計の値は、削除が断られて会員 ID 20 が残るか（正しい動き）で変わるので、決め打ちにしない
 #qa QA-083
+#need reuse X05-kdel
 #timeout 600
 login 1 mihon
 wait-long FormMain2 300

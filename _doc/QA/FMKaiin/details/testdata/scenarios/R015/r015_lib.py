@@ -11,7 +11,7 @@ import sys
 import pymupdf
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-QA = "d:/client/ymg_net4.6/Ishikai/FMKaiin/_doc/QA/FMKaiin/details"
+QA = os.path.normpath(os.path.join(HERE, "..", "..", ".."))
 NUM = re.compile(r"-?[\d,]+")
 
 

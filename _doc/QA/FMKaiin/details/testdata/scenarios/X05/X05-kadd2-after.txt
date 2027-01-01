@@ -1,6 +1,7 @@
 # X05-kadd2 の後の作業フォルダーで、もう一度起動して、会員の一覧と DB を見る（QA_REUSE で使う）
 #   期待値: 失敗した追加は残らない（一覧は 14 件、ID 20 の会員は無い）
 #qa QA-083
+#need reuse X05-kadd2
 #timeout 600
 login 1 mihon
 wait-long FormMain2 300

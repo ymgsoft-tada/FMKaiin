@@ -1,5 +1,5 @@
 # redo-RF-X06-other K-42（X06 の残り）: 宛名ラベル・MAMIS の取込（照合まで）・FB の作成・iFAX のくり返しで、量が増え続けないか（負荷用）
-# MAMIS の CSV は、担当 FH の gen-load-mamis.py で作ったもの（<作業フォルダー>/scen/RF/data/fh-load-mamis.csv）。取り込みはせず、照合の画面を開いて閉じる
+# MAMIS の CSV は、担当 FH の gen-load-mamis.py で作ったもの（tools/qa-prep.js が、流す前に作る）。取り込みはせず、照合の画面を開いて閉じる
 #look 量を測るだけ。量が増え続けないかは、res の並びを人が見る（決まった上限の値が無い）。出力の中身は見ない
 #db qa-load
 #timeout 7200
@@ -56,7 +56,7 @@ wait FormMain2
 click navKaiin
 click btnMamisImport
 wait FormMamisImport2
-set iFile <作業フォルダー>\scen\RF\data\fh-load-mamis.csv
+set iFile <データのフォルダー>\fh-load-mamis.csv
 key F11
 wait-long FormMamisImport2_DlgConfirm 300
 key F12

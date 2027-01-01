@@ -2,9 +2,7 @@
 """FH: 旧データ移行（F050）の「会費（区分1）」の形の .xlsx を、架空の値で作る。Excel は使わない（zip を直に書く）。
   python mk-kaihi-xlsx.py <出力.xlsx> <会費区分 1|2> [先頭の会費コード（既定 99001）] [special（サロゲートの字の名称の行を足す）|ng（改行の名称、名称なしと改行の口座名義の行、コードの重なった予備行を足す）|noname（コードだけで名称の無い行を足す）|long（255 字を超える名称・口座名義の行を足す）|max（ちょうど 255 字の名称・口座名義の行を足す）|-] [足す行の数（負荷用）]
   RE: FH の写しに、先頭のコードと special を足した
-  redo-RE-K13-*・redo-RE-K36-kyu が使うファイルの引数（2026-12-29 の記録の読み込んだ行数・コードから）:
-    re-kaihi1.xlsx 1 99001 special ／ re-kaihi1-ng.xlsx 1 99001 ng ／ re-kaihi1-noname.xlsx 1 99021 noname ／ re-kaihi2.xlsx 2 99101 ／ re-kaihi1b.xlsx 1 99011 ／ re-kaihi2-many.xlsx 2 70001 - 1100
-  F050-nagai が使うファイルの引数: nagai-kaihi-long.xlsx 1 99201 long ／ nagai-kaihi-max.xlsx 1 99211 max
+  シナリオが読むファイルごとの引数は、tools/qa-prep.js の DATA にある
 形の根拠: AppExcelImportKaihi（表の上に「会費区分ｺｰﾄﾞ」、次の行に値。見出しは 会費ｺｰﾄﾞ・会費名称・１月～１２月・合計・iFAXｸﾞﾙｰﾌﾟ）。
 """
 import sys, zipfile

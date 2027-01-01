@@ -7,5 +7,5 @@ wait-long FormMain2 120
 copy Data.db out\before.db
 kill-on-size Data.db 20000000
 click btnDataRestore
-filedialog D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\X05\files\load.dbz
+filedialog <files>\load.dbz
 sleep 60000

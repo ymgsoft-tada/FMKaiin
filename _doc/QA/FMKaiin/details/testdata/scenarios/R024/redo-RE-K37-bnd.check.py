@@ -6,7 +6,7 @@ import os, re, sys
 work = sys.argv[1] if len(sys.argv) > 1 else ''
 if not work or not os.path.isdir(work):
     sys.exit('作業フォルダーがありません')
-QA = r'd:\client\ymg_net4.6\Ishikai\FMKaiin\_doc\QA\FMKaiin\details\testdata\scenarios'
+QA = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 for d in ('R021', 'R026', 'R027'):
     sys.path.insert(0, os.path.join(QA, d))
 import r021lib, r026lib, g11lib

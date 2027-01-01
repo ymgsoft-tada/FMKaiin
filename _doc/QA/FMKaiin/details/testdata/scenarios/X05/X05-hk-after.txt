@@ -1,5 +1,6 @@
 # 引落データの再作成を止めた後の作業フォルダーで、もう一度起動して、同じ月を見て、作り直す（QA_REUSE で使う）
 #   期待値: 止める前と同じか、作り直しが全部終わった形のどちらか。どちらでも 2026/11 は 4,066 行・35,405,048 円（expected/load/hikiotoshi_month.csv）。作り直しても同じ
+#need reuse X05-hk-kill1
 #timeout 900
 login 1 mihon
 wait-long FormMain2 300

@@ -5,7 +5,7 @@
 login 1 mihon
 wait-long FormMain2 60
 check-db data\monkey\db-check.sql
-check-db D:\client\ymg_net4.6\Ishikai\FMKaiin\_doc\QA\FMKaiin\details\testdata\scenarios\X07\X07-inv.sql
+check-db <シナリオのフォルダー>\X07-inv.sql
 show-sql SELECT COUNT(*) FROM t_kaiin
 show-sql SELECT COUNT(*) FROM t_hikiotoshi
 show-sql SELECT SUM(Hiki_Cost) FROM t_hikiotoshi
@@ -16,4 +16,4 @@ show-sql SELECT COUNT(*) FROM t_kaiin
 show-sql SELECT COUNT(*) FROM t_hikiotoshi
 show-sql SELECT SUM(Hiki_Cost) FROM t_hikiotoshi
 must check-db data\monkey\db-check.sql
-must check-db D:\client\ymg_net4.6\Ishikai\FMKaiin\_doc\QA\FMKaiin\details\testdata\scenarios\X07\X07-inv.sql
+must check-db <シナリオのフォルダー>\X07-inv.sql

@@ -4,11 +4,13 @@
 
 ## 誤りのファイルを作る（F002-bad・F002-stale）
 
+[fix-ws.js](../../tools/fix-ws.js) の `run` で流すときは、次の用意を道具（[qa-prep.js](../../tools/qa-prep.js)）が行う。手で流すときの手順は次のとおり。
+
 1. `make-bad-db.ps1 -Src <検査用の DB の写し> -OutDir <作業フォルダーの下> -Tree <FMKaiin のツリーの根>` を、32 ビットの PowerShell で流す。`upper.db`（DB の版が 9.9.9）と `notkaiin.db`（t_kaiin が無い）ができる
 2. `make-bad-dbz.py <同じフォルダー> <検査用の DB の写し>` で、.dbz を作る（good・upper・notkaiin・nodb・subdir・garbagedb・halfdb・notzip・empty・cut）
-3. `F002-bad.txt`・`F002-stale.txt`・`F002-tempre-ro.txt`・`F002-tempre-lock.txt` の `<files>` を、そのフォルダーの絶対パスに書き換える。F002-stale・F002-tempre-ro・F002-tempre-lock には、ほかに前の時点の `Data.db` を `stale-s2.db` の名前で置く。F002-tempre-lock には、`X05-mkdbz` で作った `mark.dbz`（[X05 の README](../X05/README.md)）も置く
+3. `F002-bad.txt`・`F002-stale.txt`・`F002-tempre-ro.txt`・`F002-tempre-lock.txt` の `<files>` を、そのフォルダーの絶対パスに置き換えた写しを流す。F002-stale・F002-tempre-ro・F002-tempre-lock には、ほかに前の時点の `Data.db` を `stale-s2.db` の名前で置く。F002-tempre-lock には、`X05-mkdbz` で作った `mark.dbz`（[X05 の README](../X05/README.md)）も置く
 
-どの道具も、先頭の `<作業フォルダー>` を、使う人の作業フォルダー（リポジトリの外）に書き換えてから使う。その外には書かない。DB のパスワードは、道具が流れるときにツリーの `AppConst.cs` から読む。道具にもシナリオにも書いていない。
+作業フォルダー（リポジトリの外）は、`make-bad-db.ps1` では `-Work`、`make-bad-dbz.py` では 3 つめの引数で渡す。その外には書かない。DB のパスワードは、道具が流れるときにツリーの `AppConst.cs` から読む。道具にもシナリオにも書いていない。
 
 ## DB を全表・全列で比べる（F002-br1・F002-bad・F002-ro・F002-stale・F002-restart）
 

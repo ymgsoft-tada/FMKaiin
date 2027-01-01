@@ -12,8 +12,11 @@
 //       <組>/new をビルドする。記録は <組>/build.log。
 //   tools <根> <組>
 //       組の写しで検査の命令（*Commands.cs など）か Test/UiDriver/UiDriver.cs を直した後に、検査の道具を作り直す。
-//   run <根> <組> <old|new> [-p <同時の数>] <シナリオのフォルダー>:<ID> […]
+//   run <根> <組> <old|new> [-p <同時の数>] [--today <日付>] <シナリオのフォルダー>:<ID> […]
 //       検査を並べて流す（同時の数は、書かなければ 4。10 まで）。結果は <組>/log-<old|new>/<ID>.txt と <組>/w-<old|new>/<ID>。
+//       読ませるファイル・SU のパスワード・表の書き出しは、流す前に用意する（qa-prep.js。置き換えた写しは <組>/prep）。
+//       用意できないものは流さずに、わけを「流せず」に出す。
+//       --today 2028/03/15 のように書くと、fake-now の無いシナリオに、その日付の fake-now を足して流す（日付に頼っていないかを見る）。
 //       PC 全体の上限は、これとは別に qa-load.sh の値が効く。
 //   changed <根> [<組> …]
 //       組ごとに変えたファイルを並べる。2 つ以上の組が変えたファイルと、写しの後で本物が変わったファイルも示す
@@ -33,6 +36,7 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const { spawn, spawnSync } = require('child_process');
+const prep = require('./qa-prep.js');
 
 const APP = 'Ishikai/FMKaiin';
 const REPOS = [APP, '_Library', '_LibTools'];
@@ -191,9 +195,9 @@ function run(list) {
   needLane(lane);
   const version = list.shift();
   if (version !== 'old' && version !== 'new') usage();
-  let parallel = 4;
-  if (list[0] === '-p') { parallel = Number(list[1]); list.splice(0, 2); }
-  if (!(parallel >= 1 && parallel <= 10) || list.length === 0) usage();
+  let parallel = 4, today = '';
+  while (list[0] === '-p' || list[0] === '--today') { if (list[0] === '-p') parallel = Number(list[1]); else today = list[1]; list.splice(0, 2); }
+  if (!(parallel >= 1 && parallel <= 10) || (today && !/^\d{4}\/\d{1,2}\/\d{1,2}$/.test(today)) || list.length === 0) usage();
   const jobs = list.map(s => {
     const i = s.lastIndexOf(':');
     const job = { dir: path.resolve(toWin(s.slice(0, i))), id: s.slice(i + 1) };
@@ -204,20 +208,45 @@ function run(list) {
   const tree = version === 'old' ? at('old', APP) : at(lane, 'new', APP);
   const logs = at(lane, 'log-' + version);
   fs.mkdirSync(logs, { recursive: true });
+  const slash = p => p.replace(/\\/g, '/');
+  const runner = (work, dir, id) => [[slash(path.join(tree, 'Test/qa-run-ui.sh')), id], Object.assign({}, process.env, {
+    UITEST_WORK: slash(work), QA_SCENARIOS: slash(dir), QA_DB_DIR: slash(at('db')),
+    QA_PYTHON: at('py/Scripts/python.exe'), PYTHONDONTWRITEBYTECODE: '1' })];
+  // 用意は 1 本ずつ、流す前に済ませる。照らしと部品は、シナリオのあるフォルダーの側のものを使う
+  const env = {
+    tree, prep: at(lane, 'prep'), dbDir: at('db'), scenarios: path.resolve(__dirname, '../scenarios'),
+    python: at('py/Scripts/python.exe'), csc: CSC, ps32: PS32, hiddenExe: at('bin/QaHidden.exe'), sh,
+    hidden: (file, list) => hidden('prep', 2, file, list),
+    runSync(dir, id) {
+      const work = at(lane, 'prep', 'w', id), [list, vars] = runner(work, dir, id);
+      fs.mkdirSync(work, { recursive: true });
+      sh('sh', list, { env: vars });
+      return work;
+    }
+  };
+  const ready = [];
   let next = 0, failed = 0;
+  for (const job of jobs) {
+    try {
+      const p = prep.prepare(env, job.dir, job.id, today);
+      ready.push(Object.assign(job, { dir: p.dir, tables: p.tables }));
+    } catch (e) {
+      if (!(e instanceof prep.Stop)) throw e;
+      failed++;
+      console.log('流せず  ' + job.id + '（用意できない）\n      ' + e.message);
+    }
+  }
+  process.exitCode = failed ? 1 : 0;
   function start() {
-    if (next >= jobs.length) return;
-    const job = jobs[next++];
+    if (next >= ready.length) return;
+    const job = ready[next++];
     const work = at(lane, 'w-' + version, job.id);
     fs.mkdirSync(work, { recursive: true });
+    if (job.tables) fs.cpSync(job.tables, path.join(work, '_tables'), { recursive: true });
     const log = path.join(logs, job.id + '.txt');
     const out = fs.openSync(log, 'w');
-    const child = spawn('sh', [path.join(tree, 'Test/qa-run-ui.sh').replace(/\\/g, '/'), job.id], {
-      stdio: ['ignore', out, out], windowsHide: true,
-      env: Object.assign({}, process.env, {
-        UITEST_WORK: work.replace(/\\/g, '/'), QA_SCENARIOS: job.dir.replace(/\\/g, '/'), QA_DB_DIR: at('db').replace(/\\/g, '/'),
-        QA_PYTHON: at('py/Scripts/python.exe'), PYTHONDONTWRITEBYTECODE: '1' })
-    });
+    const [list, vars] = runner(work, job.dir, job.id);
+    const child = spawn('sh', list, { stdio: ['ignore', out, out], windowsHide: true, env: vars });
     let ended = false;
     const end = code => {
       if (ended) return;

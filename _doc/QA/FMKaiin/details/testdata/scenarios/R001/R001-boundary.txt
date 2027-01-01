@@ -2,6 +2,7 @@
 #   期待値は正しい動き（kaiin_rep.py の先頭）。DB の表は、流す前に dump-tables.sh で <UITEST_WORK>/_tables/boundary に書き出しておく
 #qa QA-028 QA-113 QA-114 QA-116
 #spec-open QA-028
+#need tables boundary
 #db qa-boundary
 #timeout 3000
 login 1 mihon

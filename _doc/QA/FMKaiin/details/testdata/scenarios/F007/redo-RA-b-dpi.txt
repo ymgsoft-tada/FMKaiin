@@ -1,7 +1,7 @@
 # RA-b 倍率の確かめ（K-22）: MAMIS データ取込と、取込確認・取込設定・取込結果・取込履歴の画面の、欄の配置を書き出す
 #look 欄の配置を書き出して画像を撮るだけ（layout は判定しない）。100% と 125% の結果を人が比べる
 #   2026-12-29 の結果は notes/redo-RA.md
-#   CSV は G12 が作った W/scen/G12/data のもの（F007/F007-gen.py）。<作業フォルダー> は、流す前に W の場所に書き換える
+#   CSV は F007/F007-gen.py で作る（tools/qa-prep.js が、流す前に作る）
 #dpi-aware
 #db qa-demo
 #timeout 900
@@ -20,7 +20,7 @@ key F12
 sleep 500
 show-top
 wait FormMamisImport2
-set iFile <作業フォルダー>\scen\G12\data\g12-main.csv
+set iFile <データのフォルダー>\g12-main.csv
 key F11
 wait-long FormMamisImport2_DlgConfirm 60
 layout F008

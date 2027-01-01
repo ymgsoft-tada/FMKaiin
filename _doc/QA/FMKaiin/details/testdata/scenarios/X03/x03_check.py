@@ -16,8 +16,8 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SCEN = os.environ.get("QA_SCEN") or os.path.join(HERE, "..")
-if not os.path.isdir(os.path.join(SCEN, "R014")):  # 作業の写しから使うとき
-    SCEN = "d:/client/ymg_net4.6/Ishikai/FMKaiin/_doc/QA/FMKaiin/details/testdata/scenarios"
+if not os.path.isdir(os.path.join(SCEN, "R014")):
+    sys.exit("シナリオのフォルダーが見つからない（作業の写しから使うときは、環境変数 QA_SCEN に書く）: " + SCEN)
 for d in ("R014", "F020", "R015", "R006", "R030", "R036", os.path.join("..", "tools")):
     sys.path.insert(0, os.path.join(SCEN, d))
 import fb  # noqa: E402

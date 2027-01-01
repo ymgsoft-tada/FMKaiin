@@ -13,7 +13,7 @@ wait-long FormMain2 120
 copy Data.db out\before.db
 deny backup
 click btnDataRestore
-filedialog D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\run\X05\files\mark.dbz
+filedialog <files>\mark.dbz
 msgbox OK 自動バックアップに失敗しました
 sleep 2000
 must expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_Memo = 'X05復旧の印'

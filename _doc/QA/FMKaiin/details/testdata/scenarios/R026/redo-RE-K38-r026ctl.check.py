@@ -4,7 +4,7 @@ import os, sys
 w = sys.argv[1] if len(sys.argv) > 1 else ''
 if not w or not os.path.isdir(w):
     sys.exit('作業フォルダーがありません')
-sys.path.insert(0, r'd:\client\ymg_net4.6\Ishikai\FMKaiin\_doc\QA\FMKaiin\details\testdata\scenarios\R026')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import r026lib
 def ov(rows):
     return [(cd, n, (v[:3] + [7000]) if cd == 10015 else v) for cd, n, v in rows]

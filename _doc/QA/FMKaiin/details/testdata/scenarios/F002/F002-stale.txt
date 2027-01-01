@@ -1,7 +1,7 @@
 # F002-stale 作業用のフォルダー temp_re に、前の復旧の残り（Data.db）があるとき、Data.db の入っていない .dbz で復旧する
 # 期待値: .dbz に Data.db が無いので、失敗を知らせて DB を変えない。temp_re も残らない（台帳 QA-046 の「正しくは」）
 # 残りは、復旧の途中でアプリが止まったときにできる（RestoreFromZip は、解凍の後に temp_re を消す）
-# <files> は、同じフォルダーの README.md の手順で作った、誤りのファイルのフォルダー。流す前に、そのフォルダーの絶対パスに書き換える
+# <files> は、同じフォルダーの README.md の手順で作った、誤りのファイルのフォルダー。fix-ws.js の run は、流す前に作って置き換える
 # stale-s2.db は、この DB と中身の違う、前の時点の Data.db なら何でもよい（検査では、F002-br1 の 2 回目の保存の中の Data.db を使った）
 #qa QA-046
 #errlog-ok 復元するData.dbが見つかりません
