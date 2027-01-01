@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Drawing;
+using ComponentIO;
 using ComponentPrint;
 
 namespace App
@@ -292,6 +294,41 @@ namespace App
 			{
 				AppMsgBox.Show(AppMsgBoxIndex.NotFoundHikiotoshiKaihi);
 			}
+		}
+
+		//¶ 2027/01/01 CC 追加（QA-181）
+		/// <summary>
+		/// 会員マスターに無い会員の引落データを帳票に出すときの、氏名の欄の文字を返します（会員コードの欄は空にする）。
+		/// 落とすと合計が引落データと合わなくなるので、氏名の代わりに会員 ID を出します。
+		/// </summary>
+		/// <param name="kaiinID">会員 ID</param>
+		public static string GetNoKaiinName(int kaiinID)
+		{
+			return $"（会員マスタなし ID:{kaiinID}）";
+		}
+
+		//¶ 2027/01/01 CC 追加（QA-113）
+		/// <summary>
+		/// 帳票に出す、医療機関の併設施設を返します。介護施設・その他の両方がオンなら並べて出します。その他の名称は、その他がオンのときだけ出します。
+		/// </summary>
+		/// <param name="irk">医療機関（t_iryokikan の行）</param>
+		public static string GetHeisetsuText(DataRow irk)
+		{
+			string heisetsu = "";
+			if (Cast.Bool(irk[t_iryokikan.FIRK_Kaigo]) == true)
+			{
+				heisetsu = "介護施設";
+			}
+			if (Cast.Bool(irk[t_iryokikan.FIRK_Etc]) == true)
+			{
+				string etc = "その他";
+				if (Cast.String(irk[t_iryokikan.FIRK_Memo]).Trim() != "")
+				{
+					etc += $"：{Cast.String(irk[t_iryokikan.FIRK_Memo]).Trim()}";
+				}
+				heisetsu = $"{heisetsu}　{etc}".Trim('　');
+			}
+			return heisetsu;
 		}
 
 		/// <summary>

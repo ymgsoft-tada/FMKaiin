@@ -81,11 +81,8 @@ F048-T01	must expect-sql 0 SELECT COUNT(*) FROM t_kaihi WHERE Kaihi_Name = '制�
 F048-T01	expect-sql 1 SELECT COUNT(*) FROM t_kaihi WHERE Kaihi_Name = '制御文字の確かめ' AND CD_Kaihi = 77777 AND Kaihi_BankCodeShiten = 611	QA-005	コード・支店が空で登録される	fc560e29
 F048-T01	(err.log)	QA-005	UpdateRowValue が 77777・611 を数に直せずに書いた例外（QA-005 のわけのとおり）	6a240eae
 F048-T02	expect-sql 0 SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi = 77701	QA-008		fbf22b79
-G11-atena-csv	照らし: 宛名ラベルに、住所の改行の後の「二行目」も出る（QA-136） :	QA-136	CSV の側の確かめは合格	7d316542
 G11-xls-boundary	照らし: yotei 2026 005001 明細（会費名・12 か月・合計・扱銀行） :	QA-002	決定済み（修正せず）	8985f78a
 G11-xls-boundary	照らし: yotei 2026 005001 扱銀行の行 :	QA-002	決定済み（修正せず）	1e67ff9d
-G13-atena-nl20	照らし: nl20a.pdf ラベルに「二行目」が出る	QA-136		da39a3ee
-G13-atena-nl20	照らし: nl20b.pdf ラベルに「二行目」が出る	QA-136		da39a3ee
 G2-F004-qa005	must expect-text iIsekiTourokuNo 300099	QA-005		fcfe98e2
 G2-F004-qa005	must expect-text iBankCD1 0005	QA-005		9a526a5b
 G2-F004-qa005	must expect-sql 300099 SELECT Kaiin_IsekiTorokuNo FROM t_kaiin WHERE Kaiin_Name = '見えない字'	QA-005		e1780940
@@ -98,12 +95,6 @@ G2-F004-qa005	(err.log)	QA-005		6a240eae
 G4-F021-qa083-later	must expect-sql 29150 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01# AND ID_Kaiin = 1	QA-083		d4b1ff21
 G4-F021-qa083-later	must expect-sql 0 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_Cost IN (11111, 22222)	QA-083		662cffb1
 G4-F021-qa083-later	must expect-value iTotalCost.Value 271466	QA-083		65092f33
-R001-boundary	照らし: r004-16: 欄 ＝ DB（医療機関 99999）	QA-113	医療機関 99999 の併設施設	3dbee733
-R001-demo	照らし: r004-5: 欄 ＝ DB（医療機関 20006）	QA-113	医療機関 20006 の併設施設	de8850aa
-R004-iryo	照らし: 医療機関 20002 の 併設施設（QA-113）	QA-113	実際「訪問看護」	e5b73db5
-R004-iryo	照らし: 医療機関 20003 の 併設施設（QA-113）	QA-113	実際「名称だけ」	694c084d
-R004-iryo	照らし: 医療機関 20004 の 併設施設（QA-113）	QA-113	実際は空	cc6b2bf8
-R004-iryo	照らし: 医療機関 20006 の 併設施設（QA-113）	QA-113	実際「介護施設」	6df11f38
 R006-F013-ops	must expect-value iTaishoYM.Value 2026/12/01	QA-005	2026/12 と打って Ctrl+Shift+6 → 前の値 2026/11/01 のまま	bf766a8b
 R006-F013-ops	must expect-text iTaishoYM 令和 08年12月	QA-005	同上（表示は令和 08年11月）	c9357b36
 R006-F013-ops	must expect-value iKaiinFrom.SelectedValue 5	QA-005	10005 と打って Ctrl+Shift+6 → 未選択。会員 ID が 5 であることは、10003→3・10004→4 から当てた値（DB では確かめていない）	36ae107a
@@ -150,7 +141,6 @@ R011-load	照らし: r012-l1111: 氏名・会費名がマスターと同じ（�
 R011-load	照らし: r012-l1011: 氏名・会費名がマスターと同じ（切れ）	QA-119	長い会費名・氏名が「…」で切れる	7863ff18
 R011-load	照らし: r013-l1111: 氏名・会費名がマスターと同じ（切れ）	QA-119	長い会費名・氏名が「…」で切れる	cb7982c9
 R011-load	照らし: r013-l1011: 氏名・会費名がマスターと同じ（切れ）	QA-119	長い会費名・氏名が「…」で切れる	cb7982c9
-R014-QA181	must expect-table-contains repInfo.View 2件	QA-181	会員マスターに無い会員の引落が、件数と合計に入らない	18a1779f
 R014-boundary	照らし: b-1212: 会員ごと・支払方法ごとの金額（期待値 47 人）	QA-002	決定済み（修正せず）。会員 5001 が口座①に 4,000 円、現金が無い	4f29d2ab
 R014-boundary	照らし: b-0101: 会員ごと・支払方法ごとの金額（期待値 45 人）	QA-002	決定済み（修正せず）。会員 5001	4f29d2ab
 R014-boundary	照らし: b-1212-koza: 会員ごと・支払方法ごとの金額（期待値 47 人）	QA-002	決定済み（修正せず）。会員 5001	ebcc161a
@@ -167,11 +157,7 @@ R015-R017-boundary	照らし: by-2026: 組ごとに、行の和・列の和・�
 R015-R017-boundary	照らし: by-2026: 会費ごと・月ごとの金額 ＝ DB の引落データ（同じ会費・月の行は和。在籍期間の外の月は空欄） :	QA-133	決定済み（修正せず）	877e354d
 R015-R017-load	照らし: ly-2026: 組ごとに、行の和・列の和・総額・ページ番号が合う（INV-42） :	QA-133	決定済み（修正せず）	2c49a3c8
 R015-R017-load	照らし: ly-2026: 会費ごと・月ごとの金額 ＝ DB の引落データ（同じ会費・月の行は和。在籍期間の外の月は空欄） :	QA-133	決定済み（修正せず）	83c52f3e
-R029-60	照らし: r60 連番の左の罫線が無い行	QA-144		8a190cf7
-R029-60	照らし: r61 連番の左の罫線が無い行	QA-144		6bacfc30
 R029-boundary	照らし: 期待値 CSV と行・金額・手数料	QA-002	決定済み（修正せず）。2 件（b202612・b202701）。違いは会費属性 7・口座 9000029 の行で 2,000 円多い（会員 5001 の内科医会の現金分）	2ee03f44
-R029-kake	照らし: 支店だけ未登録の振込先に銀行名（会費 40300）	QA-145	銀行名・支店名とも空	5ef78047
-R029-kake	照らし: マスターに無い銀行の振込先に銀行コード（会費 40200）	QA-145	銀行名・支店名とも空	d7bdd57f
 R030-boundary	照らし: 2026/12 行ごと	QA-002	決定済み（修正せず）。どれも 2,000 円の差（会員 5001）	a7a7a3f5
 R030-boundary	照らし: 2026/12 合計+行のない会費=口座分	QA-002	決定済み（修正せず）	4fdda6ad
 R030-boundary	照らし: 2027/01 行ごと	QA-002	決定済み（修正せず）	4ea70cfc
@@ -230,7 +216,6 @@ R036-moji	照らし: FB 2026/12 字種 8 行め 名義	QA-159	決定済み（修
 R036-moji	照らし: FB 2026/12 字種 9 行め 名義	QA-159	決定済み（修正せず）	53a87ff6
 R036-moji	照らし: FB 2026/12 字種 11 行め 名義	QA-159	決定済み（修正せず）	0e23a425
 R036-moji	照らし: FB 2026/12 字種 16 行め 名義	QA-159	決定済み（修正せず）	d30a859e
-R038-names	照らし: 会員 103 の氏名が「?」に変わっていない（QA-162）	QA-162		cd4b15b1
 X01-k008	must expect-tooltip 空欄にする事はできません。	QA-008	空白だけの氏名で F11 を押すと、知らせが出ずに登録されて画面が閉じる（対象の画面がありません）。2 回流して同じ	ba0c3e32
 X01-k008	must expect-sql 19 SELECT COUNT(*) FROM t_kaiin	QA-008	実際 20（空白だけの氏名の会員が登録された）	b61d817e
 X01-k008	wait FormKaiin2_DlgEntry	QA-008	登録して閉じたので、入力の画面が残っていない。ここで止まる	5d41f1dc
@@ -267,7 +252,6 @@ X05-kikan	must expect-value dvIryokikanShinryo.Count 3	QA-083		504f61a9
 X05-kyu	must expect-sql 19 SELECT COUNT(*) FROM t_kaiin	QA-071		8533e04f
 X05-kyu-clear	must expect-sql 19 SELECT COUNT(*) FROM t_kaiin	QA-071		9121910c
 X05-kyu-clear	must expect-sql 101 SELECT COUNT(*) FROM t_kaiin_kaihi	QA-071		1d7214a2
-X07-106	monkey 106 300 keys	QA-135	負荷用のデータで年間会費徴収明細書の F9。30 秒たっても画面が落ち着かない（遅いだけで、ほかのシナリオでは約 106 秒で出る）	1770d842
 redo-K31-bank	msgbox OK	QA-083	CHECK で断られる追加の F11 の後（1 つめの msgbox OK）。知らせなし	dbff27cb
 redo-K31-bank	(#errlog-ok)	QA-083	「currently locked」の書き込みが無い。msgbox OK で止まって鍵の段まで進まないため	d148c0c2
 redo-K31-bankcode	msgbox OK	QA-083	追加の F11 の後、知らせなし	adaece4f

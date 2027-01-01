@@ -1,0 +1,39 @@
+# R016-QA135 負荷用で年間会費徴収明細書の 2026 年分・2025 年分を出す。待つ間に進行状況の画面が出て、画面が応答し、30 秒以内にプレビューが出るか
+# 期待値: 進行状況の画面（FormBg_Progress）が出る。プレビューが 30 秒以内に出る（直す前は、ほかと重ねずに約 90〜100 秒、直した後は約 2 秒）。ページ数は 2026 年分 839、2025 年分 864
+# 閉じる前の preview-ready は、前もって作る PDF を書き終えるのを待つ（書いている途中でアプリが終わると、SkiaSharp の後始末で落ちることがあるため）
+#qa QA-135
+#db qa-load
+#timeout 600
+login 1 mihon
+wait-long FormMain2 300
+click navHikiotoshi
+click btnRepChosyuMeisaiYear
+wait FormOutChosyuMeisaiYear2
+set iTaishoYear 2026/01/01
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+set iZaisekiFrom index:-1
+set iZaisekiTo index:-1
+set iIryoFrom index:-1
+set iIryoTo index:-1
+snap-form FormBg_Progress progress 20
+tick
+vkey F9
+wait-long FormReportPreview2 30
+tick
+snap-form-result 5
+expect-value repInfo.MaxPage 839
+preview-ready
+close
+wait FormOutChosyuMeisaiYear2
+set iTaishoYear 2025/01/01
+hang-watch start
+tick
+vkey F9
+wait-long FormReportPreview2 30
+tick
+hang-watch stop
+expect-value repInfo.MaxPage 864
+preview-ready
+close
+wait FormOutChosyuMeisaiYear2

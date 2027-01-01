@@ -60,6 +60,9 @@ namespace App
 		DBView dvHikiotoshi;
 		DBView dvKaiin;
 
+		/// <summary>dvHikiotoshi の行を、会員 ID ごとに分けたもの（中の順は dvHikiotoshi と同じ）</summary>
+		ILookup<int?, t_hikiotoshi> hikiotoshiByKaiin; //¶ 2027/01/01 CC 追加（QA-135）
+
 		Dictionary<ShukeiKey, Decimal?> dics_costTotal; // 会員,支払方法別の総合計
 		Dictionary<ShukeiKey, Dictionary<int, Decimal?>> dics_costTotalMonth; // 会員,支払方法別の月別合計 <key, <月, 費用>>
 
@@ -158,10 +161,15 @@ namespace App
 		/// <param name="toZaiseki">出力対象在籍区分To</param>
 		/// <param name="fromIryoId">出力対象医療機関From</param>
 		/// <param name="toIryoId">出力対象医療機関To</param>
+		/// <param name="progress">進み具合（0 ～ 100 の％）を知らせる処理。知らせなくてよいときは null</param>
 		/// </summary>
-		public void CreateView(object fromId = null, object toId = null, object fromZaiseki = null, object toZaiseki = null, object fromIryoId = null, object toIryoId = null)
+		/// <remarks>
+		/// 進行状況の画面の裏（別スレッド）から呼ばれるので、この中で画面の部品に触らないこと（知らせは <see cref="ReportExec"/> で出す）。
+		/// </remarks>
+		public void CreateView(object fromId = null, object toId = null, object fromZaiseki = null, object toZaiseki = null, object fromIryoId = null, object toIryoId = null, Action<int> progress = null)
 		{
 			hasNoKaihi = false;
+			int lastPerc = 0;
 
 			// 出力用テーブルの作成
 			DataTable dt = new DataTable();
@@ -253,9 +261,23 @@ namespace App
 
 				maxpages = new Dictionary<ShukeiKey, int>();
 
+				//¶ 2027/01/01 CC 引落データは、先に会員ごとに分けておく。以前は、会員と支払方法の組ごとに、1 年分の全行を絞り込み直していて、
+				//¶ 2027/01/01 CC 会員 1,800 人・引落 44,000 行で 1 分を超えていた（QA-135）
+				hikiotoshiByKaiin = Enumerable.Range(0, dvHikiotoshi.Count)
+					.Select(x => new t_hikiotoshi(dvHikiotoshi[x]))
+					.ToLookup(x => x.ID_Kaiin_Null);
+
 				// --会員のループ--
 				for (int i = 0; i < dvKaiin.Count; i++)
 				{
+					//¶ 2027/01/01 CC 進み具合は、ここまで（データベースからの取得）を 50％、会員ごとの集計を 50 ～ 100％ とする（％が変わったときだけ知らせる）
+					int perc = 50 + 50 * i / dvKaiin.Count;
+					if (progress != null && perc != lastPerc)
+					{
+						lastPerc = perc;
+						progress(perc);
+					}
+
 					dics = new SortedDictionary<int, Dictionary<int, HikiotoshiData>>();
 
 					// 会員情報取得
@@ -799,18 +821,12 @@ namespace App
 				// 会費管理用Dictionary
 				Dictionary<int, HikiotoshiData> dics_kaihi = new Dictionary<int, HikiotoshiData>();
 
-				// 条件の会員+支払方法でフィルタ
-				dvHikiotoshi.RowFilterQuery($"{t_hikiotoshi.FID_Kaiin} = {kin.ID} AND {t_hikiotoshi.FHiki_Shiharai} = {(int)hoho}");
-
 				// key値の作成
 				ShukeiKey key = new ShukeiKey(kin.CD, (int)hoho);
 
-				// 引落データ
-				int j = 0;
-				for (j = 0; j < dvHikiotoshi.Count; j++)
+				// 引落データ（条件の会員+支払方法の行。支払方法が空の行は、どの支払方法にも入れない）
+				foreach (t_hikiotoshi tmprow in hikiotoshiByKaiin[kin.ID].Where(x => x.Hiki_Shiharai_Null == (int)hoho))
 				{
-					t_hikiotoshi tmprow = new t_hikiotoshi(dvHikiotoshi[j]);
-
 					if (dtDics.ContainsKey((int)hoho) == false)
 					{
 						dtDics.Add((int)hoho, new Dictionary<int, HikiotoshiData>());
@@ -857,7 +873,7 @@ namespace App
 					}
 				}
 
-				if (j > 0)
+				if (dics_kaihi.Count > 0)
 				{
 					// 引落データが存在した場合、会員ごと支払方法ごとに会費Dicを追加
 					dtDics[(int)hoho] = dics_kaihi;

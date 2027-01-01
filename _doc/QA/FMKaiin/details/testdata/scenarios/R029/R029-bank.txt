@@ -1,0 +1,32 @@
+# R029-bank 振込先の銀行が無い（40200）・支店が無い（40300）とき、保存先を尋ねる前に 1 回だけ知らせる（QA-145）
+#   期待値: 「いいえ」なら保存先を尋ねずに戻り、「はい」なら出力する。口座が未設定（40100）と、金額が 0 で出力しない振込先（40400）は、知らせに並ばない
+#   知らせの中身と、Excel に印が出ないことは R029-bank.check.py が照らす
+#qa QA-145
+#db qa-demo
+#timeout 600
+sql UPDATE t_kaihi SET Kaihi_BankCode = NULL, Kaihi_BankCodeShiten = NULL, Kaihi_BankKozaType = NULL, Kaihi_BankKozaNo = NULL WHERE CD_Kaihi = 40100
+sql UPDATE t_kaihi SET Kaihi_BankCode = 9999, Kaihi_BankCodeShiten = 999 WHERE CD_Kaihi = 40200
+sql UPDATE t_kaihi SET Kaihi_BankCodeShiten = 998 WHERE CD_Kaihi = 40300
+sql UPDATE t_kaihi SET Kaihi_BankCode = 9998, Kaihi_BankCodeShiten = 999, Kaihi_BankKozaNo = '7654321' WHERE CD_Kaihi = 40400
+sql UPDATE t_hikiotoshi SET Hiki_Cost = 0 WHERE Hiki_DateYM = #2026/12/01# AND ID_Kaihi IN (SELECT ID_Kaihi FROM t_kaihi WHERE CD_Kaihi = 40400)
+login 1 mihon
+wait-long FormMain2 90
+click navHikiotoshi
+dump-sql out\kaihi.tsv SELECT CD_Kaihi, Kaihi_Name, Kaihi_BankCode, Kaihi_BankCodeShiten, Kaihi_BankKozaNo FROM t_kaihi
+click btnXlsFurikomi
+wait FormOutExcelFurikomi2
+type iDateYM 2026/12
+press Tab
+vkey F11
+wait SMsgBox
+capture R029-bank
+msgbox No このまま出力しますか？
+wait FormOutExcelFurikomi2
+msgbox-none
+vkey F11
+msgbox Yes 銀行マスターにありません
+filedialog out\bank.xlsx
+sleep 1500
+wait-long FormOutExcelFurikomi2 120
+msgbox-none
+expect-file out\bank.xlsx exists

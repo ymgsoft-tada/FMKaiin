@@ -190,33 +190,45 @@ namespace App
 				}
 			
 				// 会員別に集計の準備
-				// Dictionary<会員CD, <支払方法, 金額>>
-				SortedDictionary<int, Dictionary<eShiharai, HikiotoshiData>> dics = new SortedDictionary<int, Dictionary<eShiharai, HikiotoshiData>>();
+				// Dictionary<(会員CD, 会員ID), <支払方法, 金額>>
+				//¶ 2027/01/01 CC キーに会員 ID を足した。会員マスターに無い会員は、コードが分からないので最後に並べ、ID で分ける（QA-181。ほかの引落の帳票と同じ並び）
+				SortedDictionary<Tuple<int, int>, Dictionary<eShiharai, HikiotoshiData>> dics = new SortedDictionary<Tuple<int, int>, Dictionary<eShiharai, HikiotoshiData>>();
 
 				//maxpages = new Dictionary<int, int>();
 
-				//¶ 2026/12/23 CC 合計済みの行（会員 × 支払方法）を 1 回たどる。会員マスタに無い会員の行は、以前と同じく出さない
+				//¶ 2026/12/23 CC 合計済みの行（会員 × 支払方法）を 1 回たどる
+				//¶ 2027/01/01 CC 会員マスターに無い会員の行も出す。以前は知らせなしに落としていて、件数と合計が引落データと合わなかった（QA-181）
 				for (int i = 0; i < dvHikiotoshi.Count; i++)
 				{
 					DataRow srow = dvHikiotoshi[i].Row;
-					Kaiin kin = AppGlobal.Kaiins.Get(Cast.Int(srow[t_hikiotoshi.FID_Kaiin]));
+					int kaiinID = Cast.Int(srow[t_hikiotoshi.FID_Kaiin]);
+					Kaiin kin = AppGlobal.Kaiins.Get(kaiinID);
 
 					//¶ 2026/12/23 CC 会員コードの範囲（以前は、会員マスタを読む SQL の条件だった）
-					if (kin != null && fromKaiin != null && kin.CD < fromKaiin.CD) kin = null;
-					if (kin != null && toKaiin != null && kin.CD > toKaiin.CD) kin = null;
-
+					//¶ 2027/01/01 CC 会員マスターに無い会員は、会員を指定して絞っているときは出さない（コードが分からず、範囲に入るか決められない。会員別引落明細表と同じ）
+					bool inRange;
 					if (kin != null)
 					{
+						inRange = (fromKaiin == null || kin.CD >= fromKaiin.CD) && (toKaiin == null || kin.CD <= toKaiin.CD);
+					}
+					else
+					{
+						inRange = (fromKaiin == null && toKaiin == null);
+					}
+
+					if (inRange == true)
+					{
+						Tuple<int, int> key = Tuple.Create(kin == null ? int.MaxValue : kin.CD, kaiinID);
 						eShiharai shiharai = (eShiharai)Cast.Int(srow[t_hikiotoshi.FHiki_Shiharai]);
 						decimal sumCost = Cast.Decimal(srow[F_SumCost]);
 
-						if (dics.ContainsKey(kin.CD) == false)
+						if (dics.ContainsKey(key) == false)
 						{
-							dics.Add(kin.CD, new Dictionary<eShiharai, HikiotoshiData>());
+							dics.Add(key, new Dictionary<eShiharai, HikiotoshiData>());
 						}
 
 						// 支払方法別引落金額Dictionary
-						Dictionary<eShiharai, HikiotoshiData> dics_hiki = dics[kin.CD];
+						Dictionary<eShiharai, HikiotoshiData> dics_hiki = dics[key];
 
 						// 会員ごとに該当支払方法のDictionaryがない場合、作成
 						if (dics_hiki.ContainsKey(shiharai) == false)
@@ -226,8 +238,8 @@ namespace App
 
 							// 会員情報
 							dics_hiki[shiharai].Kaiin = kin;
-							dics_hiki[shiharai].CD_Kaiin = kin.CodeString; // 0埋め？
-							dics_hiki[shiharai].Kaiin_Name = kin.XRow.Kaiin_Name; // 氏名
+							dics_hiki[shiharai].CD_Kaiin = kin == null ? "" : kin.CodeString; // 0埋め？
+							dics_hiki[shiharai].Kaiin_Name = kin == null ? ReportCommon.GetNoKaiinName(kaiinID) : kin.XRow.Kaiin_Name; // 氏名
 
 							// 銀行情報
 							switch (shiharai)
@@ -235,6 +247,11 @@ namespace App
 								case eShiharai.Koza1:
 								case eShiharai.Koza2:
 								case eShiharai.Koza3:
+									//¶ 2027/01/01 CC 会員マスターに無い会員の口座は分からないので、空のままにする（QA-181）
+									if (kin == null)
+									{
+										break;
+									}
 									//¶ 2026/12/31 CC 銀行コードマスタに無い銀行・支店でも、登録のある値は出し、名称には印を出す（QA-009）
 									ReportCommon.KozaInfo koza = ReportCommon.GetKoza(kin.XRow, shiharai);
 									dics_hiki[shiharai].Kaiin_BankKozaNameKana = koza.KozaName; // 口座名義
@@ -247,6 +264,7 @@ namespace App
 									break;
 
 								case eShiharai.Genkin:
+									//¶ 2027/01/01 CC 現金の行の印なので、会員マスターに無い会員でも出す（QA-181）
 									dics_hiki[shiharai].Kaiin_BankKozaNameKana = ""; // 口座名義
 									dics_hiki[shiharai].Kaiin_BankCode = "9999"; // 銀行コード
 									dics_hiki[shiharai].Kaiin_BankName = ""; // 銀行名
@@ -283,7 +301,7 @@ namespace App
 				// 出力用DBViewにデータ行を追加
 				foreach (var kvp in dics) // 会員-Dic
 				{
-					Kaiin kin = AppGlobal.Kaiins.GetCode(kvp.Key);
+					int kaiinID = kvp.Key.Item2;
 
 					//¶ 2026/12/22 CC 支払方法の順（口座 1 → 2 → 3 → 現金）に出す（以前は、会費 ID の順で最初に現れた支払方法の順）
 					foreach (var kvp2 in kvp.Value.OrderBy(x => (int)x.Key)) // Dic支払方法-引落クラス
@@ -294,7 +312,7 @@ namespace App
 						{
 							nrow = dt.NewRow();
 
-							if(preId == kin.ID && line > 0) 
+							if(preId == kaiinID && line > 0) 
 							{
 								// 前行と同じID かつ ページ先頭行以外
 								// 同じ集計キーの場合、2行目以降は空欄の仕様
@@ -315,7 +333,7 @@ namespace App
 							nrow[F_Kaiin_BankKozaNo] = kvp2.Value.Kaiin_BankKozaNo;
 							nrow[F_costHiki] = kvp2.Value.costHiki;
 
-							nrow[F_ID_Kaiin] = kin.ID;
+							nrow[F_ID_Kaiin] = kaiinID;
 							nrow[F_Line] = line;
 							nrow[F_Page] = page;
 
@@ -323,7 +341,7 @@ namespace App
 							line++;
 
 							maxPage = page;
-							preId = kin.ID; // 直近で処理したIDを保持
+							preId = kaiinID; // 直近で処理したIDを保持
 						}
 
 						no++;

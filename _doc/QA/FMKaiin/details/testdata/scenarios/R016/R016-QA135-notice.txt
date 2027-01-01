@@ -1,0 +1,26 @@
+# R016-QA135-notice 年間会費徴収明細書で、進行状況の画面の後の知らせ。出すデータが無い年は「出力するデータがありません。」でプレビューは出ない。会費マスターに無い会費の引落がある年は、そのことを知らせてからプレビューが出て、「＊会費不明＊」の行がある
+# 会費マスターに無い会費（ID 99999）の引落を、会員 ID 1 の 2026/03 に 1 行入れる
+# 閉じる前の preview-ready は、前もって作る PDF を書き終えるのを待つ（書いている途中でアプリが終わると、SkiaSharp の後始末で落ちることがあるため）
+#qa QA-135 QA-179
+#db qa-demo
+#timeout 300
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (900001, 1, 99999, #2026/03/01#, 4321, 1, #2026/03/10#, 1)
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+click btnRepChosyuMeisaiYear
+wait FormOutChosyuMeisaiYear2
+set iTaishoYear 2030/01/01
+vkey F9
+msgbox OK 出力するデータがありません
+must msgbox-none
+wait FormOutChosyuMeisaiYear2
+set iTaishoYear 2026/01/01
+vkey F9
+msgbox OK 会費マスターに無い会費の引落データがあります
+wait-long FormReportPreview2 60
+must msgbox-none
+must expect-table-contains repInfo.View ＊会費不明＊
+preview-ready
+close
+wait FormOutChosyuMeisaiYear2

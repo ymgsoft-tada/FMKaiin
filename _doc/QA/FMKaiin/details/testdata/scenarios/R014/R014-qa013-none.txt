@@ -72,10 +72,12 @@ msgbox OK 出力するデータがありません
 wait FormOutHikiotoshiKakunin2
 msgbox-none
 
-# r014-n-nokaiin 会員マスターに無い会員の引落だけの月（この帳票は、会員マスターに無い会員を出さない）
+# r014-n-nokaiin 会員マスターに無い会員の引落だけの月で、会員を指定する（会員を指定しなければ、その会員の行が出る。R014-QA181-orphan）
 set rdoTangetsu checked:true
 set iTaishoYM 2028/04/01
-set iKaiinFrom index:-1
+type iKaiinFrom 10001
+vkey Tab
+must expect-value-sql iKaiinFrom.SelectedValue SELECT ID_Kaiin FROM t_kaiin WHERE CD_Kaiin = 10001
 set iKaiinTo index:-1
 key F9
 msgbox OK 出力するデータがありません

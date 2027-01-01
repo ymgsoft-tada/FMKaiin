@@ -173,7 +173,8 @@ namespace App
                     grid.FetchCellText += csvCellText;
                     try
                     {
-                        grid.ExportToDelimitedFile(fd.FileName, ",", "", "", true, "shift_jis");
+                        //¶ 2027/01/01 CC Shift_JIS に無い字（「𠮷」など）が「?」に変わっていたので、ほかの CSV と同じ UTF-8（BOM 付き）で書く（QA-162）。BOM は部品が付ける
+                        grid.ExportToDelimitedFile(fd.FileName, ",", "", "", true, "utf-8");
                     }
                     finally
                     {

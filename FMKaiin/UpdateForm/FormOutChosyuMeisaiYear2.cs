@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Runtime.ExceptionServices;
 using ComponentSUI;
 using ComponentDB;
 
@@ -94,13 +95,50 @@ namespace App
             {
                 ReportChoshuMeisaiYear rep = new ReportChoshuMeisaiYear();
                 rep.SelectedDateYM = iTaishoYear.Value.Value;
-                rep.CreateView(
-                    iKaiinFrom.SelectedValue, iKaiinTo.SelectedValue,
-                    iZaisekiFrom.GetValue(iZaisekiFrom.SelectedIndex), iZaisekiTo.GetValue(iZaisekiTo.SelectedIndex),
-                    iIryoFrom.SelectedValue, iIryoTo.SelectedValue);
+                createView(rep); //¶ 2027/01/01 CC 作っている間は、進行状況の画面を出す（QA-135）
                 rep.ReportExec();
 
                 rep = null;
+            }
+        }
+
+        //¶ 2027/01/01 CC 追加（QA-135）
+        /// <summary>
+        /// 画面の条件で、出力するデータを作る。件数が多いと時間がかかるので、進行状況の画面を表示して、その裏で行う。
+        /// </summary>
+        void createView(ReportChoshuMeisaiYear rep)
+        {
+            // 画面の欄は、別のスレッドからは読まずに、ここで読んでおく
+            object kaiinFrom = iKaiinFrom.SelectedValue;
+            object kaiinTo = iKaiinTo.SelectedValue;
+            object zaisekiFrom = iZaisekiFrom.GetValue(iZaisekiFrom.SelectedIndex);
+            object zaisekiTo = iZaisekiTo.GetValue(iZaisekiTo.SelectedIndex);
+            object iryoFrom = iIryoFrom.SelectedValue;
+            object iryoTo = iIryoTo.SelectedValue;
+
+            // 途中の例外は、別のスレッドの中で消えてしまうので、受けておき、進行状況の画面を閉じてから投げ直す
+            Exception error = null;
+            using (FormBg_Progress prog = new FormBg_Progress())
+            {
+                prog.TitleText = "しばらくお待ちください。";
+                prog.LabelText = "データを取得しています。";
+                prog.DoWorkEvent += (s, ev) =>
+                {
+                    try
+                    {
+                        rep.CreateView(kaiinFrom, kaiinTo, zaisekiFrom, zaisekiTo, iryoFrom, iryoTo, prog.SetProgress);
+                    }
+                    catch (Exception ex)
+                    {
+                        error = ex;
+                    }
+                };
+                prog.ShowDialog(this);
+            }
+
+            if (error != null)
+            {
+                ExceptionDispatchInfo.Capture(error).Throw();
             }
         }
 

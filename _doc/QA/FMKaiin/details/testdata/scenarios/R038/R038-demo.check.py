@@ -1,4 +1,4 @@
-# R038-demo の照合: FB データ作成の結果のログを出した CSV（out\log.csv、Shift_JIS）の見出しと列の数。確かめることは r038log.py の先頭
+# R038-demo の照合: FB データ作成の結果のログを出した CSV（out\log.csv、UTF-8（BOM 付き））の見出しと列の数。確かめることは r038log.py の先頭
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import r038log

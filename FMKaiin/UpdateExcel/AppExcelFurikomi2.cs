@@ -3,6 +3,7 @@ using ComponentIO;
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Windows.Forms;
 
 namespace App
 {
@@ -51,6 +52,10 @@ namespace App
 		/// <summary>会費属性の名称の列（印刷範囲外）</summary>
 		const int ColZokuseiName = 10;
 
+		//¶ 2027/01/01 CC 追加（QA-145）
+		/// <summary>銀行マスターに無い振込先の知らせに並べる件数の上限。超えた分は件数だけを出す（知らせが画面に収まるように）</summary>
+		const int MaxUnknownBankLines = 10;
+
 		//¶ 2026/11/16 CC 行は会費属性ごとに分けるが、ここに挙げた属性は右側の属性の行に合算する
 		//¶ 2026/11/16 CC 合算する組が増えたら、ここに足す
 		/// <summary>合算する会費属性（合算元 → 合算先）</summary>
@@ -93,6 +98,8 @@ namespace App
 			public string Kana = "";
 			/// <summary>名義を採った会費の会費コード</summary>
 			public int NameKaihiCD;
+			/// <summary>名義を採った会費の会費名（知らせ用）</summary>
+			public string NameKaihi = ""; //¶ 2027/01/01 CC 追加（QA-145）
 			/// <summary>振込額</summary>
 			public decimal Cost;
 		}
@@ -147,9 +154,55 @@ namespace App
 				return eResult.NotFoundData;
 			}
 
+			//¶ 2027/01/01 CC 銀行マスターに無い振込先があるときは、保存先を尋ねる前に知らせる（QA-145）
+			if (confirmUnknownBank(list) == false)
+			{
+				return eResult.Cancel;
+			}
+
 			writeSheet(book.Sheets[0], list);
 
 			return eResult.Success;
+		}
+
+		//¶ 2027/01/01 CC 追加（QA-145）
+		/// <summary>
+		/// 振込先の銀行か支店が銀行マスターに無いときに、振込先を知らせて、このまま出力するかを聞きます。
+		/// 銀行に渡すものなので、Excel には印を出さず（銀行名・支店名は空欄）、知らせだけを出します。
+		/// </summary>
+		/// <param name="list">出力する明細</param>
+		/// <returns>出力してよければ true。全部の振込先が銀行マスターにあるときは、聞かずに true</returns>
+		bool confirmUnknownBank(List<Detail> list)
+		{
+			List<string> lines = new List<string>();
+
+			foreach (Detail d in list)
+			{
+				// 口座が未設定の行は、マニュアルどおり空欄で出す行なので、知らせない
+				if (d.HasKoza == false || AppGlobal.BankCodeMg.GetBankCodeRow(d.BankCode, d.ShitenCode) != null)
+				{
+					continue;
+				}
+
+				string shiten = ReportCommon.GetShitenCodeText(d.BankCode, d.ShitenCode);
+				string reason = (AppGlobal.BankCodeMg.GetBankCode(d.BankCode) == null) ? "銀行が無い" : "支店が無い";
+
+				lines.Add($"・{d.NameKaihiCD} {d.NameKaihi}：銀行 {d.BankCode:0000}、支店 {(shiten == "" ? "未登録" : shiten)}（{reason}）");
+			}
+
+			if (lines.Count == 0)
+			{
+				return true;
+			}
+
+			if (lines.Count > MaxUnknownBankLines)
+			{
+				int rest = lines.Count - MaxUnknownBankLines;
+				lines.RemoveRange(MaxUnknownBankLines, rest);
+				lines.Add($"ほか{rest}件");
+			}
+
+			return AppMsgBox.Show(AppMsgBoxIndex.ConfirmUnknownFurikomiBank, string.Join("\r\n", lines)) == DialogResult.Yes;
 		}
 
 		/// <summary>
@@ -230,6 +283,7 @@ namespace App
 				if (haskoza == true && krow.CD_Kaihi < d.NameKaihiCD)
 				{
 					d.NameKaihiCD = krow.CD_Kaihi;
+					d.NameKaihi = krow.Kaihi_Name;
 					d.Name = Cast.String(krow.Kaihi_BankKozaName);
 					d.Kana = Cast.String(krow.Kaihi_BankKozaNameKana);
 				}

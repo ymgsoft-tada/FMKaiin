@@ -219,21 +219,8 @@ namespace App
 				setFieldValue(rep, CRepKaiinJoho.FFldByosho, byosho);
 
 				//¶ 2026/12/11 CC 併設施設。介護施設・その他の両方がオンなら並べて出す。その他の名称は、その他がオンのときだけ出す
-				string heisetsu = "";
-				if (Cast.Bool(irk[t_iryokikan.FIRK_Kaigo]) == true)
-				{
-					heisetsu = "介護施設";
-				}
-				if (Cast.Bool(irk[t_iryokikan.FIRK_Etc]) == true)
-				{
-					string etc = "その他";
-					if (Cast.String(irk[t_iryokikan.FIRK_Memo]).Trim() != "")
-					{
-						etc += $"：{Cast.String(irk[t_iryokikan.FIRK_Memo]).Trim()}";
-					}
-					heisetsu = $"{heisetsu}　{etc}".Trim('　');
-				}
-				setFieldValue(rep, CRepKaiinJoho.FFldHeisetsu, heisetsu);
+				//¶ 2027/01/01 CC 医療機関情報と同じ文を出すので、作る処理を ReportCommon へ移した（QA-113）
+				setFieldValue(rep, CRepKaiinJoho.FFldHeisetsu, ReportCommon.GetHeisetsuText(irk));
 				setFieldValue(rep, CRepKaiinJoho.FFldKumi, lookup(dtKumi, t_kumicd.FID_KumiCode, irk[t_iryokikan.FIRK_KumiCode], t_kumicd.FKMC_Name));
 			}
 			else

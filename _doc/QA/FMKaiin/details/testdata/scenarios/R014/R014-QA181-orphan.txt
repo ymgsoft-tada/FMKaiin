@@ -1,0 +1,245 @@
+# R014-QA181-orphan 引落金額確認表で、会員マスターに無い会員の引落データを出す（2 人以上、複数の支払方法、複数月、その会員の分だけの月、ページをまたぐとき、会員の範囲と支払方法で絞るとき）
+#   期待値は正しい動き（QA-181 の方針）: 会員別引落明細表（R011）と同じく、氏名の欄を「（会員マスタなし ID:…）」、会員コードを空にして最後に ID の順に並べ、件数と総合計に入れる。会員を指定して絞ったときは出さない
+#   銀行と口座の欄は空。現金の行だけは、現金の印（9999・999・0000000）を出す
+#   照らすのは R014-QA181-orphan.check.py（会員別引落明細表の総合計とも比べる）
+#qa QA-181
+#db qa-demo
+#timeout 900
+# 2028/01: 会員 10001・10002 と、会員マスターに無い 9999（口座①に会費 2 つ、現金）・9998（支払方法なし、口座③）
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai, LastUpdate, LastUpdateUser) SELECT 910001, ID_Kaiin, 1, #2028/01/01#, 1234, 1, #2028/01/10#, 1 FROM t_kaiin WHERE CD_Kaiin = 10001
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai, LastUpdate, LastUpdateUser) SELECT 910002, ID_Kaiin, 1, #2028/01/01#, 2000, 9, #2028/01/10#, 1 FROM t_kaiin WHERE CD_Kaiin = 10002
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (910003, 9999, 1, #2028/01/01#, 5678, 1, #2028/01/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (910004, 9999, 2, #2028/01/01#, 100, 1, #2028/01/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (910005, 9999, 1, #2028/01/01#, 200, 9, #2028/01/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (910006, 9998, 1, #2028/01/01#, 50, 0, #2028/01/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (910007, 9998, 2, #2028/01/01#, 300, 3, #2028/01/10#, 1)
+# 2028/02: 会員マスターに無い会員だけ 18 人・35 行。ID 9016 の 2 行が、1 ページめと 2 ページめに分かれる
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (910008, 9000, 1, #2028/02/01#, 1, 1, #2028/02/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (910009, 9001, 1, #2028/02/01#, 10, 1, #2028/02/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (910010, 9001, 1, #2028/02/01#, 1001, 9, #2028/02/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (910011, 9002, 1, #2028/02/01#, 20, 1, #2028/02/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (910012, 9002, 1, #2028/02/01#, 1002, 9, #2028/02/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (910013, 9003, 1, #2028/02/01#, 30, 1, #2028/02/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (910014, 9003, 1, #2028/02/01#, 1003, 9, #2028/02/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (910015, 9004, 1, #2028/02/01#, 40, 1, #2028/02/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (910016, 9004, 1, #2028/02/01#, 1004, 9, #2028/02/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (910017, 9005, 1, #2028/02/01#, 50, 1, #2028/02/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (910018, 9005, 1, #2028/02/01#, 1005, 9, #2028/02/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (910019, 9006, 1, #2028/02/01#, 60, 1, #2028/02/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (910020, 9006, 1, #2028/02/01#, 1006, 9, #2028/02/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (910021, 9007, 1, #2028/02/01#, 70, 1, #2028/02/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (910022, 9007, 1, #2028/02/01#, 1007, 9, #2028/02/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (910023, 9008, 1, #2028/02/01#, 80, 1, #2028/02/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (910024, 9008, 1, #2028/02/01#, 1008, 9, #2028/02/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (910025, 9009, 1, #2028/02/01#, 90, 1, #2028/02/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (910026, 9009, 1, #2028/02/01#, 1009, 9, #2028/02/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (910027, 9010, 1, #2028/02/01#, 100, 1, #2028/02/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (910028, 9010, 1, #2028/02/01#, 1010, 9, #2028/02/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (910029, 9011, 1, #2028/02/01#, 110, 1, #2028/02/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (910030, 9011, 1, #2028/02/01#, 1011, 9, #2028/02/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (910031, 9012, 1, #2028/02/01#, 120, 1, #2028/02/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (910032, 9012, 1, #2028/02/01#, 1012, 9, #2028/02/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (910033, 9013, 1, #2028/02/01#, 130, 1, #2028/02/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (910034, 9013, 1, #2028/02/01#, 1013, 9, #2028/02/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (910035, 9014, 1, #2028/02/01#, 140, 1, #2028/02/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (910036, 9014, 1, #2028/02/01#, 1014, 9, #2028/02/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (910037, 9015, 1, #2028/02/01#, 150, 1, #2028/02/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (910038, 9015, 1, #2028/02/01#, 1015, 9, #2028/02/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (910039, 9016, 1, #2028/02/01#, 160, 1, #2028/02/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (910040, 9016, 1, #2028/02/01#, 1016, 9, #2028/02/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (910041, 9017, 1, #2028/02/01#, 170, 1, #2028/02/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (910042, 9017, 1, #2028/02/01#, 1017, 9, #2028/02/10#, 1)
+# 2028/03: 9999（口座①）と 9997（口座②）
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (910043, 9999, 1, #2028/03/01#, 1000, 1, #2028/03/10#, 1)
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, ID_Kaihi, Hiki_DateYM, Hiki_Cost, Hiki_Shiharai, LastUpdate, LastUpdateUser) VALUES (910044, 9997, 1, #2028/03/01#, 70, 2, #2028/03/10#, 1)
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+click btnRepHikiotoshiKakunin
+wait FormOutHikiotoshiKakunin2
+# k-01
+set rdoTangetsu checked:true
+set iTaishoYM 2028/01/01
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+set iShiharaiFrom index:-1
+set iShiharaiTo index:-1
+key F9
+wait-long FormReportPreview2 180
+sleep 1000
+capture k-01
+dump-table repInfo.View out\k-01.tsv
+click btnSave
+filedialog out\k-01.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiKakunin2
+msgbox-none
+# k-03
+set rdoTangetsu checked:true
+set iTaishoYM 2028/03/01
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+set iShiharaiFrom index:-1
+set iShiharaiTo index:-1
+key F9
+wait-long FormReportPreview2 180
+sleep 1000
+capture k-03
+dump-table repInfo.View out\k-03.tsv
+click btnSave
+filedialog out\k-03.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiKakunin2
+msgbox-none
+# k-multi
+set rdoFukusu checked:true
+set iTaishoYM 2028/01/01
+set iTaishoYMTo 2028/03/01
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+set iShiharaiFrom index:-1
+set iShiharaiTo index:-1
+key F9
+wait-long FormReportPreview2 180
+sleep 1000
+capture k-multi
+dump-table repInfo.View out\k-multi.tsv
+click btnSave
+filedialog out\k-multi.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiKakunin2
+msgbox-none
+# k-cash
+set rdoTangetsu checked:true
+set iTaishoYM 2028/01/01
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+set iShiharaiFrom index:4
+set iShiharaiTo index:4
+key F9
+wait-long FormReportPreview2 180
+sleep 1000
+capture k-cash
+dump-table repInfo.View out\k-cash.tsv
+click btnSave
+filedialog out\k-cash.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiKakunin2
+msgbox-none
+# k-range
+set rdoTangetsu checked:true
+set iTaishoYM 2028/01/01
+type iKaiinFrom 10001
+vkey Tab
+must expect-value-sql iKaiinFrom.SelectedValue SELECT ID_Kaiin FROM t_kaiin WHERE CD_Kaiin = 10001
+type iKaiinTo 10002
+vkey Tab
+must expect-value-sql iKaiinTo.SelectedValue SELECT ID_Kaiin FROM t_kaiin WHERE CD_Kaiin = 10002
+set iShiharaiFrom index:-1
+set iShiharaiTo index:-1
+key F9
+wait-long FormReportPreview2 180
+sleep 1000
+capture k-range
+dump-table repInfo.View out\k-range.tsv
+click btnSave
+filedialog out\k-range.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiKakunin2
+msgbox-none
+# k-from
+set rdoTangetsu checked:true
+set iTaishoYM 2028/01/01
+type iKaiinFrom 10002
+vkey Tab
+must expect-value-sql iKaiinFrom.SelectedValue SELECT ID_Kaiin FROM t_kaiin WHERE CD_Kaiin = 10002
+set iKaiinTo index:-1
+set iShiharaiFrom index:-1
+set iShiharaiTo index:-1
+key F9
+wait-long FormReportPreview2 180
+sleep 1000
+capture k-from
+dump-table repInfo.View out\k-from.tsv
+click btnSave
+filedialog out\k-from.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiKakunin2
+msgbox-none
+# k-02
+set rdoTangetsu checked:true
+set iTaishoYM 2028/02/01
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+set iShiharaiFrom index:-1
+set iShiharaiTo index:-1
+key F9
+wait-long FormReportPreview2 180
+sleep 1000
+capture k-02
+dump-table repInfo.View out\k-02.tsv
+click btnSave
+filedialog out\k-02.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiKakunin2
+msgbox-none
+# k-02-range
+set rdoTangetsu checked:true
+set iTaishoYM 2028/02/01
+type iKaiinFrom 10001
+vkey Tab
+must expect-value-sql iKaiinFrom.SelectedValue SELECT ID_Kaiin FROM t_kaiin WHERE CD_Kaiin = 10001
+set iKaiinTo index:-1
+set iShiharaiFrom index:-1
+set iShiharaiTo index:-1
+key F9
+msgbox OK 出力するデータがありません
+wait FormOutHikiotoshiKakunin2
+msgbox-none
+key F12
+wait FormMain2
+click btnRepHikiMeisai
+wait FormOutHikiotoshiKaiinMeisai2
+set rdoTangetsu checked:true
+set iTaishoYM 2028/01/01
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+set iCostFrom
+set iCostTo
+key F9
+wait-long FormReportPreview2 180
+dump-table repInfo.View out\m-01.tsv
+close
+wait FormOutHikiotoshiKaiinMeisai2
+set rdoTangetsu checked:true
+set iTaishoYM 2028/02/01
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+set iCostFrom
+set iCostTo
+key F9
+wait-long FormReportPreview2 180
+dump-table repInfo.View out\m-02.tsv
+close
+wait FormOutHikiotoshiKaiinMeisai2
+set rdoFukusu checked:true
+set iTaishoYM 2028/01/01
+set iTaishoYMTo 2028/03/01
+set iKaiinFrom index:-1
+set iKaiinTo index:-1
+set iCostFrom
+set iCostTo
+key F9
+wait-long FormReportPreview2 180
+dump-table repInfo.View out\m-multi.tsv
+close
+wait FormOutHikiotoshiKaiinMeisai2
+key F12
+wait FormMain2

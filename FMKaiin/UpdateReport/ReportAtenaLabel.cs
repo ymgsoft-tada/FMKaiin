@@ -340,8 +340,9 @@ namespace App
 		{
 			LabelData label = new LabelData();
 			label.Post = row.Post;
-			label.AddA = row.AddA;
-			label.AddB = row.AddB;
+			//¶ 2027/01/01 CC 住所の欄は 1 行なので、改行の後ろが出なかった。改行は空白に替える（QA-136）。一覧と CSV に出す値（Row）は変えない
+			label.AddA = toOneLine(row.AddA);
+			label.AddB = toOneLine(row.AddB);
 			if (row.IsIryoKikan == true)
 			{
 				//¶ 2026/12/11 CC 通称が未登録の医療機関は、名称の行を空のままにする（「御中」だけを印字しない）
@@ -356,6 +357,21 @@ namespace App
 				label.Code = row.KaiinCode;
 			}
 			return label;
+		}
+
+		//¶ 2027/01/01 CC 追加（QA-136）
+		/// <summary>
+		/// 改行（CRLF・LF・CR）を空白 1 つに替えて、1 行にする。続いた改行、改行の前後の空白、先頭と末尾の改行で、空白を増やさない。
+		/// 改行の無い文字は、そのまま返す
+		/// </summary>
+		string toOneLine(string text)
+		{
+			char[] newLines = { '\r', '\n' };
+			if (text.IndexOfAny(newLines) < 0)
+			{
+				return text;
+			}
+			return string.Join(" ", text.Split(newLines).Select(x => x.Trim()).Where(x => x.Length > 0));
 		}
 
 		/// <summary>

@@ -1,0 +1,90 @@
+# R004-heisetsu-match 併設施設の出方が、医療機関情報（R004）と会員情報（R001）で同じか。デモ用のデータの 20001〜20006 を書き換え、2 つの帳票の PDF を比べる
+#   期待値は正しい動き（QA-113 の方針）: チェックのとおりに「介護施設」「その他：名称」を出す。名称は「その他」がオンのときだけ、名称が空なら「その他」だけ
+#   照らすのは R004-heisetsu-match.check.py。R004-iryo に無い形（介護施設だけ、両方で名称が空、長い名称）を足したもの。長い名称が欄に収まるかは capture の絵で見る
+#qa QA-113
+#db qa-demo
+#timeout 900
+# 20001: 両方・名称なし  20002: 介護施設だけ・名称あり  20003: その他だけ・名称が空白だけ  20004: どちらも無し・名称なし  20005: その他だけ・60 字  20006: 両方・255 字（DB に入る上限）
+sql UPDATE t_iryokikan SET IRK_Kaigo = True, IRK_Etc = True, IRK_Memo = NULL WHERE IRK_Code = 20001
+sql UPDATE t_iryokikan SET IRK_Kaigo = True, IRK_Etc = False, IRK_Memo = '名称だけ' WHERE IRK_Code = 20002
+sql UPDATE t_iryokikan SET IRK_Kaigo = False, IRK_Etc = True, IRK_Memo = '　' WHERE IRK_Code = 20003
+sql UPDATE t_iryokikan SET IRK_Kaigo = False, IRK_Etc = False, IRK_Memo = NULL WHERE IRK_Code = 20004
+sql UPDATE t_iryokikan SET IRK_Kaigo = False, IRK_Etc = True, IRK_Memo = '長い併設施設の名称の例長い併設施設の名称の例長い併設施設の名称の例長い併設施設の名称の例長い併設施設の名称の例長い併設施' WHERE IRK_Code = 20005
+sql UPDATE t_iryokikan SET IRK_Kaigo = True, IRK_Etc = True, IRK_Memo = '長い併設施設の名称の例長い併設施設の名称の例長い併設施設の名称の例長い併設施設の名称の例長い併設施設の名称の例長い併設施設の名称の例長い併設施設の名称の例長い併設施設の名称の例長い併設施設の名称の例長い併設施設の名称の例長い併設施設の名称の例長い併設施設の名称の例長い併設施設の名称の例長い併設施設の名称の例長い併設施設の名称の例長い併設施設の名称の例長い併設施設の名称の例長い併設施設の名称の例長い併設施設の名称の例長い併設施設の名称の例長い併設施設の名称の例長い併設施設の名称の例長い併設施設の名称の例長終' WHERE IRK_Code = 20006
+# 会員 6 人の所属を、20001〜20006 にする
+sql UPDATE t_kaiin, t_iryokikan SET t_kaiin.ID_Iryokikan = t_iryokikan.ID_Iryokikan WHERE t_kaiin.CD_Kaiin = 10001 AND t_iryokikan.IRK_Code = 20001
+sql UPDATE t_kaiin, t_iryokikan SET t_kaiin.ID_Iryokikan = t_iryokikan.ID_Iryokikan WHERE t_kaiin.CD_Kaiin = 10002 AND t_iryokikan.IRK_Code = 20002
+sql UPDATE t_kaiin, t_iryokikan SET t_kaiin.ID_Iryokikan = t_iryokikan.ID_Iryokikan WHERE t_kaiin.CD_Kaiin = 10003 AND t_iryokikan.IRK_Code = 20003
+sql UPDATE t_kaiin, t_iryokikan SET t_kaiin.ID_Iryokikan = t_iryokikan.ID_Iryokikan WHERE t_kaiin.CD_Kaiin = 10004 AND t_iryokikan.IRK_Code = 20004
+sql UPDATE t_kaiin, t_iryokikan SET t_kaiin.ID_Iryokikan = t_iryokikan.ID_Iryokikan WHERE t_kaiin.CD_Kaiin = 10005 AND t_iryokikan.IRK_Code = 20005
+sql UPDATE t_kaiin, t_iryokikan SET t_kaiin.ID_Iryokikan = t_iryokikan.ID_Iryokikan WHERE t_kaiin.CD_Kaiin = 10006 AND t_iryokikan.IRK_Code = 20006
+login 1 mihon
+wait FormMain2
+must expect-sql 6 SELECT COUNT(*) FROM t_kaiin AS k INNER JOIN t_iryokikan AS i ON k.ID_Iryokikan = i.ID_Iryokikan WHERE k.CD_Kaiin BETWEEN 10001 AND 10006 AND i.IRK_Code = k.CD_Kaiin + 10000
+click navKaiin
+click btnRepIryoKikanJoho
+wait FormOutIryoKikan2
+set iIryo index:0
+key F9
+wait-long FormReportPreview2 120
+click btnSave
+filedialog out\r004-0.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutIryoKikan2
+set iIryo index:1
+key F9
+wait-long FormReportPreview2 120
+click btnSave
+filedialog out\r004-1.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutIryoKikan2
+set iIryo index:2
+key F9
+wait-long FormReportPreview2 120
+click btnSave
+filedialog out\r004-2.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutIryoKikan2
+set iIryo index:3
+key F9
+wait-long FormReportPreview2 120
+click btnSave
+filedialog out\r004-3.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutIryoKikan2
+set iIryo index:4
+key F9
+wait-long FormReportPreview2 120
+sleep 1000
+capture r004-4
+click btnSave
+filedialog out\r004-4.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutIryoKikan2
+set iIryo index:5
+key F9
+wait-long FormReportPreview2 120
+sleep 1000
+capture r004-5
+click btnSave
+filedialog out\r004-5.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutIryoKikan2
+key F12
+wait FormMain2
+click btnRepKaiinJoho
+wait FormOutKaiinJoho2
+set chkTaikai checked:true
+key F9
+wait-long FormReportPreview2 120
+click btnSave
+filedialog out\r001.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutKaiinJoho2

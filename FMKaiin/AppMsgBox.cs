@@ -388,6 +388,10 @@ namespace App
 		/// Excelを保存できませんでした。保存先のファイルを開いていないか、保存先に書き込めるかを確かめてください。\r\n{0}
 		/// </summary>
 		FailedSaveExcelFile,
+		/// <summary>
+		/// 振込先の銀行か支店が、銀行マスターにありません。\r\n総合振込の金融機関名と支店名は、空欄になります。\r\n{0}\r\n会費マスターの銀行コード・支店コードが違うときは、会費マスターで直してください。\r\n正しいときは、銀行マスターに登録してください。\r\nこのまま出力しますか？
+		/// </summary>
+		ConfirmUnknownFurikomiBank,
 	};
 	
 	/// <summary>
@@ -853,6 +857,12 @@ namespace App
 				MessageBoxDefaultButton.Button1,
 				"警告",
 				"Excelを保存できませんでした。保存先のファイルを開いていないか、保存先に書き込めるかを確かめてください。\r\n{0}"),
+			new AppMsgBoxData(
+				MessageBoxButtons.YesNo,
+				MessageBoxIcon.Warning,
+				MessageBoxDefaultButton.Button2,
+				"警告",
+				"振込先の銀行か支店が、銀行マスターにありません。\r\n総合振込の金融機関名と支店名は、空欄になります。\r\n{0}\r\n会費マスターの銀行コード・支店コードが違うときは、会費マスターで直してください。\r\n正しいときは、銀行マスターに登録してください。\r\nこのまま出力しますか？"),
 		};
 	}
 	

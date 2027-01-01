@@ -1,10 +1,11 @@
-"""実行結果のログ出力（R038。out\\log.csv、Shift_JIS）を照らす。<ID>.check.py から使う。
+"""実行結果のログ出力（R038。out\\log.csv、UTF-8（BOM 付き）。QA-162）を照らす。<ID>.check.py から使う。
 
 期待値: 見出しは No,状況,内容。どの行も 3 列（カンマを含む内容は囲む。台帳 QA-161 の「正しくは」）。
 """
 import csv
 import io
 import os
+import sys
 
 
 class Ck:
@@ -27,7 +28,10 @@ class Ck:
 
 def rows(work):
     data = open(os.path.join(work, "out", "log.csv"), "rb").read()
-    return list(csv.reader(io.StringIO(data.decode("cp932"), newline="")))
+    if not data.startswith(b"\xef\xbb\xbf"):
+        print("NG ログの CSV の先頭に UTF-8 の BOM が無い（QA-162）。先頭は " + data[:3].hex(" "))
+        sys.exit(1)
+    return list(csv.reader(io.StringIO(data.decode("utf-8-sig"), newline="")))
 
 
 def check(ck, R):

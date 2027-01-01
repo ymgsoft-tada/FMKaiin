@@ -82,6 +82,7 @@
 		<li><a href="#p-mamis">MAMISデータ取込</a><span class="no" data-ref="p-mamis"></span></li>
 		<li class="sub"><a href="#p-mamis-confirm">取込確認</a><span class="no" data-ref="p-mamis-confirm"></span></li>
 		<li class="sub"><a href="#p-mamis-status">状況の見方</a><span class="no" data-ref="p-mamis-status"></span></li>
+		<li class="sub"><a href="#p-mamis-ng">取り込まれない会員の直し方</a><span class="no" data-ref="p-mamis-ng"></span></li>
 		<li class="sub"><a href="#p-mamis-result">取込結果と履歴</a><span class="no" data-ref="p-mamis-result"></span></li>
 		<li class="sub"><a href="#p-mamis-setting">取込設定</a><span class="no" data-ref="p-mamis-setting"></span></li>
 		<li class="sub"><a href="#p-mamis-rule">取り込まれる内容</a><span class="no" data-ref="p-mamis-rule"></span></li>
@@ -739,7 +740,7 @@
 		<div class="grow">
 			<table class="grid">
 				<tbody>
-					<tr><td class="key">コード<span class="req">＊</span></td><td>4 桁までの数字。ほかの診療科目と同じコードは登録できません。</td></tr>
+					<tr><td class="key">コード<span class="req">＊</span></td><td>4 桁までの数字。0 は使えません。ほかの診療科目と同じコードは登録できません。</td></tr>
 					<tr><td class="key">名称<span class="req">＊</span></td><td>30 文字まで</td></tr>
 				</tbody>
 			</table>
@@ -866,7 +867,7 @@
 		<thead><tr><th>項目</th><th>内容</th></tr></thead>
 		<tbody>
 			<tr><td class="key">会費区分<span class="req">＊</span></td><td>「医師会会費」は、会員データの入力画面の「医師会会費」（日医・県医・市医）で選べます。「医会等会費」と「グループ会費」は、「参加医会」で選べます。</td></tr>
-			<tr><td class="key">会費コード<span class="req">＊</span></td><td>5 桁までの数字。ほかの会費と同じコードは登録できません。</td></tr>
+			<tr><td class="key">会費コード<span class="req">＊</span></td><td>5 桁までの数字。0 は使えません。ほかの会費と同じコードは登録できません。</td></tr>
 			<tr><td class="key">会費印刷用名称<span class="req">＊</span></td><td>帳票に印刷される名称（30 文字まで）</td></tr>
 			<tr><td class="key">会費略称<span class="req">＊</span></td><td>30 文字まで</td></tr>
 			<tr><td class="key">備考</td><td>20 文字まで</td></tr>
@@ -1512,7 +1513,7 @@
 <section class="page numbered" data-chapter="3　会員登録" id="p-mamis-status">
 	<span class="doc-name">藤沢市医師会 会員管理システム 操作マニュアル</span>
 	<div class="title"><h1>MAMISデータ取込：状況の見方</h1>
-		<p class="lead">取込確認の画面の「状況」の列の意味と、CSV の会員を、どの会員データと結び付けるかの決まりです。</p></div>
+		<p class="lead">取込確認の画面の「状況」の列の意味と、CSV の会員を、どの会員データと結び付けるかの決まりです。取り込まれない会員を取り込む方法は、次のページにあります。</p></div>
 	<h2 class="band" style="margin-top: 0;">「状況」の列</h2>
 	<table class="grid">
 		<thead><tr><th>状況</th><th>意味</th><th>取込</th></tr></thead>
@@ -1525,6 +1526,7 @@
 			<tr><td class="key">会員なし</td><td>あてはまる会員が、登録されていない（赤い行）</td><td style="white-space: nowrap;">されない</td></tr>
 			<tr><td class="key">不一致</td><td>会員を 1 人に決められない。または、番号は同じでも生年月日が違う、氏名が違って生年月日で本人と確かめられない（赤い行）</td><td style="white-space: nowrap;">されない</td></tr>
 			<tr><td class="key">対象外（退会）</td><td>あてはまる会員が、退会した会員しかいない（赤い行）。「内容」の列に、その会員の会員コード</td><td style="white-space: nowrap;">されない</td></tr>
+			<tr><td class="key">取込不可（日付の矛盾）</td><td>取り込むと、退会年月日が入会年月日より前になる。または、入会年月日が、同じ人の別の会員データ（再入会の前など）の在籍期間と重なる（赤い行）。「内容」の列に理由</td><td style="white-space: nowrap;">されない</td></tr>
 		</tbody>
 	</table>
 	<h2 class="band">会員の照合</h2>
@@ -1535,12 +1537,34 @@
 		<li>退会していない会員が 2 人以上あてはまるときは、「不一致」になります</li>
 		<li>CSV に、同じ人の行がいくつもあるときは、MAMIS での更新日時がいちばん新しい行が使われます</li>
 	</ul>
+</section>
+
+<!-- ===== 会員登録：MAMISデータ取込：取り込まれない会員の直し方 ===== -->
+<section class="page numbered" data-chapter="3　会員登録" id="p-mamis-ng">
+	<span class="doc-name">藤沢市医師会 会員管理システム 操作マニュアル</span>
+	<div class="title"><h1>MAMISデータ取込：取り込まれない会員の直し方</h1>
+		<p class="lead">取込確認の画面で「会員なし」「不一致」「対象外（退会）」「取込不可（日付の矛盾）」になった会員を、取り込めるようにする方法です。</p></div>
 	<div class="note">
 		<h3>「会員なし」「不一致」の会員を取り込むには</h3>
 		<p><span class="scr">会員データ</span>で、その会員の医籍登録番号・氏名・生年月日が MAMIS と同じになっているかを確かめます。登録されていない会員は、先に追加します。直してから、もう一度<span class="fk"><kbd>F11</kbd>取込開始</span>を押します。氏名が変わった会員は、医籍登録番号と生年月日が同じなら、氏名も更新されます。</p>
 		<h3>「対象外（退会）」の会員を取り込むには</h3>
 		<p>退会した会員のデータは、MAMIS の内容で書き換えません。再入会した人は、先に<span class="scr">会員データ</span>で再入会を登録します。そのあと取り込むと、再入会した会員データに取り込まれます。</p>
 	</div>
+	<h2 class="band">「取込不可（日付の矛盾）」の会員を取り込むには</h2>
+	<ul class="ops">
+		<li>取込確認の画面の「内容」の列で、理由と、矛盾している日付を見ます。日付のほかの項目も、取り込まれません</li>
+	</ul>
+	<table class="grid" style="margin-top: 3mm;">
+		<thead><tr><th>「内容」の列の理由</th><th>確かめること</th></tr></thead>
+		<tbody>
+			<tr><td class="key" style="white-space: normal; width: 34%;">退会年月日が、入会年月日より前</td><td>その会員の、入会年月日と退会年月日。出ているのは MAMIS の日付です。CSV に無い日付と、取込設定で外した日付は、会員データの日付です。</td></tr>
+			<tr><td class="key" style="white-space: normal; width: 34%;">入会年月日が、同じ人の別の会員データの在籍期間と重なる</td><td>MAMIS の入会年月日と、「内容」の列に出ている会員コードの会員（再入会する前の、退会した会員データなど）の入会年月日・退会年月日。前の退会年月日と同じ日の入会も、重なりになります。</td></tr>
+		</tbody>
+	</table>
+	<ul class="ops" style="margin-top: 3mm;">
+		<li>会員データの日付が誤っているときは、<span class="scr">会員データ</span>でその会員を訂正してから、もう一度<span class="fk"><kbd>F11</kbd>取込開始</span>を押します。退会した会員は、会員一覧の「退会者を含める」にチェックを入れると表示されます</li>
+		<li>MAMIS の日付が誤っているときは、MAMIS で日付を直し、申請情報 CSV を出力し直してから取り込みます</li>
+	</ul>
 </section>
 
 <!-- ===== 会員登録：MAMISデータ取込：取込結果と履歴 ===== -->

@@ -534,6 +534,14 @@ namespace App
 					Log.Apend(LogTable.eStatus.Warning, $"{who}：退会年月日が「{rec.DateTaikai.Value:yyyy/MM/dd}」ですが、在籍区分「{getValue(src, COL_Zaiseki)}」のまま登録します。「退会」にしてください。");
 				}
 
+				//¶ 2027/01/01 CC 反対の食い違い（「退会」なのに退会年月日が空）も知らせる（QA-185）。条件は、会員データの画面の登録時の検査（FormKaiin2_DlgEntry の isTaikai）と同じ。
+				//¶ 2027/01/01 CC 移行は止めない。日付として読み取れない退会年月日は、上の getDate でエラーにしているので除く
+				DateTime? taikai;
+				if (rec.Zaiseki == (int)eTypeZaiseki.Taikai && tryParseDate(getValue(src, COL_DateTaikai), out taikai) == true && taikai == null)
+				{
+					Log.Apend(LogTable.eStatus.Warning, $"{who}：在籍区分が「{getValue(src, COL_Zaiseki)}」ですが、退会年月日が空欄のまま登録します。退会年月日を入力してください。");
+				}
+
 				// 本人の連絡先
 				rec.Post = formatPost(getValue(src, COL_Post));
 				rec.Addr1 = getValue(src, COL_Addr1);

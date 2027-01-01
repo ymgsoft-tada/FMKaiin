@@ -1,12 +1,15 @@
 # -*- coding: utf-8 -*-
-# redo-RE-K34-ifax: ログ出力の CSV（Shift_JIS）が、画面の表（dump-table の TSV、UTF-8）と同じ行・同じ内容か。引数は作業フォルダー
+# redo-RE-K34-ifax: ログ出力の CSV（UTF-8（BOM 付き）。QA-162）が、画面の表（dump-table の TSV、UTF-8）と同じ行・同じ内容か。引数は作業フォルダー
 import sys, os, csv, io
 w = sys.argv[1] if len(sys.argv) > 1 else ''
 if not w or not os.path.isdir(w):
     sys.exit('作業フォルダーがありません')
 scr = [l.rstrip('\r\n').split('\t') for l in io.open(os.path.join(w, 'out', 're-ifax-log-screen.tsv'), encoding='utf-8-sig') if l.strip()]
 raw = open(os.path.join(w, 'out', 're-ifax-log.csv'), 'rb').read()
-txt = raw.decode('cp932')
+if not raw.startswith(b'\xef\xbb\xbf'):
+    print('NG 先頭に UTF-8 の BOM が無い（QA-162）。先頭は ' + raw[:3].hex(' '))
+    sys.exit(1)
+txt = raw.decode('utf-8-sig')
 rows = list(csv.reader(io.StringIO(txt)))
 print('ok screen rows', len(scr) - 1, 'csv rows', len(rows) - 1, 'csv header', rows[0])
 ng = 0

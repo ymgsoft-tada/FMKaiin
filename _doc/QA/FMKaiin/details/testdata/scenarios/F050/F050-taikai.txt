@@ -1,0 +1,56 @@
+# F050-taikai 会員の旧データ移行: 在籍区分と退会年月日の食い違い（「退会」で退会年月日が空: QA-185。「退会」以外で退会年月日が今日以前: QA-104）を、突合と移行の結果に警告で出し、移行は止めないこと
+#   期待値: チェックリストの QA-185・QA-104 の方針。条件は、会員データの画面の登録時の検査（FormKaiin2_DlgEntry）と同じ。食い違いの無い会員には出ない。日付や在籍区分が正しくない行には、その誤りだけが出る。登録する値は、ファイルのまま
+#   知らせの数と、知らせの出た会員は、F050-taikai.check.py で見る
+#   <データのフォルダー> の csv は、流す前に F050-taikai-gen.py で作る（g12-yomikae.csv も一緒にできる）
+# SU のパスワードは書かない。流す前に testdata/tools/fill-su-password.ps1 で埋めた写しを作る（testdata/README.md）
+#qa QA-185 QA-104
+#db qa-demo
+#timeout 900
+login 0 <SUのパスワード>
+wait-long FormMain2 120
+click navMaster
+click btnMasterKyuDataIko
+wait FormKyuDataIko2
+set tabMain index:2
+# 1. 正しくない日付・在籍区分の行: 誤りだけが出て、食い違いの知らせは重ねて出ない
+set iFileKaiinExcel <データのフォルダー>\taikai-kaiin-bad.csv
+set iFileKaiinText <データのフォルダー>\taikai-kaiin-text.csv
+set iFileKaiinYomikae <データのフォルダー>\g12-yomikae.csv
+click btnKaiinCheck
+wait-long FormLogView2 120
+dump-table Table bad-check.tsv
+must expect-table-contains Table （20058）：退会年月日「2026/02/30」を日付として読み取れません。
+must expect-table-contains Table （20059）：在籍区分「休会」が正しくありません。
+must expect-table-contains Table 2件の行にエラーがあります
+must expect-table-lacks Table 空欄のまま登録します
+click btnClose
+wait FormKyuDataIko2
+# 2. 突合
+set iFileKaiinExcel <データのフォルダー>\taikai-kaiin.csv
+click btnKaiinCheck
+wait-long FormLogView2 120
+dump-table Table check.tsv
+capture taikai-check
+must expect-table-contains Table （10002）：在籍区分が「退会」ですが、退会年月日が空欄のまま登録します。退会年月日を入力してください。
+must expect-table-contains Table （20050）：在籍区分が「退会」ですが、退会年月日が空欄のまま登録します。退会年月日を入力してください。
+must expect-table-contains Table （20054）：退会年月日が「2026/06/30」ですが、在籍区分「在籍」のまま登録します。「退会」にしてください。
+must expect-table-lacks Table エラーがあります
+click btnClose
+wait FormKyuDataIko2
+must expect-sql 19 SELECT COUNT(*) FROM t_kaiin
+# 3. 移行
+click btnKaiinExec
+msgbox Yes
+wait-long FormLogView2 120
+dump-table Table exec.tsv
+must expect-table-contains Table （20050）：在籍区分が「退会」ですが、退会年月日が空欄のまま登録します。退会年月日を入力してください。
+must expect-table-contains Table 追加：8件
+click btnClose
+wait FormKyuDataIko2
+must expect-sql 27 SELECT COUNT(*) FROM t_kaiin
+must expect-sql 3 SELECT COUNT(*) FROM t_kaiin WHERE CD_Kaiin IN (10002, 20050, 20051) AND Kaiin_TypeZaiseki = 3 AND Kaiin_DateTaikai IS NULL
+must expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE CD_Kaiin = 20052 AND Kaiin_TypeZaiseki = 3 AND Kaiin_DateTaikai = #2026/06/30#
+must expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE CD_Kaiin = 20054 AND Kaiin_TypeZaiseki = 1 AND Kaiin_DateTaikai = #2026/06/30#
+dump-sql after-kaiin.tsv SELECT * FROM t_kaiin ORDER BY CD_Kaiin
+click btnClose
+wait FormMain2

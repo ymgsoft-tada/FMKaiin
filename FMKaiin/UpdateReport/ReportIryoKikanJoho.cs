@@ -187,14 +187,8 @@ namespace App
 			setFieldValue(rep, CRepIryoKikan.FF_Count, xrow[t_iryokikan.FIRK_Kyoka]);
 
 			//併設施設
-			if(Cast.Bool(xrow[t_iryokikan.FIRK_Kaigo]) == true)
-			{
-				setFieldValue(rep, CRepIryoKikan.FF_Heisetsu, "介護施設");
-			}
-			else
-			{
-				setFieldValue(rep, CRepIryoKikan.FF_Heisetsu, xrow[t_iryokikan.FIRK_Memo]);
-			}
+			//¶ 2027/01/01 CC 会員情報と同じ出し方にした。以前は、「その他」のチェックを見ていなかった（QA-113）
+			setFieldValue(rep, CRepIryoKikan.FF_Heisetsu, ReportCommon.GetHeisetsuText(xrow));
 			
 			//組ｺｰﾄﾞ
 			//¶ 2026/12/31 CC 開設主体と同じく、未設定（空か 0）、または組コードマスターに無いときは空欄にする（QA-114）

@@ -1,0 +1,93 @@
+# R018-QA136-nl 宛名ラベルの住所 1・住所 2 の改行（CRLF・LF・CR、続いた改行、前後の空白、先頭と末尾）。会員の住所と医療機関の住所、3 つの用紙（12 面・20 面 2 種。R018・R019・R020）
+#   期待値は正しい動き（QA-136 の方針）: 改行は空白 1 つに替えて、後ろも出す。先頭と末尾の改行では空白を付けない。改行の無い住所（010004）と CSV の出方は変わらない
+#   照らすのは R018-QA136-nl.check.py
+#qa QA-136
+#db qa-demo
+#timeout 900
+sql UPDATE t_kaiin SET Kaiin_BunshoSofusaki = False, Kaiin_TypeZaiseki = 1, Kaiin_Addr1 = '改行Ａ一' & Chr(13) & '' & Chr(10) & '改行Ａ二', Kaiin_Addr2 = '改行Ａ三' & Chr(10) & '改行Ａ四' WHERE CD_Kaiin = 10001
+sql UPDATE t_kaiin SET Kaiin_BunshoSofusaki = False, Kaiin_TypeZaiseki = 1, Kaiin_Addr1 = '改行Ｂ一' & Chr(13) & '改行Ｂ二', Kaiin_Addr2 = '' & Chr(13) & '' & Chr(10) & '改行Ｂ三' & Chr(13) & '' & Chr(10) & '' WHERE CD_Kaiin = 10002
+sql UPDATE t_kaiin SET Kaiin_BunshoSofusaki = False, Kaiin_TypeZaiseki = 1, Kaiin_Addr1 = '改行Ｃ一 ' & Chr(13) & '' & Chr(10) & '' & Chr(13) & '' & Chr(10) & ' 改行Ｃ二', Kaiin_Addr2 = '改行Ｃ三' & Chr(10) & '' & Chr(10) & '' & Chr(10) & '' WHERE CD_Kaiin = 10003
+sql UPDATE t_kaiin SET Kaiin_BunshoSofusaki = False, Kaiin_TypeZaiseki = 1, Kaiin_Addr1 = '改行なし１　Ｄ一  Ｄ二', Kaiin_Addr2 = '  Ｄ三' WHERE CD_Kaiin = 10004
+sql UPDATE t_kaiin SET Kaiin_BunshoSofusaki = False, Kaiin_TypeZaiseki = 1, Kaiin_Addr1 = '' & Chr(13) & '' & Chr(10) & '', Kaiin_Addr2 = '改行Ｅ三' WHERE CD_Kaiin = 10005
+# 20001 の住所に改行。010006 は、その医療機関を送付先にする
+sql UPDATE t_iryokikan SET IRK_Addr1 = '施設改行一' & Chr(13) & '' & Chr(10) & '施設改行二', IRK_Addr2 = '施設改行三' & Chr(10) & '施設改行四' & Chr(13) & '' & Chr(10) & '' WHERE IRK_Code = 20001
+sql UPDATE t_kaiin, t_iryokikan SET t_kaiin.ID_Iryokikan = t_iryokikan.ID_Iryokikan, t_kaiin.Kaiin_BunshoSofusaki = True, t_kaiin.Kaiin_TypeZaiseki = 1 WHERE t_kaiin.CD_Kaiin = 10006 AND t_iryokikan.IRK_Code = 20001
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+click btnRepAtenaLabel
+wait-long FormOutAtenaLabel2 300
+set rdoKaiin checked:true
+set cmbPaper index:0
+show-value cmbPaper.Text
+key F9
+wait-long FormReportPreview2 300
+sleep 1000
+capture kaiin-0
+click btnSave
+filedialog out\kaiin-0.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutAtenaLabel2
+set cmbPaper index:1
+show-value cmbPaper.Text
+key F9
+wait-long FormReportPreview2 300
+sleep 1000
+capture kaiin-1
+click btnSave
+filedialog out\kaiin-1.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutAtenaLabel2
+set cmbPaper index:2
+show-value cmbPaper.Text
+key F9
+wait-long FormReportPreview2 300
+sleep 1000
+capture kaiin-2
+click btnSave
+filedialog out\kaiin-2.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutAtenaLabel2
+key F7
+filedialog out\kaiin.csv
+wait-long FormLogView2 300
+click btnClose
+wait FormOutAtenaLabel2
+set rdoIryo checked:true
+set cmbPaper index:0
+show-value cmbPaper.Text
+key F9
+wait-long FormReportPreview2 300
+click btnSave
+filedialog out\iryo-0.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutAtenaLabel2
+set cmbPaper index:1
+show-value cmbPaper.Text
+key F9
+wait-long FormReportPreview2 300
+click btnSave
+filedialog out\iryo-1.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutAtenaLabel2
+set cmbPaper index:2
+show-value cmbPaper.Text
+key F9
+wait-long FormReportPreview2 300
+click btnSave
+filedialog out\iryo-2.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutAtenaLabel2
+key F7
+filedialog out\iryo.csv
+wait-long FormLogView2 300
+click btnClose
+wait FormOutAtenaLabel2
+key F12
+wait FormMain2
