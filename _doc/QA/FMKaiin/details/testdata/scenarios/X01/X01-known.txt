@@ -43,8 +43,11 @@ wait FormMasterKaihi2_DlgEntry
 type iCode 77777
 vkey Ctrl+Shift+D6
 must expect-text iCode 77777
+# 会費コードを打ったので、閉じるときは破棄の確かめが出る（FormMasterKaihi2_DlgEntry の閉じるときの確かめ）。はいで閉じると、DB は変わらない（INV-61）
 close
+msgbox Yes 破棄
 wait FormMasterKaihi2
+must expect-sql 0 SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi = 77777
 key F12
 wait FormMain2
 click navKaiin

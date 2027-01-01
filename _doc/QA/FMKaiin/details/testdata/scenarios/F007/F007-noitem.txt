@@ -1,0 +1,28 @@
+# F007-noitem F007・F008 の QA-064 の直しで、取り込む項目が無くなる会員だけのとき。DB の桁を超える住所（300 字）だけが変わる会員 10005 の 1 人だけの CSV を読む
+#   期待値（QA-064 の直し。AppMamisImport.removeTooLongItems・FormMamisImport2_DlgConfirm の UpdateCount）: 確認画面で「取込可（注意）」と、取り込まない理由が出る。
+#   F11 では、取り込む項目がないと知らせて取り込まない。取込履歴も会員も変わらない（取込履歴 2 件・明細 4 行、会員 10005 の住所は「藤沢市見本町5-5-5」のまま）
+#   CSV は、流す前に F007-gen.py で作る g12-overflow-only.csv（g12-overflow.csv の会員 300005 の行だけで、申請日時が空）。<データのフォルダー> をそのフォルダーの絶対パスに置き換えて流す
+#qa QA-064
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait-long FormMain2 120
+click navKaiin
+click btnMamisImport
+wait FormMamisImport2
+set iFile <データのフォルダー>\g12-overflow-only.csv
+key F11
+wait-long FormMamisImport2_DlgConfirm 60
+show-text lblSummary
+show-table dvHead
+select-row gridHead 0
+show-table dvDetail
+capture confirm
+key F11
+msgbox OK 取り込む項目がないため
+wait FormMamisImport2_DlgConfirm
+key F12
+wait FormMamisImport2
+must expect-sql 2 SELECT COUNT(*) FROM t_mamis_log
+must expect-sql 4 SELECT COUNT(*) FROM t_mamis_log_detail
+must expect-sql 藤沢市見本町5-5-5 SELECT Kaiin_Addr1 FROM t_kaiin WHERE ID_Kaiin = 5

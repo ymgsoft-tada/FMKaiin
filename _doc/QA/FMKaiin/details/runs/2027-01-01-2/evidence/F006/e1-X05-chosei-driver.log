@@ -1,0 +1,36 @@
+ok 10 login 1 mihon
+ok 11 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 12 click navKaiin
+ok 13 click btnKaiin
+ok 14 wait-long FormKaiin2 60  [タイトル: 会員データ]
+ok 15 select-row grid 1
+ok 16 key F9
+ok 17 wait FormKaiin2_DlgChosei  [タイトル: 会員情報：会費予定額調整]
+ok 18 expect-text iKaiin 10002*
+    ID_Auto	ID_Kaiin	ID_Kaihi	KCS_DateYM	KCS_Cost	KCS_Memo	KCS_Shiharai	LastUpdate
+    2	2	553	2026/05/01	-5250	前月の払い過ぎ	1	2026/12/01 10:00:00
+    （1 行）
+ok 19 show-table dvGrid
+ok 20 select-row grid 0 2
+ok 21 call sgrid.SelectInput
+ok 22 type iCost -9999  [→ 「-9999」（5 字）]
+ok 23 press Tab
+ok 24 put result\lockon.png on
+ok 25 sleep 3000
+ok 26 key F11
+ok 27 sleep 2000
+ok 28 must expect-sql 0 SELECT COUNT(*) FROM t_kaiin_chosei WHERE KCS_Cost = -9999
+ok 29 chk msgbox OK  [DIFF 画面が開きませんでした: SMsgBox（いちばん手前の画面: FormKaiin2）]
+ok 30 wait-long FormKaiin2 90  [タイトル: 会員データ]
+ok 31 capture after-f11
+ok 32 put result\lockoff.png off
+ok 33 sleep 3000
+ok 34 key F9
+ok 35 wait FormKaiin2_DlgChosei  [タイトル: 会員情報：会費予定額調整]
+    ID_Auto	ID_Kaiin	ID_Kaihi	KCS_DateYM	KCS_Cost	KCS_Memo	KCS_Shiharai	LastUpdate
+    2	2	553	2026/05/01	-5250	前月の払い過ぎ	1	2026/12/01 10:00:00
+    （1 行）
+ok 36 show-table dvGrid
+見逃した 0 (err.log) : #errlog-ok「の書き出しに失敗」に当てはまる書き込み: ▼---------- [2027/01/01 19:16:31][ : 0] Update
+見逃した 0 (err.log) : #errlog-ok「currently locked」に当てはまる書き込み: ▼---------- [2027/01/01 19:16:31][ : 0] Update
+ALL PASSED

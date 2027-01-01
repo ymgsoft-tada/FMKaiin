@@ -1,7 +1,7 @@
 # F008: 取込確認で、入会年月日が前の会員データの在籍期間と重なる行（会員 10010 の入会を 2010/04/01 に。前の会員データ 10009 は 2015/03/31 退会）と、退会年月日が入会年月日より前の行（会員 10016 を 2026/05/31 で退会に。入会は 2026/08/01）を読んで取り込む
 #   期待値（QA-072 の正しくは）: 会員の画面と同じ決まり（INV-66）で、確認画面に「取込不可（日付の矛盾）」と出し、その会員を取り込まない。この CSV は 2 人とも矛盾しているので、F11 では何も始まらない
 #   もとは後半に、取り込んだ後に削除できなくなる所（QA-038）があった。この CSV の取込が止まると確かめられなくなるので、F008-T03-used に分けた
-#   CSV のパスは、gen.py（F007/F007-gen.py）で作った W/scen/G12/data を指す。別の場所に作ったら書き換える
+#   CSV は F007/F007-gen.py で作る。<データのフォルダー> の扱いは、product-model.md の「残すシナリオと失敗の控え」
 #qa QA-072
 #db qa-demo
 #timeout 900
@@ -10,7 +10,7 @@ wait-long FormMain2 120
 click navKaiin
 click btnMamisImport
 wait FormMamisImport2
-set iFile D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-inv.csv
+set iFile <データのフォルダー>\g12-inv.csv
 key F11
 wait-long FormMamisImport2_DlgConfirm 60
 show-text lblSummary

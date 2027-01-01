@@ -1,0 +1,64 @@
+ok 10 login 1 mihon
+ok 11 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 12 click navKaiin
+ok 13 click btnKaiin
+ok 14 wait-long FormKaiin2 60  [タイトル: 会員データ]
+ok 15 select-row grid 0
+ok 16 key F3
+ok 17 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 18 expect-text iCode 10001
+ok 19 type iName 見本　改名  [→ 「見本　改名」（5 字）]
+ok 20 press Tab
+ok 21 key F6
+ok 22 select-row grid_Kaihi 0
+ok 23 call sgrid_kaihi.SelectInput
+ok 24 press Tab
+ok 25 set iShiharai index:3
+    ID_Auto	ID_Kaiin	ID_Kaihi	KaihiShiharai	KaihiTypeIkai	KaihiAtenaPrtNo	LastUpdate
+    14	1	1025	1	4	0	2026/12/01 10:00:00
+    39	1	1022	1	4	0	2026/12/01 10:00:00
+    40	1	1023	2	4	0	2026/12/01 10:00:00
+    41	1	1043	1	4	0	2026/12/01 10:00:00
+    （4 行）
+ok 26 show-table dvKaiinKaihi
+ok 27 put result\lockon.png on
+ok 28 sleep 3000
+ok 29 key F11
+ok 30 sleep 2000
+NG 31 must expect-sql 見本　太郎 SELECT Kaiin_Name FROM t_kaiin WHERE CD_Kaiin = 10001 : ScenarioException: 期待: 見本　太郎 / 実際: 見本　改名（止めずに続けた）
+ok 32 must expect-sql 1 SELECT KaihiShiharai FROM t_kaiin_kaihi WHERE ID_Auto = 14
+ok 33 chk msgbox OK  [DIFF 画面が開きませんでした: SMsgBox（いちばん手前の画面: FormKaiin2）]
+ok 34 wait-long FormKaiin2 90  [タイトル: 会員データ]
+ok 35 capture after-f11
+ok 36 put result\lockoff.png off
+ok 37 sleep 3000
+ok 39 select-row grid 0
+ok 40 key F3
+ok 41 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 42 expect-text iCode 10001
+ok 43 key F6
+    ID_Auto	ID_Kaiin	ID_Kaihi	KaihiShiharai	KaihiTypeIkai	KaihiAtenaPrtNo	LastUpdate
+    14	1	1025	9	4	0	2027/01/01 19:29:58
+    39	1	1022	1	4	0	2026/12/01 10:00:00
+    40	1	1023	2	4	0	2026/12/01 10:00:00
+    41	1	1043	1	4	0	2026/12/01 10:00:00
+    （4 行）
+ok 44 show-table dvKaiinKaihi
+ok 45 close
+ok 46 wait FormKaiin2  [タイトル: 会員データ]
+ok 47 select-row grid 3
+ok 48 key F3
+ok 49 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 50 expect-text iCode 10004
+ok 51 key F6
+ok 52 select-row grid_Kaihi 0
+ok 53 call sgrid_kaihi.SelectInput
+ok 54 press Tab
+ok 55 set iShiharai index:3
+ok 56 key F11
+ok 57 wait-long FormKaiin2 60  [タイトル: 会員データ]
+ok 58 must expect-sql 1 SELECT KaihiShiharai FROM t_kaiin_kaihi WHERE ID_Auto = 14
+ok 59 show-sql SELECT COUNT(*) FROM t_kaiin_kaihi WHERE KaihiShiharai = 3  [値: 2]
+見逃した 0 (err.log) : #errlog-ok「の書き出しに失敗」に当てはまる書き込み: ▼---------- [2027/01/01 19:30:00][ : 0] Update
+見逃した 0 (err.log) : #errlog-ok「currently locked」に当てはまる書き込み: ▼---------- [2027/01/01 19:30:00][ : 0] Update
+FAILED 1

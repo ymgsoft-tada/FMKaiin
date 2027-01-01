@@ -1,0 +1,153 @@
+# F003-sort-ops 会員データの一覧を並べ替えた状態で、選んだ行と F3・F4・F5・F6・F8・F9 の対象が、見えている行と同じか。追加・訂正・検索・絞り込みの後の行、キーでの行の移動、CSV の順
+# 期待値: どの操作も、見えている（クリックした）行の会員が対象になる。追加した会員は、並べた位置で選ばれて見える。値が変わっただけでは行は動かない。CSV は一覧の DBView の並び（コード順）のまま（コミット c009e6c、SDataGrid.AllowHeadingSort の説明）
+# 照らしは F003-sort-ops.check.py（CSV と、書き出した表示の順）
+#   関係する台帳の番号は無い（問題の直しではなく、この回（2027-01-01-2）に入った変更の確かめ）。そのため #qa を書かない
+#   流す日で結果が変わらないように、今の日時を、このシナリオを作って確かめた日（2027/01/01）にずらして流す（fake-now）。年月・年の欄の初めの値、在籍期間、年を省いた日付は今日で決まる
+#db qa-demo
+#timeout 900
+fake-now 2027/01/01 10:00:00
+login 1 mihon
+wait-long FormMain2 60
+click navKaiin
+click btnKaiin
+wait-long FormKaiin2 60
+set chkUnUsed checked:true
+grid-head grid 1
+# 氏名の昇順で上から 4 番目（大庭　他 010019）を選んで訂正を開く
+grid-click-pos grid 3 1
+must expect-grid-current grid 1 大庭　他
+key F3
+wait FormKaiin2_DlgEntry
+must expect-text iName 大庭　他
+key F12
+wait FormKaiin2
+msgbox-none
+# 在籍期間表示
+key F6
+wait FormKaiin2_DlgHistory
+show-text iKaiin
+must expect-text iKaiin 大庭　他
+close
+wait FormKaiin2
+# 会費額調整
+key F9
+wait FormKaiin2_DlgChosei
+show-text iKaiin
+must expect-text iKaiin 10019 大庭　他
+key F12
+wait FormKaiin2
+# キーでの行の移動: すぐ下に見えている行へ移る
+vkey Down
+must expect-grid-current grid 1 片瀬　陽子
+vkey Up
+vkey Up
+must expect-grid-current grid 1 遠藤　転
+# 再入会（退会の 遠藤　転 を選んでいる）
+key F8
+wait FormKaiin2_DlgEntry
+must expect-text iName 遠藤　転
+key F12
+wait FormKaiin2
+msgbox-none
+must expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_Name = '遠藤　転'
+# キーでの移動（ページ）: 表示の順で 1 ページ分動き、戻ると元の行（1 ページの行数は画面の大きさで変わるので、行き先は表示だけ）。Home・End は列の移動で、行は動かない（部品の作り）
+focus grid
+vkey Next
+grid-current grid
+vkey Prior
+must expect-grid-current grid 1 遠藤　転
+# 降順で上（六会　隠居 010012）を選んでコピー追加
+grid-head grid 1
+grid-click-pos grid 0 1
+must expect-grid-current grid 1 六会　隠居
+show-sql SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = (SELECT ID_Kaiin FROM t_kaiin WHERE CD_Kaiin = 10012)
+key F5
+wait FormKaiin2_DlgEntry
+show-text iKaiinKbn
+type iName コピー　検証
+type iNameFurigana ｺﾋﾟｰ ｹﾝｼｮｳ
+key F11
+wait FormKaiin2
+must expect-sql 1 SELECT COUNT(*) FROM t_kaiin a, t_kaiin b WHERE a.Kaiin_Name = 'コピー　検証' AND b.CD_Kaiin = 10012 AND a.Kaiin_TypeKaiin = b.Kaiin_TypeKaiin
+show-sql SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = (SELECT ID_Kaiin FROM t_kaiin WHERE Kaiin_Name = 'コピー　検証')
+must expect-grid-current grid 1 コピー　検証
+grid-current grid
+grid-order grid out\after-copy.tsv
+# 昇順に戻して（降順 → オフ → 昇順）、削除してよい会員を 2 人足す（ｱ… は先頭、ﾝ… は末尾に並ぶ）
+grid-head grid 1
+grid-head grid 1
+key F2
+wait FormKaiin2_DlgEntry
+type iName 削除　先頭
+type iNameFurigana ｱｱｱ ｱｱｱ
+type iNyukaiDate 2026/04/01
+key F11
+wait FormKaiin2
+must expect-grid-current grid 1 削除　先頭
+grid-current grid
+key F2
+wait FormKaiin2_DlgEntry
+type iName 削除　末尾
+type iNameFurigana ﾝﾝﾝ ﾝﾝﾝ
+type iNyukaiDate 2026/04/01
+key F11
+wait FormKaiin2
+must expect-grid-current grid 1 削除　末尾
+grid-current grid
+grid-order grid out\after-add.tsv
+must expect-grid-order grid 1 削除　先頭
+must expect-value grid.HeadingSortDirection Ascending
+show-sql SELECT COUNT(*) FROM t_kaiin
+# 昇順の先頭を削除する
+grid-click-pos grid 0 1
+must expect-grid-current grid 1 削除　先頭
+key F4
+msgbox Yes
+wait FormKaiin2
+must expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_Name = '削除　先頭'
+must expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_Name = '削除　末尾'
+grid-current grid
+# 降順の先頭（削除　末尾）を削除する
+grid-head grid 1
+grid-click-pos grid 0 1
+must expect-grid-current grid 1 削除　末尾
+key F4
+msgbox Yes
+wait FormKaiin2
+must expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_Name = '削除　末尾'
+show-sql SELECT COUNT(*) FROM t_kaiin
+grid-current grid
+# 訂正でフリガナを変えても、行は動かない。次に見出しを押すと並べ直す（降順 → オフ → 昇順）
+grid-head grid 1
+grid-head grid 1
+grid-click-pos grid 3 1
+must expect-grid-current grid 1 大庭　他
+key F3
+wait FormKaiin2_DlgEntry
+type iNameFurigana ｱｱｱｱ ﾀ
+key F11
+wait FormKaiin2
+must expect-grid-current grid 1 大庭　他
+grid-current grid
+grid-head grid 1
+grid-head grid 1
+grid-head grid 1
+must expect-grid-order grid 1 大庭　他
+# 検索と絞り込み
+type iSearch 見本
+grid-order grid out\search.tsv
+must expect-value dvKaiin.Count 2
+click btnClear
+set chkUnUsed checked:false
+grid-order grid out\zaiseki.tsv
+set chkUnUsed checked:true
+grid-order grid out\all.tsv
+# CSV（一覧の DBView の並び）
+key F10
+filedialog out\kaiin.csv
+wait-long FormLogView2 120
+click btnClose
+wait FormKaiin2
+dump-table dvKaiin out\dv.tsv
+dump-sql out\kaiin.tsv SELECT ID_Kaiin, CD_Kaiin, Kaiin_Name, Kaiin_NameKana, Kaiin_TypeZaiseki FROM t_kaiin ORDER BY CD_Kaiin
+capture end

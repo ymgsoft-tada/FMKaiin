@@ -1,0 +1,73 @@
+# F035-F039-qa008 空白だけの必須の欄（QA-008）を、親のシナリオが見ていない画面で見る: 基本情報（F035）・銀行情報の訂正（F037）・担当者の追加と訂正（F039-1・F039-2）
+#   期待値（QA-008 の正しくは）: 全角・半角の空白だけなら「空欄」の知らせで止まり、登録されない。前後に空白のある値は、止めずにそのまま保存する（修正の記録: 保存する値は変えていない）。
+#   パスワードは、空白も文字として数える（修正の記録）。画面の題名は、メニューの文字にそろえた形（QA-014）を、wait の結果で見る
+#qa QA-008 QA-014
+#db qa-demo
+#timeout 900
+login 1 mihon
+wait FormMain2
+click navMaster
+# F035 基本情報
+click btnMasterBasic
+wait FormMasterBasic2
+type iName \u3000\s
+key F11
+must expect-tooltip 空欄
+must expect-focus iName
+wait FormMasterBasic2
+type iName \s検証医師会\u3000
+key F11
+wait FormMain2
+show-sql SELECT BAS_Name FROM t_basic
+must expect-sql 1 SELECT COUNT(*) FROM t_basic WHERE BAS_Name LIKE '%検証医師会%'
+# F037 銀行情報の訂正: 必須の欄（コード・口座番号・委託者コード）は数字だけの欄で、空白が入らない（銀行名・支店名はコードから引く）
+click btnMasterBasic
+wait FormMasterBasic2
+key F5
+wait FormMasterBasic2_Bank
+select-row grid 0
+key F3
+wait FormMasterBasic2_Bank_DlgEntry
+type iCodeCompany \s\s
+must expect-text iCodeCompany 0000000002
+type iKozaNo \s
+must expect-text iKozaNo 9100002
+key F12
+wait FormMasterBasic2_Bank
+must expect-sql 1 SELECT COUNT(*) FROM t_bank WHERE ID_Bank = 2 AND BNK_CodeCompany = '0000000002'
+key F12
+wait FormMasterBasic2
+key F12
+wait FormMain2
+# F039-1 担当者の追加
+click btnMasterTantosha
+wait FormMasterTantosha2
+key F2
+wait FormMasterTantosha2_DlgEntry
+type iCode 7
+type iName \u3000\u3000
+type iPwd abc
+key F11
+must expect-tooltip 空欄
+must expect-focus iName
+wait FormMasterTantosha2_DlgEntry
+type iName 空白　七郎
+type iPwd \s
+key F11
+wait FormMasterTantosha2
+must expect-sql 1 SELECT COUNT(*) FROM t_tantosha WHERE CD_Tanto = 7 AND TNT_Password = ' '
+# F039-2 担当者の訂正
+select-row grid 0
+key F3
+wait FormMasterTantosha2_DlgEntry
+type iName \s
+key F11
+must expect-tooltip 空欄
+must expect-focus iName
+wait FormMasterTantosha2_DlgEntry
+key F12
+msgbox Yes
+wait FormMasterTantosha2
+must expect-sql 0 SELECT COUNT(*) FROM t_tantosha WHERE TRIM(TNT_Name) = '' OR TNT_Name = '　'
+key F12
+wait FormMain2

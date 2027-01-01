@@ -1,7 +1,7 @@
 # F008: 取込の実行の途中の失敗。会員の表を保存した後、診療科の表の保存で失敗させる（会員 10001 の郵便番号・申請年月日・診療科目を変える CSV）
 #   期待値（QA-071 の正しくは・INV-85）: 失敗を知らせ、知らせのとおり会員データは 1 件も変わらない。取込履歴も増えない
 #   流す前に F008-lock.sh で鍵の道具を待たせる（会員 1 の診療科の行に鍵をかける。鍵の SQL は UPDATE t_kaiin_shinryoka SET ID_Kaiin = ID_Kaiin WHERE ID_Kaiin = 1。QaJet.cs は testdata/scenarios/F020 のもの）。鍵が無いと、取込が通って msgbox の所で止まる
-#   CSV のパスは、gen.py（F007/F007-gen.py）で作った W/scen/G12/data を指す。別の場所に作ったら書き換える
+#   CSV は F007/F007-gen.py で作る。<データのフォルダー> の扱いは、product-model.md の「残すシナリオと失敗の控え」
 #qa QA-071
 #errlog-ok currently locked
 #errlog-ok の書き出しに失敗
@@ -12,7 +12,7 @@ wait-long FormMain2 120
 click navKaiin
 click btnMamisImport
 wait FormMamisImport2
-set iFile D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-lock.csv
+set iFile <データのフォルダー>\g12-lock.csv
 key F11
 wait-long FormMamisImport2_DlgConfirm 60
 show-text lblSummary

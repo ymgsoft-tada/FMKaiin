@@ -1,9 +1,11 @@
 # G2-F004-1-dates 会員の追加で、日付の欄の打ち間違いからの打ち直し・年だけ・年月だけ・和暦・無い日付を、打鍵（type）とキー（vkey）で確かめる（QA-001 の直し、SDateBox.PeriodEdge）
 # 期待値: 打ち直した値で保存される。年月だけの欄は、前の値に関係なく、その月の 1 日で保存される（台帳 QA-001 の「正しくは」。PeriodEdge の既定は始まり）
 #   和暦は元号の年として読む。無い日付・年だけ（年月の欄に「1995年」）は読めず、前の値に戻る（値は変わらない）。欄の横の知らせが出ないのは QA-003 で、ここでは比べない（F004-1-required が比べる）
+#   年を省いて打った日付（12/5）は今年になる（SDateBox.ParseBaseDate）。流す日で結果が変わらないように、今の日時をテストデータの基準の月（2026/12。testdata/README.md）の日にずらして流す（fake-now）
 #qa QA-001 QA-003 QA-020
 #db qa-demo
 #timeout 900
+fake-now 2026/12/15 10:00:00
 login 1 mihon
 wait FormMain2
 click btnKaiin

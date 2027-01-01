@@ -1,0 +1,21 @@
+# R006-F016-qa076 年間会費徴収予定表（F016）の対象年月の右に「～」が出ないこと（QA-076 の直し）。会員・在籍区分・医療機関の範囲の「～」は残ること。題名がメニューの文字と同じこと（QA-014）
+#   照らし R006-F016-qa076.check.py: dump-form の書き出しから、「～」の欄が対象年月（iTaishoYM）と同じ行に無く、ほかの範囲の行に 3 つあることを見る
+#   根拠: チェックリストの QA-076 の修正方針 (1)「～」を消す、QA-014 の修正方針（題名をメニューの文字にそろえる）
+#   流す日で結果が変わらないように、今の日時を、このシナリオを作って確かめた日（2027/01/01）にずらして流す（fake-now）。年月・年の欄の初めの値、在籍期間、年を省いた日付は今日で決まる
+#qa QA-076 QA-014
+#dpi-aware
+#db qa-demo
+#timeout 600
+fake-now 2027/01/01 10:00:00
+login 1 mihon
+wait-long FormMain2 120
+click navKaiin
+click btnRepKaihiYoteiYear
+wait-long FormOutKaihiYoteiYear2 60
+expect-title 年間会費徴収予定表
+expect-text lblHeading 年間会費徴収予定表
+dump-form out\F016-form.txt
+layout-check F016
+capture R006-F016-qa076
+key F12
+wait FormMain2

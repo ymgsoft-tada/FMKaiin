@@ -1,0 +1,22 @@
+ok 12 sql ALTER TABLE t_bank_code ADD CONSTRAINT RD_fail CHECK (BCD_CodeShiten <> 998)  [行数: 0]
+ok 13 login 1 mihon
+ok 14 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 15 click navMaster
+ok 16 click btnMasterBankCode
+ok 17 wait FormMasterBankCode2  [タイトル: 銀行マスター]
+ok 18 show-value dvBankCode.Count  [値: 29782]
+ok 19 vkey F2  [フォーカス: iBankCode]
+ok 20 wait FormMasterBankCode2_DlgEntry  [タイトル: 銀行マスター：追加]
+ok 21 type iBankCode 9  [→ 「9」（1 字）]
+ok 22 type iShitenCode 998  [→ 「998」（3 字）]
+ok 23 type iNameBank 失敗  [→ 「失敗」（2 字）]
+ok 24 type iNameKanaBank ｼｯﾊﾟｲ  [→ 「ｼｯﾊﾟｲ」（5 字）]
+ok 25 type iNameShiten 失敗  [→ 「失敗」（2 字）]
+ok 26 type iNameKanaShiten ｼｯﾊﾟｲ  [→ 「ｼｯﾊﾟｲ」（5 字）]
+ok 27 type iFullNameBank 失敗  [→ 「失敗」（2 字）]
+ok 28 vkey F11  [フォーカス: grid]
+NG 29 msgbox OK : ScenarioException: 画面が開きませんでした: SMsgBox（いちばん手前の画面: FormMasterBankCode2）
+見逃した 0 (err.log) : #errlog-ok「の書き出しに失敗」に当てはまる書き込み: ▼---------- [2027/01/01 19:20:42][ : 0] Update
+見逃した 0 (err.log) : #errlog-ok「validation rule 'RD_fail'」に当てはまる書き込み: ▼---------- [2027/01/01 19:20:42][ : 0] Update
+NG 0 (#errlog-ok) : 「currently locked」に当てはまる書き込みが err.log にありませんでした（期待した失敗が起きていない）。
+FAILED 2

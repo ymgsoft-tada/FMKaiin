@@ -6,7 +6,7 @@
 
 1. `make-bad-db.ps1 -Src <検査用の DB の写し> -OutDir <作業フォルダーの下> -Tree <FMKaiin のツリーの根>` を、32 ビットの PowerShell で流す。`upper.db`（DB の版が 9.9.9）と `notkaiin.db`（t_kaiin が無い）ができる
 2. `make-bad-dbz.py <同じフォルダー> <検査用の DB の写し>` で、.dbz を作る（good・upper・notkaiin・nodb・subdir・garbagedb・halfdb・notzip・empty・cut）
-3. `F002-bad.txt`・`F002-stale.txt` の `<files>` を、そのフォルダーの絶対パスに書き換える。F002-stale には、ほかに前の時点の `Data.db` を `stale-s2.db` の名前で置く
+3. `F002-bad.txt`・`F002-stale.txt`・`F002-tempre-ro.txt`・`F002-tempre-lock.txt` の `<files>` を、そのフォルダーの絶対パスに書き換える。F002-stale・F002-tempre-ro・F002-tempre-lock には、ほかに前の時点の `Data.db` を `stale-s2.db` の名前で置く。F002-tempre-lock には、`X05-mkdbz` で作った `mark.dbz`（[X05 の README](../X05/README.md)）も置く
 
 どの道具も、先頭の `<作業フォルダー>` を、使う人の作業フォルダー（リポジトリの外）に書き換えてから使う。その外には書かない。DB のパスワードは、道具が流れるときにツリーの `AppConst.cs` から読む。道具にもシナリオにも書いていない。
 

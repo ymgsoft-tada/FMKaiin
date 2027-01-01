@@ -1,0 +1,17 @@
+ok 14 sql ALTER TABLE t_shinryoka ADD CONSTRAINT RD_fail CHECK (SRK_Code <> 998)  [行数: 0]
+ok 15 login 1 mihon
+ok 16 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 17 click navMaster
+ok 18 click btnMasterShinryoka
+ok 19 wait FormMasterShinryoka2  [タイトル: 診療科目マスター]
+ok 20 show-value dvShinryoka.Count  [値: 108]
+ok 21 vkey F2  [フォーカス: iCode]
+ok 22 wait FormMasterShinryoka2_DlgEntry  [タイトル: 診療科目マスター：追加]
+ok 23 type iCode 998  [→ 「998」（3 字）]
+ok 24 type iName 失敗の科  [→ 「失敗の科」（4 字）]
+ok 25 vkey F11  [フォーカス: Button]
+NG 26 msgbox OK : ScenarioException: 画面が開きませんでした: SMsgBox（いちばん手前の画面: ThreadExceptionDialog）
+見逃した 0 (err.log) : #errlog-ok「の書き出しに失敗」に当てはまる書き込み: ▼---------- [2027/01/01 19:18:46][ : 0] Update
+見逃した 0 (err.log) : #errlog-ok「validation rule 'RD_fail'」に当てはまる書き込み: ▼---------- [2027/01/01 19:18:46][ : 0] Update
+NG 0 (#errlog-ok) : 「currently locked」に当てはまる書き込みが err.log にありませんでした（期待した失敗が起きていない）。
+FAILED 2

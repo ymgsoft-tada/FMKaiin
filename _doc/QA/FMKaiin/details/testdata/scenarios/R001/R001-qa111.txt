@@ -1,0 +1,142 @@
+# R001-qa111 会員情報（R001）の異動情報の欄が、異動 7 件（メモ「見本のメモ」）で読める大きさの字になること、12 件で古いほうから省いて新しい異動を残すこと（QA-111 の直し）
+#   起こし方はチェックリストの QA-111: 会員データで 10001 を訂正し、情報3 の異動情報に、メモ「見本のメモ」の異動を 7 件になるまで足して登録し、会員情報で出す
+#   照らし R001-qa111.check.py: 保存した PDF の異動情報の欄の字の大きさ（5 ポイント以上）と、残った行を読む
+#   根拠: チェックリストの QA-111 の修正の記録（2 行以上入る欄は改行し、入らなければ 5 ポイントまで縮め、それでも入らなければ古い異動から省いて「…」を置く）。利用者が了解した動き
+#   流す日で結果が変わらないように、今の日時を、このシナリオを作って確かめた日（2027/01/01）にずらして流す（fake-now）。年月・年の欄の初めの値、在籍期間、年を省いた日付は今日で決まる
+#qa QA-111
+#db qa-demo
+#timeout 1500
+fake-now 2027/01/01 10:00:00
+login 1 mihon
+wait-long FormMain2 120
+click btnKaiin
+wait-long FormKaiin2 60
+select-row grid 0
+key F3
+wait FormKaiin2_DlgEntry
+show-text iCode
+key F7
+must expect-value dvKaiinIdo.Count 2
+click btnIdoAdd
+wait FormKaiin2_DlgEntry_Idoinfo
+type iIdoDate 2026/10/01
+set iIdoKbn index:5
+type iIdoEtcMemo 見本のメモ
+key F11
+wait FormKaiin2_DlgEntry
+click btnIdoAdd
+wait FormKaiin2_DlgEntry_Idoinfo
+type iIdoDate 2026/10/02
+set iIdoKbn index:5
+type iIdoEtcMemo 見本のメモ
+key F11
+wait FormKaiin2_DlgEntry
+click btnIdoAdd
+wait FormKaiin2_DlgEntry_Idoinfo
+type iIdoDate 2026/10/03
+set iIdoKbn index:5
+type iIdoEtcMemo 見本のメモ
+key F11
+wait FormKaiin2_DlgEntry
+click btnIdoAdd
+wait FormKaiin2_DlgEntry_Idoinfo
+type iIdoDate 2026/10/04
+set iIdoKbn index:5
+type iIdoEtcMemo 見本のメモ
+key F11
+wait FormKaiin2_DlgEntry
+click btnIdoAdd
+wait FormKaiin2_DlgEntry_Idoinfo
+type iIdoDate 2026/10/05
+set iIdoKbn index:5
+type iIdoEtcMemo 見本のメモ
+key F11
+wait FormKaiin2_DlgEntry
+must expect-value dvKaiinIdo.Count 7
+key F11
+wait FormKaiin2
+key F12
+wait FormMain2
+click btnRepKaiinJoho
+wait-long FormOutKaiinJoho2 60
+set chkZaiseki checked:true
+set chkIdo checked:true
+set iKaiinFrom index:0
+set iKaiinTo index:0
+show-value iKaiinFrom.Text
+show-value iKaiinTo.Text
+key F9
+wait-long FormReportPreview2 600
+preview-ready
+print-image repInfo out\r001-ido7
+click btnSave
+filedialog out\r001-ido7.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutKaiinJoho2
+key F12
+wait FormMain2
+click btnKaiin
+wait-long FormKaiin2 60
+select-row grid 0
+key F3
+wait FormKaiin2_DlgEntry
+key F7
+click btnIdoAdd
+wait FormKaiin2_DlgEntry_Idoinfo
+type iIdoDate 2026/11/01
+set iIdoKbn index:5
+type iIdoEtcMemo 見本のメモ
+key F11
+wait FormKaiin2_DlgEntry
+click btnIdoAdd
+wait FormKaiin2_DlgEntry_Idoinfo
+type iIdoDate 2026/11/02
+set iIdoKbn index:5
+type iIdoEtcMemo 見本のメモ
+key F11
+wait FormKaiin2_DlgEntry
+click btnIdoAdd
+wait FormKaiin2_DlgEntry_Idoinfo
+type iIdoDate 2026/11/03
+set iIdoKbn index:5
+type iIdoEtcMemo 見本のメモ
+key F11
+wait FormKaiin2_DlgEntry
+click btnIdoAdd
+wait FormKaiin2_DlgEntry_Idoinfo
+type iIdoDate 2026/11/04
+set iIdoKbn index:5
+type iIdoEtcMemo 見本のメモ
+key F11
+wait FormKaiin2_DlgEntry
+click btnIdoAdd
+wait FormKaiin2_DlgEntry_Idoinfo
+type iIdoDate 2026/11/05
+set iIdoKbn index:5
+type iIdoEtcMemo 見本のメモ
+key F11
+wait FormKaiin2_DlgEntry
+must expect-value dvKaiinIdo.Count 12
+key F11
+wait FormKaiin2
+key F12
+wait FormMain2
+click btnRepKaiinJoho
+wait-long FormOutKaiinJoho2 60
+set chkZaiseki checked:true
+set chkIdo checked:true
+set iKaiinFrom index:0
+set iKaiinTo index:0
+key F9
+wait-long FormReportPreview2 600
+preview-ready
+print-image repInfo out\r001-ido12
+click btnSave
+filedialog out\r001-ido12.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutKaiinJoho2
+key F12
+wait FormMain2
+dump-sql out\ido.tsv SELECT i.IdoDate, i.IdoJiyuKbn, i.IdoJiyuDetail_EtcMemo FROM t_kaiin_ido AS i INNER JOIN t_kaiin AS k ON i.ID_Kaiin = k.ID_Kaiin WHERE k.CD_Kaiin = 10001 ORDER BY i.IdoDate

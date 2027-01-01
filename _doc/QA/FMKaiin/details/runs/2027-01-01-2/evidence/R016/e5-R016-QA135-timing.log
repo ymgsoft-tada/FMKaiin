@@ -1,0 +1,34 @@
+# 行	命令の時間(ms)	開始からの時間(ms)	命令
+7	4341	4341	login 1 mihon
+8	5537	9880	wait-long FormMain2 300
+9	310	10190	click navHikiotoshi
+10	311	10501	click btnRepChosyuMeisaiYear
+11	757	11258	wait FormOutChosyuMeisaiYear2
+12	3	11261	set iTaishoYear 2026/01/01
+13	7	11268	set iKaiinFrom index:-1
+14	4	11272	set iKaiinTo index:-1
+15	6	11278	set iZaisekiFrom index:-1
+16	2	11280	set iZaisekiTo index:-1
+17	1	11281	set iIryoFrom index:-1
+18	0	11282	set iIryoTo index:-1
+19	5	11288	snap-form FormBg_Progress progress 20
+20	0	11288	tick
+21	311	11599	vkey F9
+22	1253	12852	wait-long FormReportPreview2 30
+23	0	12852	tick
+24	0	12852	snap-form-result 5
+25	1	12855	expect-value repInfo.MaxPage 839
+26	1855	14710	preview-ready
+27	368	15080	close
+28	759	15839	wait FormOutChosyuMeisaiYear2
+29	4	15843	set iTaishoYear 2025/01/01
+30	4	15847	hang-watch start
+31	0	15847	tick
+32	304	16151	vkey F9
+33	1195	17346	wait-long FormReportPreview2 30
+34	0	17346	tick
+35	156	17502	hang-watch stop
+36	1	17503	expect-value repInfo.MaxPage 864
+37	867	18370	preview-ready
+38	356	18726	close
+39	745	19471	wait FormOutChosyuMeisaiYear2

@@ -61,7 +61,8 @@ for (const [dir, label] of [['forms', '画面'], ['reports', '帳票']]) {
   for (const f of fs.readdirSync(d).filter(n => n.endsWith('.md')).sort()) {
     const text = fs.readFileSync(path.join(d, f), 'utf8');
     const first = text.split('\n')[0];
-    const m = first.match(/— (NG|OK（一部未検査）|OK|未検査)\s*$/);
+    // 判定の後ろの添え書き（「OK（変更した所だけ）」「OK（開くだけ）」「NG（決定済み・修正せずの番号だけ）」など）は、判定に含めない
+    const m = first.match(/— (NG|OK（一部未検査）|OK|未検査)(?:（[^）]*）)?\s*$/);
     if (!m) { console.error('判定が読めない: ' + path.join(d, f)); process.exit(2); }
     const ids = new Set();
     for (const line of text.split('\n')) {

@@ -1,0 +1,22 @@
+ok 12 sql INSERT INTO t_tantosha (CD_Tanto, ID_Tanto, TNT_Name, TNT_Password, TNT_TypeShinryojo, TNT_Auth, TNT_Used, TNT_AvailableMyNo, LastUpdate) VALUES (5, 50, '削除　五郎', 'del5', 0, 3, True, False, #2026/12/01#)  [行数: 1]
+ok 13 sql ALTER TABLE t_tantosha ADD CONSTRAINT RD_fail CHECK (CD_Tanto <> 9)  [行数: 0]
+ok 14 login 1 mihon
+ok 15 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 16 click navMaster
+ok 17 click btnMasterTantosha
+ok 18 wait FormMasterTantosha2  [タイトル: 担当者マスター]
+ok 19 show-value dvTanto.Count  [値: 3]
+ok 20 vkey F2  [フォーカス: iCode]
+ok 21 wait FormMasterTantosha2_DlgEntry  [タイトル: 担当者マスター：追加]
+ok 22 type iCode 9  [→ 「9」（1 字）]
+ok 23 vkey Tab  [フォーカス: iName]
+ok 24 type iName 失敗　九郎  [→ 「失敗　九郎」（5 字）]
+ok 25 vkey Tab  [フォーカス: iPwd]
+ok 26 type iPwd fail9  [→ 「fail9」（5 字）]
+ok 27 vkey Tab  [フォーカス: iAuth]
+ok 28 vkey F11  [フォーカス: Button]
+NG 29 msgbox OK : ScenarioException: 画面が開きませんでした: SMsgBox（いちばん手前の画面: ThreadExceptionDialog）
+見逃した 0 (err.log) : #errlog-ok「の書き出しに失敗」に当てはまる書き込み: ▼---------- [2027/01/01 19:18:23][ : 0] Update
+見逃した 0 (err.log) : #errlog-ok「validation rule 'RD_fail'」に当てはまる書き込み: ▼---------- [2027/01/01 19:18:23][ : 0] Update
+NG 0 (#errlog-ok) : 「currently locked」に当てはまる書き込みが err.log にありませんでした（期待した失敗が起きていない）。
+FAILED 2

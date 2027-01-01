@@ -1,0 +1,94 @@
+ok 8 login 1 mihon
+ok 9 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 10 click btnRepKaiinJoho
+ok 11 wait FormOutKaiinJoho2  [タイトル: 会員情報]
+ok 12 key F9
+ok 13 wait-long FormReportPreview2 120  [タイトル: 印刷プレビュー]
+ok 14 preview-ready  [ページ 14、画面に描いた 2 ms、前もって作る PDF（全ページ）を書き終えた 1550 ms]
+ok 15 must expect-value repInfo.MaxPage 14
+ok 16 must expect-value ppc.ZoomMode WholePage
+ok 18 e3-wheel ppc 120  [量=120 回数=1 間隔=500]
+ok 19 must expect-text iPage 1
+ok 21 e3-wheel ppc -120 3 500  [量=-120 回数=3 間隔=500]
+ok 22 must expect-text iPage 4
+ok 23 e3-wheel ppc 120  [量=120 回数=1 間隔=500]
+ok 24 must expect-text iPage 3
+ok 26 e3-wheel ppc -40 2 500  [量=-40 回数=2 間隔=500]
+ok 27 must expect-text iPage 3
+ok 28 e3-wheel ppc -40  [量=-40 回数=1 間隔=500]
+ok 29 must expect-text iPage 4
+ok 31 click btnPageLast
+ok 32 e3-wheel ppc -120 2 500  [量=-120 回数=2 間隔=500]
+ok 33 must expect-text iPage 14
+ok 34 must expect-enabled btnPageNext false
+ok 35 click btnPageFirst
+ok 36 must expect-text iPage 1
+ok 38 show-text iZoom  [「138」（3 字）]
+ok 39 e3-wheel ppc 120 ctrl  [量=120 Ctrl 回数=1 間隔=500]
+ok 40 show-text iZoom  [「150」（3 字）]
+ok 41 show-value ppc.ZoomMode  [値: Custom]
+ok 42 must expect-value ppc.ZoomMode Custom
+ok 43 e3-wheel ppc 120 ctrl  [量=120 Ctrl 回数=1 間隔=500]
+ok 44 show-text iZoom  [「200」（3 字）]
+ok 45 e3-wheel ppc -120 ctrl  [量=-120 Ctrl 回数=1 間隔=500]
+ok 46 show-text iZoom  [「150」（3 字）]
+ok 48 type iZoom 200  [→ 「200」（3 字）]
+ok 49 vkey Enter  [フォーカス: btnZoomIn]
+ok 50 must expect-text iZoom 200
+ok 51 must expect-text iPage 1
+ok 52 show-value ppc.AutoScrollPosition  [値: {X=0,Y=0}]
+ok 53 e3-wheel ppc -120  [量=-120 回数=1 間隔=500]
+ok 54 must expect-text iPage 1
+ok 55 show-value ppc.AutoScrollPosition  [値: {X=0,Y=-120}]
+ok 57 e3-wheel ppc -120 40 100  [量=-120 回数=40 間隔=100]
+ok 58 must expect-text iPage 1
+ok 59 show-value ppc.AutoScrollPosition  [値: {X=0,Y=-694}]
+ok 60 capture bottom-p1
+ok 62 sleep 800
+ok 63 e3-wheel ppc -120  [量=-120 回数=1 間隔=500]
+ok 64 must expect-text iPage 2
+ok 65 show-value ppc.AutoScrollPosition  [値: {X=0,Y=0}]
+ok 67 sleep 800
+ok 68 e3-wheel ppc 120  [量=120 回数=1 間隔=500]
+ok 69 must expect-text iPage 1
+ok 70 show-value ppc.AutoScrollPosition  [値: {X=0,Y=-694}]
+ok 71 capture back-p1
+ok 73 click btnPageLast
+ok 74 e3-wheel ppc -120 40 100  [量=-120 回数=40 間隔=100]
+ok 75 sleep 800
+ok 76 e3-wheel ppc -120 2 800  [量=-120 回数=2 間隔=800]
+ok 77 must expect-text iPage 14
+ok 79 click btnPageFirst
+ok 80 e3-wheel ppc 120 40 100  [量=120 回数=40 間隔=100]
+ok 81 sleep 800
+ok 82 e3-wheel ppc 120 2 800  [量=120 回数=2 間隔=800]
+ok 83 must expect-text iPage 1
+ok 85 e3-wheel ppc 120 ctrl 12 300  [量=120 Ctrl 回数=12 間隔=300]
+ok 86 show-text iZoom  [「1000」（4 字）]
+ok 87 show-value ppc.ZoomFactor  [値: 8]
+ok 88 e3-wheel ppc -120 ctrl 14 300  [量=-120 Ctrl 回数=14 間隔=300]
+ok 89 show-text iZoom  [「5」（1 字）]
+ok 90 show-value ppc.ZoomFactor  [値: 0.1]
+ok 91 msgbox-none
+ok 92 close
+ok 93 wait FormOutKaiinJoho2  [タイトル: 会員情報]
+ok 95 type iKaiinFrom 10002  [→ 「10002」（5 字）]
+ok 96 vkey Tab  [フォーカス: iKaiinTo]
+ok 97 type iKaiinTo 10002  [→ 「10002」（5 字）]
+ok 98 vkey Tab  [フォーカス: chkZaiseki]
+ok 99 key F9
+ok 100 wait-long FormReportPreview2 120  [タイトル: 印刷プレビュー]
+ok 101 preview-ready  [ページ 1、画面に描いた 0 ms、前もって作る PDF（全ページ）を書き終えた 0 ms]
+ok 102 must expect-value repInfo.MaxPage 1
+ok 103 e3-wheel ppc -120 2 500  [量=-120 回数=2 間隔=500]
+ok 104 must expect-text iPage 1
+ok 105 e3-wheel ppc 120 2 500  [量=120 回数=2 間隔=500]
+ok 106 must expect-text iPage 1
+ok 107 e3-wheel ppc 120 ctrl  [量=120 Ctrl 回数=1 間隔=500]
+ok 108 show-text iZoom  [「150」（3 字）]
+ok 109 e3-wheel ppc -120 2 800  [量=-120 回数=2 間隔=800]
+ok 110 must expect-text iPage 1
+ok 111 msgbox-none
+ok 112 close
+ok 113 wait FormOutKaiinJoho2  [タイトル: 会員情報]
+ALL PASSED

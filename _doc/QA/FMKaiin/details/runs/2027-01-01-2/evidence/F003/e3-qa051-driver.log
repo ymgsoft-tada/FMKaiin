@@ -1,0 +1,71 @@
+ok 7 login 1 mihon
+ok 8 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 9 click navMaster
+ok 10 click btnMasterIkaiKaihi
+ok 11 wait-long FormMasterKaihi2 60  [タイトル: 医会会費マスター]
+ok 12 expect-sql 0 SELECT COUNT(*) FROM t_kaihi WHERE InStr(Kaihi_Name, '%') > 0 OR InStr(Kaihi_Name, '*') > 0 OR InStr(Kaihi_Name, '[') > 0 OR InStr(Kaihi_Name, '\') > 0
+ok 13 show-value dvKaihi.Count  [値: 1146]
+ok 14 type iNameKaihi %  [→ 「%」（1 字）]
+ok 15 must expect-value dvKaihi.Count 0
+ok 16 type iNameKaihi %%  [→ 「%%」（2 字）]
+ok 17 must expect-value dvKaihi.Count 0
+ok 18 type iNameKaihi *  [→ 「*」（1 字）]
+ok 19 must expect-value dvKaihi.Count 0
+ok 20 type iNameKaihi [  [→ 「[」（1 字）]
+ok 21 must expect-value dvKaihi.Count 0
+ok 22 type iNameKaihi '  [→ 「'」（1 字）]
+ok 23 must expect-value dvKaihi.Count 0
+ok 24 type iNameKaihi \  [→ 「\」（1 字）]
+ok 25 must expect-value dvKaihi.Count 0
+ok 26 type iNameKaihi 医  [→ 「医」（1 字）]
+ok 27 show-value dvKaihi.Count  [値: 533]
+ok 28 must expect-value-sql dvKaihi.Count SELECT COUNT(*) FROM t_kaihi WHERE InStr(Kaihi_Name, '医') > 0 AND Kaihi_SearchUsed = TRUE  [値: 533]
+ok 29 type iNameKaihi  [→ 「」（0 字）]
+ok 30 show-value dvKaihi.Count  [値: 1146]
+ok 31 key F12
+ok 32 wait FormMain2  [タイトル: 会員管理システム]
+ok 33 click btnMasterShinryoka
+ok 34 wait FormMasterShinryoka2  [タイトル: 診療科目マスター]
+ok 35 expect-sql 0 SELECT COUNT(*) FROM t_shinryoka WHERE InStr(SRK_Name, '%') > 0 OR InStr(SRK_Name, '[') > 0
+ok 36 show-value dvShinryoka.Count  [値: 108]
+ok 37 type iNameShinryoka %  [→ 「%」（1 字）]
+ok 38 must expect-value dvShinryoka.Count 0
+ok 39 type iNameShinryoka [  [→ 「[」（1 字）]
+ok 40 must expect-value dvShinryoka.Count 0
+ok 41 type iNameShinryoka 科  [→ 「科」（1 字）]
+ok 42 show-value dvShinryoka.Count  [値: 105]
+ok 43 must expect-value-sql dvShinryoka.Count SELECT COUNT(*) FROM t_shinryoka WHERE InStr(SRK_Name, '科') > 0  [値: 105]
+ok 44 key F12
+ok 45 wait FormMain2  [タイトル: 会員管理システム]
+ok 46 click btnMasterIryoKikan
+ok 47 wait-long FormMasterIryoKikan2 60  [タイトル: 医療機関マスター]
+ok 48 expect-sql 0 SELECT COUNT(*) FROM t_iryokikan WHERE InStr(IRK_Name & IRK_Kana & IRK_Tsusho, '%') > 0
+ok 49 show-value dvKikan.Count  [値: 6]
+ok 50 type iNameIryo %  [→ 「%」（1 字）]
+ok 51 must expect-value dvKikan.Count 0
+ok 52 type iNameIryo *  [→ 「*」（1 字）]
+ok 53 must expect-value dvKikan.Count 0
+ok 54 type iNameIryo 病院  [→ 「病院」（2 字）]
+ok 55 show-value dvKikan.Count  [値: 2]
+ok 56 type iNameIryo  [→ 「」（0 字）]
+ok 57 key F12
+ok 58 wait FormMain2  [タイトル: 会員管理システム]
+ok 59 click btnMasterBankCode
+ok 60 wait FormMasterBankCode2  [タイトル: 銀行マスター]
+ok 61 show-value dvBankCode.Count  [値: 29782]
+ok 62 type iBank %  [→ 「％」（1 字）]
+ok 63 must expect-value dvBankCode.Count 0
+ok 64 type iBank %%  [→ 「％％」（2 字）]
+ok 65 must expect-value dvBankCode.Count 0
+ok 66 type iBank [  [→ 「［」（1 字）]
+ok 67 must expect-value dvBankCode.Count 0
+ok 68 type iBank ヨ  [→ 「ヨ」（1 字）]
+ok 69 show-value dvBankCode.Count  [値: 386]
+ok 70 type iBank  [→ 「」（0 字）]
+ok 71 type iShiten %  [→ 「％」（1 字）]
+ok 72 must expect-value dvBankCode.Count 0
+ok 73 type iShiten  [→ 「」（0 字）]
+ok 74 show-value dvBankCode.Count  [値: 29782]
+ok 75 key F12
+ok 76 wait FormMain2  [タイトル: 会員管理システム]
+ALL PASSED

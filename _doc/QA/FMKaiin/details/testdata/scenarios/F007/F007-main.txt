@@ -1,7 +1,7 @@
 # F007: 境目の値を入れた CSV（g12-main.csv）を取り込み、確認画面・取込結果・DB を見る。同じ CSV を 2 回目に読む。最後に引用符で囲んだパスを渡す
 #   期待値: 医籍登録番号の先頭の 0 だけが違う 2 行は同じ人で、更新日時が新しい行を使う（QA-065・INV-80・INV-83）。区切りだけの空の行は読み飛ばす（QA-067）。引用符で囲んだパスも受け付ける（QA-066）
 #   画面の桁を超える値・改行・全角の電話番号はそのまま保存し（QA-069）、無い日付の入会年月日は読み飛ばす（QA-070）。どちらも仕様か決まっていないので、今の動きを期待値にした
-#   CSV のパスは、gen.py（F007/F007-gen.py）で作った W/scen/G12/data を指す。別の場所に作ったら書き換える
+#   CSV は F007/F007-gen.py で作る。<データのフォルダー> の扱いは、product-model.md の「残すシナリオと失敗の控え」
 #qa QA-065 QA-066 QA-067 QA-069 QA-070
 #spec-open QA-069 QA-070
 #db qa-demo
@@ -14,7 +14,7 @@ click btnMamisImport
 wait FormMamisImport2
 key F11
 expect-tooltip 空欄
-set iFile D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-main.csv
+set iFile <データのフォルダー>\g12-main.csv
 key F11
 wait-long FormMamisImport2_DlgConfirm 60
 # CSV の人数は 14（16 行から、空の行と、先頭の 0 だけが違う 2 行めを除く。INV-80）
@@ -72,7 +72,7 @@ show-table dvDetail
 key F12
 wait FormMamisImport2
 # 引用符で囲んだパス（エクスプローラーの「パスのコピー」の形）も受け付ける（QA-066）
-set iFile "D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-main.csv"
+set iFile "<データのフォルダー>\g12-main.csv"
 key F11
 wait-long FormMamisImport2_DlgConfirm 60
 key F12

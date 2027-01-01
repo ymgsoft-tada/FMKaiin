@@ -1,0 +1,44 @@
+# F035-blank-f5 基本情報: 振込元を空にしてから F5 で銀行情報を開き、登録済みの振込元を消そうとする。戻って F11、最後は × で閉じる
+#   期待値: 振込元が画面で空でも、登録済みの振込元（ID 1）は消せない（QA-094）。戻ると空のまま（QA-089）。F11 は空欄の知らせで止まる（QA-091）。
+#   × で閉じて「はい」なら、DB と FB データ作成の初めの値は ID 1 のまま（QA-090。F12 の場合は親のシナリオ F035-cancel）
+#   振込元の欄は、一覧に無い字を打って Tab で空になる（QA-004 の動き）
+#   一覧は、0 行目が ID 2（0138-611）、1 行目が ID 1（2304-001）
+#   流す日で結果が変わらないように、今の日時を、このシナリオを作って確かめた日（2027/01/01）にずらして流す（fake-now）。年月・年の欄の初めの値、在籍期間、年を省いた日付は今日で決まる
+#qa QA-089 QA-090 QA-091 QA-094
+#db qa-demo
+#timeout 600
+fake-now 2027/01/01 10:00:00
+login 1 mihon
+wait FormMain2
+click navMaster
+click btnMasterBasic
+wait FormMasterBasic2
+expect-value iBank.SelectedValue 1
+type iBank zzz
+vkey Tab
+show-value iBank.Text
+show-value iBank.SelectedValue
+key F5
+wait FormMasterBasic2_Bank
+select-row grid 1
+key F4
+msgbox OK 既に他のデータで使用されているため
+wait FormMasterBasic2_Bank
+must expect-sql 1 SELECT COUNT(*) FROM t_bank WHERE ID_Bank = 1
+key F12
+wait FormMasterBasic2
+must expect-text iBank
+key F11
+must expect-tooltip 空欄
+wait FormMasterBasic2
+must expect-sql 1 SELECT ID_Bank FROM t_basic
+close
+msgbox Yes 入力内容をキャンセルします
+wait FormMain2
+must expect-sql 1 SELECT ID_Bank FROM t_basic
+click navHikiotoshi
+click btnCreateBankFile
+wait FormCreateBankFile2
+must expect-value iBank.SelectedValue 1
+key F12
+wait FormMain2

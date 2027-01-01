@@ -1,0 +1,73 @@
+# F003-sort-boundary 会員データの一覧の見出しのクリックでの並べ替え（コミット c009e6c）。全部の列で 昇順 → 降順 → オフ と回し、表示の順を書き出す
+# 期待値: 氏名はフリガナ、在籍期間は月数、コードと生年月日は値、ほかの列は見えている文字の順。空の値は昇順でも降順でも最後。同じ値はデータの並びの順。オフでデータの並び（コード順）へ戻る（SDataGrid.AllowHeadingSort の説明とコミット c009e6c）。照らしは F003-sort-boundary.check.py
+#   関係する台帳の番号は無い（問題の直しではなく、この回（2027-01-01-2）に入った変更の確かめ）。そのため #qa を書かない
+#   流す日で結果が変わらないように、今の日時を、このシナリオを作って確かめた日（2027/01/01）にずらして流す（fake-now）。年月・年の欄の初めの値、在籍期間、年を省いた日付は今日で決まる
+#db qa-boundary
+#timeout 900
+fake-now 2027/01/01 10:00:00
+login 1 mihon
+wait-long FormMain2 60
+click navKaiin
+click btnKaiin
+wait-long FormKaiin2 60
+set chkUnUsed checked:true
+dump-sql out\kaiin.tsv SELECT ID_Kaiin, CD_Kaiin, Kaiin_Name, Kaiin_NameKana, Kaiin_DateBirth FROM t_kaiin ORDER BY CD_Kaiin
+grid-order grid out\none.tsv
+grid-head grid 0
+grid-order grid out\c0-asc.tsv
+grid-head grid 0
+grid-order grid out\c0-desc.tsv
+grid-head grid 0
+grid-order grid out\c0-off.tsv
+grid-head grid 1
+grid-order grid out\c1-asc.tsv
+grid-head grid 1
+grid-order grid out\c1-desc.tsv
+grid-head grid 1
+grid-order grid out\c1-off.tsv
+grid-head grid 2
+grid-order grid out\c2-asc.tsv
+grid-head grid 2
+grid-order grid out\c2-desc.tsv
+grid-head grid 2
+grid-order grid out\c2-off.tsv
+grid-head grid 3
+grid-order grid out\c3-asc.tsv
+grid-head grid 3
+grid-order grid out\c3-desc.tsv
+grid-head grid 3
+grid-order grid out\c3-off.tsv
+grid-head grid 4
+grid-order grid out\c4-asc.tsv
+grid-head grid 4
+grid-order grid out\c4-desc.tsv
+grid-head grid 4
+grid-order grid out\c4-off.tsv
+grid-head grid 5
+grid-order grid out\c5-asc.tsv
+grid-head grid 5
+grid-order grid out\c5-desc.tsv
+grid-head grid 5
+grid-order grid out\c5-off.tsv
+grid-head grid 6
+grid-order grid out\c6-asc.tsv
+grid-head grid 6
+grid-order grid out\c6-desc.tsv
+grid-head grid 6
+grid-order grid out\c6-off.tsv
+grid-head grid 7
+grid-order grid out\c7-asc.tsv
+grid-head grid 7
+grid-order grid out\c7-desc.tsv
+grid-head grid 7
+grid-order grid out\c7-off.tsv
+grid-head grid 8
+grid-order grid out\c8-asc.tsv
+grid-head grid 8
+grid-order grid out\c8-desc.tsv
+grid-head grid 8
+grid-order grid out\c8-off.tsv
+grid-head grid 1
+grid-head grid 6
+grid-order grid out\switch.tsv
+capture switch

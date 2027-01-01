@@ -3,10 +3,12 @@
 #   ファイルの中身の比べは G11-F019-ow.check.py（「いいえ」の後は保存の前と同じ、「はい」の後は違う、開かれていて保存できなかった後は保存の前と同じ）
 #   読み取り専用のファイルは、Windows の保存の画面が先に断るので、製品の保存まで届かない（前の回で確かめた）。保存の途中の失敗は X05 で確かめる
 #   もとは G11-F019-ops の後半
+#   年の欄の初めの値は今日の年になり、その年に引落データが無いと保存まで進まない（FormOutExcelNenkanChoshu2）。流す日で結果が変わらないように、今の日時をテストデータの基準の月（2026/12。testdata/README.md）の日にずらして流す（fake-now）
 #qa QA-086
 #errlog-ok ow.xlsx' にアクセスできません
 #db qa-demo
 #timeout 900
+fake-now 2026/12/15 10:00:00
 login 1 mihon
 wait FormMain2
 click navKaiin

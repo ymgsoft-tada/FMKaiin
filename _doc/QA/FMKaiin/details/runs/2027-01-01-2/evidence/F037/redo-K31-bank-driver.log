@@ -1,0 +1,26 @@
+ok 13 sql INSERT INTO t_bank (ID_Bank, BNK_Code, BNK_Name, BNK_CodeShiten, BNK_NameShiten, BNK_NameFurigana, BNK_NameFuriganaShiten, BNK_CodeCompany, BNK_KozaType, BNK_KozaNo, LastUpdate) VALUES (3, 9, '三井住友', 8, '長野', 'ﾐﾂｲｽﾐﾄﾓ', 'ﾅｶﾞﾉ', '0000000003', 1, '9100003', #2026/12/01#)  [行数: 1]
+ok 14 sql ALTER TABLE t_bank ADD CONSTRAINT RD_fail CHECK (BNK_KozaNo <> '9999999')  [行数: 0]
+ok 15 login 1 mihon
+ok 16 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 17 click navMaster
+ok 18 click btnMasterBasic
+ok 19 wait FormMasterBasic2  [タイトル: 基本情報]
+ok 20 key F5
+ok 21 wait FormMasterBasic2_Bank  [タイトル: 銀行情報]
+ok 22 show-value dvBank.Count  [値: 3]
+ok 23 vkey F2  [フォーカス: iBankCode]
+ok 24 wait FormMasterBasic2_Bank_DlgEntry  [タイトル: 銀行情報：追加]
+ok 25 type iBankCode 138  [→ 「138」（3 字）]
+ok 26 vkey Tab  [フォーカス: iShitenCode]
+ok 27 type iShitenCode 611  [→ 「611」（3 字）]
+ok 28 vkey Tab  [フォーカス: iKozaType]
+ok 29 type iKozaNo 9999999  [→ 「9999999」（7 字）]
+ok 30 vkey Tab  [フォーカス: iCodeCompany]
+ok 31 type iCodeCompany 9999999999  [→ 「9999999999」（10 字）]
+ok 32 vkey Tab  [フォーカス: iBankCode]
+ok 33 vkey F11  [フォーカス: grid]
+NG 34 msgbox OK : ScenarioException: 画面が開きませんでした: SMsgBox（いちばん手前の画面: FormMasterBasic2_Bank）
+見逃した 0 (err.log) : #errlog-ok「の書き出しに失敗」に当てはまる書き込み: ▼---------- [2027/01/01 19:16:15][ : 0] Update
+見逃した 0 (err.log) : #errlog-ok「validation rule 'RD_fail'」に当てはまる書き込み: ▼---------- [2027/01/01 19:16:15][ : 0] Update
+NG 0 (#errlog-ok) : 「currently locked」に当てはまる書き込みが err.log にありませんでした（期待した失敗が起きていない）。
+FAILED 2

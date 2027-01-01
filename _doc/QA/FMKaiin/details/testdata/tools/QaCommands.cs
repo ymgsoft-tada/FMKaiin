@@ -196,7 +196,8 @@ internal static partial class UiDriver
 			|| X01Run(cmd, arg, out note)
 			|| QaRunG2(cmd, arg, out note)
 			|| QaRunFb(cmd, arg, out note)
-			|| QaRunFbSnap(cmd, arg, out note);
+			|| QaRunFbSnap(cmd, arg, out note)
+			|| QaRunGrid(cmd, arg, out note);
 	}
 
 	/// <summary>must の命令が違っていたときに、結果の末尾に付ける印。</summary>

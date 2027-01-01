@@ -1,0 +1,82 @@
+ok 8 login 1 mihon
+ok 9 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 10 click navKaiin
+ok 11 click btnKaiin
+ok 12 wait-long FormKaiin2 60  [タイトル: 会員データ]
+ok 13 select-row grid 0
+ok 14 key F3
+ok 15 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 16 must expect-text iCode 10001
+ok 18 key F5
+ok 19 must expect-value dvKaiinShinryo.Count 1
+ok 20 click btnKamokuAdd
+ok 21 type iTantoKamoku 2  [→ 「2」（1 字）]
+ok 22 show-text iTantoKamoku  [「2」（1 字）]
+ok 23 click btnKamokuDel
+ok 24 msgbox Yes  [メッセージ: [確認] 選択中の診療科目(担当)情報を削除しますか？]
+ok 25 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 26 must expect-value dvKaiinShinryo.Count 1
+    ID_Auto	ID_Kaiin	ID_Shinryoka	LastUpdate
+    9	1	1	2026/12/01 10:00:00
+    （1 行）
+ok 27 show-table dvKaiinShinryo
+ok 28 show-text iTantoKamoku  [「内科」（2 字）]
+ok 29 click btnKamokuAdd
+ok 30 type iTantoKamoku 3  [→ 「3」（1 字）]
+ok 31 select-row grid_Sinryo 0 0
+ok 32 show-text iTantoKamoku  [「内科」（2 字）]
+ok 33 must expect-text iTantoKamoku 内科
+ok 34 select-row grid_Sinryo 1 0
+ok 35 must expect-text iTantoKamoku 循環器内科
+ok 37 key F7
+ok 38 must expect-value dvKaiinGakkai.Count 2
+ok 39 select-row grid_Gakkai 0 0
+ok 40 click btnGakkaiDel
+ok 41 msgbox Yes  [メッセージ: [確認] 選択中の学会所属情報を削除しますか？]
+ok 42 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 43 select-row grid_Gakkai 0 0
+ok 44 click btnGakkaiDel
+ok 45 msgbox Yes  [メッセージ: [確認] 選択中の学会所属情報を削除しますか？]
+ok 46 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 47 must expect-value dvKaiinGakkai.Count 0
+ok 48 show-text iSyozokuGakkai  [「日本医史学会」（6 字）]
+ok 49 click btnGakkaiAdd
+ok 50 type iSyozokuGakkai 3  [→ 「3」（1 字）]
+ok 51 vkey Tab  [フォーカス: iTaikaiDate]
+ok 53 key F6
+ok 54 must expect-value dvKaiinKaihi.Count 4
+ok 55 click btnKaihiAdd
+ok 56 type iSankaIkai 40900  [→ 「40900」（5 字）]
+ok 57 vkey Tab  [フォーカス: iShiharai]
+ok 58 click btnKaihiAdd
+ok 59 type iSankaIkai 40400  [→ 「40400」（5 字）]
+ok 60 vkey Tab  [フォーカス: iSankaIkai]
+ok 61 sleep 500
+ok 62 show-tooltip  [[重複しています。] 同じ会費が、ほかの行に登録されています。ほかの会費を指定してください。]
+ok 63 must expect-tooltip 同じ会費  [表示: [重複しています。] 同じ会費が、ほかの行に登録されています。ほかの会費を指定してください。]
+ok 64 show-text iSankaIkai  [「」（0 字）]
+ok 65 must expect-value dvKaiinKaihi.Count 6
+ok 66 click btnKaihiDel
+ok 67 msgbox Yes  [メッセージ: [確認] 選択中の参加医会情報を削除しますか？]
+ok 68 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 69 must expect-value dvKaiinKaihi.Count 5
+    ID_Auto	ID_Kaiin	ID_Kaihi	KaihiShiharai	KaihiTypeIkai	KaihiAtenaPrtNo	LastUpdate
+    14	1	1025	1	4	0	2026/12/01 10:00:00
+    39	1	1022	1	4	0	2026/12/01 10:00:00
+    40	1	1023	2	4	0	2026/12/01 10:00:00
+    41	1	1043	1	4	0	2026/12/01 10:00:00
+    	1	1032	1	4
+    （5 行）
+ok 70 show-table dvKaiinKaihi
+ok 71 key F11
+ok 72 wait FormKaiin2  [タイトル: 会員データ]
+ok 73 must expect-sql 2 SELECT COUNT(*) FROM t_kaiin_shinryoka WHERE ID_Kaiin = 1
+ok 74 must expect-sql 1 SELECT COUNT(*) FROM t_kaiin_shinryoka WHERE ID_Kaiin = 1 AND ID_Shinryoka = 1
+ok 75 must expect-sql 1 SELECT COUNT(*) FROM t_kaiin_shinryoka WHERE ID_Kaiin = 1 AND ID_Shinryoka = 3
+ok 76 must expect-sql 1 SELECT COUNT(*) FROM t_kaiin_gakkai WHERE ID_Kaiin = 1
+ok 77 must expect-sql 1 SELECT COUNT(*) FROM t_kaiin_gakkai WHERE ID_Kaiin = 1 AND ID_Gakkai = 3
+ok 78 must expect-sql 5 SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = 1 AND KaihiTypeIkai = 4
+ok 79 must expect-sql 1 SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = 1 AND ID_Kaihi = 1025
+ok 80 must expect-sql 1 SELECT COUNT(*) FROM t_kaiin_kaihi k, t_kaihi h WHERE k.ID_Kaihi = h.ID_Kaihi AND k.ID_Kaiin = 1 AND h.CD_Kaihi = 40900
+ok 81 must expect-sql 3 SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = 1 AND KaihiTypeIkai IN (1, 2, 3) AND ID_Kaihi IN (1, 18, 41)
+ALL PASSED

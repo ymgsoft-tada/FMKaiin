@@ -1,0 +1,43 @@
+ok 11 login 1 mihon
+ok 12 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 13 click navMaster
+ok 14 click btnMasterIkaiKaihi
+ok 15 wait FormMasterKaihi2  [タイトル: 医会会費マスター]
+ok 16 type iCodeKaihi 40400  [→ 「40400」（5 字）]
+ok 17 press Tab
+ok 18 show-value dvKaihi.Count  [値: 1]
+ok 19 key F3
+ok 20 wait FormMasterKaihi2_DlgEntry  [タイトル: 医会会費マスター：訂正]
+ok 21 show-text iCode  [「40400」（5 字）]
+ok 22 show-text iName  [「内科医会」（4 字）]
+ok 23 show-value oCostAll.Value  [値: 24000]
+ok 24 repeat 1 type iCost1 7777 | type iCost2 7777 | type iCost3 7777 | type iCost4 7777 | type iCost5 7777 | type iCost6 7777 | type iCost7 7777 | type iCost8 7777 | type iCost9 7777 | type iCost10 7777 | type iCost11 7777 | type iCost12 7777  [1 回 36ms]
+ok 25 press Tab
+ok 26 show-value oCostAll.Value  [値: 93324]
+ok 27 put result\lockon.png on
+ok 28 sleep 3000
+ok 29 key F11
+ok 30 sleep 2000
+ok 31 must expect-sql 0 SELECT COUNT(*) FROM t_kaihi WHERE Kaihi_GetsugakuCost1 = 7777
+ok 32 must expect-sql 2000 SELECT Kaihi_GetsugakuCost1 FROM t_kaihi WHERE CD_Kaihi = 40400
+ok 33 chk msgbox OK  [DIFF 画面が開きませんでした: SMsgBox（いちばん手前の画面: FormMasterKaihi2）]
+ok 34 wait-long FormMasterKaihi2 90  [タイトル: 医会会費マスター]
+ok 35 capture after-f11
+ok 36 put result\lockoff.png off
+ok 37 sleep 3000
+ok 38 key F12
+ok 39 wait FormMain2  [タイトル: 会員管理システム]
+ok 40 click navHikiotoshi
+ok 41 click btnHikiotoshi
+ok 42 wait-long FormHikiotoshi2 60  [タイトル: 引落データ作成]
+ok 43 set iDateYM 2027/01/01
+ok 44 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 45 key F5
+ok 46 msgbox Yes  [メッセージ: [確認] 令和09年01月度の引落データを作成します。よろしいですか？]
+ok 47 msgbox OK 作成しました  [メッセージ: [成功] 令和09年01月度の引落データを作成しました。]
+ok 48 wait-long FormHikiotoshi2 120  [タイトル: 引落データ作成]
+ok 49 must expect-value iTotalCost.Value 276466
+ok 50 must expect-sql 0 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/01# AND Hiki_Cost = 7777
+見逃した 0 (err.log) : #errlog-ok「の書き出しに失敗」に当てはまる書き込み: ▼---------- [2027/01/01 19:22:25][ : 0] Update
+見逃した 0 (err.log) : #errlog-ok「currently locked」に当てはまる書き込み: ▼---------- [2027/01/01 19:22:25][ : 0] Update
+ALL PASSED

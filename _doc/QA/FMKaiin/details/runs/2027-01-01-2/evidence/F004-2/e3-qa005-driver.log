@@ -1,0 +1,61 @@
+ok 6 login 1 mihon
+ok 7 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 8 click navKaiin
+ok 9 click btnKaiin
+ok 10 wait-long FormKaiin2 60  [タイトル: 会員データ]
+ok 11 select-row grid 1
+ok 12 key F3
+ok 13 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 14 kbd  [キー配列 00000411]
+ok 16 type iName 見本　花子ABC  [→ 「見本　花子ABC」（8 字）]
+ok 17 focus iName  [フォーカス: iName]
+ok 18 vkey End  [フォーカス: iName]
+ok 19 vkey Back  [フォーカス: iName]
+ok 20 must expect-text iName 見本　花子AB
+ok 21 vkey Ctrl+Shift+D6  [フォーカス: iName]
+ok 22 vkey Ctrl+Shift+OemMinus  [フォーカス: iName]
+ok 23 vkey Ctrl+Shift+OemBackslash  [フォーカス: iName]
+ok 24 vkey Ctrl+Back  [フォーカス: iName]
+ok 25 show-text iName  [「見本　花子AB」（7 字）]
+ok 26 must expect-text iName 見本　花子AB
+ok 27 vkey Ctrl+A  [フォーカス: iName]
+ok 28 vkey Back  [フォーカス: iName]
+ok 29 must expect-value iName.Text.Length 0
+ok 30 show-text iName  [「」（0 字）]
+ok 31 vkey Ctrl+Z  [フォーカス: iName]
+ok 32 show-text iName  [「見本　花子ABC」（8 字）]
+ok 34 must expect-text iName 見本　花子ABC
+ok 35 vkey Enter  [フォーカス: iNameFurigana]
+ok 36 show-focus  [フォーカス: iNameFurigana]
+ok 37 must expect-focus iNameFurigana
+ok 38 focus iName  [フォーカス: iName]
+ok 39 vkey Tab  [フォーカス: iNameFurigana]
+ok 40 show-focus  [フォーカス: iNameFurigana]
+ok 41 must expect-focus iNameFurigana
+ok 43 key F7
+ok 44 focus iMemo  [フォーカス: iMemo]
+ok 45 show-focus  [フォーカス: iMemo]
+ok 46 type iMemo 一行め  [→ 「一行め」（3 字）]
+ok 47 focus iMemo  [フォーカス: iMemo]
+ok 48 vkey End  [フォーカス: iMemo]
+ok 49 vkey Enter  [フォーカス: iMemo]
+ok 50 type-add iMemo 二行めX  [→ 「一行め\x0D\x0A二行めX」（9 字）]
+ok 51 vkey Back  [フォーカス: iMemo]
+ok 52 show-text iMemo  [「一行め\x0D\x0A二行め」（8 字）]
+ok 53 must expect-value iMemo.Text.Length 8
+ok 54 vkey Ctrl+Shift+D6  [フォーカス: iMemo]
+ok 55 must expect-value iMemo.Text.Length 8
+ok 56 vkey Ctrl+A  [フォーカス: iMemo]
+ok 57 vkey Back  [フォーカス: iMemo]
+ok 58 show-text iMemo  [「」（0 字）]
+ok 59 vkey Ctrl+Z  [フォーカス: iMemo]
+ok 60 show-text iMemo  [「一行め\x0D\x0A二行めX」（9 字）]
+ok 62 must expect-value iMemo.Text.Length 9
+ok 64 paste-add iMemo \r\n三行め  [→ 「一行め\x0D\x0A二行めX\x0D\x0A三行め」（14 字）]
+ok 65 show-text iMemo  [「一行め\x0D\x0A二行めX\x0D\x0A三行め」（14 字）]
+ok 66 must expect-value iMemo.Text.Length 14
+ok 67 vkey F12  [フォーカス: SMsgBoxButton]
+ok 68 show-top  [SMsgBox [確認] 入力内容をキャンセルします。編集した内容は破棄されますがよろしいですか？]
+ok 69 msgbox Yes  [メッセージ: [確認] 入力内容をキャンセルします。編集した内容は破棄されますがよろしいですか？]
+ok 70 wait FormKaiin2  [タイトル: 会員データ]
+ALL PASSED

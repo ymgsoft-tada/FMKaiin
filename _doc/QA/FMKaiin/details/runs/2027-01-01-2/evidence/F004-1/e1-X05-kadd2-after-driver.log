@@ -1,0 +1,8 @@
+ok 5 login 1 mihon
+ok 6 wait-long FormMain2 300  [タイトル: 会員管理システム]
+ok 7 click navKaiin
+ok 8 click btnKaiin
+ok 9 wait-long FormKaiin2 120  [タイトル: 会員データ]
+NG 10 must expect-value dvKaiin.Count 14 : ScenarioException: 期待: 14 / 実際: 15（止めずに続けた）
+NG 11 must expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 20 : ScenarioException: 期待: 0 / 実際: 1（止めずに続けた）
+FAILED 2

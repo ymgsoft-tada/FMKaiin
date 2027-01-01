@@ -1,0 +1,18 @@
+# F003-minyukai 会費マスターに未入会の会費が無いときの知らせ（FormKaiin2.addIshikaiKaihi）。文言を AppMsgBox の登録（NotRegisteredMinyukaiKaihi）へ移した（この回の変更）
+# 用意: 日医未入会 19999 のコードを 19998 に変える
+# 期待値: F2 で、足りない会費（19999（日医未入会））を入れた知らせが出て、入力の画面は開かず、一覧に戻る（変更前の文と同じ中身）
+#   関係する台帳の番号は無い（問題の直しではなく、この回（2027-01-01-2）に入った変更の確かめ）。そのため #qa を書かない
+#db qa-demo
+#timeout 300
+sql UPDATE t_kaihi SET CD_Kaihi = 19998 WHERE CD_Kaihi = 19999
+login 1 mihon
+wait-long FormMain2 60
+click navKaiin
+click btnKaiin
+wait-long FormKaiin2 60
+key F2
+show-top
+msgbox OK 19999（日医未入会）
+wait FormKaiin2
+msgbox-none
+must expect-sql 19 SELECT COUNT(*) FROM t_kaiin

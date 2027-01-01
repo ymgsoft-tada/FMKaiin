@@ -1,0 +1,18 @@
+ok 8 sql UPDATE t_tantosha SET TNT_Password = 'ab' & Chr(30) & 'cd' WHERE CD_Tanto = 2  [行数: 1]
+ok 9 show-sql SELECT Len(TNT_Password) FROM t_tantosha WHERE CD_Tanto = 2  [値: 5]
+ok 10 wait FormLogin2  [タイトル: 藤沢市医師会 会員管理システム ＜ログイン＞]
+ok 11 call iCode.Focus
+ok 12 type iCode 2  [→ 「2」（1 字）]
+ok 13 type iPwd abcd  [→ 「abcd」（4 字）]
+ok 14 show-text iPwd  [「abcd」（4 字）]
+ok 15 click btnLogin
+ok 16 expect-tooltip パスワードが異なります  [表示: [認証エラー] パスワードが異なります。]
+ok 17 wait FormLogin2  [タイトル: 藤沢市医師会 会員管理システム ＜ログイン＞]
+ok 18 call iCode.Focus
+ok 19 type iPwd ab\x1Ecd  [→ 「abcd」（4 字）]
+ok 20 must expect-text iPwd abcd
+ok 21 click btnLogin
+ok 22 expect-tooltip パスワードが異なります  [表示: [認証エラー] パスワードが異なります。]
+ok 23 wait FormLogin2  [タイトル: 藤沢市医師会 会員管理システム ＜ログイン＞]
+ok 24 show-sql SELECT Len(TNT_Password) FROM t_tantosha WHERE CD_Tanto = 2  [値: 5]
+ALL PASSED

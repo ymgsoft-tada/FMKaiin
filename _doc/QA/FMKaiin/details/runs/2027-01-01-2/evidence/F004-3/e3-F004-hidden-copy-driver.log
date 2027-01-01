@@ -1,0 +1,97 @@
+ok 9 sql UPDATE t_kaihi SET Kaihi_SearchUsed = FALSE WHERE CD_Kaihi IN (23000, 40900)  [行数: 2]
+ok 10 sql UPDATE t_kaiin_kaihi SET ID_Kaihi = 20 WHERE ID_Kaiin = 13 AND KaihiTypeIkai = 1  [行数: 1]
+ok 11 login 1 mihon
+ok 12 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 13 click navKaiin
+ok 14 click btnKaiin
+ok 15 wait-long FormKaiin2 60  [タイトル: 会員データ]
+ok 16 set chkUnUsed checked:true
+ok 17 show-sql SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = 13  [値: 5]
+ok 19 set iSearch 石川　移
+ok 20 select-row grid 0
+ok 21 key F5
+ok 22 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：コピー追加]
+ok 23 type iName 写し　表示なし  [→ 「写し　表示なし」（7 字）]
+ok 24 type iNameFurigana ｳﾂｼ ﾋｮｳｼﾞﾅｼ  [→ 「ｳﾂｼ ﾋｮｳｼﾞﾅｼ」（11 字）]
+ok 25 focus iGenmen  [フォーカス: iGenmen]
+ok 26 vkey Tab 7  [フォーカス: iTantoMainKamoku]
+ok 27 show-focus  [フォーカス: iTantoMainKamoku]
+ok 28 key F6
+ok 29 select-row grid_Kaihi 0
+ok 30 call sgrid_kaihi.SelectInput
+ok 31 press Tab
+ok 32 press Tab
+ok 33 press Tab
+ok 34 expect-no-tooltip
+ok 35 key F11
+ok 36 wait FormKaiin2  [タイトル: 会員データ]
+ok 37 must expect-sql 1 SELECT COUNT(*) FROM t_kaiin_kaihi k, t_kaiin a WHERE k.ID_Kaiin = a.ID_Kaiin AND a.Kaiin_Name = '写し　表示なし' AND k.KaihiTypeIkai = 1 AND k.ID_Kaihi = 20
+ok 38 must expect-sql 1 SELECT COUNT(*) FROM t_kaiin_kaihi k, t_kaiin a WHERE k.ID_Kaiin = a.ID_Kaiin AND a.Kaiin_Name = '写し　表示なし' AND k.KaihiTypeIkai = 2 AND k.ID_Kaihi = 22
+ok 39 must expect-sql 1 SELECT COUNT(*) FROM t_kaiin_kaihi k, t_kaiin a, t_kaihi h WHERE k.ID_Kaiin = a.ID_Kaiin AND k.ID_Kaihi = h.ID_Kaihi AND a.Kaiin_Name = '写し　表示なし' AND h.CD_Kaihi = 40900
+ok 40 must expect-value-sql dvKaiinKaihi.Count SELECT COUNT(*) FROM t_kaiin_kaihi  [値: 106]
+ok 42 set iSearch 遠藤　転
+ok 43 select-row grid 0
+ok 44 key F8
+ok 45 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：追加(再入会)]
+ok 46 type iNyukaiDate 2026/12/01  [→ 「2026/12/01」（10 字）]
+ok 47 focus iGenmen  [フォーカス: iGenmen]
+ok 48 vkey Tab 7  [フォーカス: iTantoMainKamoku]
+ok 49 key F11
+ok 50 wait FormKaiin2  [タイトル: 会員データ]
+ok 51 must expect-sql 1 SELECT COUNT(*) FROM t_kaiin_kaihi k, t_kaiin a WHERE k.ID_Kaiin = a.ID_Kaiin AND a.Kaiin_Name = '遠藤　転' AND a.Kaiin_TypeZaiseki = 1 AND k.KaihiTypeIkai = 2 AND k.ID_Kaihi = 22
+ok 53 set iSearch 石川　移
+ok 54 select-row grid 0
+ok 55 key F3
+ok 56 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 57 must expect-text iCode 10013
+ok 58 select-row grid_KaihiIshikai 1 1
+ok 59 call sgrid_kaihiIshikai.SelectInput
+ok 60 show-text iIshikai  [「県医A②B（41歳以上）」（12 字）]
+ok 61 type iIshikai 22000  [→ 「22000」（5 字）]
+ok 62 vkey Tab  [フォーカス: iIshikai]
+ok 63 sleep 500
+ok 64 show-tooltip  [[重複しています。] 同じ会費が、ほかの行に登録されています。ほかの会費を指定してください。]
+ok 65 must expect-tooltip 同じ会費  [表示: [重複しています。] 同じ会費が、ほかの行に登録されています。ほかの会費を指定してください。]
+ok 66 show-focus  [フォーカス: iIshikai]
+ok 67 show-text iIshikai  [「」（0 字）]
+ok 68 key F11
+ok 69 sleep 500
+ok 70 show-tooltip  [[入力必須項目] 空欄にする事はできません。]
+ok 71 must expect-tooltip 空欄  [表示: [入力必須項目] 空欄にする事はできません。]
+ok 72 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 73 must expect-sql 1 SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = 13 AND KaihiTypeIkai = 2 AND ID_Kaihi = 22
+ok 74 show-focus  [フォーカス: iIshikai]
+ok 75 type iIshikai 23000  [→ 「23000」（5 字）]
+ok 76 vkey Tab  [フォーカス: iIshikaiShiharai]
+ok 77 show-tooltip  [[入力必須項目] 空欄にする事はできません。]
+ok 78 show-text iIshikai  [「県医A②B（41歳以上）」（12 字）]
+ok 80 select-row grid_KaihiIshikai 0 1
+ok 81 call sgrid_kaihiIshikai.SelectInput
+ok 82 type iIshikai 13000  [→ 「13000」（5 字）]
+ok 83 vkey Tab  [フォーカス: iIshikaiShiharai]
+ok 84 select-row grid_KaihiIshikai 0 1
+ok 85 call sgrid_kaihiIshikai.SelectInput
+ok 86 type iIshikai 22000  [→ 「22000」（5 字）]
+ok 87 vkey Tab  [フォーカス: iIshikaiShiharai]
+ok 89 sleep 5000
+ok 90 expect-no-tooltip
+ok 91 show-text iIshikai  [「県医A①」（4 字）]
+ok 92 key F11
+ok 93 wait FormKaiin2  [タイトル: 会員データ]
+ok 94 must expect-sql 1 SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = 13 AND KaihiTypeIkai = 1 AND ID_Kaihi = 20
+ok 95 must expect-sql 1 SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = 13 AND KaihiTypeIkai = 2 AND ID_Kaihi = 22
+ok 97 key F3
+ok 98 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 99 select-row grid_KaihiIshikai 0 1
+ok 100 call sgrid_kaihiIshikai.SelectInput
+ok 101 type iIshikai 21000  [→ 「21000」（5 字）]
+ok 102 vkey Tab  [フォーカス: iIshikaiShiharai]
+ok 103 show-text iIshikai  [「」（0 字）]
+ok 104 show-tooltip  [なし]
+ok 105 key F12
+ok 106 show-top  [SMsgBox [確認] 入力内容をキャンセルします。編集した内容は破棄されますがよろしいですか？]
+ok 107 try msgbox Yes  [OK メッセージ: [確認] 入力内容をキャンセルします。編集した内容は破棄されますがよろしいですか？]
+ok 108 wait FormKaiin2  [タイトル: 会員データ]
+ok 109 must expect-sql 1 SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = 13 AND KaihiTypeIkai = 1 AND ID_Kaihi = 20
+ok 110 capture end
+ALL PASSED

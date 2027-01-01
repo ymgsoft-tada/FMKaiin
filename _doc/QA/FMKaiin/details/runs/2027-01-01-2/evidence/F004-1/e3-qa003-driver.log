@@ -1,0 +1,97 @@
+ok 7 login 1 mihon
+ok 8 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 9 click navKaiin
+ok 10 click btnKaiin
+ok 11 wait-long FormKaiin2 60  [タイトル: 会員データ]
+ok 13 key F2
+ok 14 wait-long FormKaiin2_DlgEntry 60  [タイトル: 会員データ：追加]
+ok 15 type iNameFurigana ｹﾝｼｮｳ ﾋﾂﾞｹ  [→ 「ｹﾝｼｮｳ ﾋﾂﾞｹ」（10 字）]
+ok 16 type iNyukaiDate 2026/04/01  [→ 「2026/04/01」（10 字）]
+ok 17 type iBirthday 1965/2/30  [→ 「1965/2/30」（9 字）]
+ok 18 vkey F11  [フォーカス: iBirthday]
+ok 19 sleep 500
+ok 20 show-tooltip  [[日付として読めません] 入力された値は日付として読めないので、空に戻しました。]
+ok 21 must expect-tooltip 日付  [表示: [日付として読めません] 入力された値は日付として読めないので、空に戻しました。]
+ok 22 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：追加]
+ok 23 must expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_NameKana = 'ｹﾝｼｮｳ ﾋﾂﾞｹ'
+ok 24 must expect-value iBirthday.Value
+ok 25 show-text iBirthday  [「」（0 字）]
+ok 26 vkey F11  [フォーカス: iName]
+ok 27 sleep 500
+ok 28 show-tooltip  [[入力必須項目] 空欄にする事はできません。 ／ [日付として読めません] 入力された値は日付として読めないので、空に戻しました。]
+ok 29 must expect-tooltip 空欄  [表示: [入力必須項目] 空欄にする事はできません。 ／ [日付として読めません] 入力された値は日付として読めないので、空に戻しました。]
+ok 30 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：追加]
+ok 31 must expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_NameKana = 'ｹﾝｼｮｳ ﾋﾂﾞｹ'
+ok 32 type iName 検証　日付  [→ 「検証　日付」（5 字）]
+ok 33 vkey F11  [フォーカス: grid]
+ok 34 wait FormKaiin2  [タイトル: 会員データ]
+ok 35 must expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_Name = '検証　日付' AND Kaiin_DateBirth IS NULL
+ok 37 select-row grid 1
+ok 38 key F3
+ok 39 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 40 show-text iBirthday  [「昭和 47年09月03日」（12 字）]
+ok 41 type iBirthday 1972/13/01  [→ 「1972/13/01」（10 字）]
+ok 42 vkey F12  [フォーカス: iBirthday]
+ok 43 sleep 500
+ok 44 show-tooltip  [[日付として読めません] 入力された値は日付として読めないので、元の日付に戻しました。]
+ok 45 must expect-tooltip 日付  [表示: [日付として読めません] 入力された値は日付として読めないので、元の日付に戻しました。]
+ok 46 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 47 show-text iBirthday  [「S47/09/03」（9 字）]
+ok 48 vkey F12  [フォーカス: grid]
+ok 49 wait FormKaiin2  [タイトル: 会員データ]
+ok 50 msgbox-none
+ok 52 key F3
+ok 53 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 54 type iBirthday 1972/02/30  [→ 「1972/02/30」（10 字）]
+ok 55 vkey F11  [フォーカス: iBirthday]
+ok 56 sleep 500
+ok 57 must expect-tooltip 日付  [表示: [日付として読めません] 入力された値は日付として読めないので、元の日付に戻しました。]
+ok 58 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 59 vkey F11  [フォーカス: grid]
+ok 60 wait FormKaiin2  [タイトル: 会員データ]
+ok 61 must expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE CD_Kaiin = 10002 AND Kaiin_DateBirth = #1972/09/03#
+ok 63 key F3
+ok 64 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 65 type iBirthday 1972/02/30  [→ 「1972/02/30」（10 字）]
+ok 66 vkey Tab  [フォーカス: iSex]
+ok 67 sleep 300
+ok 68 show-tooltip  [[日付として読めません] 入力された値は日付として読めないので、元の日付に戻しました。]
+ok 69 must expect-tooltip 日付  [表示: [日付として読めません] 入力された値は日付として読めないので、元の日付に戻しました。]
+ok 70 show-text iBirthday  [「昭和 47年09月03日」（12 字）]
+ok 71 vkey F12  [フォーカス: grid]
+ok 72 wait FormKaiin2  [タイトル: 会員データ]
+ok 73 msgbox-none
+ok 75 key F9
+ok 76 wait FormKaiin2_DlgChosei  [タイトル: 会員情報：会費予定額調整]
+ok 77 must expect-value dvGrid.Count 1
+ok 78 select-row grid 0 0
+ok 79 call sgrid.SelectInput
+ok 80 show-text iDateYM  [「R08/05」（6 字）]
+ok 81 type iDateYM 2026/13  [→ 「2026/13」（7 字）]
+ok 82 vkey F4  [フォーカス: iDateYM]
+ok 83 sleep 500
+ok 84 show-tooltip  [[日付として読めません] 入力された値は日付として読めないので、元の日付に戻しました。]
+ok 85 must expect-tooltip 日付  [表示: [日付として読めません] 入力された値は日付として読めないので、元の日付に戻しました。]
+ok 86 wait FormKaiin2_DlgChosei  [タイトル: 会員情報：会費予定額調整]
+ok 87 must expect-value dvGrid.Count 1
+ok 88 show-text iDateYM  [「R08/05」（6 字）]
+ok 89 vkey F4  [フォーカス: SMsgBoxButton]
+ok 90 msgbox No 削除  [メッセージ: [確認] 選択中の行を削除しますか？]
+ok 91 wait FormKaiin2_DlgChosei  [タイトル: 会員情報：会費予定額調整]
+ok 92 must expect-value dvGrid.Count 1
+ok 94 type iDateYM 2026/13  [→ 「2026/13」（7 字）]
+ok 95 vkey F2  [フォーカス: iDateYM]
+ok 96 sleep 500
+ok 97 must expect-tooltip 日付  [表示: [日付として読めません] 入力された値は日付として読めないので、元の日付に戻しました。]
+ok 98 must expect-value dvGrid.Count 1
+ok 99 vkey F2  [フォーカス: iDateYM]
+ok 100 sleep 500
+ok 101 must expect-value dvGrid.Count 2
+ok 102 show-focus  [フォーカス: iDateYM]
+ok 103 vkey F12  [フォーカス: SMsgBoxButton]
+ok 104 show-top  [SMsgBox [確認] 入力内容をキャンセルします。編集した内容は破棄されますがよろしいですか？]
+ok 105 msgbox Yes  [メッセージ: [確認] 入力内容をキャンセルします。編集した内容は破棄されますがよろしいですか？]
+ok 106 wait FormKaiin2  [タイトル: 会員データ]
+ok 107 must expect-sql 1 SELECT COUNT(*) FROM t_kaiin_chosei WHERE ID_Kaiin = 2
+ok 108 capture end
+ALL PASSED

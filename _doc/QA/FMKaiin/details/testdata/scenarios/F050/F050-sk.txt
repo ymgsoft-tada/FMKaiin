@@ -2,7 +2,7 @@
 #   期待値: forms/F050.md で正しいとした動き（支払方法「4」「-1」「１」「」は行の誤りで止まり、何も更新しない。「 1 」は 1 として通る。会員の重複・登録の無い会員は止まる。BOM なしの UTF-8 は見出しが無いと止まる。引用符つきのパスは受け付ける）
 #   支払方法 0 は、決まるまでいまの動き（移行でき、引落データに支払方法 0 の行ができ、FB データには入らない）を期待にする（QA-148）
 # SU のパスワードは書かない。流す前に testdata/tools/fill-su-password.ps1 で埋めた写しを作る（testdata/README.md）
-#   CSV のパスは、gen.py（F007/F007-gen.py）で作った W/scen/G12/data を指す。別の場所に作ったら書き換える
+#   CSV は F007/F007-gen.py で作る。<データのフォルダー> の扱いは、product-model.md の「残すシナリオと失敗の控え」
 #qa QA-148
 #spec-open QA-148
 #db qa-demo
@@ -17,15 +17,15 @@ capture kyu0
 set tabMain index:3
 click btnSankaIkaiCheck
 expect-tooltip 空欄
-set iFileSankaIkai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sk.csv
+set iFileSankaIkai <データのフォルダー>\g12-sk.csv
 click btnSankaIkaiCheck
 expect-tooltip 空欄
-set iFileShiharai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\nothing.csv
+set iFileShiharai <データのフォルダー>\nothing.csv
 click btnSankaIkaiCheck
 msgbox OK ファイルが見つかりません
 wait FormKyuDataIko2
-set iFileSankaIkai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sk.csv
-set iFileShiharai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sh-4.csv
+set iFileSankaIkai <データのフォルダー>\g12-sk.csv
+set iFileShiharai <データのフォルダー>\g12-sh-4.csv
 click btnSankaIkaiCheck
 wait-long FormLogView2 60
 show-table Table
@@ -33,8 +33,8 @@ must expect-table-contains Table 支払方法「4」が正しくありません
 must expect-table-contains Table データベースは更新していません
 click btnClose
 wait FormKyuDataIko2
-set iFileSankaIkai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sk.csv
-set iFileShiharai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sh-m1.csv
+set iFileSankaIkai <データのフォルダー>\g12-sk.csv
+set iFileShiharai <データのフォルダー>\g12-sh-m1.csv
 click btnSankaIkaiCheck
 wait-long FormLogView2 60
 show-table Table
@@ -42,8 +42,8 @@ must expect-table-contains Table 支払方法「-1」が正しくありません
 must expect-table-contains Table データベースは更新していません
 click btnClose
 wait FormKyuDataIko2
-set iFileSankaIkai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sk.csv
-set iFileShiharai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sh-zen.csv
+set iFileSankaIkai <データのフォルダー>\g12-sk.csv
+set iFileShiharai <データのフォルダー>\g12-sh-zen.csv
 click btnSankaIkaiCheck
 wait-long FormLogView2 60
 show-table Table
@@ -51,8 +51,8 @@ must expect-table-contains Table 支払方法「１」が正しくありませ�
 must expect-table-contains Table データベースは更新していません
 click btnClose
 wait FormKyuDataIko2
-set iFileSankaIkai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sk.csv
-set iFileShiharai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sh-empty.csv
+set iFileSankaIkai <データのフォルダー>\g12-sk.csv
+set iFileShiharai <データのフォルダー>\g12-sh-empty.csv
 click btnSankaIkaiCheck
 wait-long FormLogView2 60
 show-table Table
@@ -60,8 +60,8 @@ must expect-table-contains Table 支払方法「」が正しくありません
 must expect-table-contains Table データベースは更新していません
 click btnClose
 wait FormKyuDataIko2
-set iFileSankaIkai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sk.csv
-set iFileShiharai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sh-sp.csv
+set iFileSankaIkai <データのフォルダー>\g12-sk.csv
+set iFileShiharai <データのフォルダー>\g12-sh-sp.csv
 click btnSankaIkaiCheck
 wait-long FormLogView2 60
 show-table Table
@@ -69,8 +69,8 @@ must expect-table-contains Table 突合のみ実行します
 must expect-table-contains Table 会費が変わる会員：1人
 click btnClose
 wait FormKyuDataIko2
-set iFileSankaIkai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sk-dup.csv
-set iFileShiharai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sh0.csv
+set iFileSankaIkai <データのフォルダー>\g12-sk-dup.csv
+set iFileShiharai <データのフォルダー>\g12-sh0.csv
 click btnSankaIkaiCheck
 wait-long FormLogView2 60
 show-table Table
@@ -78,8 +78,8 @@ must expect-table-contains Table 会員コードが2行目と重複していま�
 must expect-table-contains Table データベースは更新していません
 click btnClose
 wait FormKyuDataIko2
-set iFileSankaIkai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sk-nokaiin.csv
-set iFileShiharai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sh0.csv
+set iFileSankaIkai <データのフォルダー>\g12-sk-nokaiin.csv
+set iFileShiharai <データのフォルダー>\g12-sh0.csv
 click btnSankaIkaiCheck
 wait-long FormLogView2 60
 show-table Table
@@ -87,24 +87,24 @@ must expect-table-contains Table 会員が登録されていません
 must expect-table-contains Table データベースは更新していません
 click btnClose
 wait FormKyuDataIko2
-set iFileSankaIkai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sk-sjis.csv
-set iFileShiharai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sh0.csv
+set iFileSankaIkai <データのフォルダー>\g12-sk-sjis.csv
+set iFileShiharai <データのフォルダー>\g12-sh0.csv
 click btnSankaIkaiCheck
 wait-long FormLogView2 60
 show-table Table
 must expect-table-contains Table 会員の会費：4件（空 2件／口座① 2件）
 click btnClose
 wait FormKyuDataIko2
-set iFileSankaIkai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sk-u8nobom.csv
-set iFileShiharai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sh0.csv
+set iFileSankaIkai <データのフォルダー>\g12-sk-u8nobom.csv
+set iFileShiharai <データのフォルダー>\g12-sh0.csv
 click btnSankaIkaiCheck
 wait-long FormLogView2 60
 show-table Table
 must expect-table-contains Table 見出し「会員ｺｰﾄﾞ」がありません
 click btnClose
 wait FormKyuDataIko2
-set iFileSankaIkai "D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sk.csv"
-set iFileShiharai D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sh0.csv
+set iFileSankaIkai "<データのフォルダー>\g12-sk.csv"
+set iFileShiharai <データのフォルダー>\g12-sh0.csv
 click btnSankaIkaiCheck
 wait-long FormLogView2 60
 show-table Table

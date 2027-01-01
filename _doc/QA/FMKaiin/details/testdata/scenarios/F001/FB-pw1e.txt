@@ -1,8 +1,9 @@
 # FB-pw1e 見えない字（0x1E）の入ったパスワードの担当者でログインできるか（F040 A7 の続き。QA-005 で字ごと保存された後のログイン）
 #   ログイン画面は call iCode.Focus の後なら type が動く（FH-blankpw と同じ方法）
-#   期待値は、いまの動き（完全一致で調べる。notes/cannot-check.md の K-11）。見えない字を落として打つと入れない
-#qa QA-005
-#spec-open QA-005
+#   期待値: ログインのパスワードの欄に、見えない字は入らない（QA-005 の正しくは）。パスワードは完全一致で調べる（runs/2026-12-29/notes/cannot-check.md の K-11）ので、
+#   見えない字ごと保存された担当者は、どう打っても入れない。入れないことは、いまの動きを期待値にした（QA-192。要確認）
+#qa QA-005 QA-192
+#spec-open QA-192
 #db qa-demo
 #timeout 400
 sql UPDATE t_tantosha SET TNT_Password = 'ab' & Chr(30) & 'cd' WHERE CD_Tanto = 2
@@ -16,8 +17,12 @@ click btnLogin
 expect-tooltip パスワードが異なります
 wait FormLogin2
 call iCode.Focus
+# 前の知らせが消えるのを待ってから、見えない字をはさんで打つ
+sleep 6000
+expect-no-tooltip
 type iPwd ab\x1Ecd
-show-text iPwd
+must expect-text iPwd abcd
 click btnLogin
-wait-long FormMain2 60
-must expect-text lblLoginUser ログイン：見本　次郎
+expect-tooltip パスワードが異なります
+wait FormLogin2
+must expect-sql 5 SELECT Len(TNT_Password) FROM t_tantosha WHERE CD_Tanto = 2

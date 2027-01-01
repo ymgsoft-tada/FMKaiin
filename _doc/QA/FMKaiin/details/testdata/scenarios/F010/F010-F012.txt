@@ -1,0 +1,87 @@
+# F010-F012 会員情報・会員一覧表・医療機関情報・医療機関一覧表: 0 件の知らせ（文言を登録した形に替えた）と、その後の範囲の扱い（QA-074）、出力が始まること
+#   期待値: 0 件なら「条件に合う会員がいません。」「条件に合う医療機関がありません。」と出る（前と同じ文）。知らせの後も範囲は残り、条件を直して F9 を押すと、その範囲で出る（QA-074）
+#   会員 10008 は退会、医療機関 20005 は退会（testdata/README.md・make-qa-db.ps1）
+#   流す日で結果が変わらないように、今の日時を、このシナリオを作って確かめた日（2027/01/01）にずらして流す（fake-now）。年月・年の欄の初めの値、在籍期間、年を省いた日付は今日で決まる
+#qa QA-074
+#db qa-demo
+#timeout 900
+fake-now 2027/01/01 10:00:00
+login 1 mihon
+wait FormMain2
+click navKaiin
+# F010 会員情報
+click btnRepKaiinJoho
+wait FormOutKaiinJoho2
+type iKaiinFrom 10008
+vkey Tab
+type iKaiinTo 10008
+vkey Tab
+key F9
+msgbox OK 条件に合う会員がいません。
+wait FormOutKaiinJoho2
+must expect-value iKaiinFrom.SelectedValue 8
+must expect-value iKaiinTo.SelectedValue 8
+set chkTaikai checked:true
+key F9
+wait-long FormReportPreview2 120
+must expect-value repInfo.MaxPage 1
+close
+wait FormOutKaiinJoho2
+key F12
+wait FormMain2
+# F011 会員一覧表
+click btnRepKaiinList
+wait FormOutKaiinList2
+set chkZaiseki checked:false
+set chkIdo checked:false
+key F9
+msgbox OK 条件に合う会員がいません。
+wait FormOutKaiinList2
+type iKaiinFrom 10002
+vkey Tab
+type iKaiinTo 10003
+vkey Tab
+set chkZaiseki checked:true
+key F9
+wait-long FormReportPreview2 120
+must expect-value repInfo.MaxPage 1
+must expect-table-contains repInfo.View 10002
+must expect-table-contains repInfo.View 10003
+must expect-table-lacks repInfo.View 10004
+close
+wait FormOutKaiinList2
+must expect-value iKaiinFrom.SelectedValue 2
+must expect-value iKaiinTo.SelectedValue 3
+key F12
+wait FormMain2
+# F012-2 医療機関一覧表
+click btnRepIryoKikanList
+wait FormOutIryoKikan2
+type iIryoFrom 20005
+vkey Tab
+type iIryoTo 20005
+vkey Tab
+key F9
+msgbox OK 条件に合う医療機関がありません。
+wait FormOutIryoKikan2
+must expect-value iIryoFrom.SelectedValue 5
+set chkTaikaiNozoku checked:false
+key F9
+wait-long FormReportPreview2 120
+must expect-value repInfo.MaxPage 1
+close
+wait FormOutIryoKikan2
+key F12
+wait FormMain2
+# F012-1 医療機関情報
+click btnRepIryoKikanJoho
+wait FormOutIryoKikan2
+type iIryo 20005
+vkey Tab
+key F9
+wait-long FormReportPreview2 120
+must expect-value repInfo.MaxPage 1
+close
+wait FormOutIryoKikan2
+key F12
+wait FormMain2

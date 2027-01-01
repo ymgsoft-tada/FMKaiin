@@ -1,0 +1,30 @@
+# F029-progress 年間会費徴収明細書: 出力のデータを作る間に、進行状況の画面を出すようにした所（QA-135）
+#   期待値: F9 で進行状況の画面が出て、閉じた後にプレビューが開く。データの無い年は、進行状況の画面の後に知らせが出て、条件の画面に戻る。どちらもエラー ログに書かれない
+#   帳票の中身は R016 のシナリオ（R016-QA135 など）が見る。R016-QA135・R016-QA135-notice は年を set で入れる。ここでは年を打って（type と Tab）同じ流れを通す
+#   流す日で結果が変わらないように、今の日時を、このシナリオを作って確かめた日（2027/01/01）にずらして流す（fake-now）。年月・年の欄の初めの値、在籍期間、年を省いた日付は今日で決まる
+#qa QA-135
+#db qa-demo
+#timeout 900
+fake-now 2027/01/01 10:00:00
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+click btnRepChosyuMeisaiYear
+wait FormOutChosyuMeisaiYear2
+type iTaishoYear 2026
+vkey Tab
+snap-form FormBg_Progress f029-prog hold
+key F9
+snap-form-result 30
+wait-long FormReportPreview2 300
+close
+wait FormOutChosyuMeisaiYear2
+must msgbox-none
+type iTaishoYear 2019
+vkey Tab
+key F9
+msgbox OK 出力するデータがありません
+wait FormOutChosyuMeisaiYear2
+must msgbox-none
+key F12
+wait FormMain2

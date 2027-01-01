@@ -1,7 +1,7 @@
 # F007: 文字コード・改行・引用符・列の欠け・見出しだけ・壊れた引用符・でたらめなバイトのファイルを渡す
 #   期待値: MAMIS の CSV でないもの（Shift_JIS・列の欠け・でたらめなバイト）は「申請情報CSVではありません」、見出しだけは「取込できる会員データがありません」で止まる。BOM なしの UTF-8・UTF-16・LF・引用符なし・間の空行は、1 名として読む（F007 の A2・A3・A4・A10）
 #   壊れた引用符のファイルは、中身が壊れていると知らせて止まる（QA-068）。読み込みの失敗は、ほかの取込と同じく err.log に残す
-#   CSV のパスは、gen.py（F007/F007-gen.py）で作った W/scen/G12/data を指す。別の場所に作ったら書き換える
+#   CSV は F007/F007-gen.py で作る。<データのフォルダー> の扱いは、product-model.md の「残すシナリオと失敗の控え」
 #qa QA-068
 #errlog-ok 行 2 を解析できません
 #db qa-demo
@@ -13,55 +13,55 @@ click btnMamisImport
 wait FormMamisImport2
 expect-focus iFile
 must expect-text lblSetting 23項目すべてを取り込みます
-set iFile D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-sjis.csv
+set iFile <データのフォルダー>\g12-sjis.csv
 vkey F11
 msgbox OK MAMISの申請情報CSVではありません
 wait FormMamisImport2
-set iFile D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-headonly.csv
+set iFile <データのフォルダー>\g12-headonly.csv
 vkey F11
 msgbox OK 取込できる会員データがありません
 wait FormMamisImport2
-set iFile D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-badquote.csv
+set iFile <データのフォルダー>\g12-badquote.csv
 vkey F11
 msgbox OK 中身が壊れている
 wait FormMamisImport2
-set iFile D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-nocol.csv
+set iFile <データのフォルダー>\g12-nocol.csv
 vkey F11
 msgbox OK MAMISの申請情報CSVではありません
 wait FormMamisImport2
-set iFile D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-binary.csv
+set iFile <データのフォルダー>\g12-binary.csv
 vkey F11
 msgbox OK MAMISの申請情報CSVではありません
 wait FormMamisImport2
-set iFile D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-utf8nobom.csv
+set iFile <データのフォルダー>\g12-utf8nobom.csv
 vkey F11
 wait-long FormMamisImport2_DlgConfirm 60
 must expect-text lblSummary CSVの会員数：1名　／　取込できる：1名*
 show-table dvHead
 key F12
 wait FormMamisImport2
-set iFile D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-utf16.csv
+set iFile <データのフォルダー>\g12-utf16.csv
 vkey F11
 wait-long FormMamisImport2_DlgConfirm 60
 must expect-text lblSummary CSVの会員数：1名　／　取込できる：1名*
 show-table dvHead
 key F12
 wait FormMamisImport2
-set iFile D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-lf.csv
+set iFile <データのフォルダー>\g12-lf.csv
 vkey F11
 wait-long FormMamisImport2_DlgConfirm 60
 must expect-text lblSummary CSVの会員数：1名　／　取込できる：1名*
 show-table dvHead
 key F12
 wait FormMamisImport2
-set iFile D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-noquote.csv
+set iFile <データのフォルダー>\g12-noquote.csv
 vkey F11
 wait-long FormMamisImport2_DlgConfirm 60
 must expect-text lblSummary CSVの会員数：1名　／　取込できる：1名*
 show-table dvHead
 key F12
 wait FormMamisImport2
-set iFile D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-blankline.csv
+set iFile <データのフォルダー>\g12-blankline.csv
 vkey F11
 wait-long FormMamisImport2_DlgConfirm 60
 must expect-text lblSummary CSVの会員数：1名　／　取込できる：1名*

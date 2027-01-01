@@ -1,0 +1,75 @@
+# F006-dup 会費予定額調整で、前から月分と会費が同じ 2 行ある会員（QA-015 の登録のときの検査）と、読めない日付（QA-003）との重なり
+# 用意: 会員 10002 の調整（ID_Auto 2。2026/05・会費 ID 553・-5,250 円）と同じ月分・会費の行を、ID_Auto 9001 で足す
+# 期待値: 一覧を Tab で通っただけでは値は消えない。F11 は止まり、後ろの行を指して「同じ月分・同じ会費」と知らせる。DB は変わらない。後ろの行を消すと登録できる。
+#   月分だけ違う同じ会費の行は登録できる（チェックリストの QA-015 の修正の記録）。読めない月分を打ったままの F11 は 1 回止まる（QA-003）
+#   流す日で結果が変わらないように、今の日時を、このシナリオを作って確かめた日（2027/01/01）にずらして流す（fake-now）。年月・年の欄の初めの値、在籍期間、年を省いた日付は今日で決まる
+#qa QA-015 QA-003
+#db qa-demo
+#timeout 900
+sql INSERT INTO t_kaiin_chosei (ID_Auto, ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Memo, KCS_Shiharai, LastUpdate) VALUES (9001, 2, 553, #2026/05/01#, -1000, '二行め', 1, #2026/12/01#)
+fake-now 2027/01/01 10:00:00
+login 1 mihon
+wait-long FormMain2 60
+click navKaiin
+click btnKaiin
+wait-long FormKaiin2 60
+select-row grid 1
+key F9
+wait FormKaiin2_DlgChosei
+must expect-text iKaiin 10002 見本　花子
+must expect-value dvGrid.Count 2
+select-row grid 0 0
+call sgrid.SelectInput
+press Tab
+press Tab
+press Tab
+press Tab
+press Tab
+press Tab
+expect-no-tooltip
+show-table dvGrid
+key F11
+sleep 500
+show-tooltip
+must expect-tooltip 同じ月分
+wait FormKaiin2_DlgChosei
+grid-current grid
+must expect-value grid.Row 1
+must expect-sql 2 SELECT COUNT(*) FROM t_kaiin_chosei WHERE ID_Kaiin = 2
+# 後ろの行を消して、月分の違う同じ会費の行を足す。月分には、まず読めない値を打つ
+vkey F4
+msgbox Yes 削除
+wait FormKaiin2_DlgChosei
+must expect-value dvGrid.Count 1
+vkey F2
+type iDateYM 2026/13
+vkey F11
+sleep 500
+must expect-tooltip 日付
+wait FormKaiin2_DlgChosei
+must expect-sql 2 SELECT COUNT(*) FROM t_kaiin_chosei WHERE ID_Kaiin = 2
+type iDateYM 2026/06
+press Tab
+type iKaihi 12000
+press Tab
+show-text iKaihi
+type iCost 100
+show-focus
+# 会費を 1 行めと同じにしてから、月分を 1 行めと同じ 2026/05 へ変える → 月分を空にして知らせる
+select-row grid 1 1
+call sgrid.SelectInput
+show-text iKaihi
+select-row grid 0 1
+call sgrid.SelectInput
+show-text iKaihi
+select-row grid 1 0
+call sgrid.SelectInput
+type iDateYM 2026/05
+press Tab
+sleep 500
+show-tooltip
+show-table dvGrid
+key F12
+show-top
+try msgbox Yes
+wait FormKaiin2

@@ -1,0 +1,73 @@
+ok 8 sql INSERT INTO t_kaiin_chosei (ID_Auto, ID_Kaiin, ID_Kaihi, KCS_DateYM, KCS_Cost, KCS_Memo, KCS_Shiharai, LastUpdate) VALUES (9001, 2, 553, #2026/05/01#, -1000, '二行め', 1, #2026/12/01#)  [行数: 1]
+ok 9 login 1 mihon
+ok 10 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 11 click navKaiin
+ok 12 click btnKaiin
+ok 13 wait-long FormKaiin2 60  [タイトル: 会員データ]
+ok 14 select-row grid 1
+ok 15 key F9
+ok 16 wait FormKaiin2_DlgChosei  [タイトル: 会員情報：会費予定額調整]
+ok 17 must expect-text iKaiin 10002 見本　花子
+ok 18 must expect-value dvGrid.Count 2
+ok 19 select-row grid 0 0
+ok 20 call sgrid.SelectInput
+ok 21 press Tab
+ok 22 press Tab
+ok 23 press Tab
+ok 24 press Tab
+ok 25 press Tab
+ok 26 press Tab
+ok 27 expect-no-tooltip
+    ID_Auto	ID_Kaiin	ID_Kaihi	KCS_DateYM	KCS_Cost	KCS_Memo	KCS_Shiharai	LastUpdate
+    9001	2	553	2026/05/01	-1000	二行め	1	2026/12/01
+    2	2	553	2026/05/01	-5250	前月の払い過ぎ	1	2026/12/01 10:00:00
+    （2 行）
+ok 28 show-table dvGrid
+ok 29 key F11
+ok 30 sleep 500
+ok 31 show-tooltip  [[重複しています。] 同じ月分・同じ会費が、ほかの行に登録されています。ほかの月分か会費を指定してください。]
+ok 32 must expect-tooltip 同じ月分  [表示: [重複しています。] 同じ月分・同じ会費が、ほかの行に登録されています。ほかの月分か会費を指定してください。]
+ok 33 wait FormKaiin2_DlgChosei  [タイトル: 会員情報：会費予定額調整]
+ok 34 e3-current grid  [行=1 表示の位置=1 最初に見える位置=0 [令和08年05月 | 日医調整金 | -5,250 | 口座① | 前月の払い過ぎ]]
+ok 35 must expect-value grid.Row 1
+ok 36 must expect-sql 2 SELECT COUNT(*) FROM t_kaiin_chosei WHERE ID_Kaiin = 2
+ok 38 vkey F4  [フォーカス: SMsgBoxButton]
+ok 39 msgbox Yes 削除  [メッセージ: [確認] 選択中の行を削除しますか？]
+ok 40 wait FormKaiin2_DlgChosei  [タイトル: 会員情報：会費予定額調整]
+ok 41 must expect-value dvGrid.Count 1
+ok 42 vkey F2  [フォーカス: iDateYM]
+ok 43 type iDateYM 2026/13  [→ 「2026/13」（7 字）]
+ok 44 vkey F11  [フォーカス: iDateYM]
+ok 45 sleep 500
+ok 46 must expect-tooltip 日付  [表示: [日付として読めません] 入力された値は日付として読めないので、空に戻しました。]
+ok 47 wait FormKaiin2_DlgChosei  [タイトル: 会員情報：会費予定額調整]
+ok 48 must expect-sql 2 SELECT COUNT(*) FROM t_kaiin_chosei WHERE ID_Kaiin = 2
+ok 49 type iDateYM 2026/06  [→ 「2026/06」（7 字）]
+ok 50 press Tab
+ok 51 type iKaihi 12000  [→ 「12000」（5 字）]
+ok 52 press Tab
+ok 53 show-text iKaihi  [「日医A①」（4 字）]
+ok 54 type iCost 100  [→ 「100」（3 字）]
+ok 55 show-focus  [フォーカス: iCost]
+ok 57 select-row grid 1 1
+ok 58 call sgrid.SelectInput
+ok 59 show-text iKaihi  [「日医A①」（4 字）]
+ok 60 select-row grid 0 1
+ok 61 call sgrid.SelectInput
+ok 62 show-text iKaihi  [「日医調整金」（5 字）]
+ok 63 select-row grid 1 0
+ok 64 call sgrid.SelectInput
+ok 65 type iDateYM 2026/05  [→ 「2026/05」（7 字）]
+ok 66 press Tab
+ok 67 sleep 500
+ok 68 show-tooltip  [[日付として読めません] 入力された値は日付として読めないので、空に戻しました。]
+    ID_Auto	ID_Kaiin	ID_Kaihi	KCS_DateYM	KCS_Cost	KCS_Memo	KCS_Shiharai	LastUpdate
+    9001	2	553	2026/05/01	-1000	二行め	1	2026/12/01
+    	2	1	2026/05/01	100		1
+    （2 行）
+ok 69 show-table dvGrid
+ok 70 key F12
+ok 71 show-top  [SMsgBox [確認] 入力内容をキャンセルします。編集した内容は破棄されますがよろしいですか？]
+ok 72 try msgbox Yes  [OK メッセージ: [確認] 入力内容をキャンセルします。編集した内容は破棄されますがよろしいですか？]
+ok 73 wait FormKaiin2  [タイトル: 会員データ]
+ALL PASSED

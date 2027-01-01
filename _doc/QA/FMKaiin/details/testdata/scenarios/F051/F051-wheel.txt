@@ -1,0 +1,116 @@
+# F051-wheel 印刷プレビューの、帳票の上でのホイール（コミット f0de6a0・_Library 637a5a0）
+# 期待値: ページが縦に収まっているときは、下へ回すと次、上へ回すと前のページ。端のページでは動かず、知らせもエラーも出ない。
+#   縦に収まらないときは、まずスクロールし、いちばん下（上）からさらに回すと次（前）のページ。スクロールの続きで端に着いた直後（300 ミリ秒より短い間）は、ページを替えない。
+#   前のページへ戻ったときは、いちばん下から表示する。Ctrl を押しながら回すと、ツール バーの＋・－と同じ倍率の段で上げ下げする。1 目盛り（120）に満たない量はためてから頼む
+#   （RepPreviewControl.OnMouseWheel の説明、FormReportPreview2 の btnZoomIn_Click・btnZoomOut_Click・btnPageNext_Click・btnPagePrev_Click）
+#   関係する台帳の番号は無い（問題の直しではなく、この回（2027-01-01-2）に入った変更の確かめ）。そのため #qa を書かない
+#   流す日で結果が変わらないように、今の日時を、このシナリオを作って確かめた日（2027/01/01）にずらして流す（fake-now）。年月・年の欄の初めの値、在籍期間、年を省いた日付は今日で決まる
+#db qa-demo
+#timeout 900
+fake-now 2027/01/01 10:00:00
+login 1 mihon
+wait-long FormMain2 60
+click btnRepKaiinJoho
+wait FormOutKaiinJoho2
+key F9
+wait-long FormReportPreview2 120
+preview-ready
+must expect-value repInfo.MaxPage 14
+must expect-value ppc.ZoomMode WholePage
+# 最初のページで上へ: 動かない
+wheel ppc 120
+must expect-text iPage 1
+# 下へ 3 回: 4 ページ
+wheel ppc -120 3 500
+must expect-text iPage 4
+wheel ppc 120
+must expect-text iPage 3
+# 1 目盛りに満たない量はためる（40 × 2 では動かず、3 回めで次のページ）
+wheel ppc -40 2 500
+must expect-text iPage 3
+wheel ppc -40
+must expect-text iPage 4
+# 最後のページで下へ: 動かない
+click btnPageLast
+wheel ppc -120 2 500
+must expect-text iPage 14
+must expect-enabled btnPageNext false
+click btnPageFirst
+must expect-text iPage 1
+# Ctrl: 倍率の段（ページ全体 → 100 の次の段）
+show-text iZoom
+wheel ppc 120 ctrl
+show-text iZoom
+show-value ppc.ZoomMode
+must expect-value ppc.ZoomMode Custom
+wheel ppc 120 ctrl
+show-text iZoom
+wheel ppc -120 ctrl
+show-text iZoom
+# 倍率 200: 縦に収まらないので、まずスクロール
+type iZoom 200
+vkey Enter
+must expect-text iZoom 200
+must expect-text iPage 1
+show-value ppc.AutoScrollPosition
+wheel ppc -120
+must expect-text iPage 1
+show-value ppc.AutoScrollPosition
+# いちばん下まで続けて回す（間 100 ミリ秒）。端に着いた直後は替えない
+wheel ppc -120 40 100
+must expect-text iPage 1
+show-value ppc.AutoScrollPosition
+capture bottom-p1
+# 手を止めてから回すと次のページ
+sleep 800
+wheel ppc -120
+must expect-text iPage 2
+show-value ppc.AutoScrollPosition
+# いちばん上で上へ（止めてから）: 前のページへ戻り、いちばん下から表示する
+sleep 800
+wheel ppc 120
+must expect-text iPage 1
+show-value ppc.AutoScrollPosition
+capture back-p1
+# 最後のページで、いちばん下から下へ: 動かない
+click btnPageLast
+wheel ppc -120 40 100
+sleep 800
+wheel ppc -120 2 800
+must expect-text iPage 14
+# 最初のページで、いちばん上から上へ: 動かない
+click btnPageFirst
+wheel ppc 120 40 100
+sleep 800
+wheel ppc 120 2 800
+must expect-text iPage 1
+# Ctrl で上限・下限まで（倍率の段の端で止まる）
+wheel ppc 120 ctrl 12 300
+show-text iZoom
+show-value ppc.ZoomFactor
+wheel ppc -120 ctrl 14 300
+show-text iZoom
+show-value ppc.ZoomFactor
+msgbox-none
+close
+wait FormOutKaiinJoho2
+# 1 ページだけの帳票
+type iKaiinFrom 10002
+vkey Tab
+type iKaiinTo 10002
+vkey Tab
+key F9
+wait-long FormReportPreview2 120
+preview-ready
+must expect-value repInfo.MaxPage 1
+wheel ppc -120 2 500
+must expect-text iPage 1
+wheel ppc 120 2 500
+must expect-text iPage 1
+wheel ppc 120 ctrl
+show-text iZoom
+wheel ppc -120 2 800
+must expect-text iPage 1
+msgbox-none
+close
+wait FormOutKaiinJoho2

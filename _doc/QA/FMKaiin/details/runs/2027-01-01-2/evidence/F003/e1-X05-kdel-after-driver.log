@@ -1,0 +1,16 @@
+ok 6 login 1 mihon
+ok 7 wait-long FormMain2 300  [タイトル: 会員管理システム]
+NG 8 must expect-sql 0 SELECT COUNT(*) FROM t_kaiin_kaihi kk WHERE NOT EXISTS (SELECT * FROM t_kaiin k WHERE k.ID_Kaiin = kk.ID_Kaiin) : ScenarioException: 期待: 0 / 実際: 3（止めずに続けた）
+ok 9 click navHikiotoshi
+ok 10 click btnHikiotoshi
+ok 11 wait-long FormHikiotoshi2 120  [タイトル: 引落データ作成]
+ok 12 set iDateYM 2027/01/01
+ok 13 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 14 key F5
+ok 15 msgbox Yes  [メッセージ: [確認] 令和09年01月度の引落データを作成します。よろしいですか？]
+ok 16 msgbox OK 作成しました  [メッセージ: [成功] 令和09年01月度の引落データを作成しました。]
+ok 17 wait-long FormHikiotoshi2 120  [タイトル: 引落データ作成]
+ok 18 show-value iTotalCost.Value  [値: 276466]
+ok 19 must expect-value-sql iTotalCost.Value SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2027/01/01#  [値: 276466]
+ok 20 must expect-sql 0 SELECT COUNT(*) FROM t_hikiotoshi h WHERE NOT EXISTS (SELECT * FROM t_kaiin k WHERE k.ID_Kaiin = h.ID_Kaiin)
+FAILED 1

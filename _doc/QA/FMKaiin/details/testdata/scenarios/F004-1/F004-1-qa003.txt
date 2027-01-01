@@ -1,0 +1,110 @@
+# F004-1-qa003 読めない日付の知らせ（QA-003）。帯のキーで 1 回だけ止まり、もう一度押すと戻した値で進むか。ほかの知らせと重なったとき。一覧のセルの中の日付で F4・F2
+# 期待値: 読めない日付を打ったままキーを押すと、その 1 回は実行せず、欄の下に「日付として読めない」と出る。もう一度押すと、戻した値（空か元の日付）で進む（FormFrame2.OnDateInputReverted、FunctionKeyBinder.CommitActiveEdit）。
+#   日付の知らせで止まった回は、ほかの検査（空欄など）は走らない。次のキーで走り、その知らせが出る。閉じるキー（F12）も同じく 1 回止まる
+#   流す日で結果が変わらないように、今の日時を、このシナリオを作って確かめた日（2027/01/01）にずらして流す（fake-now）。年月・年の欄の初めの値、在籍期間、年を省いた日付は今日で決まる
+#qa QA-003
+#db qa-demo
+#timeout 900
+fake-now 2027/01/01 10:00:00
+login 1 mihon
+wait-long FormMain2 60
+click navKaiin
+click btnKaiin
+wait-long FormKaiin2 60
+# 追加: 氏名が空、生年月日が読めない
+key F2
+wait-long FormKaiin2_DlgEntry 60
+type iNameFurigana ｹﾝｼｮｳ ﾋﾂﾞｹ
+type iNyukaiDate 2026/04/01
+type iBirthday 1965/2/30
+vkey F11
+sleep 500
+show-tooltip
+must expect-tooltip 日付
+wait FormKaiin2_DlgEntry
+must expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_NameKana = 'ｹﾝｼｮｳ ﾋﾂﾞｹ'
+must expect-value iBirthday.Value
+show-text iBirthday
+vkey F11
+sleep 500
+show-tooltip
+must expect-tooltip 空欄
+wait FormKaiin2_DlgEntry
+must expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_NameKana = 'ｹﾝｼｮｳ ﾋﾂﾞｹ'
+type iName 検証　日付
+vkey F11
+wait FormKaiin2
+must expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_Name = '検証　日付' AND Kaiin_DateBirth IS NULL
+# 訂正: 元の日付のある欄に読めない日付を打って F12 → 1 回止まる → もう一度 F12 で閉じる（元の日付に戻っているので、確かめは出ない）
+select-row grid 1
+key F3
+wait FormKaiin2_DlgEntry
+show-text iBirthday
+type iBirthday 1972/13/01
+vkey F12
+sleep 500
+show-tooltip
+must expect-tooltip 日付
+wait FormKaiin2_DlgEntry
+show-text iBirthday
+vkey F12
+wait FormKaiin2
+msgbox-none
+# 訂正: 読めない日付で F11 → 止まる → F11 で、元の日付のまま登録
+key F3
+wait FormKaiin2_DlgEntry
+type iBirthday 1972/02/30
+vkey F11
+sleep 500
+must expect-tooltip 日付
+wait FormKaiin2_DlgEntry
+vkey F11
+wait FormKaiin2
+must expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE CD_Kaiin = 10002 AND Kaiin_DateBirth = #1972/09/03#
+# 欄を Tab で離れたとき: その場で知らせる。キーは止めない（入力の途中ではないため）
+key F3
+wait FormKaiin2_DlgEntry
+type iBirthday 1972/02/30
+vkey Tab
+sleep 300
+show-tooltip
+must expect-tooltip 日付
+show-text iBirthday
+vkey F12
+wait FormKaiin2
+msgbox-none
+# 一覧のセルの中の日付（会費予定額調整）: F4 は 1 回止まり、行は消えない。もう一度 F4 で、いつもの確かめ
+key F9
+wait FormKaiin2_DlgChosei
+must expect-value dvGrid.Count 1
+select-row grid 0 0
+call sgrid.SelectInput
+show-text iDateYM
+type iDateYM 2026/13
+vkey F4
+sleep 500
+show-tooltip
+must expect-tooltip 日付
+wait FormKaiin2_DlgChosei
+must expect-value dvGrid.Count 1
+show-text iDateYM
+vkey F4
+msgbox No 削除
+wait FormKaiin2_DlgChosei
+must expect-value dvGrid.Count 1
+# F2（行の追加）も 1 回止まる
+type iDateYM 2026/13
+vkey F2
+sleep 500
+must expect-tooltip 日付
+must expect-value dvGrid.Count 1
+vkey F2
+sleep 500
+must expect-value dvGrid.Count 2
+show-focus
+vkey F12
+show-top
+msgbox Yes
+wait FormKaiin2
+must expect-sql 1 SELECT COUNT(*) FROM t_kaiin_chosei WHERE ID_Kaiin = 2
+capture end

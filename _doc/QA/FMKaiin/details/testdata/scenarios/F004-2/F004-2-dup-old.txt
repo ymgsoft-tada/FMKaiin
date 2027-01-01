@@ -1,0 +1,101 @@
+# F004-2-dup-old 前から同じ会費が 2 行ある会員（境界用 4001・5001。参加医会の内科医会 40400 が 2 行）の、訂正・コピー追加・再入会
+# 期待値（チェックリストの QA-015 の修正の記録: もとから 2 行あるデータは、直すまで登録できない。値は空にせず、後ろの行を指す）:
+#   一覧を Tab で通っただけでは値は消えず、知らせも出ない。F11 は止まり、同じ会費の知らせが出て、DB は変わらない。後ろの行を消すと登録できる。
+#   変えずに F12 で閉じるときは確かめが出ない（QA-056 で、指定医が空の会員も 0 にそろえたため）。
+#   コピー追加・再入会は、コピー元の 2 行を写すので、同じく止まる。写した画面で行を消しても、コピー元の行は消えない
+#   流す日で結果が変わらないように、今の日時を、このシナリオを作って確かめた日（2027/01/01）にずらして流す（fake-now）。年月・年の欄の初めの値、在籍期間、年を省いた日付は今日で決まる
+#qa QA-015 QA-056
+#db qa-boundary
+#timeout 900
+sql UPDATE t_kaiin SET Kaiin_TypeZaiseki = 3, Kaiin_DateTaikai = #2026/09/30# WHERE CD_Kaiin = 5001
+fake-now 2027/01/01 10:00:00
+login 1 mihon
+wait-long FormMain2 60
+click navKaiin
+click btnKaiin
+wait-long FormKaiin2 60
+set chkUnUsed checked:true
+# 4001 の訂正: 変えずに F12
+set iSearch 同じ会費が2行の会員
+must expect-value dvKaiin.Count 1
+select-row grid 0
+key F3
+wait FormKaiin2_DlgEntry
+must expect-text iCode 4001
+key F12
+wait FormKaiin2
+msgbox-none
+# 4001 の訂正: 参加医会の一覧を Tab で通る → F11 で止まる
+key F3
+wait FormKaiin2_DlgEntry
+key F6
+must expect-value dvKaiinKaihi.Count 2
+select-row grid_Kaihi 0
+call sgrid_kaihi.SelectInput
+press Tab
+press Tab
+press Tab
+press Tab
+show-focus
+expect-no-tooltip
+must expect-table-contains dvKaiinKaihi 1025
+show-table dvKaiinKaihi
+key F11
+sleep 500
+show-tooltip
+must expect-tooltip 同じ会費
+wait FormKaiin2_DlgEntry
+show-focus
+grid-current grid_Kaihi
+must expect-value grid_Kaihi.Row 1
+must expect-value dvKaiinKaihi.Count 2
+must expect-sql 2 SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = (SELECT ID_Kaiin FROM t_kaiin WHERE CD_Kaiin = 4001) AND ID_Kaihi = 1025
+capture dup-stop
+# 後ろの行を消して登録
+click btnKaihiDel
+msgbox Yes
+wait FormKaiin2_DlgEntry
+must expect-value dvKaiinKaihi.Count 1
+key F11
+wait FormKaiin2
+must expect-sql 1 SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = (SELECT ID_Kaiin FROM t_kaiin WHERE CD_Kaiin = 4001) AND ID_Kaihi = 1025
+# 5001（口座①と現金の 2 行。退会にしてある）: コピー追加は止まる
+set iSearch 同じ会費を口座と現金
+must expect-value dvKaiin.Count 1
+select-row grid 0
+key F5
+wait FormKaiin2_DlgEntry
+# 境界用には会員コード 999999 がいるので、新しいコードが空で開く（QA-021。要確認・未解決）。コードを打つ
+type iCode 4998
+type iName コピー　二行
+type iNameFurigana ｺﾋﾟｰ ﾆｷﾞｮｳ
+key F11
+sleep 500
+show-tooltip
+must expect-tooltip 同じ会費
+wait FormKaiin2_DlgEntry
+must expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_Name = 'コピー　二行'
+key F12
+msgbox Yes
+wait FormKaiin2
+# 5001 の再入会: 止まる → 写した画面で後ろの行を消すと登録できる。コピー元の 2 行は残る
+key F8
+wait FormKaiin2_DlgEntry
+type iCode 4999
+type iNyukaiDate 2026/12/01
+key F11
+sleep 500
+show-tooltip
+must expect-tooltip 同じ会費
+wait FormKaiin2_DlgEntry
+show-focus
+must expect-value grid_Kaihi.Row 1
+click btnKaihiDel
+msgbox Yes
+wait FormKaiin2_DlgEntry
+key F11
+wait FormKaiin2
+must expect-sql 2 SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = (SELECT ID_Kaiin FROM t_kaiin WHERE CD_Kaiin = 5001) AND ID_Kaihi = 1025
+must expect-sql 1 SELECT COUNT(*) FROM t_kaiin_kaihi k, t_kaiin a WHERE k.ID_Kaiin = a.ID_Kaiin AND a.Kaiin_Name = '同じ会費を口座と現金' AND a.Kaiin_TypeZaiseki = 1 AND k.ID_Kaihi = 1025
+show-sql SELECT k.KaihiShiharai FROM t_kaiin_kaihi k, t_kaiin a WHERE k.ID_Kaiin = a.ID_Kaiin AND a.Kaiin_Name = '同じ会費を口座と現金' AND a.Kaiin_TypeZaiseki = 1 AND k.ID_Kaihi = 1025
+capture end

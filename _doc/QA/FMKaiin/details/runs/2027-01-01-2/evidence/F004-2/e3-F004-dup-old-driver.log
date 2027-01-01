@@ -1,0 +1,90 @@
+ok 9 sql UPDATE t_kaiin SET Kaiin_TypeZaiseki = 3, Kaiin_DateTaikai = #2026/09/30# WHERE CD_Kaiin = 5001  [行数: 1]
+ok 10 login 1 mihon
+ok 11 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 12 click navKaiin
+ok 13 click btnKaiin
+ok 14 wait-long FormKaiin2 60  [タイトル: 会員データ]
+ok 15 set chkUnUsed checked:true
+ok 17 set iSearch 同じ会費が2行の会員
+ok 18 must expect-value dvKaiin.Count 1
+ok 19 select-row grid 0
+ok 20 key F3
+ok 21 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 22 must expect-text iCode 4001
+ok 23 key F12
+ok 24 wait FormKaiin2  [タイトル: 会員データ]
+ok 25 msgbox-none
+ok 27 key F3
+ok 28 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 29 key F6
+ok 30 must expect-value dvKaiinKaihi.Count 2
+ok 31 select-row grid_Kaihi 0
+ok 32 call sgrid_kaihi.SelectInput
+ok 33 press Tab
+ok 34 press Tab
+ok 35 press Tab
+ok 36 press Tab
+ok 37 show-focus  [フォーカス: iBankCD1]
+ok 38 expect-no-tooltip
+ok 39 must expect-table-contains dvKaiinKaihi 1025
+    ID_Auto	ID_Kaiin	ID_Kaihi	KaihiShiharai	KaihiTypeIkai	KaihiAtenaPrtNo	LastUpdate
+    289	42	1025	1	4	0	2026/12/01 10:00:00
+    290	42	1025	1	4	0	2026/12/01 10:00:00
+    （2 行）
+ok 40 show-table dvKaiinKaihi
+ok 41 key F11
+ok 42 sleep 500
+ok 43 show-tooltip  [[重複しています。] 同じ会費が、ほかの行に登録されています。ほかの会費を指定してください。]
+ok 44 must expect-tooltip 同じ会費  [表示: [重複しています。] 同じ会費が、ほかの行に登録されています。ほかの会費を指定してください。]
+ok 45 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 46 show-focus  [フォーカス: iSankaIkai]
+ok 47 e3-current grid_Kaihi  [行=1 表示の位置=1 最初に見える位置=0 [内科医会 | 口座①]]
+ok 48 must expect-value grid_Kaihi.Row 1
+ok 49 must expect-value dvKaiinKaihi.Count 2
+ok 50 must expect-sql 2 SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = (SELECT ID_Kaiin FROM t_kaiin WHERE CD_Kaiin = 4001) AND ID_Kaihi = 1025
+ok 51 capture dup-stop
+ok 53 click btnKaihiDel
+ok 54 msgbox Yes  [メッセージ: [確認] 選択中の参加医会情報を削除しますか？]
+ok 55 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 56 must expect-value dvKaiinKaihi.Count 1
+ok 57 key F11
+ok 58 wait FormKaiin2  [タイトル: 会員データ]
+ok 59 must expect-sql 1 SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = (SELECT ID_Kaiin FROM t_kaiin WHERE CD_Kaiin = 4001) AND ID_Kaihi = 1025
+ok 61 set iSearch 同じ会費を口座と現金
+ok 62 must expect-value dvKaiin.Count 1
+ok 63 select-row grid 0
+ok 64 key F5
+ok 65 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：コピー追加]
+ok 67 type iCode 4998  [→ 「4998」（4 字）]
+ok 68 type iName コピー　二行  [→ 「コピー　二行」（6 字）]
+ok 69 type iNameFurigana ｺﾋﾟｰ ﾆｷﾞｮｳ  [→ 「ｺﾋﾟｰ ﾆｷﾞｮｳ」（10 字）]
+ok 70 key F11
+ok 71 sleep 500
+ok 72 show-tooltip  [[重複しています。] 同じ会費が、ほかの行に登録されています。ほかの会費を指定してください。]
+ok 73 must expect-tooltip 同じ会費  [表示: [重複しています。] 同じ会費が、ほかの行に登録されています。ほかの会費を指定してください。]
+ok 74 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：コピー追加]
+ok 75 must expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_Name = 'コピー　二行'
+ok 76 key F12
+ok 77 msgbox Yes  [メッセージ: [確認] 入力内容をキャンセルします。編集した内容は破棄されますがよろしいですか？]
+ok 78 wait FormKaiin2  [タイトル: 会員データ]
+ok 80 key F8
+ok 81 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：追加(再入会)]
+ok 82 type iCode 4999  [→ 「4999」（4 字）]
+ok 83 type iNyukaiDate 2026/12/01  [→ 「2026/12/01」（10 字）]
+ok 84 key F11
+ok 85 sleep 500
+ok 86 show-tooltip  [[重複しています。] 同じ会費が、ほかの行に登録されています。ほかの会費を指定してください。]
+ok 87 must expect-tooltip 同じ会費  [表示: [重複しています。] 同じ会費が、ほかの行に登録されています。ほかの会費を指定してください。]
+ok 88 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：追加(再入会)]
+ok 89 show-focus  [フォーカス: iSankaIkai]
+ok 90 must expect-value grid_Kaihi.Row 1
+ok 91 click btnKaihiDel
+ok 92 msgbox Yes  [メッセージ: [確認] 選択中の参加医会情報を削除しますか？]
+ok 93 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：追加(再入会)]
+ok 94 key F11
+ok 95 wait FormKaiin2  [タイトル: 会員データ]
+ok 96 must expect-sql 2 SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = (SELECT ID_Kaiin FROM t_kaiin WHERE CD_Kaiin = 5001) AND ID_Kaihi = 1025
+ok 97 must expect-sql 1 SELECT COUNT(*) FROM t_kaiin_kaihi k, t_kaiin a WHERE k.ID_Kaiin = a.ID_Kaiin AND a.Kaiin_Name = '同じ会費を口座と現金' AND a.Kaiin_TypeZaiseki = 1 AND k.ID_Kaihi = 1025
+ok 98 show-sql SELECT k.KaihiShiharai FROM t_kaiin_kaihi k, t_kaiin a WHERE k.ID_Kaiin = a.ID_Kaiin AND a.Kaiin_Name = '同じ会費を口座と現金' AND a.Kaiin_TypeZaiseki = 1 AND k.ID_Kaihi = 1025  [値: 1]
+ok 99 capture end
+ALL PASSED

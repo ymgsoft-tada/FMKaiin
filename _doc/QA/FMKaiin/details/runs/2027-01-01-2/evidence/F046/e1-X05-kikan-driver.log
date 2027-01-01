@@ -1,0 +1,38 @@
+ok 10 login 1 mihon
+ok 11 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 12 click navMaster
+ok 13 click btnMasterIryoKikan
+ok 14 wait FormMasterIryoKikan2  [タイトル: 医療機関マスター]
+ok 15 type iCodeIryo 20002  [→ 「20002」（5 字）]
+ok 16 select-row grid 0
+ok 17 key F3
+ok 18 wait FormMasterIryoKikan2_DlgEntry  [タイトル: 医療機関マスター：訂正]
+ok 19 show-text iCode  [「20002」（5 字）]
+ok 20 show-text iShisetsuName  [「サンプル総合病院」（8 字）]
+ok 21 type iShisetsuName X05鍵の病院  [→ 「X05鍵の病院」（7 字）]
+ok 22 show-value dvIryokikanShinryo.Count  [値: 3]
+ok 23 click btnKamokuDel
+ok 24 msgbox Yes  [メッセージ: [確認] 選択中の標榜科目情報を削除しますか？]
+ok 25 show-value dvIryokikanShinryo.Count  [値: 2]
+ok 26 put result\lockon.png on
+ok 27 sleep 3000
+ok 28 key F11
+ok 29 sleep 2000
+NG 30 must expect-sql サンプル総合病院 SELECT IRK_Name FROM t_iryokikan WHERE IRK_Code = 20002 : ScenarioException: 期待: サンプル総合病院 / 実際: X05鍵の病院（止めずに続けた）
+ok 31 must expect-sql 3 SELECT COUNT(*) FROM t_iryokikan_shinryoka WHERE ID_Iryokikan = 2
+ok 32 chk msgbox OK  [DIFF 画面が開きませんでした: SMsgBox（いちばん手前の画面: FormMasterIryoKikan2）]
+ok 33 wait-long FormMasterIryoKikan2 90  [タイトル: 医療機関マスター]
+ok 34 capture after-f11
+ok 35 put result\lockoff.png off
+ok 36 sleep 3000
+ok 38 select-row grid 0
+ok 39 key F3
+ok 40 wait FormMasterIryoKikan2_DlgEntry  [タイトル: 医療機関マスター：訂正]
+ok 41 show-text iShisetsuName  [「X05鍵の病院」（7 字）]
+NG 42 must expect-value dvIryokikanShinryo.Count 3 : ScenarioException: 期待: 3 / 実際: 2（止めずに続けた）
+ok 43 key F12
+ok 44 wait FormMasterIryoKikan2  [タイトル: 医療機関マスター]
+ok 45 must expect-sql 3 SELECT COUNT(*) FROM t_iryokikan_shinryoka WHERE ID_Iryokikan = 2
+見逃した 0 (err.log) : #errlog-ok「の書き出しに失敗」に当てはまる書き込み: ▼---------- [2027/01/01 19:31:33][ : 0] Update
+見逃した 0 (err.log) : #errlog-ok「currently locked」に当てはまる書き込み: ▼---------- [2027/01/01 19:31:33][ : 0] Update
+FAILED 2

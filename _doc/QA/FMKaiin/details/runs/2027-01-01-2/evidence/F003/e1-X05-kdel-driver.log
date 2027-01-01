@@ -1,0 +1,32 @@
+ok 10 login 1 mihon
+ok 11 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 12 click navKaiin
+ok 13 click btnKaiin
+ok 14 wait-long FormKaiin2 60  [タイトル: 会員データ]
+ok 15 key F2
+ok 16 wait-long FormKaiin2_DlgEntry 60  [タイトル: 会員データ：追加]
+ok 17 type iName 削除　見本  [→ 「削除　見本」（5 字）]
+ok 18 type iNameFurigana ｻｸｼﾞｮ ﾐﾎﾝ  [→ 「ｻｸｼﾞｮ ﾐﾎﾝ」（9 字）]
+ok 19 type iNyukaiDate 2026/04/01  [→ 「2026/04/01」（10 字）]
+ok 20 press Tab
+ok 21 key F11
+ok 22 wait-long FormKaiin2 60  [タイトル: 会員データ]
+ok 23 expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 20
+ok 24 expect-sql 3 SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = 20
+ok 25 show-value dvKaiin.Count  [値: 15]
+ok 26 put result\lockon.png on
+ok 27 sleep 3000
+ok 28 key F4
+ok 29 msgbox Yes  [メッセージ: [確認] 選択中の行を削除しますか？]
+ok 30 sleep 2000
+NG 31 must expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE ID_Kaiin = 20 : ScenarioException: 期待: 1 / 実際: 0（止めずに続けた）
+ok 32 must expect-sql 3 SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = 20
+NG 33 must expect-sql 0 SELECT COUNT(*) FROM t_kaiin_kaihi kk WHERE NOT EXISTS (SELECT * FROM t_kaiin k WHERE k.ID_Kaiin = kk.ID_Kaiin) : ScenarioException: 期待: 0 / 実際: 3（止めずに続けた）
+ok 34 chk msgbox OK  [DIFF 画面が開きませんでした: SMsgBox（いちばん手前の画面: FormKaiin2）]
+ok 35 wait-long FormKaiin2 90  [タイトル: 会員データ]
+ok 36 capture after-del
+ok 37 put result\lockoff.png off
+ok 38 sleep 3000
+見逃した 0 (err.log) : #errlog-ok「の書き出しに失敗」に当てはまる書き込み: ▼---------- [2027/01/01 19:26:44][ : 0] Update
+見逃した 0 (err.log) : #errlog-ok「currently locked」に当てはまる書き込み: ▼---------- [2027/01/01 19:26:44][ : 0] Update
+FAILED 2

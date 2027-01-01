@@ -1,6 +1,6 @@
 # F007: DB の列の桁（255 字）を超える住所（300 字）の会員 10005 と、ふつうの会員 10006 の CSV を取り込む
 #   期待値（QA-064 の正しくは）: 列に入らない値の会員は取り込まないか、知らせて止める。255 字に切れた住所は保存されず、履歴の「変更後」に保存していない 300 字は残らない
-#   CSV のパスは、gen.py（F007/F007-gen.py）で作った W/scen/G12/data を指す。別の場所に作ったら書き換える
+#   CSV は F007/F007-gen.py で作る。<データのフォルダー> の扱いは、product-model.md の「残すシナリオと失敗の控え」
 #qa QA-064
 #db qa-demo
 #timeout 900
@@ -9,7 +9,7 @@ wait-long FormMain2 120
 click navKaiin
 click btnMamisImport
 wait FormMamisImport2
-set iFile D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-overflow.csv
+set iFile <データのフォルダー>\g12-overflow.csv
 key F11
 wait-long FormMamisImport2_DlgConfirm 60
 show-text lblSummary

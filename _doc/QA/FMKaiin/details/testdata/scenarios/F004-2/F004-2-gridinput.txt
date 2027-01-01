@@ -1,0 +1,83 @@
+# F004-2-gridinput 一覧に重ねる入力欄（QA-063 で、SControlDB に一覧を渡す形にした 4 つの一覧）で、行の追加・削除・移動の間に打った値がどの行へ入るか
+#   診療科目（情報1）・所属学会（情報3）・参加医会（情報2）。医師会の一覧は行が増減しないので、ほかの担当・親のシナリオに任せる
+# 期待値: 打った値は、打った行にだけ入る。消した行の値は、残った行に入らない。全部の行を消しても err.log に書かれない（QA-010）。
+#   参加医会で同じ会費の行を足すと、空にして知らせる（QA-015）。登録した後の DB は、足した行だけが増える（b6a810e の説明）
+#   流す日で結果が変わらないように、今の日時を、このシナリオを作って確かめた日（2027/01/01）にずらして流す（fake-now）。年月・年の欄の初めの値、在籍期間、年を省いた日付は今日で決まる
+#qa QA-063 QA-010 QA-015
+#db qa-demo
+#timeout 900
+fake-now 2027/01/01 10:00:00
+login 1 mihon
+wait-long FormMain2 60
+click navKaiin
+click btnKaiin
+wait-long FormKaiin2 60
+select-row grid 0
+key F3
+wait FormKaiin2_DlgEntry
+must expect-text iCode 10001
+# 診療科目: 足して打ってすぐ消す → 足して打って、別の行へ移る
+key F5
+must expect-value dvKaiinShinryo.Count 1
+click btnKamokuAdd
+type iTantoKamoku 2
+show-text iTantoKamoku
+click btnKamokuDel
+msgbox Yes
+wait FormKaiin2_DlgEntry
+must expect-value dvKaiinShinryo.Count 1
+show-table dvKaiinShinryo
+show-text iTantoKamoku
+click btnKamokuAdd
+type iTantoKamoku 3
+select-row grid_Sinryo 0 0
+show-text iTantoKamoku
+must expect-text iTantoKamoku 内科
+select-row grid_Sinryo 1 0
+must expect-text iTantoKamoku 循環器内科
+# 所属学会: 全部の行を消して空にしてから、足して打つ
+key F7
+must expect-value dvKaiinGakkai.Count 2
+select-row grid_Gakkai 0 0
+click btnGakkaiDel
+msgbox Yes
+wait FormKaiin2_DlgEntry
+select-row grid_Gakkai 0 0
+click btnGakkaiDel
+msgbox Yes
+wait FormKaiin2_DlgEntry
+must expect-value dvKaiinGakkai.Count 0
+show-text iSyozokuGakkai
+click btnGakkaiAdd
+type iSyozokuGakkai 3
+vkey Tab
+# 参加医会: 足して 40900 を打つ。もう 1 行足して、1 行めと同じ 40400 を打つ → 空にして知らせる → その行を消す
+key F6
+must expect-value dvKaiinKaihi.Count 4
+click btnKaihiAdd
+type iSankaIkai 40900
+vkey Tab
+click btnKaihiAdd
+type iSankaIkai 40400
+vkey Tab
+sleep 500
+show-tooltip
+must expect-tooltip 同じ会費
+show-text iSankaIkai
+must expect-value dvKaiinKaihi.Count 6
+click btnKaihiDel
+msgbox Yes
+wait FormKaiin2_DlgEntry
+must expect-value dvKaiinKaihi.Count 5
+show-table dvKaiinKaihi
+key F11
+wait FormKaiin2
+must expect-sql 2 SELECT COUNT(*) FROM t_kaiin_shinryoka WHERE ID_Kaiin = 1
+must expect-sql 1 SELECT COUNT(*) FROM t_kaiin_shinryoka WHERE ID_Kaiin = 1 AND ID_Shinryoka = 1
+must expect-sql 1 SELECT COUNT(*) FROM t_kaiin_shinryoka WHERE ID_Kaiin = 1 AND ID_Shinryoka = 3
+must expect-sql 1 SELECT COUNT(*) FROM t_kaiin_gakkai WHERE ID_Kaiin = 1
+must expect-sql 1 SELECT COUNT(*) FROM t_kaiin_gakkai WHERE ID_Kaiin = 1 AND ID_Gakkai = 3
+must expect-sql 5 SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = 1 AND KaihiTypeIkai = 4
+must expect-sql 1 SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = 1 AND ID_Kaihi = 1025
+must expect-sql 1 SELECT COUNT(*) FROM t_kaiin_kaihi k, t_kaihi h WHERE k.ID_Kaihi = h.ID_Kaihi AND k.ID_Kaiin = 1 AND h.CD_Kaihi = 40900
+must expect-sql 3 SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = 1 AND KaihiTypeIkai IN (1, 2, 3) AND ID_Kaihi IN (1, 18, 41)

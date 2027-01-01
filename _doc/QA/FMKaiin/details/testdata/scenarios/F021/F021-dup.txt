@@ -1,0 +1,101 @@
+# F021-dup 引落データ編集: 同じ会費の禁止（QA-015）と、一覧に重ねる入力欄の直し（QA-063）・行が無いときの書き戻し（QA-010）が重なる操作
+#   会員 10001 の 2026/12 は、会費 12000・21000・31001・40400・40200・40300・50101 の 7 行（デモ用の DB）
+#   期待値:
+#   - 既にある会費を打って Tab（フォーカスが移る道）でも、F11（入力欄にフォーカスがあるまま）でも、欄が空になり「重複しています。」が出て、登録されない（QA-015）
+#   - 同じ会費を打った行を、そのまま F4 で消しても、残った行は変わらない（QA-063）
+#   - 足した行に打ってすぐ F4 で消すと、打った値は残った行に入らない（QA-063）
+#   - 全部の行を消して一覧を空にしても、エラー ログに書かれない（QA-010。書かれると err.log の NG になる）
+#   - 直した後は登録でき、DB の行は、足した 1 行だけ増える
+#   流す日で結果が変わらないように、今の日時を、このシナリオを作って確かめた日（2027/01/01）にずらして流す（fake-now）。年月・年の欄の初めの値、在籍期間、年を省いた日付は今日で決まる
+#qa QA-015 QA-063 QA-010
+#db qa-demo
+#timeout 600
+fake-now 2027/01/01 10:00:00
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+click btnHikiotoshi
+wait FormHikiotoshi2
+set iDateYM 2026/12/01
+wait FormHikiotoshi2
+select-row grid 0
+key F8
+wait FormHikiotoshi2_DlgEntry
+expect-text iKaiin 10001*
+must expect-value dvHiki.Count 7
+# 1 行目（12000）を 21000 に替えて Tab
+select-row grid 0
+call sgrid.SelectInput
+type iKaihi 21000
+press Tab
+sleep 300
+must expect-tooltip 重複しています
+must expect-text iKaihi
+show-focus
+# 空のまま F11 は止まる
+key F11
+sleep 300
+show-tooltip
+wait FormHikiotoshi2_DlgEntry
+must expect-sql 7 SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaiin = 1 AND Hiki_DateYM = #2026/12/01#
+# 元の 12000 に戻す
+select-row grid 0
+call sgrid.SelectInput
+type iKaihi 12000
+press Tab
+sleep 300
+show-tooltip
+# 行を足して、既にある会費を打ってすぐ F11
+key F2
+type iKaihi 40400
+key F11
+sleep 300
+must expect-tooltip 重複しています
+must expect-text iKaihi
+wait FormHikiotoshi2_DlgEntry
+must expect-sql 7 SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaiin = 1 AND Hiki_DateYM = #2026/12/01#
+must expect-value dvHiki.Count 8
+# 同じ会費を打った足した行を、そのまま F4 で消す
+type iKaihi 31001
+key F4
+msgbox Yes
+sleep 300
+must expect-value dvHiki.Count 7
+# 足した行に金額を打ってすぐ F4（QA-063）
+key F2
+type iKaihi 10611
+press Tab
+type iCost 777
+key F4
+msgbox Yes
+sleep 300
+must expect-value dvHiki.Count 7
+# 足して、重ならない会費で登録する
+key F2
+type iKaihi 10611
+press Tab
+type iCost 100
+press Tab
+key F11
+wait FormHikiotoshi2
+must expect-sql 8 SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaiin = 1 AND Hiki_DateYM = #2026/12/01#
+must expect-sql 1 SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaiin = 1 AND Hiki_DateYM = #2026/12/01# AND ID_Kaihi = 548 AND Hiki_Cost = 100
+must expect-sql 0 SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaiin = 1 AND Hiki_DateYM = #2026/12/01# AND Hiki_Cost = 777
+must expect-sql 1 SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaiin = 1 AND Hiki_DateYM = #2026/12/01# AND ID_Kaihi = 1 AND Hiki_Cost = 10500
+must expect-sql 1 SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaiin = 1 AND Hiki_DateYM = #2026/12/01# AND ID_Kaihi = 18
+# 全部の行を消す（入力中のまま）。最後は取り消して閉じる
+select-row grid 0
+key F8
+wait FormHikiotoshi2_DlgEntry
+call sgrid.SelectInput
+repeat 8 key F4 | msgbox Yes | sleep 200
+must expect-value dvHiki.Count 0
+key F2
+sleep 200
+key F4
+msgbox Yes
+sleep 200
+key F12
+msgbox Yes
+wait FormHikiotoshi2
+must expect-sql 8 SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaiin = 1 AND Hiki_DateYM = #2026/12/01#

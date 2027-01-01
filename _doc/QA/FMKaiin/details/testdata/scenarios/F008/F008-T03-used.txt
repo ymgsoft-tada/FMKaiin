@@ -1,7 +1,7 @@
 # F008: 削除の確かめまで進む会員（10010。引落データと調整を消してある）が、MAMIS でメールアドレスを取り込んだ後に、削除できるか（Q-08・product-model の ⑬）
 #   期待値は今の動き（QA-038 は仕様か決まっていない）: 取り込んだ後は「既に他のデータで使用されているため、削除する事ができません。」で止まる。削除できると決まったら、確かめの「選択中の行を削除しますか？」に直す
 #   もとは F008-T02-inv の後半。T02 の CSV（在籍期間の矛盾）の取込が止まっても確かめられるよう、メールだけを変える CSV（g12-used.csv）で取り込む形に分けた
-#   CSV のパスは、gen.py（F007/F007-gen.py）で作った W/scen/G12/data を指す。別の場所に作ったら書き換える
+#   CSV は F007/F007-gen.py で作る。<データのフォルダー> の扱いは、product-model.md の「残すシナリオと失敗の控え」
 #qa QA-038
 #spec-open QA-038
 #db qa-demo
@@ -23,7 +23,7 @@ key F12
 wait FormMain2
 click btnMamisImport
 wait FormMamisImport2
-set iFile D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-used.csv
+set iFile <データのフォルダー>\g12-used.csv
 key F11
 wait-long FormMamisImport2_DlgConfirm 60
 key F11

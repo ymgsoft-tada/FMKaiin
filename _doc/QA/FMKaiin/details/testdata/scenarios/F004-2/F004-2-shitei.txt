@@ -1,0 +1,102 @@
+# F004-2-shitei 指定医のチェック（QA-056・057）を、追加・コピー追加・再入会と、指定医が空の会員の訂正で見る
+# 用意: 会員 10003 の指定医を空（NULL）、10014（退会）の指定医を 1026（指定医 1・その他）にする。10001 は 1058
+# 期待値: 何も変えずに F12 で閉じるときは、確かめが出ない（空の会員も、開いたときに 0 にそろえる）。チェックだけを変えて F12 なら確かめが出る（QA-056）。
+#   チェックを変えた後に F9 の銀行選択を使っても、変えたチェックのまま登録される（QA-057）。コピー元・再入会の元の会員の指定医は変わらない
+#   流す日で結果が変わらないように、今の日時を、このシナリオを作って確かめた日（2027/01/01）にずらして流す（fake-now）。年月・年の欄の初めの値、在籍期間、年を省いた日付は今日で決まる
+#qa QA-056 QA-057
+#db qa-demo
+#timeout 900
+sql UPDATE t_kaiin SET Kaiin_Shiteii = NULL WHERE CD_Kaiin = 10003
+sql UPDATE t_kaiin SET Kaiin_Shiteii = 1026 WHERE CD_Kaiin = 10014
+fake-now 2027/01/01 10:00:00
+login 1 mihon
+wait-long FormMain2 60
+click navKaiin
+click btnKaiin
+wait-long FormKaiin2 60
+set chkUnUsed checked:true
+# 追加: 何もせずに F12
+key F2
+wait FormKaiin2_DlgEntry
+key F12
+wait FormKaiin2
+msgbox-none
+# 指定医が空の会員の訂正: 何もせずに F12 → 確かめなし。付けて外して F12 → 確かめなし。付けたまま F12 → 確かめ
+select-row grid 2
+key F3
+wait FormKaiin2_DlgEntry
+must expect-text iCode 10003
+key F12
+wait FormKaiin2
+msgbox-none
+key F3
+wait FormKaiin2_DlgEntry
+key F5
+click iIryoShiteii1
+click iIryoShiteii1
+key F12
+wait FormKaiin2
+msgbox-none
+key F3
+wait FormKaiin2_DlgEntry
+key F5
+click iIryoShiteii1
+key F12
+msgbox No
+wait FormKaiin2_DlgEntry
+key F12
+msgbox Yes
+wait FormKaiin2
+must expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE CD_Kaiin = 10003 AND Kaiin_Shiteii IS NULL
+# 空の会員を、変えずに F11: 0 で登録される（これまでと同じ）
+key F3
+wait FormKaiin2_DlgEntry
+key F11
+wait FormKaiin2
+must expect-sql 0 SELECT Kaiin_Shiteii FROM t_kaiin WHERE CD_Kaiin = 10003
+# コピー追加（10001。1058）: チェックが写る。1 つ外して F9 の銀行選択 → 外したまま登録。元は 1058 のまま
+select-row grid 0
+key F5
+wait FormKaiin2_DlgEntry
+key F5
+show-value iIryoShiteii1.Checked
+show-value iIryoShiteii10.Checked
+must expect-value iIryoShiteii1.Checked true
+type iName 写し　指定医
+type iNameFurigana ｳﾂｼ ｼﾃｲｲ
+key F5
+click iIryoShiteii1
+key F6
+focus iBankCD1
+vkey F9
+wait FormSelectorBankCode2
+key F11
+wait FormKaiin2_DlgEntry
+key F5
+must expect-value iIryoShiteii1.Checked false
+key F11
+wait FormKaiin2
+must expect-sql 1056 SELECT Kaiin_Shiteii FROM t_kaiin WHERE Kaiin_Name = '写し　指定医'
+must expect-sql 1058 SELECT Kaiin_Shiteii FROM t_kaiin WHERE CD_Kaiin = 10001
+# 再入会（10014。1026）: その他を外して F9 の銀行選択 → 外したまま登録。元は 1026 のまま
+set iSearch 遠藤　転
+select-row grid 0
+key F8
+wait FormKaiin2_DlgEntry
+type iNyukaiDate 2026/12/01
+key F5
+must expect-value iIryoShiteii10.Checked true
+click iIryoShiteii10
+key F6
+focus iBankCD1
+vkey F9
+wait FormSelectorBankCode2
+key F11
+wait FormKaiin2_DlgEntry
+key F5
+must expect-value iIryoShiteii10.Checked false
+must expect-value iIryoShiteii1.Checked true
+key F11
+wait FormKaiin2
+must expect-sql 2 SELECT Kaiin_Shiteii FROM t_kaiin WHERE Kaiin_Name = '遠藤　転' AND Kaiin_TypeZaiseki = 1
+must expect-sql 1026 SELECT Kaiin_Shiteii FROM t_kaiin WHERE CD_Kaiin = 10014

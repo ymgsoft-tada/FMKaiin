@@ -1,0 +1,67 @@
+# F046-kana 医療機関マスタ: 施設カナ・通称カナの半角カナの欄（QA-101）、その他の 255 字（QA-103）、標榜科目の一覧に重ねる入力欄（QA-063）の、親のシナリオが見ていない所
+#   期待値:
+#   - 全角カタカナ・ひらがなは半角カナで入る。濁点で字数が倍になっても、60 字まで入る（QA-101 の修正の記録: 30 字から 60 字へ）
+#   - 施設正式名に読みを渡して打つと、施設カナに半角カナで入る（道具で読みを渡す。実際の IME は M-01）
+#   - 一覧の名称の検索に、ひらがなで打っても、半角カナで入った施設カナで見つかる
+#   - 登録済みのひらがなの施設カナ（DB で入れた）は、ほかの欄だけを直して登録でき、カナは変わらない（修正の記録「打ち直すまで変わらない」）
+#   - その他の欄は「𠮷」を 2 字に数える。2 字の字を途中で割らず、DB の字数（LEN）が 255 を超えない（QA-103）
+#   - 訂正で開いたとき、標榜科目の入力欄は、その医療機関の指している行を出す（QA-063 の直しで、絞り込みの後に読み直すようにした所）
+#qa QA-101 QA-103 QA-063
+#db qa-demo
+#timeout 600
+sql UPDATE t_iryokikan SET IRK_Kana = 'しょうなんみほん' WHERE IRK_Code = 20003
+login 1 mihon
+wait FormMain2
+click navMaster
+click btnMasterIryoKikan
+wait FormMasterIryoKikan2
+key F2
+wait FormMasterIryoKikan2_DlgEntry
+type-read iShisetsuName けんさびょういん|検査病院
+must expect-text iShisetsuKana ｹﾝｻﾋﾞｮｳｲﾝ
+type iShisetsuKana ガギグゲゴぱぴ
+must expect-text iShisetsuKana ｶﾞｷﾞｸﾞｹﾞｺﾞﾊﾟﾋﾟ
+paste iShisetsuKana {ガ*35}
+show-text iShisetsuKana
+must expect-text iShisetsuKana ｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞｶﾞ
+type iShisetsuTsusho 検査
+type iShisetsuTsushoKana けんさ
+must expect-text iShisetsuTsushoKana ｹﾝｻ
+set chkEtc checked:true
+paste iHeisetsu {𠮷*130}
+must expect-value iHeisetsu.TextLength 254
+key F11
+wait FormMasterIryoKikan2
+must expect-sql 1 SELECT COUNT(*) FROM t_iryokikan WHERE IRK_Name = '検査病院' AND LEN(IRK_Kana) = 60 AND IRK_TsushoKana = 'ｹﾝｻ'
+show-sql SELECT LEN(IRK_Memo) FROM t_iryokikan WHERE IRK_Name = '検査病院'
+must expect-sql 1 SELECT COUNT(*) FROM t_iryokikan WHERE IRK_Name = '検査病院' AND LEN(IRK_Memo) <= 255 AND LEN(IRK_Memo) >= 254
+# 一覧の検索: ひらがなで、半角カナの施設カナが見つかる
+type iNameIryo がががが
+must expect-value dvKikan.Count 1
+# 登録済みのひらがなのカナ
+click btnClear
+type iCodeIryo 20003
+select-row grid 0
+key F3
+wait FormMasterIryoKikan2_DlgEntry
+show-text iShisetsuKana
+type iAddr2 訂正した住所
+key F11
+wait FormMasterIryoKikan2
+must expect-sql 1 SELECT COUNT(*) FROM t_iryokikan WHERE IRK_Code = 20003 AND IRK_Kana = 'しょうなんみほん' AND IRK_Addr2 = '訂正した住所'
+# 標榜科目の入力欄（医療機関 4 は、科目 1・12・15 の 3 行）
+click btnClear
+type iCodeIryo 20004
+select-row grid 0
+key F3
+wait FormMasterIryoKikan2_DlgEntry
+must expect-value dvIryokikanShinryo.Count 3
+must expect-value iHyoboKamoku.Text 内科
+select-row grid_Sinryo 2
+must expect-value iHyoboKamoku.Text 外科
+select-row grid_Sinryo 1
+must expect-value iHyoboKamoku.Text 小児科
+key F12
+wait FormMasterIryoKikan2
+key F12
+wait FormMain2

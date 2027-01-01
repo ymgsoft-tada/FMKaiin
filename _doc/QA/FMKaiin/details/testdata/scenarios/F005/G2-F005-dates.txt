@@ -1,8 +1,10 @@
 # G2-F005-dates 異動情報の追加で、異動年月日の打ち間違いからの打ち直し・和暦・無い日付・年を省いた日付を、type と vkey で確かめる（QA-001 の直しの広がり）
 # 期待値: 打ち直した値で保存される。無い日付は、前の値に戻る（値は変わらない。知らせが出ないのは QA-003 で、ここでは比べない）
+#   年を省いて打った日付（12/5）は今年になる（SDateBox.ParseBaseDate）。流す日で結果が変わらないように、今の日時をテストデータの基準の月（2026/12。testdata/README.md）の日にずらして流す（fake-now）
 #qa QA-001 QA-003
 #db qa-demo
 #timeout 600
+fake-now 2026/12/15 10:00:00
 login 1 mihon
 wait-long FormMain2 60
 click btnKaiin

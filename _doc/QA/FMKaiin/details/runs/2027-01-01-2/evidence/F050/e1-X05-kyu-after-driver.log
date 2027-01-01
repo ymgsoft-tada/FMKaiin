@@ -1,0 +1,51 @@
+ok 7 sql ALTER TABLE t_kaiin_kaihi DROP CONSTRAINT X05_fail  [行数: 0]
+ok 8 show-sql SELECT COUNT(*) FROM t_kaiin  [値: 21]
+ok 9 show-sql SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin >= 20  [値: 0]
+ok 10 login 0 ＊＊＊
+ok 11 wait-long FormMain2 300  [タイトル: 会員管理システム]
+ok 12 click navMaster
+ok 13 click btnMasterKyuDataIko
+ok 14 wait FormKyuDataIko2  [タイトル: 旧データ移行]
+ok 15 set tabMain index:2
+ok 16 set iFileKaiinExcel D:\temp\cc\claude\s\976056835256\scratchpad\q\e1\data\g12-kaiin.csv
+ok 17 set iFileKaiinText D:\temp\cc\claude\s\976056835256\scratchpad\q\e1\data\g12-kaiin-text.csv
+ok 18 set iFileKaiinYomikae D:\temp\cc\claude\s\976056835256\scratchpad\q\e1\data\g12-yomikae.csv
+ok 19 click btnKaiinCheck
+ok 20 wait-long FormLogView2 60  [タイトル: 実行結果]
+    F_No	F_Type	F_Message
+    1	0	■ 会員
+    2	0	D:\temp\cc\claude\s\976056835256\scratchpad\q\e1\data\g12-kaiin.csvを読み込みました。データ行：3件
+    3	0	会員のテキストを読み込みました。3件
+    4	0	診療科目読み替え表を読み込みました。コード：1件／名称：0件
+    5	2	4行目（20002）：退会年月日が「2026/06/30」ですが、在籍区分「在籍」のまま登録します。「退会」にしてください。
+    6	0	突合のみ実行します。データベースは更新しません。
+    7	0	会員 10002：異動情報が変わります。
+    8	0	会員 20001：医師会会費・診療科・所属学会が変わります。
+    9	0	会員 20002：医師会会費・診療科が変わります。
+    10	3	会員情報を突合しました。追加：0件／更新：3件／変更なし：0件
+    （10 行）
+ok 21 show-table Table
+ok 22 click btnClose
+ok 23 wait FormKyuDataIko2  [タイトル: 旧データ移行]
+ok 24 click btnKaiinExec
+ok 25 msgbox Yes  [メッセージ: [確認] 会員の移行を実行します。よろしいですか？]
+ok 26 show-top  [FormLogView2 実行結果]
+ok 27 wait-long FormLogView2 60  [タイトル: 実行結果]
+    F_No	F_Type	F_Message
+    1	0	■ 会員
+    2	0	D:\temp\cc\claude\s\976056835256\scratchpad\q\e1\data\g12-kaiin.csvを読み込みました。データ行：3件
+    3	0	会員のテキストを読み込みました。3件
+    4	0	診療科目読み替え表を読み込みました。コード：1件／名称：0件
+    5	2	4行目（20002）：退会年月日が「2026/06/30」ですが、在籍区分「在籍」のまま登録します。「退会」にしてください。
+    6	0	会員 10002：異動情報が変わります。
+    7	0	会員 20001：医師会会費・診療科・所属学会が変わります。
+    8	0	会員 20002：医師会会費・診療科が変わります。
+    9	3	会員情報を取り込みました。追加：0件／更新：3件／変更なし：0件
+    （9 行）
+ok 28 show-table Table
+ok 29 click btnClose
+ok 30 wait FormKyuDataIko2  [タイトル: 旧データ移行]
+ok 31 must expect-sql 21 SELECT COUNT(*) FROM t_kaiin
+ok 32 must expect-sql 0 SELECT COUNT(*) FROM t_kaiin k WHERE k.ID_Kaiin >= 20 AND NOT EXISTS (SELECT * FROM t_kaiin_kaihi kk WHERE kk.ID_Kaiin = k.ID_Kaiin)
+ok 33 show-sql SELECT ID_Kaiin, COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin >= 20 GROUP BY ID_Kaiin  [値: 20]
+ALL PASSED

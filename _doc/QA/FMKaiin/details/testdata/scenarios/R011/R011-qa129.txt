@@ -1,0 +1,27 @@
+# R011-qa129 会員別引落明細表（R011）を単月 2025/04 で出し、明細の引落年月が見出しと同じ 2 桁の月（「2025年04月」）で出ること（QA-129 の直し）。2 桁にしたことで字が縮んでいないかも見る
+#   照らし R011-qa129.check.py: 保存した PDF の字を読む。「2025年4月」が無く、「2025年04月」が見出しと明細にあること。明細の年月の字の大きさが、同じ行の会員名と同じであること
+#   根拠: チェックリストの QA-129 の修正方針 (1)（見出しと同じ 2 桁にそろえる）
+#   流す日で結果が変わらないように、今の日時を、このシナリオを作って確かめた日（2027/01/01）にずらして流す（fake-now）。年月・年の欄の初めの値、在籍期間、年を省いた日付は今日で決まる
+#qa QA-129
+#db qa-demo
+#timeout 900
+fake-now 2027/01/01 10:00:00
+login 1 mihon
+wait-long FormMain2 120
+click navHikiotoshi
+click btnRepHikiMeisai
+wait FormOutHikiotoshiKaiinMeisai2
+set rdoTangetsu checked:true
+type iTaishoYM 2025/04
+press Tab
+vkey F9
+wait-long FormReportPreview2 300
+preview-ready
+print-image repInfo out\r011-qa129
+click btnSave
+filedialog out\r011-qa129.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutHikiotoshiKaiinMeisai2
+key F12
+wait FormMain2

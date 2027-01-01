@@ -1,0 +1,40 @@
+# F021-olddup 引落データ編集: もとから同じ会費が 2 行ある会員（DB で入れた）を開き、ほかの行だけを直して登録する
+#   期待値（QA-015 の修正の記録）: 登録のときにも調べるので、2 行めを指して「重複しています。」と出し、登録しない。値は空にしない。2 行めを別の会費に直せば登録できる
+#   流す日で結果が変わらないように、今の日時を、このシナリオを作って確かめた日（2027/01/01）にずらして流す（fake-now）。年月・年の欄の初めの値、在籍期間、年を省いた日付は今日で決まる
+#qa QA-015
+#db qa-demo
+#timeout 600
+sql INSERT INTO t_hikiotoshi (ID_Hikiotoshi, ID_Kaiin, Hiki_DateYM, ID_Kaihi, Hiki_Cost, Hiki_Shiharai, LastUpdateUser) SELECT MAX(ID_Hikiotoshi) + 1, 2, #2026/12/01#, 1, 10500, 1, 1 FROM t_hikiotoshi
+fake-now 2027/01/01 10:00:00
+login 1 mihon
+wait FormMain2
+click navHikiotoshi
+click btnHikiotoshi
+wait FormHikiotoshi2
+set iDateYM 2026/12/01
+wait FormHikiotoshi2
+select-row grid 1
+key F8
+wait FormHikiotoshi2_DlgEntry
+expect-text iKaiin 10002*
+show-table dvHiki
+select-row grid 2
+call sgrid.SelectInput
+focus iCost
+type iCost 4600
+press Tab
+key F11
+sleep 300
+must expect-tooltip 重複しています
+wait FormHikiotoshi2_DlgEntry
+show-value grid.Row
+must expect-sql 2 SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaiin = 2 AND Hiki_DateYM = #2026/12/01# AND ID_Kaihi = 1
+must expect-sql 0 SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaiin = 2 AND Hiki_DateYM = #2026/12/01# AND Hiki_Cost = 4600
+# 指した 2 行めを、別の会費にする
+type iKaihi 10611
+press Tab
+key F11
+wait FormHikiotoshi2
+must expect-sql 1 SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaiin = 2 AND Hiki_DateYM = #2026/12/01# AND ID_Kaihi = 1
+must expect-sql 1 SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaiin = 2 AND Hiki_DateYM = #2026/12/01# AND ID_Kaihi = 548
+must expect-sql 1 SELECT COUNT(*) FROM t_hikiotoshi WHERE ID_Kaiin = 2 AND Hiki_DateYM = #2026/12/01# AND Hiki_Cost = 4600

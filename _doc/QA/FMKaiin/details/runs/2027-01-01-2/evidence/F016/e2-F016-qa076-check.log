@@ -1,0 +1,5 @@
+ok 対象年月の欄がある iTaishoYM.Bounds={X=188,Y=30,Width=188,Height=30}
+ok 対象年月の行に「～」が無い 期待 0 個 / 実際 0 個 []
+ok lblKaiin の行の「～」 期待 1 個 / 実際 1 個 ['lblKaiinRange']
+ok lblZaiseki の行の「～」 期待 1 個 / 実際 1 個 ['lblZaisekiRange']
+ok lblIryo の行の「～」 期待 1 個 / 実際 1 個 ['lblIryoRange']

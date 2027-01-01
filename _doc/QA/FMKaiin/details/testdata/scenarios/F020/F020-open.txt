@@ -1,0 +1,66 @@
+# F020-open 共通の部品だけが変わった画面（F001・F005・F020・F052）を開いて表示する。読めない日付の知らせ（QA-003）の出る画面は、その欄も見る
+# 期待値: 開いて、欄が表示され、閉じられる。日付の欄に読めない日付を打って帯のキーを押すと、1 回止まって知らせる（FormFrame2.OnDateInputReverted）。
+#   余白設定の横・縦のつまみは Tab で止まる（FormOutBlankSetting2.Designer の TabStop。この回の変更）
+#   流す日で結果が変わらないように、今の日時を、このシナリオを作って確かめた日（2027/01/01）にずらして流す（fake-now）。年月・年の欄の初めの値、在籍期間、年を省いた日付は今日で決まる
+#qa QA-003
+#db qa-demo
+#timeout 900
+# F001 ログイン（login の命令がログインの画面を使う）
+fake-now 2027/01/01 10:00:00
+login 1 mihon
+wait-long FormMain2 60
+capture F002
+# F005 異動情報
+click navKaiin
+click btnKaiin
+wait-long FormKaiin2 60
+select-row grid 0
+key F3
+wait FormKaiin2_DlgEntry
+key F7
+click btnIdoAdd
+wait FormKaiin2_DlgEntry_Idoinfo
+capture F005
+type iIdoDate 2026/02/30
+vkey F11
+sleep 500
+must expect-tooltip 日付
+wait FormKaiin2_DlgEntry_Idoinfo
+key F12
+wait FormKaiin2_DlgEntry
+key F12
+wait FormKaiin2
+key F12
+wait FormMain2
+# F020 引落データ作成
+click navHikiotoshi
+click btnHikiotoshi
+wait FormHikiotoshi2
+capture F020
+show-text iDateYM
+type iDateYM 2027/13
+vkey F5
+sleep 500
+must expect-tooltip 日付
+wait FormHikiotoshi2
+msgbox-none
+show-text iDateYM
+key F12
+wait FormMain2
+# F052 余白設定（印刷プレビューから）
+click navKaiin
+click btnRepKaiinJoho
+wait FormOutKaiinJoho2
+key F9
+wait-long FormReportPreview2 120
+preview-ready
+click btnSetting
+wait FormOutBlankSetting2
+capture F052
+tab-order Tab 8
+expect-value hScroll.TabStop true
+expect-value vScroll.TabStop true
+click btnCancel
+wait FormReportPreview2
+close
+wait FormOutKaiinJoho2

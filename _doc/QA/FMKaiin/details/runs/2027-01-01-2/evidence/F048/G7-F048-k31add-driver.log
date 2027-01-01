@@ -1,0 +1,59 @@
+ok 11 sql ALTER TABLE t_kaihi ADD CONSTRAINT RD_fail CHECK (CD_Kaihi <> 77790 AND CD_Kaihi <> 77791)  [行数: 0]
+ok 12 login 1 mihon
+ok 13 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 14 click navMaster
+ok 15 click btnMasterIkaiKaihi
+ok 16 wait FormMasterKaihi2  [タイトル: 医会会費マスター]
+ok 17 show-value dvKaihi.Count  [値: 1146]
+ok 18 vkey F2  [フォーカス: iKbnKaihi]
+ok 19 wait FormMasterKaihi2_DlgEntry  [タイトル: 医会会費マスター：追加]
+ok 20 set iKbnKaihi index:1
+ok 21 type iCode 77790  [→ 「77790」（5 字）]
+ok 22 type iName 失敗の会費  [→ 「失敗の会費」（5 字）]
+ok 23 type iShortName 失敗の会費  [→ 「失敗の会費」（5 字）]
+ok 24 set iKaihiZokusei index:41
+ok 25 vkey F11  [フォーカス: Button]
+ok 26 sleep 2000
+ok 27 show-top  [ThreadExceptionDialog Microsoft .NET Framework]
+ok 28 wait ThreadExceptionDialog  [タイトル: Microsoft .NET Framework]
+ok 29 capture G7-k31-add-crash
+ok 30 close
+ok 31 wait-long FormMasterKaihi2 60  [タイトル: 医会会費マスター]
+ok 32 show-top  [FormMasterKaihi2 医会会費マスター]
+ok 33 capture G7-k31-add-after
+ok 34 show-value dvKaihi.Count  [値: 1146]
+ok 35 show-sql SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi = 77790  [値: 0]
+ok 37 type iCodeKaihi 12020  [→ 「12020」（5 字）]
+ok 38 select-row grid 0
+ok 39 vkey F5  [フォーカス: iKbnKaihi]
+ok 40 wait FormMasterKaihi2_DlgEntry  [タイトル: 医会会費マスター：コピー追加]
+ok 41 type iCode 77791  [→ 「77791」（5 字）]
+ok 42 vkey F11  [フォーカス: grid]
+ok 43 sleep 2000
+ok 44 show-top  [FormMasterKaihi2 医会会費マスター]
+ok 45 wait-long FormMasterKaihi2 60  [タイトル: 医会会費マスター]
+ok 46 show-top  [FormMasterKaihi2 医会会費マスター]
+ok 47 capture G7-k31-copy-after
+ok 48 click btnClear
+ok 49 show-value dvKaihi.Count  [値: 1146]
+ok 50 show-sql SELECT COUNT(*) FROM t_kaihi WHERE CD_Kaihi = 77791  [値: 0]
+ok 52 vkey F2  [フォーカス: iKbnKaihi]
+ok 53 wait FormMasterKaihi2_DlgEntry  [タイトル: 医会会費マスター：追加]
+ok 54 set iKbnKaihi index:1
+ok 55 type iCode 77792  [→ 「77792」（5 字）]
+ok 56 type iName 後の会費  [→ 「後の会費」（4 字）]
+ok 57 type iShortName 後の会費  [→ 「後の会費」（4 字）]
+ok 58 set iKaihiZokusei index:41
+ok 59 vkey F11  [フォーカス: btnClear]
+ok 60 sleep 2000
+ok 61 show-top  [FormMasterKaihi2 医会会費マスター]
+ok 62 wait-long FormMasterKaihi2 60  [タイトル: 医会会費マスター]
+ok 63 show-value dvKaihi.Count  [値: 1147]
+ok 64 show-sql SELECT CD_Kaihi FROM t_kaihi WHERE CD_Kaihi IN (77790, 77791, 77792) ORDER BY CD_Kaihi  [値: 77792]
+ok 65 key F12
+ok 66 wait FormMain2  [タイトル: 会員管理システム]
+見逃した 0 (err.log) : #errlog-ok「の書き出しに失敗」に当てはまる書き込み: ▼---------- [2027/01/01 20:20:18][ : 0] Update
+見逃した 0 (err.log) : #errlog-ok「validation rule 'RD_fail'」に当てはまる書き込み: ▼---------- [2027/01/01 20:20:18][ : 0] Update
+見逃した 0 (err.log) : #errlog-ok「の書き出しに失敗」に当てはまる書き込み: ▼---------- [2027/01/01 20:20:27][ : 0] Update
+見逃した 0 (err.log) : #errlog-ok「validation rule 'RD_fail'」に当てはまる書き込み: ▼---------- [2027/01/01 20:20:27][ : 0] Update
+ALL PASSED

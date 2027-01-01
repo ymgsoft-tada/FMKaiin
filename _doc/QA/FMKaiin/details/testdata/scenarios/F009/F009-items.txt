@@ -1,7 +1,7 @@
 # F009 取込設定: チェックを外して保存すると、表示・確認画面・取込の中身が変わり、外した項目は DB も履歴も変わらない（INV-84）。F2 で全部を選ぶ。最後に、チェックを変えた後の F12
 #   期待値（QA-073 の正しくは）: 変更した後の F12 では、変更を破棄するかの確かめが出る。「はい」で閉じると、設定は変わらない
 #qa QA-073
-#   CSV のパスは、gen.py（F007/F007-gen.py）で作った W/scen/G12/data を指す。別の場所に作ったら書き換える
+#   CSV は F007/F007-gen.py で作る。<データのフォルダー> の扱いは、product-model.md の「残すシナリオと失敗の控え」
 #db qa-demo
 #timeout 900
 sql UPDATE t_kaiin SET Kaiin_IsekiTorokuNo = NULL WHERE ID_Kaiin = 19
@@ -27,7 +27,7 @@ must expect-text lblSetting 23項目中 19項目を取り込みます
 must expect-text lblSettingOff （取り込まない：氏名・フリガナ、郵便番号・住所、メールアドレス ほか1項目）
 must expect-sql 1 SELECT COUNT(*) FROM t_basic WHERE BAS_MamisOffItems = 'Name,Addr,Mail,Taikai'
 capture items1
-set iFile D:\temp\cc\claude\f9695674968b5f73\82bab010-d321-4caa-aafe-a52c3bfbb51b\scratchpad\qa\scen\G12\data\g12-main.csv
+set iFile <データのフォルダー>\g12-main.csv
 key F11
 wait-long FormMamisImport2_DlgConfirm 60
 must expect-text lblSetting 取込項目：23項目中 19項目を取り込みます*

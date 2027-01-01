@@ -1,0 +1,20 @@
+# F002-tempre-ro F002 の QA-046 の直しで、temp_re に残った Data.db に読み取り専用の印が付いているとき（解凍で属性が戻った残りの形）に、Data.db の入っていない .dbz で復旧する
+#   期待値（QA-046 の直し。deleteTempRestoreFolder が読み取り専用の印を外してから消す）: 残りを消してから .dbz を調べるので、Data.db が無いと知らせて DB を変えない。temp_re も残らない
+#   <files> は、同じフォルダーの README.md の手順で作ったフォルダー（F002-stale と同じ）。流す前に、そのフォルダーの絶対パスに書き換える
+#qa QA-046
+#errlog-ok 復元するData.dbが見つかりません
+#db qa-demo
+#timeout 300
+login 1 mihon
+wait-long FormMain2 120
+copy <files>/nodb.dbz out\nodb.dbz
+copy <files>/stale-s2.db temp_re\Data.db
+attr temp_re\Data.db ro
+file-info Data.db
+click btnDataRestore
+filedialog out\nodb.dbz
+msgbox OK 何らかの理由により
+wait FormMain2
+must expect-file temp_re missing
+must expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_Memo = 'X05復旧の印'
+file-info Data.db

@@ -1,0 +1,183 @@
+ok 6 login 1 mihon
+ok 7 wait-long FormMain2 60  [タイトル: 会員管理システム]
+ok 8 click navKaiin
+ok 9 click btnKaiin
+ok 10 wait-long FormKaiin2 60  [タイトル: 会員データ]
+ok 11 set chkUnUsed checked:true
+ok 12 e3-head grid 1  [見出し {X=82,Y=1,Width=141,Height=28} → 並べ替え: 列=1 向き=Ascending 指す行=0]
+ok 14 e3-click-pos grid 3 1  [位置 3 = 行 18 → 行=18 表示の位置=3 最初に見える位置=3 [010019 | 大庭　他 | 男 | H09/04/02 | 310019 | 在籍 | 6年9ヶ月 | その他 | 例示健診センター]]
+ok 15 must expect-e3-current grid 1 大庭　他  [行=18 表示の位置=3 最初に見える位置=3 [010019 | 大庭　他 | 男 | H09/04/02 | 310019 | 在籍 | 6年9ヶ月 | その他 | 例示健診センター]]
+ok 16 key F3
+ok 17 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 18 must expect-text iName 大庭　他
+ok 19 key F12
+ok 20 wait FormKaiin2  [タイトル: 会員データ]
+ok 21 msgbox-none
+ok 23 key F6
+ok 24 wait FormKaiin2_DlgHistory  [タイトル: 会員情報：在籍期間]
+ok 25 show-text iKaiin  [「大庭　他」（4 字）]
+ok 26 must expect-text iKaiin 大庭　他
+ok 27 close
+ok 28 wait FormKaiin2  [タイトル: 会員データ]
+ok 30 key F9
+ok 31 wait FormKaiin2_DlgChosei  [タイトル: 会員情報：会費予定額調整]
+ok 32 show-text iKaiin  [「10019 大庭　他」（10 字）]
+ok 33 must expect-text iKaiin 10019 大庭　他
+ok 34 key F12
+ok 35 wait FormKaiin2  [タイトル: 会員データ]
+ok 37 vkey Down  [フォーカス: grid]
+ok 38 must expect-e3-current grid 1 片瀬　陽子  [行=5 表示の位置=4 最初に見える位置=3 [010006 | 片瀬　陽子 | 女 | S44/02/14 | 300006 | 在籍 | 25年5ヶ月 | 診療所長 | 湘南みほん小児科医院]]
+ok 39 vkey Up  [フォーカス: grid]
+ok 40 vkey Up  [フォーカス: grid]
+ok 41 must expect-e3-current grid 1 遠藤　転  [行=13 表示の位置=2 最初に見える位置=2 [010014 | 遠藤　転 | 男 | S45/05/05 | 310014 | 退会 | 15年3ヶ月 | 勤務医 | サンプル総合病院]]
+ok 43 key F8
+ok 44 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：追加(再入会)]
+ok 45 must expect-text iName 遠藤　転
+ok 46 key F12
+ok 47 wait FormKaiin2  [タイトル: 会員データ]
+ok 48 msgbox-none
+ok 49 must expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_Name = '遠藤　転'
+ok 51 focus grid  [フォーカス: grid]
+ok 52 vkey Next  [フォーカス: grid]
+ok 53 e3-current grid  [行=2 表示の位置=15 最初に見える位置=2 [010003 | 藤沢　一郎 | 男 | S33/01/25 | 300003 | 在籍 | 36年7ヶ月 | 病院長 | サンプル総合病院]]
+ok 54 vkey Prior  [フォーカス: grid]
+ok 55 must expect-e3-current grid 1 遠藤　転  [行=13 表示の位置=2 最初に見える位置=2 [010014 | 遠藤　転 | 男 | S45/05/05 | 310014 | 退会 | 15年3ヶ月 | 勤務医 | サンプル総合病院]]
+ok 57 e3-head grid 1  [見出し {X=82,Y=1,Width=141,Height=28} → 並べ替え: 列=1 向き=Descending 指す行=13]
+ok 58 e3-click-pos grid 0 1  [位置 0 = 行 11 → 行=11 表示の位置=0 最初に見える位置=0 [010012 | 六会　隠居 | 男 | S17/08/15 | 310012 | 在籍 | 51年9ヶ月 | 自宅会員 | ]]
+ok 59 must expect-e3-current grid 1 六会　隠居  [行=11 表示の位置=0 最初に見える位置=0 [010012 | 六会　隠居 | 男 | S17/08/15 | 310012 | 在籍 | 51年9ヶ月 | 自宅会員 | ]]
+ok 60 show-sql SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = (SELECT ID_Kaiin FROM t_kaiin WHERE CD_Kaiin = 10012)  [値: 7]
+ok 61 key F5
+ok 62 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：コピー追加]
+ok 63 show-text iKaiinKbn  [「自宅会員」（4 字）]
+ok 64 type iName コピー　検証  [→ 「コピー　検証」（6 字）]
+ok 65 type iNameFurigana ｺﾋﾟｰ ｹﾝｼｮｳ  [→ 「ｺﾋﾟｰ ｹﾝｼｮｳ」（10 字）]
+ok 66 key F11
+ok 67 wait FormKaiin2  [タイトル: 会員データ]
+ok 68 must expect-sql 1 SELECT COUNT(*) FROM t_kaiin a, t_kaiin b WHERE a.Kaiin_Name = 'コピー　検証' AND b.CD_Kaiin = 10012 AND a.Kaiin_TypeKaiin = b.Kaiin_TypeKaiin
+ok 69 show-sql SELECT COUNT(*) FROM t_kaiin_kaihi WHERE ID_Kaiin = (SELECT ID_Kaiin FROM t_kaiin WHERE Kaiin_Name = 'コピー　検証')  [値: 7]
+ok 70 must expect-e3-current grid 1 コピー　検証  [行=19 表示の位置=12 最初に見える位置=0 [010020 | コピー　検証 | 男 |  |  | 在籍 | 51年9ヶ月 | 自宅会員 | ]]
+ok 71 e3-current grid  [行=19 表示の位置=12 最初に見える位置=0 [010020 | コピー　検証 | 男 |  |  | 在籍 | 51年9ヶ月 | 自宅会員 | ]]
+ok 72 e3-order grid out\after-copy.tsv  [並べ替え: 列=1 向き=Descending 指す行=19 行数=20
+    0 | 11 | 010012 | 六会　隠居 | 男 | S17/08/15 | 310012 | 在籍 | 51年9ヶ月 | 自宅会員 | 
+    1 | 1 | 010002 | 見本　花子 | 女 | S47/09/03 | 300002 | 在籍 | 20年3ヶ月 | 勤務医 | 医療法人見本会　みほん内科クリニック
+    2 | 0 | 010001 | 見本　太郎 | 男 | S40/04/12 | 300001 | 在籍 | 28年9ヶ月 | 診療所長 | 医療法人見本会　みほん内科クリニック
+    3 | 2 | 010003 | 藤沢　一郎 | 男 | S33/01/25 | 300003 | 在籍 | 36年7ヶ月 | 病院長 | サンプル総合病院
+    4 | 7 | 010008 | 辻堂　修 | 男 | S23/12/01 | 300008 | 退会 | 43年0ヶ月 | 診療所長 | 湘南みほん小児科医院
+    5 | 10 | 010011 | 長後　若葉 | 女 | H12/02/29 | 310011 | 在籍 | 0年9ヶ月 | 研修医 | サンプル総合病院
+    6 | 8 | 010009 | 善行　清 | 男 | S35/03/15 | 300009 | 退会 | 25年0ヶ月 | 勤務医 | サンプル総合病院
+    7 | 9 | 010010 | 善行　清 | 男 | S35/03/15 | 300009 | 在籍 | 32年9ヶ月 | 勤務医 | サンプル総合病院
+    8 | 17 | 010018 | 湘南台　故 | 男 | S25/01/01 | 310018 | 退会 | 40年10ヶ月 | 病院長 | サンプル総合病院
+    9 | 3 | 010004 | 湘南　美咲 | 女 | S55/11/30 | 300004 | 在籍 | 14年9ヶ月 | 勤務医 | サンプル総合病院
+    10 | 15 | 010016 | 市民　二郎 | 男 | H09/10/10 | 310016 | 在籍 | 0年5ヶ月 | 勤務医 | 見本市民病院
+    11 | 14 | 010015 | 市民　一子 | 女 | S45/05/05 | 310015 | 在籍 | 10年9ヶ月 | 勤務医 | 見本市民病院]
+ok 74 e3-head grid 1  [見出し {X=82,Y=1,Width=141,Height=28} → 並べ替え: 列=-1 向き=None 指す行=19]
+ok 75 e3-head grid 1  [見出し {X=82,Y=1,Width=141,Height=28} → 並べ替え: 列=1 向き=Ascending 指す行=19]
+ok 76 key F2
+ok 77 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：追加]
+ok 78 type iName 削除　先頭  [→ 「削除　先頭」（5 字）]
+ok 79 type iNameFurigana ｱｱｱ ｱｱｱ  [→ 「ｱｱｱ ｱｱｱ」（7 字）]
+ok 80 type iNyukaiDate 2026/04/01  [→ 「2026/04/01」（10 字）]
+ok 81 key F11
+ok 82 wait FormKaiin2  [タイトル: 会員データ]
+ok 83 must expect-e3-current grid 1 削除　先頭  [行=20 表示の位置=0 最初に見える位置=0 [010021 | 削除　先頭 | 男 |  |  | 在籍 | 0年9ヶ月 |  | ]]
+ok 84 e3-current grid  [行=20 表示の位置=0 最初に見える位置=0 [010021 | 削除　先頭 | 男 |  |  | 在籍 | 0年9ヶ月 |  | ]]
+ok 85 key F2
+ok 86 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：追加]
+ok 87 type iName 削除　末尾  [→ 「削除　末尾」（5 字）]
+ok 88 type iNameFurigana ﾝﾝﾝ ﾝﾝﾝ  [→ 「ﾝﾝﾝ ﾝﾝﾝ」（7 字）]
+ok 89 type iNyukaiDate 2026/04/01  [→ 「2026/04/01」（10 字）]
+ok 90 key F11
+ok 91 wait FormKaiin2  [タイトル: 会員データ]
+ok 92 must expect-e3-current grid 1 削除　末尾  [行=21 表示の位置=21 最初に見える位置=8 [010022 | 削除　末尾 | 男 |  |  | 在籍 | 0年9ヶ月 |  | ]]
+ok 93 e3-current grid  [行=21 表示の位置=21 最初に見える位置=8 [010022 | 削除　末尾 | 男 |  |  | 在籍 | 0年9ヶ月 |  | ]]
+ok 94 e3-order grid out\after-add.tsv  [並べ替え: 列=1 向き=Ascending 指す行=21 行数=22
+    0 | 20 | 010021 | 削除　先頭 | 男 |  |  | 在籍 | 0年9ヶ月 |  | 
+    1 | 12 | 010013 | 石川　移 | 男 | S45/05/05 | 310013 | 異動 | 11年6ヶ月 | 藤沢市勤務会員 | サンプル総合病院
+    2 | 4 | 010005 | 江島　健 | 男 | S51/07/07 | 300005 | 在籍 | 16年9ヶ月 | 勤務医 | サンプル総合病院
+    3 | 13 | 010014 | 遠藤　転 | 男 | S45/05/05 | 310014 | 退会 | 15年3ヶ月 | 勤務医 | サンプル総合病院
+    4 | 18 | 010019 | 大庭　他 | 男 | H09/04/02 | 310019 | 在籍 | 6年9ヶ月 | その他 | 例示健診センター
+    5 | 5 | 010006 | 片瀬　陽子 | 女 | S44/02/14 | 300006 | 在籍 | 25年5ヶ月 | 診療所長 | 湘南みほん小児科医院
+    6 | 16 | 010017 | 亀井野　止 | 男 | S45/05/05 | 310017 | 退会 | 17年0ヶ月 | 勤務医 | サンプル総合病院
+    7 | 6 | 010007 | 鵠沼　誠 | 男 | S60/05/20 | 300007 | 在籍 | 8年9ヶ月 | 勤務医 | 湘南みほん小児科医院
+    8 | 19 | 010020 | コピー　検証 | 男 |  |  | 在籍 | 51年9ヶ月 | 自宅会員 | 
+    9 | 14 | 010015 | 市民　一子 | 女 | S45/05/05 | 310015 | 在籍 | 10年9ヶ月 | 勤務医 | 見本市民病院
+    10 | 15 | 010016 | 市民　二郎 | 男 | H09/10/10 | 310016 | 在籍 | 0年5ヶ月 | 勤務医 | 見本市民病院
+    11 | 3 | 010004 | 湘南　美咲 | 女 | S55/11/30 | 300004 | 在籍 | 14年9ヶ月 | 勤務医 | サンプル総合病院]
+ok 95 must expect-e3-order grid 1 削除　先頭  [削除　先頭]
+ok 96 must expect-value grid.HeadingSortDirection Ascending
+ok 97 show-sql SELECT COUNT(*) FROM t_kaiin  [値: 22]
+ok 99 e3-click-pos grid 0 1  [位置 0 = 行 20 → 行=20 表示の位置=0 最初に見える位置=0 [010021 | 削除　先頭 | 男 |  |  | 在籍 | 0年9ヶ月 |  | ]]
+ok 100 must expect-e3-current grid 1 削除　先頭  [行=20 表示の位置=0 最初に見える位置=0 [010021 | 削除　先頭 | 男 |  |  | 在籍 | 0年9ヶ月 |  | ]]
+ok 101 key F4
+ok 102 msgbox Yes  [メッセージ: [確認] 選択中の行を削除しますか？]
+ok 103 wait FormKaiin2  [タイトル: 会員データ]
+ok 104 must expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_Name = '削除　先頭'
+ok 105 must expect-sql 1 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_Name = '削除　末尾'
+ok 106 e3-current grid  [行=20 表示の位置=20 最初に見える位置=7 [010022 | 削除　末尾 | 男 |  |  | 在籍 | 0年9ヶ月 |  | ]]
+ok 108 e3-head grid 1  [見出し {X=82,Y=1,Width=141,Height=28} → 並べ替え: 列=1 向き=Descending 指す行=20]
+ok 109 e3-click-pos grid 0 1  [位置 0 = 行 20 → 行=20 表示の位置=0 最初に見える位置=0 [010022 | 削除　末尾 | 男 |  |  | 在籍 | 0年9ヶ月 |  | ]]
+ok 110 must expect-e3-current grid 1 削除　末尾  [行=20 表示の位置=0 最初に見える位置=0 [010022 | 削除　末尾 | 男 |  |  | 在籍 | 0年9ヶ月 |  | ]]
+ok 111 key F4
+ok 112 msgbox Yes  [メッセージ: [確認] 選択中の行を削除しますか？]
+ok 113 wait FormKaiin2  [タイトル: 会員データ]
+ok 114 must expect-sql 0 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_Name = '削除　末尾'
+ok 115 show-sql SELECT COUNT(*) FROM t_kaiin  [値: 20]
+ok 116 e3-current grid  [行=19 表示の位置=12 最初に見える位置=0 [010020 | コピー　検証 | 男 |  |  | 在籍 | 51年9ヶ月 | 自宅会員 | ]]
+ok 118 e3-head grid 1  [見出し {X=82,Y=1,Width=141,Height=28} → 並べ替え: 列=-1 向き=None 指す行=19]
+ok 119 e3-head grid 1  [見出し {X=82,Y=1,Width=141,Height=28} → 並べ替え: 列=1 向き=Ascending 指す行=19]
+ok 120 e3-click-pos grid 3 1  [位置 3 = 行 18 → 行=18 表示の位置=3 最初に見える位置=2 [010019 | 大庭　他 | 男 | H09/04/02 | 310019 | 在籍 | 6年9ヶ月 | その他 | 例示健診センター]]
+ok 121 must expect-e3-current grid 1 大庭　他  [行=18 表示の位置=3 最初に見える位置=2 [010019 | 大庭　他 | 男 | H09/04/02 | 310019 | 在籍 | 6年9ヶ月 | その他 | 例示健診センター]]
+ok 122 key F3
+ok 123 wait FormKaiin2_DlgEntry  [タイトル: 会員データ：訂正]
+ok 124 type iNameFurigana ｱｱｱｱ ﾀ  [→ 「ｱｱｱｱ ﾀ」（6 字）]
+ok 125 key F11
+ok 126 wait FormKaiin2  [タイトル: 会員データ]
+ok 127 must expect-e3-current grid 1 大庭　他  [行=18 表示の位置=3 最初に見える位置=2 [010019 | 大庭　他 | 男 | H09/04/02 | 310019 | 在籍 | 6年9ヶ月 | その他 | 例示健診センター]]
+ok 128 e3-current grid  [行=18 表示の位置=3 最初に見える位置=2 [010019 | 大庭　他 | 男 | H09/04/02 | 310019 | 在籍 | 6年9ヶ月 | その他 | 例示健診センター]]
+ok 129 e3-head grid 1  [見出し {X=82,Y=1,Width=141,Height=28} → 並べ替え: 列=1 向き=Descending 指す行=18]
+ok 130 e3-head grid 1  [見出し {X=82,Y=1,Width=141,Height=28} → 並べ替え: 列=-1 向き=None 指す行=18]
+ok 131 e3-head grid 1  [見出し {X=82,Y=1,Width=141,Height=28} → 並べ替え: 列=1 向き=Ascending 指す行=18]
+ok 132 must expect-e3-order grid 1 大庭　他  [大庭　他]
+ok 134 type iSearch 見本  [→ 「見本」（2 字）]
+ok 135 e3-order grid out\search.tsv  [並べ替え: 列=1 向き=Ascending 指す行=1 行数=2
+    0 | 0 | 010001 | 見本　太郎 | 男 | S40/04/12 | 300001 | 在籍 | 28年9ヶ月 | 診療所長 | 医療法人見本会　みほん内科クリニック
+    1 | 1 | 010002 | 見本　花子 | 女 | S47/09/03 | 300002 | 在籍 | 20年3ヶ月 | 勤務医 | 医療法人見本会　みほん内科クリニック]
+ok 136 must expect-value dvKaiin.Count 2
+ok 137 click btnClear
+ok 138 set chkUnUsed checked:false
+ok 139 e3-order grid out\zaiseki.tsv  [並べ替え: 列=1 向き=Ascending 指す行=1 行数=15
+    0 | 13 | 010019 | 大庭　他 | 男 | H09/04/02 | 310019 | 在籍 | 6年9ヶ月 | その他 | 例示健診センター
+    1 | 10 | 010013 | 石川　移 | 男 | S45/05/05 | 310013 | 異動 | 11年6ヶ月 | 藤沢市勤務会員 | サンプル総合病院
+    2 | 4 | 010005 | 江島　健 | 男 | S51/07/07 | 300005 | 在籍 | 16年9ヶ月 | 勤務医 | サンプル総合病院
+    3 | 5 | 010006 | 片瀬　陽子 | 女 | S44/02/14 | 300006 | 在籍 | 25年5ヶ月 | 診療所長 | 湘南みほん小児科医院
+    4 | 6 | 010007 | 鵠沼　誠 | 男 | S60/05/20 | 300007 | 在籍 | 8年9ヶ月 | 勤務医 | 湘南みほん小児科医院
+    5 | 14 | 010020 | コピー　検証 | 男 |  |  | 在籍 | 51年9ヶ月 | 自宅会員 | 
+    6 | 11 | 010015 | 市民　一子 | 女 | S45/05/05 | 310015 | 在籍 | 10年9ヶ月 | 勤務医 | 見本市民病院
+    7 | 12 | 010016 | 市民　二郎 | 男 | H09/10/10 | 310016 | 在籍 | 0年5ヶ月 | 勤務医 | 見本市民病院
+    8 | 3 | 010004 | 湘南　美咲 | 女 | S55/11/30 | 300004 | 在籍 | 14年9ヶ月 | 勤務医 | サンプル総合病院
+    9 | 7 | 010010 | 善行　清 | 男 | S35/03/15 | 300009 | 在籍 | 32年9ヶ月 | 勤務医 | サンプル総合病院
+    10 | 8 | 010011 | 長後　若葉 | 女 | H12/02/29 | 310011 | 在籍 | 0年9ヶ月 | 研修医 | サンプル総合病院
+    11 | 2 | 010003 | 藤沢　一郎 | 男 | S33/01/25 | 300003 | 在籍 | 36年7ヶ月 | 病院長 | サンプル総合病院]
+ok 140 set chkUnUsed checked:true
+ok 141 e3-order grid out\all.tsv  [並べ替え: 列=1 向き=Ascending 指す行=1 行数=20
+    0 | 18 | 010019 | 大庭　他 | 男 | H09/04/02 | 310019 | 在籍 | 6年9ヶ月 | その他 | 例示健診センター
+    1 | 12 | 010013 | 石川　移 | 男 | S45/05/05 | 310013 | 異動 | 11年6ヶ月 | 藤沢市勤務会員 | サンプル総合病院
+    2 | 4 | 010005 | 江島　健 | 男 | S51/07/07 | 300005 | 在籍 | 16年9ヶ月 | 勤務医 | サンプル総合病院
+    3 | 13 | 010014 | 遠藤　転 | 男 | S45/05/05 | 310014 | 退会 | 15年3ヶ月 | 勤務医 | サンプル総合病院
+    4 | 5 | 010006 | 片瀬　陽子 | 女 | S44/02/14 | 300006 | 在籍 | 25年5ヶ月 | 診療所長 | 湘南みほん小児科医院
+    5 | 16 | 010017 | 亀井野　止 | 男 | S45/05/05 | 310017 | 退会 | 17年0ヶ月 | 勤務医 | サンプル総合病院
+    6 | 6 | 010007 | 鵠沼　誠 | 男 | S60/05/20 | 300007 | 在籍 | 8年9ヶ月 | 勤務医 | 湘南みほん小児科医院
+    7 | 19 | 010020 | コピー　検証 | 男 |  |  | 在籍 | 51年9ヶ月 | 自宅会員 | 
+    8 | 14 | 010015 | 市民　一子 | 女 | S45/05/05 | 310015 | 在籍 | 10年9ヶ月 | 勤務医 | 見本市民病院
+    9 | 15 | 010016 | 市民　二郎 | 男 | H09/10/10 | 310016 | 在籍 | 0年5ヶ月 | 勤務医 | 見本市民病院
+    10 | 3 | 010004 | 湘南　美咲 | 女 | S55/11/30 | 300004 | 在籍 | 14年9ヶ月 | 勤務医 | サンプル総合病院
+    11 | 17 | 010018 | 湘南台　故 | 男 | S25/01/01 | 310018 | 退会 | 40年10ヶ月 | 病院長 | サンプル総合病院]
+ok 143 key F10
+ok 144 filedialog out\kaiin.csv  [ダイアログ: 保存先を指定してください。]
+ok 145 wait-long FormLogView2 120  [タイトル: 実行結果]
+ok 146 click btnClose
+ok 147 wait FormKaiin2  [タイトル: 会員データ]
+ok 148 dump-table dvKaiin out\dv.tsv  [行数: 20]
+ok 149 dump-sql out\kaiin.tsv SELECT ID_Kaiin, CD_Kaiin, Kaiin_Name, Kaiin_NameKana, Kaiin_TypeZaiseki FROM t_kaiin ORDER BY CD_Kaiin
+ok 150 capture end
+ALL PASSED

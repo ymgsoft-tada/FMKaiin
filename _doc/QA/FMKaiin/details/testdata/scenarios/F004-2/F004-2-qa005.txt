@@ -1,0 +1,70 @@
+# F004-2-qa005 見えない字を止めるようにした入力欄（QA-005。_Library 303aa0b の SEditBase.IsInsertedControlCharacter）で、ほかのキーを止めすぎていないか
+# 期待値: BackSpace・Ctrl+A（全部を選ぶ）・Ctrl+Z（元に戻す）・複数行の欄の Enter（改行）・1 行の欄の Enter と Tab（次の欄へ）は、今までどおり効く。Ctrl+Shift+6・Ctrl+Shift+-（ほ）の字は入らない（303aa0b の説明）
+#qa QA-005
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait-long FormMain2 60
+click navKaiin
+click btnKaiin
+wait-long FormKaiin2 60
+select-row grid 1
+key F3
+wait FormKaiin2_DlgEntry
+kbd
+# 1 行の欄（氏名）
+type iName 見本　花子ABC
+focus iName
+vkey End
+vkey Back
+must expect-text iName 見本　花子AB
+vkey Ctrl+Shift+D6
+vkey Ctrl+Shift+OemMinus
+vkey Ctrl+Shift+OemBackslash
+vkey Ctrl+Back
+show-text iName
+must expect-text iName 見本　花子AB
+vkey Ctrl+A
+vkey Back
+must expect-value iName.Text.Length 0
+show-text iName
+vkey Ctrl+Z
+show-text iName
+# 標準の欄の「元に戻す」は、続けて消した分を 1 回でまとめて戻す（BackSpace 2 回分）
+must expect-text iName 見本　花子ABC
+vkey Enter
+show-focus
+must expect-focus iNameFurigana
+focus iName
+vkey Tab
+show-focus
+must expect-focus iNameFurigana
+# 複数行の欄（備考。情報3）
+key F7
+focus iMemo
+show-focus
+type iMemo 一行め
+focus iMemo
+vkey End
+vkey Enter
+type-add iMemo 二行めX
+vkey Back
+show-text iMemo
+must expect-value iMemo.Text.Length 8
+vkey Ctrl+Shift+D6
+must expect-value iMemo.Text.Length 8
+vkey Ctrl+A
+vkey Back
+show-text iMemo
+vkey Ctrl+Z
+show-text iMemo
+# 元に戻すは、続けて消した分（X と全部）をまとめて戻す
+must expect-value iMemo.Text.Length 9
+# 貼り付け（Ctrl+V は道具が送れないので、同じ規則を通す paste で）。改行つきの文字列
+paste-add iMemo \r\n三行め
+show-text iMemo
+must expect-value iMemo.Text.Length 14
+vkey F12
+show-top
+msgbox Yes
+wait FormKaiin2

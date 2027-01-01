@@ -1,0 +1,21 @@
+ok 13 sql ALTER TABLE t_iryokikan ADD CONSTRAINT RD_fail CHECK (IRK_Code <> 20007)  [行数: 0]
+ok 14 login 1 mihon
+ok 15 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 16 click navMaster
+ok 17 click btnMasterIryoKikan
+ok 18 wait FormMasterIryoKikan2  [タイトル: 医療機関マスター]
+ok 19 show-value dvKikan.Count  [値: 6]
+ok 20 vkey F2  [フォーカス: iCode]
+ok 21 wait FormMasterIryoKikan2_DlgEntry  [タイトル: 医療機関マスター：追加]
+ok 22 show-text iCode  [「20007」（5 字）]
+ok 23 type-read iShisetsuName しっぱい|失敗の医院  [→ 「失敗の医院」（5 字）]
+ok 24 type iShisetsuKana ｼｯﾊﾟｲﾉｲｲﾝ  [→ 「ｼｯﾊﾟｲﾉｲｲﾝ」（9 字）]
+ok 25 click btnKamokuAdd
+ok 26 set iHyoboKamoku index:3
+ok 27 show-value dvIryokikanShinryo.Count  [値: 1]
+ok 28 vkey F11  [フォーカス: Button]
+NG 29 msgbox OK : ScenarioException: 画面が開きませんでした: SMsgBox（いちばん手前の画面: ThreadExceptionDialog）
+見逃した 0 (err.log) : #errlog-ok「の書き出しに失敗」に当てはまる書き込み: ▼---------- [2027/01/01 19:20:12][ : 0] Update
+見逃した 0 (err.log) : #errlog-ok「validation rule 'RD_fail'」に当てはまる書き込み: ▼---------- [2027/01/01 19:20:12][ : 0] Update
+NG 0 (#errlog-ok) : 「currently locked」に当てはまる書き込みが err.log にありませんでした（期待した失敗が起きていない）。
+FAILED 2

@@ -1,0 +1,49 @@
+ok 12 login 1 mihon
+ok 13 wait-long FormMain2 120  [タイトル: 会員管理システム]
+ok 14 click navHikiotoshi
+ok 15 click btnHikiotoshi
+ok 16 wait-long FormHikiotoshi2 60  [タイトル: 引落データ作成]
+ok 17 set iDateYM 2026/12/01
+ok 18 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 19 expect-value iTotalCost.Value 271466
+ok 20 expect-sql 29150 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01# AND ID_Kaiin = 1
+ok 21 select-row grid 0
+ok 22 key F8
+ok 23 wait FormHikiotoshi2_DlgEntry  [タイトル: 引落データ作成：引落データ編集]
+ok 24 select-row grid 0
+ok 25 call sgrid.SelectInput
+ok 26 type iCost 11111  [→ 「11111」（5 字）]
+ok 27 press Tab
+ok 28 select-row grid 1
+ok 29 call sgrid.SelectInput
+ok 30 type iCost 22222  [→ 「22222」（5 字）]
+ok 31 press Tab
+ok 32 show-value iTotalCost.Value  [値: 43333]
+ok 33 capture lockon
+ok 34 sleep 3000
+ok 35 key F11
+ok 36 sleep 10000
+ok 37 show-top  [FormHikiotoshi2 引落データ作成]
+ok 38 try wait SMsgBox  [FAIL 画面が開きませんでした: SMsgBox（いちばん手前の画面: FormHikiotoshi2）]
+ok 39 try capture G4-F021-qa083-after-f11  [FAIL ウィンドウ ハンドルが作成される前、コントロールで Invoke または BeginInvoke を呼び出せません。]
+ok 40 try msgbox OK  [FAIL 画面が開きませんでした: SMsgBox（いちばん手前の画面: FormHikiotoshi2）]
+ok 41 must expect-sql 29150 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01# AND ID_Kaiin = 1
+ok 42 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+ok 43 capture lockoff
+ok 44 sleep 3000
+ok 45 show-value iTotalCost.Value  [値: 271466]
+ok 46 show-value lblUpdateUser.Text  [値: 見本　花子]
+ok 48 select-row grid 2
+ok 49 show-value dvHiki.Count  [値: 1756]
+ok 50 key F6
+ok 51 msgbox Yes  [メッセージ: [確認] 10003：藤沢　一郎の引落データを再作成します。 / 作成済みのデータは全てクリアされますが、よろしいですか？]
+ok 52 msgbox OK 再作成しました  [メッセージ: [成功] 10003：藤沢　一郎の引落データを再作成しました。]
+ok 53 wait FormHikiotoshi2  [タイトル: 引落データ作成]
+NG 54 must expect-sql 29150 SELECT SUM(Hiki_Cost) FROM t_hikiotoshi WHERE Hiki_DateYM = #2026/12/01# AND ID_Kaiin = 1 : ScenarioException: 期待: 29150 / 実際: 43333（止めずに続けた）
+NG 55 must expect-sql 0 SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_Cost IN (11111, 22222) : ScenarioException: 期待: 0 / 実際: 2（止めずに続けた）
+NG 56 must expect-value iTotalCost.Value 271466 : ScenarioException: 期待: 271466 / 実際: 285649（止めずに続けた）
+ok 57 key F12
+ok 58 wait FormMain2  [タイトル: 会員管理システム]
+見逃した 0 (err.log) : #errlog-ok「の書き出しに失敗」に当てはまる書き込み: ▼---------- [2027/01/01 20:05:15][ : 0] Update
+見逃した 0 (err.log) : #errlog-ok「currently locked」に当てはまる書き込み: ▼---------- [2027/01/01 20:05:15][ : 0] Update
+FAILED 3

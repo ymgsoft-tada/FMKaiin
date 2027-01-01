@@ -19,6 +19,7 @@ iKaiinFrom.SelectedValue などと、repInfo.MaxPage）。
     会員マスターに無い会員も最後に並べる。範囲を指定したときは、どちらも出さない
 """
 import csv
+import functools
 import os
 import re
 import subprocess
@@ -265,14 +266,16 @@ class Checker:
         self.check(name + ": 総合計 ＝ DB の和", sum(h["cost"] for h in want), tot)
         return {"rows": det, "total": tot, "count": len(det)}
 
-    @property
+    # cd2name・cd2kname は、明細の 1 行ごとに引くので、初めて引いたときに 1 回だけ作る。
+    # もとにする kaiin・kaihi・hiki は load_db（__init__ の中）でだけ作り、後で変えない
+    @functools.cached_property
     def cd2name(self):
         # 会員マスターに無い会員は、ID を名前に出す（シナリオで入れるのは 1 人だけ）
         d = {NO_MASTER: "（会員マスタなし ID:%d）" % h["id_kaiin"] for h in self.hiki if h["kaiin"] == NO_MASTER}
         d.update({int(k["CD_Kaiin"]): k["Kaiin_Name"] for k in self.kaiin.values()})
         return d
 
-    @property
+    @functools.cached_property
     def cd2kname(self):
         d = {int(k["CD_Kaihi"]): k["Kaihi_Name"] for k in self.kaihi.values()}
         d[NO_MASTER] = NO_KAIHI_NAME
@@ -345,16 +348,22 @@ class Checker:
             return ""
         h = [k for k in self.kaihi.values() if int(k["CD_Kaihi"]) == kcd][0]
         n = lambda s: "" if s in (None, "NULL") else s
-        b = self.bank.get((int(n(h["Kaihi_BankCode"]) or -1), int(n(h["Kaihi_BankCodeShiten"]) or -1)))
+        # 未入力のコードは、NULL のほかに 0 でも入っている。どちらも登録なしとして扱う（QA-012 の正しくは: 未登録は空にする）
+        code, scode = int(n(h["Kaihi_BankCode"]) or 0), int(n(h["Kaihi_BankCodeShiten"]) or 0)
+        kozano, kana = n(h["Kaihi_BankKozaNo"]).strip(), n(h["Kaihi_BankKozaNameKana"])
+        if code == 0 and scode == 0 and kozano == "" and kana == "":
+            return ""  # 口座の登録が無い
+        b = self.bank.get((code, scode))
         if b is None:
             # 正しくは: 登録のある番号は出し、引けない名称には印を出す（QA-009）。支店だけが無いときは、銀行名と支店の印
-            name = next((r["BCD_FullName"] for (c, s), r in sorted(self.bank.items()) if c == int(n(h["Kaihi_BankCode"]) or -1)), "＊銀行不明＊" if n(h["Kaihi_BankCode"]) else "")
-            shiten = "＊支店不明＊" if n(h["Kaihi_BankCodeShiten"]) or name == "＊銀行不明＊" else ""
-            parts = [n(h["Kaihi_BankCode"]).zfill(4) if n(h["Kaihi_BankCode"]) else "", name, n(h["Kaihi_BankCodeShiten"]).zfill(3) if n(h["Kaihi_BankCodeShiten"]) else "", shiten,
-                     n(h["Kaihi_BankKozaNo"]).zfill(7) if n(h["Kaihi_BankKozaNo"]) else "", n(h["Kaihi_BankKozaNameKana"])]
+            name = next((r["BCD_FullName"] for (c, s), r in sorted(self.bank.items()) if c == code), "＊銀行不明＊" if code != 0 else "")
+            shiten = "＊支店不明＊" if scode != 0 or name == "＊銀行不明＊" else ""
+            # 支店コードの 000 は、その銀行の支店としてマスターにあるときだけ出す（QA-012）
+            parts = [str(code).zfill(4) if code != 0 else "", name, str(scode).zfill(3) if scode != 0 else "", shiten,
+                     kozano.zfill(7) if kozano else "", kana]
         else:
-            parts = [n(h["Kaihi_BankCode"]).zfill(4), b["BCD_FullName"], n(h["Kaihi_BankCodeShiten"]).zfill(3), b["BCD_NameShiten"],
-                     n(h["Kaihi_BankKozaNo"]).zfill(7) if n(h["Kaihi_BankKozaNo"]) else "", n(h["Kaihi_BankKozaNameKana"])]
+            parts = [str(code).zfill(4) if code != 0 else "", b["BCD_FullName"], str(scode).zfill(3), b["BCD_NameShiten"],
+                     kozano.zfill(7) if kozano else "", kana]
         return pdf_rep.norm("".join(parts))
 
     def read_R013(self, name, pages, want):

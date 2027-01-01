@@ -1,0 +1,99 @@
+# F035-chain 基本情報と銀行情報: QA-089・090・091・094 の直しが重なる操作を、1 本の流れでつなげる
+#   期待値:
+#   - 振込元を選び直してすぐ F5（Tab なし）で開いても、閉じて戻ると選び直した値のまま（QA-089）
+#   - 銀行情報では、登録済みの振込元（ID 1）も、選び直しただけの振込元（ID 2）も消せない（QA-094。後者は直す前から止まる）
+#   - 銀行情報で銀行を訂正して登録し、戻っても、選び直した振込元のまま（QA-089）
+#   - 基本情報を F12 で取り消すと、DB も FB データ作成の初めの値も、登録済みの振込元のまま（QA-090）
+#   一覧は、0 行目が ID 2（0138-611）、1 行目が ID 1（2304-001）
+#   - 選び直して登録した後は、前の振込元（ID 1）を消せる。いまの振込元（ID 2）は消せない（QA-094）
+#   - 消した後に基本情報を開き直すと、振込元は ID 2 で、空のまま登録できる形にはならない（QA-091）
+#   流す日で結果が変わらないように、今の日時を、このシナリオを作って確かめた日（2027/01/01）にずらして流す（fake-now）。年月・年の欄の初めの値、在籍期間、年を省いた日付は今日で決まる
+#qa QA-089 QA-090 QA-091 QA-094
+#db qa-demo
+#timeout 600
+fake-now 2027/01/01 10:00:00
+login 1 mihon
+wait FormMain2
+click navMaster
+click btnMasterBasic
+wait FormMasterBasic2
+expect-value iBank.SelectedValue 1
+show-value iBank.Text
+set iBank index:0
+expect-value iBank.SelectedValue 2
+key F5
+wait FormMasterBasic2_Bank
+show-table dvBank
+select-row grid 0
+key F4
+msgbox OK 既に他のデータで使用されているため
+wait FormMasterBasic2_Bank
+select-row grid 1
+key F4
+msgbox OK 既に他のデータで使用されているため
+wait FormMasterBasic2_Bank
+must expect-sql 2 SELECT COUNT(*) FROM t_bank
+# 銀行の訂正（口座番号）を登録して戻る
+select-row grid 0
+key F3
+wait FormMasterBasic2_Bank_DlgEntry
+show-text iBankCode
+type iKozaNo 9100009
+key F11
+wait FormMasterBasic2_Bank
+must expect-sql 1 SELECT COUNT(*) FROM t_bank WHERE BNK_KozaNo = '9100009'
+key F12
+wait FormMasterBasic2
+must expect-value iBank.SelectedValue 2
+must expect-sql 1 SELECT ID_Bank FROM t_basic
+# 取り消す
+key F12
+msgbox Yes 入力内容をキャンセルします
+wait FormMain2
+must expect-sql 1 SELECT ID_Bank FROM t_basic
+click navHikiotoshi
+click btnCreateBankFile
+wait FormCreateBankFile2
+must expect-value iBank.SelectedValue 1
+key F12
+wait FormMain2
+# 選び直して登録する
+click navMaster
+click btnMasterBasic
+wait FormMasterBasic2
+must expect-value iBank.SelectedValue 1
+set iBank index:0
+vkey Tab
+key F11
+wait FormMain2
+must expect-sql 2 SELECT ID_Bank FROM t_basic
+# 前の振込元（ID 1）は消せる。いまの振込元（ID 2）は消せない
+click btnMasterBasic
+wait FormMasterBasic2
+must expect-value iBank.SelectedValue 2
+key F5
+wait FormMasterBasic2_Bank
+show-table dvBank
+select-row grid 0
+key F4
+msgbox OK 既に他のデータで使用されているため
+wait FormMasterBasic2_Bank
+select-row grid 1
+key F4
+msgbox Yes 2304
+wait FormMasterBasic2_Bank
+must expect-sql 0 SELECT COUNT(*) FROM t_bank WHERE ID_Bank = 1
+must expect-sql 1 SELECT COUNT(*) FROM t_bank WHERE ID_Bank = 2
+key F12
+wait FormMasterBasic2
+must expect-value iBank.SelectedValue 2
+show-value iBank.Text
+key F12
+wait FormMain2
+must expect-sql 2 SELECT ID_Bank FROM t_basic
+click navHikiotoshi
+click btnCreateBankFile
+wait FormCreateBankFile2
+must expect-value iBank.SelectedValue 2
+key F12
+wait FormMain2

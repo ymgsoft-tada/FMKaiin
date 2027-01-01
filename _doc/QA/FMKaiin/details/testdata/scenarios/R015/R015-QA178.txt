@@ -1,4 +1,5 @@
 # R015-QA178 振込元と会員の口座の支店が銀行マスターに無いとき、未入金者用請求書と年間会費徴収明細書を出す
+#   明細書の年の初めの値は今日の年になり、その年に引落データが無いと出力まで進まない。流す日で結果が変わらないように、今の日時をテストデータの基準の月（2026/12。testdata/README.md）の日にずらして流す（fake-now）
 #qa QA-178
 #look PDF の文字を読んで比べる
 #db qa-demo
@@ -9,6 +10,7 @@ show-sql SELECT CD_Kaiin, Kaiin_BankCode1, Kaiin_BankShitenCode1 FROM t_kaiin WH
 sql UPDATE t_bank SET BNK_CodeShiten = 998
 sql UPDATE t_kaiin SET Kaiin_BankShitenCode1 = 998 WHERE CD_Kaiin = 10003
 sql UPDATE t_kaiin SET Kaiin_BankCode1 = 9998, Kaiin_BankShitenCode1 = 998 WHERE CD_Kaiin = 10005
+fake-now 2026/12/15 10:00:00
 login 1 mihon
 wait FormMain2
 click navHikiotoshi

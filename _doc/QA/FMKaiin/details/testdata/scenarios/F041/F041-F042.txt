@@ -1,0 +1,83 @@
+# F041-F042 銀行コードマスタ: 使われている銀行・支店の、コード以外の訂正（QA-100 で止めすぎていないか）と、記号の検索（QA-051 の共通の直し）
+#   0138-611 は会員 17 人の口座①と銀行情報（t_bank ID 2）、2304-001 は会費と基本情報の銀行（F042-T01 の前提）。0138-200 は使われていない
+#   期待値:
+#   - 使われている支店の、支店名・カナだけの訂正は登録できる。コードを打ち替えて元に戻したときも登録できる
+#   - 使われている銀行の銀行コードを打ち替えると、銀行コードの欄に「変更できません」の知らせが出て、登録されない
+#   - 使われていない支店は、コードを変えられる
+#   - 検索の欄に「%」の 1 字だけを打っても、全件にならない（名前に % を含む銀行は無いので 0 件）。ひらがな・半角カナで同じ銀行が見つかる
+#qa QA-100 QA-051
+#db qa-demo
+#timeout 600
+login 1 mihon
+wait FormMain2
+click navMaster
+click btnMasterBankCode
+wait FormMasterBankCode2
+expect-value dvBankCode.Count 29782
+# 記号の検索
+type iBank %
+must expect-value dvBankCode.Count 0
+type iBank ％
+must expect-value dvBankCode.Count 0
+type iBank *
+must expect-value dvBankCode.Count 0
+type iBank よこはま
+show-value dvBankCode.Count
+type iBank ﾖｺﾊﾏ
+show-value dvBankCode.Count
+type iBank 横浜
+show-value dvBankCode.Count
+type iBank
+type iShiten ふじさわ
+show-value dvBankCode.Count
+type iShiten
+# 使われている 0138-611: 支店名とカナだけを直す
+type iBank 0138
+type iShiten 611
+must expect-value dvBankCode.Count 1
+select-row grid 0
+key F3
+wait FormMasterBankCode2_DlgEntry
+type iNameShiten 藤沢駅前
+type iNameKanaShiten ﾌｼﾞｻﾜｴｷﾏｴ
+key F11
+wait FormMasterBankCode2
+must expect-sql 1 SELECT COUNT(*) FROM t_bank_code WHERE BCD_Code = 138 AND BCD_CodeShiten = 611 AND BCD_NameShiten = '藤沢駅前' AND BCD_NameShitenFurigana = 'ﾌｼﾞｻﾜｴｷﾏｴ'
+# コードを打ち替えてから元に戻し、銀行名を直す
+select-row grid 0
+key F3
+wait FormMasterBankCode2_DlgEntry
+type iShitenCode 999
+type iShitenCode 611
+type iFullNameBank 横浜銀行（訂正）
+key F11
+wait FormMasterBankCode2
+must expect-sql 1 SELECT COUNT(*) FROM t_bank_code WHERE BCD_Code = 138 AND BCD_CodeShiten = 611 AND BCD_FullName = '横浜銀行（訂正）'
+# 銀行コードの打ち替えは止まる
+select-row grid 0
+key F3
+wait FormMasterBankCode2_DlgEntry
+type iBankCode 139
+key F11
+must expect-tooltip 変更できません
+must expect-focus iBankCode
+wait FormMasterBankCode2_DlgEntry
+must expect-sql 0 SELECT COUNT(*) FROM t_bank_code WHERE BCD_Code = 139 AND BCD_CodeShiten = 611
+key F12
+msgbox Yes
+wait FormMasterBankCode2
+# 使われていない 0138-200 は、支店コードを変えられる
+type iShiten 200
+must expect-value dvBankCode.Count 1
+select-row grid 0
+key F3
+wait FormMasterBankCode2_DlgEntry
+type iShitenCode 998
+key F11
+wait FormMasterBankCode2
+must expect-sql 1 SELECT COUNT(*) FROM t_bank_code WHERE BCD_Code = 138 AND BCD_CodeShiten = 998
+must expect-sql 0 SELECT COUNT(*) FROM t_bank_code WHERE BCD_Code = 138 AND BCD_CodeShiten = 200
+# 会員の口座は、直した支店名で引ける（コードは変わっていない）
+must expect-sql 17 SELECT COUNT(*) FROM t_kaiin WHERE Kaiin_BankCode1 = 138 AND Kaiin_BankShitenCode1 = 611
+key F12
+wait FormMain2
