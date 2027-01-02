@@ -2,6 +2,8 @@
 #look 書き出すだけ。正しい値は前の版の出力で、比べは X01 の道具（tool/）で行う。dump-form は X01 で足した命令（tools/X01Commands.cs）。前の版（1.0.1）は、X01 の道具で組んだドライバー（go.sh）で流す
 #db qa-demo
 #timeout 900
+# 引落データの画面は、今日の月で開く。その月の引落データが無いと、F8 が使えずに止まる。デモ用のデータがある月に固める
+fake-now 2026/12/29 10:00:00
 login 1 mihon
 wait FormMain2
 dump-form dump\FormMain2.tsv

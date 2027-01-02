@@ -8,7 +8,7 @@
 
 ## 仕組み
 
-製品のファイルは変えない。`FMKaiin/bk/ReportFlex.cs`(C1 の帳票の共通の処理)を作業フォルダーへ写し、記録と実験の処理を足したものに差し替えて、別の出力先へビルドしていた(計測用のビルド)。それを、`Test/run-ui.sh` と同じドライバー(`Test/UiDriver`)で操作する。
+製品のファイルは変えない。`FMKaiin/bk/ReportFlex.cs`(C1 の帳票の共通の処理)を作業フォルダーへ写し、記録と実験の処理を足したものに差し替えて、別の出力先へビルドしていた(計測用のビルド)。それを、`Test/run-ui.sh` と同じ、共通の検査の道具(`qa-common` スキルの `tools/winforms`)のドライバーで操作する。
 
 **計測用のビルドは、もう作れない。** bk の帳票を使わないことに決まったので、計測用のビルドを作る `build.sh` と、そこから呼ぶ `make-trace.js`、計測用のビルドに足して値の記録(dump.txt)を書いていた `ReportTraceDump.cs` は、2026-12-16 に削除した。このため、下の「使い方」「実験」と、`FMK_DUMP=1` で記録を取る手順、`pack-baseline.sh` で記録をまとめ直す手順は、記録を取った当時の手順として残してあるもので、今は実行できない。`trace-summary.js`・`trace-pages.js` は、当時の記録(trace.log)を読むものなので、新しく使う場面は無い。取ってある記録は `Test/baseline/C1/` にあり、比べ直すには `replay.sh --baseline` を使う。
 

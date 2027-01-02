@@ -84,5 +84,33 @@
     "binSources": ["Ishikai/FMKaiin/FMKaiin/bin/Debug/system/", "_LibTools/bin/"],
     "generated": ["/Properties/AssemblyInfo.cs"],
     "pairs": [["_Library/_All/comset/comset", "_Library/_All/scomset/scomset"]]
+  },
+  "compare": {
+    "//": [
+      "版を比べる道具（tools/qa-versions.js）が読む。版ごとのビルドと用意の違いは qa.fix.js。",
+      "versions は、名前を付けた版。_LibTools は書いていないので、今の中身を使う。",
+      "1.0.1 の _Library は、配った時の版が記録に無いので、近い時期のものにしてある（runs/2026-12-29/cross/X01.md の「1.0.1 のビルドについて」）。",
+      "folders の dump は、画面の欄を書き出すシナリオ（dump-form）の出力。",
+      "pairs は、1.1.0 で Excel の出力が .xls から .xlsx に替わったため。",
+      "volatile は、シナリオの記録のうち、今の日時を引き継いだ欄の値（年だけの欄を 1.1.0 で開いたときの「2019/01/02 13:03:48」の、月日と時刻）。流した日時で変わる。",
+      "ならすのは、年だけの欄（iTaishoYear・iYear）の値を書き出した行（show-value）だけ。ほかの欄の日時は、ならさない（違いを隠さないため）。",
+      "options は、出力を比べる道具へ渡す値（帳票に印字される作成の日時を、同じものとして扱う）。",
+      "db.passwordEnv は、DB のパスワードを持つ環境変数の名前。値は、tools/qa-versions.js が、流すときにツリーの AppConst.cs から読んで渡す。",
+      "db.ignore は、流すたびに変わる列（更新した日時）。自動の番号（ID_Auto）は、同じ操作なら同じ値になるので、比べる"
+    ],
+    "versions": {
+      "1.0.1": { "refs": { "Ishikai/FMKaiin": "2786405", "_Library": "a5b7667" } },
+      "1.1.0": { "refs": { "Ishikai/FMKaiin": "fab58ba", "_Library": "304fb49" } }
+    },
+    "folders": ["out", "dump"],
+    "pairs": [[".xls", ".xlsx"]],
+    "volatile": ["(?<=show-value (?:iTaishoYear|iYear)\\.Value {2}\\[(?:OK )?値: \\d{4})/\\d{2}/\\d{2} \\d{2}:\\d{2}:\\d{2}(?=\\])"],
+    "options": "compare-options.json",
+    "known": "compare-known.tsv",
+    "db": {
+      "dump": "jet",
+      "passwordEnv": "QA_DB_PASSWORD",
+      "ignore": ["LastUpdate"]
+    }
   }
 }

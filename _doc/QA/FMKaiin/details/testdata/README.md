@@ -7,7 +7,7 @@
 | [make-qa-db.ps1](make-qa-db.ps1) | DB と期待値を作る道具。どの会員に何を入れたかは、この中の `New-DemoData`・`New-BoundaryData`・`New-LoadData` に書いてある |
 | [QaDb.cs](QaDb.cs) | 道具が読み込む部品。引落データの行、期待値、表の指紋を作る |
 | `expected/<組>/` | 期待値の CSV。件数は `kensu.csv`、表の指紋は `fingerprint.csv` |
-| `tools/` | アプリを裏で動かす道具。使い方は product-model.md の「検査用の環境」 |
+| `tools/` など | アプリを裏で動かす道具の入口と、その設定・手順。何がどこにあるかと使い方は、product-model.md の「検査用の環境」 |
 
 ## 使い方
 

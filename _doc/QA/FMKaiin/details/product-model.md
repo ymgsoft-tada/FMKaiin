@@ -356,33 +356,38 @@ iFAX のファイル（`AppIfaxFile`）、宛名ラベル（`ReportAtenaLabel`�
 
 - 検査する版は、リポジトリの外に取り出してビルドする。開発用の `Data.db` と `backup` には実データがあるので、開かない
 - 検査用のビルドは [make-qa-build.sh](testdata/tools/make-qa-build.sh) で作る。製品との違いは、Excel を出した後にファイルを開く処理を、作業フォルダーの `qa-open.log` への記録に替えた点だけ
-- 実行の道具は [make-qa-runner.js](testdata/tools/make-qa-runner.js) で作り、続けて [add-qa-commands.js](testdata/tools/add-qa-commands.js) を流す。`Test/run-ui.sh` と `UiDriver.cs` の写しから、`Test/qa-run-ui.sh` ができる。打鍵や貼り付けなど、足した命令は [qa-commands.md](testdata/tools/qa-commands.md) にある
+- 検査の道具の本体は、共通の検査の道具（`qa-common` スキルの `tools`。決まりはその `README.md`）にある。[testdata/tools](testdata/tools/) にある同じ名前のファイルは、FMKaiin の設定を渡して本体を呼ぶだけの入口で、使い方は本体の先頭の説明にある。本体の場所は、[qa-common.js](testdata/tools/qa-common.js) の `path` で出る。入口だけのファイルについて「ファイルの先頭」「先頭」と書いた所は、本体の先頭を見る
+- FMKaiin の側にあるのは、設定の [qa.config.json](testdata/qa.config.json)、流す前の用意の [qa.prep.js](testdata/qa.prep.js)、ビルドと検査用の DB の手順の [qa.fix.js](testdata/qa.fix.js)、FMKaiin だけの命令の [commands](testdata/commands/)。S 系の部品に合わせるコードは、`_Library` の `_All/qa/winforms` にある
+- 共通の道具が、FMKaiin で確かめた時（[tools.lock](testdata/tools.lock)）から変わっていると、node の入口が知らせる。違いの見方と、控え直し方は、[qa-common.js](testdata/tools/qa-common.js) の先頭
+- シナリオは、検査する版のツリーの中の入口 [run-ui.sh](testdata/tools/run-ui.sh) で流す。打鍵や貼り付けなどの命令は [qa-commands.md](testdata/tools/qa-commands.md)
 
 ```sh
-UITEST_WORK=<リポジトリの外の、担当ごとに別のフォルダー> sh Test/qa-run-ui.sh <ID>
+UITEST_WORK=<リポジトリの外の、担当ごとに別のフォルダー> QA_SCENARIOS=<シナリオのフォルダー> QA_DB_DIR=<検査用の DB のフォルダー> sh <検査する版のツリー>/_doc/QA/FMKaiin/details/testdata/tools/run-ui.sh <ID>
 ```
+
+環境変数の一覧は、本体（`winforms/run-ui.sh`）の先頭にある。FMKaiin で流すときに知っておくことは、次のとおり。
 
 | 環境変数 | 内容 |
 |---|---|
 | `UITEST_WORK` | 作業フォルダー。分ければ、並べて流せる（上限を超えた分は、空くまで待つ） |
-| `QA_SCENARIOS` | 自分のシナリオのフォルダー |
-| `QA_ROOT` | 検査する版のツリーの場所。書かなければ、`Test` の 1 つ上。命令を足した `Test` の写しを、ツリーの外（自分の作業フォルダー）に置いて流すときに書く。写しの隣にツリーを見せるためのリンクは作らない。道具は、検証用のファイル（取込元の CSV など）を、道具の横の `data`（`Test/data`）から作業フォルダーへ写すので、写しの横にも `data` を置く |
-| `QA_SRC` | 流すビルドのフォルダー（`FMKaiin.exe` のある所）。書かなければ、`QA_ROOT` の `FMKaiin/bin/Debug`。前の版のビルドを、今の版の道具で流して比べるときに書く |
-| `QA_PYTHON` | 出力の検査に使う Python の実行ファイル（Windows のパス）。道具は `-B` を付けずに照らしを流すので、`PYTHONDONTWRITEBYTECODE=1` を置いて流す。照らしを手で流すときは `-B` を付ける（`-I` は環境変数を無視するので効かない）。付けないと、リポジトリのシナリオの下に `__pycache__` ができる |
+| `QA_SCENARIOS` | シナリオのフォルダー。[testdata/scenarios](testdata/scenarios/) の下は、台帳の ID などのフォルダーに分かれているので、その 1 つを書く |
+| `QA_ROOT` | 検査する版のツリーの場所。書かなければ、流した入口のあるツリー。検証用のファイル（取込元の CSV など）も、このツリーの `Test/data` から作業フォルダーへ写る |
+| `QA_SRC` | 流すビルドのフォルダー（`FMKaiin.exe` のある所）。書かなければ、`QA_ROOT` の `FMKaiin/bin/Debug`。2 つの版を比べるときは、下の「版の比べ」の道具を使う |
+| `QA_PYTHON` | 出力の検査に使う Python の実行ファイル（Windows のパス）。`run-ui.sh` は `-B` を付けずに照らしを流すので、じかに流すときは `PYTHONDONTWRITEBYTECODE=1` を置く（`fix-ws.js` と `qa-versions.js` は、自分で置く）。照らしを手で流すときは `-B` を付ける（`-I` は環境変数を無視するので効かない）。付けないと、リポジトリのシナリオの下に `__pycache__` ができる |
 | `QA_LANES` | この PC 全体で同時に流す数。上限のファイルが無いときの既定は 2。上げ下げは利用者の指示で決め、もとの値は強め（decisions.md の D-20）。変えるときは [qa-load.sh](testdata/tools/qa-load.sh) を使う |
 | `QA_DB_DIR` | 自分の DB のフォルダー。シナリオに `#db 名前` と書くと `<名前>.db` を写して使う |
 | `QA_CAPTURE_DWM` | `1` にすると、画像をもとの撮り方（dwm.exe に描かせる）で撮る。題の帯の色を見たいときだけ使い、ほかの検査と重ねない |
-| `QA_TIMES` | シナリオごとの時間の表（タブ区切り）を書く所。書かなければ `<UITEST_WORK>/qa-times.tsv`。作業フォルダーを消す流し方のときは、消えない所を指定する。列の意味は `make-qa-runner.js` の「元との違い」の 10 |
+| `QA_TIMES` | シナリオごとの時間の表（タブ区切り）を書く所。書かなければ `<UITEST_WORK>/qa-times.tsv`。作業フォルダーを消す流し方のときは、消えない所を指定する。「枠待ち」の列は、同時に流す数の空きを待った時間。枠待ちと、「用意」に入るドライバーのコンパイルの時間は、1 回の呼び出しの初めのシナリオにだけ付く |
 
-- アプリは、[QaHidden.cs](testdata/tools/QaHidden.cs) が作る、利用者に見えないデスクトップの中で動く。窓もフォーカスも利用者の画面には出ず、音も鳴らない。ドライバー（`UiDriver.exe`）を見えるデスクトップで直接動かすと、起動せずに止まる
+- アプリは、共通の `core/QaHidden.cs` が作る、利用者に見えないデスクトップの中で動く。窓もフォーカスも利用者の画面には出ず、音も鳴らない。ドライバー（`UiDriver.exe`）を見えるデスクトップで直接動かすと、起動せずに止まる
 - 自分で作った検査用のプログラムや、画面を開くスクリプト（`Test/startup-test.ps1` など）も、必ず `<UITEST_WORK>/_driver/QaHidden.exe <コマンド> [引数…]` から動かす
-- 結果は `<UITEST_WORK>/<ID>/result` に出る。シナリオの命令は `Test/scenarios/README.md` にある
+- 結果は `<UITEST_WORK>/<ID>/result` に出る
 - アプリはログインのときに全部の表を読み込む。シナリオの `sql` は `login` より前に書く
 - 利用者が `FMKaiin.exe` を開いていても流せる。`Test/startup-test.ps1` は、起動そのものを調べるので、開いていると止まる。検査する版をビルドするときは、出力先の `FMKaiin.exe` を閉じておく
 - Excel の出力の、紙の上の形（印刷範囲・ページ数・倍率）は、[xlsx-pages.ps1](testdata/tools/xlsx-pages.ps1) で見る。裏の Excel で開いて記録し、PDF にする。Excel を起動する道具は 2 つ（この道具と、照らしが使う `Test/xls-dump.ps1`）。どちらも、自分が起動した Excel だけを止める（Excel の決まりは decisions.md の D-22）。できた PDF は、[pdf-pages.py](testdata/tools/pdf-pages.py) でページごとの絵と字の数にして見る
 - 作業フォルダーの中にリンク（ジャンクション・シンボリックリンク）があるシナリオは、作業フォルダーを作り直さずに止まる（結果は「流せず」）。作業フォルダーを消すときは [qa-clean.js](testdata/tools/qa-clean.js) を使う。リンクをたどらずにリンクだけを外し、作業の根の外とリポジトリの中は消さずに止まる。使い方はファイルの先頭にある（decisions.md の D-21）
 - 人が読む文書を直すときの道具は 2 つ。[qa-human-fields.js](testdata/tools/qa-human-fields.js) は、直す前と後で人が書いた欄を比べる（D-23）。[qa-spread.js](testdata/tools/qa-spread.js) は、未解決の番号ごとに、当たる画面と帳票の数を数える（D-25）。使い方はどちらもファイルの先頭
-- 画像は、dwm.exe に描かせずに、画面に自分で描かせて撮る（`make-qa-runner.js` の「元との違い」の 9）。検査を重ねても、1 枚に時間がかからない。題の帯は Windows の古い形の絵になり、製品が付けた帯の色は写らない。色を見たいときだけ `QA_CAPTURE_DWM` を使う
+- 画像は、dwm.exe に描かせずに、画面に自分で描かせて撮る。検査を重ねても、1 枚に時間がかからない。題の帯は Windows の古い形の絵になり、製品が付けた帯の色は写らない。色を見たいときだけ `QA_CAPTURE_DWM` を使う
 
 ### 直すための作業場所
 
@@ -394,13 +399,39 @@ UITEST_WORK=<リポジトリの外の、担当ごとに別のフォルダー> sh
 ### 残すシナリオと失敗の控え
 
 - 残すシナリオは [testdata/scenarios](testdata/scenarios/) にある。期待値の向き・根拠・見るだけの扱いの決まりは、検査のスキルの共通の決まり（スキルのフォルダーの `qa-common/run.md`）の「残すシナリオと、失敗の控え」にある。ここには写さない
-- FMKaiin での印: 質問は `#spec-open`、見るだけは `#look`、関係する台帳の番号は `#qa`。互いに関係しない確かめは `must` で書く。書き方は [qa-commands.md](testdata/tools/qa-commands.md) の「シナリオの印」と「流し方」
-- 流す前に用意の要るシナリオがある（DB の表の書き出し、読ませるファイルの作成、SU のパスワード）。[fix-ws.js](testdata/tools/fix-ws.js) の `run` が、シナリオの目印と印を読んで用意する。目印・印と、ファイルごとの作り方は [qa-prep.js](testdata/tools/qa-prep.js) の先頭と表にある。鍵をかけるもの、前のシナリオの続きで流すもの、前の版の DB が要るものは用意せず、「流せず」とわけを出す。手で埋めるときの SU のパスワードの埋め方は [testdata/README.md](testdata/README.md)
+- FMKaiin での印: 質問は `#spec-open`、見るだけは `#look`、関係する台帳の番号は `#qa`。互いに関係しない確かめは `must` で書く。印の書き方は [qa-commands.md](testdata/tools/qa-commands.md) の「シナリオの印」、`must` の働きは共通の `winforms/README.md` の「流し方」
+- 流す前に用意の要るシナリオがある（DB の表の書き出し、読ませるファイルの作成、SU のパスワード）。[fix-ws.js](testdata/tools/fix-ws.js) の `run` が、シナリオの目印と印を読んで用意する。目印と印の意味は [qa-prep.js](testdata/tools/qa-prep.js) の先頭、FMKaiin のファイルごとの作り方は [qa.prep.js](testdata/qa.prep.js) の表にある。鍵をかけるもの、前のシナリオの続きで流すもの、前の版の DB が要るものは用意せず、「流せず」とわけを出す。手で埋めるときの SU のパスワードの埋め方は [testdata/README.md](testdata/README.md)
 - シナリオが読むファイルのうち、流す前に道具で作るもの（取込の CSV・xlsx など）は、`<データのフォルダー>\名前` と書く。作業フォルダーの絶対パスは書かない（ほかの人の所や、作業フォルダーを消した後に流せない）。作業フォルダーからの相対パスでは指さない（保存・開くの画面を一度使うと、カレントフォルダーが変わる）
 - 今日の日付で結果が変わるシナリオ（年月・年の欄の初めの値、年を省いた日付、在籍期間、「当日」の境）は、`login` の前に `fake-now` を書き、流す日に依らない形にする。頼っていないかは、`run` に `--today` を付けて、別の日付で流して見る
 - 失敗の控えは [known-ng.tsv](testdata/scenarios/known-ng.tsv)。比べる道具は [qa-baseline.js](testdata/tools/qa-baseline.js)（`lint`・`uncovered`・`compare`・`update`・`fixes`）。使い方と控えの形は、ファイルの先頭の説明にある
 - 直した不具合ごとの「直した動きと、見張る検査」は `testdata/fixes/` の `QA-番号.tsv`。形は [qa-baseline.js](testdata/tools/qa-baseline.js) の先頭、書く決まりは appfix スキルにある。見る命令は `fixes`
 - `diff` の回の範囲の案は [qa-scope.js](testdata/tools/qa-scope.js) で作る
+
+### 版の比べ
+
+前の版と同じ結果が出るか、前の版から上げても続けて使えるかは、[qa-versions.js](testdata/tools/qa-versions.js) で確かめる。2 つの版（ブランチ・タグ・コミット。リポジトリごとに指定できる）を取り出してビルドし、同じシナリオを両方で流して、合否・記録の値・出力（PDF・Excel・CSV）・DB を比べる。流すシナリオは、台帳の ID、台帳の名前、シナリオの ID、2 つの版の間で変わった所、全部、のどれでも選べる。1 つのフォルダーの中で版を入れ替えながら流して、更新を確かめることもできる。命令と書き方は、本体の先頭にある。ここには、FMKaiin だけのことを書く。
+
+| 決めること | 書いてある所 |
+|---|---|
+| 版の名前、比べるフォルダー | [qa.config.json](testdata/qa.config.json) の `compare` |
+| 承知している違いの控え | [compare-known.tsv](testdata/compare-known.tsv) |
+| 流すたびに変わる所（帳票に印字される作成の日時など）のならし方 | [compare-options.json](testdata/compare-options.json) |
+| 前の版からの更新（X02）の段 | [stages.tsv](testdata/scenarios/X02/stages.tsv) |
+
+- 通しの検査の X01（前の版との比べ）と X02（前の版からの更新）は、この道具で流す。`scenarios/X01`・`scenarios/X02` に残っている当時のスクリプト（`x02.sh` など）は、2026-12-29 の回の記録で、今は流せない
+- DB を比べるのに要る DB のパスワードは、入口が、流すときにコードから読んで渡す。設定にも引数にも書かない
+- 用意の命令（`init`）が作る検査用の DB は、デモ用と境界用だけ。負荷用（`qa-load`）は、それを使うシナリオを `run` で流すときに、流す前の用意が作る。`run-ui.sh` でじかに流すときは、先に [make-qa-db.ps1](testdata/make-qa-db.ps1) で作る
+- 承知している違いの控えは、設定に 1 つで、版の組ごとではない。今の控えは、1.0.1 と、2026-12-29 の回で検査した版の組のもの
+- この PC には古い余白の値が残っているので、1.0.1 と比べると、新しい版の PDF は全部のページが同じ量だけずれる（[QA-164](issues.md)）。控えに入れていないので、比べるたびに出る
+- 同じ版でも、Tab を送った後のフォーカスの記録が、回によって違うことがある（わけは分かっていない）。この違いが出たら、版の違いと決める前に、もう 1 回流して確かめる
+- 共通の道具のテスト（[qa-common.js](testdata/tools/qa-common.js) の `selftest`）は、検査を流している間に並べて流さない。同時に流せる数の枠を取り合って、時間切れになる
+
+1.0.1 と比べるときは、1.0.1 の側に次の限りがある。
+
+- ファンクションキーを送る命令（`vkey F11` など）が効かず、使うシナリオは失敗する
+- 新しい帳票エンジン用の命令（`preview-ready`・`print-pdf`）が動かない
+- 出力を確かめるスクリプト（`.check.py`）は、新しい版の出力（`.rep` の帳票と、新しい形の `.xlsx`）が前提なので、失敗と出る
+- `.xlsx` の名前でも、古い形の Excel のファイルを書く。比べる道具は、名前ではなく中身で形を決めるので、そのまま比べられる
 
 ### この道具でできないこと
 
@@ -413,8 +444,6 @@ UITEST_WORK=<リポジトリの外の、担当ごとに別のフォルダー> sh
 - 一覧の見出しのクリックとホイールは、実際のマウスではなく、ウィンドウ メッセージを送る形（`grid-head`・`wheel`）でできる（[qa-commands.md](testdata/tools/qa-commands.md)）
 - 知らせが出たことを、形（`SMsgBox`・ツールチップ・例外の画面）を問わずに確かめる命令が無い
 - 自分は書きと読みを持ち、ほかには読むことだけを許す鍵の命令が無い（`lock` はほかに何も許さず、`lock-read` は自分も読むだけ）。鍵のかかったファイルでの復旧を確かめられない
-- `qa-run-ui.sh` は、ほかの担当の作業フォルダーで動く `FMKaiin.exe` も「実行中」と見て、そのシナリオを飛ばす
-- `scenarios/X05/tool/X05-run-ui.patch`（`QA_REUSE`）と `scenarios/X02/x02.sh` は、今の `qa-run-ui.sh` に合わない。続きのシナリオと、版を入れ替えるシナリオは、同じ手順の写しを作って流す
 
 ## 8. 分からない点
 

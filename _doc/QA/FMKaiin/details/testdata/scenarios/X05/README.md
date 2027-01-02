@@ -4,9 +4,7 @@
 
 ## 準備
 
-1. 検査する版の `Test/qa-run-ui.sh` に、[tool/X05-run-ui.patch](tool/X05-run-ui.patch) の `QA_REUSE` の所を足して、`Test/qa-run-ui-x05.sh` を作る
-   - `QA_REUSE=<作業フォルダーの名前>`: 複製も DB の用意もせず、前のシナリオの作業フォルダーのまま流す（止めた後の起動を見るため）。結果は `result-<シナリオ>`、記録は `driver-<シナリオ>.log`
-   - 同じ差分の `QA_COMMANDS`（ドライバーに入れる `QaCommands.cs` を替える）は、もう要らない。止める命令（`kill-…`）と仕掛けの命令（`lock`・`attr`・`deny` など）は、道具の本体の [tools/QaCommands.cs](../../tools/QaCommands.cs) にある（説明は [qa-commands.md](../../tools/qa-commands.md)）
+1. 検査する版のツリーを用意する。流すのは、その中の検査の入口（`_doc/QA/FMKaiin/details/testdata/tools/run-ui.sh`）。止めた後の続きは、環境変数 `QA_REUSE` で流す（意味と、結果の置き場は、入口が呼ぶ本体の先頭）
 2. [F020/QaJet.cs](../F020/QaJet.cs) を csc でビルドして `QaJet.exe` を作る（鍵をかける道具。`lock` のほかに `dump` を使う）
 3. [tool/x.sh](tool/x.sh) の先頭に書いた環境変数を入れて、`. tool/x.sh` で読み込む。パスワードは `AppConst.cs` から読むので、どのファイルにも書かない
 
