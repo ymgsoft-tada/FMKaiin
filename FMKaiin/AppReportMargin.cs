@@ -5,7 +5,6 @@ using System.IO;
 using System.Text;
 using ComponentIO;
 using ComponentPrint;
-using ComponentRegistry;
 
 namespace App
 {
@@ -20,24 +19,16 @@ namespace App
 	/// 読むのは、帳票エンジンが定義を読んだとき（起動時に ComponentPrint.RepReportInfo.MarginProvider へ <see cref="Load"/> を設定する。Program.Main）。
 	/// プレビューを開いたときにも、帳票クラスからの直接の印刷のときにも、保存した値で印字の位置が動く。
 	///
-	/// まだ保存していない帳票は、以前の保存先（レジストリの blank_H・blank_V。0 ～ 100 で、50 が「動かさない」。全部の帳票で 1 組）を読む。
-	/// 以前の値は、古い形のまま帳票エンジンに渡す。動く量は「帳票の余白 ×（値 − 50）%」（C1FlexReport のときと同じ量）。
-	/// 余白設定の画面で保存した帳票は、それからは、保存したミリの値だけ動く。レジストリには、もう書かない。
+	/// まだ保存していない帳票は、動かさない。1.0.1 までの保存先（レジストリの blank_H・blank_V）に値が残っていても、読まない。
+	/// 1.0.1 では、帳票を開き直すと元の位置に戻り、残った値は効いていなかった。読むと、更新しただけで印字の位置が動いてしまう。
 	/// </remarks>
 	public static class AppReportMargin
 	{
-		/// <summary>以前の保存先（レジストリ）の名前。横は「_H」、縦は「_V」を後ろに付ける</summary>
-		const string LegacyRegName = "blank";
-		/// <summary>以前の値の下限</summary>
-		const int LegacyMin = 0;
-		/// <summary>以前の値の上限</summary>
-		const int LegacyMax = 100;
-
 		/// <summary>
 		/// 帳票の、保存してある値を読みます。
 		/// </summary>
 		/// <param name="info">値を当てる帳票</param>
-		/// <returns>設定ファイルに保存した値（ミリ）。この帳票の値をまだ保存していないときは、以前の保存先の値（古い形）</returns>
+		/// <returns>設定ファイルに保存した値（ミリ）。この帳票の値をまだ保存していないときは「動かさない」</returns>
 		public static RepMarginSetting Load(RepReportInfo info)
 		{
 			Tuple<double, double> saved;
@@ -46,7 +37,7 @@ namespace App
 				return RepMarginSetting.FromMillimeters(saved.Item1, saved.Item2);
 			}
 
-			return RepMarginSetting.FromLegacy(readLegacy(LegacyRegName + "_H"), readLegacy(LegacyRegName + "_V"));
+			return RepMarginSetting.None;
 		}
 
 		/// <summary>
@@ -127,17 +118,6 @@ namespace App
 				all[line.Substring(0, pos).Trim()] = Tuple.Create(xMm, yMm);
 			}
 			return all;
-		}
-
-		/// <summary>
-		/// 以前の保存先（レジストリ）の値を読みます。値が無いときは「動かさない」を返します。
-		/// </summary>
-		/// <param name="name">レジストリの名前</param>
-		/// <returns>0 ～ 100 の値</returns>
-		static int readLegacy(string name)
-		{
-			int value = Cast.Int(RegCommon.Read(name), RepMarginSetting.LegacyCenter);
-			return Math.Max(LegacyMin, Math.Min(LegacyMax, value));
 		}
 	}
 }

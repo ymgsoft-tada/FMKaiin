@@ -1,7 +1,7 @@
 # F052-ops 余白設定: キーでの操作、端の値、取り消しの道、OK を押すと何が変わるか、帳票ごとに分かれるか
 #   期待値の根拠: FormOutBlankSetting2（clampToScroll・ToMillimeters・ToScrollValue・btnClear）、FormReportPreview2.btnSetting_Click、AppReportMargin。端は 0 と 100（±12.7mm）、矢印は 1、PageUp・PageDown は 10
 # OK で書くのは、この作業フォルダーの FMKaiin.exe の user.config（ReportOffsets）だけ。レジストリには書かない（AppReportMargin.Save）
-# 最初の量は、この PC のレジストリに残る古い値で決まる（QA-164）ので比べない。同じ作業フォルダーで前に流すと user.config に値が残るので、作業の枝番を毎回変える
+# 最初の量は比べない（レジストリに古い値が残っていても動かないことは、QA164-furui-yohaku で見る）。同じ作業フォルダーで前に流すと user.config に値が残るので、作業の枝番を毎回変える
 #db qa-demo
 #timeout 900
 login 1 mihon

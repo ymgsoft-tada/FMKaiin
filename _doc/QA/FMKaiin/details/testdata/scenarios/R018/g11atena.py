@@ -1,6 +1,6 @@
 # 宛名ラベル（R018〜R020 の PDF、R035 の CSV）の期待値と読み取り。
 # 期待値は、dump-sql の表（out/t_*.tsv）から、ここで組み立てる（ReportAtenaLabel を呼ばない）。
-# 面の位置は .rep の欄の位置から決め、この PC の古い余白の値（QA-164）で動いた分は、ページの上で測ったずれとして差し引く。
+# 面の位置は .rep の欄の位置から決め、印字の位置が動いていれば、ページの上で測ったずれとして差し引く（ずれは別に返すので、呼ぶ側で比べる）。
 import os
 import re
 import xml.etree.ElementTree as ET

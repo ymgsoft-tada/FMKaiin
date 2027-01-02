@@ -10,9 +10,6 @@ sys.path.insert(0, os.path.join(HERE, "..", "R027"))  # g11lib は R027 にあ�
 import g11lib as g  # noqa: E402
 import g11atena as a  # noqa: E402
 
-# この PC の古い余白の値（QA-164）で動く量。X01 の比べの記録の「余白の動き」と同じ
-SHIFT = {0: (-26.4, -30.5), 1: (0.0, 0.0), 2: (-14.0, -14.2)}
-
 
 def run(work, name):
     out = os.path.join(work, "out")
@@ -68,7 +65,7 @@ def run(work, name):
                 continue
             labs, shift, over, sizes, np = a.read_pdf(pdf, c["paper"])
             ck.check(lab + " ページ数", pages, np)
-            ck.check(lab + " 位置のずれ ＝ QA-164 の量（差し引いて判定する）", SHIFT[c["paper"]], shift)
+            ck.check(lab + " 位置のずれが無い（余白設定をしていない）", (0.0, 0.0), shift)
             exp = [[a.norm(x) for x in a.label_text(r)] for r in cells]
             # 「𠮷」が PDF でだけ字として出ないのが仕様かは決まっていない（QA-028。質問）。今の動き（PDF の字は \x00）を期待値にする
             exp = [[x.replace("\U00020BB7", "\x00") for x in l] for l in exp]

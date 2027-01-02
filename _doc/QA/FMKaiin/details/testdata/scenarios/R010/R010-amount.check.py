@@ -27,12 +27,12 @@ def amount_size(c, work, name):
                 t = s["text"].strip()
                 if "ゴシック" not in s["font"] and "Gothic" not in s["font"]:
                     continue
-                if not re.search(r"\d", t) or not re.fullmatch(r"[-\d,…]+", t) or s["bbox"][0] < 140:
+                if not re.search(r"\d", t) or not re.fullmatch(r"[-\d,…]+", t) or s["bbox"][0] < 154:
                     continue
                 if not re.fullmatch(r"-?\d{1,3}(,\d{3})*", t):
                     bad.append((no, "途中で切れた金額", t))
                     continue
-                room = TOTAL[name[:4]] if s["bbox"][2] > 515 else MONTH  # 右寄せなので、字の右端で欄を見分ける
+                room = TOTAL[name[:4]] if s["bbox"][2] > 529 else MONTH  # 右寄せなので、字の右端で欄を見分ける
                 half = len(t) * 0.5
                 want = DESIGN if half * DESIGN <= room else room / half
                 if abs(s["size"] - want) > 0.05:

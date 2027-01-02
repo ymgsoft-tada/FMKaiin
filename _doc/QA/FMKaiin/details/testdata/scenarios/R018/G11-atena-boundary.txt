@@ -1,9 +1,9 @@
 # F031 宛名ラベルの画面から、R018〜R020（PDF）と R035（CSV）を出す（boundary）。照らすのは G11-atena-boundary.check.py（条件は G11-atena-boundary.cases.json）
 #   期待値は、dump-sql で書き出した表から g11atena.py が組み立てる
-#   印字の位置のずれは、この PC に残る古い余白の値の分（QA-164）を期待値にしてある（chkatena.py の SHIFT）
+#   印字の位置は、ずれが無いことを期待値にしてある。PC のレジストリに古い余白の値が残っていても動かない（QA-164。chkatena.py）
 #   000103 の氏名の「𠮷」は、PDF で字として出ない（\x00）のを期待値にしてある（QA-028。仕様か決まっていない。chkatena.py）
 #qa QA-028 QA-164
-#spec-open QA-028 QA-164
+#spec-open QA-028
 #db qa-boundary
 #timeout 900
 wait-long FormLogin2 300

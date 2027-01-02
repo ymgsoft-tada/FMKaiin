@@ -71,9 +71,9 @@ def read_seikyu(path):
                 d["code"] = t[t.index("コード:") + 1] if t.index("コード:") + 1 < len(t) else ""
             if t[0].startswith("〒"):
                 d["post"] = t[0]
-            if y < 60 and not t[0].startswith("〒") and ws[0][0] < 150:
+            if y < 74 and not t[0].startswith("〒") and ws[0][0] < 164:
                 d.setdefault("addr", []).append(t[0])
-            if 60 <= y < 120:
+            if 74 <= y < 134:
                 if t[-1].endswith("様"):
                     d["name"] = t[-1]
                 else:
@@ -82,9 +82,9 @@ def read_seikyu(path):
                 d["title"] = t[0]
             if "指定日に引落" in j:
                 d["head"] = j
-            if 270 < y < 500 and ws[0][0] < 160 and re.fullmatch(r"-?\d+", t[0]):
-                amt = num(t[-1]) if ws[-1][0] > 330 else None
-                d["rows"].append((t[0], " ".join(w[2] for w in ws if 160 < w[0] < 330), amt))
+            if 284 < y < 514 and ws[0][0] < 174 and re.fullmatch(r"-?\d+", t[0]):
+                amt = num(t[-1]) if ws[-1][0] > 344 else None
+                d["rows"].append((t[0], " ".join(w[2] for w in ws if 174 < w[0] < 344), amt))
             if re.sub(r"\s", "", t[0]) == "合計":
                 d["total"] = num(t[-1]) if len(t) > 1 else None
             if t[0].startswith("金融機関名"):
@@ -93,7 +93,7 @@ def read_seikyu(path):
                 d["kozano"] = j
             if t[0] == "口座名義":
                 d["kozaname"] = j
-            if y > 720 and re.fullmatch(r"\d+/\d+", t[-1]):
+            if y > 734 and re.fullmatch(r"\d+/\d+", t[-1]):
                 d["page"] = t[-1]
         pages.append(d)
     return pages
@@ -101,8 +101,8 @@ def read_seikyu(path):
 
 # ---------------- R016 年間会費徴収明細書
 MONTH_X = [146 + 29 * i for i in range(12)]  # 欄の左（pt）。余白 676.8 twip = 33.84pt を足す
-FIRST_BOTTOM, ROW_H = 242.0, 22.5  # 明細の 1 行めの語の下端と、行の高さ（Hikiotoshi.rep の Detail）
-LEFT = 20.0  # PDF の上の左端（余白から印刷できない幅を引いた位置。出力を見て合わせた）
+FIRST_BOTTOM, ROW_H = 256.0, 22.5  # 明細の 1 行めの語の下端と、行の高さ（Hikiotoshi.rep の Detail）
+LEFT = 34.0  # PDF の上の左端（余白 676.8 twip = 33.84pt。出力を見て合わせた）
 
 
 def read_choshu(path):
@@ -124,20 +124,20 @@ def read_choshu(path):
             elif t[0] == "支店名":
                 d["shiten"] = " ".join(t[1:])
                 last = "shiten"
-            elif 100 < y < 160 and ws[0][0] > 400 and last in ("bank", "shiten") and not t[0].startswith("※"):
+            elif 114 < y < 174 and ws[0][0] > 414 and last in ("bank", "shiten") and not t[0].startswith("※"):
                 d[last] += " ".join(t)
             elif t[0] == "年間徴収金額":
                 pass
-            elif re.fullmatch(r"-?[\d,]+円", t[-1]) and y > 600:
+            elif re.fullmatch(r"-?[\d,]+円", t[-1]) and y > 614:
                 d["totaldisp"] = num(t[-1])
-            elif 225 < y < 600 or t[0] == "【合計】":
+            elif 239 < y < 614 or t[0] == "【合計】":
                 continue  # 明細と【合計】は、下で欄ごとに読む
-            elif y > 780 and re.fullmatch(r"\d+/\d+", t[0]):
+            elif y > 794 and re.fullmatch(r"\d+/\d+", t[0]):
                 d["page"] = t[0]
         # 明細の行は 22.5pt ごと。字が 2 段に折り返すことがあるので、語の下端で行を決め、欄の中は上から順につなぐ
         bands = {}
         for w in p.get_text("words"):
-            if not (224 < w[3] < 600):
+            if not (238 < w[3] < 614):
                 continue
             k = round((w[3] - FIRST_BOTTOM) / ROW_H)
             xc = (w[0] + w[2]) / 2 - LEFT
@@ -162,12 +162,12 @@ def read_koza(path):
         h = {}
         for y, ws in lines(p):
             t = [w[2] for w in ws]
-            if y < 80:
+            if y < 94:
                 for i, s in enumerate(t):
                     if s.startswith("対象年月"):
                         h["ym"] = "".join(t[i:])
                 continue
-            if y > 525:
+            if y > 539:
                 h["foot"] = " ".join(t)
                 continue
             amt = num(t[-1])

@@ -10,7 +10,7 @@
 #   取り消しでは、動いている量は変わらない
 # 自信がない点
 #   最初の量（show-value）は、この PC に残っている値で決まるので、expect は書かない
-#     （user.config にその帳票の値が無いときは、以前のレジストリの値を、以前の式で当てる。AppReportMargin.Load）
+#     （user.config にその帳票の値が無いときは、動かさない。AppReportMargin.Load）
 #   user.config は、実行ファイルの場所ごとにできる。同じ作業フォルダーで前に実行していると、前の値が残っている。最後にクリアして、0 に戻す
 #db demo
 login 1 mihon

@@ -33,7 +33,7 @@ namespace App
 			}
 
 			//¶ 2026/12/16 CC 保存してある帳票の余白設定（印字の位置の調整）を、帳票を開くたびに当てる。プレビューにも、直接の印刷にも効く
-			//¶ 値は帳票ごとで、読むのは、帳票エンジンが定義を読んだとき（AppReportMargin.Load）。保存先は user.config で、その帳票の値が無ければ以前のレジストリの値を読む
+			//¶ 値は帳票ごとで、読むのは、帳票エンジンが定義を読んだとき（AppReportMargin.Load）。保存先は user.config で、その帳票の値が無ければ動かさない
 			ComponentPrint.RepReportInfo.MarginProvider = AppReportMargin.Load;
 
 			//■ 二重起動をチェックする。

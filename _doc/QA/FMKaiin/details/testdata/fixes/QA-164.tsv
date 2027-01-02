@@ -1,0 +1,4 @@
+直した動き	シナリオ	確かめ	メモ
+古い値が残っていても、帳票の位置は横に動かない	F052:QA164-furui-yohaku	must expect-value repInfo.OffsetXMm 0	古い値 0/0・70/30 と、宛名ラベル 12 面の 3 か所で見る
+古い値が残っていても、帳票の位置は縦に動かない	F052:QA164-furui-yohaku	must expect-value repInfo.OffsetYMm 0	古い値 0/0・70/30 と、宛名ラベル 12 面の 3 か所で見る
+余白設定を開くと、0.0mm（動かさない）から始まる	F052:QA164-furui-yohaku	must expect-text lblH 横　0.0mm	

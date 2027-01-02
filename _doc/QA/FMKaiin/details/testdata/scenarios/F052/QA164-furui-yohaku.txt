@@ -1,0 +1,90 @@
+# QA164-furui-yohaku 1.0.1 がレジストリに残した余白の値（blank_H・blank_V）があっても、帳票の印字の位置は動かない。1.1.0 の余白設定で保存した値は効く
+#   期待値の根拠: QA-164 の修正方針（古い値は引き継がず「動かさない」から始める）、AppReportMargin.Load
+#   古い値は、専用のファイルのハイブ（hive.dat）に置き、プレビューを開く間だけ、そこを HKLM に見せる（PC のレジストリには書かない）
+#   初めのプレビューは、部品を読み込ませるため。向け替えたままだと、部品の読み込みが失敗する
+#   PDF は、目で見るために残す。余白設定を保存するので、同じ作業フォルダーで 2 回流さない
+#qa QA-164
+#db qa-demo
+#timeout 900
+login 1 mihon
+wait-long FormMain2 300
+click btnRepKaiinList
+wait FormOutKaiinList2
+key F9
+wait-long FormReportPreview2 300
+close
+wait FormOutKaiinList2
+
+# 古い値 0/0（直す前は、左上へ約 5 ミリ動いた）
+reg-on hive.dat
+reg-set blank_H 0
+reg-set blank_V 0
+reg-show
+key F9
+wait-long FormReportPreview2 300
+must expect-value repInfo.OffsetXMm 0
+must expect-value repInfo.OffsetYMm 0
+reg-off
+click btnSetting
+wait FormOutBlankSetting2
+must expect-text lblH 横　0.0mm
+must expect-text lblV 縦　0.0mm
+click btnCancel
+wait FormReportPreview2
+click btnSave
+filedialog out\list-00.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutKaiinList2
+
+# 古い値 70/30
+reg-on hive.dat
+reg-set blank_H 70
+reg-set blank_V 30
+key F9
+wait-long FormReportPreview2 300
+must expect-value repInfo.OffsetXMm 0
+must expect-value repInfo.OffsetYMm 0
+reg-off
+
+# 1.1.0 の余白設定で保存した値は、古い値が残っていても効く
+click btnSetting
+wait FormOutBlankSetting2
+set hScroll value:70
+set vScroll value:30
+click btnOK
+wait FormReportPreview2
+close
+wait FormOutKaiinList2
+reg-on hive.dat
+reg-set blank_H 0
+reg-set blank_V 0
+key F9
+wait-long FormReportPreview2 300
+must expect-value repInfo.OffsetXMm 5.08
+must expect-value repInfo.OffsetYMm -5.08
+reg-off
+click btnSave
+filedialog out\list-saved.pdf
+wait-long FormReportPreview2 300
+close
+wait FormOutKaiinList2
+key F12
+wait FormMain2
+
+# 保存していない別の帳票（宛名ラベル 12 面。直す前は、約 9〜11 ミリ動いた）
+click navHikiotoshi
+click btnRepAtenaLabel
+wait-long FormOutAtenaLabel2 300
+reg-on hive.dat
+key F9
+wait-long FormReportPreview2 900
+must expect-value repInfo.OffsetXMm 0
+must expect-value repInfo.OffsetYMm 0
+reg-off
+click btnSave
+filedialog out\atena-00.pdf
+wait-long FormReportPreview2 300
+msgbox-none
+close
+wait FormOutAtenaLabel2

@@ -356,7 +356,7 @@ namespace App
         {
             //■ 余白設定画面の表示
             //¶ 2026/12/16 CC 最初の表示は、開いている帳票が、いま実際に動いている量にする
-            //¶ （値は帳票ごとに覚えている。以前のレジストリの値で動いている間は、動く量が帳票の余白で決まる。AppReportMargin）
+            //¶ （値は帳票ごとに覚えている。AppReportMargin）
             FormOutBlankSetting2 form = new FormOutBlankSetting2(
                 "blank",
                 FormOutBlankSetting2.ToScrollValue(repInfo.OffsetXMm),
