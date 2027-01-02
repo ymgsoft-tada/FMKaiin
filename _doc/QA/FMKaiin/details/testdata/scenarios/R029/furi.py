@@ -36,6 +36,12 @@ def check(path, ym, sett=None):
             e, a = collections.Counter(E), collections.Counter(A)
             print("    期待だけにある行", sorted((e - a).elements()), "/ 実際だけにある行", sorted((a - e).elements()))
     return ng, sh, R
+def row_heights(path, rows):
+    """ファイルに記録してある行の高さ（決めていない行は、シートの既定の高さ）を、行ごとに返す: {行: pt}"""
+    s = zipfile.ZipFile(path).read("xl/worksheets/sheet1.xml").decode("utf-8")
+    base = float(re.search(r'<sheetFormatPr\b[^>]*\bdefaultRowHeight="([^"]+)"', s)[1])
+    height = {int(m[1]): float(m[2]) for m in re.finditer(r'<row r="(\d+)"[^>]*?\sht="([^"]+)"', s)}
+    return {r: height.get(r, base) for r in rows}
 def left_lines(path, rows):
     """連番（B 列）の左の罫線があるか（B の左か、A の右に線）を、行ごとに返す: {行: True/False}。QA-144 の確かめ"""
     z = zipfile.ZipFile(path)

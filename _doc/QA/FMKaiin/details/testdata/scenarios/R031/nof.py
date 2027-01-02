@@ -3,6 +3,7 @@
 確かめること（どれも正しい動き）:
   - 合計の行の式が、全部の明細の行を含む
   - 印刷範囲が、合計の行まで届く
+  - 幅を決めていない列（市医の会員数の列など）の幅が 9.2（前の版 1.0.1 と同じ）
   - 欄外の内訳（①〜⑳ の付いた調整金の内訳）が、全部印刷範囲の中にある（台帳 QA-154 の「正しくは」）
 氏名が読めるか（行の高さと折り返し。QA-155）は、ここでは確かめない（目で見る）。
 """
@@ -12,7 +13,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "R030"))
-from xlsx_read import rd  # noqa: E402
+from xlsx_read import N, rd  # noqa: E402
 
 CIRCLED = re.compile("[\u2460-\u2473]")
 
@@ -50,6 +51,9 @@ def check_file(ck, path):
     pa = [t for n, l, t in dn if n == "_xlnm.Print_Area"]
     last = max([int(x) for x in re.findall(r"\$(\d+)", pa[0])]) if pa else 0
     ck.check(name + " 印刷範囲が合計の行まで届く", True, last >= tot)
+    # 幅を決めていない列の幅は、シートの既定の幅。書いていなければ、Excel がフォントから決めるので、1.0.1 より狭くなる
+    fmt = list(o.values())[0][2].find(N + "sheetFormatPr")
+    ck.check(name + " 幅を決めていない列の幅が 9.2", "9.2", "%.1f" % float(fmt.get("defaultColWidth")) if fmt.get("defaultColWidth") else "書いていない")
     outside = sorted((a for a, (v, _) in c.items() if v and CIRCLED.search(str(v)) and split(a)[1] > last), key=lambda a: split(a)[1])
     ck.check(name + " 欄外の内訳が全部印刷範囲の中にある（QA-154）", [], outside)
 

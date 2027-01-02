@@ -10,6 +10,7 @@
     何人かが同時に書いても、git で競合しないようにするため。2 人が同じ番号に違う答えを書いたときは、画面に両方を出して選んでもらう
   - /appfix も、修正の記録などを同じ所に置く。それも重ねて出し、「反映待ち」と付ける
   - 修正の記録が OK・決定済みの行には、人が「OK確定」か「差戻」の印を付けられる。印は、修正の記録の先頭に書く。/appfix refresh が、OK確定の行を済みの文書へ移す
+    直さない案（「仕様とする」「修正せず」「今のまま」「見送る」）を選んだ行は、記録が空でも、その場で「OK確定」を押せる。決定済みの記録と印を、一緒に書く
     見出しの「全てOK確定」は、表示している行のうち、まだ印の無い行に、まとめて「OK確定」を付ける
   - 画面には、チェックリスト.md に書き込みを重ねて出す。追加した行は、仮の番号（NEW-日時-guid）で、表のいちばん下に出る
   - 行は「通し」ではなく番号で探す。列は見出しの名前で探す
@@ -111,7 +112,7 @@ tr.removed textarea { color: #777; text-decoration: line-through; background: #e
   </div>
 </header>
 <div id="wrap" tabindex="0" role="region" aria-label="チェックリストの表">
-  <div id="empty">「フォルダーを開く…」を押して、このファイルのあるフォルダー（チェックリスト.md のある所）を選んでください。<br>答えは「修正方針」の欄に書きます。修正の記録が OK・決定済みの行は、「OK確定」か「差戻」を押します。見つけた不具合は「行を追加」で足せます。</div>
+  <div id="empty">「フォルダーを開く…」を押して、このファイルのあるフォルダー（チェックリスト.md のある所）を選んでください。<br>答えは「修正方針」の欄に書きます。修正の記録が OK・決定済みの行は、「OK確定」か「差戻」を押します。「仕様とする」「修正せず」などの直さない案を選んだ行は、そのまま「OK確定」を押せます。見つけた不具合は「行を追加」で足せます。</div>
 </div>
 
 <script>
@@ -136,6 +137,11 @@ const REQUIRED = [COL_ID, COL_SEVERITY, COL_TARGET, COL_HAPPENS, COL_OPTIONS, CO
 // queue.js が作るファイルには、「修正方針」のほかの欄（修正の記録など）を変えるものと、列の多い追加の行もある
 const ANSWER_COLUMNS = [COL_ID, COL_ANSWER, COL_BASE];
 const RECORD_COLUMNS = [COL_ID, COL_RECORD, BASE_PREFIX + COL_RECORD];
+// 「OK確定」を押した記録のファイルに足す列。押したときの「修正方針」。
+// 記録と答えは別のファイルなので、queue.js は、移した後の答えがこれと同じときだけ、記録を移す
+const COL_AGREED = '認めた修正方針';
+// 直さない案を選んだその場で確定したときに足す列。確定を外したときに、決定済みの記録も一緒に消すために見る
+const COL_SPOT = 'その場で確定';
 const NEW_COLUMNS = [COL_ID, COL_TARGET, COL_HAPPENS, COL_ANSWER];
 
 // 追加した行だけで書ける欄と、欄に薄く出す説明（「修正方針」は、どの行でも書ける）
@@ -295,6 +301,13 @@ const REVIEWS = {
 const REVIEWABLE = [
   { word: 'OK', head: '<span class="r-ok">OK</span>' },
   { word: '決定済み（修正せず）', head: '<span class="r-dec">決定済み（修正せず）</span>' },
+  { word: '決定済み（仕様）', head: '<span class="r-dec">決定済み（仕様）</span>' },
+];
+// 直さない案。選んだその場で「OK確定」を押せる。「どうするか」の案の、始めの語で決める。
+// 後ろに「。」か「（」が続くものだけを読む（「仕様とし、直し方を決める」「今のまま、知らせだけ足す」は、することが残るので当てない）
+const DECISIONS = [
+  { word: '決定済み（仕様）', option: /^仕様とする(?=$|[（。\s])/ },
+  { word: '決定済み（修正せず）', option: /^(?:修正せず|今のまま|見送る)(?=$|[（。\s])/ },
 ];
 const REVIEW_HEAD = new RegExp(`^<span class="r-\\w+">(${Object.keys(REVIEWS).join('|')})</span> \\d{4}-\\d\\d-\\d\\d<br>(${REVIEWABLE.map(s => s.word).join('|')})`);
 
@@ -302,11 +315,15 @@ const reviewOf = raw => raw.trim().match(REVIEW_HEAD)?.[1] ?? null;
 const withoutReview = raw => ` ${raw.trim().replace(REVIEW_HEAD, (_, review, word) => REVIEWABLE.find(s => s.word === word).head)} `;
 const reviewableOf = raw => REVIEWABLE.find(s => withoutReview(raw).trim().startsWith(s.head));
 
-function withReview(raw, review) {
+function reviewed(review, rest) {
   const d = new Date();
   const date = `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`;
+  return ` <span class="${REVIEWS[review].className}">${review}</span> ${date}<br>${rest} `;
+}
+
+function withReview(raw, review) {
   const { word, head } = reviewableOf(raw);
-  return ` <span class="${REVIEWS[review].className}">${review}</span> ${date}<br>${word}${withoutReview(raw).trim().slice(head.length)} `;
+  return reviewed(review, word + withoutReview(raw).trim().slice(head.length));
 }
 
 // ---------------------------------------------------------------- フォルダーの読み書き
@@ -467,11 +484,12 @@ let loaded = null;      // 画面に出ている中身のもと（readFolder の
 let busy = false;
 let lastFolder = null;  // 前回開いたフォルダー
 
-// 表の行。{ id, severity, record, tr, fields, answer, picks, commentButton, mark, review, conflict, listed, queued, problem, stale, added, removed }
+// 表の行。{ id, severity, record, tr, fields, answer, options, picks, commentButton, mark, review, conflict, listed, queued, problem, stale, added, removed }
 //   record   修正の記録の、画面に出ている文字
 //   review   OK確定・差戻の印を付ける所（buildRecord を見る）。追加した行には無い
 //   fields   書き込める欄。{ name, base, area, comment }  base = 開いたときの中身。追加した行は 3 つ、ほかは「修正方針」だけ
 //   answer   fields のうちの「修正方針」
+//   options  「どうするか」の案。番号 → 案の初めの行
 //   listed   チェックリスト.md に入っている答え（書き込みのほうが新しければ、base とは違う）。追加した行には無い
 //   queued   書き込みのファイルがある
 //   problem  書き込みのファイルを読めないわけ。その行には書けない
@@ -496,7 +514,7 @@ function setValue(field, value) {
 // 欄に「<br>」と打った答えも改行として比べるため、書き込む形にしてから比べる
 const isFieldDirty = field => !sameCell(encodeCell(valueOf(field)), field.base);
 const isAnswerDirty = item => item.removed || !!item.stale || item.fields.some(isFieldDirty);
-const isReviewDirty = item => !!item.review && !sameCell(item.review.raw, item.review.base);
+const isReviewDirty = ({ review }) => !!review && (review.split || !sameCell(review.raw, review.base.raw) || !sameCell(review.agreed ?? '', review.base.agreed ?? ''));
 const isDirty = item => isAnswerDirty(item) || isReviewDirty(item);
 const dirtyItems = () => items.filter(isDirty);
 const fieldOf = (item, name) => item.fields.find(f => f.name === name);
@@ -519,7 +537,7 @@ function buildTable(data) {
   for (const name of data.columns) head.append(el('th', { scope: 'col', className: `c-${name}` }, name === COL_RECORD ? buildRecordHead(name) : name));
   items = [...data.rows].map(([id, raws]) => {
     const queued = data.queue.get(id);
-    const item = buildRow(data.columns, id, queued?.raws ? { ...raws, [COL_ANSWER]: queued.raws[COL_ANSWER] } : raws, queued?.changes);
+    const item = buildRow(data.columns, id, queued?.raws ? { ...raws, [COL_ANSWER]: queued.raws[COL_ANSWER] } : raws, queued?.changes, queued?.records);
     item.listed = raws[COL_ANSWER];
     item.queued = !!queued?.names.length;
     item.problem = queued?.problem ?? null;
@@ -539,8 +557,8 @@ function newRowRaws(columns, id, raws = {}) {
   return { ...Object.fromEntries(columns.map(name => [name, encodeCell('')])), ...raws, [COL_ID]: ` ${id} ` };
 }
 
-// changes = まだ チェックリスト.md に移っていない、ほかの欄の中身（groupQueue を見る）
-function buildRow(columns, id, listedRaws, changes = {}) {
+// changes・records = まだ チェックリスト.md に移っていない、ほかの欄の中身（groupQueue を見る）
+function buildRow(columns, id, listedRaws, changes = {}, records = []) {
   const raws = { ...listedRaws, ...Object.fromEntries(Object.entries(changes).map(([name, cells]) => [name, cells[0]])) };
   const plain = name => renderInline(raws[name]).textContent.trim();
   const item = {
@@ -552,7 +570,7 @@ function buildRow(columns, id, listedRaws, changes = {}) {
     if (name === COL_ANSWER) cell = buildAnswer(item, raws);
     else if (name === COL_ID) cell = buildId(item, raws[name]);
     else if (isNew(item) && NEW_HINTS[name]) cell = el('td', { className: 'edit' }, addField(item, name, raws[name], NEW_HINTS[name]).area);
-    else if (name === COL_RECORD && !isNew(item)) cell = buildRecord(item, changes[name] ?? [], raws[name]);
+    else if (name === COL_RECORD && !isNew(item)) cell = buildRecord(item, changes[name] ?? [], raws, listedRaws[name], records);
     else if (changes[name]) cell = el('td', {}, ...changes[name].flatMap(raw => [renderInline(raw), createMark()]));
     else cell = el('td', {}, renderInline(raws[name]));
     item.tr.append(cell);
@@ -572,8 +590,14 @@ function addField(item, name, base, placeholder = '') {
 }
 
 // cells = まだ チェックリスト.md に移っていない記録。違う中身が 2 つ以上あれば、並べて出すだけにする（印は付けられない）
-// item.review = { base, raw, queued, text, mark, note, buttons }  base = 開いたときの記録、raw = 印を付け外しした今の記録、note = 知らせ
-function buildRecord(item, cells, raw) {
+// raws = 画面に出す行の中身、listed = チェックリスト.md の記録、records = 記録のファイル（groupQueue）
+// item.review = { raw, agreed, spot, base, listed, split, matched, notice, queued, text, mark, note, buttons }
+//   raw      印を付け外しした今の記録　　agreed = 「OK確定」を押したときの修正方針（印が無ければ null）　　spot = その場で確定した
+//   base     開いたときの { raw, agreed, spot }
+//   split    同じ記録で、認めた方針だけが違うファイルがある（保存すると 1 つにする）
+//   matched  前に見たときに、認めた方針と、欄の方針が同じだった
+//   notice   印を外したわけ　　note = 知らせを出す所
+function buildRecord(item, cells, raws, listed, records) {
   if (cells.length > 1) return el('td', {}, ...cells.flatMap(c => [renderInline(c), createMark()]));
   const buttons = Object.entries(REVIEWS).map(([word, { title }]) => {
     const button = el('button', { type: 'button', textContent: word, title });
@@ -582,31 +606,89 @@ function buildRecord(item, cells, raw) {
     return button;
   });
   item.review = {
-    base: raw, raw, queued: cells.length > 0, buttons,
+    base: markOf(raws[COL_RECORD], records[0], raws[COL_ANSWER]), listed, queued: cells.length > 0, buttons, matched: false,
+    split: records.some(r => !sameCell(r.raws[COL_AGREED] ?? '', records[0].raws[COL_AGREED] ?? '')),
     text: el('div'), mark: createMark(), note: el('div', { className: 'mark' }),
   };
   const { text, mark, note } = item.review;
-  setReview(item, raw);
+  setReview(item, item.review.base);
   return el('td', { className: 'edit' }, text, mark, el('div', { className: 'review' }, ...buttons), note);
 }
 
-function setReview(item, raw, note = '') {
+// 記録のセルと、そのファイル（無ければ undefined）から、{ raw, agreed, spot } を作る。認めた方針が書かれていなければ、今の方針 answer とみなす
+function markOf(raw, file, answer) {
+  return { raw, agreed: reviewOf(raw) === CONFIRM_WORD ? file?.raws[COL_AGREED] ?? answer : null, spot: !!file?.raws[COL_SPOT] };
+}
+
+// ボタンと知らせは、refreshReview が出す
+function setReview(item, { raw, agreed = null, spot = false }, notice = '') {
   const { review } = item;
-  const word = reviewOf(raw);
-  review.raw = raw;
+  Object.assign(review, { raw, agreed, spot, notice });
   review.text.replaceChildren(renderInline(raw));
   item.record = review.text.textContent.trim();
-  review.note.textContent = note || (word === '差戻' ? '直っていない所か、変えた方針を「修正方針」に書いてください。' : '');
+}
+
+const answerCell = item => encodeCell(valueOf(item.answer));
+
+// 選んである案が直さない案なら、その記録の語。案を 1 つだけ選んでいるときに限る（コメントと、文だけの答えは、/appfix が読んで記録を書く）
+function decisionOf(item) {
+  const [no, ...others] = pickedNos(item);
+  if (!no || others.length || item.answer.comment || item.stale === 'open') return null;
+  return DECISIONS.find(d => d.option.test(item.options.get(no) ?? ''))?.word ?? null;
+}
+
+// 選んだ番号の後ろに書いた文
+const textAfterPick = item => item.answer.area.value.replace(LEADING_NOS, '').replace(/^[\s。、]+/, '').trim();
+
+// まだ印の無い行で、いま「OK確定」を押すと入る記録。押せない行は null
+function confirmed(item) {
+  const { raw } = item.review;
+  if (reviewOf(raw)) return null;
+  const agreed = answerCell(item);
+  if (reviewableOf(raw)) return { raw: withReview(raw, CONFIRM_WORD), agreed, spot: false };
+  const word = decodeCell(raw) ? null : decisionOf(item);
+  return word && { raw: reviewed(CONFIRM_WORD, word), agreed, spot: true };
+}
+
+// 「OK確定」を外した記録。その場で確定したものは、決定済みの記録も一緒に消える
+const unconfirmed = ({ raw, listed, spot }) => ({ raw: spot ? listed : withoutReview(raw) });
+
+function refreshReview(item) {
+  const { review } = item;
+  const word = reviewOf(review.raw);
+  const onTheSpot = review.spot || !reviewableOf(review.raw);
+  review.matched = review.agreed !== null && sameCell(review.agreed, answerCell(item));
+  const decision = !word && onTheSpot && confirmed(item) ? decisionOf(item) : null;
   for (const button of review.buttons) {
-    button.hidden = !reviewableOf(raw);
+    button.hidden = onTheSpot && !(button.dataset.word === CONFIRM_WORD && (word || decision));
     button.setAttribute('aria-pressed', String(button.dataset.word === word));
   }
+  review.note.textContent = [
+    review.notice,
+    word === '差戻' ? '直っていない所か、変えた方針を「修正方針」に書いてください。' : '',
+    decision ? `直さない案なので、ここで「${CONFIRM_WORD}」を押せます。「${decision}」として確定します。${textAfterPick(item) ? '番号の後ろに書いた文は、残るだけで、直す作業にはなりません。' : ''}` : '',
+    review.agreed !== null && !review.matched
+      ? `「${CONFIRM_WORD}」を押した後に、修正方針が変わっています。このままでは移りません。「${CONFIRM_WORD}」を外すか、外してから押し直してください。` : '',
+  ].filter(Boolean).join(' ');
+}
+
+// 「OK確定」の付いた行の、修正方針を変えたとき。直さない案のままなら（わけを書き足しただけなら）、確定したまま、認めた方針を合わせる。ほかは外す。
+// 変える前から、認めた方針と違っていた行（ほかの人が変えた行）は、合わせずに外す
+function followAnswer(item) {
+  const { review } = item;
+  if (!review || review.agreed === null || item.stale === 'open' || sameCell(review.agreed, answerCell(item))) return;
+  const word = decisionOf(item);
+  if (review.matched && word && decodeCell(review.raw).endsWith(`\n${word}`)) { review.agreed = answerCell(item); return; }
+  const next = unconfirmed(review);
+  setReview(item, next, `修正方針が変わったので、「${CONFIRM_WORD}」を外しました。${reviewableOf(next.raw) ? '変えた方針で直すなら、「差戻」を押してください。' : ''}`);
 }
 
 // 押した印を付ける。もう付いていれば外す
 function toggleReview(item, word) {
   const { raw } = item.review;
-  setReview(item, reviewOf(raw) === word ? withoutReview(raw) : withReview(raw, word));
+  if (reviewOf(raw) === word) setReview(item, unconfirmed(item.review));
+  else if (word === CONFIRM_WORD) setReview(item, reviewOf(raw) ? { raw: withReview(raw, word), agreed: answerCell(item) } : confirmed(item));
+  else setReview(item, { raw: withReview(raw, word) });
   refresh(item);
 }
 
@@ -621,25 +703,27 @@ function buildRecordHead(name) {
 }
 
 // 表示している行のうち、「OK確定」を押せる行の全部に、印を付ける。
-// もう印（OK確定・差戻）の付いている行は変えない（人が 1 行ずつ決めたものを、まとめて上書きしないように）
+// もう印（OK確定・差戻）の付いている行は変えない（人が 1 行ずつ決めたものを、まとめて上書きしないように）。
+// 直さない案の番号の後ろに文を書いた行も、文を読んで 1 行ずつ押してもらう
 function confirmAllShown() {
   if (busy) return;
-  const targets = items.filter(item => !item.tr.hidden && item.review && !item.removed && !item.problem
-    && reviewableOf(item.review.raw) && !reviewOf(item.review.raw));
+  const targets = items.filter(item => !item.tr.hidden && item.review && !item.removed && !item.problem)
+    .map(item => [item, confirmed(item)]).filter(([item, next]) => next && !(next.spot && textAfterPick(item)));
   if (!targets.length) { setStatus(`表示している行に、「${CONFIRM_WORD}」を付けられる行がありません。`); return; }
-  if (!confirm(`表示している ${targets.length} 行に「${CONFIRM_WORD}」を付けます。よろしいですか？`)) return;
-  for (const item of targets) {
-    setReview(item, withReview(item.review.raw, CONFIRM_WORD));
+  const decided = targets.filter(([, next]) => next.spot).length;
+  if (!confirm(`表示している ${targets.length} 行に「${CONFIRM_WORD}」を付けます。${decided ? `うち ${decided} 行は、直さない案を選んだだけの行で、直さないことが決まります。` : ''}よろしいですか？`)) return;
+  for (const [item, next] of targets) {
+    setReview(item, next);
     refreshRow(item);
   }
   refreshCounts();
   setStatus(`${targets.length} 行に「${CONFIRM_WORD}」を付けました。保存すると、書き込まれます。`);
 }
 
-// ほかの所で記録が変わっていたら、前の記録を見て付けた印なので、外して見直してもらう
-function resetReview(item, raw) {
-  item.review.base = raw;
-  setReview(item, raw, 'ほかの所で記録が変わったので、付けた印を外しました。記録を見て、もう一度押してください。');
+// ほかの所で記録か方針が変わっていたら、前の中身を見て付けた印なので、外して見直してもらう
+function resetReview(item, now) {
+  item.review.base = now;
+  setReview(item, now, 'ほかの所でこの行が変わったので、いま押した印は使わずに、新しい中身を出しました。記録と方針を見て、押し直してください。');
 }
 
 function buildId(item, raw) {
@@ -657,7 +741,9 @@ function buildAnswer(item, raws) {
 
   // 「どうするか」の (1)(2)(3) をボタンにする。「勧め」の先頭の番号には印を付ける
   const recommended = raws[COL_RECOMMEND].trim().match(/^\((\d+)\)/)?.[1];
-  item.picks = [...raws[COL_OPTIONS].matchAll(/(?:^\s*|<br\s*\/?>\s*)\((\d+)\)/g)].map(([, no]) => {
+  const options = [...raws[COL_OPTIONS].matchAll(/(?:^\s*|<br\s*\/?>\s*)\((\d+)\)\s*((?:(?!<br)[^])*)/g)];
+  item.options = new Map(options.map(([, no, text]) => [no, text.trim()]));
+  item.picks = options.map(([, no]) => {
     const button = el('button', { type: 'button', textContent: no === recommended ? `(${no}) 勧め` : `(${no})` });
     button.dataset.no = no;
     button.addEventListener('click', () => pick(item, no));
@@ -672,7 +758,10 @@ function buildAnswer(item, raws) {
     for (const field of item.fields) setValue(field, decodeCell(field.base));
     if (item.review) setReview(item, item.review.base);
     item.removed = false;
-    refresh(item);
+    // 違う答えのどちらを使うかも、選び直してもらう
+    if (item.stale === 'settled') { item.stale = 'open'; item.reopen(); }
+    refreshRow(item);
+    refreshCounts();
     item.answer.area.focus();
   });
   item.mark = createMark();
@@ -718,7 +807,10 @@ function refreshRow(item) {
   item.mark.hidden = !item.queued || isNew(item) || !!item.problem;
   for (const field of item.fields) field.area.readOnly = locked;
   for (const button of [...item.picks, item.commentButton, ...item.review?.buttons ?? []]) button.disabled = locked;
-  if (item.review) item.review.mark.hidden = !item.review.queued;
+  if (item.review) {
+    item.review.mark.hidden = !item.review.queued;
+    refreshReview(item);
+  }
   if (item.removeButton) item.removeButton.textContent = item.removed ? 'やめる' : '取り消す';
   const nos = pickedNos(item);
   for (const button of item.picks) button.setAttribute('aria-pressed', String(nos.has(button.dataset.no)));
@@ -741,7 +833,9 @@ function refreshCounts() {
   document.title = (counts.dirty ? '● ' : '') + 'チェックリストの回答';
 }
 
+// 人が行を変えたとき
 function refresh(item) {
+  followAnswer(item);
   refreshRow(item);
   refreshCounts();
 }
@@ -854,6 +948,8 @@ function showConflict(item, now, listed, choices) {
     }
     item.listed = listed;
     if (choices || !changed.length) item.stale = 'settled';
+    item.reopen = () => showConflict(item, now, listed, choices);
+    if (item.review) item.review.matched = false;   // 選んだ答えが、認めた方針と少しでも違えば、確定を外す
     if (theirs) item.removed = false;
     clearConflict(item);
     refresh(item);
@@ -980,7 +1076,10 @@ function show(data, edited = []) {
     }
     const item = items.find(i => i.id === old.id);
     if (isReviewDirty(old) && item.review) {
-      if (sameCell(item.review.base, old.review.base)) setReview(item, old.review.raw);
+      // その場で確定した印は、画面に出る方針が、押したときと同じときだけ残す
+      const { raw, agreed, spot, base } = old.review;
+      const answer = old.fields.some(isFieldDirty) ? answerCell(old) : answerCell(item);
+      if (sameCell(item.review.base.raw, base.raw) && (agreed === null || sameCell(agreed, answer))) setReview(item, { raw, agreed, spot });
       else resetReview(item, item.review.base);
     }
     if (!old.removed && !old.fields.some(isFieldDirty)) continue;
@@ -1052,6 +1151,15 @@ async function saveAll() {
         }
       }
       await saveItem(queue, item, mine, listed, entry);
+    } else if (item.review?.agreed != null) {
+      // 方針は前のままで、「OK確定」だけを押した行。開いた後に方針が変わっていれば、書かずに選んでもらう
+      const now = currentRaws(data, item);
+      if (entry?.problem || entry?.choices || !sameCell(now[COL_ANSWER], item.answer.base)) {
+        if (entry?.problem) { item.problem = entry.problem; refreshRow(item); showProblem(item); }
+        else showConflict(item, now, listed, entry?.choices);
+        conflicts++;
+        continue;
+      }
     }
     if (isReviewDirty(item) && !await saveReview(queue, item, data.rows.get(item.id)[COL_RECORD], entry?.records ?? [])) {
       conflicts++;
@@ -1100,19 +1208,21 @@ async function saveItem(queue, item, raws, listed, entry) {
 async function saveReview(queue, item, listed, files) {
   const { review } = item;
   const now = files[0]?.raws[COL_RECORD] ?? listed;
-  if (!files.every(f => sameCell(f.raws[COL_RECORD], now)) || !sameCell(now, review.base)) {
-    resetReview(item, now);
+  const agreed = files[0]?.raws[COL_AGREED];
+  if (!files.every(f => sameCell(f.raws[COL_RECORD], now)) || !sameCell(now, review.base.raw) || (agreed !== undefined && !sameCell(agreed, review.base.agreed ?? ''))) {
+    resetReview(item, markOf(now, files[0], item.answer.base));
     refreshRow(item);
     return false;
   }
   const names = files.map(f => f.name);
   review.queued = !sameCell(review.raw, listed);
   if (review.queued) {
-    const content = { [COL_ID]: ` ${item.id} `, [COL_RECORD]: review.raw, [BASE_PREFIX + COL_RECORD]: files[0]?.raws[BASE_PREFIX + COL_RECORD] ?? listed };
-    await writeQueueFile(queue, names[0] ?? `${item.id}-record-${crypto.randomUUID()}.md`, formatQueueFile(RECORD_COLUMNS, content));
+    const content = { [COL_ID]: ` ${item.id} `, [COL_RECORD]: review.raw, [BASE_PREFIX + COL_RECORD]: files[0]?.raws[BASE_PREFIX + COL_RECORD] ?? listed, [COL_AGREED]: review.agreed, [COL_SPOT]: ' はい ' };
+    const columns = [...RECORD_COLUMNS, ...(review.agreed === null ? [] : [COL_AGREED]), ...(review.spot ? [COL_SPOT] : [])];
+    await writeQueueFile(queue, names[0] ?? `${item.id}-record-${crypto.randomUUID()}.md`, formatQueueFile(columns, content));
   }
   await removeQueueFiles(queue, review.queued ? names.slice(1) : names);
-  review.base = review.raw;
+  Object.assign(review, { base: { raw: review.raw, agreed: review.agreed, spot: review.spot }, listed, split: false });
   refreshRow(item);
   return true;
 }
