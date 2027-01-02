@@ -10,6 +10,7 @@
     何人かが同時に書いても、git で競合しないようにするため。2 人が同じ番号に違う答えを書いたときは、画面に両方を出して選んでもらう
   - /appfix も、修正の記録などを同じ所に置く。それも重ねて出し、「反映待ち」と付ける
   - 修正の記録が OK・決定済みの行には、人が「OK確定」か「差戻」の印を付けられる。印は、修正の記録の先頭に書く。/appfix refresh が、OK確定の行を済みの文書へ移す
+    見出しの「全てOK確定」は、表示している行のうち、まだ印の無い行に、まとめて「OK確定」を付ける
   - 画面には、チェックリスト.md に書き込みを重ねて出す。追加した行は、仮の番号（NEW-日時-guid）で、表のいちばん下に出る
   - 行は「通し」ではなく番号で探す。列は見出しの名前で探す
   - 画像を相対パスで出すので、チェックリスト.md と同じフォルダーに置く
@@ -60,6 +61,9 @@ tr.hit > * { background: #e3f0ff; }
 .review button { padding: 1px 9px; }
 .review button[aria-pressed="true"] { background: #1a8a3a; border-color: #1a8a3a; color: #fff; }
 .review button[data-word="差戻"][aria-pressed="true"] { background: #d00000; border-color: #d00000; }
+/* 見出しの中の「全てOK確定」。列が狭いときは、見出しの字の下へ回る */
+.head-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; }
+.head-tools button { padding: 0 6px; font-size: 12px; font-weight: normal; white-space: nowrap; }
 .small { margin-top: 4px; padding: 0 9px; }
 tbody th .small { padding: 0 4px; font-size: 12px; white-space: nowrap; }
 tr:not(.dirty) .undo, tr.added .undo { display: none; }
@@ -94,8 +98,8 @@ tr.removed textarea { color: #777; text-decoration: line-through; background: #e
   <div class="bar" id="filters" hidden>
     <label><input type="radio" name="state" value="todo" checked>未回答 <span data-count="todo"></span></label>
     <label><input type="radio" name="state" value="answered">回答済み（直し終わっていない） <span data-count="answered"></span></label>
-    <label><input type="radio" name="state" value="comment">コメントのみ <span data-count="comment"></span></label>
     <label><input type="radio" name="state" value="done">OK・決定済み <span data-count="done"></span></label>
+    <label><input type="radio" name="state" value="comment">コメントのみ <span data-count="comment"></span></label>
     <label><input type="radio" name="state" value="new">追加した行（番号を待っている） <span data-count="new"></span></label>
     <label><input type="radio" name="state" value="dirty">未保存 <span data-count="dirty"></span></label>
     <label><input type="radio" name="state" value="all">すべて <span data-count="all"></span></label>
@@ -281,8 +285,9 @@ function splitComment(value) {
 //   <span class="r-ok">OK</span> 2027-01-01（修正1回）。…
 //   → <span class="r-ng">差戻</span> 2027-01-02<br>OK 2027-01-01（修正1回）。…
 // /appfix の scripts/queue.js も、この形で読む
+const CONFIRM_WORD = 'OK確定';
 const REVIEWS = {
-  'OK確定': { className: 'r-ok', title: '直ったこと、または直さないことを認める。/appfix refresh が、行を済みの文書へ移す' },
+  [CONFIRM_WORD]: { className: 'r-ok', title: '直ったこと、または直さないことを認める。/appfix refresh が、行を済みの文書へ移す' },
   '差戻': { className: 'r-ng', title: '直す対象に戻す。わけか、変えた方針は「修正方針」に書く' },
 };
 // 印を付けられる記録の、状態の語
@@ -503,7 +508,7 @@ function setStatus(message, isError = false) {
 
 function buildTable(data) {
   const head = el('tr');
-  for (const name of data.columns) head.append(el('th', { scope: 'col', className: `c-${name}`, textContent: name }));
+  for (const name of data.columns) head.append(el('th', { scope: 'col', className: `c-${name}` }, name === COL_RECORD ? buildRecordHead(name) : name));
   items = [...data.rows].map(([id, raws]) => {
     const queued = data.queue.get(id);
     const item = buildRow(data.columns, id, queued?.raws ? { ...raws, [COL_ANSWER]: queued.raws[COL_ANSWER] } : raws, queued?.changes);
@@ -595,6 +600,32 @@ function toggleReview(item, word) {
   const { raw } = item.review;
   setReview(item, reviewOf(raw) === word ? withoutReview(raw) : withReview(raw, word));
   refresh(item);
+}
+
+// 「修正の記録」の見出し。右に「全てOK確定」を置く
+function buildRecordHead(name) {
+  const button = el('button', {
+    type: 'button', id: 'confirmAll', textContent: `全て${CONFIRM_WORD}`,
+    title: `表示している行のうち、まだ印の無い行の全部に「${CONFIRM_WORD}」を付ける。書き込むのは、保存したとき`,
+  });
+  button.addEventListener('click', confirmAllShown);
+  return el('div', { className: 'head-tools' }, name, button);
+}
+
+// 表示している行のうち、「OK確定」を押せる行の全部に、印を付ける。
+// もう印（OK確定・差戻）の付いている行は変えない（人が 1 行ずつ決めたものを、まとめて上書きしないように）
+function confirmAllShown() {
+  if (busy) return;
+  const targets = items.filter(item => !item.tr.hidden && item.review && !item.removed && !item.problem
+    && reviewableOf(item.review.raw) && !reviewOf(item.review.raw));
+  if (!targets.length) { setStatus(`表示している行に、「${CONFIRM_WORD}」を付けられる行がありません。`); return; }
+  if (!confirm(`表示している ${targets.length} 行に「${CONFIRM_WORD}」を付けます。よろしいですか？`)) return;
+  for (const item of targets) {
+    setReview(item, withReview(item.review.raw, CONFIRM_WORD));
+    refreshRow(item);
+  }
+  refreshCounts();
+  setStatus(`${targets.length} 行に「${CONFIRM_WORD}」を付けました。保存すると、書き込まれます。`);
 }
 
 // ほかの所で記録が変わっていたら、前の記録を見て付けた印なので、外して見直してもらう
@@ -698,6 +729,7 @@ function refreshCounts() {
   $('add').disabled = busy || !folder;
   $('open').disabled = busy;
   $('openLast').disabled = busy;
+  if ($('confirmAll')) $('confirmAll').disabled = busy;
   document.title = (counts.dirty ? '● ' : '') + 'チェックリストの回答';
 }
 
