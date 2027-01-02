@@ -65,7 +65,7 @@ must expect-value dvKaiin.Count 1
 select-row grid 0
 key F5
 wait FormKaiin2_DlgEntry
-# 境界用には会員コード 999999 がいるので、新しいコードが空で開く（QA-021。要確認・未解決）。コードを打つ
+# 境界用には会員コード 999999 がいるので、新しいコードが空で開く（QA-021。質問・未解決）。コードを打つ
 type iCode 4998
 type iName コピー　二行
 type iNameFurigana ｺﾋﾟｰ ﾆｷﾞｮｳ

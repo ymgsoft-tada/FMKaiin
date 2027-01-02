@@ -1,7 +1,7 @@
 # X07 でたらめな入力の後に見る不変条件（product-model.md の 4 章）。Test/data/monkey/db-check.sql（親の無い行・重複・必須の空欄）に足して使う
-# 各行の SQL が 0 を返すこと。「増えない」で始まる行は、最初の check-db の値より増えないこと（テストデータに最初からあるもの、要確認のもの）
+# 各行の SQL が 0 を返すこと。「増えない」で始まる行は、最初の check-db の値より増えないこと（テストデータに最初からあるもの、質問のもの）
 #
-# INV-07 支払方法 0（未設定）の行。会費額調整の画面と参加医会の取込は止めていない（要確認 ⑮）ので、増えないことだけを見る
+# INV-07 支払方法 0（未設定）の行。会費額調整の画面と参加医会の取込は止めていない（質問 ⑮）ので、増えないことだけを見る
 増えない SELECT COUNT(*) FROM t_hikiotoshi WHERE Hiki_Shiharai IS NULL OR Hiki_Shiharai = 0
 増えない SELECT COUNT(*) FROM t_kaiin_chosei WHERE KCS_Shiharai IS NULL OR KCS_Shiharai = 0
 増えない SELECT COUNT(*) FROM t_kaiin_kaihi WHERE KaihiShiharai IS NULL OR KaihiShiharai = 0

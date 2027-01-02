@@ -55,7 +55,7 @@ type iSearch 会
 show-value dvKaiin.Count
 type iSearch 会費
 show-value dvKaiin.Count
-# 前後に空白があると 0 件になるのは今の作り（QA-053、要確認）
+# 前後に空白があると 0 件になるのは今の作り（QA-053、質問）
 paste iSearch \s会費\s
 must expect-value dvKaiin.Count 0
 type iSearch {あ*200}
@@ -101,7 +101,7 @@ type iSearchZaisekiFrom 1000
 must expect-text iSearchZaisekiFrom 100
 type iSearchZaisekiFrom -1
 must expect-text iSearchZaisekiFrom 1
-# 「.」が消えて 15 になるのは今の作り（QA-024 の仲間、要確認）
+# 「.」が消えて 15 になるのは今の作り（QA-024 の仲間、質問）
 type iSearchZaisekiFrom 1.5
 must expect-text iSearchZaisekiFrom 15
 press Tab

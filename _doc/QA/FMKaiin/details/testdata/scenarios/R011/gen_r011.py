@@ -58,7 +58,7 @@ QA = {"R011-demo": "QA-127 QA-012", "R011-boundary": "QA-127 QA-119 QA-012 QA-02
       "R011-orphan-r011": "QA-118", "R011-orphan-r012": "QA-130", "R011-orphan-r013": "QA-130 QA-012"}
 
 
-# 要確認で、いまの動きを期待値にしている番号（#spec-open。r011_check.py の name_diff）
+# 質問で、いまの動きを期待値にしている番号（#spec-open。r011_check.py の name_diff）
 SPEC = {"R011-boundary": "QA-028", "R011-cost0": "QA-028"}
 
 

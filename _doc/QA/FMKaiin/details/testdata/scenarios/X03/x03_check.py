@@ -188,7 +188,7 @@ for m in range(1, LAST + 1):
         ck("振込依頼書 %s: 年合計の式が 1〜12 月の和（前年 12 月を含まない。INV-34）" % ym, "SUM(I5:T5)", (c.get("U5") or (None, ""))[1])
         fee = sum(num(c.get("V%d" % r, (None,))[0]) or 0 for r in range(5, 45))
         fuf = sum(x["手数料"] for x in r014.furikomi[ym])
-        print("note 振込依頼書 %s: 手数料 依頼書 %s / 総合振込 %s（INV-33 は要確認 ⑥）" % (ym, fee, fuf))
+        print("note 振込依頼書 %s: 手数料 依頼書 %s / 総合振込 %s（INV-33 は質問 ⑥）" % (ym, fee, fuf))
 
     tag(m, irai)
     rows, kaiin, kk, fees = rows_by_month[m]
@@ -307,7 +307,7 @@ if LAST == 12 and os.path.isdir(final):
         ck("R016: 会員ごとの年間徴収金額 ＝ 12 か月の引落の和から ⑦ の月を除いたもの（帳票の決まり）", {k: v for k, v in want7.items() if v}, {k: v for k, v in got.items() if v})
         ck("R016: 会員ごと・月ごとの金額 ＝ その月の引落の和（⑦ の月を除く）", {k: v for k, v in wantm.items() if any(v)}, {k: v for k, v in gotm.items() if any(v)})
         diff = {cd: (per[cd], got.get(cd, 0)) for cd in per if per[cd] != got.get(cd, 0)}
-        print("note R016 と 12 か月の引落の和の違い（INV-41。要確認 ⑦）: %s" % diff)
+        print("note R016 と 12 か月の引落の和の違い（INV-41。質問 ⑦）: %s" % diff)
         year["R016"] = (sum(got.values()), diff)
 
     tag("年", r016)

@@ -114,7 +114,7 @@ public class QaDb
 
 	/// <summary>
 	/// 1 か月分の引落の行を作る（product-model.md の「会費の計算の決まり」と「引落データの作成」）。
-	/// includeBeforeJoin は、入会月より前の会員も作るか。アプリは作る（D-07 で要確認）。直接入れる月は、当時まだ登録されていないので作らない。
+	/// includeBeforeJoin は、入会月より前の会員も作るか。アプリは作る（D-07 で質問）。直接入れる月は、当時まだ登録されていないので作らない。
 	/// </summary>
 	List<QaRow> Make(DateTime ym, bool includeBeforeJoin)
 	{

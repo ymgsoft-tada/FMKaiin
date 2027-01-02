@@ -77,6 +77,7 @@ tr.removed textarea { color: #777; text-decoration: line-through; background: #e
 .s1 { color: #d00000; font-weight: bold; }
 .s2 { color: #b85a00; }
 .s3 { color: #1a8a3a; }
+.s4 { color: #7b2fbf; }
 .r-fix { color: #b85a00; font-weight: bold; }
 .r-chk { color: #0077b3; font-weight: bold; }
 .r-ng { color: #d00000; font-weight: bold; }
@@ -413,6 +414,12 @@ function el(name, props = {}, ...children) {
 // チェックリストで使っている書き方だけを画面の部品にする。知らない書き方は、文字のまま出す
 const INLINE = /`([^`]+)`|(\*\*)|\[([^\]]*)\]\(([^)\s]*)\)|(<br\s*\/?>)|<span class="([\w-]+)">|(<\/(?:span|s|a)>)|(<a id="[^"]*">)|<img src="([^"]*)"(?: width="?(\d+)"?)?\s*\/?>/g;
 
+// 画像は、この画面のあるフォルダーの中のものだけを出す。外を指すものは、文字のまま出す
+// （BTS から取り込んだ文などに、外のサイトの画像のタグがあっても、開いただけで読みに行かない）
+function insideThisFolder(src) {
+  try { return new URL(src, document.baseURI).href.startsWith(new URL('.', document.baseURI).href); } catch { return false; }
+}
+
 function renderInline(raw) {
   const root = document.createDocumentFragment();
   const stack = [root];
@@ -430,6 +437,7 @@ function renderInline(raw) {
     else if (br) add(el('br'));
     else if (spanClass) push(el('span', { className: spanClass }));
     else if (close) { if (stack.at(-1).nodeName === 'SPAN') stack.pop(); }
+    else if (src !== undefined && !insideThisFolder(src)) add(m[0]);
     else if (src !== undefined) {
       const img = el('img', { src, alt: '画像（押すと大きく開く）', loading: 'lazy' });
       if (width) img.width = Number(width);
