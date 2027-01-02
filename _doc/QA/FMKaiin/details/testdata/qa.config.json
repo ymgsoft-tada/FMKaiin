@@ -1,0 +1,88 @@
+{
+  "//": "FMKaiin の検査の設定。共通の検査の道具（qa-common スキルの tools/winforms）が読む。項目の意味は、その qa-config.js の先頭",
+  "exe": "FMKaiin.exe",
+  "root": "../../../../..",
+  "build": "FMKaiin/bin/Debug",
+  "manifest": "FMKaiin/app.manifest",
+  "data": "Test/data",
+  "requires": ["Data.db"],
+  "workName": "FMKaiinUiTest",
+  "exclude": {
+    "//": "開発用の DB とその控え（実データ）・ログは、作業フォルダーへ写さない",
+    "files": ["Data.db", "Data.ldb", "xData.db", "err.log", "*.pdb", "*.xml"],
+    "dirs": ["backup"]
+  },
+  "db": {
+    "file": "Data.db",
+    "default": "demo",
+    "prepare": "tools/prepare-db.sh"
+  },
+  "errorLog": {
+    "//": "起動のたびに書かれる開始・終了の行（[Error Log System]）は、エラーではない。1 件の書き込みは、▼ で始まる行から",
+    "file": "err.log",
+    "encoding": "932",
+    "ignore": ["[Error Log System]"],
+    "entryStart": "▼"
+  },
+  "mainForm": "FormMain2",
+  "loginForm": "FormLogin2",
+  "loadingCover": "pnlMask",
+  "registryKey": "SOFTWARE\\YMG soft\\FMKaiin",
+  "monkey": {
+    "//": [
+      "exclude は、メイン画面のメニューで押さないもの。データ復旧（DB を置き換える）、遠隔サポート（外部のプログラムを起動する）、",
+      "ログアウト（ログイン画面に戻る）、旧データ移行（DB を作り直す）、宛名ラベル（仕様が確定するまで検証の対象外）。",
+      "noEnter は、でたらめなキーが Enter・Space を送らない画面。プレビューは、Enter で印刷が始まる"
+    ],
+    "exclude": ["btnDataRestore", "btnRemoteSupport", "btnLogout", "btnMasterKyuDataIko", "btnRepAtenaLabel"],
+    "menuPrefixes": ["btn", "nav"],
+    "answerNo": ["アプリケーションを終了します"],
+    "noEnter": ["FormReportPreview2"]
+  },
+  "extensions": ["../../../../../../../_Library/_All/qa/winforms", "commands"],
+  "prep": "qa.prep.js",
+  "lint": {
+    "//": "年月の欄（名前が YM で終わる）は、「8/11」を年/月として読む。年を省いた日付には数えない",
+    "yearMonthSuffixes": ["YM"]
+  },
+  "gallery": {
+    "dataNote": "デモ用（架空の会員）。ひな形の文字は製品のまま"
+  },
+  "scope": {
+    "//": "部品は scomset を見る。comset は scomset の元で、このアプリは使わない",
+    "source": "FMKaiin",
+    "definitions": [".rep"],
+    "library": { "root": "../../../../../../../_Library", "source": "_All/scomset/scomset" }
+  },
+  "fix": {
+    "//": [
+      "直す作業の道具（tools/fix-ws.js）が読む。道は、リポジトリの並ぶフォルダー（top）から。ビルドと検査の用意の手順は qa.fix.js。",
+      "skip は、検査の記録と証拠（大きく、流すのに要らない）と、Test/dummy（開発用の実データから作った DB。検査では使わない）。",
+      "forbid は、開発用の Data.db（実データ）。git が無視しているので写らないが、写っていたら止まる。",
+      "binSources は、bin の下でも git に入っているもの（帳票の定義などの system と、ビルドの前に動く道具）。",
+      "generated の AssemblyInfo.cs は、ビルドのたびに版の数が変わる。",
+      "pairs の scomset は、comset の写し（CLAUDE.md の決まり）"
+    ],
+    "top": "../../../../../../..",
+    "repos": ["Ishikai/FMKaiin", "_Library", "_LibTools"],
+    "steps": "qa.fix.js",
+    "copy": ["Ishikai/FMKaiin/packages"],
+    "forbid": ["Ishikai/FMKaiin/FMKaiin/bin/Debug/Data.db"],
+    "skip": [
+      "Ishikai/FMKaiin/_doc/QA/FMKaiin/details/runs/",
+      "Ishikai/FMKaiin/_doc/QA/FMKaiin/ScreenShot/",
+      "Ishikai/FMKaiin/_doc/QA/FMKaiin/PDF/",
+      "Ishikai/FMKaiin/Test/dummy/"
+    ],
+    "records": [
+      "Ishikai/FMKaiin/_doc/QA/FMKaiin/チェックリスト.md",
+      "Ishikai/FMKaiin/_doc/QA/FMKaiin/チェックリスト（済み）.md",
+      "Ishikai/FMKaiin/_doc/QA/FMKaiin/details/issues.md",
+      "Ishikai/FMKaiin/_doc/QA/FMKaiin/details/decisions.md",
+      "Ishikai/FMKaiin/_doc/QA/FMKaiin/details/queue/"
+    ],
+    "binSources": ["Ishikai/FMKaiin/FMKaiin/bin/Debug/system/", "_LibTools/bin/"],
+    "generated": ["/Properties/AssemblyInfo.cs"],
+    "pairs": [["_Library/_All/comset/comset", "_Library/_All/scomset/scomset"]]
+  }
+}

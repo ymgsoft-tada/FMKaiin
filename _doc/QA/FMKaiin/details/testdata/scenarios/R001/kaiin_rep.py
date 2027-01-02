@@ -4,7 +4,7 @@
 - 出力の条件は、シナリオと同じ名前の .cond.json（gen.py が作る）から読む
 - DB の中身は、<作業フォルダー>/../_tables/<組>/<表>.tsv から読む（dump-tables.sh で、シナリオの前に書き出しておく）
 - 期待値は、アプリのコードを呼ばずに、表から組み立てる。並びは会員コード・医療機関コードの順
-- PDF の読み取りは ../../tools/pdf_rep.py（PyMuPDF が要る）。qa-run-ui.sh から流すときは、QA_PYTHON に PyMuPDF の入った python.exe を指定する
+- PDF の読み取りは ../../tools/pdf_rep.py（PyMuPDF が要る）。tools/run-ui.sh から流すときは、QA_PYTHON に PyMuPDF の入った python.exe を指定する
 - シナリオは gen.py で作り直せる（R001-<組>.txt と .cond.json）。R001〜R005 の 5 つの帳票を 1 本で出す
 - 指摘の前提: 期待値は正しい動きで組み立てている（関係する台帳の番号は、シナリオの #qa）
 """

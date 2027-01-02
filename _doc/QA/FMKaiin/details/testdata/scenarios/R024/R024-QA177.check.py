@@ -14,7 +14,7 @@ c = r026lib.Checker(); c.data = r021lib.Data(work)
 
 files = sorted(f for f in os.listdir(out) if re.match(r"bnd-\d+-\w+\.xlsx$", f))
 c.ck("出したファイルの数", 9, len(files))
-# 道具（qa-run-ui.sh）は、照らしを裏のデスクトップの中で、Excel の順番を取ってから動かすので、ここでは Excel の道具を直に呼ぶ
+# 道具（tools/run-ui.sh）は、照らしを裏のデスクトップの中で、Excel の順番を取ってから動かすので、ここでは Excel の道具を直に呼ぶ
 r = subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", TOOL, "-OutDir", pdf] + [os.path.join(out, f) for f in files],
                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=300)
 c.ck("PDF にできた", 0, r.returncode)

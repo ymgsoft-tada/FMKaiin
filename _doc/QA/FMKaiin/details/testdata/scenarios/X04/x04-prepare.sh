@@ -10,9 +10,11 @@
 #   src/          ツリーの写し（bin・obj・Test/dummy・Test/baseline を除く）。Release の出力は src/Ishikai/FMKaiin/FMKaiin/bin/Release
 #   app/          Release の出力（pdb を除く）+ system。インストーラーが入れるものと同じ組み合わせ（AppSetup.vdproj の一覧）
 #   app-nosys/    Release の出力だけ（system なし）
-#   src/Ishikai/FMKaiin/Test/qa-run-ui-x04.sh   qa-run-ui.sh の写し。QA_APP で起動するフォルダー、QA_DRIVER_DIR でドライバーのソースを替える
-#   driver/       QaUiDriver.cs と、足した命令（*Commands.cs）の写し。環境変数 X04_CWD があれば、起動の前にカレント フォルダーを変える
 #   X04-startup.ps1  Test/startup-test.ps1 の写し（-Src・-Tree・-DemoDb・-Work を渡す。X-cwd・X-nosys を足した）
+#
+# シナリオを流すのは、写しの中の検査の入口（src/Ishikai/FMKaiin/_doc/QA/FMKaiin/details/testdata/tools/run-ui.sh）。道具の写しは作らない:
+#   QA_SRC=<作業フォルダー>/app（か app-nosys）  起動する出力のフォルダーを替える（入口の、もとからある環境変数）
+#   X04_CWD=cwd                                  起動の前にカレント フォルダーを変える（アプリの拡張 commands/FMKaiinApp.cs が読む）
 set -e
 TREE="$1"
 WORK="$2"
@@ -50,8 +52,6 @@ robocopy "$(cygpath -w "$P/FMKaiin/bin/Release")" "$(cygpath -w "$WORK/app-nosys
 robocopy "$(cygpath -w "$P/FMKaiin/bin/Debug/system")" "$(cygpath -w "$WORK/app/system")" //E //NFL //NDL //NJH //NJS > /dev/null
 set -e
 
-# 4. 道具の写し
-mkdir -p "$WORK/driver"
-cp "$P/Test/UiDriver/"*Commands.cs "$WORK/driver/"
+# 4. 道具の写し（startup-test.ps1 だけ）
 node "$(cygpath -m "$HERE/x04-tools.js")" "$(cygpath -m "$P")" "$(cygpath -m "$WORK")"
 echo "できました: $WORK（流し方は README.md）"

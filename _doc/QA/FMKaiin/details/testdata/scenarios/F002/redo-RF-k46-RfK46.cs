@@ -2,8 +2,8 @@
 //
 // 使い方（QaHidden.exe から起こす。見えないデスクトップでないと止まる）:
 //   QaHidden.exe RfK46.exe <ひな形のフォルダー> <作業の親フォルダー> <シナリオ> <回数> [見る秒数]
-//   ひな形のフォルダー: FMKaiin の bin/Debug の写しに、検査用の Data.db と UiDriver.exe（k46 の写しのドライバー）を置いたもの
-//   回ごとに、ひな形を <作業の親>/<回> へ写し、そこで UiDriver.exe を RF_REAL_MUTEX=1 で起こす（製品と同じ名前付きの二重起動の鍵を持つ）。
+//   ひな形のフォルダー: FMKaiin の bin/Debug の写しに、検査用の Data.db と UiDriver.exe（ふつうの検査のドライバー）を置いたもの。アプリの設定（環境変数 QA_…）は、起こす側が渡す
+//   回ごとに、ひな形を <作業の親>/<回> へ写し、そこで UiDriver.exe を QA_REAL_MUTEX=1 で起こす（製品と同じ名前付きの二重起動の鍵を持つ）。
 //   ドライバーの中のアプリが復旧して Application.Restart を呼ぶと、新しい FMKaiin.exe が起きる。それを外から見る:
 //     起きた時刻、窓（見えるもの）の題、終わった時刻と終了コード。見る秒数のうちに窓が出たら「開き直った」として、その番号のプロセスを止める。
 //   自分と子のプロセスを、入れ子のジョブ（閉じたら止める・扱われない例外で止める）に入れる。例外の画面（WER）は出ない。
@@ -88,7 +88,7 @@ internal static class RfK46
 		si.UseShellExecute = false;
 		si.WorkingDirectory = work;
 		si.RedirectStandardOutput = true;
-		si.EnvironmentVariables["RF_REAL_MUTEX"] = "1";
+		si.EnvironmentVariables["QA_REAL_MUTEX"] = "1";
 		Process driver = Process.Start(si);
 		StringBuilder dlog = new StringBuilder();
 		driver.OutputDataReceived += delegate (object s, DataReceivedEventArgs e) { if (e.Data != null) { lock (dlog) { dlog.AppendLine(e.Data); } } };
@@ -126,7 +126,7 @@ internal static class RfK46
 			}
 			bool allSettled = seen.Count > 0 && driverExit >= 0;
 			foreach (int id in seen.Keys) { if (exitAt.ContainsKey(id) == false && windows.ContainsKey(id) == false) { allSettled = false; } }
-			// 窓が出たら、すぐ止める（ほかの担当の qa-run-ui.sh は、FMKaiin.exe が動いている間は始まらないため、動かす時間を短くする）
+			// 窓が出たら、すぐ止める（ほかの担当の tools/run-ui.sh は、FMKaiin.exe が動いている間は始まらないため、動かす時間を短くする）
 			if (allSettled) { break; }
 			if (deadline >= 0 && sw.ElapsedMilliseconds > deadline) { break; }
 			if (sw.ElapsedMilliseconds > 900000) { break; }

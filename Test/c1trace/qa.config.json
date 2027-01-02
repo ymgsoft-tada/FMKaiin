@@ -1,0 +1,15 @@
+{
+  "//": [
+    "Test/c1trace/run.sh がシナリオを流すときの設定。土台は、開発用の設定（base）。違いは、次の 2 つだけ。",
+    "exclude: 流すビルド（作業フォルダーの bin）は、pdb と xml のほかは全部写す。",
+    "db.prepare: シナリオの #db の行に関係なく、いつも Test/dummy/Data.db（環境変数 UITEST_DUMMY_DB で替えられる）を使う"
+  ],
+  "base": "../qa.config.json",
+  "exclude": {
+    "files": ["*.pdb", "*.xml"],
+    "dirs": []
+  },
+  "db": {
+    "prepare": "prepare-db.sh"
+  }
+}

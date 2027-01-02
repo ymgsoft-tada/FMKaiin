@@ -1,19 +1,18 @@
 # X05 の道具（sh で . して読み込む）。流し方は README.md
 # 先に入れる環境変数（どれも必須）
-#   X05_T   検査する版の FMKaiin のフォルダー（Test/qa-run-ui-x05.sh を X05-run-ui.patch で作ってあるもの）
+#   X05_T   検査する版の FMKaiin のフォルダー（その中の検査の入口 _doc/QA/FMKaiin/details/testdata/tools/run-ui.sh で流す）
 #   X05_S   このフォルダー（シナリオと tool がある所）の写し
 #   X05_X   作業の根。枝番 L ごとに <X05_X>/<L> が作業フォルダーになる
 #   X05_DB  写しの DB（qa-demo.db・qa-load.db）のフォルダー
 #   X05_PY  python.exe（共通の指示の仮想環境のもの）
 #   X05_JET QaJet.exe（scenarios/F020/QaJet.cs を csc でビルドしたもの）
-#   X05_QC  （なくてよい）ドライバーに入れる QaCommands.cs を替えるとき。kill-* の命令は、道具の本体の tools/QaCommands.cs にある
-T=${X05_T:?X05_T}; S=${X05_S:?X05_S}; X=${X05_X:?X05_X}; DBD=${X05_DB:?X05_DB}; PY=${X05_PY:?X05_PY}; J=${X05_JET:?X05_JET}; QC=${X05_QC:-}
+T=${X05_T:?X05_T}; S=${X05_S:?X05_S}; X=${X05_X:?X05_X}; DBD=${X05_DB:?X05_DB}; PY=${X05_PY:?X05_PY}; J=${X05_JET:?X05_JET}
 PW=$(grep AppDBPassword $T/FMKaiin/AppConst.cs | sed 's/.*"\(.*\)".*/\1/')
 PS32='C:\Windows\SysWOW64\WindowsPowerShell\v1.0\powershell.exe'
 PYQ=$(cygpath -w "$PY")
 H(){ if [ -f $X/${L:?L}/_driver/QaHidden.exe ]; then echo $X/$L/_driver/QaHidden.exe; else echo $X/L1/_driver/QaHidden.exe; fi; }
-# run <シナリオ...>（QA_REUSE=<作業フォルダーの名前> で、前のシナリオの作業フォルダーをそのまま使う）
-run1(){ (cd $T && UITEST_WORK=$X/${L:?L} QA_SCENARIOS=$S QA_DB_DIR=$DBD QA_PYTHON="$PYQ" QA_COMMANDS=$QC sh Test/qa-run-ui-x05.sh "$@"); }
+# run <シナリオ...>（QA_REUSE=<前のシナリオ> で、前のシナリオの作業フォルダーをそのまま使う。入口の、もとからある環境変数）
+run1(){ UITEST_WORK=$X/${L:?L} QA_SCENARIOS=$S QA_DB_DIR=$DBD QA_PYTHON="$PYQ" sh $T/_doc/QA/FMKaiin/details/testdata/tools/run-ui.sh "$@"; }
 run(){ run1 "$@"; }
 # dump <DB> <出力.tsv>
 dump(){ [ -n "$1" ] && [ -n "$2" ] || { echo dump: 引数; return 2; }; mkdir -p $X/out; "$(H)" "$PS32" -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "$(cygpath -w $S/tool/dumpall.ps1)" -Db "$(cygpath -w $1)" -Out "$(cygpath -w $2)" -Password "$PW" -Tmp "$(cygpath -w $X/out/tmp-$L.db)"; }

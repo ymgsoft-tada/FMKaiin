@@ -1,0 +1,11 @@
+{
+  "//": [
+    "開発用のシナリオ（Test/scenarios）を流すときの設定。Test/run-ui.sh が渡す。",
+    "土台は、検査の設定（base）。値は、そちらにだけ書く。違いは、DB の用意（開発用の DB を使う #db copy・#db dummy も受ける）だけ。",
+    "シナリオのフォルダーは、この設定の隣の scenarios"
+  ],
+  "base": "../_doc/QA/FMKaiin/details/testdata/qa.config.json",
+  "db": {
+    "prepare": "prepare-db.sh"
+  }
+}

@@ -5,7 +5,7 @@
 #   F020-rows-boundary の月: 2026/12,2027/01,2026/11,2026/10,2027/04,2026/09,1990/01
 #     （会員 5001 の 1 行だけ、QA-002 のために NG になる。直れば全部 ok）
 #   F020-rows-load の月: 2026/12,2027/01,2026/11　　F020-remake: 2026/09 と、会員 10001,10004
-# 先に qa-run-ui.sh でシナリオを流しておく（QaHidden.exe がその中にできる）。C# コンパイラーは環境変数 CSC、Python は QA_PYTHON。
+# 先に tools/run-ui.sh でシナリオを流しておく（QaHidden.exe がその中にできる）。C# コンパイラーは環境変数 CSC、Python は QA_PYTHON。
 HERE="$(cd "$(dirname "$0")" && pwd)"
 TREE="$1"; WORK="$2"; H="$WORK/_driver/QaHidden.exe"; J="$WORK/_driver/QaJet.exe"
 PW="$(grep AppDBPassword "$TREE/FMKaiin/AppConst.cs" | sed 's/.*"\(.*\)".*/\1/')"
